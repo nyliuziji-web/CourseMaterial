@@ -1,0 +1,584 @@
+\heading{统计力学-hhq-26秋-期中}
+\noteinfo{题目来源于考后回忆，答案由 AI 生成。原稿第 3 题第二式误写作 $\dd H=T\dd S-M\dd H$，此处按磁焓 $\mathcal M\equiv U-HM$ 记为 $\dd\mathcal M=T\dd S-M\dd H$；原稿第 5 题提示式中的 $N$ 按题意应为 $V$；第 3 题配图原稿未存，按题意重绘示意图。}
+
+\begin{question}[简答题]
+\begin{enumerate}
+  \item 简述什么是系综？什么是系综的基本假设，即等概率假设？
+  \item 什么是刘维尔定理？这对平衡态系统的分布提出什么要求？
+  \item 对于等压等温的体系处于两相共存时，证明在发生相变时 $c_p,\alpha,\kappa_T$ 发散。
+  \item 有一物质，其在固体下的等压热容为 $C_p$，其熔点为 $T_0$，固体的相变潜热为 $L$，其在液体下的等压热容为 $C_p'$。计算温度为 $T$ 的液体的绝对熵。
+  \item 考虑一表面系统，其表面张力为 $\sigma(T)$。
+  \begin{enumerate}
+    \item 证明其单位面积内能为 $u=\sigma(T)-T\dfrac{\dd\sigma}{\dd T}$。
+    \item 使用热力学第三定律，证明当 $T\to0$ 时，$\dfrac{\dd\sigma}{\dd T}\to0$。
+    \item 已知 $\dfrac{\dd\sigma}{\dd T}<0$，$\dfrac{\dd^2\sigma}{\dd T^2}>0$，当表面经历绝热过程面积增加时，温度如何变化？
+  \end{enumerate}
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{系综}：在给定宏观条件下（相同的 $N,V,E$ 或 $N,V,T$ 等），大量彼此独立、微观状态各不相同的系统（副本）的集合。系统的宏观量是系综平均
+  \[
+  \langle A\rangle=\sum_i \rho_i A_i
+  =\int \dd\Gamma\,\rho(q,p)A(q,p),
+  \]
+  其中 $\rho$ 为系综的概率密度分布。
+
+  \textbf{等概率假设（微正则系综的基本假设）}：孤立系统处于平衡态时，能量介于 $E$ 与 $E+\delta E$ 之间的所有可及微观状态出现的概率相等，即
+  \[
+  \rho(q,p)=
+  \begin{cases}
+  \dfrac{1}{\Omega(E)\,\delta E}, & E<H(q,p)<E+\delta E,\\[6pt]
+  0, & \text{其他}.
+  \end{cases}
+  \]
+  它是一条基本假设，不能由力学规律证明，其合理性由所导出的宏观结论与实验相符来检验。
+
+  \item \textbf{刘维尔定理}：相空间概率密度沿系统运动轨迹不变，即
+  \[
+  \frac{\dd\rho}{\dd t}
+  =\frac{\partial\rho}{\partial t}+\{\rho,H\}=0,
+  \]
+  等价地，相空间中的“流体”不可压缩，相体积元在演化中保持大小不变。
+
+  对\textbf{平衡态}，$\partial\rho/\partial t=0$，于是 $\{\rho,H\}=0$，即 $\rho$ 只能依赖于运动积分。最简单的情形是 $\rho=\rho(H)$：平衡态分布只能是能量的函数，这直接给出微正则分布 $\rho\propto\delta(H-E)$，并进而导出正则分布与巨正则分布。
+
+  \item 设体系在给定压强 $p$ 下于温度 $T_c(p)$ 发生一级相变，两相的单位摩尔（或单位质量）Gibbs 函数为 $g_1(T,p)$、$g_2(T,p)$。平衡时体系取
+  \[
+  G(T,p)=\min\{G_1(T,p),\,G_2(T,p)\},
+  \]
+  共存线由 $G_1=G_2$ 给出。利用
+  \[
+  \left(\frac{\partial G}{\partial T}\right)_p=-S,\qquad
+  \left(\frac{\partial G}{\partial p}\right)_T=V,
+  \]
+  在共存线上熵与体积都有非零的有限跃变：
+  \[
+  \Delta S=S_2-S_1=\frac{L}{T_c}\neq0,\qquad
+  \Delta V=V_2-V_1\neq0 .
+  \]
+  因此 $G$ 在共存线上连续，但一阶导数间断，其二阶导数出现 $\delta$ 函数型奇点：
+  \[
+  \left(\frac{\partial^2G}{\partial T^2}\right)_p
+  =\text{（光滑部分）}-\Delta S\,\delta(T-T_c),\qquad
+  \left(\frac{\partial^2G}{\partial p^2}\right)_T
+  =\text{（光滑部分）}+\Delta V\,\delta(p-p_c),
+  \]
+  同理 $\partial^2G/\partial T\partial p$ 也有 $\delta$ 型奇点。于是
+  \begin{align*}
+  c_p&=-T\left(\frac{\partial^2G}{\partial T^2}\right)_p\to\infty,\\
+  \alpha&=\frac1V\left(\frac{\partial V}{\partial T}\right)_p
+  =\frac1V\frac{\partial^2G}{\partial p\,\partial T}\to\infty,\\
+  \kappa_T&=-\frac1V\left(\frac{\partial V}{\partial p}\right)_T
+  =-\frac1V\left(\frac{\partial^2G}{\partial p^2}\right)_T\to\infty .
+  \end{align*}
+  \textbf{物理图像}：共存线上所吸（放）的热量只改变两相的比例而不改变温度，故 $c_p=\dd Q/\dd T\to\infty$；在固定 $T_c$ 下压强的无穷小改变即可使整个样品由一相转变为另一相，体积发生有限跃变，故 $\kappa_T\to\infty$；同理温度的最小改变也伴随体积跃变，故 $\alpha\to\infty$。
+
+  \item 由热力学第三定律，$S_s(0)=0$。沿可逆路径 $0\to T_0$（固体）$\to$ 熔化 $\to T$（液体）积分：
+  \[
+  S_l(T)=\int_0^{T_0}\frac{C_p^{(s)}(T')}{T'}\dd T'
+  +\frac{L}{T_0}
+  +\int_{T_0}^{T}\frac{C_p^{(l)}(T')}{T'}\dd T',
+  \qquad T>T_0 .
+  \]
+  其中 $L/T_0$ 为熔点处的熔化熵变。若把两相热容近似为常数，则上式应理解为在相应温区内积分（严格地 $C_p(T')\to0$ 当 $T'\to0$，以保证积分在 $0$ 处收敛）。
+
+  \item
+  \begin{enumerate}
+    \item 表面系统的热力学基本关系为
+    \[
+    \dd U=T\dd S+\sigma\dd A,
+    \]
+    其中 $\sigma\dd A$ 为外界使面积增加 $\dd A$ 所做的功。令 $U=u(T)A$，$S=s(T)A$，代入得
+    \[
+    A\,\dd u+u\,\dd A=T\left(A\,\dd s+s\,\dd A\right)+\sigma\,\dd A .
+    \]
+    比较 $\dd A$ 与 $\dd T$ 的系数：
+    \[
+    \dd u=T\dd s,\qquad u=Ts+\sigma .
+    \]
+    另一方面，Helmholtz 自由能
+    \[
+    F=U-TS=(u-Ts)A=\sigma A,
+    \]
+    由 $\dd F=-S\dd T+\sigma\dd A$ 得
+    \[
+    \sigma=\left(\frac{\partial F}{\partial A}\right)_T,\qquad
+    s=-\left(\frac{\partial F}{\partial T}\right)_A=-\frac{\dd\sigma}{\dd T}.
+    \]
+    代回 $u=Ts+\sigma$ 即得
+    \ansmath{u=\sigma(T)-T\frac{\dd\sigma}{\dd T}.}
+
+    \item 由第三定律（Nernst 定理），单位面积熵 $s(T)\to0$（$T\to0$）。而
+    \[
+    s=-\frac{\dd\sigma}{\dd T},
+    \]
+    故
+    \ansmath{\lim_{T\to0}\frac{\dd\sigma}{\dd T}=0.}
+    即表面张力在绝对零度附近趋于平缓，这与 $\sigma(T)$ 在 $T=0$ 处有极值的图像一致。
+
+    \item 绝热可逆过程满足 $S=As(T)=\text{const}$，故
+    \[
+    s\,\dd A+A\,\dd s=0
+    \quad\Longrightarrow\quad
+    \frac{\dd T}{\dd A}=-\frac{s}{A\,\dd s/\dd T}
+    =-\frac{-\sigma'}{A(-\sigma'')}
+    =\frac{\sigma'}{A\sigma''}>0 .
+    \]
+    其中用到 $s=-\sigma'$、$\dd s/\dd T=-\sigma''$。因此绝热拉伸表面时\ansmath{\text{温度升高}}。
+    也可由能量守恒直接看出：绝热时 $\dd U=\sigma\dd A$，而
+    \[
+    u'=\frac{\dd}{\dd T}\left(\sigma-T\sigma'\right)=-T\sigma''<0,
+    \]
+    故 $A u'\,\dd T=(\sigma-u)\dd A=T\sigma'\dd A$，同样给出 $\dd T/\dd A=-\sigma'/(A\sigma'')>0$。
+  \end{enumerate}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}[热容与制冷机]
+\begin{enumerate}
+  \item 已知热容为 $C_p$ 的物质温度为 $T_i$，将其与温度为 $T_f$ 的热源接触。计算达到平衡的这个过程的熵增并证明其为正。
+  \item 已知两个热容为 $C_p$ 的物体，温度均为 $T_i$。在两者之间建立制冷机，使得其中一个物体的温度降低到 $T_f$。计算所需的最小功。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 物体的温度由 $T_i$ 变为 $T_f$，熵变为
+  \[
+  \Delta S_{\text{obj}}=\int_{T_i}^{T_f}\frac{C_p}{T}\dd T
+  =C_p\ln\frac{T_f}{T_i}.
+  \]
+  热源温度恒为 $T_f$，它吸收的热量为 $Q_{\text{res}}=C_p(T_i-T_f)$，故
+  \[
+  \Delta S_{\text{res}}=\frac{C_p(T_i-T_f)}{T_f}.
+  \]
+  总熵变
+  \[
+  \Delta S=C_p\left[\ln\frac{T_f}{T_i}+\frac{T_i}{T_f}-1\right]
+  =C_p\left(\frac{T_i}{T_f}-1-\ln\frac{T_i}{T_f}\right).
+  \]
+  令 $y=T_i/T_f$，由 $\ln y\le y-1$（等号仅当 $y=1$）立得
+  \ansmath{\Delta S=C_p\left[\ln\frac{T_f}{T_i}+\frac{T_i-T_f}{T_f}\right]\ge0,}
+  等号当且仅当 $T_i=T_f$ 时成立。
+
+  \item 设被冷却物体温度降为 $T_f$，另一物体被加热到 $T_h$。整个系统绝热，外界做功等于两物体内能增量之和：
+  \[
+  W=C_p(T_f-T_i)+C_p(T_h-T_i)=C_p\left(T_f+T_h-2T_i\right).
+  \]
+  过程可逆时总熵变为零，此时功最小：
+  \[
+  \Delta S=C_p\ln\frac{T_f}{T_i}+C_p\ln\frac{T_h}{T_i}=0
+  \quad\Longrightarrow\quad
+  T_h=\frac{T_i^{2}}{T_f}.
+  \]
+  于是
+  \[
+  W_{\min}=C_p\left(T_f+\frac{T_i^{2}}{T_f}-2T_i\right)
+  =C_p\frac{(T_f-T_i)^{2}}{T_f}.
+  \]
+  \ansmath{W_{\min}=C_p\frac{(T_f-T_i)^2}{T_f}.}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}[磁系统与绝热去磁]
+对于使用 $(M,H,T)$ 描述的磁系统，其热力学基本关系与磁焓的全微分分别为
+\begin{align*}
+\dd U &= T\dd S+H\dd M,\\
+\dd\mathcal M &= T\dd S-M\dd H,\qquad \mathcal M\equiv U-HM,
+\end{align*}
+其中状态参量满足居里定律 $M=CH/T$。
+
+\begin{enumerate}
+  \item 计算 $F,G$ 的全微分。
+  \item 证明 $\left(\dfrac{\partial S}{\partial M}\right)_T=-\left(\dfrac{\partial H}{\partial T}\right)_M$，并由此计算 $\left(\dfrac{\partial S}{\partial M}\right)_T$ 与 $\left(\dfrac{\partial M}{\partial H}\right)_S$。
+  \item 考察绝热去磁过程。系统的状态在两条等磁场线 $H_1,H_2$ 之间交替变化。从 $A$ 点出发，经过等温过程到达 $B$。计算这个过程的吸热。这里假设 $H_1=H$，$H_2=0$。
+  \begin{center}
+  \begin{tikzpicture}[scale=1.1]
+    \draw[->] (0,0) -- (5.1,0) node[right] {$H$};
+    \draw[->] (0,0) -- (0,4.5) node[above] {$T$};
+    \draw[thick] (4,0) -- (4,4.1) node[above] {$H_1=H$};
+    \node[above right] at (0.12,0.15) {$H_2=0$};
+    \draw[dashed] (0,3.5) -- (4,3.5);
+    \draw[dashed] (0,1.2) -- (4,1.2);
+    \draw[thick] (4,3.5) .. controls (3.3,2.5) and (1.6,1.26) .. (0,1.2);
+    \fill (0,3.5) circle (1.6pt) node[above right] {$A$};
+    \fill (4,3.5) circle (1.6pt) node[above] {$B$};
+    \fill (0,1.2) circle (1.6pt) node[below right] {$C$};
+    \draw[->] (1.75,3.5) -- (2.15,3.5);
+    \draw[->] (2.95,2.42) -- (2.72,2.24);
+    \node[left] at (-0.05,3.5) {$T_0$};
+    \node[left] at (-0.05,1.2) {$T_1$};
+    \node at (2.2,3.95) {\small 等温磁化};
+    \node at (2.95,1.6) {\small 绝热去磁};
+  \end{tikzpicture}
+
+  {\small 图：$T$--$H$ 平面上的等温磁化 $A\to B$ 与绝热去磁 $B\to C$（示意图）。}
+  \end{center}
+  \item 已知 $C_M=aT^3$，计算 $C$ 点对应的温度 $T_1$ 关于 $T_0,H$ 的函数。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 由 Legendre 变换 $F=U-TS$，
+  \[
+  \dd F=\dd U-T\dd S-S\dd T=-S\dd T+H\dd M .
+  \]
+  再由 $G=U-TS-HM=F-HM$，
+  \[
+  \dd G=\dd F-H\dd M-M\dd H
+  =-S\dd T-M\dd H .
+  \]
+  \ansmath{\dd F=-S\dd T+H\dd M,\qquad \dd G=-S\dd T-M\dd H.}
+
+  \item 由 $\dd F=-S\dd T+H\dd M$ 的 Maxwell 关系直接得到
+  \[
+  \left(\frac{\partial S}{\partial M}\right)_T
+  =-\left(\frac{\partial H}{\partial T}\right)_M .
+  \]
+  由居里定律 $H=\dfrac{MT}{C}$，
+  \[
+  \left(\frac{\partial H}{\partial T}\right)_M=\frac{M}{C},
+  \]
+  故
+  \ansmath{\left(\frac{\partial S}{\partial M}\right)_T=-\frac{M}{C}=-\frac{H}{T}.}
+
+  下面计算 $\left(\partial M/\partial H\right)_S$。视 $M=M(T,H)$，有
+  \[
+  \left(\frac{\partial M}{\partial H}\right)_S
+  =\left(\frac{\partial M}{\partial H}\right)_T
+  +\left(\frac{\partial M}{\partial T}\right)_H
+  \left(\frac{\partial T}{\partial H}\right)_S .
+  \]
+  由 $\dd G=-S\dd T-M\dd H$ 得 Maxwell 关系
+  \[
+  \left(\frac{\partial S}{\partial H}\right)_T=\left(\frac{\partial M}{\partial T}\right)_H,
+  \]
+  故在 $S$ 不变时
+  \[
+  \left(\frac{\partial T}{\partial H}\right)_S
+  =-\frac{(\partial S/\partial H)_T}{(\partial S/\partial T)_H}
+  =-\frac{(\partial M/\partial T)_H}{C_H/T}.
+  \]
+  由居里定律
+  \[
+  \left(\frac{\partial M}{\partial T}\right)_H=-\frac{CH}{T^{2}}=-\frac{M}{T},
+  \qquad
+  \left(\frac{\partial M}{\partial H}\right)_T=\frac{C}{T},
+  \]
+  于是
+  \[
+  \left(\frac{\partial T}{\partial H}\right)_S=\frac{M}{C_H},
+  \]
+  \[
+  \left(\frac{\partial M}{\partial H}\right)_S
+  =\frac{C}{T}-\frac{M}{T}\cdot\frac{M}{C_H}
+  =\frac{C}{T}\left(1-\frac{M^{2}}{C\,C_H}\right).
+  \]
+  再由 $C_H-C_M=T\dfrac{(\partial M/\partial T)_H^{2}}{(\partial M/\partial H)_T}=\dfrac{M^{2}}{C}$，即 $1-\dfrac{M^{2}}{C\,C_H}=\dfrac{C_M}{C_H}$，得
+  \ansmath{\left(\frac{\partial M}{\partial H}\right)_S
+  =\frac{C}{T}\frac{C_M}{C_H}
+  =\frac{C}{T}-\frac{M^{2}}{T\,C_H}.}
+
+  \item 由 (2)，在固定温度 $T$ 下
+  \[
+  \left(\frac{\partial S}{\partial M}\right)_T=-\frac{M}{C}
+  \quad\Longrightarrow\quad
+  S(T,M)=S(T,0)-\frac{M^{2}}{2C}.
+  \]
+  从 $A$（$H_2=0$，$T_0$）等温磁化到 $B$（$H_1=H$，$T_0$），$M_B=CH/T_0$，故
+  \[
+  \Delta S_{AB}=S(T_0,M_B)-S(T_0,0)
+  =-\frac{M_B^{2}}{2C}
+  =-\frac{CH^{2}}{2T_0^{2}} .
+  \]
+  等温过程中吸收的热量
+  \ansmath{Q_{AB}=T_0\Delta S_{AB}=-\frac{CH^{2}}{2T_0}<0,}
+  即该过程\textbf{放热} $\dfrac{CH^{2}}{2T_0}$。这与等温磁化时系统有序度增加、熵减小是一致的。
+
+  \item 绝热去磁 $B\to C$ 满足 $S$ 不变：
+  \[
+  S(T_0,H)=S(T_1,0),
+  \]
+  即
+  \[
+  S_0(T_0)-\frac{CH^{2}}{2T_0^{2}}=S_0(T_1).
+  \]
+  由 $C_M=aT^{3}$ 及 $C_M=T\left(\partial S_0/\partial T\right)_M$，
+  \[
+  \dd S_0=\frac{C_M}{T}\,\dd T=aT^{2}\dd T
+  \quad\Longrightarrow\quad
+  S_0(T)=\frac{aT^{3}}{3}+\text{const}.
+  \]
+  代入得
+  \[
+  \frac{aT_0^{3}}{3}-\frac{CH^{2}}{2T_0^{2}}=\frac{aT_1^{3}}{3},
+  \]
+  \ansmath{T_1=\left(T_0^{3}-\frac{3CH^{2}}{2aT_0^{2}}\right)^{1/3}.}
+  当 $H\to0$ 时 $T_1\to T_0$；要能致冷（$T_1>0$）需 $H^{2}<\dfrac{2aT_0^{5}}{3C}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}[势场中的可分辨粒子]
+考察 $N$ 个可分辨的三维粒子，其处于势场
+\[
+U(x,y,z)=\frac{x^{2}+y^{2}+z^{2}}{2V^{2/3}}.
+\]
+
+\begin{enumerate}
+  \item 计算这个体系的配分函数。
+  \item 计算这个体系的内能与熵。
+  \item 将 $V$ 视为一个“体积”，计算这个参数所对应的广义力 $P$ 的形式，并将其与理想气体对比。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 单粒子配分函数
+  \[
+  Z_1=\frac{1}{h^{3}}\int \dd^{3}p\,\dd^{3}q\,
+  \exp\left[-\beta\left(\frac{p^{2}}{2m}
+  +\frac{x^{2}+y^{2}+z^{2}}{2V^{2/3}}\right)\right].
+  \]
+  动量积分给出 $(2\pi mkT)^{3/2}$，每个方向的坐标积分为
+  \[
+  \int_{-\infty}^{\infty}\exp\left(-\frac{x^{2}}{2V^{2/3}kT}\right)\dd x
+  =\left(2\pi V^{2/3}kT\right)^{1/2},
+  \]
+  三个方向相乘为 $\left(2\pi V^{2/3}kT\right)^{3/2}$。故
+  \[
+  Z_1=\frac{(2\pi mkT)^{3/2}}{h^{3}}\left(2\pi V^{2/3}kT\right)^{3/2}
+  =\frac{(kT)^{3}}{\hbar^{3}}\,m^{3/2}V
+  =\left(\frac{kT}{\hbar\omega}\right)^{3},
+  \]
+  其中
+  \[
+  \omega\equiv\frac{1}{\sqrt{mV^{2/3}}}
+  \]
+  正是该势场对应的各向同性谐振子的角频率。由于粒子可分辨，体系的配分函数为
+  \ansmath{Z=Z_1^{N}=\left(\frac{kT}{\hbar\omega}\right)^{3N}
+  =\frac{(kT)^{3N}}{\hbar^{3N}}\left(mV^{2/3}\right)^{3N/2}.}
+
+  \item 体系等价于 $3N$ 个频率均为 $\omega$ 的独立一维谐振子，故
+  \[
+  U=-\frac{\partial\ln Z}{\partial\beta}
+  =3NkT,
+  \]
+  其中每个振子的平均能量为 $kT$（动能、势能各 $kT/2$）。Helmholtz 自由能与熵分别为
+  \[
+  F=-kT\ln Z=-3NkT\ln\frac{kT}{\hbar\omega},
+  \]
+  \ansmath{S=-\left(\frac{\partial F}{\partial T}\right)_V
+  =3Nk\left(\ln\frac{kT}{\hbar\omega}+1\right).}
+
+  \item 广义力为
+  \[
+  P=-\left(\frac{\partial F}{\partial V}\right)_T
+  =kT\left(\frac{\partial\ln Z}{\partial V}\right)_T .
+  \]
+  由
+  \[
+  \ln Z=3N\ln\frac{kT}{\hbar\omega}
+  =3N\left[\ln\frac{kT}{\hbar}+\frac12\ln m+\frac13\ln V\right]
+  \]
+  得
+  \[
+  \left(\frac{\partial\ln Z}{\partial V}\right)_T=\frac{N}{V},
+  \]
+  \ansmath{P=\frac{NkT}{V},\qquad PV=NkT.}
+  即该体系的\textbf{状态方程与理想气体完全相同}，$P=NkT/V$。但二者的内能并不相同：理想气体（单原子）$U=\dfrac32NkT$，而本题由能量均分（或位力定理 $2\langle K\rangle=\langle\vec r\cdot\nabla U\rangle=2\langle U_{\text{pot}}\rangle$）给出
+  \[
+  U=\frac32NkT+\frac32NkT=3NkT .
+  \]
+
+  物理解释：每个粒子被束缚在尺度
+  \[
+  \ell\sim\sqrt{kT\,V^{2/3}}\propto V^{1/3}
+  \]
+  的区域内，可及体积 $\ell^{3}\propto V$，与自由粒子可及的体积 $V$ 随 $V$ 的标度相同，故配分函数仍正比于 $V^{N}$，压强与理想气体一致；势场只是额外提供了 $\dfrac32NkT$ 的势能。
+
+  也可由广义力 $P=-\langle\partial U/\partial V\rangle$ 直接验证：$\langle U_{\text{pot}}\rangle=\dfrac32NkT$，而 $\partial U/\partial V=-\dfrac{2}{3V}U_{\text{pot}}$，故
+  $P=\dfrac{2}{3V}\langle U_{\text{pot}}\rangle=\dfrac{NkT}{V}$，结果一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}[有本征体积的自由粒子]
+考察 $N$ 个具有固有体积 $w=2b$ 的自由粒子，每一个粒子分别可以占据的体积为 $V,\ V-w,\ V-2w,\ \cdots$。
+
+\begin{enumerate}
+  \item 计算体系的配分函数。（提示：可以使用近似 $\left(V-iw\right)\left(V-(N-1-i)w\right)\approx\left(V-\dfrac{N}{2}w\right)^{2}$）
+  \item 给出系统的状态方程。
+  \item 证明在绝热过程中有 $P(V-Nb)^{\gamma}$ 为常数，其中 $\gamma=C_p/C_V$。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 把粒子逐个放入容器：第 $i$ 个粒子（$i=0,1,\dots,N-1$）可占据的体积为 $V-iw$。配分函数
+  \[
+  Z=\frac{1}{N!}\,\Lambda^{-3N}\prod_{i=0}^{N-1}(V-iw),
+  \qquad
+  \Lambda=\frac{h}{\sqrt{2\pi mkT}} .
+  \]
+  将乘积中 $i$ 与 $N-1-i$ 两项配对：
+  \[
+  (V-iw)\left[V-(N-1-i)w\right]
+  \approx\left(V-\frac{N-1}{2}w\right)^{2}
+  \approx\left(V-\frac{N}{2}w\right)^{2},
+  \]
+  共 $N/2$ 对，故
+  \[
+  \prod_{i=0}^{N-1}(V-iw)
+  \approx\left(V-\frac{N}{2}w\right)^{N}
+  =(V-Nb)^{N}
+  \quad (w=2b).
+  \]
+  因此
+  \ansmath{Z=\frac{1}{N!}\left[\frac{(V-Nb)}{\Lambda^{3}}\right]^{N}
+  \simeq\left[\frac{\ee\,(V-Nb)}{N\Lambda^{3}}\right]^{N},}
+  其中最后一步使用了 Stirling 公式 $N!\approx(N/\ee)^N$。
+
+  \item 由
+  \[
+  P=kT\left(\frac{\partial\ln Z}{\partial V}\right)_T
+  =\frac{NkT}{V-Nb},
+  \]
+  得状态方程
+  \ansmath{P(V-Nb)=NkT,}
+  即理想气体状态方程中体积被替换为“扣除本征体积后的自由体积”，但无吸引项。
+
+  \item 体系的内能只含动能，$U=\dfrac32 NkT$，故 $C_V=\dfrac32Nk$。由
+  \[
+  C_p-C_V=T\left(\frac{\partial P}{\partial T}\right)_V
+  \left(\frac{\partial V}{\partial T}\right)_P
+  =T\cdot\frac{Nk}{V-Nb}\cdot\frac{Nk}{P}=Nk,
+  \]
+  得
+  \[
+  \gamma=\frac{C_p}{C_V}=1+\frac{Nk}{C_V}.
+  \]
+  绝热过程 $\dd Q=0$：
+  \[
+  0=C_V\dd T+P\dd V
+  =C_V\dd T+\frac{NkT}{V-Nb}\dd V,
+  \]
+  即
+  \[
+  \frac{\dd T}{T}=-\frac{Nk}{C_V}\frac{\dd V}{V-Nb}
+  =-(\gamma-1)\frac{\dd V}{V-Nb}.
+  \]
+  积分得
+  \[
+  T(V-Nb)^{\gamma-1}=\text{const}.
+  \]
+  再由 $P(V-Nb)=NkT$ 消去 $T$：
+  \ansmath{P(V-Nb)^{\gamma}=\text{const}.}
+  对单原子气体 $\gamma=\dfrac53$，即 $P(V-Nb)^{5/3}=\text{const}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}[等压系综]
+\begin{enumerate}
+  \item 仿照巨正则系综的推导方式推导等压系综：写出体系处于微观态 $i$、体积为 $V$ 的概率 $P_i(V)$，并给出等压配分函数 $Y(N,P,T)$ 的表达式。
+  \item 说明等压系综的配分函数与哪个热力学势对应，并写出该热力学势与 $Y$ 的关系。
+  \item 利用等压系综求理想气体的状态方程。
+  \item 求理想气体的 Gibbs 函数与焓。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 考虑粒子数 $N$ 固定的体系，它与温度为 $T$ 的热源以及一个压强为 $P$ 的“体积源”接触：体系与体积源总体积 $V_{\text{tot}}$ 固定，体系的体积 $V$ 可以涨落，因而体系的能量 $E_i(V)$ 也随 $V$ 变化。
+
+  设体系处于第 $i$ 个微观态、体积为 $V$，则体积源具有体积 $V_{\text{tot}}-V$、能量 $E_{\text{tot}}-E_i$。体系处于该状态的概率正比于体积源的状态数：
+  \[
+  P_i(V)\propto\exp\left[\frac{1}{k}S_{\text{res}}(E_{\text{tot}}-E_i,\;V_{\text{tot}}-V)\right].
+  \]
+  将 $S_{\text{res}}$ 在平衡值附近展开，并利用
+  \[
+  \frac{\partial S_{\text{res}}}{\partial E}=\frac1T,\qquad
+  \frac{\partial S_{\text{res}}}{\partial V}=\frac{P}{T},
+  \]
+  得
+  \[
+  P_i(V)\propto\exp\left[-\beta\left(E_i(V)+PV\right)\right],
+  \qquad \beta=\frac{1}{kT}.
+  \]
+  归一化后
+  \[
+  P_i(V)=\frac{1}{Y}\exp\left[-\beta\left(E_i(V)+PV\right)\right],
+  \]
+  其中等压配分函数（isobaric partition function）定义为
+  \ansmath{Y(N,P,T)=\sum_{V}\sum_{i}\exp\left[-\beta\left(E_i(V)+PV\right)\right]
+  =\sum_{V}\ee^{-\beta PV}Q(N,V,T).}
+  经典情形下对体积的求和写成积分
+  \[
+  Y(N,P,T)=\frac{1}{V_0}\int_0^{\infty}\dd V\,\ee^{-\beta PV}Q(N,V,T),
+  \]
+  其中 $V_0$ 为量纲配常数。这与巨正则系综的推导完全平行：巨正则中用 $\mu N$ 替换能量、对 $N$ 求和，这里用 $PV$ 替换能量、对 $V$ 求和。
+
+  \item 由于 $\ee^{-\beta(F+PV)}=\ee^{-\beta G}$，概率可写成
+  \[
+  P_i(V)=\frac{1}{Y}\exp\left[-\beta\left(F(N,V,T)+PV\right)\right].
+  \]
+  由归一化条件 $\ee^{-\beta G}=Y$ 得
+  \ansmath{G(N,P,T)=-kT\ln Y(N,P,T).}
+  即等压系综的配分函数对应于 \textbf{Gibbs 自由能}。这与巨正则配分函数对应巨热力学势 $\Omega=-PV$、正则配分函数对应 Helmholtz 自由能是同一套 Legendre 结构（$-\mu N\leftrightarrow PV$）。相应地，体积的分布为
+  \[
+  P(V)=\frac{\ee^{-\beta\left(F+PV\right)}}{Y},
+  \]
+  其最概然值由 $\partial(F+PV)/\partial V=0$ 给出，即 $P=-(\partial F/\partial V)_T$，这正是力学平衡条件；而
+  \[
+  \langle V\rangle=-kT\left(\frac{\partial\ln Y}{\partial P}\right)_T .
+  \]
+
+  \item 理想气体的正则配分函数为
+  \[
+  Q(N,V,T)=\frac{V^{N}}{N!\,\Lambda^{3N}},
+  \qquad \Lambda=\frac{h}{\sqrt{2\pi mkT}}.
+  \]
+  代入 (1) 中的定义得
+  \[
+  Y=\frac{1}{N!\Lambda^{3N}}\int_0^{\infty}V^{N}\ee^{-\beta PV}\dd V
+  =\frac{1}{N!\Lambda^{3N}}\cdot\frac{N!}{(\beta P)^{N+1}}
+  =\frac{1}{\Lambda^{3N}(\beta P)^{N+1}} .
+  \]
+  对 $P$ 求导：
+  \[
+  \left(\frac{\partial\ln Y}{\partial P}\right)_T=-\frac{N+1}{P},
+  \]
+  再利用 $\langle V\rangle=-kT\left(\partial\ln Y/\partial P\right)_T$ 得
+  \[
+  \langle V\rangle=\frac{(N+1)kT}{P}\simeq\frac{NkT}{P},
+  \]
+  即在热力学极限下
+  \ansmath{PV=NkT,}
+  与理想气体的状态方程一致。
+
+  \item 由 (2) 与 (3)，
+  \[
+  G=-kT\ln Y
+  =kT\left[3N\ln\Lambda+(N+1)\ln(\beta P)\right].
+  \]
+  在热力学极限下 $N+1\approx N$，
+  \ansmath{G\simeq NkT\ln\left(\beta P\Lambda^{3}\right)
+  =NkT\ln\frac{P\Lambda^{3}}{kT}.}
+  理想气体内能 $U=\dfrac32NkT$，故焓为
+  \[
+  H=U+PV=\frac32NkT+NkT,
+  \]
+  \ansmath{H=\frac52NkT.}
+  同时 $G=\mu N$，给出化学势
+  \[
+  \mu=kT\ln\frac{P\Lambda^{3}}{kT},
+  \]
+  与巨正则系综所得结果一致。
+\end{enumerate}
+\end{solution}
+\end{question}
