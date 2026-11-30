@@ -1,230 +1,109 @@
 \heading{第6章-对称性和守恒律}
 \begin{question}
-在三维空间中考虑宇称算符 $\Pi$。
+在三维空间 $\mathbf{r}=(x,y,z)$ 中，宇称算符定义为 $(\Pi\psi)(\mathbf{r})=\psi(-\mathbf{r})$。球坐标为 $r=|\mathbf{r}|\ge0$、极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$。氢原子轨道 $\psi_{n\ell m}$ 的下标依次为主量子数、轨道角量子数和磁量子数，满足 $n=1,2,\ldots$、$\ell=0,\ldots,n-1$、$m=-\ell,\ldots,\ell$。
+记 $R_{n\ell}$ 为径向函数，$Y_\ell^m$ 为球谐函数。对 $m\ge0$，采用
+\[
+\begin{aligned}
+ P_\ell(u)&=\frac{1}{2^\ell\ell!}\frac{\dd^\ell}{\dd u^\ell}(u^2-1)^\ell,&
+ P_\ell^m(u)&=(-1)^m(1-u^2)^{m/2}\frac{\dd^mP_\ell}{\dd u^m},\\
+ Y_\ell^m(\theta,\phi)&=N_{\ell m}P_\ell^m(\cos\theta)\ee^{\ii m\phi},&
+ Y_\ell^{-m}&=(-1)^m(Y_\ell^m)^*.
+\end{aligned}
+\]
+其中 $u\in[-1,1]$，$N_{\ell m}>0$ 由球面归一化确定，本题无需求其数值。
 \begin{enumerate}
-\item 证明 $\Pi\psi(\mathbf r)=\psi(-\mathbf r)$ 等同于一次镜面反射再加一次旋转。
+\item 证明 $\Pi\psi(\mathbf{r})=\psi(-\mathbf{r})$ 等同于一次镜面反射再加一次旋转。
 \item 写出宇称在球坐标 $(r,\theta,\phi)$ 下的作用。
 \item 证明氢原子轨道 $\psi_{n\ell m}=R_{n\ell}(r)Y_\ell^m(\theta,\phi)$ 是宇称本征态,本征值为 $(-1)^\ell$。
 \end{enumerate}
 \begin{solution}
-	宇称算符 $\Pi$ 的作用是空间反演:$\Pi\psi(\mathbf r)=\psi(-\mathbf r)$,即 $(x,y,z)\to(-x,-y,-z)$。
-
-	\textbf{(a) 宇称的分解}:这一变换可分解为两步:
-	\begin{enumerate}
-	\item 关于 $x$-$y$ 平面的镜面反射 $\sigma_{xy}$:
-	\[
-	\sigma_{xy}\psi(x,y,z)=\psi(x,y,-z).
-	\]
-	\item 再绕 $z$ 轴旋转 $\pi$:
-	\[
-	R_z(\pi)=\begin{pmatrix}\cos\pi&-\sin\pi&0\\\sin\pi&\cos\pi&0\\0&0&1\end{pmatrix}
-	=\begin{pmatrix}-1&0&0\\0&-1&0\\0&0&1\end{pmatrix},
-	\]
-	作用在镜面反射后的坐标 $(x,y,-z)$ 上:
-	\[
-	R_z(\pi)\sigma_{xy}(x,y,z)=R_z(\pi)(x,y,-z)=(-x,-y,-z).
-	\]
-	\end{enumerate}
-	因此 $\Pi = R_z(\pi) \cdot \sigma_{xy}$,即一次镜面反射加一次旋转等价于空间反演。
-
-	\textbf{(b) 球坐标下的作用}:球坐标与直角坐标的关系为
-	\[
-	x = r\sin\theta\cos\phi,\quad y = r\sin\theta\sin\phi,\quad z = r\cos\theta.
-	\]
-	宇称变换 $x\to -x,\,y\to -y,\,z\to -z$ 在球坐标下对应
-	\[
-	r\to\sqrt{(-x)^2+(-y)^2+(-z)^2}=r,
-	\]
-	\[
-	\theta\to\arccos\frac{-z}{r}=\arccos\!\left(-\frac{z}{r}\right)=\pi-\theta,
-	\]
-	\[
-	\phi\to\arctan\frac{-y}{-x}=\arctan\frac{y}{x}+\pi=\phi+\pi.
-	\]
-	因此
-	\[
-	\Pi:\;(r,\theta,\phi)\longmapsto (r,\pi-\theta,\phi+\pi),
-	\]
-	所以
-	\[
-	\Pi\psi(r,\theta,\phi)=\psi(r,\pi-\theta,\phi+\pi).
-	\]
-
-	\textbf{(c) 氢原子轨道的宇称}:中心势定态波函数可分离变量:
-	\[
-	\psi_{n\ell m}(r,\theta,\phi)=R_{n\ell}(r)\,Y_\ell^m(\theta,\phi).
-	\]
-	球谐函数的表达式为
-	\[
-	Y_\ell^m(\theta,\phi)=(-1)^m\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-m)!}{(\ell+m)!}}\,P_\ell^m(\cos\theta)\,\ee^{\ii m\phi},
-	\]
-	其中 $P_\ell^m$ 为连带勒让德函数。利用连带勒让德函数的变换性质
-	\[
-	P_\ell^m(-\cos\theta)=(-1)^{\ell-m}P_\ell^m(\cos\theta)
-	\]
-	和指数因子的变换
-	\[
-	\ee^{\ii m(\phi+\pi)}=\ee^{\ii m\phi}\ee^{\ii m\pi}=(-1)^m \ee^{\ii m\phi},
-	\]
-	可得
-	\[
-	Y_\ell^m(\pi-\theta,\phi+\pi)=(-1)^m\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-m)!}{(\ell+m)!}}\,P_\ell^m(-\cos\theta)\,\ee^{\ii m(\phi+\pi)}
-	\]
-	\[
-	=(-1)^m(-1)^{\ell-m}(-1)^m\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-m)!}{(\ell+m)!}}\,P_\ell^m(\cos\theta)\,\ee^{\ii m\phi}
-	\]
-	\[
-	=(-1)^\ell Y_\ell^m(\theta,\phi).
-	\]
-
-	因此
-	\[
-	\Pi\psi_{n\ell m}(r,\theta,\phi)=R_{n\ell}(r)Y_\ell^m(\pi-\theta,\phi+\pi)
-	=(-1)^\ell R_{n\ell}(r)Y_\ell^m(\theta,\phi)=(-1)^\ell\psi_{n\ell m}(r,\theta,\phi).
-	\]
-
-	故中心势定态 $\psi_{n\ell m}=R_{n\ell}(r)Y_\ell^m(\theta,\phi)$ 是宇称本征态,宇称本征值为 $\boxed{(-1)^\ell}$。
-	\end{solution}
+\begin{enumerate}
+\item 关于 $xy$ 平面的反射把 $(x,y,z)$ 变为 $(x,y,-z)$，再绕 $z$ 轴旋转 $\pi$，得到 $(-x,-y,-z)$。记 $\sigma_{xy}$ 为该镜面反射，$R_z(\pi)$ 为上述旋转，则 $\Pi=R_z(\pi)\sigma_{xy}$。
+\item 反演保持 $r$ 不变，并使 $\cos\theta\mapsto-\cos\theta$、$(x,y)\mapsto(-x,-y)$，所以
+\[
+(r,\theta,\phi)\mapsto(r,\pi-\theta,\phi+\pi\!\pmod{2\pi}).
+\]
+\item Rodrigues 公式中 $(u^2-1)^\ell$ 是偶函数，求 $\ell$ 阶导数后得到 $P_\ell(-u)=(-1)^\ell P_\ell(u)$。再求 $m\ge0$ 阶导数，并乘以偶因子 $(1-u^2)^{m/2}$，得到 $P_\ell^m(-u)=(-1)^{\ell+m}P_\ell^m(u)$；负 $m$ 由共轭关系延拓。结合 $\ee^{\ii m\pi}=(-1)^m$，有
+\[
+Y_\ell^m(\pi-\theta,\phi+\pi)=(-1)^{\ell+m}(-1)^mY_\ell^m(\theta,\phi)
+=(-1)^\ell Y_\ell^m(\theta,\phi).
+\]
+径向函数不变，故 $\Pi\psi_{n\ell m}=(-1)^\ell\psi_{n\ell m}$。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
-设 $Q$ 是厄米算符,证明
+设 $\mathcal{H}$ 为复 Hilbert 空间，$I$ 为其恒等算符，$Q$ 是无量纲自伴算符（有限维时即厄米矩阵），证明
 \[
 U=\exp(\ii Q)
 \]
-是幺正算符。提示:先由幂级数证明 $U^\dagger=\exp(-\ii Q)$。
+是幺正算符。
 \begin{solution}
-	设 $Q$ 是厄米算符,即 $Q^\dagger=Q$。定义算符函数
-	\[
-	U=\exp(\ii Q)=\sum_{n=0}^\infty\frac{(\ii Q)^n}{n!}.
-	\]
-
-	\textbf{第一步:求 $U^\dagger$}。对幂级数逐项取伴随(注意 $\ii^\dagger=-\ii$ 以及 $Q^\dagger=Q$):
-	\[
-	U^\dagger=\left(\sum_{n=0}^\infty\frac{(\ii Q)^n}{n!}\right)^\dagger
-	=\sum_{n=0}^\infty\frac{(-\ii Q^\dagger)^n}{n!}
-	=\sum_{n=0}^\infty\frac{(-\ii Q)^n}{n!}
-	=\exp(-\ii Q).
-	\]
-
-	\textbf{第二步:验证幺正性}。因为 $Q$ 与自身任意函数对易(幂级数中各项都是 $Q$ 的多项式,彼此显然对易),所以
-	\[
-	U^\dagger U=\exp(-\ii Q)\exp(\ii Q)
-	=\exp[(-\ii Q)+(\ii Q)+\frac12[(-\ii Q),(\ii Q)]+\cdots]
-	\]
-	但更简单地,由于 $(-\ii Q)$ 与 $(\ii Q)$ 对易(相差一个 $-1$ 因子,仍是 $Q$ 的函数,彼此对易),可直接合并指数:
-	\[
-	U^\dagger U = \exp(-\ii Q + \ii Q) = \exp(0) = 1.
-	\]
-	同理
-	\[
-	UU^\dagger = \exp(\ii Q)\exp(-\ii Q) = \exp(0) = 1.
-	\]
-
-	因此 $U$ 满足 $U^\dagger U = UU^\dagger = 1$,即 $U$ 是幺正算符:
-	\[
-	\boxed{U^\dagger = U^{-1}}.
-	\]
-	\end{solution}
+先设 $Q$ 有界。对算符范数收敛的幂级数逐项取伴随，利用 $Q^\dagger=Q$，有
+\[
+U^\dagger=\left(\sum_{n=0}^\infty\frac{(\ii Q)^n}{n!}\right)^\dagger
+=\sum_{n=0}^\infty\frac{(-\ii Q)^n}{n!}=\ee^{-\ii Q}.
+\]
+由于 $\ii Q$ 与 $-\ii Q$ 对易，
+\[
+U^\dagger U=UU^\dagger=\ee^{-\ii Q}\ee^{\ii Q}=I,
+\]
+对一般自伴算符，以 $P_Q$ 表示其谱测度，$P_Q(\mathbb{R})=I$。谱演算定义
+\[
+ U=\int_{\mathbb{R}}\ee^{\ii q}P_Q(\dd q),\qquad
+ U^\dagger=\int_{\mathbb{R}}\ee^{-\ii q}P_Q(\dd q).
+\]
+因 $|\ee^{\ii q}|=1$，两者均定义在整个 $\mathcal{H}$ 上，且 $U^\dagger U=UU^\dagger=\int P_Q(\dd q)=I$。此证明不要求无界算符的幂级数处处收敛。
+\end{solution}
 \end{question}
 
 \begin{question}
+在 $L^2(\mathbb{R})$ 中取自伴动量 $p=-\ii\hbar\partial_x$，$D(p)=H^1(\mathbb{R})$，即波函数与其弱一阶导数都平方可积的空间；$x$ 为位置；$a\in\mathbb{R}$ 为长度。
+
 证明动量算符在空间平移下不变:若 $T(a)=\exp(-\ii ap/\hbar)$,则
 \[
 T(a)^\dagger pT(a)=p.
 \]
 \begin{solution}
-	空间平移算符定义为
-	\[
-	T(a)=\exp\!\left(-\frac{\ii a p}{\hbar}\right).
-	\]
+先在光滑迅速衰减函数上计算：Fourier 变换把 $p$ 与 $T(a)$ 分别化为乘以 $\hbar k$ 与 $\ee^{-\ii ak}$，所以 $T(a)\psi(x)=\psi(x-a)$。此平移保持平方范数，并保持弱导数的平方范数，故扩展到 $H^1(\mathbb{R})$ 仍保持定义域。
 
-	\textbf{第一步:证明 $[p,T(a)]=0$}。由于 $T(a)$ 是动量算符 $p$ 的指数函数(幂级数展开为 $T(a)=\sum_{n=0}^\infty\frac{(-\ii a/\hbar)^n}{n!}p^n$),而任意算符与自身对易,因此 $[p,p^n]=0$ 对所有 $n$ 成立,故
-	\[
-	[p,T(a)]=0.
-	\]
-
-	\textbf{第二步:计算变换后的动量算符}。由 $T(a)^\dagger=\exp(\ii a p/\hbar)$(因为 $p$ 是厄米算符,$(-\ii a p/\hbar)^\dagger=\ii a p/\hbar$),利用 $[p,T(a)]=0$ 得
-	\[
-	T(a)^\dagger p\,T(a) = p\,T(a)^\dagger T(a).
-	\]
-	由幺正性 $T(a)^\dagger T(a)=1$,所以
-	\[
-	T(a)^\dagger p\,T(a) = p.
-	\]
-
-	因此动量算符在空间平移下不变:
-	\[
-	\boxed{T(a)^\dagger p\,T(a)=p}.
-	\]
-
-	这说明空间平移不改变动量算符本身,只改变位置算符的原点。
-	\end{solution}
+直接求导，$pT(a)\psi(x)=-\ii\hbar\psi'(x-a)=T(a)p\psi(x)$。平移的逆为 $T(-a)=T(a)^\dagger$，于是对定义域中的所有态，
+\[
+ T(a)^\dagger pT(a)\psi=T(a)^\dagger T(a)p\psi=p\psi.
+\]
+\end{solution}
 \end{question}
 
 \begin{question}
-设算符 $Q(x,p)$ 可展开为 $x$ 与 $p$ 的幂级数,证明
+取实平移长度 $a$、粒子质量 $m>0$。全直线上位置算符为乘以 $x$，动量为 $p=-\ii\hbar\partial_x$，$I$ 为恒等算符；以下算符乘积及级数在共同、平移不变的定义域上有意义。
+
+令 $T(a)=\ee^{-\ii ap/\hbar}$。设算符 $Q(x,p)$ 可展开为 $x$ 与 $p$ 的幂级数,证明
 \[
 T(a)^\dagger Q(x,p)T(a)=Q(x+a,p).
 \]
 并由此说明一维哈密顿量 $H=p^2/(2m)+V(x)$ 在平移下如何变换。
 \begin{solution}
-	\textbf{准备工作:平移算符对基本算符的作用}。先证明两个基本关系:
-	\begin{enumerate}
-	\item 由 $[p,x]=-\ii\hbar$ 和 Baker--Campbell--Hausdorff 引理,
-	\[
-	T(a)^\dagger xT(a)=\ee^{\ii a p/\hbar}\,x\,\ee^{-\ii a p/\hbar}
-	=x+\frac{\ii a}{\hbar}[p,x]+\frac12\left(\frac{\ii a}{\hbar}\right)^2[p,[p,x]]+\cdots.
-	\]
-	因为 $[p,x]=-\ii\hbar$,而 $[p,[p,x]]=[p,-\ii\hbar]=0$,高阶项全为零,故
-	\[
-	T(a)^\dagger xT(a)=x+\frac{\ii a}{\hbar}(-\ii\hbar)=x+a.
-	\]
-	\item 由 $[p,T(a)]=0$ 直接得
-	\[
-	T(a)^\dagger p\,T(a)=p.
-	\]
-	\end{enumerate}
-
-	\textbf{对任意可展开算符的变换}:设 $Q(x,p)$ 可展开为 $x$ 与 $p$ 的幂级数
-	\[
-	Q(x,p)=\sum_{m,n}c_{mn}x^mp^n,
-	\]
-	其中 $c_{mn}$ 为系数。逐项变换:
-	\[
-	T(a)^\dagger Q(x,p)T(a)=\sum_{m,n}c_{mn}\,T(a)^\dagger x^m p^n T(a).
-	\]
-	在每一乘积 $x^m p^n$ 中插入 $T(a)T(a)^\dagger=1$:
-	\[
-	T(a)^\dagger x^m p^n T(a)=(T(a)^\dagger x\,T(a))^m\,(T(a)^\dagger p\,T(a))^n=(x+a)^m p^n,
-	\]
-	其中第二步利用了 $T(a)^\dagger x T(a)=x+a$ 是 $c$-数(与 $p$ 对易),故各因子可重排。因此
-	\[
-	T(a)^\dagger Q(x,p)T(a)=\sum_{m,n}c_{mn}(x+a)^mp^n=Q(x+a,p).
-	\]
-
-	\textbf{对一维哈密顿量的应用}:一维哈密顿量为
-	\[
-	H=\frac{p^2}{2m}+V(x).
-	\]
-	由上面的一般结果,平移后
-	\[
-	H'=T(a)^\dagger H\,T(a)=\frac{p^2}{2m}+V(x+a).
-	\]
-
-	若势能具有周期性 $V(x+a)=V(x)$,则 $H'=H$,即
-	\[
-	T(a)^\dagger H\,T(a)=H,
-	\]
-	等价于 $[H,T(a)]=0$:
-	\[
-	\boxed{[H,T(a)]=0\quad\text{当 }V(x+a)=V(x)}.
-	\]
-	这正是布洛赫定理的基础——平移对称性使得平移算符与哈密顿量对易,从而存在共同本征态。
-	\end{solution}
+令 $X(a)=T(a)^\dagger xT(a)$。对平移参数求导，并用 $[p,x]=-\ii\hbar$，得到
+\[
+\frac{\dd X}{\dd a}=\frac{\ii}{\hbar}T^\dagger[p,x]T=I.
+\]
+由 $X(0)=x$，有 $T^\dagger xT=x+a$；同理 $[p,p]=0$ 给 $T^\dagger pT=p$。
+在任一有序算符乘积的相邻因子之间插入 $TT^\dagger=I$，每个 $x$ 替换为 $x+a$，每个 $p$ 保持不变，因子顺序不变。例如
+\[
+T^\dagger x^rp^sT=(x+a)^rp^s,\qquad r,s=0,1,2,\ldots.
+\]
+在题设级数的收敛域内逐项相加，便得 $T^\dagger Q(x,p)T=Q(x+a,p)$。特别地，
+\[
+T^\dagger HT=\frac{p^2}{2m}+V(x+a).
+\]
+当 $V(x+a)=V(x)$ 且定义域也保持不变时，哈密顿量具有该平移对称性。
+\end{solution}
 \end{question}
 
 \begin{question}
+$x\in\mathbb{R}$ 为位置、$\psi(x)$ 为波函数。设周期 $a>0$，实准波数 $q$ 的单位为 $\mathrm{m^{-1}}$。
+
 由布洛赫条件
 \[
 \psi(x+a)=\ee^{\ii qa}\psi(x)
@@ -234,316 +113,118 @@ T(a)^\dagger Q(x,p)T(a)=Q(x+a,p).
 \psi(x)=\ee^{\ii qx}u(x),\qquad u(x+a)=u(x).
 \]
 \begin{solution}
-	\textbf{正向推导}:已知布洛赫条件(平移对称性)
-	\[
-	\psi(x+a)=\ee^{\ii qa}\psi(x),
-	\]
-	其中 $q$ 是实参数(准动量),$a$ 是晶格常数。定义辅助函数
-	\[
-	u(x)=\ee^{-\ii qx}\psi(x).
-	\]
-
-	检验 $u(x)$ 的周期性:
-	\[
-	u(x+a)=\ee^{-\ii q(x+a)}\psi(x+a)
-	=\ee^{-\ii qx}\ee^{-\ii qa}\cdot \ee^{\ii qa}\psi(x)
-	=\ee^{-\ii qx}\psi(x)=u(x).
-	\]
-
-	因此 $u(x)$ 是以 $a$ 为周期的周期函数。由定义反解 $\psi(x)$ 即得布洛赫波函数的标准形式:
-	\[
-	\psi(x)=\ee^{\ii qx}u(x),\qquad u(x+a)=u(x).
-	\]
-
-	\textbf{反向推导}:反之,若 $u(x+a)=u(x)$ 且 $\psi(x)=\ee^{\ii qx}u(x)$,则
-	\[
-	\psi(x+a)=\ee^{\ii q(x+a)}u(x+a)=\ee^{\ii qa}\ee^{\ii qx}u(x)=\ee^{\ii qa}\psi(x),
-	\]
-	立即回到了布洛赫条件。
-
-	因此布洛赫条件与布洛赫波函数形式等价:
-	\[
-	\boxed{\psi(x)=\ee^{\ii qx}u(x),\quad u(x+a)=u(x)
-	\Longleftrightarrow \psi(x+a)=\ee^{\ii qa}\psi(x)}.
-	\]
-	\end{solution}
+定义 $u(x)=\ee^{-\ii qx}\psi(x)$，则
+\[
+u(x+a)=\ee^{-\ii q(x+a)}\psi(x+a)
+=\ee^{-\ii q(x+a)}\ee^{\ii qa}\psi(x)=u(x).
+\]
+因此 $\psi(x)=\ee^{\ii qx}u(x)$，其中 $u$ 以 $a$ 为周期。
+\end{solution}
 \end{question}
 
 \begin{question}
-质量为 $m$ 的粒子在周期为 $a$ 的一维势场 $V(x)$ 中运动。设
+$x\in\mathbb{R}$ 为位置，$p=-\ii\hbar\partial_x$ 为动量；定态满足 $[p^2/(2m)+V(x)]\psi=E\psi$。
+质量为 $m>0$ 的粒子在一维周期势
 \[
-\psi_{nq}(x)=\ee^{\ii qx}u_{nq}(x),\qquad u_{nq}(x+a)=u_{nq}(x).
+V(x)=E_R\cos\frac{2\pi x}{a},\qquad E_R=\frac{\pi^2\hbar^2}{2ma^2},\quad a>0,
 \]
+中运动，$q$ 为实 Bloch 波矢；正整数 $n$ 按能量从低到高标记能带。Bloch 态写成 $\psi_{nq}(x)=\ee^{\ii qx}u_{nq}(x)$，$u_{nq}(x+a)=u_{nq}(x)$。
 \begin{enumerate}
-\item 推导 $u_{nq}$ 满足的本征值方程。
-\item 说明如何用有限差分方法在一个周期内数值求解能带 $E_{nq}$。
-\item 对不同 $q$ 值画出最低能带的示意曲线。
+\item 推导 $u_{nq}$ 满足的本征值方程及一个周期内的边界条件。
+\item 构造保持厄米性的二阶有限差分矩阵，在一个周期内使用 $N=128$ 个等距网格点。
+\item 对 $-\pi/a\le q\le\pi/a$ 计算并画出最低能带，报告 $qa/\pi=0,1/2,1$ 处的 $E_1/E_R$，并用 $N=256$ 复核这些能量的收敛，能量比列至六位小数以比较离散误差。
 \end{enumerate}
 \begin{solution}
-	\textbf{(a) $u_{nq}$ 满足的本征值方程}:将布洛赫波函数
-	\[
-	\psi_{nq}(x)=\ee^{\ii qx}u_{nq}(x)
-	\]
-	代入定态薛定谔方程
-	\[
-	\left[-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2}+V(x)\right]\psi_{nq}=E_{nq}\psi_{nq}.
-	\]
-
-	先计算一阶导数:
-	\[
-	\psi'_{nq}= \ii q \ee^{\ii qx}u_{nq}+ \ee^{\ii qx}u'_{nq}=\ee^{\ii qx}(\ii q u_{nq}+u'_{nq}).
-	\]
-
-	再计算二阶导数:
-	\[
-	\psi''_{nq}= \ii q \ee^{\ii qx}(\ii q u_{nq}+u'_{nq})+ \ee^{\ii qx}(\ii q u'_{nq}+u''_{nq})
-	=\ee^{\ii qx}\big[-\!q^2u_{nq}+2\ii q u'_{nq}+u''_{nq}\big].
-	\]
-
-	代入薛定谔方程(两边约去公因子 $\ee^{\ii qx}$):
-	\[
-	-\frac{\hbar^2}{2m}\big[-q^2u_{nq}+2\ii q u'_{nq}+u''_{nq}\big]+V(x)u_{nq}=E_{nq}u_{nq}.
-	\]
-
-	整理得
-	\[
-	\left[-\frac{\hbar^2}{2m}\left(\frac{\dd}{\dd x}+\ii q\right)^2+V(x)\right]u_{nq}=E_{nq}u_{nq}.
-	\]
-
-	展开平方项:
-	\[
-	\left(\frac{\dd}{\dd x}+\ii q\right)^2=\frac{\dd^2}{\dd x^2}+2\ii q\frac{\dd}{\dd x}-q^2.
-	\]
-
-	代入后得到显式微分方程:
-	\[
-	-\frac{\hbar^2}{2m}u''_{nq}-\frac{\ii\hbar^2 q}{m}u'_{nq}+\frac{\hbar^2 q^2}{2m}u_{nq}+V(x)u_{nq}=E_{nq}u_{nq}.
-	\]
-
-	\textbf{(b) 有限差分法数值求解}:在一个周期 $[0,a]$ 内离散化。取 $N$ 个等分格点
-	\[
-	x_j=j\Delta x,\quad \Delta x=\frac{a}{N},\quad j=0,1,\ldots,N-1,
-	\]
-	其中 $u_j\equiv u(x_j)$。由周期边界条件 $u(0)=u(a)$,即 $u_0=u_N$。
-
-	中心差分公式:
-	\[
-	u'_j\simeq\frac{u_{j+1}-u_{j-1}}{2\Delta x}+O(\Delta x^2),
-	\]
-	\[
-	u''_j\simeq\frac{u_{j+1}-2u_j+u_{j-1}}{\Delta x^2}+O(\Delta x^2).
-	\]
-
-	周期边界条件要求首尾按模 $N$ 连接:$j=0$ 时 $u_{-1}=u_{N-1}$;$j=N-1$ 时 $u_N=u_0$。
-
-	将差分公式代入本征值方程,得到矩阵形式的广义本征值问题:
-	\[
-	[H_q]\{u\}=E_{nq}\{u\},
-	\]
-	其中 $H_q$ 是 $N\times N$ 的三对角矩阵(加上周期边界产生的两个非对角元)。对每个固定的 $q$,数值对角化 $H_q$ 得到本征值 $E_{1q},E_{2q},\ldots$,即能带。
-
-	\textbf{(c) 能带示意图}:由于 $q$ 与 $q+2\pi/a$ 等价(因为 $\ee^{\ii (q+2\pi/a)a}=\ee^{\ii qa}$),只需考虑第一布里渊区
-	\[
-	-\frac{\pi}{a}\le q\le\frac{\pi}{a}.
-	\]
-
-	最低能带 $E_{1q}$ 在 $q=0$ 处取极小值,在布里渊区边界 $q=\pm\pi/a$ 处弯曲变平(群速度为零)。第二能带 $E_{2q}$ 在布里渊区边界与第一能带之间有能隙。典型的能带结构示意图为:横轴 $q$ 从 $-\pi/a$ 到 $\pi/a$,纵轴为能量,最低能带呈抛物线状(近自由电子近似下 $E\approx\hbar^2q^2/2m$ 经周期势修正后形成)。
-
-	因此,能带 $E_{nq}$ 由周期势 $V(x)$ 和波矢 $q$ 共同决定:
-	\[
-	\boxed{E_{nq}=\text{第 }n\text{ 个能带在波矢 }q\text{ 处的能量}}.
-	\]
-	\end{solution}
+\begin{enumerate}
+\item 由 $\partial_x^2(\ee^{\ii qx}u)=\ee^{\ii qx}(u''+2\ii qu'-q^2u)$，定态方程化为
+\[
+H_qu_{nq}=E_{nq}u_{nq},\qquad
+H_q=-\frac{\hbar^2}{2m}(\partial_x+\ii q)^2+V(x),
+\]
+并满足 $u(0)=u(a)$、$u'(0)=u'(a)$。
+\item 取 $x_j=jh$、$h=a/N$、$j=0,\ldots,N-1$，下标按模 $N$ 解释。一种保持厄米性的二阶差分为
+\[
+(H_qu)_j=-t_h\left(\ee^{\ii qh}u_{j+1}-2u_j+\ee^{-\ii qh}u_{j-1}\right)+V(x_j)u_j,
+\qquad t_h=\frac{\hbar^2}{2mh^2}.
+\]
+因此矩阵对角元为 $2t_h+V(x_j)$，相邻元分别为 $-t_h\ee^{\pm\ii qh}$，首尾相连。对每个 $q$ 对角化此厄米矩阵，按能量排序得到 $E_{nq}$。
+\item 代入 $V(x_j)/E_R=\cos(2\pi j/N)$ 及 $t_h/E_R=N^2/\pi^2$，逐个对 $q$ 对角化。结果为
+\[
+\begin{array}{c|rr}
+qa/\pi&N=128&N=256\\\hline
+0&-0.121789&-0.121771\\
+1/2&0.092307&0.092329\\
+1&0.470590&0.470638
+\end{array}
+\]
+两网格的差小于 $5\times10^{-5}E_R$；表中六位小数用于比较离散误差。
+\begin{center}
+\includegraphics[width=0.80\linewidth]{homework/量子力学/griffiths/figures/第6章-对称性和守恒律-fig01.pdf}
+\end{center}
+实势使 $E_1(q)=E_1(-q)$，平移一个倒格矢 $2\pi/a$ 不改变能谱。本题势使区边简并平面波耦合并打开带隙，最低带在区边形成光滑的极大值。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
-考虑一维中两个质量分别为 $m_1,m_2$ 的粒子,哈密顿量中相互作用只依赖 $|x_1-x_2|$。
+考虑一维中两个质量分别为 $m_1,m_2>0$ 的粒子,位置为 $x_1,x_2\in\mathbb{R}$，动量为 $p_i=-\ii\hbar\partial_{x_i}$（$i=1,2$）；粒子在无固定边界的全直线上运动，$H=p_1^2/(2m_1)+p_2^2/(2m_2)+V(|x_1-x_2|)$，没有外势。实相互作用及自伴哈密顿量的定义域均在整体平移下保持不变。
 \begin{enumerate}
 \item 求同时平移两个粒子的平移算符,并指出其生成元。
 \item 证明该哈密顿量与总动量对易。
 \item 说明这对应于系统的整体平移不变性。
 \end{enumerate}
 \begin{solution}
-	\textbf{(a) 两粒子平移算符及其生成元}:两粒子同时平移 $a$ 的作用是
-	\[
-	T(a)\psi(x_1,x_2)=\psi(x_1-a,x_2-a).
-	\]
-
-	对无穷小平移 $a\to\delta a$ 作泰勒展开:
-	\[
-	T(\delta a)\psi(x_1,x_2)=\psi(x_1-\delta a,x_2-\delta a)
-	=\psi(x_1,x_2)-\delta a\,\frac{\partial\psi}{\partial x_1}-\delta a\,\frac{\partial\psi}{\partial x_2}+O(\delta a^2).
-	\]
-
-	因此算符形式为
-	\[
-	T(\delta a)=1-\delta a(\partial_{x_1}+\partial_{x_2})+O(\delta a^2).
-	\]
-
-	利用动量算符 $p_i=-\ii\hbar\partial_{x_i}$,即 $\partial_{x_i}=\frac{\ii}{\hbar}p_i$,代入得
-	\[
-	T(\delta a)=1-\delta a\cdot\frac{\ii}{\hbar}(p_1+p_2)+O(\delta a^2)
-	=1-\frac{\ii\delta a}{\hbar}P+O(\delta a^2),
-	\]
-	其中定义总动量算符
-	\[
-	P=p_1+p_2.
-	\]
-
-	有限平移由无穷小平移的连续复合得到:$T(a)=\lim_{N\to\infty}[T(a/N)]^N=\exp(-\ii a P/\hbar)$,即
-	\[
-	\boxed{T(a)=\exp\!\left[-\frac{\ii a}{\hbar}(p_1+p_2)\right]}.
-	\]
-	生成元是总动量 $P=p_1+p_2$。
-
-	\textbf{(b) 证明 $[H,P]=0$}:两粒子哈密顿量为
-	\[
-	H=\frac{p_1^2}{2m_1}+\frac{p_2^2}{2m_2}+V(|x_1-x_2|).
-	\]
-
-	分别计算各部分与总动量 $P=p_1+p_2$ 的对易子。
-
-	$p_1^2$ 与 $P$:
-	\[
-	[p_1^2,p_1+p_2]=[p_1^2,p_1]+[p_1^2,p_2]=0+0=0,
-	\]
-	因为 $p_1^2$ 与 $p_1$ 对易,与 $p_2$ 也对易(不同自由度)。同理 $[p_2^2,P]=0$。
-
-	势能部分 $V(|x_1-x_2|)$:令 $u=x_1-x_2$,则 $V(|x_1-x_2|)=V(|u|)$。计算
-	\[
-	[P,V]=[p_1,V]+[p_2,V]=-\ii\hbar\frac{\partial V}{\partial x_1}-\ii\hbar\frac{\partial V}{\partial x_2}.
-	\]
-
-	由链式法则:
-	\[
-	\frac{\partial V}{\partial x_1}=V'(|u|)\frac{\partial |u|}{\partial x_1}=V'(|u|)\frac{x_1-x_2}{|x_1-x_2|},
-	\]
-	\[
-	\frac{\partial V}{\partial x_2}=V'(|u|)\frac{\partial |u|}{\partial x_2}=V'(|u|)\frac{x_2-x_1}{|x_1-x_2|}=-V'(|u|)\frac{x_1-x_2}{|x_1-x_2|},
-	\]
-	因此 $\frac{\partial V}{\partial x_1}+\frac{\partial V}{\partial x_2}=0$,故
-	\[
-	[P,V]=0.
-	\]
-
-	综合得
-	\[
-	[H,P]=0,
-	\]
-	即总动量算符 $P=p_1+p_2$ 与哈密顿量对易,总动量守恒。
-
-	\textbf{(c) 物理意义}:$[H,P]=0$ 意味着系统具有整体平移不变性——整个系统(两个粒子同时平移相同的距离)不改变哈密顿量的形式。根据诺特定理,平移对称性对应总动量守恒。由于相互作用只依赖于相对距离 $|x_1-x_2|$,质心运动是自由的。
-	\end{solution}
+\begin{enumerate}
+\item 以 $a\in\mathbb{R}$ 表示平移长度、$\psi$ 表示两粒子波函数，同时平移的作用为 $T(a)\psi(x_1,x_2)=\psi(x_1-a,x_2-a)$，故
+\[
+T(a)=\ee^{-\ii a(p_1+p_2)/\hbar},
+\qquad P=p_1+p_2
+\]
+是生成元。
+\item 动能与 $P$ 对易，而
+\[
+[P,V]=-\ii\hbar(\partial_{x_1}+\partial_{x_2})V=0,
+\]
+这里对非光滑势可按弱导数理解。更直接地，乘法算符在平移下变为 $V(|(x_1+a)-(x_2+a)|)=V(|x_1-x_2|)$；结合 $D(H)$ 的平移不变性，得到 $HT(a)=T(a)H$。因此 $H$ 与 $P$ 强对易，在 $HP,PH$ 均有定义的态上有 $[H,P]=0$。
+\item 对任意 $a$ 都有 $T^\dagger(a)HT(a)=H$，故整体平移不变。以 $t$ 为时间，在所需期望与导数存在的演化态中有 $\dd\langle P\rangle/\dd{t}=(\ii/\hbar)\langle[H,P]\rangle=0$。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
+以 $\mathbf{r}\in\mathbb{R}^3$ 为位置，在平方可积空间 $L^2(\mathbb{R}^3)$ 中对任意波函数 $\psi$ 定义 $(\Pi\psi)(\mathbf{r})=\psi(-\mathbf{r})$。
+
 \begin{enumerate}
 \item 证明宇称算符 $\Pi$ 是厄米算符。
 \item 证明宇称算符的本征值只能为 $+1$ 或 $-1$。
 \end{enumerate}
 \begin{solution}
-	\textbf{(a) 证明 $\Pi$ 是厄米算符}:宇称算符 $\Pi$ 的作用定义为 $(\Pi\psi)(\mathbf r)=\psi(-\mathbf r)$。
-
-	先证明 $\Pi$ 是幺正算符。对于任意两个波函数 $f,g$,考虑内积
-	\[
-	\langle \Pi f|\Pi g\rangle=\int [\Pi f(\mathbf r)]^* [\Pi g(\mathbf r)]\,\dd^3 r
-	=\int f^*(-\mathbf r)\,g(-\mathbf r)\,\dd^3 r.
-	\]
-
-	做变量代换 $\mathbf r'=-\mathbf r$,则 $\dd^3 r' = |\det(\partial\mathbf r'/\partial\mathbf r)|\,\dd^3 r = \dd^3 r$(雅可比行列式为 $|-1|=1$),积分限不变,得
-	\[
-	\langle \Pi f|\Pi g\rangle = \int f^*(\mathbf r')\,g(\mathbf r')\,\dd^3 r' = \langle f|g\rangle.
-	\]
-
-	因此 $\Pi^\dagger\Pi = 1$,$\Pi$ 是幺正算符。
-
-	又由 $\Pi^2=1$(两次宇称变换回到原状)得 $\Pi^{-1}=\Pi$。结合幺正性 $\Pi^\dagger=\Pi^{-1}$,有
-	\[
-	\Pi^\dagger = \Pi^{-1} = \Pi,
-	\]
-	故 $\Pi$ 也是厄米算符:$\boxed{\Pi^\dagger = \Pi}$。
-
-	\textbf{(b) 本征值只能为 $\pm1$}:设 $\psi$ 是 $\Pi$ 的本征态,满足
-	\[
-	\Pi\psi = \lambda\psi.
-	\]
-
-	两边再作用一次 $\Pi$:
-	\[
-	\Pi^2\psi = \Pi(\lambda\psi) = \lambda\Pi\psi = \lambda^2\psi.
-	\]
-
-	但由定义 $\Pi^2=1$,所以
-	\[
-	\lambda^2\psi = \psi,
-	\]
-	故 $\lambda^2=1$,即
-	\[
-	\boxed{\lambda = \pm 1}.
-	\]
-
-	因此宇称算符只有两个本征值:$+1$(偶宇称态)和 $-1$(奇宇称态)。
-	\end{solution}
+\begin{enumerate}
+\item 任取 $f,g\in L^2(\mathbb{R}^3)$。作变量替换 $\mathbf{r}'=-\mathbf{r}$，有
+\[
+\braket{f}{\Pi g}=\int f^*(\mathbf{r})g(-\mathbf{r})\,\dd^3r
+=\int f^*(-\mathbf{r}')g(\mathbf{r}')\,\dd^3r'
+=\braket{\Pi f}{g}.
+\]
+变换的雅可比绝对值为 $1$，故 $\|\Pi g\|=\|g\|$；它是定义于整个空间的有界算符，上式因此给出 $\Pi^\dagger=\Pi$。
+\item 若 $\Pi\psi=\eta\psi$ 且 $\psi\ne0$，则 $\Pi^2=I$（$I$ 为恒等算符）给出 $\psi=\eta^2\psi$，故 $\eta=\pm1$。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
+$\Pi$ 为满足 $\Pi^\dagger=\Pi$、$\Pi^2=I$ 的宇称算符，$I$ 为恒等算符。算符 $Q$ 的宇称变换定义为 $Q\mapsto\Pi Q\Pi$；$[A,B]=AB-BA$、$\{A,B\}=AB+BA$ 分别是对易子与反对易子，所用乘积均在共同的宇称不变定义域上有意义。
 真标量在宇称下不变,赝标量在宇称下变号。证明:真标量 $f$ 满足 $[\Pi,f]=0$,赝标量 $g$ 满足 $\{\Pi,g\}=0$。并讨论真矢量与赝矢量在宇称下的变换。
 \begin{solution}
-	\textbf{基本定义}:在宇称变换下,物理量按其变换性质分为四类:
-	\begin{itemize}
-	\item 真标量(scalar):宇称下不变,$f\to f$.
-	\item 赝标量(pseudoscalar):宇称下变号,$g\to -g$.
-	\item 真矢量(polar vector):每个分量宇称下变号,$\mathbf V\to -\mathbf V$.
-	\item 赝矢量(axial vector):每个分量宇称下不变,$\mathbf A\to \mathbf A$.
-	\end{itemize}
+真标量的变换律 $\Pi f\Pi=f$ 等价于 $\Pi f=f\Pi$，所以 $[\Pi,f]=0$。赝标量满足 $\Pi g\Pi=-g$，等价于 $\Pi g=-g\Pi$，所以 $\{\Pi,g\}=0$。
 
-	\textbf{真标量}:在量子力学中,算符在宇称下的变换由 $\Pi^\dagger f\Pi$ 给出。对于真标量 $f$,要求宇称变换下不变:
-	\[
-	\Pi^\dagger f\Pi = f.
-	\]
-
-	由第 8 题已知 $\Pi^\dagger=\Pi$ 且 $\Pi^2=1$,即 $\Pi^{-1}=\Pi$。左乘 $\Pi$:
-	\[
-	\Pi\Pi^\dagger f\Pi = \Pi f \quad\Longrightarrow\quad f\Pi = \Pi f.
-	\]
-
-	因此 $[\Pi, f]=0$,即真标量与宇称算符对易:
-	\[
-	\boxed{[\Pi,f]=0\quad(\text{真标量})}.
-	\]
-
-	\textbf{赝标量}:对于赝标量 $g$,宇称变换下变号:
-	\[
-	\Pi^\dagger g\Pi = -g.
-	\]
-
-	同样利用 $\Pi^\dagger=\Pi$ 和 $\Pi^2=1$:
-	\[
-	\Pi(\Pi^\dagger g\Pi)=\Pi(-g) \quad\Longrightarrow\quad g\Pi = -\Pi g.
-	\]
-
-	因此 $\Pi g = -g\Pi$,即 $\{\Pi,g\}=0$,赝标量与宇称算符反对易:
-	\[
-	\boxed{\{\Pi,g\}=0\quad(\text{赝标量})}.
-	\]
-
-	\textbf{真矢量与赝矢量}:
-	\begin{itemize}
-	\item 真矢量 $\mathbf V$:每个分量在宇称下变号,即 $\Pi^\dagger V_i\Pi = -V_i$,等同于 $\Pi V_i = -V_i\Pi$,故真矢量各分量与 $\Pi$ 反对易:
-	\[
-	\{\Pi,V_i\}=0.
-	\]
-	\item 赝矢量 $\mathbf A$:每个分量在宇称下不变,即 $\Pi^\dagger A_i\Pi = A_i$,等同于 $\Pi A_i = A_i\Pi$,故赝矢量各分量与 $\Pi$ 对易:
-	\[
-	[\Pi,A_i]=0.
-	\]
-	\end{itemize}
-
-	总结:物理量在宇称下的变换性质完全由它与宇称算符的对易或反对易关系描述。
-	\end{solution}
+以 $\mathbf{V}$ 表示真矢量、$\mathbf{A}$ 表示赝矢量，分量指标 $i=x,y,z$。同样，真矢量各分量满足 $\Pi V_i\Pi=-V_i$、$\{\Pi,V_i\}=0$；赝矢量各分量满足 $\Pi A_i\Pi=A_i$、$[\Pi,A_i]=0$。例如位置 $\mathbf{r}$、动量 $\mathbf{p}=-\ii\hbar\nabla$ 为真矢量，而 $\mathbf{L}=\mathbf{r}\times\mathbf{p}$ 为赝矢量。
+\end{solution}
 \end{question}
 
 \begin{question}
+位置算符为乘以坐标 $x$、动量为 $p=-\ii\hbar\partial_x$，采用全直线上的通常自伴实现；$(\Pi\psi)(x)=\psi(-x)$。三维时用位置 $\mathbf{r}=(x,y,z)$、动量 $\mathbf{p}=-\ii\hbar\nabla$，宇称反转所有位置分量。
+
 证明位置算符和动量算符都具有奇宇称,即在一维中
 \[
 \Pi x\Pi=-x,
@@ -552,2000 +233,840 @@ T(a)^\dagger Q(x,p)T(a)=Q(x+a,p).
 \]
 并把结论推广到三维情形。
 \begin{solution}
-	\textbf{一维位置算符}:要证明 $\Pi x\Pi = -x$。任取波函数 $\psi(x)$,计算 $\Pi x\Pi\psi(x)$:
-
-	首先 $\Pi\psi(x)=\psi(-x)$,所以
-	\[
-	(x\Pi\psi)(x)=x\psi(-x).
-	\]
-
-	再作用 $\Pi$:
-	\[
-	(\Pi x\Pi\psi)(x)=\Pi[x\psi(-x)]=(-x)\psi(x).
-	\]
-
-	因此对任意 $\psi$ 都有
-	\[
-	\Pi x\Pi\psi = -x\psi,
-	\]
-	即算符等式 $\boxed{\Pi x\Pi = -x}$。由于 $\Pi^2=1$,等价于 $\Pi x = -x\Pi$,即 $\{\Pi,x\}=0$。
-
-	\textbf{一维动量算符}:动量算符 $p = -\ii\hbar\dfrac{\dd}{\dd x}$。计算 $\Pi p\Pi\psi(x)$:
-
-	先计算 $p\Pi\psi(x)=p\psi(-x)=-\ii\hbar\frac{\dd}{\dd x}\psi(-x)=-\ii\hbar\psi'(-x)\cdot(-1)=\ii\hbar\psi'(-x)$,
-	其中 $\psi'(u)=\dd\psi/\dd u$。因此
-	\[
-	(p\Pi\psi)(x)=\ii\hbar\psi'(-x).
-	\]
-
-	再作用 $\Pi$:
-	\[
-	(\Pi p\Pi\psi)(x)=\Pi[\ii\hbar\psi'(-x)]=\ii\hbar\psi'(x).
-	\]
-
-	而 $-p\psi(x)=\ii\hbar\psi'(x)$,所以
-	\[
-	\Pi p\Pi\psi = -p\psi,
-	\]
-	即 $\boxed{\Pi p\Pi = -p}$。
-
-	\textbf{推广到三维}:三维情形各分量独立,逐分量完全相同:
-	\begin{itemize}
-	\item 位置算符 $\mathbf r=(x,y,z)$:
-	\[
-	\Pi x\Pi = -x,\quad \Pi y\Pi = -y,\quad \Pi z\Pi = -z,
-	\]
-	即 $\boxed{\Pi\mathbf r\Pi = -\mathbf r}$。
-	\item 动量算符 $\mathbf p=(p_x,p_y,p_z)$:
-	\[
-	\Pi p_x\Pi = -p_x,\quad \Pi p_y\Pi = -p_y,\quad \Pi p_z\Pi = -p_z,
-	\]
-	即 $\boxed{\Pi\mathbf p\Pi = -\mathbf p}$。
-	\end{itemize}
-
-	因此位置算符和动量算符都是奇宇称算符(真矢量),在宇称变换下变号。
-	\end{solution}
+反演保持 $x$ 与 $p$ 的定义域。任取相应定义域中的 $\psi$，有
+\[
+(\Pi x\Pi\psi)(x)=-x\psi(x),\qquad
+(p\Pi\psi)(x)=\ii\hbar\psi'(-x).
+\]
+再对第二式作用 $\Pi$，得 $(\Pi p\Pi\psi)(x)=\ii\hbar\psi'(x)=-p\psi(x)$。三维中对每个分量重复上述计算，即得 $\Pi\mathbf{r}\Pi=-\mathbf{r}$、$\Pi\mathbf{p}\Pi=-\mathbf{p}$。
+\end{solution}
 \end{question}
 
 \begin{question}
-考虑确定宇称态 $|\ii\rangle,|f\rangle$ 之间的矩阵元 $\langle f|Q|\ii\rangle$。根据算符 $Q$ 的宇称,推导该矩阵元非零的选择定则。说明该规则如何用于真标量、真矢量和赝矢量算符。
+$\Pi$ 为自伴幺正的宇称算符，$\Pi^2=I$，$I$ 为恒等算符；$Q$ 为具有确定宇称的算符，所用态属于其定义域。
+设归一化初态、末态 $\ket{i},\ket{f}$ 均具有确定宇称。根据 $Q$ 的宇称，推导 $\mel{f}{Q}{i}$ 非零的选择定则。说明该规则如何用于真标量、真矢量和赝矢量算符。
 \begin{solution}
-	\textbf{选择定则的一般推导}:设初态 $|\ii\rangle$ 和末态 $|f\rangle$ 均为宇称本征态:
-	\[
-	\Pi|\ii\rangle=\eta_i|\ii\rangle,\qquad \Pi|f\rangle=\eta_f|f\rangle,
-	\]
-	其中 $\eta_i,\eta_f=\pm1$。算符 $Q$ 在宇称变换下的行为为
-	\[
-	\Pi^\dagger Q\Pi = \eta_Q Q,
-	\]
-	即 $\eta_Q=+1$ 为偶宇称算符(真标量、赝矢量),$\eta_Q=-1$ 为奇宇称算符(赝标量、真矢量)。
-
-	考虑矩阵元
-	\[
-	M = \langle f|Q|\ii\rangle.
-	\]
-
-	在 $M$ 中插入 $\Pi^2=1 = \Pi\Pi^\dagger$(利用幺正性):
-	\[
-	M = \langle f|\Pi^\dagger\Pi Q \Pi^\dagger\Pi|\ii\rangle
-	= (\langle f|\Pi^\dagger)\,(\Pi Q\Pi^\dagger)\,(\Pi|\ii\rangle).
-	\]
-
-	由 $\Pi|\ii\rangle=\eta_i|\ii\rangle$ 和 $\langle f|\Pi^\dagger = \eta_f^*\langle f| = \eta_f\langle f|$(因为 $\eta_f=\pm1$ 是实数),以及
-	\[
-	\Pi Q\Pi^\dagger = \eta_Q Q \quad(\text{由 }\Pi Q = \eta_Q Q\Pi\text{ 和 }\Pi^\dagger=\Pi),
-	\]
-	代入得
-	\[
-	M = \eta_f\eta_Q\eta_i\,\langle f|Q|\ii\rangle = \eta_f\eta_Q\eta_i\,M.
-	\]
-
-	因此有
-	\[
-	M = \eta_f\eta_Q\eta_i M,
-	\]
-	若 $M\neq0$,则必须满足
-	\[
-	\eta_f\eta_Q\eta_i = 1.
-	\]
-
-	这就是宇称选择定则:矩阵元非零当且仅当
-	\[
-	\boxed{\eta_f = \eta_Q\,\eta_i}.
-	\]
-
-	\textbf{具体应用}:
-	\begin{itemize}
-	\item 真标量算符($\eta_Q=+1$,如哈密顿量 $H$):$M\neq0$ 要求 $\eta_f=\eta_i$,即初末态宇称相同。
-	\item 真矢量算符($\eta_Q=-1$,如位置 $\mathbf r$、动量 $\mathbf p$):$M\neq0$ 要求 $\eta_f=-\eta_i$,即初末态宇称相反。
-	\item 赝标量算符($\eta_Q=-1$):同样要求初末态宇称相反。
-	\item 赝矢量算符($\eta_Q=+1$,如角动量 $\mathbf L$、自旋 $\mathbf S$):要求初末态宇称相同。
-	\end{itemize}
-
-	对于中心势中的态 $|n\ell m\rangle$,宇称本征值为 $(-1)^\ell$,因此选择定则具体化为
-	\[
-	(-1)^{\ell'}(-1)^{\ell}\eta_Q = 1 \quad\Longrightarrow\quad (-1)^{\ell'+\ell} = \eta_Q.
-	\]
-	\end{solution}
+令 $\Pi\ket{i}=\eta_i\ket{i}$、$\Pi\ket{f}=\eta_f\ket{f}$，并设 $\Pi Q\Pi=\eta_QQ$，其中各 $\eta=\pm1$。在矩阵元中插入 $\Pi^2$，得
+\[
+\mel{f}{Q}{i}=\eta_f\eta_Q\eta_i\mel{f}{Q}{i}.
+\]
+因此非零矩阵元的必要条件为 $\eta_f=\eta_Q\eta_i$。真标量和赝矢量为偶宇称，只能连接相同宇称的态；真矢量和赝标量为奇宇称，只能连接相反宇称的态。满足这一条件仅说明宇称不禁止该矩阵元，其他选择定则或具体动力学仍可使它为零。
+\end{solution}
 \end{question}
 
 \begin{question}
-自旋角动量与宇称算符对易:$[\Pi,\mathbf S]=0$。在自旋 $1/2$ 的标准基中,说明宇称对二分量旋量的作用,并证明该作用可取为单位矩阵乘以一个整体常数。
+取自旋 $S_z$ 的有序正交归一基 $\ket{\uparrow}=(1,0)^{\mathsf T}$、$\ket{\downarrow}=(0,1)^{\mathsf T}$，本征值为 $\pm\hbar/2$；$S_i=\hbar\sigma_i/2$。本题所需泡利矩阵为 $\sigma_x=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$、$\sigma_z=\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$，$I_2$ 为二阶单位矩阵；$\Pi$ 是反转位置且在自旋空间作用为常矩阵的幺正宇称变换。
+自旋角动量与宇称算符对易:$[\Pi,\mathbf{S}]=0$。在自旋 $1/2$ 的标准基中,说明宇称对二分量旋量的作用,并证明该作用可取为单位矩阵乘以一个整体常数。
 \begin{solution}
-	\textbf{自旋与宇称的对易关系}:宇称算符 $\Pi$ 只作用于空间坐标,不改变内禀自旋自由度。因此自旋角动量算符 $\mathbf S$ 的各分量在宇称变换下保持不变。用对易关系表达:
-	\[
-	[\Pi,S_i]=0\qquad (\ii=x,y,z).
-	\]
+以 $a,b,c,d\in\mathbb{C}$ 表示矩阵元，设宇称在自旋空间中的矩阵为 $P_s=\begin{pmatrix}a&b\\c&d\end{pmatrix}$。由 $[P_s,\sigma_z]=0$ 得 $b=c=0$，再由 $[P_s,\sigma_x]=0$ 得 $a=d$，所以
+\[
+P_s=\eta I_2.
+\]
+幺正性要求 $|\eta|=1$；采用 $\Pi^2=I$ 的宇称约定时 $\eta=\pm1$，是粒子的内禀宇称。以 $\mathbf{r}\in\mathbb{R}^3$ 为位置，$\psi_\uparrow,\psi_\downarrow$ 为对应两自旋基分量，二分量波函数的作用为
+\[
+\Pi\begin{pmatrix}\psi_\uparrow(\mathbf{r})\\\psi_\downarrow(\mathbf{r})\end{pmatrix}
+=\eta\begin{pmatrix}\psi_\uparrow(-\mathbf{r})\\\psi_\downarrow(-\mathbf{r})\end{pmatrix}.
+\]
 
-	这是因为 $S_i$ 只作用在自旋空间,而 $\Pi$ 只作用在坐标空间,二者作用在不同的张量积子空间上,自然对易。
-
-	\textbf{标准基下的矩阵表示}:在自旋 $1/2$ 的标准基中,$S_z$ 的本征态记为
-	\[
-	|+\rangle = \begin{pmatrix}1\\0\end{pmatrix},\qquad |-\rangle = \begin{pmatrix}0\\1\end{pmatrix}.
-	\]
-
-	泡利矩阵(忽略 $\hbar/2$ 因子):
-	\[
-	\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
-	\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
-	\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
-	\]
-
-	在自旋空间中,$\Pi$ 是一个 $2\times2$ 矩阵,记作 $\Pi_s$。由于 $[\Pi,S_i]=0$,即 $\Pi_s$ 与所有三个泡利矩阵对易:
-	\[
-	[\Pi_s,\sigma_i]=0,\quad \ii=x,y,z.
-	\]
-
-	\textbf{确定 $\Pi_s$ 的形式}:任何 $2\times2$ 矩阵可展开为
-	\[
-	\Pi_s = a_0 I + \mathbf a\cdot\boldsymbol\sigma,
-	\]
-	其中 $a_0$ 是标量系数,$\mathbf a=(a_x,a_y,a_z)$。由 $[\Pi_s,\sigma_i]=0$ 得
-	\[
-	[\mathbf a\cdot\boldsymbol\sigma,\sigma_i]=0.
-	\]
-
-	利用 $[\sigma_j,\sigma_i]=2\ii\epsilon_{jik}\sigma_k$,可得 $\mathbf a\times\boldsymbol\sigma=0$,这意味着 $\mathbf a=0$。因此
-	\[
-	\Pi_s = a_0 I.
-	\]
-
-	\noindent 即 $\Pi_s$ 是单位矩阵的倍数。通常约定这个整体相位因子为 $+1$(物理上可观测的只是本征值的符号,整体相位无物理意义),所以
-	\[
-	\boxed{\Pi_s = I}.
-	\]
-
-	因此自旋波函数的宇称作用就是恒等作用:对旋量波函数 $\Psi(\mathbf r)=\begin{pmatrix}\psi_\uparrow(\mathbf r)\\\psi_\downarrow(\mathbf r)\end{pmatrix}$,
-	\[
-	\Pi\Psi(\mathbf r)=\begin{pmatrix}\psi_\uparrow(-\mathbf r)\\\psi_\downarrow(-\mathbf r)\end{pmatrix},
-	\]
-	即仅对空间部分做反演,自旋部分不变。
-	\end{solution}
+\end{solution}
 \end{question}
 
 \begin{question}
-考虑氢原子中的电子。
+考虑固定质子库仑场中的电子，其中 $m_e$ 为电子质量、$e>0$ 为元电荷，$\epsilon_0$ 为真空介电常量。位置为 $\mathbf{r}=(x,y,z)$，采用球坐标 $r=|\mathbf{r}|$、极角 $\theta$、方位角 $\phi$，$z=r\cos\theta$；$\psi_{n\ell m}$ 为正交归一轨道，下标依次为主量子数、轨道角量子数及磁量子数。记 $a=4\pi\epsilon_0\hbar^2/(m_e e^2)$。
 \begin{enumerate}
 \item 若电子处于基态,不做显式积分证明 $\langle z\rangle=0$。
 \item 说明当电子处于 $n=2$ 简并子空间时,$\langle z\rangle$ 不一定为零;给出一个例子并计算其值。
 \end{enumerate}
 \begin{solution}
-	\textbf{(a) 基态 $\langle z\rangle=0$}:氢原子基态为 $\psi_{100}=R_{10}(r)Y_0^0(\theta,\phi)$,其中 $\ell=0$。
-	\begin{itemize}
-	\item 球谐函数 $Y_0^0=1/\sqrt{4\pi}$ 是常数,因此 $\psi_{100}$ 只依赖于 $r$,是偶函数。
-	\item $z=r\cos\theta$ 是位置算符的 $z$ 分量,在宇称变换下 $z\to -z$,属于奇宇称算符。
-	\end{itemize}
-
-	由宇称选择定则:初末态均为同一基态($\eta_i=\eta_f=+1$),算符 $z$ 的宇称 $\eta_Q=-1$,故 $\eta_f\eta_Q\eta_i=-1\neq1$,矩阵元必须为零。也可直接积分验证:
-	\[
-	\langle z\rangle = \int \psi_{100}^*(\mathbf r)\,z\,\psi_{100}(\mathbf r)\,\dd^3 r
-	= \int_0^\infty |R_{10}(r)|^2 r^3\,\dd r\int_0^\pi \cos\theta\sin\theta\,\dd\theta\int_0^{2\pi}\dd\phi.
-	\]
-	其中 $\int_0^\pi\cos\theta\sin\theta\,\dd\theta = \frac12\int_0^\pi\sin2\theta\,\dd\theta=0$,所以
-	\[
-	\boxed{\langle z\rangle = 0}.
-	\]
-
-	\textbf{(b) $n=2$ 简并子空间 $\langle z\rangle$ 的计算}:
-	$n=2$ 能级包含四个简并态:$\psi_{200}$($2s$,$\ell=0$,偶宇称)、$\psi_{21m}$($2p$,$\ell=1$,奇宇称)。因此可以构造没有确定宇称的线性组合。
-
-	取如下组合:
-	\[
-	\psi = \frac{1}{\sqrt{2}}(\psi_{200}+\psi_{210}).
-	\]
-
-	计算 $\langle z\rangle = \langle\psi|z|\psi\rangle$:
-	\[
-	\langle z\rangle = \frac12\Big(\langle200|z|200\rangle + \langle200|z|210\rangle + \langle210|z|200\rangle + \langle210|z|210\rangle\Big).
-	\]
-
-	其中 $\langle200|z|200\rangle=0$(偶偶矩阵元,奇算符为零),$\langle210|z|210\rangle=0$(奇奇矩阵元,奇算符为零)。因此只剩交叉项:
-	\[
-	\langle z\rangle = \frac12\Big(\langle200|z|210\rangle + \langle210|z|200\rangle\Big).
-	\]
-
-	注意 $\langle210|z|200\rangle = \langle200|z|210\rangle^*$,而 $z$ 是厄米算符,故 $\langle200|z|210\rangle$ 是实数。所以
-	\[
-	\langle z\rangle = \langle200|z|210\rangle.
-	\]
-
-	现在计算 $\langle200|z|210\rangle$。氢原子波函数为:
-	\[
-	\psi_{200} = R_{20}(r)Y_0^0 = \frac{1}{\sqrt{8\pi a^3}}\left(1-\frac{r}{2a}\right)\ee^{-r/(2a)},
-	\]
-	\[
-	\psi_{210} = R_{21}(r)Y_1^0 = \frac{1}{\sqrt{32\pi a^3}}\frac{r}{a}\ee^{-r/(2a)}\cos\theta,
-	\]
-	其中 $a$ 为玻尔半径。代入 $z=r\cos\theta$:
-	\[
-	\langle200|z|210\rangle = \int \psi_{200}^*\,(r\cos\theta)\,\psi_{210}\,\dd^3 r.
-	\]
-
-	在球坐标中 $\dd^3 r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$:
-	\[
-	\langle200|z|210\rangle = \int_0^\infty\!\!\int_0^\pi\!\!\int_0^{2\pi}
-	\psi_{200}(r)\,r\cos\theta\,\psi_{210}(r,\theta)\,r^2\sin\theta\,\dd\phi\,\dd\theta\,\dd r.
-	\]
-
-	代入具体形式并分离变量:
-	\[
-	\langle200|z|210\rangle = \frac{1}{\sqrt{8\pi a^3}}\frac{1}{\sqrt{32\pi a^3}}\frac{1}{a}
-	\int_0^\infty R_{20}(r)\,r\cdot r\cdot R_{21}(r)\,r^2\,\dd r
-	\int_0^\pi \cos^2\theta\sin\theta\,\dd\theta
-	\int_0^{2\pi}\dd\phi.
-	\]
-
-	角向部分:
-	\[
-	\int_0^{2\pi}\dd\phi = 2\pi,\qquad
-	\int_0^\pi \cos^2\theta\sin\theta\,\dd\theta = \int_{-1}^{1}u^2\,\dd u = \frac23,
-	\]
-	其中代换 $u=\cos\theta$,$\dd u=-\sin\theta\,\dd\theta$。
-
-	径向部分:
-	\[
-	R_{20}(r)=\frac{1}{\sqrt{2a^{3/2}}}\left(1-\frac{r}{2a}\right)\ee^{-r/(2a)},\quad
-	R_{21}(r)=\frac{1}{\sqrt{24a^{3/2}}}\frac{r}{a}\ee^{-r/(2a)}.
-	\]
-
-	代入得
-	\[
-	\langle200|z|210\rangle
-	=\frac{1}{\sqrt{8\pi}}\frac{1}{4\sqrt{2\pi}}\,a^{-3}\cdot\frac{1}{a}
-	\cdot 2\pi\cdot\frac23
-	\int_0^\infty \left(1-\frac{r}{2a}\right)r^4 \ee^{-r/a}\,\dd r.
-	\]
-
-	计算径向积分:
-	\[
-	\int_0^\infty r^4 \ee^{-r/a}\,\dd r = 4!\,a^5 = 24a^5,
-	\]
-	\[
-	\int_0^\infty \frac{r}{2a}\,r^4 \ee^{-r/a}\,\dd r = \frac{1}{2a}\cdot 5!\,a^6 = 60a^5.
-	\]
-
-	所以径向积分为 $24a^5-60a^5 = -36a^5$。代入得
-	\[
-	\langle200|z|210\rangle
-	= \frac{1}{16\pi}\cdot a^{-4}\cdot\frac{4\pi}{3}\cdot(-36a^5)
-	= \frac{-36a}{12} = -3a.
-	\]
-	因此
-	\[
-	\langle z\rangle = -3a.
-	\]
-
-	这个非零结果说明,在简并子空间中通过构造无确定宇称的叠加态,可使奇宇称算符的期望值不为零:
-	\[
-	\boxed{\langle z\rangle = -3a}.
-	\]
-
-	物理上这对应着氢原子在 $n=2$ 能级的斯塔克效应——外电场下 $2s$ 与 $2p$ 混合产生电偶极矩。
-	\end{solution}
+\begin{enumerate}
+\item 宇称变换为 $(\Pi\psi)(\mathbf{r})=\psi(-\mathbf{r})$。基态宇称为 $+1$，而 $\Pi z\Pi=-z$，故 $\langle z\rangle=-\langle z\rangle=0$。
+\item 取 $\psi=(\psi_{200}+\psi_{210})/\sqrt2$。两态异宇称且同能，故这一叠加态仍为定态，但没有确定宇称。取实的标准轨道
+\[
+\psi_{200}=\frac{2-r/a}{4\sqrt{2\pi a^3}}\ee^{-r/(2a)},\qquad
+\psi_{210}=\frac{(r/a)\cos\theta}{4\sqrt{2\pi a^3}}\ee^{-r/(2a)}.
+\]
+对角矩阵元均为零，而交叉矩阵元为
+\[
+\begin{aligned}
+\mel{200}{z}{210}
+&=\frac{1}{32\pi a^4}\frac{4\pi}{3}
+\int_0^\infty(2-r/a)r^4\ee^{-r/a}\,\dd{r}\\
+&=\frac{2(4!)-5!}{24}a=-3a.
+\end{aligned}
+\]
+反向交叉元也为 $-3a$，故所选叠加态满足 $\langle z\rangle=-3a$。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
-考察二维平面中绕原点的无穷小旋转矩阵。对角化该矩阵,并把它与角动量本征态在无穷小旋转下获得相位的描述联系起来。
+位置列矢量取 $(x,y)^{\mathsf T}$。考察二维 $xy$ 平面中绕原点逆时针旋转无量纲小角 $\epsilon$ 的矩阵。对角化该矩阵,并把它与角动量本征态在无穷小旋转下获得相位的描述联系起来。
 \begin{solution}
-	考虑二维平面中绕原点的无穷小旋转。旋转角为 $\epsilon$($\epsilon\ll1$)的旋转矩阵为
-	\[
-	R(\epsilon)=\begin{pmatrix}\cos\epsilon&-\sin\epsilon\\ \sin\epsilon&\cos\epsilon\end{pmatrix}
-	\approx\begin{pmatrix}1&-\epsilon\\ \epsilon&1\end{pmatrix}+O(\epsilon^2).
-	\]
+以 $I$ 为二阶单位矩阵，无穷小旋转矩阵为
+\[
+R(\epsilon)=I+\epsilon\begin{pmatrix}0&-1\\1&0\end{pmatrix}+O(\epsilon^2).
+\]
+其两个归一化本征矢及本征值为
+\[
+v_+=\frac{1}{\sqrt2}\begin{pmatrix}1\\-\ii\end{pmatrix},\quad
+\lambda_+=1+\ii\epsilon+O(\epsilon^2),\qquad
+v_-=\frac{1}{\sqrt2}\begin{pmatrix}1\\\ii\end{pmatrix},\quad
+\lambda_-=1-\ii\epsilon+O(\epsilon^2).
+\]
+故 $S=(v_+,v_-)$ 给出 $S^\dagger R(\epsilon)S=\diag(1+\ii\epsilon,1-\ii\epsilon)+O(\epsilon^2)$，有限旋转角为 $\phi$，本征值为 $\ee^{\pm\ii\phi}$。
 
-	定义 $M=\begin{pmatrix}1&-\epsilon\\ \epsilon&1\end{pmatrix}$。
-
-	\textbf{对角化 $M$}:求 $M$ 的本征值 $\lambda$:
-	\[
-	\det\begin{pmatrix}1-\lambda&-\epsilon\\ \epsilon&1-\lambda\end{pmatrix}
-	=(1-\lambda)^2+\epsilon^2=0,
-	\]
-	解得
-	\[
-	\lambda = 1\pm \ii\epsilon.
-	\]
-
-	对应本征矢:对 $\lambda=1+\ii\epsilon$:
-	\[
-	\begin{pmatrix}1-\ii\epsilon&-\epsilon\\ \epsilon&1-\ii\epsilon\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=0
-	\;\Longrightarrow\; (1-\ii\epsilon)a-\epsilon b=0,
-	\]
-	可取本征矢为 $\frac{1}{\sqrt{2}}\begin{pmatrix}1\\ -\ii\end{pmatrix}$。对 $\lambda=1-\ii\epsilon$,同理得 $\frac{1}{\sqrt{2}}\begin{pmatrix}1\\ \ii\end{pmatrix}$。
-
-	因此
-	\[
-	M = S\begin{pmatrix}1+\ii\epsilon&0\\0&1-\ii\epsilon\end{pmatrix}S^{-1},
-	\]
-	其中 $S=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\ -\ii&\ii\end{pmatrix}$。
-
-	\textbf{有限转角}:设总转角 $\phi=N\epsilon$,对 $M$ 做 $N$ 次复合:
-	\[
-	\lim_{N\to\infty}M^N
-	= S\lim_{N\to\infty}\begin{pmatrix}(1+\ii\epsilon)^N&0\\0&(1-\ii\epsilon)^N\end{pmatrix}S^{-1}.
-	\]
-
-	利用极限 $\lim_{N\to\infty}(1\pm\ii\phi/N)^N=\ee^{\pm\ii\phi}$,得
-	\[
-	\lim_{N\to\infty}M^N = S\begin{pmatrix}\ee^{\ii\phi}&0\\0&\ee^{-\ii\phi}\end{pmatrix}S^{-1}.
-	\]
-
-	\textbf{变回原基}:计算 $S\begin{pmatrix}\ee^{\ii\phi}&0\\0&\ee^{-\ii\phi}\end{pmatrix}S^{-1}$:
-	\[
-	S^{-1}=\frac{1}{\sqrt{2}}\begin{pmatrix}1&\ii\\1&-\ii\end{pmatrix},
-	\]
-	所以
-	\[
-	M^N = \frac12\begin{pmatrix}1&1\\-\ii&\ii\end{pmatrix}
-	\begin{pmatrix}\ee^{\ii\phi}&0\\0&\ee^{-\ii\phi}\end{pmatrix}
-	\begin{pmatrix}1&\ii\\1&-\ii\end{pmatrix}
-	=\frac12\begin{pmatrix}\ee^{\ii\phi}+\ee^{-\ii\phi}&\ii(\ee^{\ii\phi}-\ee^{-\ii\phi})\\
-	-\ii(\ee^{\ii\phi}-\ee^{-\ii\phi})&\ee^{\ii\phi}+\ee^{-\ii\phi}\end{pmatrix}
-	=\begin{pmatrix}\cos\phi&-\sin\phi\\ \sin\phi&\cos\phi\end{pmatrix}.
-	\]
-
-	这就是标准的有穷旋转矩阵:
-	\[
-	\boxed{\lim_{N\to\infty}M^N = \begin{pmatrix}\cos\phi&-\sin\phi\\ \sin\phi&\cos\phi\end{pmatrix}}.
-	\]
-
-	\textbf{与角动量本征态的联系}:在无穷小旋转下,波函数获得相位因子 $(1\pm\ii\epsilon)$,对应角动量本征态 $\ee^{\pm\ii m\phi}$。$M$ 的本征值 $1\pm\ii\epsilon$ 正是无穷小旋转算符 $1-\ii\epsilon L_z/\hbar$ 作用在 $m=\pm1$ 本征态上的结果。因此对角化 $M$ 等价于选择 $L_z$ 的本征基。
-	\end{solution}
+写成 $R(\phi)=\ee^{-\ii\phi J_z/\hbar}$，则 $J_z=\hbar\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$；若以 $m$ 标记 $J_z/\hbar$ 的本征值，$v_+,v_-$ 分别具有 $m=-1,+1$。一般角动量态在旋转下获得 $\ee^{-\ii m\phi}$，上述两相位正是此规则的二维矢量表示。
+\end{solution}
 \end{question}
 
 \begin{question}
+$\mathbf{L}=(L_x,L_y,L_z)$ 是旋转生成元，$f$ 是待判定的算符。实小角分量记为 $\delta\phi_i$（$i=x,y,z$），重复指标求和；$I$ 为恒等算符。
+以下算符作用在共同、旋转不变的稠密定义域上，所用旋转共轭可微。
+
 证明标量算符在任意无穷小旋转下保持不变,当且仅当它与角动量各分量对易:
 \[
-[L_i,f]=0\qquad (\ii=x,y,z).
+[L_i,f]=0\qquad (i=x,y,z).
 \]
 \begin{solution}
-	\textbf{标量算符的定义}:标量算符 $f$ 在旋转变换下保持不变:
-	\[
-	U(R)^\dagger f\,U(R) = f,
-	\]
-	其中 $U(R)$ 是旋转 $R$ 对应的幺正算符。
+无穷小旋转 $U=I-\ii\delta\phi_iL_i/\hbar+O(\delta\phi^2)$ 给
+\[
+U^\dagger fU=f+\frac{\ii}{\hbar}\delta\phi_i[L_i,f]+O(\delta\phi^2).
+\]
+对任意三个独立的 $\delta\phi_i$ 都不变，当且仅当 $[L_i,f]=0$。
 
-	\textbf{无穷小变换}:绕 $\hat n$ 方向的无穷小旋转 $\delta\boldsymbol\phi = \delta\phi\,\hat n$ 对应的算符为
-	\[
-	U = 1 - \frac{\ii}{\hbar}\delta\boldsymbol\phi\cdot\mathbf L + O(\delta\phi^2),
-	\]
-	其伴随为
-	\[
-	U^\dagger = 1 + \frac{\ii}{\hbar}\delta\boldsymbol\phi\cdot\mathbf L + O(\delta\phi^2).
-	\]
-
-	代入标量算符的不变条件:
-	\[
-	U^\dagger f U = \left(1+\frac{\ii}{\hbar}\delta\boldsymbol\phi\cdot\mathbf L\right)
-	f\left(1-\frac{\ii}{\hbar}\delta\boldsymbol\phi\cdot\mathbf L\right) + O(\delta\phi^2).
-	\]
-
-	展开到一阶:
-	\[
-	U^\dagger f U = f + \frac{\ii}{\hbar}\delta\boldsymbol\phi\cdot\mathbf L\,f
-	- \frac{\ii}{\hbar}f\,\delta\boldsymbol\phi\cdot\mathbf L + O(\delta\phi^2)
-	= f + \frac{\ii}{\hbar}\delta\boldsymbol\phi\cdot[\mathbf L,f] + O(\delta\phi^2).
-	\]
-
-	由 $U^\dagger f U = f$,一阶项必须为零:
-	\[
-	\frac{\ii}{\hbar}\delta\boldsymbol\phi\cdot[\mathbf L,f] = 0.
-	\]
-
-	由于 $\delta\boldsymbol\phi$ 是任意的无穷小矢量,各分量前的系数必须单独为零:
-	\[
-	[L_x,f]=0,\quad [L_y,f]=0,\quad [L_z,f]=0.
-	\]
-
-	因此
-	\[
-	\boxed{[L_i,f]=0,\quad \ii=x,y,z}.
-	\]
-
-	\textbf{逆命题}:若 $[L_i,f]=0$ 对所有 $i$ 成立,则对于任意旋转角 $\phi$ 和方向 $\hat n$,有
-	\[
-	U^\dagger f U = \exp\!\left(\frac{\ii\phi}{\hbar}\hat n\cdot\mathbf L\right) f
-	\exp\!\left(-\frac{\ii\phi}{\hbar}\hat n\cdot\mathbf L\right).
-	\]
-
-	由于 $\mathbf L$ 与 $f$ 对易,指数函数的幂级数展开中每项都与 $f$ 交换,因此
-	\[
-	U^\dagger f U = f\,\exp\!\left(\frac{\ii\phi}{\hbar}\hat n\cdot\mathbf L\right)
-	\exp\!\left(-\frac{\ii\phi}{\hbar}\hat n\cdot\mathbf L\right)=f.
-	\]
-
-	即 $f$ 在所有有穷旋转下保持不变。所以标量算符与角动量各分量对易是其在旋转下保持不变的充要条件。
-	\end{solution}
+\end{solution}
 \end{question}
 
 \begin{question}
+$\mathbf{L}=(L_x,L_y,L_z)$ 为角动量，$\mathbf{V}=(V_x,V_y,V_z)$ 为矢量算符；指标 $i,j,k\in\{x,y,z\}$，重复指标求和。$\epsilon_{ijk}$ 为完全反对称符号，$\epsilon_{xyz}=1$；所用算符均在共同旋转不变定义域上计算。
 从矢量算符的定义
 \[
-[L_i,V_j]=\ii\hbar\epsilon_{\ii jk}V_k
+[L_i,V_j]=\ii\hbar\epsilon_{ijk}V_k
 \]
-出发,求矢量算符绕 $y$ 轴作无穷小旋转时各分量的变化。
+出发,求矢量算符绕 $y$ 轴作无穷小主动旋转时各分量的变化，采用 $V_i\mapsto U^\dagger V_iU$，旋转角 $\delta\phi$ 为实无量纲小量。
 \begin{solution}
-	\textbf{经典无穷小旋转}:绕 $y$ 轴转无穷小角 $\delta\phi$ 时,经典真矢量的变换为:
-	\[
-	\begin{pmatrix}V_x'\\V_y'\\V_z'\end{pmatrix}
-	= \begin{pmatrix}\cos\delta\phi&0&\sin\delta\phi\\0&1&0\\-\sin\delta\phi&0&\cos\delta\phi\end{pmatrix}
-	\begin{pmatrix}V_x\\V_y\\V_z\end{pmatrix}
-	\approx \begin{pmatrix}V_x + \delta\phi\,V_z\\V_y\\V_z - \delta\phi\,V_x\end{pmatrix}+O(\delta\phi^2).
-	\]
-
-	\textbf{量子力学中的旋转}:在量子力学中,绕 $y$ 轴旋转 $\delta\phi$ 的算符为
-	\[
-	U = 1 - \frac{\ii}{\hbar}\delta\phi\,L_y + O(\delta\phi^2).
-	\]
-
-	矢量算符 $\mathbf V$ 在旋转下的变换由下式给出:
-	\[
-	V_i' = U^\dagger V_i U.
-	\]
-
-	代入 $U$ 和 $U^\dagger$ 并展开到一阶:
-	\[
-	V_i' = \left(1+\frac{\ii}{\hbar}\delta\phi\,L_y\right) V_i \left(1-\frac{\ii}{\hbar}\delta\phi\,L_y\right) + O(\delta\phi^2)
-	= V_i + \frac{\ii}{\hbar}\delta\phi\,[L_y,V_i] + O(\delta\phi^2).
-	\]
-
-	\textbf{利用矢量算符对易关系}:矢量算符的定义是对易关系
-	\[
-	[L_i,V_j] = \ii\hbar\epsilon_{\ii jk}V_k.
-	\]
-
-	分别计算各分量:
-	\begin{itemize}
-	\item 对于 $\ii=x$:
-	\[
-	[L_y,V_x] = \ii\hbar\epsilon_{yxz}V_z = \ii\hbar(-\epsilon_{xyz})V_z = -\ii\hbar V_z,
-	\]
-	代入得
-	\[
-	V_x' = V_x + \frac{\ii}{\hbar}\delta\phi(-\ii\hbar V_z) = V_x + \delta\phi\,V_z.
-	\]
-
-	\item 对于 $\ii=y$:
-	\[
-	[L_y,V_y] = \ii\hbar\epsilon_{yyz}V_z = 0,
-	\]
-	所以 $V_y' = V_y$。
-
-	\item 对于 $\ii=z$:
-	\[
-	[L_y,V_z] = \ii\hbar\epsilon_{yzx}V_x = \ii\hbar\epsilon_{xyz}V_x = \ii\hbar V_x,
-	\]
-	代入得
-	\[
-	V_z' = V_z + \frac{\ii}{\hbar}\delta\phi(\ii\hbar V_x) = V_z - \delta\phi\,V_x.
-	\]
-	\end{itemize}
-
-	因此量子变换与经典结果完全一致:
-	\[
-	\boxed{V_x' = V_x + \delta\phi\,V_z,\quad V_y' = V_y,\quad V_z' = V_z - \delta\phi\,V_x}.
-	\]
-
-	这验证了矢量算符的对易关系 $[L_i,V_j]=\ii\hbar\epsilon_{\ii jk}V_k$ 确实给出了正确的旋转变换律。
-	\end{solution}
+取 $U=\ee^{-\ii\delta\phi L_y/\hbar}$、$V_i'=U^\dagger V_iU$。到一阶有
+\[
+V_i'=V_i+\frac{\ii\delta\phi}{\hbar}[L_y,V_i]+O(\delta\phi^2).
+\]
+利用 $[L_y,V_x]=-\ii\hbar V_z$、$[L_y,V_y]=0$、$[L_y,V_z]=\ii\hbar V_x$，得
+\[
+V_x'=V_x+\delta\phi V_z,\qquad V_y'=V_y,\qquad
+V_z'=V_z-\delta\phi V_x
+\]
+（以上均略去 $O(\delta\phi^2)$）。
+\end{solution}
 \end{question}
 
 \begin{question}
-考虑绕 $y$ 轴的无穷小旋转作用在角动量本征态 $|\ell m\rangle$ 上。利用 $L_y=(L_+-L_-)/(2\ii)$,证明旋转只把 $m$ 与 $m\pm1$ 的态混合,并写出一阶表达式。
+$\mathbf{L}$ 为角动量，$L^2=L_x^2+L_y^2+L_z^2$，$L_\pm=L_x\pm\ii L_y$；$I$ 为恒等算符。正交归一基 $\ket{\ell m}$ 是 $L^2,L_z$ 的共同本征基，本征值依次为 $\hbar^2\ell(\ell+1),\hbar m$。
+取 $\ell=0,1,\ldots$、$m=-\ell,\ldots,\ell$，小转角 $\epsilon$ 为无量纲实数。
+
+考虑绕 $y$ 轴的无穷小旋转作用在角动量本征态 $\ket{\ell m}$ 上。利用 $L_y=(L_+-L_-)/(2\ii)$,证明旋转只把 $m$ 与 $m\pm1$ 的态混合,并写出一阶表达式。
 \begin{solution}
-	\textbf{无穷小旋转算符}:绕 $y$ 轴旋转无穷小角 $\epsilon$ 的幺正算符为
-	\[
-	R_y(\epsilon)=1-\frac{\ii\epsilon}{\hbar}L_y + O(\epsilon^2).
-	\]
-
-	\textbf{$L_y$ 的升降算符表示}:角动量算符 $L_y$ 可用升降算符 $L_\pm = L_x\pm\ii L_y$ 表示:
-	\[
-	L_y = \frac{L_+ - L_-}{2\ii}.
-	\]
-
-	升降算符对 $|\ell m\rangle$ 的作用为
-	\[
-	L_\pm|\ell m\rangle = \hbar\sqrt{\ell(\ell+1)-m(m\pm1)}\,|\ell,m\pm1\rangle.
-	\]
-
-	\textbf{计算 $R_y(\epsilon)$ 对 $|\ell m\rangle$ 的作用}:
-	\[
-	R_y(\epsilon)|n\ell m\rangle = |n\ell m\rangle - \frac{\ii\epsilon}{\hbar}L_y|n\ell m\rangle + O(\epsilon^2)
-	= |n\ell m\rangle - \frac{\ii\epsilon}{\hbar}\cdot\frac{L_+-L_-}{2\ii}|n\ell m\rangle + O(\epsilon^2).
-	\]
-
-	化简系数:$-\frac{\ii\epsilon}{\hbar}\cdot\frac{1}{2\ii} = -\frac{\epsilon}{2\hbar}$,所以
-	\[
-	R_y(\epsilon)|n\ell m\rangle = |n\ell m\rangle - \frac{\epsilon}{2\hbar}\,L_+|n\ell m\rangle + \frac{\epsilon}{2\hbar}\,L_-|n\ell m\rangle + O(\epsilon^2).
-	\]
-
-	代入 $L_\pm$ 的作用:
-	\[
-	R_y(\epsilon)|n\ell m\rangle = |n\ell m\rangle
-	- \frac{\epsilon}{2}\sqrt{\ell(\ell+1)-m(m+1)}\,|n\ell,m+1\rangle
-	+ \frac{\epsilon}{2}\sqrt{\ell(\ell+1)-m(m-1)}\,|n\ell,m-1\rangle
-	+ O(\epsilon^2).
-	\]
-
-	\textbf{简化记号和选择定则}:定义系数
-	\[
-	C_m^\pm = \sqrt{\ell(\ell+1)-m(m\pm1)}.
-	\]
-
-	则
-	\[
-	R_y(\epsilon)|n\ell m\rangle = |n\ell m\rangle
-	- \frac{\epsilon}{2}C_m^+|n\ell,m+1\rangle
-	+ \frac{\epsilon}{2}C_m^-|n\ell,m-1\rangle + O(\epsilon^2).
-	\]
-
-	因此旋转算符的 $D$ 矩阵元 $D^{( \ell)}_{m'm}(R_y(\epsilon)) = \langle \ell m'|R_y(\epsilon)|\ell m\rangle$ 只有以下非零一阶项:
-	\[
-	D_{mm}^{( \ell)} = 1,\quad
-	D_{m+1,m}^{( \ell)} = -\frac{\epsilon}{2}C_m^+,\quad
-	D_{m-1,m}^{( \ell)} = +\frac{\epsilon}{2}C_m^-,
-	\]
-	且 $n,\ell$ 量子数不变。
-
-	这表明绕 $y$ 轴的无穷小旋转只混合 $m$ 与 $m\pm1$ 的态,且系数由 Clebsch--Gordan 型系数 $\sqrt{\ell(\ell+1)-m(m\pm1)}$ 给出:
-	\[
-	\boxed{R_y(\epsilon)|n\ell m\rangle = |n\ell m\rangle
-	- \frac{\epsilon}{2}\sqrt{\ell(\ell+1)-m(m+1)}|n\ell,m+1\rangle
-	+ \frac{\epsilon}{2}\sqrt{\ell(\ell+1)-m(m-1)}|n\ell,m-1\rangle}.
-	\]
-	\end{solution}
+将 $L_y$ 代入 $U_y(\epsilon)=I-\ii\epsilon L_y/\hbar+O(\epsilon^2)$，得
+\[
+U_y(\epsilon)=I-\frac{\epsilon}{2\hbar}L_++\frac{\epsilon}{2\hbar}L_-+O(\epsilon^2).
+\]
+由 $[L_z,L_\pm]=\pm\hbar L_\pm$，升降算符只连接相邻 $m$；其范数平方由 $L_\mp L_\pm=L^2-L_z^2\mp\hbar L_z$ 给出 $\hbar^2[\ell(\ell+1)-m(m\pm1)]$。选相邻态相位使系数为非负实数，代入得
+\[
+\begin{aligned}
+U_y(\epsilon)\ket{\ell m}={}&\ket{\ell m}
+-\frac{\epsilon}{2}\sqrt{\ell(\ell+1)-m(m+1)}\ket{\ell,m+1}\\
+&+\frac{\epsilon}{2}\sqrt{\ell(\ell+1)-m(m-1)}\ket{\ell,m-1}
++O(\epsilon^2).
+\end{aligned}
+\]
+因此只有相邻的 $m$ 态在一阶混合，$\ell$ 不变；在最高、最低权处，相应越界项的系数为零。
+\end{solution}
 \end{question}
 
 \begin{question}
-一维自由粒子哈密顿量 $H=p^2/(2m)$ 同时具有平移和宇称对称性。
+在全直线上取位置 $x$、动量 $p=-\ii\hbar\partial_x$、质量 $m>0$。平移长度为 $a\in\mathbb{R}$，$T(a)=\exp(-\ii ap/\hbar)$、$T(a)\psi(x)=\psi(x-a)$，宇称为 $\Pi\psi(x)=\psi(-x)$。一维自由粒子哈密顿量 $H=p^2/(2m)$ 同时具有平移和宇称对称性。
 \begin{enumerate}
 \item 证明平移算符与宇称算符一般不对易。
 \item 从动量本征态和宇称本征态两种角度解释自由粒子能谱的二重简并。
 \end{enumerate}
 \begin{solution}
-	\textbf{(a) 平移与宇称不对易}:先证明 $\Pi T(a)\Pi = T(-a)$。考虑任意波函数 $\psi(x)$:
-	\[
-	(\Pi T(a)\Pi\psi)(x) = \Pi T(a)\psi(-x) = \Pi\psi(-x-a) = \psi(x+a) = T(-a)\psi(x).
-	\]
-
-	因此 $\Pi T(a)\Pi = T(-a)$,即 $\Pi T(a) = T(-a)\Pi$。若 $T(a)$ 与 $\Pi$ 对易,应满足 $\Pi T(a) = T(a)\Pi$,但这里得到的是 $T(-a)$,除非 $a=0$,否则 $T(a)\neq T(-a)$。所以一般不对易:
-	\[
-	\boxed{[T(a),\Pi]\neq0\quad (a\neq0)}.
-	\]
-
-	\textbf{(b) 自由粒子的能谱简并}:自由粒子哈密顿量 $H=p^2/(2m)$ 同时与 $T(a)$ 和 $\Pi$ 对易:
-	\[
-	[H,T(a)]=0,\qquad [H,\Pi]=0.
-	\]
-
-	但从 (a) 知 $T(a)$ 与 $\Pi$ 本身不对易,这意味着哈密顿量的本征态可以同时是 $T(a)$ 的本征态或是 $\Pi$ 的本征态,但不能同时是两者的本征态(除非偶然)。这导致了能谱的简并。
-
-	\textbf{动量本征态视角}:动量本征态 $|p\rangle$ 满足 $H|p\rangle=\frac{p^2}{2m}|p\rangle$。态 $|-p\rangle$ 有相同的能量 $E=p^2/(2m)$。宇称算符 $\Pi$ 的作用为
-	\[
-	\Pi|p\rangle = |-p\rangle,
-	\]
-	即宇称把动量本征态 $|p\rangle$ 映射到同能量的不同本征态 $|-p\rangle$。只要 $p\neq0$,$|p\rangle$ 与 $|-p\rangle$ 是正交的不同态,这就构成了二重简并($p=0$ 时无简并)。
-
-	\textbf{宇称本征态视角}:取宇称本征态:
-	\[
-	\psi_+(x)=\cos(px/\hbar),\qquad \psi_-(x)=\sin(px/\hbar),
-	\]
-	分别对应偶宇称和奇宇称。容易验证
-	\[
-	-\frac{\hbar^2}{2m}\psi_+''(x)=\frac{p^2}{2m}\psi_+(x),\qquad
-	-\frac{\hbar^2}{2m}\psi_-''(x)=\frac{p^2}{2m}\psi_-(x),
-	\]
-	两者能量相同。平移算符 $T(a)$ 作用在它们上会产生混合:
-	\[
-	T(a)\psi_+(x)=\psi_+(x-a)=\cos\left(\frac{p(x-a)}{\hbar}\right)
-	=\cos\frac{px}{\hbar}\cos\frac{pa}{\hbar}+\sin\frac{px}{\hbar}\sin\frac{pa}{\hbar},
-	\]
-	即平移将 $\psi_+$ 和 $\psi_-$ 线性混合。
-
-	因此,自由粒子的能谱除了 $p=0$ 外都是二重简并的,这一简并源于平移对称性和宇称对称性的共同存在但两者本身不对易——对称操作将某一本征态映射为同能量的不同本征态。
-	\end{solution}
+\begin{enumerate}
+\item 由 $\Pi p\Pi=-p$，
+\[
+\Pi T(a)\Pi=\ee^{+\ii ap/\hbar}=T(-a).
+\]
+在整条实线上，非零 $a$ 的 $T(a)$ 与 $T(-a)$ 不是同一算符，故平移与宇称一般不对易。
+\item 对 $E>0$，$p=\pm\sqrt{2mE}$ 给出两个独立的广义动量本征态，宇称将二者互换。等价的宇称基为 $\cos(kx)$、$\sin(kx)$，$k=\sqrt{2mE}/\hbar$，两者分别为偶、奇函数且能量相同。平移在该二维能量子空间内作用为
+\[
+\begin{aligned}
+T(a)\cos kx&=\cos ka\cos kx+\sin ka\sin kx,\\
+T(a)\sin kx&=-\sin ka\cos kx+\cos ka\sin kx.
+\end{aligned}
+\]
+故两个描述只是同一简并子空间的不同基。$p=0$ 时正负动量重合，不产生二重性；整线平面波按连续谱归一化处理。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
-对任意矢量算符 $\mathbf V$ 定义
+以 $\mathbf{L}$ 为轨道角动量算符，$L^2=L_x^2+L_y^2+L_z^2$，$L_\pm=L_x\pm\ii L_y$。正交归一态 $\ket{\ell m}$ 满足 $L^2\ket{\ell m}=\hbar^2\ell(\ell+1)\ket{\ell m}$、$L_z\ket{\ell m}=\hbar m\ket{\ell m}$，其中 $\ell=0,1,\ldots$，$m=-\ell,\ldots,\ell$；带撇的量子数遵循同样约定。指标 $i,j,k$ 取 $x,y,z$，重复指标求和，$\epsilon_{ijk}$ 为 $\epsilon_{xyz}=1$ 的完全反对称符号。所有对易式均在共同不变定义域上成立。
+对任意矢量算符 $\mathbf{V}$ 定义
 \[
 V_\pm=V_x\pm\ii V_y.
 \]
 \begin{enumerate}
-\item 利用 $[L_i,V_j]=\ii\hbar\epsilon_{\ii jk}V_k$ 推导 $V_\pm,V_z$ 与 $L_z,L^2$ 的有关对易关系。
-\item 说明 $V_q$ 对角动量量子数 $m$ 与 $\ell$ 的选择定则。
+\item 利用 $[L_i,V_j]=\ii\hbar\epsilon_{ijk}V_k$ 推导 $V_\pm,V_z$ 与 $L_z,L^2$ 的有关对易关系。
+\item 以 $q=0,\pm1$ 标记球分量，说明它们对角动量量子数 $m$ 与 $\ell$ 的选择定则。
 \end{enumerate}
 \begin{solution}
-	\textbf{(a) 球分量 $V_\pm,V_z$ 与 $L_z$ 的对易关系}:定义 $V_\pm = V_x \pm \ii V_y$。矢量算符定义 $[L_i,V_j]=\ii\hbar\epsilon_{\ii jk}V_k$。
-
-	计算 $[L_z,V_\pm]$:
-	\[
-	[L_z,V_\pm] = [L_z,V_x\pm\ii V_y] = [L_z,V_x]\pm\ii[L_z,V_y].
-	\]
-
-	由定义 $[L_z,V_x]=\ii\hbar\epsilon_{zxy}V_y = \ii\hbar V_y$,$[L_z,V_y]=\ii\hbar\epsilon_{zyx}V_x = -\ii\hbar V_x$,代入得
-	\[
-	[L_z,V_\pm] = \ii\hbar V_y \pm \ii(-\ii\hbar V_x) = \ii\hbar V_y \pm \hbar V_x.
-	\]
-
-	对 $V_+$(取 $+$ 号):
-	\[
-	[L_z,V_+] = \ii\hbar V_y + \hbar V_x = \hbar(V_x+\ii V_y) = \hbar V_+.
-	\]
-
-	对 $V_-$(取 $-$ 号):
-	\[
-	[L_z,V_-] = \ii\hbar V_y - \hbar V_x = -\hbar(V_x-\ii V_y) = -\hbar V_-.
-	\]
-
-	因此
-	\[
-	[L_z,V_\pm] = \pm\hbar V_\pm,\qquad [L_z,V_z]=0.
-	\]
-
-	\textbf{与 $L^2$ 的对易关系}:由于 $\mathbf V$ 是矢量算符,$[L^2,V_i]=2\ii\hbar\epsilon_{\ii jk}L_jV_k + 2\hbar^2 V_i$,但更简洁地,利用球张量方法可知 $V_q$($q=0,\pm1$)是 rank-1 球张量的分量,其与 $L^2$ 的对易关系给出
-	\[
-	[L^2,V_q] = 2\hbar^2 V_q + 2\ii\hbar\epsilon_{\ii jk}L_jV_k\delta_{qi} \text{ (需要对角化处理)}.
-	\]
-
-	更直接地,通过考虑矩阵元可知 $V_q$ 可将 $\ell$ 变为 $\ell,\ell\pm1$。
-
-	\textbf{(b) 选择定则}:由 $[L_z,V_q]=q\hbar V_q$($q=0,\pm1$),取矩阵元:
-	\[
-	\langle \ell'm'|[L_z,V_q]|\ell m\rangle = q\hbar\langle \ell'm'|V_q|\ell m\rangle.
-	\]
-
-	左边展开:
-	\[
-	\langle \ell'm'|L_zV_q - V_qL_z|\ell m\rangle
-	= \hbar m'\langle \ell'm'|V_q|\ell m\rangle - \hbar m\langle \ell'm'|V_q|\ell m\rangle
-	= \hbar(m'-m)\langle \ell'm'|V_q|\ell m\rangle.
-	\]
-
-	因此
-	\[
-	\hbar(m'-m)\langle \ell'm'|V_q|\ell m\rangle = q\hbar\langle \ell'm'|V_q|\ell m\rangle,
-	\]
-	所以非零矩阵元满足
-	\[
-	m' - m = q.
-	\]
-
-	\noindent 即 $V_\pm$ 将 $m$ 变为 $m\pm1$($q=\pm1$),$V_z$ 保持 $m$ 不变($q=0$)。
-
-	对于 $\ell$ 的选择定则,由 $[L^2,[L^2,V_q]]$ 或 Wigner--Eckart 定理可得 $\ell' = \ell,\ell\pm1$。对位置算符 $\mathbf r$(真矢量),结合宇称选择定则 $\eta_f\eta_Q\eta_i=1$,其中 $\eta_\mathbf r=-1$、$\eta_i=(-1)^\ell$、$\eta_f=(-1)^{\ell'}$,得
-	\[
-	(-1)^{\ell'+\ell+1}=1 \quad\Longrightarrow\quad \ell'+\ell \text{ 为奇数},
-	\]
-	这排除了 $\ell'=\ell$(因为 $\ell'+\ell$ 为偶数),故 $\Delta\ell = \pm1$。
-
-	总结选择定则:
-	\[
-	\boxed{m' = m+q,\quad \ell' = \ell\pm1\ (\text{对位置算符})}.
-	\]
-	\end{solution}
+\begin{enumerate}
+\item 由笛卡尔分量的对易关系，
+\[
+[L_z,V_\pm]=\pm\hbar V_\pm,\qquad [L_z,V_z]=0.
+\]
+又
+\[
+\begin{aligned}
+[L^2,V_i]&=\ii\hbar\sum_{j,k}\epsilon_{jik}(L_jV_k+V_kL_j)\\
+&=2\ii\hbar\sum_{j,k}\epsilon_{jik}V_kL_j
+-\hbar^2\sum_{j,k,a}\epsilon_{jik}\epsilon_{jka}V_a\\
+&=2\ii\hbar(\mathbf{V}\times\mathbf{L})_i+2\hbar^2V_i,
+\end{aligned}
+\]
+第二步使用 $L_jV_k=V_kL_j+\ii\hbar\epsilon_{jka}V_a$；第三步用 $\sum_{j,k}\epsilon_{jik}\epsilon_{jka}=-2\delta_{ia}$，其中 $\delta_{ia}$ 为 Kronecker 符号。因此
+\[
+\begin{aligned}
+[L^2,V_z]&=2\hbar^2V_z+\hbar(V_-L_+-V_+L_-),\\
+[L^2,V_\pm]&=2\hbar^2V_\pm\pm2\hbar(V_\pm L_z-V_zL_\pm).
+\end{aligned}
+\]
+\item 对 $[L_z,V_\pm]$ 取矩阵元，得 $[m'-m\mp1]\mel{\ell'm'}{V_\pm}{\ell m}=0$；$V_z$ 则要求 $m'=m$。
+定义规范球分量 $T_0=V_z$、$T_{\pm1}=\mp V_\pm/\sqrt2$。对它们作用后的矢量，有
+\[
+ L_i(T_q\ket{\ell m})=[L_i,T_q]\ket{\ell m}+T_qL_i\ket{\ell m}.
+\]
+第一项旋转三个球分量，第二项旋转原角动量态，因此所得空间只含角动量 $1$ 与 $\ell$ 相加产生的表示。
+对 $\ell\ge1$，从唯一最高权 $\ell+1$ 连续下降，得到 $2\ell+3$ 维表示；其正交补旋转不变，再依次从最高权 $\ell$ 和 $\ell-1$ 下降，得到 $2\ell+1$ 维与 $2\ell-1$ 维表示，恰好用尽 $3(2\ell+1)$ 维。$\ell=0$ 时仅有角动量 $1$。所以非零矩阵元还须满足
+\[
+|\ell-1|\le\ell'\le\ell+1,
+\qquad m'=m+q.
+\]
+特别地 $\ell=0\to\ell'=0$ 不允许。对位置算符还要用奇宇称条件，进一步得到 $\ell'=\ell\pm1$。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
+设 $\mathbf{L}$ 为轨道角动量，$L^2=\sum_{i=x,y,z}L_i^2$。$\ket{\ell m}$ 为归一化的 $L^2,L_z$ 共同本征态，本征值依次为 $\hbar^2\ell(\ell+1),\hbar m$，其中 $\ell=0,1,\ldots$、$m=-\ell,\ldots,\ell$，带撇指标同理。假定下述算符及其乘积在这些态上有定义。
 证明若标量算符 $f$ 满足 $[L_z,f]=0$ 和 $[L^2,f]=0$,则其在角动量本征态之间的矩阵元只能在 $m'=m$ 且 $\ell'=\ell$ 时非零。
 \begin{solution}
-	\textbf{标量算符的选择定则}:标量算符 $f$ 满足 $[L_z,f]=0$ 和 $[L^2,f]=0$。考虑其在角动量本征态之间的矩阵元:
-	\[
-	\langle \ell'm'|f|\ell m\rangle.
-	\]
-
-	\textbf{第一步:$m$ 的选择定则}。由 $[L_z,f]=0$,取矩阵元:
-	\[
-	0 = \langle \ell'm'|[L_z,f]|\ell m\rangle
-	= \langle \ell'm'|L_z f - f L_z|\ell m\rangle.
-	\]
-
-	$L_z$ 向右作用在 $|\ell m\rangle$ 上得 $\hbar m|\ell m\rangle$,向左作用在 $\langle\ell'm'|$ 上得 $\hbar m'\langle\ell'm'|$(因为 $L_z$ 是厄米算符):
-	\[
-	0 = \hbar m'\langle\ell'm'|f|\ell m\rangle - \hbar m\langle\ell'm'|f|\ell m\rangle
-	= \hbar(m'-m)\langle\ell'm'|f|\ell m\rangle.
-	\]
-
-	若矩阵元非零,则必须 $m'-m=0$,即
-	\[
-	\boxed{m' = m}.
-	\]
-
-	\textbf{第二步:$\ell$ 的选择定则}。由 $[L^2,f]=0$,取矩阵元:
-	\[
-	0 = \langle \ell'm'|[L^2,f]|\ell m\rangle
-	= \langle\ell'm'|L^2 f - f L^2|\ell m\rangle.
-	\]
-
-	$L^2$ 作用:
-	\[
-	L^2|\ell m\rangle = \hbar^2\ell(\ell+1)|\ell m\rangle,
-	\qquad
-	\langle\ell'm'|L^2 = \hbar^2\ell'(\ell'+1)\langle\ell'm'|.
-	\]
-
-	代入得
-	\[
-	0 = \hbar^2\ell'(\ell'+1)\langle\ell'm'|f|\ell m\rangle
-	- \hbar^2\ell(\ell+1)\langle\ell'm'|f|\ell m\rangle
-	= \hbar^2[\ell'(\ell'+1)-\ell(\ell+1)]\langle\ell'm'|f|\ell m\rangle.
-	\]
-
-	若矩阵元非零,则必须 $\ell'(\ell'+1)=\ell(\ell+1)$,即
-	\[
-	\boxed{\ell' = \ell}.
-	\]
-
-	\textbf{结论}:标量算符 $f$ 在角动量本征态之间的矩阵元只能在 $m'=m$ 且 $\ell'=\ell$ 时非零:
-	\[
-	\boxed{\langle \ell'm'|f|\ell m\rangle \propto \delta_{\ell'\ell}\delta_{m'm}}.
-	\]
-
-	这意味着标量算符不改变角动量量子数——这是旋转对称性的直接结果。
-	\end{solution}
+记 $F=\mel{\ell'm'}{f}{\ell m}$。分别对两个对易关系取矩阵元，得
+\[
+0=\mel{\ell'm'}{[L_z,f]}{\ell m}=\hbar(m'-m)F,
+\]
+\[
+0=\mel{\ell'm'}{[L^2,f]}{\ell m}
+=\hbar^2[\ell'(\ell'+1)-\ell(\ell+1)]F.
+\]
+由于 $\ell,\ell'\ge0$，函数 $\ell(\ell+1)$ 严格递增，故 $F\ne0$ 必须同时满足 $m'=m$、$\ell'=\ell$。
+\end{solution}
 \end{question}
 
 \begin{question}
+以 $\mathbf{r}=(x,y,z)$ 表示电子相对固定核的位置。$\psi_{n\ell m}$ 是归一化氢原子空间轨道，$n,\ell,m$ 依次为主量子数、轨道角量子数和磁量子数；宇称算符定义为 $(\Pi f)(\mathbf{r})=f(-\mathbf{r})$，轨道满足 $\Pi\psi_{n\ell m}=(-1)^\ell\psi_{n\ell m}$。
 电子处于氢原子态
 \[
-\psi={1\over\sqrt2}\left(\psi_{211}+\psi_{21,-1}\right).
+\psi=\frac{1}{\sqrt2}\left(\psi_{211}+\psi_{21,-1}\right).
 \]
-利用选择定则或直接计算,求 $\langle\mathbf r\rangle$。
+利用选择定则或直接计算,求 $\langle\mathbf{r}\rangle$。
 \begin{solution}
-	\textbf{态的描述}:电子处于如下叠加态:
-	\[
-	\psi = \frac{1}{\sqrt{2}}\big(\psi_{211}+\psi_{21,-1}\big),
-	\]
-	其中 $\psi_{n\ell m}=\psi_{21,\pm1}$ 对应氢原子 $n=2,\ell=1,m=\pm1$ 的态。
-
-	\textbf{方法一:宇称选择定则} 位置算符 $\mathbf r$ 是真矢量,其各分量在宇称变换下变号,宇称 $\eta_\mathbf r=-1$。给定的态中 $\psi_{21,\pm1}$ 的宇称为 $\eta=(-1)^\ell=(-1)^1=-1$(奇宇称)。
-
-	考虑 $\langle \mathbf r\rangle = \langle \psi|\mathbf r|\psi\rangle$ 的 $z$ 分量:
-	\[
-	\langle z\rangle = \frac12\big(\langle\psi_{211}|z|\psi_{211}\rangle
-	+ \langle\psi_{211}|z|\psi_{21,-1}\rangle
-	+ \langle\psi_{21,-1}|z|\psi_{211}\rangle
-	+ \langle\psi_{21,-1}|z|\psi_{21,-1}\rangle\big).
-	\]
-
-	四个矩阵元中,对角元 $\langle\psi_{21,\pm1}|z|\psi_{21,\pm1}\rangle$ 含初末态同为奇宇称,算符为奇宇称,总宇称为 $(-1)\times(-1)\times(-1) = -1$,积分必须为零。
-
-	交叉项 $\langle\psi_{211}|z|\psi_{21,-1}\rangle$ 中,$z$ 是 $q=0$ 的球张量分量,由选择定则 $m'=m$,这里 $m=1$ 而 $m'=-1$,$m'\neq m$,故矩阵元也为零。类似地 $\langle\psi_{21,-1}|z|\psi_{211}\rangle=0$。
-
-	同理 $\langle x\rangle$ 和 $\langle y\rangle$ 也为零。因此
-	\[
-	\boxed{\langle \mathbf r\rangle = 0}.
-	\]
-
-	\textbf{方法二:维格纳--埃卡特定理} 位置算符的球分量 $r_q$($q=0,\pm1$)是 rank-1 球张量。根据 Wigner--Eckart 定理:
-	\[
-	\langle n\ell m|r_q|n\ell m'\rangle = \langle \ell m';1q|\ell m\rangle\langle n\ell\|r\|n\ell\rangle.
-	\]
-
-	Clebsch--Gordan 系数 $\langle \ell m';1q|\ell m\rangle$ 仅当 $\ell$ 和 $\ell'$ 满足 $\Delta\ell=0,\pm1$ 时才非零,且对 $\ell=\ell'=1$ 时 $\Delta\ell=0$ 是允许的。但这里 $z$ 对应 $q=0$:$\langle 1,m';1,0|1,m\rangle$。由于 $m=m'$ 且 CG 系数对于 $\ell=1$ 且 $\ell'=1$ 的 $q=0$ 情况为:
-	\[
-	\langle 1,m;1,0|1,m\rangle = \frac{m}{\sqrt{2}},
-	\]
-	但该矩阵元还需乘以径向约化矩阵元 $\langle n\ell\|r\|n\ell\rangle$。对于该叠加态,$m=1$ 的 $\langle z\rangle$ 从对角元看确实可以通过 CG 系数非零,但实际上还需要考虑宇称选择定则:位置算符是真矢量(奇宇称),而 $\ell=\ell'=1$ 时 $\Delta\ell=0$ 被宇称排除(前面推导的 $\ell'+\ell$ 为奇数条件)。因此 $\langle n\ell\|r\|n\ell\rangle = 0$。
-
-	综上,位置期望值为零:
-	\[
-	\boxed{\langle \mathbf r\rangle = \vec 0}.
-	\]
-	\end{solution}
+两个分量均有 $\ell=1$，所以它们的叠加态仍满足 $\Pi\ket{\psi}=-\ket{\psi}$。位置算符为奇宇称，故对每个分量 $r_i$，
+\[
+\mel{\psi}{r_i}{\psi}
+=\mel{\psi}{\Pi(\Pi r_i\Pi)\Pi}{\psi}
+=-\mel{\psi}{r_i}{\psi}.
+\]
+因此 $\langle\mathbf{r}\rangle=\mathbf{0}$。
+\end{solution}
 \end{question}
 
 \begin{question}
+以 $\mathbf{L}$ 为轨道角动量，$i,j,k=x,y,z$，重复指标求和，$\epsilon_{xyz}=1$ 的 $\epsilon_{ijk}$ 为完全反对称符号。正交归一态 $\ket{\ell m}$ 满足 $L^2\ket{\ell m}=\hbar^2\ell(\ell+1)\ket{\ell m}$、$L_z\ket{\ell m}=\hbar m\ket{\ell m}$，$\ell$ 为非负整数，$m=-\ell,\ldots,\ell$，带撇指标同理。下述算符乘积在共同不变定义域上理解。
+设矢量算符满足 $[L_i,V_j]=\ii\hbar\epsilon_{ijk}V_k$，并定义
+$L_\pm=L_x\pm\ii L_y$、$V_\pm=V_x\pm\ii V_y$。
 \begin{enumerate}
-\item 由矢量算符定义推导 $V_z,V_\pm$ 与 $L_z,L_\pm$ 的六个对易关系。
+\item 由矢量算符定义推导 $V_z,V_\pm$ 与 $L_z,L_\pm$ 的对易关系。
 \item 由这些对易关系推导矢量算符矩阵元的选择定则。
 \end{enumerate}
 \begin{solution}
-	\textbf{(a) 六个对易关系的推导}:矢量算符 $\mathbf V$ 满足 $[L_i,V_j]=\ii\hbar\epsilon_{\ii jk}V_k$。球分量定义为 $V_\pm=V_x\pm\ii V_y$,$V_z$ 不变。
-
-	\textbf{第一组:$L_z$ 与 $V_z,V_\pm$}
-	\begin{itemize}
-	\item $[L_z,V_z]=0$(直接由 $\epsilon_{zzj}=0$ 得到)。
-	\item $[L_z,V_\pm] = [L_z,V_x\pm\ii V_y] = [L_z,V_x]\pm\ii[L_z,V_y]$\\
-	$= \ii\hbar V_y \pm\ii(-\ii\hbar V_x) = \ii\hbar V_y\pm\hbar V_x$。\\
-	$V_+$ 时取 $+$ 号:$[L_z,V_+]=\hbar(V_x+\ii V_y)=\hbar V_+$。\\
-	$V_-$ 时取 $-$ 号:$[L_z,V_-]=-\hbar(V_x-\ii V_y)=-\hbar V_-$。
-	\end{itemize}
-
-	\textbf{第二组:$L_\pm$ 与 $V_z$}
-	$L_\pm = L_x\pm\ii L_y$。计算 $[L_\pm,V_z]$:
-	\[
-	[L_\pm,V_z] = [L_x,V_z]\pm\ii[L_y,V_z].
-	\]
-	由矢量算符定义:
-	$[L_x,V_z]=\ii\hbar\epsilon_{xzy}V_y = -\ii\hbar V_y$,
-	$[L_y,V_z]=\ii\hbar\epsilon_{yzx}V_x = \ii\hbar V_x$。
-	代入得
-	\[
-	[L_\pm,V_z] = -\ii\hbar V_y \pm\ii(\ii\hbar V_x) = -\ii\hbar V_y \mp\hbar V_x.
-	\]
-	$L_+$ 时取 $+$:$[L_+,V_z] = -\hbar(V_x+\ii V_y) = -\hbar V_+$。\\
-	$L_-$ 时取 $-$:$[L_-,V_z] = \hbar(V_x-\ii V_y) = \hbar V_-$。
-	即
-	\[
-	[L_\pm,V_z] = \mp\hbar V_\pm.
-	\]
-
-	\textbf{第三组:$L_\pm$ 与 $V_\pm$} 先计算 $[L_+,V_+]$:
-	\[
-	[L_+,V_+] = [L_x+\ii L_y, V_x+\ii V_y]
-	= [L_x,V_x] + \ii[L_x,V_y] + \ii[L_y,V_x] - [L_y,V_y].
-	\]
-	逐个计算:
-	$[L_x,V_x]=0$($\epsilon_{xxj}=0$),
-	$[L_x,V_y]=\ii\hbar\epsilon_{xyz}V_z = \ii\hbar V_z$,
-	$[L_y,V_x]=\ii\hbar\epsilon_{yxz}V_z = -\ii\hbar V_z$,
-	$[L_y,V_y]=0$。
-	所以
-	\[
-	[L_+,V_+] = 0 + \ii(\ii\hbar V_z) + \ii(-\ii\hbar V_z) - 0 = -\hbar V_z + \hbar V_z = 0.
-	\]
-
-	类似地 $[L_-,V_-]=0$。
-
-	\textbf{第四组:$L_\pm$ 与 $V_\mp$} 计算 $[L_+,V_-]$:
-	\[
-	[L_+,V_-] = [L_x+\ii L_y, V_x-\ii V_y]
-	= [L_x,V_x] -\ii[L_x,V_y] +\ii[L_y,V_x] + [L_y,V_y].
-	\]
-	代入各对易子:
-	$[L_x,V_x]=0$,$[L_x,V_y]=\ii\hbar V_z$,$[L_y,V_x]=-\ii\hbar V_z$,$[L_y,V_y]=0$,
-	得
-	\[
-	[L_+,V_-] = 0 - \ii(\ii\hbar V_z) + \ii(-\ii\hbar V_z) + 0 = \hbar V_z + \hbar V_z = 2\hbar V_z.
-	\]
-
-	类似地 $[L_-,V_+] = -2\hbar V_z$。
-
-	总结六个对易关系:
-	\[
-	\boxed{
-	\begin{aligned}
-	[L_z,V_z] &= 0, \\
-	[L_z,V_\pm] &= \pm\hbar V_\pm, \\
-	[L_\pm,V_z] &= \mp\hbar V_\pm, \\
-	[L_\pm,V_\mp] &= \pm 2\hbar V_z, \\
-	[L_\pm,V_\pm] &= 0.
-	\end{aligned}}
-	\]
-
-	\textbf{(b) 选择定则}:将这些对易关系夹在 $\langle\ell'm'|$ 和 $|\ell m\rangle$ 之间。以 $[L_z,V_\pm]=\pm\hbar V_\pm$ 为例:
-	\[
-	\langle\ell'm'|L_zV_\pm - V_\pm L_z|\ell m\rangle = \pm\hbar\langle\ell'm'|V_\pm|\ell m\rangle.
-	\]
-
-	左边:
-	$\hbar m'\langle\ell'm'|V_\pm|\ell m\rangle - \hbar m\langle\ell'm'|V_\pm|\ell m\rangle = \hbar(m'-m)\langle\ell'm'|V_\pm|\ell m\rangle$。
-
-	因此 $(m'-m\mp1)\langle\ell'm'|V_\pm|\ell m\rangle=0$,故 $V_\pm$ 要求 $m'=m\pm1$,$V_z$ 要求 $m'=m$。
-
-	其余对易关系给出矩阵元之间的比例关系(如 CG 系数之比),最终导向 Wigner--Eckart 定理。
-	\end{solution}
+\begin{enumerate}
+\item 展开对易子，例如
+\[
+[L_+,V_z]=[L_x,V_z]+\ii[L_y,V_z]
+=-\ii\hbar V_y-\hbar V_x=-\hbar V_+,
+\]
+\[
+[L_+,V_-]=-\ii[L_x,V_y]+\ii[L_y,V_x]=2\hbar V_z.
+\]
+其余分量同样由 $\epsilon_{ijk}$ 收缩得
+\[
+\begin{gathered}
+[L_z,V_z]=0,\qquad [L_z,V_\pm]=\pm\hbar V_\pm,\\
+[L_\pm,V_z]=\mp\hbar V_\pm,\qquad
+[L_\pm,V_\pm]=0,\qquad [L_\pm,V_\mp]=\pm2\hbar V_z.
+\end{gathered}
+\]
+\item 夹在 $\bra{\ell'm'}$、$\ket{\ell m}$ 之间，$L_z$ 对易式给
+\[
+(m'-m)\mel{\ell'm'}{V_z}{\ell m}=0,
+\quad
+(m'-m\mp1)\mel{\ell'm'}{V_\pm}{\ell m}=0.
+\]
+以 $q=-1,0,1$ 标记球分量，范围外的分量取零。将 $T_0=V_z$、$T_{\pm1}=\mp V_\pm/\sqrt2$ 代入后三组关系，得到
+\[
+[L_\pm,T_q]=\hbar\sqrt{2-q(q\pm1)}\,T_{q\pm1}.
+\]
+这与自旋 $1$ 的升降系数完全相同。再用
+$L_i(T_q\ket{\ell m})=[L_i,T_q]\ket{\ell m}+T_qL_i\ket{\ell m}$，可见旋转同时作用于分量指标和态指标，相当于把角动量 $1$ 与 $\ell$ 相加。
+对 $\ell\ge1$，最高权 $\ell+1$ 及其连续下降态给出 $2\ell+3$ 维子空间；在旋转不变的正交补中，最高权依次为 $\ell$、$\ell-1$，分别给出 $2\ell+1$、$2\ell-1$ 维子空间，用尽乘积空间的 $3(2\ell+1)$ 维。$\ell=0$ 时仅有角动量 $1$。
+因此非零矩阵元要求
+\[
+m'=m+q,\qquad |\ell-1|\le\ell'\le\ell+1.
+\]
+这些是必要条件；算符的宇称还可进一步限制允许项。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
+两个角动量算符 $\mathbf{J}_1,\mathbf{J}_2$ 分别作用于张量积空间的两个因子，彼此对易，总角动量为 $\mathbf{J}=\mathbf{J}_1+\mathbf{J}_2$。单因子正交归一态 $\ket{j_i m_i}$ 的 $J_i^2,J_{iz}$ 本征值为 $\hbar^2j_i(j_i+1),\hbar m_i$（$i=1,2$）；耦合态 $\ket{JM}$ 的 $J^2,J_z$ 本征值为 $\hbar^2J(J+1),\hbar M$，$M=-J,\ldots,J$。以下展开系数 $C^{JM}_{j_1m_1j_2m_2}$ 称为 Clebsch--Gordan 系数，耦合态也取正交归一。
+取 $j_1,j_2$ 为非负整数或半整数，$m_i=-j_i,-j_i+1,\ldots,j_i$；总角动量为 $J=|j_1-j_2|,\ldots,j_1+j_2$。
+
 把两个角动量 $j_1,j_2$ 耦合成总角动量 $J$:
 \[
-|JM\rangle=\sum_{m_1,m_2} C^{JM}_{j_1m_1j_2m_2}|j_1m_1\rangle|j_2m_2\rangle.
+\ket{JM}=\sum_{m_1,m_2} C^{JM}_{j_1m_1j_2m_2}\ket{j_1m_1}\ket{j_2m_2}.
 \]
 证明 Clebsch--Gordan 系数非零时必须满足 $M=m_1+m_2$,并推导由升降算符给出的递推关系。
 \begin{solution}
-	\textbf{Clebsch--Gordan 系数定义}:两个角动量 $j_1$、$j_2$ 耦合成总角动量 $J$ 的耦合基为
-	\[
-	|JM\rangle = \sum_{m_1,m_2} C^{JM}_{j_1m_1j_2m_2}\,|j_1m_1\rangle|j_2m_2\rangle,
-	\]
-	其中 $C^{JM}_{j_1m_1j_2m_2}$ 即 Clebsch--Gordan(CG)系数,求和限于 $|m_1|\le j_1$、$|m_2|\le j_2$。
+对耦合展开作用 $J_z=J_{1z}+J_{2z}$，比较正交乘积基的系数，得到
+\[
+[M-(m_1+m_2)]C^{JM}_{j_1m_1j_2m_2}=0.
+\]
 
-	\textbf{$M=m_1+m_2$ 的条件}:将总角动量的 $z$ 分量算符 $J_z = J_{1z}+J_{2z}$ 作用到上式两边。
-
-	左边:
-	\[
-	J_z|JM\rangle = \hbar M|JM\rangle.
-	\]
-
-	右边:
-	\[
-	(J_{1z}+J_{2z})\sum_{m_1,m_2}C^{JM}_{j_1m_1j_2m_2}|j_1m_1\rangle|j_2m_2\rangle
-	= \sum_{m_1,m_2}C^{JM}_{j_1m_1j_2m_2}(\hbar m_1+\hbar m_2)|j_1m_1\rangle|j_2m_2\rangle.
-	\]
-
-	左右相等,比较 $|j_1m_1\rangle|j_2m_2\rangle$ 的系数:
-	\[
-	\hbar M\,C^{JM}_{j_1m_1j_2m_2} = \hbar(m_1+m_2)\,C^{JM}_{j_1m_1j_2m_2},
-	\]
-	即
-	\[
-	(m_1+m_2-M)\,C^{JM}_{j_1m_1j_2m_2}=0.
-	\]
-
-	因此非零 CG 系数必须满足
-	\[
-	\boxed{m_1+m_2 = M}.
-	\]
-
-	\textbf{递推关系的推导}:将总角动量升降算符 $J_\pm = J_{1\pm}+J_{2\pm}$ 作用到耦合基的表达式上。
-
-	左边:
-	\[
-	\begin{aligned}
-	J_\pm|JM\rangle={}&\hbar\sqrt{J(J+1)-M(M\pm1)}\,|J,M\pm1\rangle\\
-	={}&\hbar\sqrt{J(J+1)-M(M\pm1)}\sum_{m_1',m_2'} C^{J,M\pm1}_{j_1m_1'j_2m_2'}|j_1m_1'\rangle|j_2m_2'\rangle>.
-	\end{aligned}
-	\]
-
-	右边:
-	\[
-	\begin{aligned}
-	&(J_{1\pm}+J_{2\pm})\sum_{m_1,m_2}C^{JM}_{j_1m_1j_2m_2}|j_1m_1\rangle|j_2m_2\rangle\\
-	={}&\sum_{m_1,m_2}C^{JM}_{j_1m_1j_2m_2}\Big(
-	\hbar\sqrt{j_1(j_1+1)-m_1(m_1\pm1)}\,|j_1,m_1\pm1\rangle|j_2m_2\rangle\\
-	&\quad+\hbar\sqrt{j_2(j_2+1)-m_2(m_2\pm1)}\,|j_1m_1\rangle|j_2,m_2\pm1\rangle\Big).
-	\end{aligned}
-	\]
-
-	比较两边 $|j_1m_1\rangle|j_2m_2\rangle$ 的系数(注意指标重标定),得到递推关系:
-	\[
-	\begin{aligned}
-	\sqrt{J(J+1)-M(M\pm1)}\,C^{J,M\pm1}_{j_1m_1j_2m_2}={}&
-	\sqrt{j_1(j_1+1)-m_1(m_1\mp1)}\,C^{JM}_{j_1,m_1\mp1,j_2m_2}\\
-	&+\sqrt{j_2(j_2+1)-m_2(m_2\mp1)}\,C^{JM}_{j_1m_1,j_2,m_2\mp1}.
-	\end{aligned}
-	\]
-
-	其中 $M=m_1+m_2$。这个递推关系与归一化条件
-	\[
-	\sum_{m_1,m_2}|C^{JM}_{j_1m_1j_2m_2}|^2 = 1
-	\]
-	以及相位约定(通常取 $C^{JJ}_{j_1Jj_2,J-j_1}$ 为正实数)共同唯一确定所有 CG 系数。
-
-	因此 CG 系数非零需满足 $m_1+m_2=M$(以及三角不等式 $|j_1-j_2|\le J\le j_1+j_2$),并通过递推关系计算:
-	\[
-	\boxed{\begin{aligned}C^{JM}_{j_1m_1j_2m_2}\neq0\;\Longrightarrow\;&m_1+m_2=M,\\&|j_1-j_2|\le J\le j_1+j_2.\end{aligned}}
-	\]
-	\end{solution}
+对任一角动量，$J_\pm=J_x\pm\ii J_y$，由
+\[
+ J_\mp J_\pm=J^2-J_z^2\mp\hbar J_z
+\]
+得 $\|J_\pm\ket{jm}\|^2=\hbar^2[j(j+1)-m(m\pm1)]$。选择相邻态相位使该系数非负，记 $c_j^\pm(m)=\sqrt{j(j+1)-m(m\pm1)}$，便有 $J_\pm\ket{jm}=\hbar c_j^\pm(m)\ket{j,m\pm1}$。再作用 $J_\pm=J_{1\pm}+J_{2\pm}$，对末态乘积基 $\ket{j_1m_1}\ket{j_2m_2}$ 比较系数，得
+\[
+\begin{aligned}
+c_J^\pm(M)C^{J,M\pm1}_{j_1m_1j_2m_2}
+={}&c_{j_1}^{\mp}(m_1)C^{JM}_{j_1,m_1\mp1,j_2m_2}\\
+&+c_{j_2}^{\mp}(m_2)C^{JM}_{j_1m_1,j_2,m_2\mp1}.
+\end{aligned}
+\]
+这里左端非零时 $m_1+m_2=M\pm1$；右端相应移位后的指标之和为 $M$。越出 $|m_i|\le j_i$ 的项按零处理。配合最高权条件、归一化、不同 $J$ 的正交性与整体相位约定，可递推确定各系数。
+\end{solution}
 \end{question}
 
 \begin{question}
+设 $\mathbf{L}$ 为轨道角动量，$L_\pm=L_x\pm\ii L_y$。矢量算符 $\mathbf{V}$ 定义为满足 $[L_i,V_j]=\ii\hbar\sum_k\epsilon_{ijk}V_k$ 的三个算符，其中 $i,j,k=x,y,z$，$\epsilon_{xyz}=1$ 且完全反对称。态 $\ket{n\ell m}$ 正交归一，其 $L^2,L_z$ 本征值为 $\hbar^2\ell(\ell+1),\hbar m$；$\ell=0,1,\ldots$，$m=-\ell,\ldots,\ell$，带撇指标同理。所有乘积均在共同定义域上理解。
+令 $T_0=V_z$、$T_{\pm1}=\mp(V_x\pm\ii V_y)/\sqrt2$；角动量态记为 $\ket{n\ell m}$，$n$ 表示旋转不改变的其他量子数。
+
 将矢量算符球分量的对易关系夹在角动量本征态之间,推导其矩阵元之间的关系,并说明这些关系如何导向维格纳--埃卡特定理的形式。
 \begin{solution}
-	\textbf{基本思路}:将矢量算符球分量与角动量的六个对易关系夹在角动量本征态之间,利用 $L_z,L_\pm$ 的本征作用提取出矩阵元之间的关系。
-
-	\textbf{第一步:$m$ 的选择定则} 取 $[L_z,V_\pm]=\pm\hbar V_\pm$ 的矩阵元:
-	\[
-	\langle n'\ell'm'|[L_z,V_\pm]|n\ell m\rangle = \pm\hbar\langle n'\ell'm'|V_\pm|n\ell m\rangle.
-	\]
-
-	左边展开:
-	\[
-	\begin{aligned}
-	\langle n'\ell'm'|L_zV_\pm - V_\pm L_z|n\ell m\rangle={}&
-	\hbar m'\langle n'\ell'm'|V_\pm|n\ell m\rangle-\hbar m\langle n'\ell'm'|V_\pm|n\ell m\rangle\\
-	={}&\hbar(m'-m)\langle n'\ell'm'|V_\pm|n\ell m\rangle.
-	\end{aligned}
-	\]
-
-	因此
-	\[
-	\hbar(m'-m)\langle n'\ell'm'|V_\pm|n\ell m\rangle = \pm\hbar\langle n'\ell'm'|V_\pm|n\ell m\rangle,
-	\]
-	即 $(m'-m\mp1)\langle n'\ell'm'|V_\pm|n\ell m\rangle=0$。所以
-	\[
-	\langle n'\ell'm'|V_+|n\ell m\rangle \neq 0 \;\Longrightarrow\; m' = m+1,
-	\]
-	\[
-	\langle n'\ell'm'|V_-|n\ell m\rangle \neq 0 \;\Longrightarrow\; m' = m-1.
-	\]
-
-	对 $[L_z,V_z]=0$ 同理得 $m'=m$。
-
-	\textbf{第二步:矩阵元之间的比例关系} 取 $[L_\pm,V_z]=\mp\hbar V_\pm$ 的矩阵元:
-	\[
-	\langle n'\ell'm'|L_\pm V_z - V_z L_\pm|n\ell m\rangle = \mp\hbar\langle n'\ell'm'|V_\pm|n\ell m\rangle.
-	\]
-
-	左边第一项:$\langle n'\ell'm'|L_\pm V_z|n\ell m\rangle
-	= \hbar\sqrt{\ell'(\ell'+1)-m'(m'\pm1)}\,\langle n'\ell',m'\mp1|V_z|n\ell m\rangle$。
-
-	左边第二项:$-\langle n'\ell'm'|V_z L_\pm|n\ell m\rangle
-	= -\hbar\sqrt{\ell(\ell+1)-m(m\pm1)}\,\langle n'\ell'm'|V_z|n\ell,m\pm1\rangle$。
-
-	因此
-	\[
-	\begin{aligned}
-	&\hbar\sqrt{\ell'(\ell'+1)-m'(m'\pm1)}\,\langle n'\ell',m'\mp1|V_z|n\ell m\rangle\\
-	&\quad-\hbar\sqrt{\ell(\ell+1)-m(m\pm1)}\,\langle n'\ell'm'|V_z|n\ell,m\pm1\rangle\\
-	&=\mp\hbar\langle n'\ell'm'|V_\pm|n\ell m\rangle.
-	\end{aligned}
-	\]
-
-	取适当指标,此式给出了 $V_z$ 和 $V_\pm$ 矩阵元之间的比例关系。
-
-	\textbf{第三步:$\ell$ 的选择定则} 利用 $[L^2,V_q]$ 的矩阵元,或注意到矢量算符是 rank-1 球张量,其矩阵元由 Wigner--Eckart 定理给出:
-	\[
-	\langle n'\ell'm'|V_q|n\ell m\rangle = \langle \ell m;1q|\ell'm'\rangle\,\langle n'\ell'\|V\|n\ell\rangle,
-	\]
-	其中 $\langle \ell m;1q|\ell'm'\rangle$ 是 CG 系数,$\langle n'\ell'\|V\|n\ell\rangle$ 是约化矩阵元(与 $m,m',q$ 无关)。
-
-	CG 系数非零的条件给出完整的角动量选择定则:
-	\[
-	m' = m+q,\qquad |\ell-1| \le \ell' \le \ell+1.
-	\]
-
-	\textbf{与习题 25 CG 递推关系的对应}:上面导出的矩阵元比例关系与习题 23 中 CG 系数的递推公式形式完全相同。这正是 Wigner--Eckart 定理的核心:算符矩阵元的角动量依赖完全由 CG 系数描述,径向/动力学信息全部吸收进约化矩阵元。
-
-	因此,矢量算符的矩阵元满足:
-	\[
-	\boxed{\begin{aligned}\langle n'\ell'm'|V_q|n\ell m\rangle={}&\langle \ell m;1q|\ell'm'\rangle\\&\times\langle n'\ell'\|V\|n\ell\rangle.\end{aligned}}
-	\]
-	其中 $\langle \ell m;1q|\ell'm'\rangle$ 由 $m'=m+q$、$\ell'=\ell,\ell\pm1$ 等条件限制。
-	\end{solution}
-\end{question}
-
-\begin{question}
-把位置算符 $\mathbf r$ 写成球张量分量 $r_0,r_\pm$,并利用维格纳--埃卡特定理推导氢原子电偶极矩阵元的选择定则。
-\begin{solution}
-	\textbf{位置算符的球分量}:定义位置算符的球分量(rank-1 球张量):
-	\[
-	r_0 = z,\qquad
-	r_\pm = \mp\frac{x\pm\ii y}{\sqrt{2}}.
-	\]
-
-	用球谐函数表示:
-	\[
-	z = r\cos\theta = r\sqrt{\frac{4\pi}{3}}\,Y_1^0(\theta,\phi),
-	\]
-	\[
-	x\pm\ii y = r\sin\theta \ee^{\pm\ii\phi} = r\sqrt{\frac{8\pi}{3}}\,Y_1^{\pm1}(\theta,\phi),
-	\]
-	因此
-	\[
-	r_\pm = \mp\frac{r}{\sqrt{2}}\sqrt{\frac{8\pi}{3}}\,Y_1^{\pm1}(\theta,\phi)
-	= r\sqrt{\frac{4\pi}{3}}\,Y_1^{\pm1}(\theta,\phi).
-	\]
-
-	可见 $r_q$ 正比于 $r Y_1^q(\theta,\phi)$,是标准的 rank-1 球张量。
-
-	\textbf{维格纳--埃卡特定理的应用}:由于 $r_q$ 是 rank-1 球张量,Wigner--Eckart 定理直接给出
-	\[
-	\langle n'\ell'm'|r_q|n\ell m\rangle
-	= \langle \ell m;1q|\ell'm'\rangle\,
-	\langle n'\ell'\|r\|n\ell\rangle,
-	\]
-	其中 $\langle \ell m;1q|\ell'm'\rangle$ 是 CG 系数,$\langle n'\ell'\|r\|n\ell\rangle$ 是约化矩阵元(与 $m,m',q$ 无关)。
-
-	\textbf{选择定则}:
-	\begin{enumerate}
-	\item $m$ 选择定则:CG 系数 $\langle \ell m;1q|\ell'm'\rangle$ 非零要求
-	\[
-	m' = m + q.
-	\]
-	即 $r_0$ 保持 $m$ 不变,$r_\pm$ 将 $m$ 改变 $\pm1$。
-	\item $\ell$ 选择定则:角动量耦合规则 $\ell\otimes1$ 给出 $\ell' = \ell-1,\ell,\ell+1$(当 $\ell\ge1$ 时),但还需结合宇称选择定则。
-	\item 宇称定则:位置算符 $\mathbf r$ 是奇宇称算符($\eta_Q=-1$),初态宇称 $\eta_i=(-1)^\ell$,末态宇称 $\eta_f=(-1)^{\ell'}$。非零矩阵元要求
-	\[
-	\eta_f\eta_Q\eta_i = (-1)^{\ell'}(-1)(-1)^\ell = (-1)^{\ell'+\ell+1} = 1,
-	\]
-	即 $\ell'+\ell$ 为奇数。因此 $\ell'=\ell$(偶数)被排除,只剩下
-	\[
-	\ell' = \ell\pm1.
-	\]
-	\end{enumerate}
-
-	因此氢原子电偶极矩阵元的选择定则为
-	\[
-	\boxed{m' = m+q,\qquad \ell' = \ell\pm1}.
-	\]
-
-	\textbf{物理意义}:这对应电偶极跃迁的选择定则。例如氢原子中电子从 $2p$($\ell=1$)跃迁到 $1s$($\ell=0$)是允许的,而 $2s$($\ell=0$)到 $1s$($\ell=0$)被宇称禁止。径向积分的具体数值(如 $\langle 1s\|r\|2p\rangle$ 等)决定了跃迁速率的大小,全都包含在约化矩阵元中。
-	\end{solution}
-\end{question}
-
-\begin{question}
-求例题 6.7 中系统的海森伯绘景动量算符 $p_H(t)$,并讨论所得结果与经典运动方程的对应。
-\begin{solution}
-	\textbf{海森伯运动方程}:在海森伯绘景中,算符 $Q_H(t)=U^\dagger(t)Q U(t)$ 的运动方程为
-	\[
-	\frac{\dd Q_H}{\dd t} = \frac{\ii}{\hbar}[H,Q_H] + \left(\frac{\partial Q}{\partial t}\right)_H.
-	\]
-
-	对于动量算符 $p_H(t)$,若哈密顿量不显含时:
-	\[
-	\frac{\dd p_H}{\dd t} = \frac{\ii}{\hbar}[H,p_H].
-	\]
-
-	\textbf{以 $H=p^2/(2m)+V(x)$ 为例}:计算对易子 $[H,p]$:
-	\[
-	[H,p] = \left[\frac{p^2}{2m}+V(x),\,p\right]
-	= \frac{1}{2m}[p^2,p] + [V(x),p].
-	\]
-
-	$[p^2,p]=0$,而 $[V(x),p] = V(x)p - pV(x)$。利用 $[x,p]=\ii\hbar$ 和 $p=-\ii\hbar\partial_x$,对于任意波函数 $\psi(x)$:
-	\[
-	[V(x),p]\psi = V(x)(-\ii\hbar\psi') - (-\ii\hbar)(V\psi)' = -\ii\hbar V\psi' + \ii\hbar(V'\psi+V\psi') = \ii\hbar V'\psi.
-	\]
-
-	因此
-	\[
-	[H,p] = \ii\hbar V'(x).
-	\]
-
-	代入海森伯方程:
-	\[
-	\frac{\dd p_H}{\dd t} = \frac{\ii}{\hbar}[H,p_H] = \frac{\ii}{\hbar}\cdot\ii\hbar V'(x_H) = -V'(x_H).
-	\]
-
-	\textbf{具体例子}:
-	\begin{enumerate}
-	\item 线性势 $V(x) = -Fx$(如均匀电场中带电粒子),则 $V'(x) = -F$,所以
-	\[
-	\frac{\dd p_H}{\dd t} = F \quad\Longrightarrow\quad p_H(t) = p_H(0) + Ft.
-	\]
-	这正是经典力学中的匀加速运动:$\dot p = F$。
-
-	\item 谐振子 $V(x)=\frac12 m\omega^2 x^2$,则 $V'(x)=m\omega^2 x$,所以
-	\[
-	\frac{\dd p_H}{\dd t} = -m\omega^2 x_H.
-	\]
-	结合 $\dot x_H = p_H/m$,得到
-	\[
-	\ddot x_H + \omega^2 x_H = 0,
-	\]
-	与经典谐振子运动方程完全相同。
-	\end{enumerate}
-
-	因此量子海森伯方程给出的算符运动方程与经典哈密顿方程形式一致:
-	\[
-	\boxed{\dot p_H = -V'(x_H)}.
-	\]
-	\end{solution}
-\end{question}
-
-\begin{question}
-考虑质量为 $m$ 的一维自由粒子。证明海森伯绘景中
+记
 \[
-x_H(t)=x_H(0)+{p_H(0)\over m}t,
+M_q(m',m)=\mel{n'\ell'm'}{T_q}{n\ell m},
+\qquad c_j^\pm(m)=\sqrt{j(j+1)-m(m\pm1)}.
+\]
+由 $[L_z,T_q]=q\hbar T_q$，有
+\[
+(m'-m-q)M_q(m',m)=0.
+\]
+由 $[L_\pm,T_q]=\hbar\sqrt{2-q(q\pm1)}T_{q\pm1}$，有
+\[
+\begin{aligned}
+c_{\ell'}^{\mp}(m')M_q(m'\mp1,m)
+-c_\ell^\pm(m)M_q(m',m\pm1)
+=\sqrt{2-q(q\pm1)}M_{q\pm1}(m',m).
+\end{aligned}
+\]
+注意升算符向左作用时降低左矢的磁量子数，其系数是 $c_{\ell'}^-(m')$，降算符则相反。
+
+把上述式子的第二项移到右边，右边分别升降原态的 $m$ 与矢量分量的 $q$，正是乘积态角动量 $\mathbf{L}+\mathbf{J}_1$ 的升降作用，其中 $\mathbf{J}_1$ 是作用于三个球分量指标的自旋 $1$ 生成元，$q=-1,0,1$ 是其 $J_{1z}/\hbar$ 本征值。
+对 $\ell\ge1$，最高权构造依次给出 $\ell+1,\ell,\ell-1$ 三个子空间，维数为 $2\ell+3,2\ell+1,2\ell-1$，恰好用尽 $3(2\ell+1)$ 个乘积态；每个子空间只出现一次。$\ell=0$ 时仅有 $\ell'=1$。
+固定一个允许的 $\ell'$ 后，最高权条件 $J_+\ket{\ell',\ell'}=0$ 连同与更高总角动量态的正交条件，把最高权的乘积基系数确定到一个整体常数；随后反复用 $J_-$ 确定所有磁量子数的系数。
+定义 CG 系数为归一化耦合态展开
+\[
+ \ket{\ell'm'}_{\ell\otimes1}
+ =\sum_{m,q}C^{\ell'm'}_{\ell m,1q}\ket{\ell m}\otimes\ket{1q}
+\]
+中的系数，采用相邻升降系数非负的相位约定。本题矩阵元满足完全相同的递推，故它们与 CG 系数之间只能差同一个、与 $m,m',q$ 无关的比例常数。把该常数定义为约化矩阵元除以 $\sqrt{2\ell'+1}$，即得
+\[
+\mel{n'\ell'm'}{T_q}{n\ell m}
+=\frac{\langle n'\ell'\|T\|n\ell\rangle}{\sqrt{2\ell'+1}}
+C^{\ell'm'}_{\ell m,1q}.
+\]
+非零项必须满足 $m'=m+q$ 和 $|\ell-1|\le\ell'\le\ell+1$。
+\end{solution}
+\end{question}
+
+\begin{question}
+忽略电子自旋，采用固定核氢原子的归一化轨道 $\ket{n\ell m}$，$n=1,2,\ldots$ 为主量子数，$\ell=0,\ldots,n-1$ 为轨道角量子数，$m=-\ell,\ldots,\ell$ 为磁量子数，带撇指标表示末态；$e>0$ 为元电荷。电子相对核的位置为 $\mathbf{r}=(x,y,z)$，球坐标为 $r=|\mathbf{r}|$、极角 $\theta$、方位角 $\phi$。
+
+把位置算符 $\mathbf{r}$ 写成球张量分量 $r_0,r_\pm$,并利用维格纳--埃卡特定理推导氢原子电偶极矩阵元的选择定则。
+\begin{solution}
+取球分量指标 $q=-1,0,1$，
+\[
+r_0=z,\qquad r_{\pm1}=\mp\frac{x\pm\ii y}{\sqrt2}.
+\]
+电偶极算符为 $\mathbf{d}=-e\mathbf{r}$。维格纳--埃卡特定理给
+\[
+\mel{n'\ell'm'}{r_q}{n\ell m}
+=\frac{\langle n'\ell'\|r\|n\ell\rangle}{\sqrt{2\ell'+1}}
+C^{\ell'm'}_{\ell m,1q}.
+\]
+这里 $C^{\ell'm'}_{\ell m,1q}$ 是将 $\ket{\ell m}\otimes\ket{1q}$ 耦合为归一化总角动量态的展开系数；约化矩阵元 $\langle n'\ell'\|r\|n\ell\rangle$ 不依赖磁量子数。CG 系数要求 $m'=m+q$ 及 $|\ell-1|\le\ell'\le\ell+1$。再因 $r_q$ 为奇宇称、轨道宇称为 $(-1)^\ell$，非零矩阵元要求 $(-1)^{\ell'+\ell}=-1$，排除 $\ell'=\ell$，故
+\[
+\Delta\ell\equiv\ell'-\ell=\pm1,\qquad \Delta m\equiv m'-m=0,\pm1
+\]
+（具体 $\Delta m=q$ 由分量决定）。主量子数没有由此产生的选择限制。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $m>0$ 为粒子质量，$\omega>0$ 为角频率，$x$ 为整线位置算符，$p=-\ii\hbar\partial_x$ 为动量算符。时间为 $t$，演化算符为 $U(t)=\ee^{-\ii Ht/\hbar}$，海森伯绘景中 $Q_H(t)=U^\dagger(t)QU(t)$。对一维谐振子 $H=p^2/(2m)+m\omega^2x^2/2$ 求海森伯绘景动量算符 $p_H(t)$，初值为 $x_H(0),p_H(0)$。说明它与经典运动方程的对应。
+\begin{solution}
+由 $[x,p]=\ii\hbar$，乘积对易律给 $[p^2,x]=-2\ii\hbar p$、$[x^2,p]=2\ii\hbar x$。代入 $\dd Q_H/\dd t=(\ii/\hbar)[H,Q_H]$，海森伯方程为
+\[
+\dot x_H=\frac{p_H}{m},\qquad
+\dot p_H=-m\omega^2x_H.
+\]
+因此 $\ddot p_H+\omega^2p_H=0$，结合初值 $p_H(0)$ 和 $\dot p_H(0)=-m\omega^2x_H(0)$，得
+\[
+p_H(t)=p_H(0)\cos\omega t-m\omega x_H(0)\sin\omega t.
+\]
+它与经典谐振子的动量解同形，只是初始位置、动量为算符；在相应矩存在时，对固定初态取期望值即得到同样的经典运动方程。
+\end{solution}
+\end{question}
+
+\begin{question}
+以 $x$ 表示整线位置算符，$p=-\ii\hbar\partial_x$ 为动量算符，$t$ 为时间。哈密顿量为 $H=p^2/(2m)$，$U(t)=\ee^{-\ii Ht/\hbar}$，$Q_H(t)=U^\dagger(t)QU(t)$ 定义海森伯绘景算符。
+考虑质量为 $m>0$ 的一维自由粒子。证明海森伯绘景中
+\[
+x_H(t)=x_H(0)+\frac{p_H(0)}{m}t,
 \qquad
 p_H(t)=p_H(0),
 \]
 并解释它们与经典自由运动方程的关系。
 \begin{solution}
-	\textbf{自由粒子的哈密顿量}:一维自由粒子 $H = \dfrac{p^2}{2m}$,不显含时。
-
-	\textbf{海森伯方程}:动量算符 $p_H(t)$ 的运动方程:
-	\[
-	\frac{\dd p_H}{\dd t} = \frac{\ii}{\hbar}[H,p_H].
-	\]
-
-	由于在任意时刻 $[p_H(t),H]=0$(因为 $p_H(t)=U^\dagger p U$ 与 $H$ 对易,$H$ 在海森伯绘景下不变),所以
-	\[
-	\frac{\dd p_H}{\dd t} = 0 \quad\Longrightarrow\quad p_H(t) = p_H(0).
-	\]
-
-	位置算符 $x_H(t)$ 的运动方程:
-	\[
-	\frac{\dd x_H}{\dd t} = \frac{\ii}{\hbar}[H,x_H].
-	\]
-
-	计算对易子。首先注意 $H=p^2/(2m)$ 在海森伯绘景中形式不变:
-	\[
-	[H,x_H] = \frac{1}{2m}[p_H^2,x_H].
-	\]
-
-	利用 $[p_H^2,x_H] = p_H[p_H,x_H] + [p_H,x_H]p_H$ 以及 $[p_H,x_H] = U^\dagger[p,x]U = -\ii\hbar$(因为 $[p,x]=-\ii\hbar$ 在幺正变换下保持),得
-	\[
-	[p_H^2,x_H] = p_H(-\ii\hbar) + (-\ii\hbar)p_H = -2\ii\hbar p_H.
-	\]
-
-	因此
-	\[
-	[H,x_H] = \frac{1}{2m}(-2\ii\hbar p_H) = -\frac{\ii\hbar}{m}p_H.
-	\]
-
-	代入海森伯方程:
-	\[
-	\frac{\dd x_H}{\dd t} = \frac{\ii}{\hbar}\left(-\frac{\ii\hbar}{m}p_H\right) = \frac{p_H}{m}.
-	\]
-
-	\textbf{积分求解}:
-	\[
-	\frac{\dd x_H}{\dd t} = \frac{p_H(0)}{m},
-	\]
-	对时间积分:
-	\[
-	x_H(t) = x_H(0) + \int_0^t \frac{p_H(0)}{m}\,\dd t' = x_H(0) + \frac{p_H(0)}{m}\,t.
-	\]
-
-	因此
-	\[
-	\boxed{p_H(t) = p_H(0)},\qquad
-	\boxed{x_H(t) = x_H(0) + \frac{p_H(0)}{m}\,t}.
-	\]
-
-	\textbf{与经典的对应}:经典自由粒子的运动方程为
-	\[
-	p = \text{常量},\qquad x(t) = x_0 + \frac{p}{m}t.
-	\]
-
-	量子海森伯绘景中的算符运动方程与经典运动方程形式完全一致,只是将经典变量替换为算符(海森伯绘景算符)。这体现了 Ehrenfest 定理:期望值遵循经典运动方程。
-	\end{solution}
+由 $H=p_H^2/(2m)$ 及 $[x_H,p_H]=\ii\hbar$，
+\[
+\dot p_H=\frac{\ii}{\hbar}[H,p_H]=0,
+\qquad
+\dot x_H=\frac{\ii}{\hbar}[H,x_H]
+=\frac{\ii}{2m\hbar}(-2\ii\hbar p_H)=\frac{p_H}{m}.
+\]
+积分得到
+\[
+p_H(t)=p_H(0),\qquad x_H(t)=x_H(0)+\frac{p_H(0)}{m} t.
+\]
+这与经典自由粒子的匀速运动同形；相应期望值存在时也服从同一方程，但两个初值算符仍不对易。
+\end{solution}
 \end{question}
 
 \begin{question}
-由薛定谔方程对 $\psi(x,t+\delta t)$ 作泰勒展开,证明无穷小时间平移算符为
+设自伴哈密顿量 $H$ 不显含时间，$t$ 为时间，$x$ 为位置，$I$ 为恒等算符。态 $\psi(t)$ 属于 $D(H^2)$，即 $H^2\psi(t)$ 有有限范数，以下余项按态矢量范数理解。由薛定谔方程对 $\psi(x,t+\delta t)$ 作泰勒展开,证明无穷小时间平移算符为
 \[
-U(\delta t)=1-{\ii H\delta t\over\hbar}+O(\delta t^2).
+U(\delta t)=I-\frac{\ii H\delta t}{\hbar}+O(\delta t^2).
 \]
 \begin{solution}
-	\textbf{薛定谔方程}:一维薛定谔方程为
-	\[
-	\ii\hbar\frac{\partial\psi(x,t)}{\partial t} = H\psi(x,t),
-	\]
-	其中 $H$ 是哈密顿算符。
-
-	\textbf{泰勒展开}:对时间 $t$ 作微小推移 $\delta t$,将 $\psi(x,t+\delta t)$ 在 $t$ 附近泰勒展开:
-	\[
-	\psi(x,t+\delta t) = \psi(x,t) + \delta t\,\frac{\partial\psi(x,t)}{\partial t} + \frac{(\delta t)^2}{2}\frac{\partial^2\psi(x,t)}{\partial t^2} + \cdots
-	\]
-	只保留到一阶项:
-	\[
-	\psi(x,t+\delta t) = \psi(x,t) + \delta t\,\frac{\partial\psi}{\partial t} + O(\delta t^2).
-	\]
-
-	\textbf{代入薛定谔方程}:由 $\ii\hbar\frac{\partial\psi}{\partial t}=H\psi$ 得 $\frac{\partial\psi}{\partial t} = -\frac{\ii}{\hbar}H\psi$,代入上式:
-	\[
-	\psi(x,t+\delta t) = \psi(x,t) + \delta t\left(-\frac{\ii}{\hbar}H\right)\psi(x,t) + O(\delta t^2)
-	= \left(1 - \frac{\ii H\delta t}{\hbar}\right)\psi(x,t) + O(\delta t^2).
-	\]
-
-	\textbf{无穷小时间平移算符}:对比 $\psi(t+\delta t)=U(\delta t)\psi(t)$ 得
-	\[
-	U(\delta t) = 1 - \frac{\ii H\delta t}{\hbar} + O(\delta t^2).
-	\]
-
-	\textbf{有限时间演化算符}:将时间区间 $[0,t]$ 等分为 $N$ 段,每段 $\delta t = t/N$。连续应用无穷小平移:
-	\[
-	U(t) = \lim_{N\to\infty} [U(t/N)]^N
-	= \lim_{N\to\infty} \left(1 - \frac{\ii H t}{\hbar N}\right)^N.
-	\]
-
-	利用极限 $\lim_{N\to\infty}(1+z/N)^N = \ee^z$($z$ 为算符时需小心,但当 $H$ 不显含时时该式成立),得
-	\[
-	U(t) = \exp\!\left(-\frac{\ii H t}{\hbar}\right).
-	\]
-
-	因此,无穷小时间平移算符为
-	\[
-	\boxed{U(\delta t) = 1 - \frac{\ii H\delta t}{\hbar} + O(\delta t^2)},
-	\]
-	有限时间演化算符为 $\boxed{U(t)=\exp(-\ii H t/\hbar)}$($H$ 不显含时)。
-
-	\textbf{幺正性验证}:$U(t)^\dagger = \exp(\ii H t/\hbar) = U(t)^{-1}$,因为 $H$ 是厄米算符。
-	\end{solution}
+薛定谔方程给 $\partial_t\psi=-\ii H\psi/\hbar$。在 $t$ 附近展开：
+\[
+\psi(t+\delta t)=\psi(t)+\delta t\,\partial_t\psi(t)+O(\delta t^2)
+=\left[I-\frac{\ii H\delta t}{\hbar}\right]\psi(t)+O(\delta t^2).
+\]
+由实数 $u$ 的积分余项 $|\ee^{-\ii u}-1+\ii u|\le u^2/2$，在 $H$ 的实谱上逐点应用并积分，得到
+\[
+ \left\|\left(U(\delta t)-I+\frac{\ii H\delta t}{\hbar}\right)\psi\right\|
+ \le\frac{\delta t^2}{2\hbar^2}\|H^2\psi\|.
+\]
+因此余项对每个 $\psi\in D(H^2)$ 都按态矢量范数为 $O(\delta t^2)$。
+\end{solution}
 \end{question}
 
 \begin{question}
-对海森伯绘景算符 $Q_H(t)=U^\dagger(t)QU(t)$ 求导,推导海森伯运动方程。并将其用于 $H=p^2/(2m)+V(x)$,求 $x_H,p_H$ 的运动方程。
+以 $t$ 为时间。设 $H(t)$ 为自伴哈密顿量，幺正演化算符 $U(t)$ 满足 $U(0)=I$ 和薛定谔方程，$I$ 为恒等算符；$Q(t)$ 是允许显含时间的算符。所需算符乘积与时间导数均有定义；应用部分取粒子质量 $m>0$、整线位置 $x$、动量 $p=-\ii\hbar\partial_x$ 和实可微势 $V(x)$；记 $H_H=U^\dagger HU$。
+
+对海森伯绘景算符 $Q_H(t)=U^\dagger(t)Q(t)U(t)$ 求导,推导海森伯运动方程。并将其用于 $H=p^2/(2m)+V(x)$,求 $x_H,p_H$ 的运动方程。
 \begin{solution}
-	\textbf{海森伯绘景定义}:海森伯绘景算符定义为
-	\[
-	Q_H(t) = U^\dagger(t)\,Q\,U(t),
-	\]
-	其中 $U(t)=\exp(-\ii Ht/\hbar)$ 是时间演化算符($H$ 不显含时)。
-
-	\textbf{对时间求导}:
-	\[
-	\frac{\dd Q_H}{\dd t} = \frac{\dd U^\dagger}{\dd t}\,Q\,U + U^\dagger\,Q\,\frac{\dd U}{\dd t} + U^\dagger\frac{\partial Q}{\partial t}U.
-	\]
-
-	由 $U(t)=\exp(-\ii Ht/\hbar)$ 得
-	\[
-	\frac{\dd U}{\dd t} = -\frac{\ii}{\hbar}H\,U(t),\qquad
-	\frac{\dd U^\dagger}{\dd t} = \frac{\ii}{\hbar}U^\dagger(t)\,H.
-	\]
-
-	代入:
-	\[
-	\frac{\dd Q_H}{\dd t} = \frac{\ii}{\hbar}U^\dagger H Q U - \frac{\ii}{\hbar}U^\dagger Q H U + U^\dagger\frac{\partial Q}{\partial t}U.
-	\]
-
-	插入 $UU^\dagger=1$:
-	\[
-	U^\dagger H Q U = (U^\dagger H U)(U^\dagger Q U) = H_H Q_H,
-	\]
-	\[
-	U^\dagger Q H U = (U^\dagger Q U)(U^\dagger H U) = Q_H H_H,
-	\]
-	其中 $H_H=U^\dagger H U = H$($H$ 不显含时在海森伯绘景中不变)。因此
-	\[
-	\frac{\dd Q_H}{\dd t} = \frac{\ii}{\hbar}(H_H Q_H - Q_H H_H) + \left(\frac{\partial Q}{\partial t}\right)_H
-	= \frac{\ii}{\hbar}[H,Q_H] + \left(\frac{\partial Q}{\partial t}\right)_H.
-	\]
-
-	这就是海森伯运动方程:
-	\[
-	\boxed{\frac{\dd Q_H}{\dd t} = \frac{\ii}{\hbar}[H,Q_H] + \left(\frac{\partial Q}{\partial t}\right)_H}.
-	\]
-
-	\textbf{应用:$H=p^2/(2m)+V(x)$}:
-
-	对 $x_H$:
-	\[
-	\frac{\dd x_H}{\dd t} = \frac{\ii}{\hbar}[H,x_H].
-	\]
-
-	计算 $[H,x_H] = \frac{1}{2m}[p_H^2,x_H]$。由 $[p_H,x_H]=-\ii\hbar$:
-	\[
-	[p_H^2,x_H] = p_H[p_H,x_H] + [p_H,x_H]p_H = -2\ii\hbar p_H.
-	\]
-
-	所以 $[H,x_H] = -\frac{\ii\hbar}{m}p_H$,代入得
-	\[
-	\frac{\dd x_H}{\dd t} = \frac{\ii}{\hbar}\left(-\frac{\ii\hbar}{m}p_H\right) = \frac{p_H}{m}.
-	\]
-
-	对 $p_H$:
-	\[
-	\frac{\dd p_H}{\dd t} = \frac{\ii}{\hbar}[H,p_H] = \frac{\ii}{\hbar}[V(x_H),p_H].
-	\]
-
-	$[V(x_H),p_H] = \ii\hbar V'(x_H)$(证明见第 26 题),所以
-	\[
-	\frac{\dd p_H}{\dd t} = \frac{\ii}{\hbar}\cdot\ii\hbar V'(x_H) = -V'(x_H).
-	\]
-
-	综合得算符形式的牛顿方程:
-	\[
-	\boxed{\dot x_H = \frac{p_H}{m}},\qquad
-	\boxed{\dot p_H = -V'(x_H)}.
-	\]
-
-	这说明海森伯绘景中的算符运动方程与经典哈密顿方程完全同形,体现了量子--经典对应原理。
-	\end{solution}
+由 $\dot U=-\ii HU/\hbar$、$\dot U^\dagger=\ii U^\dagger H/\hbar$，乘积求导得到
+\[
+\begin{aligned}
+\frac{\dd{Q}_H}{\dd{t}}
+&=\frac{\ii}{\hbar} U^\dagger HQ U-\frac{\ii}{\hbar} U^\dagger QHU
++U^\dagger\frac{\partial Q}{\partial t}U\\
+&=\frac{\ii}{\hbar}[H_H,Q_H]+\left(\frac{\partial Q}{\partial t}\right)_H.
+\end{aligned}
+\]
+对于不含时的 $H$，$H_H=H$。对 $H=p^2/(2m)+V(x)$，利用
+\[
+[p_H^2,x_H]=-2\ii\hbar p_H,\qquad
+[V(x_H),p_H]=\ii\hbar V'(x_H),
+\]
+得到 $\dot x_H=p_H/m$、$\dot p_H=-V'(x_H)$。
+\end{solution}
 \end{question}
 
 \begin{question}
-设一维不含时哈密顿量的定态为 $\psi_n(x)$、能量为 $E_n$。
+设一维不含时自伴哈密顿量 $H$ 具有完备正交归一离散本征基 $\psi_n(x)$，$n$ 枚举能级及简并态，$H\psi_n=E_n\psi_n$。$x,x'$ 为整线位置，$t$ 为时间。传播核 $K$ 由
+\[
+ \psi(x,t)=\int_{\mathbb{R}}K(x,x';t)\psi(x',0)\dd x'
+\]
+定义，量纲为长度的倒数。Dirac 分布 $\delta(x-x')$ 满足 $\int\delta(x-x')f(x')\dd x'=f(x)$。
 \begin{enumerate}
 \item 证明传播子可写为
 \[
 K(x,x';t)=\sum_n\psi_n(x)\psi_n^*(x')\ee^{-\ii E_nt/\hbar}.
 \]
-\item 将该表达式用于一维谐振子,得到标准传播子的形式。
+\item 将该表达式用于质量 $m>0$、角频率 $\omega>0$ 的一维谐振子，得到标准传播子的形式。
 \end{enumerate}
 \begin{solution}
-	\textbf{(a) 传播子的谱展开}:设哈密顿量 $H$ 的完备本征函数系为 $\{\psi_n(x)\}$,满足
-	\[
-	H\psi_n(x) = E_n\psi_n(x),
-	\]
-	且完备性关系为 $\sum_n \psi_n(x)\psi_n^*(x') = \delta(x-x')$。
-
-	含时薛定谔方程 $\ii\hbar\partial_t\psi=H\psi$ 的通解为
-	\[
-	\psi(x,t) = \sum_n c_n\psi_n(x)\ee^{-\ii E_n t/\hbar},
-	\]
-	其中系数由初始条件确定:
-	\[
-	c_n = \int \psi_n^*(x')\psi(x',0)\,\dd x'.
-	\]
-
-	代入得
-	\[
-	\psi(x,t) = \sum_n \left[\int \psi_n^*(x')\psi(x',0)\,\dd x'\right]\psi_n(x)\ee^{-\ii E_n t/\hbar}
-	= \int \left[\sum_n \psi_n(x)\psi_n^*(x')\ee^{-\ii E_n t/\hbar}\right] \psi(x',0)\,\dd x'.
-	\]
-
-	因此传播子(格林函数)为
-	\[
-	K(x,x';t) = \sum_n \psi_n(x)\psi_n^*(x')\ee^{-\ii E_n t/\hbar},
-	\]
-	它满足初始条件 $\lim_{t\to0} K(x,x';t)=\delta(x-x')$(由完备性)。
-
-	\textbf{(b) 谐振子的标准传播子}:一维谐振子的哈密顿量为
-	\[
-	H = \frac{p^2}{2m} + \frac12 m\omega^2 x^2,
-	\]
-	本征态为 $\psi_n(x)$,能量 $E_n = \hbar\omega(n+1/2)$。
-
-	传播子为
-	\[
-	K(x,x';t) = \sum_{n=0}^\infty \psi_n(x)\psi_n^*(x') \ee^{-\ii\omega(n+1/2)t}.
-	\]
-
-	利用谐振子本征函数的生成函数(Mehler 求和公式):
-	\[
-	\sum_{n=0}^\infty \frac{H_n(\xi)H_n(\xi')}{2^n n!}z^n = \frac{1}{\sqrt{1-z^2}}\exp\!\left(\frac{2\xi\xi'z-(\xi^2+\xi'^2)z^2}{1-z^2}\right),
-	\]
-	其中 $H_n$ 是厄米多项式,$\xi = \sqrt{m\omega/\hbar}\,x$,令 $z=\ee^{-\ii\omega t}$,可最终推导出标准传播子形式。
-
-	结果为
-	\[
-	\boxed{K(x,x';t) = \sqrt{\frac{m\omega}{2\pi\ii\hbar\sin\omega t}}
-	\exp\!\left\{\frac{\ii m\omega}{2\hbar\sin\omega t}
-	\left[(x^2+x'^2)\cos\omega t - 2xx'\right]\right\}}.
-	\]
-
-	\textbf{验证初始条件}:当 $t\to0$ 时,$\sin\omega t \approx \omega t$,$\cos\omega t \approx 1$,则
-	\[
-	K \approx \sqrt{\frac{m}{2\pi\ii\hbar t}} \exp\!\left[-\frac{m}{2\ii\hbar t}(x-x')^2\right],
-	\]
-	这是高斯型 $\delta$ 函数的表达式:$\lim_{t\to0} K(x,x';t) = \delta(x-x')$,满足物理要求。
-	\end{solution}
+\begin{enumerate}
+\item 以 $\ket{n}$ 表示波函数为 $\psi_n$ 的态，$\ket{x}$ 为广义位置态；完备性给恒等算符 $I=\sum_n\ket{n}\bra{n}$。插入该分解，
+\[
+K(x,x';t)=\mel{x}{\ee^{-\ii Ht/\hbar}}{x'}
+=\sum_n\psi_n(x)\psi_n^*(x')\ee^{-\ii E_nt/\hbar}.
+\]
+$t=0$ 时完备性还给 $K(x,x';0)=\delta(x-x')$，确实恢复任意初始波函数。
+\item 令 $b=\sqrt{\hbar/(m\omega)}$、$\xi=x/b$、$\xi'=x'/b$。谐振子的能级和归一化本征函数为
+\[
+ E_n=\hbar\omega(n+1/2),\qquad
+ \psi_n(x)=\frac{H_n(\xi)\ee^{-\xi^2/2}}{\pi^{1/4}\sqrt{2^nn!b}},\quad n=0,1,\ldots,
+\]
+其中 Hermite 多项式由无量纲辅助变量 $s$ 的生成函数 $\ee^{2\xi s-s^2}=\sum_{n=0}^{\infty}H_n(\xi)s^n/n!$ 定义。代入得到
+\[
+K=\frac{\ee^{-\ii\omega t/2}}{\sqrt\pi b}
+\ee^{-(\xi^2+\xi'^2)/2}
+\sum_{n=0}^\infty\frac{H_n(\xi)H_n(\xi')}{2^nn!}z^n,
+\quad z=\ee^{-\ii\omega t}.
+\]
+先取实数 $|z|<1$。为计算该级数，将高斯积分完成平方，得
+\[
+ \frac{1}{\sqrt\pi}\int_{-\infty}^{\infty}
+ \ee^{-u^2+2s(\xi+\ii u)}\dd u=\ee^{2\xi s-s^2}.
+\]
+右边是所定义的生成函数，左边展开指数后比较 $s^n$ 的系数，得到
+\[
+ H_n(\xi)=\frac{2^n}{\sqrt\pi}
+ \int_{-\infty}^{\infty}(\xi+\ii u)^n\ee^{-u^2}\dd u.
+\]
+将两个 Hermite 多项式均写成此积分后，对 $n$ 求和成为指数级数：
+\[
+ \sum_{n=0}^{\infty}\frac{H_n(\xi)H_n(\xi')}{2^nn!}z^n
+ =\frac{1}{\pi}\iint\ee^{-u^2-v^2+2z(\xi+\ii u)(\xi'+\ii v)}\dd u\dd v.
+\]
+二次型矩阵为 $A=\begin{pmatrix}1&z\\z&1\end{pmatrix}$，线性项为 $2\mathbf{d}^{\mathsf T}(u,v)^{\mathsf T}$，$\mathbf{d}=\ii z(\xi',\xi)^{\mathsf T}$。
+实 $|z|<1$ 时 $A$ 正定。完成平方，并把线性参数解析延拓至纯虚的 $\mathbf{d}$，上述积分为
+$(\det A)^{-1/2}\exp(2z\xi\xi'+\mathbf{d}^{\mathsf T}A^{-1}\mathbf{d})$。
+用 $\det A=1-z^2$ 化简，得到 Mehler 求和式
+\[
+\sum_{n=0}^\infty\frac{H_n(\xi)H_n(\xi')}{2^nn!}z^n
+=\frac{1}{\sqrt{1-z^2}}
+\exp\frac{2\xi\xi'z-(\xi^2+\xi'^2)z^2}{1-z^2},
+\]
+此式在 $|z|<1$ 内解析，故先令 $t$ 带负虚部，再从 $t-\ii0^+$ 延拓至实时间，实时间核按分布理解。合并指数，并用
+$1-z^2=2\ii\ee^{-\ii\omega t}\sin\omega t$，在 $0<t<\pi/\omega$ 得
+\[
+K(x,x';t)=\sqrt{\frac{m\omega}{2\pi\ii\hbar\sin\omega t}}
+\exp\left\{\frac{\ii m\omega}{2\hbar\sin\omega t}
+[(x^2+x'^2)\cos\omega t-2xx']\right\}.
+\]
+平方根取与 $t\to0^+$ 自由传播子连续的支。为明确跨越焦点的相位，写 $t=n\pi/\omega+\tau$，此处 $n\in\mathbb{Z}$ 为半周期编号，$0<\tau<\pi/\omega$，则
+\[
+K(x,x';t)=\ee^{-\ii n\pi/2}K((-1)^nx,x';\tau).
+\]
+在焦点时刻本身，
+\[
+K(x,x';n\pi/\omega)=\ee^{-\ii n\pi/2}\delta(x-(-1)^nx').
+\]
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
+取全直线上的位置 $x$ 与动量 $p$ 表象，$a\in\mathbb{R}$ 具有长度量纲。$\ket{p}$ 为广义动量态，$\braket{p}{p'}=\delta(p-p')$，此处 Dirac 分布满足 $\int\delta(p-p')f(p')\dd p'=f(p)$，其量纲为动量的倒数。任意归一化态 $\ket{\psi}$ 的位置波函数为 $\psi(x)=\braket{x}{\psi}$。
+
 用动量完备基定义平移算符
 \[
-T(a)=\int \ee^{-\ii pa/\hbar}|p\rangle\langle p|\,\dd p.
+T(a)=\int \ee^{-\ii pa/\hbar}\ket{p}\bra{p}\,\dd p.
 \]
 证明它对任意波函数的作用为 $T(a)\psi(x)=\psi(x-a)$。
 \begin{solution}
-	\textbf{动量完备基定义平移算符}:动量本征态 $|p\rangle$ 满足完备性关系
-	\[
-	\int |p\rangle\langle p|\,\dd p = 1.
-	\]
-
-	平移算符 $T(a)$ 可用动量本征态的谱分解定义为
-	\[
-	T(a) = \int \ee^{-\ii pa/\hbar}\,|p\rangle\langle p|\,\dd p.
-	\]
-
-	这是因为动量本征态是平移算符的本征态:$T(a)|p\rangle = \ee^{-\ii pa/\hbar}|p\rangle$,而谱分解即 $T(a)=\int |p\rangle\langle p|\,T(a)\,|p\rangle\langle p|\,\dd p$。
-
-	\textbf{作用在波函数上}:任意波函数 $\psi(x)$ 可作傅里叶展开:
-	\[
-	\psi(x) = \langle x|\psi\rangle = \int \langle x|p\rangle\langle p|\psi\rangle\,\dd p
-	= \int \phi(p)\,\frac{\ee^{\ii px/\hbar}}{\sqrt{2\pi\hbar}}\,\dd p,
-	\]
-	其中 $\phi(p)=\langle p|\psi\rangle$ 是动量空间波函数,$\langle x|p\rangle = \ee^{\ii px/\hbar}/\sqrt{2\pi\hbar}$。
-
-	$T(a)$ 作用在态 $|\psi\rangle$ 上:
-	\[
-	T(a)|\psi\rangle = \int \ee^{-\ii pa/\hbar}|p\rangle\langle p|\psi\rangle\,\dd p
-	= \int \ee^{-\ii pa/\hbar}\,\phi(p)\,|p\rangle\,\dd p.
-	\]
-
-	在坐标表象中:
-	\[
-	(T(a)\psi)(x) = \langle x|T(a)|\psi\rangle
-	= \int \ee^{-\ii pa/\hbar}\,\phi(p)\,\langle x|p\rangle\,\dd p
-	= \int \phi(p)\,\ee^{-\ii pa/\hbar}\,\frac{\ee^{\ii px/\hbar}}{\sqrt{2\pi\hbar}}\,\dd p.
-	\]
-
-	合并指数:
-	\[
-	(T(a)\psi)(x) = \int \phi(p)\,\frac{\ee^{\ii p(x-a)/\hbar}}{\sqrt{2\pi\hbar}}\,\dd p.
-	\]
-
-	这正是 $\psi(x-a)$ 的傅里叶展开表达式:
-	\[
-	\psi(x-a) = \int \phi(p)\,\frac{\ee^{\ii p(x-a)/\hbar}}{\sqrt{2\pi\hbar}}\,\dd p.
-	\]
-
-	因此
-	\[
-	\boxed{T(a)\psi(x) = \psi(x-a)}.
-	\]
-
-	\textbf{优势}:这个推导只要求 $\psi(x)$ 的傅里叶展开存在(即 $\psi\in L^2$),不要求 $\psi$ 处处可微。即使波函数在某点一阶导数不连续,谱分解定义仍给出正确的平移结果。这是用坐标空间导数定义平移算符 $T(a)=\exp(-a\partial_x)$ 的一种推广(后者要求波函数可微)。
-	\end{solution}
+记 $\phi(p)=\braket{p}{\psi}$，采用 $\braket{x}{p}=\ee^{\ii px/\hbar}/\sqrt{2\pi\hbar}$。由给定谱表示，
+\[
+\begin{aligned}
+(T(a)\psi)(x)
+&=\int\frac{\ee^{\ii px/\hbar}}{\sqrt{2\pi\hbar}}
+\ee^{-\ii pa/\hbar}\phi(p)\,\dd{p}\\
+&=\int\frac{\ee^{\ii p(x-a)/\hbar}}{\sqrt{2\pi\hbar}}\phi(p)\,\dd{p}
+=\psi(x-a).
+\end{aligned}
+\]
+对于一般 $L^2$ 波函数，傅里叶变换及此等式均在 $L^2$ 意义下成立。
+\end{solution}
 \end{question}
 
 \begin{question}
-自旋 $1/2$ 的旋量在绕单位矢量 $\hat n$ 转动角 $\phi$ 时由
+在 $S_z$ 本征值依次为 $\hbar/2,-\hbar/2$ 的有序自旋基中，$\mathbf{S}=\hbar\boldsymbol{\sigma}/2$，其中 Pauli 矩阵为
 \[
-U(\phi)=\exp\left(-{\ii\phi\over2}\boldsymbol\sigma\cdot\hat n\right)
+ \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ \sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
+ \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+$I$ 表示 $2\times2$ 单位矩阵，$\mathbf{a},\mathbf{b}\in\mathbb{R}^3$，$\hat n=(n_x,n_y,n_z)$ 且 $n_x^2+n_y^2+n_z^2=1$。
+自旋 $1/2$ 的旋量在绕实单位矢量 $\hat n$ 转动实角 $\phi$ 时由
+\[
+U(\phi)=\exp\left(-\frac{\ii\phi}{2}\boldsymbol{\sigma}\cdot\hat n\right)
 \]
 给出。
 \begin{enumerate}
-\item 证明泡利矩阵恒等式 $(\boldsymbol\sigma\cdot\mathbf a)(\boldsymbol\sigma\cdot\mathbf b)=\mathbf a\cdot\mathbf b+\ii\boldsymbol\sigma\cdot(\mathbf a\times\mathbf b)$。
+\item 证明泡利矩阵恒等式 $(\boldsymbol{\sigma}\cdot\mathbf{a})(\boldsymbol{\sigma}\cdot\mathbf{b})=(\mathbf{a}\cdot\mathbf{b})I+\ii\boldsymbol{\sigma}\cdot(\mathbf{a}\times\mathbf{b})$。
 \item 推导 $U(\phi)$ 的闭式表达式和矩阵形式。
 \end{enumerate}
 \begin{solution}
-	\textbf{(a) 泡利矩阵恒等式}:泡利矩阵 $\sigma_x,\sigma_y,\sigma_z$ 满足
-	\[
-	\sigma_i\sigma_j = \delta_{\ii j} + \ii\epsilon_{\ii jk}\sigma_k.
-	\]
-
-	对于任意矢量 $\mathbf a,\mathbf b$:
-	\[
-	(\boldsymbol\sigma\cdot\mathbf a)(\boldsymbol\sigma\cdot\mathbf b)
-	= \sum_{\ii,j} a_i b_j \sigma_i\sigma_j
-	= \sum_{\ii,j} a_i b_j (\delta_{\ii j} + \ii\epsilon_{\ii jk}\sigma_k).
-	\]
-
-	第一项:$\sum_{\ii,j} a_i b_j \delta_{\ii j} = \sum_i a_i b_i = \mathbf a\cdot\mathbf b$。
-	第二项:$\ii\sum_{\ii,j,k} a_i b_j \epsilon_{\ii jk}\sigma_k = \ii\boldsymbol\sigma\cdot(\mathbf a\times\mathbf b)$。
-
-	因此
-	\[
-	\boxed{(\boldsymbol\sigma\cdot\mathbf a)(\boldsymbol\sigma\cdot\mathbf b)
-	= \mathbf a\cdot\mathbf b + \ii\boldsymbol\sigma\cdot(\mathbf a\times\mathbf b)}.
-	\]
-
-	\textbf{(b) $U(\phi)$ 的闭式表达式}:取 $\mathbf a=\mathbf b=\hat n$,则 $\mathbf a\cdot\mathbf b=1$,$\mathbf a\times\mathbf b=0$,得
-	\[
-	(\boldsymbol\sigma\cdot\hat n)^2 = 1.
-	\]
-
-	利用此性质展开指数:
-	\[
-	\exp\!\left(-\frac{\ii\phi}{2}\boldsymbol\sigma\cdot\hat n\right)
-	= \sum_{k=0}^\infty \frac{(-\ii\phi/2)^k}{k!}(\boldsymbol\sigma\cdot\hat n)^k.
-	\]
-
-	将 $k$ 按奇偶分开。令 $M \equiv \boldsymbol\sigma\cdot\hat n$,则 $M^2=1$,$M^{2m}=1$,$M^{2m+1}=M$:
-	\[
-	\begin{aligned}
-	\ee^{-\ii\phi M/2}={}&\sum_{m=0}^\infty \frac{(-\ii\phi/2)^{2m}}{(2m)!} M^{2m}\\
-	&+\sum_{m=0}^\infty \frac{(-\ii\phi/2)^{2m+1}}{(2m+1)!} M^{2m+1}\\
-	={}&\sum_{m=0}^\infty \frac{(-1)^m(\phi/2)^{2m}}{(2m)!}\\
-	&-\ii M\sum_{m=0}^\infty \frac{(-1)^m(\phi/2)^{2m+1}}{(2m+1)!}.
-	\end{aligned}
-	\]
-
-	识别余弦和正弦级数:
-	\[
-	\ee^{-\ii\phi M/2} = \cos\frac{\phi}{2} - \ii M\sin\frac{\phi}{2}.
-	\]
-
-	因此闭式表达式为
-	\[
-	\boxed{U(\phi) = \cos\frac{\phi}{2} - \ii(\boldsymbol\sigma\cdot\hat n)\sin\frac{\phi}{2}}.
-	\]
-
-	\textbf{矩阵形式}:设 $\hat n = (\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$,则
-	\[
-	\boldsymbol\sigma\cdot\hat n = \sigma_x\sin\theta\cos\varphi + \sigma_y\sin\theta\sin\varphi + \sigma_z\cos\theta.
-	\]
-
-	泡利矩阵为
-	\[
-	\sigma_x = \begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
-	\sigma_y = \begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
-	\sigma_z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}.
-	\]
-
-	代入:
-	\[
-	\begin{aligned}
-	\boldsymbol\sigma\cdot\hat n={}&\sin\theta\cos\varphi\begin{pmatrix}0&1\\1&0\end{pmatrix}\\
-	&+\sin\theta\sin\varphi\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}\\
-	&+\cos\theta\begin{pmatrix}1&0\\0&-1\end{pmatrix}\\
-	={}&\begin{pmatrix}\cos\theta & \ee^{-\ii\varphi}\sin\theta\\ \ee^{\ii\varphi}\sin\theta & -\cos\theta\end{pmatrix}.
-	\end{aligned}
-	\]
-
-	因此旋转矩阵为
-	\[
-	\begin{aligned}
-	U(\phi)={}&\cos\frac{\phi}{2}\begin{pmatrix}1&0\\0&1\end{pmatrix}\\
-	&-\ii\sin\frac{\phi}{2}\begin{pmatrix}\cos\theta & \ee^{-\ii\varphi}\sin\theta\\ \ee^{\ii\varphi}\sin\theta & -\cos\theta\end{pmatrix}\\
-	={}&\begin{pmatrix}
-	\cos\frac{\phi}{2} - \ii\cos\theta\sin\frac{\phi}{2} & -\ii \ee^{-\ii\varphi}\sin\theta\sin\frac{\phi}{2}\\
-	-\ii \ee^{\ii\varphi}\sin\theta\sin\frac{\phi}{2} & \cos\frac{\phi}{2} + \ii\cos\theta\sin\frac{\phi}{2}
-	\end{pmatrix}.
-	\end{aligned}
-	\]
-
-	这就是自旋 $1/2$ 旋量绕 $\hat n$ 轴旋转 $\phi$ 角的 $SU(2)$ 矩阵:
-	\[
-	\boxed{\begin{gathered}\text{记 }c=\cos\frac{\phi}{2},\ s=\sin\frac{\phi}{2},\\R_{\hat n}(\phi)=\begin{pmatrix}
-c-\ii\cos\theta\,s&-\ii \ee^{-\ii\varphi}\sin\theta\,s\\
--\ii \ee^{\ii\varphi}\sin\theta\,s&c+\ii\cos\theta\,s
-\end{pmatrix}\end{gathered}}.
-	\]
-	\end{solution}
+\begin{enumerate}
+\item 直接相乘得到 $\sigma_x^2=\sigma_y^2=\sigma_z^2=I$ 以及
+\[
+ \sigma_x\sigma_y=\begin{pmatrix}\ii&0\\0&-\ii\end{pmatrix}=\ii\sigma_z,
+ \qquad \sigma_y\sigma_x=-\ii\sigma_z.
+\]
+循环换位给其余两组关系。因此对于 $i,j,k=x,y,z$，重复指标求和，$\epsilon_{xyz}=1$ 且完全反对称，$\delta_{ij}$ 为 Kronecker 符号，有 $\sigma_i\sigma_j=\delta_{ij}I+\ii\epsilon_{ijk}\sigma_k$，对普通数矢量 $\mathbf{a},\mathbf{b}$，
+\[
+(\boldsymbol{\sigma}\cdot\mathbf{a})(\boldsymbol{\sigma}\cdot\mathbf{b})
+=a_ib_j(\delta_{ij}I+\ii\epsilon_{ijk}\sigma_k)
+=(\mathbf{a}\cdot\mathbf{b})I+\ii\boldsymbol{\sigma}\cdot(\mathbf{a}\times\mathbf{b}).
+\]
+\item 取 $\mathbf{a}=\mathbf{b}=\hat n$，有 $(\boldsymbol{\sigma}\cdot\hat n)^2=I$。把指数级数按奇偶次幂分开，得
+\[
+U(\phi)=\cos\frac{\phi}{2} I-\ii\sin\frac{\phi}{2}\boldsymbol{\sigma}\cdot\hat n.
+\]
+记 $c=\cos(\phi/2)$、$s=\sin(\phi/2)$，矩阵为
+\[
+U(\phi)=\begin{pmatrix}
+c-\ii n_zs&-\ii(n_x-\ii n_y)s\\
+-\ii(n_x+\ii n_y)s&c+\ii n_zs
+\end{pmatrix}.
+\]
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
-考虑边长为 $L$ 的二维无限深方势阱,原点取在方阱中心。
+考虑质量为 $m>0$ 的粒子处于边长为 $L>0$ 的二维无限深方势阱,原点取在方阱中心，区域为 $-L/2<x,y<L/2$，波函数在边界及阱外为零。
 \begin{enumerate}
-\item 说明为什么能量只依赖 $n_x^2+n_y^2$,并证明 $(a,b)$ 与 $(b,a)$ 态简并。
+\item 说明为什么能量只依赖 $n_x^2+n_y^2$,其中 $n_x,n_y$ 为正整数。说明正整数 $a\ne b$ 时 $(a,b)$ 与 $(b,a)$ 态为何简并，并区分 $a=b$ 的情形。
 \item 证明绕中心旋转 $90^\circ$ 会把这两个态相互变换。
-\item 构造旋转算符的好态线性组合。
+\item 构造该旋转算符的本征态线性组合。
 \end{enumerate}
 \begin{solution}
-	\textbf{二维无限深方势阱}:边长为 $L$,原点取在中心,势能为
-	\[
-	V(x,y) = \begin{cases}
-	0, & |x|<L/2,\ |y|<L/2,\\
-	\infty, & \text{其它}.
-	\end{cases}
-	\]
-
-	定态波函数为
-	\[
-	\psi_{n_x n_y}(x,y) = \frac{2}{L}\sin\!\left[\frac{n_x\pi}{L}\left(x+\frac{L}{2}\right)\right]
-	\sin\!\left[\frac{n_y\pi}{L}\left(y+\frac{L}{2}\right)\right],
-	\]
-	能量为
-	\[
-	E_{n_x n_y} = \frac{\pi^2\hbar^2}{2mL^2}(n_x^2+n_y^2),\qquad n_x,n_y=1,2,3,\ldots
-	\]
-
-	\textbf{简并性}:能量只依赖于 $n_x^2+n_y^2$,因此当 $a\neq b$ 时,$(a,b)$ 和 $(b,a)$ 态具有相同的能量:
-	\[
-	E_{ab} = \frac{\pi^2\hbar^2}{2mL^2}(a^2+b^2) = E_{ba}.
-	\]
-
-	\textbf{旋转 $90^\circ$ 的作用}:绕中心逆时针旋转 $90^\circ$ 使坐标变换为
-	\[
-	R_{90^\circ}:\ (x,y) \longrightarrow (-y,x).
-	\]
-
-	考虑旋转后的波函数:
-	\[
-	R_{90^\circ}\psi_{ab}(x,y) = \psi_{ab}(-y,x).
-	\]
-
-	代入波函数表达式:
-	\[
-	\psi_{ab}(-y,x)=\frac{2}{L}\sin\!\left[\frac{a\pi}{L}\left(-y+\frac{L}{2}\right)\right]
-	\sin\!\left[\frac{b\pi}{L}\left(x+\frac{L}{2}\right)\right].
-	\]
-
-	利用 $\sin(-\theta+\alpha) = (-1)^{\lfloor 2\alpha/\pi\rfloor}\sin(\theta-\alpha+\cdots)$,更直接地设 $x'=-y$,$y'=x$。注意平移项 $L/2$ 的存在,旋转后需要额外处理边界。为简化,考虑波函数用 $\sin$ 的自变量偏移形式:
-	\[
-	\psi_{ab}(-y,x) = (-1)^{a+1}\frac{2}{L}\sin\!\left[\frac{a\pi}{L}\left(y+\frac{L}{2}\right)\right]
-	\sin\!\left[\frac{b\pi}{L}\left(x+\frac{L}{2}\right)\right] \quad (\text{当 } a\text{ 为奇数时需小心符号}).
-	\]
-
-	更简洁地,注意到 $\sin(\frac{n\pi}{L}(x+L/2))$ 在 $x\to -y$ 变换下,$\sin(\frac{a\pi}{L}(-y+L/2)) = \sin(-\frac{a\pi}{L}y+\frac{a\pi}{2})$。利用三角恒等式:
-	\[
-	\sin\!\left(-\frac{a\pi}{L}y+\frac{a\pi}{2}\right) = (-1)^{a+1}\sin\!\left(\frac{a\pi}{L}y+\frac{a\pi}{2}\right) = (-1)^{a+1}\sin\!\left[\frac{a\pi}{L}\left(y+\frac{L}{2}\right)\right]?
-	\]
-
-	注意 $\sin(\frac{a\pi}{L}(y+L/2))$ 和 $\sin(\frac{a\pi}{L}(-y+L/2))$ 的关系依赖于 $a$ 的奇偶。总体而言,旋转 $90^\circ$ 将 $\psi_{ab}$ 映射到 $\pm\psi_{ba}$(相差一个符号因子),因此两个态在旋转下互换。
-
-	\textbf{构造旋转算符的本征态}:取对称和反对称组合:
-	\[
-	\psi_\pm = \frac{1}{\sqrt{2}}(\psi_{ab}\pm\psi_{ba}).
-	\]
-
-	$R_{90^\circ}$ 将 $\psi_{ab}\leftrightarrow\pm\psi_{ba}$:
-	\[
-	R_{90^\circ}\psi_+ = \frac{1}{\sqrt{2}}(R_{90^\circ}\psi_{ab}+R_{90^\circ}\psi_{ba})
-	= \frac{1}{\sqrt{2}}(\eta\psi_{ba}+\eta^*\psi_{ab}) = \eta^*\psi_\pm?
-	\]
-
-	更精确地,若 $R_{90^\circ}\psi_{ab} = c\,\psi_{ba}$,$R_{90^\circ}\psi_{ba} = c^*\,\psi_{ab}$($|c|=1$),则
-	\[
-	R_{90^\circ}\psi_+ = c^*\psi_+,\qquad
-	R_{90^\circ}\psi_- = -c^*\psi_-.
-	\]
-
-	因此 $\psi_\pm$ 是 $R_{90^\circ}$ 的本征态,本征值为 $\pm c^*$。特别地,当 $a,b$ 同为奇数或同为偶数时,$c=\pm1$,本征值为 $\pm1$ 或 $\pm\ii$。
-
-	例如 $a=5,b=3$ 时,$n_x^2+n_y^2=34$,$\psi_{53}$ 和 $\psi_{35}$ 简并。对称组合 $\psi_+$ 和反对称组合 $\psi_-$ 是旋转算符的好态,旋转 $90^\circ$ 后分别获得确定的相位因子:
-	\[
-	\boxed{\psi_\pm = \frac{1}{\sqrt{2}}(\psi_{ab}\pm\psi_{ba})}.
-	\]
-
-	这就对角化了简并子空间中的旋转操作。
-	\end{solution}
+令 $u_n(x)=\sqrt{2/L}\sin[n\pi(x+L/2)/L]$，则 $u_n(-x)=\eta_nu_n(x)$，$\eta_n=(-1)^{n+1}$。
+\begin{enumerate}
+\item 分离变量给 $\psi_{ab}(x,y)=u_a(x)u_b(y)$，能量为
+\[
+E_{ab}=\frac{\pi^2\hbar^2}{2mL^2}(a^2+b^2)=E_{ba}.
+\]
+当 $a\ne b$ 时，两态正交，构成简并对；$a=b$ 时只是同一态。同一整数也可能有其他平方和分解，产生额外的偶然简并，本题仅讨论交换这两个量子数所得的子空间。
+\item 采用主动逆时针旋转 $U\psi(\mathbf{r})=\psi(R^{-1}\mathbf{r})$，转角 $\pi/2$ 时
+\[
+(U\psi_{ab})(x,y)=\psi_{ab}(y,-x)=\eta_b\psi_{ba}(x,y),
+\qquad U\psi_{ba}=\eta_a\psi_{ab}.
+\]
+\item 先取 $a\ne b$。在有序基 $(\psi_{ab},\psi_{ba})$ 中，
+\[
+U=\begin{pmatrix}0&\eta_a\\\eta_b&0\end{pmatrix},\qquad
+\lambda^2=\eta_a\eta_b=(-1)^{a+b}.
+\]
+对应归一化本征态可取
+\[
+\psi_\lambda=\frac{1}{\sqrt2}\left(\psi_{ab}+\frac{\eta_b}{\lambda}\psi_{ba}\right).
+\]
+$a,b$ 同奇偶时，$\lambda=\pm1$，本征态是实的对称、反对称组合；奇偶不同时，$\lambda=\pm\ii$，必须取带相对相位 $\mp\ii\eta_b$ 的组合。若 $a=b$，$\psi_{aa}$ 本身的本征值为 $\eta_a$。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为整线三维位置，$r=|\mathbf{r}|$，$\mathbf{p}=-\ii\hbar\nabla$，$\mathbf{L}=\mathbf{r}\times\mathbf{p}$。指标 $i,j,s,l$ 取 $x,y,z$，重复指标求和，$\delta_{ij}$ 为 Kronecker 符号，$\epsilon_{xyz}=1$ 的 $\epsilon_{ijk}$ 完全反对称。
+取质量 $m>0$、库仑耦合 $k>0$，$[k]=\mathrm{J\,m}$，$H=\mathbf{p}^2/(2m)-k/r$；以下恒等式先在避开 $r=0$ 的共同光滑定义域上计算。
+
 库仑势具有比普通旋转不变性更高的对称性。定义拉普拉斯--龙格--楞次矢量
 \[
-\mathbf M={1\over2m}(\mathbf p\times\mathbf L-\mathbf L\times\mathbf p)-k{\mathbf r\over r}.
+\mathbf{M}=\frac{1}{2m}(\mathbf{p}\times\mathbf{L}-\mathbf{L}\times\mathbf{p})-k\frac{\mathbf{r}}{r}.
 \]
-证明在 $V(r)=-k/r$ 中 $\mathbf M$ 与哈密顿量对易,并推导它与 $\mathbf L$ 之间的主要对易关系。
+证明在 $V(r)=-k/r$ 中 $\mathbf{M}$ 与哈密顿量对易,并推导它与 $\mathbf{L}$ 之间的主要对易关系。
 \begin{solution}
-	\textbf{拉普拉斯--龙格--楞次矢量(LRL 矢量)}:定义
-	\[
-	\mathbf M = \frac{1}{2m}(\mathbf p\times\mathbf L - \mathbf L\times\mathbf p) - k\frac{\mathbf r}{r},
-	\]
-	其中 $\mathbf L=\mathbf r\times\mathbf p$ 是角动量,$k>0$ 是库仑势 $V(r)=-k/r$ 的系数。注意 $\mathbf p\times\mathbf L$ 不同于 $\mathbf L\times\mathbf p$,它们的差与 $\mathbf p$ 有关。
+记 $\mathbf{n}=\mathbf{r}/r$、$D=\mathbf{r}\cdot\mathbf{p}$、$P=\mathbf{p}^2$。由 $[L_j,p_s]=\ii\hbar\epsilon_{jsl}p_l$，
+\[
+\mathbf{L}\times\mathbf{p}=-\mathbf{p}\times\mathbf{L}+2\ii\hbar\mathbf{p}.
+\]
+因此
+\[
+\mathbf{M}=\frac{\mathbf{A}}{m}-k\mathbf{n},\qquad
+\mathbf{A}=\mathbf{p}\times\mathbf{L}-\ii\hbar\mathbf{p},
+\qquad A_i=r_iP-p_iD.
+\]
+利用 $[p_i,f]=-\ii\hbar\partial_if$、
+$[P,f]=-2\ii\hbar(\partial_jf)p_j-\hbar^2\nabla^2f$，以及
+$\partial_jn_i=(\delta_{ij}-n_in_j)/r$、$\nabla^2n_i=-2n_i/r^2$，得
+\[
+[H,n_i]=-\frac{\ii\hbar}{mr}(p_i-n_i\mathbf{n}\cdot\mathbf{p})
++\frac{\hbar^2n_i}{mr^2}.
+\]
+另一方面，$[P,r_i]=-2\ii\hbar p_i$、$[P,D]=-2\ii\hbar P$，故
+\[
+ [P,A_i]=-2\ii\hbar p_iP+2\ii\hbar p_iP=0.
+\]
+记库仑势为 $V=-k/r$。在 $r>0$，$\nabla^2V=0$，$\partial_iV=kn_i/r^2$，乘积对易律给
+\[
+\begin{aligned}
+ [V,r_iP]&=\frac{2\ii\hbar k}{r}n_i(\mathbf{n}\cdot\mathbf{p}),\\
+ [V,p_iD]&=\frac{\ii\hbar k}{r}n_i(\mathbf{n}\cdot\mathbf{p})
+ +\frac{\ii\hbar k}{r}p_i-\frac{\hbar^2k}{r^2}n_i.
+\end{aligned}
+\]
+两式相减，库仑势满足
+\[
+\left[-\frac{k}{r},A_i\right]
+=-\frac{\ii\hbar k}{r}(p_i-n_i\mathbf{n}\cdot\mathbf{p})
++\frac{\hbar^2k n_i}{r^2}=mk[H,n_i].
+\]
+于是 $[H,M_i]=[H,A_i]/m-k[H,n_i]=0$。
 
-	\textbf{第一步:证明 $\mathbf M$ 与哈密顿量对易} 哈密顿量为
-	\[
-	H = \frac{p^2}{2m} - \frac{k}{r}.
-	\]
-
-	先计算 $[H,\mathbf p\times\mathbf L]$ 和 $[H,\mathbf L\times\mathbf p]$。利用基本对易关系:
-	\[
-	[x_i,p_j] = \ii\hbar\delta_{\ii j},\qquad [L_i,L_j]=\ii\hbar\epsilon_{\ii jk}L_k,
-	\]
-	\[
-	[p_i,f(r)] = -\ii\hbar\frac{\partial f}{\partial x_i},\qquad
-	[L_i,f(r)] = 0.
-	\]
-
-	由于 $L$ 与哈密顿量的标量势部分对易,关键在于处理动能部分。计算 $[p^2,\mathbf p\times\mathbf L]$ 和 $[p^2,\mathbf L\times\mathbf p]$,以及 $[1/r,\mathbf p\times\mathbf L]$ 等。以 $x$ 分量为例:
-
-	利用恒等式 $\mathbf p\times\mathbf L = \mathbf L\times\mathbf p + 2\ii\hbar\mathbf p$(由 $\epsilon_{\ii jk}\epsilon_{\ii lm}=\delta_{jl}\delta_{km}-\delta_{jm}\delta_{kl}$ 可证),可将 $\mathbf M$ 简化为
-	\[
-	\mathbf M = \frac{1}{m}\mathbf p\times\mathbf L - \frac{\ii\hbar}{m}\mathbf p - k\frac{\mathbf r}{r}.
-	\]
-
-	通过对各分量直接计算(过程较长,此处给出关键结果):
-	\[
-	[H,M_i] = 0\quad (\ii=x,y,z).
-	\]
-
-	因此 $\mathbf M$ 是守恒量:
-	\[
-	\boxed{[H,\mathbf M]=0}.
-	\]
-
-	\textbf{第二步:$\mathbf M$ 与 $\mathbf L$ 的对易关系} 计算 $[L_i,M_j]$。利用 $M_j$ 的定义和 $[L_i,\mathbf p\times\mathbf L]$ 的矢量变换性质:
-	\[
-	[L_i,M_j] = \frac{1}{2m}[L_i,(\mathbf p\times\mathbf L)_j - (\mathbf L\times\mathbf p)_j] - k\left[L_i,\frac{r_j}{r}\right].
-	\]
-
-	由于 $\mathbf L$ 是旋转生成元,任何矢量算符 $\mathbf V$ 满足 $[L_i,V_j]=\ii\hbar\epsilon_{\ii jk}V_k$。直接验证 $\mathbf M$ 也是矢量算符:
-	\[
-	[L_i,M_j] = \ii\hbar\epsilon_{\ii jk}M_k.
-	\]
-
-	因此 $\mathbf M$ 在旋转下像矢量一样变换。
-
-	\textbf{第三步:$\mathbf M$ 与自身的对易关系} 进一步计算 $[M_i,M_j]$。利用已得的对易关系和对库仑势的特有约束(仅当势为 $-k/r$ 时该式成立),可得
-	\[
-	[M_i,M_j] = -\frac{2\ii\hbar H}{m}\epsilon_{\ii jk}L_k.
-	\]
-
-	注意右边出现了 $H$,说明在能量壳上($H=E$ 固定),$M_i$ 之间的对易关系类似于角动量,但带有能量因子。
-
-	\textbf{物理意义}:这些对易关系揭示了氢原子的 $SO(4)$ 对称性。在束缚态($E<0$)中,定义
-	\[
-	\mathbf A = \sqrt{-\frac{m}{2E}}\,\mathbf M,
-	\]
-	则 $\mathbf A$ 与 $\mathbf L$ 满足 $SO(4)$ 代数:
-	\[
-	[L_i,L_j]=\ii\hbar\epsilon_{\ii jk}L_k,\quad
-	[L_i,A_j]=\ii\hbar\epsilon_{\ii jk}A_k,\quad
-	[A_i,A_j]=\ii\hbar\epsilon_{\ii jk}L_k.
-	\]
-
-	重新组合 $\mathbf J_\pm = (\mathbf L\pm\mathbf A)/2$,它们构成两个独立的 $SU(2)$ 代数。这解释了氢原子能级简并度 $n^2$(比单纯的转动对称 $SO(3)$ 所预期的 $2\ell+1$ 更高)——这就是库仑势中 LRL 矢量守恒带来的额外对称性:
-	\[
-	\boxed{[H,\mathbf M]=0,\quad [L_i,M_j]=\ii\hbar\epsilon_{\ii jk}M_k,\quad
-	[M_i,M_j]=-\frac{2\ii\hbar H}{m}\epsilon_{\ii jk}L_k}.
-	\]
-	\end{solution}
+由于 $D,P,1/r$ 是旋转标量，且 $\mathbf{r},\mathbf{p}$ 为矢量，逐项应用乘积对易律可得
+\[
+[L_i,M_j]=\ii\hbar\epsilon_{ijs}M_s.
+\]
+为计算 $\mathbf{M}$ 各分量的对易子，先记 $L_{ij}=r_ip_j-r_jp_i=\epsilon_{ijs}L_s$。由 $[D,r_i]=-\ii\hbar r_i$、$[D,p_i]=\ii\hbar p_i$ 和 $[r_i,p_j]=\ii\hbar\delta_{ij}$，逐项展开给
+\[
+\begin{aligned}
+[r_iP,r_jP]&=-2\ii\hbar P L_{ij},\\
+[r_iP,p_jD]-[r_jP,p_iD]&=-\ii\hbar P L_{ij},\\
+[p_iD,p_jD]&=0.
+\end{aligned}
+\]
+因此 $[A_i,A_j]=-\ii\hbar P L_{ij}$。同时，利用上述 $\partial_jn_i$，先有
+\[
+ [A_i,n_j]=-2\ii\hbar n_i(p_j-n_j\mathbf{n}\cdot\mathbf{p})
+ +\frac{2\hbar^2n_in_j}{r}
+ +\ii\hbar(\delta_{ij}-n_in_j)\mathbf{n}\cdot\mathbf{p}.
+\]
+交换 $i,j$ 相减，所有对称项消失，反对称组合简化为
+\[
+[A_i,n_j]-[A_j,n_i]=-2\ii\hbar(n_ip_j-n_jp_i)
+=-\frac{2\ii\hbar}{r}L_{ij}.
+\]
+故
+\[
+\begin{aligned}
+[M_i,M_j]
+&=-\frac{\ii\hbar P}{m^2}L_{ij}+\frac{2\ii\hbar k}{mr}L_{ij}\\
+&=-\frac{2\ii\hbar H}{m}\epsilon_{ijs}L_s.
+\end{aligned}
+\]
+与 $[L_i,L_j]=\ii\hbar\epsilon_{ijs}L_s$ 一起，这些关系构成所求守恒量的代数。
+\end{solution}
 \end{question}
 
 \begin{question}
+以 $t$ 为时间，$x$ 为位置，$p=-\ii\hbar\partial_x$ 为动量算符，$\psi(x,t)$ 为归一化波函数，$V(x)$ 为实势能。
+设粒子质量 $m>0$，$v\in\mathbb{R}$ 的单位为 $\mathrm{m\,s^{-1}}$，全直线上没有固定边界。
+
 伽利略变换把参考系变到相对原参考系以速度 $v$ 运动的新参考系。
 \begin{enumerate}
-\item 求无穷小 boost 下 $x$ 与 $p$ 的变换,并解释其物理意义。
-\item 利用 Baker--Campbell--Hausdorff 公式整理有限 boost 算符的形式。
-\item 证明若 $\psi$ 满足势 $V(x)$ 下的薛定谔方程,则 boost 后的波函数满足相应移动势场中的薛定谔方程。
+\item 求无穷小伽利略变换下 $x$ 与 $p$ 的变换,并解释其物理意义。
+\item 利用 Baker--Campbell--Hausdorff 公式整理有限伽利略变换算符的形式。
+\item 证明若 $\psi$ 满足势 $V(x)$ 下的薛定谔方程,则伽利略变换后的波函数满足相应移动势场中的薛定谔方程。
 \end{enumerate}
 \begin{solution}
-	\textbf{伽利略 boost 算符}:考虑从参考系 $S$ 变换到以速度 $v$ 沿 $x$ 方向运动的参考系 $S'$。在量子力学中,伽利略 boost 算符 $G(v,t)$ 作用于波函数为
-	\[
-	\psi'(x,t) = G(v,t)\psi(x,t).
-	\]
-
-	经典伽利略变换为 $x'=x-vt$,$t'=t$,且波函数变换应包含一个相位因子以保证薛定谔方程协变:
-	\[
-	G(v,t) = \exp\!\left[-\frac{\ii}{\hbar}\left(mvx - \frac12 mv^2 t\right)\right]\,T(vt),
-	\]
-	其中 $T(a)=\exp(-\ii a p/\hbar)$ 是空间平移算符。
-
-	\textbf{无穷小 boost}:对无穷小速度 $v\to\delta v$,展开到一阶:
-	\begin{itemize}
-	\item 相位部分:
-	\[
-	\exp\!\left[-\frac{\ii}{\hbar}\left(m\delta v\,x - \frac12 m(\delta v)^2 t\right)\right]
-	\approx 1 - \frac{\ii m\delta v}{\hbar}x + O(\delta v^2).
-	\]
-	\item 平移部分 $T(\delta v\,t) = 1 - \frac{\ii\delta v\,t}{\hbar}p + O(\delta v^2)$。
-	\end{itemize}
-
-	因此
-	\[
-	G(\delta v,t) = 1 - \frac{\ii\delta v}{\hbar}(mx + tp) + O(\delta v^2).
-	\]
-
-	\textbf{计算 $x$ 和 $p$ 的变换}:利用 $G^\dagger x G$ 和 $G^\dagger p G$,其中 $G^\dagger = 1 + \frac{\ii\delta v}{\hbar}(mx+tp)$。
-
-	对 $x$:
-	\[
-	x' = G^\dagger x G
-	= \left(1+\frac{\ii\delta v}{\hbar}(mx+tp)\right) x \left(1-\frac{\ii\delta v}{\hbar}(mx+tp)\right) + O(\delta v^2)
-	= x + \frac{\ii\delta v}{\hbar}[(mx+tp),x] + O(\delta v^2).
-	\]
-
-	计算对易子:
-	\[
-	[(mx+tp),x] = m[x,x] + t[p,x] = 0 + t(-\ii\hbar) = -\ii\hbar t,
-	\]
-	所以
-	\[
-	x' = x + \frac{\ii\delta v}{\hbar}(-\ii\hbar t) = x - \delta v\,t.
-	\]
-
-	对 $p$:
-	\[
-	p' = G^\dagger p G = p + \frac{\ii\delta v}{\hbar}[(mx+tp),p] + O(\delta v^2).
-	\]
-
-	计算对易子:
-	\[
-	[(mx+tp),p] = m[x,p] + t[p,p] = m(\ii\hbar) + 0 = \ii\hbar m,
-	\]
-	所以
-	\[
-	p' = p + \frac{\ii\delta v}{\hbar}(\ii\hbar m) = p - m\,\delta v.
-	\]
-
-	对于有限速度 $v$,积分得
-	\[
-	\boxed{x' = x - vt},\qquad
-	\boxed{p' = p - mv}.
-	\]
-
-	这正是经典的伽利略变换:新参考系中位置坐标少了 $vt$,动量少了 $mv$(相当于减去参考系本身的动量)。
-
-	\textbf{BCH 公式合并}:有限 boost 算符 $G(v,t)$ 的形式可写为一个相位乘平移算符。利用 Baker--Campbell--Hausdorff 公式整理指数算符可以验证该形式使薛定谔方程在伽利略变换下协变。具体地,若 $\psi(x,t)$ 满足势 $V(x)$ 下的薛定谔方程,则 $\psi'(x,t)=G(v,t)\psi(x,t)$ 满足势 $V(x+vt)$ 下的薛定谔方程(相当于势场随参考系移动)。
-
-	因此伽利略 boost 算符的完整形式为
-	\[
-	\boxed{G(v,t)=\exp\!\left[-\frac{\ii}{\hbar}\left(mvx-\frac12 mv^2t\right)\right]\,\exp\!\left(-\frac{\ii v t}{\hbar}p\right)}.
-	\]
-	\end{solution}
+新系相对旧系沿正 $x$ 方向以速度 $v$ 运动。以 $x$ 表示新系坐标，旧系对应坐标为 $y=x+vt$。
+\begin{enumerate}
+\item 伽利略变换生成元取 $K(t)=mx-tp$，$B(v,t)=\ee^{-\ii vK(t)/\hbar}$。对 $v=\delta v$，
+\[
+B^\dagger xB=x+\frac{\ii\delta v}{\hbar}[K,x]=x-t\delta v,
+\qquad
+B^\dagger pB=p+\frac{\ii\delta v}{\hbar}[K,p]=p-m\delta v.
+\]
+因此新参考系测得的位置和动量分别减去参考系位移与 $m$ 倍参考系速度。
+\item 令 $X=-\ii mvx/\hbar$、$Y=\ii vtp/\hbar$。因 $[X,Y]=\ii mv^2t/\hbar$ 是纯虚常数乘恒等算符，高阶嵌套对易子为零。由此
+\[
+B=\ee^{X+Y}=\ee^X\ee^Y\ee^{-[X,Y]/2}
+=\ee^{-\ii m(vx+v^2t/2)/\hbar}\ee^{\ii vtp/\hbar}.
+\]
+于是
+\[
+\psi'(x,t)=\ee^{-\ii m(vx+v^2t/2)/\hbar}\psi(x+vt,t).
+\]
+\item 记相位因子为 $F$。链式法则给
+\[
+\ii\hbar\partial_t\psi'
+=F\left(\frac{1}{2}mv^2\psi+\ii\hbar v\partial_y\psi+\ii\hbar\partial_t\psi\right),
+\]
+\[
+-\frac{\hbar^2}{2m}\partial_x^2\psi'
+=F\left(\frac{1}{2}mv^2\psi+\ii\hbar v\partial_y\psi-\frac{\hbar^2}{2m}\partial_y^2\psi\right).
+\]
+用旧系薛定谔方程消去 $\partial_t\psi$，得到
+\[
+\ii\hbar\partial_t\psi'=
+\left[-\frac{\hbar^2}{2m}\partial_x^2+V(x+vt)\right]\psi'.
+\]
+因此静止势在新系中以速度 $-v$ 移动，符号与坐标变换一致。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 \begin{question}
+以 $t$ 为时间，$x$ 为位置算符，$p=-\ii\hbar\partial_x$ 为动量算符。时间反演 $\Theta$ 是可逆且保持态的范数与转移概率的对称变换；经典例子中重力加速度为固定矢量 $\mathbf{g}$；量子例子采用实势且在复共轭下不变的自伴定义域。
 讨论时间反演不变性。以无空气阻力下抛体运动为例说明:若在某一时刻把速度反向,粒子会沿原轨迹反向返回。把这一思想推广到量子力学,说明时间反演对 $x,p$ 和虚数单位 $\ii$ 的作用。
 \begin{solution}
-	\textbf{经典力学中的时间反演}:以无阻力抛体运动为例。质点在重力场中沿抛物线轨迹运动。若在某一时刻 $t_0$ 将速度反向($v\to -v$),则此后质点沿原轨迹反向返回,经过 $t_0$ 之前走过的路径回到起点。
+设抛体原轨迹为 $\mathbf{r}(t)$，以 $t_0$ 为反转时刻，$\tau$ 为其后的时间间隔。在 $t_0$ 反转速度后取 $\mathbf{r}_{\mathrm{rev}}(t_0+\tau)=\mathbf{r}(t_0-\tau)$。它的初位置相同、初速度相反，且二阶导数仍等于同一重力加速度，故由运动方程解的唯一性，粒子逐点倒行原轨迹。
 
-	经典时间反演变换为:
-	\[
-	t \to -t,\quad x \to x,\quad \dot x \to -\dot x.
-	\]
-	牛顿方程 $m\ddot x = -\nabla V(x)$ 在 $t\to -t$ 下不变(因为 $\ddot x$ 是二阶导数),所以时间反演是经典力学的对称性。
+量子时间反演保持位置而反转动量：
+\[
+\Theta x\Theta^{-1}=x,\qquad \Theta p\Theta^{-1}=-p.
+\]
+将 $[x,p]=\ii\hbar$ 共轭变换，左端成为 $[x,-p]=-\ii\hbar$，故必须有 $\Theta\ii\Theta^{-1}=-\ii$。线性的幺正算符不能改变 $\ii$，因此 Wigner 定理的实现只能是反幺正的，满足 $\Theta(a\psi+b\phi)=a^*\Theta\psi+b^*\Theta\phi$（$a,b\in\mathbb{C}$）。对质量 $m>0$ 的无自旋粒子，实势 $V(x)$ 下的哈密顿量为 $H=p^2/(2m)+V(x)$，可取 $\Theta=K$，即固定时刻对态作复共轭。
 
-	\textbf{量子力学中的时间反演}:在量子力学中,时间反演算符 $\Theta$ 是一个反线性(anti-linear)算符,其作用为:
-	\begin{itemize}
-	\item 位置算符不变:
-	\[
-	\Theta x\Theta^{-1} = x.
-	\]
-	\item 动量算符变号:
-	\[
-	\Theta p\Theta^{-1} = -p.
-	\]
-	这是因为 $p=m\dd x/\dd t$,时间反演下 $\dd/\dd t \to -\dd/\dd t$。
-	\item 虚数单位 $\ii$ 变号(反线性性质):
-	\[
-	\Theta \ii\Theta^{-1} = -\ii.
-	\]
-	\end{itemize}
-
-	验证动量算符的变换:$p = -\ii\hbar\frac{\dd}{\dd x}$,
-	\[
-	\Theta p \Theta^{-1} = \Theta(-\ii\hbar\partial_x)\Theta^{-1}
-	= (-\Theta\ii\Theta^{-1})(\hbar\partial_x) = -(-\ii)\hbar\partial_x = \ii\hbar\partial_x = -p.
-	\]
-
-	\textbf{时间反演不变性}:若势能 $V(x)$ 是实函数且不含速度项,则哈密顿量
-	\[
-	H = \frac{p^2}{2m} + V(x)
-	\]
-	在时间反演下不变:
-	\[
-	\Theta H \Theta^{-1} = \frac{(\Theta p\Theta^{-1})^2}{2m} + V(x)
-	= \frac{(-p)^2}{2m} + V(x) = H.
-	\]
-
-	因此若 $\psi(x,t)$ 满足薛定谔方程,则 $\Theta\psi(x,t)$ 也满足同一方程。注意由于 $\Theta$ 的反线性性质,$\Theta\psi(x,t) = \psi^*(x,-t)$:
-	\[
-	\psi(x,t) \to \psi^*(x,-t).
-	\]
-
-	\textbf{物理意义}:时间反演对称性保证了若存在一个正向时间演化的解,则存在一个反向时间演化的解——即"电影倒放"是物理上允许的。复共轭的出现正是为了使 $p=-\ii\hbar\partial_x$ 在时间反演下变号:
-	\[
-	\boxed{\Theta x\Theta^{-1}=x,\quad \Theta p\Theta^{-1}=-p,\quad \Theta\ii\Theta^{-1}=-\ii}.
-	\]
-	\end{solution}
+对整个演化解，相应的反演解为
+\[
+\psi_T(x,t)=\Theta\psi(x,-t)=\psi^*(x,-t).
+\]
+时间变量反向与复共轭各使薛定谔方程的一个 $\ii$ 符号反转，合起来仍满足原方程；仅对 $\psi(x,t)$ 作复共轭而不反转时间，通常不满足同一个正向演化方程。
+\end{solution}
 \end{question}
 
 \begin{question}
-自旋 $1/2$ 粒子的时间反演算符可取为 $\Theta=-\ii\sigma_yK$,其中 $K$ 表示复共轭。
+采用 $S_z$ 本征值依次为 $\hbar/2,-\hbar/2$ 的有序自旋基；$\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$，$I$ 为 $2\times2$ 单位矩阵。
+自旋 $1/2$ 粒子的时间反演算符可取为 $\Theta=-\ii\sigma_yK$,其中 $K$ 对位置表象中两个自旋分量分别作复共轭。
 \begin{enumerate}
 \item 证明 $\Theta^2=-1$。
-\item 若哈密顿量与时间反演对易,证明所有能级至少二重简并(Kramers 简并)。
+\item 若自伴哈密顿量的定义域在时间反演下不变，且哈密顿量与时间反演对易，证明每个具有可归一化本征态的能级至少二重简并(Kramers 简并)。
 \end{enumerate}
 \begin{solution}
-	\textbf{自旋 $1/2$ 的时间反演算符}:对于自旋 $1/2$ 粒子,时间反演算符取为
-	\[
-	\Theta = -\ii\sigma_y K,
-	\]
-	其中 $K$ 是复共轭算符($K\psi=\psi^*$),$\sigma_y$ 是泡利矩阵。
-
-	在 $S_z$ 基下,$\sigma_y = \begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$,所以
-	\[
-	\Theta = -\ii\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}K
-	= \begin{pmatrix}0&-1\\1&0\end{pmatrix}K.
-	\]
-
-	\textbf{(a) 证明 $\Theta^2 = -1$}:在 $S_z$ 标准基 $|+\rangle=\begin{pmatrix}1\\0\end{pmatrix}$、$|-\rangle=\begin{pmatrix}0\\1\end{pmatrix}$ 上直接计算。
-
-	$\Theta = -\ii\sigma_y K$,其中 $\sigma_y = \begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$。先计算 $\Theta$ 对基矢的作用:
-	\[
-	\Theta|+\rangle = -\ii\sigma_y K|+\rangle = -\ii\sigma_y|+\rangle
-	= -\ii\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}
-	= -\ii\begin{pmatrix}0\\\ii\end{pmatrix} = \begin{pmatrix}0\\1\end{pmatrix} = |-\rangle.
-	\]
-	\[
-	\Theta|-\rangle = -\ii\sigma_y K|-\rangle = -\ii\sigma_y|-\rangle
-	= -\ii\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}
-	= -\ii\begin{pmatrix}-\ii\\0\end{pmatrix} = \begin{pmatrix}-1\\0\end{pmatrix} = -|+\rangle.
-	\]
-
-	现在计算 $\Theta^2$:
-	\[
-	\Theta^2|+\rangle = \Theta(|+\rangle) = \Theta|-\rangle = -|+\rangle,
-	\]
-	\[
-	\Theta^2|-\rangle = \Theta(-|+\rangle) = -\Theta|+\rangle = -|-\rangle.
-	\]
-
-	因此对任意旋量 $\psi$,
-	\[
-	\Theta^2\psi = -\psi,
-	\]
-	即 $\Theta^2 = -I$,亦即
-	\[
-	\boxed{\Theta^2 = -1}.
-	\]
-
-	更一般地,对于自旋 $s$ 的系统,时间反演算符满足 $\Theta^2 = (-1)^{2s}$。对半整数自旋($s=1/2,3/2,\ldots$)有 $\Theta^2=-1$;对整数自旋有 $\Theta^2=+1$。
-
-		\textbf{(b) Kramers 简并}:设哈密顿量 $H$ 与时间反演算符 $\Theta$ 对易:$[\Theta,H]=0$。设 $|\psi\rangle$ 是 $H$ 的本征态:$H|\psi\rangle=E|\psi\rangle$。
-
-		那么 $H(\Theta|\psi\rangle) = \Theta H|\psi\rangle = E(\Theta|\psi\rangle)$,所以 $\Theta|\psi\rangle$ 也是同一能量的本征态。
-
-		现在证明 $|\psi\rangle$ 与 $\Theta|\psi\rangle$ 是线性无关的。假设两者成比例:
-		\[
-		\Theta|\psi\rangle = c|\psi\rangle,
-		\]
-		其中 $c$ 是常数。两边再作用 $\Theta$:
-		\[
-		\Theta^2|\psi\rangle = \Theta(c|\psi\rangle) = c^*\Theta|\psi\rangle = c^*c|\psi\rangle = |c|^2|\psi\rangle.
-		\]
-
-		但由 (a) 知 $\Theta^2=-1$,所以
-		\[
-		-|\psi\rangle = |c|^2|\psi\rangle \quad\Longrightarrow\quad |c|^2 = -1,
-		\]
-		这不可能(因为 $|c|^2\ge0$)。因此假设不成立,$|\psi\rangle$ 与 $\Theta|\psi\rangle$ 是不同态。
-
-		因此每个能量本征值 $E$ 至少对应两个不同的本征态 $|\psi\rangle$ 和 $\Theta|\psi\rangle$,即所有能级至少是二重简并的。这就是 Kramers 简并:
-		\[
-		\boxed{\text{在时间反演对称的系统中,半整数自旋系统的所有能级至少二重简并}}.
-		\]
-
-		这个结论对固体物理中自旋轨道耦合系统有重要应用。
-		\end{solution}
+\begin{enumerate}
+\item 记 $A=-\ii\sigma_y=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$。它是实幺正矩阵；$K$ 反线性且保持范数，所以 $\Theta=AK$ 为反幺正算符。并且
+\[
+\Theta^2=AKAK=AA^*=A^2=-I.
+\]
+\item 若归一化态 $\ket{\psi}$ 满足 $H\ket{\psi}=E\ket{\psi}$，则 $E$ 为实数，$[H,\Theta]=0$ 给
+\[
+H\Theta\ket{\psi}=\Theta H\ket{\psi}=E\Theta\ket{\psi}.
+\]
+反幺正性满足 $\braket{\Theta u}{\Theta v}=\braket{v}{u}$。令 $u=\psi,v=\Theta\psi$，则
+\[
+\braket{\Theta\psi}{\Theta^2\psi}=\braket{\Theta\psi}{\psi}.
+\]
+左端又等于 $-\braket{\Theta\psi}{\psi}$，故 $\braket{\Theta\psi}{\psi}=0$。两态同能且正交，所以每个本征能级至少二重简并。
+\end{enumerate}
+\end{solution}
 \end{question}

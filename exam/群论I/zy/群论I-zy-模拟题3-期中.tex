@@ -1,0 +1,225 @@
+\heading{群论I-zy-模拟题3-期中}
+
+\begin{question}
+设 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ 且 $i^2=j^2=k^2=ijk=-1$。
+\begin{enumerate}
+\item 说明一个自同构为何由 $i,j$ 的像唯一决定，并计算
+$|\operatorname{Aut}(Q_8)|$。
+\item 自同构置换三个四阶循环子群 $\langle i\rangle,\langle j\rangle,
+\langle k\rangle$。证明这种作用满射到 $S_3$，求其核的阶。
+\item 计算内自同构群的阶，进而确定外自同构群 $\operatorname{Out}(Q_8)$ 的同构类型。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 \(k=ij\)，\(i,j\) 生成 \(Q_8\)，自同构由它们的像唯一确定。\(i\) 可映到任意四阶元，共6种；\(j\) 须映到不同四阶循环子群的生成元，共4种。任意这样选出的 \(x,y\) 均满足 \(x^2=y^2=-1\)、\(yx=-xy\)，故保持定义关系，并生成全群，确实定义自同构。因此 \(|\operatorname{Aut}(Q_8)|=6\cdot4=24\)。
+\item 自同构 \(i\mapsto j,j\mapsto i,k\mapsto-k\) 在三个子群上诱导换位；\(i\mapsto j,j\mapsto k,k\mapsto i\) 诱导三轮换，所以像为整个 \(S_3\)。核中必须 \(i\mapsto\varepsilon i,j\mapsto\eta j,k\mapsto\varepsilon\eta k\)，\(\varepsilon,\eta=\pm1\)，故核阶为4。
+\item \(Z(Q_8)=\{\pm1\}\)，共轭映射 \(q\mapsto[x\mapsto qxq^{-1}]\) 的核恰为中心，所以 \(\operatorname{Inn}(Q_8)\cong Q_8/Z(Q_8)\cong C_2^2\)，阶为4。内自同构只改变 \(i,j,k\) 的符号，包含于上问的核，二者同阶故相等。因此
+\(\operatorname{Out}(Q_8)=\operatorname{Aut}(Q_8)/\operatorname{Inn}(Q_8)\cong S_3\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $A_5$ 为五个字母的偶置换群（阶为 $60$）。
+\begin{enumerate}
+\item 求 $A_5$ 中单位元、双换位、三轮换与五轮换分别有多少个；
+解释五轮换为何分成两个共轭类。
+\item 求全部 $A_5$ 共轭类的大小，并证明 $A_5$ 单纯。
+\item 指出仅列出 $S_5$ 的轮换型为何还不够，说明此例中共轭类分裂是怎样影响结论的。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单位元1个；双换位先选四个字母再配成两对，数目为 \(\binom54\cdot3=15\)；
+三轮换有 \(\binom53\cdot2=20\) 个；五轮换有 \((5-1)!=24\) 个。
+
+若 \(g\) 是五轮换，一个与 \(g\) 交换的置换由某一点的像唯一决定：
+若该点送到 \(g^k\) 作用后的位置，则其余四点也被迫按 \(g^k\) 送出。
+因此 \(C_{S_5}(g)=\langle g\rangle\)，且其五个元素都是偶置换。
+故 \(C_{A_5}(g)\) 也为5阶，由共轭作用的轨道--稳定子计数，
+每个 \(A_5\) 共轭类大小为 \(60/5=12\)。24个五轮换遂分成两个类。
+\item 对 \(d=(12)(34)\)，中心化子必须固定唯一不动点5，并保持或交换两个二循环；
+两个循环内部各有两种交换选择，加上是否互换两循环，共 \(2^2\cdot2=8\) 个。
+其中 \((12)\) 为奇置换，故符号同态在该中心化子上满射，偶部分阶为4，
+具体是 \(\{e,(12)(34),(13)(24),(14)(23)\}\)。因此双换位的 \(A_5\) 类大小为 \(60/4=15\)。
+三轮换的中心化子在三点支集上只能取该轮换的幂，在剩余两点上可任意置换，
+即 \(C_3\times S_2\)；偶部分只有 \(C_3\)，故类大小为 \(60/3=20\)。
+全部类大小为 \(1,15,20,12,12\)。
+
+正规子群含单位元并由若干完整共轭类组成，因而其阶必为
+\[
+|N|=1+15a+20b+12c,\qquad a,b\in\{0,1\},\quad c\in\{0,1,2\}.
+\]
+逐项取值得到
+\(1,13,16,21,25,28,33,36,40,45,48,60\)。
+其中只有1、60整除60，故由 Lagrange 定理只能有 \(N=\{e\}\) 或 \(N=A_5\)，证明单纯性。
+\item 正规子群只要求在 \(A_5\) 的共轭下保持，不必在所有奇置换的共轭下保持。
+若误把24个五轮换当作一个不可分的类块，就会遗漏只取其中一个12元类的候选。
+未分裂时得到的候选是 \(1,16,21,25,36,40,45,60\)；分裂另增 \(13,28,33,48\)。
+这些新增数也不整除60，故完整排查仍得单纯性，但必须先处理类分裂，不能直接套用 \(S_5\) 的轮换型。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $p\ne q$ 为素数，有限群 $G$ 含一个正规子群 $N\cong C_p$，并且
+$G/N\cong C_q$。
+\begin{enumerate}
+\item 用 Sylow 定理构造一个阶为 $q$ 的补子群 $H$，证明 $G\cong C_p\rtimes C_q$，
+并解释\emph{补子群不必正规}。
+\item 分析共轭作用 $C_q\to\operatorname{Aut}(C_p)$ 的可能像，
+给出存在非交换半直积的充要条件。
+\item 证明若 $q\nmid p-1$，则 $G$ 必为循环群；若 $q\mid p-1$，
+则分别构造交换和非交换群，并说明非平凡作用在群同构意义下的唯一性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 \(|N|=p\)、\(|G/N|=q\) 得 \(|G|=pq\)。Sylow 定理给出 \(q\) 阶子群 \(H\)，
+故 \(H\cong C_q\)。交集 \(N\cap H\) 的阶同时整除不同素数 \(p,q\)，所以只有单位元。
+由于 \(N\) 正规，乘积集合 \(NH\) 是子群，且
+\(|NH|=|N||H|/|N\cap H|=pq\)，因而每个元素唯一写成 \(nh\)。
+相乘时
+\[
+(n_1h_1)(n_2h_2)=n_1(h_1n_2h_1^{-1})h_1h_2,
+\]
+正是由共轭作用定义的半直积乘法，故 \(G\cong C_p\rtimes C_q\)。
+\(H\) 不必正规，例如 \(S_3=A_3\rtimes\langle(12)\rangle\)，共轭可将 \(\langle(12)\rangle\) 送到另一个二阶子群。
+\item 若 \(N=\langle x\rangle\)，其自同构由 \(x\mapsto x^a\) 唯一决定，
+其中 \(a\in\mathbb{F}_p^\times\)，复合对应指数相乘，故
+\(\operatorname{Aut}(C_p)\cong\mathbb{F}_p^\times\)。
+有限域的乘法群为循环群，故 $\operatorname{Aut}(C_p)\cong C_{p-1}$。
+
+共轭同态 \(\theta:C_q\to C_{p-1}\) 的像阶同时整除 \(q,p-1\)，所以只能为1或 \(q\)。
+像非平凡的充要条件是 \(q\mid p-1\)，此时某 \(h\) 与 \(x\) 不交换；像平凡时两个因子彼此交换。
+\item 若 \(q\nmid p-1\)，作用只能平凡，故 \(G\cong C_p\times C_q\)。
+两因子的生成元相乘有阶 \(pq\)，于是 \(G\cong C_{pq}\)。
+若 \(q\mid p-1\)，交换例仍取此直积；非交换例选 \(a\in\mathbb{F}_p^\times\) 阶恰为 \(q\)，
+在 \(\mathbb{Z}/p\times\mathbb{Z}/q\) 上定义
+\[
+(u,v)(u',v')=(u+a^v u',\,v+v').
+\]
+因 \(a^q=1\)，此式与指数代表无关，直接相乘可验结合律，单位元为 \((0,0)\)，
+逆元为 \((-a^{-v}u,-v)\)。取 \(x=(1,0),y=(0,1)\)，则 \(yxy^{-1}=x^a\ne x\)，
+给出所需 \(pq\) 阶非交换群。
+
+循环群 \(\mathbb{F}_p^\times\) 仅有一个 \(q\) 阶子群；不同非平凡作用的生成元可写成
+\(a_0,a_0^r\)，其中 \(r\not\equiv0\pmod q\)。将补群生成元改为 \(y^r\) 就把第一个作用变成第二个，
+所以非交换半直积只有一个同构类。
+非平凡作用下 \(H\) 不正规：若两因子都正规，交换子 \([N,H]\) 会同时落入二者，
+故 \([N,H]\subseteq N\cap H=\{e\}\)，与作用非平凡矛盾。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设有限群 $G$ 作用于有限集合 $X$，在 $\mathbb{C}^X$ 上构成置换表示 $P$。令
+$\Pi=|G|^{-1}\sum_{g\in G}P(g)$。
+\begin{enumerate}
+\item 从 $\Pi^2=\Pi$ 与 $\Pi^\dagger=\Pi$ 出发证明它是到不变子空间的正交投影。
+\item 当 $X=\{1,\dots,6\}$ 且 $G$ 由置换 $(123)(456)$ 和 $(14)(25)(36)$ 生成，
+求轨道数及 $\dim(\mathbb{C}^X)^G$。
+\item 把 $X$ 改成所有无序二点子集，求该新作用的轨道数与不变子空间的一个显式基。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 \(gh\) 对每个群元出现 \(|G|\) 次，\(\Pi^2=|G|^{-2}\sum_{g,h}P(gh)=\Pi\)。又 \(P(g)^\dagger=P(g^{-1})\)，故 \(\Pi^\dagger=\Pi\)。对任意 \(k\)，\(P(k)\Pi=\Pi\)，所以像中向量不变；反之不变向量满足 \(\Pi v=v\)。因此 \(\Pi\) 恰是不变子空间的正交投影。
+\item 令 \(a=(123)(456)\)、\(b=(14)(25)(36)\)，则 \(ab=ba\)，\(|a|=3,|b|=2\)，所以 \(G\cong C_6\)。\(a\) 在每个三角形内轮换，\(b\) 交换两层，六点构成一个轨道，故不变子空间维数为1。
+\item 无序对有三条轨道：
+\[
+\begin{aligned}
+\mathcal{O}_1&=\{12,13,23,45,46,56\},\\
+\mathcal{O}_2&=\{14,25,36\},\\
+\mathcal{O}_3&=\{15,16,24,26,34,35\}.
+\end{aligned}
+\]
+这里 \(ij\) 表示 \(\{i,j\}\)。第三组中 \(a\) 分别轮换两组跨层差值，\(b\) 将两组交换，因此确为一个轨道。所求轨道数为3。不变向量在同一轨道上系数必须相同，而三个轨道可独立取系数，所以正交归一基可取 \(u_r=|\mathcal{O}_r|^{-1/2}\sum_{ij\in\mathcal{O}_r}e_{ij}\)，\(r=1,2,3\)，归一化分母依次为 \(\sqrt6,\sqrt3,\sqrt6\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+正方形四角点依次为 $(1,1),(-1,1),(-1,-1),(1,-1)$，对应四个线性无关的复函数 $\phi_1,\phi_2,\phi_3,\phi_4$。点群 $C_{4v}$ 仅置换这些函数，$\sigma_v$ 表示 $xz,yz$ 镜面，$\sigma_d$ 表示对角镜面。
+\begin{enumerate}
+\item 求该置换表示的特征标，并用不可约特征标的正交关系分解。
+\item 判断 $\phi_1-\phi_2+\phi_3-\phi_4$ 所属的不可约表示。
+\end{enumerate}
+\begin{solution}
+记 \(P(g)\phi_i=\phi_{g(i)}\)。
+\begin{enumerate}
+\item 单位元固定四个顶点；\(90^\circ,180^\circ\) 转动及 \(xz,yz\) 镜面都不固定顶点；
+每个对角镜面固定两个顶点。因此按类 \((E,2C_4,C_2,2\sigma_v,2\sigma_d)\)，
+\(\chi_P=(4,0,0,0,2)\)。
+
+为明确所用表的约定，取 \(r=C_4,s=\sigma_v(xz)\)。一维表示由
+\(r\mapsto\varepsilon,s\mapsto\eta\)（\(\varepsilon,\eta=\pm1\)）给出；
+两个对角镜面属于 \(rs\) 的共轭类，因此相应符号为 \(\varepsilon\eta\)。
+二维平面表示的转动迹为 \(2\cos\varphi\)，反射迹为零，遂得
+\[
+\begin{array}{c|rrrrr}
+ &E&2C_4&C_2&2\sigma_v&2\sigma_d\\\hline
+ A_1&1&1&1&1&1\\
+ A_2&1&1&1&-1&-1\\
+ B_1&1&-1&1&1&-1\\
+ B_2&1&-1&1&-1&1\\
+ E&2&0&-2&0&0
+\end{array}.
+\]
+按类大小 \((1,2,1,2,2)\) 求重数，依次为
+\[
+\frac{4+4}{8}=1,\quad\frac{4-4}{8}=0,\quad
+\frac{4-4}{8}=0,\quad\frac{4+4}{8}=1,\quad\frac{8}{8}=1.
+\]
+故 \(P=A_1\oplus B_2\oplus E\)。
+\item \(r\) 循环置换四个顶点，使
+\(\psi=\phi_1-\phi_2+\phi_3-\phi_4\) 变为 \(-\psi\)。
+\(xz\) 镜面交换 \(1,4\) 及 \(2,3\)，也给 \(-\psi\)；
+对角镜面 \(x=y\) 固定1、3并交换2、4，给 \(+\psi\)。
+因此 \(\psi\) 的特征标为 \((1,-1,1,-1,1)\)，属于 \(B_2\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$S_3$ 置换三元变量 $(x_1,x_2,x_3)$。
+\begin{enumerate}
+\item 在多项式子空间 $V=\mathrm{span}_{\mathbb{C}}\{x_1,x_2,x_3\}$ 上
+求全部不可约分量。
+\item 在二次对称多项式中给出两个线性独立例子，并说明为什么 $x_1x_2$
+本身不属于平凡表示。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 明确作用为 \(U(g)x_i=x_{g(i)}\)。在 \((x_1,x_2,x_3)\) 基上，
+按类 \((e,3(12),2(123))\) 的迹为固定变量数 \((3,1,0)\)。
+平凡、符号、二维表示的特征标分别为 \((1,1,1),(1,-1,1),(2,0,-1)\)，
+重数分别为
+\[
+\frac{3+3}{6}=1,\qquad\frac{3-3}{6}=0,\qquad\frac{6+0}{6}=1.
+\]
+故 \(V=A_1\oplus E\)。其中 \(A_1\) 由 \(x_1+x_2+x_3\) 张成，
+\(E\) 为系数和为零的空间，基可取 \(x_1-x_2,x_1+x_2-2x_3\)。
+
+\item 两个不变量为
+\(I_1=x_1^2+x_2^2+x_3^2\) 和 \(I_2=x_1x_2+x_2x_3+x_3x_1\)，置换只重排各项。
+二者线性独立，因为平方项与交叉项的单项式不同。
+而 \(U((23))(x_1x_2)=x_1x_3\ne x_1x_2\)，所以单项式 \(x_1x_2\) 不是不变向量，
+其单独张成的直线不能承载平凡表示。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+阶为 $p^2$ 的群 $G$ 中 $p$ 为任意素数。
+\begin{enumerate}
+\item 利用类方程证明 $Z(G)$ 非平凡，并推断 $G$ 必交换。
+\item 从元素阶证明 $G\cong C_{p^2}$ 或 $C_p\times C_p$。
+\item 对这两类群分别计算阶为 $p$ 的子群个数，说明仅凭不可约复表示的维数能否区分它们。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 非中心共轭类大小是非平凡的 \(p\) 的幂，故类方程给 \(|Z(G)|\equiv|G|\equiv0\pmod p\)，中心阶为 \(p\) 或 \(p^2\)。若为 \(p\)，则 \(G/Z(G)\) 循环，任意元素写成 \(g^kz\)，两个这样的元素必交换，从而 \(Z(G)=G\)，矛盾。因此 \(G\) 交换。
+\item 若有阶 \(p^2\) 元素，它生成全群，\(G\cong C_{p^2}\)。否则每个非单位元阶为 \(p\)，取 \(x\ne e\)、\(y\notin\langle x\rangle\)。两个 \(p\) 阶循环子群相交仅单位元，且彼此交换，乘积阶为 \(p^2\)，故 \(G\cong C_p\times C_p\)。
+\item 循环群 \(C_{p^2}\) 只有一个 \(p\) 阶子群；\(C_p^2\) 中每个 \(p\) 阶子群含 \(p-1\) 个非单位元，而不同子群不共享非单位元，故共有 \((p^2-1)/(p-1)=p+1\) 个。两群均交换，其有限阶表示矩阵可同时对角化，故复不可约表示均为一维。它们各有 \(p^2\) 个不可约表示，仅凭维数不能区分。
+\end{enumerate}
+\end{solution}
+\end{question}

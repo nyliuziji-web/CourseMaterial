@@ -1,0 +1,332 @@
+\heading{量子场论-zhx-模拟题3-期中}
+
+
+\begin{question}
+质量为 $m>0$ 的四维自由 Dirac 场的拉氏量为
+$\mathcal{L}=\bar\psi(\ii \gamma^\mu\partial_\mu-m)\psi$。
+定义 $\bar\psi=\psi^\dagger\gamma^0$、$\slashed{p}=\gamma^\mu p_\mu$、
+$\alpha^i=\gamma^0\gamma^i$、$\beta=\gamma^0$，$E_{\mathbf{k}}=\sqrt{\mathbf{k}^2+m^2}$。
+这里 $\gamma^\mu$ 为四阶 Dirac 矩阵，$I$ 为四阶单位矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$、
+$(\gamma^0)^\dagger=\gamma^0$、$(\gamma^i)^\dagger=-\gamma^i$。
+场及变分在空间无穷远充分衰减。
+\begin{enumerate}
+\item 变分得到场方程及伴随方程，严格推导 $\partial_\mu(\bar\psi\gamma^\mu\psi)=0$；
+\item 在给定的未来指向在壳四动量 $p^2=m^2$ 上，验证矩阵 $P_\pm(p)=(1\pm\slashed{p}/m)/2$
+满足投影算符关系，并说明它们与固定三动量下的正负能量谱投影的区别；
+\item 从费米反对易关系解释正常序自由哈密顿量的粒子与反粒子能量为何均为非负，并简述其与自旋统计关系的联系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 独立变分 $\bar\psi$ 与 $\psi$，并保持 Grassmann 因子的原次序，
+\[
+\delta S=\int\dd^4x\left[\delta\bar\psi(\ii \slashed{\partial}-m)\psi
++(-\ii \partial_\mu\bar\psi\gamma^\mu-m\bar\psi)\delta\psi\right].
+\]
+所以 $(\ii \slashed{\partial}-m)\psi=0$、
+$\ii (\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi=0$。因此
+\[
+\partial_\mu(\bar\psi\gamma^\mu\psi)
+=\ii m\bar\psi\psi-\ii m\bar\psi\psi=0.
+\]
+\item 由 Clifford 代数，$\slashed{p}^2=p^2I=m^2I$，故
+\[
+P_\pm^2=P_\pm,\qquad P_+P_-=0,\qquad P_++P_-=I,
+\qquad \slashed{p}P_\pm=\pm mP_\pm.
+\]
+它们分别保留 $(\slashed{p}-m)u=0$ 和 $(\slashed{p}+m)v=0$ 的旋量。
+这是协变的代数投影；对非零空间动量，$\slashed{p}$ 一般不在通常的正定旋量内积下厄米，
+因而不是 Dirac 哈密顿量的谱投影。
+给定空间动量 $\mathbf{k}$ 时，真正的能量投影为
+\[
+\Lambda_\pm(\mathbf{k})=\frac{1}{2}\left(I\pm\frac{h(\mathbf{k})}{E_{\mathbf{k}}}\right),
+\qquad h(\mathbf{k})=\boldsymbol{\alpha}\cdot\mathbf{k}+\beta m.
+\]
+因为 $\{\alpha^i,\alpha^j\}=2\delta^{ij}$、$\{\alpha^i,\beta\}=0$，
+$h^2=(\mathbf{k}^2+m^2)I$；又 $h^\dagger=h$，所以这两矩阵既满足投影关系又是厄米的，
+分别投到 $h$ 的本征值 $\pm E_{\mathbf{k}}$。
+\item 取 $\{b_s(\mathbf{p}),b_r^\dagger(\mathbf{q})\}
+=\{d_s(\mathbf{p}),d_r^\dagger(\mathbf{q})\}
+=(2\pi)^3\delta_{sr}\delta^3(\mathbf{p}-\mathbf{q})$，其余反对易子为零。具体展开为
+\[
+\psi(x)=\sum_s\int\frac{\dd^3p}{(2\pi)^3\sqrt{2E_{\mathbf{p}}}}
+\left[b_s(\mathbf{p})u_s(p)\ee^{-\ii px}
++d_s^\dagger(\mathbf{p})v_s(p)\ee^{\ii px}\right],
+\]
+其中 $u_s^\dagger(p)u_r(p)=v_s^\dagger(p)v_r(p)=2E_{\mathbf{p}}\delta_{sr}$。
+将其代入 $H=\int\psi^\dagger(-\ii \boldsymbol{\alpha}\cdot\nabla+\beta m)\psi\,\dd^3x$，
+交叉项的空间积分令两动量相反，并由
+$u_s^\dagger(\mathbf{p})v_r(-\mathbf{p})=0$ 消失；后式来自厄米矩阵
+$\boldsymbol{\alpha}\cdot\mathbf{p}+\beta m$ 的正负本征子空间正交。
+余下
+\[
+H=\sum_s\int\frac{\dd^3p}{(2\pi)^3}E_{\mathbf{p}}(b_s^\dagger b_s-d_s d_s^\dagger).
+\]
+反对易关系使 $-dd^\dagger=d^\dagger d-\{d,d^\dagger\}$，去掉真空常数后
+\[
+:H:=\sum_s\int\frac{\dd^3p}{(2\pi)^3}E_{\mathbf{p}}
+(b_s^\dagger b_s+d_s^\dagger d_s)\ge0.
+\]
+若误用玻色对易关系，反粒子数项仍为负且占据数无上限，能量将无下界。
+这一自由场计算体现半整数自旋量子化与正能要求的联系；完整自旋统计定理还需局域性等条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的实矢量场满足 $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$。其 Proca 拉氏量为 $\mathcal{L}=-F_{\mu\nu}F^{\mu\nu}/4+m^2A_\mu A^\mu/2$。
+\begin{enumerate}
+\item 推导运动方程及 $\partial_\mu A^\mu=0$ 约束。
+\item 比较无质量 Maxwell 场与质量矢量场的物理极化数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\delta F_{\mu\nu}=\partial_\mu\delta A_\nu-\partial_\nu\delta A_\mu$，
+反对称性和分部积分给
+\[
+\delta S=\int\dd^4x\,(\partial_\mu F^{\mu\nu}+m^2A^\nu)\delta A_\nu,
+\qquad \partial_\mu F^{\mu\nu}+m^2A^\nu=0.
+\]
+再求散度，$\partial_\nu\partial_\mu F^{\mu\nu}=0$，故对 $m\ne0$，
+$\partial\cdot A=0$。代回得 $(\Box+m^2)A^\nu=0$。
+这个条件来自运动方程，Proca 理论中没有相应的规范自由可供选择。
+\item 在壳平面波满足 $k^2=m^2$、$k\cdot\epsilon=0$。
+静止系 $k=(m,\mathbf{0})$ 中，$\epsilon^0=0$，三种空间极化均为物理态。
+Maxwell 的非零类光动量 $k^2=0$ 平面波同样可满足 $k\cdot\epsilon=0$，但还须识别
+$\epsilon\sim\epsilon+\alpha k$ 的规范等价，因此有 $4-1-1=2$ 个独立横向极化，螺旋度为 $\pm1$。
+Proca 则有两个横向和一个纵向极化；两者的极化数差异来自 Maxwell 场的规范等价关系。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+实标量双重态 $\phi_1,\phi_2$ 具有 $O(2)$ 对称拉氏量
+$\mathcal{L}=\tfrac{1}{2}\sum_a(\partial\phi_a)^2-\tfrac{1}{2}m^2\sum_a\phi_a^2$，其中 $a=1,2$ 为实场分量指标，$m\ge0$ 为两分量共同的质量；求积分荷时假设空间边界没有流出。
+\begin{enumerate}
+\item 把它改写为单个复场 $\Phi=(\phi_1+\ii\phi_2)/\sqrt2$。
+\item 证明 $SO(2)$ 对称对应全局 $U(1)$ 并求其 Noether 电荷。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\Phi=(\phi_1+\ii\phi_2)/\sqrt2$，
+\[
+|\Phi|^2=\frac{1}{2}(\phi_1^2+\phi_2^2),\qquad
+\partial_\mu\Phi^*\partial^\mu\Phi
+=\frac{1}{2}\sum_{a=1}^2(\partial_\mu\phi_a)^2,
+\]
+故 $\mathcal{L}=\partial_\mu\Phi^*\partial^\mu\Phi-m^2|\Phi|^2$。
+\item 对
+$(\phi_1',\phi_2')=(\phi_1\cos\alpha-\phi_2\sin\alpha,\phi_1\sin\alpha+\phi_2\cos\alpha)$，
+有 $\Phi'=\ee^{\ii \alpha}\Phi$。这给出群同构 $SO(2)\simeq U(1)$。
+采用此参数方向的 Noether 定义，
+\[
+j^\mu=\ii (\Phi\partial^\mu\Phi^*-\Phi^*\partial^\mu\Phi)
+=\phi_1\partial^\mu\phi_2-\phi_2\partial^\mu\phi_1.
+\]
+场方程 $(\Box+m^2)\Phi=0$ 及其共轭给出
+$\partial_\mu j^\mu=\ii (\Phi\Box\Phi^*-\Phi^*\Box\Phi)=0$，因此
+\[
+Q=\int\dd^3x\,(\phi_1\dot\phi_2-\phi_2\dot\phi_1)
+\]
+在题设边界条件下守恒。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两种实标量场 $\phi,\chi$ 的质量分别为 $M,m>0$，相互作用为 $\mathcal{L}_I=-\tfrac{g}{2}\phi\chi^2$，
+$g$ 为实耦合常数。考虑 $\phi$ 的静止系自发衰变 $\phi\to\chi\chi$。
+\begin{enumerate}
+\item 从相同场的 Wick 收缩因子给出 $\phi\chi\chi$ 的顶点，并求衰变发生的运动学条件和末态三动量模；
+\item 写出两体 Lorentz 不变相空间并正确处理两末态相同粒子的 $1/2!$，推导树级衰变宽度
+$\Gamma_{\phi\to\chi\chi}$；
+\item 检查 $M\to2m^+$、$M\gg m$ 两极限，并解释近共振 $s\simeq M^2$ 时树级实极点为什么不足以描述实际散射。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两条带标记的 $\chi$ 外腿有 $2!$ 种收缩，抵消拉氏量中的 $1/2$，
+故顶点为 $-\ii g$，$\mathcal{M}=-g$。静止系能动量守恒给
+\[
+E_1=E_2=M/2,\qquad |\mathbf{p}_1|=|\mathbf{p}_2|
+=\frac{M}{2}\sqrt{1-\frac{4m^2}{M^2}}\equiv\frac{M}{2}\beta.
+\]
+两体运动学要求 $M\ge2m$，具有非零相空间的衰变要求严格 $M>2m$。
+\item 不变相空间为
+\[
+\dd\Phi_2=(2\pi)^4\delta^4(p-p_1-p_2)
+\frac{\dd^3p_1}{(2\pi)^3 2E_1}\frac{\dd^3p_2}{(2\pi)^3 2E_2}.
+\]
+先用空间 $\delta$ 函数，后作角积分及能量 $\delta$ 函数积分，
+\[
+\int\dd\Phi_2=\frac{1}{4\pi}\int_0^\infty\frac{p^2\dd p}{E_p^2}\delta(M-2E_p)
+=\frac{1}{4\pi}\frac{p}{2E_p}\bigg|_{E_p=M/2}=\frac{\beta}{8\pi}.
+\]
+两粒相同末态在完整相空间中需除以 $2!$，所以
+\[
+\boxed{\Gamma=\frac{1}{2M}\frac{1}{2!}\int\dd\Phi_2\,g^2
+=\frac{g^2}{32\pi M}\sqrt{1-\frac{4m^2}{M^2}}},\qquad M>2m.
+\]
+运动学关闭时宽度为零。
+\item 令 $M=2m+\delta$、$\delta\downarrow0$，则
+$\beta=\sqrt{\delta/m}+O((\delta/m)^{3/2})$，宽度以平方根趋零。
+固定有质量维度的 $g$，$M\gg m$ 时
+$\Gamma=\frac{g^2}{32\pi M}[1-2m^2/M^2+O(m^4/M^4)]$。
+近共振时树级传播子的实轴极点使固定阶截面发散，不能描述不稳定态的有限寿命。
+记无自能修正的传播子为 $D_0(s)=\ii/(s-M_0^2+\ii0)$，
+将一粒子不可约自能定义为 $-\ii\Sigma(s)$，其几何级数重求和给出
+\[
+D(s)=D_0+D_0(-\ii\Sigma)D_0+\cdots
+=\frac{\ii}{s-M_0^2-\Sigma(s)}.
+\]
+用 $M_{\mathrm{phys}}^2-M_0^2-\Re\Sigma(M_{\mathrm{phys}}^2)=0$ 定义物理质量，
+并把极点留数归入场的归一化。衰变态的极点位于
+$p^0\simeq M_{\mathrm{phys}}-\ii\Gamma/2$，其时间振幅含
+$\ee^{-\ii M_{\mathrm{phys}}t}\ee^{-\Gamma t/2}$，所以存活概率按 $\ee^{-\Gamma t}$ 衰减。
+因此窄共振附近可将传播子写成
+\[
+\frac{\ii }{s-M_{\mathrm{phys}}^2+\ii M_{\mathrm{phys}}\Gamma},\qquad
+|D(s)|^2\propto\frac{1}{(s-M_{\mathrm{phys}}^2)^2+M_{\mathrm{phys}}^2\Gamma^2}.
+\]
+常宽度近似要求共振窄且远离迅速变化的阈值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{24\baselineskip}\fi
+\begin{question}
+在质量 $m>0$ 的自由 Klein--Gordon 场模展开中，令 $E_{\mathbf{p}}=\sqrt{\mathbf{p}^2+m^2}$，讨论单粒子态的协变归一化
+$\braket{\mathbf{p}'}{\mathbf{p}}=(2\pi)^3 2E_{\mathbf{p}}\delta^3(\mathbf{p}-\mathbf{p}')$。
+\begin{enumerate}
+\item 解释这一协变归一化为何自然。
+\item 给出与非协变算符归一化之间的重定义关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 未来质量壳的不变测度为
+\[
+\dd^4p\,\delta(p^2-m^2)\theta(p^0)=\frac{\dd^3p}{2E_{\mathbf{p}}},
+\]
+因为 $p^0$ 积分在正根 $E_{\mathbf{p}}$ 处给 Jacobian $1/(2E_{\mathbf{p}})$。
+与它配套的动量本征态归一化为
+\[
+\braket{\mathbf{p}'}{\mathbf{p}}=(2\pi)^3 2E_{\mathbf{p}}\delta^3(\mathbf{p}-\mathbf{p}'),
+\qquad
+\int\frac{\dd^3p}{(2\pi)^3 2E_{\mathbf{p}}}\ket{\mathbf{p}}\bra{\mathbf{p}}=I_1,
+\]
+其中 $I_1$ 仅为单粒子子空间的恒等算符。标量粒子在此约定下的 Lorentz 变换
+不需另附动量依赖的平方根因子，故适合协变计算。
+\item 若 $[a(\mathbf{p}),a^\dagger(\mathbf{q})]=(2\pi)^3\delta^3(\mathbf{p}-\mathbf{q})$，定义
+\[
+a_{\mathrm{cov}}(\mathbf{p})=\sqrt{2E_{\mathbf{p}}}\,a(\mathbf{p}),\qquad
+\ket{\mathbf{p}}_{\mathrm{cov}}=\sqrt{2E_{\mathbf{p}}}\,a^\dagger(\mathbf{p})\ket{0}.
+\]
+于是 $[a_{\mathrm{cov}}(\mathbf{p}),a_{\mathrm{cov}}^\dagger(\mathbf{q})]
+=(2\pi)^3 2E_{\mathbf{p}}\delta^3(\mathbf{p}-\mathbf{q})$，且同一场可写为
+\begin{align*}
+\phi(x)&=\int\frac{\dd^3p}{(2\pi)^3\sqrt{2E_{\mathbf{p}}}}
+[a(\mathbf{p})\ee^{-\ii px}+a^\dagger(\mathbf{p})\ee^{\ii px}]\\
+&=\int\frac{\dd^3p}{(2\pi)^3 2E_{\mathbf{p}}}
+[a_{\mathrm{cov}}(\mathbf{p})\ee^{-\ii px}+a_{\mathrm{cov}}^\dagger(\mathbf{p})\ee^{\ii px}].
+\end{align*}
+这是模算符与态归一化的同步重定义，不改变场本身及其物理预言。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+把化学势 $\mu\in\mathbb{R}$ 引入带守恒全局 $U(1)$ 荷 $Q$ 的自由复标量场；粒子与反粒子的荷分别为 $+1,-1$，巨正则时间演化由 $K=H-\mu Q$ 产生。定义
+\[
+\mathcal{L}=|(\partial_0-\ii \mu)\Phi|^2-|\nabla\Phi|^2-m^2|\Phi|^2,\quad m>0.
+\]
+\begin{enumerate}
+\item 展开化学势耦合项，指出由 $\mu$ 引起的有效质量平方变化。
+\item 用 $\Phi\propto \ee^{-\ii \omega t+\ii \mathbf{k}\cdot\mathbf{x}}$ 求两种频率分支。
+\item 说明自由模型中 $|\mu|>m$ 为何不能以 $\Phi=0$ 作为稳定真空；若在势能中加入 $\lambda|\Phi|^4/2$，其中 $\lambda>0$，
+求静态均匀凝聚态模平方。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 展开得
+\[
+\mathcal{L}=|\dot\Phi|^2-|\nabla\Phi|^2
++\ii \mu(\Phi^*\dot\Phi-\Phi\dot\Phi^*)-(m^2-\mu^2)|\Phi|^2.
+\]
+正则动量为 $\Pi=\dot\Phi^*+\ii\mu\Phi^*$ 及其共轭。作 Legendre 变换，
+\[
+\mathcal{K}=|\Pi|^2+|\nabla\Phi|^2+m^2|\Phi|^2
+-\mu\,\ii(\Phi^*\Pi^*-\Phi\Pi),
+\]
+最后一项是 $-\mu$ 乘荷密度，说明这里的能量稳定性是针对 $H-\mu Q$。
+静态均匀场满足 $\Pi=\ii\mu\Phi^*$，代入后其有效势二次项为
+$V_{\mathrm{eff}}^{(2)}=(m^2-\mu^2)|\Phi|^2$。
+这个曲率是静态稳定性的判据；由于同时存在一阶时间导数项，它不是完整传播谱中的质量平方。
+\item 变分给
+$[(\partial_0-\ii \mu)^2-\nabla^2+m^2]\Phi=0$。代入平面波，
+\[
+(\omega+\mu)^2=\mathbf{k}^2+m^2,
+\qquad \omega_\pm=-\mu\pm E_{\mathbf{k}},\qquad E_{\mathbf{k}}=\sqrt{\mathbf{k}^2+m^2}.
+\]
+粒子和反粒子的巨正则激发能分别为 $E_{\mathbf{k}}-\mu$、$E_{\mathbf{k}}+\mu$。
+两支场频率对所有实 $\mu$ 都为实，故下问的失稳是巨正则能量无下界，不能解释为自由方程出现虚频。
+\item $|\mu|>m$ 时至少一种荷的零动量玻色模具有负的 $H-\mu Q$ 能量，
+无限增加其占据数会不断降低能量，因此自由模型不存在稳定的巨正则基态。
+等价地，静态有效势随 $|\Phi|\to\infty$ 趋向负无穷。
+加入正的四次势后，令 $r=|\Phi|^2\ge0$，
+\[
+V_{\mathrm{eff}}(r)=(m^2-\mu^2)r+\frac{\lambda}{2}r^2,\qquad
+V'_{\mathrm{eff}}=m^2-\mu^2+\lambda r,
+\]
+且 $V''_{\mathrm{eff}}=\lambda>0$，所以
+\[
+\boxed{|\Phi_0|^2=\begin{cases}
+0,&|\mu|\le m,\\
+(\mu^2-m^2)/\lambda,&|\mu|>m.
+\end{cases}}
+\]
+在自由理论的临界点 $|\mu|=m$，零动量模的巨正则能量恰为零；
+加入 $\lambda>0$ 后，静态极小值仍为原点。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维自由、无质量实标量场的拉氏量为 $\mathcal{L}=\tfrac{1}{2}\partial_\mu\phi\partial^\mu\phi$，
+方程为 $\Box\phi=0$。空间边界取周期条件，或场及其一阶导数在无穷远充分衰减，使相关空间边界积分为零。
+\begin{enumerate}
+\item 由平移对称性求正则对称能动张量 $T_{\mu\nu}$ 并计算其在壳迹。
+\item 构造改善张量 $\Theta_{\mu\nu}=T_{\mu\nu}+\xi(\eta_{\mu\nu}\Box-\partial_\mu\partial_\nu)\phi^2$，
+证明改善项恒守恒。
+\item 求使四维在壳迹为零的 $\xi$，说明改善项为何不改变总四动量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 平移 Noether 张量在本题已对称：
+\[
+T_{\mu\nu}=\partial_\mu\phi\partial_\nu\phi-\frac{1}{2}\eta_{\mu\nu}(\partial\phi)^2,
+\qquad \partial^\mu T_{\mu\nu}=(\Box\phi)\partial_\nu\phi.
+\]
+四维迹为 $T^\mu{}_{\mu}=-(\partial\phi)^2$，即使 $\Box\phi=0$ 也不必为零。
+\item 改善项的散度为
+\[
+\partial^\mu[(\eta_{\mu\nu}\Box-\partial_\mu\partial_\nu)\phi^2]
+=(\partial_\nu\Box-\Box\partial_\nu)\phi^2=0.
+\]
+该恒等式仅用偏导数可交换，不依赖运动方程，故任意 $\xi$ 均保持能动张量的守恒律。
+\item 四维迹为
+\[
+\Theta^\mu{}_{\mu}=-(\partial\phi)^2+3\xi\Box\phi^2.
+\]
+由 $\Box\phi^2=2(\partial\phi)^2+2\phi\Box\phi$，在壳时
+$\Theta^\mu{}_{\mu}=(6\xi-1)(\partial\phi)^2$，所以 $\xi=1/6$。
+为验证总四动量，写改善项为 $\xi\partial^\rho K_{\rho\mu\nu}$，其中
+\[
+K_{\rho\mu\nu}=\eta_{\mu\nu}\partial_\rho\phi^2-\eta_{\rho\nu}\partial_\mu\phi^2
+=-K_{\mu\rho\nu}.
+\]
+由于 $K_{00\nu}=0$，
+\[
+\Delta P_\nu=\xi\int\dd^3x\,\partial^iK_{i0\nu}
+\]
+只是空间边界积分，在适当衰减或周期边界条件下为零。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,319 @@
+\heading{群论I-zy-模拟题1-期末}
+
+\begin{question}
+设 $G=D_5=\langle r,s\mid r^5=s^2=e,\ srs=r^{-1}\rangle$。
+\begin{enumerate}
+\item 从共轭类与 $G/\langle r\rangle$ 的结构出发，构造全部不可约复表示的维数。
+\item 直接写出两种二维表示的生成元矩阵，计算特征标并验证两种表示彼此不等价。
+\item 将顶点置换表示分解；计算其中二维表示的张量积 $E_1\otimes E_1$。
+\item 求 $D_5$ 二维几何表示的特征标并验证复不可约性；再限制到 $C_5=\langle r\rangle$，分别讨论实数域与复数域上的不可约性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 \(sr^ms=r^{-m}\) 及 \(r^j(r^ks)r^{-j}=r^{k+2j}s\)，共轭类为
+\[
+\{e\},\quad\{r,r^{-1}\},\quad\{r^2,r^{-2}\},\quad
+\{r^ks:0\le k<5\},
+\]
+大小依次为 \((1,2,2,5)\)，故有四种不可约复表示。一维表示的生成元取值 \(c=D(r)\)、\(d=D(s)\) 满足 \(c=c^{-1}\)、\(c^5=1\)，从而 \(c=1\)、\(d=\pm1\)。这两种表示分别记作 \(\mathbf{1}\) 和 \(\sgn\)，均由商群 \(G/\langle r\rangle\cong C_2\) 拉回。余下维数至少为2，又满足 \(d_1^2+d_2^2=10-2=8\)，故为2、2。
+\item 令 \(\zeta=\ee^{2\pi\ii/5}\)，在基 \((u_+,u_-)\) 上定义
+\[
+D_k(r)=\diag(\zeta^k,\zeta^{-k}),\qquad
+D_k(s)=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad k=1,2.
+\]
+这两矩阵满足 \(D_k(r)^5=D_k(s)^2=I\)、\(D_k(s)D_k(r)D_k(s)=D_k(r)^{-1}\)。\(D_k(r)\) 的两本征值相异，其本征直线被 \(D_k(s)\) 交换，故没有共同不变直线，两种表示均复不可约。
+
+取迹得
+\[
+\chi_k(r^m)=\zeta^{km}+\zeta^{-km}=2\cos\frac{2\pi km}{5},
+\qquad\chi_k(r^ms)=0.
+\]
+记 \(u=(\sqrt5-1)/2\)、\(v=-(\sqrt5+1)/2\)，则按上列类序，\(\chi_1=(2,u,v,0)\)、\(\chi_2=(2,v,u,0)\)。两者在 \(r\) 上的迹不同，故不等价，分别记为 \(E_1,E_2\)。
+\item 在顶点基 \(e_j\) 上取 \(r e_j=e_{j+1}\)、\(s e_j=e_{-j}\)，指标按模5计算。非单位转动无不动点，每个反射恰固定一个顶点，故 \(\chi_P=(5,0,0,1)\)。不可约表示重数由特征标的加权内积给出，具体为
+\[
+m_{\mathbf{1}}=\frac{5+5}{10}=1,\qquad
+m_{\sgn}=\frac{5-5}{10}=0,\qquad
+m_{E_k}=\frac{5\cdot2}{10}=1.
+\]
+因此 \(P\cong\mathbf{1}\oplus E_1\oplus E_2\)。
+
+张量积在基 \(u_\alpha\otimes u_\beta\) 上由 \(D_1(g)\otimes D_1(g)\) 作用，其迹为 \(\chi_1(g)^2\)。在转动上，
+\[
+\chi_1(r^m)^2
+=\zeta^{2m}+2+\zeta^{-2m}=2+\chi_2(r^m).
+\]
+在反射上左侧为0，而 \(\chi_{\mathbf{1}}+\chi_{\sgn}=1-1=0\)、\(\chi_2=0\)，故所有群元上均有
+\(\chi_{E_1\otimes E_1}=\chi_{\mathbf{1}}+\chi_{\sgn}+\chi_{E_2}\)。因而
+\[
+E_1\otimes E_1\cong\mathbf{1}\oplus\sgn\oplus E_2.
+\]
+\item 几何表示在实正交基中由平面72度旋转及镜面反射生成，特征标为 \(\chi(r^m)=2\cos(2\pi m/5)\)、\(\chi(r^ms)=0\)。它与第 (b) 问的 $E_1$ 等价，复不可约性已由生成元证明。
+
+限制到 \(C_5\) 后，72度旋转没有实本征直线，所以实二维表示仍不可约；复数域上则由 \(u_+\)、\(u_-\) 两条本征线分别承载 \(r\mapsto\zeta\)、\(r\mapsto\zeta^{-1}\)。这两个不同一维表示的直和是复可约表示，其特征标范数为 \(1^2+1^2=2\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $H=\langle(123)\rangle\cong C_3\subset S_3$，取 $H$ 的非平凡一维复特征标
+$\chi((123))=\omega$，其中 $\omega=\ee^{2\pi\ii/3}$。
+\begin{enumerate}
+\item 求诱导表示 $\mathrm{Ind}_{H}^{S_3}\chi$ 的维数和在三个共轭类上的特征标。
+\item 用 Frobenius 互反律判定不可约性。
+\end{enumerate}
+\begin{solution}
+令 \(r=(123),s=(12)\)，则 \(srs=r^{-1}\)、\(S_3=H\sqcup sH\)。
+\begin{enumerate}
+\item 诱导空间为 \(\mathbb{C}[S_3]\otimes_{\mathbb{C}[H]}\mathbb{C}_\chi\)，其中 \(gh\otimes z=g\otimes\chi(h)z\)。陪集代表 \(e,s\) 给出基 \(e_1=e\otimes1\)、\(e_2=s\otimes1\)，故维数为2。由 \(rs=sr^{-1}\)，
+\[
+D(r)e_1=\omega e_1,\quad D(r)e_2=\omega^{-1}e_2,\quad
+D(s)e_1=e_2,\quad D(s)e_2=e_1.
+\]
+因此
+\[
+D(r)=\begin{pmatrix}\omega&0\\0&\omega^{-1}\end{pmatrix},\qquad
+D(s)=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+单位元的迹为2，换位矩阵的对角元为0，三循环的迹为 \(\omega+\omega^{-1}=-1\)，所以三个类上的特征标为 \((2,0,-1)\)。
+\item 由 Frobenius 互反律，$V$ 在诱导表示中的重数为 $\langle\chi,V|_H\rangle_H$。
+\(S_3\) 的三种不可约表示为平凡、符号及平面标准表示 \(E\)。前两者在 \(H\) 上均为 \((1,1,1)\)，而 \(E|_H\) 的特征标为 \((2,-1,-1)\)。所以诱导表示中前两者的重数均为
+\[
+\frac{1+\bar\omega+\bar\omega^2}{3}=0,
+\]
+而 \(E\) 的重数为
+\[
+\frac{2-\bar\omega-\bar\omega^2}{3}=1.
+\]
+因此 \(\operatorname{Ind}_H^{S_3}\chi\cong E\)，不可约。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四面体顶点对应的四维复置换表示 $P$ 由 $S_4$ 作用。
+\begin{enumerate}
+\item 把 $P$ 分解为不可约表示。
+\item 写出非平凡不变子空间的一个显式基，并证明对任意 $g\in S_4$ 有
+$\det P(g)=\sgn(g)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在顶点基 \((e_1,e_2,e_3,e_4)\) 上，\(P(g)e_i=e_{g(i)}\)。向量 \(e_1+e_2+e_3+e_4\) 不变，其正交补
+\[
+V=\{(x_1,x_2,x_3,x_4)\in\mathbb{C}^4:x_1+x_2+x_3+x_4=0\}
+\]
+也被置换保持，故 \(P\cong\mathbf{1}\oplus V\)。
+
+若 \(W\subseteq V\) 是非零不变子空间，取非零 \(x\in W\)。其坐标不全相等，否则零和条件迫使 \(x=0\)。选 \(x_i\ne x_j\)，则
+\[
+x-P((ij))x=(x_i-x_j)(e_i-e_j)\in W.
+\]
+对所有置换作用，得到全部 \(e_k-e_l\in W\)；这些差向量张成 \(V\)，故 \(W=V\)。所以 \(V\) 是三维不可约表示。
+
+
+\item \(V\) 的一个基为 \(e_1-e_4,e_2-e_4,e_3-e_4\)：任意零和向量唯一写成 \(\sum_{i=1}^3x_i(e_i-e_4)\)。一个换位交换置换矩阵的两列，行列式为−1。若 \(g\) 分解为 \(m\) 个换位，则由行列式乘法性
+\[
+\det P(g)=(-1)^m=\sgn(g).
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $G=S_4$，令 $\mathcal{T}$ 为六个换位的集合。对复函数 $f:G\to\mathbb{C}$
+定义每步随机选择一个换位的转移算符
+\[
+(Pf)(g)=\frac{1}{6}\sum_{\tau\in\mathcal{T}}f(g\tau).
+\]
+\begin{enumerate}
+\item 用换位共轭类和 Schur 引理求 $P$ 在每种不可约表示上的特征值，
+并用正则表示分解求其在 $24$ 维函数空间中的全部重数。
+\item 解释为什么直接随机换位的马尔可夫链虽然连通却不收敛到均匀分布。
+\item 改用惰性链 $\widetilde P=(I+P)/2$，求全部本征值并证明收敛到均匀分布；
+给出非平凡谱的最大模。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $S_4$ 的平凡表示和符号表示在换位上的特征标为 $1,-1$。
+四点置换表示去掉常数线给标准三维表示，换位特征标为 $2-1=1$；乘符号表示得到 $-1$。
+对三个两两配对的置换表示去掉常数线，得到二维表示，换位特征标为 $1-1=0$。
+按平凡、符号、二维、标准三维、符号扭曲三维的顺序，维数为 $(1,1,2,3,3)$，换位特征标为 $(1,-1,0,1,-1)$。
+在不可约表示 \(D_\lambda\) 中令
+\[
+A_\lambda=\frac{1}{6}\sum_{\tau\in\mathcal{T}}D_\lambda(\tau).
+\]
+因共轭只置换六个换位，对任意 \(h\in S_4\) 都有
+\[
+D_\lambda(h)A_\lambda D_\lambda(h)^{-1}
+=\frac{1}{6}\sum_{\tau\in\mathcal{T}}D_\lambda(h\tau h^{-1})=A_\lambda.
+\]
+Schur 引理遂给 \(A_\lambda=p_\lambda I_{d_\lambda}\)。取迹得
+\[
+d_\lambda p_\lambda
+=\frac{1}{6}\sum_{\tau\in\mathcal{T}}\chi_\lambda(\tau)
+=\chi_\lambda((12)),\qquad
+p_\lambda=\frac{\chi_\lambda((12))}{d_\lambda}.
+\]
+它也是 \(P\) 在相应函数子空间上的本征值：对矩阵元函数 \(f_{ij}(g)=[D_\lambda(g)]_{ij}\)，
+\[
+(Pf_{ij})(g)=\sum_k[D_\lambda(g)]_{ik}(A_\lambda)_{kj}
+=p_\lambda f_{ij}(g).
+\]
+右平移在24个 \(\delta_g\) 构成的基上是置换表示；其特征标仅在单位元为24，其余为0。故 \(D_\lambda\) 在正则表示中的重数为
+\[
+m_\lambda=\frac{1}{24}\sum_{g\in S_4}
+\overline{\chi_\lambda(g)}\chi_{\mathrm{reg}}(g)=d_\lambda.
+\]
+每个副本维数为 \(d_\lambda\)，所以对应本征值的重数为 \(d_\lambda^2\)：
+\[
+\begin{array}{c|ccccc}
+\text{表示}&\mathbf{1}&\sgn&2\text{维}&3\text{维标准}&3\text{维扭曲}\\\hline
+p_\lambda&1&-1&0&1/3&-1/3\\
+\text{重数}&1&1&4&9&9
+\end{array}.
+\]
+\item 任意置换都能分解为换位，故链连通。转移矩阵对称，每行每列和均为1，因此均匀分布平稳。每一步翻转奇偶性，从单位元出发，偶数步只能位于偶置换，奇数步只能位于奇置换；连续选择同一换位则两步返回，所以周期为2。符号函数相应满足 \(P\sgn=-\sgn\)，这一分量始终振荡，故一般初态不趋于均匀。
+\item \(\widetilde P\) 与 \(P\) 有相同本征向量，本征值由 \(p\mapsto(1+p)/2\) 变成 \(1,0,1/2,2/3,1/3\)，重数不变。其矩阵元为
+\[
+\widetilde P_{g,h}=\tfrac{1}{2}\delta_{g,h}
++\tfrac{1}{12}\mathbf{1}_{g^{-1}h\in\mathcal{T}},
+\]
+故它是实对称矩阵，可在正交本征基中展开任意函数。令 \(\bar f=24^{-1}\sum_gf(g)\)，常数分量为 \(\bar f\mathbf{1}\)；其余本征值模不超过 \(2/3\)，于是
+\[
+\|\widetilde P^tf-\bar f\mathbf{1}\|_2
+\le(2/3)^t\|f-\bar f\mathbf{1}\|_2\longrightarrow0,
+\qquad \|f\|_2^2=\sum_g|f(g)|^2.
+\]
+对概率分布有 \(\sum_gf(g)=1\)，因此其极限每点均为 \(1/24\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
+\begin{question}
+在 $C_{3v}\cong D_3$ 中，将二维几何表示 $E$ 复化，取正交归一基 $(e_x,e_y)$。生成元 $r$ 为绕 $z$ 轴的 $2\pi/3$ 旋转，$s$ 为关于 $xz$ 平面的反射；其矩阵为
+\[
+D(r)=\begin{pmatrix}-1/2&-\sqrt3/2\\\sqrt3/2&-1/2\end{pmatrix},
+\qquad D(s)=\diag(1,-1).
+\]
+\begin{enumerate}
+\item 计算 $E\otimes E$ 的分解以及其对称平方与反对称平方。
+\item 据此判断 $E\to E$ 的电偶极跃迁在 $z$ 与面内极化下是否允许。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按类 \(e,2C_3,3\sigma_v\)，由生成元矩阵取迹得 \(\chi_E=(2,-1,0)\)。张量积的迹为两迹之积，故 \(\chi_{E\otimes E}=(4,1,0)\)。不可约特征标为 \(\chi_{A_1}=(1,1,1)\)、\(\chi_{A_2}=(1,1,-1)\)、\(\chi_E=(2,-1,0)\)，相应重数是
+\[
+m_{A_1}=m_{A_2}=\frac{4+2}{6}=1,\qquad
+m_E=\frac{8-2}{6}=1.
+\]
+因此 \(E\otimes E=A_1\oplus A_2\oplus E\)。
+
+对称与反对称部分可由下列正交基直接区分：
+\[
+\begin{aligned}
+A_1:&\quad (e_x\otimes e_x+e_y\otimes e_y)/\sqrt2,\\
+A_2:&\quad (e_x\otimes e_y-e_y\otimes e_x)/\sqrt2,\\
+E:&\quad\Span\{(e_x\otimes e_x-e_y\otimes e_y)/\sqrt2,
+(e_x\otimes e_y+e_y\otimes e_x)/\sqrt2\}.
+\end{aligned}
+\]
+故 $\operatorname{Sym}^2E=A_1\oplus E$、$\Lambda^2E=A_2$。
+\item 偶极跃迁允许的条件是 $E^*\otimes\Gamma_{\mathrm{dip}}\otimes E$ 含平凡表示，其重数由乘积特征标的群平均给出。
+
+\(z\) 在全部 \(C_{3v}\) 操作下不变，属于 \(A_1\)；面内偶极的两个分量属于 \(E\)。又 \(E^*\cong E\)，所以两种情况的平凡表示重数分别为
+\[
+\frac{2^2+2(-1)^2+3\cdot0^2}{6}=1,\qquad
+\frac{2^3+2(-1)^3+3\cdot0^3}{6}=1.
+\]
+因此两种偏振均为对称性允许；这只说明对称性没有迫使全部相关矩阵元为零，并不保证任意指定初末态之间的矩阵元都非零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取整数 $n\ge2$，设 $r$ 表示三维空间绕 $z$ 轴旋转 $2\pi/n$ 的操作，满足 $r^n=e$，
+故普通点群 $\langle r\rangle\cong C_n$。令
+$\widetilde r=\exp(-\ii\pi\sigma_z/n)\in SU(2)$ 为它的一个提升，其中 $\sigma_z=\diag(1,-1)$。记 $D_j$ 为自旋 $j$ 表示，$\chi_j=\Tr D_j$，$k\in\mathbb{Z}$。自旋表示的标号为 $j=0,1/2,1,\ldots$，磁量子数为 $m=-j,-j+1,\ldots,j$。
+\begin{enumerate}
+\item 证明 $\widetilde r^n=-I$、$\widetilde r^{2n}=I$，说明 $SU(2)$ 中由
+$\widetilde r$ 生成的是 $C_{2n}$ 而不是 $C_n$。
+\item 对自旋 $j$ 表示求 $\chi_j(\widetilde r^{\,k})$，并证明
+$\chi_j(\widetilde r^{\,k+n})=(-1)^{2j}\chi_j(\widetilde r^{\,k})$。
+\item 说明整数自旋为何下降为普通 $C_n$ 的表示，半整数自旋的既定旋转矩阵为何不能直接下降。若只要求表示同一射线作用，能否对 $C_n$ 生成元重新定相而得到线性表示？区别此操作与双群表示的下降。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \(\widetilde r=\diag(\ee^{-\ii\pi/n},\ee^{\ii\pi/n})\)，故 \(\widetilde r^n=-I\)、\(\widetilde r^{2n}=I\)。若 \(\widetilde r^k=I\)，则 \(\ee^{\ii\pi k/n}=1\)，即 \(2n\mid k\)，所以它的阶恰为 \(2n\)，生成群为 \(C_{2n}\)。
+\item 在 \(J_z\ket{j,m}=\hbar m\ket{j,m}\) 的基上，
+\[
+D_j(\widetilde r^k)=\exp\!\left(-\frac{2\pi\ii k}{n\hbar}J_z\right),
+\qquad D_j(\widetilde r^k)\ket{j,m}=\ee^{-2\pi\ii km/n}\ket{j,m}.
+\]
+令 \(x=\pi k/n\)，把 \(m=-j+l\) 代入有限等比级数，得
+\[
+\begin{aligned}
+\chi_j(\widetilde r^k)
+&=\ee^{2\ii jx}\sum_{l=0}^{2j}\ee^{-2\ii lx}
+=\ee^{2\ii jx}\frac{1-\ee^{-2\ii(2j+1)x}}{1-\ee^{-2\ii x}}\\
+&=\frac{\sin[(2j+1)x]}{\sin x},\qquad k\notin n\mathbb{Z}.
+\end{aligned}
+\]
+若 \(k=qn\)，其中 \(q\in\mathbb{Z}\)，直接用有限和：因 \(m-j\) 为整数，每项均为 \((-1)^{2jq}\)，故 \(\chi_j=(2j+1)(-1)^{2jq}\)。把 \(k\) 换成 \(k+n\) 时，每个本征值增加同一因子 \(\ee^{-2\pi\ii m}=(-1)^{2j}\)，所以
+\[
+\chi_j(\widetilde r^{k+n})=(-1)^{2j}\chi_j(\widetilde r^k).
+\]
+\item 空间旋转只区分商群 \(C_{2n}/\{I,-I\}\cong C_n\)。表示能够定义在这个商群上，当且仅当 \(D_j(-I)=I\)，使相差中心元 \(-I\) 的两个提升具有相同矩阵。这里 \(D_j(-I)=(-1)^{2j}I\)：整数自旋满足要求；半整数自旋的既定提升表示把中心元映成 \(-I\)，所以不能直接下降。
+
+若只保留射线上的作用，整体相位不改变射线。令 $A=D_j(\widetilde r)$，半整数情形满足 $A^n=-I$；重新选择生成元矩阵
+\[
+B=\ee^{\ii\pi/n}A,\qquad B^n=\ee^{\ii\pi}A^n=I,
+\]
+则 $r^k\mapsto B^k$ 确为 $C_n$ 的线性表示，并给出相同射线作用。因此本例的投影因子可以通过重新定相消去；这不等于原来的双群表示下降，因为原表示在 $-I$ 上仍取 $-I$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+比较阶为八的 $D_4=\langle r,s\mid r^4=s^2=e,\ srs=r^{-1}\rangle$ 与四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ 的二维不可约复表示 $V$；四元数满足 $i^2=j^2=k^2=ijk=-1$。
+\begin{enumerate}
+\item 写出两群二维表示的特征标值，并用
+$\nu(V)=|G|^{-1}\sum_{g\in G}\chi_V(g^2)$ 计算 Frobenius--Schur 指标。
+\item 说明两者虽有相同的特征标表形状，但在实结构上何以不同。
+\item 判断各自的 $\Lambda^2V$ 是否为平凡表示。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \(D_4\) 的二维几何表示可取
+\(R=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}\)、\(S=\diag(1,-1)\)。单位元与 \(r^2\) 的矩阵为 \(I,-I\)，其余转动及反射的迹为0。\(Q_8\) 可取
+\[
+\rho(i)=\begin{pmatrix}0&\ii\\\ii&0\end{pmatrix},\quad
+\rho(j)=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+\rho(k)=\begin{pmatrix}-\ii&0\\0&\ii\end{pmatrix};
+\]
+相乘给 \(\rho(i)\rho(j)=\rho(k)\)，三者平方均为 \(-I\)，满足四元数关系。两群的二维特征标都在单位元上为2、中心二阶元上为−2、其余六元上为0。
+
+\(D_4\) 中 \(e,r^2\) 及四个反射平方为 \(e\)，\(r,r^3\) 平方为 \(r^2\)；\(Q_8\) 中 \(\pm1\) 平方为1，其余六元平方为−1。因此
+\[
+\nu_D=\frac{6(2)+2(-2)}{8}=1,\qquad
+\nu_Q=\frac{2(2)+6(-2)}{8}=-1.
+\]
+\item \(D_4\) 的生成元矩阵均为实矩阵，普通复共轭 \(K\) 与它们对易且 \(K^2=I\)，因此存在被群作用保持的实二维空间。
+
+对 \(Q_8\)，令 \(A=\rho(j)=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}\)、\(J=AK\)。逐个代入上述生成元可得 \(A\overline{\rho(g)}=\rho(g)A\)，所以 \(J\rho(g)=\rho(g)J\)；但
+\[
+J^2=A\bar A=A^2=-I.
+\]
+\(\rho(k)\) 的两条复本征线被 \(\rho(i)\) 交换，故该复二维表示不可约。若还有反线性对易算符 \(J'\)，则 \(J'J^{-1}\) 为复线性对易算符，由 Schur 引理为 \(cI\)。因而
+\[
+J'=cJ,\qquad (J')^2=c\bar c J^2=-|c|^2I.
+\]
+若能在实二维基中实现表示，基中的复共轭就会给出一个平方为 \(+I\) 的反线性对易算符，与上式矛盾。因此 \(Q_8\) 的表示为伪实型，不能在实二维空间实现，虽其特征标都为实数。
+\item 对二维基 \(v_1,v_2\)，矩阵 \(D\) 的作用给
+\[
+(Dv_1)\wedge(Dv_2)=(D_{11}D_{22}-D_{21}D_{12})v_1\wedge v_2.
+\]
+故 \(\Lambda^2V\) 就是行列式表示。\(D_4\) 的 \(\det R=1\)、\(\det S=-1\)，所以为非平凡符号表示；\(Q_8\) 的三个生成元矩阵行列式均为1，因此其 \(\Lambda^2V\) 为平凡表示。
+\end{enumerate}
+\end{solution}
+\end{question}

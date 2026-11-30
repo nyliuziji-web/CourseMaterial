@@ -1,0 +1,530 @@
+\heading{第2次作业}
+
+\begin{question}
+求四阶循环群 \(\mathbb{Z}_4\) 的复左正则表示的一组归一化共同特征向量，将其同时对角化，并写出由此得到的四个不等价不可约酉表示。
+
+\begin{solution}
+设 \(\mathbb{Z}_4=\langle a\mid a^4=e\rangle\)，在复群代数中约定基 \((e,a,a^2,a^3)\) 为标准正交基，左乘作用为 \(L(g)h=gh\)。在此基下
+\[
+L(a)=
+\begin{pmatrix}
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0\\
+0&0&1&0
+\end{pmatrix}.
+\]
+若生成元本征值为 \(\lambda\)，由 \(L(a)v=\lambda v\) 可逐分量得到 \(v_k=\lambda^{-k}v_0\)（\(k=0,1,2,3\)），并由闭合条件得 \(\lambda^4=1\)。取 \(v_0=1/2\) 归一化，四个单位根给出矩阵的四列。令
+\[
+S=\frac{1}{2}
+\begin{pmatrix}
+1&1&1&1\\
+1&-\ii&-1&\ii\\
+1&-1&1&-1\\
+1&\ii&-1&-\ii
+\end{pmatrix},
+\qquad S^{-1}=S^\dagger.
+\]
+则
+\[
+S^{-1}L(a)S=\diag(1,\ii,-1,-\ii).
+\]
+列内积为 $\tfrac{1}{4}\sum_{k=0}^3\ii^{(j-l)k}=\delta_{jl}$，故 $S^\dagger S=I$。对任意 \(m=0,1,2,3\)，同一个 \(S\) 同时对角化 \(L(a^m)\)，因此
+\[
+\boxed{S^{-1}L(a^m)S=\diag\!\left(1,\ii^m,(-1)^m,(-\ii)^m\right).}
+\]
+四个对角元即 \(\mathbb{Z}_4\) 的四个一维不可约酉表示。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 \(G\) 为有限群。在复向量空间的基 \(\{\ket{x}:x\in G\}\) 上定义 \(L(g)\ket{x}=\ket{gx}\)、\(R(g)\ket{x}=\ket{xg^{-1}}\)。证明左正则表示 \(L\) 与右正则表示 \(R\) 等价。
+
+\begin{solution}
+右作用中的逆号使 \(R(g)R(h)\ket{x}=\ket{xh^{-1}g^{-1}}=R(gh)\ket{x}\)，故它与左作用一样满足表示乘法。定义置换算符
+\[
+P\ket{x}=\ket{x^{-1}},
+\qquad P^{-1}=P.
+\]
+逐步作用于任意基矢：
+\[
+PL(g)P^{-1}\ket{x}
+=P L(g)\ket{x^{-1}}
+=P\ket{gx^{-1}}
+=\ket{(gx^{-1})^{-1}}
+=\ket{xg^{-1}}
+=R(g)\ket{x}.
+\]
+因此对所有 \(g\in G\)，
+\[
+\boxed{R(g)=PL(g)P^{-1}},
+\]
+故两表示等价。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 \(G\) 为有限群，\(\rho:G\to\operatorname{GL}(V)\) 为有限维复表示，且 \(gh=hg\)。证明存在 \(V\) 的一组基，使 \(\rho(g)\) 与 \(\rho(h)\) 同时为对角矩阵。
+
+\begin{solution}
+设 \(o(g)=m\)、\(o(h)=n\)，则
+\[
+\rho(g)^m=I,
+\qquad
+\rho(h)^n=I.
+\]
+故二者的最小多项式分别整除 \(x^m-1\)、\(x^n-1\)，在 \(\mathbb{C}\) 上均无重根，所以 \(\rho(g),\rho(h)\) 都可对角化。
+
+又因 \(gh=hg\)，有
+\[
+\rho(g)\rho(h)=\rho(h)\rho(g).
+\]
+于是 \(B=\rho(h)\) 保持 \(A=\rho(g)\) 的每个特征子空间不变。事实上，若 \(Av=\lambda v\)，则
+\[
+A(Bv)=B(Av)=\lambda Bv,
+\]
+所以 \(Bv\in V_\lambda\)。限制 $B|_{V_\lambda}$ 的最小多项式仍整除无重根的 $x^n-1$，故也可对角化。于是可在每个 \(V_\lambda\) 内选取 \(B\) 的特征向量基。将各特征子空间的基合并，即得 \(A,B\) 的公共特征向量基，故
+\[
+\boxed{\rho(g),\rho(h)\text{ 可同时对角化}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+通过相似变换，将二阶循环群 \(\mathbb{Z}_2=\{e,a\}\) 的以下二维复表示：
+\[
+A(e)=\begin{pmatrix}1&0\\0&1\end{pmatrix},
+\qquad
+A(a)=\begin{pmatrix}1&2\\0&-1\end{pmatrix},
+\]
+转化为等价的酉表示。
+
+\begin{solution}
+\(A(a)\) 的两个特征值为 \(1,-1\)，可取对应特征向量
+\[
+v_1=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+v_2=\begin{pmatrix}1\\-1\end{pmatrix}.
+\]
+令
+\[
+S=(v_1,v_2)=\begin{pmatrix}1&1\\0&-1\end{pmatrix},
+\qquad S^{-1}=S,\qquad \det S=-1\ne0.
+\]
+于是
+\[
+S^{-1}A(e)S=I,\qquad
+S^{-1}A(a)S=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+因 \(\mathbb{Z}_2\) 只有 \(e,a\)，这两个像矩阵均为酉矩阵，故所得等价表示是酉表示。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $D_3=\langle d,a\mid d^3=a^2=e,\ ada=d^{-1}\rangle$，记 $f=d^2$、$b=ad$、$c=ad^2$。其二维表示 $A^3$（上标为标号）由下列矩阵给出，其中 $\epsilon=\ee^{2\pi\ii/3}$。判断它是否为酉表示，并说明理由：
+\[
+A^3(e)=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+A^3(d)=\begin{pmatrix}\epsilon&0\\0&\epsilon^2\end{pmatrix},\quad
+A^3(f)=\begin{pmatrix}\epsilon^2&0\\0&\epsilon\end{pmatrix},
+\]
+\[
+A^3(a)=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+A^3(b)=\begin{pmatrix}0&\epsilon^2\\\epsilon&0\end{pmatrix},\quad
+A^3(c)=\begin{pmatrix}0&\epsilon\\\epsilon^2&0\end{pmatrix},
+\]
+\begin{solution}
+因 \(\epsilon^*=\epsilon^2\)、\(|\epsilon|=1\)，三个对角矩阵的对角元模长均为 \(1\)，而三个非对角矩阵均可写成
+\[
+M(z)=\begin{pmatrix}0&z\\z^*&0\end{pmatrix},
+\qquad |z|=1,
+\]
+故 \(M(z)^\dagger=M(z)\)、\(M(z)^2=I\)。因此六个矩阵均满足
+\[
+A^3(g)^\dagger A^3(g)=I,
+\]
+从而
+\[
+\boxed{A^3\text{ 是酉表示}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+设 \(D_3=\langle d,a\mid d^3=a^2=e,\ ada=d^{-1}\rangle\)，并记 \(f=d^2\)、\(b=ad\)、\(c=ad^2\)。取忠实表示
+\[
+A(d)=\begin{pmatrix}\epsilon&0\\0&\epsilon^2\end{pmatrix},\qquad
+A(a)=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad \epsilon=\ee^{2\pi\ii/3}.
+\]
+通过表示矩阵相乘，按 \((e,d,f,a,b,c)\) 的次序写出群的乘法表；表中行元乘在列元左侧。
+
+\begin{solution}
+记 \(D=A(d)\)、\(S=A(a)\)。矩阵乘法给
+\[
+D^3=\diag(\epsilon^3,\epsilon^6)=I,\qquad
+S^2=I,\qquad
+SDS=\diag(\epsilon^2,\epsilon)=D^{-1}.
+\]
+另有
+\[
+A(f)=D^2,\qquad
+A(b)=SD=\begin{pmatrix}0&\epsilon^2\\\epsilon&0\end{pmatrix},\qquad
+A(c)=SD^2=\begin{pmatrix}0&\epsilon\\\epsilon^2&0\end{pmatrix}.
+\]
+六个矩阵 \(I,D,D^2,S,SD,SD^2\) 两两不同，所以矩阵乘积能唯一识别相应群元。
+由 \(DS=SD^{-1}\)，每个乘积都可化为 \(D^k\) 或 \(SD^k\)。具体的四种情况是
+\[
+\begin{aligned}
+D^iD^j&=D^{i+j},&D^i(SD^j)&=SD^{j-i},\\
+(SD^i)D^j&=SD^{i+j},&(SD^i)(SD^j)&=D^{j-i},
+\end{aligned}
+\]
+所有指数模3。按题定乘法次序，得
+\[
+\begin{array}{c|cccccc}
+ &e&d&f&a&b&c\\ \hline
+e&e&d&f&a&b&c\\
+d&d&f&e&c&a&b\\
+f&f&e&d&b&c&a\\
+a&a&b&c&e&d&f\\
+b&b&c&a&f&e&d\\
+c&c&a&b&d&f&e
+\end{array}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+判断 \(\mathbb{Z}_2\times\mathbb{Z}_2\) 是否存在忠实的不可约复表示，并说明理由。
+
+\begin{solution}
+设群直积 \(\mathbb{Z}_2\times\mathbb{Z}_2=\langle a,b\mid a^2=b^2=e,\ ab=ba\rangle\)。两个生成元的矩阵有限阶且交换，可取共同本征向量；不可约性要求该共同本征线就是整个空间，故其不可约表示均为一维。全部四个为：
+\[
+\chi_{rs}(a^m b^n)=(-1)^{rm+sn},
+\qquad r,s\in\{0,1\}.
+\]
+平凡表示 \(\chi_{00}\) 的核为全群；\(\chi_{10},\chi_{01},\chi_{11}\) 的核分别为 \(\{e,b\},\{e,a\},\{e,ab\}\)，都含两个元素。因此四个不可约表示均不忠实。\end{solution}
+\end{question}
+
+\begin{question}
+设 \(Q_8=\{\pm I,\pm X,\pm Y,\pm Z\}\)，其中 \(X=\ii\sigma_x\)、\(Y=\ii\sigma_y\)、\(Z=\ii\sigma_z\)。求它的四个互不等价的一维复表示。
+其中 \(I=I_2\) 为二阶单位矩阵，\(\sigma_x,\sigma_y,\sigma_z\) 为 Pauli 矩阵。
+
+
+\begin{solution}
+一维表示中矩阵均为非零复数，故
+\[
+\rho(X)\rho(Y)=\rho(Y)\rho(X).
+\]
+而在 \(Q_8\) 中 \(XY=-YX=(-I)YX\)，因此
+\[
+\rho(X)\rho(Y)=\rho(-I)\rho(Y)\rho(X)
+\quad\Longrightarrow\quad \rho(-I)=1.
+\]
+又由 \(X^2=Y^2=-I\)，得到 \(\rho(X)^2=\rho(Y)^2=1\)，所以
+\(\rho(X),\rho(Y)\in\{\pm1\}\)；由 \(XY=-Z\) 及 \(\rho(-I)=1\)，得
+\(\rho(Z)=\rho(X)\rho(Y)\)。四个表示为
+\[
+\begin{array}{c|ccccc}
+ &I&-I&X&Y&Z\\ \hline
+\chi_0&1&1&1&1&1\\
+\chi_1&1&1&1&-1&-1\\
+\chi_2&1&1&-1&1&-1\\
+\chi_3&1&1&-1&-1&1
+\end{array}
+\]
+且 \(\chi_j(-X)=\chi_j(X)\)、\(\chi_j(-Y)=\chi_j(Y)\)、\(\chi_j(-Z)=\chi_j(Z)\)。这四个一维表示两两不等价。
+\end{solution}
+\end{question}
+
+\begin{question}
+在矩阵群 \(Q_8=\{\pm I,\pm\ii\sigma_x,\pm\ii\sigma_y,\pm\ii\sigma_z\}\) 上取自然二维复表示 \(\rho(g)=g\)。判断该表示是否为酉表示，并给出证明。
+其中 \(I=I_2\) 为二阶单位矩阵，\(\sigma_x,\sigma_y,\sigma_z\) 为 Pauli 矩阵。
+
+
+\begin{solution}
+由于 Pauli 矩阵满足 \(\sigma_j^\dagger=\sigma_j\)、\(\sigma_j^2=I\)，故
+\[
+(\ii\sigma_j)^\dagger(\ii\sigma_j)=I.
+\]
+因此
+\[
+\boxed{\rho\text{ 本身就是酉表示}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+设 \(Q_8=\{\pm I,\pm\ii\sigma_x,\pm\ii\sigma_y,\pm\ii\sigma_z\}\)。构造其完整复特征标表，并验证行正交关系与列正交关系。
+其中 \(I=I_2\) 为二阶单位矩阵，\(\sigma_x,\sigma_y,\sigma_z\) 为 Pauli 矩阵。
+
+
+\begin{solution}
+记 \(X=\ii\sigma_x,Y=\ii\sigma_y,Z=\ii\sigma_z\)。
+\(I,-I\) 与全群交换；不同方向的矩阵反对易，故共轭只改变符号，例如
+\(YXY^{-1}=-X\)。所以共轭类及其大小为
+\[
+C_1=\{I\},\quad C_2=\{-I\},\quad C_3=\{\pm X\},\quad
+C_4=\{\pm Y\},\quad C_5=\{\pm Z\},\qquad (1,1,2,2,2).
+\]
+在一维表示中，\(XY=(-I)YX\) 迫使 \(-I\) 映为1；于是
+\(X,Y\) 的像可独立取 \(\pm1\)，而 \(Z\) 的像为二者乘积，给出四个一维表示。
+五个共轭类对应五个复不可约表示，所以还剩一个维数 \(d\)，由
+\(4+d^2=8\) 得 \(d=2\)。
+自然矩阵表示的迹为 \((2,-2,0,0,0)\)；\(Z\) 有两条不同本征线而 \(X\) 交换它们，
+故该表示不可约，正好实现剩余二维表示。因此完整表为
+\[
+\begin{array}{c|ccccc}
+ &C_1&C_2&C_3&C_4&C_5\\ \hline
+\chi_0&1&1&1&1&1\\
+\chi_1&1&1&1&-1&-1\\
+\chi_2&1&1&-1&1&-1\\
+\chi_3&1&1&-1&-1&1\\
+\chi_4&2&-2&0&0&0
+\end{array}.
+\]
+
+记表矩阵为 $X_\chi$，按类大小加权后直接相乘得
+\[
+X_\chi\diag(1,1,2,2,2)X_\chi^\dagger=8I_5.
+\]
+列内积为
+\[
+X_\chi^\dagger X_\chi=\diag(8,8,4,4,4).
+\]
+对 \(g_j\in C_j\)，中心化子阶为 \(|G|/|C_j|\)，正好是上述对角元。
+
+\end{solution}
+\end{question}
+
+\begin{question}
+设有限群 \(G\) 的有限维复表示为 \(\rho\)，特征标为 \(\chi(g)=\Tr\rho(g)\)。讨论函数 \(\chi:G\to\mathbb{C}\) 为单射是否为 \(\rho\) 忠实的充分条件、必要条件；成立时证明，不成立时给出反例。
+
+\begin{solution}
+若 \(\chi(g)\) 对不同群元取值均不同，则
+\(\rho(g)=\rho(h)\) 会推出
+\[
+\chi(g)=\Tr\rho(g)
+=\Tr\rho(h)=\chi(h),
+\]
+进而 \(g=h\)。所以 \(\ker\rho=\{e\}\)，表示忠实；“特征标不重复”是充分条件。
+
+但它不是必要条件。例如正方形二面体群 $D_4=\langle r,s\mid r^4=s^2=e,\ srs=r^{-1}\rangle$ 的平面几何表示取
+\[
+\rho(r)=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+\rho(s)=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+八个几何操作各有不同矩阵，所以表示忠实；但 $\chi(r)=\chi(s)=0$ 且 $r\ne s$，故特征标不为单射。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 \(G\) 为有限群，\(\chi\) 为其一维复表示的特征标。证明：对每个 \(g\in G\)，\(\chi(g)\) 都是单位根，并指出其阶与 \(g\) 的阶之间的关系。
+
+\begin{solution}
+令 $n=\operatorname{ord}(g)$。一维表示中 $\chi(g)=\rho(g)$，故
+\[
+\chi(g)^n=\rho(g^n)=\rho(e)=1.
+\]
+因此 $\chi(g)$ 是单位根，其阶整除 $n$。
+\end{solution}
+\end{question}
+
+\begin{question}
+求四元数群 \(Q_8\) 的所有不可约复表示两两张量积的不可约分解。
+
+\begin{solution}
+写 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$，$i^2=j^2=k^2=ijk=-1$。按共轭类 $\{1\},\{-1\},\{\pm i\},\{\pm j\},\{\pm k\}$ 排列，四个一维表示分别由 $(i,j)\mapsto(1,1),(1,-1),(-1,1),(-1,-1)$ 确定，记为 $\chi_0,\chi_1,\chi_2,\chi_3$；二维表示记为 $\chi_4$，其特征标为 $(2,-2,0,0,0)$。这里以特征标同时标记相应表示的等价类。四个一维表示的等价类在张量积下构成 \(\mathbb{Z}_2\times\mathbb{Z}_2\)：
+\[
+\chi_i\otimes\chi_i=\chi_0\quad(i=1,2,3),
+\qquad
+\chi_1\otimes\chi_2=\chi_3,
+\quad
+\chi_2\otimes\chi_3=\chi_1,
+\quad
+\chi_3\otimes\chi_1=\chi_2.
+\]
+四个一维特征标在 $\pm1$ 上均为1，故
+\[
+\chi_i\otimes\chi_4=\chi_4
+\qquad(i=0,1,2,3).
+\]
+最后，二维表示的张量平方特征标为逐类平方：
+\[
+\chi_4^2=(4,4,0,0,0)
+=\chi_0+\chi_1+\chi_2+\chi_3.
+\]
+另有 \(\chi_0\otimes\chi_j=\chi_j\)，且交换两个张量因子不改变等价类，因而上述关系已覆盖全部两两乘积。\end{solution}
+\end{question}
+
+\begin{question}
+从 \(\mathbb{Z}_2\) 和 \(\mathbb{Z}_3\) 的不可约复表示出发，构造 \(\mathbb{Z}_2\times\mathbb{Z}_3\) 的全部互不等价不可约酉表示，并证明没有遗漏。
+
+\begin{solution}
+设
+\[
+\mathbb{Z}_2=\langle a\mid a^2=e\rangle,
+\qquad
+\mathbb{Z}_3=\langle b\mid b^3=e\rangle,
+\qquad
+\omega=\ee^{2\pi\ii/3}.
+\]
+\(\mathbb{Z}_2\) 的不可约酉表示为 \((-1)^r\)（\(r=0,1\)），\(\mathbb{Z}_3\) 的不可约酉表示为 \(\omega^s\)（\(s=0,1,2\)）。故群直积 \(\mathbb{Z}_2\times\mathbb{Z}_3\) 的六个不可约酉表示为
+\[
+\boxed{
+\Gamma_{r,s}(a^m,b^n)=(-1)^{rm}\omega^{sn},
+\qquad r=0,1,\quad s=0,1,2.}
+\]
+这些表示的像均在单位圆上，一维性保证不可约。若 \((r,s)\ne(r',s')\)，至少在生成元 \((a,e)\) 或 \((e,b)\) 上取值不同，故两表示不等价。其维数平方之和为
+\[
+\sum_{r=0}^1\sum_{s=0}^2 1^2=6=|\mathbb{Z}_2\times\mathbb{Z}_3|,
+\]
+所以不存在其他不可约表示。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 \(G_1,G_2\) 为有限群，\(A^1,A^2\) 是 \(G_1\) 的两个不等价不可约复表示，\(B\) 是 \(G_2\) 的任意有限维复表示。令
+\[
+C(g_1,g_2)=A^1(g_1)\otimes B(g_2),\qquad
+C'(g_1,g_2)=A^2(g_1)\otimes B(g_2).
+\]
+证明直积群 \(G_1\times G_2\) 上的两个特征标满足 \(\langle\chi_C,\chi_{C'}\rangle_{G_1\times G_2}=0\)。
+
+\begin{solution}
+记 $G=G_1\times G_2$。张量积表示的特征标满足
+\[
+\chi_C(g_1,g_2)=\chi_{A^1}(g_1)\chi_B(g_2),
+\qquad
+\chi_{C'}(g_1,g_2)=\chi_{A^2}(g_1)\chi_B(g_2).
+\]
+因此
+\begin{align*}
+\langle\chi_C,\chi_{C'}\rangle_G
+&=\frac{1}{|G_1||G_2|}
+\sum_{g_1,g_2}
+\chi_{A^1}(g_1)^*\chi_{A^2}(g_1)
+|\chi_B(g_2)|^2\\
+&=\langle\chi_{A^1},\chi_{A^2}\rangle_{G_1}
+\langle\chi_B,\chi_B\rangle_{G_2}=0,
+\end{align*}
+因为 \(A^1,A^2\) 是不等价不可约表示。
+\end{solution}
+\end{question}
+
+\begin{question}
+列出四个字母上的交错群 \(A_4\) 的所有元素类型，求其群阶及全部共轭类，并给出各共轭类的大小。
+
+\begin{solution}
+\(S_4\) 中偶置换占一半，所以
+\[
+|A_4|=\frac{4!}{2}=12.
+\]
+若置换与 \((123)\) 交换，它必须固定字母4，且在1、2、3上只能是 \((123)\) 的幂，所以其中心化子为 \(\langle(123)\rangle\)。该中心化子包含于 $A_4$，故三循环的 $A_4$ 类大小为 $12/3=4$，八个三循环分成两类。共轭于 \((123)\) 使三个双换位循环置换，所以它们在 \(A_4\) 中仍为一个大小为 \(3\) 的类。因此
+\[
+C_1=\{e\},\quad
+C_2=\{(123),(134),(142),(243)\},
+\]
+\[
+C_3=\{(132),(143),(124),(234)\},\quad
+C_4=\{(12)(34),(13)(24),(14)(23)\}.
+\]
+因此
+\[
+|C_1|,|C_2|,|C_3|,|C_4|=1,4,4,3.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+求 \(A_4\) 的互不等价不可约复表示的个数和各自维数，并说明确定这些维数的依据。
+
+\begin{solution}
+\(A_4\) 有 4 个共轭类，所以有 4 个不等价不可约表示。又
+\[
+A_4/V_4\cong\mathbb{Z}_3,
+\qquad
+V_4=\{e,(12)(34),(13)(24),(14)(23)\},
+\]
+故商群的三个一维不可约表示拉回为 \(A_4\) 的三个不同一维表示。设剩余一个表示维数为 \(d\)，由
+\[
+1^2+1^2+1^2+d^2=12
+\]
+得 \(d=3\)。所以
+\[
+\boxed{\text{四个不可约表示的维数为 }1,1,1,3.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+\(A_4\) 的三维不可约复表示有一行特征标 \((3,0,0,-1)\)。确定每个值所对应的共轭类及类大小，并从四个顶点的置换表示导出这一行。
+
+\begin{solution}
+三维表示在单位元处特征标等于维数，所以 \(3\) 对应 \(\{e\}\)。可将三维标准表示取为 \(A_4\) 在四个顶点上的置换表示去掉平凡一维子空间。一个三循环在四点置换中固定一个顶点，故四维置换表示的迹为 \(1\)，减去平凡表示的迹 \(1\) 后为 \(0\)；一个二重换位不固定任何顶点，故相应三维迹为 \(0-1=-1\)。因此
+\[
+\begin{array}{c|ccc}
+\text{元素类型}&e&\text{三循环的两个类}&\text{二重换位}\\\hline
+\text{类大小}&1&4,4&3\\
+\chi&3&0,0&-1
+\end{array}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+利用四字母交错群 \(A_4\) 的共轭类、其一维复表示及特征标正交关系，构造完整复特征标表。
+\begin{solution}
+设 $C_1=\{e\}$、$C_2$ 为 $(123)$ 的 $A_4$ 共轭类、$C_3=C_2^{-1}$、$C_4$ 为三个双换位的类，大小依次为 $1,4,4,3$。三轮换的中心化子是其三阶循环子群，故每个此类大小为 $12/3=4$；共轭于 $(123)$ 又循环置换三个双换位，故它们成一个类。令 $\omega=\ee^{2\pi\ii/3}$、$V_4=C_1\cup C_4$。由
+\[
+A_4/V_4\cong\mathbb{Z}_3
+\]
+得到三个一维表示。四点置换表示含常数线，其零和补空间的特征标等于固定顶点数减一，即 $(3,0,0,-1)$。该特征标的带权范数为 $(9+3)/12=1$，故为三维不可约表示。四个维数的平方和为 $3+9=12$，已穷尽所有不可约表示。因此特征标表为
+\[
+\boxed{
+\begin{array}{c|cccc}
+ &C_1&C_2&C_3&C_4\\ \hline
+\chi_0&1&1&1&1\\
+\chi_1&1&\omega&\omega^2&1\\
+\chi_2&1&\omega^2&\omega&1\\
+\chi_3&3&0&0&-1
+\end{array}}
+\]
+例如
+\[
+\langle\chi_1,\chi_2\rangle
+=\frac{1}{12}\bigl[1+4(\omega+\omega^2)+3\bigr]=0,
+\]
+而一维特征标与三维特征标的内积为
+\[
+\frac{1}{12}(3+0+0-3)=0.
+\]
+各行加权模平方和均为 \(12\)，故四行正交且范数为 \(1\)。记表矩阵为 \(X\)，列正交的实际结果为
+\[
+X^\dagger X=\diag(12,3,3,4),
+\]
+其对角元依次为 \(12/|C_j|\)。
+\end{solution}
+\end{question}
+
+\begin{question}
+求 \(A_4\) 的所有不可约复表示两两张量积的不可约分解。
+
+\begin{solution}
+令 $V_4=\{e,(12)(34),(13)(24),(14)(23)\}$、$\omega=\ee^{2\pi\ii/3}$。三个一维表示 $\chi_j$（$j=0,1,2$）由商 $A_4/V_4\cong C_3$ 上的 $(123)V_4\mapsto\omega^j$ 定义；三维表示 $\chi_3$ 是四顶点置换空间的零和部分。按单位元、$(123)$ 类、其逆类、双换位类排列，类大小为 $(1,4,4,3)$，各特征标为 $(1,\omega^j,\omega^{2j},1)$ 与 $(3,0,0,-1)$。以下用特征标标记对应的表示等价类。一维表示按指标模3相加相乘；它们在三维特征标的非零处均取1，故 $\chi_i\otimes\chi_3=\chi_3$（$i=0,1,2$）。最后由特征标相乘
+\[
+\chi_3^2=(9,0,0,1).
+\]
+三个一维分量的重数均为 \((9+3)/12=1\)，三维分量的重数为 \((9\cdot3-3)/12=2\)。结合前面的乘积关系，完整结果为
+\[
+\begin{array}{c|cccc}
+\otimes&\chi_0&\chi_1&\chi_2&\chi_3\\ \hline
+\chi_0&\chi_0&\chi_1&\chi_2&\chi_3\\
+\chi_1&\chi_1&\chi_2&\chi_0&\chi_3\\
+\chi_2&\chi_2&\chi_0&\chi_1&\chi_3\\
+\chi_3&\chi_3&\chi_3&\chi_3&
+\chi_0\oplus\chi_1\oplus\chi_2\oplus2\chi_3
+\end{array}
+\]
+
+\end{solution}
+\end{question}

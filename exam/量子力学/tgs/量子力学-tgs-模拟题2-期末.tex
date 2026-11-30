@@ -1,0 +1,249 @@
+\heading{量子力学-tgs-模拟题2-期末}
+
+\begin{question}
+氢原子电子质量为 $m>0$，玻尔半径为 $a>0$，初始基态为 $\psi_0=(\pi a^3)^{-1/2}\ee^{-r/a}$，能量 $E_0=-\hbar^2/(2ma^2)$。
+一个沿 $z$ 方向的极短冲量使波函数变为 $\ee^{\ii qz}\psi_0$，$q$ 为实波数；冲量后恢复原库仑哈密顿量。
+\begin{enumerate}
+\item 计算留在原基态的概率，完成角积分和径向积分。
+\item 求冲量后能量均值与能量方差，区分瞬时冲量与后续保守演化。
+\item 给出必有电离连续谱占据的一个充分条件，说明负平均能量是否排除电离，并给出电离概率的一个上界。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 原态振幅为密度的 Fourier 变换：
+\[
+ A_0(q)=\frac{4}{a^3}\int_0^\infty r^2\ee^{-2r/a}\frac{\sin qr}{qr}\dd r
+ =\frac{16}{(4+q^2a^2)^2}.
+\]
+径向积分可由 $\int_0^\infty\ee^{-\alpha r}\sin qr\dd r=q/(\alpha^2+q^2)$ 对 $\alpha$ 微分得到。故
+$P_0=[1+(qa/2)^2]^{-4}$。
+\item $\ee^{-\ii qz}p_z\ee^{\ii qz}=p_z+\hbar q$，所以变换后的哈密顿量为
+$H+\hbar qp_z/m+\hbar^2q^2/(2m)$。
+基态 $\langle p_z\rangle=0$，且由球对称及库仑基态动能得 $\langle p_z^2\rangle=\hbar^2/(3a^2)$。因 $(H-E_0)\ket{0}=0$，方差展开中的交叉项为零，得到
+\[
+ \langle E\rangle=E_0+\frac{\hbar^2q^2}{2m},\qquad
+ (\Delta E)^2=\frac{\hbar^4q^2}{3m^2a^2}.
+\]
+冲量注入能量；脉冲结束后这些能量测量概率不再改变。
+\item 所有束缚态能量均为负，连续谱能量非负，因此 $|q|a>1$ 导致正平均能量，必有非零连续谱占据。
+负平均能量仍可由负能束缚部分与少量正能连续部分共同构成，不能排除电离。由于原基态一定属于束缚部分，
+$0\le P_{\mathrm{ion}}\le1-P_0$；其余离开基态的概率还可能进入激发束缚态，不能全算作电离。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维谐振子质量为 $m>0$，初势为 $m(\omega_x^2x^2+\omega_y^2y^2)/2$，$\omega_x,\omega_y>0$ 分别为沿 $x,y$ 方向的角频率，初处基态。
+在 $t=0$ 将势阱的两根主轴转过 $\pi/2$，使频率交换；粒子坐标和波函数来不及改变。
+\begin{enumerate}
+\item 求新基态的占据概率，以及注入的平均能量。
+\item 给出新哈密顿量全部数态的概率分布，并说明哪些量子数严格不出现。
+\item 用概率分布核对平均能量，讨论各向同性极限和缓慢旋转的结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 一维两频率基态的高斯重叠平方为 $2\sqrt{\omega_x\omega_y}/(\omega_x+\omega_y)$。两个方向相乘，
+\[
+ P_{00}=\frac{4\omega_x\omega_y}{(\omega_x+\omega_y)^2},\qquad
+ W=\frac{\hbar(\omega_x+\omega_y)(\omega_x-\omega_y)^2}{4\omega_x\omega_y}.
+\]
+后式由初态的 $\langle x^2\rangle=\hbar/(2m\omega_x)$、$\langle y^2\rangle=\hbar/(2m\omega_y)$ 代入新势，再减初始零点能得到；动能瞬间不变。
+\item 令 $r=\frac{1}{2}\log(\omega_y/\omega_x)$。新 $x$ 模的数态与初高斯重叠时，奇阶因宇称为零；偶阶概率为
+\[
+ P_{2n}^{(x)}=\frac{(2n)!}{2^{2n}(n!)^2}\frac{\tanh^{2n}r}{\cosh r},\qquad n=0,1,\ldots.
+\]
+可由 Hermite 多项式的生成函数
+$\sum_{k=0}^\infty H_k(u)t^k/k!=\exp(2ut-t^2)$ 与高斯积分逐项比较得到：积分后只剩 $t^2$ 的指数，产生上述偶阶系数。
+$y$ 模相应参数为 $-r$，故概率相同。联合分布为乘积 $P_{2n,2s}=P_{2n}^{(x)}P_{2s}^{(y)}$；若新能量简并，能量测量概率应对同能的不同数态相加。
+\item 用 $\sum_{n\ge0}\binom{2n}{n}z^n/4^n=(1-z)^{-1/2}$ 及其导数，得每模平均激发数 $\sinh^2r$。
+因此新能量均值为 $\hbar(\omega_x+\omega_y)(\sinh^2r+1/2)$，减去初值即得上式 $W$。
+$\omega_x=\omega_y$ 时 $r=0$、$P_{00}=1$、$W=0$。若主轴足够缓慢旋转且始终保持正能隙，非简并基态随势阱旋转，末态仍是新基态，不产生这里的突变激发。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三个正交态按 $(\ket{1},\ket{e},\ket{2})$ 排列。在固定旋转表象内施加方波脉冲，$0<t<T$ 时
+\[
+ H=\frac{\hbar}{2}\begin{pmatrix}0&\Omega_1&0\\\Omega_1&2\Delta&\Omega_2\\0&\Omega_2&0\end{pmatrix},
+\]
+$\Omega_1,\Omega_2\ne0$ 及失谐 $\Delta$ 均为实频率；区间外耦合为零。初态是 $\ket{1}$。
+\begin{enumerate}
+\item 从矩阵构造明态、暗态并分块，求全部本征值。
+\item 求 $P_2(T)$ 与中间态 $P_e(T)$ 的精确表达。
+\item 求共振时完整转移的条件；在 $|\Delta|\gg\sqrt{\Omega_1^2+\Omega_2^2}$ 时推导有效双态耦合的主要时间尺度和中间态占据误差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $\Omega=\sqrt{\Omega_1^2+\Omega_2^2}$、
+$\ket{B}=(\Omega_1\ket{1}+\Omega_2\ket{2})/\Omega$、
+$\ket{D}=(\Omega_2\ket{1}-\Omega_1\ket{2})/\Omega$。
+暗态能量为零；$(B,e)$ 块为 $\hbar\left(\begin{smallmatrix}0&\Omega/2\\\Omega/2&\Delta\end{smallmatrix}\right)$，其能量为 $\hbar(\Delta\pm R)/2$，$R=\sqrt{\Delta^2+\Omega^2}$。
+\item 从该 $2\times2$ 矩阵减去迹的一半后平方等于 $\hbar^2R^2I_2/4$，指数可直接求为
+\[
+ u_{BB}=\ee^{-\ii\Delta T/2}\left(\cos\frac{RT}{2}+\ii\frac{\Delta}{R}\sin\frac{RT}{2}\right),\qquad
+ u_{eB}=-\ii\ee^{-\ii\Delta T/2}\frac{\Omega}{R}\sin\frac{RT}{2}.
+\]
+初态为 $(\Omega_1B+\Omega_2D)/\Omega$，所以
+\[
+ P_2=\frac{\Omega_1^2\Omega_2^2}{\Omega^4}|u_{BB}-1|^2,\qquad
+ P_e=\frac{\Omega_1^2}{R^2}\sin^2\frac{RT}{2}.
+\]
+\item 共振时 $\Delta=0$，最大转移率为 $4\Omega_1^2\Omega_2^2/\Omega^4$，完整转移要求 $|\Omega_1|=|\Omega_2|$ 且 $T=2(2n+1)\pi/\Omega$，$n=0,1,\ldots$。此时 $u_{BB}=-1$、$P_e=0$，最短时长为 $2\pi/\Omega$。
+大失谐下，由中间态方程 $\ii\dot c_e=\Delta c_e+\Omega c_B/2$ 消去快速分量，取 $c_e\simeq-\Omega c_B/(2\Delta)$，得
+$H_{\mathrm{eff}}=-\hbar\Omega^2\ket{B}\bra{B}/(4\Delta)$，暗态仍为零。
+明暗相位差达到 $\pi$ 的时间为 $T\simeq4\pi|\Delta|/\Omega^2$；瞬时中间态概率由精确式界定为 $P_e\le\Omega_1^2/\Delta^2$。
+方波开关产生小幅快速振荡，因此有限失谐下该时长仅为渐近结果。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子以波数 $k>0$ 沿 $+z$ 入射实势
+$V(\mathbf{r})=\lambda z\exp[-r^2/(2a^2)]$，$a>0$，$\lambda$ 的量纲为能量除以长度。
+散射振幅约定为 $\psi\sim\ee^{\ii kz}+f(\theta,\phi)\ee^{\ii kr}/r$。
+\begin{enumerate}
+\item 完成 Fourier 积分，求微分截面并说明角分布的轴对称性。
+\item 求一阶 Born 振幅所给的 $\lambda^2$ 阶总截面及其 $ka\ll1$ 的首项，保留全部量纲因子。
+\item 给出 Born 近似的弱势条件；解释一阶前向振幅为零为何不与非零总截面及光学定理冲突。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\mathbf{q}=\mathbf{k}'-k\mathbf{e}_z$、$|\mathbf{k}'|=k$。自由 Green 函数的一阶迭代给
+\[
+ f^{(1)}=-\frac{m}{2\pi\hbar^2}\int\ee^{-\ii\mathbf{q}\cdot\mathbf{r}}V(\mathbf{r})\dd^3r.
+\]
+三个一维高斯积分相乘为 $(2\pi)^{3/2}a^3\ee^{-a^2q^2/2}$。对 $q_z$ 微分后乘 $\ii$，得到含 $z$ 的积分为 $-\ii(2\pi)^{3/2}a^5q_z\ee^{-a^2q^2/2}$。
+于是
+\[
+ f^{(1)}=\ii\sqrt{2\pi}\frac{m\lambda a^5}{\hbar^2}q_z\ee^{-a^2q^2/2},\qquad
+ \frac{\dd\sigma}{\dd\Omega}=\frac{2\pi m^2\lambda^2a^{10}k^2}{\hbar^4}(1-\cos\theta)^2\ee^{-2a^2k^2(1-\cos\theta)}.
+\]
+势与入射方向均绕 $z$ 轴对称，故无方位角依赖。
+\item 令 $\alpha=2a^2k^2$、$u=1-\cos\theta$，立体角测度为 $2\pi\dd u$，$0\le u\le2$。
+两次分部积分给
+\[
+ \sigma^{(2)}=\frac{8\pi^2m^2\lambda^2a^{10}k^2}{\hbar^4\alpha^3}
+ \left[1-\ee^{-2\alpha}(1+2\alpha+2\alpha^2)\right].
+\]
+低能时先在原积分展开指数，$\int_0^2u^2\dd u=8/3$，故
+$\sigma^{(2)}\sim32\pi^2m^2\lambda^2a^{10}k^2/(3\hbar^4)$。
+振幅单位为长度，截面单位为面积。
+\item 势的典型幅度为 $|\lambda|a$，与尺度 $a$ 的动能比较，充分弱势条件为 $m|\lambda|a^3/\hbar^2\ll1$。
+一阶前向 $q_z=0$，而截面首项是 $\lambda^2$ 阶；光学定理
+$\sigma=(4\pi/k)\Im f(0)$ 在该阶要求使用 $f^{(2)}(0)$。
+令 $\varepsilon=m|\lambda|a^3/\hbar^2$。低能一阶振幅为 $O(a\varepsilon ka)$，但二阶振幅有非零常数项。
+以 $\mathbf{Q}$ 为 Fourier 波矢，零能自由核给出
+\[
+ f^{(2)}(0;0)=\frac{m^2}{\pi\hbar^4}
+ \int\frac{|\widetilde V(\mathbf{Q})|^2}{Q^2}\frac{\dd^3Q}{(2\pi)^3}
+ =\frac{\sqrt\pi\,a\varepsilon^2}{3},\qquad
+ \widetilde V(\mathbf{Q})=\int\ee^{-\ii\mathbf{Q}\cdot\mathbf{r}}V(\mathbf{r})\dd^3r.
+\]
+最后一步用 $Q_z^2/Q^2$ 的角平均 $1/3$ 和高斯积分。
+所以 $k^2$ 律描述 $\lambda^2$ 阶截面；若要求它主导完整截面，还需
+$\varepsilon\ll ka\ll1$。固定弱势取 $k\to0$ 时，二阶振幅的常数项转而占主导。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个可区分的自旋 $1/2$ 粒子以约化质量 $\mu>0$ 作三维低能相对运动，只保留 $s$ 波。
+总自旋单态 $\ket{s}=(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$ 和三重态子空间分别满足接触边界 $u_S'(0)/u_S(0)=-1/a_S$，$S=s,t$，$a_S$ 为实散射长度；$a_S=0$ 表示正则自由极限。
+入射自旋为 $\ket{\uparrow\downarrow}$，波数 $k>0$。
+\begin{enumerate}
+\item 从 $u_S(r)\propto\sin(kr+\delta_S)$ 推导各通道散射矩阵，并写出作用于自旋空间的酉算符。
+\item 求出射自旋的翻转概率及单粒子纯度，给出生成最大纠缠态的相位条件。
+\item 取 $a_t=0$，求最大纠缠所需的 $k|a_s|$；同时给出每个通道可能的束缚态能量及归一化约化径向函数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 边界条件给 $k\cot\delta_S=-1/a_S$，故
+$S_S=\ee^{2\ii\delta_S}=(1-\ii ka_S)/(1+\ii ka_S)$。
+定义 $P_s=\ket{s}\bra{s}$、$P_t=I_4-P_s$，总算符为 $\mathcal{S}=S_sP_s+S_tP_t$。两投影正交且 $|S_S|=1$，故 $\mathcal{S}^\dagger\mathcal{S}=I_4$。
+\item 初态为 $(\ket{t_0}+\ket{s})/\sqrt2$，其中 $t_0=(\uparrow\downarrow+\downarrow\uparrow)/\sqrt2$。
+出射为
+$A\ket{\uparrow\downarrow}+B\ket{\downarrow\uparrow}$，
+$A=(S_t+S_s)/2$、$B=(S_t-S_s)/2$。
+因此翻转概率为 $\sin^2(\delta_t-\delta_s)$，偏迹后的两个本征值为 $|A|^2,|B|^2$，纯度为
+$1-\tfrac{1}{2}\sin^2[2(\delta_t-\delta_s)]$。
+最大纠缠要求 $\delta_t-\delta_s=\pi/4\pmod{\pi/2}$，此时两个概率都为 $1/2$。
+\item $a_t=0$ 给 $\delta_t=0\pmod\pi$；有限实 $a_s$ 下 $|\arctan(ka_s)|=\pi/4$，故 $k|a_s|=1$。
+负能的衰减约化函数为 $u=A\ee^{-\kappa r}$，边界给 $\kappa=1/a_S$。仅 $a_S>0$ 时有束缚态，
+\[
+ E_S=-\frac{\hbar^2}{2\mu a_S^2},\qquad u_S(r)=\sqrt{2/a_S}\,\ee^{-r/a_S}.
+\]
+完整 $s$ 波为 $u_S(r)/(r\sqrt{4\pi})$。接触模型允许其 $1/r$ 奇性，定义域由题定边界给出。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\clearpage\fi
+\begin{question}
+一个自旋 $1/2$ 粒子在有限三维区域内满足自旋无关 Dirichlet 边界，
+\[
+ H=\frac{p^2}{2m}+V(\mathbf{r})+\alpha\boldsymbol{\sigma}\cdot(\nabla V\times\mathbf{p}),
+ \qquad \mathbf{p}=-\ii\hbar\nabla.
+\]
+$m>0$，$V$ 为实光滑势能，$\alpha$ 为实常数，$[\alpha]=\mathrm{s/kg}$，$\boldsymbol{\sigma}$ 为 $2\times2$ Pauli 矩阵；参数取在保证自伴且下有界的范围内。
+\begin{enumerate}
+\item 验证自旋轨道项的厄米性，以及反幺正算符 $\Theta=\ii\sigma_yK$ 与 $H$ 的对易关系，$K$ 表示坐标及 $S_z$ 基底中的复共轭。
+\item 直接证明 $\Theta^2=-I$ 及任一能量本征态与其时间反演态正交。
+\item 在一个孤立二重简并子空间中，证明时间反演不变的厄米微扰不能劈裂该二重态；比较加入磁场微扰的情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $(\nabla V\times\mathbf{p})_i=\epsilon_{ijk}(\partial_jV)p_k$ 取伴随，额外交换项为
+$-\ii\hbar\epsilon_{ijk}\partial_k\partial_jV=0$，所以自旋轨道项厄米，边界项由 Dirichlet 条件消失。
+复共轭使 $\mathbf{p}\to-\mathbf{p}$；直接用 Pauli 矩阵乘法得 $\Theta\boldsymbol{\sigma}\Theta^{-1}=-\boldsymbol{\sigma}$。
+$V$ 和 $\nabla V$ 不变，因此两个负号相消，$\Theta H\Theta^{-1}=H$。
+\item $\ii\sigma_y$ 为实矩阵且平方为 $-I_2$，故 $\Theta^2=-I$。
+反幺正性给 $\braket{\Theta u}{\Theta v}=\braket{v}{u}$。取 $u=\psi,v=\Theta\psi$，有
+$\braket{\Theta\psi}{\Theta^2\psi}=\braket{\Theta\psi}{\psi}$；左端又为其负，故重叠为零。
+由对易性，$\Theta\psi$ 与 $\psi$ 同能且线性独立，这给出二重简并。
+\item 在正交基 $(\psi,\Theta\psi)$ 中，时间反演仍等价于 $\ii\sigma_yK$（允许整体相位）。任意 $2\times2$ 厄米微扰写成 $W=w_0I_2+\mathbf{w}\cdot\boldsymbol{\sigma}$，系数均实。
+时间反演把向量项变号，若 $\Theta W\Theta^{-1}=W$，则 $\mathbf{w}=0$，两态只共同平移 $w_0$。
+磁场的一阶耦合一般有 $\mathbf{w}\ne0$，能级分裂为 $w_0\pm|\mathbf{w}|$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{32\baselineskip}\fi
+\begin{question}
+两个玻色模满足 $[a,a^\dagger]=[b,b^\dagger]=1$，其余对易子为零。
+\[
+ H=\hbar\omega(a^\dagger a+b^\dagger b+1)+\hbar g(ab+a^\dagger b^\dagger),
+ \qquad \omega>0,\quad g\in\mathbb{R}.
+\]
+\begin{enumerate}
+\item 用无量纲正则坐标将哈密顿量化为两个独立二次型，确定归一化基态存在的全部条件。
+\item 在稳定区从 $\sum_{n\ge0}c_n\ket{n,n}$ 的递推方程求归一化基态及基态能量。
+\item 求任一模的约化密度矩阵、平均占据数与熵，讨论接近稳定边界的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $q_a=(a+a^\dagger)/\sqrt2$、$p_a=(a-a^\dagger)/(\ii\sqrt2)$，$b$ 模相同；$[q_a,p_a]=\ii$。
+取 $q_\pm=(q_a\pm q_b)/\sqrt2$、$p_\pm=(p_a\pm p_b)/\sqrt2$，则
+\[
+ H=\frac{\hbar}{2}[(\omega+g)q_+^2+(\omega-g)p_+^2+(\omega-g)q_-^2+(\omega+g)p_-^2].
+\]
+仅 $|g|<\omega$ 时两型严格正定，频率均为 $\Omega=\sqrt{\omega^2-g^2}$；$|g|=\omega$ 有自由平坦方向，无可归一化基态；$|g|>\omega$ 时能量无下界。
+\item 在相等占据扇区，递推为
+$[\omega(2n+1)-E/\hbar]c_n+g[nc_{n-1}+(n+1)c_{n+1}]=0$。
+设 $c_n=Cz^n$，分别消去 $n$ 项和常数项，得
+$2\omega+g(z+z^{-1})=0$、$E/\hbar=\omega+gz$。
+选择 $|z|<1$ 的根，
+\[
+ z=-\frac{g}{\omega+\Omega},\qquad
+ \ket{G}=\sqrt{1-z^2}\sum_{n=0}^\infty z^n\ket{n,n},\qquad E_G=\hbar\Omega.
+\]
+$g=0$ 时连续取 $z=0$。该能量达到第 (a) 问两振子的总零点能，故为全空间基态。
+\item 偏迹给 $\rho_a=(1-z^2)\sum_{n\ge0}z^{2n}\ket{n}\bra{n}$。几何级数及其导数得
+\[
+ \bar n=\frac{z^2}{1-z^2}=\frac{1}{2}\left(\frac{\omega}{\Omega}-1\right),\qquad
+ S=-\Tr(\rho_a\log\rho_a)=(\bar n+1)\log(\bar n+1)-\bar n\log\bar n.
+\]
+当 $|g|\uparrow\omega$，$\Omega\downarrow0$、$|z|\uparrow1$，占据数和熵发散，归一化的基态族不再有可归一化的边界极限。
+\end{enumerate}
+\end{solution}
+\end{question}

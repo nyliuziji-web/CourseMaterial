@@ -1,0 +1,188 @@
+\heading{量子力学-wf-模拟题2-期中}
+
+\begin{question}
+数值计算中将振子数态截断为 $\ket{0},\ldots,\ket{N}$，整数 $N\ge1$。定义有限矩阵
+\[
+a_N=\sum_{n=1}^N\sqrt n\ket{n-1}\bra{n},\quad
+Q_N=\frac{a_N+a_N^\dagger}{\sqrt2},\quad
+P_N=\frac{a_N-a_N^\dagger}{\ii\sqrt2}.
+\]
+三者均无量纲，$\ket{n}$ 为归一正交的振子数态。
+\begin{enumerate}
+\item 求 $[a_N,a_N^\dagger]$ 和 $[Q_N,P_N]$，并用迹证明任何有限矩阵都不可能满足精确的正则对易关系 $[Q,P]=\ii I$。
+\item 在最低态和最高截断态中分别计算 $\Delta Q_N\Delta P_N$ 与相应对易子下界，解释最高态的异常。
+\item 推导 $Q_N$ 特征多项式的递推，并证明其本征值为 Hermite 多项式 $H_{N+1}(q)$ 的根；说明用此截断模拟位移演化时必须检查的收敛量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $a_Na_N^\dagger\ket{n}=(n+1)\ket{n}$ 对 $n<N$ 成立，而在 $n=N$ 上为零。
+所以
+\[
+ [a_N,a_N^\dagger]=I_{N+1}-(N+1)\ket{N}\bra{N},
+ \qquad [Q_N,P_N]=\ii[I_{N+1}-(N+1)\ket{N}\bra{N}].
+\]
+有限矩阵由 $\Tr(QP)=\Tr(PQ)$ 得对易子迹为零，但 $\Tr(\ii I)=\ii(N+1)\ne0$，故精确正则关系不可能。
+\item 在 $\ket{0}$，均值零、两个方差为 $1/2$，乘积和下界均为 $1/2$。
+在 $\ket{N}$，两个方差为 $N/2$，不确定度乘积为 $N/2$；对易子期望为 $-\ii N$，下界也为 $N/2$。
+未截断振子的 $\ket{N}$ 还通过矩阵元连接 $\ket{N+1}$，两个方差均为 $N+1/2$；异常来自截断后的代数改变。
+\item 令 $D_n(q)$ 为前 $n$ 维 $qI-Q$ 的行列式，$D_0=1,D_1=q$。沿最后一行展开得
+$D_{n+1}=qD_n-(n/2)D_{n-1}$。
+物理学 Hermite 多项式由 $H_0=1,H_1=2q,H_{n+1}=2qH_n-2nH_{n-1}$ 定义，所以 $D_n=2^{-n}H_n$。
+本征值因而是 $H_{N+1}$ 的实根。
+位移指数会把振幅送向高数态；必须随 $N$ 增大检查高端占据、总态距离及所需观测量，而非仅检查有限矩阵指数的幺正性。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+为描述粒子被未观测环境吸收的一维有效模型，取 $V(x)=-\ii W$（$0<x<a$），其他位置为零，$W,a>0$，$W$ 为能量。粒子质量 $m>0$，从左以实波数 $k>0$ 入射。
+\begin{enumerate}
+\item 推导含吸收项的连续性方程，并把总吸收率写成势区内密度积分。
+\item 求平面波的反射、透射振幅，明确内部复波数的根支。
+\item 取 $a\to0$、$Wa=\gamma>0$ 固定的点吸收极限，求吸收概率及其最大值；解释增大吸收耦合为何不一定增加吸收。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用薛定谔方程乘 $\psi^*$，再减去共轭方程乘 $\psi$，得到
+\[
+ \partial_t|\psi|^2+\partial_xj=-\frac{2W}{\hbar}\mathbf{1}_{(0,a)}|\psi|^2,
+ \qquad j=\frac{\hbar}{m}\Im(\psi^*\psi').
+\]
+对定态积分，入射流 $j_{\mathrm{in}}=\hbar k/m$，故
+$\mathcal{A}=1-|r|^2-|t|^2=(2W/(\hbar j_{\mathrm{in}}))\int_0^a|\psi|^2\dd x\ge0$。
+\item \begin{minipage}[t]{\linewidth}
+内部 $q=\sqrt{k^2+2\ii mW/\hbar^2}$，取实部、虚部都为正的支。
+在两端匹配函数及导数，等价于将 $(\psi,\psi')$ 乘
+$\left(\begin{smallmatrix}\cos qa&\sin qa/q\\-q\sin qa&\cos qa\end{smallmatrix}\right)$，解线性方程得
+\[
+ t=\frac{\ee^{-\ii ka}}{D},\quad
+ r=\frac{\ii(q^2-k^2)\sin qa}{2kqD},\qquad
+ D=\cos qa-\frac{\ii(k^2+q^2)}{2kq}\sin qa.
+\]
+两侧波数相同，$R=|r|^2,T=|t|^2$；吸收概率为 $1-R-T$。
+\end{minipage}
+
+\item 点势为 $-\ii\gamma\delta(x)$，导数跃变是 $-2\ii m\gamma\psi(0)/\hbar^2$。
+令 $\zeta=m\gamma/(\hbar^2k)>0$，界面匹配给
+\[
+ t=\frac{1}{1+\zeta},\qquad r=-\frac{\zeta}{1+\zeta},\qquad
+ \mathcal{A}=\frac{2\zeta}{(1+\zeta)^2}.
+\]
+对 $\zeta$ 求导得最大值 $1/2$，发生在 $\zeta=1$；$\zeta\to\infty$ 时 $r\to-1$、$\mathcal{A}\to0$。
+强吸收势同时强烈反射入射波，使其难以进入吸收区。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半轴 $x>0$ 上质量 $m>0$ 的粒子满足
+\[
+ H=-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2}
+ +\frac{1}{2}m\omega^2x^2+\frac{\hbar^2g}{2mx^2},\qquad
+ \omega>0,\quad -\frac{1}{4}<g<\frac{3}{4}.
+\]
+其中 $\omega$ 为束缚角频率，$g$ 为无量纲逆平方势强度。
+
+令 $\nu=\sqrt{g+1/4}\in(0,1)$、$\ell=\sqrt{\hbar/(m\omega)}$，无穷远取平方可积解。
+\begin{enumerate}
+\item 说明原点的两个局部幂律为何都平方可积，以及为什么只说 $\psi(0)=0$ 不足以统一指定自伴算符。
+\item 对排除 $x^{1/2-\nu}$ 支的 Friedrichs 边界，求完整能谱和归一化本征函数。
+\item 若改取另一无额外长度尺度的边界，即排除 $x^{1/2+\nu}$ 支，求能谱变化；在 $g=0$ 时说明这两种边界分别对应什么常见模型。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 原点忽略振子项后，幂指数 $s(s-1)=g$，所以 $s=1/2\pm\nu$。
+局部平方范数为 $\int x^{1\pm2\nu}\dd x$，两者在 $0<\nu<1$ 都收敛。
+写 $\psi\sim A x^{1/2+\nu}+B x^{1/2-\nu}$，自伴边界须固定实的 $B/A$（含无穷）。当 $0<\nu<1/2$ 时两支都趋零，$\psi(0)=0$ 不能选定该比值；当 $1/2\le\nu<1$ 时，在最大算符域中该条件会排除 $B$ 支。
+\item 令 $z=x^2/\ell^2$、$\psi=z^{1/4+\nu/2}\ee^{-z/2}F(z)$。链式微分代入后得到
+$zF''+(1+\nu-z)F'+[E/(2\hbar\omega)-(1+\nu)/2]F=0$。
+正则级数在 $n=0,1,\ldots$ 终止，故
+\[
+ E_n=\hbar\omega(2n+1+\nu),\qquad
+ \psi_n=\sqrt{\frac{2n!}{\ell\Gamma(n+\nu+1)}}
+ (x/\ell)^{\nu+1/2}\ee^{-x^2/(2\ell^2)}L_n^\nu(x^2/\ell^2).
+\]
+$L_n^\nu$ 是满足上式且次数为 $n$、最高项 $(-z)^n/n!$ 的广义 Laguerre 多项式。
+归一化用 $\dd x=\ell z^{-1/2}\dd z/2$ 及其权重 $z^\nu\ee^{-z}$ 的正交积分 $\Gamma(n+\nu+1)/n!$。
+\item 同样代换将 $\nu$ 换为 $-\nu$，由于 $-\nu>-1$，归一化仍成立：
+$E_n^{(-)}=\hbar\omega(2n+1-\nu)$，波函数也作同样替换。
+$g=0$ 时 $\nu=1/2$；正支为 $\psi(0)=0$ 的半谐振子，能量 $\hbar\omega(2n+3/2)$，对应全轴奇态；负支为 $\psi'(0)=0$ 的半谐振子，能量 $\hbar\omega(2n+1/2)$，对应全轴偶态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个可分辨自旋 $1/2$ 的四维空间中，令
+$\Gamma_1=\sigma_{1x},\Gamma_2=\sigma_{1z}\sigma_{2x},\Gamma_3=\sigma_{1z}\sigma_{2z}$，
+$H=a\Gamma_1+b\Gamma_2+c\Gamma_3$，实数 $a,b,c$ 为能量且 $R=\sqrt{a^2+b^2+c^2}>0$。
+$\sigma_{ij}$ 为作用于第 $i$ 个自旋的 Pauli 矩阵。
+\begin{enumerate}
+\item 在 $S_z$ 直积基中写出 $H$，由反对易代数求能谱、简并度和能量投影。
+\item 构造 $Q=\ii\Gamma_1\Gamma_2\Gamma_3$，证明其与 $H$ 对易，求同时指定能量符号 $s=\pm1$ 和 $Q$ 本征值 $q=\pm1$ 的秩一投影。
+\item 对这些纯共同本征态求第一个自旋的约化密度矩阵，判定可分离与最大纠缠条件。再求加入 $\epsilon Q$ 后的能谱，$\epsilon$ 为实能量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $(\uparrow\uparrow,\uparrow\downarrow,\downarrow\uparrow,\downarrow\downarrow)$ 中
+\[
+ H=\begin{pmatrix}c&b&a&0\\b&-c&0&a\\a&0&-c&-b\\0&a&-b&c\end{pmatrix}.
+\]
+各 $\Gamma_i^2=I_4$ 且两两反对易，因此 $H^2=R^2I_4$。
+又因 $\Tr H=0$，能量 $\pm R$ 各二重，投影为 $P_s=(I_4+sH/R)/2$。
+\item 矩阵乘法给 $Q=\sigma_{1x}\sigma_{2y}$，$Q^2=I_4$；每个 $\Gamma_i$ 穿过其余两个因子产生两个负号，故 $[Q,H]=0$。
+联合投影为
+\[
+ P_{sq}=\frac{1}{4}(I_4+sH/R)(I_4+qQ).
+\]
+两个因子是对易投影；又 $H,Q,HQ$ 均无迹，故 $\Tr P_{sq}=1$，投影为秩一。
+\item 对第二自旋取迹，$Q,HQ$ 的各项均含无迹的第二自旋 Pauli 矩阵，只有 $H$ 中的 $a\sigma_{1x}$ 保留，故
+\[
+ \rho_1=\frac{1}{2}\left(I_2+\frac{sa}{R}\sigma_x\right),\qquad
+ \Tr\rho_1^2=\frac{1}{2}\left(1+\frac{a^2}{R^2}\right).
+\]
+纯双体态可分离当且仅当此纯度为一，即 $b=c=0$；最大纠缠当且仅当 $a=0$。
+加入 $\epsilon Q$ 不改变这些本征投影，能量为 $sR+q\epsilon$，包括 $\epsilon=0$ 和 $|\epsilon|=R$ 时的相交简并。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$、自旋为 $1/2$ 的一维粒子初态为
+\[
+\Psi(x,0)=\frac{\ket{+}+\ket{-}}{\sqrt2}\psi_0(x),\qquad
+\psi_0(x)=(2\pi s^2)^{-1/4}\ee^{-x^2/(4s^2)},
+\]
+其中 $s>0$，$\sigma_z\ket{\pm}=\pm\ket{\pm}$。
+作用自旋相关力 $H=p^2/(2m)-Fy(t)x\sigma_z$，$F>0$ 为力，$y(t)=\pm1$ 为已知分段函数。
+\begin{enumerate}
+\item 求每个自旋分支的精确波函数，以力的时间积分表示其动量和位置位移，说明两个分支的额外动力学相位关系。
+\item 对两段序列 $y=+1$（$0<t<\tau$）、$y=-1$（$\tau<t<2\tau$），求末态分支的位移及自旋相干模。
+\item 对三段序列 $+1,-1,+1$，时长依次为 $\tau,2\tau,\tau$，证明末态自旋与运动完全解纠缠，并比较为什么仅抵消总冲量还不够。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记
+$A(t)=F\int_0^ty(u)\dd u$、$C(t)=F m^{-1}\int_0^t(t-u)y(u)\dd u$、
+$B(t)=-(2m)^{-1}\int_0^tA(u)^2\dd u$。
+若 $\psi_f$ 是初始高斯的自由演化，直接代入方程得到分支
+\[
+ \psi_\pm(x,t)=\ee^{\ii[\pm A(t)x+B(t)]/\hbar}\psi_f(x\mp C(t),t).
+\]
+分支的平均动量为 $\pm A$、位置为 $\pm C$；$B$ 只含力的平方，故两分支相同，不产生额外相对相位。
+\item 两段末尾 $A(2\tau)=0$，但
+$C(2\tau)=F\tau^2/m$。
+两个分支是同一自由态的相反平移，因此重叠为
+\[
+ |\braket{\psi_-}{\psi_+}|
+ =\left|\left\langle\ee^{-2\ii Cp/\hbar}\right\rangle_{\psi_0}\right|
+ =\exp[-C^2/(2s^2)]
+ =\exp[-F^2\tau^4/(2m^2s^2)].
+\]
+平移与自由演化对易，故重叠由初始宽度 $s$ 决定。
+\item 三段总冲量为 $F(\tau-2\tau+\tau)=0$。
+位置位移的积分分别为 $F(7\tau^2/2-4\tau^2+\tau^2/2)/m=0$，所以 $A(4\tau)=C(4\tau)=0$。
+两分支完全回到相同的自由演化态并具有相同 $B$，自旋恢复为初始纯态。
+总冲量归零只令动量重合，解纠缠还要求位置位移归零。
+\end{enumerate}
+\end{solution}
+\end{question}

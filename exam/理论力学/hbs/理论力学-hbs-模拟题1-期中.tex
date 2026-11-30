@@ -1,0 +1,243 @@
+\heading{理论力学-hbs-模拟题1-期中}
+
+\begin{question}
+质量为 $m>0$、固有角频率为 $\omega>0$ 的一维谐振子，其位置 $x(t)$ 满足固定端点 $x(0)=x_0$、$x(T)=x_T$，其中 $T>0$，$x_0,x_T$ 为给定长度。作用量为
+\[
+S[x]=\int_0^T\frac{m}{2}(\dot x^2-\omega^2x^2)\,\dd t.
+\]
+\begin{enumerate}
+\item 从变分导出运动方程，明确边界项。
+\item 当 $\sin\omega T\ne0$ 时求满足两端条件的轨道，并计算其作用量。
+\item 当 $T=k\pi/\omega$、$k$ 为正整数时，讨论轨道的存在性与唯一性。
+\item 利用端点为零的扰动判断驻值是极小值还是鞍点，包含所有临界时间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $x+\epsilon\eta$，其中 $\epsilon$ 是无量纲小参数，$\eta(0)=\eta(T)=0$。分部积分给出
+\[
+\left.\frac{\dd S[x+\epsilon\eta]}{\dd\epsilon}\right|_0
+=m[\dot x\eta]_0^T-m\int_0^T(\ddot x+\omega^2x)\eta\,\dd t.
+\]
+第一项为零，而区间内部的 $\eta$ 任意，故 $\ddot x+\omega^2x=0$。
+\item 写通解为 $x=x_0\cos\omega t+B\sin\omega t$，由末端条件求得
+\[
+ B=\frac{x_T-x_0\cos\omega T}{\sin\omega T},\qquad
+ x(t)=\frac{x_0\sin\omega(T-t)+x_T\sin\omega t}{\sin\omega T}.
+\]
+沿此轨道，$\dd(x\dot x)/\dd t=\dot x^2-\omega^2x^2$，因此
+\[
+ S_{\mathrm{cl}}=\frac{m}{2}[x\dot x]_0^T
+ =\frac{m\omega}{2\sin\omega T}
+ \bigl[(x_0^2+x_T^2)\cos\omega T-2x_0x_T\bigr].
+\]
+
+\item 此时末端值恒为 $(-1)^kx_0$。若 $x_T\ne(-1)^kx_0$，没有驻值轨道；若相等，$B$ 为任意实数，得到一族轨道。对后一族，$x_T\dot x(T)=x_0\dot x(0)$，故作用量均为零。
+\item 由于泛函为二次型，驻值轨道附近的差精确为
+\[
+ S[x+\epsilon\eta]-S[x]=\frac{m\epsilon^2}{2}
+ \int_0^T(\dot\eta^2-\omega^2\eta^2)\,\dd t.
+\]
+展开 $\eta(t)=\sum_{n\ge1}a_n\sin(n\pi t/T)$，$a_n$ 为长度系数；对端点为零、平方可积导数的扰动，正交性给出
+\[
+ S[x+\epsilon\eta]-S[x]
+ =\frac{mT\epsilon^2}{4}\sum_{n\ge1}a_n^2
+ \left[\left(\frac{n\pi}{T}\right)^2-\omega^2\right].
+\]
+当 $0<T<\pi/\omega$，所有系数为正，是严格极小值。
+$T=\pi/\omega$ 且端点相容时，$n=1$ 是零模，其余系数为正，是非严格极小值。
+$T>\pi/\omega$ 时 $n=1$ 系数为负，充分大的 $n$ 系数为正，凡驻值存在均为鞍点；在 $T=k\pi/\omega$、$k\ge2$ 还另有 $n=k$ 的零模。端点不相容的临界时间没有驻值可分类。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $M>0$ 的小车在水平无摩擦直轨上运动，位置为 $X$，与原点通过劲度 $K\ge0$ 的水平弹簧相连。车上铰接长 $l>0$ 的无质量刚杆，杆端质点质量为 $m>0$；摆角 $\theta$ 从竖直向下朝右为正。重力加速度为 $g>0$。忽略铰链摩擦。
+\begin{enumerate}
+\item 写出质点的直角坐标及完整拉格朗日量。
+\item 在 $|\theta|\ll1$、弹簧平衡点附近求质量矩阵、刚度矩阵与频率方程。
+\item 给出两个频率及模态中 $\theta/X$ 的比值，讨论 $K=0$ 的零模。
+\item 当 $K=0$，从 $X(0)=0$、$\theta(0)=\theta_0$、$\dot X(0)=\dot\theta(0)=0$ 释放，$|\theta_0|\ll1$，求线性阶运动。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以铰链高度为竖直坐标零点，质点坐标为 $(X+l\sin\theta,-l\cos\theta)$。其速率平方为 $\dot X^2+2l\cos\theta\dot X\dot\theta+l^2\dot\theta^2$，所以
+\[
+ L=\frac{M+m}{2}\dot X^2+ml\cos\theta\dot X\dot\theta
+ +\frac{ml^2}{2}\dot\theta^2-\frac{K}{2}X^2-mgl(1-\cos\theta).
+\]
+\item 对 $\mathbf{q}=(X,\theta)^{\mathsf T}$ 保留二次项，有 $L_2=(\dot{\mathbf{q}}^{\mathsf T}\mathsf M\dot{\mathbf{q}}-\mathbf{q}^{\mathsf T}\mathsf K\mathbf{q})/2$，其中
+\[
+ \mathsf M=\begin{pmatrix}M+m&ml\\ml&ml^2\end{pmatrix},\qquad
+ \mathsf K=\begin{pmatrix}K&0\\0&mgl\end{pmatrix}.
+\]
+$\det\mathsf M=Mml^2>0$。
+取 $\mathbf{q}=\mathbf{a}\exp(\ii\nu t)$，令 $\det(\mathsf K-\nu^2\mathsf M)=0$，约去 $ml^2$ 得
+\[
+ M\nu^4-\left[K+\frac{(M+m)g}{l}\right]\nu^2+\frac{Kg}{l}=0.
+\]
+\item 记 $A=K+(M+m)g/l$，其量纲为劲度，则
+\[
+ \nu_\pm^2=\frac{A\pm\sqrt{A^2-4MKg/l}}{2M},\qquad
+ \frac{a_\theta}{a_X}=\frac{\nu^2}{g-l\nu^2}.
+\]
+对 $K>0$ 两根均正；判别式为 $[K-(M+m)g/l]^2+4mKg/l>0$。
+$K=0$ 时 $\nu_-^2=0$，对应 $a_\theta=0$ 的整体平移；另一根为 $\nu_+^2=(M+m)g/(Ml)$，且 $a_X=-ml\,a_\theta/(M+m)$。
+\item 循环坐标的线性动量守恒：$(M+m)\dot X+ml\dot\theta=0$。积分后
+\[
+ X=\frac{ml}{M+m}(\theta_0-\theta).
+\]
+代入第二条线性方程，得到
+\[
+ \ddot\theta+\frac{(M+m)g}{Ml}\theta=0.
+\]
+因此 $\theta(t)=\theta_0\cos\nu_+t$，
+$X(t)=ml\theta_0(1-\cos\nu_+t)/(M+m)$。该零频模只留下固定的水平质心位置，没有线性漂移，因为初始总水平动量为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的质点在平面中心势 $V(r)=kr^2/2$ 中运动，$k>0$ 是劲度，$r$ 是到原点的距离。能量为 $E$，绕平面法向的角动量为 $\ell\ne0$。
+\begin{enumerate}
+\item 从极坐标拉格朗日量导出径向能量方程与有效势。
+\item 求圆轨道半径、最低允许能量，以及圆轨道附近径向与方位角频率之比。
+\item 令 $u=r^2$，直接导出并解出 $u$ 的常系数方程；给出转向半径。
+\item 证明一般轨道是以力心为中心的椭圆，给出半轴与 $E,\ell$ 的关系及相邻近心点的方位角差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $L=m(\dot r^2+r^2\dot\varphi^2)/2-kr^2/2$，循环坐标给出 $mr^2\dot\varphi=\ell$。于是
+\[
+ E=\frac{m}{2}\dot r^2+U(r),\qquad
+ U(r)=\frac{\ell^2}{2mr^2}+\frac{k}{2}r^2,\qquad
+ m\ddot r=\frac{\ell^2}{mr^3}-kr.
+\]
+这里 $r>0$，非零角动量产生的势垒阻止质点到达原点。
+\item 由 $U'(r_0)=0$ 得 $r_0^4=\ell^2/(mk)$，且 $U''(r_0)=4k>0$。
+记 $\omega_0=\sqrt{k/m}$，则 $E_{\min}=\omega_0|\ell|$，径向小振动频率为 $2\omega_0$，圆轨道的有符号方位角速度为 $\ell/(mr_0^2)=\sgn(\ell)\omega_0$。
+\item 求导得 $\ddot u=2\dot r^2+2r\ddot r$。以能量式消去 $\dot r^2$，以径向方程消去 $\ddot r$，角动量项恰好相消：
+\[
+ \ddot u=\frac{4E}{m}-\frac{4k}{m}u.
+\]
+以 $r=r_+$ 的时刻为 $t=0$，
+\[
+ r^2(t)=\frac{E}{k}+\frac{\sqrt{E^2-\omega_0^2\ell^2}}{k}\cos2\omega_0t,
+ \qquad
+ r_\pm^2=\frac{E\pm\sqrt{E^2-\omega_0^2\ell^2}}{k}.
+\]
+当且仅当 $E\ge\omega_0|\ell|$ 时实解存在。
+\item 直角坐标分别满足 $\ddot x+\omega_0^2x=0$、$\ddot y+\omega_0^2y=0$，故 $\mathbf{r}=\mathbf{A}\cos\omega_0t+\mathbf{B}\sin\omega_0t$，其中 $\mathbf{A},\mathbf{B}$ 为常向量。
+时间平移后两系数的点积为 $\mathbf{A}\cdot\mathbf{B}\cos2\delta+(B^2-A^2)\sin2\delta/2$，可选 $\delta$ 使其为零。再沿两正交方向取轴，得
+\[
+ x=a\cos\omega_0t,\qquad y=\sgn(\ell)b\sin\omega_0t,
+ \quad a\ge b>0.
+\]
+于是 $x^2/a^2+y^2/b^2=1$，
+\[
+ E=\frac{k}{2}(a^2+b^2),\qquad |\ell|=m\omega_0ab,
+ \qquad a=r_+,\ b=r_-.
+\]
+非圆轨道的径向周期为 $\pi/\omega_0$；经过这一时间 $\mathbf{r}$ 变号，因此相邻近心点的有符号方位角差为 $\sgn(\ell)\pi$。圆轨道没有孤立的近心点，不能给它指定这一近心点间隔。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+轴对称刚体质量 $m>0$、外接触半径 $R>0$、绕对称轴的转动惯量 $I=\beta mR^2$，其中 $\beta>0$。刚体放在倾角 $0<\alpha<\pi/2$ 的固定粗糙斜面上，轴水平且垂直最大坡降方向。静摩擦系数为 $\mu_s\ge0$，动摩擦系数满足 $0\le\mu_k\le\mu_s$，重力加速度为 $g>0$。沿坡向下位移记为 $s$，使下滑方向纯滚动满足 $\dot s=R\dot\phi$。
+\begin{enumerate}
+\item 在纯滚动成立时，用约束消元求拉格朗日量和加速度。
+\item 求静摩擦力、支持力，以及纯滚动可行的条件。
+\item 已处于纯滚动且初速度为 $v_0\ge0$ 时，求下降距离 $s$ 后的速率，并说明摩擦力的功率。
+\item 从静止释放且不满足纯滚动条件时，求发生向下滑动后的平动、自转与相对滑动速度，说明机械能损失率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 纯滚动动能为 $(m+I/R^2)\dot s^2/2$，势能取 $-mg s\sin\alpha$。因此
+\[
+ L=\frac{m(1+\beta)}{2}\dot s^2+mg s\sin\alpha,
+ \qquad \ddot s=\frac{g\sin\alpha}{1+\beta}.
+\]
+\item 设沿坡向上的摩擦力大小为 $f$、法向支持力为 $N$。牛顿方程与转动方程分别给出
+\[
+ m\ddot s=mg\sin\alpha-f,\qquad
+ I\ddot\phi=fR,\qquad N=mg\cos\alpha.
+\]
+故 $f=\beta mg\sin\alpha/(1+\beta)$，所需条件是
+\[
+ \mu_s\ge\frac{\beta}{1+\beta}\tan\alpha.
+\]
+等号是静摩擦允许值的边界，仍允许理想纯滚动。
+\item 对恒加速度积分，$v^2=v_0^2+2gs\sin\alpha/(1+\beta)$。静摩擦在质心平动中的功率为 $-fv$，转动功率为 $fR\dot\phi=fv$，二者相消；接触点瞬时静止，故摩擦总功率为零。
+\item 不满足条件意味着 $\mu_s<\beta\tan\alpha/(1+\beta)$，故以 $t=0$ 为释放时刻，动摩擦向坡上，
+\[
+ \dot s=g(\sin\alpha-\mu_k\cos\alpha)t,
+ \qquad
+ R\dot\phi=\frac{\mu_k g\cos\alpha}{\beta}t.
+\]
+相对滑动速度为
+\[
+ v_{\mathrm{slip}}=\dot s-R\dot\phi
+ =g\left[\sin\alpha-\mu_k\left(1+\frac{1}{\beta}\right)\cos\alpha\right]t>0
+ \quad(t>0).
+\]
+因此所用摩擦方向始终自洽，在无限长斜面上不会自行转为纯滚动。取释放点为 $s=\phi=0$，积分得
+\[
+s(t)=\frac{g}{2}(\sin\alpha-\mu_k\cos\alpha)t^2,\qquad
+\phi(t)=\frac{\mu_k g\cos\alpha}{2\beta R}t^2.
+\]
+重力是保守力，机械能的损失率为
+\[
+ \frac{\dd}{\dd t}(T+V)=-\mu_kmg\cos\alpha\,v_{\mathrm{slip}}.
+\]
+$\mu_k=0$ 时虽然持续滑动，却没有摩擦耗散。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{42\baselineskip}\fi
+\begin{question}
+自然长度固定为 $L>2a>0$、单位弧长质量为 $\lambda>0$ 的柔软不可伸长均匀细绳，悬挂在同一竖直平面内的两点 $(x,z)=(-a,0),(a,0)$。重力加速度为 $g>0$，$z$ 向上，忽略绳的弯曲刚度，只考虑绳不自交且张紧的悬垂图形 $z=z(x)$。
+\begin{enumerate}
+\item 写出势能及长度约束，用常数乘子导出一个一阶积分。
+\item 求满足端点条件的绳形，以及确定参数的长度方程，并证明参数唯一。
+\item 求水平张力、任意位置张力大小及端点张力。
+\item 当 $L=2a(1+\varepsilon)$、$0<\varepsilon\ll1$，求最低点下垂量与水平张力的首项，指出近似失效的参数区域。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 势能与约束为
+\[
+ U=\lambda g\int_{-a}^a z\sqrt{1+z'^2}\,\dd x,
+ \qquad\int_{-a}^a\sqrt{1+z'^2}\,\dd x=L,
+\]
+其中撇号表示对 $x$ 求导。引入量纲为力的乘子 $\mu$，被积函数为 $F=(\lambda gz+\mu)\sqrt{1+z'^2}$。它不显含 $x$；由欧拉方程
+$\dd(F-z'F_{z'})/\dd x=F_x=0$，得到
+\[
+ \frac{\lambda gz+\mu}{\sqrt{1+z'^2}}=H.
+\]
+悬垂张紧分支取常数 $H>0$。
+\item 定义长度 $d=H/(\lambda g)>0$，一阶式可积分为
+$z+\mu/(\lambda g)=d\cosh[(x-x_c)/d]$。
+两个端点等高要求 $\cosh[(-a-x_c)/d]=\cosh[(a-x_c)/d]$，因 $a>0$ 故 $x_c=0$。因此
+\[
+ z(x)=d\bigl[\cosh(x/d)-\cosh(a/d)\bigr],\qquad L=2d\sinh(a/d).
+\]
+右式随 $d$ 严格下降，因为令 $u=a/d>0$ 后，其导数的一半为 $\sinh u-u\cosh u<0$；该差在 $u=0$ 为零，导数为 $-u\sinh u<0$。$d\to0^+$ 时长度趋于无穷，$d\to\infty$ 时趋于 $2a$，所以给定 $L>2a$ 恰有一个 $d$。
+\item 一小段绳的水平力平衡要求水平张力不变，记为 $H_{\mathrm{phys}}$；竖直力平衡为
+$\dd(H_{\mathrm{phys}}z')/\dd x=\lambda g\sqrt{1+z'^2}$。代入绳形得到 $H_{\mathrm{phys}}=\lambda gd=H$。于是
+\[
+ T(x)=H\sqrt{1+z'^2}=\lambda gd\cosh(x/d),\qquad
+ T(\pm a)=\lambda g\sqrt{d^2+(L/2)^2}.
+\]
+
+\item 由 $L/(2a)=\sinh u/u=1+u^2/6+O(u^4)$，有
+$u=\sqrt{6\varepsilon}[1+O(\varepsilon)]$。因此最低点下垂量 $h=-z(0)$ 满足
+\[
+ h=d(\cosh u-1)=a\sqrt{\frac{3\varepsilon}{2}}[1+O(\varepsilon)],
+ \qquad
+ H=\frac{\lambda ga}{\sqrt{6\varepsilon}}[1+O(\varepsilon)].
+\]
+此展开要求 $a/d\ll1$，即 $\varepsilon\ll1$。当松弛量不小时应解完整的双曲函数方程；在 $\varepsilon\to0^+$ 极限，张力无界，有限张力的绳不可能严格拉成水平直线。
+\end{enumerate}
+\end{solution}
+\end{question}

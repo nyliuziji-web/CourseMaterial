@@ -1,8 +1,7 @@
 \heading{数据结构与算法B-common-21春-期末}
-\textbf{一、选择题(30 分，每小题 2 分)}
 
 \begin{question}
-下列不影响算法时间复杂性的因素有(\quad)。
+在基本运算和固定长度输出均按常数时间计的模型中，下列哪项不作为算法时间复杂性的独立分析因素？
 \begin{choiceoptions}[2]
   \item 问题的规模
   \item 输入值
@@ -10,12 +9,12 @@
   \item 算法的策略
 \end{choiceoptions}
 \begin{solution}
-选 C。算法时间复杂度由问题规模、输入数据和算法策略决定，与计算结果无关。
+选 C。题设已固定单次运算及输出的成本，计算结果的具体数值不作为独立复杂度因素。
 \end{solution}
 \end{question}
 
 \begin{question}
-链表不具有的特点是(\quad)。
+动态分配结点的链表不具有的特点是\blank{}。
 \begin{choiceoptions}[2]
   \item 可随机访问任意元素
   \item 插入和删除不需要移动元素
@@ -23,12 +22,12 @@
   \item 所需空间与线性表长度成正比
 \end{choiceoptions}
 \begin{solution}
-选 A。链表是顺序访问结构，不支持随机访问。
+选 A。访问链表第 $i$ 个元素须沿链接逐个前进，耗时 $O(i)$，无法按下标作 $O(1)$ 随机访问。
 \end{solution}
 \end{question}
 
 \begin{question}
-设有三个元素 $X,Y,Z$ 顺序进栈(进的过程中允许出栈)，下列得不到的出栈排列是(\quad)。
+设有三个元素 $X,Y,Z$ 顺序进栈(进的过程中允许出栈)，下列得不到的出栈排列是\blank{}。
 \begin{choiceoptions}[2]
   \item $XYZ$
   \item $YZX$
@@ -36,12 +35,12 @@
   \item $ZYX$
 \end{choiceoptions}
 \begin{solution}
-选 C。$ZXY$ 不可能：若 $Z$ 第一个出栈，则 $X,Y$ 已在栈中且 $Y$ 在栈顶，之后必须先出 $Y$ 再出 $X$，不能得到 $ZXY$。
+选 C。若 $Z$ 首先出栈，$X,Y,Z$ 已全部入栈；弹出 $Z$ 后栈顶为 $Y$，故只能接着弹出 $Y,X$，不能得到 $ZXY$。
 \end{solution}
 \end{question}
 
 \begin{question}
-判定一个队列 $Q$(申请数组空间为 $m$)为空的条件是(\quad)。
+循环队列 $Q$ 使用 $m\ge2$ 个数组单元并预留一个空单元，$front$ 指向队首，$rear$ 指向下一入队位置。队空条件是\blank{}。
 \begin{choiceoptions}[1]
   \item \texttt{Q.rear == Q.front}
   \item \texttt{Q.front != Q.rear}
@@ -49,12 +48,12 @@
   \item \texttt{Q.front != (Q.rear+1)\%m}
 \end{choiceoptions}
 \begin{solution}
-选 A。循环队列判空条件为 \texttt{rear == front}，判满条件为 \texttt{(rear+1)\%m == front}。
+选 A。队空时有效元素数为零，队首与下一入队位置重合，即 \texttt{rear == front}。
 \end{solution}
 \end{question}
 
 \begin{question}
-若定义二叉树中根结点的层数为 $0$，树的高度等于其结点的最大层数加一。则当某二叉树的前序遍历序列和后序遍历序列正好相反，则该二叉树一定是(\quad)。
+设非空二叉树各结点标识互异。若根结点的层数为 $0$，树的高度等于其结点的最大层数加一。则当某二叉树的前序遍历序列和后序遍历序列正好相反，则该二叉树一定是\blank{}。
 \begin{choiceoptions}[2]
   \item 空或只有一个结点
   \item 高度等于其结点数
@@ -62,12 +61,12 @@
   \item 任一结点无右孩子
 \end{choiceoptions}
 \begin{solution}
-选 B。先序和后序相反意味着每层只有一个结点，树退化为单链，高度等于结点数。
+选 B。若某结点的左右子树均非空，它们的结点在先序中左先右后，在逆后序中右先左后，与序列相同且标识互异矛盾。因此每个结点至多有一个孩子，树是一条链；含 $n$ 个结点时，按题设定义高度为 $n$。
 \end{solution}
 \end{question}
 
 \begin{question}
-任意一棵二叉树中，所有叶结点在前序遍历序列、中序遍历序列和后序遍历序列中的相对次序(\quad)。
+任意二叉树中，叶结点在前序、中序、后序遍历中的相对次序\blank{}。
 \begin{choiceoptions}[2]
   \item 发生改变
   \item 不发生改变
@@ -75,12 +74,12 @@
   \item 以上都不对
 \end{choiceoptions}
 \begin{solution}
-选 B。叶子结点在三种遍历中均保持从左到右的相对顺序。
+选 B。任意两叶结点分别位于其最近公共祖先的左右子树。三种遍历都先访问左子树、后访问右子树，故每对叶结点的相对次序均不变。
 \end{solution}
 \end{question}
 
 \begin{question}
-假设线性表中每个元素有两个数据项 key1 和 key2，现对线性表按以下规则进行排序：先根据 key1 的值进行非递减排序；在 key1 值相同的情况下，再根据 key2 的值进行非递减排序。满足这种要求的排序方法是(\quad)。
+假设线性表中每个元素有两个数据项 key1 和 key2，现对线性表按以下规则进行排序：先根据 key1 的值进行非递减排序；在 key1 值相同的情况下，再根据 key2 的值进行非递减排序。约定冒泡排序只交换严格逆序的相邻元素，直接选择排序采用交换式实现。能够对任意输入保证满足这种要求的排序方法是\blank{}。
 \begin{choiceoptions}[1]
   \item 先按 key1 冒泡排序，再按 key2 直接选择排序
   \item 先按 key2 冒泡排序，再按 key1 直接选择排序
@@ -88,12 +87,12 @@
   \item 先按 key2 直接选择排序，再按 key1 冒泡排序
 \end{choiceoptions}
 \begin{solution}
-选 D。两关键字排序通常应先按次要关键字 key2 排序，再按主要关键字 key1 进行稳定排序。冒泡排序稳定，能在第二趟按 key1 排序时保留 key1 相同记录之间的 key2 次序；直接选择排序通常不稳定，因此不能放在第二趟作为主关键字排序。
+选 D。先按次关键字 $key2$ 排序，再按主关键字 $key1$ 稳定排序，才能保留同一 $key1$ 内的 $key2$ 次序。题设冒泡排序稳定，交换式选择排序不稳定。
 \end{solution}
 \end{question}
 
 \begin{question}
-有 $n$ 个整数，找到其中最小整数需要比较次数至少是(\quad)次。
+有 $n\ge1$ 个整数，仅用关键字比较求最小值。最坏情况下至少需比较\blank{}次。
 \begin{choiceoptions}[2]
   \item $n$
   \item $\log_2 n$
@@ -101,12 +100,12 @@
   \item $n-1$
 \end{choiceoptions}
 \begin{solution}
-选 D。找最小值至少需要 $n-1$ 次比较(每个元素至少参与一次比较，锦标赛形式)。
+选 D。考虑关键字互异的输入，每次比较至多排除一个最小值候选，故至少需 $n-1$ 次。顺序扫描保留当前最小值，与其余元素各比较一次即可达到此下界。
 \end{solution}
 \end{question}
 
 \begin{question}
-$n$ 个顶点的无向完全图的边数为(\quad)。
+$n$ 个顶点的无向完全图的边数为\blank{}。
 \begin{choiceoptions}[2]
   \item $n(n-1)$
   \item $n(n+1)$
@@ -114,12 +113,16 @@ $n$ 个顶点的无向完全图的边数为(\quad)。
   \item $n(n+1)/2$
 \end{choiceoptions}
 \begin{solution}
-选 C。无向完全图每对顶点间有一条边，共 $C_n^2 = n(n-1)/2$ 条。
+选 C。无向简单图中每条边由一对不同顶点唯一确定。$n$ 个顶点可选出的无序顶点对数为
+\[
+\binom n2=\frac{n(n-1)}{2},
+\]
+完全图恰好包含全部这些边。
 \end{solution}
 \end{question}
 
 \begin{question}
-设无向图 $G=(V,E)$，$G'=(V',E')$，如果 $G'$ 是 $G$ 的生成树，则下面说法中错误的是(\quad)。
+设无向图 $G=(V,E)$，$G'=(V',E')$，$V,V'$ 为顶点集，$E,E'$ 为边集；如果 $G'$ 是 $G$ 的生成树，则下面说法中不能由这些条件保证的是\blank{}。
 \begin{choiceoptions}[2]
   \item $G'$ 是 $G$ 的子图
   \item $G'$ 是 $G$ 的连通分量
@@ -127,19 +130,19 @@ $n$ 个顶点的无向完全图的边数为(\quad)。
   \item $G'$ 是 $G$ 的一个无环子图
 \end{choiceoptions}
 \begin{solution}
-选 B。生成树是包含所有顶点的极小连通子图，但不一定是连通分量(连通分量是极大连通子图)。
+选 B。例如三角形图的生成树是一条含全部三个顶点的路径，而原图唯一的连通分量是整个三角形；生成树不必是连通分量。
 \end{solution}
 \end{question}
 
 \begin{question}
-有一个散列表，其散列函数为 $h(\mathrm{key})=\mathrm{key}\bmod 13$，使用再散列函数 $h_2(\mathrm{key})=\mathrm{key}\bmod 3$ 解决碰撞。当前散列表状态如下，其中空白表示该地址尚未存放关键码：
+有一个散列表，其散列函数为 $h(\mathrm{key})=\mathrm{key}\bmod 13$，对本题查询按 $[h(key)+i h_2(key)]\bmod13$ 探查，其中 $h_2(key)=key\bmod3$。探查计数 $i=0,1,2,\ldots$。当前散列表状态如下，其中空白表示该地址尚未存放关键码：
 \[
 \begin{array}{c|ccccccccccccc}
 \text{地址} &0&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
 \text{关键码} &&38&&&&&&&&&&&25
 \end{array}
 \]
-从表中检索关键码 $38$ 需进行几次关键码比较(\quad)。
+从表中检索关键码 $38$ 需进行几次关键码比较\blank{}。
 \begin{choiceoptions}[1]
   \item $1$
   \item $2$
@@ -147,13 +150,13 @@ $n$ 个顶点的无向完全图的边数为(\quad)。
   \item $4$
 \end{choiceoptions}
 \begin{solution}
-选 B。$h(38)=38\bmod13=12$，第一次比较地址 $12$ 中的 $25$，不匹配；步长为 $h_2(38)=2$，下一探查地址为 $(12+2)\bmod13=1$，第二次比较找到 $38$。
+选 B。$h(38)=12$、$h_2(38)=2$，探查地址依次为 $12,1$。先与地址12的 $25$ 比较失败，再与地址1的 $38$ 比较成功，共2次。
 \end{solution}
 \end{question}
 
 
 \begin{question}
-在一棵度为 $3$ 的树中，度为 $3$ 的结点个数为 $2$，度为 $2$ 的结点个数为 $1$，则度为 $0$ 的结点个数为(\quad)。
+树中结点的度指孩子数。在一棵度为 $3$ 的树中，度为 $3$ 的结点个数为 $2$，度为 $2$ 的结点个数为 $1$，则度为 $0$ 的结点个数为\blank{}。
 \begin{choiceoptions}[2]
   \item $4$
   \item $5$
@@ -161,12 +164,16 @@ $n$ 个顶点的无向完全图的边数为(\quad)。
   \item $7$
 \end{choiceoptions}
 \begin{solution}
-选 C。树中总边数 $=$ 总度数 $=3\times2+2\times1+n_1$，总结点数 $=2+1+n_1+n_0$，由边数 $=$ 结点数 $-1$ 得 $n_0=6$。
+选 C。记度为 $0,1$ 的结点数为 $n_0,n_1$。由孩子数之和等于总结点数减一，
+\[
+3(2)+2(1)+n_1=(2+1+n_1+n_0)-1,
+\]
+得 $n_0=6$。
 \end{solution}
 \end{question}
 
 \begin{question}
-由同一组关键字集合构造的各棵二叉排序树(\quad)。
+各关键字等概率被成功查询。由同一组互异关键字构造的各棵二叉搜索树\blank{}。
 \begin{choiceoptions}[2]
   \item 其形态不一定相同，但平均查找长度相同
   \item 其形态不一定相同，平均查找长度也不一定相同
@@ -174,12 +181,12 @@ $n$ 个顶点的无向完全图的边数为(\quad)。
   \item 其形态均相同，平均查找长度也都相同
 \end{choiceoptions}
 \begin{solution}
-选 B。BST 形态取决于插入顺序，不同形态影响查找效率。
+选 B。相同关键字集合并不唯一决定二叉搜索树的形态。例如对关键字 $1,2,3$，取 $2$ 为根、$1,3$ 为左右孩子时，三次成功查找所需比较次数为 $1,2,2$，平均为 $5/3$；若按 $1,2,3$ 的顺序插入，则得到右链，比较次数为 $1,2,3$，平均为 $2$。
 \end{solution}
 \end{question}
 
 \begin{question}
-允许表达式内多种括号混合嵌套，检查表达式中括号是否正确配对的算法，通常选用(\quad)。
+允许表达式内多种括号混合嵌套，检查表达式中括号是否正确配对的算法，通常选用\blank{}。
 \begin{choiceoptions}[2]
   \item 栈
   \item 线性表
@@ -187,179 +194,188 @@ $n$ 个顶点的无向完全图的边数为(\quad)。
   \item 二叉排序树
 \end{choiceoptions}
 \begin{solution}
-选 A。栈的后进先出特性适合括号匹配检查。
+选 A。扫描表达式时，遇到左括号就入栈；遇到右括号时，必须与栈顶最近的左括号类型相同并将其弹出。栈的后进先出性质恰好对应括号的最近未匹配关系；若栈空时遇到右括号，或扫描结束后栈非空，表达式都未正确配对。
 \end{solution}
 \end{question}
 
 \begin{question}
-下列选项中最适合实现数据的频繁增删及高效查找的组织结构是(\quad)。
+设容器内有 $n$ 个元素。要使查找、插入、删除都具有 $O(\log n)$ 的最坏时间保证，应选用\blank{}。
 \begin{choiceoptions}[2]
   \item 有序表
   \item 堆排序
-  \item 二叉排序树
+  \item 平衡二叉搜索树
   \item 快速排序
 \end{choiceoptions}
 \begin{solution}
-选 C。BST 支持 $O(\log n)$ 的查找与 $O(\log n)$ 的插入/删除(平均情况)。
+选 C。AVL 树、红黑树等平衡二叉搜索树的高度为 $O(\log n)$。查找沿搜索路径进行，插入、删除再沿该路径维护平衡，三种操作均有 $O(\log n)$ 的最坏时间保证。
 \end{solution}
 \end{question}
 
 
-
-
-\textbf{二、判断题(10 分，每小题 1 分；对 Y，错 N)}
-
 \begin{question}
-考虑一个长度为 $n$ 的顺序表中各个位置插入新元素的概率相同，则顺序表的插入算法平均时间复杂度为 $O(n)$。(\quad)
+考虑一个长度为 $n$ 且预留容量充足的顺序表，在 $n+1$ 个可插入位置中等概率选择一个位置插入新元素，不计扩容，则顺序表的插入算法平均时间复杂度为 $O(n)$。\blank{}
 \begin{solution}
-答案：Y。顺序表插入时，需要把插入位置及其后的元素整体后移。若插入到第 $i$ 个位置后面，则移动元素个数与 $i$ 有关；各位置等概率时，平均移动次数约为 $n/2$，因此平均时间复杂度为 $O(n)$。
+正确。设新元素插入原表第 $j$ 个元素之前，$j=0,1,\ldots,n$ 等概率。后方的 $n-j$ 个元素均须后移，故平均移动次数为 $\frac{1}{n+1}\sum_{j=0}^{n}(n-j)=n/2$，平均时间复杂度为 $\Theta(n)$。
 \end{solution}
 \end{question}
 
 \begin{question}
-希尔排序算法的每一趟都要调用一次或多次直接插入排序算法，所以其效率比直接插入排序算法差。(\quad)
+希尔排序的每一趟都要调用一次或多次直接插入排序，所以其效率比直接插入排序差。\blank{}
 \begin{solution}
-答案：N。希尔排序虽然在每个增量分组内使用直接插入排序思想，但它先让相隔较远的元素交换，使序列逐步趋于有序；后续增量变小时，插入排序的代价会明显降低。因此不能因为“调用插入排序”就判断它一定更差。
+错误。希尔排序以较大增量先作远距离移动，再用小增量整理；总成本取决于增量序列和输入，不能由内部使用插入排序推出效率必然更差。
 \end{solution}
 \end{question}
 
 \begin{question}
-直接插入排序、冒泡排序、Shell 排序都是在数据正序的情况下比数据在逆序的情况下要快。(\quad)
+对 $n\ge2$ 个互异关键字，按比较和移动操作总数计时。直接插入排序、带提前结束标志的冒泡排序和 Shell 排序（采用末项为 $1$ 的固定递减正整数增量序列、每趟使用标准分组插入）在正序输入时均比严格逆序输入所需操作更少。\blank{}
 \begin{solution}
-答案：Y。直接插入排序在正序时几乎不移动元素；带提前结束标志的冒泡排序在正序时一趟即可结束；Shell 排序在序列较有序时分组插入的移动量也更小。逆序通常导致更多比较和移动。
+正确。在相同实现和固定递减增量序列下，正序输入已经满足每一趟分组插入的有序要求：直接插入排序只需线性次比较且无需后移元素，带提前结束标志的冒泡排序一趟即可结束，希尔排序各组也无需大规模移动。逆序输入会产生更多逆序对和元素移动，因此对这三种算法，正序输入所需的比较和移动操作总数都少于严格逆序输入。
 \end{solution}
 \end{question}
 
 \begin{question}
-由于碰撞的发生，基于散列表的检索仍然需要进行关键码对比，并且关键码的比较次数仅取决于选择的散列函数与处理碰撞的方法两个因素。(\quad)
+由于碰撞的发生，基于散列表的检索仍然需要进行关键码对比，并且关键码的比较次数仅取决于选择的散列函数与处理碰撞的方法两个因素。\blank{}
 \begin{solution}
-答案：N。散列表检索次数不仅与散列函数和冲突处理方法有关，还与装填因子、关键字分布、已有冲突链或探查序列长度有关。装填因子越高，平均冲突和比较次数往往越多。
+错误。关键码比较次数还取决于装填因子和实际关键字分布，它们会改变冲突链或探查序列的长度。
 \end{solution}
 \end{question}
 
 \begin{question}
-若有一个叶子结点是二叉树中某个子树的前序遍历结果序列的最后一个结点，则它一定是该子树的中序遍历结果序列的最后一个结点。(\quad)
+若有一个叶子结点是二叉树中某个子树的前序遍历结果序列的最后一个结点，则它一定是该子树的中序遍历结果序列的最后一个结点。\blank{}
 \begin{solution}
-答案：N。反例：某子树根为 $A$，只有左孩子 $B$。其前序遍历为 $A,B$，最后一个结点 $B$ 是叶子；但中序遍历为 $B,A$，最后一个结点是根 $A$。所以该命题不成立。
+错误。反例：某子树根为 $A$，只有左孩子 $B$。其前序遍历为 $A,B$，最后一个结点 $B$ 是叶子；但中序遍历为 $B,A$，最后一个结点是根 $A$。
 \end{solution}
 \end{question}
 
 \begin{question}
-若某非空二叉树的前序遍历序列和后序遍历序列正好相同，则该二叉树只有一个根结点。(\quad)
+若某非空二叉树的结点标识互异，前序遍历序列和后序遍历序列正好相同，则该二叉树只有一个根结点。\blank{}
 \begin{solution}
-答案：Y。前序遍历第一个结点一定是根，后序遍历最后一个结点一定是根。若两序列完全相同，则第一个结点也必须等于最后一个结点；非空且结点互异时，只能说明序列长度为 $1$，即二叉树只有根结点。
+正确。根标识位于先序之首、后序之尾。两序列相同将使根同时占据首尾；结点标识互异，故序列只能含一个结点。
 \end{solution}
 \end{question}
 
 \begin{question}
-有 $n$ 个结点的二叉排序树有多种；若按最坏情况下的查找比较次数衡量，树高最小的二叉排序树搜索效率最好。(\quad)
+有 $n$ 个结点的二叉排序树有多种；若按最坏情况下的查找比较次数衡量，树高最小的二叉排序树搜索效率最好。\blank{}
 \begin{solution}
-答案：Y。二叉排序树查找时，每向下一层就多比较一次，最坏比较次数与树高成正相关。树高越小，最坏情况下从根到叶的路径越短，因此按最坏情况衡量搜索效率更好。
+正确。高度为 $h$（按结点层数计）的树，其最深结点需要 $h$ 次比较才能查到，其他查找均不超过此数。最小树高因而给出最小的最坏比较次数。
 \end{solution}
 \end{question}
 
 \begin{question}
-强连通分量是有向图中的最小强连通子图。(\quad)
+强连通分量是有向图中的最小强连通子图。\blank{}
 \begin{solution}
-答案：N。强连通分量是有向图中的\textbf{极大}强连通子图，即再加入任何相邻顶点都会破坏强连通性；它不是“最小”强连通子图。单个顶点也可看作强连通子图，但通常不是强连通分量。
+错误。强连通分量是按顶点集合包含关系极大的强连通子图，不能真包含于更大的强连通子图。
 \end{solution}
 \end{question}
 
 \begin{question}
-用邻接矩阵法存储一个图时，在不考虑压缩存储的情况下，所占用的存储空间大小只与图中结点个数有关，而与图的边数无关。(\quad)
+用邻接矩阵法存储一个图时，在不考虑压缩存储的情况下，所占用的存储空间大小只与图中结点个数有关，而与图的边数无关。\blank{}
 \begin{solution}
-答案：Y。邻接矩阵为每一对顶点预留一个表项，若图有 $n$ 个顶点，则矩阵大小为 $n\times n$。无论边多还是边少，都要存储这个矩阵，因此空间复杂度为 $O(n^2)$，与边数无关。
+正确。$n$ 个顶点的未压缩邻接矩阵固定存放 $n^2$ 个表项，边数只改变表项内容，空间为 $\Theta(n^2)$。
 \end{solution}
 \end{question}
 
 \begin{question}
 若定义一个有向图的根是指可以从这个结点到达图中任意其他结点，\par
-则可知一个有向图中至少有一个根。(\quad)
+则可知一个有向图中至少有一个根。\blank{}
 \begin{solution}
-答案：N。有向图不一定存在能到达所有其他顶点的结点。例如两个互不连通的强连通分量之间没有路径时，任何一个顶点都无法到达另一分量中的顶点，因此不存在这样的根。
-\end{solution}
-\end{question}
-
-\textbf{三、填空题(20 分，每题 2 分)}
-
-\begin{question}
-线性表的顺序存储与链式存储是两种常见存储形式；当表元素有序排序进行二分检索时，应采用 \blank 存储形式。
-\begin{solution}
-答案：顺序存储。二分查找每一步都要直接访问中间位置元素，顺序表支持按下标随机访问，时间为 $O(1)$；链表只能从头顺序扫描到中间结点，无法高效二分。
+错误。取两个没有任何边的顶点 $u,v$，二者互不可达，故没有能到达全图的根。
 \end{solution}
 \end{question}
 
 \begin{question}
-设环形队列的容量为 $20$(单元编号 $0$ 到 $19$)，经过一系列的入队和出队运算后，队头变量 front=18，队尾变量 rear=11，则环形队列中有 \blank 个元素。
+设线性表含 $n$ 个元素。为使有序线性表的二分检索保持 $O(\log n)$ 时间，应采用 \blank 存储形式。
 \begin{solution}
-答案：$13$。循环队列中元素个数通常计算为 $(rear-front+m)\bmod m$。代入 $m=20$ 得 $(11-18+20)\bmod20=13$。
+顺序存储。二分查找每一步都要直接访问中间位置元素，顺序表支持按下标随机访问，时间为 $O(1)$；链表只能从头顺序扫描到中间结点，无法高效二分。
+\end{solution}
+\end{question}
+
+\begin{question}
+循环队列使用 20 个数组单元（下标 0 至 19）并预留一个空单元，$front$ 指向队首、$rear$ 指向下一入队位置。经过一系列的入队和出队运算后，队头变量 front=18，队尾变量 rear=11，则环形队列中有 \blank 个元素。
+\begin{solution}
+元素数为
+\[
+(rear-front+20)\bmod20=(11-18+20)\bmod20=13.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
 一棵含有 $101$ 个结点的二叉树中有 $36$ 个叶子结点，度为 $2$ 的结点个数是 \blank，度为 $1$ 的结点个数是 \blank。
 \begin{solution}
-答案：$35$，$30$。二叉树中叶子数 $n_0$ 与度为 $2$ 的结点数 $n_2$ 满足 $n_0=n_2+1$，故 $n_2=36-1=35$。总结点数 $n=n_0+n_1+n_2$，所以 $n_1=101-36-35=30$。
+设度为 $0,1,2$ 的结点数分别为 $n_0,n_1,n_2$。二叉树边数一方面为 $n_1+2n_2$，另一方面为总结点数减一，即 $n_0+n_1+n_2-1$。比较得 $n_0=n_2+1$，所以
+\[
+n_2=36-1=35,\qquad n_1=101-36-35=30.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
 已知二叉树的前序遍历结果为 $ADC$，这棵二叉树的树型有 \blank 种可能。
 \begin{solution}
-答案：$5$。只有前序序列且含 $3$ 个互异结点时，不能唯一确定二叉树形态。含 $3$ 个结点的二叉树形态数为 Catalan 数 $C_3=\dfrac{1}{4}\binom{6}{3}=5$。
+固定前序序列后，根为 $A$。按左子树的结点数分类：左子树为空时，右子树含 $D,C$，$C$ 可为 $D$ 的左或右孩子，共 $2$ 种；左右子树各含一个结点时，左孩子为 $D$、右孩子为 $C$，共 $1$ 种；右子树为空时，左子树含 $D,C$，同样有 $2$ 种。故树型总数为
+\[
+\boxed{2+1+2=5}.
+\]
+
 \end{solution}
 \end{question}
 
 \begin{question}
 已知二叉树的中序序列为 $DGBAECF$，后序序列为 $GDBEFCA$，该二叉树的先序序列是 \blank。
 \begin{solution}
-答案：\texttt{ABDGCEF}。后序最后一个结点 $A$ 为根；中序按 $A$ 分为左子树 $DGB$ 和右子树 $ECF$。左子树后序为 $GDB$，根为 $B$，其左子树为 $DG$；继续递归得到左子树先序 $B,D,G$。右子树后序为 $EFC$，根为 $C$，其左子树为 $E$、右子树为 $F$。合并得到先序 $A,B,D,G,C,E,F$。
+后序最后一个结点 $A$ 为根；中序按 $A$ 分为左子树 $DGB$ 和右子树 $ECF$。左子树后序为 $GDB$，根为 $B$，其左子树为 $DG$；继续递归得到左子树先序 $B,D,G$。右子树后序为 $EFC$，根为 $C$，其左子树为 $E$、右子树为 $F$。合并得到先序 $A,B,D,G,C,E,F$。
 \end{solution}
 \end{question}
 
 \begin{question}
 对于具有 $57$ 个结点的完全二叉树，按层次自顶向下、同一层自左向右、从 $0$ 开始编号。编号为 $18$ 的结点的父结点编号为 \blank，编号为 $19$ 的结点的右子女结点编号为 \blank。
 \begin{solution}
-答案：$8$，$40$。从 $0$ 开始编号的完全二叉树中，结点 $i$ 的父结点编号为 $\lfloor(i-1)/2\rfloor$，右孩子编号为 $2i+2$。故 $18$ 的父结点为 $\lfloor17/2\rfloor=8$，$19$ 的右孩子为 $2\times19+2=40$；由于 $40\le 56$，该孩子存在。
+从 $0$ 开始编号的完全二叉树中，结点 $i$ 的父结点编号为 $\lfloor(i-1)/2\rfloor$，右孩子编号为 $2i+2$。故 $18$ 的父结点为 $\lfloor17/2\rfloor=8$，$19$ 的右孩子为 $2\times19+2=40$；由于 $40\le 56$，该孩子存在。
 \end{solution}
 \end{question}
 
 \begin{question}
-有 $n$ 个数据对象的二路归并排序中，每趟归并的时间复杂度为 \blank。
+对 $n$ 个数据对象采用自底向上的二路归并排序，每趟依次归并相邻的两个有序段，并将全部记录写入输出数组；每趟归并的时间复杂度为 \blank。
 \begin{solution}
-答案：$O(n)$。二路归并排序的一趟归并会把当前各有序子序列两两合并，所有元素在这一趟中总共被扫描和移动常数次，因此每趟代价与元素总数成线性关系。
+合并长度为 $a,b$ 的两个非空有序段时，每次关键字比较都会使一个输入指针前进，至多比较 $a+b-1$ 次；剩余元素直接复制。该次合并读写 $O(a+b)$ 个记录，把本趟所有段的长度相加得到 $O(n)$。题设还要求将全部 $n$ 个记录写入输出数组，因此有 $\Omega(n)$ 下界，故每趟时间为 $\boxed{\Theta(n)}$。
 \end{solution}
 \end{question}
 
 \begin{question}
-对一组记录进行降序排序，其关键码为 $(46,70,56,38,40,80,60,22)$，采用初始步长为 $4$ 的希尔排序，第一趟扫描的结果是 \blank，而采用归并排序第一轮归并的结果是 \blank。
+对一组记录进行降序排序，其关键码为 $(46,70,56,38,40,80,60,22)$，采用初始步长为 $4$ 的希尔排序，第一趟扫描的结果是 \blank，而采用自底向上的二路归并排序、将相邻单元素段两两归并，第一轮的结果是 \blank。
 \begin{solution}
-答案：$(46,80,60,38,40,70,56,22)$；$(70,46,56,38,80,40,60,22)$。希尔排序第一趟按步长 $4$ 分组，比较 $(46,40)$、$(70,80)$、$(56,60)$、$(38,22)$ 并按降序整理，得到第一组结果。归并排序第一轮把相邻单元素两两按降序归并，所以 $(46,70)$ 变为 $(70,46)$，$(56,38)$ 不变，$(40,80)$ 变为 $(80,40)$，$(60,22)$ 不变。
+$(46,80,60,38,40,70,56,22)$；$(70,46,56,38,80,40,60,22)$。希尔排序第一趟按步长 $4$ 分组，比较 $(46,40)$、$(70,80)$、$(56,60)$、$(38,22)$ 并按降序整理，得到第一组结果。归并排序第一轮把相邻单元素两两按降序归并，所以 $(46,70)$ 变为 $(70,46)$，$(56,38)$ 不变，$(40,80)$ 变为 $(80,40)$，$(60,22)$ 不变。
 \end{solution}
 \end{question}
 
 \begin{question}
-如果只想得到 $1000$ 个元素的序列中最小的前 $5$ 个元素，在冒泡排序、快速排序、堆排序和归并排序中，哪种算法最快？\blank
+要依次输出一个 $n=1000$ 元素序列中最小的 5 个元素，在冒泡、快速、堆、归并排序中，哪一种可以先在线性时间内预处理，再以每次 $O(\log n)$ 的最坏时间输出下一个最小值？
 \begin{solution}
-答案：堆排序。只需要前 $5$ 个最小元素时，不必完全排序。可建立小根堆后连续取出 $5$ 次堆顶，代价约为 $O(n+5\log n)$，比完整归并排序、快速排序或冒泡排序更适合该需求。
+使用最小堆。Floyd 自底向上建堆的总时间为 $\Theta(n)$：高度至少为 $h$ 的结点至多有 $\lfloor n/2^h\rfloor$ 个，每个结点下滤至多经过自身高度的层数，故总下滤层数不超过
+\[
+\sum_{h\ge1}\left\lfloor\frac{n}{2^h}\right\rfloor<n.
+\]
+再计入各结点的常数次处理即得线性时间。每次输出堆顶后，将末尾元素移到根并向下筛选，最多经过堆高 $O(\log n)$ 层，故一次取最小值为 $O(\log n)$。输出 $5$ 个元素的总时间为 $O(n+5\log n)$。
 \end{solution}
 \end{question}
 
 \begin{question}
 如果一个图结点多而边少(稀疏图)，适宜采用 \blank 方式进行存储。
 \begin{solution}
-答案：邻接表。邻接矩阵固定占用 $O(n^2)$ 空间，而邻接表只保存顶点表和实际存在的边，空间为 $O(n+e)$。稀疏图中 $e$ 远小于 $n^2$，因此邻接表更节省空间。
+邻接表。记顶点数为 $n$、边数为 $e$。邻接矩阵固定占用 $O(n^2)$ 空间，而邻接表只保存顶点表和实际存在的边，空间为 $O(n+e)$。稀疏图中 $e$ 远小于 $n^2$，因此邻接表更节省空间。
 \end{solution}
 \end{question}
 
-\textbf{四、简答题(24 分，每小题 6 分)}
-
-\begin{question}[森林周游](6 分)
-
-树周游算法可以很好地应用到森林的周游上。查看下列森林结构，请给出其深度优先周游序列和广度优先周游序列。
+\begin{question}
+森林各根及每个结点的孩子均按图中从左到右排序。
+\begin{enumerate}
+\item 按先根深度优先顺序依次遍历各树，写出序列。
+\item 将所有根同时按序入队，进行广度优先遍历，写出序列。
+\end{enumerate}
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={draw,circle,font=\small,minimum size=5.5mm,inner sep=0pt}]
+\begin{tikzpicture}[x=1.3cm,y=1.25cm,every node/.style={draw,circle,font=\FigureFont,minimum size=8mm,inner sep=0pt}]
 \node (A) at (0,0) {A};
 \node (D) at (-0.9,-1) {D};
 \node (E) at (0,-1) {E};
@@ -383,33 +399,29 @@ $n$ 个顶点的无向完全图的边数为(\quad)。
 \end{center}
 
 \begin{solution}
-深度优先周游按先根次序依次访问各树：第一棵树为 $A,D,E,J,K,F$，第二棵树为 $B,G,L$，第三棵树为 $C,H,I,M,N$，因此序列为
+\begin{enumerate}
+\item 按各树顺序进行先根深度优先遍历，得到
 \[A,D,E,J,K,F,B,G,L,C,H,I,M,N.\]
-广度优先周游先访问各棵树的根，再逐层从左到右访问，序列为
+\item 广度优先周游先访问各棵树的根，再逐层从左到右访问，序列为
 \[A,B,C,D,E,F,G,H,I,J,K,L,M,N.\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[Huffman树](6 分)
-
-设给定五个字符，其相应的权值分别为 $\{4,8,6,9,18\}$，试画出相应的哈夫曼树，并计算它的带权外部路径长度 WPL。
+\begin{question}
+设给定五个字符，其相应的权值分别为 $\{4,8,6,9,18\}$，试画出相应的哈夫曼树，并计算它的带权外部路径长度 $WPL=\sum_i w_i\ell_i$，其中 $w_i$ 为第 $i$ 个字符的权值，$\ell_i$ 为其叶子深度（根深度为零）。
 
 \begin{solution}
-Huffman 树构建：每次合并权值最小的两个结点。
-\begin{itemize}
-  \item 合并 $4,6$ 得 $10$
-  \item 合并 $8,9$ 得 $17$
-  \item 合并 $10,17$ 得 $27$
-  \item 合并 $18,27$ 得 $45$
-\end{itemize}
+每次合并权值最小的两棵树。
+依次合并 $4+6=10$、$8+9=17$、$10+17=27$、$18+27=45$。
 对应 Huffman 树可画为：
 \begin{center}
 \begin{tikzpicture}[
-  level distance=10mm,
-  level 1/.style={sibling distance=34mm},
-  level 2/.style={sibling distance=20mm},
-  level 3/.style={sibling distance=12mm},
-  every node/.style={draw,circle,font=\small,minimum size=6mm,inner sep=0pt}
+  level distance=14mm,
+  level 1/.style={sibling distance=50mm},
+  level 2/.style={sibling distance=30mm},
+  level 3/.style={sibling distance=20mm},
+  every node/.style={draw,circle,font=\FigureFont,minimum size=8mm,inner sep=0pt}
 ]
 \node {45}
   child {node {18}}
@@ -425,15 +437,14 @@ Huffman 树构建：每次合并权值最小的两个结点。
   };
 \end{tikzpicture}
 \end{center}
-WPL 等于各次合并权值之和：$10+17+27+45=99$。等价地，$4,6,8,9$ 的深度为 $3$，$18$ 的深度为 $1$，故 $WPL=4\times3+6\times3+8\times3+9\times3+18\times1=99$。
+$4,6,8,9$ 的深度为 $3$，$18$ 的深度为 $1$，故 $WPL=4\times3+6\times3+8\times3+9\times3+18\times1=99$。
 \end{solution}
 \end{question}
 
-\begin{question}[堆操作](6 分)
-
+\begin{question}
 下图是一棵完全二叉树：
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\normalsize,inner sep=1pt}]
+\begin{tikzpicture}[x=1cm,y=1.25cm,every node/.style={font=\FigureFont,inner sep=1pt}]
 \node (n1) at (0,0) {31};
 \node (n2) at (-2,-1) {8};
 \node (n3) at (2,-1) {53};
@@ -449,18 +460,18 @@ WPL 等于各次合并权值之和：$10+17+27+45=99$。等价地，$4,6,8,9$ �
 \end{tikzpicture}
 \end{center}
 
-\begin{enumerate}[label=\arabic*)]
-  \item 请根据初始建堆算法对该完全二叉树建堆，请画出构建的小根堆；(2 分)
-  \item 基于(1)中得到的堆，删除其中的最小元素，请用图给出堆的调整过程；(2 分)
-  \item 基于(1)中得到的堆，向其中插入元素 $2$，请给出堆的调整过程。(2 分)
+\begin{enumerate}
+  \item 从最后一个非叶结点起按层序下标递减的次序逐个下滤，下滤时选较小的孩子、两孩子相等时选左孩子；请画出构建的小根堆；
+  \item 基于第 (a) 问得到的堆，删除其中的最小元素，请用图给出堆的调整过程；
+  \item 基于第 (a) 问得到的堆，向其中插入元素 $2$，请给出堆的调整过程。
 \end{enumerate}
 
 \begin{solution}
-\begin{enumerate}[label=\arabic*)]
+\begin{enumerate}
   \item 原树按层次序列为 $(31,8,53,10,20,7,15,3,20,1)$。自最后一个非叶结点向前下滤，可得小根堆层次序列
   \[ (1,3,7,10,8,53,15,31,20,20). \]
   \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={draw,circle,font=\small,minimum size=5.5mm,inner sep=0pt}]
+\begin{tikzpicture}[x=1cm,y=1.25cm,every node/.style={draw,circle,font=\FigureFont,minimum size=8mm,inner sep=0pt}]
 \node (h1) at (0,0) {1};
 \node (h2) at (-2,-1) {3};
 \node (h3) at (2,-1) {7};
@@ -479,53 +490,152 @@ WPL 等于各次合并权值之和：$10+17+27+45=99$。等价地，$4,6,8,9$ �
   \[ (20,3,7,10,8,53,15,31,20)\to(3,8,7,10,20,53,15,31,20). \]
   调整过程如下：
   \begin{center}
-  \begin{tikzpicture}[x=7mm,y=7mm,every node/.style={draw,circle,font=\scriptsize,minimum size=4.8mm,inner sep=0pt}]
-  \node (a1) at (0,0) {20}; \node (a2) at (-2,-1) {3}; \node (a3) at (2,-1) {7};
-  \node (a4) at (-3,-2) {10}; \node (a5) at (-1,-2) {8}; \node (a6) at (1,-2) {53}; \node (a7) at (3,-2) {15};
-  \node (a8) at (-3.5,-3) {31}; \node (a9) at (-2.5,-3) {20};
-  \node (b1) at (7,0) {3}; \node (b2) at (5,-1) {20}; \node (b3) at (9,-1) {7};
-  \node (b4) at (4,-2) {10}; \node (b5) at (6,-2) {8}; \node (b6) at (8,-2) {53}; \node (b7) at (10,-2) {15};
-  \node (b8) at (3.5,-3) {31}; \node (b9) at (4.5,-3) {20};
-  \node (c1) at (14,0) {3}; \node (c2) at (12,-1) {8}; \node (c3) at (16,-1) {7};
-  \node (c4) at (11,-2) {10}; \node (c5) at (13,-2) {20}; \node (c6) at (15,-2) {53}; \node (c7) at (17,-2) {15};
-  \node (c8) at (10.5,-3) {31}; \node (c9) at (11.5,-3) {20};
-  \foreach \p in {a,b,c}{
-    \foreach \u/\v in {1/2,1/3,2/4,2/5,3/6,3/7,4/8,4/9}
-      \draw (\p\u)--(\p\v);
-  }
-  \draw[->] (3.2,-1.5) -- (3.9,-1.5);
-  \draw[->] (10.2,-1.5) -- (10.9,-1.5);
-  \end{tikzpicture}
+  \begin{tikzpicture}[x=.95cm,>=Stealth,every node/.style={draw,circle,font=\FigureFont,minimum size=7mm,inner sep=1pt}]
+\begin{scope}[xshift=0.00cm]
+\node (a1) at (0,0) {20};
+\node (a2) at (-1.5,-1.25) {3};
+\node (a3) at (1.5,-1.25) {7};
+\node (a4) at (-2.3,-2.5) {10};
+\node (a5) at (-0.7,-2.5) {8};
+\node (a6) at (0.8,-2.5) {53};
+\node (a7) at (2.3,-2.5) {15};
+\node (a8) at (-2.75,-3.75) {31};
+\node (a9) at (-1.85,-3.75) {20};
+\draw (a1)--(a2);
+\draw (a1)--(a3);
+\draw (a2)--(a4);
+\draw (a2)--(a5);
+\draw (a3)--(a6);
+\draw (a3)--(a7);
+\draw (a4)--(a8);
+\draw (a4)--(a9);
+\end{scope}
+\begin{scope}[xshift=5.25cm]
+\node (b1) at (0,0) {3};
+\node (b2) at (-1.5,-1.25) {20};
+\node (b3) at (1.5,-1.25) {7};
+\node (b4) at (-2.3,-2.5) {10};
+\node (b5) at (-0.7,-2.5) {8};
+\node (b6) at (0.8,-2.5) {53};
+\node (b7) at (2.3,-2.5) {15};
+\node (b8) at (-2.75,-3.75) {31};
+\node (b9) at (-1.85,-3.75) {20};
+\draw (b1)--(b2);
+\draw (b1)--(b3);
+\draw (b2)--(b4);
+\draw (b2)--(b5);
+\draw (b3)--(b6);
+\draw (b3)--(b7);
+\draw (b4)--(b8);
+\draw (b4)--(b9);
+\end{scope}
+\begin{scope}[xshift=10.50cm]
+\node (c1) at (0,0) {3};
+\node (c2) at (-1.5,-1.25) {8};
+\node (c3) at (1.5,-1.25) {7};
+\node (c4) at (-2.3,-2.5) {10};
+\node (c5) at (-0.7,-2.5) {20};
+\node (c6) at (0.8,-2.5) {53};
+\node (c7) at (2.3,-2.5) {15};
+\node (c8) at (-2.75,-3.75) {31};
+\node (c9) at (-1.85,-3.75) {20};
+\draw (c1)--(c2);
+\draw (c1)--(c3);
+\draw (c2)--(c4);
+\draw (c2)--(c5);
+\draw (c3)--(c6);
+\draw (c3)--(c7);
+\draw (c4)--(c8);
+\draw (c4)--(c9);
+\end{scope}
+\draw[->] (2.85,-1.7)--(3.5,-1.7);
+\draw[->] (8.5,-1.7)--(9.15,-1.7);
+\end{tikzpicture}
   \end{center}
   \item 插入 $2$ 后先放在末尾，再依次与父结点 $8,3$ 交换，结果为
   \[ (1,2,7,10,3,53,15,31,20,20,8). \]
   调整过程如下：
   \begin{center}
-  \begin{tikzpicture}[x=7mm,y=7mm,every node/.style={draw,circle,font=\scriptsize,minimum size=4.8mm,inner sep=0pt}]
-  \node (d1) at (0,0) {1}; \node (d2) at (-2,-1) {3}; \node (d3) at (2,-1) {7};
-  \node (d4) at (-3,-2) {10}; \node (d5) at (-1,-2) {8}; \node (d6) at (1,-2) {53}; \node (d7) at (3,-2) {15};
-  \node (d8) at (-3.5,-3) {31}; \node (d9) at (-2.5,-3) {20}; \node (d10) at (-1.5,-3) {20}; \node (d11) at (-0.5,-3) {2};
-  \node (e1) at (7,0) {1}; \node (e2) at (5,-1) {3}; \node (e3) at (9,-1) {7};
-  \node (e4) at (4,-2) {10}; \node (e5) at (6,-2) {2}; \node (e6) at (8,-2) {53}; \node (e7) at (10,-2) {15};
-  \node (e8) at (3.5,-3) {31}; \node (e9) at (4.5,-3) {20}; \node (e10) at (5.5,-3) {20}; \node (e11) at (6.5,-3) {8};
-  \node (f1) at (14,0) {1}; \node (f2) at (12,-1) {2}; \node (f3) at (16,-1) {7};
-  \node (f4) at (11,-2) {10}; \node (f5) at (13,-2) {3}; \node (f6) at (15,-2) {53}; \node (f7) at (17,-2) {15};
-  \node (f8) at (10.5,-3) {31}; \node (f9) at (11.5,-3) {20}; \node (f10) at (12.5,-3) {20}; \node (f11) at (13.5,-3) {8};
-  \foreach \p in {d,e,f}{
-    \foreach \u/\v in {1/2,1/3,2/4,2/5,3/6,3/7,4/8,4/9,5/10,5/11}
-      \draw (\p\u)--(\p\v);
-  }
-  \draw[->] (3.2,-1.5) -- (3.9,-1.5);
-  \draw[->] (10.2,-1.5) -- (10.9,-1.5);
-  \end{tikzpicture}
+  \begin{tikzpicture}[x=.95cm,>=Stealth,every node/.style={draw,circle,font=\FigureFont,minimum size=7mm,inner sep=1pt}]
+\begin{scope}[xshift=0.00cm]
+\node (d1) at (0,0) {1};
+\node (d2) at (-1.5,-1.25) {3};
+\node (d3) at (1.5,-1.25) {7};
+\node (d4) at (-2.3,-2.5) {10};
+\node (d5) at (-0.7,-2.5) {8};
+\node (d6) at (0.8,-2.5) {53};
+\node (d7) at (2.3,-2.5) {15};
+\node (d8) at (-2.75,-3.75) {31};
+\node (d9) at (-1.85,-3.75) {20};
+\node (d10) at (-.95,-3.75) {20};
+\node (d11) at (-0.05,-3.75) {2};
+\draw (d1)--(d2);
+\draw (d1)--(d3);
+\draw (d2)--(d4);
+\draw (d2)--(d5);
+\draw (d3)--(d6);
+\draw (d3)--(d7);
+\draw (d4)--(d8);
+\draw (d4)--(d9);
+\draw (d5)--(d10);
+\draw (d5)--(d11);
+\end{scope}
+\begin{scope}[xshift=5.25cm]
+\node (e1) at (0,0) {1};
+\node (e2) at (-1.5,-1.25) {3};
+\node (e3) at (1.5,-1.25) {7};
+\node (e4) at (-2.3,-2.5) {10};
+\node (e5) at (-0.7,-2.5) {2};
+\node (e6) at (0.8,-2.5) {53};
+\node (e7) at (2.3,-2.5) {15};
+\node (e8) at (-2.75,-3.75) {31};
+\node (e9) at (-1.85,-3.75) {20};
+\node (e10) at (-.95,-3.75) {20};
+\node (e11) at (-0.05,-3.75) {8};
+\draw (e1)--(e2);
+\draw (e1)--(e3);
+\draw (e2)--(e4);
+\draw (e2)--(e5);
+\draw (e3)--(e6);
+\draw (e3)--(e7);
+\draw (e4)--(e8);
+\draw (e4)--(e9);
+\draw (e5)--(e10);
+\draw (e5)--(e11);
+\end{scope}
+\begin{scope}[xshift=10.50cm]
+\node (f1) at (0,0) {1};
+\node (f2) at (-1.5,-1.25) {2};
+\node (f3) at (1.5,-1.25) {7};
+\node (f4) at (-2.3,-2.5) {10};
+\node (f5) at (-0.7,-2.5) {3};
+\node (f6) at (0.8,-2.5) {53};
+\node (f7) at (2.3,-2.5) {15};
+\node (f8) at (-2.75,-3.75) {31};
+\node (f9) at (-1.85,-3.75) {20};
+\node (f10) at (-.95,-3.75) {20};
+\node (f11) at (-0.05,-3.75) {8};
+\draw (f1)--(f2);
+\draw (f1)--(f3);
+\draw (f2)--(f4);
+\draw (f2)--(f5);
+\draw (f3)--(f6);
+\draw (f3)--(f7);
+\draw (f4)--(f8);
+\draw (f4)--(f9);
+\draw (f5)--(f10);
+\draw (f5)--(f11);
+\end{scope}
+\draw[->] (2.85,-1.7)--(3.5,-1.7);
+\draw[->] (8.5,-1.7)--(9.15,-1.7);
+\end{tikzpicture}
   \end{center}
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[Prim算法求最小生成树](6 分)
-
-已知图 $G$ 的顶点集合 $V=\{V_0,V_1,V_2,V_3,V_4\}$，邻接矩阵如下($\infty$ 表示无边)：
+\begin{question}
+已知无向带权图 $G$ 的顶点集合 $V=\{V_0,V_1,V_2,V_3,V_4\}$，邻接矩阵如下($\infty$ 表示无边)：
 \[
 \begin{pmatrix}
 0 & 7 & \infty & 4 & 2\\
@@ -536,97 +646,115 @@ WPL 等于各次合并权值之和：$10+17+27+45=99$。等价地，$4,6,8,9$ �
 \end{pmatrix}
 \]
 
-\begin{enumerate}[label=\arabic*)]
-  \item 根据 Prim 算法，求图 $G$ 从顶点 $V_0$ 出发的最小生成树；(2 分)
-  \item 给出每一步执行后的 mst 数组。(4 分)
+记 $\texttt{mst[v]}$ 为顶点 $v$ 当前最轻连接边在已选集合中的端点，加入后保留该前驱，无前驱时记 $-1$。$\texttt{lowcost[v]}$ 为当前连接代价，加入后置 0。
+\begin{enumerate}
+  \item 根据 Prim 算法，求图 $G$ 从顶点 $V_0$ 出发的最小生成树；
+  \item 给出每一步执行后的 $\texttt{mst}$ 与 $\texttt{lowcost}$ 数组。
 \end{enumerate}
 
 \begin{solution}
-从 $V_0$ 出发，逐步选择跨越当前顶点集的最小边。执行状态如下，其中 $U$ 表示已加入生成树的顶点集，$lowcost$ 为到 $U$ 的最小边权。
+\begin{enumerate}
+\item 从 $V_0$ 开始，依次加入 $V_4,V_3,V_1,V_2$，所选边为
+\[
+\{(V_0,V_4),(V_0,V_3),(V_3,V_1),(V_3,V_2)\},
+\]
+总权值 $2+4+1+3=10$。
+\item 按照题给的数组含义，逐步更新得到
 \begin{center}
-\small
-\begin{tabular}{c c c c}
+\begin{tabular}{c|c|c}
 \toprule
-步骤 & 新加入顶点 & $U$ & 当前最小边 \\ 
+刚加入顶点 & \texttt{mst[0:5]} & $\texttt{lowcost[0:5]}$\\
 \midrule
-初始 & $V_0$ & $\{V_0\}$ & - \\ 
-1 & $V_4$ & $\{V_0,V_4\}$ & $(V_0,V_4),2$ \\ 
-2 & $V_3$ & $\{V_0,V_4,V_3\}$ & $(V_0,V_3),4$ \\ 
-3 & $V_1$ & $\{V_0,V_4,V_3,V_1\}$ & $(V_3,V_1),1$ \\ 
-4 & $V_2$ & $\{V_0,V_4,V_3,V_1,V_2\}$ & $(V_3,V_2),3$ \\ 
+$V_0$ & $[-1,0,-1,0,0]$ & $[0,7,\infty,4,2]$\\
+$V_4$ & $[-1,4,-1,0,0]$ & $[0,5,\infty,4,0]$\\
+$V_3$ & $[-1,3,3,0,0]$ & $[0,1,3,0,0]$\\
+$V_1$ & $[-1,3,3,0,0]$ & $[0,0,3,0,0]$\\
+$V_2$ & $[-1,3,3,0,0]$ & $[0,0,0,0,0]$\\
 \bottomrule
 \end{tabular}
 \end{center}
-因此最小生成树为 $\{(V_0,V_4),(V_0,V_3),(V_3,V_1),(V_3,V_2)\}$，总权值为 $10$。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\textbf{五、算法题(16 分，每小题 8 分)}
+\begin{question}
+下列 Python 函数的功能是：根据一个满二叉树的前序遍历序列，求其后序遍历序列。参数 \texttt{s} 为当前子树在前序序列中的起点，\texttt{length} 为当前子树结点数。这里满二叉树指每一层均填满，初次调用非空，$\texttt{length}=2^h-1\le32$，$h\ge1$ 为树的层数；$\texttt{seq}$ 保存完整前序序列。请补全代码。
 
-
-\begin{question}[根据前序求后序]
-下列 Python 函数的功能是：根据一个满二叉树的前序遍历序列，求其后序遍历序列。参数 \texttt{s} 为当前子树在前序序列中的起点，\texttt{length} 为当前子树结点数。请补全空白(假设序列长度不超过 $32$)。
-
-\begin{pycode}
+\begin{pycode}[samepage=true]
 def preorder_to_postorder(seq, s, length):
     if length == 1:
-        return __________                      # (1)
+        return __________
 
-    sub_len = __________                       # (2)
+    sub_len = __________
     s1 = s + 1
-    s2 = __________                            # (3)
+    s2 = __________
     left = preorder_to_postorder(seq, s1, sub_len)
-    right = __________                         # (4)
-    return __________                          # (5)
+    right = __________
+    return __________
 \end{pycode}
 
+\ifShowSolutions\Needspace{22\baselineskip}\fi
 \begin{solution}
-填空答案：
-\begin{enumerate}
-  \item \texttt{seq[s]}
-  \item \texttt{(length - 1) // 2}
-  \item \texttt{s + sub\_len + 1}
-  \item \texttt{preorder\_to\_postorder(seq, s2, sub\_len)}
-  \item \texttt{left + right + seq[s]}
-\end{enumerate}
-满二叉树左右子树结点数相同，均为 $(\texttt{length}-1)/2$。前序序列的第一个元素是根，之后依次是左子树和右子树；后序遍历顺序为“左子树、右子树、根”，因此返回左、右子树后序结果再拼接根结点。
+满树的左右子树各有 $(\texttt{length}-1)/2$ 个结点，因而前序中的左、右子树起点分别为 $s+1$、$s+1+\texttt{sub\_len}$。完整函数为
+\begin{pycode}[samepage=true]
+def preorder_to_postorder(seq, s, length):
+    if length == 1:
+        return seq[s:s + 1]
+    sub_len = (length - 1) // 2
+    s1 = s + 1
+    s2 = s + sub_len + 1
+    left = preorder_to_postorder(seq, s1, sub_len)
+    right = preorder_to_postorder(seq, s2, sub_len)
+    return left + right + seq[s:s + 1]
+\end{pycode}
+单元素切片与原序列类型一致，故字符串、列表、元组均可按“左、右、根”拼接。
+
 \end{solution}
 \end{question}
 
 
-
-\begin{question}[深度优先周游]
-阅读下列 Python 程序，完成图的深度优先周游算法。图采用邻接表表示：\par
+\ifShowSolutions\clearpage\fi
+\begin{question}
+阅读下列 Python 程序，完成图的深度优先周游算法。记顶点集、边集为 $V,E$。图采用邻接表表示：\par
 \texttt{graph["vertices"]} 存放顶点标记，\texttt{graph["adj"][i]} 存放顶点 $i$ 的所有邻接点编号。
 
-\begin{pycode}
+\begin{pycode}[samepage=true]
 def dfs_in_list(graph, visited, i):
     print(f"node: {graph['vertices'][i]}")
     visited[i] = True
-    for j in __________:                       # (1)
-        if __________:                         # (2)
-            __________                         # (3)
+    for j in __________:
+        if __________:
+            __________
 
 
 def traverse_dfs(graph):
     n = len(graph["vertices"])
     visited = [False] * n
     for i in range(n):
-        if __________:                         # (4)
+        if __________:
             dfs_in_list(graph, visited, i)
 \end{pycode}
 
 \begin{solution}
-填空答案：
-\begin{enumerate}
-  \item \texttt{graph["adj"][i]}
-  \item \texttt{not visited[j]}
-  \item \texttt{dfs\_in\_list(graph, visited, j)}
-  \item \texttt{not visited[i]}
-\end{enumerate}
-DFS 的核心是：访问当前顶点后，依次扫描当前顶点邻接表中的顶点；对尚未访问的邻接点递归。外层循环保证即使图不连通，也能从每个未访问顶点启动一次 DFS，从而完成全图周游。
+访问当前顶点时先标记，再依次递归访问尚未访问的邻点；外层循环补充所有尚未访问的连通部分。完整实现为
+\begin{pycode}[samepage=true]
+def dfs_in_list(graph, visited, i):
+    print(f"node: {graph['vertices'][i]}")
+    visited[i] = True
+    for j in graph["adj"][i]:
+        if not visited[j]:
+            dfs_in_list(graph, visited, j)
+
+
+def traverse_dfs(graph):
+    visited = [False] * len(graph["vertices"])
+    for i in range(len(visited)):
+        if not visited[i]:
+            dfs_in_list(graph, visited, i)
+\end{pycode}
+
 \end{solution}
 \end{question}
-
 
 

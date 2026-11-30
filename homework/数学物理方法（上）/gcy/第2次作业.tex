@@ -1,15 +1,28 @@
-\heading{数学物理方法（上）-第2次作业}
+\heading{第2次作业}
 
 \begin{question}
-设 \(z = x + \ii y\)，已知解析函数 \(f(z)=u(x,y) + \ii v(x,y)\) 的虚部 \(v(x,y)\) 如下，试求出解析函数 \(f(z)\)：
+设 \(z = x + \ii y\)，已知解析函数 \(f(z)=u(x,y) + \ii v(x,y)\) 的虚部 \(v(x,y)\) 如下，在各表达式有定义的连通开区域上求解析函数 \(f(z)\)：
 \begin{enumerate}
     \item \(\ee^y \cos x\)；
     \item \(x/(x^2+y^2)\)。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item 根据柯西黎曼条件，有 \(\pdv{u}{x} = \pdv{v}{y} = \ee^y \cos x, \pdv{u}{y}= -\pdv{v}{x}=\ee^y \sin x \)。因此有 \( \dd{u} = \ee^y \cos x \dd{x} + \ee^y \sin x \dd{y} \) 容易观察到 \(\dd{u}\) 可以写成全微分 \(\dd{u} = \dd{(\ee^y \sin x)}\)，所以可以得到 \(u(x,y)= \ee^y \sin x +C\)，其中 \(C\) 为任意常实数。综上，我们可以写出 \( f(z)=\ee^y (\sin x + \ii  \cos x) + C = \ii \ee^{-\ii x +y} + C=\ii \ee^{-\ii z} + C  \)
-    \item 根据柯西黎曼条件，有 \(\pdv{u}{x}=\pdv{v}{y}=x/(x^2+y^2)^2 \cdot (-2y), \pdv{u}{y}=-\pdv{v}{x}=(x^2-y^2)/(x^2+y^2)^2\)。因此有\( \dd{u} = \frac{-2x y \dd{x} +(x^2 - y^2) \dd{y}}{(x^2+y^2)^2} \) 容易观察到 \(\dd{u}\) 可以写成全微分 \(\dd{u}=\dd{\frac{y}{x^2 + y^2}}\)，所以可以得到 \(u(x,y)=\frac{y}{x^2+y^2}+C\)，其中 \(C\) 为任意常实数。综上，我们可以写出 \( f(z)=\frac{y+\ii x}{x^2+y^2} + C=\frac{\ii}{z} + C \)
+\item 对 $v=\ee^y\cos x$，Cauchy--Riemann 方程给出
+\[
+u_x=\ee^y\cos x,\qquad u_y=\ee^y\sin x,
+\]
+故 $u=\ee^y\sin x+C$，从而
+\[\boxed{f(z)=\ii\ee^{-\ii z}+C,\qquad C\in\mathbb{R}}.\]
+该解在整个复平面解析。
+\item 在 $z\ne0$ 处，
+\[
+u_x=-\frac{2xy}{(x^2+y^2)^2},\qquad
+u_y=\frac{x^2-y^2}{(x^2+y^2)^2}.
+\]
+这正是 $y/(x^2+y^2)$ 的两个偏导数，故
+\[\boxed{f(z)=\frac{\ii}{z}+C,\qquad C\in\mathbb{R},\quad z\ne0}.\]
+每个连通定义域上的实常数 $C$ 可独立选取。
 \end{enumerate}
 \end{solution}
 \end{question}
@@ -18,36 +31,29 @@
 设 \(z = x+\ii y\)，已知解析函数 \(f(z)=u(x,y)+\ii v(x,y)\) 的实部为 \( u = \sin x \cosh y. \)
 试求 \(f'(z)\)。
 \begin{solution}
-这是显然的 \[
-f'(z) = \pdv{u}{x} + \ii \pdv{v}{x} = \pdv{u}{x} -\ii \pdv{u}{y}
-= \cos x \cosh y -\ii \sin x \sinh y
-= \cos x \cos \ii y - \sin x \sin \ii y
-= \cos z
+由 Cauchy--Riemann 方程，
+\[
+f'(z)=u_x-\ii u_y
+=\cos x\cosh y-\ii\sin x\sinh y
+=\boxed{\cos z}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-设 \(z=x+\ii y\)，已知解析函数 \(f(z)=u(x,y)+\ii v(x,y)\) 的实部和虚部的乘积为 \( u v = 2\ee^{2x} \sin(2y). \)
+设 \(z=x+\ii y\)，已知整函数 \(f(z)=u(x,y)+\ii v(x,y)\) 的实部和虚部的乘积为 \( u v = 2\ee^{2x} \sin(2y). \)
 试求解析函数 \(f(z)\)。
 \begin{solution}
-考察 \(F(z)= [f(z)]^2\)，有 \(F(z)=u^2 - v^2 + \ii (2u v)\)，令 \(u'=u^2-v^2,v'=2u v\)，可以得到 \[
-\pdv{u'}{x}=\pdv{v'}{y}=8 \ee ^{2x} \cos (2y), \quad \pdv{u'}{y}=-\pdv{v'}{x}=-8\ee^{2x} \sin(2y)
-\]
-因此可以得到 \[
-\dd{u'}=\dd{4\ee^{2x} \cos (2y)}
-\]
+令 $F=f^2$，则 $\Im F=2uv=4\ee^{2x}\sin2y=\Im(4\ee^{2z})$。
+解析函数 $F-4\ee^{2z}$ 的虚部为零，故在连通定义域内为实常数，因而
 \[
-u'(x,y)=4 \ee^{2x} \cos(2y) + C
+f(z)^2=4\ee^{2z}+C,\qquad C\in\mathbb{R}.
 \]
-所以有 \[
-F(z)= 4 \ee^{2x} [\cos(2y) + \ii \sin(2y)] + C=4 \ee ^{2z} + C
+因 $f$ 在整个复平面解析，$C\ne0$ 时 $4\ee^{2z}+C$ 有简单零点（其导数在零点等于 $-2C\ne0$），不能成为整函数的平方：若 $f$ 在某点有 $m$ 阶零点，则 $f^2$ 只能有 $2m$ 阶零点。
+故必须 $C=0$。此时全部整函数解为
+\[
+f(z)=\pm2\ee^z.
 \]
-故有 \[
-f(z) =\sqrt{4 \ee^{2z} + C}
-\]
-% 其中 \(C\) 为任意实数。
-若要求 \(f(z)\) 解析，那么 \(C=0\)，故有 \( f(z) =2\ee^{z}\) 或 \(f(z) = -2\ee^z \)
 \end{solution}
 \end{question}
 
@@ -57,62 +63,55 @@ u(x,y) = a(x) + b(y)
 \]
 其中 \(a\) 和 \(b\) 都是未知的单变量实函数。求满足上述要求的复平面 \(\mathbb{C}\) 内的解析函数 \(f(z)\)。
 \begin{solution}
-由解析函数的柯西黎曼条件，可以知道 \[
-\pdv{v}{x}=-\pdv{u}{y}=-\dv{b}{y}, \quad \pdv{v}{y}=\pdv{u}{x}=\dv{a}{x}
-\]
-因此可以得到 \[
-\dd{v}=\pdv{v}{x} \dd{x}+\pdv{v}{y} \dd{y} = -\dv{b}{y} \dd{x} + \dv{a}{x} \dd{y}
-\]
-这个时候注意到 \[
-\nabla^2 u = \dv[2]{a}{x} + \dv[2]{b}{y}=0
-\]
-等式中一项只与 \(x\) 有关，一项只与 \(y\) 有关，加起来为 \(0\)，两者一定为常数。不妨设 \(\dv[2]{a}{x}=-\dv[2]{b}{y}=k\)，则有 \(\dv{a}{x}=k x + C_1,\dv{b}{y}=-k y - C_2\)，代入可以得到
-
+解析函数的实部调和，故
 \[
-\dd{v} =  \dd{(k x y + C_1 y + C_2 x)}
+a''(x)+b''(y)=0.
 \]
-因此有 \(v(x,y) = k x y + C_1 y + C_2 x + C_3\)
-故有 \[
-\begin{aligned}
-f(z)&=\frac12 k (x^2 - y^2) + C_1 x - C_2 y + C_4 + \ii (k x y +C_1 y + C_2 x + C_3) \\
-&= \frac12 k z^2 + (C_1 +\ii C_2) z + C_4 + \ii C_3 \\
-&= \frac12 k z^2 + \alpha z + \beta
-\end{aligned}
+两项分别只依赖 $x,y$，因此 $a''=-b''=k$ 为实常数。积分得
+\[
+u=\frac{k}{2}(x^2-y^2)+C_1x-C_2y+C_4,
+\qquad k,C_1,C_2,C_4\in\mathbb{R}.
 \]
-其中 \(k= \dv[2]{a}{x}, \alpha,\beta \in \mathbb{C}\)。
+由 Cauchy--Riemann 方程，$v_x=ky+C_2$、$v_y=kx+C_1$，故
+$v=kxy+C_2x+C_1y+C_3$，$C_3\in\mathbb{R}$。于是全部解为
+\[
+\boxed{f(z)=\frac{k}{2}z^2+\alpha z+\beta,\qquad
+k\in\mathbb{R},\quad\alpha,\beta\in\mathbb{C},\quad(k,\alpha)\ne(0,0).}
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-若函数 \(f(z)\) 在区域 \(G\) 内解析，且其模为常数，证明 \(f(z)\) 本身也必为常数。
+若函数 \(f(z)\) 在连通开区域 \(G\) 内解析，且其模为常数，证明 \(f(z)\) 本身也必为常数。
 \begin{solution}
-设 \(f(z) = \rho \ee^{\ii \phi(z)}\)，由于 \(f(z)\) 在 \(G\) 内解析，则有 \[
-\pdv{f}{x}= \rho \ee^{\ii \phi(z)} \ii \pdv{\phi}{x}, \quad \frac{1}{\ii} \pdv{f}{y} = \rho \ee^{\ii \phi(z)} \pdv{\phi}{y}
-\]
+设 $f=u+\ii v$，且 $u^2+v^2=\rho^2$。若 $\rho=0$，则 $f\equiv0$。
+若 $\rho>0$，分别对 $x,y$ 求导，并使用 Cauchy--Riemann 方程，得
 \[
-\pdv{f}{x} =\frac{1}{\ii} \pdv{f}{y} \Rightarrow \ii \pdv{\phi}{x} = \pdv{\phi}{y}
+u u_x+v v_x=0,\qquad v u_x-u v_x=0.
 \]
-可以看到，等式两边一者为实数，一者为纯虚数，故两者均为 \(0\)，即 \(\pdv{\phi}{x}=\pdv{\phi}{y}=0\)，有 \(\phi(z)\) 为常数，\(f(z)\) 本身必定为常数。
+该线性方程组的行列式为 $-(u^2+v^2)=-\rho^2\ne0$，故 $u_x=v_x=0$，即 $f'=0$。
+由 $G$ 连通，$f$ 在 $G$ 上为常数。
 \end{solution}
 \end{question}
 
 \begin{question}
 解下列方程：\( \cos z = 4 \)
 \begin{solution}
-有
+令 $w=\ee^{\ii z}\ne0$，则
 \[
-\frac{\ee^{\ii z} + \ee^{-\ii z}}{2} = 4
+\cos z=4\quad\Longleftrightarrow\quad w^2-8w+1=0,
+\qquad w=4\pm\sqrt{15}.
 \]
-令 \(w = \ee^{\ii z}\)，有 \( w^2 -8 w + 1=0 \)
-解得， \( w=4 \pm \sqrt{15} \)
-因此有 \( z= -\ii \ln(w) = -\ii \ln |w| + \arg w + 2k \pi \)
-代入 \(w\) 后可以得到 \( z=2k \pi - \ii \ln (4 \pm \sqrt{15}) \)
-其中 \(k \in \mathbb{Z}\)。
+两根均为正数且互为倒数，因此所有解为
+\[
+\boxed{z=2k\pi\pm\ii\ln(4+\sqrt{15}),\qquad k\in\mathbb{Z}}.
+\]
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{22\baselineskip}\fi
 \begin{question}
-判断哪些是多值函数，哪些是函数：
+下列根式均未预先指定分支。判断哪些表达式仍确定单值函数，哪些为多值表达式；若存在可去奇点，给出补定义：
 \begin{enumerate}
   \item \(\sqrt{z^2 - 1}\)；
   \item \(z + \sqrt{z - 1}\)；
@@ -123,20 +122,21 @@ f(z)&=\frac12 k (x^2 - y^2) + C_1 x - C_2 y + C_4 + \ii (k x y +C_1 y + C_2 x + 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item \(\sqrt{z^2-1}\) 有两个值，是多值函数。
+  \item \(\sqrt{z^2-1}\) 在一般点有两个值，是多值函数；在 $z=\pm1$ 两值合并。
   \item \(z+\sqrt{z-1}\) 随根式取值而改变，是多值函数。
   \item \(\sin\sqrt z\) 在 \(\sqrt z\mapsto-\sqrt z\) 时变号，是多值函数。
   \item \(\cos\sqrt z\) 关于 \(\sqrt z\) 为偶函数，可展开为
   \[
   \cos\sqrt z=\sum_{n=0}^{\infty}\frac{(-1)^n z^n}{(2n)!},
   \]
-  因而是单值函数。
+  因而是单值整函数。
   \item \(\sin\sqrt z/\sqrt z\) 关于 \(\sqrt z\) 为偶函数，可展开为
   \[
   \frac{\sin\sqrt z}{\sqrt z}
   =\sum_{n=0}^{\infty}\frac{(-1)^n z^n}{(2n+1)!},
   \]
-  因而是单值函数。
+  因而是单值整函数。
+  此处 $z=0$ 按可去奇点补定义为 $1$。
   \item \(\cos\sqrt z/\sqrt z\) 在 \(\sqrt z\mapsto-\sqrt z\) 时变号，
   是多值函数。
 \end{enumerate}
@@ -160,26 +160,12 @@ f(z)&=\frac12 k (x^2 - y^2) + C_1 x - C_2 y + C_4 + \ii (k x y +C_1 y + C_2 x + 
 比较两式似乎得到 \(\ee^{-4n^2\pi^2}=1\)。
 以上推导，哪里出问题了？请分析如何修正才能得到一致的结果。
 \begin{solution}
-问题在于复幂一般不满足 \((\ee^u)^v=\ee^{uv}\)。具体地，
+两种计算混用了对数分支。记 $u=1+2n\pi\ii$，对同一个底数 $\ee^u=\ee$，其全部对数值为 $1+2k\pi\ii$，故复幂的全部取值为
 \[
-\bigl(\ee^{1+2n\pi\ii}\bigr)^{1+2n\pi\ii}
-\ne \ee^{(1+2n\pi\ii)^2}
+(\ee^u)^u=\ee^{(1+2n\pi\ii)(1+2k\pi\ii)}
+=\ee^{1-4nk\pi^2},\qquad k\in\mathbb{Z}.
 \]
-（除非事先固定的对数分支恰好使两边一致）。
-为了处理更加普遍的情形，在复数域下，指数定义为 \(z^\alpha := \ee^{\alpha \ln z}\)，因此有 \[
-(z^{\alpha})^\beta = \ee^{\beta \ln z^\alpha} = \ee^{\beta \ln (\ee^{\alpha \ln z})}
-\]
-而，\( z^{\alpha \beta}= \ee^{\alpha \beta \ln z} \)
-一般而言， \( \alpha \ln z \neq \ln (\ee^{\alpha \ln z}) \)
-现在，我们选定 \(\ln z\) 中 \(0 \le \arg z < 2\pi\) 的一支，代入 \(z=\ee\)，\(\alpha = 1+2n \pi \ii\)，可以得到 \[
-\ln(\ee^{\alpha \ln z}) =\ln (\ee^{(1+2n \pi \ii)(1)})=\ln (\ee^{1+0 \ii})=1
-\]
-所以有
-\[
-(z^{\alpha})^{\beta}
-=\ee^{(1+2\pi n\ii)\cdot1}
-=\ee,
-\]
-这与直接利用 \(z^\alpha=\ee\) 后再取同一分支的复幂一致。
+第一种计算用的是 $k=0$，得到 $\ee$；第二种计算把 $\log(\ee^u)$ 取成 $u$，相当于 $k=n$，得到 $\ee^{1-4n^2\pi^2}$。
+二者通常是同一多值复幂的不同取值，不能相等比较。固定实正轴上 $\log\ee=1$ 的分支后，必须始终使用 $k=0$，一致得到 $\ee$。
 \end{solution}
 \end{question}

@@ -1,0 +1,433 @@
+\heading{数据结构与算法B-common-模拟题3-期末}
+
+\begin{question}
+一个 $n\times n$ 对称矩阵仅保存含主对角线的下三角，需多少存储单元？
+\begin{solution}
+各行依次存 $1,2,\ldots,n$ 项，总数为 $n(n+1)/2$；上三角由对称性恢复。
+\end{solution}
+\end{question}
+\begin{question}
+输入 $1,2,3$ 依序入栈、允许交错出栈，排列 $3,1,2$ 是否可能？
+\begin{solution}
+不可能。输出 $3$ 时 $1,2$ 已在它下方，随后栈顶是 $2$，不能先输出 $1$。
+\end{solution}
+\end{question}
+\begin{question}
+一棵非空二叉树每个内部结点恰有两个孩子，共 $37$ 个结点，叶数是多少？
+\begin{solution}
+设内部结点数 $b$、叶数 $l$，有 $2b=37-1$，所以 $b=18,l=19$。
+\end{solution}
+\end{question}
+\begin{question}
+模式 \texttt{aaaa} 的最长真前后缀长度是多少？
+\begin{solution}
+为 $3$，相同前后缀均为 \texttt{aaa}；真前后缀不能是整个四字符模式。
+\end{solution}
+\end{question}
+\begin{question}
+为什么比较排序的最坏比较次数至少为 $\lceil\log_2(n!)\rceil$？假设关键字互异。
+\begin{solution}
+比较决策树须区分 $n!$ 种输入相对次序，二元树高度 $h$ 至多有 $2^h$ 叶，所以 $2^h\ge n!$。
+\end{solution}
+\end{question}
+\begin{question}
+若整数键范围为 $0,\ldots,K-1$，计数排序的时间是否只依赖记录数 $n$？
+\begin{solution}
+不是。还需初始化和遍历 $K$ 个计数，时间为 $O(n+K)$；当 $K$ 很大时不能称为仅关于 $n$ 的线性算法。
+\end{solution}
+\end{question}
+\begin{question}
+删除二叉堆根时，为什么通常先把末元素移到根？
+\begin{solution}
+末元素占据完全二叉树最右的末层位置，移除它保持树形完整；把其值放根后只需沿一条路径恢复堆序。
+\end{solution}
+\end{question}
+\begin{question}
+强连通分量是“最小”还是“极大”的强连通顶点集合？
+\begin{solution}
+是按包含关系极大的相互可达集合，即相互可达关系的等价类。
+\end{solution}
+\end{question}
+\begin{question}
+把 DAG 的每条弧反向，原拓扑序反过来是否为新图拓扑序？
+\begin{solution}
+是。原弧 $u\to v$ 中 $u$ 先于 $v$，反序中 $v$ 先于 $u$，正好满足反向弧。
+\end{solution}
+\end{question}
+\begin{question}
+无向树一定能二染色吗？
+\begin{solution}
+能。任选根，按到根距离的奇偶着色；每条树边连接相邻两层，因此两端异色。
+\end{solution}
+\end{question}
+\begin{question}
+简单无向图有 $n$ 个顶点，最多多少条边？
+\begin{solution}
+每个无序顶点对至多一条边，共 $\binom n2=n(n-1)/2$。
+\end{solution}
+\end{question}
+\begin{question}
+从空 AVL 树依次插入 $30,20,10$ 后，最低失衡处应作何旋转，根是什么？
+\begin{solution}
+结点 $30$ 左左失衡，作单右旋，根变为 $20$，左右孩子为 $10,30$。
+\end{solution}
+\end{question}
+\begin{question}
+红黑树中红结点能有红父结点吗？
+\begin{solution}
+不能。红结点的孩子必须为黑色，等价于任一路径不出现连续两个红结点。
+\end{solution}
+\end{question}
+\begin{question}
+一结点至多 $15$ 个关键字的 B 树结点，最多有多少孩子？
+\begin{solution}
+最多 $16$ 个。排序后的 $15$ 个分隔键把下一层搜索区间分为 $16$ 段。
+\end{solution}
+\end{question}
+\begin{question}
+外部归并有 $B\ge2$ 个缓冲块，输入、输出各需至少一个块缓冲，一次最多几路归并？
+\begin{solution}
+最多 $B-1$ 路，因为一个缓冲留给输出，其余分别给各输入段。
+\end{solution}
+\end{question}
+\begin{question}
+分离链接散列表的装填因子能否超过 $1$？开放寻址呢？
+\begin{solution}
+链接法可超过 $1$，一桶可存多项；开放寻址每槽最多一键，因子不能超过 $1$，通常还须留空槽以便提前确认失败。
+\end{solution}
+\end{question}
+\begin{question}
+含负边但无有向环的图，能否按拓扑序求最短路径？
+\begin{solution}
+能。处理某点前全部前驱已处理，按最后一条入边取最小即可，不需要非负边权。
+\end{solution}
+\end{question}
+\begin{question}
+为了保留当前最小的 $k\ge1$ 项，堆顶应是这 $k$ 项中的最大值还是最小值？
+\begin{solution}
+应为最大值，即当前最差保留项；新项更小时直接替换它，才能快速维护前 $k$ 小。
+\end{solution}
+\end{question}
+\begin{question}
+哈希表给定一个负载因子，能否由它唯一确定某个具体失败查询的探查次数？
+\begin{solution}
+不能。还依赖键的分布、聚集簇、探查规则、查询起点以及删除标记。负载因子只描述总占用比例。
+\end{solution}
+\end{question}
+\begin{question}
+对一个含 $n$ 个结点的无环单链表，已知头指针和某非尾结点指针，若要求删除该结点本身而不是复制后继数据，最坏需多少时间？
+\begin{solution}
+要找到其前驱，最坏 $O(n)$。复制后继数据再删后继会改变被删除结点的身份，不满足题设。
+\end{solution}
+\end{question}
+\begin{question}
+DAG 的顶点为 $0,1,2,3,4$，弧为 $0\to2,1\to2,1\to3,2\to4,3\to4$。
+\begin{enumerate}
+\item 列出全部拓扑序。
+\item 增加一条弧，使拓扑序唯一且仍无环，给出新增弧和唯一序列。
+\item 证明一个 DAG 的拓扑序唯一，当且仅当零入度删除过程中每一步都恰有一个可选顶点。
+\item 写出返回唯一拓扑序、非唯一标志或环错误的程序，分析复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 全部五种为 $(0,1,2,3,4)$、$(0,1,3,2,4)$、$(1,0,2,3,4)$、$(1,0,3,2,4)$、$(1,3,0,2,4)$。顶点 $4$ 必在最后，逐次选择剩余零入度顶点即可穷尽。
+\item 增加 $3\to0$，得到链 $1\to3\to0\to2\to4$，唯一序列为 $(1,3,0,2,4)$。所有原弧在该序列中仍向前，故无环。
+\item 若每步唯一，归纳可知每个位置被强制，整序唯一。若某步有两个零入度点 $u,v$，二者之间不可能有边或剩余路径，否则后者入度不为零；可先选 $u$ 或先选 $v$，两次删除后都仍为 DAG，可继续完成拓扑序，得到两种不同结果。
+\item \begin{pycode}[samepage=true]
+from collections import deque
+
+def unique_topological(adj):
+    degree = [0] * len(adj)
+    for edges in adj:
+        for v in edges:
+            degree[v] += 1
+    ready = deque(v for v, d in enumerate(degree) if d == 0)
+    order, unique = [], True
+    while ready:
+        if len(ready) > 1:
+            unique = False
+        u = ready.popleft()
+        order.append(u)
+        for v in adj[u]:
+            degree[v] -= 1
+            if degree[v] == 0:
+                ready.append(v)
+    if len(order) != len(adj):
+        raise ValueError("cycle")
+    return order, unique
+\end{pycode}
+每点入队一次、每边更新一次，时间 $O(n+m)$，辅助空间 $O(n)$；空图返回唯一的空序列。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+有向图 $0,1,2,3$ 的初始距离矩阵为
+\[D^{(0)}=\begin{pmatrix}0&3&\infty&10\\\infty&0&-2&\infty\\\infty&\infty&0&4\\\infty&\infty&\infty&0\end{pmatrix}.
+\]
+对角零表示空游走，非对角无穷表示无直接弧。
+\begin{enumerate}
+\item 用 Floyd 动态规划求全部最短距离，给出最终矩阵。
+\item 定义允许的中间顶点集合，推导递推；说明中间顶点循环为何必须在最外层。
+\item 给出原地更新代码，并说明原图有负边时的适用条件。
+\item 新增弧 $3\to1$、权为 $-3$，判断哪些有序点对的最短游走长度为负无穷。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 结果为
+\[D=\begin{pmatrix}0&3&1&5\\\infty&0&-2&2\\\infty&\infty&0&4\\\infty&\infty&\infty&0\end{pmatrix}.
+\]
+例如 $0\to3$ 最短路径为 $0\to1\to2\to3$，长 $3-2+4=5$。
+\item 令 $D^{(k)}_{ij}$ 只允许顶点 $0,\ldots,k-1$ 作路径内部点。增加允许点 $k$ 时，最短路径要么不经过 $k$，要么分成 $i\to k$ 与 $k\to j$ 两段，因此
+\[D^{(k+1)}_{ij}=\min\{D^{(k)}_{ij},D^{(k)}_{ik}+D^{(k)}_{kj}\}.
+\]
+中间点循环置外层才能保证一轮内所有点对使用同一允许集合；随意将 $i$ 或 $j$ 置外并只扫描一次，一般会在尚未完善的子距离上提前结束。
+\item \begin{pycode}[samepage=true]
+def floyd(distance):
+    d = [row[:] for row in distance]
+    n = len(d)
+    for k in range(n):
+        for i in range(n):
+            if d[i][k] == float("inf"):
+                continue
+            for j in range(n):
+                if d[k][j] != float("inf"):
+                    d[i][j] = min(d[i][j], d[i][k] + d[k][j])
+    return d
+\end{pycode}
+若不存在负环，最短路径可取简单路径，递推完备；允许负边。无负环时 $d_{kk}=0$，本轮对 $d_{ik},d_{kj}$ 的更新不会另引入更小值，所以原地实现安全。时间 $O(n^3)$、空间 $O(n^2)$。
+\item 环 $1\to2\to3\to1$ 权和为 $-2+4-3=-1$，其三个顶点相互可达，且 $0$ 能到达该环。故起点为任意 $0,1,2,3$、终点属于 $1,2,3$ 的十二个点对均为负无穷。环不能到达 $0$，所以 $d_{00}=0$，而 $d_{10},d_{20},d_{30}$ 仍为正无穷。一般须找 $d_{kk}<0$ 的顶点，并仅标记能够到 $k$ 且从 $k$ 能到终点的有序点对。
+\end{enumerate}
+\end{solution}
+\end{question}
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+无向图顶点为 $0,1,2,3,4$，边为 $0$--$1$、$1$--$2$、$2$--$0$、$2$--$3$、$3$--$4$、$4$--$2$。Euler 路要求每条边恰走一次，允许重复顶点。
+\begin{enumerate}
+\item 求各点度数，给出一条闭 Euler 路。
+\item 删去边 $0$--$2$ 后，是否仍有 Euler 路？给出起终点及一条具体路线。
+\item 从进入、离开次数及连通性推出存在条件，并解释拼接回路算法为何充分。
+\item 写出按边编号标记、用栈实现拼接回路的程序，覆盖平行边；说明如何拒绝不连通的非零度部分。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 度数为 $(2,2,4,2,2)$，全为偶数。路线 $0\to1\to2\to3\to4\to2\to0$ 恰经过六条边一次。
+\item 删边后只有 $0,2$ 为奇度，存在从 $0$ 到 $2$ 的开 Euler 路，例如 $0\to1\to2\to3\to4\to2$。
+\item 除开路的起终点外，每次进入一个顶点都须配对一次离开，故闭路所有度为偶数，开路恰有两个奇度；所有非零度顶点必须连通。反过来，在偶度连通部分从任一点沿未用边前进，不可能在其他顶点无边退出，故会回到起点；若仍有未用边，从已有回路上接着这些边的顶点再走一回路并插入，直到用完。两个奇度时，临时连接它们使全为偶度，构造闭路后去掉临时边即得开路。
+\item 程序参数 $n$ 为顶点数，$\texttt{edges}$ 为边的端点对列表，编号为该列表下标；$m$ 为边数。$\texttt{adj}$ 存每个顶点的邻点与边号。
+\begin{pycode}[samepage=true]
+def euler_trail(n, edges):
+    adj = [[] for _ in range(n)]
+    for number, (u, v) in enumerate(edges):
+        adj[u].append((v, number))
+        adj[v].append((u, number))
+    odd = [u for u in range(n) if len(adj[u]) % 2]
+    if len(odd) not in (0, 2):
+        raise ValueError("odd degree count")
+    start = odd[0] if odd else next((u for u in range(n) if adj[u]), 0)
+    if n == 0:
+        return []
+    used, cursor = [False] * len(edges), [0] * n
+    stack, answer = [start], []
+    while stack:
+        u = stack[-1]
+        while cursor[u] < len(adj[u]) and used[adj[u][cursor[u]][1]]:
+            cursor[u] += 1
+        if cursor[u] == len(adj[u]):
+            answer.append(stack.pop())
+        else:
+            v, number = adj[u][cursor[u]]
+            cursor[u] += 1
+            used[number] = True
+            stack.append(v)
+    if not all(used):
+        raise ValueError("disconnected edge set")
+    return answer[::-1]
+\end{pycode}
+每条边用独立编号，因此平行边不混淆；每个邻接项只扫描一次，时间与空间均为 $O(n+m)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+线性探查散列表长度为 $M$，槽号为 $0,\ldots,M-1$，至少有一个空槽，无删除标记，键互异，初始地址 $h(x)=x\bmod M$。现在已知要删的键所在下标 $q$，希望通过后移扫描填补空洞，使今后查找仍可遇空即停。
+\begin{enumerate}
+\item 取 $M=11$，依次插入 $9,20,31,42$ 后删除 $20$，给出正确的迁移过程和最终表。
+\item 对扫描到的键 $x$，当前槽为 $j$、空洞为 $q$，推导何时可以把它移到空洞，用模距离表示。
+\item 给出完整删除函数，避免跨回数组起点时错误。
+\item 证明查找路径保持有效，分析最坏成本，解释为何不能把全部后继键不加条件地左移。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 插入位置为 $9,10,0,1$。删下标 $10$ 后，把 $31$ 从 $0$ 移到 $10$，再把 $42$ 从 $1$ 移到 $0$，最后置 $1$ 为空。有效槽为 $9:9,10:31,0:42$。
+\item 定义从地址 $a$ 顺向到 $b$ 的模距离 $d(a,b)=(b-a)\bmod M$。只有 $d(h(x),q)<d(h(x),j)$ 时，空洞位于该键原有探查链上，才可提前移入。否则空洞不在从散列起点到当前槽的探查段内，移入后查找可能提前遇空而漏掉该键。
+\item \Needspace{20\baselineskip}
+\begin{pycode}[samepage=true]
+EMPTY = object()
+
+def erase_at(table, hole):
+    m = len(table)
+    if not 0 <= hole < m or table[hole] is EMPTY:
+        raise IndexError("invalid occupied slot")
+    scan = (hole + 1) % m
+    while table[scan] is not EMPTY:
+        home = table[scan] % m
+        if (hole - home) % m < (scan - home) % m:
+            table[hole] = table[scan]
+            hole = scan
+        scan = (scan + 1) % m
+    table[hole] = EMPTY
+\end{pycode}
+前提是表中原来至少有一个空槽，且所有键按题定线性探查规则存放。
+\item 当前唯一待形成的空洞只可能阻断扫描区间中的某些键；满足模距离条件的键被移到其原探查链更早的位置，仍可查到，新的空洞移到原位置。不满足条件的键，其查找不经过当前洞，保留即安全。扫描到原空槽后，该聚集簇已结束，后续键的查找不穿过它，因此可把最终洞设空。最坏扫描整个簇，为 $O(M)$、空间 $O(1)$。例如下标 $3$ 存初始地址即为 $3$ 的键，洞在 $2$ 时不可机械左移，否则从 $3$ 查询会漏掉它。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+数组 $[6,1,8,2,5,3,7,4]$ 下标从 $0$ 开始，按完全二叉树存储。先从最后一个非叶结点向前下滤建最大堆，再每次把堆顶与有效区间末项交换、缩短堆区间并下滤，完成升序排序。
+\begin{enumerate}
+\item 写出建堆结果，以及连续移出两次最大值后的整数组。
+\item 给出下滤、建堆和堆排序的完整实现。
+\item 用各高度结点数的求和证明自底向上建堆为 $O(n)$，再给出排序复杂度。
+\item 堆排序稳定吗？给出带标识的重复键反例，比较其辅助空间与归并排序。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 建堆结果为 $[8,5,7,4,1,3,6,2]$。第一次移出 $8$ 后为 $[7,5,6,4,1,3,2,8]$；第二次移出 $7$ 后为 $[6,5,3,4,1,2,7,8]$。
+\item \begin{pycode}[samepage=true]
+def sift_max(a, root, end):
+    while 2 * root + 1 < end:
+        child = 2 * root + 1
+        if child + 1 < end and a[child + 1] > a[child]:
+            child += 1
+        if a[root] >= a[child]:
+            break
+        a[root], a[child] = a[child], a[root]
+        root = child
+
+def heap_sort(a):
+    for i in range(len(a) // 2 - 1, -1, -1):
+        sift_max(a, i, len(a))
+    for end in range(len(a) - 1, 0, -1):
+        a[0], a[end] = a[end], a[0]
+        sift_max(a, 0, end)
+\end{pycode}
+有效堆区间是 $[0,end)$，不含右端点。
+下滤调用时两个孩子子树已为堆；把较大孩子换到父位置后，只有下移位置可能继续违例，因此沿一条路径即可恢复整棵子树。自底向上建堆满足这个前提。每次取出最大值后，有序后缀增加一项；空数组和单元素数组无需交换。
+\item 高度至少为 $h$ 的结点至多 $\lfloor n/2^h\rfloor$ 个。每下滤一步可记到该结点贡献的一层高度，因此总工作量不超过常数倍
+\[\sum_{h\ge1}\left\lfloor\frac{n}{2^h}\right\rfloor<n.
+\]
+遍历内部结点又有线性下界，建堆为 $\Theta(n)$。随后至多 $n-1$ 次下滤各为 $O(\log n)$，排序最坏 $O(n\log(n+1))$，固定指针与交换变量使辅助空间为 $O(1)$。
+\item 不稳定。两项 $[2_a,2_b]$ 已是最大堆，末轮交换堆顶与末项后得到 $[2_b,2_a]$，同键次序反转。普通数组稳定归并排序一般使用 $O(n)$ 辅助数组。
+\end{enumerate}
+\end{solution}
+\end{question}
+\ifShowSolutions\else\Needspace{37\baselineskip}\fi
+\begin{question}
+磁盘索引是一棵最小度数为 $8$ 的 B 树，每结点最多 $15$ 个关键字，非根至少 $7$ 个；非根内部结点有 $8$ 至 $16$ 个孩子，非叶根至少两个孩子。全树含 $4095$ 个关键字，各结点占一个盘块，无页缓存。
+\begin{enumerate}
+\item 推导高度为 $h$ 层时关键字数的最小、最大值，并求本题所有可能层数。
+\item 一次查找最坏读多少个索引块？与“每个二叉搜索树结点独占一页”的平衡二叉树比较。
+\item 若页内采用二分查找，给出每页关键字比较次数上界及沿四层路径的上界；与读盘次数区别。
+\item 删除时某孩子只剩最低关键字数且相邻兄弟也最低，说明与父分隔键合并后的容量为何合法；根变空时怎样处理？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 非叶根最少一个关键字，第二层至少两个结点，后续至少八叉分支。故 $h\ge1$ 时
+\[n_{\min}=1+2\cdot7\sum_{j=0}^{h-2}8^j=2\cdot8^{h-1}-1,
+\qquad n_{\max}=15\sum_{j=0}^{h-1}16^j=16^h-1.
+\]
+$h=1$ 的最小值也为 $1$。对 $4095$，两层最多 $255$ 不够，三层最多 $4095$；四层最少 $1023$、五层最少 $8191$。所以只可能三层或四层。三层取每结点满容量即可；四层的一个明确构造是：根含 $1$ 键、其两个孩子各含 $15$ 键，第三层的 $32$ 个结点各含 $7$ 键，第四层的 $256$ 个叶各含 $15$ 键。总数为 $1+2\times15+32\times7+256\times15=4095$，各层分支数和容量均合法。
+\item 最坏沿四层根叶路径读四个索引块；不另计主数据记录所在页。二叉树每结点独占页且高度尽量平衡时，$4095=2^{12}-1$ 个关键字的满层树有十二层，最坏需十二次读盘。
+\item 页内最多 $15$ 键，用每次一次三路比较的二分搜索，最坏不超过 $\lceil\log_2(15+1)\rceil=4$ 次关键字比较；四层路径不超过 $16$ 次。整个页已读入内存，页内比较不新增磁盘读取。
+\item 两个最低孩子各含 $7$ 键，加父的一项分隔键，共 $7+1+7=15$，正好不超过容量；内部结点的孩子数为 $8+8=16$，同样合法。删除或下降前合并后再继续在合并结点中处理。父结点少一键一孩子，可能向上调整；若根变为零键且只有一个孩子，将该孩子提升为根，树高减少一层，所有叶深仍相同。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+静态二叉搜索树有四个有序键 $10,20,30,40$，成功查询次数权重为 $4,2,6,3$；不计失败查询。每次与一个结点的关键字三路比较计一次，目标是最小化加权比较总数。
+\begin{enumerate}
+\item 设 $C(i,j)$ 为键下标区间 $[i,j]$ 的最小加权比较成本，推导选根的动态规划递推及空区间条件。
+\item 算出本题最优根、孩子关系、总成本和平均比较次数。
+\item 写出计算成本及各区间最优根的程序，分析复杂度。
+\item “总把最大权重键放根”是否正确？给出三个键的反例；说明本题目标与最小树高的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 空区间成本为零。若根取 $r$，左右区间所有键的比较次数比各自子树深度计算多一，加上根的一次比较，恰增加整个区间的权重和 $W(i,j)$。因此
+\[C(i,j)=W(i,j)+\min_{i\le r\le j}\{C(i,r-1)+C(r+1,j)\}.
+\]
+左右子树必须分别最优，否则可局部替换降低总成本。
+\item 长度二的三个区间成本依次为 $8,10,12$；长度三的两个区间为 $20,16$。全区间按根 $10,20,30,40$ 的候选成本分别为 $31,31,26,35$，故最优根为 $30$；左子树根 $10$ 右接 $20$，右孩子为 $40$。总成本 $6+2\times4+3\times2+2\times3=26$，平均为 $26/15$。
+\item \begin{pycode}[samepage=true]
+def optimal_successful_bst(weights):
+    n = len(weights)
+    if any(w < 0 for w in weights):
+        raise ValueError("negative weight")
+    prefix = [0]
+    for w in weights:
+        prefix.append(prefix[-1] + w)
+    cost = [[0] * n for _ in range(n)]
+    root = [[None] * n for _ in range(n)]
+    for length in range(1, n + 1):
+        for i in range(n - length + 1):
+            j = i + length - 1
+            best = float("inf")
+            for r in range(i, j + 1):
+                left = cost[i][r - 1] if r > i else 0
+                right = cost[r + 1][j] if r < j else 0
+                candidate = left + right + prefix[j + 1] - prefix[i]
+                if candidate < best:
+                    best, root[i][j] = candidate, r
+            cost[i][j] = best
+    return (cost[0][n - 1] if n else 0), root
+\end{pycode}
+有 $O(n^2)$ 个区间，各试 $O(n)$ 个根，时间 $O(n^3)$，空间 $O(n^2)$。
+\item 三个有序键权重为 $4,3,3$ 时，取最大权的首键为根，右子树的成本为 $3+2\times3=9$，加全体权重 $10$ 得 $19$；取中键为根，成本为 $3+2(4+3)=17$，更小。最小树高控制最坏比较次数，而加权成本依赖具体查询分布；低概率键可以较深而降低平均代价。
+\end{enumerate}
+\end{solution}
+\end{question}
+\ifShowSolutions\Needspace{12\baselineskip}\fi
+\begin{question}
+五个二元变量 $x_0,\ldots,x_4\in\{0,1\}$ 满足奇偶约束 $x_u\mathbin\oplus x_v=b$，其中 $\oplus$ 为模二加法。约束三元组为 $(0,1,1),(1,2,0),(2,3,1),(3,0,0),(3,4,1)$。
+\begin{enumerate}
+\item 先固定 $x_0=0$ 求所有变量，再求未固定 $x_0$ 时的全部解。
+\item 再加入 $(1,4,b)$，按 $b=0,1$ 分别讨论是否有解，并给出矛盾环或解。
+\item 把约束看成带二元边标记的无向图，写出遍历赋值、检测矛盾并计算解数的程序。
+\item 证明环上边标记异或为零是可解的充要条件，并解释每个连通分量贡献的自由度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $x_0=0$ 时依次得 $x_1=1,x_2=1,x_3=0,x_4=1$，约束 $x_3\oplus x_0=0$ 同时成立。图连通，未固定时只有该解及整体翻转后的 $(1,0,0,1,0)$，共两解。
+\item 由现有路径 $1\to2\to3\to4$ 得两端异或为 $0\oplus1\oplus1=0$。所以 $b=0$ 不改变两解；$b=1$ 与该路径合成的环边标记异或为 $1$，矛盾，无解。
+\item \begin{pycode}[samepage=true]
+from collections import deque
+
+def parity_constraints(n, edges):
+    adj = [[] for _ in range(n)]
+    for u, v, bit in edges:
+        if bit not in (0, 1):
+            raise ValueError("invalid parity")
+        adj[u].append((v, bit))
+        adj[v].append((u, bit))
+    value = [None] * n
+    components = 0
+    for start in range(n):
+        if value[start] is not None:
+            continue
+        components += 1
+        value[start] = 0
+        queue = deque([start])
+        while queue:
+            u = queue.popleft()
+            for v, bit in adj[u]:
+                expected = value[u] ^ bit
+                if value[v] is None:
+                    value[v] = expected
+                    queue.append(v)
+                elif value[v] != expected:
+                    return None, 0
+    return value, 1 << components
+\end{pycode}
+\item 沿环把各约束异或，每个变量出现两次而抵消，所以环标记之和必须为零。反之任选每个分量的根值，沿一棵生成树赋值；任意非树边与树路径构成环，零异或保证它的约束也成立，故条件充分。每个分量的根可独立取零或一，其他值随之唯一确定，若有 $c$ 个分量便有 $2^c$ 解；孤立变量也贡献一个自由度。遍历时间 $O(n+m)$、存储 $O(n+m)$，解数位数为 $c+1$。
+\end{enumerate}
+\end{solution}
+\end{question}

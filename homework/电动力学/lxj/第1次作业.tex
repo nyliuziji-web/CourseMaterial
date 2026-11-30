@@ -1,0 +1,155 @@
+\heading{第1次作业}
+
+\begin{question}
+空间指标取 $1,2,3$，重复指标求和，$\epsilon_{ijk}$ 为完全反对称符号且 $\epsilon_{123}=1$。
+设 $\mathbf{A}$、$\mathbf{B}$、$\mathbf{C}$、$\mathbf{D}\in\mathbb{R}^3$。证明下列恒等式。
+\begin{enumerate}
+\item $\mathbf{A}\times(\mathbf{B}\times\mathbf{C})+\mathbf{B}\times(\mathbf{C}\times\mathbf{A})+\mathbf{C}\times(\mathbf{A}\times\mathbf{B})=0$.
+\item $(\mathbf{A}\times\mathbf{B})\cdot(\mathbf{C}\times\mathbf{D})=(\mathbf{A}\cdot\mathbf{C})(\mathbf{B}\cdot\mathbf{D})-(\mathbf{A}\cdot\mathbf{D})(\mathbf{B}\cdot\mathbf{C})$.
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 由 $\epsilon_{ijk}\epsilon_{k\ell m}=\delta_{i\ell}\delta_{jm}-\delta_{im}\delta_{j\ell}$，
+\[
+ \mathbf{A}\times(\mathbf{B}\times\mathbf{C})
+ =\mathbf{B}(\mathbf{A}\cdot\mathbf{C})-\mathbf{C}(\mathbf{A}\cdot\mathbf{B}).
+\]
+对 $\mathbf{A},\mathbf{B},\mathbf{C}$ 循环置换后相加，右端各项两两抵消，故循环和为零。
+\item 逐分量缩并得
+\begin{align*}
+ (\mathbf{A}\times\mathbf{B})\cdot(\mathbf{C}\times\mathbf{D})
+ &=\epsilon_{ijk}\epsilon_{i\ell m}A_jB_kC_\ell D_m\\
+ &=(\delta_{j\ell}\delta_{km}-\delta_{jm}\delta_{k\ell})A_jB_kC_\ell D_m\\
+ &=(\mathbf{A}\cdot\mathbf{C})(\mathbf{B}\cdot\mathbf{D})-(\mathbf{A}\cdot\mathbf{D})(\mathbf{B}\cdot\mathbf{C}).
+\end{align*}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+空间指标取 $1,2,3$，重复指标求和，$\epsilon_{ijk}$ 为完全反对称符号且 $\epsilon_{123}=1$，$\partial_i=\partial/\partial x_i$。
+设 $\mathbf{a}(\mathbf{r})$、$\mathbf{b}(\mathbf{r})$ 为 $\mathbb{R}^3$ 上连续可微的矢量场。证明下列恒等式。
+\begin{enumerate}
+\item $\nabla\times(\mathbf{a}\times\mathbf{b})=\mathbf{a}(\nabla\cdot\mathbf{b})-\mathbf{b}(\nabla\cdot\mathbf{a})+(\mathbf{b}\cdot\nabla)\mathbf{a}-(\mathbf{a}\cdot\nabla)\mathbf{b}$.
+\item $\nabla(\mathbf{a}\cdot\mathbf{b})=\mathbf{a}\times(\nabla\times\mathbf{b})+\mathbf{b}\times(\nabla\times\mathbf{a})+(\mathbf{b}\cdot\nabla)\mathbf{a}+(\mathbf{a}\cdot\nabla)\mathbf{b}$.
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 对第 $i$ 个分量，利用
+$\epsilon_{ijk}\epsilon_{k\ell m}=\delta_{i\ell}\delta_{jm}-\delta_{im}\delta_{j\ell}$，有
+\begin{align*}
+[\nabla\times(\mathbf{a}\times\mathbf{b})]_i
+&=\epsilon_{ijk}\partial_j(\epsilon_{k\ell m}a_\ell b_m)\\
+&=(\delta_{i\ell}\delta_{jm}-\delta_{im}\delta_{j\ell})\partial_j(a_\ell b_m)\\
+&=\partial_j(a_i b_j)-\partial_j(a_j b_i)\\
+&=a_i\partial_jb_j-b_i\partial_ja_j+b_j\partial_ja_i-a_j\partial_jb_i.
+\end{align*}
+这正是所求恒等式右端的第 $i$ 个分量。
+
+  \item 先计算右端两个叉积的第 $i$ 个分量：
+\begin{align*}
+[\mathbf{a}\times(\nabla\times\mathbf{b})]_i
+&=\epsilon_{ijk}a_j\epsilon_{k\ell m}\partial_\ell b_m
+=a_m\partial_i b_m-a_j\partial_j b_i,\\
+[\mathbf{b}\times(\nabla\times\mathbf{a})]_i
+&=b_m\partial_i a_m-b_j\partial_j a_i.
+\end{align*}
+再加上
+$[(\mathbf{b}\cdot\nabla)\mathbf{a}]_i=b_j\partial_j a_i$ 与
+$[(\mathbf{a}\cdot\nabla)\mathbf{b}]_i=a_j\partial_j b_i$，交叉项相消，得到
+\[
+a_m\partial_i b_m+b_m\partial_i a_m
+=\partial_i(a_m b_m)
+=[\nabla(\mathbf{a}\cdot\mathbf{b})]_i.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\phi,\mathbf{A}$ 分别为标势与矢势。时空指标遍历 $0,1,2,3$，空间指标遍历 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，采用度规 $\eta_{\mu\nu}=\diag(1,-1,-1,-1)$。
+令 $x^\mu=(ct,\mathbf{x})$、$A^\mu=(\phi/c,\mathbf{A})$，定义
+\[
+ F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu,
+ \qquad \mathbf{E}=-\nabla\phi-\partial_t\mathbf{A},
+ \qquad \mathbf{B}=\nabla\times\mathbf{A}.
+\]
+设四维势二次连续可微，$\epsilon^{0123}=1$；三维列维—奇维塔符号满足 $\epsilon^{123}=1$。
+\begin{enumerate}
+\item 证明 $\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}+\partial_\lambda F_{\mu\nu}=0$。
+\item 证明 $\epsilon^{ijk}\partial_iF_{jk}=0$，其中空间指标 $i,j,k$ 从 $1$ 到 $3$ 求和。
+\item 用电场、磁场分量写出 $F_{\mu\nu}$ 与 $F^{\mu\nu}$ 的矩阵。
+\item 计算洛伦兹标量 $F_{\mu\nu}F^{\mu\nu}$。
+\item 定义 $\widetilde F^{\mu\nu}=\tfrac{1}{2}\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}$，证明 $\partial_\mu\widetilde F^{\mu\nu}=0$。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 将 $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$ 代入：
+\begin{align*}
+&\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}+\partial_\lambda F_{\mu\nu}\\
+={}&\partial_\mu\partial_\nu A_\lambda-\partial_\mu\partial_\lambda A_\nu
++\partial_\nu\partial_\lambda A_\mu-\partial_\nu\partial_\mu A_\lambda\\
+&+\partial_\lambda\partial_\mu A_\nu-\partial_\lambda\partial_\nu A_\mu.
+\end{align*}
+四维势二次连续可微，偏导数可交换，右端六项两两相消，故所求循环和为零。
+
+  \item 由 $F_{jk}=\partial_jA_k-\partial_kA_j$，
+\begin{align*}
+\epsilon^{ijk}\partial_iF_{jk}
+&=\epsilon^{ijk}\partial_i\partial_jA_k
+-\epsilon^{ijk}\partial_i\partial_kA_j.
+\end{align*}
+第一项中 $\partial_i\partial_j$ 关于 $i,j$ 对称，而 $\epsilon^{ijk}$ 关于 $i,j$ 反对称，故为零；第二项同理为零，得到 $\epsilon^{ijk}\partial_iF_{jk}=0$。
+
+  \item 由 $A_0=\phi/c$、$A_i=-A_i^{\mathrm{spatial}}$ 及
+  $\mathbf{E}=-\nabla\phi-\partial_t\mathbf{A}$、$\mathbf{B}=\nabla\times\mathbf{A}$，
+  \[
+  F_{0i}=\frac{E_i}{c},\qquad F_{ij}=-\epsilon^{ijk}B_k.
+  \]
+  对两个指标升降后，含一个时间指标的分量变号，空间分量保持不变。因此
+  \[
+  F_{\mu\nu}=\begin{pmatrix}
+  0&E_x/c&E_y/c&E_z/c\\
+  -E_x/c&0&-B_z&B_y\\
+  -E_y/c&B_z&0&-B_x\\
+  -E_z/c&-B_y&B_x&0
+  \end{pmatrix},\qquad
+  F^{\mu\nu}=\begin{pmatrix}
+  0&-E_x/c&-E_y/c&-E_z/c\\
+  E_x/c&0&-B_z&B_y\\
+  E_y/c&B_z&0&-B_x\\
+  E_z/c&-B_y&B_x&0
+  \end{pmatrix}.
+  \]
+
+  \item 由于 $F_{\mu\nu}$ 反对称，独立分量只需取 $\mu<\nu$：
+\begin{align*}
+F_{\mu\nu}F^{\mu\nu}
+&=2\sum_{\mu<\nu}F_{\mu\nu}F^{\mu\nu}\\
+&=2\left[-(E_x^2+E_y^2+E_z^2)/c^2+(B_x^2+B_y^2+B_z^2)\right].
+\end{align*}
+故
+\[
+\boxed{F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2/c^2)}.
+\]
+
+  \item 由对偶张量的定义，
+\[
+\partial_\mu\widetilde F^{\mu\nu}
+=\frac{1}{2}\epsilon^{\mu\nu\rho\sigma}\partial_\mu F_{\rho\sigma}.
+\]
+对哑指标作循环重命名，三个式子相等，因此
+\begin{align*}
+3\,\partial_\mu\widetilde F^{\mu\nu}
+&=\frac{1}{2}\epsilon^{\mu\nu\rho\sigma}
+\left(\partial_\mu F_{\rho\sigma}+\partial_\rho F_{\sigma\mu}+\partial_\sigma F_{\mu\rho}\right)\\
+&=0,
+\end{align*}
+最后一步应用了 (a) 中的比安基恒等式。
+
+\end{enumerate}
+\end{solution}
+\end{question}

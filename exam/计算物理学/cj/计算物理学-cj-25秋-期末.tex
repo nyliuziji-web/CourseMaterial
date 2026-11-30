@@ -1,0 +1,478 @@
+\heading{计算物理学-cj-25秋-期末}
+
+\begin{question}
+下列哪些方法可用于非线性方程求根？可多选，并说明各方法所需的信息。
+\begin{choiceoptions}[1]
+\optionitem{牛顿法。}
+\optionitem{用雅可比近似和割线条件更新的拟牛顿法。}
+\optionitem{一维割线法。}
+\end{choiceoptions}
+\begin{solution}
+三个选项全部正确。
+
+牛顿法：对一维方程 $f(x)=0$，取 $x_{k+1}=x_k-f(x_k)/f'(x_k)$，需要函数及导数；方程组中对应解雅可比线性方程。
+拟牛顿法：用 $B_k$ 近似雅可比，求 $B_ks_k=-F(x_k)$，再用 $B_{k+1}s_k=F(x_{k+1})-F(x_k)$ 更新近似，不必每一步重新计算全部导数。
+一维割线法：用前两个点的差商代替导数：
+\[
+ x_{k+1}=x_k-f(x_k)\frac{x_k-x_{k-1}}{f(x_k)-f(x_{k-1})}.
+\]
+它只需要函数值，但分母为零或过小时不能直接使用该步。收敛还取决于初值和函数性质。
+
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $A$ 为实方阵，判断下列说法哪些正确，并说明必要条件。可多选。
+\begin{choiceoptions}[1]
+\optionitem{不论是否选主元、是否规定三角矩阵的对角元，LU 分解总是存在且唯一。}
+\optionitem{QR 分解可以写成 $A=QR$，其中 $Q$ 正交、$R$ 上三角。}
+\optionitem{实对称正定矩阵可以唯一分解为 $A=LL^{\mathsf T}$，其中 $L$ 下三角且对角元为正。}
+\end{choiceoptions}
+\begin{solution}
+第二、第三项正确。
+
+第一项不正确。例如 $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ 不存在单位下三角 $L$ 的无换行 LU 分解，第一步需要换行；未固定对角归一化时，即使存在 $A=LU$，也可用任意可逆对角矩阵 $D$ 改写成 $(LD)(D^{-1}U)$，因此谈不上唯一。常用有主元形式为 $PA=LU$。
+第二项正确。逐列豪斯霍尔德反射可消去对角线以下的元素，反射的乘积正交。若还要求 $R$ 对角元为正，则满秩情形可消除列符号的不唯一；秩亏时需另讨论非唯一性。
+第三项正确。逐列递推中平方对角元是正的舒尔补，故能取唯一正根；其余列元素由已求出的正对角元唯一确定。
+
+\end{solution}
+\end{question}
+
+\begin{question}
+中国计算数学家冯康曾独立发展以变分原理和局部分片多项式近似求解偏微分方程的方法。下列哪一项与此对应？
+\begin{choiceoptions}[1]
+\optionitem{有限差分法的一般概念。}
+\optionitem{有限体积法。}
+\optionitem{有限元法。}
+\end{choiceoptions}
+\begin{solution}
+选 C，有限元法。先将连续问题写成变分形式，再在分片函数构成的有限维空间内求解。
+\end{solution}
+\end{question}
+
+\begin{question}
+在能够构造合适随机表示、并满足收敛条件时，蒙特卡洛思想可用于下列哪些计算？可多选；每类给出一个具体理由。
+\begin{choiceoptions}[1]
+\optionitem{数值积分。}
+\optionitem{微分方程初值问题。}
+\optionitem{微分方程边值问题。}
+\end{choiceoptions}
+\begin{solution}
+
+数值积分可以。例如 $U\sim\mathrm{Unif}(a,b)$ 时，$\int_a^bf(x)\dd x=(b-a)\E f(U)$，用样本均值估计期望即可。
+初值问题可以。例如对 $y'=ay$、$y(0)=y_0$，取速率 $\lambda>0$ 的泊松变量 $N_t$，有
+\[
+ \E\left(1+\frac{a}{\lambda}\right)^{N_t}
+ =\sum_{n=0}^\infty\ee^{-\lambda t}\frac{(\lambda t)^n}{n!}
+ \left(1+\frac{a}{\lambda}\right)^n=\ee^{at}.
+\]
+因此 $y(t)=y_0\E(1+a/\lambda)^{N_t}$ 是一个可采样的随机表示。
+边值问题可以。例如区域内的拉普拉斯方程配以边界函数 $g$，在适当正则条件下，其解等于从内部点出发的布朗运动首次到达边界时 $g$ 的期望；离散网格上对应到达边界的对称随机游走。对下一步位置作条件平均，得到内部点值等于邻点平均，正是离散拉普拉斯方程。
+
+故三项都可选。
+\end{solution}
+\end{question}
+
+\begin{question}
+限定使用给定经典相互作用势、只演化原子坐标与动量的分子动力学。下列哪些问题可以在该模型适用范围内直接研究？可多选。
+\begin{choiceoptions}[1]
+\optionitem{锂离子的迁移与扩散。}
+\optionitem{水分子的空间分布和结构关联。}
+\optionitem{石墨烯的电子能带。}
+\end{choiceoptions}
+\begin{solution}
+第一、第二项正确。
+
+第一项可以。对平衡轨迹计算均方位移，在三维正常扩散的长时间范围用
+$D=\lim_{t\to\infty}\langle|\mathbf{r}(t)-\mathbf{r}(0)|^2\rangle/(6t)$ 求扩散系数；还须考虑周期边界展开、有限尺寸和采样时间。
+第二项可以。通过径向分布函数、取向关联或局部配位数等统计轨迹中的结构，结果受力场质量和经典近似限制。
+第三项不能直接得到。题设模型没有电子波函数或电子哈密顿量，无法给出电子能带本征值。
+
+\end{solution}
+\end{question}
+
+\begin{question}
+判断并解释：只要把等距节点上的插值多项式改用切比雪夫多项式基表示，就可以消除龙格现象。
+\begin{solution}
+不正确。给定 $n+1$ 个互异节点及函数值，次数不超过 $n$ 的插值多项式唯一。若有两个不同答案，它们之差至多 $n$ 次却有 $n+1$ 个零点，必为零。因此换基只改变表示方法，不能改变同一个多项式的端点振荡。采用切比雪夫节点会改变插值问题本身，并有利于控制节点乘积和误差放大；单独换基不具备这个作用。
+\end{solution}
+\end{question}
+
+\begin{question}
+判断并解释：自动微分是把步长取得很小的有限差分；反向模式对任何输入、输出维数都比正向模式高效。
+\begin{solution}
+不正确。自动微分把程序分解为基本运算，并逐步应用链式法则。例如 $z=\sin(x^2)$，先算 $u=x^2$，再算 $z=\sin u$；导数由 $\dd u/\dd x=2x$ 和 $\dd z/\dd u=\cos u$ 相乘获得，没有引入差分步长或差分截断误差，但仍有浮点误差。
+
+正向模式随计算传播一个输入方向的导数，适合输入方向少的情形；反向模式从输出反传伴随量，一次反传可得到一个标量输出对许多输入的梯度，但需要保存或重算中间值。对很多输出、很少输入的问题，正向模式可能更省。
+\end{solution}
+\end{question}
+
+\begin{question}
+判断并解释：长度为 $N=2^m$ 的离散傅里叶变换，直接实现需要 $O(N^2)$ 运算，基 2 快速傅里叶变换需要 $O(N\log_2N)$ 运算。
+\begin{solution}
+正确。直接算法有 $N$ 个输出，每个输出求含 $N$ 项的和。快速算法把偶数、奇数下标分成两个长度 $N/2$ 的变换，利用同一对子结果组合出两个频率位置，合并代价为 $O(N)$。递推关系
+$T(N)=2T(N/2)+cN$ 展开 $m=\log_2N$ 层，每层总工作量均为 $cN$，所以总量为 $O(N\log_2N)$。两者计算的是同一个离散变换。
+\end{solution}
+\end{question}
+
+\begin{question}
+判断并解释：欧拉法与龙格--库塔法属于互不相交的两类算法，前者一阶且不保辛，后者都高阶且保辛。
+\begin{solution}
+不正确。显式欧拉公式 $y_{n+1}=y_n+hf(t_n,y_n)$ 就是一级显式龙格--库塔法；龙格--库塔是一族方法，精度与保辛性都取决于具体系数。
+
+对质量 $m>0$、角频率 $\omega>0$ 的谐振子，$\dot q=p/m$、$\dot p=-m\omega^2q$。取步长 $h>0$，显式欧拉映射矩阵为
+\[
+ M=\begin{pmatrix}1&h/m\\-hm\omega^2&1\end{pmatrix},\qquad
+ \det M=1+h^2\omega^2>1.
+\]
+二维正则相空间的面积被放大，故它不保辛。
+\end{solution}
+\end{question}
+
+\begin{question}
+判断并解释：满足细致平衡，是马尔可夫链蒙特卡洛能以目标分布为不变分布的必要条件。
+\begin{solution}
+不正确。必要的平衡条件是 $\pi P=\pi$；细致平衡 $\pi_iP_{ij}=\pi_jP_{ji}$ 是更强的充分条件。反例取
+\[
+ P=\begin{pmatrix}1/2&1/2&0\\0&1/2&1/2\\1/2&0&1/2\end{pmatrix},\qquad
+ \pi=(1/3,1/3,1/3).
+\]
+每列和为 1，故 $\pi P=\pi$。但 $\pi_1P_{12}=1/6$，而 $\pi_2P_{21}=0$，不满足细致平衡。该链可沿有向环到达所有状态，且有自环，所以既不可约又非周期，仍能收敛到均匀分布。
+\end{solution}
+\end{question}
+
+\begin{question}
+说明高斯求积与牛顿--柯特斯求积在节点选择上的区别。对于 $n\ge2$ 个不同节点、以 $n$ 次函数求值为成本的插值型公式，写出高斯公式的代数精度，并说明为什么通常更高。
+\begin{solution}
+牛顿--柯特斯公式先指定等距节点，再用矩条件求权重；高斯公式同时优化节点与权重，节点取相应权函数正交多项式的零点。高斯 $n$ 点公式达到代数精度 $2n-1$，而普通预先指定节点的插值求积至少精确到 $n-1$ 次，某些对称牛顿--柯特斯公式可多精确一阶。
+
+高斯精度的原因可用多项式除法看出：任意 $2n-1$ 次以下的 $f$ 可写成 $f=qp_n+r$，$\deg q,\deg r<n$。正交性使 $\int wqp_n=0$，节点又使 $p_n(x_i)=0$；积分与求积都退化为对 $r$ 的精确计算。再高一阶不可能普遍精确，因为非负多项式 $p_n^2$ 的真实积分为正，全部节点值却为零。
+\end{solution}
+\end{question}
+
+\Needspace{8\baselineskip}
+\begin{question}
+经典朗佐斯三项递推主要适用于哪类矩阵的本征问题？非厄米矩阵为什么一般不能直接套用同样的三对角形式？
+\begin{solution}
+适用于厄米矩阵；实数情形就是实对称矩阵。厄米性给出 $\langle q_i,Aq_j\rangle=\langle Aq_i,q_j\rangle$。对 $i\le j-2$，归纳已知 $Aq_i$ 仅在 $q_{i-1},q_i,q_{i+1}$ 上有分量，这些下标均小于 $j$，所以与 $q_j$ 的内积为零。因而 $Aq_j$ 只需减去 $q_{j-1},q_j$ 的投影，剩余方向定义为 $q_{j+1}$，形成三项递推。$q_j^\dagger Aq_j$ 为实数，相邻投影由同一个厄米对称关系互为共轭；适当选定基向量相位后可令次对角元非负。
+
+一般非厄米矩阵没有这个对称关系，$Aq_j$ 可能在所有旧基向量上都有投影。此时可用阿诺尔迪过程对全部旧基正交化，得到上海森堡矩阵。
+\end{solution}
+\end{question}
+
+\begin{question}
+设可对角化矩阵的本征值满足 $|\lambda_1|>|\lambda_2|\ge\cdots$，初始向量含 $\lambda_1$ 本征向量的非零分量。写出幂法渐近收敛速度受哪个比值控制，并给出一种利用移位的改进方法及其条件。
+\begin{solution}
+把 $x_0=\sum_i c_iv_i$ 展开，则
+\[
+ A^kx_0=\lambda_1^k\left[c_1v_1+\sum_{i>1}c_i\left(\frac{\lambda_i}{\lambda_1}\right)^kv_i\right].
+\]
+归一化后，最慢衰减的非目标分量受 $|\lambda_2/\lambda_1|^k$ 控制；比值越接近 1，收敛越慢。这里得到的是最大模本征值，不一定是最大代数本征值。
+
+可选移位反幂法：每步解 $(A-\sigma I)y=x$，再归一化。变换后的本征值是 $1/(\lambda_i-\sigma)$，因而趋向距离 $\sigma$ 最近的本征值。要求移位不恰等于本征值、目标距离严格最小且初值含目标分量；过近的移位会使线性求解病态。
+\end{solution}
+\end{question}
+
+\begin{question}
+列举两种全局优化方法，说明其逃离局部极小值的机制，并指出有限计算时间内能否无条件保证找到全局最优。
+\begin{solution}
+模拟退火在目标函数降低时接受候选解，升高 $\Delta f>0$ 时仍以 $\ee^{-\Delta f/T}$ 的概率接受，从而能越过局部能垒；随参数 $T$ 下降逐渐偏重低值区域。遗传算法维护一组候选解，通过选择、重组和变异探索不同区域，变异提供离开当前局部结构的机会。
+
+两者在有限时间内均不能无条件保证找到全局最优。某些退火收敛定理要求可达性和很慢的降温过程；有限运行仍需多初态、重复试验、下界或其他问题结构来评估解的质量。
+\end{solution}
+\end{question}
+
+\begin{question}
+对固定粒子数、相互作用及局域外势的电子系统，说明零温霍恩贝格--科恩理论的基本变量和确定基态的变分原则。在固定 $T>0$、固定粒子数的平衡推广中，应极小化能量还是自由能？
+\begin{solution}
+基本变量是电子数密度 $n(\mathbf{r})$。在通常的非简并基态条件下，基态密度确定外势至一个加法常数，并确定相应基态性质。写
+\[
+ E_v[n]=F[n]+\int v(\mathbf{r})n(\mathbf{r})\dd^3r,
+\]
+其中 $F[n]$ 汇集动能和相互作用；在满足 $\int n=N$ 且可由物理态实现的密度中，基态密度使 $E_v[n]$ 极小。
+
+有限温时必须包括熵，应极小化亥姆霍兹自由能。可先对密度矩阵写
+$\mathcal{A}_T[\Gamma]=\Tr(\Gamma H)+\kB T\Tr(\Gamma\ln\Gamma)$，约束 $\Gamma\ge0$、$\Tr\Gamma=1$ 且固定粒子数。再在产生同一 $n$ 的所有 $\Gamma$ 中极小化动能、相互作用与熵，得到 $F_T[n]$，最后极小化
+$F_T[n]+\int vn$。
+\end{solution}
+\end{question}
+
+\begin{question}
+蒙特卡洛样本均值的收敛与通常的 $N^{-1/2}$ 误差标度，分别依靠哪些概率论结果？明确写出独立抽样情形的条件，并说明相关链需要增加什么检查。
+\begin{solution}
+大数定律保证独立同分布、可积随机变量的样本均值趋向真实均值。若进一步有有限方差 $\sigma^2$，中心极限定理给出
+\[
+ \sqrt N(\bar X-\mu)\ \xrightarrow{\mathrm{d}}\ \N(0,\sigma^2),
+\]
+此时标准误差为 $\sigma/\sqrt N$；正态误差区间是大样本近似。只有有限均值而方差发散时，不能使用这一标度。
+
+马尔可夫链数据需要相应遍历性来保证时间平均正确，还需足够快的相关衰减等条件才能用链的中心极限定理。此时有效方差含自相关和，通常为
+$\sigma^2[1+2\sum_{k\ge1}\rho(k)]$，应通过分块或自相关分析估计，而不能直接按独立样本计数。
+\end{solution}
+\end{question}
+
+\begin{question}
+机器学习中过拟合的典型成因和表现是什么？说明判断时应怎样区分训练误差、验证误差和最终测试误差。
+\begin{solution}
+模型自由度相对可用数据过大、噪声较强或约束不足时，模型可能把训练数据中的偶然波动也拟合进去。典型表现是训练误差很低，而对独立同分布新数据的误差较大；继续增加复杂度时，训练误差下降但验证误差上升。
+
+用训练集拟合参数，用验证集或交叉验证选择复杂度和正则化强度，最后仅用事先保留的测试集估计泛化误差。若反复根据测试集结果调参，它也变成了训练决策的一部分，所得“测试误差”会偏乐观。
+\end{solution}
+\end{question}
+
+\begin{question}
+一个高斯过程先验由哪两个函数确定？写出任意有限输入集合上的联合分布，并说明协方差函数必须满足的条件。
+\begin{solution}
+由均值函数 $m(x)$ 和协方差核 $k(x,x')$ 确定。对任意 $x_1,\ldots,x_n$，有
+\[
+ (f(x_1),\ldots,f(x_n))^{\mathsf T}\sim\N(\mathbf{m},K),
+ \qquad m_i=m(x_i),\quad K_{ij}=k(x_i,x_j).
+\]
+实值核须对称，并使任意有限点集的矩阵 $K$ 半正定：
+$\sum_{ij}c_iK_{ij}c_j\ge0$。因为该二次型正是随机变量
+$\sum_i c_i[f(x_i)-m_i]$ 的方差，负值不可能对应概率分布。
+\end{solution}
+\end{question}
+
+\begin{question}
+给定 $x_0<\cdots<x_n$ 及函数值 $y_i$，推导自然三次样条插值的线性方程组，并写出每个区间上的插值式。
+\begin{solution}
+要求每段为三次多项式、通过节点值，且函数及其一、二阶导数在内部节点连续；自然边界为 $S''(x_0)=S''(x_n)=0$。记
+$h_i=x_{i+1}-x_i$、$M_i=S''(x_i)$。三次函数的二阶导数是一次函数，因此在第 $i$ 段
+\[
+ S_i''(x)=M_i\frac{x_{i+1}-x}{h_i}+M_{i+1}\frac{x-x_i}{h_i}.
+\]
+积分两次，再用两端值确定积分常数，得到
+\[
+ \begin{aligned}
+ S_i(x)={}&\frac{M_i(x_{i+1}-x)^3}{6h_i}
+ +\frac{M_{i+1}(x-x_i)^3}{6h_i}\\
+ &+\left(y_i-\frac{M_ih_i^2}{6}\right)\frac{x_{i+1}-x}{h_i}
+ +\left(y_{i+1}-\frac{M_{i+1}h_i^2}{6}\right)\frac{x-x_i}{h_i}.
+ \end{aligned}
+\]
+求导后，区间左右端斜率分别为
+\[
+ S_i'(x_i)=\frac{y_{i+1}-y_i}{h_i}-\frac{h_i}{6}(2M_i+M_{i+1}),\quad
+ S_i'(x_{i+1})=\frac{y_{i+1}-y_i}{h_i}+\frac{h_i}{6}(M_i+2M_{i+1}).
+\]
+令 $S_{i-1}'(x_i)=S_i'(x_i)$，得到
+\[
+ h_{i-1}M_{i-1}+2(h_{i-1}+h_i)M_i+h_iM_{i+1}
+ =6\left(\frac{y_{i+1}-y_i}{h_i}-\frac{y_i-y_{i-1}}{h_{i-1}}\right).
+\]
+配上 $M_0=M_n=0$，形成严格对角占优的三对角系统，可在线性时间内求解，再代回分段式。
+\end{solution}
+\end{question}
+
+\begin{question}
+对实对称正定线性方程组 $Ax=b$，说明共轭梯度法为什么属于克雷洛夫子空间方法，推导基本更新公式，并解释其最小化性质。
+\begin{solution}
+定义二次函数 $\phi(x)=x^{\mathsf T}Ax/2-b^{\mathsf T}x$。其梯度为 $Ax-b=-r$，极小点就是 $x_*=A^{-1}b$。沿方向 $p_k$ 取一步并对步长求极小，
+\[
+ x_{k+1}=x_k+\alpha_kp_k,\qquad
+ \alpha_k=\frac{r_k^{\mathsf T}p_k}{p_k^{\mathsf T}Ap_k},\qquad
+ r_{k+1}=r_k-\alpha_kAp_k.
+\]
+从 $p_0=r_0$ 出发，使不同搜索方向满足 $p_i^{\mathsf T}Ap_j=0$。前面的方向已经精确极小化，残量与这些方向正交，故
+$r_k^{\mathsf T}p_k=r_k^{\mathsf T}r_k$。令
+$p_{k+1}=r_{k+1}+\beta_kp_k$，再要求 $p_{k+1}^{\mathsf T}Ap_k=0$，得到
+\[
+ \beta_k=-\frac{r_{k+1}^{\mathsf T}Ap_k}{p_k^{\mathsf T}Ap_k}
+ =\frac{r_{k+1}^{\mathsf T}r_{k+1}}{r_k^{\mathsf T}r_k}.
+\]
+最后一步利用 $Ap_k=(r_k-r_{k+1})/\alpha_k$ 及残量正交性。归纳地，旧方向的共轭性和步长极小条件给出
+$r_{k+1}^{\mathsf T}p_j=0$（$j\le k$）。对 $j<k$，
+$Ap_j=(r_j-r_{j+1})/\alpha_j$ 位于已搜索空间，故
+$r_{k+1}^{\mathsf T}Ap_j=0$，从而 $p_{k+1}$ 与所有旧方向 $A$-共轭；其中 $j=k$ 的条件由 $\beta_k$ 保证。
+
+每次只增加一次矩阵乘法 $Ap_k$，所以第 $k$ 步修正始终位于
+\[
+ \mathcal{K}_k(A,r_0)=\Span(r_0,Ar_0,\ldots,A^{k-1}r_0).
+\]
+正交残量条件正是 $\phi$ 在仿射空间 $x_0+\mathcal{K}_k$ 中对所有允许方向的一阶极值条件；正定性保证这是唯一极小。又有
+$\phi(x)-\phi(x_*)=\|x-x_*\|_A^2/2$，因此它等价于在该空间中最小化能量范数误差。精确算术至多 $n$ 步结束，浮点运算中则用残量容差停止，并可能需要预条件改善谱分布。
+\end{solution}
+\end{question}
+
+\begin{question}
+对实对称矩阵，说明 QR 本征值迭代的步骤、它为什么保持本征值，以及移位与消去已收敛块的作用。
+\begin{solution}
+从 $A_0=A$ 出发，每步分解 $A_k=Q_kR_k$，再令 $A_{k+1}=R_kQ_k$。因为 $Q_k$ 正交，
+\[
+ A_{k+1}=Q_k^{\mathsf T}A_kQ_k,
+\]
+是正交相似变换，本征值保持不变，实对称性也保持。积累 $Q_0Q_1\cdots Q_{k-1}$ 可得到最终本征向量变换。
+
+移位形式先分解 $A_k-\sigma_kI=Q_kR_k$，再令
+$A_{k+1}=R_kQ_k+\sigma_kI$，仍等于 $Q_k^{\mathsf T}A_kQ_k$。选择接近目标本征值的移位可加快相应非对角元衰减。实际通常先用正交变换把对称矩阵化为三对角，再保持其稀疏结构迭代。
+
+若相邻块间的非对角元相对于局部对角尺度已足够小，可将其置零，把已收敛的末端块分离出来，这称为消去或缩减。无移位迭代在本征值模相近时可能很慢，模相同时也可能不收敛到对角形。
+\end{solution}
+\end{question}
+
+\begin{question}
+比较常微分方程初值问题的显式与隐式时间推进。以 $y'=f(t,y)$ 为例写出两种欧拉格式，并用 $y'=\lambda y$、$\Re\lambda<0$ 分析稳定性与每步计算代价。
+\begin{solution}
+显式欧拉取 $y_{n+1}=y_n+hf(t_n,y_n)$，旧时刻信息已知即可更新。后向欧拉取
+$y_{n+1}=y_n+hf(t_{n+1},y_{n+1})$，新值出现在右边，须解线性或非线性方程。非线性时可对
+$F(z)=z-y_n-hf(t_{n+1},z)$ 用牛顿迭代，其雅可比为 $I-hf_y$。
+
+代入线性测试方程，分别得到放大因子
+\[
+ R_{\mathrm{E}}(z)=1+z,\qquad R_{\mathrm{B}}(z)=\frac{1}{1-z},\qquad z=h\lambda.
+\]
+显式法要求 $|1+z|\le1$；负实 $\lambda$ 时即 $0<h\le2/|\lambda|$。后向欧拉对整个左半平面有 $|1-z|\ge1$，故 $|R_{\mathrm{B}}|\le1$，并在大负 $z$ 时强烈衰减。这解释了它对含快速衰减模的刚性问题更合适。
+
+两种欧拉法的局部截断误差均为 $O(h^2)$、全局误差为 $O(h)$。隐式法稳定范围大，但每步代价高，线性或非线性求解还要达到合适容差；即使稳定，也必须按精度要求限制步长。
+\end{solution}
+\end{question}
+
+\begin{question}
+从数据形式、训练目标和反馈方式三个方面比较监督学习、无监督学习和强化学习，并分别给出一个例子。
+\begin{solution}
+监督学习使用输入与标签配对的数据 $(x_i,y_i)$，通过最小化预测与标签之间的损失学习映射，例如用原子结构及已计算能量训练能量模型；反馈在训练样本中直接给出目标值。
+
+无监督学习主要使用没有指定标签的观测数据，学习分布或结构，例如按局域原子环境聚类，或用主成分分析压缩高维轨迹；目标来自重构、概率似然或结构准则，而非逐个样本的正确类别。
+
+强化学习中主体根据状态选择动作，动作影响后续状态和回报，目标是最大化累计（常用折扣）回报，例如学习连续控制策略。反馈可能延迟，主体还要权衡探索新动作与利用已有经验；轨迹数据通常相关，并受当前策略影响。
+\end{solution}
+\end{question}
+
+\begin{question}
+画出霍普菲尔德网络与受限玻尔兹曼机的典型结构，说明连接约束、能量函数及各自可完成的计算任务。
+\begin{solution}
+\begin{center}
+\begin{tikzpicture}[neuron/.style={circle,draw,minimum size=8mm,inner sep=0pt}]
+\foreach \i/\a in {1/90,2/18,3/-54,4/-126,5/162}{\node[neuron] (p\i) at (\a:1.45) {$s_{\i}$};}
+\foreach \i in {1,...,5}{\foreach \j in {1,...,5}{\ifnum\i<\j\draw[CourseGray] (p\i)--(p\j);\fi}}
+\node at (0,-2.05) {Hopfield network};
+\begin{scope}[xshift=6.0cm]
+\foreach \i/\x in {1/-1.2,2/0,3/1.2}{\node[neuron] (v\i) at (\x,-.9) {$v_{\i}$};}
+\foreach \j/\x in {1/-.75,2/.75}{\node[neuron] (h\j) at (\x,.9) {$h_{\j}$};}
+\foreach \i in {1,2,3}{\foreach \j in {1,2}{\draw[CourseGray] (v\i)--(h\j);}}
+\node[right] at (1.9,-.9) {Visible};\node[right] at (1.9,.9) {Hidden};
+\node at (0,-2.05) {Restricted Boltzmann machine};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+霍普菲尔德网络的经典形式用 $s_i\in\{-1,1\}$、对称权重 $W_{ij}=W_{ji}$、$W_{ii}=0$，能量为
+\[
+ E=-\frac{1}{2}\sum_{ij}W_{ij}s_is_j-\sum_i h_is_i.
+\]
+异步更新一个自旋，使其与局域场 $\sum_jW_{ij}s_j+h_i$ 同号，则
+$\Delta E=-(s_i^{\mathrm{new}}-s_i^{\mathrm{old}})(\sum_jW_{ij}s_j+h_i)\le0$。
+局域场为零时保持不动，有限状态系统不会沿严格降能更新形成循环；可把存储图样设计成吸引子，用于联想记忆和模式补全，但也可能停在非目标局部极小值。
+
+受限玻尔兹曼机只允许两层之间连接，同一层内不连接。取二值变量 $v_i,h_j\in\{0,1\}$，用无量纲能量
+\[
+ E(v,h)=-\sum_i a_iv_i-\sum_j b_jh_j-\sum_{ij}W_{ij}v_ih_j,
+ \qquad p(v,h)=Z^{-1}\ee^{-E(v,h)}.
+\]
+固定可见层后，关于各 $h_j$ 的项彼此分离，因此隐藏单元条件独立，且
+$p(h_j=1\mid v)=[1+\ee^{-b_j-\sum_iW_{ij}v_i}]^{-1}$；反向也同理。可交替采样两层，用于学习概率分布、生成样本和提取潜在特征。
+\end{solution}
+\end{question}
+
+\begin{question}
+MnBi$_2$Te$_4$ 的一个结构块沿垂直方向由 Te--Bi--Te--Mn--Te--Bi--Te 七个原子层组成，每块含一个 Mn 磁性层。用堆叠三角格子描述磁矩方向 $\mathbf{s}_i$，$|\mathbf{s}_i|=1$，每个磁矩大小为 $\mu_s$；层内取六个最近邻，层间只取同列上下各一邻居。以层法向单位向量 $\hat{\mathbf{z}}$ 为正方向；$\mu_s$ 的单位为 $\mathrm{J\,T^{-1}}$，$\mu_0$ 为真空磁导率。忽略退磁场，以外加磁场强度 $H\hat{\mathbf{z}}$（$H$ 的单位为 $\mathrm{A\,m^{-1}}$）为控制量，模型为
+\[
+ \mathcal{H}=J_{\parallel}\sum_{\langle ij\rangle_{\parallel}}\mathbf{s}_i\cdot\mathbf{s}_j
+ +J_{\perp}\sum_{\langle ij\rangle_{\perp}}\mathbf{s}_i\cdot\mathbf{s}_j
+ -K\sum_i(s_i^z)^2-\mu_s\mu_0H\sum_i s_i^z.
+\]
+每条无向键只计一次，$J_{\parallel}=-J_0$、$J_{\perp}=0.2J_0$、$K=0.1J_0$，$J_0>0$ 为能量尺度。设计蒙特卡洛算法，说明如何确定它的 $(T,H)$ 相图，包括更新、平衡检验、序参量、误差估计和有限尺寸处理。
+\begin{solution}
+先取 $L\times L\times L_z$ 周期晶格，$L_z\ge4$ 为偶数，并在增大系统时保持 $L_z/L$ 的比例固定，以研究三维模型。每个格点对应一个 Mn 磁矩。
+
+对单点更新，先取均匀 $z\in[-1,1]$、$\phi\in[0,2\pi)$，构造候选方向
+$\mathbf{s}_i'=(\sqrt{1-z^2}\cos\phi,\sqrt{1-z^2}\sin\phi,z)$。球面面积元为 $\dd z\dd\phi$，故该提议均匀且正反对称。仅含该点的能量改变，
+\[
+ \begin{aligned}
+ \Delta E={}&(\mathbf{s}_i'-\mathbf{s}_i)\cdot
+ \left(J_{\parallel}\sum_{j\in\parallel(i)}\mathbf{s}_j+
+ J_{\perp}\sum_{j\in\perp(i)}\mathbf{s}_j\right)\\
+ &-K[(s_i^{\prime z})^2-(s_i^z)^2]-\mu_s\mu_0H(s_i^{\prime z}-s_i^z).
+ \end{aligned}
+\]
+在温度 $T>0$ 时，按 $\min[1,\ee^{-\Delta E/(\kB T)}]$ 接受；拒绝后仍保留旧状态并推进采样时间。一次遍历约更新 $N= L^2L_z$ 个点。低温可辅以对称的小角度提议或副本交换提高效率，但须保留正确接受率。
+
+为比较不同参数，可用 $t=\kB T/J_0$、$h=\mu_s\mu_0H/J_0$ 记录网格，最终由这两个定义换回温度和磁场。每个参数点分别从交错有序、场极化和随机初态出发，先丢弃过渡段。令 $z_i$ 为格点 $i$ 所在磁性层的整数编号，记录能量、均匀磁矩及交错磁矩
+\[
+ m_z=\frac{1}{N}\sum_i s_i^z,\qquad
+ \boldsymbol{\ell}=\frac{1}{N}\sum_i(-1)^{z_i}\mathbf{s}_i.
+\]
+低场易轴反铁磁主要看 $\langle|\ell_z|\rangle$；可能的自旋倾倒（spin-flop）相还须看横向交错分量 $\langle\ell_x^2+\ell_y^2\rangle$，并与交错序消失的高场极化态区分。
+
+用涨落求响应：
+\[
+ \frac{C_H}{N}=\frac{\langle\mathcal{H}^2\rangle-\langle\mathcal{H}\rangle^2}{N\kB T^2},\qquad
+ \frac{\partial \langle m_z\rangle}{\partial H}
+ =\frac{N\mu_s\mu_0}{\kB T}
+ (\langle m_z^2\rangle-\langle m_z\rangle^2).
+\]
+二式都来自对玻尔兹曼权重求导，后式是无量纲方向平均对场的响应；若求每点实际磁矩的响应，再乘 $\mu_s$。标量交错分量的 Binder 比可取
+$U_L=1-\langle\ell_z^4\rangle/(3\langle\ell_z^2\rangle^2)$；横向二维序参量需采用与分量数相符的比值。
+
+先粗扫 $(t,h)$ 找到序参量变化和响应峰，再在附近加密。比较多个尺寸的 Binder 交点、响应峰位置和尺度变化，外推相界；一阶转变还要检查能量或序参量双峰、不同初态共存及随尺寸变化，不能把一次扫场的滞后直接等同于平衡相界。每个参数点按自相关时间选择采样间隔和块长，用块平均或独立重复运行估计误差。报告尺寸、运行长度、误差和外推依据。
+
+\end{solution}
+\end{question}
+
+\begin{question}
+三维各向同性谐振阱内的排斥相互作用玻色场，粒子质量为 $m>0$、阱角频率为 $\omega>0$。耦合常数 $g\ge0$ 的量纲为能量乘体积，已包含归一化对应的粒子数因子。令 $r=|\mathbf{r}|$，归一化波函数满足
+\[
+ \left[-\frac{\hbar^2}{2m}\nabla^2+\frac{1}{2}m\omega^2r^2+g|\psi|^2\right]\psi=\mu\psi,
+ \qquad \int_{\mathbb{R}^3}|\psi|^2\dd^3r=1,\quad \psi\to0\ (r\to\infty).
+\]
+设计求解基态的数值算法。说明能量泛函、$\mu$ 的含义、归一化、边界截断、收敛判据及可检验的解析极限。
+\begin{solution}
+这是带归一化约束的能量极小化问题。能量泛函为
+\[
+ E[\psi]=\int\left[\frac{\hbar^2}{2m}|\nabla\psi|^2+
+ \frac{1}{2}m\omega^2r^2|\psi|^2+\frac{g}{2}|\psi|^4\right]\dd^3r.
+\]
+对 $E-\mu(\int|\psi|^2-1)$ 关于 $\psi^*$ 变分，梯度项分部积分给出
+$-\hbar^2\nabla^2\psi/(2m)$；四次项的变分给出 $g|\psi|^2\psi$，于是得到题设方程。$\mu$ 是归一化约束的拉格朗日乘子，也就是化学势。左乘 $\psi^*$ 并积分，
+\[
+ \mu=E[\psi]+\frac{g}{2}\int|\psi|^4\dd^3r,
+\]
+所以非线性问题中的本征值一般不等于总能量。
+
+先以谐振子长度 $a=\sqrt{\hbar/(m\omega)}$ 缩放坐标，令
+$\boldsymbol{\rho}=\mathbf{r}/a$、$\phi(\boldsymbol{\rho})=a^{3/2}\psi(\mathbf{r})$、
+$\widetilde g=g/(\hbar\omega a^3)$。归一化仍为 $\int|\phi|^2\dd^3\rho=1$，能量除以 $\hbar\omega$ 后为
+\[
+ \mathcal{E}[\phi]=\int\left[\frac{1}{2}|\nabla_\rho\phi|^2+
+ \frac{1}{2}\rho^2|\phi|^2+\frac{\widetilde g}{2}|\phi|^4\right]\dd^3\rho.
+\]
+令 $\mathcal{H}[\phi]=-\nabla_\rho^2/2+\rho^2/2+\widetilde g|\phi|^2$，从正的高斯初态出发，沿归一化梯度流下降：
+\[
+ \partial_\tau\phi=-r,\qquad r=\mathcal{H}[\phi]\phi-\widetilde\mu\phi,
+ \qquad \widetilde\mu=\langle\phi,\mathcal{H}[\phi]\phi\rangle.
+\]
+因 $\langle\phi,r\rangle=0$，有
+$\dd\|\phi\|^2/\dd\tau=-2\Re\langle\phi,r\rangle=0$。再对能量求导，
+\[
+ \frac{\dd\mathcal{E}}{\dd\tau}
+ =2\Re\langle\mathcal{H}\phi,-r\rangle=-2\|r\|^2\le0.
+\]
+
+数值上把空间截成足够大的立方体 $[-R,R]^3$，取均匀网格。若波函数在边界已充分小，可使用周期 FFT 近似这个衰减边界：先变换 $\phi$，乘 $k^2/2$ 计算动能项，再回到实空间加上势能与非线性项。每次计算 $\widetilde\mu$、残量 $r$，试取
+\[
+ \phi_{\mathrm{trial}}=\frac{\phi-\eta r}{\|\phi-\eta r\|},
+\]
+检查离散能量下降；若未下降，减半 $\eta$ 重试。每步都按网格体积元归一化，不能只把数组的普通平方和当成连续范数。
+
+停止时同时检查 $|\mathcal{E}_{k+1}-\mathcal{E}_k|$、归一化误差和
+$\|\mathcal{H}\phi-\widetilde\mu\phi\|$。仅能量不再明显变化，可能只是步长过小，不能代替残量收敛。再分别增大 $R$、加密网格，确认能量、化学势和密度剖面对边界及网格误差都稳定。
+
+当 $g=0$ 时，精确基态为
+\[
+ \psi_0(\mathbf{r})=\frac{\ee^{-r^2/(2a^2)}}{\pi^{3/4}a^{3/2}},\qquad
+ E_0=\mu_0=\frac{3}{2}\hbar\omega.
+\]
+以此解析态检查归一化、能量和化学势；对 $g>0$ 则核对 $\mu-E=(g/2)\int|\psi|^4$。
+\end{solution}
+\end{question}
+

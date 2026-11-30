@@ -1,281 +1,388 @@
-
 \heading{电动力学-zsh-21秋-期末}
 
-\begin{question}[规范变换、场张量与场的 Lorentz 变换]
+\begin{question}
+时空指标取 $0,1,2,3$，空间指标取 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，$\eta_{\mu\nu}$ 为时空度规。三维完全反对称符号满足 $\epsilon_{123}=1$。$\Lambda$ 为 $4\times4$ 洛伦兹矩阵，$\mathbf{E}=-\nabla\varphi-\partial_t\mathbf{A}$、$\mathbf{B}=\nabla\times\mathbf{A}$。
+记 $x^\mu=(ct,\mathbf{r})$、$A^\mu=(\varphi/c,\mathbf{A})$，
+$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$。势与规范函数均足够光滑，惯性系间相对速率小于 $c$。
 \begin{enumerate}
   \item 什么是规范变换？
   \item 说明 $A_\mu A^\mu$ 和 $F^{\mu\nu}$ 在规范变换下是否不变。
-  \item 说明 $A_\mu A^\mu$ 和 $F^{\mu\nu}$ 在 Lorentz 变换下的性质。
-  \item 用 $F^{\mu\nu}$ 的 Lorentz 变换求电场和磁场在不同惯性系中的变换。
+  \item 说明 $A_\mu A^\mu$ 和 $F^{\mu\nu}$ 在洛伦兹变换下的性质。
+  \item 用 $F^{\mu\nu}$ 的洛伦兹变换求电场和磁场在不同惯性系中的变换。
 \end{enumerate}
 \begin{solution}
+四势的协变分量为 $A_\mu=(\varphi/c,-\mathbf{A})$。
 \begin{enumerate}
-  \item 规范变换为
+  \item 对任意足够光滑的标量函数 $\chi(\mathbf{r},t)$，规范变换为
   \[
-    A_\mu\to A'_\mu=A_\mu+\partial_\mu\chi .
+    \mathbf{A}'=\mathbf{A}+\nabla\chi,\qquad
+    \varphi'=\varphi-\partial_t\chi,
+    \qquad A'_\mu=A_\mu-\partial_\mu\chi .
   \]
-  三维形式是 $\mathbf A\to\mathbf A+\nabla\chi$，$\varphi\to\varphi-\partial_t\chi$。它不改变 $\mathbf E$ 与 $\mathbf B$。
+  因为 $\nabla\times\nabla\chi=0$ 且空间、时间偏导可交换，
+  $\mathbf{B}'=\nabla\times\mathbf{A}'=\mathbf{B}$，
+  $\mathbf{E}'=-\nabla\varphi'-\partial_t\mathbf{A}'=\mathbf{E}$。
 
-  \item $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$ 在规范变换下不变，因为二阶偏导的反对称组合抵消：
+  \item 场张量 $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$ 满足
   \[
-    F'_{\mu\nu}=F_{\mu\nu}+\partial_\mu\partial_\nu\chi-\partial_\nu\partial_\mu\chi=F_{\mu\nu} .
+    F'_{\mu\nu}=F_{\mu\nu}
+    -\partial_\mu\partial_\nu\chi+\partial_\nu\partial_\mu\chi
+    =F_{\mu\nu},
   \]
-  但
+  因而升指标后的 $F^{\mu\nu}$ 也规范不变。但
   \[
-    A'_\mu A'^{\mu}=A_\mu A^\mu+2A^\mu\partial_\mu\chi+
-    \partial_\mu\chi\partial^\mu\chi
+    A'_\mu A'^{\mu}=A_\mu A^\mu-2A^\mu\partial_\mu\chi
+       +\partial_\mu\chi\partial^\mu\chi
   \]
-  一般不等于 $A_\mu A^\mu$，故 $A_\mu A^\mu$ 不规范不变。
+  一般不等于 $A_\mu A^\mu$，故后者不具有规范不变性。
 
-  \item 若 $A^\mu$ 是四矢量，则 $A_\mu A^\mu$ 是 Lorentz 标量；若 $F^{\mu\nu}$ 是二阶反对称张量，则
+  \item 纯洛伦兹变换下 $A'^\mu=\Lambda^\mu{}_{\nu}A^\nu$。
+  由 $\Lambda^{\mathsf T}\eta\Lambda=\eta$，
   \[
-    F'^{\mu\nu}=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}F^{\rho\sigma} .
+    A'_\mu A'^\mu=A_\mu A^\mu .
   \]
-  也就是说，$F^{\mu\nu}$ 的各分量会混合，但整体张量方程形式协变。
+  因而 $A_\mu A^\mu$ 是洛伦兹标量。场张量则按
+  \[
+    F'^{\mu\nu}=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}F^{\rho\sigma}
+  \]
+  变换，其六个独立分量通常改变；$F^{\mu\nu}$ 是二阶反对称张量，
+  不能把它的协变性理解为每个分量数值不变。
 
-  \item 对相对速度为 $\mathbf v$ 的 boost，把场分解为平行和垂直于 $\mathbf v$ 的部分：
+  \item 在上述约定下
+  $F^{0i}=-E_i/c$、$F^{ij}=-\epsilon_{ijk}B_k$。
+  设 $S'$ 相对 $S$ 沿 $+x$ 方向以速度 $v$ 运动，
+  $\beta=v/c$、$\gamma=(1-\beta^2)^{-1/2}$，则
+  $\Lambda^0{}_0=\Lambda^1{}_1=\gamma$、
+  $\Lambda^0{}_1=\Lambda^1{}_0=-\gamma\beta$。
+  张量变换给出
   \[
-    \mathbf E=\mathbf E_\parallel+\mathbf E_\perp,
-    \qquad
-    \mathbf B=\mathbf B_\parallel+\mathbf B_\perp .
-  \]
-  由 $F'^{\mu\nu}=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}F^{\rho\sigma}$ 可得
-  \[
-    \boxed{\mathbf E'_\parallel=\mathbf E_\parallel,
-    \qquad
-    \mathbf B'_\parallel=\mathbf B_\parallel,}
-  \]
-  \[
-    \boxed{\mathbf E'_\perp=\gamma(\mathbf E_\perp+\mathbf v\times\mathbf B),
-    \qquad
-    \mathbf B'_\perp=\gamma\left(\mathbf B_\perp-\frac{1}{c^2}\mathbf v\times\mathbf E\right)} .
-  \]
-  等价的完整形式为
-  \[
-    \mathbf E'=\gamma(\mathbf E+\mathbf v\times\mathbf B)
-    -\frac{\gamma^2}{\gamma+1}\frac{\mathbf v}{c^2}(\mathbf v\cdot\mathbf E),
+    F'^{01}=\gamma^2(1-\beta^2)F^{01}=F^{01},
+    \qquad F'^{23}=F^{23},
   \]
   \[
-    \mathbf B'=\gamma\left(\mathbf B-\frac1{c^2}\mathbf v\times\mathbf E\right)
-    -\frac{\gamma^2}{\gamma+1}\frac{\mathbf v}{c^2}(\mathbf v\cdot\mathbf B) .
+    F'^{02}=\gamma F^{02}-\gamma\beta F^{12}
+      =-\frac{\gamma}{c}(E_y-vB_z)=-\frac{E'_y}{c},
+  \]
+  \[
+    F'^{12}=-\gamma\beta F^{02}+\gamma F^{12}
+      =-\gamma\left(B_z-\frac{vE_y}{c^2}\right)=-B'_z .
+  \]
+  同法计算 $03$、$13$ 分量，得到
+  \[
+  \boxed{\begin{aligned}
+    E'_x&=E_x,& E'_y&=\gamma(E_y-vB_z),& E'_z&=\gamma(E_z+vB_y),\\
+    B'_x&=B_x,& B'_y&=\gamma(B_y+vE_z/c^2),&
+    B'_z&=\gamma(B_z-vE_y/c^2).
+  \end{aligned}}
+  \]
+  对任意方向的相对速度，按平行、垂直于 $\mathbf{v}$ 分解，可写成
+  \[
+    \boxed{\mathbf{E}'_\parallel=\mathbf{E}_\parallel,\quad
+    \mathbf{E}'_\perp=\gamma(\mathbf{E}_\perp+\mathbf{v}\times\mathbf{B}),}
+  \]
+  \[
+    \boxed{\mathbf{B}'_\parallel=\mathbf{B}_\parallel,\quad
+    \mathbf{B}'_\perp=\gamma\left(\mathbf{B}_\perp-\frac{\mathbf{v}\times\mathbf{E}}{c^2}\right).}
   \]
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[Liénard--Wiechert 势的推迟位置与关键导数]
-考虑运动点电荷的推迟时刻 $t_r$，定义
+\begin{question}
+$s$ 是参数化源轨迹的坐标时间，$\mathbf{v}(s)=\dd\mathbf{r}_q(s)/\dd s$。
+设点电荷轨迹 $\mathbf{r}_q(s)$ 连续可微且速率小于 $c$。对不在世界线上的观测事件 $(\mathbf{r},t)$，推迟时刻由 $t-t_r=|\mathbf{r}-\mathbf{r}_q(t_r)|/c$ 定义。若它存在，记
 \[
-  \mathbf R=\mathbf r-\mathbf r_q(t_r),
-  \qquad R=|\mathbf R|,
-  \qquad \mathbf n=\frac{\mathbf R}{R},
-  \qquad \boldsymbol\beta=\frac{\mathbf v(t_r)}{c},
-  \qquad \kappa=1-\mathbf n\cdot\boldsymbol\beta .
+  \mathbf{R}=\mathbf{r}-\mathbf{r}_q(t_r),
+  \qquad R=|\mathbf{R}|,
+  \qquad \mathbf{n}=\frac{\mathbf{R}}{R},
+  \qquad \boldsymbol{\beta}=\frac{\mathbf{v}(t_r)}{c},
+  \qquad \kappa=1-\mathbf{n}\cdot\boldsymbol{\beta} .
 \]
 \begin{enumerate}
-  \item 证明推迟位置只有一个。
+  \item 证明亚光速源的推迟位置至多一个；若源在整个过去存在且速率有统一上界 $v_{\max}<c$，证明它存在。说明仅有逐点亚光速能否保证存在。
   \item 求四个关键导数 $\nabla t_r$、$\partial t_r/\partial t$、$\nabla R$、$\partial R/\partial t$。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 推迟时刻由
+  \item 对固定的观测事件 $(\mathbf{r},t)$，令
   \[
-    t-t_r=\frac{|\mathbf r-\mathbf r_q(t_r)|}{c}
+    f(s)=t-s-\frac{|\mathbf{r}-\mathbf{r}_q(s)|}{c} .
   \]
-  决定。令
+  对任意 $s_1<s_2\le t$，三角不等式及亚光速条件给出
   \[
-    f(t_r)=t-t_r-\frac{|\mathbf r-\mathbf r_q(t_r)|}{c} .
+  \begin{aligned}
+  f(s_2)-f(s_1)
+  &\le -(s_2-s_1)+\frac{|\mathbf{r}_q(s_2)-\mathbf{r}_q(s_1)|}{c}\\
+  &\le -(s_2-s_1)+\frac{1}{c}\int_{s_1}^{s_2}|\mathbf{v}(s)|\,\dd s<0.
+  \end{aligned}
   \]
-  则
+  故 $f$ 严格递减，零点至多一个；此证明也适用于较早时刻源经过观察位置的情形。
+  若源在整个过去均存在，且有统一的速率上界 $|\mathbf{v}(s)|\le v_{\max}<c$，则
   \[
-    \frac{\dd{f}}{\dd{t_r}}
-    =-1+\frac{\mathbf n\cdot\mathbf v(t_r)}{c}
-    =-\kappa .
+    |\mathbf{r}-\mathbf{r}_q(s)|\le |\mathbf{r}-\mathbf{r}_q(t)|+v_{\max}(t-s),
   \]
-  对亚光速电荷，$|\mathbf n\cdot\boldsymbol\beta|<1$，故 $\kappa>0$，从而 $f(t_r)$ 单调递减。单调性保证推迟时刻至多一个；结合过去光锥与世界线的交点存在性，可知推迟位置唯一。
+  从而 $f(s)\to+\infty$（$s\to-\infty$），而 $f(t)\le0$；
+  介值定理保证零点存在。
 
-  \item 对定义式 $t-t_r=R/c$ 求空间梯度。$R$ 也通过 $t_r$ 依赖于 $\mathbf r$：
+  仅有每一有限时刻 $|\mathbf{v}|<c$，并不足以保证所有观测事件都有推迟位置。
+  例如 $x_q(s)=\sqrt{\ell^2+c^2s^2}$（$\ell>0$）、$y_q=z_q=0$
+  始终亚光速，但对原点的 $t=0$ 事件，
+  $-cs=\sqrt{\ell^2+c^2s^2}$ 无解。这说明存在性所需的条件不能由逐点亚光速替代。
+
+  \item 以下在 $R>0$、推迟时刻存在的区域求导，所有源量均在 $t_r$ 取值。
+  因为 $\partial R/\partial t_r=-\mathbf{n}\cdot\mathbf{v}$，固定 $t$ 求梯度有
   \[
-    -\nabla t_r=\frac1c\left(\mathbf n-c(\mathbf n\cdot\boldsymbol\beta)\nabla t_r\right).
+    \nabla R=\mathbf{n}-(\mathbf{n}\cdot\mathbf{v})\nabla t_r,
+    \qquad-\nabla t_r=\frac{\nabla R}{c} .
   \]
-  整理得
+  消去 $\nabla R$ 得
   \[
-    \boxed{\nabla t_r=-\frac{\mathbf n}{c\kappa}} .
+    \boxed{\nabla t_r=-\frac{\mathbf{n}}{c\kappa}},\qquad
+    \boxed{\nabla R=\frac{\mathbf{n}}{\kappa}} .
   \]
-  对时间求导：
+  固定 $\mathbf{r}$ 对时间求导，则
   \[
-    1-\frac{\partial t_r}{\partial t}
-    =-\mathbf n\cdot\boldsymbol\beta\frac{\partial t_r}{\partial t},
+    \frac{\partial R}{\partial t}
+       =-c(\mathbf{n}\cdot\boldsymbol{\beta})\frac{\partial t_r}{\partial t},
+    \qquad 1-\frac{\partial t_r}{\partial t}
+       =\frac{1}{c}\frac{\partial R}{\partial t} .
   \]
-  所以
+  因而
   \[
-    \boxed{\frac{\partial t_r}{\partial t}=\frac1\kappa} .
+    \boxed{\frac{\partial t_r}{\partial t}=\frac{1}{\kappa}},\qquad
+    \boxed{\frac{\partial R}{\partial t}
+       =-\frac{c\,\mathbf{n}\cdot\boldsymbol{\beta}}{\kappa}} .
   \]
-  再由 $R=c(t-t_r)$ 立刻得到
-  \[
-    \boxed{\nabla R=\frac{\mathbf n}{\kappa}},
-    \qquad
-    \boxed{\frac{\partial R}{\partial t}=-\frac{c\,\mathbf n\cdot\boldsymbol\beta}{\kappa}} .
-  \]
-  这些导数全部在推迟时刻处取值，是推导 Liénard--Wiechert 场的核心步骤。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[带电粒子在电磁场中的 Lagrangian]
+\begin{question}
+$\mathbf{v}=\dot{\mathbf{r}}$、$\gamma=(1-v^2/c^2)^{-1/2}$。$i,j=1,2,3$ 标记空间分量。
+一个静质量为 $m>0$、带符号电荷为 $q$ 的经典点粒子，在给定光滑电磁势 $\varphi(\mathbf{r},t),\mathbf{A}(\mathbf{r},t)$ 中运动，$|\mathbf{v}|<c$，忽略自身辐射反作用。
 \begin{enumerate}
-  \item 写出带电粒子在电磁场中的 Lagrangian，并描述其在 Lorentz 变换下的性质。
-  \item 用 Euler--Lagrange 方程求运动方程。
+  \item 写出带电粒子在电磁场中的拉格朗日量，并描述其在洛伦兹变换下的性质。
+  \item 用欧拉—拉格朗日方程求运动方程。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 相对论带电粒子的作用量为
+  \item 对质量 $m$、带符号电荷 $q$ 的粒子，
   \[
-    S=\int\left[-mc^2\sqrt{1-\frac{v^2}{c^2}}-q\varphi+q\mathbf v\cdot\mathbf A\right]\dd{t} .
+    \boxed{L=-mc^2\sqrt{1-v^2/c^2}-q\varphi+q\mathbf{v}\cdot\mathbf{A}} .
   \]
-  因而 Lagrangian 为
+  取 $A_\mu=(\varphi/c,-\mathbf{A})$，其作用量为
   \[
-    \boxed{L=-mc^2\sqrt{1-\frac{v^2}{c^2}}-q\varphi+q\mathbf v\cdot\mathbf A} .
+    S=-mc\int\dd s-q\int A_\mu\dd x^\mu,
+    \qquad \dd s=c\dd t\sqrt{1-v^2/c^2} .
   \]
-  其四维形式为
-  \[
-    S=-mc\int\dd{s}+q\int A_\mu\dd{x^\mu} .
-  \]
-  第一项是固有时长度，第二项是四矢量收缩，因此作用量是 Lorentz 标量。
+  两个积分都是洛伦兹标量，因此 $S'=S$，且同一段世界线上
+  $L'\dd t'=L\dd t$；$L$ 本身一般不是洛伦兹标量。
 
-  \item 先求正则动量
+  \item 正则动量为 $P_i=\gamma m v_i+qA_i$，这里 $A_i$ 表示三维矢势的分量。
+  在求 $\partial L/\partial x_i$ 时将速度作为独立变量固定，故
   \[
-    \frac{\partial L}{\partial\mathbf v}=\gamma m\mathbf v+q\mathbf A .
+    \frac{\dd}{\dd t}(\gamma m v_i+qA_i)
+      =-q\partial_i\varphi+q\sum_jv_j\partial_i A_j .
   \]
-  Euler--Lagrange 方程给出
+  沿轨迹有 $\dd A_i/\dd t=\partial_t A_i+\sum_jv_j\partial_jA_i$，从而
   \[
-    \frac{\dd{}}{\dd{t}}(\gamma m\mathbf v+q\mathbf A)
-    =-q\nabla\varphi+q\nabla(\mathbf v\cdot\mathbf A) .
+    \frac{\dd(\gamma m v_i)}{\dd t}
+      =q\left[-\partial_i\varphi-\partial_t A_i
+        +\sum_jv_j(\partial_iA_j-\partial_jA_i)\right] .
   \]
-  展开全导数并使用恒等式
+  方括号的最后一项等于 $[\mathbf{v}\times(\nabla\times\mathbf{A})]_i$，因此
   \[
-    \nabla(\mathbf v\cdot\mathbf A)- (\mathbf v\cdot\nabla)\mathbf A
-    =\mathbf v\times(\nabla\times\mathbf A)
-  \]
-  得
-  \[
-    \frac{\dd{}}{\dd{t}}(\gamma m\mathbf v)
-    =q\left(-\nabla\varphi-\frac{\partial\mathbf A}{\partial t}
-    +\mathbf v\times(\nabla\times\mathbf A)\right).
-  \]
-  即
-  \[
-    \boxed{\frac{\dd{}}{\dd{t}}(\gamma m\mathbf v)=q(\mathbf E+\mathbf v\times\mathbf B)} .
+    \boxed{\frac{\dd(\gamma m\mathbf{v})}{\dd t}
+       =q(\mathbf{E}+\mathbf{v}\times\mathbf{B})} .
   \]
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[光子与静止电子碰撞形成 $\mu$ 子]
-光子与静止电子碰撞形成一个 $\mu$ 子。电子质量为 $m$，$\mu$ 子质量为 $M$，且 $m<M$。
+\begin{question}
+各粒子四动量按 $(E/c,\mathbf{p})$ 定义，平方取闵氏内积。
+假设光子与静止电子碰撞形成单个 $\mu^-$ 子，只研究这一假想过程的能量与动量关系。电子质量为 $m$，$\mu$ 子质量为 $M$，且 $0<m<M$。两问的速度均相对于初始电子静止的实验室系。
 \begin{enumerate}
   \item 求 $\mu$ 子的速度，并给出光子能量需要满足的条件。
   \item $\mu$ 子在运动过程中衰变为反电子中微子、$\mu$ 子中微子和电子。中微子质量不计，求电子最大的运动速度。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 设入射光子能量为 $E_\gamma$。初态四动量平方为
+  \item 取光子沿 $+x$ 方向，能量为 $E_\gamma$。
+  初态四动量平方与末态 $\mu$ 子的四动量平方相等，给出
   \[
-    s=(p_e+k)^2=m^2c^4+2mc^2E_\gamma .
+    (p_e+k)^2=m^2c^2+2mE_\gamma=M^2c^2 .
   \]
-  若末态只有一个质量为 $M$ 的粒子，则必须有
-  \[
-    s=M^2c^4 .
-  \]
-  因此光子能量不是任意的，而必须满足
+  因而对于只有一个粒子的末态，光子能量必须恰好满足
   \[
     \boxed{E_\gamma=\frac{M^2-m^2}{2m}c^2} .
   \]
-  末态总能量为 $mc^2+E_\gamma$，动量为 $E_\gamma/c$，故 $\mu$ 子速度为
+  末态能量为 $mc^2+E_\gamma$、动量为 $E_\gamma/c$，所以
   \[
-    \beta_\mu=\frac{V_\mu}{c}=\frac{pc}{E}
-    =\frac{E_\gamma}{E_\gamma+mc^2}
-    =\boxed{\frac{M^2-m^2}{M^2+m^2}} .
+    \boxed{V_\mu=c\,\frac{M^2-m^2}{M^2+m^2}}
   \]
+  且方向与入射光子相同。
 
-  \item 在 $\mu$ 子静止系中，为使电子能量最大，两个质量为零的中微子应同向带走动量，等效为一个零质量系统。于是两体运动学给出
+  \item 令 $\beta_\mu=V_\mu/c$、$\gamma_\mu=(1-\beta_\mu^2)^{-1/2}$，星号表示 $\mu$ 子静止系的量，$\theta^*$ 为该系电子动量与 $+x$ 的夹角。在 $\mu$ 子静止系，用 $m_{\nu\nu}$ 表示两中微子体系的不变质量。
+  在该系中 $p_{\nu\nu}=p_\mu-p_e$，两边平方有
+$m_{\nu\nu}^2c^2=M^2c^2+m^2c^2-2ME_e^*$，因此
   \[
-    E_e^*=\frac{M^2+m^2}{2M}c^2,
-    \qquad
-    p_e^*=\frac{M^2-m^2}{2M}c .
+    E_e^*=\frac{M^2+m^2-m_{\nu\nu}^2}{2M}c^2 .
   \]
-  因而
+  两个无质量中微子同向时 $m_{\nu\nu}=0$，电子达到能谱端点
   \[
-    \beta_e^* =\frac{p_e^*c}{E_e^*}
-    =\frac{M^2-m^2}{M^2+m^2} .
+    E_{e,\max}^*=\frac{M^2+m^2}{2M}c^2,\qquad
+    p_{e,\max}^*=\frac{M^2-m^2}{2M}c,
+    \qquad \beta_{e,\max}^*=\frac{M^2-m^2}{M^2+m^2}=\beta_\mu .
   \]
-  要使实验室系电子速度最大，电子在 $\mu$ 子静止系中应沿 $\mu$ 子运动方向发射。速度合成给出
+  实验室系电子能量为
+  $E_e=\gamma_\mu(E_e^*+\beta_\mu c p_e^*\cos\theta^*)$。
+  它在 $\cos\theta^*=1$ 且 $E_e^*=E_{e,\max}^*$ 时最大，电子速率也同时最大。
+  用共线速度合成，
   \[
-    \beta_{e,\max}=\frac{\beta_e^*+\beta_\mu}{1+\beta_e^*\beta_\mu} .
+    \boxed{v_{e,\max}
+      =c\frac{2\beta_\mu}{1+\beta_\mu^2}
+      =c\frac{M^4-m^4}{M^4+m^4}} .
   \]
-  因为二者相等，记为 $\beta=(M^2-m^2)/(M^2+m^2)$，则
-  \[
-    \boxed{\frac{v_{e,\max}}{c}=\frac{2\beta}{1+\beta^2}
-    =\frac{M^4-m^4}{M^4+m^4}} .
-  \]
+  对 $M>m>0$，有 $V_\mu<v_{e,\max}<c$。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[经典氢原子寿命]
-用原子的行星模型估算氢原子的寿命。
+\begin{question}
+$r$ 为瞬时轨道半径，点表示时间导数；$\rho,\mathbf{J}$ 为总电荷和电流密度。$i,j,k$ 是求和的空间分量指标，$a$ 在离散源求和中标记粒子。
+真空中，用原子的经典行星模型估算氢原子的辐射塌缩寿命。固定原子核电荷为 $+q$，$q>0$、$m>0$、$r_0>0$。
 \begin{enumerate}
-  \item 一个电子绕固定原子核作圆周运动，电子电荷量大小为 $q$，质量为 $m$，圆轨道初始半径为 $r_0$。分析电子辐射特征并求寿命。
-  \item 若电子云等效分裂为两个电荷量大小为 $q/2$、质量为 $m/2$ 的粒子，原子核固定且始终在两个粒子连线中点处，圆轨道初始半径仍为 $r_0$，分析辐射特征并讨论寿命。
+  \item 一个电子绕固定原子核作圆周运动，电子电荷量大小为 $q$，质量为 $m$，圆轨道初始半径为 $r_0$。采用非相对论准圆轨道缓慢收缩模型，分析电子辐射特征，并将该近似外推至零半径估算寿命。
+  \item 若将负电荷分成两个电荷量大小为 $q/2$、质量为 $m/2$ 的粒子，原子核固定且始终在两个粒子连线中点处，圆轨道初始半径仍为 $r_0$，计入两负电荷间的静电斥力，沿用准圆轨道缓慢收缩近似，分析最低非零多极辐射并估算寿命。
 \end{enumerate}
 \begin{solution}
+记 $k_e=1/(4\pi\epsilon_0)$。
 \begin{enumerate}
-  \item 圆轨道由库仑力提供向心力：
+  \item 电子电荷为 $-q$。向心力条件、加速度及轨道机械能分别为
   \[
-    \frac{q^2}{4\pi\varepsilon_0r^2}=\frac{mv^2}{r} .
+    mv^2=\frac{k_eq^2}{r},\qquad
+    a=\frac{k_eq^2}{mr^2},\qquad E=-\frac{k_eq^2}{2r} .
   \]
-  因而加速度大小为
+  将加速度代入拉莫尔公式，得到
   \[
-    a=\frac{v^2}{r}=\frac{q^2}{4\pi\varepsilon_0mr^2} .
+    P_1=\frac{2k_eq^2a^2}{3c^3}
+       =\frac{2k_e^3q^6}{3m^2c^3r^4} .
   \]
-  非相对论 Larmor 公式给出
+  由 $\dot E=-P_1$，
   \[
-    P=\frac{q^2a^2}{6\pi\varepsilon_0c^3}
-    =\frac{q^6}{96\pi^3\varepsilon_0^3m^2c^3r^4} .
+    \frac{k_eq^2}{2r^2}\dot r=-P_1,
+    \qquad \dot r=-\frac{4k_e^2q^4}{3m^2c^3r^2} .
   \]
-  圆轨道总机械能为
+  将此近似外推至 $r=0$，得到经典塌缩时间
   \[
-    E=\frac12mv^2-\frac{q^2}{4\pi\varepsilon_0r}
-    =-\frac{q^2}{8\pi\varepsilon_0r} .
+    \boxed{\tau_1=\frac{m^2c^3r_0^3}{4k_e^2q^4}
+      =\frac{4\pi^2\epsilon_0^2m^2c^3r_0^3}{q^4}} .
   \]
-  能量损失满足
-  \[
-    -\frac{\dd{E}}{\dd{t}}=P .
-  \]
-  又
-  \[
-    \frac{\dd{E}}{\dd{r}}=\frac{q^2}{8\pi\varepsilon_0r^2},
-  \]
-  所以
-  \[
-    \frac{\dd{r}}{\dd{t}}
-    =-\frac{q^4}{12\pi^2\varepsilon_0^2m^2c^3}\frac1{r^2} .
-  \]
-  从 $r_0$ 螺旋坠落到 $0$ 的时间为
-  \[
-    \boxed{\tau=\frac{4\pi^2\varepsilon_0^2m^2c^3r_0^3}{q^4}} .
-  \]
-  辐射特征上，电子作圆周运动，其电偶极矩等幅旋转，辐射频率为轨道角频率。
+  电偶极矩 $\mathbf{p}=-q\mathbf{r}$ 以轨道频率旋转，周期平均的角分布
+  正比于 $1+\cos^2\theta$（$\theta$ 从转轴量起）。
+  收缩时 $\omega\propto r^{-3/2}$、$P_1\propto r^{-4}$，辐射逐渐增强。
+  在非常小的半径处非相对论和缓慢收缩近似会失效；该时间是经典模型的估计，
+  其主要贡献来自初始的大半径阶段。
 
-  \item 两个等电荷粒子始终位于核的两侧，若位置为 $\mathbf r$ 与 $-\mathbf r$，则总电偶极矩为
+  \item 两粒子电荷均为 $-q/2$、位置分别为 $\mathbf{r}$ 与 $-\mathbf{r}$，故
   \[
-    \mathbf p=\frac{q}{2}\mathbf r+\frac{q}{2}(-\mathbf r)=0 .
+    \mathbf{p}=-\frac{q}{2}\mathbf{r}-\frac{q}{2}(-\mathbf{r})=0 .
   \]
-  因此主导的电偶极辐射相消。两个粒子的磁偶极矩在匀速圆周运动中为常量，也不产生磁偶极辐射。在最低偶极辐射近似下，该构型不辐射，经典寿命为
+  瞬时圆轨道的磁偶极矩 $\mathbf{m}=-q\omega r^2\hat{\mathbf{z}}/2$ 为常量，
+  也无轨道频率的磁偶极辐射。最低非零辐射来自电四极矩，频率为 $2\omega$。
+
+  两粒子间的静电斥力也参与向心力平衡。每个粒子满足
   \[
-    \boxed{\tau_{\rm dipole}=\infty} .
+    \frac{m}{2}r\omega^2=\frac{k_eq^2}{2r^2}-\frac{k_eq^2}{16r^2}
+      =\frac{7k_eq^2}{16r^2} .
   \]
-  电四极等高阶辐射会给出更小的能量损失；在本题的偶极近似中，关键物理是两个等幅反相电偶极的相干相消。
+  记 $a_0=7k_eq^2/8$，则 $\omega^2=a_0/(mr^3)$。
+  两个粒子的总势能为 $-k_eq^2/r+k_eq^2/(8r)=-a_0/r$，
+  所以总机械能仍可写成 $E_2=-a_0/(2r)$。
+
+  使用四极矩定义
+  \[
+    Q_{ij}=\sum_aq_a(3x_{a,i}x_{a,j}-r_a^2\delta_{ij})
+      =-q(3r_ir_j-r^2\delta_{ij}),
+  \]
+  为确定这一四极矩定义对应的辐射系数，从远区推迟矢势展开一阶源位置：
+  \[
+  A_i(R\mathbf{n},t)=\frac{\mu_0}{4\pi R}\left[
+    \int J_i(\mathbf{x},t_R)\dd V+\frac{n_j}{c}\int x_j\dot J_i(\mathbf{x},t_R)\dd V+\cdots\right],
+  \qquad t_R=t-R/c.
+  \]
+  令 $M_{ij}=\int\rho x_ix_j\dd V$。连续性方程与分部积分给出
+  $\dot M_{ij}=\int(x_iJ_j+x_jJ_i)\dd V$，所以第二项的对称部分为
+  $n_j\ddot M_{ij}/(2c)$；反对称部分对应磁偶极矩的导数，在当前瞬时圆轨道近似下为零。
+  第一项由 $\int\mathbf{J}\dd V=\dot{\mathbf{p}}=0$ 消失。
+  远区标势梯度只贡献法向的 $1/R$ 项，故横向辐射电场由 $-\partial_t\mathbf{A}$ 的横向投影决定。
+  用 $M_{ij}=(Q_{ij}+M_{kk}\delta_{ij})/3$，迹项投影后也消失，得到
+  \[
+  \mathbf{E}_Q=\frac{\mu_0}{24\pi cR}
+  \mathbf{n}\times[\mathbf{n}\times(\dddot Q\,\mathbf{n})]
+  =\frac{k_e}{6c^3R}\mathbf{n}\times[\mathbf{n}\times(\dddot Q\,\mathbf{n})].
+  \]
+  对任意对称无迹矩阵 $T$，球面的二阶、四阶方向平均分别为
+  \[
+  \int n_in_j\dd\Omega=\frac{4\pi}{3}\delta_{ij},\qquad
+  \int n_in_jn_kn_l\dd\Omega
+  =\frac{4\pi}{15}(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}).
+  \]
+  这些系数由旋转对称性和 $\sum_i n_i^2=1$ 逐次缩并确定。
+  因而
+  \[
+  \int[|T\mathbf{n}|^2-(\mathbf{n}\cdot T\mathbf{n})^2]\dd\Omega
+  =\left(\frac{4\pi}{3}-\frac{8\pi}{15}\right)\sum_{ij}T_{ij}^2
+  =\frac{4\pi}{5}\sum_{ij}T_{ij}^2.
+  \]
+  将 $T=\dddot Q$ 代入 $P_Q=\epsilon_0cR^2\int E_Q^2\dd\Omega$，便得
+  \[
+  P_Q=\frac{k_e}{180c^5}\sum_{i,j}(\dddot Q_{ij})^2.
+  \]
+  令 $\mathbf{r}=r(\cos\omega t,\sin\omega t,0)$，
+  $Q_{xx}$、$Q_{yy}$ 的振荡项分别为
+  $-3qr^2\cos2\omega t/2$、$3qr^2\cos2\omega t/2$，
+  $Q_{xy}=Q_{yx}=-3qr^2\sin2\omega t/2$。因此
+  \[
+    \sum_{ij}(\dddot Q_{ij})^2=288q^2r^4\omega^6,\qquad
+    P_Q=\frac{8k_eq^2r^4\omega^6}{5c^5}
+       =\frac{8k_eq^2a_0^3}{5m^3c^5r^5} .
+  \]
+  若观测方向与转轴夹角为 $\theta$，记 $C=12qr^2\omega^3$，则
+  \[
+  \dddot Q=C\begin{pmatrix}-\sin2\omega t&\cos2\omega t&0\\
+  \cos2\omega t&\sin2\omega t&0\\0&0&0\end{pmatrix}.
+  \]
+  所以 $|\dddot Q\,\mathbf{n}|^2=C^2\sin^2\theta$，
+  $\langle(\mathbf{n}\cdot\dddot Q\,\mathbf{n})^2\rangle=C^2\sin^4\theta/2$。
+  相减得到
+  \[
+    \left\langle|\dddot Q\,\mathbf{n}|^2
+      -(\mathbf{n}\cdot\dddot Q\,\mathbf{n})^2\right\rangle
+      =72q^2r^4\omega^6\sin^2\theta(1+\cos^2\theta),
+  \]
+  因而周期平均角分布为
+  \[
+    \boxed{\frac{\dd\langle P_Q\rangle}{\dd\Omega}
+      =\frac{k_eq^2r^4\omega^6}{2\pi c^5}
+        \sin^2\theta(1+\cos^2\theta)}.
+  \]
+  辐射沿转轴为零，在轨道平面内最强。
+  能量平衡给出
+  \[
+    \dot r=-\frac{16k_eq^2a_0^2}{5m^3c^5r^3}
+      =-\frac{49k_e^3q^6}{20m^3c^5r^3},
+    \qquad
+    \boxed{\tau_Q=\frac{5m^3c^5r_0^4}{49k_e^3q^6}} .
+  \]
+  在只保留电偶极辐射的近似中寿命为无穷大，计入四极辐射后则为上述有限值。
+  保留粒子间斥力时
+  \[
+    \frac{\tau_Q}{\tau_1}
+      =\frac{20}{49}\frac{mc^2r_0}{k_eq^2}\gg1
+  \]
+  （非相对论初始轨道），说明对称构型能显著延长经典寿命，但不能使其稳定。
 \end{enumerate}
 \end{solution}
 \end{question}

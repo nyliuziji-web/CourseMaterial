@@ -1,0 +1,127 @@
+\heading{高等数学A（II）-common-模拟题3-期中}
+
+\begin{question}
+定义 $f(0,0)=0$，对 $(x,y)\ne(0,0)$ 定义 $f(x,y)=x^2y/(x^2+y^2)$。
+\begin{enumerate}
+\item 判断原点连续性并求两个偏导数。
+\item 求原点沿任意单位向量 $\mathbf{v}=(\cos\theta,\sin\theta)$ 的方向导数，判断函数在原点是否可微。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 有 $|f(x,y)|\le|y|\le\sqrt{x^2+y^2}\to0$，故原点连续。坐标轴上函数恒为零，因此 $f_x(0,0)=f_y(0,0)=0$。
+\item 按两侧差商定义，$f(t\mathbf{v})/t=\cos^2\theta\sin\theta$，故该值就是方向导数。若原点可微，其微分由两个零偏导组成，所有方向导数都应为零；但 $\theta=\pi/4$ 时方向导数为 $1/(2\sqrt2)$。因此原点不可微。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设实函数 $Q(x,y)=x^2+2xy+3y^2$。
+\begin{enumerate}
+\item 求其在单位圆 $x^2+y^2=1$ 上的最大、最小值及全部取值点。
+\item 改为闭圆盘 $x^2+y^2\le1$，求全部全局最大点与最小点，说明内部驻点是否遗漏。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 约束驻点满足 $\left(\begin{smallmatrix}1&1\\1&3\end{smallmatrix}\right)(x,y)^{\mathsf T}=\lambda(x,y)^{\mathsf T}$。行列式 $(1-\lambda)(3-\lambda)-1=0$ 给出 $\lambda_\pm=2\pm\sqrt2$，并有 $y=(1\pm\sqrt2)x$。归一化后取值点为
+\[(x,y)=\pm\frac{(1,1\pm\sqrt2)}{\sqrt{1+(1\pm\sqrt2)^2}}.\]
+内层符号取正对应最大值 $2+\sqrt2$，取负对应最小值 $2-\sqrt2$；每支外层正负分别给出两个点。
+\item 矩阵两个本征值均为正，所以 $Q\ge(2-\sqrt2)(x^2+y^2)$，只在原点为零。内部驻点由非奇异线性方程 $\nabla Q=0$ 也唯一给出原点。最大值由径向二次齐次性在边界取得，仍为 $2+\sqrt2$，最大点为第 (a) 问正支的两个点；最小值为 $0$，唯一最小点为原点。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+第一象限内区域 $D$ 由 $1\le xy\le4$、$1\le y/x\le9$ 定义。
+\begin{enumerate}
+\item 作 $u=xy,v=y/x$，求逆变换、Jacobian 及 $D$ 的面积。
+\item 计算 $\iint_D(x^2+y^2)\dd x\dd y$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 第一象限消除根号符号歧义，$x=\sqrt{u/v}$、$y=\sqrt{uv}$。正向变换行列式为 $\partial(u,v)/\partial(x,y)=2y/x=2v$，所以 $\dd x\dd y=\dd u\dd v/(2v)$。矩形范围为 $1\le u\le4$、$1\le v\le9$，面积为 $\int_1^4\dd u\int_1^9\dd v/(2v)=3\ln3$。
+\item 有 $x^2+y^2=u(v+v^{-1})$，故
+\[\iint_D(x^2+y^2)\dd x\dd y=\frac{1}{2}\int_1^4u\dd u\int_1^9(1+v^{-2})\dd v
+=\frac{1}{2}\cdot\frac{15}{2}\cdot\frac{80}{9}=\frac{100}{3}.\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $R>a>0$，立体 $\Omega$ 为球 $x^2+y^2+z^2\le R^2$ 与圆柱 $x^2+y^2\le a^2$ 的交集。
+\begin{enumerate}
+\item 用柱坐标给出积分限并计算体积。
+\item 计算二阶矩 $I_z=\iiint_\Omega z^2\dd V$，再求 $a\to R^-$ 的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $x=r\cos\theta$、$y=r\sin\theta$，$\dd V=r\dd r\dd\theta\dd z$，范围为 $0\le r\le a$、$0\le\theta\le2\pi$、$-\sqrt{R^2-r^2}\le z\le\sqrt{R^2-r^2}$。因此
+\[V=4\pi\int_0^ar\sqrt{R^2-r^2}\dd r=\frac{4\pi}{3}\left[R^3-(R^2-a^2)^{3/2}\right].\]
+\item 先积 $z$ 得 $2(R^2-r^2)^{3/2}/3$，从而
+\[I_z=\frac{4\pi}{3}\int_0^ar(R^2-r^2)^{3/2}\dd r
+=\frac{4\pi}{15}\left[R^5-(R^2-a^2)^{5/2}\right].\]
+$a\to R^-$ 时交集恢复整个球，所求极限为 $4\pi R^5/15$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $\mathbf{r}=(x,y,z)$，$r=|\mathbf{r}|$，向量场 $\mathbf{F}=\mathbf{r}/r^3$ 定义在 $r>0$。球面 $S$ 的球心为 $(b,0,0)$、半径为 $R>0$，取外法向，其中 $b\ge0$ 且 $b\ne R$。
+\begin{enumerate}
+\item 分别计算 $b<R$ 与 $b>R$ 时的通量，说明为什么不能对包含原点的球直接使用零散度。
+\item 令 $\mathbf{F}_\epsilon=\mathbf{r}/(r^2+\epsilon^2)^{3/2}$，$\epsilon>0$。计算其散度及穿过原点为心、半径 $R$ 的球面的通量，求 $\epsilon\to0^+$ 的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $r>0$，$\nabla\cdot\mathbf{F}=3r^{-3}-3r^{-5}(x^2+y^2+z^2)=0$。若 $b>R$，闭球内无奇点，Gauss 公式给出通量零。若 $b<R$，挖去原点周围半径 $\eta<R-b$ 的小球；挖孔区域的内边界法向为 $-\hat{\mathbf{r}}$，其通量为 $-4\pi$。区域内散度为零，所以外球面通量为 $4\pi$。直接在含原点的整球上使用该公式会违反场在闭区域内可微的条件。
+\item 直接微分得 $\nabla\cdot\mathbf{F}_\epsilon=3\epsilon^2/(r^2+\epsilon^2)^{5/2}$。球面上法向分量恒为 $R/(R^2+\epsilon^2)^{3/2}$，故通量为 $4\pi R^3/(R^2+\epsilon^2)^{3/2}\to4\pi$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取 $a,b,c>0$ 和实数 $\alpha$，曲面 $S$ 是椭圆抛物面片 $z=c(1-x^2/a^2-y^2/b^2)$，$x^2/a^2+y^2/b^2\le1$，取上侧法向。其边界 $C$ 按与该法向一致的方向定向，向量场 $\mathbf{F}=(-y/2,x/2,\alpha xy)$。
+\begin{enumerate}
+\item 直接参数化 $C$，计算 $\oint_C\mathbf{F}\cdot\dd\mathbf{r}$。
+\item 在曲面上显式计算 $\iint_S(\nabla\times\mathbf{F})\cdot\mathbf{n}\dd S$，说明它为何与 $c,\alpha$ 无关。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 上侧法向对应从正 $z$ 轴看逆时针，故可取 $x=a\cos t$、$y=b\sin t$、$z=0$，$0\le t\le2\pi$。有 $\dd z=0$，所以
+\[\oint_C\mathbf{F}\cdot\dd\mathbf{r}=\frac{1}{2}\int_0^{2\pi}(ab\sin^2t+ab\cos^2t)\dd t=\pi ab.\]
+\item 旋度为 $(\alpha x,-\alpha y,1)$，上向有向面积元为 $(2cx/a^2,2cy/b^2,1)\dd x\dd y$，因此积分化为
+\[\iint_D\left[1+2\alpha c\left(\frac{x^2}{a^2}-\frac{y^2}{b^2}\right)\right]\dd x\dd y.\]
+令 $x=a r\cos t$、$y=b r\sin t$，Jacobian 为 $ab r$。两种平方项的积分均为 $\pi ab/4$，恰好抵消，只剩面积 $\pi ab$，与直接线积分一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+圆锥面片 $S$ 定义为 $\mathbf{r}(r,\theta)=(r\cos\theta,r\sin\theta,kr)$，$a\le r\le b$、$0\le\theta\le2\pi$，其中 $0<a<b$、$k>0$；法向取 $z$ 分量为正的一侧。
+\begin{enumerate}
+\item 求面积元，并计算 $\iint_S z\dd S$。
+\item 求向量场 $\mathbf{F}=(x,y,0)$ 穿过该定向曲面片的通量，解释面积积分与通量积分的符号为何不同。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两个切向量为 $(\cos\theta,\sin\theta,k)$ 和 $(-r\sin\theta,r\cos\theta,0)$，叉积为 $(-kr\cos\theta,-kr\sin\theta,r)$，其长度为 $r\sqrt{1+k^2}$。因此
+\[\iint_Sz\dd S=2\pi k\sqrt{1+k^2}\int_a^br^2\dd r
+=\frac{2\pi k\sqrt{1+k^2}}{3}(b^3-a^3).\]
+\item 场与有向面积元的点积是 $-kr^2\dd r\dd\theta$，故通量为 $-2\pi k(b^3-a^3)/3$。所取上侧法向的水平分量朝向轴，而 $\mathbf{F}$ 的水平分量朝外，故通量为负；第 (a) 问的被积标量 $z$ 和无向面积元均为正。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+给定实参数 $p,q,r>0$，在闭三角形单纯形 $x,y,z\ge0$、$x+y+z=1$ 上求函数 $f=x^p y^q z^r$ 的极值，边界上按连续延拓取值。
+\begin{enumerate}
+\item 求全局最大值和唯一最大点，证明内部驻点确为唯一全局最大点。
+\item 求全部最小点，并讨论 $r\to0^+$ 时最大点与最大值的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 边界上至少一个坐标为零，故 $f=0$；内部为正。内部最大化等价于最大化 $p\ln x+q\ln y+r\ln z$。拉格朗日方程为 $p/x=q/y=r/z=\lambda$，由约束得 $\lambda=s:=p+q+r$。因此唯一最大点是 $(p/s,q/s,r/s)$，最大值为 $p^pq^qr^r/s^s$。对数函数的 Hessian 是负定对角矩阵 $\diag(-p/x^2,-q/y^2,-r/z^2)$，在约束平面的任意非零切向量上也负定；故其严格凹性保证唯一性和全局最大性。
+\item 内部 $f>0$，边界 $f=0$，所以最小值为零，全部边界点都是最小点。因 $r\ln r\to0$，有 $r^r\to1$；于是最大点趋于 $(p/(p+q),q/(p+q),0)$，最大值趋于 $p^pq^q/(p+q)^{p+q}$。极限最大点落在边界，但每个严格正的 $r$ 对应最大点都在内部。
+\end{enumerate}
+\end{solution}
+\end{question}
+

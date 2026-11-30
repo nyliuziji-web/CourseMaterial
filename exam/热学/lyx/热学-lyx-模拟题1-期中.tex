@@ -1,136 +1,209 @@
-﻿\heading{热学-lyx-模拟题1-期中}
+\heading{热学-lyx-模拟题1-期中}
 
+\Needspace{7\baselineskip}
 
-\textbf{一、简答题}
 \begin{question}
-写出重力场中处于热平衡的稀薄理想气体数密度分布 $n(z)$，并求单个分子的平均势能。
+\begin{enumerate}
+\item 
+均匀重力场中，温度恒定为 $T>0$ 的稀薄理想气体占据横截面恒定的无限高柱 $z\ge0$。分子质量为 $m$，重力加速度为 $g$，以 $z=0$ 为势能零点，底部数密度为 $n_0$。求数密度随高度的分布及每个分子的平均重力势能。
+\item 求单分子重力势能的方差，并求仅由重力势能贡献的单分子热容。
+\end{enumerate}
 \begin{solution}
-
-Boltzmann 分布给出
+\begin{enumerate}
+\item 局地压强 $p=n\kB T$ 满足静力平衡 $\dd p/\dd z=-mgn$；定温积分并用 $n(0)=n_0$，给出 $n(z)=n_0\ee^{-mgz/(\kB T)}$。归一化高度密度为
 \[
- n(z)=n_0 \ee^{-mgz/(k_BT)}.
+f(z)=\frac{mg}{\kB T}\ee^{-mgz/(\kB T)},\qquad z\ge0.
 \]
-归一化后的概率密度可写为
+记单粒子势能为 $U=mgz$，令无量纲变量 $x=mgz/(\kB T)$，则
 \[
- f(z)=\frac{mg}{k_BT}\ee^{-mgz/(k_BT)},\qquad z>0.
+\langle U\rangle=\int_0^\infty mgz f(z)\,\dd z
+=\kB T\int_0^\infty x\ee^{-x}\dd x=\kB T.
 \]
-故平均势能
+\item 由上问的指数密度，$\langle U^2\rangle=(\kB T)^2\int_0^\infty x^2\ee^{-x}\dd x=2(\kB T)^2$，这里两次分部积分给出积分值 $2$。因此
 \[
-\langle U\rangle=\int_0^{\infty}mgz\,f(z)\,dz=k_BT.
+\Var U=(\kB T)^2,\qquad
+c_g=\frac{\dd\langle U\rangle}{\dd T}=\kB.
 \]
+$c_g$ 是平衡高度重新分布所产生的势能热容。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-说明为什么等温大气中上升的理想气球所受浮力与高度无关。
+\begin{enumerate}
+\item $z$ 为向上高度，$p(z),V(z)$ 为局地气压与气球体积，$F_b$ 为浮力大小。
+气球内为固定物质的量的理想气体，与等温大气始终保持相同温度 $T$。大气视为理想气体，气球尺寸远小于大气压强标高。忽略膜造成的内外压差，大气摩尔质量 $\mu$ 和重力加速度 $g$ 均为常量。已知初始气压、体积为 $p_0,V_0$，证明气球上升时所受浮力不随高度变化。
+\item 另考虑内部气体作可逆绝热变化的密封气球：初态仍为 $p_0,V_0,T$，内部气体的绝热指数为常量 $\gamma>1$，外部大气仍等温。保持内外压强相等，求浮力随高度的变化并比较两种气球。
+\end{enumerate}
 \begin{solution}
-
-等温大气中
+\begin{enumerate}
+\item 大气密度为 $\rho(z)=\mu p(z)/(RT)$，气球内气体满足 $p(z)V(z)=p_0V_0$。因此
 \[
-\rho(z)=\frac{p(z)\mu}{RT}.
+\boxed{F_b(z)=\rho(z)gV(z)=\frac{\mu gp_0V_0}{RT},}
 \]
-若气球中气体物质的量不变，则
+与高度无关。
+\item 大气静力平衡给出 $p(z)=p_0\ee^{-\mu gz/(RT)}$。内部可逆绝热时 $pV^\gamma=p_0V_0^\gamma$，故
 \[
-V(z)=\frac{p_0V_0}{p(z)}.
+\frac{F_b(z)}{F_b(0)}=\frac{p(z)V(z)}{p_0V_0}
+=\left(\frac{p(z)}{p_0}\right)^{1-1/\gamma}
+=\ee^{-(1-1/\gamma)\mu gz/(RT)}.
 \]
-故浮力
-\[
-F_b=\rho(z)gV(z)=\frac{p_0V_0\mu g}{RT},
-\]
-与 $z$ 无关。
+绝热气球的浮力随高度下降；等温气球的浮力保持不变。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-写出泻流数（单位时间单位面积穿过小孔的粒子数）和碰撞频率的公式。
+\begin{enumerate}
+\item 
+分子质量为 $m$、数密度为 $n$、直径为 $d$ 的稀薄硬球气体处于温度 $T$ 的经典热平衡态。薄壁小孔线度远小于平均自由程，孔外为真空。写出单位时间单位小孔面积的泻流粒子数，以及单个分子的平均碰撞频率。
+\item 容器体积为 $V$，孔面积为 $A$。由平均碰撞时间和粒子数衰减时间求维持容器内热平衡的尺度条件，并区分它与小孔泻流条件。
+\end{enumerate}
 \begin{solution}
-
+\begin{enumerate}
+\item 令 $\alpha=m/(2\kB T)$，法向速度密度为 $f_x(v_x)=\sqrt{\alpha/\pi}\ee^{-\alpha v_x^2}$。泻流通量为
 \[
-\Gamma=\frac14 n\langle v\rangle,
-\qquad
-\langle Z\rangle=\sqrt2\,n\sigma\langle v\rangle,
+\Gamma=n\sqrt{\frac{\alpha}{\pi}}\int_0^\infty v_x\ee^{-\alpha v_x^2}\dd v_x
+=\frac{n}{2\sqrt{\pi\alpha}}=\frac{1}{4}n\bar v,
+\qquad \bar v=\sqrt{\frac{8\kB T}{\pi m}}.
 \]
-其中 $\sigma=\pi d^2$ 为有效碰撞截面。
+两独立分子的相对速度分量方差为 $2\kB T/m$，因而平均相对速率为 $\sqrt2\bar v$。碰撞截面为 $\pi d^2$，所以
+\[
+\boxed{\bar Z=\sqrt2\,n\pi d^2\bar v.}
+\]
+\item 平均碰撞时间为 $\tau_c=1/\bar Z$。由 $\dd N/\dd t=-A\bar vN/(4V)$，粒子数衰减时间为 $\tau_e=4V/(A\bar v)$，故
+\[
+\frac{\tau_c}{\tau_e}=\frac{A}{4\sqrt2\,Vn\pi d^2}
+=\frac{A\ell}{4V},\qquad \ell=\frac{1}{\sqrt2n\pi d^2}.
+\]
+需要 $A\ell/(4V)\ll1$，使碰撞可在宏观气体量显著变化前恢复平衡；泻流还要求孔的线度远小于 $\ell$。两条件分别控制容器内热化与穿孔过程。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-利用能均分定理写出单原子、刚性双原子、非刚性双原子的平均内能。
+\begin{enumerate}
+\item 温度为 $T$ 的理想气体中，所有相关平动、转动和振动自由度均已处于经典充分激发温区。分别求单原子分子、刚性双原子分子、非刚性双原子分子的平均热运动能量，不计固定的零点能。
+\item 令 $R$ 为摩尔气体常数，依次求这三种气体的定容、定压摩尔热容和绝热指数。
+\end{enumerate}
 \begin{solution}
-
+\begin{enumerate}
+\item 记 $\kB$ 为玻尔兹曼常数。能量均分定理给出每个二次项贡献 $\kB T/2$。
+单原子有3个平动项；刚性双原子另有2个转动项；非刚性双原子再有振动动能、势能各1项。故依次为
 \[
-\langle\varepsilon\rangle=\frac32k_BT,\qquad \frac52k_BT,\qquad \frac72k_BT.
+\boxed{\langle\varepsilon\rangle=\frac{3}{2}\kB T,\quad\frac{5}{2}\kB T,\quad\frac{7}{2}\kB T}.
 \]
+\item 设每分子含 $f$ 个二次项；一摩尔内能为 $U_m=fRT/2$，而焓为 $H_m=U_m+pV_m=(f/2+1)RT$，其中 $V_m$ 为摩尔体积。因此
+\[
+(C_{V,m},C_{p,m},\gamma)=
+\begin{cases}
+(3R/2,5R/2,5/3),&f=3,\\
+(5R/2,7R/2,7/5),&f=5,\\
+(7R/2,9R/2,9/7),&f=7.
+\end{cases}
+\]
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-为什么 Feynman 棘轮在与单一热源接触时长期平均不能输出净功？
+费曼棘轮和棘爪均接触同一温度 $T>0$ 的热库，无外部驱动。解释为何达到平衡后，不能仅靠齿形的不对称性持续输出净功。
 \begin{solution}
-
-因为棘轮与卡扣都受同一热源的热涨落控制，顺转与逆转都以相同的玻尔兹曼因子被激发，长期平均无净转动；否则将违背第二定律。
-
+棘轮与棘爪都发生热涨落。把动量自由度热化后，以二者的构型为状态 $i,j$。
+在同温热库、无外部驱动且没有破坏时间反演的外场时，记 $E_i$ 为状态能量，$p_i^{\mathrm{eq}}$ 为平衡概率，$W_{i\to j}$ 为单位时间跃迁率；它们满足详细平衡
+\[
+p_i^{\mathrm{eq}}W_{i\to j}=p_j^{\mathrm{eq}}W_{j\to i},\qquad
+p_i^{\mathrm{eq}}\propto\ee^{-E_i/(\kB T)}.
+\]
+若一次跃迁对应角位移 $\Delta\theta_{ij}$，反向跃迁便对应 $-\Delta\theta_{ij}$。
+因此每对跃迁对平均角速度的贡献为
+$\Delta\theta_{ij}(p_i^{\mathrm{eq}}W_{i\to j}-p_j^{\mathrm{eq}}W_{j\to i})=0$。
+所有贡献相加仍为零，故不能靠齿形不对称从单一热库持续取功。
 
 \end{solution}
 \end{question}
 
-\textbf{二、计算与证明题}
-\begin{question}
-从 Maxwell 速率分布出发，求速率大于 $v_0$ 的分子在单位时间单位面积上撞击容器壁的次数。
-\begin{solution}
+\par\Needspace{7\baselineskip}
 
-对指向容器壁的半空间积分，
+\begin{question}
+\begin{enumerate}
+\item 分子质量为 $m$、数密度为 $n$ 的气体处于温度 $T$ 的各向同性经典热平衡态。从麦克斯韦分布出发，求总速率大于 $v_0\ge0$ 的分子在单位时间单位面积上撞击平面壁的次数。
+\item 在满足上述总速率阈值的入射分子中，求平均平动动能，并给出 $v_0=0$ 和高阈值极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\alpha=m/(2\kB T)$，取指向壁面的法线为极轴，$\theta,\varphi$ 为极角与方位角。麦克斯韦速度概率密度为
+$f(\mathbf{v})=(\alpha/\pi)^{3/2}\ee^{-\alpha v^2}$，故
 \[
-\Gamma(v_0)=\int_{v\ge v_0,\ v_x>0}v_x f(\mathbf v)\,d^3v.
+\begin{aligned}
+\Gamma(v_0)&=n\left(\frac{\alpha}{\pi}\right)^{3/2}
+\int_{v_0}^\infty v^3\ee^{-\alpha v^2}\dd v
+\int_0^{2\pi}\dd\varphi\int_0^{\pi/2}\cos\theta\sin\theta\dd\theta\\
+&=n\pi\left(\frac{\alpha}{\pi}\right)^{3/2}
+\frac{(1+\alpha v_0^2)\ee^{-\alpha v_0^2}}{2\alpha^2}\\
+&=\boxed{\frac{n\bar v}{4}\left(1+\frac{mv_0^2}{2\kB T}\right)
+\ee^{-mv_0^2/(2\kB T)}},\qquad v_0\ge0.
+\end{aligned}
 \]
-将角度积分做完，得到
+其中 $\bar v=\sqrt{8\kB T/(\pi m)}$，径向积分由 $x=\alpha v^2$ 化为
+$(2\alpha^2)^{-1}\int_{\alpha v_0^2}^\infty x\ee^{-x}\dd x$。
+\item 以 $E=mv^2/2$ 表示动能，定义 $x_0=mv_0^2/(2\kB T)$。入射计数的能量权重为 $E\ee^{-E/(\kB T)}\dd E$，所以
 \[
-\Gamma(v_0)=\frac{n}{4}\sqrt{\frac{8k_BT}{\pi m}}
-\left(1+\frac{mv_0^2}{2k_BT}\right)\ee^{-mv_0^2/(2k_BT)}.
+\langle E\rangle_{v>v_0}=\kB T
+\frac{\int_{x_0}^\infty x^2\ee^{-x}\dd x}{\int_{x_0}^\infty x\ee^{-x}\dd x}
+=\kB T\frac{x_0^2+2x_0+2}{x_0+1}.
 \]
-这是题中常用结论。
+分子与分母分别由两次、一次分部积分给出。$v_0=0$ 时为 $2\kB T$；$x_0\gg1$ 时为 $mv_0^2/2+\kB T+O(\kB T/x_0)$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设一竖直圆筒内气体满足 van der Waals 近似
-\[
-\left(p+\frac{a}{V_m^2}\right)(V_m-b)=RT.
-\]
-若忽略分子间引力项 $a$，证明其状态方程可写成
-\[
-\frac{p(V-b)}{T}=C.
-\]
-
+\begin{enumerate}
+\item $p,T$ 为压强、温度，$V_m$ 为摩尔体积；$b>0$ 的单位为 $\mathrm{m^3\,mol^{-1}}$，$a\ge0$ 的单位为 $\mathrm{Pa\,m^6\,mol^{-2}}$。
+均匀气体满足范德瓦耳斯状态方程 $(p+a/V_m^2)(V_m-b)=RT$。忽略引力项 $a$，求含 $\nu$ 摩尔气体的状态方程，以总体积 $V=\nu V_m$ 表示。
+\item 在忽略 $a$ 的模型中，求体膨胀系数 $\alpha=V^{-1}(\partial V/\partial T)_p$ 和等温压缩系数 $\kappa_T=-V^{-1}(\partial V/\partial p)_T$，并说明稳定状态域。
+\end{enumerate}
 \begin{solution}
-
-忽略 $a$ 后有
+\begin{enumerate}
+\item 忽略引力项后，摩尔形式为
 \[
-p(V-b)=RT.
+p(V_m-b)=RT.
 \]
-对固定物质的量，$R$ 为常数，故
+代入 $V_m=V/\nu$，得
 \[
-\frac{p(V-b)}{T}=R=C,
+\boxed{\frac{p(V-\nu b)}{T}=\nu R}.
 \]
-即得证。
+\item 由 $V=\nu b+\nu RT/p$，直接求偏导得
+\[
+\alpha=\frac{V-\nu b}{VT},\qquad
+\kappa_T=\frac{V-\nu b}{Vp}.
+\]
+在 $T,p>0,V>\nu b$ 时两者为正；$V\le\nu b$ 不属于该排除体积气体的物理状态域。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设两个热容分别为 $C_1,C_2$ 的物体，初温分别为 $T_{10}>T_{20}$，通过一块热导率常数为 $\kappa$ 的薄板交换热量，满足
+\begin{enumerate}
+\item $T_i(t)$ 为物体 $i=1,2$ 在时间 $t\ge0$ 的温度；$C_i$ 的单位为 $\mathrm{J\,K^{-1}}$，$\kappa$ 的单位为 $\mathrm{W\,K^{-1}}$。
+设两个热容为正的常量 $C_1,C_2$ 的物体，初温分别为 $T_{10}>T_{20}>0$，通过总热导为正的常量 $\kappa$ 的薄板交换热量，两物体与外界绝热，满足
 \[
 \dot Q=\kappa(T_1-T_2).
 \]
 求温差减半所需时间。
+\item 求任意时刻的总熵产生率、最终共同温度和总熵增，并判断何时为零。
+\end{enumerate}
 \begin{solution}
-
-能量守恒给出
+\begin{enumerate}
+\item 由能量守恒，
 \[
 -C_1\dot T_1=C_2\dot T_2=\kappa(T_1-T_2).
 \]
 令 $\Delta=T_1-T_2$，则
 \[
-\dot\Delta=\dot T_1-\dot T_2=-\kappa\left(\frac1{C_1}+\frac1{C_2}\right)\Delta.
+\dot\Delta=\dot T_1-\dot T_2=-\kappa\left(\frac{1}{C_1}+\frac{1}{C_2}\right)\Delta.
 \]
 故
 \[
@@ -140,20 +213,33 @@ p(V-b)=RT.
 \[
 t_{1/2}=\frac{C_1C_2}{\kappa(C_1+C_2)}\ln2.
 \]
+\item 定义共同终温 $T_f=(C_1T_{10}+C_2T_{20})/(C_1+C_2)$，它由能量守恒得到。总熵变化率为
+\[
+\dot S=\frac{C_1\dot T_1}{T_1}+\frac{C_2\dot T_2}{T_2}
+=\frac{\kappa(T_1-T_2)^2}{T_1T_2}\ge0.
+\]
+总体系绝热，故此量等于熵产生率。积分到平衡给出
+$\Delta S=C_1\ln(T_f/T_{10})+C_2\ln(T_f/T_{20})$；由 $\ln T$ 的严格凹性，它非负，且仅当两初温相等时为零。题设温差非零时总熵增严格为正。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-推导圆管层流的 Poiseuille 定律。已知液体粘滞系数为 $\eta$，管长 $L$、半径 $R$，压强差为 $\Delta p$。
+\begin{enumerate}
+\item 不可压缩牛顿流体在水平圆管中作充分发展的稳态层流，管壁无滑移。已知液体黏度为 $\eta$，管长 $L$、半径 $R$，两端压强差为 $\Delta p$。推导体积流量的泊肃叶定律。
+\item 计算整段圆管的黏性耗散功率，并与压强驱动力的输入功率比较。
+\end{enumerate}
 \begin{solution}
+\begin{enumerate}
+\item 以沿流动方向为正方向，取 $\Delta p>0$，$u(r)$ 为距轴 $r$ 处的轴向速度，$Q$ 为体积流量。
 
-取半径为 $r$ 的圆柱壳，受压强驱动力与粘滞阻力平衡：
+取半径为 $r$ 的同轴液柱，受压强驱动力与粘滞阻力平衡：
 \[
-\Delta p\,\pi r^2=2\pi rL\,\eta\left(-\frac{du}{dr}\right).
+\Delta p\,\pi r^2=2\pi rL\,\eta\left(-\frac{\dd u}{\dd r}\right).
 \]
 故
 \[
-\frac{du}{dr}=-\frac{\Delta p}{2\eta L}r.
+\frac{\dd u}{\dd r}=-\frac{\Delta p}{2\eta L}r.
 \]
 结合无滑移边界条件 $u(R)=0$，得速度分布
 \[
@@ -161,21 +247,32 @@ t_{1/2}=\frac{C_1C_2}{\kappa(C_1+C_2)}\ln2.
 \]
 流量
 \[
-Q=\int_0^R2\pi r u(r)\,dr=\frac{\pi R^4}{8\eta L}\Delta p.
+Q=\int_0^R2\pi r u(r)\,\dd r=\frac{\pi R^4}{8\eta L}\Delta p.
 \]
-
+\item 不可压缩稳态轴向流的局部黏性耗散密度为 $\eta(\dd u/\dd r)^2$。因此
+\[
+P_{\mathrm{diss}}=2\pi L\eta\int_0^R
+\left(\frac{\Delta p}{2\eta L}r\right)^2r\dd r
+=\frac{\pi R^4(\Delta p)^2}{8\eta L}=Q\Delta p.
+\]
+输入机械功全部转为热。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-半径为 $r$ 的小球悬浮在液体中，液体和小球密度分别为 $\rho_0,\rho$，在重力场中达到热平衡。测得高度差 $\Delta h$ 处的平衡数密度分别为 $n_1,n_2$。推导 Avogadro 常数的计算公式。
+\begin{enumerate}
+\item $g>0$ 为重力加速度，$N_A$ 为阿伏伽德罗常数，$\kB=R/N_A$。
+半径为 $r$ 的稀疏小球悬浮在有限高液柱中，忽略小球间相互作用，液体和小球密度分别为 $\rho_0,\rho$，在均匀重力场中达到热平衡，以竖直向上为 $z$ 正方向。温度为 $T$，且 $\rho\ne\rho_0$。在 $z_1$ 和 $z_1+\Delta h$ 两处（$\Delta h>0$）测得平衡数密度分别为 $n_1,n_2$。推导阿伏伽德罗常数的计算公式。
+\item 设液柱截面积为 $A$、高度为 $H$，含 $N$ 个小球。求 $0\le z\le H$ 上归一化的数密度，并讨论密度匹配 $\rho\to\rho_0$ 的极限及测量 $N_A$ 的可辨识性。
+\end{enumerate}
 \begin{solution}
-
-小球在高度 $z$ 处的有效重力势能为
+\begin{enumerate}
+\item 小球在高度 $z$ 处的有效重力势能为
 \[
- U(z)=\frac43\pi r^3(\rho-\rho_0)gz.
+ U(z)=\frac{4}{3}\pi r^3(\rho-\rho_0)gz.
 \]
-由 Boltzmann 分布
+由玻尔兹曼分布
 \[
  n(z)\propto \ee^{-N_AU(z)/(RT)}.
 \]
@@ -187,38 +284,30 @@ Q=\int_0^R2\pi r u(r)\,dr=\frac{\pi R^4}{8\eta L}\Delta p.
 \[
 N_A=\frac{3RT}{4\pi r^3(\rho-\rho_0)g\Delta h}\ln\frac{n_1}{n_2}.
 \]
+当 $\rho>\rho_0$ 时应有 $n_1>n_2$；当 $\rho<\rho_0$ 时应有 $n_1<n_2$，两种情形均给出正的 $N_A$。
+\item 定义 $\chi=4\pi r^3(\rho-\rho_0)g/(3\kB T)$，量纲为长度的倒数。由 $A\int_0^Hn(z)\dd z=N$，
+\[
+n(z)=\frac{N\chi\ee^{-\chi z}}{A(1-\ee^{-\chi H})},\qquad \chi\ne0.
+\]
+此式对沉降和上浮两支均为正；$\chi\to0$ 时分子分母同时一阶趋零，给出 $n=N/(AH)$。密度匹配时剖面均匀，两个高度的密度比不再依赖 $N_A$，故该测量不能确定 $N_A$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设大气温度线性递减：
-\[
-T(z)=T_0-\alpha z,
-\qquad 0\le z<T_0/\alpha.
-\]
-求压强分布 $p(z)$。
+$z$ 为竖直向上高度，$p(z)$ 为压强，$\alpha$ 的单位为 $\mathrm{K\,m^{-1}}$。
+理想气体大气的摩尔质量为 $\mu$，重力加速度为常量 $g$。温度分布为 $T(z)=T_0-\alpha z$，其中 $\alpha>0$、$0\le z<T_0/\alpha$，且 $p(0)=p_0$。求静力平衡压强分布，并求 $\alpha\to0$ 的极限。
 \begin{solution}
-
-静力平衡
+记 $\rho$ 为质量密度，由 $\dd p/\dd z=-\rho g$ 和 $\rho=\mu p/(RT)$，得
 \[
-\frac{dp}{dz}=-\rho g.
+\frac{\dd p}{p}=-\frac{\mu g}{R(T_0-\alpha z)}\dd z.
 \]
-理想气体状态方程给出
+积分给出
 \[
-\rho=\frac{p\mu}{RT(z)}=\frac{p\mu}{R(T_0-\alpha z)}.
+\ln\frac{p(z)}{p_0}=\frac{\mu g}{R\alpha}\ln\left(1-\frac{\alpha z}{T_0}\right),\qquad
+\boxed{p(z)=p_0\left(1-\frac{\alpha z}{T_0}\right)^{\mu g/(R\alpha)}.}
 \]
-故
-\[
-\frac{dp}{p}=-\frac{\mu g}{R(T_0-\alpha z)}dz.
-\]
-积分得
-\[
-\ln\frac{p(z)}{p_0}=\frac{\mu g}{R\alpha}\ln\left(1-\frac{\alpha z}{T_0}\right).
-\]
-因此
-\[
-p(z)=p_0\left(1-\frac{\alpha z}{T_0}\right)^{\mu g/(R\alpha)}.
-\]
-当 $\alpha\to0$ 时回到等温大气公式 $p(z)=p_0\ee^{-\mu gz/(RT_0)}$。
+固定 $z,T_0$ 并令 $\alpha\to0$，有 $\ln(1-\alpha z/T_0)=-\alpha z/T_0+O((\alpha z/T_0)^2)$，因此
+$p(z)\to p_0\ee^{-\mu gz/(RT_0)}$。
 \end{solution}
 \end{question}

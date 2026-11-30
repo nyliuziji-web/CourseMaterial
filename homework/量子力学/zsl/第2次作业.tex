@@ -1,0 +1,184 @@
+\heading{第2次作业}
+
+\begin{question}
+两个可分辨的自旋 $1/2$ 粒子，其总自旋算符为 $\mathbf{S}=\mathbf{S}_1+\mathbf{S}_2$。在 $(S^2,S_z)$ 的有序共同本征基
+\[\mathcal{B}_A=\{\ket{1,1},\ket{1,0},\ket{1,-1},\ket{0,0}\}\]
+中求 $\sigma_{1x}\sigma_{2y}$ 的矩阵。其中 $\ket{1,\pm1}=\ket{\uparrow\uparrow},\ket{\downarrow\downarrow}$，
+\[
+ \ket{1,0}=\frac{\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}}{\sqrt2},\qquad
+ \ket{0,0}=\frac{\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}}{\sqrt2}.
+\]
+\begin{solution}
+由 Pauli 矩阵对单自旋基矢的作用，逐个作用可得
+\begin{align*}
+\hat\sigma_{1x}\hat\sigma_{2y}\ket{1,1}
+&=\ii\ket{1,-1},\\
+\hat\sigma_{1x}\hat\sigma_{2y}\ket{1,0}
+&=\ii\ket{0,0},\\
+\hat\sigma_{1x}\hat\sigma_{2y}\ket{1,-1}
+&=-\ii\ket{1,1},\\
+\hat\sigma_{1x}\hat\sigma_{2y}\ket{0,0}
+&=-\ii\ket{1,0}.
+\end{align*}
+因此，以 $\mathcal{B}_A$ 的顺序排列行列，表示矩阵为
+\[
+\boxed{
+\left[\hat\sigma_{1x}\hat\sigma_{2y}\right]_A=
+\begin{pmatrix}
+0&0&-\ii&0\\
+0&0&0&-\ii\\
+\ii&0&0&0\\
+0&\ii&0&0
+\end{pmatrix}.}
+\]
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{13\baselineskip}\fi
+\begin{question}
+对两个可分辨的自旋 $1/2$ 粒子，在 $(S_{1z},S_{2z})$ 的有序直积基
+\[\mathcal{B}_B=\{\ket{\uparrow\uparrow},\ket{\uparrow\downarrow},\ket{\downarrow\uparrow},\ket{\downarrow\downarrow}\}\]
+中，求 $\sigma_{1x}\sigma_{2y}$ 的矩阵。
+\begin{solution}
+在该基底中
+\[
+\hat\sigma_{1x}\hat\sigma_{2y}
+=\sigma_x\otimes\sigma_y,
+\]
+其中
+\[
+\sigma_x=
+\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad
+\sigma_y=
+\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}.
+\]
+因此
+\[
+\boxed{
+\left[\hat\sigma_{1x}\hat\sigma_{2y}\right]_B=
+\begin{pmatrix}
+0&0&0&-\ii\\
+0&0&\ii&0\\
+0&-\ii&0&0\\
+\ii&0&0&0
+\end{pmatrix}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+取有序基
+\[
+\begin{aligned}
+\mathcal{B}_A=\{\ket{1,1},\ket{1,0},\ket{1,-1},\ket{0,0}\},\\
+\mathcal{B}_B=\{\ket{\uparrow\uparrow},\ket{\uparrow\downarrow},\ket{\downarrow\uparrow},\ket{\downarrow\downarrow}\}.
+\end{aligned}
+\]
+其中 $\ket{1,\pm1}=\ket{\uparrow\uparrow},\ket{\downarrow\downarrow}$，
+\[
+ \ket{1,0}=\frac{\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}}{\sqrt2},\qquad
+ \ket{0,0}=\frac{\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}}{\sqrt2}.
+\]
+定义 $L^A,L^B$ 为同一算符在两基中的矩阵。求满足 $L^B=S^\dagger L^A S$ 的变换矩阵 $S$，并检查其幺正性。
+\begin{solution}
+为使 $L^B=S^\dagger L^A S$，取 $S_{ij}=\braket{a_i}{b_j}$，其中 $\ket{a_i}\in\mathcal{B}_A$、$\ket{b_j}\in\mathcal{B}_B$。
+
+将题给耦合态的定义相加、相减，得到
+\begin{align*}
+\ket{\uparrow\uparrow}&=\ket{1,1},\\
+\ket{\uparrow\downarrow}&=\frac{1}{\sqrt2}\left(\ket{1,0}+\ket{0,0}\right),\\
+\ket{\downarrow\uparrow}&=\frac{1}{\sqrt2}\left(\ket{1,0}-\ket{0,0}\right),\\
+\ket{\downarrow\downarrow}&=\ket{1,-1},
+\end{align*}
+故
+\[
+\boxed{
+S=
+\begin{pmatrix}
+1&0&0&0\\
+0&\dfrac{1}{\sqrt2}&\dfrac{1}{\sqrt2}&0\\
+0&0&0&1\\
+0&\dfrac{1}{\sqrt2}&-\dfrac{1}{\sqrt2}&0
+\end{pmatrix}.}
+\]
+矩阵的第一、四列分别与第二、三列占据不同的非零行，而第二、三列的内积为
+$1/2-1/2=0$；每列的模平方均为 $1$。故 $S^\dagger S=SS^\dagger=I$。
+由 $\ket{b_j}=\sum_i\ket{a_i}S_{ij}$，立即得到 $L^B=S^\dagger L^A S$。
+\end{solution}
+\end{question}
+
+\begin{question}
+令
+\[
+\hat H=\frac{\hat{\mathbf{p}}^{\,2}}{2m}
++c_0\frac{\ee^{-|a|r}}{r},
+\qquad
+\hat H\ket{\psi(t)}=\ii\hbar\frac{\partial}{\partial t}\ket{\psi(t)}.
+\]
+其中 $m>0$、$a$ 为实数且量纲为长度的倒数，$c_0$ 为实数且量纲为能量乘长度，$r=|\mathbf{r}|$。利用表象变换理论推导 $\psi(\mathbf{r},t)$ 和 $\psi(\mathbf{p},t)$ 的运动方程，要求最后的表达式可以用于数值求解。
+
+\begin{solution}
+记
+\[
+\kappa\equiv |a|,
+\qquad
+V(r)=c_0\frac{\ee^{-\kappa r}}{r}.
+\]
+以下采用归一化约定
+\[
+\braket{\mathbf{r}}{\mathbf{p}}
+=\frac{1}{(2\pi\hbar)^{3/2}}
+\exp\!\left(\frac{\ii\mathbf{p}\cdot\mathbf{r}}{\hbar}\right).
+\]
+
+左乘 $\bra{\mathbf{r}}$，用 $\psi(\mathbf{r},t)=\braket{\mathbf{r}}{\psi(t)}$ 及 $\hat{\mathbf{p}}=-\ii\hbar\nabla$，得
+\[
+\boxed{
+\ii\hbar\frac{\partial\psi(\mathbf{r},t)}{\partial t}
+=\left[-\frac{\hbar^2}{2m}\nabla^2
++c_0\frac{\ee^{-\kappa r}}{r}\right]\psi(\mathbf{r},t).}
+\]
+在动量表象中，定义
+\[
+\psi(\mathbf{p},t)=\braket{\mathbf{p}}{\psi(t)}.
+\]
+插入动量完备关系
+\[
+I=\int\dd^{3}{p'}\ket{\mathbf{p}'}\bra{\mathbf{p}'},
+\]
+有
+\[
+\ii\hbar\frac{\partial\psi(\mathbf{p},t)}{\partial t}
+=\frac{p^2}{2m}\psi(\mathbf{p},t)
++\int\dd^{3}{p'}\,\mel{\mathbf{p}}{V}{\mathbf{p}'}\psi(\mathbf{p}',t).
+\]
+势能矩阵元为
+\begin{align*}
+\mel{\mathbf{p}}{V}{\mathbf{p}'}
+&=\frac{1}{(2\pi\hbar)^3}
+\int\dd^{3}{r}\,
+\exp\!\left[-\frac{\ii(\mathbf{p}-\mathbf{p}')\cdot\mathbf{r}}{\hbar}\right]
+ c_0\frac{\ee^{-\kappa r}}{r}\\
+&=\frac{4\pi c_0}{(2\pi\hbar)^3Q}
+\int_0^\infty\ee^{-\kappa r}\sin(Qr)\,\dd r
+\quad\left(Q=\frac{|\mathbf{p}-\mathbf{p}'|}{\hbar}\right)\\
+&=\frac{4\pi c_0}{(2\pi\hbar)^3Q}
+\Im\frac{1}{\kappa-\ii Q}
+=\frac{c_0}{(2\pi\hbar)^3}
+\frac{4\pi}{Q^2+\kappa^2}\\
+&=\frac{c_0}{2\pi^2\hbar}
+\frac{1}{|\mathbf{p}-\mathbf{p}'|^2+\hbar^2\kappa^2}.
+\end{align*}
+因此动量表象的运动方程为
+\[
+\boxed{
+\ii\hbar\frac{\partial\psi(\mathbf{p},t)}{\partial t}
+=\frac{p^2}{2m}\psi(\mathbf{p},t)
++\frac{c_0}{2\pi^2\hbar}
+\int\dd^{3}{p'}
+\frac{\psi(\mathbf{p}',t)}{|\mathbf{p}-\mathbf{p}'|^2+\hbar^2\kappa^2}.}
+\]
+以上积分先在 $\kappa>0$ 时求得；$\kappa=0$ 时取 $\kappa\downarrow0$ 的极限，核在 $\mathbf{p}=\mathbf{p}'$ 的 $1/|\mathbf{p}-\mathbf{p}'|^2$ 奇点在三维局部可积。数值离散应单独积分包含该点的网格单元。
+\end{solution}
+\end{question}

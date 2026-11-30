@@ -1,0 +1,256 @@
+\heading{数据结构与算法B-common-模拟题3-期中}
+
+\begin{question}
+数组 $A$ 已分配 $n+m$ 个槽，前 $n$ 个存放非递减序列，末 $m$ 个为空闲槽；另一个只读数组 $B$ 存放 $m$ 个非递减元素，两数组下标均从 $0$ 开始。要求把两序列稳定归并到 $A$，同值时原 $A$ 元素排在原 $B$ 元素前。
+\begin{enumerate}
+\item 对 $A=[1_a,3_b,5_c,\_,\_,\_]$、$B=[2_d,3_e,6_f]$，写出结果。
+\item 从右往左给出原地算法，不能另建长度与输入成比例的数组。
+\item 说明相等时应先从哪个数组写入右端，并证明不会覆盖尚未读取的 $A$ 元素。
+\item 分析复杂度，讨论 $n=0,m=0$、全部 $B$ 值较小或较大的情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 结果为 $1_a,2_d,3_b,3_e,5_c,6_f$。
+\item \begin{pycode}[samepage=true]
+def merge_into(a, n, b):
+    m = len(b)
+    if n < 0 or len(a) != n + m:
+        raise ValueError("invalid capacity")
+    i, j, out = n - 1, m - 1, n + m - 1
+    while j >= 0:
+        if i >= 0 and a[i] > b[j]:
+            a[out] = a[i]
+            i -= 1
+        else:
+            a[out] = b[j]
+            j -= 1
+        out -= 1
+\end{pycode}
+\item 右端先写较晚的位置，故相等时须先写 $B$，把 $A$ 留到其左侧。循环不变量是 $A[out+1..n+m-1]$ 已为正确归并后缀，未处理的两前缀为 $A[0..i]$ 和 $B[0..j]$；有 $out=i+j+1>i$（只要 $j\ge0$），写位置严格在未读 $A$ 后方，不会覆盖它。$B$ 用完时剩余 $A$ 已在最终位置，不必再复制。
+\item 每轮使 $i$ 或 $j$ 减一，总时间 $O(n+m)$，辅助空间 $O(1)$。$n=0$ 时把 $B$ 从后往前复制，$m=0$ 时不执行循环；全部 $B$ 较小会先移动全部 $A$ 再复制 $B$，全部较大则直接填尾部。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+编号 $0,1,\ldots,n-1$ 的 $n\ge1$ 人围成一圈，从编号 $0$ 起把当前人计为 $1$，每数到第 $m\ge1$ 人便将其移出，从下一人重新计 $1$。求最后剩余者的原编号；整数加法、取模和读写均按单位代价计。
+\begin{enumerate}
+\item 对 $n=7,m=3$，写出全部移出次序与最后编号。
+\item 以 $J(n,m)$ 表示答案，推导 $J(1,m)=0$ 及递推式，必须说明重编号映射。
+\item 给出只求最后编号的迭代算法，以及需要完整移出次序时的队列实现。
+\item 比较两实现的时间、空间，说明 $m=1$ 和 $m>n$ 的处理。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 依次移出 $2,5,1,6,4,0$，最后剩 $3$。
+\item 单人时 $J(1,m)=0$。第一次移出原编号 $(m-1)\bmod n$；剩余圈从原编号 $m\bmod n$ 重新编号为零。递归规模 $n-1$ 的答案 $J(n-1,m)$ 对应原编号 $(J(n-1,m)+m)\bmod n$，故 $J(n,m)=(J(n-1,m)+m)\bmod n$。
+\item \Needspace{22\baselineskip}
+\begin{pycode}[samepage=true]
+from collections import deque
+
+def josephus_last(n, m):
+    if n < 1 or m < 1:
+        raise ValueError("nonpositive parameter")
+    answer = 0
+    for size in range(2, n + 1):
+        answer = (answer + m) % size
+    return answer
+
+def josephus_order(n, m):
+    if n < 1 or m < 1:
+        raise ValueError("nonpositive parameter")
+    queue = deque(range(n))
+    while len(queue) > 1:
+        for _ in range((m - 1) % len(queue)):
+            queue.append(queue.popleft())
+        yield queue.popleft()
+    yield queue[0]
+\end{pycode}
+最后一次输出表示幸存者，前面的输出表示被移出者。
+\item 递推只做 $n-1$ 次常数运算，时间 $O(n)$、空间 $O(1)$。队列保存 $n$ 个编号，每轮转动少于当前人数，总时间最坏 $O(n^2)$，也有 $O(nm)$ 上界，空间 $O(n)$；取余消去整圈报数，覆盖 $m>n$。$m=1$ 时按 $0,1,\ldots,n-2$ 移出，最后 $n-1$，两程序均给出该结果。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+模式串中普通字符匹配自身，\texttt{?} 匹配恰一个任意字符，\texttt{*} 匹配零个或多个任意字符。匹配必须覆盖整个文本串。文本中没有特殊记号，不使用现成正则表达式库。
+\begin{enumerate}
+\item 判断模式 \texttt{a*b?} 是否匹配 \texttt{axxbz}、\texttt{abz}、\texttt{ab}，分别给出原因。
+\item 定义状态 $D_{ij}$ 表示模式前 $i$ 项是否匹配文本前 $j$ 项，推导全部转移和边界。
+\item 给出只用两行数组的实现，覆盖空模式、空文本和连续星号。
+\item 证明星号分支既不遗漏也不多计匹配，分析复杂度，并解释为何不能总把星号贪心匹配到文本末尾。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 前两者匹配：\texttt{*} 分别匹配 \texttt{xx} 与空串，\texttt{?} 匹配 \texttt{z}。\texttt{ab} 不匹配，因为最后的 \texttt{?} 还必须消耗一个字符。
+\item 初始 $D_{00}=\mathrm{true}$、$D_{0j}=\mathrm{false}$（$j>0$）。若模式第 $i$ 项为普通字符 $p_i$ 或问号，则
+\[D_{ij}=D_{i-1,j-1}\land(p_i=\texttt{?}\ \text{或}\ p_i=s_j),\qquad j>0,
+\]
+并有 $D_{i0}=\mathrm{false}$。若为星号，空文本时 $D_{i0}=D_{i-1,0}$；其余为 $D_{ij}=D_{i-1,j}\lor D_{i,j-1}$，对应星号取空或继续消耗一个字符。
+\item \begin{pycode}[samepage=true]
+def wildcard_match(pattern, text):
+    n = len(text)
+    previous = [True] + [False] * n
+    for token in pattern:
+        current = [False] * (n + 1)
+        if token == "*":
+            current[0] = previous[0]
+            for j in range(1, n + 1):
+                current[j] = previous[j] or current[j - 1]
+        else:
+            for j in range(1, n + 1):
+                current[j] = previous[j - 1] and (
+                    token == "?" or token == text[j - 1])
+        previous = current
+    return previous[n]
+\end{pycode}
+\item 星号匹配空串时，前 $i-1$ 项须匹配前 $j$ 个字符；匹配非空串时，去掉最后一个匹配字符，前 $i$ 项仍匹配前 $j-1$ 个字符。两种情况取逻辑或。记模式长为 $m$、文本长为 $n$，含初始行在内，时间为 $O((m+1)(n+1))$、空间为 $O(n+1)$，也覆盖空模式。例如 \texttt{*b} 匹配 \texttt{ab}，若星号贪心吞至末尾，后续 \texttt{b} 便无法匹配。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+完全二叉树要求除最后一层外每层都满，最后一层的结点从左到右连续排列。空树也视为完全二叉树。结点保存左右孩子引用。
+\begin{enumerate}
+\item 判断三棵树是否完全：仅根；根仅有右孩子；根有两个孩子且左孩子仅有左孩子。给出理由。
+\item 用层序遍历给出线性时间判断程序，只允许一个队列。
+\item 证明“首次遇到空孩子后不能再遇到非空结点”的判据；与“每个内部结点有两个孩子”的条件区分。
+\item 对有 $n\ge1$ 个结点的完全二叉树，推导高度、最后一个非叶结点下标及叶结点数，根下标为零，高度按边数计。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 仅根完全；仅右孩子不完全，因为同层左位置有空缺；第三棵树完全，其层序占据位置 $0,1,2,3$，最后一层从最左开始。
+\item \begin{pycode}[samepage=true]
+from collections import deque
+
+def is_complete(root):
+    queue = deque([root])
+    gap = False
+    while queue:
+        node = queue.popleft()
+        if node is None:
+            gap = True
+        else:
+            if gap:
+                return False
+            queue.append(node.left)
+            queue.append(node.right)
+    return True
+\end{pycode}
+\item 层序依次枚举各结点的左右孩子槽。完全树的非空槽必须构成初始连续段，后面全为空，正是该判据。反之初始连续段意味着较早层无缺口、末层只缺最右尾部，符合定义。每个内部结点有两个孩子只限制局部度数，可能形成深浅不齐的非完全树；完全树的最后一个内部结点也可能只有左孩子。
+\item 高度为 $\lfloor\log_2n\rfloor$，因为第 $h$ 层起始下标为 $2^h-1$。下标 $i$ 的左孩子为 $2i+1$，存在当且仅当 $i\le\lfloor(n-2)/2\rfloor$；若 $n=1$ 无非叶结点。叶下标从 $\lfloor n/2\rfloor$ 到 $n-1$，故叶数 $n-\lfloor n/2\rfloor=\lceil n/2\rceil$。程序每真实结点处理一次，附带两个空引用，时间 $O(n)$、队列空间最坏 $O(n)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{22\baselineskip}\fi
+\begin{question}
+有限二叉树含 $n\ge0$ 个内部结点，给每个空孩子补一个外部叶。根深度为零，内部路径长度 $I$ 为全部内部结点深度之和，外部路径长度 $E$ 为全部补入叶深度之和。
+\begin{enumerate}
+\item 对根有两个孩子、左孩子还有一个左孩子的树，求 $n,I,E$。
+\item 用结构归纳证明 $E=I+2n$，明确空树的基例。
+\item 把树看作存放互异关键字的搜索树，成功查找各关键字等概率，失败查找各插入间隙等概率。用 $I,E$ 求两类平均关键字比较次数。
+\item 解释为什么失败比较数等于外部叶深度，不应再多加一次关键字比较；比较链形与满层树的成本量级。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 内部结点深度为 $0,1,1,2$，故 $n=4,I=4$。外部叶深度为 $2,2,2,3,3$，故 $E=12=I+2n$。
+\item 空树只有深度零的一个外部叶，$n=I=E=0$，恒等式成立。对非空树，左右子树内部结点数为 $n_L,n_R$，路径长度为 $I_L,I_R,E_L,E_R$。挂到新根后每个已有结点深度加一，故
+\begin{align*}
+I&=I_L+I_R+n_L+n_R,\\
+E&=E_L+E_R+(n_L+1)+(n_R+1).
+\end{align*}
+代入子树的归纳假设即得 $E=I+2(n_L+n_R+1)=I+2n$。
+\item 成功命中深度 $d$ 的关键字需比较 $d+1$ 次，故平均为 $(I+n)/n$（$n>0$）。失败时落入一个外部叶，对应一个插入间隙，共 $n+1$ 个，平均为 $E/(n+1)=(I+2n)/(n+1)$。这里每次与一个结点关键字的三路大小比较计一次。
+\item 走到深度 $d$ 的外部空叶之前恰经过 $d$ 个内部结点；检查空引用不是与关键字的比较，故不用再加一。链形树内部深度为 $0,1,\ldots,n-1$，成功均值 $(n+1)/2$、失败均值也为 $\Theta(n)$；各层尽可能满的树深度 $O(\log(n+1))$，两类均值均为该量级。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+最小二叉堆用数组存储，下标从零起。给定堆 $[1,3,2,7,6,4,5]$，一次只改变某个已知位置的关键字。
+\begin{enumerate}
+\item 从原堆分别把位置 $4$ 的 $6$ 改为 $0$、把根的 $1$ 改为 $8$，列出恢复后的数组。
+\item 给出统一的改值程序，说明如何决定上滤或下滤，下滤时同值优先左孩子。
+\item 证明恢复仅需沿一条路径，其他位置无需重新建堆。
+\item 若按关键字值来指定修改对象而未保存位置，复杂度如何变化？如何增加映射以支持互异键的快速定位？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 改为 $0$ 后沿 $4\to1\to0$ 上滤，结果 $[0,1,2,7,3,4,5]$。根改为 $8$ 后沿 $0\to2\to5$ 下滤，结果 $[2,3,4,7,6,8,5]$。
+\item \begin{pycode}[samepage=true]
+def change_key(heap, index, value):
+    if not 0 <= index < len(heap):
+        raise IndexError("heap index")
+    heap[index] = value
+    if index and heap[index] < heap[(index - 1) // 2]:
+        while index and heap[index] < heap[(index - 1) // 2]:
+            parent = (index - 1) // 2
+            heap[index], heap[parent] = heap[parent], heap[index]
+            index = parent
+    else:
+        n = len(heap)
+        while 2 * index + 1 < n:
+            child = 2 * index + 1
+            if child + 1 < n and heap[child + 1] < heap[child]:
+                child += 1
+            if heap[index] <= heap[child]:
+                break
+            heap[index], heap[child] = heap[child], heap[index]
+            index = child
+\end{pycode}
+\item 改小只可能小于父结点，原来不小于它的孩子仍不小于新值；改大只可能大于孩子，原来不大于它的父仍不大于新值。上滤交换后，向下移的原父仍不大于该位置的原孩子；下滤选择较小孩子，向上移的值不大于两个孩子。因而唯一可能的违反点随交换沿同一路径移动，至多树高次，时间 $O(\log n)$、空间 $O(1)$。
+\Needspace{6\baselineskip}
+\item 堆序只约束父子，不支持按值二分；未给位置时，查找最坏需扫描 $O(n)$，会支配修改成本。键互异时可另用字典映射键到下标，每次交换同步更新两键的位置，改键时须保证新键与其余键互异，再删除旧映射并加入新映射；定位平均 $O(1)$、上滤或下滤 $O(\log n)$。若键可重复，须用唯一记录标识而不能只按键建单值映射。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无向树有 $n\ge1$ 个顶点，每条边长为一个单位。树的直径是任意两顶点间简单路径长度的最大值。现把某顶点指定为根，邻接表给出所有边。
+\begin{enumerate}
+\item 对边 $0$--$1$、$1$--$2$、$1$--$3$、$3$--$4$、$4$--$5$ 的树，求直径长度并给出端点。
+\item 定义以 $u$ 为根的子树中最长向下路径长度 $h_u$，推导如何由两个最大的孩子分支长度得到经过 $u$ 的最长路径。
+\item 给出一次遍历求直径长度的算法，不使用两两最短路矩阵。
+\item 证明每条简单路径都在某个最近公共祖先处被所述候选覆盖，分析复杂度并处理单顶点和长链。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 直径长为 $4$，端点可取 $0,5$ 或 $2,5$，路径分别为 $0\to1\to3\to4\to5$ 与 $2\to1\to3\to4\to5$。
+\item 叶有 $h_u=0$。每个孩子 $v$ 提供向下分支长度 $1+h_v$；把这些长度与两个零值一起取最大的两项 $a_u\ge b_u\ge0$，则 $h_u=a_u$，经过 $u$ 且两端在其不同孩子分支或 $u$ 本身的最长路径为 $a_u+b_u$。两个零覆盖叶结点和单孩子结点。
+\item \begin{pycode}[samepage=true]
+def tree_diameter(adj):
+    if not adj:
+        raise ValueError("empty tree")
+    parent = [-2] * len(adj)
+    parent[0] = -1
+    order = [0]
+    for u in order:
+        for v in adj[u]:
+            if v != parent[u]:
+                if parent[v] != -2:
+                    raise ValueError("not a tree")
+                parent[v] = u
+                order.append(v)
+    if len(order) != len(adj):
+        raise ValueError("disconnected")
+    height = [0] * len(adj)
+    diameter = 0
+    for u in reversed(order):
+        first = second = 0
+        for v in adj[u]:
+            if parent[v] == u:
+                value = height[v] + 1
+                if value >= first:
+                    second, first = first, value
+                elif value > second:
+                    second = value
+        height[u] = first
+        diameter = max(diameter, first + second)
+    return diameter
+\end{pycode}
+输入邻接表无自环、无重复边且对称；代码额外拒绝环和不连通情况。
+\item 任意两端点的简单路径在其最近公共祖先 $u$ 处由至多两个向下分支连接，其长度不大于 $a_u+b_u$；反过来两个最长分支可在 $u$ 连接为真实简单路径，所以所有结点候选的最大值恰为直径。每条边在建立次序和合并高度时各检查常数次，时间 $O(n)$，父数组、次序和高度共 $O(n)$。单顶点返回零；长链直径为 $n-1$。显式次序避免了长链上递归栈深度限制。
+\end{enumerate}
+\end{solution}
+\end{question}

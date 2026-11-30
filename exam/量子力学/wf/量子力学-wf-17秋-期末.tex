@@ -1,0 +1,217 @@
+\heading{量子力学-wf-17秋-期末}
+
+\begin{question}
+两个可分辨粒子的自旋量子数均为 $1$，其自旋算符 $\mathbf{S}_1,\mathbf{S}_2$ 相互耦合，未扰动哈密顿量为
+\[
+  H_0=-J\mathbf{S}_1\cdot\mathbf{S}_2,
+  \qquad J>0.
+\]
+\begin{enumerate}
+  \item 写出 $H_0$ 的本征值和用 $S_z$ 基表示的归一化本征态；
+  \item 加入微扰 $D[(S_{1z})^2+(S_{2z})^2]$，其中 $D$ 为实数且 $|D|\ll J$；$J,D$ 的量纲均为能量除以角动量平方。随后，对原来 $S=2$ 的基态多重态做简并微扰，求能量修正至 $D^2$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $S_1^2=S_2^2=2\hbar^2$，
+\[
+ H_0=-\frac{J}{2}(S^2-4\hbar^2),\qquad
+ \boxed{E_2=-J\hbar^2,\quad E_1=J\hbar^2,\quad E_0=2J\hbar^2.}
+\]
+记 $\ket{S,M}$ 为耦合态，$\ket{m_1,m_2}_{\mathrm{p}}$ 为直积态。九个归一化态为
+\[
+\begin{aligned}
+ \ket{2,\pm2}&=\ket{\pm1,\pm1}_{\mathrm{p}},\\
+ \ket{2,\pm1}&=(\ket{\pm1,0}_{\mathrm{p}}+\ket{0,\pm1}_{\mathrm{p}})/\sqrt2,\\
+ \ket{2,0}&=(\ket{1,-1}_{\mathrm{p}}+2\ket{0,0}_{\mathrm{p}}+\ket{-1,1}_{\mathrm{p}})/\sqrt6,\\
+ \ket{1,\pm1}&=(\ket{\pm1,0}_{\mathrm{p}}-\ket{0,\pm1}_{\mathrm{p}})/\sqrt2,\\
+ \ket{1,0}&=(\ket{1,-1}_{\mathrm{p}}-\ket{-1,1}_{\mathrm{p}})/\sqrt2,\\
+ \ket{0,0}&=(\ket{1,-1}_{\mathrm{p}}-\ket{0,0}_{\mathrm{p}}+\ket{-1,1}_{\mathrm{p}})/\sqrt3.
+\end{aligned}
+\]
+各态的整体相位不影响结果。
+\item 令 $Q=S_{1z}^2+S_{2z}^2$。$[Q,S_z]=0$，且 $Q$ 在交换下对称，故只需在固定 $M$ 内计算，不能耦合到反对称的 $S=1$ 态。
+\[
+ \mel{2,M}{Q}{2,M}=\hbar^2\begin{cases}2,&M=\pm2,\\1,&M=\pm1,\\2/3,&M=0,\end{cases}
+ \qquad \mel{0,0}{Q}{2,0}=\frac{2\sqrt2}{3}\hbar^2.
+\]
+$M\ne0$ 态无其他允许耦合；$M=0$ 的二阶修正为
+$D^2(8\hbar^4/9)/(-3J\hbar^2)$。因此
+\[
+ \boxed{\begin{aligned}
+ E_{\pm2}&=\hbar^2(-J+2D),\\
+ E_{\pm1}&=\hbar^2(-J+D),\\
+ E_{0}&=\hbar^2\left(-J+\frac{2D}{3}-\frac{8D^2}{27J}\right)
+ +O(D^3\hbar^2/J^2).
+ \end{aligned}}
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个费米模满足标准反对易关系，$n_i=f_i^\dagger f_i$，$H_0=E(n_1+n_2)$，其中 $E$ 为实能量参数。体系在 $t=0$ 前处于真空，$t=0$ 开始施加并保持微扰
+\[
+ V=\Delta(f_1^\dagger f_2^\dagger+f_2f_1+f_1^\dagger f_2^\dagger f_2f_1),\qquad\Delta\in\mathbb{R},\quad [\Delta]=\mathrm{J}.
+\]
+\begin{enumerate}
+\item 对 $E\ne0$、$|\Delta|\ll|E|$，在固定 $t\ge0$ 下展开，求真空到各福克态的最低非零阶跃迁概率。
+\item 求全部能级的精确表达式，并将接近 $0,2E$ 的分支展开至 $\Delta^3$。
+\item 求真空到双粒子态的精确跃迁概率，并讨论 $E=0$ 的极限。
+\end{enumerate}
+\begin{solution}
+在偶宇称基 $\{\ket{0},\ket{12}=f_1^\dagger f_2^\dagger\ket{0}\}$ 中，
+\[
+  H_{\mathrm{even}}=\begin{pmatrix}0&\Delta\\ \Delta&2E+\Delta\end{pmatrix},
+\]
+奇宇称态 $f_1^\dagger\ket{0},f_2^\dagger\ket{0}$ 能量仍为 $E$。\begin{enumerate}
+\item 由
+\[
+ c_{12}^{(1)}=-\frac{\ii\Delta}{\hbar}\int_0^t\ee^{2\ii Et'/\hbar}\dd{t'}
+ =\frac{\Delta}{2E}(1-\ee^{2\ii Et/\hbar}),
+\]
+费米宇称守恒使奇态跃迁概率严格为零；最低非零阶为
+\[
+  P_1=P_2=0,
+  \qquad P_{12}\simeq\left({\frac{\Delta}{E}}\sin{\frac{Et}{\hbar}}\right)^2.
+\]
+$P_0=1-P_{12}$。
+\item 偶子空间精确本征值为
+\[
+  E_\pm=E+{\frac{\Delta}{2}}\pm\sqrt{(E+\Delta/2)^2+\Delta^2}.
+\]
+当 $|\Delta|\ll|E|$ 时，按接近 $0$ 和 $2E$ 的分支展开得
+\[
+  E_{\text{近 }0}=-{\frac{\Delta^2}{2E}}+{\frac{\Delta^3}{4E^2}}+O(\Delta^4/|E|^3),
+\]
+\[
+  E_{\text{近 }2E}=2E+\Delta+{\frac{\Delta^2}{2E}}-{\frac{\Delta^3}{4E^2}}+O(\Delta^4/|E|^3),
+\]
+另有两个能级 $E,E$。
+\item 令
+\[
+  \Omega=\sqrt{(E+\Delta/2)^2+\Delta^2}/\hbar,
+\]
+精确跃迁概率为
+\[
+  P_{12}(t)=\left({\frac{\Delta}{\sqrt{(E+\Delta/2)^2+\Delta^2}}}\sin\Omega t\right)^2.
+\]
+
+当 $E=0$ 时上述非简并展开失效，应直接取精确谱 $\Delta/2\pm\sqrt5|\Delta|/2$ 及两个零能级。
+精确跃迁式在此时给出 $P_{12}=(4/5)\sin^2(\sqrt5\Delta t/(2\hbar))$，最低阶为 $\Delta^2t^2/\hbar^2$。
+若 $E=\Delta=0$，则 $P_{12}=0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四个可分辨的自旋 $1/2$ 粒子按 $1,2,3,4$ 顺序位于方形四顶点。考虑下列一组共同对易算符
+\[
+  (\mathbf{S}_1+\mathbf{S}_2+\mathbf{S}_3+\mathbf{S}_4)^2,
+  \quad S_z,
+  \quad (\mathbf{S}_1+\mathbf{S}_3)^2,
+  \quad (\mathbf{S}_2+\mathbf{S}_4)^2.
+\]
+\begin{enumerate}
+  \item 证明它们对易；
+  \item 写出可能的量子数，并构造按 $(1,3)$ 与 $(2,4)$ 先耦合的基；
+  \item 求 $H=(J/\hbar^2)(\mathbf{S}_1\cdot\mathbf{S}_2+\mathbf{S}_2\cdot\mathbf{S}_3+\mathbf{S}_3\cdot\mathbf{S}_4+\mathbf{S}_4\cdot\mathbf{S}_1)$的本征值，其中 $J>0$ 为交换能量；
+  \item 说明这些态如何进一步按方形的 $D_4$ 对称性分类。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\mathbf{A}=\mathbf{S}_1+\mathbf{S}_3$、$\mathbf{B}=\mathbf{S}_2+\mathbf{S}_4$，则 $[A_i,B_j]=0$。
+角动量代数给出 $[A^2,A_i]=[B^2,B_i]=0$，且
+$S^2=A^2+B^2+2\mathbf{A}\cdot\mathbf{B}$、$S_z=A_z+B_z$。
+逐项取对易子可得 $[S^2,A^2]=[S^2,B^2]=[S_z,A^2]=[S_z,B^2]=[A^2,B^2]=0$；另有 $[S^2,S_z]=0$。
+\item 各对的归一化态取
+\[
+ t_+=\ket{\uparrow\uparrow},\quad t_0=(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})/\sqrt2,
+ \quad t_-=\ket{\downarrow\downarrow},\quad
+ s=(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2.
+\]
+令 $a,b\in\{0,1\}$ 为两对的角动量量子数，基为
+\[
+ \ket{a,b;S,M}=\sum_{m_a,m_b}C^{SM}_{a m_a,b m_b}
+ \ket{a,m_a}_{13}\ket{b,m_b}_{24},\qquad |a-b|\le S\le a+b.
+\]
+$(a,b)=(0,0)$ 给出 $s_{13}s_{24}$；$(1,0),(0,1)$ 给出 $t_{m,13}s_{24},s_{13}t_{m,24}$。
+对 $(a,b)=(1,1)$，简记 $\ket{m_a,m_b}=t_{m_a,13}t_{m_b,24}$。
+从最高权态 $\ket{2,2}=\ket{1,1}$ 连续作用 $S_-=A_-+B_-$，
+再在固定 $M$ 的空间取归一化正交补，得到九态
+\[
+\begin{aligned}
+ \ket{2,\pm2}&=\ket{\pm1,\pm1},&
+ \ket{2,\pm1}&=(\ket{\pm1,0}+\ket{0,\pm1})/\sqrt2,\\
+ \ket{2,0}&=(\ket{1,-1}+2\ket{0,0}+\ket{-1,1})/\sqrt6,\\
+ \ket{1,\pm1}&=(\ket{\pm1,0}-\ket{0,\pm1})/\sqrt2,&
+ \ket{1,0}&=(\ket{1,-1}-\ket{-1,1})/\sqrt2,\\
+ \ket{0,0}&=(\ket{1,-1}-\ket{0,0}+\ket{-1,1})/\sqrt3.
+\end{aligned}
+\]
+左侧标记总 $(S,M)$，右侧标记两对的 $(m_a,m_b)$；两种 $\ket{0,0}$ 因而属于不同基。
+\item $H=(J/\hbar^2)\mathbf{A}\cdot\mathbf{B}=J(S^2-A^2-B^2)/(2\hbar^2)$，因此
+\[
+ \begin{array}{c|c|c|c}
+ (a,b)&S&E&\text{态数}\\\hline
+ (0,0)&0&0&1\\
+ (1,0),(0,1)&1&0&6\\
+ (1,1)&0&-2J&1\\
+ (1,1)&1&-J&3\\
+ (1,1)&2&J&5
+ \end{array}
+\]
+\item 取 $r=(1234)$、$s=(24)$ 为 $D_4$ 生成元；以 $B_1(r,s)=(-1,+1)$、$B_2(r,s)=(-1,-1)$ 约定名称。
+在固定 $M$ 下，$r$ 交换两对，反向写单态会多一个负号，故
+\[
+ \begin{array}{c|c|c}
+ (a,b;S)&(r,s)\text{ 的作用}&D_4\text{ 类型}\\\hline
+ (0,0;0)&(-1,-1)&B_2\\
+ (1,1;0),(1,1;2)&(+1,+1)&A_1\\
+ (1,1;1)&(-1,+1)&B_1
+ \end{array}
+\]
+约定置换主动作用于格点标号。对 $v_1=t_{M,13}s_{24}$、$v_2=s_{13}t_{M,24}$，
+$r v_1=-v_2$、$r v_2=v_1$；负号来自 $s_{31}=-s_{13}$。因此在 $(v_1,v_2)$ 基中，
+\[
+ R(r)=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ R(s)=\begin{pmatrix}-1&0\\0&1\end{pmatrix},
+\]
+构成二维不可约表示 $E$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{13\baselineskip}
+\begin{question}
+一维自旋 $1/2$ 链含 $N\ge3$ 个格点，间距为 $a>0$，取周期边界。哈密顿量为
+\[
+ H=-J\sum_{x=0}^{N-1}\left(\frac{\mathbf{S}_x\cdot\mathbf{S}_{x+1}}{\hbar^2}-\frac{1}{4}\right),
+ \qquad J>0.
+\]
+全向下态能量为零，定义归一化单翻转态
+\[
+ \ket{x}=\frac{1}{\hbar} S_{x,+}\ket{\downarrow\downarrow\cdots\downarrow}.
+\]
+求该子空间的归一化本征态和能量色散，并给出周期边界允许的波数。
+\begin{solution}
+单翻转态附近有两条相反自旋键，每条的 $S_i^zS_{i+1}^z$ 从 $\hbar^2/4$ 变为 $-\hbar^2/4$，各产生对角能量 $J/2$。交换项
+\[
+ -\frac{J}{2\hbar^2}(S_i^-S_{i+1}^++S_i^+S_{i+1}^-)
+\]
+使翻转点移动一格。由于两个梯算符各贡献 $\hbar$，矩阵元为 $-J/2$。因此
+\[
+ H\ket{x}=J\ket{x}-\frac{J}{2}(\ket{x+1}+\ket{x-1}).
+\]
+取
+\[
+ \ket{k}=\frac{1}{\sqrt N}\sum_{x=0}^{N-1}\ee^{\ii kax}\ket{x},
+ \qquad k=\frac{2\pi n}{Na},\quad n=0,\ldots,N-1.
+\]
+不同允许波数的离散傅里叶和使这些态正交归一。对移位项换求和指标后，
+\[
+ H\ket{k}=\left[J-\frac{J}{2}(\ee^{-\ii ka}+\ee^{\ii ka})\right]\ket{k},
+ \qquad E(k)=J(1-\cos ka).
+\]
+\end{solution}
+\end{question}

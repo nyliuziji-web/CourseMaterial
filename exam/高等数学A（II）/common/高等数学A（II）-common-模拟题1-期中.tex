@@ -1,203 +1,251 @@
-﻿\heading{高等数学A（II）-common-模拟题1-期中}
-
+\heading{高等数学A（II）-common-模拟题1-期中}
 
 \begin{question}
-计算积分
+\begin{enumerate}
+\item 计算积分
 \[
-I=\iint_D \sqrt{|y-x^2|}\,dx\,dy,
+I=\iint_D \sqrt{|y-x^2|}\,\dd{x}\,\dd{y},
 \qquad D=[-1,1]\times[-1,2].
 \]
-
+\item 将被积函数改为 $|y-x^2|^p$，$p\in\mathbb{R}$。确定积分有限的充要条件，并在收敛时化为一个对 $x$ 的积分。
+\end{enumerate}
 \begin{solution}
-
-按 $y=x^2$ 分段。对固定 $x$，
+\begin{enumerate}
+\item 按 $y=x^2$ 分段，固定 $x$ 先对 $y$ 积分：
 \[
-\int_{-1}^{x^2}\sqrt{x^2-y}\,dy+\int_{x^2}^{2}\sqrt{y-x^2}\,dy
-=\frac23\bigl((x^2+1)^{3/2}+(2-x^2)^{3/2}\bigr).
+\int_{-1}^{x^2}\sqrt{x^2-y}\dd{y}
+\overset{w=x^2-y}{=}\int_0^{x^2+1}w^{1/2}\dd{w}=\frac{2}{3}(x^2+1)^{3/2},
+\]
+\[
+\int_{x^2}^{2}\sqrt{y-x^2}\dd{y}
+\overset{w=y-x^2}{=}\int_0^{2-x^2}w^{1/2}\dd{w}=\frac{2}{3}(2-x^2)^{3/2}.
+\]
+对 $x$ 积分并用偶性：
+\[
+I=\frac{2}{3}\int_{-1}^{1}\bigl((x^2+1)^{3/2}+(2-x^2)^{3/2}\bigr)\dd{x}=\frac{4}{3}(A+B),
+\]
+其中 $A=\int_0^1(x^2+1)^{3/2}\dd{x}$、$B=\int_0^1(2-x^2)^{3/2}\dd{x}$。
+先令 $x=\tan\theta$：
+\[
+A=\int_0^{\pi/4}\sec^5\theta\dd{\theta}
+=\Bigl[\tfrac{1}{4}\sec^3\theta\tan\theta+\tfrac{3}{8}\sec\theta\tan\theta
++\tfrac{3}{8}\ln(\sec\theta+\tan\theta)\Bigr]_0^{\pi/4}
+=\frac{7\sqrt2}{8}+\frac{3}{8}\ln(1+\sqrt2).
+\]
+同法令 $x=\sqrt2\sin\theta$：
+\[
+B=4\int_0^{\pi/4}\cos^4\theta\dd{\theta}
+=4\Bigl[\tfrac{3}{8}\theta+\tfrac{1}{4}\sin2\theta+\tfrac{1}{32}\sin4\theta\Bigr]_0^{\pi/4}
+=\frac{3\pi}{8}+1 .
 \]
 故
-\[
-I=\frac23\int_{-1}^{1}\bigl((x^2+1)^{3/2}+(2-x^2)^{3/2}\bigr)dx.
-\]
-利用偶性，
-\[
-I=\frac43\int_0^1(x^2+1)^{3/2}dx+\frac43\int_0^1(2-x^2)^{3/2}dx.
-\]
-分别计算可得
-\ansmath{I=\frac12\ln(1+\sqrt2)+\frac{7\sqrt2}{6}+\frac{\pi}{2}+\frac43.}
+
+\ansmath{I=\frac{1}{2}\ln(1+\sqrt2)+\frac{7\sqrt2}{6}+\frac{\pi}{2}+\frac{4}{3}.}
+\item 奇异集合是内部曲线 $y=x^2$。对每个固定 $x$，令 $w=|y-x^2|$，横向积分在零点与 $\int_0^\epsilon w^p\dd w$ 同敛散，因此当且仅当 $p>-1$ 有限。此时
+\[I_p=\frac{1}{p+1}\int_{-1}^1[(1+x^2)^{p+1}+(2-x^2)^{p+1}]\dd x.\]
+若 $p\le-1$，在任意 $|x|<1/2$ 的非零宽度子区域内横向积分都发散，故二重积分也发散。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-计算曲线积分
+\begin{enumerate}
+\item 计算曲线积分
 \[
-I=\int_{\Gamma}\frac{(x-\tfrac12-y)\,dx+(x-\tfrac12+y)\,dy}{(x-\tfrac12)^2+y^2},
+I=\int_{\Gamma}\frac{(x-\tfrac{1}{2}-y)\,\dd{x}+(x-\tfrac{1}{2}+y)\,\dd{y}}{(x-\tfrac{1}{2})^2+y^2},
 \]
 其中 $\Gamma$ 从 $(0,-1)$ 沿抛物线 $y^2=1-x$ 到 $(0,1)$。
+\item 把该微分形式分解为模长的对数微分和连续辐角微分，说明同端点的两条路径为何可能给出不同积分。
+\item 再沿 $x=0$ 从 $(0,1)$ 返回 $(0,-1)$，求所得闭路积分，并判断该形式在穿孔平面上是否存在全局单值势函数。
+\end{enumerate}
 \begin{solution}
-
-取参数
+\begin{enumerate}
+\item 取参数
 \[
  x=1-t^2,\qquad y=t,\qquad -1\le t\le1,
-\qquad dx=-2t\,dt,\quad dy=dt.
+ \qquad \dd{x}=-2t\,\dd{t},\quad \dd{y}=\dd{t}.
+\]
+此时
+\[
+\Bigl(x-\tfrac{1}{2}\Bigr)^2+y^2=\Bigl(\tfrac{1}{2}-t^2\Bigr)^2+t^2=t^4+\tfrac{1}{4},
+\]
+分子为
+\[
+\bigl(\tfrac{1}{2}-t^2-t\bigr)(-2t)+\bigl(\tfrac{1}{2}-t^2+t\bigr)=2t^3+t^2+\tfrac{1}{2} .
 \]
 代入得
 \[
-I=\int_{-1}^{1}\frac{2t^3+t^2+\tfrac12}{t^4+\tfrac14}\,dt.
+I=\int_{-1}^{1}\frac{2t^3+t^2+\tfrac{1}{2}}{t^4+\tfrac{1}{4}}\dd{t}
+=\int_{-1}^{1}\frac{t^2+\tfrac{1}{2}}{t^4+\tfrac{1}{4}}\dd{t},
 \]
-分拆并直接积分可得
+后一步因 $2t^3/(t^4+\frac{1}{4})$ 是奇函数。又
 \[
-I=\frac\pi2+2\arctan 3.
+t^4+\tfrac{1}{4}=\bigl(t^2+\tfrac{1}{2}\bigr)^2-t^2
+=\bigl(t^2+t+\tfrac{1}{2}\bigr)\bigl(t^2-t+\tfrac{1}{2}\bigr),
 \]
-因此
-\ansmath{I=\frac\pi2+2\arctan 3.}
+且 $t^2\pm t+\frac{1}{2}=(t\pm\frac{1}{2})^2+\frac{1}{4}$，据此拆项：
+\[
+\frac{t^2+\tfrac{1}{2}}{t^4+\tfrac{1}{4}}
+=\frac{1}{2}\left(\frac{1}{(t+\frac{1}{2})^2+\frac{1}{4}}+\frac{1}{(t-\frac{1}{2})^2+\frac{1}{4}}\right).
+\]
+用 $\int\frac{\dd{u}}{u^2+\frac{1}{4}}=2\arctan2u$ 逐项积分，得
+\[
+I=\Bigl[\arctan(2t+1)+\arctan(2t-1)\Bigr]_{-1}^{1}
+=2\arctan3+\frac{\pi}{2}.
+\]
+\item 令 $X=x-1/2$、$Y=y$、$\rho=\sqrt{X^2+Y^2}$，则微分形式为
+\[\frac{X\dd X+Y\dd Y}{\rho^2}+\frac{-Y\dd X+X\dd Y}{\rho^2}=\dd\ln\rho+\dd\theta,\]
+其中 $\theta$ 是沿所选路径连续延拓的辐角。相同端点使对数模长变化相同，但两条路径的辐角增量可相差 $2\pi N$，$N$ 为所合闭路绕 $(1/2,0)$ 的整数绕数。
+\item 返回线段上 $X=-1/2$、$Y:1\to-1$，积分为
+\[\int_1^{-1}\frac{-1/2+Y}{1/4+Y^2}\dd Y=2\arctan2.\]
+因为 $\arctan2+\arctan3=3\pi/4$，闭路积分为 $2\pi$。这个闭路正向绕奇点一周；若有全局单值势函数，其全微分的闭路积分应为零，因此不存在这样的势函数。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-计算曲面积分
+\begin{enumerate}
+\item 计算曲面积分
 \[
-\iint_{\Sigma}2xy\,dy\,dz-y^2\,dz\,dx-x^2\,dx\,dy,
+\iint_{\Sigma}2xy\,\dd{y}\,\dd{z}-y^2\,\dd{z}\,\dd{x}-x^2\,\dd{x}\,\dd{y},
 \]
-其中 $\Sigma$ 为抛物面 $z=x^2+y^2$ 在 $0\le z\le2$ 之间的侧面，取外侧。
+其中 $\Sigma$ 为抛物面 $z=x^2+y^2$ 在 $0\le z\le2$ 之间的侧面，取区域 $x^2+y^2\le z\le2$ 的外法向。
+\item 不用补顶盖，直接将侧面写成 $z=x^2+y^2$，用有向面积元复算通量并说明方向。
+\end{enumerate}
 \begin{solution}
-
-对应向量场
+\begin{enumerate}
+\item 对应向量场
 \[
-\mathbf F=(2xy,-y^2,-x^2).
+\mathbf{F}=(2xy,-y^2,-x^2).
 \]
 散度
 \[
-\nabla\cdot\mathbf F=2y-2y+0=0.
+\nabla\cdot\mathbf{F}=2y-2y+0=0.
 \]
 把侧面与顶盖圆盘 $z=2$ 补成闭曲面，由 Gauss 定理知总通量为 $0$，故侧面通量等于顶盖通量的相反数。顶盖外法向量向上，因此
 \[
-\iint_{z=2,x^2+y^2\le2}\mathbf F\cdot d\mathbf S=
-\iint_{x^2+y^2\le2}(-x^2)\,dxdy.
+\iint_{z=2,x^2+y^2\le2}\mathbf{F}\cdot \dd{\mathbf{S}}=
+\iint_{x^2+y^2\le2}(-x^2)\,\dd{x}\dd{y}.
 \]
 由对称性
 \[
-\iint_{x^2+y^2\le2}x^2\,dxdy=\frac12\iint_{x^2+y^2\le2}(x^2+y^2)\,dxdy
-=\frac12\int_0^{2\pi}\!d\theta\int_0^{\sqrt2}r^3dr=\pi.
+\iint_{x^2+y^2\le2}x^2\,\dd{x}\dd{y}=\frac{1}{2}\iint_{x^2+y^2\le2}(x^2+y^2)\,\dd{x}\dd{y}
+=\frac{1}{2}\int_0^{2\pi}\!\dd{\theta}\int_0^{\sqrt2}r^3\dd{r}=\pi.
 \]
 故顶盖通量为 $-\pi$，于是侧面通量为
 \ansmath{\pi.}
+\item 区域在抛物面上方，侧面外法向的 $z$ 分量为负，所以有向面积元为 $(2x,2y,-1)\dd x\dd y$。点积为 $4x^2y-2y^3+x^2$。在对称圆盘 $x^2+y^2\le2$ 上，前两项关于 $y$ 奇，积分为零；剩下 $\int x^2\dd x\dd y=\pi$，与补盖计算一致。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求曲线
+\begin{enumerate}
+\item 求曲线
 \[
  x^3+y^3=xy
 \]
-所围成闭区域的面积。
+在第一象限所围闭环的面积。
+\item 给出闭环的一种参数化，证明除首尾重合外无重复点，并求闭环在原点的两条切线；说明原点不应作为普通正则参数点处理。
+\end{enumerate}
 \begin{solution}
-
-令 $y=tx$，则
+\begin{enumerate}
+\item 令 $y=tx$，则
 \[
  x^3(1+t^3)=tx^2 \Longrightarrow x=\frac{t}{1+t^3},\qquad y=\frac{t^2}{1+t^3},\qquad t\in[0,\infty).
 \]
-闭曲线位于第一象限。用参数曲线面积公式
+$t\to0^+$ 与 $t\to+\infty$ 都对应原点，中间点在第一象限，故 $t$ 递增时逆时针绕行闭曲线一周。
+由 Green 公式，闭区域面积可写为第二类曲线积分
 \[
-S=\frac12\int_0^{\infty}(x\,dy-y\,dx).
+S=\frac{1}{2}\oint x\dd{y}-y\dd{x}=\frac{1}{2}\int_0^{\infty}(x\dot{y}-y\dot{x})\dd{t},
 \]
-直接代入并化简，得到
+其中
 \[
- x\,dy-y\,dx=\frac{t^2}{(1+t^3)^2}\,dt.
+\dot{x}=\frac{1-2t^3}{(1+t^3)^2},\qquad
+\dot{y}=\frac{2t-t^4}{(1+t^3)^2}.
 \]
-故
+代入得 $x\dot y-y\dot x=t^2/(1+t^3)^2$，再令 $u=t^3$：
 \[
- S=\frac12\int_0^{\infty}\frac{t^2}{(1+t^3)^2}\,dt.
+S=\frac{1}{2}\int_0^\infty\frac{t^2}{(1+t^3)^2}\,\dd t
+=\frac{1}{6}\int_0^\infty\frac{\dd u}{(1+u)^2}=\frac{1}{6}.
 \]
-令 $u=t^3$，则
-\[
-S=\frac16\int_0^{\infty}\frac{du}{(1+u)^2}=\frac16.
-\]
-故
-\ansmath{S=\frac16.}
+\item 非原点处有 $x>0$ 且 $t=y/x$，所以每个点唯一确定参数，曲线上没有重复点。$t\to0$ 时 $x\sim t,y\sim t^2$，切线为 $y=0$；令 $s=1/t\to0$，另一端满足 $x\sim s^2,y\sim s$，切线为 $x=0$。两个不同方向的支在同一原点相接，原点是隐式曲线的奇点：$\nabla(x^3+y^3-xy)$ 在此为零，不能用普通隐函数定理只取一条切线。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设区域
+\begin{enumerate}
+\item 设区域
 \[
 \Omega=\{(x,y,z):x^2+y^2\le z\le 2\}
 \]
 绕 $z$ 轴对称。求体积分
 \[
-V=\iiint_{\Omega}\frac{1}{1+x^2+y^2+z^2}\,dV.
+I=\iiint_{\Omega}\frac{1}{1+x^2+y^2+z^2}\,\dd{V}.
 \]
-
+\item 把上边界 $z=2$ 改为 $z=H$，$H>0$，记积分为 $I(H)$。求 $I'(H)$ 并判断单调性。
+\item 求 $H\to0^+$ 时 $I(H)$ 的首项，并求 $\lim_{H\to\infty}I(H)/\ln H$。
+\end{enumerate}
 \begin{solution}
-
-改用柱坐标 $x=r\cos\theta,y=r\sin\theta$，区域为
+\begin{enumerate}
+\item 用柱坐标，并先对 $r$ 积分：
 \[
-0\le r\le\sqrt2,
-\qquad r^2\le z\le2,
-\qquad 0\le\theta\le2\pi.
+I=2\pi\int_0^2\int_0^{\sqrt z}\frac{r}{1+r^2+z^2}\,\dd{r}\,\dd{z}
+=\pi\int_0^2\ln\frac{z^2+z+1}{z^2+1}\,\dd{z}.
 \]
-故
+为积分两个对数，先对 $a>0$ 作分部积分：
 \[
-V=2\pi\int_0^{\sqrt2}r\,dr\int_{r^2}^{2}\frac{dz}{1+r^2+z^2}.
+\begin{aligned}
+\int\ln(u^2+a^2)\,\dd u
+&=u\ln(u^2+a^2)-2\int\frac{u^2}{u^2+a^2}\,\dd u\\
+&=u\ln(u^2+a^2)-2u+2a\arctan\frac{u}{a}+C.
+\end{aligned}
 \]
-先对 $z$ 积分得
+把 $z^2+z+1$ 写成 $(z+1/2)^2+3/4$，分别取 $(u,a)=(z+1/2,\sqrt3/2)$ 和 $(z,1)$，两项原函数之差为
 \[
-\int_{r^2}^{2}\frac{dz}{1+r^2+z^2}=\frac{1}{\sqrt{1+r^2}}\left[\arctan\frac{z}{\sqrt{1+r^2}}\right]_{z=r^2}^{2}.
+\left(z+\frac{1}{2}\right)\ln(z^2+z+1)-z\ln(z^2+1)
++\sqrt3\arctan\frac{2z+1}{\sqrt3}-2\arctan z,
 \]
-故
-\ansmath{V=2\pi\int_0^{\sqrt2}\frac{r}{\sqrt{1+r^2}}\left(\arctan\frac{2}{\sqrt{1+r^2}}-\arctan\frac{r^2}{\sqrt{1+r^2}}\right)dr.}
-这已是整洁的单变量表达；若再令 $u=\sqrt{1+r^2}$ 可继续化简。
+其中与 $z$ 无关的常数已省去。代入上下限得
+\[
+I=\pi\left[\frac{5}{2}\ln7-2\ln5
++\sqrt3\left(\arctan\frac{5}{\sqrt3}-\frac{\pi}{6}\right)-2\arctan2\right].
+\]
+\item 先积半径仍得到 $I(H)=\pi\int_0^H\ln[(z^2+z+1)/(z^2+1)]\dd z$。被积函数连续，由微积分基本定理
+\[I'(H)=\pi\ln\left(1+\frac{H}{H^2+1}\right)>0,\]
+故 $I$ 随上边界严格增加。
+\item 小 $H$ 时 $I'(H)=\pi H+O(H^2)$，而 $I(0)=0$，故 $I(H)=\pi H^2/2+O(H^3)$。大 $H$ 时 $I'(H)=\pi/H+O(H^{-2})$，因此积分发散但仅按对数增长。将余项从固定正数积分到 $H$ 得有界量，故 $I(H)=\pi\ln H+O(1)$，所求比值为 $\pi$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求函数
-\[
- f(x,y,z)=x^2+y^2+z^2
-\]
-在约束
-\[
- x+y+z=1,
-\qquad x^2+y^2= z
-\]
-下的极值。
+\begin{enumerate}
+\item 求函数 $f(x,y,z)=x^2+y^2+z^2$ 在约束 $x+y+z=1$、$x^2+y^2=z$ 下的极值。
+\item 证明两条约束的梯度在可行集上始终线性独立，并给出约束曲线的一个周期参数化。
+\end{enumerate}
 \begin{solution}
-
-令 $s=x+y$, $p=x^2+y^2$, 则 $s+p=1$ 且 $z=p$. 目标函数 $f=p+z^2=p+p^2$.
-
-采用 Lagrange 乘子法. 作
+\begin{enumerate}
+\item 令 $p=x^2+y^2=z\ge0$，则 $x+y=1-p$，且
 \[
-L=x^2+y^2+z^2-\lambda(x+y+z-1)-\mu(x^2+y^2-z).
+(1-p)^2=(x+y)^2\le2(x^2+y^2)=2p.
 \]
-驻点满足
-\[
-\frac{\partial L}{\partial x}=2x-\lambda-2\mu x=0,\quad
-\frac{\partial L}{\partial y}=2y-\lambda-2\mu y=0,\quad
-\frac{\partial L}{\partial z}=2z-\lambda+\mu=0.
-\]
-前两式相减得 $2(x-y)(1-\mu)=0$.
-
-若 $\mu=1$, 则 $\lambda=0$, 由 $\partial L/\partial z=0$ 得 $2z+1=0$, $z=-\dfrac12$, 与 $z=x^2+y^2\ge0$ 矛盾. 故 $\mu\neq1$, 从而 $x=y$.
-
-代入约束:
-\[
-z=x^2+y^2=2x^2,\qquad
-x+y+z=2x+2x^2=1,
-\]
-即
-\[
-2x^2+2x-1=0\;\Longrightarrow\;
-x=\dfrac{-1\pm\sqrt3}{2}.
-\]
-求得两个驻点:
+故 $2-\sqrt3\le p\le2+\sqrt3$。反过来，这一区间中的每个 $p$ 都使方程 $x+y=1-p$、$x^2+y^2=p$ 有实解：相应的 $(x-y)^2=2p-(1-p)^2\ge0$。所以这确是全部可行的 $p$。目标函数 $f=p+p^2$ 在 $p\ge0$ 严格递增；两端点均在 $x=y=(1-p)/2$ 时取得，故
 \[
 \begin{aligned}
-P_1:&\; x=y=\dfrac{\sqrt3-1}{2},\; z=2-\sqrt3,\; f=9-5\sqrt3;\\[2pt]
-P_2:&\; x=y=\dfrac{-1-\sqrt3}{2},\; z=2+\sqrt3,\; f=9+5\sqrt3.
+f_{\min}&=9-5\sqrt3,&
+(x,y,z)&=\left(\frac{\sqrt3-1}{2},\frac{\sqrt3-1}{2},2-\sqrt3\right),\\
+f_{\max}&=9+5\sqrt3,&
+(x,y,z)&=\left(\frac{-1-\sqrt3}{2},\frac{-1-\sqrt3}{2},2+\sqrt3\right).
 \end{aligned}
 \]
-约束集是闭有界曲线, 故最值必在这两个驻点处取得. 比较得
-\ansmath{f_{\min}=9-5\sqrt3\;(P_1),\qquad f_{\max}=9+5\sqrt3\;(P_2).}
+\item 取 $g_1=x+y+z-1$、$g_2=x^2+y^2-z$。若 $(2x,2y,-1)$ 与 $(1,1,1)$ 平行，则 $x=y=-1/2$；$g_1=0$ 给出 $z=2$，而 $g_2=0$ 要求 $z=1/2$，矛盾。因此无奇异约束点。消去 $z$ 得 $(x+1/2)^2+(y+1/2)^2=3/2$，可取
+\[x=-\tfrac{1}{2}+\sqrt{3/2}\cos t,\quad y=-\tfrac{1}{2}+\sqrt{3/2}\sin t,\quad
+z=2-\sqrt{3/2}(\cos t+\sin t),\quad0\le t<2\pi.\]
+这也证明可行集紧致，前问求出的全局极值确能达到。
+\end{enumerate}
+\end{solution}
 \end{question}
 
 

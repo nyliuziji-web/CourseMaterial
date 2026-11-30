@@ -1,7 +1,7 @@
-\heading{数学物理方法（上）-第11次作业}
+\heading{第11次作业}
 
 \begin{question}
-将下列连乘积用 \(\Gamma\) 函数表示出来：
+设 $n$ 为非负整数、$\nu\in\mathbb{C}$；约定空乘积和 $0!!$ 均为 $1$。将下列连乘积用 $\Gamma$ 函数表示：
 \begin{enumerate}
   \item \((2n)!!\)；
   \item \((1+\nu)(2+\nu)\dotsm(n+\nu)\)；
@@ -27,157 +27,153 @@
   \[
   q(q+1)-\nu(\nu+1)=(q-\nu)(q+\nu+1)
   \]
-  以及 Gamma 函数的递推关系，得到
+  对两个一次因子分别使用 $\Gamma(z+1)=z\Gamma(z)$，得到
   \[
   \begin{aligned}
   \prod_{q=0}^{n}\bigl[q(q+1)-\nu(\nu+1)\bigr]
   &=
-  \frac{\Gamma(n+1-\nu)}{\Gamma(-\nu)}
-  \frac{\Gamma(n+\nu+2)}{\Gamma(1+\nu)}\\
-  &=-\frac{\sin(\pi\nu)}{\pi}
-  \Gamma(n+1-\nu)\Gamma(n+\nu+2).
+  \frac{\Gamma(n+1-\nu)\Gamma(n+\nu+2)}{\Gamma(-\nu)\Gamma(1+\nu)}.
   \end{aligned}
   \]
 \end{enumerate}
+若某个 Gamma 因子遇到极点，商或乘积按整体的连续极限理解，其结果仍是左侧关于 $\nu$ 的多项式。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{30\baselineskip}\fi
 \begin{question}
-计算下列积分：
+记 $\Beta(u,v)=\int_0^1t^{u-1}(1-t)^{v-1}\dd t$（$\Re u,\Re v>0$）为 Beta 函数。
+以下 $\alpha,\theta$ 为实参数，$p,q$ 可为复数，正实数的复幂用实对数定义。计算下列积分：
 \begin{enumerate}
-  \item
-  \begin{enumerate}
-    \item \(\displaystyle\int_0^\infty x^{-\alpha}\sin x\dd{x}\)，
-    \(0<\alpha<2\)；
-    \item \(\displaystyle\int_0^\infty x^{-\alpha}\cos x\dd{x}\)，
-    \(0<\alpha<1\)。
-  \end{enumerate}
-
-  \item 设 \(\alpha>0\)、\(-\frac{\pi}{2}<\theta<\frac{\pi}{2}\)，计算
-  \begin{enumerate}
-    \item
-    \(\displaystyle\int_0^\infty
-    x^{\alpha-1}\ee^{-x\cos\theta}\cos(x\sin\theta)\dd{x}\)；
-    \item
-    \(\displaystyle\int_0^\infty
-    x^{\alpha-1}\ee^{-x\cos\theta}\sin(x\sin\theta)\dd{x}\)。
-  \end{enumerate}
-
-  \item
-  \[
-  \int_{-1}^{1}(1-x)^p(1+x)^q\dd{x},
-  \qquad \Re p>-1,\quad \Re q>-1.
-  \]
-
-  \item 设 \(-1<\alpha<1\)，计算
-  \begin{enumerate}
-    \item \(\displaystyle\int_0^{\pi/2}\tan^\alpha\theta\dd{\theta}\)；
-    \item \(\displaystyle\int_0^{\pi/2}\cot^\alpha\theta\dd{\theta}\)。
-  \end{enumerate}
+\item $\displaystyle\int_0^\infty x^{-\alpha}\sin x\,\dd x$，$0<\alpha<2$。
+\item $\displaystyle\int_0^\infty x^{-\alpha}\cos x\,\dd x$，$0<\alpha<1$。
+\item $\displaystyle\int_0^\infty x^{\alpha-1}\ee^{-x\cos\theta}\cos(x\sin\theta)\,\dd x$，$\alpha>0$，$|\theta|<\pi/2$。
+\item $\displaystyle\int_0^\infty x^{\alpha-1}\ee^{-x\cos\theta}\sin(x\sin\theta)\,\dd x$，$\alpha>0$，$|\theta|<\pi/2$。
+\item $\displaystyle\int_{-1}^{1}(1-x)^p(1+x)^q\,\dd x$，$\Re p,\Re q>-1$。
+\item $\displaystyle\int_0^{\pi/2}\tan^\alpha\theta\,\dd\theta$，$-1<\alpha<1$。
+\item $\displaystyle\int_0^{\pi/2}\cot^\alpha\theta\,\dd\theta$，$-1<\alpha<1$。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 由
-  \[
-  \int_0^\infty x^{-\alpha}\ee^{\ii x}\dd{x}
-  =\ee^{\frac{\pi\ii}{2}(1-\alpha)}\Gamma(1-\alpha)
-  \]
-  取虚部和实部，得到
-  \begin{enumerate}
-    \item
-    \[
-    \int_0^\infty x^{-\alpha}\sin x\dd{x}
-    =\Gamma(1-\alpha)\cos\frac{\pi\alpha}{2}.
-    \]
-    右端在 \(\alpha=1\) 处取连续极限 \(\pi/2\)，并可延拓到
-    \(0<\alpha<2\)。
-    \item
-    \[
-    \int_0^\infty x^{-\alpha}\cos x\dd{x}
-    =\Gamma(1-\alpha)\sin\frac{\pi\alpha}{2},
-    \qquad 0<\alpha<1.
-    \]
-  \end{enumerate}
-
-  \item 由
-  \[
-  \int_0^\infty x^{\alpha-1}\ee^{-x\ee^{-\ii\theta}}\dd{x}
-  =\Gamma(\alpha)\ee^{\ii\alpha\theta},
-  \]
-  分别取实部和虚部，得到
-  \begin{enumerate}
-    \item
-    \[
-    \int_0^\infty x^{\alpha-1}\ee^{-x\cos\theta}
-    \cos(x\sin\theta)\dd{x}
-    =\Gamma(\alpha)\cos(\alpha\theta).
-    \]
-    \item
-    \[
-    \int_0^\infty x^{\alpha-1}\ee^{-x\cos\theta}
-    \sin(x\sin\theta)\dd{x}
-    =\Gamma(\alpha)\sin(\alpha\theta).
-    \]
-  \end{enumerate}
-
-  \item 作代换 \(t=(1+x)/2\)，得到
-  \[
-  \int_{-1}^{1}(1-x)^p(1+x)^q\dd{x}
-  =2^{p+q+1}\Beta(q+1,p+1).
-  \]
-
-  \item 两个积分通过代换 \(\theta\mapsto\pi/2-\theta\) 相等。并且
-  \[
-  \int_0^{\pi/2}\tan^\alpha\theta\dd{\theta}
-  =\frac12\Beta\left(\frac{\alpha+1}{2},\frac{1-\alpha}{2}\right)
-  =\frac{\pi}{2\cos(\pi\alpha/2)}.
-  \]
-  因此
-  \begin{enumerate}
-    \item
-    \(\displaystyle\int_0^{\pi/2}\tan^\alpha\theta\dd{\theta}
-    =\frac{\pi}{2\cos(\pi\alpha/2)}\)；
-    \item
-    \(\displaystyle\int_0^{\pi/2}\cot^\alpha\theta\dd{\theta}
-    =\frac{\pi}{2\cos(\pi\alpha/2)}\)。
-  \end{enumerate}
+\item 先设 $0<\alpha<1$，引入 $\epsilon>0$。Gamma 积分给出
+\[
+\int_0^\infty x^{-\alpha}\ee^{-(\epsilon-\ii)x}\,\dd x
+=\Gamma(1-\alpha)(\epsilon-\ii)^{\alpha-1}.
+\]
+这里复幂用 $-\pi/2<\arg(\epsilon-\ii)<0$ 的分支。作 $t=(\epsilon-\ii)x$ 后，在右半平面把积分射线旋转到正实轴；大圆弧由指数衰减消失，小圆弧为 $O(r^{1-\alpha})$，因此确实得到上式。
+还须说明去掉衰减因子为何保留原振荡积分。令 $g(x)=\ee^{-\epsilon x}x^{-\alpha}$；对 $x\ge R$，$g$ 正且递减。分部积分给出
+\[
+\left|\int_R^Tg(x)\ee^{\ii x}\,\dd x\right|
+\le g(R)+g(T)+\int_R^T|g'(x)|\,\dd x
+=2g(R)\le2R^{-\alpha}.
+\]
+该尾界与 $\epsilon\ge0$ 无关，有限区间上则可用可积函数 $x^{-\alpha}$ 控制。先截断、再令 $\epsilon\downarrow0$、最后令 $R\to\infty$，取虚部得到
+\[
+\int_0^\infty x^{-\alpha}\sin x\,\dd x
+=\Gamma(1-\alpha)\cos\frac{\pi\alpha}{2}.
+\]
+对 $1<\alpha<2$，分部积分中的两端边界项均为零，因而
+\[
+\int_0^\infty x^{-\alpha}\sin x\,\dd x
+=\frac{1}{\alpha-1}\int_0^\infty x^{1-\alpha}\cos x\,\dd x.
+\]
+代入第 (b) 问的公式，并用 Gamma 递推关系，仍得同一结果。
+在 $\alpha=1$，原点附近有可积控制，无穷远的 Dirichlet 余项在参数的紧区间上一致趋零，故可对参数取极限，得到 $\pi/2$。
+\item 对第 (a) 问中的正则化积分取实部，再令 $\epsilon\downarrow0$，得
+\[
+\int_0^\infty x^{-\alpha}\cos x\,\dd x
+=\Gamma(1-\alpha)\sin\frac{\pi\alpha}{2}.
+\]
+原点可积要求 $\alpha<1$；无穷远的 Dirichlet 判别要求 $\alpha>0$。
+\item 因 $\cos\theta>0$，复参数的 Gamma 积分绝对收敛，且
+\[
+\int_0^\infty x^{\alpha-1}\ee^{-x\ee^{-\ii\theta}}\,\dd x
+=\Gamma(\alpha)\ee^{\ii\alpha\theta}.
+\]
+取实部，所求积分为 $\Gamma(\alpha)\cos(\alpha\theta)$。
+\item 对第 (c) 问的复积分取虚部，所求积分为 $\Gamma(\alpha)\sin(\alpha\theta)$。
+\item 令 $t=(1+x)/2$，得
+\[
+\int_{-1}^{1}(1-x)^p(1+x)^q\,\dd x
+=2^{p+q+1}\int_0^1t^q(1-t)^p\,\dd t
+=2^{p+q+1}\Beta(q+1,p+1).
+\]
+\item 令 $t=\sin^2\theta$，则
+\[
+\begin{aligned}
+\int_0^{\pi/2}\tan^\alpha\theta\,\dd\theta
+&=\frac{1}{2}\int_0^1t^{(\alpha-1)/2}(1-t)^{-(\alpha+1)/2}\,\dd t\\
+&=\frac{1}{2}\Beta\left(\frac{1+\alpha}{2},\frac{1-\alpha}{2}\right).
+\end{aligned}
+\]
+令 $a=(1+\alpha)/2\in(0,1)$，再作 $u=t/(1-t)$，上述 Beta 积分化为
+\[
+\frac{1}{2}\int_0^\infty\frac{u^{a-1}}{1+u}\,\dd u.
+\]
+对 $z^{a-1}/(1+z)$ 取 $0<\arg z<2\pi$ 的钥匙孔围道。大小圆弧分别为 $O(R^{a-1})$、$O(r^a)$，上下岸贡献之和为 $(1-\ee^{2\pi\ii a})$ 倍的实积分，唯一极点 $-1$ 的留数为 $\ee^{\pi\ii(a-1)}$。于是该实积分为
+\[
+\frac{2\pi\ii\ee^{\pi\ii(a-1)}}{1-\ee^{2\pi\ii a}}
+=\frac{\pi}{\sin\pi a}.
+\]
+乘回 $1/2$，所求积分为 $\pi/[2\cos(\pi\alpha/2)]$；两端可积恰好要求 $-1<\alpha<1$。
+\item 作代换 $\phi=\pi/2-\theta$，积分变为第 (f) 问的正切积分，故结果仍为 $\pi/[2\cos(\pi\alpha/2)]$。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设 \(\psi(z)= \dv{}{z}\ln\Gamma(z)\)，计算下列表达式的值；
+设 \(\psi(z)= \frac{\dd}{\dd z}\ln\Gamma(z)\)，在各项有定义的点计算下列表达式；若组合可延拓到某些被排除点，需说明整体延拓的含义：
 \begin{enumerate}
   \item \(\psi(1-z)-\psi(z);\)
-  \item \(2\psi(2z)-\psi(z)-\psi(z+\frac12).\)
+  \item \(2\psi(2z)-\psi(z)-\psi(z+\frac{1}{2}).\)
 \end{enumerate}
 \begin{solution}
+由 Gamma 的二重积分作 $x=rt$、$y=r(1-t)$，Jacobian 为 $r$，得到
+\[
+\Gamma(u)\Gamma(v)
+=\int_0^\infty\ee^{-r}r^{u+v-1}\,\dd r
+\int_0^1t^{u-1}(1-t)^{v-1}\,\dd t
+=\Gamma(u+v)\Beta(u,v)
+\]
+（先取 $u,v>0$，再解析延拓）。
 \begin{enumerate}
-  \item 由反射公式得到
-  \[
-  \begin{aligned}
-  \psi(1-z)-\psi(z)
-  &=-\dv{}{z}\ln\bigl[\Gamma(z)\Gamma(1-z)\bigr]\\
-  &=-\dv{}{z}\ln\frac{\pi}{\sin(\pi z)}
-  =\pi\cot(\pi z).
-  \end{aligned}
-  \]
-
-  \item 由倍增公式得到
-  \[
-  2\psi(2z)
-  =2\ln2+\psi(z)+\psi\left(z+\frac12\right),
-  \]
-  因而
-  \[
-  2\psi(2z)-\psi(z)-\psi\left(z+\frac12\right)=2\ln2.
-  \]
+\item 取 $v=1-u$ 并令 $t=x/(1+x)$，有
+\[
+\Gamma(u)\Gamma(1-u)=\int_0^\infty\frac{x^{u-1}}{1+x}\,\dd x,
+\qquad0<u<1.
+\]
+对 $z^{u-1}/(1+z)$ 取 $0<\arg z<2\pi$ 的钥匙孔围道；大小圆弧分别为 $O(R^{u-1})$、$O(r^u)$，唯一极点 $-1$ 的留数为 $\ee^{\pi\ii(u-1)}$。故
+\[
+(1-\ee^{2\pi\ii u})\Gamma(u)\Gamma(1-u)
+=2\pi\ii\ee^{\pi\ii(u-1)},
+\qquad \Gamma(u)\Gamma(1-u)=\frac{\pi}{\sin\pi u}.
+\]
+解析延拓后对两边取对数导数，得
+\[
+\boxed{\psi(1-z)-\psi(z)=\pi\cot(\pi z),\qquad z\notin\mathbb{Z}.}
+\]
+整数点仍为不可去的极点。
+\item 在 $\Beta(z,z)$ 中先令 $t=(1+w)/2$，利用偶性后再令 $v=w^2$，得
+\[
+\Beta(z,z)=2^{1-2z}\int_{-1}^1(1-w^2)^{z-1}\,\dd w
+=2^{1-2z}\Beta(\tfrac{1}{2},z),\qquad z>0.
+\]
+代入 Beta--Gamma 关系及 $\Gamma(1/2)=\sqrt\pi$，再解析延拓，得到
+\[
+\Gamma(z)\Gamma(z+\tfrac{1}{2})=2^{1-2z}\sqrt\pi\,\Gamma(2z).
+\]
+在各因子有限的邻域内取对数导数，故
+\[
+\boxed{2\psi(2z)-\psi(z)-\psi(z+\tfrac{1}{2})=2\ln2,\qquad
+z\notin\{0,-\tfrac{1}{2},-1,-\tfrac{3}{2},\ldots\}.}
+\]
+排除点处的极点在此组合中相消，整体延拓值仍为 $2\ln2$。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求下列函数在扩充的复平面 \(\overline{\mathbb{C}}\) 中所有可能的孤立奇点处的留数。
+求下列函数在扩充的复平面 \(\overline{\mathbb{C}}\) 中所有可能的孤立奇点处的留数。对多值表达式须说明局部分支的选择及留数如何依赖分支；非孤立奇点另作说明。
 
 \begin{enumerate}
   \item \(\displaystyle\frac{\ee^z}{1-\cos z}\)
@@ -186,7 +182,7 @@
   \item \(\displaystyle\frac{\sqrt{z}}{\sin(\sqrt{z})}\)
   \item \([(1-\ee^{\ii z})\sin z]^{-1}\)
 
-  \item \(\displaystyle\exp\!\Bigl[\frac12\Bigl(z-\frac1z\Bigr)\Bigr]\)
+  \item \(\displaystyle\exp\!\Bigl[\frac{1}{2}\Bigl(z-\frac{1}{z}\Bigr)\Bigr]\)
   \item \(\displaystyle\frac{z^{\ii}}{z^2-1}\)
   \item \(\displaystyle\frac{\ln z}{z-1}\)
   \item \(\displaystyle\frac{1}{\cos\sqrt{z}}\)
@@ -194,167 +190,74 @@
   \item \(\displaystyle\sqrt{(z+a)(b-z)}\)，其中 \(a\) 和 \(b\) 是复常数
   \item \(\displaystyle\Beta(z,z).\)
 \end{enumerate}
+\ifShowSolutions\Needspace{8\baselineskip}\fi
 \begin{solution}
+记 $\Beta(u,v)=\Gamma(u)\Gamma(v)/\Gamma(u+v)$ 为 Beta 函数的亚纯延拓；下文 $J_1$ 为第一类一阶 Bessel 函数，其幂级数定义为
+\[
+J_1(z)=\sum_{k=0}^\infty\frac{(-1)^k(z/2)^{2k+1}}{k!(k+1)!}.
+\]
+以下分支函数均先在相关点邻域选定解析分支；分支点本身不定义通常留数。
 \begin{enumerate}
-  \item 函数的孤立奇点为 \(z=2k\pi,\ k\in\mathbb{Z}\)，这些孤立奇点都是二阶奇点，因此有
+\item 在 $z_0=2k\pi$ 处令 $u=z-z_0$，则
 \[
-\begin{aligned}
-\operatorname{res}(f(2k\pi))&=\Bigl.\dv{}{z}\Bigl[(z-2k\pi)^2\frac{\ee^z}{1-\cos z}\Bigr]\Bigr|_{z=2k\pi}\\
-
-&=\lim_{z\to 2k\pi}\Bigl[(z^2+(2-4k\pi)z+(2k\pi)^2-4k\pi)\ee^z(1-\cos z)\\
-&\qquad\qquad-(z-2k\pi)^2\ee^z\sin z\Bigr]\big/(1-\cos z)^2\\
-&=\lim_{z\to2k\pi}\frac{4\ee^z\bigl((z-2k\pi+2)(1-\cos z)-(z-2k\pi)\sin z\bigr)}{(z-2k\pi)^3}\\
-&=4\ee^{2k\pi}\lim_{u\to0}\frac{(u+2)(1-\cos u)-u\sin u}{u^3}\\
-&=4\ee^{2k\pi}\lim_{u\to0}\frac{(u+2)u^2/2-u^2}{u^3}
-  =2\ee^{2k\pi}
-\end{aligned}
+\frac{\ee^z}{1-\cos z}=\ee^{z_0}(1+u+O(u^2))\left(\frac{2}{u^2}+\frac{1}{6}+O(u^2)\right),
 \]
-
-  \item 函数在 \(\mathbb{C}\) 上无奇点，而在 \(\infty\) 处为本性奇点。有 \(\operatorname{res}f(\infty)=\displaystyle\lim_{R\to\infty}\frac1{2\pi\ii}\oint_{C_R}f(z)\dd{z}\). 由于 \(f\) 在 \(\mathbb{C}\) 上解析，因此积分值为 0，故 \(\operatorname{res}f(\infty)=0\).
-
-  \item \(z=-1\) 是一阶极点，而 \(z=\infty\) 是本性奇点。有限极点处
-  \[
-  \operatorname{res}(f,-1)
-  =\lim_{z\to-1}(z+1)\frac{\sin z}{z+1}
-  =-\sin1.
-  \]
-  因而
-  \[
-  \operatorname{res}(f,\infty)
-  =-\operatorname{res}(f,-1)=\sin1.
-  \]
-
-  \item 函数的孤立奇点为 \(z=k^2\pi^2,\ k\in\mathbb{N}\). \(z=0\) 为函数的可去奇点，因此 \(\operatorname{res}f(0)=0\). \(z=k^2\pi^2\ (k\neq0)\) 为函数的一阶极点。因此可以得到
+故为二阶极点，留数 $2\ee^{2k\pi}$。无穷远是极点聚点，非孤立。
+\item $(1-\cos z)\ee^{-z}$ 为整函数，有限处无奇点；无穷远为本性奇点，且
+$\Res_\infty f=-(2\pi\ii)^{-1}\oint_{|z|=R}f(z)\,\dd z=0$。
+\item 在 $-1$ 处为简单极点，留数 $\sin(-1)=-\sin1$；无穷远为孤立本性奇点，其留数为 $\sin1$。
+\item 商与平方根分支无关。在 $0$ 可去，留数为 $0$；在 $z_k=k^2\pi^2$（$k\ge1$）为简单极点，
 \[
-\operatorname{res}f(k^2\pi^2)=\lim_{z\to k^2\pi^2}\frac{z-k^2\pi^2}{\sin\sqrt{z}}\sqrt{z}=(-1)^k2k^2\pi^2
+\Res_{z_k}f=\frac{\sqrt{z_k}}{[\sin\sqrt z]'_{z=z_k}}
+=2(-1)^kk^2\pi^2.
 \]
-
-
-  \item 函数的孤立奇点为 \(z=k\pi\)，其中偶数倍处为二阶极点，
-  奇数倍处为一阶极点。分类计算如下：
-  \begin{enumerate}
-    \item 当 \(z=2k\pi\) 时，利用周期性只需在 \(z=0\) 展开：
-    \[
-    f(z)=\frac1{(1-\ee^{\ii z})\sin z}
-    =\frac{\ii}{z^2}\left(1-\frac{\ii z}{2}+O(z^2)\right).
-    \]
-    因而 \(\operatorname{res}(f,2k\pi)=1/2\)。
-
-    \item 当 \(z=(2k+1)\pi\) 时，
-    \[
-    \operatorname{res}(f,(2k+1)\pi)
-    =\lim_{z\to\pi}\frac{z-\pi}{\sin z}\frac1{1-\ee^{\ii z}}
-    =-\frac12.
-    \]
-  \end{enumerate}
-
-综上所述，可以得到 \(\operatorname{res}f(k\pi)=\dfrac{(-1)^k}{2}\).
-
-  \item 函数的孤立奇点为 \(z=0,\ \infty\)，有 \(f(z)\) 在 \(z=0\) 处的洛朗展开为
+无穷远非孤立。
+\item 在 $z=2k\pi$ 处以 $u=z-2k\pi$ 展开，
 \[
-f(z)=\sum_{n=0}^\infty\frac1{n!}\Bigl(\frac12\Bigl(z-\frac1z\Bigr)\Bigr)^n=\sum_{n=0}^\infty\frac1{2^n n!}\sum_{m=0}^n\binom{n}{m}z^m\Bigl(-\frac1z\Bigr)^{n-m}=\sum_{n=0}^\infty\sum_{m=0}^n\frac{1}{2^n n!}\binom{n}{m}(-1)^{n-m}z^{2m-n}
+f=\frac{\ii}{u^2}\left(1-\frac{\ii u}{2}+O(u^2)\right),
 \]
-因此 \(z^{-1}\) 项的系数要求 \(2m-n=-1\)，即 \(m=(n-1)/2\)，故 \(n\) 为奇数。设 \(n=2k+1,\ m=k\)，有
+故留数为 $1/2$；在 $z=(2k+1)\pi$ 的简单极点处，留数为 $1/[2(-1)]=-1/2$。无穷远非孤立。
+\item $0,\infty$ 均为本性奇点。将 $\ee^{z/2}\ee^{-1/(2z)}$ 相乘，$z^{-1}$ 项来自后一个因子的幂次比前一个多 $1$，故
 \[
-\operatorname{res}f(0)
-=\sum_{k=0}^\infty
-\frac{(-1)^{k+1}}{2^{2k+1}k!(k+1)!}
-=-\J_1(1).
+\Res_0f=\sum_{k=0}^\infty\frac{(-1)^{k+1}}{2^{2k+1}k!(k+1)!}=-\J_1(1),\qquad
+\Res_\infty f=\J_1(1).
 \]
-因此
+\item $0,\infty$ 是分支点。在 $1$ 邻域取 $\log1=2k\pi\ii$，则简单极点的留数为 $\ee^{-2k\pi}/2$。
+在 $-1$ 邻域取 $\log(-1)=(2m+1)\pi\ii$，留数为 $-\ee^{-(2m+1)\pi}/2$。
+整数 $k,m$ 由所选分支及两点间的延拓路径决定，不能无条件设成同一个整数。
+\item $0,\infty$ 为分支点；在 $1$ 邻域取 $\log1=2k\pi\ii$，留数为 $2k\pi\ii$。
+$k=0$ 时奇点可去，补值 $1$；$k\ne0$ 时为简单极点。
+\item $\cos\sqrt z$ 为单值整函数，其零点 $z_k=(k+1/2)^2\pi^2$（$k=0,1,\ldots$）均为简单零点，故
 \[
-\operatorname{res}(f,\infty)
-=-\operatorname{res}(f,0)
-=\J_1(1).
+\Res_{z_k}\frac{1}{\cos\sqrt z}
+=-\frac{2(k+1/2)\pi}{\sin((k+1/2)\pi)}=(-1)^{k+1}(2k+1)\pi.
 \]
-
-  \item 函数的孤立奇点为 \(z=\pm1\)，有 \(z=\pm1\) 为函数的一阶极点。因此可以得到
+无穷远非孤立。
+\item 若 $a+b\ne0$，有限处 $-a,b$ 为分支点，无通常留数。在无穷远附近选定 $c=\pm\ii$，展开得
 \[
-\begin{aligned}
-\operatorname{res}f(1)&=\lim_{z\to1}\frac{(z-1)z^{\ii}}{z^2-1}=\lim_{z\to1}\frac{z^{\ii}}{z+1}=\frac{1^{\ii}}{2}=\frac12\ee^{-2k\pi}\\
-\operatorname{res}f(-1)&=\lim_{z\to-1}\frac{(z+1)z^{\ii}}{z^2-1}=\lim_{z\to-1}\frac{z^{\ii}}{z-1}=-\frac{(-1)^{\ii}}{2}=-\frac12\ee^{-(2k+1)\pi}
-\end{aligned}
+f(z)=cz\sqrt{1+(a-b)/z-ab/z^2}
+=cz+\frac{c(a-b)}{2}-\frac{c(a+b)^2}{8z}+O(z^{-2}).
 \]
-其中 \(k\in\mathbb{Z}\) 取决于分支的选取。
-
-  \item \(z=0\) 和 \(z=\infty\) 是对数函数的分支点，不是孤立奇点。
-  在 \(z=1\) 的邻域选取解析分支
-  \(\log z=\ln z+2k\pi\ii\)，其中 \(\ln1=0\)：
-  \begin{enumerate}
-    \item 若 \(k=0\)，则 \(z=1\) 是可去奇点，补定义后的函数值为 \(1\)，
-    留数为 \(0\)；
-    \item 若 \(k\ne0\)，则 \(z=1\) 是一阶极点，且
-    \[
-    \operatorname{res}(f,1)=2k\pi\ii.
-    \]
-  \end{enumerate}
-
-  \item 函数的孤立奇点为 \(z=(k+\frac12)^2\pi^2,\ k\in\mathbb{N}\)，其为函数的一阶极点，因此可以得到
+故无穷远为一阶极点，留数为 $c(a+b)^2/8$。
+若 $a+b=0$，两支退化为 $\pm\ii(z+a)$，无有限奇点，无穷远留数为 $0$，与上述公式一致。
+\item 由 $\Beta(z,z)=\Gamma(z)^2/\Gamma(2z)$。为确定负整数附近的系数，使用递推式
 \[
-\lim_{z\to(k+1/2)^2\pi^2}
-\frac{z-(k+1/2)^2\pi^2}{\cos\sqrt{z}}
-=
-\left[
-\left.\dv{}{z}\cos\sqrt z\right|_{z=(k+1/2)^2\pi^2}
-\right]^{-1}.
+\Gamma(z)=\frac{\Gamma(z+n+1)}{z(z+1)\cdots(z+n)}.
 \]
-有 \(\dfrac{d(\cos\sqrt{z})}{dz}=-\sin\sqrt{z}\cdot\dfrac1{2\sqrt{z}}\)，因此有
+在 $z=-n+\epsilon$ 时，分子趋于 $\Gamma(1)=1$，分母为 $(-1)^nn!\epsilon+O(\epsilon^2)$。因此对 $n=0,1,\ldots$，
 \[
-\begin{aligned}
-\operatorname{res}\left(f,(k+\tfrac12)^2\pi^2\right)
-&=-\frac{2(k+\frac12)\pi}{\sin((k+\frac12)\pi)}\\
-&=(-1)^{k+1}(2k+1)\pi.
-\end{aligned}
+\Gamma(z)=\frac{(-1)^n}{n!\epsilon}+O(1),\qquad
+\Gamma(2z)=\frac{1}{(2n)!\,2\epsilon}+O(1).
 \]
-
-  \item 函数的孤立奇点为 \(z=\infty\)，其为函数的一阶极点，有令 \(t=1/z\)，有
-\[
-\begin{aligned}
-f(1/t)
-&=\sqrt{\left(\frac1t+a\right)\left(b-\frac1t\right)}\\
-&=\frac1t\sqrt{-1+(b-a)t+abt^2}\\
-&=\frac{\sqrt{-1}}{t}
-\left[1+\frac{a-b}{2}t
--\left(\frac{ab}{2}+\frac{(a-b)^2}{8}\right)t^2+O(t^3)\right].
-\end{aligned}
-\]
-记 \(c=\sqrt{-1}=\pm\ii\)。由上式可读出
-\[
-f(z)=cz+\frac{c(a-b)}2-\frac{c(a+b)^2}{8z}
-+O(z^{-2}).
-\]
-无穷远点留数是 \(z^{-1}\) 项系数的相反数，故
-\[
-\operatorname{res}(f,\infty)
-=\frac{c(a+b)^2}{8}
-=\pm\frac{\ii}{8}(a+b)^2,
-\]
-正负取决于所选分支。
-
-  \item \(\Beta(z,z)=\dfrac{\Gamma(z)^2}{\Gamma(2z)}\)，因此函数的孤立奇点为 \(z=-n,\ n\in\mathbb{N}\)，且其为函数的一阶极点。有
-\[
-\begin{aligned}
-\Beta(z,z)
-&=\frac{\Gamma(z)^2}
-{2^{2z-1}\pi^{-1/2}\Gamma(z)\Gamma(z+1/2)}\\
-&=\Gamma(z)\frac{\sqrt{\pi}}
-{2^{2z-1}\Gamma(z+1/2)}.
-\end{aligned}
-\]
-利用余元公式可以得到，
-\[
-\lim_{z\to -n}(z+n)\Gamma(z)=\lim_{z\to -n}(z+n)\frac{\pi}{\sin(\pi z)\Gamma(1-z)}=\frac{(-1)^n}{n!}
-\]
-因此可以得到，
-\[
-\operatorname{res}f(-n)=\frac{\pi^{1/2}(-1)^n}{2^{-2n-1}\Gamma(1/2-n)\,n!}
-\]
+所以 $-n$ 均为简单极点，留数 $2(2n)!/(n!)^2$。
+负半整数处是零点而非极点；无穷远为极点聚点，非孤立。
 \end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{29\baselineskip}\fi
 \begin{question}
-计算下列积分：（其中 \(n\in\mathbb{N}\)）
+前两问的围道均取逆时针方向，$n$ 为正整数。计算下列积分；最后一问还须判断通常广义积分是否收敛，并求其对称柯西主值。
 
 \begin{enumerate}
   \item \(\displaystyle\oint_{|z|=1}\exp\!\Bigl(\frac{z+1}{z}\Bigr)\dd{z};\)
@@ -365,23 +268,23 @@ f(z)=cz+\frac{c(a-b)}2-\frac{c(a+b)^2}{8z}
 
   \item \(\displaystyle\int_0^\infty\frac{x^6}{(x^4+a^4)^2}\dd{x},\quad (a>0);\)
 
-  \item \(\displaystyle\int_0^\infty\frac{1}{(1+x^2)\cosh(\pi x)/2}\dd{x};\)
+  \item \(\displaystyle\int_0^\infty\frac{2}{(1+x^2)\cosh(\pi x)}\dd{x};\)
 
   \item
   \[
   \int_{-\infty}^\infty
   \frac{x^3\dd{x}}{(1+x^2)(x^2-2x\cos\theta+1)},
-  \qquad \sin\theta\ne0.
+  \qquad \theta\in\mathbb{R},\quad\sin\theta\ne0.
   \]
 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 设 \(f(z)=\exp\!\bigl(\frac{z+1}{z}\bigr)\)，有 \(f(z)\) 在 \(z=0\) 处为本性奇点。有
+  \item 在 $z=0$ 附近展开
 \[
-f(z)=\exp\!\Bigl(1+\frac1z\Bigr)=\ee\cdot\exp\!\Bigl(\frac1z\Bigr)=\ee\sum_{n=0}^\infty\frac{z^{-n}}{n!}
+f(z)=\ee^{1+1/z}=\ee\sum_{n=0}^\infty\frac{z^{-n}}{n!}.
 \]
-因此 \(\operatorname{res}f(0)=\ee\)，故 \(\displaystyle\oint_{|z|=1}f(z)\dd{z}=2\pi\ii\cdot\ee\).
+因此 \(\Res f(0)=\ee\)，故 \(\displaystyle\oint_{|z|=1}f(z)\dd{z}=2\pi\ii\cdot\ee\).
 
   \item 设
   \[
@@ -389,26 +292,21 @@ f(z)=\exp\!\Bigl(1+\frac1z\Bigr)=\ee\cdot\exp\!\Bigl(\frac1z\Bigr)=\ee\sum_{n=0}
   =\frac{\pi}{z^2\sin(\pi z)}.
   \]
   函数在整数点处有极点。
-  \begin{enumerate}
-    \item \(z=0\) 是三阶极点，且
+  在 $z=0$，由 $\pi z/\sin(\pi z)=1+\pi^2z^2/6+O(z^4)$ 知其为三阶极点，且
     \[
-    \operatorname{res}(f,0)
-    =\frac1{2!}\left.\dv[2]{}{z}
-    \left(\frac{\pi z}{\sin(\pi z)}\right)\right|_{z=0}
-    =\frac{\pi^2}{6}.
+    \Res(f,0)=\frac{\pi^2}{6}.
     \]
-    \item 非零整数 \(m\) 是一阶极点，且
+  非零整数 \(m\) 是一阶极点，且
     \[
-    \operatorname{res}(f,m)
+    \Res(f,m)
     =\lim_{z\to m}\frac{(z-m)\pi}{z^2\sin(\pi z)}
     =\frac{(-1)^m}{m^2}.
     \]
-  \end{enumerate}
 因此有
 \[
 \begin{aligned}
 \oint_{|z|=n+1/2}f(z)\dd{z}
-&=2\pi\ii\sum_{k=-n}^{n}\operatorname{res}(f,k)\\
+&=2\pi\ii\sum_{k=-n}^{n}\Res(f,k)\\
 &=2\pi\ii\left(\frac{\pi^2}{6}
 +2\sum_{k=1}^{n}\frac{(-1)^k}{k^2}\right).
 \end{aligned}
@@ -422,26 +320,24 @@ I=\int_0^{\pi}\frac{2\dd{u}}{(3+\cos u)^2}=\int_{-\pi}^{\pi}\frac{\dd{u}}{(3+\co
 \[
 \begin{aligned}
 I
-&=\oint_{|z|=1}\frac{\dd{z}/(\ii z)}
-{\left(3+(z^2+1)/(2z)\right)^2}\\
+&=\oint_{|z|=1}\frac{\dd{z}/(\ii z)}{\left(3+(z^2+1)/(2z)\right)^2}\\
 &=\oint_{|z|=1}\frac{-4\ii z\dd{z}}{(z^2+6z+1)^2}\\
 &=\oint_{|z|=1}
-\frac{-4\ii z\dd{z}}
-{(z+3-2\sqrt2)^2(z+3+2\sqrt2)^2}.
+\frac{-4\ii z\dd{z}}{(z+3-2\sqrt2)^2(z+3+2\sqrt2)^2}.
 \end{aligned}
 \]
 设 \(f(z)=\dfrac{-4\ii z}{(z^2+6z+1)^2}\)，有 \(z=-3+2\sqrt2\) 为函数的二阶极点，因此有
 \[
 \begin{aligned}
-\operatorname{res}(f,-3+2\sqrt2)
-&=\left.\dv{}{z}\left[\frac{-4\ii z}{(z+3+2\sqrt2)^2}\right]
+\Res(f,-3+2\sqrt2)
+&=\left.\frac{\dd}{\dd z}\left[\frac{-4\ii z}{(z+3+2\sqrt2)^2}\right]
 \right|_{z=-3+2\sqrt2}\\
 &=-\frac{4\ii}{(4\sqrt2)^2}
 +\frac{8\ii(-3+2\sqrt2)}{(4\sqrt2)^3}
 =-\frac{3\ii}{16\sqrt2}.
 \end{aligned}
 \]
-因此 \(I=2\pi\ii\operatorname{res}f(-3+2\sqrt2)=\dfrac{3}{8\sqrt2}\pi\).
+因此 \(I=2\pi\ii\Res f(-3+2\sqrt2)=\dfrac{3}{8\sqrt2}\pi\).
 
   \item 考察如下图所示的 1/4 圆围道 \(C\)，有
 \[
@@ -463,81 +359,85 @@ I
   \draw[thick,->] (2,0) arc (0:90:2);
   \draw[thick,->] (90:2) -- (0,0);
   \filldraw (1,1) circle (2pt);
-  \node at (1.2,2.2) {\(C\)};
+  \draw[black!55,line width=.55pt] (1.08,1.08)--(2.15,2.15);
+  \node[anchor=west] at (2.25,2.20) {$a\ee^{\ii\pi/4}$};
+  \node[below] at (2,0) {$R$};
+  \node[left] at (0,2) {$\ii R$};
+  \node at (.7,2.3) {\(C\)};
 \end{tikzpicture}
 \end{center}
 
-函数在 \(z=\dfrac{1+\ii}{\sqrt2}a\) 为二阶极点，有设 \(z=\dfrac{1+\ii}{\sqrt2}a+h\)，有
+令 $z_0=a\ee^{\ii\pi/4}$、$h=z-z_0$，利用 $z_0^4=-a^4$，有
 \[
 \begin{aligned}
-\frac{z^6}{(z^4+a^4)^2}
-&=\frac{-\ii a^6-6(1+\ii)a^5h/\sqrt2+O(h^2)}
-{\left(4(-1+\ii)a^3h/\sqrt2+6\ii a^2h^2+O(h^3)\right)^2}\\
-&=\frac1{16h^2}
-\left(1+\frac{3(1-\ii)}{\sqrt2}\frac{h}{a}+O(h^2)\right).
+z^4+a^4&=4z_0^3h\left(1+\frac{3h}{2z_0}+O(h^2)\right),\\
+z^6&=z_0^6\left(1+\frac{6h}{z_0}+O(h^2)\right).
 \end{aligned}
 \]
-因此有 \(\operatorname{res}f\!\Bigl(\dfrac{1+\ii}{\sqrt2}a\Bigr)=\dfrac{3(1-\ii)}{16\sqrt2}\dfrac1a\).
-
-由大圆弧引理，\(\displaystyle\lim_{z\to+\infty}z\cdot\frac{z^6}{(z^4+a^4)^2}=0\)，因此有 \(\displaystyle\lim_{R\to+\infty}\int_{C_R}\frac{z^6}{(z^4+a^4)^2}\dd{z}=0\). 故有
+故
 \[
-\int_0^\infty\frac{x^6}{(x^4+a^4)^2}\dd{x}=\frac1{1+\ii}\cdot\frac{2\pi\ii}{a}\cdot\frac{3(1-\ii)}{16\sqrt2}=\frac{3\pi}{8\sqrt2\,a}
+\frac{z^6}{(z^4+a^4)^2}
+=\frac{1}{16h^2}\left(1+\frac{3h}{z_0}+O(h^2)\right),
+\qquad \Res_{z_0}f=\frac{3}{16z_0}.
+\]
+对整段大圆弧 $|z|=R>a$，统一估计为
+\[
+\left|\int_{C_R}f(z)\,\dd z\right|
+\le\frac{\pi R}{2}\frac{R^6}{(R^4-a^4)^2}=O(R^{-1})\longrightarrow0.
+\]
+由留数定理，
+\[
+\boxed{\int_0^\infty\frac{x^6}{(x^4+a^4)^2}\,\dd x
+=\frac{2\pi\ii}{1+\ii}\frac{3}{16a\ee^{\ii\pi/4}}
+=\frac{3\pi}{8\sqrt2\,a}}.
 \]
 
-  \item 设
-  \[
-  f(z)=\frac{1}{(1+z^2)\cosh(\pi z/2)}.
-  \]
-  上半平面的极点为 \(z=(2k+1)\ii\)。
-  \begin{enumerate}
-    \item 在 \(z=\ii\) 处令 \(z=\ii+h\)，则
-    \[
-    f(z)=-\frac1{\pi h^2}\left(1+\frac{\ii h}{2}+O(h^2)\right),
-    \]
-    因而 \(\operatorname{res}(f,\ii)=-\ii/(2\pi)\)。
-    \item 当 \(k\ge1\) 时，
-    \[
-    \operatorname{res}\bigl(f,(2k+1)\ii\bigr)
-    =\frac{\ii}{2\pi k(k+1)(-1)^k}.
-    \]
-  \end{enumerate}
+  \item 记所求积分为
+\[
+I=2\int_0^\infty\frac{\dd x}{(1+x^2)\cosh(\pi x)}.
+\]
+先计算 $J(t)=\int_{-\infty}^\infty\ee^{\ii tx}/\cosh(\pi x)\,\dd x$（$t\ge0$）。
+在高度为 $\ii$ 的矩形围道上，顶边积分为 $\ee^{-t}J(t)$，竖边在宽度趋于无穷时消失；唯一极点 $z=\ii/2$ 的留数为 $\ee^{-t/2}/(\pi\ii)$，故
+\[
+(1+\ee^{-t})J(t)=2\ee^{-t/2},\qquad J(t)=\sech(t/2).
+\]
+再用 $1/(1+x^2)=\int_0^\infty\ee^{-t}\cos(tx)\,\dd t$ 并交换绝对可积的二重积分，得到
+\[
+I=\int_0^\infty\ee^{-t}\sech(t/2)\,\dd t
+=4\int_0^1\frac{u^2}{1+u^2}\,\dd u=4-\pi,
+\]
+其中 $u=\ee^{-t/2}$。
 
-因此有考察上半圆围道
+  \item 对实数 $\theta$ 且 $\sin\theta\ne0$，分母在实轴上不为零，但
 \[
-\oint_C f(z)\dd{z}=\lim_{R\to+\infty}\Bigl[\int_{-R}^{R}f(x)\dd{x}+\int_{C_R}f(z)\dd{z}\Bigr]=1+\sum_{k=1}^{\infty}\frac{(-1)^{k+1}}{k(k+1)}
+\frac{x^3}{(1+x^2)(x^2-2x\cos\theta+1)}
+=\frac{1}{x}+O(x^{-2})\qquad(x\to\pm\infty).
 \]
-又有 \(\displaystyle\lim_{z\to\infty}zf(z)=0\)，因此 \(\displaystyle\lim_{R\to+\infty}\int_{C_R}f(z)\dd{z}=0\)，因此
+所以两端分别取极限的\emph{通常广义积分发散}。
+计算柯西主值时，记 $c=\cos\theta$、$s=|\sin\theta|>0$。
+当 $c\ne0$ 时，
 \[
-I=\frac12\int_{-\infty}^{\infty}f(x)\dd{x}=\frac12+\frac12\sum_{k=1}^{\infty}\frac{(-1)^{k+1}}{k(k+1)}
+\frac{x^3}{(1+x^2)(x^2-2cx+1)}
+=\frac{1}{2c(x^2+1)}
++\frac{x-c}{(x-c)^2+s^2}
++\frac{c-1/(2c)}{(x-c)^2+s^2}.
 \]
-显然，这个级数绝对收敛，因此
+中间一项在 $[-R,R]$ 上的积分为
 \[
-\sum_{k=1}^{\infty}(-1)^{k+1}\Bigl(\frac1k-\frac1{k+1}\Bigr)=2\ln2-1
+\frac{1}{2}\ln\frac{(R-c)^2+s^2}{(R+c)^2+s^2}\longrightarrow0.
 \]
-故 \(I=\ln2\).
-
-  \item 被积函数在无穷远处满足
-  \[
-  \frac{x^3}{(1+x^2)(x^2-2x\cos\theta+1)}
-  =\frac1x+O\left(\frac1{x^2}\right).
-  \]
-  因此两端分别取极限的通常广义积分发散。若题意是求柯西主值，则令
-  \(c=\cos\theta\)。当 \(c\ne0\) 时作部分分式分解：
-  \[
-  \frac{x^3}{(1+x^2)(x^2-2cx+1)}
-  =\frac{1}{2c(x^2+1)}
-  +\frac{x-\frac1{2c}}{x^2-2cx+1}.
-  \]
-  对称取极限后得到
-  \[
-  \operatorname{v.p.}\int_{-\infty}^{\infty}
-  \frac{x^3\dd{x}}{(1+x^2)(x^2-2x\cos\theta+1)}
-  =
-  \frac{\pi}{2\cos\theta}
-  +\frac{\pi(2\cos^2\theta-1)}
-  {2\cos\theta\,|\sin\theta|}.
-  \]
-  当 \(\cos\theta=0\) 时，被积函数为奇函数，主值为 \(0\)，也等于上式的连续极限。
+其余两项绝对可积，因此
+\[
+\PV\!\int_{-\infty}^{\infty}f(x)\,\dd x
+=\frac{\pi}{2c}+\frac{\pi}{s}\left(c-\frac{1}{2c}\right)
+=\frac{\pi c(1+2s)}{2s(1+s)}.
+\]
+最后一步用 $c^2=1-s^2$ 消去了 $c=0$ 的表面奇点。
+在 $c=0$ 时原被积函数为奇函数，主值为零，故统一结果为
+\[
+\boxed{\PV\!\int_{-\infty}^{\infty}f(x)\,\dd x
+=\frac{\pi\cos\theta(1+2|\sin\theta|)}{2|\sin\theta|(1+|\sin\theta|)}}.
+\]
 \end{enumerate}
-	\end{solution}
+\end{solution}
 	\end{question}

@@ -1,0 +1,87 @@
+\heading{数学物理方法（下）-gcy-模拟题3-期末}
+
+\begin{question}
+半径 $R>0$ 的薄圆盘具有轴对称温度差 $u(r,t)$，满足
+\[u_t=\chi r^{-1}(ru_r)_r,\quad0<r<R,\quad u(R,t)=0,\quad u(r,0)=U_0(1-r^2/R^2),\]
+在原点正则；$\chi>0$ 为热扩散率，$U_0$ 的单位为开尔文。以下采用第一类 Bessel 函数
+\[
+J_0(z)=\sum_{j=0}^\infty\frac{(-1)^j(z/2)^{2j}}{(j!)^2},\qquad J_1(z)=-J_0'(z),
+\]
+其中 $j$ 为非负整数，$\alpha_n$ 为 $J_0$ 的第 $n$ 个正零点，$n=1,2,\ldots$。
+\begin{enumerate}
+\item 求完整模态解并计算初值展开系数，给出径向权函数、模方及积分变换。
+\item 求面平均温度差 $\overline u(t)=2R^{-2}\int_0^Rru(r,t)\dd r$，并从初值推出 $\sum_{n=1}^\infty\alpha_n^{-4}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 分离变量得到 $(rX')'+\lambda rX=0$。原点正则排除对数发散支，边界给出 $X_n=J_0(\alpha_nr/R)$、$\lambda_n=\alpha_n^2/R^2$，权函数为 $r$。不同本征方程相乘相减并积分，边界 Wronskian 为零，得到正交性；由 $J_0\,\!\prime=-J_1$、$J_1\,\!\prime=J_0-J_1/z$ 可直接微分验证
+\[\frac{\dd}{\dd r}\left\{\frac{r^2}{2}\left[J_0(\alpha_nr/R)^2+J_1(\alpha_nr/R)^2\right]\right\}=rJ_0(\alpha_nr/R)^2.\]
+在 $0,R$ 间积分并用 $J_0(\alpha_n)=0$，得到模方 $N_n=R^2J_1(\alpha_n)^2/2$。因此
+\[u(r,t)=\sum_{n=1}^\infty b_nJ_0(\alpha_nr/R)\ee^{-\chi\alpha_n^2t/R^2},\qquad
+b_n=\frac{2U_0}{J_1(\alpha_n)^2}\int_0^1s(1-s^2)J_0(\alpha_ns)\dd s.\]
+从定义级数逐项求导可得 $(sJ_1(\alpha s))'=\alpha sJ_0(\alpha s)$、$(s^2J_2(\alpha s))'=\alpha s^2J_1(\alpha s)$，其中 $J_2(z)=2J_1(z)/z-J_0(z)$。分部积分两次，边界的 $1-s^2$ 因子消去上端，得到
+\[\int_0^1s(1-s^2)J_0(\alpha_ns)\dd s=\frac{2J_2(\alpha_n)}{\alpha_n^2}=\frac{4J_1(\alpha_n)}{\alpha_n^3},\qquad b_n=\frac{8U_0}{\alpha_n^3J_1(\alpha_n)}.\]
+\item 用 $\int_0^1sJ_0(\alpha_ns)\dd s=J_1(\alpha_n)/\alpha_n$，得到
+\[\overline u(t)=16U_0\sum_{n=1}^\infty\frac{\ee^{-\chi\alpha_n^2t/R^2}}{\alpha_n^4}.\]
+对无量纲函数 $1-s^2$ 的展开作平均，得 $16\sum_{n\ge1}\alpha_n^{-4}=2\int_0^1s(1-s^2)\dd s=1/2$，因此 $\sum_{n\ge1}\alpha_n^{-4}=1/32$。这里求平均是带权 $L^2$ 空间上的连续线性泛函，故可由初值展开取极限，无须除以 $U_0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半径 $R>0$ 的球面上给定轴对称静电势 $\Phi(R,\theta)=V_0\cos^2\theta$，$\theta$ 为自正 $z$ 轴量起的极角，$V_0$ 是电压常数。球内外均为真空且无体电荷，球内势在原点有界，球外势在无穷远趋零。球面可以带非均匀面电荷，不假定它是等势导体。
+\begin{enumerate}
+\item 从球坐标 Laplace 方程的正则角向模态求球内、外电势；给出所需 Legendre 多项式及其系数。
+\item 由电场法向分量的跃变求面电荷密度及总电荷，明确球面的法向方向。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对轴对称分离解，角向方程是 $[(1-\mu^2)P']'+\ell(\ell+1)P=0$，其中 $\mu=\cos\theta$；两极正则解为 $P_\ell$。由 $P_0=1$、$P_2=(3\mu^2-1)/2$ 及 $\mu^2=(P_0+2P_2)/3$，边界数据仅含 $\ell=0,2$ 两项。径向方程的两支为 $r^\ell$、$r^{-\ell-1}$；原点正则与远方衰减分别选择其一。因此
+\[\Phi_{\mathrm{in}}=\frac{V_0}{3}+\frac{2V_0}{3}\left(\frac{r}{R}\right)^2P_2(\cos\theta),\qquad
+\Phi_{\mathrm{out}}=\frac{V_0}{3}\frac{R}{r}+\frac{2V_0}{3}\left(\frac{R}{r}\right)^3P_2(\cos\theta).\]
+\item 取由球内指向球外的径向单位法向 $\mathbf{e}_r$，$E_r=-\partial_r\Phi$。真空边界条件为 $\sigma=\epsilon_0(E_{r,\mathrm{out}}-E_{r,\mathrm{in}})$，其中 $\epsilon_0$ 是真空介电常数。代入径向导数得
+\[\sigma(\theta)=\frac{\epsilon_0V_0}{3R}[1+10P_2(\cos\theta)].\]
+由于 $\int_{-1}^1P_2(\mu)\dd\mu=0$，总电荷为 $Q=4\pi\epsilon_0RV_0/3$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在矩形 $0<x<a,0<y<b$ 上求 $-\nabla^2u=f(x,y)$，四边均给定零法向导数，$a,b>0$。首先令 $f$ 为光滑实函数；再考虑 $f=f_0+f_1\cos(\pi x/a)\cos(\pi y/b)$，其中 $f_0,f_1$ 为实常数。
+\begin{enumerate}
+\item 推导一般源项的相容条件，构造去掉零模的正交展开解，并说明解的不唯一性。
+\item 求特定源项情况下存在解的条件及全部解，并用积分恒等式证明除常数外没有其他齐次解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对区域积分并用散度定理，$\int f\dd x\dd y=-\int_{\partial\Omega}\partial_nu\dd s=0$，故平均源必须为零。令 $X_0=a^{-1/2}$、$X_n=(2/a)^{1/2}\cos(n\pi x/a)$（$n\ge1$）；同理定义 $Y_m$，把 $a,x$ 换为 $b,y$。正交基 $\phi_{nm}=X_nY_m$ 的本征值为 $\lambda_{nm}=(n\pi/a)^2+(m\pi/b)^2$。定义 $f_{nm}=\int f\phi_{nm}\dd x\dd y$，当 $f_{00}=0$ 时
+\[u=C+\sum_{(n,m)\ne(0,0)}\frac{f_{nm}}{\lambda_{nm}}\phi_{nm},\qquad n,m\ge0.\]
+对光滑相容源，该谱解满足方程和边界；常数 $C$ 不能由零法向导数确定。
+\item 特定源的平均是 $f_0$，故当且仅当 $f_0=0$ 有解。此时
+\[u=C+\frac{f_1}{(\pi/a)^2+(\pi/b)^2}\cos\frac{\pi x}{a}\cos\frac{\pi y}{b}.\]
+若 $h$ 为任一齐次解，用 $h$ 乘 $-\Delta h=0$ 并分部积分，边界法向导数为零，得到 $\int_\Omega|\nabla h|^2=0$。因此在连通矩形内 $h$ 只能为常数，所列解已经完整。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{26\baselineskip}\fi
+\begin{question}
+在周长为 $L>0$ 的圆环上，弧长坐标满足 $x\equiv x+L$。热核 $K(x,\xi;t)$ 满足 $K_t=\chi K_{xx}$、周期边界及 $K(x,\xi;0)=\delta_L(x-\xi)$；其中 $\chi>0$ 为热扩散率，$0\le\xi<L$，$\delta_L$ 是在一周期上积分为 $1$ 的周期 Dirac 分布。
+\begin{enumerate}
+\item 用周期本征函数构造核，并证明它等于平直空间高斯核的周期像之和，不得直接引用 Poisson 求和公式。
+\item 证明核在任一周期的积分为 $1$，写出 $t\to\infty$ 的极限，并说明 $t\to0^+$ 时的初值如何理解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 归一化周期本征函数为 $L^{-1/2}\ee^{2\pi\ii nx/L}$，$n\in\mathbb{Z}$，所以
+\[K=\frac{1}{L}\sum_{n\in\mathbb{Z}}\ee^{-\chi(2\pi n/L)^2t}\ee^{2\pi\ii n(x-\xi)/L}.\]
+另一方面定义 $H(s;t)=(4\pi\chi t)^{-1/2}\sum_{m\in\mathbb{Z}}\exp[-(s+mL)^2/(4\chi t)]$。对 $s$ 在一周期内求第 $n$ 个 Fourier 系数，逐项平移 $u=s+mL$，全部区间铺满实轴，得到
+\[\frac{1}{L}\int_0^LH(s;t)\ee^{-2\pi\ii ns/L}\dd s
+=\frac{1}{L\sqrt{4\pi\chi t}}\int_{\mathbb{R}}\ee^{-u^2/(4\chi t)}\ee^{-2\pi\ii nu/L}\dd u
+=\frac{1}{L}\ee^{-\chi(2\pi n/L)^2t}.\]
+这些系数与 $K$ 相同，且 $t>0$ 时两级数绝对收敛，因此 $K(x,\xi;t)=H(x-\xi;t)$。
+\item 对一周期积分时 Fourier 展开只保留 $n=0$，故积分为 $1$。$t\to\infty$ 时所有非零模衰减，核一致趋于 $1/L$。$t\to0^+$ 时核不是有限的普通函数极限：对任意连续周期初值 $f$，$\int_0^LK(x,\xi;t)f(\xi)\dd\xi\to f(x)$，因为高斯质量集中于周期距离趋零的邻域；这正是 $\delta_L$ 的分布初值含义。
+\end{enumerate}
+\end{solution}
+\end{question}
+

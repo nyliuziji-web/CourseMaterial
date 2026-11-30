@@ -1,0 +1,136 @@
+\heading{第4次作业}
+
+\begin{question}
+$q_i,p_i$ 为第 $i=1,\ldots,N$ 个振子的位移和共轭动量，$m>0$。热容取固定 $N$。
+$N$ 个有固定编号、相互独立的一维经典谐振子，质量为 $m$、角频率为 $\omega>0$，哈密顿量为
+\[
+H=\sum_{i=1}^N\left(\frac{p_i^2}{2m}+\frac{m\omega^2q_i^2}{2}\right).
+\]
+系统孤立，总能量为 $E>0$。
+\begin{enumerate}
+\item 以能量不超过 $E$ 的相空间体积（除以 $h^N$）定义 $\Omega(E)$，求 $S=\kB\ln\Omega$，并给出 $N\gg1$ 时的广延部分。
+\item 求由此熵定义的温度所对应的 $E(T,N)$ 与热容。
+\item 在等能面微正则分布中，求一个振子的精确边缘概率密度 $P(p,q)$ 及其大 $N$ 极限，计算平均动能和势能。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令相空间中能量不超过 $E$ 的区域体积为 $\Omega(E)$。作变量变换
+\[
+x_i=\frac{p_i}{\sqrt m},\qquad y_i=\sqrt m\,\omega q_i,
+\]
+则 $H=\frac{1}{2}\sum_i(x_i^2+y_i^2)$，且 $\prod_i \dd p_i\,\dd q_i=\omega^{-N}\prod_i \dd x_i\,\dd y_i$。
+半径 $R$ 的 $2N$ 维球体积为 $\pi^NR^{2N}/N!$。取 $R=\sqrt{2E}$，得到
+\[
+\Omega(E)=\frac{1}{h^N}\frac{(2\pi E)^N}{N!\,\omega^N}
+=\frac{1}{N!}\left(\frac{E}{\hbar\omega}\right)^N,
+\qquad h=2\pi\hbar.
+\]
+这里的 $N!$ 来自 $2N$ 维球的体积，不是把有编号的振子视为不可分辨粒子所引入的因子。精确的体积熵为 $S=\kB [N\ln(E/\hbar\omega)-\ln N!]$。利用斯特林公式，$N\gg1$ 时
+\[
+\boxed{S(E,N)\simeq N\kB \left[1+\ln\frac{E}{N\hbar\omega}\right]}.
+\]
+
+\item 由 $T^{-1}=(\partial S/\partial E)_N$，有
+\[
+\frac{1}{T}=\frac{N\kB}{E}\quad\Longrightarrow\quad
+\boxed{E=N\kB T},\qquad
+\boxed{C=\left(\frac{\partial E}{\partial T}\right)_N=N\kB}.
+\]
+
+\item 记单个振子的能量为 $H_1=p^2/(2m)+m\omega^2q^2/2$。当 $N\ge2$ 时，记 $g_N(E)=\dd\Omega_N/\dd E$，对其余振子在等能面上积分，归一化边缘密度为 $P(p,q)=g_{N-1}(E-H_1)/[h g_N(E)]$，即
+\[
+P(p,q)=\frac{(N-1)\omega}{2\pi E}
+\left(1-\frac{H_1}{E}\right)^{N-2}\Theta(E-H_1),
+\]
+其中 $\Theta(x)$ 在 $x<0$ 为零、$x>0$ 为一。对振子的相位角积分后，径向测度为 $(2\pi/\omega)\dd H_1$，故归一化积分为 $\int_0^E(N-1)E^{-1}(1-u/E)^{N-2}\dd u=1$。$\delta$ 为狄拉克分布。$N=1$ 时应改用 $P=(\omega/2\pi)\delta(E-H_1)$。对 $N\gg1$，取 $E=N\kB T$，可写成
+\[
+P(p,q)\simeq\frac{\omega}{2\pi \kB T}
+\exp\!\left[-\frac{1}{\kB T}
+\left(\frac{p^2}{2m}+\frac{m\omega^2q^2}{2}\right)\right].
+\]
+动能与势能在相空间中对称，且单个振子的平均总能量为 $E/N$，故
+\[
+\boxed{\langle K\rangle=\left\langle\frac{p^2}{2m}\right\rangle
+=\frac{E}{2N}=\frac{1}{2}\kB T},\qquad
+\boxed{\langle V\rangle=\left\langle\frac{m\omega^2q^2}{2}\right\rangle
+=\frac{E}{2N}=\frac{1}{2}\kB T}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$N$ 为正整数，$\omega>0$，$T>0$。
+$N$ 个有固定编号的独立量子谐振子的能量本征值为
+\[
+H=\sum_{i=1}^N\hbar\omega\left(n_i+\frac{1}{2}\right),\qquad n_i=0,1,2,\ldots.
+\]
+孤立系统总激发量子数为 $M=\sum_i n_i$。
+\begin{enumerate}
+\item 精确计数给定总能量 $E$ 的微观态数，并求热力学极限下的熵。
+\item 在热力学极限下求 $E(T,N)$ 与热容。
+\item 求指定振子占据第 $n$ 个能级的精确概率，并给出热力学极限。
+\item 比较经典和量子谐振子热容的高低温行为。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 总能量满足 $E=\hbar\omega(M+N/2)$，其中 $M=E/(\hbar\omega)-N/2$ 为非负整数。用 $N-1$ 个隔板将 $M$ 个相同量子分给有标号的振子，允许空段，微观态数为
+\[
+\Omega(M,N)=\binom{M+N-1}{N-1}
+=\frac{(M+N-1)!}{M!(N-1)!}.
+\]
+故 $S=\kB \ln\Omega$。用斯特林公式并令 $\bar n=M/N$，得
+\[
+\boxed{S\simeq N\kB \big[(\bar n+1)\ln(\bar n+1)-\bar n\ln\bar n\big]},
+\qquad \bar n=\frac{E}{N\hbar\omega}-\frac{1}{2}.
+\]
+
+\item 由 $T^{-1}=(\partial S/\partial E)_N$，
+\[
+\frac{1}{T}=\frac{\kB}{\hbar\omega}
+\ln\frac{\bar n+1}{\bar n},
+\qquad \bar n=\frac{1}{\ee^{\hbar\omega/(\kB T)}-1}.
+\]
+因此
+\[
+\boxed{E=N\hbar\omega\left(\frac{1}{2}+\frac{1}{\ee^{\hbar\omega/(\kB T)}-1}\right)
+},
+\]
+\[
+\boxed{C=N\kB \left(\frac{\hbar\omega}{\kB T}\right)^2
+\frac{\ee^{\hbar\omega/(\kB T)}}{\left(\ee^{\hbar\omega/(\kB T)}-1\right)^2}}.
+\]
+
+\item 若指定一个振子占据 $n$ 个量子，其余 $N-1$ 个振子需分配 $M-n$ 个量子。当 $N\ge2$ 时，
+\[
+p(n)=\frac{\binom{M-n+N-2}{N-2}}{\binom{M+N-1}{N-1}},\qquad 0\le n\le M.
+\]
+在 $N=1$ 时只有 $p(n)=\delta_{nM}$；$M=0$ 时所有振子均在基态。归一化由组合恒等式
+\[
+\sum_{n=0}^M\binom{M-n+N-2}{N-2}=\binom{M+N-1}{N-1}
+\]
+给出。在热力学极限 \(M,N\to\infty\)、\(M/N=\bar n\) 固定且 \(n\) 有限时，
+\[
+p(0)=\frac{N-1}{M+N-1}\longrightarrow\frac{1}{1+\bar n},
+\qquad
+\frac{p(n+1)}{p(n)}=\frac{M-n}{M-n+N-2}
+\longrightarrow\frac{\bar n}{1+\bar n}.
+\]
+记 $\beta=1/(\kB T)$。由(b)中的 \(\bar n/(1+\bar n)=\ee^{-\beta\hbar\omega}\)，得到
+\[
+\boxed{p(n)\longrightarrow(1-\ee^{-\beta\hbar\omega})\ee^{-\beta\hbar\omega n}},
+\qquad n=0,1,2,\ldots.
+\]
+
+\item 经典振子的热容为 $C_{\mathrm{cl}}=N\kB$，与温度无关。令 \(x=\hbar\omega/(\kB T)\)，则
+\[
+\frac{C}{N\kB}=\left[\frac{x}{2\sinh(x/2)}\right]^2
+=\begin{cases}
+1-x^2/12+O(x^4),&x\ll1,\\
+x^2\ee^{-x}[1+O(\ee^{-x})],&x\gg1.
+\end{cases}
+\]
+故量子热容在高温恢复经典值，在低温因激发能隙而指数趋零。
+\end{enumerate}
+\end{solution}
+\end{question}

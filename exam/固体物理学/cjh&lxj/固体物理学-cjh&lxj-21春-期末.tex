@@ -1,6 +1,7 @@
 \heading{固体物理学-cjh\&lxj-21春-期末}
 
 \begin{question}
+考虑定容热容。晶体含 $N$ 个原子，忽略非谐效应和热膨胀。
 \begin{enumerate}
   \item 写出一维量子谐振子的能级，求其热容，并讨论高温极限，与 Dulong--Petit 定律比较。
   \item 在上一问基础上，给出 Einstein 模型对原子晶体热容的描述。
@@ -9,9 +10,10 @@
 
 
 \begin{solution}
-一维量子谐振子的能级为
+\begin{enumerate}
+\item 记振子角频率为 \(\omega>0\)、\(\beta=1/(\kB T)\)。一维量子谐振子的能级为
 \[
- \boxed{E_n=\hbar\omega\left(n+\frac12\right),\qquad n=0,1,2,\ldots}
+ \boxed{E_n=\hbar\omega\left(n+\frac{1}{2}\right),\qquad n=0,1,2,\ldots}
 \]
 配分函数
 \[
@@ -23,254 +25,254 @@
  U=\frac{\hbar\omega}{2}+
  \frac{\hbar\omega}{\ee^{\beta\hbar\omega}-1}.
 \]
-令 $x=\hbar\omega/(k_BT)$，热容为
+令 $x=\hbar\omega/(\kB T)$，热容为
 \[
- \boxed{C=k_Bx^2\frac{\ee^x}{(\ee^x-1)^2}.}
+ \boxed{C=\kB x^2\frac{\ee^x}{(\ee^x-1)^2}.}
 \]
-高温 $x\ll1$ 时 $C\to k_B$，即每个一维振动自由度由动能和势能各贡献 $k_B/2$。
+高温 $x\ll1$ 时 $C\to \kB$；一个原子的三个振动自由度合计贡献 $3\kB$，即 Dulong--Petit 定律。
 
-Einstein 模型把含 $N$ 个原子的晶体看成 $3N$ 个同频率振子，$\theta_E=\hbar\omega_E/k_B$：
+\item Einstein 模型把含 $N$ 个原子的晶体看成 $3N$ 个同频率振子，$\theta_E=\hbar\omega_E/\kB$：
 \[
- \boxed{C_V^E=3Nk_B\left(\frac{\theta_E}{T}\right)^2
+ \boxed{C_V^E=3N\kB \left(\frac{\theta_E}{T}\right)^2
  \frac{\ee^{\theta_E/T}}{(\ee^{\theta_E/T}-1)^2}.}
 \]
-在 $T\gg\theta_E$ 时
-$C_V^E\to3Nk_B$，即 Dulong--Petit 定律；低温时则指数衰减。
+高温恢复前一问的经典热容，低温则指数衰减。
 
-Debye 模型保留三条长波声学支，取 $\omega=v_sq$，并用截止频率保证总模数为 $3N$：
+\item Debye 模型把声学支近似为 $\omega_s=v_sq$。体积 $V$ 中每个偏振的波矢态密度为 $V/(2\pi)^3$，用 $q^2\dd q=\omega^2\dd\omega/v_s^3$，一条纵波与两条横波合计给出
 \[
- \boxed{C_V^D=9Nk_B\left(\frac{T}{\theta_D}\right)^3
- \int_0^{\theta_D/T}\frac{x^4\ee^x}{(\ee^x-1)^2}\,\dd x.}
+g(\omega)\dd\omega=\frac{V}{(2\pi)^3}4\pi\omega^2
+\left(\frac{1}{v_L^3}+\frac{2}{v_T^3}\right)\dd\omega,
 \]
-低温上限可延至无穷，利用
-$\int_0^\infty x^4\ee^x/(\ee^x-1)^2\dd x=4\pi^4/15$，得到
+其中 $v_L,v_T$ 分别为纵、横声速。以截止角频率 $\omega_{\mathrm{D}}$ 将总模数固定为 $3N$，即 $\int_0^{\omega_{\mathrm{D}}}g(\omega)\dd\omega=3N$，便有
 \[
- \boxed{C_V^{\rm ph}=\frac{12\pi^4}{5}Nk_B
- \left(\frac{T}{\theta_D}\right)^3,}
+g(\omega)=\frac{9N\omega^2}{\omega_{\mathrm{D}}^3},\qquad
+\theta_{\mathrm{D}}=\frac{\hbar\omega_{\mathrm{D}}}{\kB},\qquad
+U_{\mathrm{th}}=\int_0^{\omega_{\mathrm{D}}}\frac{\hbar\omega g(\omega)}{\ee^{\hbar\omega/(\kB T)}-1}\,\dd\omega.
 \]
-这就是 Debye $T^3$ 定律。
+在体积固定、\(\omega_{\mathrm{D}}\) 不随温度改变的谐近似中，对积分求温度导数，再令 \(x=\hbar\omega/(\kB T)\)，得
+\[
+ \boxed{C_V^D=9N\kB \left(\frac{T}{\theta_{\mathrm{D}}}\right)^3
+ \int_0^{\theta_{\mathrm{D}}/T}\frac{x^4\ee^x}{(\ee^x-1)^2}\,\dd x.}
+\]
+低温时积分上限可延至无穷。用 \(\ee^x/(\ee^x-1)^2=\sum_{r=1}^{\infty}r\ee^{-rx}\) 逐项积分，
+\[
+\int_0^\infty\frac{x^4\ee^x}{(\ee^x-1)^2}\dd x
+=\sum_{r=1}^{\infty}r\frac{4!}{r^5}
+=24\sum_{r=1}^{\infty}\frac{1}{r^4}=\frac{4\pi^4}{15}.
+\]
+因此
+\[
+ \boxed{C_V^{\mathrm{ph}}\simeq\frac{12\pi^4}{5}N\kB 
+ \left(\frac{T}{\theta_{\mathrm{D}}}\right)^3,}
+\]
 
-铜是金属，除声子外，费米面附近的电子也能被低温激发。Sommerfeld 展开给出电子热容
+
+铜是金属，费米面附近的电子还贡献热容。令 \(D(E)\) 包含自旋并按整个样品计数，记 $f(E)=[\ee^{(E-\mu)/(\kB T)}+1]^{-1}$、$\mu$ 为化学势、$E_{\mathrm{F}}$ 为零温费米能。固定电子数要求 \(\int D(E)\,\partial_T f\,\dd E=0\)，而
+\[
+\partial_Tf=\left[\frac{E-\mu}{T}+\frac{\dd\mu}{\dd T}\right](-\partial_Ef).
+\]
+因此 \(C_V^e=\int D(E)(E-\mu)\partial_Tf\,\dd E\)。对在费米面附近光滑的 \(D\)，固定数条件使 \(\dd\mu/\dd T=O(T)\)；保留最低阶、令 \(x=(E-\mu)/(\kB T)\)，得到
+\[
+C_V^e=D(E_{\mathrm{F}})\kB^2T\int_{-\infty}^{\infty}
+\frac{x^2\ee^x}{(1+\ee^x)^2}\dd x+O(T^3).
+\]
+核函数为偶函数，在 \(x>0\) 展开为 \(\sum_{r\ge1}(-1)^{r-1}r\ee^{-rx}\)，其二阶矩为 \(4\sum_{r\ge1}(-1)^{r-1}/r^2=\pi^2/3\)。于是电子热容的首项为
 \[
  C_V^e=\gamma T,
  \qquad
- \gamma=\frac{\pi^2}{3}k_B^2D(E_F).
+ \gamma=\frac{\pi^2}{3}\kB^2D(E_{\mathrm{F}}).
 \]
 因此铜的低温热容应写成
 \[
- \boxed{C_V=\gamma T+\beta T^3,\qquad
- \beta=\frac{12\pi^4}{5}\frac{Nk_B}{\theta_D^3}.}
+ \boxed{C_V\simeq\gamma T+\beta_{\mathrm{ph}}T^3,\qquad
+ \beta_{\mathrm{ph}}=\frac{12\pi^4}{5}\frac{N\kB}{\theta_{\mathrm{D}}^3}.}
 \]
-实验上常画 $C_V/T$ 对 $T^2$，截距为 $\gamma$、斜率为 $\beta$。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
 \begin{enumerate}
-  \item 写出 Boltzmann 方程。
-  \item 引入碰撞概率 $\Theta(\vb k',\vb k)$，利用细致平衡原理写出碰撞项 $S$。
-  \item 在半经典输运框架下推导 Wiedemann--Franz 定律。
+  \item 对于电荷为 $-e$（$e>0$）的单带电子，忽略 Berry 曲率引起的反常速度，写出半经典 Boltzmann 方程。
+  \item 引入碰撞概率 $\Theta(\mathbf{k}',\mathbf{k})$，利用细致平衡原理写出碰撞项 $S$。
+  \item 采用弛豫时间近似推导 Wiedemann--Franz 定律。假定无磁场、三维体系各向同性、化学势均匀、处于低温简并状态，且费米面附近散射近似弹性；态密度按单位体积计，热导率在开路条件下测量。
 \end{enumerate}
 
 
 \begin{solution}
-半经典分布函数 $f(\vb r,\vb k,t)$ 满足
+\begin{enumerate}
+\item $\mathbf{r},\mathbf{k},t$ 分别为位置、波矢、时间；$f(\mathbf{r},\mathbf{k},t)$ 为所选能带的占据分布，$\varepsilon_{n\mathbf{k}}$ 为第 $n$ 带能量，$\mathbf{E},\mathbf{B}$ 为外电、磁场。该分布满足
 \[
  \boxed{\frac{\partial f}{\partial t}
- +\dot{\vb r}\cdot\grad_{\vb r}f
- +\dot{\vb k}\cdot\grad_{\vb k}f
- =\left(\frac{\partial f}{\partial t}\right)_{\rm coll}.}
+ +\dot{\mathbf{r}}\cdot\nabla_{\mathbf{r}}f
+ +\dot{\mathbf{k}}\cdot\nabla_{\mathbf{k}}f
+ =\left(\frac{\partial f}{\partial t}\right)_{\mathrm{coll}}.}
 \]
 其中
-$\dot{\vb r}=\vb v_{n\vb k}=\hbar^{-1}\grad_{\vb k}\varepsilon_{n\vb k}$，
-$\hbar\dot{\vb k}=-e(\vb E+\vb v\times\vb B)$。
+$\dot{\mathbf{r}}=\mathbf{v}_{n\mathbf{k}}=\hbar^{-1}\nabla_{\mathbf{k}}\varepsilon_{n\mathbf{k}}$，
+$\hbar\dot{\mathbf{k}}=-e(\mathbf{E}+\mathbf{v}\times\mathbf{B})$。
 
-若 $\Theta(\vb k',\vb k)$ 表示单位时间从 $\vb k$ 跃迁到 $\vb k'$ 的概率，费米子碰撞项为“流入减流出”：
+\item 若 $\Theta(\mathbf{k}',\mathbf{k})$ 表示从 $\mathbf{k}$ 到 $\mathbf{k}'$ 的跃迁率，费米子碰撞项为“流入减流出”：
 \[
 \begin{aligned}
- S_{\vb k}={}&\sum_{\vb k'}\Big[
- \Theta(\vb k,\vb k')f_{\vb k'}(1-f_{\vb k})\\
- &\hspace{4.5em}-\Theta(\vb k',\vb k)f_{\vb k}(1-f_{\vb k'})\Big].
+ S_{\mathbf{k}}={}&\sum_{\mathbf{k}'}\Big[
+ \Theta(\mathbf{k},\mathbf{k}')f_{\mathbf{k}'}(1-f_{\mathbf{k}})\\
+ &\hspace{4.5em}-\Theta(\mathbf{k}',\mathbf{k})f_{\mathbf{k}}(1-f_{\mathbf{k}'})\Big].
 \end{aligned}
 \]
-热平衡要求 $S_{\vb k}=0$。细致平衡写为
+热平衡要求 $S_{\mathbf{k}}=0$。细致平衡写为
 \[
- \Theta(\vb k,\vb k')f^0_{\vb k'}(1-f^0_{\vb k})
- =\Theta(\vb k',\vb k)f^0_{\vb k}(1-f^0_{\vb k'}).
+ \Theta(\mathbf{k},\mathbf{k}')f^0_{\mathbf{k}'}(1-f^0_{\mathbf{k}})
+ =\Theta(\mathbf{k}',\mathbf{k})f^0_{\mathbf{k}}(1-f^0_{\mathbf{k}'}).
 \]
-对弹性、时间反演对称的散射常有
-$\Theta(\vb k,\vb k')=\Theta(\vb k',\vb k)$。
 
-下面推导 Wiedemann--Franz 定律。在线性响应和弛豫时间近似下，
+
+\item 在各向同性、化学势均匀且无磁场的线性响应中，
 \[
- \delta f=-\tau\vb v\cdot
- \left[-e\vb E-\frac{\varepsilon-\mu}{T}\grad T\right]
+ \mathbf{v}\cdot\nabla f^0-e\mathbf{E}\cdot\mathbf{v}\,
+ \frac{\partial f^0}{\partial\varepsilon}=-\frac{\delta f}{\tau},
+ \qquad
+ \delta f=-\tau\mathbf{v}\cdot
+ \left[e\mathbf{E}+\frac{\varepsilon-\mu}{T}\nabla T\right]
  \left(-\frac{\partial f^0}{\partial\varepsilon}\right).
 \]
-定义输运积分
+其中 $f^0=[\ee^{(\varepsilon-\mu)/(\kB T)}+1]^{-1}$ 为局域平衡分布，$\tau$ 为弛豫时间，$\delta f=f-f^0$。定义输运积分
 \[
- L_n=\frac13\int\dd\varepsilon\,D(\varepsilon)v^2(\varepsilon)
+ L_n=\frac{1}{3}\int\dd\varepsilon\,D(\varepsilon)v^2(\varepsilon)
  \tau(\varepsilon)(\varepsilon-\mu)^n
  \left(-\frac{\partial f^0}{\partial\varepsilon}\right).
 \]
 电流和热流为
 \[
- \vb j=e^2L_0\vb E+\frac{eL_1}{T}\grad T,
+ \mathbf{j}=e^2L_0\mathbf{E}+\frac{eL_1}{T}\nabla T,
  \qquad
- \vb j_Q=-eL_1\vb E-\frac{L_2}{T}\grad T.
+ \mathbf{j}_Q=-eL_1\mathbf{E}-\frac{L_2}{T}\nabla T.
 \]
-开路测热导时令 $\vb j=0$，故
+开路测热导时令 $\mathbf{j}=0$，故
 \[
  \sigma=e^2L_0,
  \qquad
- \kappa=\frac1T\left(L_2-\frac{L_1^2}{L_0}\right).
+ \kappa=\frac{1}{T}\left(L_2-\frac{L_1^2}{L_0}\right).
 \]
-低温下 $-\partial f^0/\partial\varepsilon$ 只选取费米面附近。若
-$D v^2\tau$ 在 $k_BT$ 尺度内缓变，Sommerfeld 展开给出
+低温下 $-\partial f^0/\partial\varepsilon$ 只选取费米面附近。若 \(\Phi(E)=D(E)v^2(E)\tau(E)/3\) 在 \(\kB T\) 尺度内缓变，令 \(x=(E-\mu)/(\kB T)\)，输运积分的权重变为
 \[
- L_1=O(T^2),\qquad
- L_2=\frac{\pi^2}{3}(k_BT)^2L_0+O(T^4).
+(-\partial_E f^0)\dd E=\frac{\ee^x}{(1+\ee^x)^2}\dd x=:w(x)\dd x.
+\]
+它满足 \(\int w\dd x=1\)、\(\int xw\dd x=0\)、\(\int x^2w\dd x=\pi^2/3\)。最后一式由正半轴指数级数得 \(4\sum_{r\ge1}(-1)^{r-1}/r^2=\pi^2/3\)。将 \(\Phi(\mu+\kB Tx)\) 作 Taylor 展开，有 \(L_0=\Phi(\mu)+O(T^2)\)、\(L_1=(\pi^2/3)(\kB T)^2\Phi'(\mu)+O(T^4)\)，以及
+\[
+ L_2=\frac{\pi^2}{3}(\kB T)^2L_0+O(T^4).
 \]
 保留最低阶，
 \[
- \kappa=\frac{\pi^2}{3}k_B^2TL_0,
+ \kappa=\frac{\pi^2}{3}\kB^2TL_0,
  \]
 从而
 \[
- \boxed{\frac{\kappa}{\sigma T}=L_0^{\rm Lorenz}
- =\frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^2.}
+ \boxed{\frac{\kappa}{\sigma T}=L_0^{\mathrm{Lorenz}}
+ =\frac{\pi^2}{3}\left(\frac{\kB}{e}\right)^2.}
 \]
-该结果成立的关键是电、热流由同一批简并电子承担，且散射在费米面附近近似弹性并具有平滑的能量依赖。
+电、热流须由同一批电子承担；近弹性散射和平滑输运核条件已用于上述展开。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{25\baselineskip}
 \begin{question}
-考虑 Heisenberg 铁磁模型
+体积为 $V$ 的晶体含 $N$ 个相同的局域自旋，角动量算符为 $\hat{\mathbf{S}}_i$，自旋量子数为 $S=1/2,1,3/2,\ldots$。令 $\hat{\mathbf{s}}_i=\hat{\mathbf{S}}_i/\hbar$，取铁磁交换模型
 \[
- H=-\frac12\sum_{\vb R_l\ne\vb R_n}
- J_{\vb R_l,\vb R_n}\,\vb S(\vb R_l)\cdot\vb S(\vb R_n),
+\mathcal{H}=-\frac{1}{2}\sum_{i\ne j}J_{ij}\hat{\mathbf{s}}_i\cdot\hat{\mathbf{s}}_j
+-\mu_0g\mu_{\mathrm{B}} H\sum_i\hat s_i^z,
+\qquad J_0=\sum_{j\ne i}J_{ij}>0.
 \]
-并引入平均场
+其中 $J_{ij}$ 为能量量纲的交换系数，$g$ 为磁矩因子，$\mu_{\mathrm{B}}$ 为玻尔磁子。$J_{ij}=J_{ji}$ 与温度无关，均匀外磁场强度为 $H$，忽略退磁场及磁偶极相互作用。磁化强度为 $M=(N/V)g\mu_{\mathrm{B}}\langle\hat s^z\rangle$。均匀平均场中定义
 \[
- H_{\mathrm{eff}}=H+\lambda M,
- \qquad
- \lambda=\frac{V}{N(g\mu_{\mathrm B})^2}\sum_{\vb R}J(\vb R)
- \equiv\frac{VJ_0}{N(g\mu_{\mathrm B})^2}.
+H_{\mathrm{eff}}=H+\lambda M,\qquad
+\lambda=\frac{VJ_0}{\mu_0N(g\mu_{\mathrm{B}})^2},
 \]
-平均场自洽方程为
+则自洽关系为
 \[
- M=\frac NV g\mu_{\mathrm B}S
- \left[
- \frac{2S+1}{2S}\coth\left(\frac{2S+1}{2S}\frac{g\mu_{\mathrm B}S\lambda M}{k_{\mathrm B}T}\right)
- -\frac1{2S}\coth\left(\frac1{2S}\frac{g\mu_{\mathrm B}S\lambda M}{k_{\mathrm B}T}\right)
- \right].
+M=\frac{N}{V}g\mu_{\mathrm{B}}S B_S\!\left(\frac{\mu_0g\mu_{\mathrm{B}} S(H+\lambda M)}{\kB T}\right),\qquad
+B_S(y)=\frac{2S+1}{2S}\coth\frac{(2S+1)y}{2S}
+-\frac{1}{2S}\coth\frac{y}{2S}.
 \]
 \begin{enumerate}
-  \item 证明当 $x\ll1$ 时，$\coth x\approx x^{-1}+x/3$。
-  \item 求临界温度 $T_c$。
-  \item 加入沿 $z$ 方向的外磁场 $H$，仍保留到一阶，求磁化强度与磁化率。
-  \item 若仅考虑最近邻交换相互作用，其强度记为 $J_1$，求 $T=2T_c$ 时的磁化率。
+\item 证明 $\coth x=x^{-1}+x/3+O(x^3)$。
+\item 求平均场临界温度 $T_c$。
+\item 在 $T>T_c$ 的弱外场下，求 $M$ 与 $\chi=(\partial M/\partial H)_{H=0}$。
+\item 若只计配位数为 $z$、强度为 $J_1>0$ 的最近邻交换，求 $T=2T_c$ 时的磁化率。
 \end{enumerate}
-
-
 \begin{solution}
-先展开双曲余切。由
+\begin{enumerate}
+\item 由 $\sinh x=x+x^3/6+O(x^5)$ 与 $\cosh x=1+x^2/2+O(x^4)$，
 \[
- \sinh x=x+\frac{x^3}{6}+O(x^5),\qquad
- \cosh x=1+\frac{x^2}{2}+O(x^4),
+\coth x=\frac{1}{x}\frac{1+x^2/2+O(x^4)}{1+x^2/6+O(x^4)}
+=\boxed{\frac{1}{x}+\frac{x}{3}+O(x^3)}.
 \]
-有
+\item 把上式代入 $B_S$，两个 $1/y$ 项相消，线性项为
 \[
- \coth x=\frac{\cosh x}{\sinh x}
- =\frac1x\frac{1+x^2/2+O(x^4)}{1+x^2/6+O(x^4)}
- =\frac1x\left(1+\frac{x^2}{3}+O(x^4)\right).
+B_S(y)=\frac{(2S+1)^2-1}{12S^2}y+O(y^3)
+=\frac{S+1}{3S}y+O(y^3).
 \]
-因此
+因此小磁化下的自洽式化为
 \[
- \boxed{\coth x=\frac1x+\frac x3+O(x^3).}
+M=\frac{C}{T}(H+\lambda M)+O((H+\lambda M)^3),\qquad
+C=\frac{\mu_0N(g\mu_{\mathrm{B}})^2S(S+1)}{3V\kB}.
 \]
-
-题给中括号是 Brillouin 函数 $B_S(y)$，小参数时
+零场顺磁解在 $C\lambda/T=1$ 时失稳，故
 \[
- B_S(y)=\frac{S+1}{3S}y+O(y^3).
+\boxed{T_c=C\lambda=\frac{S(S+1)J_0}{3\kB}.}
 \]
-加入外场后有效场为 $H+\lambda M$，故
+\item 在稳定顺磁支 $T>T_c$，保留关于 $H$ 的线性项，
 \[
- M=\frac NVg\mu_BS\,B_S\left(
- \frac{g\mu_BS(H+\lambda M)}{k_BT}\right).
+(T-T_c)M=CH,\qquad
+\boxed{M=\frac{C}{T-T_c}H+O(H^3),\quad
+\chi=\frac{\mu_0N(g\mu_{\mathrm{B}})^2S(S+1)}{3V\kB (T-T_c)}.}
 \]
-线性化：
+临近 $T_c$ 时，线性响应须先取 $H\to0$。
+\item 最近邻求和给出 $J_0=zJ_1$。因此
 \[
- M=\frac{N(g\mu_B)^2S(S+1)}{3Vk_BT}(H+\lambda M)
- \equiv\frac CT(H+\lambda M),
+\boxed{\chi(2T_c)=\frac{C}{T_c}=\frac{1}{\lambda}
+=\frac{\mu_0N(g\mu_{\mathrm{B}})^2}{VzJ_1}.}
 \]
-其中
-\[
- C=\frac{N(g\mu_B)^2S(S+1)}{3Vk_B}.
-\]
-无外场时非零解出现的条件为 $1=C\lambda/T$，所以
-\[
- T_c=C\lambda
- =\frac{S(S+1)}{3k_B}J_0,
-\]
-即
-\[
- \boxed{k_BT_c=\frac13S(S+1)J_0.}
-\]
-
-在 $T>T_c$ 且外场较弱时，
-\[
- M\left(1-\frac{C\lambda}{T}\right)=\frac CT H,
-\]
-于是
-\[
- \boxed{M=\frac{C}{T-T_c}H,
- \qquad \chi=\frac MH=\frac{C}{T-T_c}.}
-\]
-这就是 Curie--Weiss 定律。若采用 SI 中 $B=\mu_0(H+M)$ 的约定，磁化率表达式会整体带相应的 $\mu_0$；题给平均场定义中未写该因子，故沿用其约定。
-
-若仅有最近邻交换且配位数为 $z$，则
-$J_0=\sum_{\vb R}J(\vb R)=zJ_1$。在 $T=2T_c$，
-\[
- \chi(2T_c)=\frac{C}{T_c}=\frac1\lambda
- =\boxed{\frac{N(g\mu_B)^2}{VzJ_1}.}
-\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-本题沿用课件中的 Cooper instability 推导框架。
+体积为 $V$ 的三维金属在零温时有填满至 $E_{\mathrm{F}}$ 的惰性费米海，海上方加入两个质量为 $m$ 的电子。忽略电子对对费米海的反作用。未投影的两体相互作用为依赖相对坐标的 $V(\mathbf{r}_1-\mathbf{r}_2)$，因而保持平移不变；在总动量为零的有序异自旋成对基 $\ket{\mathbf{k}\uparrow,-\mathbf{k}\downarrow}$ 中（每个允许 $\mathbf{k}$ 计一次），约化相互作用矩阵元在 $0<\xi_{\mathbf{k}},\xi_{\mathbf{k}'}<\hbar\omega_c$ 时为 $-g/V$，其余为零，$g>0$、$\xi_{\mathbf{k}}=\hbar^2k^2/(2m)-E_{\mathrm{F}}$。壳内每单位体积、每自旋态密度取常数 $N(0)$。令对的总能量为 $2E_{\mathrm{F}}-2\Delta$，$\Delta>0$。
 \begin{enumerate}
   \item 简要说明为什么三重态空间波函数不能形成题设中的束缚态。
-  \item 对以相对坐标和质心坐标表示的两电子 Schrödinger 方程作变量分离。
+  \item 对保持平移不变的两体 Schrödinger 方程作质心与相对运动分离，并说明零总动量配对的形式。
   \item 在题设近似下推导
   \[
-  1=\frac12N(0)g\int_0^{2\hbar\omega_c}\frac{\dd\xi}{\xi+2\Delta}.
+  1=\frac{1}{2}N(0)g\int_0^{2\hbar\omega_c}\frac{\dd\xi}{\xi+2\Delta}.
   \]
   \item 证明
   \[
-  \Delta=\hbar\omega_c\exp\left[-\frac{2}{N(0)g}\right].
+  \Delta\simeq\hbar\omega_c\exp\left[-\frac{2}{N(0)g}\right],\qquad N(0)g\ll1.
   \]
 \end{enumerate}
 
 
 \begin{solution}
-题设采用各向同性、只在费米面上方一薄层内作用的常数吸引势。三重态自旋波函数对粒子交换是对称的，因此总费米波函数要求空间部分反对称：
+\begin{enumerate}
+\item 三重态自旋波函数对交换对称，故空间部分反对称：
 \[
- \psi_t(\vb r_1,\vb r_2)=-\psi_t(\vb r_2,\vb r_1).
+ \psi_t(\mathbf{r}_1,\mathbf{r}_2)=-\psi_t(\mathbf{r}_2,\mathbf{r}_1).
 \]
-在相对坐标中即 $\psi_t(-\vb r)=-\psi_t(\vb r)$，最低允许角动量为奇数。题设常数势只耦合各向同性 $s$ 波分量；奇宇称波函数在角向平均后为零，不能获得该 $s$ 波吸引的能量降低，因此此近似下不形成所讨论的束缚态。
+在相对坐标中即 $\psi_t(-\mathbf{r})=-\psi_t(\mathbf{r})$，最低允许角动量为奇数。题设常数势只耦合各向同性 $s$ 波分量；奇宇称配对振幅满足 \(a_{-\mathbf{k}}=-a_{\mathbf{k}}\)，在反演对称壳内有 \(\sum_{\mathbf{k}}a_{\mathbf{k}}=0\)，故常数吸引算符作用于它恰为零。剩余相对费米海的动能 \(2\xi_{\mathbf{k}}>0\)，不能得到负的束缚能。
 
-定义质心和相对坐标
+\item 定义质心和相对坐标
 \[
- \vb R=\frac{\vb r_1+\vb r_2}{2},\qquad
- \vb r=\vb r_1-\vb r_2.
+ \mathbf{R}=\frac{\mathbf{r}_1+\mathbf{r}_2}{2},\qquad
+ \mathbf{r}=\mathbf{r}_1-\mathbf{r}_2.
 \]
 相应梯度满足
 \[
- \nabla_1=\frac12\nabla_R+\nabla_r,
+ \nabla_1=\frac{1}{2}\nabla_R+\nabla_r,
  \qquad
- \nabla_2=\frac12\nabla_R-\nabla_r,
+ \nabla_2=\frac{1}{2}\nabla_R-\nabla_r,
 \]
 所以
 \[
@@ -279,43 +281,47 @@ $J_0=\sum_{\vb R}J(\vb R)=zJ_1$。在 $T=2T_c$，
  \frac{\hbar^2}{m}\nabla_r^2.
 \]
 令
-$\Psi(\vb R,\vb r)=\ee^{\ii\vb K\cdot\vb R}\psi(\vb r)$，则质心能量为 $\hbar^2K^2/(4m)$，相对运动满足
+$\Psi(\mathbf{R},\mathbf{r})=\ee^{\ii\mathbf{K}\cdot\mathbf{R}}\psi(\mathbf{r})$，则质心能量为 $\hbar^2K^2/(4m)$，相对运动满足
 \[
- \left[-\frac{\hbar^2}{m}\nabla_r^2+V(\vb r)\right]\psi
- =E_{\rm rel}\psi.
+ \left[-\frac{\hbar^2}{m}\nabla_r^2+V(\mathbf{r})\right]\psi
+ =E_{\mathrm{rel}}\psi.
 \]
-Cooper 对通常取总动量 $\vb K=0$，即两电子波矢为 $\vb k$ 与 $-\vb k$。
+上述为未投影的两体方程。Cooper 对取总动量 $\mathbf{K}=0$，即两电子波矢为 $\mathbf{k}$ 与 $-\mathbf{k}$。
 
-把相对波函数展开为
-$\psi=\sum_{\vb k}a_{\vb k}\ee^{\ii\vb k\cdot\vb r}$。在费米海之上的相互作用壳层内，常数吸引矩阵元记为 $-g/V$，动量空间方程为
+\item 把相对波函数展开为
+$\psi=\sum_{\mathbf{k}}a_{\mathbf{k}}\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$。在题给相互作用壳层内，动量空间方程为
 \[
- (2\xi_{\vb k}+2\Delta)a_{\vb k}
- =\frac gV\sum_{\vb k'}a_{\vb k'},
+ (2\xi_{\mathbf{k}}+2\Delta)a_{\mathbf{k}}
+ =\frac{g}{V}\sum_{\mathbf{k}'}a_{\mathbf{k}'},
 \]
-其中束缚态能量相对 $2E_F$ 降低 $2\Delta$，$\xi_{\vb k}\ge0$。记右端常数为 $C_0$，则
+记右端常数为 $C_0$，则
 \[
- a_{\vb k}=\frac{C_0}{2(\xi_{\vb k}+\Delta)}.
+ a_{\mathbf{k}}=\frac{C_0}{2(\xi_{\mathbf{k}}+\Delta)}.
 \]
-将其代回定义并把求和化为态密度积分；按题设的 $\xi$ 与 $\Delta$ 记号整理，得到
+有序异自旋基的 $\mathbf{k}$ 求和不另乘自旋简并，非零 $C_0$ 要求
 \[
- \boxed{1=\frac12N(0)g
+1=\frac{gN(0)}{2}\int_0^{\hbar\omega_c}\frac{\dd\xi_{\mathbf{k}}}{\xi_{\mathbf{k}}+\Delta}.
+\]
+令积分变量 $\xi=2\xi_{\mathbf{k}}$，则得到
+\[
+ \boxed{1=\frac{1}{2}N(0)g
  \int_0^{2\hbar\omega_c}\frac{\dd\xi}{\xi+2\Delta}.}
 \]
-积分为
+\item 积分为
 \[
- 1=\frac12N(0)g
+ 1=\frac{1}{2}N(0)g
  \ln\frac{2\hbar\omega_c+2\Delta}{2\Delta}.
 \]
-弱耦合下 $\Delta\ll\hbar\omega_c$，故
+这给出壳层常吸引模型的精确解
 \[
- \frac{2}{N(0)g}
- \simeq\ln\frac{\hbar\omega_c}{\Delta}.
+\Delta=\frac{\hbar\omega_c}{\exp[2/(N(0)g)]-1},\qquad g>0.
 \]
-指数化即得
+弱耦合时忽略分母中的 $-1$，得
 \[
- \boxed{\Delta=\hbar\omega_c
- \exp\left[-\frac{2}{N(0)g}\right].}
+ \boxed{\Delta\simeq\hbar\omega_c
+ \exp\left[-\frac{2}{N(0)g}\right],\qquad N(0)g\ll1.}
 \]
-结果表明：只要费米面附近存在任意弱的吸引 $g>0$，正常费米海对成对就不稳定，这就是 Cooper instability。
+
+\end{enumerate}
 \end{solution}
 \end{question}

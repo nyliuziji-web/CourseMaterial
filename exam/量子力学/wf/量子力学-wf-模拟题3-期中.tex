@@ -1,0 +1,181 @@
+\heading{量子力学-wf-模拟题3-期中}
+
+\begin{question}
+平面转子的角坐标 $\varphi\in[0,2\pi)$，转动惯量 $I>0$，角动量 $L=-\ii\hbar\partial_\varphi$，波函数周期。哈密顿量为
+$H=L^2/(2I)+K\cos\varphi\sum_{j\in\mathbb{Z}}\delta(t-jT)$，$T>0$，$K$ 为实作用量。每周期定义为先踢再自由演化，初态为 $1/\sqrt{2\pi}$。
+\begin{enumerate}
+\item 写出单周期算符，求一次踢后的角动量分布。
+\item 当 $T=4\pi I/\hbar$ 时，求经过 $N$ 个周期后的全部角动量概率和平均动能，$N$ 为非负整数。
+\item 当 $T=2\pi I/\hbar$ 时证明两周期精确复现，并求奇、偶周期的平均动能。比较两种时间取值为何产生不同增长规律。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\kappa=K/\hbar$，单周期算符
+$U=\exp[-\ii TL^2/(2I\hbar)]\exp(-\ii\kappa\cos\varphi)$。
+用整数阶 Bessel 函数的积分表示
+$J_n(z)=(2\pi)^{-1}\int_0^{2\pi}\ee^{\ii(z\sin u-nu)}\dd u$，
+把踢后的相位作 Fourier 展开，变量移位 $u=\varphi+\pi/2$，得到
+$\ee^{-\ii\kappa\cos\varphi}=\sum_{n\in\mathbb{Z}}(-\ii)^nJ_n(\kappa)\ee^{\ii n\varphi}$。
+因此角动量 $n\hbar$ 的概率为 $J_n(\kappa)^2$，自由演化只改变其相位。
+\item 第一种周期使每个整数 $n$ 的自由相位为 $\ee^{-2\pi\ii n^2}=1$，故
+$U^N=\exp(-\ii N\kappa\cos\varphi)$，$P_n=J_n(N\kappa)^2$。
+动能可直接由波函数导数算：
+\[
+ \langle E_N\rangle=\frac{\hbar^2}{2I}\int_0^{2\pi}|\partial_\varphi\psi_N|^2\dd\varphi
+ =\frac{\hbar^2N^2\kappa^2}{4I}.
+\]
+\item 第二种周期中 $\ee^{-\ii\pi n^2}=(-1)^n$，所以自由演化在角坐标中等价于平移 $\varphi\to\varphi+\pi$。
+记此平移为 $F$，则 $F^2=I$ 且 $F\cos\varphi F^{-1}=-\cos\varphi$。
+于是
+$U^2=F\ee^{-\ii\kappa\cos\varphi}F\ee^{-\ii\kappa\cos\varphi}=I$。
+偶数周期回到零角动量初态，平均动能为零；奇数周期等于一次踢的分布，平均动能为 $\hbar^2\kappa^2/(4I)$。
+前者各次踢同相积累，后者相邻踢的相位相消。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的粒子在全轴 Morse 势
+$V(x)=D(\ee^{-2ax}-2\ee^{-ax})$ 中运动，$D>0$ 为能量、$a>0$ 为倒长度；束缚态在两端平方可积。
+\begin{enumerate}
+\item 以 $z=2\lambda\ee^{-ax}$、$\lambda=\sqrt{2mD}/(\hbar a)$ 变换方程，求全部负能级及严格的束缚态数目。
+\item 写出归一化本征函数，保留变量变换的 Jacobian，并解释零能阈值是否包括在束缚谱中。
+\item 展开低能级为谐振项与非谐项，求相邻能级间距，并与势阱最低点的经典小振动频率比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $E=-\hbar^2a^2s^2/(2m)$、$s>0$。$\partial_x=-az\partial_z$，所以
+$z^2\psi''+z\psi'+(-z^2/4+\lambda z-s^2)\psi=0$。
+令 $\psi=z^s\ee^{-z/2}F(z)$，得到
+$zF''+(2s+1-z)F'+(\lambda-s-1/2)F=0$。
+在 $z=0$ 取正幂正则支，要求无穷远不出现指数增长，级数必须终止于
+$n=\lambda-s-1/2$，故
+\[
+ E_n=-\frac{\hbar^2a^2}{2m}(\lambda-n-1/2)^2,
+ \qquad n=0,1,\ldots,\quad n<\lambda-1/2.
+\]
+若 $\lambda\le1/2$，无束缚态；否则个数为 $\lceil\lambda-1/2\rceil$。
+\item 令 $s_n=\lambda-n-1/2>0$，则
+\[
+ \psi_n=N_nz^{s_n}\ee^{-z/2}L_n^{2s_n}(z),\qquad
+ N_n=\sqrt{\frac{2as_n n!}{\Gamma(n+2s_n+1)}}.
+\]
+这里 $\dd x=-\dd z/(az)$。
+广义 Laguerre 多项式由题中终止方程、最高项 $(-z)^n/n!$ 定义。
+\par\noindent\begin{minipage}[t]{\linewidth}
+利用 ${L_n^\alpha=\sum_{k=0}^nL_k^{\alpha-1}}$，并在权重 $z^{\alpha-1}\ee^{-z}$ 下使用正交性，求和得
+$\int z^{\alpha-1}\ee^{-z}(L_n^\alpha)^2\dd z=\Gamma(n+\alpha+1)/(\alpha n!)$，即得归一化。
+$s_n=0$ 时 $x\to+\infty$ 的波函数不衰减，不能归一化，故零能根不算束缚态。
+\end{minipage}\par
+\item 用 $D=\hbar^2a^2\lambda^2/(2m)$ 展开精确式，
+\[
+ E_n=-D+\hbar\omega_0(n+1/2)-\frac{\hbar^2a^2}{2m}(n+1/2)^2,
+ \qquad \omega_0=a\sqrt{2D/m}.
+\]
+$V''(0)=2Da^2=m\omega_0^2$，与小振动频率一致。
+相邻间距为 $\hbar\omega_0-\hbar^2a^2(n+1)/m$，随激发减小。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无自旋粒子质量 $m>0$、电荷 $q\ne0$，在平面均匀磁场 $B\mathbf{e}_z$（$B>0$）中运动。
+令机械动量 $\boldsymbol{\pi}=\mathbf{p}-q\mathbf{A}$，$H=(\pi_x^2+\pi_y^2)/(2m)$，$\partial_xA_y-\partial_yA_x=B$。
+定义导引中心 $R_x=x+\pi_y/(qB)$、$R_y=y-\pi_x/(qB)$。
+\begin{enumerate}
+\item 从正则对易关系求机械动量、导引中心之间的全部独立对易子，证明中心与哈密顿量对易。
+\item 令 $K_x=-qBR_y,K_y=qBR_x$，构造 $T_x(a)=\ee^{-\ii aK_x/\hbar}$、$T_y(b)=\ee^{-\ii bK_y/\hbar}$。求两次磁平移的交换相位，并说明其物理量纲。
+\item 把系统置于长 $L_x,L_y$ 的周期环面，两个整周期磁平移均需给固定边界相位。推导磁通相容条件，并求每个 Landau 能级的简并度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 直接展开得
+$[\pi_x,\pi_y]=\ii\hbar qB$，$[x_i,\pi_j]=\ii\hbar\delta_{ij}$。
+代入中心定义，交叉项逐一抵消，得到
+\[
+ [R_i,\pi_j]=0,\qquad [R_x,R_y]=-\frac{\ii\hbar}{qB}.
+\]
+因此 $[R_i,H]=0$。
+\item $[K_x,K_y]=-\ii\hbar qB$ 为中心常数。
+对指数共轭求导可得 $\ee^XY\ee^{-X}=Y+[X,Y]$；由于后续对易子为零，精确交换式为
+\[
+ T_x(a)T_y(b)=\exp(\ii qBab/\hbar)T_y(b)T_x(a).
+\]
+闭合平移矩形的相位是 $q$ 乘穿过面积 $ab$ 的磁通再除以 $\hbar$，为无量纲；各平移仍幺正并与 $H$ 对易。
+\item 若两个整周期平移都在同一态上给固定相位，按不同顺序作用必须相容，故
+\[
+ \frac{qBL_xL_y}{2\pi\hbar}=N_\Phi\in\mathbb{Z}.
+\]
+在 Landau 规范中，$k_y$ 以 $2\pi/L_y$ 间隔取值，中心 $x_k=\hbar k_y/(qB)$ 的相邻距离为 $2\pi\hbar/(|q|BL_y)$。
+将 $x$ 按 $L_x$ 识别后，不等价中心恰有 $|N_\Phi|$ 个，因此每个回旋能级的简并度为 $|N_\Phi|$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个粒子在三站点环中运动，正交基为 $\ket{0},\ket{1},\ket{2}$，站点指标按模三理解。定义循环移位 $T\ket{j}=\ket{j+1}$，哈密顿量
+$H=-J(\ee^{\ii\phi/3}T+\ee^{-\ii\phi/3}T^\dagger)$，$J>0$ 为能量，$\phi$ 为无量纲磁通相位。初态为 $\ket{0}$。
+\begin{enumerate}
+\item 构造全部本征态、能量，并说明 $\phi\to\phi+2\pi$ 如何由规范与重标记保持物理谱。
+\item 当 $\phi=0$ 时求返回初站点的概率及最小值，求首次三个站点概率相等的时刻。
+\item 当 $\phi=\pi/2$ 时，证明存在完美定向移位时刻，求该时刻的完整传播算符和最早转移到 $\ket{1}$ 的时间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $k_n=2\pi n/3$、$n=0,1,2$，取
+$\ket{k_n}=3^{-1/2}\sum_{j=0}^2\ee^{\ii k_nj}\ket{j}$，则 $T$ 本征值为 $\ee^{-\ii k_n}$，
+\[
+ E_n=-2J\cos(\phi/3-k_n).
+\]
+增加 $2\pi$ 相当于循环重标记 $n$；在站点基也可由相位变换 $\ket{j}\mapsto\ee^{2\pi\ii j/3}\ket{j}$ 实现。
+\item $\phi=0$ 时能级为 $-2J,J,J$，所以
+\[
+ P_0(t)=\frac{1}{9}|\ee^{2\ii Jt/\hbar}+2\ee^{-\ii Jt/\hbar}|^2
+ =\frac{5+4\cos(3Jt/\hbar)}{9}.
+\]
+最小值为 $1/9$。反射对称性给 $P_1=P_2=(1-P_0)/2$，三者等于 $1/3$ 的首次时刻为 $t=2\pi\hbar/(9J)$。
+\item $\phi=\pi/2$ 时 $(E_0,E_1,E_2)=(-\sqrt3J,0,\sqrt3J)$。
+取 $t_*=2\pi\hbar/(3\sqrt3J)$，三个传播相位为
+$(\ee^{2\pi\ii/3},1,\ee^{-2\pi\ii/3})=\ee^{2\pi\ii/3}(1,\ee^{-2\pi\ii/3},\ee^{-4\pi\ii/3})$。
+因此
+$U(t_*)=\ee^{2\pi\ii/3}T$，将任意站点完美送到下一站点。
+相邻本征相位差必须首次达到 $2\pi/3$，所以该 $t_*$ 是从 $0$ 到 $1$ 的最早完美转移时间。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+自旋 $1/2$ 的两种可能纯态为
+$\ket{\psi_\pm}=\cos(\theta/2)\ket{\uparrow}\pm\sin(\theta/2)\ket{\downarrow}$，$0<\theta<\pi/2$；先验概率分别为 $p,1-p$，$0<p<1$。
+二结果测量由正算符 $M,I_2-M$ 描述，$0\le M\le I_2$，读到 $M$ 时猜测 $+$。
+\begin{enumerate}
+\item 从成功概率的定义推导最佳测量及最大成功概率。
+\item 对 $p=1/2$ 给出测量轴和最小错误概率，并讨论 $\theta\to0,\pi/2$ 极限。
+\item 仍取等先验，若允许第三种“不确定”结果且要求确定结果绝不出错，构造对称的三结果测量，求最小不确定概率，并说明其与第 (b) 问的取舍。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\rho_\pm=\ket{\psi_\pm}\bra{\psi_\pm}$，
+$P_{\mathrm{suc}}=1-p+\Tr(M\Delta)$，$\Delta=p\rho_+-(1-p)\rho_-$。
+令 $a=2p-1$，则
+$\Delta=[aI_2+\sin\theta\sigma_x+a\cos\theta\sigma_z]/2$，本征值
+$(a\pm R)/2$，$R=\sqrt{\sin^2\theta+a^2\cos^2\theta}$。
+因 $R>|a|$，一个正一个负。$0\le M\le I$ 下最大迹由保留正本征投影、去掉负本征投影得到，故
+\[
+ M=\frac{1}{2}\left[I_2+\frac{\sin\theta\sigma_x+a\cos\theta\sigma_z}{R}\right],
+ \qquad P_{\mathrm{suc}}^{\max}=\frac{1+\sqrt{1-4p(1-p)\cos^2\theta}}{2}.
+\]
+\item 等先验时测量轴为 $x$，错误概率为 $(1-\sin\theta)/2$。
+$\theta\to0$ 两态重合，最佳只能随机猜测；$\theta\to\pi/2$ 两态正交，可以无误辨认。
+\item 取分别与 $\ket{\psi_-}$、$\ket{\psi_+}$ 正交的归一态 $\ket{\psi_-^\perp}=\sin(\theta/2)\ket{\uparrow}+\cos(\theta/2)\ket{\downarrow}$，
+$\ket{\psi_+^\perp}=\sin(\theta/2)\ket{\uparrow}-\cos(\theta/2)\ket{\downarrow}$。
+确定结果算符必须分别湮灭错误输入，可取
+$M_+=c\ket{\psi_-^\perp}\bra{\psi_-^\perp}$、
+$M_-=c\ket{\psi_+^\perp}\bra{\psi_+^\perp}$，余下 $M_?=I_2-M_+-M_-$。
+两输入对称且等先验，任意策略与交换输入后的策略平均可保持成功率而变为这种对称形式。
+$M_++M_-$ 的本征值为 $c(1\pm\cos\theta)$，所以最大 $c=1/(1+\cos\theta)$。
+成功概率为 $c\sin^2\theta=1-\cos\theta$，不确定概率为 $\cos\theta$。
+此方案允许不确定结果以换取零错误；第 (b) 问要求每次判断，错误概率为 $(1-\sin\theta)/2$。
+\end{enumerate}
+\end{solution}
+\end{question}

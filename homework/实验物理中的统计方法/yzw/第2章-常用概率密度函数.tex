@@ -1,329 +1,196 @@
-﻿\heading{实验物理中的统计方法-第2章 常用概率密度函数}
-
+\heading{第2章-常用概率密度函数}
 
 \begin{question}
-考虑 \(N\) 个服从多项分布的随机变量 \(n=(n_1,\ldots,n_N)\)，概率为
-\(p=(p_1,\ldots,p_N)\)，并且总试验次数为
-\(n_{\rm tot}=\sum_{i=1}^{N}n_i\)。假设变量 \(k\) 定义为前 \(M\) 个
+考虑一个含 $N$ 类结果的多项分布，计数向量为 $n=(n_1,\ldots,n_N)$，各类概率为
+\(p=(p_1,\ldots,p_N)\)，其中 $p_i\ge0$、$\sum_i p_i=1$，$N,M$ 为正整数。总试验次数是固定的非负整数，记为
+\(n_{\mathrm{tot}}=\sum_{i=1}^{N}n_i\)。假设变量 \(k\) 定义为前 \(M\) 个
 \(n_i\) 之和，
 
 \[
-k=\sum_{i=1}^{M}n_i,\qquad M\le N.
+k=\sum_{i=1}^{M}n_i,\qquad 1\le M\le N.
 \]
 
-利用误差传递以及多项分布的协方差
-
-\[
-\operatorname{cov}[n_i,n_j]=\delta_{ij}n_{\rm tot}p_i(1-p_i)+(\delta_{ij}-1)p_ip_jn_{\rm tot},
-\]
-
-求 \(k\) 的方差。证明该方差等于 \(p=\sum_{i=1}^{M}p_i\) 并且总试验次数为
-\(n_{\rm tot}\) 的二项分布的方差。
+用线性误差传播求 \(k\) 的方差，并证明它等于成功概率为 \(p=\sum_{i=1}^{M}p_i\)、总试验次数为 \(n_{\mathrm{tot}}\) 的二项分布的方差。
 \begin{solution}
-有
-
+令 $I_{ri}$ 表示第 $r$ 次试验是否落入类别 $i$，则 $n_i=\sum_r I_{ri}$。
+同一次试验只能落入一个类别，所以 $\E[I_{ri}]=p_i$、$\E[I_{ri}I_{rj}]=\delta_{ij}p_i$。
+不同试验独立，因而
 \[
-k=\sum_{i=1}^M n_i.
+\Cov(n_i,n_j)=n_{\mathrm{tot}}(\delta_{ij}p_i-p_ip_j).
 \]
-
-因此
-
+令 \(p=\sum_{i=1}^Mp_i\)。由于 \(k\) 是 \(n_i\) 的线性组合，误差传递式在这里是精确等式：
 \[
-V[k]=\sum_{i=1}^M\sum_{j=1}^M\operatorname{cov}(n_i,n_j).
+\begin{aligned}
+\Var(k)
+&=\sum_{i,j=1}^M\Cov(n_i,n_j)\\
+&=n_{\mathrm{tot}}\left[\sum_{i=1}^Mp_i(1-p_i)-2\sum_{1\le i<j\le M}p_ip_j\right]\\
+&=n_{\mathrm{tot}}\left[\sum_{i=1}^Mp_i-\left(\sum_{i=1}^Mp_i\right)^2\right]
+=n_{\mathrm{tot}}p(1-p).
+\end{aligned}
 \]
-
-多项分布中
-
-\[
-\operatorname{Var}(n_i)=n_{\rm tot}p_i(1-p_i),\qquad
-\operatorname{cov}(n_i,n_j)=-n_{\rm tot}p_ip_j\quad(i\ne j).
-\]
-
-所以
-
-\[
-\begin{split}
-V[k]
-&=n_{\rm tot}\sum_{i=1}^M p_i(1-p_i)-2n_{\rm tot}\sum_{i<j}p_ip_j\\
-&=n_{\rm tot}\left[\sum_i p_i-\left(\sum_i p_i\right)^2\right].
-\end{split}
-\]
-
-令 \(p=\sum_{i=1}^M p_i\)，则
-
-\[
-V[k]=n_{\rm tot}p(1-p),
-\]
-
-正是参数为 \(n_{\rm tot},p\) 的二项分布方差。
+这正是总次数为 \(n_{\mathrm{tot}}\)、成功概率为 \(p\) 的二项分布方差。
 \end{solution}
 \end{question}
 
 
 \begin{question}
 假设随机变量 \(x\) 均匀分布于区间
-\([\alpha,\beta]\)，\(\alpha,\beta>0\)。求 \(1/x\) 的期待值，并将结果与
-\(1/\operatorname{E}[x]\) 进行比较，取 \(\alpha=1,\beta=2\)。
+\([\alpha,\beta]\)，\(0<\alpha<\beta\)。求 \(1/x\) 的期望值，并将结果与
+\(1/\E[x]\) 进行比较，取 \(\alpha=1,\beta=2\)。
 \begin{solution}
-若 \(x\sim U[\alpha,\beta]\)，则
+由均匀密度，
 
 \[
-\operatorname{E}\left[\frac1x\right]=\frac{1}{\beta-\alpha}\int_\alpha^\beta\frac1x\,\dd{x}
-=\frac{\log\beta-\log\alpha}{\beta-\alpha}.
+\E\left[\frac{1}{x}\right]=\frac{1}{\beta-\alpha}\int_\alpha^\beta\frac{1}{x}\,\dd{x}
+=\frac{\ln(\beta/\alpha)}{\beta-\alpha}.
 \]
 
 而
 
 \[
-\frac1{\operatorname{E}[x]}=\frac{2}{\alpha+\beta}.
+\frac{1}{\E[x]}=\frac{2}{\alpha+\beta}.
 \]
 
 取 \(\alpha=1,\beta=2\)，
 
 \[
-\operatorname{E}[1/x]=\log2\approx0.6931,
+\E[1/x]=\ln2\approx0.6931,
 \qquad
-1/\operatorname{E}[x]=2/3\approx0.6667.
+1/\E[x]=2/3\approx0.6667.
 \]
 
-两者不相等，这是非线性函数期待值一般不等于函数作用在期待值上的结果。
+更一般地，记 $m=\E[x]>0$，恒等式
+\[
+\frac{1}{x}=\frac{1}{m}-\frac{x-m}{m^2}+\frac{(x-m)^2}{m^2x}
+\]
+取期望后给出 $\E[1/x]-1/m=\E[(x-m)^2/(m^2x)]>0$，其中严格不等号来自 $\alpha<\beta$ 的非退化分布。
 \end{solution}
 \end{question}
 
 
 \begin{question}
-考虑指数分布
-
+考虑均值为 $\xi>0$ 的指数分布
 \[
-f(x;\xi)=\frac{1}{\xi}\ee^{-x/\xi},\qquad x\ge0.
+ f(x;\xi)=\frac{1}{\xi}\ee^{-x/\xi},\qquad x\ge0,
 \]
-
+在 $x<0$ 时密度为零。
 \begin{enumerate}
-\item
-  证明对应的累积分布函数为
-\end{enumerate}
-
+\item 求并证明其完整累积分布函数。
+\item 对 $x_0,x'\ge0$，证明无记忆性
 \[
-F(x)=1-\ee^{-x/\xi},\qquad x\ge0.
+ P(X\le x_0+x'\mid X\ge x_0)=P(X\le x').
 \]
-
-\begin{enumerate}[start=2]
-\item
-  证明给定 \(x>x_0\) 时 \(x\) 处于 \(x_0\) 与 \(x_0+x'\)
-  之间的条件概率等于 \(x\) 小于 \(x'\) 的概率（非条件概率），即
-\end{enumerate}
-
-\[
-P(x\le x_0+x'\mid x\ge x_0)=P(x\le x').
-\]
-
-\begin{enumerate}[start=3]
-\item
-  产生于大气上层的宇宙线 \(\mu\)
-  子进入海平面的探测器，其中的一部分在探测器中停止并衰变。进入探测器与衰变的时间差
-  \(t\) 服从指数分布，\(t\) 的均值等于 \(\mu\) 子的平均寿命（近似为
-  \(2.2\,\mu\mathrm{s}\)）。解释为什么 \(\mu\)
-  子进入探测器前存活的时间对确定平均寿命没有影响。
+\item 大气中的 $\mu$ 子进入探测器后迅速停止，并从停止时开始测量至衰变的时间，忽略停止过程的时长。静止 $\mu$ 子的平均寿命约为 $2.2\times10^{-6}\,\mathrm{s}$。假设衰变率在粒子固有时间中恒定，且探测没有依赖剩余寿命的选择效应，解释入射前已存活的时间为什么不影响平均寿命的测定。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item
-  对指数密度积分：
-\end{enumerate}
-
+\item 对 \(\xi>0\) 及 \(x\ge0\)，
 \[
-F(x)=\int_0^x\frac1\xi \ee^{-t/\xi}\,\dd{t}=1-\ee^{-x/\xi},\qquad x\ge0.
+F(x)=\int_0^x\frac{1}{\xi}\ee^{-t/\xi}\dd t=1-\ee^{-x/\xi};
 \]
-
-\begin{enumerate}[start=2]
-\item
-  对 \(x_0,x'>0\)，
-\end{enumerate}
-
+当 \(x<0\) 时 \(F(x)=0\)。
+\item 对 \(x_0,x'\ge0\)，
 \[
-\begin{split}
-P(x\le x_0+x'|x\ge x_0)
-&=\frac{P(x_0\le x\le x_0+x')}{P(x\ge x_0)}\\
-&=\frac{\ee^{-x_0/\xi}-\ee^{-(x_0+x')/\xi}}{\ee^{-x_0/\xi}}\\
-&=1-\ee^{-x'/\xi}=P(x\le x').
-\end{split}
+P(X\le x_0+x'\mid X\ge x_0)
+=\frac{\ee^{-x_0/\xi}-\ee^{-(x_0+x')/\xi}}{\ee^{-x_0/\xi}}
+=1-\ee^{-x'/\xi}=P(X\le x').
 \]
-
-这就是指数分布的无记忆性。
-
-\begin{enumerate}[start=3]
-\item
-  \(\mu\) 子进入探测器前已经存活了某段时间，相当于已知
-  \(t\ge t_0\)。由于指数分布无记忆，进入前已经存活多久不改变之后剩余寿命的分布。因此用进入探测器到衰变的时间差仍可估计平均寿命。
+\item 由无记忆性，粒子停止后的剩余固有寿命仍服从同一指数分布。停止后固有时间等于实验室计时，故入射前已存活的时间不影响所测平均寿命。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 
 \begin{question}
-假设 \(y\) 服从均值为 \(\mu\)，方差为 \(\sigma^2\) 的高斯分布。
-
+设实随机变量 $Y$ 服从均值 $\mu\in\mathbb{R}$、方差 $\sigma^2>0$ 的正态分布，记为 $Y\sim \N(\mu,\sigma^2)$。
 \begin{enumerate}
-\item
-  证明
-\end{enumerate}
-
+\item 证明标准化变量 $X=(Y-\mu)/\sigma$ 服从标准正态分布。
+\item 记 $F_Y$ 为 $Y$ 的累积分布函数，$\Phi$ 为标准正态累积分布函数，证明
 \[
-x=\frac{y-\mu}{\sigma}
+ F_Y(y)=\Phi\!\left(\frac{y-\mu}{\sigma}\right).
 \]
-
-服从标准高斯分布 \(\phi(x)\)（即，均值为零，方差为 1）。
-
-\begin{enumerate}[start=2]
-\item
-  证明累积分布函数 \(F(y)\) 与 \(\Phi(x)\) 相等，即
-\end{enumerate}
-
-\[
-F(y)=\Phi\left(\frac{y-\mu}{\sigma}\right).
-\]
-\begin{solution}
-\begin{enumerate}
-\item
-  令 \(x=(y-\mu)/\sigma\)，即
-  \(y=\mu+\sigma x\)，\(\left|\frac{\dd y}{\dd x}\right|=\sigma\)。于是
-\end{enumerate}
-
-\[
-f_X(x)=f_Y(\mu+\sigma x)\sigma
-=\frac1{\sqrt{2\pi}}\ee^{-x^2/2},
-\]
-
-即标准高斯分布。
-
-\begin{enumerate}[start=2]
-\item
-  因为 \(y\le y_0\) 等价于 \(x\le (y_0-\mu)/\sigma\)，故
-\end{enumerate}
-
-\[
-F_Y(y)=\Phi\left(\frac{y-\mu}{\sigma}\right).
-\]
-\end{solution}
-\end{question}
-
-
-\begin{question}
-\begin{enumerate}
-\item
-  证明，如果 \(y\) 服从均值为 \(\mu\)、方差为 \(\sigma^2\)
-  的高斯分布，则 \(x=\ee^y\) 服从对数正态分布，
-\end{enumerate}
-
-\[
-f(x;\mu,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}\frac{1}{x}\exp\left[-\frac{(\log x-\mu)^2}{2\sigma^2}\right].
-\]
-
-\begin{enumerate}[start=2]
-\item
-  通过积分
-\end{enumerate}
-
-\[
-\begin{split}
-\operatorname{E}[x]&=\int x f(x;\mu,\sigma^2)\,\dd{x},\\
-V[x]&=\int (x-\operatorname{E}[x])^2 f(x;\mu,\sigma^2)\,\dd{x}.
-\end{split}
-\]
-
-求 \(x\) 的均值与方差。
-
-\begin{enumerate}[start=3]
-\item
-  将 (b)
-  中求得的方差与通过误差传递（\(V[y]=\sigma^2\)）得到的近似结果进行比较。在什么条件下误差传递近似成立？（注意
-  \(y\) 是无量纲的，因而 \(\sigma^2\) 也是无量纲的。）
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item
-  \(x=\ee^y\)，反变换 \(y=\log x\)，Jacobian 为 \(\left|\frac{\dd y}{\dd x}\right|=1/x\)。所以
+\item 取 \(\sigma>0\)。反变换 \(y=\mu+\sigma x\) 的导数为 \(\sigma\)，故
+\[
+f_X(x)=\sigma f_Y(\mu+\sigma x)=\frac{1}{\sqrt{2\pi}}\ee^{-x^2/2},
+\]
+即 \(X\sim \N(0,1)\)。
+\item 由 \(Y\le y\iff X\le(y-\mu)/\sigma\)，得
+\(F_Y(y)=\Phi((y-\mu)/\sigma)\)。
 \end{enumerate}
-
-\[
-f_X(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\frac1x
-\exp\left[-\frac{(\log x-\mu)^2}{2\sigma^2}\right],\qquad x>0.
-\]
-
-\begin{enumerate}[start=2]
-\item
-  由于 \(x=\ee^y\)，且 \(y\sim N(\mu,\sigma^2)\)，高斯矩母函数给出
-\end{enumerate}
-
-\[
-\operatorname{E}[x]=\operatorname{E}[\ee^y]=\ee^{\mu+\sigma^2/2}.
-\]
-
-又
-
-\[
-\operatorname{E}[x^2]=\operatorname{E}[\ee^{2y}]=\ee^{2\mu+2\sigma^2},
-\]
-
-因此
-
-\[
-V[x]=\ee^{2\mu+2\sigma^2}-\ee^{2\mu+\sigma^2}
-=\ee^{2\mu+\sigma^2}(\ee^{\sigma^2}-1).
-\]
-
-\begin{enumerate}[start=3]
-\item
-  误差传递近似给出
-\end{enumerate}
-
-\[
-V[x]\approx \left(\frac{dx}{dy}\bigg|_{\mu}\right)^2V[y]=\ee^{2\mu}\sigma^2.
-\]
-
-精确结果在 \(\sigma^2\ll1\) 时
-
-\[
-\ee^{2\mu+\sigma^2}(\ee^{\sigma^2}-1)
-\approx \ee^{2\mu}\sigma^2,
-\]
-
-所以误差传递近似在 \(y\) 的相对波动较小，即 \(\sigma^2\ll1\) 时成立。
 \end{solution}
 \end{question}
 
 
 \begin{question}
-证明自由度为 \(n\) 的 \(\chi^2\) 分布的累积分布函数可以表示为
+设无量纲随机变量 $Y$ 服从均值 $\mu\in\mathbb{R}$、方差 $\sigma^2>0$ 的正态分布 $\N(\mu,\sigma^2)$，并定义 $X=\ee^Y$。
+\begin{enumerate}
+\item 证明 $X$ 服从对数正态分布，并写出其完整概率密度。
+\item 通过密度积分求 $\E[X]$ 和 $\Var(X)$。
+\item 将精确方差与一阶误差传播结果比较，给出该近似成立的条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 反变换为 \(y=\log x\)，反变换导数的绝对值为 \(1/x\)，故
+\[
+f_X(x)=\frac{1}{x\sqrt{2\pi\sigma^2}}
+\exp\!\left[-\frac{(\log x-\mu)^2}{2\sigma^2}\right]\quad(x>0),
+\]
+而 \(x\le0\) 时密度为零。
+\item 对 \(r=1,2\)，令 \(y=\log x\) 并配方：
+\[
+\begin{aligned}
+\E[X^r]
+&=\frac{1}{\sqrt{2\pi\sigma^2}}\int_{-\infty}^\infty
+\exp\!\left[ry-\frac{(y-\mu)^2}{2\sigma^2}\right]\dd y\\
+&=\ee^{r\mu+r^2\sigma^2/2}\frac{1}{\sqrt{2\pi\sigma^2}}
+\int_{-\infty}^\infty\exp\!\left[-\frac{(y-\mu-r\sigma^2)^2}{2\sigma^2}\right]\dd y
+=\ee^{r\mu+r^2\sigma^2/2}.
+\end{aligned}
+\]
+于是
+\[
+\E[X]=\ee^{\mu+\sigma^2/2},\qquad
+\Var(X)=\ee^{2\mu+\sigma^2}(\ee^{\sigma^2}-1).
+\]
+\item 一阶误差传递给出 \(\Var(X)\simeq\ee^{2\mu}\sigma^2\)。精确方差展开为
+\[
+\Var(X)=\ee^{2\mu}\left[\sigma^2+\frac{3}{2}\sigma^4+O(\sigma^6)\right].
+\]
+因此要求无量纲波动 \(\sigma^2\ll1\)；该条件与 \(\sigma/|\mu|\) 的大小无关。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+对 $x\ge0$，证明自由度为 \(n>0\) 的 \(\chi^2\) 分布的累积分布函数可以表示为
 
 \[
 F_{\chi^2}(x;n)=P\left(\frac{x}{2},\frac{n}{2}\right),
 \]
 
-其中 \(P\) 为不完全伽马函数（incomplete gamma function）
+其中 $P$ 为正则化下不完全伽马函数，定义为
 
 \[
-P(x,n)=\frac{1}{\Gamma(n)}\int_0^x \ee^{-t}t^{n-1}\,dt.
+P(x,n)=\frac{1}{\Gamma(n)}\int_0^x \ee^{-t}t^{n-1}\,\dd t.
 \]
 \begin{solution}
-自由度为 \(n\) 的 \(\chi^2\) 密度为
+对应的 \(\chi^2\) 密度为
 
 \[
 f(t;n)=\frac{1}{2^{n/2}\Gamma(n/2)}t^{n/2-1}\ee^{-t/2},\qquad t>0.
 \]
 
-累积分布
-
-\[
-F_{\chi^2}(x;n)=\int_0^x f(t;n)\,\dd{t}.
-\]
-
-令 \(u=t/2\)，\(\dd{t}=2\dd{u}\)，则
+在 $F_{\chi^2}(x;n)=\int_0^x f(t;n)\dd t$ 中令 $u=t/2$，得
 
 \[
 F_{\chi^2}(x;n)=\frac{1}{\Gamma(n/2)}\int_0^{x/2}\ee^{-u}u^{n/2-1}\,\dd{u}
-=P\left(\frac{x}{2},\frac{n}{2}\right).
+=P\left(\frac{x}{2},\frac{n}{2}\right),\qquad x\ge0.
 \]
+当 $x<0$ 时累积分布为零。
 \end{solution}
 \end{question}
 

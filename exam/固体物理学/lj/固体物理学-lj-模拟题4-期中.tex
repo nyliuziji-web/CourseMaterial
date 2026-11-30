@@ -1,0 +1,402 @@
+\heading{固体物理学-lj-模拟题4-期中}
+
+\begin{question}
+金刚石立方结构以 FCC Bravais 点阵为底，其惯用立方胞边长为 $a>0$，在每个 FCC 格点放置两个\emph{相同}非零实散射因子 $f$ 的原子，
+位置为 $\boldsymbol{\tau}_1=(0,0,0)$ 和 $\boldsymbol{\tau}_2=(a/4,a/4,a/4)$。采用惯用晶胞指标 $(hkl)$。
+\begin{enumerate}
+\item 把惯用胞的结构因子写成 FCC 四个平移点的和与两原子基元因子的乘积；
+\item 分类求哪些 $(hkl)$ 反射严格消失：区分 FCC 平移造成的禁戒和额外的金刚石基元相消；
+\item 对允许的全奇和全偶反射求 $|F_{hkl}|^2$ 与 $f^2$ 的比例，说明若两基元的散射因子不同，哪些额外消光可能消失。
+\item 保持 FCC 平移不变，将第二基元原子整体移到 $\boldsymbol{\tau}_2+\mathbf{u}$，$|\mathbf{G}\cdot\mathbf{u}|\ll1$。求原 $(200)$ 消光峰恢复的领先强度，说明其对内部位移分量的选择。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写 $\mathbf{G}=(2\pi/a)(h,k,l)$，将八个原子分成四个 FCC 平移点及每点的两原子基元，得到
+\[
+ \boxed{F_{hkl}=f[1+(-1)^{k+l}+(-1)^{h+l}+(-1)^{h+k}]
+ [1+\ee^{\ii\pi(h+k+l)/2}]}.
+\]
+前一因子来自 $\mathbf{0},a(0,1,1)/2,a(1,0,1)/2,a(1,1,0)/2$，后一相位来自 $\boldsymbol{\tau}_2=a(1,1,1)/4$。
+\item FCC 因子在 $h,k,l$ 同奇偶时等于 $4$，混合奇偶时为零，后者是第一类禁戒。令 $s=h+k+l$，在通过 FCC 条件后，基元因子为 $1+\ii^s$：
+\[
+ \begin{array}{c|c|c}
+ \text{指标}&1+\ii^s&\text{结论}\\\hline
+ \text{全奇}&1\pm\ii&\text{允许}\\
+ \text{全偶且 }s=4n&2&\text{允许}\\
+ \text{全偶且 }s=4n+2&0&\text{额外消光}
+ \end{array}
+\]
+例如 $(200),(222)$ 属额外消光，而 $(111),(220)$ 允许。
+\item 对共同实散射因子 $f$，
+\[
+ \boxed{|F_{hkl}|^2=\begin{cases}
+ 32f^2,&h,k,l\text{ 全奇},\\
+ 64f^2,&h,k,l\text{ 全偶且 }s=4n,\\
+ 0,&\text{其余}.
+ \end{cases}}
+\]
+当两个基元因子改为 $f_1,f_2$，完整结构因子为 $F_{hkl}=[1+(-1)^{k+l}+(-1)^{h+l}+(-1)^{h+k}](f_1+f_2\ii^s)$，所以原额外消光位置的强度为 $16|f_1-f_2|^2$，一般恢复非零。四个 FCC 平移点仍完全等价，本题这种周期性基元替换并不破坏 FCC 平移禁戒。
+\item 在 $(200)$，FCC 因子为四且原基元相位为 $-1$，所以 $F_{200}=4f[1-\ee^{\ii\mathbf{G}_{200}\cdot\mathbf{u}}]$。展开得
+\[
+|F_{200}|^2=16f^2(\mathbf{G}_{200}\cdot\mathbf{u})^2+O(f^2|\mathbf{G}_{200}\cdot\mathbf{u}|^4),\qquad \mathbf{G}_{200}=(4\pi/a,0,0).
+\]
+因此该峰主要探测 $u_x^2$，对纯横向 $u_y,u_z$ 不敏感。FCC 混合奇偶禁戒仍保留。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无限一维链的质量均为 $m>0$、格距为 $a>0$。设位移的谐近似势能为
+\[V=\frac{1}{2}\sum_n\left\{K_1(u_{n+1}-u_n)^2+K_2(u_{n+2}-u_n)^2\right\},
+\quad K_1>0,\quad K_2\in\mathbb{R}.\]
+这里 $K_2$ 可为负，表示某些复杂相互作用消去内部自由度后得到的\emph{有效二次耦合}，并不把它单独理解为常规稳定弹簧。
+\begin{enumerate}
+\item 导出声学色散 $\omega^2(k)$，求整个布里渊区内 $\omega^2(k)\ge0$ 的充要条件。
+\item 在稳定域内讨论长波声速；在临界 $K_2=-K_1/4$ 时给出 $\omega(k)$ 的首个非零幂次。
+\item 当 $K_2<-K_1/4$ 时判断哪些波矢出现线性不稳定，解释为什么只检查布里渊区边界不够。
+\item 把无限链改为 $N\ge4$ 个格点的周期链。排除整体平移后求有限 $N$ 的精确稳定边界，并给出相对无限链的首个大 $N$ 修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对位移求导并代入 $u_n\propto\ee^{\ii(kna-\omega t)}$，
+\[
+ m\ddot u_n=K_1(u_{n+1}+u_{n-1}-2u_n)
+ +K_2(u_{n+2}+u_{n-2}-2u_n),
+\]
+\[
+ \boxed{\omega^2(k)=\frac{4}{m}\sin^2\frac{ka}{2}
+       \left(K_1+4K_2\cos^2\frac{ka}{2}\right)}.
+\]
+$\cos^2(ka/2)$ 在 $[0,1]$ 内，括号是其线性函数。$K_1>0$ 时所有非零波矢的非负性等价于
+\[
+ \boxed{K_1+4K_2\ge0\quad\Longleftrightarrow\quad K_2\ge-K_1/4}.
+\]
+必要性可从任意接近零但不为零的波矢看出，不能因 $k=0$ 自带平移零模而忽略该端点。
+\item 当 $K_2>-K_1/4$，
+\[
+ \omega\simeq v_s|k|,\qquad
+ \boxed{v_s=a\sqrt{(K_1+4K_2)/m}}.
+\]
+临界值 $K_2=-K_1/4$ 时，
+\[
+ \omega^2=\frac{4K_1}{m}\sin^4\frac{ka}{2},
+ \qquad
+ \boxed{\omega(k)\simeq\frac{a^2}{2}\sqrt{K_1/m}\,k^2}.
+\]
+线性声速为零，但有限波矢的整条支并未消失；首个非零长波幂次为二次。
+\item 当 $K_2<-K_1/4$，定义
+\[
+ k_c=\frac{2}{a}\arccos\sqrt{\frac{K_1}{4|K_2|}},\qquad 0<k_c<\frac{\pi}{a}.
+\]
+严格不稳定的波矢为
+\[
+ \boxed{0<|k|<k_c},
+\]
+其中 $\omega^2<0$，扰动有指数增长分量。$k=0$ 仍是中性的整体平移，$|k|=k_c$ 为边界零频。区边始终有 $\omega^2(\pi/a)=4K_1/m>0$，故只检查区边会完全漏掉这类长波失稳。
+
+
+\item 允许波矢为 $k_j=2\pi j/(Na)$。对负 $K_2$，非零模中最危险的是 $j=1,N-1$，其 $\cos^2(ka/2)$ 最大，为 $\cos^2(\pi/N)$。因此
+\[
+K_2\ge-\frac{K_1}{4\cos^2(\pi/N)}
+=-\frac{K_1}{4}\left[1+\frac{\pi^2}{N^2}+O(N^{-4})\right].
+\]
+有限长度删除了更小波矢，允许一小段无限链中已失稳的负耦合。等号处除平移外最低一对波矢为零频，严格正稳定需取严格不等号。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维矩形晶格上一个 $s$ 轨道，晶格常数 $a_x,a_y>0$，最近邻跃迁为 $-t_x,-t_y$（$t_x,t_y>0$），在位能取零，采用正交轨道近似，忽略自旋与电子相互作用。
+\begin{enumerate}
+\item 从实空间紧束缚哈密顿量推出 $E(\mathbf{k})$、带宽与带底有效质量张量。
+\item 求能带鞍点位置与能量。以 $t_x=t_y=t$ 为例，指出半填充附近二维态密度的非解析行为及来源。
+\item 若将 $t_y\to0$，讨论态密度奇异性的维数交叉，检查该极限与固定带中心 $E\to0$ 的顺序是否可交换，并指出真正非一致的能量区域。
+\item 对固定非零 $t_y\ll t_x$，求每原胞、无自旋的带底态密度与稀疏填充 $\nu$ 的费米能。给出二维抛物近似对 $\nu$ 的限制，解释固定填充时不能直接令 $t_y\to0$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对
+\[
+ H=-\sum_{\mathbf{R}}[t_xc^\dagger_{\mathbf{R}+a_x\hat{\mathbf{x}}}c_{\mathbf{R}}
+ +t_yc^\dagger_{\mathbf{R}+a_y\hat{\mathbf{y}}}c_{\mathbf{R}}+\mathrm{h.c.}]
+\]
+作 Bloch 变换，正反两跳跃相位相加给
+\[
+ \boxed{E(\mathbf{k})=-2t_x\cos k_xa_x-2t_y\cos k_ya_y}.
+\]
+带底在 $(0,0)$、带顶在 $(\pi/a_x,\pi/a_y)$，带宽为 $\boxed{4(t_x+t_y)}$。带底展开为
+$E=E_{\min}+t_xa_x^2k_x^2+t_ya_y^2k_y^2+O(k^4)$，故
+\[
+ \boxed{m^*=\diag\!\left(
+ \frac{\hbar^2}{2t_xa_x^2},\frac{\hbar^2}{2t_ya_y^2}\right)}.
+\]
+\item 驻点的每一分量满足 $\sin k_ia_i=0$，由 Hessian 的两个对角元 $2t_ia_i^2\cos k_ia_i$，鞍点为
+\[
+ (\pi/a_x,0),\quad E_s=2t_x-2t_y;
+ \qquad(0,\pi/a_y),\quad E_s=-2t_x+2t_y.
+\]
+$t_x=t_y=t$ 时两鞍点均位于半填充的 $E=0$。例如在第一个鞍点附近，
+$E\simeq t(a_y^2q_y^2-a_x^2q_x^2)$。令 $X=a_yq_y+a_xq_x$、$Y=a_yq_y-a_xq_x$，则 $E=tXY$；态密度的 $\delta(E-tXY)$ 积分产生 $\int\dd X/|X|$，故 $\rho(E)\propto\ln(W/|E|)$，其中 $W>0$ 是鞍点二次近似的能量截止尺度；这是鞍点的对数奇异性。
+\item 以下用\textbf{每原胞、无自旋}态密度 $\rho$，使总积分为 1。$t_y=0$ 时 $k_y$ 简并只表示彼此独立的链，
+\[
+ \boxed{\rho_{1D}(E)=\frac{\Theta(2t_x-|E|)}{\pi\sqrt{4t_x^2-E^2}}}.
+\]
+一维带边 $E=\pm2t_x$ 为平方根倒数奇异性。有限 $t_y$ 时可写成平均
+\[
+ \rho(E;t_y)=\frac{1}{2\pi}\int_{-\pi}^{\pi}
+ \rho_{1D}(E+2t_y\cos y)\dd y.
+\]
+这清楚显示，固定 $t_x>0$ 而 $t_y\to0$ 时，两个二维鞍点移向 $\pm2t_x$，\textbf{不留在 $E=0$}。当 $E,t_y$ 足够小时，积分离一维带边有一致的有限距离，故
+\[
+ \boxed{\lim_{E\to0}\lim_{t_y\to0}\rho(E;t_y)
+ =\lim_{t_y\to0}\lim_{E\to0}\rho(E;t_y)
+ =\frac{1}{2\pi t_x}}.
+\]
+因此以固定带中心为零的这两个极限可以交换。非一致的维数交叉发生在\textbf{随 $t_y$ 移动的鞍点及一维带边附近}：固定任意 $t_y>0$ 先趋于鞍点会看到对数，而先令 $t_y=0$ 后趋于带边则看到平方根倒数，须说明所跟踪的能量位置及其相对 $t_y$ 的尺度。
+\item 带底上方能量记为 $\epsilon>0$。等能椭圆面积为 $\pi\epsilon/(a_xa_y\sqrt{t_xt_y})$，乘每胞测度 $a_xa_y/(2\pi)^2$ 得累计态数 $\nu=\epsilon/(4\pi\sqrt{t_xt_y})$。因此 $\rho_{\mathrm{cell}}(E)\simeq1/(4\pi\sqrt{t_xt_y})$、$E_{\mathrm{F}}-E_{\min}\simeq4\pi\nu\sqrt{t_xt_y}$。两方向抛物展开要求 $\epsilon\ll\min(t_x,t_y)$，即此处 $\nu\ll\sqrt{t_y/t_x}/(4\pi)$。固定非零 $\nu$ 而 $t_y\to0$ 会先破坏该条件，所谓发散的二维带底常数不能直接用于一维填充极限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维声子以各向同性 Debye 近似描述，一支纵声波速度为 $v_L$、两支横声波速度为 $v_T$，体积为 $V>0$、原子数为 $N\gg1$，声速 $v_L,v_T$ 均为正。
+\begin{enumerate}
+\item 分别计算三支在频率 $\omega$ 附近的态密度，说明为何不能先简单把三种声速取算术平均。
+\item 用总模数 $3N$ 确定共同的 Debye 截止波数 $k_{\mathrm{D}}$，给出低温热容的首项。
+\item 核对高温极限与低温渐近式的量纲，并比较其适用条件和物理机制。
+\item 仍采用各支共同 $k_{\mathrm{D}}$，求零点能及高温热容的第一个量子修正，比较所涉及的声速平均与低温热容的差别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对每支 $s$，$\omega=v_sk$，球壳计数给
+\[
+ \boxed{g_s(\omega)=\frac{V}{(2\pi)^3}4\pi k^2\frac{\dd k}{\dd\omega}
+ =\frac{V\omega^2}{2\pi^2v_s^3}}.
+\]
+因此低频总密度为 $V\omega^2(v_L^{-3}+2v_T^{-3})/(2\pi^2)$。函数 $v^{-3}$ 严格凸，故一般有
+\[
+ (v_L^{-3}+2v_T^{-3})/3\ge[(v_L+2v_T)/3]^{-3},
+\]
+只有声速相等时取等，不能先简单取算术平均。
+\item 每支含 $Vk_{\mathrm{D}}^3/(6\pi^2)$ 个模式，三支合计应为\textbf{$3N$}，所以
+\[
+ 3\frac{Vk_{\mathrm{D}}^3}{6\pi^2}=3N,
+ \qquad\boxed{k_{\mathrm{D}}=(6\pi^2N/V)^{1/3}}.
+\]
+共同波矢截止对应不同频率截止 $\omega_{D,s}=v_sk_{\mathrm{D}}$。低温满足 $\kB T\ll\hbar k_{\mathrm{D}}\min(v_L,v_T)$，可延长各支积分上限：
+\[
+ U_T\simeq\frac{V(\kB T)^4}{2\pi^2\hbar^3}
+ (v_L^{-3}+2v_T^{-3})\int_0^\infty\frac{x^3\dd x}{\ee^x-1}.
+\]
+将 $1/(\ee^x-1)=\sum_{r\ge1}\ee^{-rx}$ 展开后逐项积分，得到 $\int_0^\infty x^3/(\ee^x-1)\dd x=6\sum_{r\ge1}r^{-4}=\pi^4/15$，因而
+\[
+ \boxed{C_V\simeq\frac{2\pi^2V\kB^4T^3}{15\hbar^3}
+ (v_L^{-3}+2v_T^{-3})}.
+\]
+
+\item 高温要求 $\kB T\gg\hbar k_{\mathrm{D}}\max(v_L,v_T)$，每个谐模热容趋于 $\kB$，故 $\boxed{C_V\to3N\kB}$。低、高温表达式的\textbf{量纲相同}，都是能量每温度；区别是低温仅有部分低能声学模被热激发，高温则所有模进入经典均分极限。
+
+中间温区须保留各支有限截止积分；上述结果共同要求谐振动与 Debye 近似适用。
+\item 每支模式有 $\langle\omega\rangle_s=3v_sk_{\mathrm{D}}/4$、$\langle\omega^2\rangle_s=3(v_sk_{\mathrm{D}})^2/5$，由 $k^2\dd k$ 归一积分得到。因此
+\[
+U_{\mathrm{zp}}=\frac{3N\hbar k_{\mathrm{D}}}{8}(v_L+2v_T).
+\]
+将单模热容展开为 $\kB [1-(\hbar\omega/(\kB T))^2/12+\cdots]$，得
+\[
+C_V=3N\kB -\frac{N\kB \hbar^2k_{\mathrm{D}}^2}{20(\kB T)^2}(v_L^2+2v_T^2)+O(T^{-4}).
+\]
+零点能、首个高温修正和低温系数分别涉及速度的一次、二次和负三次幂，不能用同一个任意平均速度同时精确替代。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+含 $N$ 个相同散射因子 $f$ 的一维原子链，格距为 $a>0$，其原子位置为 $x_n=na+u_n$（$n=0,\ldots,N-1$），X 射线波矢转移为 $q$，实际动量转移为 $\hbar q$。假设 $u_n$ 是独立随机位移，满足 $\langle u_n\rangle=0$、
+$\langle u_n^2\rangle=\sigma^2$，且服从高斯分布。
+\begin{enumerate}
+\item 从 $A(q)=f\sum_n\ee^{\ii q(na+u_n)}$ 推出平均振幅及相干 Bragg 强度的 Debye--Waller 抑制因子。
+\item 对 $n\ne m$ 的项与 $n=m$ 的项分别平均，写出 $\langle|A(q)|^2\rangle$。
+\item 解释为何把平均振幅的平方误当作完整的平均强度会漏掉弥散散射。
+\item 将独立位移改为平移不变 Gaussian 相关 $\langle u_nu_m\rangle=\sigma^2r^{|n-m|}$，$0\le r<1$。求平均强度的有限和，并解释 $r\to1^-$ 时整体共同位移为什么不削弱实际衍射强度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\sigma>0$，将高斯指数配方可算出特征函数
+\[
+ \langle\ee^{\ii qu_n}\rangle
+ =\int_{-\infty}^{\infty}\frac{\dd u}{\sqrt{2\pi}\sigma}
+       \ee^{-u^2/(2\sigma^2)+\ii qu}
+ =\ee^{-q^2\sigma^2/2}.
+\]
+令 $S_N(q)=\sum_n\ee^{\ii qna}$，则
+\[
+ \boxed{\langle A(q)\rangle=f\ee^{-q^2\sigma^2/2}S_N(q)},\qquad
+ \boxed{|\langle A\rangle|^2=|f|^2\ee^{-q^2\sigma^2}|S_N(q)|^2}.
+\]
+因此相干强度的 Debye--Waller 因子为 $\ee^{-2W}$，$2W=q^2\sigma^2$。
+\item 展开平均强度，
+\[
+ \langle|A|^2\rangle=|f|^2\sum_{n,m}\ee^{\ii qa(n-m)}
+ \langle\ee^{\ii q(u_n-u_m)}\rangle.
+\]
+$n=m$ 时平均为 1；$n\ne m$ 时由独立性为
+$\langle\ee^{\ii qu_n}\rangle\langle\ee^{-\ii qu_m}\rangle=\ee^{-q^2\sigma^2}$。故
+\[
+ \boxed{\langle|A(q)|^2\rangle=|f|^2
+ \left[\ee^{-q^2\sigma^2}|S_N(q)|^2
+ +N(1-\ee^{-q^2\sigma^2})\right]}.
+\]
+后一项不含晶格相干峰，是随 $q$ 平滑变化的弥散背景。
+\item 差值是振幅涨落的方差，
+\[
+ \boxed{\langle|A|^2\rangle-|\langle A\rangle|^2
+ =N|f|^2(1-\ee^{-q^2\sigma^2})\ge0}.
+\]
+先平均振幅会丢掉它，所以无法得到完整散射强度。
+
+\item Gaussian 差位移方差为 $\langle(u_n-u_m)^2\rangle=2\sigma^2(1-r^{|n-m|})$。按距离 $l=|n-m|$ 分组，得到
+\[
+\langle|A(q)|^2\rangle=|f|^2\left[N+2\sum_{l=1}^{N-1}(N-l)\cos(qal)\ee^{-q^2\sigma^2(1-r^l)}\right].
+\]
+$r=0$ 恢复独立结果。对固定有限 $N$ 令 $r\to1^-$，相对位移方差趋零，平均强度恢复 $|fS_N|^2$。共同随机平移只乘整体相位，单次强度不变；虽然平均振幅仍会因平均该相位而降低，其平方不能代替完整强度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{22\baselineskip}
+\begin{question}
+仅考虑纵向振动的一维无限谐链，格距为 $a>0$，邻点弹簧常数 $K>0$；除 $n=0$ 的质量为 $M>0$ 外，各点质量均为 $m>0$。一平面波从左向右入射，
+令 $0<ka<\pi$ 且所有位移的时间因子为 $\ee^{-\ii\omega t}$。
+\begin{enumerate}
+\item 由均匀区域的运动方程求 $\omega(k)$ 和群速度 $v_g$。
+\item 写出 $n\le0$ 区域的入射加反射波及 $n\ge0$ 区域的透射波，利用缺陷点的运动方程求复振幅 $r(k)$、$t(k)$。
+\item 在两侧媒质相同的条件下求能流反射率 $R$、透射率 $T$，证明 $R+T=1$；检查 $M=m$、$k\to0$ 及 $ka\to\pi^-$ 的极限。
+\item 将透射振幅的极点延拓到 $ka=\pi+\ii\kappa$、$\kappa>0$，寻找带顶以上的局域模。证明其存在条件，并给出频率，解释与带内幺正散射的联系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 均匀区的行波方程给
+\[
+ \boxed{\omega=2\sqrt{K/m}\sin(ka/2)},\qquad
+ \boxed{v_g=a\sqrt{K/m}\cos(ka/2)>0},\quad0<ka<\pi.
+\]
+\item 令入射位移振幅为 $A_{\mathrm{in}}$，省略共同时间因子，取
+\[
+ u_n=A_{\mathrm{in}}\begin{cases}\ee^{\ii kna}+r\ee^{-\ii kna},&n\le0,\\
+ t\ee^{\ii kna},&n\ge0.\end{cases}
+\]
+同一缺陷点位移要求 $t=1+r$。代入
+$-M\omega^2u_0=K(u_1+u_{-1}-2u_0)$，并用 $m\omega^2=2K(1-\cos ka)$，得
+\[
+ [(M-m)\omega^2+2\ii K\sin ka]t=2\ii K\sin ka.
+\]
+所以
+\[
+ \boxed{t=\frac{2\ii K\sin ka}{(M-m)\omega^2+2\ii K\sin ka}},\qquad
+ \boxed{r=-\frac{(M-m)\omega^2}{(M-m)\omega^2+2\ii K\sin ka}}.
+\]
+\item 由局域能量连续性，沿键能流为
+\[
+ J_{n\to n+1}=-\frac{K}{2}(u_{n+1}-u_n)(\dot u_{n+1}+\dot u_n).
+\]
+对实位移 $u_n(t)=\Re[A\ee^{\ii(kna-\omega t)}]$ 作一周期平均，得到
+\[
+ \langle J\rangle=\frac{K\omega}{2}|A|^2\sin(ka).
+\]
+两侧介质相同、频率和 $|k|$ 相同，故透反射能流比就是相应的振幅模平方。令
+\[
+ \eta=\frac{(M-m)\omega^2}{2K\sin ka}
+ =\left(\frac{M}{m}-1\right)\tan\frac{ka}{2},
+\]
+得到
+\[
+ \boxed{R=\frac{\eta^2}{1+\eta^2}},\qquad
+ \boxed{T=\frac{1}{1+\eta^2}},\qquad R+T=1.
+\]
+$M=m$ 时对整个开区间 $R=0,T=1$。固定有限质量差，$k\to0$ 时
+\[
+ R\simeq\frac{1}{4}(M/m-1)^2(ka)^2\to0,
+\]
+固定 $M\ne m$ 后令 $ka\to\pi^-$，则 $R\to1,T\to0$；若先令 $M=m$ 则仍完全透射，两极限不可混用。严格区界入射群速度为零，能流比应以上述带内极限理解。
+\item 令 $\alpha=M/m>0$，延拓后 $\sin ka=-\ii\sinh\kappa$、$\omega^2=(4K/m)\cosh^2(\kappa/2)$。分母为零要求 $2K\sinh\kappa=(1-\alpha)m\omega^2$，化简为 $\tanh(\kappa/2)=1-\alpha$。因此只有 $0<\alpha<1$ 可有正 $\kappa$，且
+\[
+\ee^\kappa=\frac{2-\alpha}{\alpha},\qquad
+\omega_{\mathrm{loc}}^2=\frac{4K}{m\alpha(2-\alpha)}.
+\]
+空间波函数在两侧取交替变号的衰减支。极点位于传播带外，不携带无穷远入射能流，故不与带内 $R+T=1$ 冲突。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维有两个轨道的周期链，晶格常数为 $a>0$，Bloch 哈密顿量采用正交胞内基底 $\ket{A,k},\ket{B,k}$，其形式为（$t_1,t_2>0$、$t_1\ne t_2$，保证两带处处分离）
+
+\[
+H(k)=\begin{pmatrix}0&t_1+t_2\ee^{-\ii ka}\\
+t_1+t_2\ee^{\ii ka}&0\end{pmatrix}.
+\]
+
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 对胞内基底作 $\ket{B,k}\mapsto \ee^{\ii ka}\ket{B,k}$ 的 $k$ 依赖相位变换，计算新矩阵 $H'(k)$。
+\item 说明能带为何不依赖这一规范选择，并明确只对归一化本征系数列向量 $c(k)$ 求导所得的 $\int\ii c^\dagger\partial_kc\,\dd k$ 为什么可能变化。
+\item 指出计算物理极化时还需包含哪一类原胞内部的几何信息。
+\item 在原系数模型中定义速度矩阵 $v=\hbar^{-1}\partial_kH$。对上述基底变换求同一算符 $v'=U^\dagger vU$，比较它与 $\hbar^{-1}\partial_kH'$，证明两者的带内期望仍给相同群速度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 新基底写成旧基底乘 $U(k)=\diag(1,\ee^{\ii ka})$，所以
+\[
+ \boxed{H'=U^\dagger HU=
+ \begin{pmatrix}0&t_1\ee^{\ii ka}+t_2\\
+ t_1\ee^{-\ii ka}+t_2&0\end{pmatrix}}.
+\]
+\item 幺正相似变换不改变能谱；这里非对角元的模平方仍为 $t_1^2+t_2^2+2t_1t_2\cos ka$。令 $c(k)$ 为旧基底中的本征\textbf{系数列向量}，新系数为 $c'=U^\dagger c$，则
+\[
+ \ii c'^\dagger\partial_kc'
+ =\ii c^\dagger\partial_kc+a|c_B|^2.
+\]
+因此只对系数求导的积分可能变化。对本题非简并能带，因无对角项而有 $|c_B|^2=1/2$，该变化为 $\pi$。这属于\textbf{轨道基底的 $k$ 依赖变换}，并非同一个物理 Bloch 态简单乘单值 $U(1)$ 相位；后者只使完整 Berry 相位改变 $2\pi$ 整数倍。
+\item 还须包含轨道在原胞内的实际嵌入及基底自身的 Berry 连接。写物理周期态为 $\ket{u}=\sum_\alpha c_\alpha\ket{\chi_\alpha(k)}$，定义
+\[
+ (\mathcal{A}_{\mathrm{bas}})_{\alpha\beta}
+ =\ii\braket{\chi_\alpha}{\partial_k\chi_\beta}.
+\]
+则完整连接为
+\[
+ \boxed{\mathcal{A}_{\mathrm{phys}}=\ii c^\dagger\partial_kc
+       +c^\dagger\mathcal{A}_{\mathrm{bas}}c}.
+\]
+基底变换后
+$\mathcal{A}'_{\mathrm{bas}}=U^\dagger\mathcal{A}_{\mathrm{bas}}U+\ii U^\dagger\partial_kU$，后一项在 B 分量为 $-a$，正好抵消系数连接增加的 $a|c_B|^2$。局域正交轨道近似下，基底连接包含其胞内位置 $\tau_\alpha$；B 轨道改归相邻胞时必须同时改变这个位置约定。
+
+若离子 $j$ 的电荷为 $Z_je$、胞内坐标为 $\tau_j$，一维总极化（每胞偶极矩除以 $a$）为
+\[
+ \boxed{P=-\frac{e}{2\pi}\sum_{n\in\mathrm{occ}}\oint\mathcal{A}_{{\mathrm{phys}},n}\dd k
+       +\frac{e}{a}\sum_jZ_j\tau_j\pmod e}.
+\]
+电子连接的两部分先在自身内保持基底不变性，不能让固定的离子项去补偿遗漏的轨道基底连接。
+\item 原速度的非对角元为 $v_{AB}=-\ii at_2\ee^{-\ii ka}/\hbar$，所以变换后 $v'_{AB}=-\ii at_2/\hbar$；直接求导却给 $(\partial_kH')_{AB}/\hbar=\ii at_1\ee^{\ii ka}/\hbar$。两者差异来自基底导数。定义 $\mathcal{A}=\ii U^\dagger\partial_kU=\diag(0,-a)$，对 $H'=U^\dagger HU$ 逐项求导得
+\[
+v'=\frac{1}{\hbar}\left(\partial_kH'-\ii[\mathcal{A},H']\right).
+\]
+在本征态中交换子期望为 $E\langle\mathcal{A}\rangle-E\langle\mathcal{A}\rangle=0$，因此带内速度仍为 $\hbar^{-1}\partial_kE$。但带间矩阵元不能省去基底项，这与完整 Berry 连接需要基底贡献是同一来源。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+晶体静态弹性能为 $E_{\mathrm{st}}(V)=K_0(V-V_0)^2/(2V_0)$，$K_0>0$ 为体模量尺度、$V_0>0$ 为静态平衡体积。所有正频正常模满足 $\omega_s(V)=\omega_s(V_0)(V/V_0)^{-\gamma}$，共同 Gr\"uneisen 参数 $\gamma>0$。忽略显式声子相互作用，只保留频率对体积的依赖；外压为零，并限制 $|V-V_0|\ll V_0$。
+\begin{enumerate}
+\item 由谐振子配分函数求声子自由能，推导振动压力与包括零点项的振动内能之间的关系。
+\item 求平衡体积偏移的领先项、体膨胀系数 $\alpha_V=(1/V)(\partial V/\partial T)_P$，以及 $C_P-C_V$ 的对应阶次。
+\item 对含 $3N$ 模的 Debye 晶体，比较低温与高温的膨胀行为；若在力常数不变时统一改变原子质量 $M$，求零温体积偏移的质量标度，并给出近似的自洽条件。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 令 $\beta=1/(\kB T)$，$n_B(\omega)=(\ee^{\beta\hbar\omega}-1)^{-1}$ 为 Bose 占据数。单模配分函数为 $Z_s=\ee^{-\beta\hbar\omega_s/2}/(1-\ee^{-\beta\hbar\omega_s})$，故
+\[
+F_{\mathrm{ph}}=\sum_s\left[\frac{\hbar\omega_s}{2}+\kB T\ln(1-\ee^{-\beta\hbar\omega_s})\right].
+\]
+定义 $U_{\mathrm{ph}}=\sum_s\hbar\omega_s[1/2+n_B(\omega_s)]$，逐项求导得 $\partial F_s/\partial\omega_s=\hbar[1/2+n_B]$。又 $\partial_V\omega_s=-\gamma\omega_s/V$，于是 $P_{\mathrm{ph}}=-\partial_VF_{\mathrm{ph}}=\gamma U_{\mathrm{ph}}/V$，其零温值也非零。
+\item 静态压力为 $-K_0(V-V_0)/V_0$。零总压条件在领先阶给 $\delta V/V_0=\gamma U_{\mathrm{ph}}(V_0,T)/(K_0V_0)$，所以相对零温的热膨胀为 $[V(T)-V(0)]/V_0=\gamma[U_{\mathrm{ph}}(T)-U_{\mathrm{zp}}]/(K_0V_0)$，且 $\alpha_V\simeq\gamma C_V/(K_0V_0)$。热力学恒等式由 $\dd S=(C_V/T)\dd T+(\partial P/\partial T)_V\dd V$ 与定压 $\dd V=V\alpha_V\dd T$ 给出 $C_P-C_V=TV\alpha_V^2K_T$，其中 $K_T=-V(\partial P/\partial V)_T$ 为等温体模量。本阶取 $K_T\simeq K_0,V\simeq V_0$，得 $C_P-C_V\simeq\gamma^2TC_V^2/(K_0V_0)\ge0$。
+\item Debye 低温 $C_V\propto T^3$，故 $\alpha_V\propto T^3$、热体积增量 $\propto T^4$、$C_P-C_V\propto T^7$。高温 $C_V\to3N\kB$，故 $\alpha_V\to3\gamma N\kB/(K_0V_0)$。统一改变质量时各频率按 $M^{-1/2}$ 变化，零点能和零温体积偏移也按 $M^{-1/2}$ 变化，较轻同位素产生较大的零点膨胀。在以上领先阶还忽略了振动体模量。由 $\partial_VU_{\mathrm{ph}}=-(\gamma/V)(U_{\mathrm{ph}}-TC_V)$，它为 $K_{\mathrm{ph}}=\gamma[(1+\gamma)U_{\mathrm{ph}}-\gamma TC_V]/V$。因此须有小应变且 $|K_{\mathrm{ph}}|\ll K_0$；一个充分条件为 $\gamma(1+\gamma)U_{\mathrm{ph}}\ll K_0V_0$。
+\end{enumerate}\end{solution}\end{question}

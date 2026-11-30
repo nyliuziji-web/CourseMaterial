@@ -1,0 +1,330 @@
+\heading{计算物理学-cj-23春-期末}
+
+\begin{question}
+在 $[-1,1]$ 上用 $n+1$ 个节点作 $n$ 次多项式插值。说明切比雪夫节点的选择、它相对于等距节点的优点，以及这些优点所需的函数光滑性条件。
+\begin{solution}
+取 $T_{n+1}(x)=\cos[(n+1)\arccos x]$ 的零点
+\[
+ x_k=\cos\frac{(2k+1)\pi}{2(n+1)},\qquad k=0,\ldots,n.
+\]
+节点在端点附近更密。余弦加法公式给出 $T_{j+1}=2xT_j-T_{j-1}$，由 $T_0=1$、$T_1=x$ 归纳得 $T_{n+1}$ 的最高次系数为 $2^n$。因此插值余项中的节点乘积为
+\[
+ \omega_{n+1}(x)=\prod_{k=0}^n(x-x_k)=2^{-n}T_{n+1}(x),\qquad
+ \max_{[-1,1]}|\omega_{n+1}|=2^{-n}.
+\]
+这个最大值在所有首一 $n+1$ 次多项式中最小。
+
+当 $f\in C^{n+1}[-1,1]$ 时，插值误差满足
+\[
+ f(x)-p_n(x)=\frac{f^{(n+1)}(\xi_x)}{(n+1)!}\omega_{n+1}(x).
+\]
+所以切比雪夫节点最小化这类统一导数上界中的节点因子，缓和等距高次插值在端点附近的振荡。节点数据误差的放大满足：若节点数据误差为 $\delta f_k$，则
+$\delta p_n(x)=\sum_k\ell_k(x)\delta f_k$，从而
+$\|\delta p_n\|_\infty\le\max_x\sum_k|\ell_k(x)|\max_k|\delta f_k|$。
+
+这里的导数上界也可能随 $n$ 增长，故节点因子的衰减本身不能保证收敛。对在区间邻域解析的函数可获得快速收敛；对有限光滑性或不连续函数，速度和局部振荡仍受其正则性限制。
+\end{solution}
+\end{question}
+
+\begin{question}
+给定线性无关的向量 $a_1,\ldots,a_m\in\mathbb{C}^n$（$m\le n$），写出格拉姆--施密特正交化过程，证明所得向量正交，并说明线性相关及浮点运算时应怎样处理。
+\begin{solution}
+已得到正交归一向量 $q_1,\ldots,q_{j-1}$ 后，先减去 $a_j$ 在其张成子空间中的各个投影：
+\[
+ r_{ij}=q_i^\dagger a_j,\quad
+ v_j=a_j-\sum_{i<j}q_ir_{ij},\quad
+ r_{jj}=\|v_j\|_2,\quad q_j=v_j/r_{jj}.
+\]
+对任意 $k<j$，有
+$q_k^\dagger v_j=q_k^\dagger a_j-\sum_{i<j}(q_k^\dagger q_i)r_{ij}=0$，再除以范数就得到新的单位向量。因此归纳可得 $q_i^\dagger q_j=\delta_{ij}$。
+
+若 $v_j=0$，该列已在前面列的张成空间内，不能继续除以零；应识别秩并跳过冗余列，或者为完整分解补充一个正交方向。浮点下小残量也提示近线性相关。改进型算法逐次更新残量：先令 $v=a_j$，再对每个 $i$ 算 $r_{ij}=q_i^\dagger v$、$v\leftarrow v-q_ir_{ij}$，这样下一次投影使用更新后的向量；必要时再正交化一遍，并用 $\|Q^\dagger Q-I\|$ 检查误差。
+\end{solution}
+\end{question}
+
+\begin{question}
+对非线性方程组 $F(x)=0$，$F:\mathbb{R}^n\to\mathbb{R}^n$，比较牛顿法与拟牛顿法。写出牛顿迭代和一种满足割线条件的雅可比矩阵更新，说明两者的计算代价和收敛条件。
+\begin{solution}
+在 $x_k$ 附近作一阶展开，$F(x_k+s)\simeq F(x_k)+J_ks$，其中 $J_k=\partial F/\partial x|_{x_k}$。令线性化结果为零，得
+\[
+ J_ks_k=-F(x_k),\qquad x_{k+1}=x_k+s_k.
+\]
+实际解线性方程即可，不需要显式求逆。若根处雅可比非奇异、根附近雅可比 Lipschitz 连续且初值足够近，泰勒展开的二阶余项使误差满足 $\|e_{k+1}\|=O(\|e_k\|^2)$。远离根时仍可能发散，常须线搜索或信赖域。
+
+拟牛顿法用近似矩阵 $B_k$ 代替 $J_k$，计算 $B_ks_k=-F(x_k)$。记
+$y_k=F(x_{k+1})-F(x_k)$；沿刚走过的方向，平均导数信息要求
+$B_{k+1}s_k=y_k$。一种秩一更新为
+\[
+ B_{k+1}=B_k+\frac{(y_k-B_ks_k)s_k^{\mathsf T}}{s_k^{\mathsf T}s_k}.
+\]
+右乘 $s_k$，分母立即抵消，便验证割线条件。
+
+牛顿法通常每步计算、分解新的雅可比；上述 Broyden 法用函数值差更新；在根处雅可比非奇异、根附近雅可比 Lipschitz 连续，且初始点和初始矩阵充分接近真值时，可得到局部超线性收敛。
+对稠密 $n\times n$ 矩阵，一次直接分解通常需 $O(n^3)$ 运算和 $O(n^2)$ 存储，另计函数及雅可比的求值成本；上述秩一修正只需 $O(n^2)$ 运算，但若随后仍重新分解整个 $B_{k+1}$，线性求解并不会自动降为二次成本。只有同时维护可更新的分解或逆矩阵表示，并检查其数值稳定性，才能实现相应的逐步节省。$s_k=0$ 时不得除以 $s_k^{\mathsf T}s_k$，应根据残量判断已收敛还是迭代停滞。
+\end{solution}
+\end{question}
+
+\begin{question}
+说明厄米正定矩阵乔列斯基分解 $A=LL^\dagger$ 的原理和递推公式，并求
+\[
+ A=\begin{pmatrix}4&-2\ii&2\\2\ii&5&2-\ii\\2&2+\ii&4\end{pmatrix}
+\]
+的分解，其中 $L$ 下三角且对角元为正实数。
+\begin{solution}
+按元素展开 $A_{ij}=\sum_kL_{ik}\overline{L_{jk}}$。在第 $j$ 列，前 $j-1$ 列已经求出，故
+\[
+ L_{jj}=\sqrt{A_{jj}-\sum_{k<j}|L_{jk}|^2},\qquad
+ L_{ij}=\frac{A_{ij}-\sum_{k<j}L_{ik}\overline{L_{jk}}}{L_{jj}}\quad(i>j).
+\]
+平方根中的量是消去前面变量后的剩余二次型系数。更具体地，把矩阵分块为
+$A=\left(\begin{smallmatrix}B&c\\c^\dagger&a\end{smallmatrix}\right)$，则对向量 $(-B^{-1}ct,t)$，正定性要求
+$|t|^2(a-c^\dagger B^{-1}c)>0$。这个正的舒尔补正是下一步的平方对角元，所以正定性保证递推能够进行。
+
+先得 $L_{11}=2$、$L_{21}=\ii$、$L_{31}=1$；第二个对角元为
+$L_{22}=\sqrt{5-|\ii|^2}=2$，于是
+\[
+ L_{32}=\frac{(2+\ii)-1\cdot(-\ii)}{2}=1+\ii,
+ \qquad L_{33}=\sqrt{4-1-|1+\ii|^2}=1.
+\]
+最终
+\[
+ L=\begin{pmatrix}2&0&0\\\ii&2&0\\1&1+\ii&1\end{pmatrix}.
+\]
+直接相乘得 $LL^\dagger=A$，且三个对角元均为正。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $A\in\mathbb{R}^{n\times n}$ 对称。朗佐斯过程从单位向量 $q_1$ 出发，取 $q_0=0$、$\beta_0=0$，递推
+\[
+ w=Aq_j-\beta_{j-1}q_{j-1},\quad \alpha_j=q_j^{\mathsf T}w,\quad
+ w\leftarrow w-\alpha_jq_j,\quad \beta_j=\|w\|_2,\quad q_{j+1}=w/\beta_j.
+\]
+说明如何从前 $m$ 个向量构造矩阵 $A$ 的最大代数本征值近似及本征向量近似，并给出可计算的残量判据。
+\begin{solution}
+在精确算术且未发生 $\beta_j=0$ 时，这个递推构造
+$\mathcal{K}_m(A,q_1)=\Span(q_1,Aq_1,\ldots,A^{m-1}q_1)$ 的正交基。把
+$Q_m=(q_1,\ldots,q_m)$ 拼起来，逐列递推成为
+\[
+ AQ_m=Q_mT_m+\beta_mq_{m+1}e_m^{\mathsf T},\qquad
+ T_m=\begin{pmatrix}
+ \alpha_1&\beta_1&&\\\beta_1&\alpha_2&\ddots&\\&\ddots&\ddots&\beta_{m-1}\\&&\beta_{m-1}&\alpha_m
+ \end{pmatrix}.
+\]
+左乘 $Q_m^{\mathsf T}$，最后一项因正交性消失，得 $T_m=Q_m^{\mathsf T}AQ_m$。
+
+任意子空间中的单位向量可写成 $x=Q_my$、$y^{\mathsf T}y=1$，其瑞利商为
+$x^{\mathsf T}Ax=y^{\mathsf T}T_my$。将 $T_m$ 正交对角化后，该商是各本征值以平方分量作权的平均，最大值就是 $T_m$ 的最大代数本征值 $\theta_m$。
+因此解 $T_my=\theta_my$、$\|y\|=1$，再取本征向量近似 $x_m=Q_my$。
+
+代回上式可精确得到
+\[
+ r_m=Ax_m-\theta_mx_m=\beta_mq_{m+1}(e_m^{\mathsf T}y),\qquad
+ \|r_m\|_2=|\beta_m e_m^{\mathsf T}y|.
+\]
+在 $A$ 的正交本征基中展开 $x_m=\sum_i c_iv_i$，有
+$\|r_m\|^2=\sum_i|c_i|^2(\lambda_i-\theta_m)^2$，故至少一个真实本征值距 $\theta_m$ 不超过 $\|r_m\|$。这给出残量判据，但单独的小残量不证明它就是整个空间中的最大本征值；起始向量必须含目标本征空间分量，并应检查最大 Ritz 值随子空间扩大是否稳定。若 $\beta_m=0$，子空间已不变，直接结束。浮点实现还须再正交化以抑制失正交导致的伪重复本征值。
+\end{solution}
+\end{question}
+
+\begin{question}
+以边值问题 $-u''(x)=f(x)$、$0<x<1$、$u(0)=u(1)=0$ 为例，比较有限差分、有限元和有限体积方法如何得到离散方程，并分析各自的主要误差来源。
+\begin{solution}
+有限差分直接在网格点近似微分算子。均匀间距为 $h$ 时，泰勒展开给出
+\[
+ \frac{-u_{i-1}+2u_i-u_{i+1}}{h^2}=f(x_i),
+\]
+因为 $u(x_i+h)+u(x_i-h)=2u_i+h^2u_i''+h^4u_i^{(4)}/12+\cdots$，二阶导数的截断误差为 $O(h^2)$。该判断依赖所需导数有界。
+
+有限元先乘以在端点为零的试验函数 $v$ 并分部积分，得到
+$\int_0^1u'v'\dd x=\int_0^1fv\dd x$。取分片线性帽函数 $\phi_j$，令
+$u_h=\sum_jU_j\phi_j$，逐个取 $v=\phi_i$，便得到
+\[
+ \sum_jK_{ij}U_j=b_i,\qquad K_{ij}=\int_0^1\phi_i'\phi_j'\dd x,
+ \quad b_i=\int_0^1f\phi_i\dd x.
+\]
+每个网格区间上帽函数导数是 $\pm1/h$，故内点主对角元为 $2/h$，相邻元为 $-1/h$。误差来自有限维函数空间不能完全表示真解，以及载荷积分、几何和数值求积的误差。
+
+有限体积先对以 $x_i$ 为中心的控制体积分：
+\[
+ -u'(x_{i+1/2})+u'(x_{i-1/2})=\int_{x_{i-1/2}}^{x_{i+1/2}}f\dd x.
+\]
+以相邻中心的差商近似面上通量，得
+\[
+ \frac{-U_{i-1}+2U_i-U_{i+1}}{h}
+ =\int_{x_{i-1/2}}^{x_{i+1/2}}f\dd x.
+\]
+共享界面的通量在相邻方程中一正一负，求和后抵消，从而保证离散守恒。误差主要来自通量重构、体积分近似及网格几何。
+
+在本题均匀网格、简单系数和合适求积下，三者可给出相同或相近的代数方程。三者还共同受边界条件离散、线性求解容差和舍入误差影响。只有离散问题稳定、解具备足够正则性时，局部截断或逼近阶才可转化成全局收敛阶。
+\end{solution}
+\end{question}
+
+\begin{question}
+说明如何把边值问题转化为一族初值问题。以
+$u''(x)=-\pi^2\sin(\pi x)$、$u(0)=u(1)=0$
+为例写出打靶过程，并说明该思路可能遇到的数值困难。
+\begin{solution}
+左端只给了 $u(0)$，缺少初始斜率。将斜率暂记为待定参数 $s$，求解初值问题
+\[
+ u'=v,\quad v'=-\pi^2\sin(\pi x),\qquad u(0)=0,\quad v(0)=s.
+\]
+积分到 $x=1$，把右端边界残差定义为 $R(s)=u(1;s)$，再对标量方程 $R(s)=0$ 求根。
+
+两次积分得
+$v(x)=s+\pi\cos(\pi x)-\pi$、
+$u(x)=\sin(\pi x)+(s-\pi)x$，故 $R(s)=s-\pi$。取 $s=\pi$ 后得到
+$u(x)=\sin(\pi x)$，同时满足两端边界。
+
+一般非线性问题的 $R(s)$ 可能有多个零点或没有零点，必须检查所求分支。若初值传播把微小误差指数放大，右端残差会对 $s$ 极敏感，单次长距离打靶容易失稳；可改用多重打靶，在多个短区间同时匹配解，或直接采用边值离散法。
+\end{solution}
+\end{question}
+
+\begin{question}
+用正方形 $D=[-1,1]^2$ 内的均匀随机游走估计 $\pi$。每一步从当前位置加一个分布关于原点对称的随机位移；若新点在 $D$ 外，则停在原位置。解释为什么拒绝移动后仍须把当前位置再计为一个样本，并写出估计式。
+\begin{solution}
+设提议密度满足 $q(y\mid x)=q(x\mid y)$。目标密度是 $D$ 内常数 $1/4$。对两个不同的区内点，转移密度就是 $q(y\mid x)$，因而
+$\pi_D(x)P(x,y)=\pi_D(y)P(y,x)$；区外提议的概率全部放到 $x$ 的自环上，仍保持总转移概率为 1。故均匀分布是该链的不变分布。在提议能连通整个区域并满足遍历条件时，充分长轨迹的时间平均可用于积分。
+
+每次尝试都计一个时间步；拒绝时 $X_{t+1}=X_t$。若只记录成功移动，便改变了取样时钟：记从 $x$ 成功移动的概率为 $a(x)$，去掉自环后的跳跃链通常具有与 $\pi_D(x)a(x)$ 成正比的不变密度。靠近边界的 $a(x)$ 较小，这些点会被少记，分布不再均匀。
+
+因此保留全部 $N$ 个时间步，包括重复点，使用
+\[
+ \widehat\pi=\frac{4}{N}\sum_{t=1}^N\mathbf{1}\{X_{t,1}^2+X_{t,2}^2\le1\}.
+\]
+圆内概率等于面积比 $\pi/4$，给出上述系数。遍历性保证估计收敛；误差条须计入样本自相关。
+\end{solution}
+\end{question}
+
+\begin{question}
+目标密度 $\pi(x)=w(x)/Z$ 的归一化常数未知。给出允许非对称提议密度 $q(y\mid x)$ 的梅特罗波利斯--黑斯廷斯采样流程，并证明其保持目标分布。
+\begin{solution}
+从 $w(x_0)>0$ 的初态开始，每一步先由 $q(y\mid x)$ 产生候选点，再计算
+\[
+ a(x,y)=\min\left(1,\frac{w(y)q(x\mid y)}{w(x)q(y\mid x)}\right).
+\]
+取独立均匀数 $U\in(0,1)$；若 $U<a(x,y)$，置新状态为 $y$，否则继续记 $x$。若候选点权重为零，或反向提议不可能，则按公式拒绝。已知分母对应实际发生的正概率提议。
+
+对 $x\ne y$，有
+\[
+ \pi(x)q(y\mid x)a(x,y)
+ =\min[\pi(x)q(y\mid x),\pi(y)q(x\mid y)],
+\]
+右边交换 $x,y$ 后不变，故满足细致平衡。再加上拒绝产生的自环并对 $x$ 积分，得到
+$\int\pi(x)P(x,\dd y)\dd x=\pi(y)\dd y$，即目标分布不变。$Z$ 在比值中消失，因此不必预先求出配分函数。
+
+从初态收敛还要求不可约性、非周期性等遍历条件。对称提议时，接受率中的 $q$ 比值约去。
+\end{solution}
+\end{question}
+
+\begin{question}
+为什么马尔可夫链蒙特卡洛数据需要分块分析？给定平衡后的标量序列 $X_1,\ldots,X_N$，说明如何估计样本均值的标准误差，如何选择块长，以及分块不能解决什么问题。
+\begin{solution}
+设单步方差为 $\sigma^2$，归一化自相关为 $\rho(k)$。展开均值的方差，得到
+\[
+ \Var\bar X
+ =\frac{1}{N^2}\sum_{i,j}\Cov(X_i,X_j)
+ =\frac{\sigma^2}{N}\left[1+2\sum_{k=1}^{N-1}\left(1-\frac{k}{N}\right)\rho(k)\right].
+\]
+若相关可求和且 $N$ 远大于相关时间，括号约为 $2\tau_{\mathrm{int}}$，其中
+$\tau_{\mathrm{int}}=1/2+\sum_{k\ge1}\rho(k)$。忽略正相关会把误差条估得过小。
+
+把数据分成 $M$ 个等长连续块，每块 $b$ 个样本，$N=Mb$；余下不足一块的数据可舍去并注明实际样本量。计算块均值
+$Y_j=b^{-1}\sum_{i=(j-1)b+1}^{jb}X_i$。若块长足以使不同块近似独立，则
+\[
+ \widehat{\operatorname{SE}}(\bar X)
+ =\sqrt{\frac{1}{M(M-1)}\sum_{j=1}^M(Y_j-\bar Y)^2}.
+\]
+
+逐渐加大 $b$：若相邻块仍相关，误差估计通常继续变化；选择出现稳定平台且剩余块数仍足够多的范围。把整段数据只分成两三块虽减弱块间相关，却使方差估计极不稳定。分块处理的是平衡序列的相关误差，不能消除尚未平衡、遗漏亚稳态或模型偏差；这些须另作轨迹、初态和采样长度检查。
+\end{solution}
+\end{question}
+
+\begin{question}
+在固定训练样本量、平方损失下，把“系统误差”理解为预测偏差平方，“随机误差”理解为不同训练集导致的预测方差。画出它们及平均样本外误差随模型复杂度变化的典型示意图，并推导偏差--方差分解。
+\begin{solution}
+设数据生成机制为 $Y=f_*(x)+\epsilon$，条件均值 $\E(\epsilon\mid x)=0$，条件方差为 $\sigma_\epsilon^2$。用随机训练集 $\mathcal{D}$ 得到预测 $\widehat f_{\mathcal{D}}(x)$，记其训练集平均为 $\bar f(x)$。对独立测试点，在固定 $x$ 处写成
+\[
+ Y-\widehat f_{\mathcal{D}}
+ =\epsilon+[f_*-\bar f]+[\bar f-\widehat f_{\mathcal{D}}].
+\]
+平方后求平均，交叉项因零均值和测试噪声独立而消失，于是
+\[
+ \E(Y-\widehat f_{\mathcal{D}})^2
+ =(f_*-\bar f)^2
+ +\E(\widehat f_{\mathcal{D}}-\bar f)^2+\sigma_\epsilon^2.
+\]
+这三项依次为偏差平方、估计方差和不可约噪声；再对测试输入分布平均仍有同样分解。
+\begin{center}
+\includegraphics[width=0.88\linewidth]{figures/计算物理学-cj-23春-期末-fig01.pdf}
+\end{center}
+简单模型通常表达能力不足，偏差较大；复杂度增加后偏差往往降低，但在固定样本量下对训练数据的敏感性可能增强，使方差上升。两者竞争可形成样本外误差的低谷。图是说明这种机制的示意曲线，具体学习问题不必严格服从单调偏差、单调方差或单一 U 形。
+\end{solution}
+\end{question}
+
+\begin{question}
+对一维函数使用零均值高斯过程先验，核函数为
+$k(x,x')=\exp[-(x-x')^2/(2\ell^2)]$，$\ell=0.7$。观测点为
+$x=(-1,0,0.8)$，观测值为 $y=(0.4,-0.3,0.7)$，观测噪声相互独立且服从 $\N(0,0.1^2)$。推导任意测试点处潜在函数的后验均值和协方差，并解释后验均值曲线及逐点两倍标准差带的统计含义。
+\begin{solution}
+任意有限输入集合上的先验函数值服从联合高斯分布。令训练核矩阵
+$K_{ij}=k(x_i,x_j)$、$C=K+0.1^2I$；测试点组成 $X_*$，定义
+$(K_*)_{ai}=k(x_{*,a},x_i)$、$(K_{**})_{ab}=k(x_{*,a},x_{*,b})$。观测与潜在测试值的联合分布为
+\[
+ \begin{pmatrix}y\\f_*\end{pmatrix}\sim\N\!\left(0,
+ \begin{pmatrix}C&K_*^{\mathsf T}\\K_*&K_{**}\end{pmatrix}\right).
+\]
+构造 $z=f_*-K_*C^{-1}y$。直接计算交叉协方差，
+$\Cov(z,y)=K_*-K_*C^{-1}C=0$；联合高斯变量不相关即独立。其方差为
+\[
+ \Cov z=K_{**}-K_*C^{-1}K_*^{\mathsf T}.
+\]
+由 $f_*=K_*C^{-1}y+z$，给定 $y$ 后第一项确定，而 $z$ 的分布不变，故
+\[
+ \E(f_*\mid y)=K_*C^{-1}y,\qquad
+ \Cov(f_*\mid y)=K_{**}-K_*C^{-1}K_*^{\mathsf T}.
+\]
+程序中用 $C=LL^{\mathsf T}$ 的乔列斯基分解解线性方程，避免显式求 $C^{-1}$。
+\begin{center}
+\includegraphics[width=0.88\linewidth]{figures/计算物理学-cj-23春-期末-fig02.pdf}
+\end{center}
+曲线为后验均值，阴影为每个位置的均值加减两倍后验标准差。它是逐点区间，不是整条函数同时落入的概率为 95\% 的带。观测点附近信息较多，阴影通常较窄；远离观测点时回到先验尺度。噪声非零，所以均值不必精确穿过每个观测点；若预测的是一次新的含噪观测，还须在对角方差中再加 $0.1^2$。
+\end{solution}
+\end{question}
+
+\begin{question}
+在周期区间 $0\le x<L$ 上求解
+\[
+ u_{tt}=C(x,t)u_{xx},\quad u(x,0)=f(x),\quad u_t(x,0)=g(x),
+\]
+其中 $u$ 为位移，$f,g$ 分别为初位移和初速度，$C(x,t)>0$；$C,f,g$ 足够光滑并满足周期条件。构造基于快速傅里叶变换的空间离散与时间推进格式，比较直接离散傅里叶变换和快速傅里叶变换的复杂度，并解释加速原因。
+\begin{solution}
+取 $N$ 个等距点 $x_j=jL/N$，$j=0,\ldots,N-1$。明确采用正变换不除以 $N$ 的约定：
+\[
+ \widehat u_k=\sum_{j=0}^{N-1}u_j\ee^{-2\pi\ii kj/N},\qquad
+ u_j=\frac{1}{N}\sum_{k=0}^{N-1}\widehat u_k\ee^{2\pi\ii kj/N}.
+\]
+物理波数为 $\kappa_k=2\pi k/L$，其中负频率按离散变换的标准顺序排列。因为
+$\partial_x^2\ee^{\ii\kappa_kx}=-\kappa_k^2\ee^{\ii\kappa_kx}$，节点二阶导数可以计算为
+\[
+ D_{xx}u=\operatorname{IFFT}[-\kappa_k^2\operatorname{FFT}(u)_k].
+\]
+令 $v=u_t$，半离散方程为
+\[
+ \dot u_j=v_j,\qquad \dot v_j=C(x_j,t)(D_{xx}u)_j.
+\]
+每次计算右端时先在频率空间求导，再回实空间逐点乘以 $C$，然后用四阶龙格--库塔法等常微分方程求解器推进 $(u,v)$。
+
+对常数 $C=c^2$，每个空间模满足 $\ddot{\widehat u}_k=-c^2\kappa_k^2\widehat u_k$。显式四阶龙格--库塔法的放大多项式为 $R(z)=1+z+z^2/2+z^3/6+z^4/24$。令 $z=\ii\xi$ 并平方取模，得到 $|R(\ii\xi)|^2=1+\xi^6(\xi^2-8)/576$；要求它不大于 1，给出
+$c|\kappa_k|\Delta t\le2\sqrt2$，因此高频网格模控制步长。变系数时应检查离散算子的谱与时间变化，并实际缩小时间步、加密网格验证收敛；变系数乘法还会产生超出频率截断的成分，必要时增加网格或过滤混叠。
+
+直接 DFT 对每个 $k$ 求 $N$ 项和，共 $N$ 个 $k$，需要 $O(N^2)$ 运算。对 $N=2^m$，把输入按偶、奇下标拆开：
+\[
+ \widehat u_k=\sum_{j=0}^{N/2-1}u_{2j}\ee^{-2\pi\ii kj/(N/2)}
+ +\ee^{-2\pi\ii k/N}\sum_{j=0}^{N/2-1}u_{2j+1}\ee^{-2\pi\ii kj/(N/2)}.
+\]
+两个长度 $N/2$ 的变换结果可同时复用到 $k$ 和 $k+N/2$，后者只改变奇数部分的符号。于是运算量满足
+$T(N)=2T(N/2)+O(N)$，展开 $\log_2N$ 层得到 $O(N\log N)$。加速来自分治和复用子变换。
+\end{solution}
+\end{question}
+

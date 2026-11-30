@@ -1,12 +1,14 @@
-\heading{数学物理方法（上）-第15次作业}
+\heading{第15次作业}
 
 \begin{question}
-证明Laplace变换的性质，其中 \(f(t) \to F(p)\)，对于前三个定理，写出Fourier变换的类似结论
+记 $F(p)=\int_0^\infty f(t)\ee^{-pt}\,\dd t$，$\eta$ 为单位阶跃函数。证明下列 Laplace 变换性质，延迟量满足 $t_0\ge0$。
+其中 $p_0\in\mathbb{C}$；对应 Fourier 性质中的位移 $x_0$ 与调制波数 $k_0$ 均为实数。前三问假设所涉及的变换存在，并写出 Fourier 变换 $\widehat f(k)=(2\pi)^{-1/2}\int_{\mathbb{R}}f(x)\ee^{-\ii kx}\,\dd x$ 的对应性质。
+第 (d) 问设 $\Re p>0$，且 $\int_0^1|f(t)|\,\dd t+\int_1^\infty |f(t)|\,\dd t/t<\infty$；$q$ 沿线段 $[0,p]$ 积分，端点 $q=0$ 按瑕积分理解。
 \begin{enumerate}
   \item 延迟定理 \(f(t-t_0) \eta(t-t_0) \to \ee^{-p t_0} F(p)\)；
   \item 平移定理 \(\ee^{p_0 t} f(t) \eta(t) \to F(p-p_0)\)；
-  \item 相似定理 \(f(a t) \eta(t) \to \frac1a F(p/a),\quad a>0\)；
-  \item \(\displaystyle\int_t^\infty \frac{f(\tau)}{\tau}\dd{\tau}\, \eta(t) \to \frac1p \int_0^p F(q)\dd{q}\)。
+  \item 相似定理 \(f(a t) \eta(t) \to \frac{1}{a} F(p/a),\quad a>0\)；
+  \item \(\displaystyle\int_t^\infty \frac{f(\tau)}{\tau}\dd{\tau}\, \eta(t) \to \frac{1}{p} \int_0^p F(q)\dd{q}\)。
 \end{enumerate}
 
 \begin{solution}
@@ -20,10 +22,8 @@
   =\ee^{-pt_0}F(p).
   \end{aligned}
   \]
-  相应的 Fourier 变换结论为
-  \[
-  \mathcal{F}\{f(x-x_0)\}(k)=\ee^{-\ii kx_0}F(k).
-  \]
+  同样换元给出 Fourier 关系
+  $\mathcal{F}\{f(x-x_0)\}(k)=\ee^{-\ii kx_0}\widehat f(k)$。
 
   \item
   \[
@@ -31,111 +31,157 @@
   =\int_0^\infty f(t)\ee^{-(p-p_0)t}\dd{t}
   =F(p-p_0).
   \]
-  相应的 Fourier 变换结论为
-  \[
-  \mathcal{F}\{\ee^{\ii k_0x}f(x)\}(k)=F(k-k_0).
-  \]
+  合并指数给出 Fourier 关系
+  $\mathcal{F}\{\ee^{\ii k_0x}f(x)\}(k)=\widehat f(k-k_0)$。
 
   \item 当 \(a>0\) 时，作代换 \(u=at\)，得到
   \[
   \mathcal{L}\{f(at)\eta(t)\}
-  =\frac1a\int_0^\infty f(u)\ee^{-(p/a)u}\dd{u}
-  =\frac1aF\left(\frac pa\right).
+  =\frac{1}{a}\int_0^\infty f(u)\ee^{-(p/a)u}\dd{u}
+  =\frac{1}{a}F\left(\frac{p}{a}\right).
   \]
-  相应的 Fourier 变换结论为
-  \[
-  \mathcal{F}\{f(ax)\}(k)=\frac1aF\left(\frac ka\right).
-  \]
+  同样换元给出 Fourier 关系
+  $\mathcal{F}\{f(ax)\}(k)=a^{-1}\widehat f(k/a)$。
 
-  \item 对等号左边作 Laplace 变换并交换积分次序：
-  \[
-  \begin{aligned}
-  \mathcal{L}\left\{\int_t^\infty\frac{f(\tau)}{\tau}\dd{\tau}\right\}
-  &=\int_0^\infty\frac{f(\tau)}{\tau}
-    \left(\int_0^\tau\ee^{-pt}\dd{t}\right)\dd{\tau}\\
-  &=\frac1p\int_0^\infty\frac{f(\tau)}{\tau}
-    \bigl(1-\ee^{-p\tau}\bigr)\dd{\tau}.
-  \end{aligned}
-  \]
-  另一方面，
-  \[
-  \frac1p\int_0^pF(q)\dd{q}
-  =\frac1p\int_0^\infty\frac{f(t)}{t}
-    \bigl(1-\ee^{-pt}\bigr)\dd{t},
-  \]
-  两式相同。
+  \item 令 $\sigma=\Re p>0$。由
+\[
+\int_0^\tau|\ee^{-pt}|\,\dd t\le\min(\tau,1/\sigma),
+\]
+题给的两端可积条件保证交换积分合法，故
+\[
+\begin{aligned}
+\mathcal{L}\left\{\int_t^\infty\frac{f(\tau)}{\tau}\,\dd\tau\right\}
+&=\int_0^\infty\frac{f(\tau)}{\tau}
+\int_0^\tau\ee^{-pt}\,\dd t\,\dd\tau\\
+&=\frac{1}{p}\int_0^\infty\frac{f(\tau)}{\tau}(1-\ee^{-p\tau})\,\dd\tau
+=\frac{1}{p}\int_0^pF(q)\,\dd q.
+\end{aligned}
+\]
+最后一步沿 $q=sp$（$0\le s\le1$）积分，使用
+$\int_0^p\ee^{-q\tau}\dd q=(1-\ee^{-p\tau})/\tau$；交换积分受同一可积函数控制。
+$F(0)$ 可不存在，端点按瑕积分理解。
 \end{enumerate}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.8]
-  \draw[->] (0,0) -- (3.5,0) node[right] {$t$};
-  \draw[->] (0,0) -- (0,3.5) node[above] {$\tau$};
-  \draw[thick] (0,0) -- (3,3);
-  \draw[thick,fill=black!10] (0,0) -- (3,3) -- (0,3) -- cycle;
+\begin{tikzpicture}[scale=1,>=Stealth]
+  \fill[black!8] (0,0)--(3,3)--(0,3)--cycle;
+  \draw[->] (0,0)--(3.6,0) node[right] {$t$};
+  \draw[->] (0,0)--(0,3.6) node[above] {$\tau$};
+  \draw[thick,->] (0,0)--(3.25,3.25) node[right] {$\tau=t$};
+  \node at (1.15,2.35) {$0\le t\le\tau$};
 \end{tikzpicture}
 \end{center}
 \end{solution}
 \end{question}
 
 \begin{question}
-求下列函数的Laplace换式：
+对 $\Re p>0$ 求下列函数的单边 Laplace 变换，正实数的复幂按实对数定义：
 \begin{enumerate}
-  \item \(t^\alpha,\ \operatorname{Re}\alpha >-1\);
+  \item \(t^\alpha,\ \Re\alpha >-1\);
   \item \(t-a\lfloor t/a\rfloor,\ a>0\);
   \item \(\dfrac{1-\cos\omega t}{t^2},\ \omega>0\);
   \item \(\displaystyle\int_t^\infty \frac{\sin\tau}{\tau}\dd{\tau}\).
 \end{enumerate}
 \begin{solution}
-
+先取实数 $p>0$。以下结果均可解析延拓到 $\Re p>0$，其中的幂、对数和反正切沿该半平面从正实轴连续选支。
 \begin{enumerate}
-  \item 即计算积分 \(\displaystyle\int_0^\infty \ee^{-p t} t^{\alpha}\dd{t}\)。作换元 \(\tau = p t\)，有 \[ \mathcal{L}\{t^\alpha\}=\int_0^\infty \ee^{-\tau} (\tau/p)^{\alpha}\,\frac{\dd{\tau}}{p} = \frac{\Gamma(\alpha+1)}{p^{\alpha+1}} \]
-
-  \item 即计算积分 \(\displaystyle\int_0^\infty (t-a\lfloor t/a\rfloor) \ee^{-p t}\dd{t}\)。分段积分，有 \[ \mathcal{L}\{t-a\lfloor t/a\rfloor\} = \sum_{n=0}^\infty \int_{n a}^{(n+1) a} (t-n a) \ee^{-p t}\dd{t} = \sum_{n=0}^\infty \int_0^a t \ee^{-p (t+n a)}\dd{t} \] \[ = \frac{1}{1-\ee^{-p a}} \int_0^a t \ee^{-p t}\dd{t} = \frac{1}{1-\ee^{-p a}}\frac{1-\ee^{-p a}(p a+1)}{p^2} \]
-
-  \item 利用像函数积分的反演公式 \(\displaystyle\frac{f(t)}{t} \to \int_p^\infty F(q)\dd{q}\)，有 \[ \mathcal{L}\{1-\cos\omega t\}=\frac1p-\frac12\frac1{p+\ii\omega}-\frac12\frac1{p-\ii\omega} \] \[ \mathcal{L}\Bigl\{\frac{1-\cos\omega t}{t}\Bigr\} = \int_p^\infty \Bigl(\frac1q-\frac12\frac1{q+\ii\omega}-\frac12\frac1{q-\ii\omega}\Bigr)\dd{q} = \frac12\ln\frac{p^2+\omega^2}{p^2} \] \[ \mathcal{L}\Bigl\{\frac{1-\cos\omega t}{t^2}\Bigr\} = \int_p^\infty \frac12\ln\frac{q^2+\omega^2}{q^2}\dd{q} = \frac12 p\ln\frac{p^2}{p^2+\omega^2}+\omega\arctan\frac{\omega}{p} \]
-
-  \item 根据 Problem 1 中所证明的，
-  \[
-  \int_t^\infty \frac{\sin\tau}{\tau}\dd{\tau}
-  \longrightarrow
-  \frac1p\int_0^p\frac{1}{q^2+1}\dd{q}
-  =\frac1p\arctan p.
-  \]
+\item 由 $\tau=pt$，
+\[
+\mathcal{L}\{t^\alpha\}
+=p^{-\alpha-1}\int_0^\infty\ee^{-\tau}\tau^\alpha\,\dd\tau
+=\boxed{\frac{\Gamma(\alpha+1)}{p^{\alpha+1}}},\qquad\Re\alpha>-1.
+\]
+这里 $\Gamma(z)=\int_0^\infty t^{z-1}\ee^{-t}\dd t$（$\Re z>0$）定义 Gamma 函数；右半平面上 $p^{\alpha+1}$ 使用主值对数。
+\item 在每个区间 $na\le t<(n+1)a$ 上令 $u=t-na$，得到
+\[
+\begin{aligned}
+\mathcal{L}\{t-a\lfloor t/a\rfloor\}
+&=\sum_{n=0}^{\infty}\ee^{-nap}\int_0^a u\ee^{-pu}\,\dd u\\
+&=\frac{1-(1+ap)\ee^{-ap}}{p^2(1-\ee^{-ap})}
+=\boxed{\frac{1}{p^2}-\frac{a}{p(\ee^{ap}-1)}}.
+\end{aligned}
+\]
+\item 对实数 $p>0$，将 $F(q)=\int_0^\infty h(t)\ee^{-qt}\dd t$ 从 $q=p$ 积分到无穷。
+交换可积的双重积分后，内层积分为
+$\int_p^\infty\ee^{-qt}\dd q=\ee^{-pt}/t$，因此
+$\int_p^\infty F(q)\dd q=\mathcal{L}\{h(t)/t\}(p)$。
+对 $h=1-\cos\omega t$ 使用此式，得到
+\[
+\mathcal{L}\left\{\frac{1-\cos\omega t}{t}\right\}
+=\int_p^\infty\left(\frac{1}{q}-\frac{q}{q^2+\omega^2}\right)\dd q
+=\frac{1}{2}\ln\left(1+\frac{\omega^2}{p^2}\right).
+\]
+再积分一次并作分部积分，得到
+\[
+\begin{aligned}
+\mathcal{L}\left\{\frac{1-\cos\omega t}{t^2}\right\}
+&=\frac{1}{2}\int_p^\infty\ln\left(1+\frac{\omega^2}{q^2}\right)\dd q\\
+&=\boxed{\omega\arctan\frac{\omega}{p}
+-\frac{p}{2}\ln\left(1+\frac{\omega^2}{p^2}\right)}.
+\end{aligned}
+\]
+\item 记 $g(t)=\int_t^\infty\sin\tau\,\dd\tau/\tau$。
+Dirichlet 判别法保证该尾积分存在，且 $g(0)=\pi/2$、$g'(t)=-\sin t/t$。
+初值可由收敛因子核对：
+$\int_0^\infty\ee^{-\epsilon t}\sin t\dd t/t=\arctan(1/\epsilon)\to\pi/2$。
+对 $g$ 的导数作 Laplace 变换，因此
+\[
+pG(p)-\frac{\pi}{2}
+=-\int_p^\infty\frac{\dd q}{1+q^2}
+=-\arctan\frac{1}{p}.
+\]
+用正实轴上的反正切恒等式，得
+\[\boxed{G(p)=\frac{\arctan p}{p}}.\]
 \end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{12\baselineskip}
 \begin{question}
-求下列函数的Fourier换式：（下列各式中 \(a>0\)）
+以 $\widehat f(k)=(2\pi)^{-1/2}\int_{\mathbb{R}}f(x)\ee^{-\ii kx}\,\dd x$ 为 Fourier 变换，求下列函数或温和分布的变换，其中 $a>0$：
 \begin{enumerate}
   \item \(\Pi_a(x)=\begin{cases}0 & |x|>a/2,\\ 1 & |x|<a/2\end{cases}\);
   \item \(\ee^{-x^2/a^2}\);
-  \item \(\operatorname{Ш}_a(x)=\displaystyle\sum_{n=-\infty}^\infty \delta(x-n a)\).
+  \item \(\operatorname{III}_a(x)=\displaystyle\sum_{n=-\infty}^\infty \delta(x-n a)\).
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
   \item
   \[
   \mathcal{F}\{\Pi_a(x)\}
-  =\frac1{\sqrt{2\pi}}\int_{-a/2}^{a/2}\ee^{-\ii kx}\dd{x}
-  =\sqrt{\frac2\pi}\frac{\sin(ka/2)}{k}.
+  =\frac{1}{\sqrt{2\pi}}\int_{-a/2}^{a/2}\ee^{-\ii kx}\dd{x}
+  =\sqrt{\frac{2}{\pi}}\frac{\sin(ka/2)}{k}.
   \]
+  \(k=0\) 处按连续延拓取值 \(a/\sqrt{2\pi}\)。
 
-  \item 配方后得到
+  \item 记未归一化积分为 $I(k)$。求导后的被积函数由可积函数 $|x|\ee^{-x^2/a^2}$ 控制，故
+\[
+\begin{aligned}
+I'(k)&=-\ii\int_{\mathbb{R}}x\ee^{-x^2/a^2}\ee^{-\ii kx}\,\dd x\\
+&=\frac{\ii a^2}{2}\int_{\mathbb{R}}(\ee^{-x^2/a^2})'\ee^{-\ii kx}\,\dd x
+=-\frac{a^2k}{2}I(k).
+\end{aligned}
+\]
+最后一步作分部积分，边界项由高斯衰减消失。解这个一阶方程并用 $I(0)=a\sqrt\pi$，故
   \[
   \begin{aligned}
   \mathcal{F}\{\ee^{-x^2/a^2}\}
-  &=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty
+  &=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty
     \ee^{-x^2/a^2-\ii kx}\dd{x}\\
   &=\frac{a}{\sqrt2}\ee^{-a^2k^2/4}.
   \end{aligned}
   \]
 
-  \item 该等式应在分布意义下理解。由 Poisson 求和公式，
+  \item 梳状分布以 $a$ 为周期，在一个周期内只有单位强度的 $\delta$。
+它的第 $q$ 个 Fourier 级数系数为
+$a^{-1}\int_{-a/2}^{a/2}\delta(x)\ee^{-2\pi\ii qx/a}\dd x=1/a$，
+所以 $\operatorname{III}_a=a^{-1}\sum_q\ee^{2\pi\ii qx/a}$。
+每个平面波的 Fourier 变换为 $\sqrt{2\pi}\delta(k-2\pi q/a)$。
+按分布作用于光滑快速衰减的试验函数后求和，得到
   \[
   \begin{aligned}
-  \mathcal{F}\{\operatorname{Ш}_a(x)\}
-  &=\frac1{\sqrt{2\pi}}\sum_{n=-\infty}^\infty\ee^{-\ii kan}\\
+  \mathcal{F}\{\operatorname{III}_a(x)\}
+  &=\frac{1}{\sqrt{2\pi}}\sum_{n=-\infty}^\infty\ee^{-\ii kan}\\
   &=\frac{\sqrt{2\pi}}{a}
     \sum_{q=-\infty}^\infty
     \delta\left(k-\frac{2\pi q}{a}\right).
@@ -146,64 +192,73 @@
 \end{question}
 
 \begin{question}
-求下列 Laplace 换式的原函数：
+采用 $F(p)=\int_0^\infty f(t)\ee^{-pt}\dd t$，求下列单边 Laplace 变换的原函数。以下 $\eta(t)$ 为单位阶跃函数，$t<0$ 时为 $0$、$t>0$ 时为 $1$。
 \begin{enumerate}
   \item \(\dfrac{\ee^{-p\tau}}{p^2},\ (\tau>0)\);
-  \item \(\dfrac1p\dfrac{\ee^{-\alpha p}}{1-\ee^{-\alpha p}},\ (\alpha>0)\);
+  \item \(\dfrac{1}{p}\dfrac{\ee^{-\alpha p}}{1-\ee^{-\alpha p}},\ (\alpha>0)\);
   \item \(\dfrac{\ee^{-p\tau}}{p^4+4\omega^4},\ (\tau>0,\ \omega>0)\);
-  \item \(\dfrac1p\dfrac{\cosh(l-x)\sqrt p}{\cosh l\sqrt p},\ (0<x<l)\).
+  \item \(\dfrac{\cosh((l-x)\sqrt p)}{p\cosh(l\sqrt p)},\ (0<x<l)\).
 \end{enumerate}
 \begin{solution}
-
 \begin{enumerate}
-  \item 有 \(\displaystyle\mathcal{L}\{t\} = \int_0^\infty t \ee^{-p t}\dd{t} = \frac1{p^2}\)，因此有 \(\displaystyle\mathcal{L}\{(t-\tau)\eta(t-\tau)\} = \frac{\ee^{-p\tau}}{p^2}\)，故 \(\displaystyle\frac{\ee^{-p\tau}}{p^2} \gets (t-\tau)\eta(t-\tau)\)。
-
-  \item
-  \[
-  \frac1p\frac{\ee^{-\alpha p}}{1-\ee^{-\alpha p}}
-  =\frac1p\sum_{n=1}^{\infty}\ee^{-n\alpha p}
-  \quad\longleftrightarrow\quad
-  \sum_{n=1}^{\infty}\eta(t-n\alpha)
-  =\left\lfloor\frac{t}{\alpha}\right\rfloor.
-  \]
-
-  \item 有 \[ \frac1{p^4+4\omega^4} = \frac1{8\omega^3}\Bigl[\frac1{-1+\ii}\frac1{p-\omega(1+\ii)}+\frac1{-1-\ii}\frac1{p-\omega(1-\ii)}+\frac1{1+\ii}\frac1{p-\omega(-1+\ii)}+\frac1{1-\ii}\frac1{p-\omega(-1-\ii)}\Bigr] \]因此其拉普拉斯变换为 \[ \frac1{p^4+4\omega^4} \gets \frac1{8\omega^3}\Bigl[\frac{\ee^{\omega(1+\ii)t}}{-1+\ii}+\frac{\ee^{\omega(1-\ii)t}}{-1-\ii}+\frac{\ee^{\omega(-1+\ii)t}}{1+\ii}+\frac{\ee^{\omega(-1-\ii)t}}{1-\ii}\Bigr] \] \[ = -\frac1{16\omega^3}\bigl((1+\ii)\ee^{\omega(1+\ii)t}+(1-\ii)\ee^{\omega(1-\ii)t}+(-1+\ii)\ee^{\omega(-1+\ii)t}+(-1-\ii)\ee^{\omega(-1-\ii)t}\bigr) \] \[ =\frac1{4\omega^3}\bigl[\sin(\omega t)\cosh(\omega t)-\cos(\omega t)\sinh(\omega t)\bigr] \]因此有，\[ \frac{\ee^{-p\tau}}{p^4+4\omega^4} \gets \frac1{4\omega^3}\bigl[\sin(\omega(t-\tau))\cosh(\omega(t-\tau))-\cos(\omega(t-\tau))\sinh(\omega(t-\tau))\bigr]\eta(t-\tau) \]
-
-  \item 使用一般的反演变换公式，有 \(\displaystyle f(t)=\frac1{2\pi\ii}\int_{s-\ii\infty}^{s+\ii\infty} F(p) \ee^{p t}\dd{p}\)，考察围道
-
-\begin{center}
-\begin{tikzpicture}[scale=0.6]
-  \draw[->] (-3.5,0) -- (3.5,0) node[right] {$x$};
-  \draw[->] (0,-2.5) -- (0,2.5) node[above] {$y$};
-  % Bromwich contour: vertical line Re(p)=s plus large circular arc to the left
-  \draw[thick,->] (0.5,2) -- (0.5,-2);
-  \draw[thick,->] (0.5,-2) arc (-90:-270:2);
-  % Mark branch points on negative real axis
-  \filldraw (-0.2,0) circle (2pt);
-  \node at (-0.2,0) [above right=4pt] {$-\frac{\pi^2}{4l^2}$};
-  \filldraw (-0.9,0) circle (2pt);
-  \node at (-0.9,0) [below=7pt] {$-\frac{9\pi^2}{4l^2}$};
-  \filldraw (-2.1,0) circle (2pt);
-  \node at (-2.1,0) [above left=4pt] {$-\frac{25\pi^2}{4l^2}$};
-  \node at (0.5,0) [below right] {$s$};
-\end{tikzpicture}
-\end{center}
-
+\item 由 \(\mathcal{L}\{t\}=p^{-2}\) 和延迟定理，原函数为
+\((t-\tau)\eta(t-\tau)\)。
+\item 在 \(\Re p>0\) 时展开几何级数：
 \[
-\int_{s-\ii\infty}^{s+\ii\infty}
-\frac1{2\pi\ii}F(p)\ee^{pt}\dd{p}
-=1-\frac4\pi\sum_{n=0}^\infty\frac1{2n+1}
-\exp\Bigl[-\Bigl(\frac{\pi(2n+1)}{2l}\Bigr)^2t\Bigr]
-\sin\Bigl(\frac{(2n+1)\pi x}{2l}\Bigr).
+\frac{\ee^{-\alpha p}}{p(1-\ee^{-\alpha p})}
+=\sum_{n=1}^\infty\frac{\ee^{-n\alpha p}}{p}
+\quad\longleftrightarrow\quad
+\sum_{n=1}^\infty\eta(t-n\alpha).
 \]
+当 \(t/\alpha\notin\mathbb{Z}\) 时，这等于 \(\lfloor t/\alpha\rfloor\)；取 \(\eta(0)=1\) 后对所有 \(t\ge0\) 均如此。跳跃点的取值不影响 Laplace 变换。
+\item \(p^4+4\omega^4\) 的四个单零点为 \(p_j=\omega(\pm1\pm\ii)\)。由部分分式分解，
+\[
+\frac{1}{p^4+4\omega^4}=\sum_{j=1}^4\frac{1}{4p_j^3(p-p_j)}.
+\]
+逐项反演并合并共轭项，得到
+\[
+g(t)=\sum_{j=1}^4\frac{\ee^{p_jt}}{4p_j^3}
+=\frac{\sin(\omega t)\cosh(\omega t)-\cos(\omega t)\sinh(\omega t)}{4\omega^3}.
+\]
+所求为 \(g(t-\tau)\eta(t-\tau)\)，其变换的收敛域为 \(\Re p>\omega\)。
+\item 记
+\[
+F(p)=\frac{\cosh((l-x)\sqrt p)}{p\cosh(l\sqrt p)}
+\]
+分子、分母均为 \(\sqrt p\) 的偶函数，因此该比值关于 \(p\) 为亚纯函数，无需另设平方根割线。除 \(p=0\) 外，候选极点为
+\(p_n=-\mu_n^2\)，其中 \(\mu_n=(2n+1)\pi/(2l)\)。在 \(p=0\) 处，\(\Res(F(p)\ee^{pt})=1\)。又有
+\[
+\left.\frac{\dd}{\dd p}\cosh(l\sqrt p)\right|_{p=-\mu_n^2}
+=\frac{l(-1)^n}{2\mu_n},\qquad
+\cos((l-x)\mu_n)=(-1)^n\sin(\mu_nx),
+\]
+故相应留数为
+\[
+-\frac{2\sin(\mu_nx)}{l\mu_n}\ee^{-\mu_n^2t}.
+\]
+相应反演级数为（$t>0$）
+\[
+f(t)=1-\frac{4}{\pi}\sum_{n=0}^\infty
+\frac{\sin((2n+1)\pi x/(2l))}{2n+1}
+\ee^{-\frac{(2n+1)^2\pi^2t}{4l^2}}.
+\]
+令右端为 $v(x,t)$，验证其 Laplace 像：在 $t>0$ 级数可逐项微分，满足 $v_t=v_{xx}$、
+$v(0,t)=1$、$v_x(l,t)=0$。
+常数 $1$ 在混合边界正弦基中的系数为
+$2\int_0^l\sin(\mu_nx)\dd x/l=2/(l\mu_n)$，故 $v(x,0)=0$（$0<x<l$）。
+其 Laplace 像 $V$ 因而满足 $V_{xx}=pV$、$V(0,p)=1/p$、$V_x(l,p)=0$。
+解此二阶方程唯一得到题给的 $F(p)$，因此该级数确为原函数。
+
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求下列Fourier换式的原函数：\(\cos(k a) F(k)\)，其中 \(F(k)=\mathcal{F}\{f(x)\}\)。
+设 $a\in\mathbb{R}$，采用
+$\mathcal{F}f(k)=(2\pi)^{-1/2}\int_{\mathbb{R}}f(x)\ee^{-\ii kx}\dd x$，
+变换可按通常可积函数或温和分布理解。求下列 Fourier 变换的原函数：\(\cos(k a) F(k)\)，其中 \(F(k)=\mathcal{F}\{f(x)\}\)。
 \begin{solution}
-\[ \mathcal{F}\{f(x-a)\}=\ee^{-\ii k a}F(k),\quad \mathcal{F}\{f(x+a)\}=\ee^{\ii k a}F(k) \]因此有 \(\displaystyle\mathcal{F}^{-1}\{\cos(k a)F(k)\} = \frac12\bigl[f(x-a)+f(x+a)\bigr]\)。
+\[ \mathcal{F}\{f(x-a)\}=\ee^{-\ii k a}F(k),\quad \mathcal{F}\{f(x+a)\}=\ee^{\ii k a}F(k) \]因此有 \(\displaystyle\mathcal{F}^{-1}\{\cos(k a)F(k)\} = \frac{1}{2}\bigl[f(x-a)+f(x+a)\bigr]\)。
 \end{solution}
 \end{question}
 
@@ -214,150 +269,227 @@
 
   \item \(\displaystyle\int_0^\infty \frac{1-\cos b x}{x^2}\dd{x},\ b>0\);
 
-  \item \(\displaystyle\int_0^\infty \frac{\sin x t}{x(x^2+1)}\dd{x}\).
+  \item \(\displaystyle\int_0^\infty \frac{\sin(x t)}{x(x^2+1)}\dd{x},\quad t\in\mathbb{R}\).
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item \[ \ee^{-a x}\cos c x - \ee^{-b x}\cos c x \to \frac12\Bigl[\frac1{p+a+\ii c}+\frac1{p+a-\ii c}-\frac1{p+b+\ii c}-\frac1{p+b-\ii c}\Bigr] \]因此有 \[ \int_0^\infty \frac{\ee^{-a x}-\ee^{-b x}}{x}\cos c x\dd{x} = \int_0^\infty \frac12\Bigl[\frac1{p+a+\ii c}+\frac1{p+a-\ii c}-\frac1{p+b+\ii c}-\frac1{p+b-\ii c}\Bigr]\dd{p} \] \[ = \bigl.\frac12\ln\frac{(p+a)^2+c^2}{(p+b)^2+c^2}\bigr|_0^\infty = \frac12\ln\frac{b^2+c^2}{a^2+c^2} \]
-
-  \item \[ 1-\cos b x \to \frac1p-\frac12\frac1{p+\ii b}-\frac12\frac1{p-\ii b} \]因此有 \[ \frac{1-\cos b x}{x} \to \int_p^\infty \Bigl(\frac1p-\frac12\frac1{p+\ii b}-\frac12\frac1{p-\ii b}\Bigr)\dd{p} = \frac12\ln\frac{p^2+b^2}{p^2} \]故 \[ \int_0^\infty \frac{1-\cos b x}{x^2}\dd{x} = \int_0^\infty \frac12\ln\frac{p^2+b^2}{p^2}\dd{p} = \frac12\pi b \]
-
-  \item \[ \frac{\sin x t}{x(x^2+1)} \to \frac1{(x^2+1)(p^2+x^2)} \]因此有 \[ \int_0^\infty \frac{\sin x t}{x(x^2+1)}\dd{x} \to \int_0^\infty \frac1{(x^2+1)(p^2+x^2)}\dd{x} = \int_0^\infty \frac1{p^2-1}\Bigl[\frac1{x^2+1}-\frac1{x^2+p^2}\Bigr]\dd{x} = \frac{\pi}{2}\frac1{(p+1)p} \]而同时有 \(\displaystyle\frac1{p(p+1)} = \frac1p-\frac1{p+1} \gets 1-\ee^{-t}\)，因此上述结果为 \[ \int_0^\infty \frac{\sin x t}{x(x^2+1)}\dd{x} = \frac{\pi}{2}(1-\ee^{-t})\quad (t>0) \]而上述积分关于 \(t\) 为奇函数，因此有 \[ \int_0^\infty \frac{\sin x t}{x(x^2+1)}\dd{x} = \frac{\pi}{2}\operatorname{sgn}(t)(1-\ee^{-|t|}) \]
+\item 对 $h(x)=(\ee^{-ax}-\ee^{-bx})\cos(cx)$，其 Laplace 像为
+\[
+H(p)=\frac{p+a}{(p+a)^2+c^2}-\frac{p+b}{(p+b)^2+c^2}.
+\]
+因 $h(x)/x$ 绝对可积，可用 $\int_0^\infty\ee^{-px}\,\dd p=1/x$ 交换积分，故
+\[
+\begin{aligned}
+I&=\int_0^\infty H(p)\,\dd p
+=\left.\frac{1}{2}\ln\frac{(p+a)^2+c^2}{(p+b)^2+c^2}\right|_0^\infty\\
+&=\boxed{\frac{1}{2}\ln\frac{b^2+c^2}{a^2+c^2}}.
+\end{aligned}
+\]
+\item 由
+\[
+\mathcal{L}\{1-\cos bx\}(p)=\frac{1}{p}-\frac{p}{p^2+b^2},
+\]
+对像函数积分，得到
+\[
+\mathcal{L}\left\{\frac{1-\cos bx}{x}\right\}(p)
+=\frac{1}{2}\ln\left(1+\frac{b^2}{p^2}\right).
+\]
+再次积分并分部积分，两端的 $p\ln(1+b^2/p^2)$ 都趋于零，因此
+\[
+\begin{aligned}
+\int_0^\infty\frac{1-\cos bx}{x^2}\,\dd x
+&=\frac{1}{2}\int_0^\infty\ln\left(1+\frac{b^2}{p^2}\right)\dd p\\
+&=b^2\int_0^\infty\frac{\dd p}{p^2+b^2}
+=\boxed{\frac{\pi b}{2}}.
+\end{aligned}
+\]
+\item 将原积分记为 $J(t)$，先取 $t\ge0$ 并对 $t$ 作 Laplace 变换。
+对 $p>0$ 交换绝对可积的二重积分，得
+\[
+\mathcal{L}_t\{J\}(p)
+=\int_0^\infty\frac{\dd x}{(x^2+1)(x^2+p^2)}.
+\]
+$p\ne1$ 时作部分分式分解，有
+\[
+\mathcal{L}_t\{J\}(p)
+=\frac{1}{p^2-1}\left(\frac{\pi}{2}-\frac{\pi}{2p}\right)
+=\frac{\pi}{2p(p+1)}.
+\]
+$p=1$ 处按连续极限取 $\pi/4$。
+由 $[p(p+1)]^{-1}=p^{-1}-(p+1)^{-1}$ 反演，再利用 $J(-t)=-J(t)$，得到对所有实数 $t$ 的结果
+\[
+\boxed{J(t)=\frac{\pi}{2}\sgn(t)(1-\ee^{-|t|})},\qquad J(0)=0.
+\]
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求解下列积分方程，其中 \(\alpha\) 为已知复数，\(f(t)\) 为已知函数，\(u(\xi)\) 是未知函数。\[ f(t)=\int_0^t \frac{u(\xi)}{(t-\xi)^\alpha}\dd{\xi},\quad t>0,\ 0<\operatorname{Re}\alpha<1. \]
+设 $f\in C^1([0,\infty))$，$\alpha$ 为满足 $0<\Re\alpha<1$ 的复常数。求局部可积函数 $u$，使
+\[
+f(t)=\int_0^t\frac{u(\xi)}{(t-\xi)^\alpha}\,\dd\xi,\qquad t>0.
+\]
+正实数的复幂用实对数定义。
 \begin{solution}
-两边作 Laplace 变换并使用卷积定理：
+记 $k_\alpha(t)=t^{\alpha-1}$（$t>0$）。令 $v=(\xi-s)/(t-s)$，由 $\dd\xi=(t-s)\dd v$ 得
 \[
-F(p)=\Gamma(1-\alpha)p^{\alpha-1}U(p),
-\qquad
-U(p)=\frac{p^{1-\alpha}F(p)}{\Gamma(1-\alpha)}.
+\int_s^t(t-\xi)^{-\alpha}(\xi-s)^{\alpha-1}\,\dd\xi
+=\int_0^1v^{\alpha-1}(1-v)^{-\alpha}\,\dd v=\frac{\pi}{\sin\pi\alpha}.
 \]
-又因为
+最后一个积分的值可由留数定理直接求出。令 $w=v/(1-v)$，则 $\dd v=\dd w/(1+w)^2$，积分变为 $\int_0^\infty w^{\alpha-1}(1+w)^{-1}\,\dd w$。
+在复平面取 $0<\arg w<2\pi$，沿正实轴两岸构造正向钥匙孔围道。由于 $0<\Re\alpha<1$，内、外圆弧积分都趋于零；两岸相减产生因子 $1-\ee^{2\pi\ii\alpha}$，唯一极点 $w=-1$ 的留数为 $\ee^{\pi\ii(\alpha-1)}$。
+因此该实积分为 $2\pi\ii\ee^{\pi\ii(\alpha-1)}/(1-\ee^{2\pi\ii\alpha})=\pi/\sin(\pi\alpha)$。
+因此把原方程再与 $k_\alpha$ 卷积，可得
 \[
-\frac1{p^\alpha}
-\longleftrightarrow
-\frac{t^{\alpha-1}}{\Gamma(\alpha)},
+h(t):=\int_0^t(t-\xi)^{\alpha-1}f(\xi)\,\dd\xi
+=\frac{\pi}{\sin\pi\alpha}\int_0^tu(s)\,\dd s.
 \]
-可将反演结果写成 Riemann--Liouville 形式
+有限区间上的卷积交换由 $0<\Re\alpha<1$ 及 $u$ 的局部可积性保证。对 $t$ 求导得
 \[
-u(t)
-=\frac{1}{\Gamma(\alpha)\Gamma(1-\alpha)}
-\dv{}{t}\int_0^t f(\xi)(t-\xi)^{\alpha-1}\dd{\xi}.
+\boxed{u(t)=\frac{\sin\pi\alpha}{\pi}\frac{\dd}{\dd t}
+\int_0^t\frac{f(\xi)}{(t-\xi)^{1-\alpha}}\,\dd\xi}.
 \]
-利用 Euler 反射公式，最终得到
+为写出无端点求导歧义的表达式，将 $f(\xi)=f(0)+\int_0^\xi f'(s)\,\dd s$ 代入，得到
 \[
-u(t)
-=\frac{\sin(\pi\alpha)}{\pi}
-\dv{}{t}\int_0^t
-\frac{f(\xi)}{(t-\xi)^{1-\alpha}}\dd{\xi}.
+u(t)=\frac{\sin\pi\alpha}{\pi}
+\left[f(0)t^{\alpha-1}+\int_0^t(t-s)^{\alpha-1}f'(s)\,\dd s\right].
 \]
-这里的导数按分数阶积分意义理解；这样无需在上端点对奇异核作分部积分。
+该函数局部可积。代回原式并使用上述 Beta 积分，第一项给出 $f(0)$，第二项给出 $\int_0^t f'(s)\,\dd s=f(t)-f(0)$，故它确实满足方程。
+若有两个局部可积解，其差 $w$ 经相同的两次卷积后满足 $\int_0^tw(s)\,\dd s=0$，从而 $w=0$ 几乎处处，解唯一。
 \end{solution}
 \end{question}
 
 \begin{question}
 利用Laplace变换求解下列微分方程（组）或积分方程：
 \begin{enumerate}
-  \item 如下图，合上开关 \(K\) 的时刻记为 \(t=0\)，已知 \(i(0)=0,\ q(0)=0\)，求 \(i(t)\)：
+  \item 图示电路由恒定电压源 $E$、电感 $L$ 与电阻 $R$ 和电容 $C$ 的并联支路串联组成，$R,L,C>0$。在 $t=0$ 合上开关 $K$，初始电流和电容电荷均为零。以流过电感、从左向右的电流为 $i(t)$，以电容上极板电荷为 $q(t)$，求 $i(t)$。
 
 \begin{center}
-\includegraphics[width=5cm]{figures/第15次作业-fig01.png}
+\input{figures/hw15-circuit.tex}
 \end{center}
 
-  \item \(f(t)+2\displaystyle\int_0^t f(\tau)\cos(t-\tau)\dd{\tau}=9\ee^{2t}\)
+  \item 对无量纲变量 $t\ge0$，求连续函数 $f$ 满足 \(f(t)+2\displaystyle\int_0^t f(\tau)\cos(t-\tau)\dd{\tau}=9\ee^{2t}\)
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 设电容上的电荷量为 \(q(t)\)，干路电流为 \(i(t)\)。由基尔霍夫定律，
-  \[
-  \begin{cases}
-  E=q/C+L\,\dv{i}{t},\\
-  q/C=R\bigl(i-\dv{q}{t}\bigr).
-  \end{cases}
-  \]
-  在零初值下作 Laplace 变换，得到
-  \[
-  \begin{cases}
-  E/p=Q(p)/C+LpI(p),\\
-  Q(p)/C=R\bigl(I(p)-pQ(p)\bigr),
-  \end{cases}
-  \]
-  因而
-  \[
-  Q(p)=\frac{ECR}{p(CLRp^2+Lp+R)},
-  \qquad
-  I(p)=\frac{E(CRp+1)}{p(CLRp^2+Lp+R)}.
-  \]
-  记
-  \[
-  \Delta=\sqrt{L(L-4CR^2)},
-  \qquad
-  \lambda_\pm=\frac{L\pm\Delta}{2CLR}.
-  \]
-  反演后得到
-  \[
-  q(t)=CE\left[
-  1+\frac{L-\Delta}{2\Delta}\ee^{-\lambda_+t}
-  -\frac{L+\Delta}{2\Delta}\ee^{-\lambda_-t}
-  \right],
-  \]
-  \[
-  i(t)=\frac ER\left[
-  1+\frac{L-2CR^2-\Delta}{2\Delta}\ee^{-\lambda_+t}
-  -\frac{L-2CR^2+\Delta}{2\Delta}\ee^{-\lambda_-t}
-  \right].
-  \]
-
-  \item 两边作拉普拉斯变换，并且使用卷积定理，可以得到 \[ F(p) + 2F(p)\frac{p}{p^2+1} = \frac{9}{p-2} \]由此解得 \(F(p)=\dfrac{9(p^2+1)}{(p-2)(p+1)^2}\)，作反演变换可以得到 \(f(t)=(4-6t)\ee^{-t}+5\ee^{2t}\)。
+\item 取元件参数 $R,L,C>0$，设 \(q\) 为电容电荷、\(i\) 为干路电流。基尔霍夫定律给出
+\[
+E=\frac{q}{C}+Li',\qquad \frac{q}{C}=R(i-q').
+\]
+利用 \(i(0)=q(0)=0\) 作 Laplace 变换并消去 \(Q(p)\)，得到
+\[
+\frac{E}{p}=\frac{Q(p)}{C}+LpI(p),\qquad
+\frac{Q(p)}{C}=R[I(p)-pQ(p)],\qquad
+I(p)=\frac{E(CRp+1)}{p(CLRp^2+Lp+R)}.
+\]
+记 \(a=1/(2CR)\)、\(\beta^2=1/(CL)-a^2\)，则
+\[
+I(p)=\frac{E}{R}\left[\frac{1}{p}-\frac{p+a}{(p+a)^2+\beta^2}
++\left(\frac{R}{L}-a\right)\frac{1}{(p+a)^2+\beta^2}\right].
+\]
+定义
+\[
+(C_\beta(t),S_\beta(t))=
+\begin{cases}
+(\cos\beta t,\ \sin(\beta t)/\beta),&\beta^2>0,\\
+(1,t),&\beta^2=0,\\
+(\cosh\kappa t,\ \sinh(\kappa t)/\kappa),\quad \kappa=\sqrt{-\beta^2},&\beta^2<0.
+\end{cases}
+\]
+因此欠阻尼、临界阻尼及过阻尼三种情形统一为
+\[
+i(t)=\frac{E}{R}\left[1-\ee^{-at}C_\beta(t)
++\left(\frac{R}{L}-a\right)\ee^{-at}S_\beta(t)\right].
+\]
+\item 由卷积定理，
+\[
+F(p)\left(1+\frac{2p}{p^2+1}\right)=\frac{9}{p-2},\qquad
+F(p)=\frac{9(p^2+1)}{(p-2)(p+1)^2}
+=\frac{5}{p-2}+\frac{4}{p+1}-\frac{6}{(p+1)^2}.
+\]
+逐项反演得 \(f(t)=5\ee^{2t}+(4-6t)\ee^{-t}\)。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
 利用 Laplace 变换，求解下列常微分方程边值问题：
-\[ \dv[2]{y}{x}-k^2 y(x)=\delta(x-x'),\quad x>0,\ k>0,\ x'>0, \] \[ y'(0)=0,\ \bigl.y\bigr|_{x\to\infty}=0 \]
+\[ \frac{\dd^2 y}{\dd x^2}-k^2 y(x)=\delta(x-x'),\quad x>0,\ k>0,\ x'>0, \] \[ y'(0)=0,\ \bigl.y\bigr|_{x\to\infty}=0 \]
 \begin{solution}
-对等式两边作拉普拉斯变换，可以得到 \[ p^2 Y(p) - p y(0)-k^2 Y(p)= \ee^{-p x'} \]因此有 \(Y(p)=\dfrac{\ee^{-p x'}+p y(0)}{p^2-k^2}\)。故对其反演可以得到，\[ y(x)= \frac{\eta(x-x')}{k}\sinh\bigl(k(x-x')\bigr) + y(0)\cosh(k x) \]当 \(x\to\infty\) 时，若 \(y(x)\) 有界，则有 \(\dfrac{\ee^{-k x'}}{k}+y(0)=0\)，因此有 \(y(0)=-\dfrac{\ee^{-k x'}}{k}\)，代入可以得到 \[ y(x)=\frac1k\Bigl(\eta(x-x')\sinh(k(x-x'))-\ee^{-k x'}\cosh(k x)\Bigr) = \begin{cases} -\dfrac1k \ee^{-k x'}\cosh(k x) & x<x',\\[2mm] -\dfrac1k \cosh(k x') \ee^{-k x} & x>x' \end{cases} \]
+记 $Y(p)=\mathcal{L}_x\{y\}=\int_0^\infty y(x)\ee^{-px}\dd x$，$\eta$ 为单位阶跃函数。使用 $y'(0)=0$，得到
+\[
+(p^2-k^2)Y(p)=\ee^{-px'}+py(0).
+\]
+先在 $\Re p>k$ 反演，
+\[
+y(x)=\frac{1}{k}\eta(x-x')\sinh(k(x-x'))+y(0)\cosh(kx).
+\]
+$x\to\infty$ 时增长项 $\ee^{kx}$ 的系数为
+$[\ee^{-kx'}/k+y(0)]/2$，边界条件要求它为零，故
+$y(0)=-\ee^{-kx'}/k$。整理得
+\[
+\boxed{y(x)=-\frac{1}{k}\ee^{-kx_>}\cosh(kx_<)},
+\qquad x_<=\min(x,x'),\quad x_>=\max(x,x').
+\]
+该式在 $x=x'$ 连续，且导数跳跃为 $1$，所以满足题给的点源强度。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{32\baselineskip}\fi
 \begin{question}
-求下列常微分方程初值问题相应的Green函数:
-\[ \begin{cases} \dfrac{d^2x}{dt^2} - k^2 x(t)= f(t) & t>0,\ k>0,\\ x(0)= x_0,\ \bigl.\dfrac{dx}{dt}\bigr|_{t=0}=v_0 & \text{其中 }x_0\text{ 和 }v_0\text{ 是已知常数} \end{cases} \]
+设 $f$ 连续。求下列初值问题的因果 Green 函数，并写出满足初值的解：
+\[ \begin{cases} \dfrac{\dd^2x}{\dd t^2} - k^2 x(t)= f(t) & t>0,\ k>0,\\ x(0)= x_0,\ \bigl.\dfrac{\dd x}{\dd t}\bigr|_{t=0}=v_0 & \text{其中 }x_0\text{ 和 }v_0\text{ 是已知常数} \end{cases} \]
 \begin{solution}
-格林函数满足
+以 $\delta$ 表示 Dirac 分布，以 $\eta$ 表示单位阶跃函数。格林函数满足
 \[
-\dv[2]{G(t;\tau)}{t}-k^2G(t;\tau)=\delta(t-\tau),
+\frac{\dd^2 G(t;\tau)}{\dd t^2}-k^2G(t;\tau)=\delta(t-\tau),
 \qquad
 G(t;\tau)=G_t(t;\tau)=0\quad(t<\tau).
 \]
-因此可以得到 \(G(t;\tau) = \bigl(A \ee^{k(t-\tau)}+B \ee^{-k(t-\tau)}\bigr)\eta(t-\tau)\)。代入连续性及导数跳跃条件有 \[ \begin{cases} A+B=0,\\ k A - k B = 1 \end{cases} \]解得 \(A=\dfrac1{2k},\ B=-\dfrac1{2k}\)。故 \(G(t;\tau) = \dfrac1k\sinh\bigl(k(t-\tau)\bigr)\eta(t-\tau)\)。
+因此可以得到 \(G(t;\tau) = \bigl(A \ee^{k(t-\tau)}+B \ee^{-k(t-\tau)}\bigr)\eta(t-\tau)\)。代入连续性及导数跳跃条件有 \[ \begin{cases} A+B=0,\\ k A - k B = 1 \end{cases} \]解得 \(A=\dfrac{1}{2k},\ B=-\dfrac{1}{2k}\)。故 \(G(t;\tau) = \dfrac{1}{k}\sinh\bigl(k(t-\tau)\bigr)\eta(t-\tau)\)。
+非零初值由齐次解承担，故相应解为
+\[
+x(t)=x_0\cosh(kt)+\frac{v_0}{k}\sinh(kt)
++\int_0^t G(t;\tau)f(\tau)\dd\tau.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-求下列常微分方程边值问题相应的Green函数
+求下列边值问题的 Green 函数及相应解。第 (a) 问设 $f$ 连续且有界，第 (b) 问设 $a<b$、$f\in C([a,b])$，并讨论共振时的相容条件和全部解。
 
 \begin{enumerate}
   \item \[
-  \begin{cases} \dfrac{d^2y}{dx^2}-k^2 y(x)=f(x), & x>0,\ k>0,\\ \bigl.\dfrac{dy}{dx}\bigr|_{x=0}=v_0,\ \bigl.y(x)\bigr|_{x\to\infty}\text{有界}, & \text{其中 }v_0\text{ 是已知常数} \end{cases}
+  \begin{cases} \dfrac{\dd^2y}{\dd x^2}-k^2 y(x)=f(x), & x>0,\ k>0,\\ \bigl.\dfrac{\dd y}{\dd x}\bigr|_{x=0}=v_0,\ \bigl.y(x)\bigr|_{x\to\infty}\text{有界}, & \text{其中 }v_0\text{ 是已知常数} \end{cases}
   \]
   \item \[
-  \begin{cases} \dfrac{d^2y}{dx^2}+k^2 y(x)=f(x), & a<x<b,\ k>0,\\ y(a)=y_0,\ \bigl.\dfrac{dy}{dx}\bigr|_{x=b}=v_0, & \text{其中 }y_0,\ v_0\text{ 是已知常数} \end{cases}
+  \begin{cases} \dfrac{\dd^2y}{\dd x^2}+k^2 y(x)=f(x), & a<x<b,\ k>0,\\ y(a)=y_0,\ \bigl.\dfrac{\dd y}{\dd x}\bigr|_{x=b}=v_0, & \text{其中 }y_0,\ v_0\text{ 是已知常数} \end{cases}
   \]
 \end{enumerate}
 
 \begin{solution}
 \begin{enumerate}
-  \item 格林函数 \(G(x;s)\) 满足 \[ \dv[2]{G(x;s)}{x} - k^2 G(x;s)=\delta(x-s),\quad \bigl.\dv{G(x;s)}{x}\bigr|_{x=0}=0,\quad \bigl.G(x;s)\bigr|_{x\to\infty}\text{有界} \]对于 \(x<s\) 的部分，我们可以轻松给出解 \(G(x;s)=A\cosh(k x)\)。而对于 \(x>s\) 的部分，设解为 \(G(x;s)=B \ee^{k x}+C \ee^{-k x}\)，由于函数有界，故 \(B=0\)，因此代入 \(x=s\) 处连续性条件，可以得到 \[ \begin{cases} A\cosh(k s)= C \ee^{-k s},\\ -C k \ee^{-k s} - A k\sinh(k s) = 1 \end{cases} \]解得 \[ \begin{cases} A=-\dfrac1k \ee^{-k s},\\ C=-\dfrac1k\cosh(k s) \end{cases} \]故我们解得 \[ G(x;s)=\begin{cases} -\dfrac1k \ee^{-k s}\cosh(k x) & 0<x<s,\\[2mm] -\dfrac1k \cosh(k s) \ee^{-k x} & x>s \end{cases} \]
+  \item 格林函数 \(G(x;s)\) 满足 \[ \frac{\dd^2 G(x;s)}{\dd x^2} - k^2 G(x;s)=\delta(x-s),\quad \bigl.\frac{\dd G(x;s)}{\dd x}\bigr|_{x=0}=0,\quad \bigl.G(x;s)\bigr|_{x\to\infty}\text{有界} \]对于 \(x<s\) 的部分，取 \(G(x;s)=A\cosh(k x)\)。而对于 \(x>s\) 的部分，设解为 \(G(x;s)=B \ee^{k x}+C \ee^{-k x}\)，由于函数有界，故 \(B=0\)，因此代入 \(x=s\) 处连续性条件，可以得到 \[ \begin{cases} A\cosh(k s)= C \ee^{-k s},\\ -C k \ee^{-k s} - A k\sinh(k s) = 1 \end{cases} \]解得 \[ \begin{cases} A=-\dfrac{1}{k} \ee^{-k s},\\ C=-\dfrac{1}{k}\cosh(k s) \end{cases} \]故 \[ G(x;s)=\begin{cases} -\dfrac{1}{k} \ee^{-k s}\cosh(k x) & 0<x<s,\\[2mm] -\dfrac{1}{k} \cosh(k s) \ee^{-k x} & x>s \end{cases} \]
+
+  相应解为
+  \[
+  y(x)=-\frac{v_0}{k}\ee^{-kx}+\int_0^\infty G(x;s)f(s)\,\dd s.
+  \]
+  为检验无穷区间的积分，按 $s=x$ 分段可得
+\[
+\begin{aligned}
+\int_0^\infty|G(x;s)|\,\dd s
+&=\frac{\ee^{-kx}}{k}\int_0^x\cosh(ks)\,\dd s
+ +\frac{\cosh(kx)}{k}\int_x^\infty\ee^{-ks}\,\dd s\\
+&=\frac{\ee^{-kx}}{k^2}[\sinh(kx)+\cosh(kx)]=\frac{1}{k^2}.
+\end{aligned}
+\]
+故对题设的有界 $f$，积分绝对收敛，
+  并满足 $|y(x)|\le |v_0|/k+\|f\|_\infty/k^2$。两解之差只能为 $A\cosh(kx)$，有界性迫使 $A=0$，故解唯一。
 
   \item 格林函数 \(G(x;s)\) 满足
   \[
-  \dv[2]{G(x;s)}{x}+k^2G(x;s)=\delta(x-s),
+  \frac{\dd^2 G(x;s)}{\dd x^2}+k^2G(x;s)=\delta(x-s),
   \quad G(a;s)=0,\quad G_x(b;s)=0.
   \]
   当 \(a<x<s\) 时取 \(G=A\sin(k(x-a))\)，当 \(s<x<b\) 时取
@@ -377,99 +509,70 @@ G(t;\tau)=G_t(t;\tau)=0\quad(t<\tau).
   因而
   \[
   G(x;s)=
-  -\frac{\sin(k(x_<-a))\cos(k(x_>-b))}
-  {k\cos(k(b-a))},
+  -\frac{\sin(k(x_<-a))\cos(k(x_>-b))}{k\cos(k(b-a))},
   \]
   其中 \(x_<=\min(x,s)\)、\(x_>=\max(x,s)\)。当
   \(\cos(k(b-a))=0\) 时，齐次边值问题存在非零解，通常的 Green
-  函数不存在。
+  函数不存在。记 \(L=b-a\)。非共振时还需加上满足非齐次边界的齐次解
+  \[
+  y_b(x)=y_0\cos(k(x-a))+
+  \frac{v_0+ky_0\sin(kL)}{k\cos(kL)}\sin(k(x-a)),
+  \]
+  即 \(y=y_b+\int_a^bG(x;s)f(s)\dd s\)。共振时，乘以 \(\phi(x)=\sin(k(x-a))\) 并积分，Green 恒等式给出必要的相容条件
+  \[
+  \int_a^b\sin(k(x-a))f(x)\dd x=ky_0+v_0\sin(kL).
+  \]
+  该条件也充分：此时可取
+  \[
+  y(x)=y_0\cos(k(x-a))+C\sin(k(x-a))
+  +\frac{1}{k}\int_a^x\sin(k(x-s))f(s)\,\dd s.
+  \]
+  它满足左端边值；在 $\cos(kL)=0$ 时，利用
+  $\cos(k(b-s))=\sin(kL)\sin(k(s-a))$，右端导数条件恰化为上述相容条件。
+  因而 $C$ 可任取；不满足相容条件时无解。
 \end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{14\baselineskip}
 \begin{question}
-分别用下列三种方法求解常微分方程初值问题：
+设 $k>0$，$A,B$ 为给定初值，$f$ 连续且至多指数增长。求解
+\[
+\frac{\dd^2 y}{\dd t^2}-k^2y=f(t)\quad(t>0),\qquad
+ y(0)=A,\quad y'(0)=B.
+\]
+分别采用下列三种方法：
 \begin{enumerate}
   \item 常数变易法；
-  \item 利用 Laplace 变换；
-  \item Green 函数方法。
+  \item Laplace 变换；
+  \item Green 函数。
 \end{enumerate}
-\[ \dv[2]{y(t)}{t} - k^2 y(t)=f(t),\quad t>0,\ k>0, \] \[ y(0)=A,\ \bigl.\dv{y(t)}{t}\bigr|_{t=0}=B \]
 \begin{solution}
-\textbf{常数变易法}\par
-
-考察齐次方程 \(\dfrac{d^2y}{dt^2}=k^2 y,\ y(0)=A,\ \bigl.\dfrac{dy}{dt}\bigr|_{t=0}=B\)，有 \(y(t)=A\cosh(k t)+\dfrac{B}{k}\sinh(k t)\)。对于非齐次方程，设 \(y(t)=A\cosh(k t)+\dfrac{B}{k}\sinh(k t) + u(t) \ee^{k t}\)，则有 \[ \dv[2]{u}{t}+2k\dv{u}{t}=f(t) \ee^{-k t},\quad u(0)=0,\quad \bigl.\dv{u}{t}\bigr|_{t=0}=0 \]即有 \[ \dv{}{t}\bigl[\ee^{2k t}\dv{u}{t}\bigr]=f(t) \ee^{k t}\ \Rightarrow\ u(t)=\int_0^t \ee^{-2k t_1}\Bigl(\int_0^{t_1} f(t_2) \ee^{k t_2}\dd{t}_2\Bigr)\dd{t}_1 \]改变积分顺序，有
-\begin{center}
-\begin{tikzpicture}[scale=0.8]
-  \draw[->] (0,0) -- (3.5,0) node[right] {$t_1$};
-  \draw[->] (0,0) -- (0,3.5) node[above] {$t_2$};
-  \draw[thick] (0,0) -- (2.5,2.5);
-  \draw[thick,fill=black!10] (0,0) -- (2.5,2.5) -- (2.5,0) -- cycle;
-  \node at (2.5,0) [below] {$t$};
-  \node at (0,2.5) [left] {$t$};
-  \node at (1.25,1.25) {$\mathcal{D}$};
-\end{tikzpicture}
-\end{center}
-
-改变积分次序，可得
+齐次初值解为 \(y_h=A\cosh(kt)+(B/k)\sinh(kt)\)。下面求零初值的受迫部分 \(y_p\)。
+\begin{enumerate}
+\item 常数变易法：设 \(y_p=c_1(t)\ee^{kt}+c_2(t)\ee^{-kt}\)，并取
 \[
-u(t) = \int_0^t f(t_2)\,\ee^{k t_2}\Bigl(\int_{t_2}^t \ee^{-2k t_1}\dd{t}_1\Bigr)\dd{t}_2
-= \frac{1}{2k}\int_0^t f(t_2)\bigl(\ee^{-k t_2}-\ee^{k(t_2-2t)}\bigr)\dd{t}_2.
+c_1'\ee^{kt}+c_2'\ee^{-kt}=0,\qquad
+kc_1'\ee^{kt}-kc_2'\ee^{-kt}=f(t).
 \]
-因此原方程的解为
+由此 \(c_1'=f\ee^{-kt}/(2k)\)、\(c_2'=-f\ee^{kt}/(2k)\)。取 \(c_1(0)=c_2(0)=0\) 并积分，得
+\(y_p=k^{-1}\int_0^t\sinh(k(t-\tau))f(\tau)\dd\tau\)。
+\item Laplace 变换：定义 $\mathcal{L}\{g\}(p)=\int_0^\infty g(t)\ee^{-pt}\dd t$（$\Re p$ 足够大），记 $F=\mathcal{L}\{f\}$、$Y=\mathcal{L}\{y\}$，则
+\[
+(p^2-k^2)Y(p)=pA+B+F(p).
+\]
+利用 \(\mathcal{L}^{-1}\{p/(p^2-k^2)\}=\cosh(kt)\)、
+\(\mathcal{L}^{-1}\{1/(p^2-k^2)\}=\sinh(kt)/k\) 及卷积定理，反演即得同一受迫积分。
+\item Green 函数：记 $\eta$ 为单位阶跃函数。因果性要求 \(G(t,\tau)=0\) 于 \(t<\tau\)；在 \(t=\tau\) 处连续且 \(G_t(\tau+0,\tau)-G_t(\tau-0,\tau)=1\)。因此
+\[
+G(t,\tau)=\frac{\sinh(k(t-\tau))}{k}\eta(t-\tau),\qquad
+y_p(t)=\int_0^\infty G(t,\tau)f(\tau)\dd\tau.
+\]
+\end{enumerate}
+三种方法均给出
 \[
 y(t)=A\cosh(kt)+\frac{B}{k}\sinh(kt)
-+\frac1k\int_0^t\sinh\bigl(k(t-\tau)\bigr)f(\tau)\dd{\tau}.
-\]
-
-\textbf{Laplace 变换}\par
-
-记 \(Y(s)=\mathcal{L}\{y\}(s)\)、\(F(s)=\mathcal{L}\{f\}(s)\)。
-对方程作 Laplace 变换，得到
-\[
-s^2Y(s)-sA-B-k^2Y(s)=F(s),
-\]
-即
-\[
-Y(s)=\frac{sA+B}{s^2-k^2}+\frac{F(s)}{s^2-k^2}.
-\]
-由
-\[
-\mathcal{L}^{-1}\!\left\{\frac{s}{s^2-k^2}\right\}=\cosh(kt),
-\qquad
-\mathcal{L}^{-1}\!\left\{\frac{1}{s^2-k^2}\right\}
-=\frac1k\sinh(kt),
-\]
-以及卷积定理，得到
-\[
-y(t)=A\cosh(kt)+\frac{B}{k}\sinh(kt)
-+\frac1k\int_0^t\sinh\bigl(k(t-\tau)\bigr)f(\tau)\dd{\tau}.
-\]
-
-\textbf{Green 函数方法}\par
-
-取满足零初值条件的推迟 Green 函数
-\[
-G(t,\tau)=\frac1k\sinh\bigl(k(t-\tau)\bigr)H(t-\tau).
-\]
-它满足
-\[
-\left(\pdv[2]{}{t}-k^2\right)G(t,\tau)=\delta(t-\tau),
-\qquad
-G(0,\tau)=\left.\pdv{G(t,\tau)}{t}\right|_{t=0}=0.
-\]
-齐次初值所对应的解为
-\[
-y_{\mathrm h}(t)=A\cosh(kt)+\frac{B}{k}\sinh(kt).
-\]
-因此
-\[
-\begin{aligned}
-y(t)
-&=y_{\mathrm h}(t)+\int_0^\infty G(t,\tau)f(\tau)\dd{\tau}\\
-&=A\cosh(kt)+\frac{B}{k}\sinh(kt)
-  +\frac1k\int_0^t\sinh\bigl(k(t-\tau)\bigr)f(\tau)\dd{\tau}.
-\end{aligned}
++\frac{1}{k}\int_0^t\sinh(k(t-\tau))f(\tau)\dd\tau.
 \]
 \end{solution}
 \end{question}

@@ -1,32 +1,59 @@
-﻿\heading{热学-EX-免修考-22秋}
+\heading{热学-EX-免修考-22秋}
 
-\textbf{一、简答题（扫描件可辨认部分）}
+\Needspace{7\baselineskip}
 
 \begin{question}
-在热物理学中，根据组成系统的粒子的内禀属性和遵守的统计规律，微观粒子可以分为哪几类？写出这些系统中的微观粒子按能量的分布规律的表达式，并说明 Maxwell 速率分布为什么可看作平衡态经典理想气体的实际分布律。
+\begin{enumerate}
+\item 对通常三维空间中的粒子，按内禀自旋与交换统计分为哪两类？
+\item 写出温度 $T>0$ 下玻色、费米和经典稀薄气体的平均能级占据数。
+\item 从最概然分布说明，为什么麦克斯韦速度及速率分布可以描述平衡态经典理想气体中实际测得的分布。
+\end{enumerate}
 \begin{solution}
-可分为经典粒子、玻色子和费米子。能级 $\varepsilon_i$、简并度 $g_i$ 的平均占有数为
+\begin{enumerate}
+\item 整数自旋粒子为玻色子，服从玻色统计；半整数自旋粒子为费米子，服从费米统计。麦克斯韦--玻尔兹曼统计是量子交换效应可忽略时的经典稀薄极限。
+\item 用整数 $i$ 标记单粒子能级，$\varepsilon_i$ 为其能量，$g_i$ 为简并度，$\mu$ 为化学势；$\bar n_i$ 表示该能级全部简并态的平均总占据数，则
 \[
-\bar n_i^{\rm MB}=g_i \ee^{(\mu-\varepsilon_i)/(k_BT)},\qquad
-\bar n_i^{\rm BE}=\frac{g_i}{\ee^{(\varepsilon_i-\mu)/(k_BT)}-1},\qquad
-\bar n_i^{\rm FD}=\frac{g_i}{\ee^{(\varepsilon_i-\mu)/(k_BT)}+1}.
+\bar n_i^{\mathrm{BE}}=\frac{g_i}{\ee^{(\varepsilon_i-\mu)/(\kB T)}-1},\qquad
+\bar n_i^{\mathrm{FD}}=\frac{g_i}{\ee^{(\varepsilon_i-\mu)/(\kB T)}+1},\qquad
+\bar n_i^{\mathrm{MB}}=g_i\ee^{(\mu-\varepsilon_i)/(\kB T)}.
 \]
-经典稀薄极限下，速度分布为
+玻色气体的化学势不高于最低单粒子能量；经典近似要求各单粒子态的平均占据远小于一。
+\item 记 $N_i$ 为第 $i$ 个能级中的粒子数，$N$ 为总粒子数，$U$ 为总能量。经典粒子在各能级的分配数为
+$W=N!\prod_i g_i^{N_i}/N_i!$。对满足 $N_i\gg1$ 的宏观能量区间，用斯特林公式 $\ln N_i!=N_i\ln N_i-N_i+O(\ln N_i)$。引入约束乘子 $\alpha,\beta$，在
+$\sum_iN_i=N$、$\sum_iN_i\varepsilon_i=U$ 的约束下令
 \[
-f(\mathbf v)=n\left(\frac{m}{2\pi k_BT}\right)^{3/2}\ee^{-mv^2/(2k_BT)},
+\frac{\partial}{\partial N_i}
+\left(\ln W-\alpha\sum_jN_j-\beta\sum_jN_j\varepsilon_j\right)=0,
 \]
-速率分布为
+得 $\ln(g_i/N_i)=\alpha+\beta\varepsilon_i$，即
+$N_i=g_i\ee^{-\alpha-\beta\varepsilon_i}$。
+约束切空间中的二次变分为 $\delta^2\ln W=-\sum_i(\delta N_i)^2/N_i<0$，故驻点确为最大值。记 $V$ 为体积、$S$ 为熵；在固定 $N,V$ 下改变约束能量 $U$，最优值的变化为 $\dd\ln W_{\max}=\beta\dd U$；
+结合 $S=\kB\ln W_{\max}$ 和 $(\partial S/\partial U)_{V,N}=1/T$，得 $\beta=1/(\kB T)$。
+记分子质量为 $m$，速度为 $\mathbf{v}$，速率为 $v=|\mathbf{v}|$；$f(\mathbf{v})$ 和 $f_v(v)$ 分别为速度与速率概率密度。对平动能 $mv^2/2$，利用三个高斯积分归一化后
 \[
-f(v)=4\pi n\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2\ee^{-mv^2/(2k_BT)}.
+f(\mathbf{v})=\left(\frac{m}{2\pi \kB T}\right)^{3/2}\ee^{-mv^2/(2\kB T)},\qquad
+f_v(v)=4\pi v^2\left(\frac{m}{2\pi \kB T}\right)^{3/2}\ee^{-mv^2/(2\kB T)}.
 \]
-由于宏观系统 $N$ 极大，最概然分布附近相对涨落为 $O(N^{-1/2})$，故实际观测分布与最概然分布一致。
+速率密度中的 $4\pi v^2$ 来自速度空间球壳测度。若一个固定速度区间的概率为 $q\in(0,1)$，独立取样 $N$ 次的计数 $N_q$ 满足
+$\langle N_q\rangle=Nq$、$\Var N_q=Nq(1-q)$。
+当 $Nq\gg1$ 时，相对标准差为 $\sqrt{(1-q)/(Nq)}$，随样本量增大而缩小。
+这说明足够多粒子的实际速度频率集中在上面的平衡分布附近；稀少尾部仍可能有明显相对涨落。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-一定量的气体先经过等体过程使温度升高一倍，再经等温过程使体积膨胀到原来的两倍。求末态的黏度 $\eta$、热导率 $\kappa$、扩散系数 $D$ 和平均自由程 $\bar\lambda$ 分别为初态的多少倍。
+$T_0>0$ 为初温，下标 $0$ 表示初态；模型限于稀薄气体及经典充分激发温区。
+一定量的稀薄硬球气体（碰撞截面和分子热容均不随温度变化）先经过等体过程使绝对温度由 $T_0$ 升至 $2T_0$，再经等温过程使体积膨胀到原来的两倍。求末态的黏度 $\eta$、热导率 $\kappa$、扩散系数 $D$ 和平均自由程 $\bar\lambda$ 分别为初态的多少倍。
 \begin{solution}
-末态 $T=2T_0$、$n=n_0/2$。稀薄气体中
+以 $n_0,n$ 表示初、末态数密度，$\bar v$ 为平均速率。末态 $T=2T_0$、$n=n_0/2$。记分子质量为 $m$、每分子定容热容为 $c_V$，碰撞截面为常量 $\sigma_c$。
+动量、能量和粒子数输运的平均自由程估计分别给出
+\[
+\eta\sim\frac{1}{3}nm\bar v\bar\lambda,\qquad
+\kappa\sim\frac{1}{3}nc_V\bar v\bar\lambda,\qquad
+D\sim\frac{1}{3}\bar v\bar\lambda.
+\]
+由 $\bar\lambda=1/(\sqrt2n\sigma_c)$、$\bar v\propto\sqrt T$ 及热容不变，得到
 \[
 \eta\propto\sqrt T,
 \qquad \kappa\propto\sqrt T,
@@ -53,13 +80,13 @@ f(v)=4\pi n\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2\ee^{-mv^2/(2k_BT)}.
 \qquad
 \kappa_T=\frac{\nu RT}{p^2V},
 \]
-其中 $n,\nu,a,R$ 为正的常量。试确定该气体系统的状态方程。
+其中 $n>0$ 为无量纲指数，$\nu>0$ 为固定物质的量，$R$ 为摩尔气体常量；$a>0$ 的单位为 $\mathrm{m^3\,K^{n}\,mol^{-1}}$。取 $p,T,V>0$，假定关系在所考察的连通状态域内成立。求状态方程的一般形式，并说明如何用一个参考状态确定积分常量。
 \begin{solution}
 由定义
 \[
-\alpha=\frac1V\left(\frac{\partial V}{\partial T}\right)_p,
+\alpha=\frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_p,
 \qquad
-\kappa_T=-\frac1V\left(\frac{\partial V}{\partial p}\right)_T,
+\kappa_T=-\frac{1}{V}\left(\frac{\partial V}{\partial p}\right)_T,
 \]
 得
 \[
@@ -71,15 +98,11 @@ f(v)=4\pi n\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2\ee^{-mv^2/(2k_BT)}.
 \[
 V=-\frac{\nu a}{T^n}+\frac{\nu RT}{p}+f(p),
 \]
-对 $p$ 积分得
-\[
-V=\frac{\nu RT}{p}+g(T).
-\]
-合并得
+再代入 $p$ 偏导式得 $f'(p)=0$，故
 \[
 V=C-\frac{\nu a}{T^n}+\frac{\nu RT}{p},
 \]
-即
+其中 $C$ 的量纲为体积。给定域内参考状态 $(p_0,V_0,T_0)$ 后，有 $C=V_0+\nu a/T_0^n-\nu RT_0/p_0$。于是
 \[
 p\left(V-C+\frac{\nu a}{T^n}\right)=\nu RT.
 \]
@@ -87,31 +110,47 @@ p\left(V-C+\frac{\nu a}{T^n}\right)=\nu RT.
 \end{question}
 
 \begin{question}
-假定组成一质量为 $M$ 的星体的物质可以近似为单原子分子理想气体，试确定其在过程方程
+取温度 $T>0$；过程常量 $a_0$ 的单位为 $\mathrm{m^3\,Pa^{5/6}}$。
+以固定质量 $M$、摩尔质量 $\mu$ 的单原子理想气体作为星体物质的简化热力学模型，不把自引力势能计入气体内能，试确定其在过程方程
 \[
 V=\frac{a_0}{p^{5/6}}
 \]
-中的比热容，并说明它与宇宙不会陷入热寂的联系。
+（其中 $a_0>0$ 为常量）所确定的单位质量过程热容，并判断这一过程热容能否推出宇宙不会陷入热寂，说明理由。该过程为准静态过程，气体只作可逆体积功。
 \begin{solution}
-设物质的量为 $\nu=M/\mu$。由 $pV=\nu RT$ 与 $V=a_0p^{-5/6}$，知 $p\propto T^6$、$V\propto T^{-5}$，所以 $dV/dT=-5V/T$。单原子理想气体 $U=3\nu RT/2$，故
+以 $\delta Q$ 表示气体吸收的微量热，第一定律为 $\delta Q=\dd U+p\dd V$；$U$ 为气体内能。定义总过程热容 $C=\delta Q/\dd T$、单位质量过程热容 $c=C/M$。
+设摩尔质量为 $\mu$，物质的量 $\nu=M/\mu$。由 $pV=\nu RT$ 与
+$V=a_0p^{-5/6}$ 得 $T\propto p^{1/6}$、$V\propto T^{-5}$，即
+$\dd V/\dd T=-5V/T$。因此
 \[
-C=\frac{\delta Q}{dT}=\frac{dU+p\,dV}{dT}
-=\frac32\nu R-5\nu R=-\frac72\nu R.
+C=\frac{\delta Q}{\dd T}
+=\frac{3}{2}\nu R+p\frac{\dd V}{\dd T}
+=-\frac{7}{2}\nu R,
+\qquad\boxed{c=\frac{C}{M}=-\frac{7R}{2\mu}}.
 \]
-该过程热容为负，体现了自引力系统的典型负热容：放出能量时反而升温，吸收能量时可能降温。因此引力体系不趋向简单的均匀热平衡，这也是“热寂”图像在有引力系统中不能直接套用的原因之一。
 
+
+负过程热容意味着此路径中放热伴随升温，但由路径热容不能推出宇宙永不热寂。
+宇宙的长期演化还取决于引力、膨胀及可用自由能；给定的过程关系不足以确定宇宙的最终状态。
 \end{solution}
 \end{question}
 
 \begin{question}
-一级相变的主要特征有哪些？二级相变与一级相变的主要差别有哪些？对有序无序相变，序参量大小和对称性高低有什么关系？超导相变和水的沸腾分别如何用对称性语言描述？
+\begin{enumerate}
+\item 比较一级相变和连续相变的热力学特征。
+\item 在通常的对称性破缺型有序--无序相变中，序参量与对称性有何关系？
+\item 分别用对称性语言讨论金属的正常态到超导态转变以及水的沸腾。
+\end{enumerate}
 \begin{solution}
-一级相变有潜热，熵、体积等热力学势的一阶导数发生跳变，并有相共存和滞后。二级相变无潜热，一阶导数连续，但热容、压缩系数、膨胀系数等二阶导数不连续或发散。高对称相通常序参量为零，低对称相序参量非零。正常金属到超导相是超导序参量出现的对称性破缺过程。水的沸腾是液气一级相变，严格说不属于典型的对称性破缺相变；若按有序度类比，从液体到气体可视作更接近对称性恢复。
+\begin{enumerate}
+\item 一级相变时吉布斯自由能连续而至少一个一阶导数发生跳变；气液相变表现为熵、体积跃变及潜热，并可出现平衡相共存。连续相变的一阶导数连续、无潜热；热容、压缩率等响应量可出现非解析异常，如跃变、尖点或发散。
+\item 高对称相的序参量为零，低对称相中序参量非零。非零序参量选定一种有序结构，其保持不变的对称变换构成原对称群的子群。
+\item 超导态出现宏观相干的配对序参量，在通常平均场描述中称为全局相位对称性破缺；局域规范变换是描述冗余。普通液体和气体具有相同的空间对称性，水的沸腾不属于上述对称性恢复型相变。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-证明液体的表面内能密度 $u_S$ 可由液体的表面张力系数 $\sigma$ 及温度 $T$ 表示为
+取单组分平面界面，忽略吸附与曲率效应，选表面过剩粒子数为零的分界面，并假定固定温度下表面张力不显含总面积。证明液体的表面内能密度 $u_S$ 可由液体的表面张力系数 $\sigma$ 及温度 $T$ 表示为
 \[
 u_S=\sigma-T\left(\frac{\partial\sigma}{\partial T}\right)_{A_S},
 \]
@@ -126,239 +165,135 @@ F_S=\sigma A_S.
 S_S=-\left(\frac{\partial F_S}{\partial T}\right)_{A_S}
 =-A_S\left(\frac{\partial\sigma}{\partial T}\right)_{A_S}.
 \]
-表面内能 $U_S=F_S+TS_S$，因此
-\[
-U_S=A_S\left[\sigma-T\left(\frac{\partial\sigma}{\partial T}\right)_{A_S}\right].
-\]
-两边除以表面积即得
+由 $U_S=F_S+TS_S$ 并除以面积，即得
 \[
 u_S=\sigma-T\left(\frac{\partial\sigma}{\partial T}\right)_{A_S}.
 \]
 \end{solution}
 \end{question}
 
-\textbf{二、计算题（扫描件手写提纲可辨认部分）}
+\par\Needspace{7\baselineskip}
+
 
 \begin{question}
-验证 Maxwell 速率分布。设通过检测装置观测到的速率分布会因粒子通量而按速率加权。
-
-(1) 说明检测到的速率分布应为
-\[
-F_M(v)=\frac{v f(v)}{\bar v}.
-\]
-
-(2) 若检测缝宽或几何线度 $d$ 不可忽略，给出应如何修正测量到的分布。
+各向同性平衡气体的体相速率密度为 $f(v)$、平均速率为 $\bar v$。用小孔逸出并经窄角准直的分子束测量速率，准直接受度不依赖速率，可忽略残余角展宽。
+\begin{enumerate}
+\item 证明分子束中的速率密度为 $F_M(v)=vf(v)/\bar v$。
+\item 飞行时间装置的标称距离为 $L$，实际起点沿束轴均匀分布于 $\xi\in[-d/2,d/2]$，其中 $0<d<2L$，且 $\xi$ 与速率独立。飞行时间为 $\tau=(L-\xi)/v$，仪器报告速率 $V=L/\tau$。求条件响应密度 $W_d(V\mid v)$ 和实测速率密度。
+\end{enumerate}
 \begin{solution}
-Maxwell 速率分布 $f(v)$ 是容器内分子按速率的数目分布。穿过小孔或到达探测器的分子通量与法向速度成正比；对各向同性气体，固定速率 $v$ 的分子到达探测器的权重与 $v$ 成正比。因此通量加权后的速率分布为
+$v>0$ 为真实速率，$u$ 为归一化积分中的速率变量；$\theta$ 是速度与孔外法线的夹角，$\dd\Omega$ 为立体角元。
+\begin{enumerate}
+\item 速率区间 $\dd v$ 内、入射角为 $\theta$ 的通量正比于
+$v\cos\theta f(v)\dd v\dd\Omega$。角接受度不依赖速率，角积分为同一常数，归一化后
 \[
-F_M(v)=Cvf(v).
+\boxed{F_M(v)=\frac{vf(v)}{\int_0^\infty u f(u)\dd u}=\frac{vf(v)}{\bar v}.}
 \]
-归一化条件 $\int_0^\infty F_M(v)\,dv=1$ 给出 $C=1/\bar v$，故
+\item 由 $V=Lv/(L-\xi)$ 得 $\xi=L-Lv/V$，故
+$|\dd\xi/\dd V|=Lv/V^2$。于是
 \[
-F_M(v)=\frac{v f(v)}{\bar v}.
+W_d(V\mid v)=\begin{cases}
+\dfrac{Lv}{d\,V^2},&\dfrac{Lv}{L+d/2}\le V\le\dfrac{Lv}{L-d/2},\\[3pt]
+0,&\text{其他}.
+\end{cases}
 \]
-若几何线度 $d$ 不可忽略，探测器不会选择单一速率，而是对一个速率窗口取平均。若名义速率为 $V$，由装置几何确定的分辨宽度为 $\Delta V(d)$，则应写为卷积或窗口平均
+记上述区间的两端为 $V_{\min}$、$V_{\max}$，则
 \[
-F_M^{(d)}(V)=\int_0^\infty W_d(V,v)\frac{v f(v)}{\bar v}\,dv,
-\qquad
-\int_0^\infty W_d(V,v)\,dV=1.
+\int_0^\infty W_d(V\mid v)\dd V
+=\frac{Lv}{d}\left(\frac{1}{V_{\min}}-\frac{1}{V_{\max}}\right)=1.
 \]
-窄缝近似下可用
+将条件密度按真实速率混合，得到
 \[
-F_M^{(d)}(V)\simeq\frac1{\Delta V}\int_{V-\Delta V/2}^{V+\Delta V/2}\frac{v f(v)}{\bar v}\,dv,
+\boxed{F_M^{(d)}(V)=\frac{L}{d\,V^2}
+\int_{V(1-d/(2L))}^{V(1+d/(2L))}vF_M(v)\,\dd v,\quad V>0.}
 \]
-其中 $\Delta V$ 由飞行距离、转速或缝宽等具体参数决定；当 $d\to0$ 时回到 $F_M(V)=Vf(V)/\bar v$。
-\ansmath{F_M(v)=\frac{v f(v)}{\bar v},\qquad F_M^{(d)}=W_d*\left(\frac{v f(v)}{\bar v}\right)}
+当 $d\to0$ 时，积分区间缩至 $v=V$，上式趋于 $F_M(V)$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-肥皂泡问题。已知表面张力系数 $\sigma$ 和外界压强 $p_0$。
-
-(1) 求半径为 $R$ 时泡内气压 $p$；
-
-(2) 使泡表面带电量 $q$ 后，求新半径 $R'$ 满足的方程；
-
-(3) 说明为什么 $R'>R$。
+忽略膜厚，泡内外的介电常数均近似取真空介电常数 $\epsilon_0$。球形肥皂泡的两个表面具有相同且恒定的表面张力系数 $\sigma>0$，外界压强为 $p_0>0$。泡内为固定粒子数的理想气体，初始半径为 $R$。缓慢充电时保持温度不变，电荷均匀分布，气泡保持完整球形。
+\begin{enumerate}
+\item 求初始泡内压强 $p$。
+\item 当表面总电荷为 $q\ne0$ 时，求新平衡半径 $R'$ 满足的方程。
+\item 证明 $R'>R$。
+\end{enumerate}
 \begin{solution}
-肥皂泡有内、外两个表面，Laplace 压强差为
+\begin{enumerate}
+\item 肥皂泡有两个表面，表面自由能为 $F_S=8\pi\sigma R^2$。
+在定温的虚位移中，$\dd V=4\pi R^2\dd R$，故增加体积所需克服的表面压强为
+$\partial F_S/\partial V=4\sigma/R$。平衡时即有 $\boxed{p=p_0+4\sigma/R}$。
+\item 以 $r$ 为距球心的距离，球外径向电场大小为 $E(r)=q/(4\pi\epsilon_0r^2)$，球内为零。
+对某个给定总电荷 $q$，静电场能和它产生的向外压力为
 \[
-p-p_0=\frac{4\sigma}{R},
+U_e=\int_{R'}^\infty\frac{\epsilon_0E(r)^2}{2}\,4\pi r^2\dd r
+=\frac{q^2}{8\pi\epsilon_0R'},\qquad
+p_e=-\left(\frac{\partial U_e}{\partial V}\right)_q
+=\frac{q^2}{32\pi^2\epsilon_0R'^4}.
 \]
-所以
+以 $p^{\prime}$ 表示充电后的泡内压强、$V=4\pi (R^{\prime})^3/3$ 表示泡体积。由等温且粒子数不变，得 $p'R'^3=pR^3$，力平衡给出
 \[
-p=p_0+\frac{4\sigma}{R}.
+\boxed{\left(p_0+\frac{4\sigma}{R}\right)\frac{R^3}{R'^3}-p_0
++\frac{q^2}{32\pi^2\epsilon_0R'^4}=\frac{4\sigma}{R'}}.
 \]
-若带电后电荷均匀分布在半径 $R'$ 的球面上，电场产生的向外电压力为
+\item 将等温方程乘以 $R'^4$，记 $A=pR^3>0$，得
 \[
-p_e=\frac{\sigma_\ee^{2}}{2\varepsilon_0}
-=\frac{q^2}{32\pi^2\varepsilon_0 R'^4}.
+p_0R'^4+4\sigma R'^3-AR'=\frac{q^2}{32\pi^2\epsilon_0}.
 \]
-若泡内气体物质的量不变且过程等温，则
-\[
-p_{\rm in}'R'^3=pR^3.
-\]
-力学平衡为“气体压强差 $+$ 电压力 $=$ 表面张力压强”，即
-\[
-p_{\rm in}'-p_0+p_e=\frac{4\sigma}{R'}.
-\]
-代入 $p=p_0+4\sigma/R$ 得 $R'$ 的方程
-\[
-\left(p_0+\frac{4\sigma}{R}\right)\frac{R^3}{R'^3}-p_0
-+\frac{q^2}{32\pi^2\varepsilon_0R'^4}
-=\frac{4\sigma}{R'}.
-\]
-带电产生额外向外压力。若仍取 $R'=R$，原来的气体压强差已与表面张力平衡，再加上电压力后向外力过大，故泡会膨胀，平衡半径满足 $R'>R$。
+对 $0<R'\le R$，左端为 $R'[p_0R'^3+4\sigma R'^2-A]\le0$，而 $q\ne0$ 时右端为正，故任何球形平衡解都满足 $R'>R$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
+$R=8.31446\,\mathrm{J\,mol^{-1}K^{-1}}$ 为摩尔气体常数；高度 $z$ 从海平面竖直向上计，$T$ 为气团温度、$p$ 为局地压强。
 地球上有很多雪山，常年积雪不化的最低海拔高度称为雪线高度。
 假设常温下水蒸气的凝结热近似为常量
 $\lambda_{\mathrm{vp}}=2.4\times10^6\ \mathrm{J/kg}$，
-大气中水蒸气的摩尔浓度随温度的变化率近似为常量
-$\dfrac{\mathrm{d}c_{\mathrm{vp}}}{\mathrm{d}T}
+大气中水蒸气的摩尔分数随温度的变化率近似为常量
+$\dfrac{\dd{c}_{\mathrm{vp}}}{\dd{T}}
 =3.1\times10^{-4}\ \mathrm{K^{-1}}$，
-海平面上大气的温度为 $27^\circ\mathrm{C}$，试确定雪线高度。
+海平面温度为 $300.15\,\mathrm{K}$。用湿绝热上升模型估算 $273.15\,\mathrm{K}$ 等温面的高度，将其近似作为雪线。取湿空气摩尔定压热容 $7R/2$、平均摩尔质量 $0.029\,\mathrm{kg\,mol^{-1}}$、水的摩尔质量 $0.018\,\mathrm{kg\,mol^{-1}}$，$g=9.8\,\mathrm{m\,s^{-2}}$，忽略凝结导致的总摩尔数变化。
 \begin{solution}
-设近地面大气可看作理想气体。考虑一湿空气微团绝热上升，
-微团与外界无热交换，但内部水蒸气可凝结释放潜热。
-由热力学第一定律，
+以 $1\,\mathrm{mol}$ 湿空气为基准。
+令 $C_{p,m}$ 表示湿空气摩尔定压热容，$\bar\mu$ 为平均摩尔质量，$\mu_{\mathrm{vp}}$ 为水的摩尔质量；$c_{\mathrm{vp}}$ 表示仍处于气相的水摩尔分数，则降温凝结时 $\dd c_{\mathrm{vp}}<0$，释放潜热为
+$-\lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}\dd c_{\mathrm{vp}}$。第一定律给出
 \[
-\delta Q = C_{p,m}\,\mathrm{d}T - V\,\mathrm{d}p
-+ \lambda_{\mathrm{vp}}\,\mathrm{d}m_{\mathrm{vp}} = 0,
+C_{p,m}\dd T-\frac{RT}{p}\dd p
+=-\lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}\dd c_{\mathrm{vp}}.
 \]
-其中 $C_{p,m}$ 为空气的定压摩尔热容，$\mathrm{d}m_{\mathrm{vp}}$ 为温度降低
-$\mathrm{d}T$ 时微团内凝结的水蒸气质量。
-
-水蒸气的质量可写为 $m_{\mathrm{vp}} = \mu_{\mathrm{vp}} N c_{\mathrm{vp}}$，
-其中 $\mu_{\mathrm{vp}}$ 是水蒸气摩尔质量，$N$ 是微团的总物质的量（不变），
-$c_{\mathrm{vp}}$ 是水蒸气摩尔浓度。因此
+由静力平衡 $\dd p=-p\bar\mu g\dd z/(RT)$ 得
 \[
-\mathrm{d}m_{\mathrm{vp}} = \mu_{\mathrm{vp}} N\,\mathrm{d}c_{\mathrm{vp}}.
+\left(C_{p,m}+\lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}\frac{\dd c_{\mathrm{vp}}}{\dd T}\right)\dd T
+=-\bar\mu g\dd z.
 \]
-
-代入第一定律并利用理想气体状态方程 $V = NRT/p$，得
+将 $273.15\,\mathrm{K}$ 等温高度近似作雪线，取
+$C_{p,m}=7R/2$、$\bar\mu=0.029\,\mathrm{kg/mol}$、
+$\mu_{\mathrm{vp}}=0.018\,\mathrm{kg/mol}$、$g=9.8\,\mathrm{m/s^2}$，则
 \[
-C_{p,m}\,\mathrm{d}T - \frac{NRT}{p}\,\mathrm{d}p
-+ \lambda_{\mathrm{vp}}\mu_{\mathrm{vp}} N\,\mathrm{d}c_{\mathrm{vp}} = 0.
+\boxed{z=\frac{27\,[7R/2+(2.4\times10^6)(0.018)(3.1\times10^{-4})]}{0.029\times9.8}\,\mathrm{m}\simeq4.0\times10^3\,\mathrm{m}}.
 \]
 
-除以 $N$（每摩尔形式）：
-\[
-C_{p,m}\,\mathrm{d}T - \frac{RT}{p}\,\mathrm{d}p
-+ \lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}\,\mathrm{d}c_{\mathrm{vp}} = 0.
-\]
-
-由静力平衡条件 $\mathrm{d}p = -\rho g\,\mathrm{d}z$ 及理想气体
-$\rho = p\bar\mu/(RT)$（$\bar\mu$ 为空气平均摩尔质量），得
-\[
-\frac{\mathrm{d}p}{\mathrm{d}z} = -\frac{p\bar\mu g}{RT}.
-\]
-
-将 $\mathrm{d}p$ 代入，并利用题给 $\mathrm{d}c_{\mathrm{vp}}/\mathrm{d}T$ 为常量，
-将 $\mathrm{d}c_{\mathrm{vp}} = \dfrac{\mathrm{d}c_{\mathrm{vp}}}{\mathrm{d}T}\,\mathrm{d}T$ 代入：
-\[
-C_{p,m}\,\mathrm{d}T
-- \frac{RT}{p}\!\left(-\frac{p\bar\mu g}{RT}\,\mathrm{d}z\right)
-+ \lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}\frac{\mathrm{d}c_{\mathrm{vp}}}{\mathrm{d}T}\,\mathrm{d}T = 0.
-\]
-
-整理得
-\[
-\left(C_{p,m} + \lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}
-\frac{\mathrm{d}c_{\mathrm{vp}}}{\mathrm{d}T}\right)
-\frac{\mathrm{d}T}{\mathrm{d}z} = -\bar\mu g,
-\]
-
-于是湿绝热直减率为
-\[
-\frac{\mathrm{d}T}{\mathrm{d}z}
-= -\frac{\bar\mu g}
-{C_{p,m} + \lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}
-\dfrac{\mathrm{d}c_{\mathrm{vp}}}{\mathrm{d}T}}.
-\]
-
-从海平面 $z=0$（温度 $T_0$）到雪线高度 $z_{\text{雪线}}$（温度 $T_{\text{雪线}}$），
-上式右端各项均为常量，可直接积分：
-\[
-\int_{T_0}^{T_{\text{雪线}}} \mathrm{d}T
-= -\frac{\bar\mu g}
-{C_{p,m} + \lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}
-\dfrac{\mathrm{d}c_{\mathrm{vp}}}{\mathrm{d}T}}
-\int_0^{z_{\text{雪线}}} \mathrm{d}z,
-\]
-
-即
-\[
-T_{\text{雪线}} - T_0
-= -\frac{\bar\mu g}
-{C_{p,m} + \lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}
-\dfrac{\mathrm{d}c_{\mathrm{vp}}}{\mathrm{d}T}}
-\,z_{\text{雪线}}.
-\]
-
-因此
-\[
-z_{\text{雪线}}
-= \frac{(T_0 - T_{\text{雪线}})
-\bigl(
-C_{p,m} + \lambda_{\mathrm{vp}}\mu_{\mathrm{vp}}
-\dfrac{\mathrm{d}c_{\mathrm{vp}}}{\mathrm{d}T}
-\bigr)}
-{\bar\mu g}.
-\]
-
-海平面温度 $T_0 = 27^\circ\mathrm{C} = 300.15\ \mathrm{K}$，
-雪线温度即冰点 $T_{\text{雪线}} = 0^\circ\mathrm{C} = 273.15\ \mathrm{K}$。
-代入数据
-\[
-\begin{aligned}
-C_{p,m} &= \frac{7}{2}R = 29.085\ \mathrm{J/(mol\cdot K)},\\[2pt]
-\bar\mu &= 29\times10^{-3}\ \mathrm{kg/mol},\\[2pt]
-\mu_{\mathrm{vp}} &= 18\times10^{-3}\ \mathrm{kg/mol},\\[2pt]
-\frac{\mathrm{d}c_{\mathrm{vp}}}{\mathrm{d}T}
-        &= 3.1\times10^{-4}\ \mathrm{K^{-1}},\\[2pt]
-g &= 9.8\ \mathrm{m/s^2},
-\end{aligned}
-\]
-
-得
-\[
-z_{\text{雪线}} \approx 4.0\times10^3\ \mathrm{m}.
-\]
 \end{solution}
 \end{question}
 
 
 \begin{question}
-二级相变中，证明 Ehrenfest 关系
+对摩尔体积 $v$，定义 $\alpha=v^{-1}(\partial v/\partial T)_p$、$\kappa_T=-v^{-1}(\partial v/\partial p)_T$。
+考虑两相摩尔体积在转变线上连续、而体膨胀系数 $\alpha$ 和等温压缩系数 $\kappa_T$ 有有限跳跃的埃伦费斯特二级相变。以 $\Delta X=X_2-X_1$ 表示两侧极限之差，并假设 $\Delta\kappa_T\ne0$。证明关系
 \[
-\left(\frac{dp}{dT}\right)_{\rm tr}=\frac{\Delta\alpha}{\Delta\kappa_T}.
+\left(\frac{\dd p}{\dd T}\right)_{\mathrm{tr}}=\frac{\Delta\alpha}{\Delta\kappa_T}.
 \]
 \begin{solution}
-二级相变线上两相的体积相等且连续：$V_1=V_2$。沿相变线取微分，有
+沿转变线有 $v_1=v_2=v$，故 $\dd v_1=\dd v_2$。由定义，任一相满足
 \[
-dV_1=dV_2.
+\dd v=v\alpha\,\dd T-v\kappa_T\,\dd p.
 \]
-对任一相
+两相相减并约去 $v>0$，得 $\Delta\alpha\,\dd T=\Delta\kappa_T\,\dd p$。由题设 $\Delta\kappa_T\ne0$，
 \[
-dV=V\alpha\,dT-V\kappa_T\,dp.
-\]
-二级相变处 $V_1=V_2=V$，代入得
-\[
-V\alpha_1dT-V\kappa_{T1}dp
-=V\alpha_2dT-V\kappa_{T2}dp.
-\]
-整理为
-\[
-(\alpha_2-\alpha_1)dT=(\kappa_{T2}-\kappa_{T1})dp.
-\]
-因此
-\[
-\left(\frac{dp}{dT}\right)_{\rm tr}
-=\frac{\alpha_2-\alpha_1}{\kappa_{T2}-\kappa_{T1}}
-=\frac{\Delta\alpha}{\Delta\kappa_T}.
+\boxed{\left(\frac{\dd p}{\dd T}\right)_{\mathrm{tr}}
+=\frac{\Delta\alpha}{\Delta\kappa_T}}.
 \]
 \end{solution}
 \end{question}

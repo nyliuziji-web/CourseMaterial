@@ -1,0 +1,239 @@
+\heading{量子力学-wf-23秋-期中}
+
+\begin{question}
+一维谐振子
+\[
+  H={\frac{p^2}{2m}}+{\frac{m\omega^2x^2}{2}}.
+\]
+设 $m>0$ 为质量、$\omega>0$ 为角频率，初态为
+\[
+  \phi(x,0)=A\left(x+\sqrt{\frac{\hbar}{m\omega}}\right)^2
+  \exp\left(-{\frac{m\omega x^2}{2\hbar}}\right).
+\]
+\begin{enumerate}
+  \item 取 $A>0$，求归一化常数 $A$。
+  \item 测量能量的可能结果及概率。
+  \item 求 $\phi(x,t)$。
+  \item 求 $\langle x\rangle,\langle p\rangle,\langle x^2\rangle,\langle p^2\rangle$ 并检验不确定关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记
+\[
+  x=\sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger),\qquad
+  \psi_0(x)=\left({\frac{m\omega}{\pi\hbar}}\right)^{1/4}
+  \exp\left(-{\frac{m\omega x^2}{2\hbar}}\right).
+\]
+于是
+\[
+  \ket{\phi(0)}=A{\frac{\hbar}{2m\omega}}\left({\frac{\pi\hbar}{m\omega}}\right)^{1/4}
+  \left(\sqrt2\ket{2}+2\sqrt2\ket{1}+3\ket{0}\right).
+\]
+归一化给
+\[
+  A=\left({\frac{m\omega}{\pi\hbar}}\right)^{1/4}{\frac{2m\omega}{\hbar\sqrt{19}}}.
+\]
+初态为
+\[
+  \ket{\phi(0)}={\frac{1}{\sqrt{19}}}\left(\sqrt2\ket{2}+2\sqrt2\ket{1}+3\ket{0}\right).
+\]
+\item 测量能量的结果和概率为
+\[
+  {\frac{1}{2}}\hbar\omega:\ {\frac{9}{19}},\qquad
+  {\frac{3}{2}}\hbar\omega:\ {\frac{8}{19}},\qquad
+  {\frac{5}{2}}\hbar\omega:\ {\frac{2}{19}}.
+\]
+\item 时间演化为
+\[
+  \ket{\phi(t)}={\frac{\ee^{-\ii\omega t/2}}{\sqrt{19}}}
+  \left(\sqrt2\,\ee^{-2\ii\omega t}\ket{2}
+  +2\sqrt2\,\ee^{-\ii\omega t}\ket{1}+3\ket{0}\right).
+\]
+\item 初态的非零矩为
+$\langle a\rangle=10\sqrt2/19$、$\langle a^2\rangle=6/19$、$\langle a^\dagger a\rangle=12/19$。
+演化时前两者分别乘 $\ee^{-\ii\omega t},\ee^{-2\ii\omega t}$，因此
+\[
+  \langle x\rangle={\frac{20\sqrt2}{19}}\sqrt{\frac{\hbar}{2m\omega}}\cos\omega t,
+\]
+\[
+  \langle p\rangle=-{\frac{20\sqrt2}{19}}\sqrt{\frac{\hbar m\omega}{2}}\sin\omega t,
+\]
+\[
+  \langle x^2\rangle={\frac{\hbar}{2m\omega}}{\frac{43+12\cos2\omega t}{19}},
+  \qquad
+  \langle p^2\rangle={\frac{\hbar m\omega}{2}}{\frac{43-12\cos2\omega t}{19}}.
+\]
+因此
+\[
+  \boxed{\sigma_x^2\sigma_p^2=\frac{\hbar^2}{4}
+  \frac{417^2-172^2\cos^2(2\omega t)}{19^4}
+  \ge\frac{\hbar^2}{4}\frac{144305}{130321}>\frac{\hbar^2}{4}.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑
+\[
+  H={\frac{p^2}{2m}}+{\frac{\hbar^2}{2m}}\beta_1[\delta(x-L)+\delta(x+L)]
+  -{\frac{\hbar^2}{2m}}\beta_2\delta(x),
+\]
+$m>0$ 为粒子质量，$L>0$ 为两外侧点势间距的一半，$\beta_1,\beta_2>0$ 为逆长度参数。
+\begin{enumerate}
+  \item 对 $\beta_1L=2,\beta_2L=4$ 定性画出束缚态；后两问保留一般正参数。
+  \item 推导束缚态能量方程。
+  \item 判断出现束缚态的参数条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 束缚态能量写成 $E=-\hbar^2\kappa^2/(2m)$，$\kappa>0$。势能为偶函数，态可取偶或奇。奇态在 $x=0$ 为零，中央吸引 $\delta$ 不作用；两侧 $\delta$ 势为排斥，因此不存在奇束缚态。束缚态为中心尖峰的偶函数，两侧排斥势处导数向上跳变，阱外指数衰减。下图示 $\beta_1L=2,\beta_2L=4$ 的形状。
+\pyfig[0.80\linewidth]{figures/量子力学-wf-23秋-期中-fig01.pdf}{横轴为 $x/L$，纵轴按最大振幅缩放；竖虚线标记侧面排斥势。}
+\item 偶束缚态可写成
+\[
+  \psi(x)=\begin{cases}
+  A\ee^{\kappa |x|}+B\ee^{-\kappa |x|},& |x|<L,\\
+  C\ee^{-\kappa(|x|-L)},& |x|>L.
+  \end{cases}
+\]
+边界条件为
+\[
+  \psi'(+0)-\psi'(-0)=-\beta_2\psi(0),
+  \qquad
+  \psi'(\pm L^+)-\psi'(\pm L^-)=\beta_1\psi(\pm L).
+\]
+对偶态，内部解在 $x>0$ 为 $A\ee^{\kappa x}+B\ee^{-\kappa x}$，故 $x=0$ 处
+$\psi'(0^+)-\psi'(0^-)=2\kappa(A-B)$、$\psi(0)=A+B$，得
+\[
+  A={\frac{2\kappa-\beta_2}{\beta_2+2\kappa}}B.
+\]
+在 $x=L$ 处，连续性给出 $C=A\ee^{\kappa L}+B\ee^{-\kappa L}$，跳变条件给出
+\[
+  A\ee^{\kappa L}(2\kappa+\beta_1)+\beta_1 B\ee^{-\kappa L}=0.
+\]
+两式消去 $A,B$ 得
+\[
+  \ee^{2\kappa L}={\frac{\beta_1(\beta_2+2\kappa)}{(\beta_2-2\kappa)(\beta_1+2\kappa)}},\qquad 0<2\kappa<\beta_2.
+\]
+\item 奇束缚态已排除。偶态的存在性和唯一性由谱方程的单调性判定。
+把衰减解从 $x=L$ 向原点延拓，其负对数导数为
+\[
+ F(\kappa)=-\frac{\psi'(0^+)}{\psi(0)}
+ =\frac{\kappa\sinh\kappa L+(\kappa+\beta_1)\cosh\kappa L}{\cosh\kappa L+(1+\beta_1/\kappa)\sinh\kappa L}.
+\]
+取 $\psi(0)=1$，令 $\dot\psi=\partial_\kappa\psi$。在 $x\ne L$ 处，
+\[
+ \psi''=\kappa^2\psi,\qquad
+ \dot\psi''=\kappa^2\dot\psi+2\kappa\psi,\qquad
+ (\psi\dot\psi'-\psi'\dot\psi)'=2\kappa\psi^2.
+\]
+在 $L$ 处两函数的导数分别跳变 $\beta_1\psi$ 和 $\beta_1\dot\psi$，
+故括号内的 Wronskian 连续。无穷远衰减且 $\dot\psi(0)=0$，积分得
+\[
+ F'(\kappa)=-\dot\psi'(0)=2\kappa\int_0^\infty\psi(x)^2\dd{x}>0.
+\]
+又 $F(0)=\beta_1/(1+\beta_1L)$、$F(\kappa)\to\infty$，而中心条件为 $F(\kappa)=\beta_2/2$。
+因此存在束缚态当且仅当
+\[
+  L-{\frac{2}{\beta_2}}+{\frac{1}{\beta_1}}>0,
+  \qquad\text{即}\qquad
+  \beta_2>{\frac{2\beta_1}{1+\beta_1L}}.
+\]
+等号时为非归一化零能解，应排除。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+忽略氢核运动，电子质量为 $m>0$，电荷为 $-e$（$e>0$），定义 $a=4\pi\epsilon_0\hbar^2/(me^2)$。设轨道波函数
+\[
+  \psi(\mathbf{r})=A(x+y+z)\ee^{-r/2a}.
+\]
+\begin{enumerate}
+  \item 取 $A>0$，求归一化常数 $A$。
+  \item 求 $L_x,L_y,L_z$ 的期望。
+  \item 若电子自旋 $S=1/2$ 且总态为 $\psi(\mathbf{r})\ket{\downarrow}$，定义 $\mathbf{J}=\mathbf{L}+\mathbf{S}$。同时测量 $J^2,J_z$，求可能结果、概率和坍缩态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 交叉项在球面积分中为零，所以
+\[
+ 1=|A|^2\int r^2\ee^{-r/a}\dd^3r
+ =4\pi|A|^2\int_0^\infty r^4\ee^{-r/a}\dd r=96\pi a^5|A|^2.
+\]
+可取 $\boxed{A=1/(\sqrt{96\pi}\,a^{5/2})}$。
+\item 取上述实波函数。$\mathbf{L}=-\ii\hbar\mathbf{r}\times\nabla$ 的期望值既由厄米性为实，又由实波函数为纯虚，故
+$\boxed{\langle L_x\rangle=\langle L_y\rangle=\langle L_z\rangle=0}$。
+\item 以标准球谐函数相位取 $\ket{m}=\psi_{21m}$，轨道态为
+\[
+ \ket{\psi}=\frac{1}{\sqrt3}\left(-\ee^{-\ii\pi/4}\ket{1}+\ket{0}+\ee^{\ii\pi/4}\ket{-1}\right).
+\]
+从 $\ket{3/2,3/2}=\ket{1}\ket{\uparrow}$ 作用 $J_-$ 得到 $j=3/2$ 系数；各固定 $M$ 子空间中的正交补给出 $j=1/2$ 态。
+测量结果如下，表中各坍缩态已归一化（整体相位略去）：
+\[
+\begin{array}{c|c|l}
+ (J^2,J_z)&P&\text{坍缩态}\\\hline
+ (15\hbar^2/4,\hbar/2)&1/9&(\ket{1}\ket{\downarrow}+\sqrt2\ket{0}\ket{\uparrow})/\sqrt3\\
+ (3\hbar^2/4,\hbar/2)&2/9&(\sqrt2\ket{1}\ket{\downarrow}-\ket{0}\ket{\uparrow})/\sqrt3\\
+ (15\hbar^2/4,-\hbar/2)&2/9&(\sqrt2\ket{0}\ket{\downarrow}+\ket{-1}\ket{\uparrow})/\sqrt3\\
+ (3\hbar^2/4,-\hbar/2)&1/9&(\ket{0}\ket{\downarrow}-\sqrt2\ket{-1}\ket{\uparrow})/\sqrt3\\
+ (15\hbar^2/4,-3\hbar/2)&1/3&\ket{-1}\ket{\downarrow}
+\end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m$ 的粒子处于分段势
+\[
+ V(x)=
+ \begin{cases}
+ \frac{1}{2}m\omega^2x^2,&|x|<a,\\
+ V_0,&|x|\ge a,
+ \end{cases}
+ \qquad m,\omega,a,V_0>0.
+\]
+其中 $\omega$ 为阱内振动角频率，$a$ 为界面半宽，$V_0$ 为阱外势能。记 $\ell=\sqrt{\hbar/(m\omega)}$。作图时取 $a=3\ell$、$V_0=5\hbar\omega$；
+这组参数下最低三个本征态均为束缚态。推导谱方程时保留一般参数及 $E<V_0$。
+\begin{enumerate}
+ \item 定性画出基态、第一激发态、第二激发态波函数。
+ \item 写出阱内级数解的递推关系、阱外衰减解与边界匹配条件。
+ \item 说明与无限空间谐振子递推关系及能量量子化条件的联系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 势能 $V$ 为偶函数，本征态可按宇称分类：基态偶、无节点；第一激发态奇、在 $x=0$ 有一个节点；
+第二激发态偶、除中心外有一个节点对。三者在 $|x|<a$ 内近似谐振子形状，在 $|x|>a$ 内改为指数衰减。
+下图使用题设的 $a/\ell=3$、$V_0/(\hbar\omega)=5$，由分段势本身的数值本征态给出节点与尾部形状。
+\pyfig[\linewidth]{figures/量子力学-wf-23秋-期中-fig02.pdf}{虚线为势的分段位置；纵轴分别按最大振幅缩放。}
+\item 令 $\xi=x/\ell$、$\varepsilon=2E/(\hbar\omega)$，阱内方程为（撇号表示对 $\xi$ 求导）
+\[
+  \psi''+\left(\varepsilon-\xi^2\right)\psi=0 .
+\]
+取出渐近因子 $\ee^{-\xi^2/2}$，设 $\psi=\ee^{-\xi^2/2}\sum_j c_j\xi^j$，代入并比较 $\xi^j$ 的系数，得同宇称系数的两步递推
+\[
+  (j+2)(j+1)c_{j+2}=(2j+1-\varepsilon)c_j .
+\]
+偶宇称取 $c_1=0$，奇宇称取 $c_0=0$，剩余一个常数由归一化定。
+阱外 $|x|>a$ 势为常数 $V_0>E$，方程给出指数解
+\[
+  \psi_{\mathrm{out}}=D\ee^{-\kappa|x|}\quad\text{（偶态）},
+  \qquad
+  \kappa={\frac{\sqrt{2m\left(V_0-E\right)}}{\hbar}},
+\]
+奇态在 $x>a$ 取 $\ee^{-\kappa x}$、$x<-a$ 取 $-\ee^{\kappa x}$。在 $x=\pm a$ 处要求
+\[
+  \psi_{\mathrm{in}}(\pm a)=\psi_{\mathrm{out}}(\pm a),
+  \qquad
+  \psi'_{\mathrm{in}}(\pm a)=\psi'_{\mathrm{out}}(\pm a).
+\]
+导数均对物理坐标 $x$ 求取；消去 $D$ 得
+$\psi'_{\mathrm{in}}(a)=-\kappa\psi_{\mathrm{in}}(a)$，与递推式共同确定 $E$。
+\item 递推式与无限空间谐振子的递推式相同。
+对于无限空间谐振子，无穷远处的可归一化性要求级数在某个阶数 $n$ 截断，
+从而 $2n+1-\varepsilon=0$，得到 $E=(n+\tfrac{1}{2})\hbar\omega$。
+有限内区的级数无须截断；由界面匹配确定的束缚能级一般不等间距，阱外保留指数尾部。
+\end{enumerate}
+\end{solution}
+\end{question}

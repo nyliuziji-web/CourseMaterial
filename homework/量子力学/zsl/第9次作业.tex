@@ -1,0 +1,359 @@
+\heading{第9次作业}
+
+\begin{question}
+设质量为 $\mu>0$ 的粒子在一维空间 $x\in\mathbb{R}$ 中运动，势能为
+\[
+V(x)=-\frac{g}{|x|},\qquad g>0,\qquad [g]=\text{能量}\times\text{长度}.
+\]
+对应的哈密顿算符在 $x\ne0$ 处为
+\[
+H=-\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd x^2}-\frac{g}{|x|}.
+\]
+取左右半轴 Dirichlet 自伴算符的直和；原点边界条件为
+\[
+\psi(0^+)=\psi(0^-)=0.
+\]
+求束缚态能级及归一化波函数，并给出连续谱及相应的广义本征函数。
+\begin{solution}
+记库仑长度 $a=\hbar^2/(\mu g)$。先考虑 $x>0$ 上的束缚态 $E<0$。设
+\[
+\kappa=\frac{\sqrt{-2\mu E}}{\hbar}>0,
+\qquad \rho=2\kappa x,
+\qquad \lambda=\frac{1}{\kappa a}.
+\]
+定态薛定谔方程化为
+\[
+-\frac{\hbar^2}{2\mu}\psi''-\frac{g}{x}\psi=E\psi
+\quad\Longleftrightarrow\quad
+\frac{\dd^2\psi}{\dd\rho^2}
++\left(-\frac{1}{4}+\frac{\lambda}{\rho}\right)\psi=0.
+\]
+原点处的 Dirichlet 条件要求 $\psi=O(\rho)$，无穷远的可积性要求指数衰减。令
+$\psi(\rho)=\rho\ee^{-\rho/2}F(\rho)$，代入得
+\[
+\rho F''+(2-\rho)F'+(\lambda-1)F=0.
+\]
+将 $F=\sum_{s=0}^\infty c_s\rho^s$ 代入，得到
+\[
+ c_{s+1}=\frac{s+1-\lambda}{(s+1)(s+2)}c_s,
+ \qquad
+ c_s=c_0\frac{(1-\lambda)_s}{(2)_s\,s!},
+\]
+其中 $(b)_s=b(b+1)\cdots(b+s-1)$、$(b)_0=1$。
+这就是原点解析解 ${}_1F_1(1-\lambda;2;\rho)$。
+若级数不终止，其系数在充分大 $s$ 后同号，且
+$c_s\sim c_0/[\Gamma(1-\lambda)s!s^{1+\lambda}]$，
+因而 $F$ 含 $\ee^\rho\rho^{-1-\lambda}$ 的增长支，使
+$\psi\sim\ee^{\rho/2}\rho^{-\lambda}$ 不可积。只有级数终止，即
+\[
+1-\lambda=-(n-1),\qquad n=1,2,\ldots,
+\]
+才有正则且衰减的束缚态。此时 $F$ 正比于广义 Laguerre 多项式
+$L_{n-1}^{1}(\rho)$，于是
+\[
+\kappa_n=\frac{1}{na},\qquad
+\boxed{E_n=-\frac{\mu g^2}{2\hbar^2n^2}\quad(n=1,2,\ldots).}
+\]
+以 $L_j^\alpha$ 表示由 Rodrigues 公式
+$L_j^\alpha=\ee^\rho\rho^{-\alpha}(\dd^j/\dd\rho^j)(\ee^{-\rho}\rho^{j+\alpha})/j!$ 定义的多项式。
+分部积分 $j$ 次，得到正交范数
+\[
+\int_0^\infty\ee^{-\rho}\rho^\alpha L_j^\alpha L_k^\alpha\,\dd\rho
+=\frac{\Gamma(j+\alpha+1)}{j!}\delta_{jk}.
+\]
+在递推式
+$\rho L_j^\alpha=(2j+\alpha+1)L_j^\alpha-(j+1)L_{j+1}^\alpha-(j+\alpha)L_{j-1}^\alpha$
+两侧乘 $\ee^{-\rho}\rho^\alpha L_j^\alpha$ 积分，交叉项均消失，故
+\[
+\int_0^\infty\ee^{-\rho}\rho^{\alpha+1}(L_j^\alpha)^2\,\dd\rho
+=(2j+\alpha+1)\frac{\Gamma(j+\alpha+1)}{j!}.
+\]
+取 $j=n-1,\alpha=1$ 得 $2n^2$；结合 $\dd r=na\,\dd\rho/2$，
+得到归一化的半轴本征函数
+\[
+\boxed{
+u_n(r)=\frac{1}{\sqrt{n^3a}}\,
+\frac{2r}{na}\,\ee^{-r/(na)}
+L_{n-1}^{1}\!\left(\frac{2r}{na}\right),\qquad r>0.}
+\]
+在所选自伴域下，左右半轴互不耦合，因而可分别取
+\[
+\psi_{n,R}(x)=\begin{cases}u_n(x),&x>0,\\0,&x<0,\end{cases}
+\qquad
+\psi_{n,L}(x)=\begin{cases}0,&x>0,\\u_n(-x),&x<0.\end{cases}
+\]
+二者正交归一，同一 $E_n$ 有二重简并。
+
+连续谱对应 $E=\hbar^2k^2/(2\mu)>0$。置 $\xi=k|x|$，则每一半轴上的方程为
+\[
+\frac{\dd^2\psi}{\dd\xi^2}
++\left(1+\frac{2}{ka\xi}\right)\psi=0.
+\]
+相应的原点正则解为 $F_0(-1/(ka),k|x|)$，其中 Coulomb 波函数 $F_0(\eta,\xi)$ 满足
+$u''+[1-2\eta/\xi]u=0$、$u(0)=0$，并在无穷远具有单位振幅的正弦型渐近式。令 $\Theta(x)=1$（$x>0$）、$0$（$x<0$），原点取值不影响态。按 $\delta(k-k')$ 归一化，两个独立的广义本征态为
+\[
+\psi_{k,R}(x)=\sqrt{\frac{2}{\pi}}\,\Theta(x)F_0\!\left(-\frac{1}{ka},kx\right),\qquad
+\psi_{k,L}(x)=\sqrt{\frac{2}{\pi}}\,\Theta(-x)F_0\!\left(-\frac{1}{ka},-kx\right).
+\]
+故连续谱为 $[0,+\infty)$，其重数为 $2$。
+\end{solution}
+\end{question}
+
+\begin{question}
+设质量为 $\mu>0$ 的粒子在 $\mathbb{R}^2$ 中运动，势能为
+\[
+V(x,y)=-\frac{g}{\sqrt{x^2+y^2}},\qquad g>0.
+\]
+$g$ 的量纲为能量乘长度。径向波函数在 $r\to0$ 时取正则解，特别是在 $m=0$ 通道排除 $\ln r$ 奇异项。求束缚态能级、归一化波函数和能级简并度，并给出连续谱。
+\begin{solution}
+记 $a=\hbar^2/(\mu g)$。在极坐标 $x=r\cos\varphi$、$y=r\sin\varphi$ 中，
+\[
+\nabla^2=\frac{\partial^2}{\partial r^2}
++\frac{1}{r}\frac{\partial}{\partial r}
++\frac{1}{r^2}\frac{\partial^2}{\partial\varphi^2}.
+\]
+取 $\psi(r,\varphi)=R_m(r)\ee^{\ii m\varphi}/\sqrt{2\pi}$。角向波函数的单值性给出 $m\in\mathbb{Z}$，定态方程化为
+\[
+R_m''+\frac{1}{r}R_m'+\left[\frac{2\mu E}{\hbar^2}
++\frac{2}{ar}-\frac{m^2}{r^2}\right]R_m=0.
+\]
+对于 $E<0$，令 $\kappa=\sqrt{-2\mu E}/\hbar$、$\rho=2\kappa r$、
+$\ell=|m|$、$\lambda=1/(\kappa a)$，则
+\[
+\frac{\dd^2R_m}{\dd\rho^2}
++\frac{1}{\rho}\frac{\dd R_m}{\dd\rho}
++\left(-\frac{1}{4}+\frac{\lambda}{\rho}-\frac{\ell^2}{\rho^2}\right)R_m=0.
+\]
+按题设在原点取正则解，并在无穷远要求平方可积。令
+$R_m(\rho)=\rho^{\ell}\ee^{-\rho/2}F(\rho)$，代入后整理得到
+\[
+\rho F''+(2\ell+1-\rho)F'
++\left(\lambda-\ell-\frac{1}{2}\right)F=0.
+\]
+设 $F=\sum_{s\ge0}c_s\rho^s$，系数满足
+\[
+ c_{s+1}=\frac{s+\ell+1/2-\lambda}{(s+1)(s+2\ell+1)}c_s.
+\]
+故原点解析解为 ${}_1F_1(\ell+\tfrac{1}{2}-\lambda;2\ell+1;\rho)$。
+未终止的级数含 $\ee^\rho\rho^{-\ell-1/2-\lambda}$ 的增长支；
+乘回 $\rho^\ell\ee^{-\rho/2}$ 后，径向波函数仍指数增长。
+因此可积性要求级数终止，即
+\[
+\ell+\frac{1}{2}-\lambda=-n_r,
+\qquad n_r=0,1,2,\ldots.
+\]
+定义广义 Laguerre 多项式
+\[
+ L_j^\alpha(\rho)=\frac{\ee^\rho\rho^{-\alpha}}{j!}\frac{\dd^j}{\dd\rho^j}(\ee^{-\rho}\rho^{j+\alpha}),\quad
+ j=0,1,\ldots,\quad\alpha>-1,
+\]
+于是 $F$ 化为 $L_{n_r}^{2\ell}(\rho)$，而
+\[
+\kappa=\frac{1}{a(n_r+\ell+1/2)},\qquad
+\boxed{E_{n_r,m}=-\frac{\mu g^2}{2\hbar^2(n_r+|m|+1/2)^2}.}
+\]
+径向归一化要求 $\int_0^\infty |R_m(r)|^2r\dd r=1$。
+令 $j=n_r$、$\alpha=2\ell$，将递推式
+\[
+ \rho L_j^\alpha=(2j+\alpha+1)L_j^\alpha
+ -(j+1)L_{j+1}^\alpha-(j+\alpha)L_{j-1}^\alpha
+\]
+乘以 $\ee^{-\rho}\rho^\alpha L_j^\alpha$ 后积分。
+由 Laguerre 正交关系，两交叉项消失，对角范数为 $\Gamma(j+\alpha+1)/j!$，从而
+\[
+\int_0^\infty\ee^{-\rho}\rho^{2\ell+1}
+\bigl[L_{n_r}^{2\ell}(\rho)\bigr]^2\dd\rho
+=(2n_r+2\ell+1)\frac{\Gamma(n_r+2\ell+1)}{n_r!}
+\]
+及 $r\dd r=\rho\dd\rho/(4\kappa^2)$，得到
+\[
+\boxed{\begin{aligned}
+\psi_{n_r,m}(r,\varphi)
+={}&\frac{2\kappa}{\sqrt{2\pi}}
+\sqrt{\frac{n_r!}{(2n_r+2|m|+1)\Gamma(n_r+2|m|+1)}}\\[-1pt]
+&\times(2\kappa r)^{|m|}\ee^{-\kappa r}
+L_{n_r}^{2|m|}(2\kappa r)\,\ee^{\ii m\varphi},
+\qquad \kappa=\frac{1}{a(n_r+|m|+1/2)}.
+\end{aligned}}
+\]
+令 $N=n_r+|m|=0,1,2,\ldots$，能量只依赖于 $N$：
+\[
+\boxed{E_N=-\frac{\mu g^2}{2\hbar^2(N+1/2)^2},
+\qquad d_N=2N+1.}
+\]
+确实，给定 $N$，允许 $m=0,\pm1,\ldots,\pm N$，相应 $n_r=N-|m|$；因此简并度为 $2N+1$。
+对于 $E=\hbar^2 k^2/(2\mu)>0$，令 $u(r)=\sqrt r\,R_m(r)$、$\xi=kr$，则
+\[
+\frac{\dd^2u}{\dd\xi^2}
++\left[1+\frac{2}{ka\xi}
+-\frac{m^2-1/4}{\xi^2}\right]u=0.
+\]
+故正则连续态的径向部分可取
+\[
+R_{k,m}(r)\propto\frac{1}{\sqrt r}\,
+F_{|m|-1/2}\!\left(-\frac{1}{ka},kr\right),
+\qquad E>0,
+\]
+其中 $F_{\ell}(\eta,\xi)$ 是满足 $u''+[1-2\eta/\xi-\ell(\ell+1)/\xi^2]u=0$ 的正则 Coulomb 函数。二维氢原子的能谱因此由上述离散负能级及 $E\ge0$ 的连续谱组成。
+\end{solution}
+\end{question}
+
+\begin{question}
+设质量为 $M>0$、角频率为 $\omega>0$ 的各向同性三维谐振子满足
+$H=\mathbf{p}^2/(2M)+M\omega^2r^2/2$。记球坐标归一化本征函数为 $U_{n\ell m}(r,\theta,\varphi)$，其中 $n=n_x+n_y+n_z$ 为总激发量，采用通常的球谐函数相位约定。利用一维谐振子的本征函数表示式，求
+\begin{enumerate}
+\item $U_{2,0,0}(r,\theta,\varphi)$；
+\item $U_{2,2,0}(r,\theta,\varphi)$。
+\end{enumerate}
+\begin{solution}
+记 $\alpha=M\omega/\hbar$。一维谐振子的归一化波函数中，所需的两个是
+\[
+\phi_0(s)=\left(\frac{\alpha}{\pi}\right)^{1/4}\ee^{-\alpha s^2/2},\qquad
+\phi_2(s)=\left(\frac{\alpha}{\pi}\right)^{1/4}
+\frac{2\alpha s^2-1}{\sqrt2}\ee^{-\alpha s^2/2}.
+\]
+三维波函数是三个一维函数的乘积。总激发量 $n=2$ 的三个正交态记为
+\[
+\Phi_{200}=\phi_2(x)\phi_0(y)\phi_0(z),\quad
+\Phi_{020}=\phi_0(x)\phi_2(y)\phi_0(z),\quad
+\Phi_{002}=\phi_0(x)\phi_0(y)\phi_2(z).
+\]
+
+\begin{enumerate}
+\item 取球对称、归一化的线性组合
+$U_{2,0,0}=(\Phi_{200}+\Phi_{020}+\Phi_{002})/\sqrt3$。
+利用 $x^2+y^2+z^2=r^2$，得到
+\[
+\boxed{U_{2,0,0}(r,\theta,\varphi)=
+\left(\frac{\alpha}{\pi}\right)^{3/4}
+\frac{2\alpha r^2-3}{\sqrt6}\ee^{-\alpha r^2/2}.}
+\]
+其角向部分与 $Y_{00}=1/\sqrt{4\pi}$ 成正比，故 $\ell=m=0$。
+\item 取沿 $z$ 轴轴对称、与前一态正交的归一化组合
+\begin{align*}
+U_{2,2,0}
+&=\frac{2\Phi_{002}-\Phi_{200}-\Phi_{020}}{\sqrt6}\\
+&=\left(\frac{\alpha}{\pi}\right)^{3/4}
+\frac{\alpha(2z^2-x^2-y^2)}{\sqrt3}\ee^{-\alpha r^2/2}.
+\end{align*}
+因为 $2z^2-x^2-y^2=r^2(3\cos^2\theta-1)$，所以
+\[
+\boxed{U_{2,2,0}(r,\theta,\varphi)=
+\left(\frac{\alpha}{\pi}\right)^{3/4}
+\frac{\alpha r^2}{\sqrt3}(3\cos^2\theta-1)
+\ee^{-\alpha r^2/2}.}
+\]
+多项式 $2z^2-x^2-y^2$ 是二次齐次调和多项式，因为 $\nabla^2(2z^2-x^2-y^2)=0$；其角向部分正比于
+$Y_{20}=\sqrt{5/(16\pi)}(3\cos^2\theta-1)$，因此 $\ell=2,m=0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{18\baselineskip}\fi
+\begin{question}
+设质量为 $M>0$、电荷为实数 $q\ne0$ 的无自旋粒子在均匀磁场 $\mathbf{B}=(0,0,B)$（$B>0$）中运动，
+$H=(-\ii\hbar\nabla-q\mathbf{A})^2/(2M)$。取横向空间为 $\mathbb{R}^2$，沿 $z$ 方向采用长度为 $L>0$ 的周期边界条件；第一种规范中的 $y$ 方向平面波按 $\delta(k_y-k_y')$ 归一化。分别对以下矢势求定态波函数及能谱：
+\begin{enumerate}
+\item $\mathbf{A}=(0,xB,0)$；
+\item $\mathbf{A}=(-yB,xB,0)/2$。
+\end{enumerate}
+\begin{solution}
+记回旋频率 $\omega_c=|qB|/M$、磁长 $\ell_B=\sqrt{\hbar/|qB|}$。
+\begin{enumerate}
+\item 对 $\mathbf{A}_L=(0,Bx,0)$，有
+\[
+H_L=\frac{p_x^2}{2M}+\frac{(p_y-qBx)^2}{2M}+\frac{p_z^2}{2M}.
+\]
+因为 $[H_L,p_y]=[H_L,p_z]=0$，令
+$\Psi(x,y,z)=\ee^{\ii(k_y y+k_z z)}f(x)/\sqrt{2\pi L}$，并记
+$x_0=\hbar k_y/(qB)$，代入本征方程得
+\begin{align*}
+&\left[-\frac{\hbar^2}{2M}\frac{\dd^2}{\dd x^2}
++\frac{(qB)^2}{2M}(x-x_0)^2\right]f(x)
+=\left(E-\frac{\hbar^2k_z^2}{2M}\right)f(x).
+\end{align*}
+这正是一维频率为 $\omega_c$、中心位于 $x_0$ 的谐振子。定义 Hermite 多项式 $H_n(u)=(-1)^n\ee^{u^2}(\dd^n/\dd u^n)\ee^{-u^2}$，归一化本征态与能量为
+\[
+\boxed{\begin{aligned}
+\Psi^{(L)}_{n,k_y,k_z}
+={}&\frac{\ee^{\ii(k_y y+k_z z)}}{\sqrt{2\pi L}}
+\frac{H_n((x-x_0)/\ell_B)}{\pi^{1/4}\sqrt{2^nn!\,\ell_B}}
+\exp\!\left[-\frac{(x-x_0)^2}{2\ell_B^2}\right],\\
+E_{n,k_z}={}&\hbar\omega_c\left(n+\frac{1}{2}\right)
++\frac{\hbar^2k_z^2}{2M},\qquad n=0,1,2,\ldots.
+\end{aligned}}
+\]
+这里 $k_y\in\mathbb{R}$，$k_z=2\pi j/L$（$j\in\mathbb{Z}$）；能量与 $k_y$ 无关。
+\item 对 $\mathbf{A}_S=(-By/2,Bx/2,0)$，展开平方并用 $\nabla\cdot\mathbf{A}_S=0$、
+$L_z=xp_y-yp_x$，得到
+\begin{align*}
+H_S
+&=\frac{\mathbf{p}^2}{2M}
+-\frac{qB}{2M}L_z+\frac{q^2B^2}{8M}(x^2+y^2)\\
+&=\frac{p_z^2}{2M}
++\left[\frac{p_x^2+p_y^2}{2M}
++\frac{M\omega_c^2}{8}r^2\right]
+-\frac{qB}{2M}L_z,
+\qquad r=\sqrt{x^2+y^2}.
+\end{align*}
+中括号内为频率 $\omega_c/2$ 的二维各向同性谐振子，且与 $L_z$ 对易。令 $s=\sgn(qB)$、
+$\rho=r^2/(2\ell_B^2)$。取角向波函数 $\ee^{\ii m\varphi}/\sqrt{2\pi}$，$m\in\mathbb{Z}$，并记
+$E_\perp=E-\hbar^2k_z^2/(2M)$。径向方程为
+\[
+ R''+\frac{1}{r}R'+\left[
+ \frac{2ME_\perp}{\hbar^2}+\frac{sm}{\ell_B^2}
+ -\frac{m^2}{r^2}-\frac{r^2}{4\ell_B^4}\right]R=0.
+\]
+原点正则性要求 $R\sim r^{|m|}$，远处衰减要求高斯因子。
+代入 $R=\rho^{|m|/2}\ee^{-\rho/2}F(\rho)$，用
+$\dd\rho/\dd r=r/\ell_B^2$，整理得
+\[
+ \rho F''+(|m|+1-\rho)F'
+ +\left[\frac{E_\perp}{\hbar\omega_c}
+ -\frac{|m|-sm+1}{2}\right]F=0.
+\]
+将方括号记为 $\beta$，令 $F=\sum_{k\ge0}c_k\rho^k$，则
+\[
+ c_{k+1}=\frac{k-\beta}{(k+1)(k+|m|+1)}c_k.
+\]
+未终止的原点解析级数含 $\ee^\rho$ 增长支，乘回高斯因子后仍不可积。
+因此必须有 $\beta=n_r=0,1,2,\ldots$，此时级数在第 $n_r$ 项终止，
+$F=L_{n_r}^{|m|}(\rho)$，其中本题的 Laguerre 多项式定义为
+\[
+ L_j^{\alpha}(\rho)=\frac{\ee^\rho\rho^{-\alpha}}{j!}
+ \frac{\dd^j}{\dd\rho^j}\bigl(\ee^{-\rho}\rho^{j+\alpha}\bigr),
+ \qquad j=0,1,\ldots,\quad\alpha=|m|.
+\]
+用其正交范数
+\[
+\int_0^\infty\ee^{-\rho}\rho^{|m|}
+\bigl[L_{n_r}^{|m|}(\rho)\bigr]^2\dd\rho
+=\frac{(n_r+|m|)!}{n_r!},
+\qquad r\dd r=\ell_B^2\dd\rho,
+\]
+得到归一化波函数
+\[
+\boxed{\begin{aligned}
+\Psi^{(S)}_{n_r,m,k_z}(r,\varphi,z)
+={}&\frac{\ee^{\ii(m\varphi+k_z z)}}{\sqrt{2\pi L}\,\ell_B}
+\sqrt{\frac{n_r!}{(n_r+|m|)!}}\,
+\left(\frac{r}{\sqrt2\ell_B}\right)^{|m|}\\
+&\times\exp\!\left(-\frac{r^2}{4\ell_B^2}\right)
+L_{n_r}^{|m|}\!\left(\frac{r^2}{2\ell_B^2}\right),\\
+E_{n_r,m,k_z}
+={}&\hbar\omega_c\left(n_r+\frac{|m|-sm}{2}+\frac{1}{2}\right)
++\frac{\hbar^2k_z^2}{2M},
+\end{aligned}}
+\]
+其中 $n_r=0,1,2,\ldots$、$m\in\mathbb{Z}$。由于
+$n=n_r+(|m|-sm)/2$ 为非负整数，能量仍是
+$E_{n,k_z}=\hbar\omega_c(n+1/2)+\hbar^2k_z^2/(2M)$。
+两组势确实描述相同的磁场，并满足
+\[
+\mathbf{A}_S=\mathbf{A}_L+\nabla\chi,
+\qquad \chi=-\frac{Bxy}{2},\qquad
+\Psi_S=\ee^{\ii q\chi/\hbar}\Psi_L.
+\]
+固定 $k_y$ 的态经规范变换后，一般对应同一 Landau 能级内不同 $m$ 态的叠加。\end{enumerate}
+\end{solution}
+\end{question}

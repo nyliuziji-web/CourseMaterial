@@ -1,0 +1,143 @@
+\heading{量子场论-tsn-模拟题1-期末}
+
+\begin{question}
+质量为 $M>0$ 的实标量场 $A$ 与质量为 $m>0$ 的实标量场 $B$ 的相互作用为 $\mathcal{L}_{\mathrm{int}}=-gAB^2/2$，$g$ 为实耦合。采用相对论态归一化 $\braket{\mathbf{p}}{\mathbf{q}}=2E_{\mathbf{p}}(2\pi)^3\delta^3(\mathbf{p}-\mathbf{q})$，其中 $E_{\mathbf{p}}$ 为该粒子的正能量。在 $A$ 粒子静止系计算最低阶衰变 $A\to BB$。
+\begin{enumerate}
+\item 由一阶 Dyson 展开求截肢振幅 $\mathcal{M}$，解释两个相同末态粒子的因子。
+\item 从两体相空间积分逐步求总衰变率，讨论阈值。
+\item 若 $M=3m$，求衰变率与 $g^2/M$ 的比值，并比较两个末态改为不同种粒子、顶点因子不变的情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 一阶相互作用为 $-\ii g\int\dd^4x\,AB^2/2$。入射 $A$ 与 $A$ 场配对一次，两个带标号的末态 $B$ 与两个 $B$ 场有 $2!$ 种配法，故顶点为 $-\ii g$。定义 $S_{fi}=\ii(2\pi)^4\delta^4(P_f-P_i)\mathcal{M}$（非恒等过程），则 $\mathcal{M}=-g$。末态相空间对两个不可区分粒子的交换重复计数，须另除 $2!$，该因子与顶点的缩并数不同。
+\item 在母粒子静止系，令两末态动量为 $\mathbf{p},\mathbf{q}$、能量 $E_p=\sqrt{\mathbf{p}^2+m^2}$ 与 $E_q$，衰变率为
+\begin{align*}
+ \Gamma&=\frac{g^2}{2M\,2!}\int\frac{\dd^3p}{(2\pi)^3 2E_p}\frac{\dd^3q}{(2\pi)^3 2E_q}(2\pi)^4\delta^3(\mathbf{p}+\mathbf{q})\delta(M-E_p-E_q)\\
+ &=\frac{g^2}{4M}\frac{4\pi}{4(2\pi)^2}\int_0^\infty\frac{p^2\dd p}{E_p^2}\delta(M-2E_p).
+\end{align*}
+当 $M>2m$，唯一正根 $p_*=\sqrt{M^2/4-m^2}$，且 $\dd(2E_p)/\dd p=2p/E_p$，径向积分为 $p_* /(2E_{p_*})=p_*/M$。因此
+\[
+ \Gamma=\frac{g^2}{32\pi M}\sqrt{1-4m^2/M^2},\qquad M>2m.
+\]
+$M<2m$ 时无质量壳解，$M=2m$ 时相空间闭合、速率的阈值极限为零。
+\item 取 $M=3m$ 且 $g\ne0$，得 $\Gamma/(g^2/M)=\sqrt5/(96\pi)$；$g=0$ 时速率为零。若两个末态为不同种且质量仍均为 $m$，顶点因子相同，不需除 $2!$，所以速率恰为两倍。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维实标量场理论的相互作用为 $-\lambda\phi^4/4!$，质量 $m>0$。考虑 欧氏 外动量 $Q$ 的一圈泡积分
+\[
+ B(Q^2)=\mu^{2\epsilon}\int\frac{\dd^dk}{(2\pi)^d}\frac{1}{(k^2+m^2)((k+Q)^2+m^2)},\quad d=4-2\epsilon,
+\]
+其中 $\mu>0$、$Q^2\ge0$。
+\begin{enumerate}
+\item 用 Feynman 参数合并分母并配方，求 $B$ 的 Gamma 函数表示。
+\item 提取 $\epsilon\to0$ 的极点及有限部分，求零动量减法 $B_R(Q^2)=B(Q^2)-B(0)$。
+\item 求 $Q^2/m^2\ll1$ 时 $B_R$ 至二阶的展开，并说明此减法对局域四点反项的意义。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\int_0^1\dd x/[xA+(1-x)B]^2=1/(AB)$（对 $x$ 积分，$A=B$ 时连续成立），取两分母为 $A,B$。令 $\ell=k+(1-x)Q$，平移 Jacobian 为 1，得到
+\[
+ B(Q^2)=\mu^{2\epsilon}\int_0^1\dd x\int\frac{\dd^d\ell}{(2\pi)^d}(\ell^2+\Delta)^{-2},\quad \Delta=m^2+x(1-x)Q^2.
+\]
+利用 $A^{-2}=\int_0^\infty\dd s\,s\ee^{-sA}$ 与 $\int\dd^d\ell\,\ee^{-s\ell^2}=(\pi/s)^{d/2}$，先在收敛区域求积分，再解析延拓：
+\[
+ B(Q^2)=\frac{\mu^{2\epsilon}\Gamma(\epsilon)}{(4\pi)^{2-\epsilon}}\int_0^1\dd x\,\Delta^{-\epsilon}.
+\]
+\item 令 $\gamma_{\mathrm{E}}$ 为 Euler 常数，展开 $\Gamma(\epsilon)=1/\epsilon-\gamma_{\mathrm{E}}+O(\epsilon)$ 及 $(4\pi\mu^2/\Delta)^\epsilon=1+\epsilon\ln(4\pi\mu^2/\Delta)+O(\epsilon^2)$，有
+\[
+ B(Q^2)=\frac{1}{16\pi^2}\left[\frac{1}{\epsilon}-\gamma_{\mathrm{E}}+\ln4\pi-\int_0^1\dd x\,\ln\frac{\Delta}{\mu^2}\right]+O(\epsilon).
+\]
+两次取值相减后，极点及尺度常数抵消，故
+\[
+ B_R(Q^2)=-\frac{1}{16\pi^2}\int_0^1\dd x\,\ln\left(1+\frac{x(1-x)Q^2}{m^2}\right).
+\]
+\item 令 $z=Q^2/m^2$，固定 $|z|<4$ 时，$|x(1-x)z|\le|z|/4<1$，对数级数在 $x\in[0,1]$ 上一致收敛，可逐项积分。利用 $\int_0^1x(1-x)\dd x=1/6$、$\int_0^1x^2(1-x)^2\dd x=1/30$，得到
+\[
+ B_R(Q^2)=-\frac{1}{16\pi^2}\left(\frac{z}{6}-\frac{z^2}{60}+O(z^3)\right).
+\]
+实标量四点图的每一通道有两条可交换内线，故欧氏泡贡献的组合系数为 $\lambda^2/2$。三个通道的发散均与外动量无关，因此可用局域 $\phi^4$ 反项统一吸收；零动量减法规定了该反项的有限部分。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维 Dirac 费米子质量为 $m>0$，电子电荷为 $-e$（$e>0$）。考察树级 Compton 散射 $e^-(p)+\gamma(k)\to e^-(p')+\gamma(k')$，四动量满足 $p+k=p'+k'$、$p^2=p'^2=m^2$、$k^2=k'^2=0$。定义 $\slashed{a}=\gamma^\mu a_\mu$，外旋量 $u(p)$ 满足 $(\slashed{p}-m)u(p)=0$。
+$\gamma^\mu$ 为四阶 Dirac 矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$，其中 $I_4$ 为四阶单位矩阵。
+\begin{enumerate}
+\item 写出两张树级费曼图对应的振幅，标明内部动量。
+\item 将入射极化矢量 $\epsilon$ 替换为 $k$，从 Dirac 方程直接证明两振幅之和为零。
+\item 在初始电子静止系，令入射光子能量为 $\omega$，散射角为 $\theta$，推导出射光子能量 $\omega'$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\epsilon'^*$ 为出射光子极化矢量。两种费米子线上光子顶点的先后次序分别给内部动量 $p+k$ 与 $p-k'$。由顶点 $-\ii e\gamma^\mu$ 和传播子 $\ii(\slashed{q}+m)/(q^2-m^2+\ii0)$，得到
+\begin{align*}
+ \mathcal{M}=-e^2\bar u(p')\Bigg[&\slashed{\epsilon}'^*\frac{\slashed{p}+\slashed{k}+m}{(p+k)^2-m^2+\ii0}\slashed{\epsilon}\\
+ &+\slashed{\epsilon}\frac{\slashed{p}-\slashed{k}'+m}{(p-k')^2-m^2+\ii0}\slashed{\epsilon}'^*\Bigg]u(p).
+\end{align*}
+\pyfig[\linewidth]{../../../homework/量子场论/tsn/figures/第5次作业-fig01.pdf}{两种 Compton 树图；实线箭头表示费米子流，波浪线表示光子。}
+\item 内部动量满足 $q^2\ne m^2$，记 $S(q)=(\slashed{q}-m)^{-1}$。利用
+$\slashed{k}=(\slashed{p}+\slashed{k}-m)-(\slashed{p}-m)$，第一项满足
+\[
+ S(p+k)\slashed{k}\,u(p)=u(p).
+\]
+第二项中 $k=p'-(p-k')$，故
+\[
+ \bar u(p')\slashed{k} S(p-k')=\bar u(p')[(\slashed{p}'-m)-(\slashed{p}-\slashed{k}'-m)]S(p-k')=-\bar u(p').
+\]
+代入两项，恰有 $\bar u(p')\slashed{\epsilon}'^*u(p)-\bar u(p')\slashed{\epsilon}'^*u(p)=0$。该抵消要求保留两个图，是外部光子的树级 Ward 恒等式。
+\item 由 $p'=p+k-k'$ 的质量壳条件，展开得到 $0=2p\cdot k-2p\cdot k'-2k\cdot k'$。静止系 $p=(m,\mathbf{0})$，光子内积为 $k\cdot k'=\omega\omega'(1-\cos\theta)$，于是
+\[
+ m(\omega-\omega')=\omega\omega'(1-\cos\theta),\quad \omega'=\frac{\omega}{1+(\omega/m)(1-\cos\theta)}.
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+实标量理论 $\mathcal{L}_{\mathrm{int}}=-\lambda\phi^4/4!$ 中 $m>0$ 为粒子质量，$\lambda>0$ 为无量纲耦合常数，采用相对论态归一化。定义 $S=I+\ii T$，并从 $T$ 的矩阵元提出总四动量守恒因子后得到 $\mathcal{M}$。考虑入射四动量 $p_1,p_2$、出射四动量 $k_1,k_2$ 的 $\phi\phi\to\phi\phi$ 散射，定义 $s=(p_1+p_2)^2$、$t=(p_1-k_1)^2$、$u=(p_1-k_2)^2$，取 $s>4m^2$，$\beta=\sqrt{1-4m^2/s}$。其重整化后一圈 $s$ 道幅可写为
+\[
+ \mathcal{M}_s^{(1)}=\frac{\lambda^2}{32\pi^2}
+ \left[C-\int_0^1\dd x\,\ln\frac{m^2-sx(1-x)-\ii0}{\mu^2}\right],
+\]
+其中 $\mu>0$ 是参考能标，$C$ 为实减法常数。
+\begin{enumerate}
+\item 确定对数变为负实自变量的参数区间，求 $\Im\mathcal{M}_s^{(1)}$，并给出阈值以下的结果。
+\item 由 $S^\dagger S=I$ 推导正向散射的幺正性关系；以树幅 $\mathcal{M}^{(0)}=-\lambda$ 和两粒子中间态显式核对到 $O(\lambda^2)$ 的关系。
+\item 说明 $t,u$ 道及实局域反项为什么不改变物理正向区域的这一虚部，并解释相同中间态的 $1/2!$ 因子。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $x_\pm=(1\pm\beta)/2$，则 $m^2-sx(1-x)<0$ 当且仅当 $x_-<x<x_+$。从下半平面到负实轴，$\ln(-a-\ii0)=\ln a-\ii\pi$（$a>0$），故
+\[
+ \Im\mathcal{M}_s^{(1)}
+ =\frac{\lambda^2}{32\pi}(x_+-x_-)
+ =\frac{\lambda^2\beta}{32\pi}.
+\]
+对 $s<4m^2$ 参数区间内的分母为正，没有两粒子割线，虚部为零；$s=4m^2$ 仅一个参数点为零，阈值极限仍为零。
+\item 展开 $S^\dagger S=I$ 得 $\ii(T-T^\dagger)+T^\dagger T=0$。取同一入射态的对角元，再插入中间态完备关系，提出共同的动量守恒分布，得到
+\[
+ 2\Im\mathcal{M}_{ii}
+ =\sum_n\int\dd\Phi_n\,\mathcal{M}_{ni}^*\mathcal{M}_{ni}.
+\]
+在本阶只有两个标量中间粒子。完整双动量积分把它们交换后重复计算，故右端为
+\[
+ \frac{1}{2!}\int\dd\Phi_2\,\lambda^2.
+\]
+在质心系，用三动量 delta 消去第二粒子，并用
+$\dd(2E_p)/\dd p=2p/E_p$ 消去径向积分，有
+\[
+ \int\dd\Phi_2=\frac{1}{4\pi}\int_0^\infty
+ \frac{p^2\dd p}{E_p^2}\delta(\sqrt s-2E_p)
+ =\frac{\beta}{8\pi}.
+\]
+于是右端为 $\lambda^2\beta/(16\pi)$，恰等于上一问虚部的两倍。
+\item 正向散射有 $t=0$、$u=4m^2-s\le0$，两道均未越过各自的 $4m^2$ 两粒子阈值，所以此阶没有虚部。保持厄米性的局域 $\phi^4$ 反项系数为实数，仅改变 $C$，不改变割线不连续性。$1/2!$ 属于中间态完备关系的计数；泡图振幅的 $1/2$ 则由两条内线的交换对称性得到。两种计算方式给出一致结果，不能在任何一侧再重复除一次。
+\end{enumerate}
+\end{solution}
+\end{question}

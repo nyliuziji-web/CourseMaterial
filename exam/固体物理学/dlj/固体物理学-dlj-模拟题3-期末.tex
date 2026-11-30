@@ -1,0 +1,122 @@
+\heading{固体物理学-dlj-模拟题3-期末}
+
+\begin{question}
+含 $N$ 个原胞的一维周期链每胞一个归一化轨道 $\ket{n}$，胞长 $a$。交叠矩阵 $S_{nn'}=\delta_{nn'}+s(\delta_{n,n'+1}+\delta_{n,n'-1})$，$s$ 为实数且 $|s|<1/2$；哈密顿量矩阵 $H_{nn'}=\varepsilon_0\delta_{nn'}-t(\delta_{n,n'+1}+\delta_{n,n'-1})$，$t>0$。
+\begin{enumerate}
+\item 从变分能量导出广义本征值方程与色散。
+\item 求归一化 Bloch 态，解释 $|s|<1/2$ 的作用。
+\item 求带宽与带底位置，完整讨论 $t+s\varepsilon_0$ 的符号及为零情形。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 对系数向量 $c$ 的 Rayleigh 商 $\mathcal{E}=c^\dagger Hc/(c^\dagger Sc)$ 求驻值。固定归一化 $c^\dagger Sc=1$，以 $\mathcal{E}$ 作乘子，变分 $c_n^*$ 给
+\[
+\sum_{n'}(H_{nn'}-\mathcal{E} S_{nn'})c_{n'}=0.
+\]
+取 $c_n\propto\ee^{\ii kna}$，其中 $k=2\pi j/(Na)$ 遍历一个第一布里渊区，整数 $j$ 使不同 $k$ 共 $N$ 个。左右最近邻分别贡献 $\ee^{\pm\ii ka}$，所以
+\[
+E(k)=\frac{\varepsilon_0-2t\cos ka}{1+2s\cos ka}.
+\]
+\item 设 $S(k)=1+2s\cos ka$。双求和给
+$\sum_{n,n'}\ee^{\ii k(n'-n)a}S_{nn'}=NS(k)$，故
+\[
+\ket{\psi_k}=\frac{1}{\sqrt{NS(k)}}\sum_n\ee^{\ii kna}\ket{n}.
+\]
+条件 $|s|<1/2$ 保证全部 $S(k)>0$，从而交叠矩阵正定、基矢线性无关且归一化合法。
+\item 令 $c=\cos ka$，则 $\dd E/\dd c=-2(t+s\varepsilon_0)/(1+2sc)^2$。连续能带中，若 $t+s\varepsilon_0>0$，带底在 $k=0$、带顶在 $\pi/a$；若为负，位置交换。连续能带的宽度为
+\[
+W_\infty=\left|\frac{\varepsilon_0+2t}{1-2s}-\frac{\varepsilon_0-2t}{1+2s}\right|
+=\frac{4|t+s\varepsilon_0|}{1-4s^2}.
+\]
+有限周期链的 $k=0$ 总是允许，而 $k=\pi/a$ 仅在 $N$ 为偶数时允许。令
+\[
+c_{\min}=\begin{cases}-1,&N\text{ 为偶数},\\-\cos(\pi/N),&N\text{ 为奇数},\end{cases}
+\qquad
+W_N=\frac{2|t+s\varepsilon_0|(1-c_{\min})}{(1+2s)(1+2sc_{\min})}.
+\]
+对奇数 $N$，与 $k=0$ 相对的另一带边在允许波矢 $k=\pm(N-1)\pi/(Na)$，其余关于带顶、带底的符号判据不变。$W_N\to W_\infty$ 当 $N\to\infty$。
+若 $t+s\varepsilon_0=0$，有 $H=\varepsilon_0S$，全部允许态严格等能，不能指定唯一带底波矢。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+开边界链含 $N\ge2$ 个等价原子，每点一个正交轨道，最近邻跃迁 $-t$，$t>0$，在位能为 $\varepsilon_0$。单电子振幅为 $c_n$，边界条件 $c_0=c_{N+1}=0$。忽略电子相互作用并计两重自旋。
+\begin{enumerate}
+\item 求全部能量与归一化本征矢。
+\item 当 $N$ 为奇数、每原子贡献一个电子时，说明基态的占据和自旋简并；求中间能级波函数在两子格的分布。
+\item 求最低两个单电子能级间距的大 $N$ 渐近式，并与带底有效质量比较。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 差分方程为 $-t(c_{n-1}+c_{n+1})+\varepsilon_0c_n=Ec_n$。取 $c_n=A\sin(n\theta)$，第二边界要求 $\theta_j=j\pi/(N+1)$，$j=1,\ldots,N$。于是
+\[
+E_j=\varepsilon_0-2t\cos\frac{j\pi}{N+1},\qquad
+c_n^{(j)}=\sqrt{\frac{2}{N+1}}\sin\frac{nj\pi}{N+1}.
+\]
+归一化来自 $\sin^2x=(1-\cos2x)/2$ 与有限几何和，$\sum_{n=1}^N\sin^2(n\theta_j)=(N+1)/2$。
+\item 写 $N=2M+1$。最低 $M$ 个空间能级各放两电子，中间 $j=M+1$ 能级放一电子，因此忽略外磁场时基态有自旋二重简并。中间能量为 $\varepsilon_0$，波函数
+$c_n=\sqrt{2/(N+1)}\sin(n\pi/2)$，偶数子格振幅为零，奇数子格交替正负；每个非零点的概率为 $2/(N+1)$。
+\item 展开余弦，
+\[
+E_2-E_1=2t\left[\cos\frac{\pi}{N+1}-\cos\frac{2\pi}{N+1}\right]
+=\frac{3\pi^2t}{(N+1)^2}+O(N^{-4}).
+\]
+无限链带底 $E-\varepsilon_0+2t\simeq ta^2k^2$ 给 $m^*=\hbar^2/(2ta^2)$。长度 $(N+1)a$ 的无限深势阱能级差 $3\pi^2\hbar^2/[2m^*((N+1)a)^2]$ 恰与上式相同。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一维链胞长 $a$，每胞有正交 A、B 轨道，在位能分别为 $\Delta,-\Delta$，$\Delta$ 为实能量。胞内和跨胞最近邻跃迁均为 $-t$，$t>0$。采用胞相位 Bloch 基，忽略自旋--轨道作用。
+\begin{enumerate}
+\item 求哈密顿量、能带及直接带隙，讨论 $\Delta=0$。
+\item 对下带求归一化本征态在 A、B 子格上的概率，处理某一分量公式在区边界失效的情况。
+\item 半填充且下带填满时，求 $|\Delta|\gg t$ 的每胞电子能量至 $t^2/|\Delta|$，计入两重自旋。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 矩阵为
+\[
+H(k)=\begin{pmatrix}\Delta&-t(1+\ee^{-\ii ka})\\-t(1+\ee^{\ii ka})&-\Delta\end{pmatrix},\qquad
+E_\pm=\pm R_k,\quad R_k=\sqrt{\Delta^2+4t^2\cos^2(ka/2)}.
+\]
+特征方程 $\det(H-EI)=E^2-\Delta^2-t^2|1+\ee^{\ii ka}|^2=0$ 给出这两支，$I$ 为二阶单位矩阵。最小直接隙在 $k=\pi/a$，为 $2|\Delta|$。$\Delta=0$ 时隙闭合；若两原子物理等价，胞长 $a$ 是加倍表示。
+\item 下带投影矩阵由 $H^2=R_k^2I$ 得 $P_-=(I-H/R_k)/2$，所以
+\[
+P_A=\frac{1}{2}(1-\Delta/R_k),\quad P_B=\frac{1}{2}(1+\Delta/R_k).
+\]
+令 $h=-t(1+\ee^{-\ii ka})$，当 $R_k+\Delta\ne0$ 可取本征矢 $(-h,R_k+\Delta)^{\mathsf T}/\sqrt{2R_k(R_k+\Delta)}$。若分母为零，直接用另一行方程：$h=0,\Delta<0$ 时下带纯 A；$h=0,\Delta>0$ 时纯 B。若 $R_k=0$，两态简并，单一下带本征矢不唯一。
+\item 下带每个 $k$ 放两电子。展开 $R_k=|\Delta|+2t^2\cos^2(ka/2)/|\Delta|+O(t^4/|\Delta|^3)$，而全区平均 $\cos^2(ka/2)=1/2$，故
+\[
+\frac{U}{N}=\frac{2a}{2\pi}\int_{-\pi/a}^{\pi/a}(-R_k)\dd k
+=-2|\Delta|-\frac{2t^2}{|\Delta|}+O(t^4/|\Delta|^3).
+\]
+
+\end{enumerate}\end{solution}\end{question}
+
+\ifShowSolutions\Needspace{27\baselineskip}\fi
+\begin{question}
+三维半导体导带底为 $E_c$、价带顶为 $E_v$，带隙 $E_g=E_c-E_v>0$。两带分别为各向同性抛物线，电子、空穴有效质量为 $m_c,m_v>0$，两带均只计两重自旋。无杂质、总电中性，温度 $T>0$ 满足非简并近似。
+\begin{enumerate}
+\item 从波矢积分推导电子浓度 $n$ 和空穴浓度 $p$ 的有效态数因子。
+\item 由 $n=p$ 求化学势 $\mu(T)$ 和本征浓度。
+\item 给出非简并近似的两个独立条件，并说明极端质量比时仅有 $\kB T\ll E_g$ 是否充分。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 导带能量为 $E_c+\hbar^2k^2/(2m_c)$，Boltzmann 占据与两重自旋给
+\begin{align*}
+n&=2\ee^{-(E_c-\mu)/(\kB T)}\prod_{i=x,y,z}
+\int_{-\infty}^{\infty}\frac{\dd k_i}{2\pi}
+\exp\left[-\frac{\hbar^2k_i^2}{2m_c\kB T}\right]\\
+&=N_c\ee^{-(E_c-\mu)/(\kB T)},\qquad
+N_c=2\left(\frac{m_c\kB T}{2\pi\hbar^2}\right)^{3/2}.
+\end{align*}
+每个积分使用 $\int_{-\infty}^{\infty}\ee^{-\alpha k_i^2}\dd k_i=\sqrt{\pi/\alpha}$，其中 $\alpha=\hbar^2/(2m_c\kB T)>0$。
+价带空穴同理，$p=N_v\ee^{-(\mu-E_v)/(\kB T)}$，$N_v=2[m_v\kB T/(2\pi\hbar^2)]^{3/2}$。$N_c,N_v$ 是每体积的有效态数。
+\item 对 $n=p$ 取对数，
+\begin{align*}
+\mu&=\frac{E_c+E_v}{2}+\frac{\kB T}{2}\ln\frac{N_v}{N_c}\\
+&=\frac{E_c+E_v}{2}+\frac{3\kB T}{4}\ln\frac{m_v}{m_c},\\
+n=p&=\sqrt{N_cN_v}\ee^{-E_g/(2\kB T)}.
+\end{align*}
+\item 分别要求 $E_c-\mu\gg \kB T$ 与 $\mu-E_v\gg \kB T$。代入化学势后为
+\[
+\frac{E_g}{2\kB T}-\frac{3}{4}\ln\frac{m_v}{m_c}\gg1,\qquad
+\frac{E_g}{2\kB T}+\frac{3}{4}\ln\frac{m_v}{m_c}\gg1.
+\]
+因此极端质量比可把化学势推近某一带边，单独比较 $\kB T$ 与 $E_g$ 不足以保证两带都非简并。
+\end{enumerate}\end{solution}\end{question}

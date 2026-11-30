@@ -1,0 +1,277 @@
+\heading{理论力学-slj-模拟题1-期中}
+
+\begin{question}
+取 $x$ 轴水平、$z$ 轴竖直向上。
+质量 $m>0$ 的珠子沿竖直平面中抛物线 $z=\alpha x^2$（$\alpha>0$）无摩擦滑动，重力加速度为 $g>0$，沿 $-z$ 方向；珠子始终被固定刚性轨道约束。
+\begin{enumerate}
+\item 以 $x$ 为广义坐标构造 $L$，推导精确运动方程和守恒能量。
+\item 在平衡点附近求小振动角频率，并求将频率修正到振幅平方阶时需要考虑的非线性项，进一步计算这一阶的实际频率修正。
+\item 令珠子从 $x=A$ 静止释放，给出到达最低点的速度；指出 $\alpha>0$ 时轨道坐标的有效范围。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\dot z=2\alpha x\dot x$ 得
+\[
+L=\frac{m}{2}(1+4\alpha^2x^2)\dot x^2-mg\alpha x^2.
+\]
+故精确方程及能量为
+\[
+(1+4\alpha^2x^2)\ddot x+4\alpha^2x\dot x^2+2g\alpha x=0,
+\qquad E=\frac{m}{2}(1+4\alpha^2x^2)\dot x^2+mg\alpha x^2.
+\]
+$L$ 不显含时间，故 $E$ 守恒。
+\item 势能在 $x=0$ 取极小值。线性化得 $\ddot x+2g\alpha x=0$，所以
+\[
+\omega_0=\sqrt{2g\alpha}.
+\]
+将 $x,\dot x$ 均按振幅计阶，除以 $1+4\alpha^2x^2$ 并展开至三阶：
+\[
+\ddot x+2g\alpha x+4\alpha^2x\dot x^2-8g\alpha^3x^3
+=O(x^5,x^3\dot x^2).
+\]
+这两个三阶非线性项均影响 $O(A^2)$ 的频率修正；展开要求 $|\alpha A|\ll1$。
+为保留位置相关动能的贡献，直接由守恒能量求周期。对 $A\ne0$ 令 $x=|A|\sin\psi$，则
+\[
+T_{\mathrm{per}}=\frac{4}{\omega_0}\int_0^{\pi/2}\sqrt{1+4\alpha^2A^2\sin^2\psi}\,\dd\psi
+=\frac{2\pi}{\omega_0}\left[1+\alpha^2A^2+O(\alpha^4A^4)\right].
+\]
+因此 $\omega=2\pi/T_{\mathrm{per}}=\omega_0[1-\alpha^2A^2+O(\alpha^4A^4)]$；$A=0$ 为静止解，$\omega_0$ 是其邻近振动的极限频率。
+\item 初始能量 $E=mg\alpha A^2$，最低点的速率为
+\[
+v_{\mathrm{bottom}}=|A|\sqrt{2g\alpha}.
+\]
+坐标 $x$ 在整条轨道上取值于 $\mathbb{R}$，因为 $1+4\alpha^2x^2>0$ 处处正则；上述初态对应的运动范围为 $|x|\le |A|$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$、摆长 $l>0$、无阻尼且摆杆轻质刚性的单摆悬点沿水平方向作给定运动 $X(t)=A\cos\Omega t$，$A,\Omega>0$，重力加速度为 $g>0$。取摆角 $\theta$ 自竖直向下计。
+\begin{enumerate}
+\item 求拉格朗日量及精确运动方程。
+\item 在线性近似下说明何时发生共振，指出共振近似的适用条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 摆球位置为 $(X+l\sin\theta,-l\cos\theta)$，因此
+\[
+L=\frac{m}{2}(\dot X^2+2l\dot X\dot\theta\cos\theta+l^2\dot\theta^2)+mgl\cos\theta.
+\]
+由 $L_{\dot\theta}=ml\dot X\cos\theta+ml^2\dot\theta$、
+$L_\theta=-ml\dot X\dot\theta\sin\theta-mgl\sin\theta$ 得
+\[
+l\ddot\theta+g\sin\theta=-\ddot X\cos\theta
+=A\Omega^2\cos\Omega t\cos\theta.
+\]
+\item 记 $\omega_0=\sqrt{g/l}$，小角方程为
+\[
+\ddot\theta+\omega_0^2\theta=\frac{A\Omega^2}{l}\cos\Omega t.
+\]
+当 $\Omega\ne\omega_0$ 时，以 $C,D$ 为由初态决定的实常数，通解为
+\[
+\theta=C\cos\omega_0t+D\sin\omega_0t+
+\frac{A\Omega^2}{l(\omega_0^2-\Omega^2)}\cos\Omega t.
+\]
+在线性无阻尼模型中，$\Omega=\omega_0$ 发生共振，此时一个特解为
+\[
+\theta_{\mathrm{p}}=\frac{A\omega_0}{2l}t\sin\omega_0t.
+\]
+近似要求所考察时间内 $|\theta|\ll1$。远离共振时，齐次振幅和
+$|A|\Omega^2/[l|\omega_0^2-\Omega^2|]$ 均应很小；精确共振时，除初始自由振幅很小外，还须
+$|A|\omega_0t/(2l)\ll1$。此外还须控制非线性相位积累。例如初始静止，令 $\varepsilon=A/l\ll1$、$\tau=\omega_0t$；多周期共振解的立方回复力产生相对修正 $O(\varepsilon^2\tau^3)$，故还需 $\varepsilon^2\tau^3\ll1$。小角度本身不能保证长期线性解的精度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\varphi$ 从水平转轴的正向朝初始环面内的正交方向量起。
+一质量为 $m>0$ 的珠子可沿初始位于水平面的圆环自由滑动，圆环半径 $R>0$，圆环绕通过其直径且位于环面的水平轴以恒定角速度 $\Omega\ne0$ 转动，重力加速度为 $g>0$。选取珠子在环面内相对该轴的角坐标 $\varphi$，
+写出约束运动的动能、拉格朗日方程，并寻找相对于圆环静止的相对平衡解。
+\begin{solution}
+取水平转轴为 $x$ 轴，$z$ 轴竖直向上，并令圆环在 $t=0$ 位于水平面，则
+\[
+\mathbf{r}=R(\cos\varphi,\sin\varphi\cos\Omega t,\sin\varphi\sin\Omega t).
+\]
+两种运动的速度分量正交，故
+\[
+T=\frac{mR^2}{2}(\dot\varphi^2+\Omega^2\sin^2\varphi).
+\]
+重力势能为
+$V=mgR\sin\varphi\sin\Omega t$，因此
+\[
+L=T-V,\qquad
+\ddot\varphi=\Omega^2\sin\varphi\cos\varphi-
+\frac{g}{R}\cos\varphi\sin\Omega t.
+\]
+对于 $g>0$、$\Omega\ne0$，相对圆环固定的解须使右端在所有时刻都为零，因而
+\[
+\varphi=\frac{\pi}{2},\ \frac{3\pi}{2}\pmod{2\pi}.
+\]
+这两个点在实验室中随圆环转动，属于相对平衡；轴上两点 $\varphi=0,\pi$ 一般受沿环切向的重力作用，不能保持相对静止。
+
+
+\end{solution}
+\end{question}
+
+\begin{question}
+取圆心为原点，$z$ 轴竖直向上，$x,y$ 为水平笛卡尔坐标。
+一根极细的水平圆形刚性导轨半径为 $R>0$，质量为 $m>0$ 的珠子可在导轨上无摩擦滑动，重力和约束法向力不做沿圆周的功。
+外部电机使导轨绕过圆心的竖直对称轴以给定角速度 $\Omega(t)$ 转动；除瞬时变速的极限情形外，$\Omega(t)$ 为光滑函数。设导轨的转角 $\alpha(t)=\int_0^t\Omega(\tau)\,\dd{\tau}$，
+珠子相对于导轨的角度为 $\varphi$。
+\begin{enumerate}
+\item 在惯性系写出珠子位置、拉格朗日量和循环坐标的正则动量，并求解相对角运动方程。
+\item 若电机突然改变 $\Omega(t)$ 但不给珠子施加冲量，说明珠子的惯性系角动量与动能是否会改变；解释为何导轨转动不等于必然向珠子做功。
+\item 计算随导轨转动坐标中的正则哈密顿量 $K(\varphi,p_\varphi,t)$ 及其时间导数。解释为何 $K$ 可在 $\dot\Omega\ne0$ 时变化，
+却不违背实验室系机械能守恒。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 $L_z$ 表示关于竖直轴的机械角动量，记实验室方位角 $\theta=\varphi+\alpha(t)$，则
+\[
+\mathbf{r}=(R\cos\theta,R\sin\theta,0),\qquad
+L=\frac{mR^2}{2}(\dot\varphi+\Omega)^2.
+\]
+$\varphi$ 为循环坐标，故
+\[
+p_\varphi=mR^2(\dot\varphi+\Omega)=L_z=\text{常数},\qquad
+\ddot\varphi=-\dot\Omega.
+\]
+由 $\alpha(0)=0$ 得相对运动
+\[
+\varphi(t)=\varphi(0)+\frac{p_\varphi}{mR^2}t-
+\int_0^t\Omega(\tau)\,\dd\tau.
+\]
+\item 珠子受到的水平约束力沿半径，竖直分量平衡重力，故对竖直轴的力矩和约束力的功率均为零。
+不给珠子冲量时 $L_z$ 连续不变，实验室系动能
+\[
+E_{\mathrm{lab}}=\frac{L_z^2}{2mR^2}
+\]
+亦不变。若导轨角速度跳变 $\Delta\Omega$，相对角速度跳变 $-\Delta\Omega$，实验室角速度保持不变。
+导轨绕其对称轴转动并未改变珠子可运动的几何圆周，因而电机驱动导轨不向珠子提供切向功。
+\item 由 $\dot\varphi=p_\varphi/(mR^2)-\Omega$ 得
+\[
+K=p_\varphi\dot\varphi-L=\frac{p_\varphi^2}{2mR^2}-\Omega(t)p_\varphi,
+\qquad \frac{\dd K}{\dd t}=-\dot\Omega p_\varphi.
+\]
+实验室能量与此正则哈密顿量的关系是
+\[
+E_{\mathrm{lab}}=K+\Omega p_\varphi,\qquad
+\frac{\dd E_{\mathrm{lab}}}{\dd t}=\dot K+\dot\Omega p_\varphi+\Omega\dot p_\varphi=0.
+\]
+因此 $K$ 的变化来自含时坐标变换。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{24\baselineskip}\fi
+\begin{question}
+取 $x$ 轴水平、$y$ 轴竖直向上。
+质量为 $m>0$ 的小珠在光滑刚性导轨上无摩擦滑动，除约束力外只受恒定重力 $-mg\hat{\mathbf{y}}$，$g>0$。导轨在最低点附近由参数方程
+
+\[
+x=a(\theta+\sin\theta),\qquad y=a(1-\cos\theta),\qquad
+-\pi<\theta<\pi,\quad a>0
+\]
+
+描述，$\theta=0$ 是最低点；运动限制在两侧尖点以内。
+\begin{enumerate}
+\item 求自最低点起有符号弧长 $s(\theta)$，证明 $y$ 与 $s$ 的关系；
+\item 以 $s$ 为广义坐标写出拉格朗日量与精确运动方程；
+\item 求任意未碰到端点的振动周期，解释这个结论与通常小角度近似的不同。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以撇号表示对 $\theta$ 求导。由 $x'=a(1+\cos\theta)$、$y'=a\sin\theta$，且 $|\theta|<\pi$，得
+\[
+\frac{\dd s}{\dd\theta}=\sqrt{x'^2+y'^2}=2a\cos\frac{\theta}{2},
+\qquad
+s(\theta)=\int_0^\theta2a\cos\frac{u}{2}\,\dd u=4a\sin\frac{\theta}{2}.
+\]
+故 $-4a<s<4a$，并有
+\[
+y=2a\sin^2\frac{\theta}{2}=\frac{s^2}{8a}.
+\]
+\item 以实际弧长为坐标，动能为 $m\dot s^2/2$，所以
+\[
+L=\frac{m}{2}\dot s^2-\frac{mg}{8a}s^2,
+\qquad \ddot s+\frac{g}{4a}s=0.
+\]
+\item 精确方程已为简谐振子方程，故只要振幅 $s_{\max}<4a$，
+\[
+T=4\pi\sqrt{\frac{a}{g}}.
+\]
+势能在弧长坐标下精确为二次型，故周期在上述振幅范围内与振幅无关；单摆的简谐方程仅是小角度近似。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $m>0$、$\omega_0>0$，在二自由度系统中 $T=\tfrac{m}{2}(\dot q_1^2+\dot q_2^2)$、$V=\tfrac{m}{2}[\omega_0^2(q_1^2+q_2^2)+2\kappa q_1q_2]$，其中 $\kappa$ 为实常数，量纲为角频率的平方。讨论原点这个指定平衡相点的稳定性。
+\begin{enumerate}
+\item 求稳定平衡所需条件及简正频率。
+\item 解释在临界耦合下出现的零模。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 除以质量后的动力学矩阵为
+\[
+K=\begin{pmatrix}\omega_0^2&\kappa\\\kappa&\omega_0^2\end{pmatrix}.
+\]
+特征方程 $(\omega_0^2-\omega^2)^2-\kappa^2=0$ 给出
+\[
+\omega_\pm^2=\omega_0^2\pm\kappa,\qquad
+Q_\pm=\frac{q_1\pm q_2}{\sqrt2}.
+\]
+稳定平衡要求两支频率平方均为正，即 $|\kappa|<\omega_0^2$。若 $|\kappa|>\omega_0^2$，一支频率平方为负，存在指数增长模，原点不稳定。
+\item 在上述坐标中
+\[
+L=\frac{m}{2}(\dot Q_+^2+\dot Q_-^2)-
+\frac{m}{2}[(\omega_0^2+\kappa)Q_+^2+(\omega_0^2-\kappa)Q_-^2].
+\]
+若 $\kappa=\omega_0^2$，则 $\ddot Q_-=0$；若 $\kappa=-\omega_0^2$，则 $\ddot Q_+=0$。
+相应零模的通解均为 $A+Bt$，$A,B$ 分别为初始位移、初始速度，没有恢复力。静止位移形成平衡点族，而任意小的非零初速度可引起无界漂移，故其中一个指定平衡点在完整相空间中不满足李雅普诺夫稳定性。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{12\baselineskip}
+\begin{question}
+$T_1,T_2$ 分别为质量 $m_1,m_2$ 一侧的绳张力。
+两物块的质量满足 $m_2>m_1>0$，由不可伸长且质量可忽略的细绳连接，跨过半径 $R>0$、转动惯量 $I\ge0$ 的定轴滑轮。两侧绳段竖直且始终绷紧，重力加速度为 $g>0$。绳与轮无相对滑动，滑轮轴无摩擦。
+\begin{enumerate}
+\item 使用一个广义坐标建立系统的拉氏量，消去轮转角并求加速度。
+\item 分别求绳两侧的张力 $T_1,T_2$，并解释为什么它们不相等。
+\item 通过总机械能守恒验证运动方程，讨论 $I\to0$ 与 $I\to\infty$ 两个极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $x$ 为 $m_2$ 向下的位移，绳长约束使 $m_1$ 同时向上移动 $x$，无滑动条件给出轮转角 $\vartheta=x/R+\text{常数}$。于是
+\[
+L=\frac{1}{2}\left(m_1+m_2+\frac{I}{R^2}\right)\dot x^2+(m_2-m_1)gx,
+\qquad
+ a=\ddot x=\frac{(m_2-m_1)g}{m_1+m_2+I/R^2}.
+\]
+\item 两物块的动力学方程为 $T_1-m_1g=m_1a$、$m_2g-T_2=m_2a$，故
+\[
+T_1=m_1(g+a),\qquad T_2=m_2(g-a).
+\]
+滑轮的净力矩满足 $(T_2-T_1)R=Ia/R$，所以
+$T_2-T_1=Ia/R^2$。当 $I>0$ 时，两侧张力之差提供滑轮加速所需的力矩。
+\item 总能量及其时间导数为
+\[
+E=\frac{1}{2}\left(m_1+m_2+\frac{I}{R^2}\right)\dot x^2-(m_2-m_1)gx,
+\]
+\[
+\dot E=\dot x\left[\left(m_1+m_2+\frac{I}{R^2}\right)\ddot x-(m_2-m_1)g\right]=0.
+\]
+这验证了运动方程与机械能守恒相容。
+当 $I\to0$ 时，
+\[
+a\to\frac{(m_2-m_1)g}{m_1+m_2},\qquad
+T_1,T_2\to\frac{2m_1m_2g}{m_1+m_2}.
+\]
+当 $I\to\infty$ 时，$a\to0$，$T_1\to m_1g$、$T_2\to m_2g$。
+此时净力矩趋于 $(m_2-m_1)gR$，但除以趋于无穷大的惯量后角加速度趋于零。
+\end{enumerate}
+\end{solution}
+\end{question}

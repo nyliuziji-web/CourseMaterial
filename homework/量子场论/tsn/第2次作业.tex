@@ -1,0 +1,348 @@
+\heading{第2次作业}
+
+\begin{question}
+质量为 $m>0$ 的自由复标量场在空间无穷远充分衰减，其拉格朗日密度为
+\[
+\mathcal{L}=\partial_\mu\phi^\dagger\partial^\mu\phi-m^2\phi^\dagger\phi,
+\qquad \phi=(\phi_1+\ii\phi_2)/\sqrt2,
+\]
+其中 $\phi_1,\phi_2$ 为相互独立的实场。
+\begin{enumerate}
+\item 求运动方程和等时正则对易关系。
+\item 求哈密顿量、总动量及其对场算符的作用。
+\item 写出模式展开，反演模算符并推导其对易关系；将能量和动量写成正规序形式。
+\item 求两个场的非等时对易函数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 复场分解将拉氏量化为两个独立实场之和，各自满足 $(\square+m^2)\phi_i=0$，其中
+$\square=\partial_t^2-\nabla^2$。合并得
+\[
+(\square+m^2)\phi=(\square+m^2)\phi^\dagger=0.
+\]
+令 $\delta_{xy}=\delta^3(\mathbf{x}-\mathbf{y})$。例如
+\[
+[\phi(x),\dot\phi^\dagger(y)]_{t_x=t_y}
+=\frac{1}{2}[\phi_1(x)+\ii\phi_2(x),\dot\phi_1(y)-\ii\dot\phi_2(y)]
+=\ii\delta_{xy},
+\]
+其余等时基本对易关系为
+\[
+\begin{gathered}
+[\phi,\phi]=[\phi,\phi^\dagger]=[\phi^\dagger,\phi^\dagger]=0,\\
+[\dot\phi,\dot\phi]=[\dot\phi,\dot\phi^\dagger]
+=[\dot\phi^\dagger,\dot\phi^\dagger]=0,\\
+[\phi,\dot\phi]=[\phi^\dagger,\dot\phi^\dagger]=0,\qquad
+[\phi^\dagger,\dot\phi]=[\phi,\dot\phi^\dagger]=\ii\delta_{xy}.
+\end{gathered}
+\]
+\item 正则动量为 $\pi=\dot\phi^\dagger$、$\pi^\dagger=\dot\phi$，因此
+\[
+H=\int \dd^3x\bigl(\dot\phi^\dagger\dot\phi+\nabla\phi^\dagger\cdot\nabla\phi+m^2\phi^\dagger\phi\bigr),\quad
+P^j=-\int \dd^3x\bigl(\dot\phi^\dagger\partial_j\phi+\dot\phi\partial_j\phi^\dagger\bigr).
+\]
+由正则对易关系，
+\[
+[H,\phi(\mathbf{y})]
+=\int \dd^3x\,[\dot\phi^\dagger(\mathbf{x}),\phi(\mathbf{y})]
+\dot\phi(\mathbf{x})=-\ii\dot\phi(\mathbf{y}),
+\]
+总动量满足
+\[
+[P^j,\phi(\mathbf{y})]
+=-\int \dd^3x\,[\dot\phi^\dagger(\mathbf{x}),\phi(\mathbf{y})]
+\partial_j\phi(\mathbf{x})
+=\ii\partial_j\phi(\mathbf{y}),
+\]
+因此 $\partial_j\phi=-\ii[P^j,\phi]$。
+对交换子取厄米共轭，并用 $H^\dagger=H$、$(P^j)^\dagger=P^j$，还得到
+\[
+\ii[H,\phi^\dagger]=\dot\phi^\dagger,\qquad
+-\ii[P^j,\phi^\dagger]=\partial_j\phi^\dagger.
+\]
+
+\item 令 $\omega_{\mathbf{p}}=\sqrt{\mathbf{p}^2+m^2}$，写 $p^\mu=(\omega_{\mathbf{p}},\mathbf{p})$、$px=\omega_{\mathbf{p}}t-\mathbf{p}\cdot\mathbf{x}$、$\dd\widetilde p=\dd^3p/[(2\pi)^3 2\omega_{\mathbf{p}}]$，模式展开为
+\[
+\phi(x)=\int \dd\widetilde p\bigl[a(\mathbf{p})\ee^{-\ii{}px}+b^\dagger(\mathbf{p})\ee^{\ii{}px}\bigr],\quad
+\phi^\dagger(x)=\int \dd\widetilde p\bigl[b(\mathbf{p})\ee^{-\ii{}px}+a^\dagger(\mathbf{p})\ee^{\ii{}px}\bigr].
+\]
+为分离正、负频率，先作组合
+\[
+\dot\phi-\ii\omega_{\mathbf{p}}\phi
+=\int\dd\widetilde q\,
+[-\ii(\omega_q+\omega_p)a_q\ee^{-\ii qx}
++\ii(\omega_q-\omega_p)b_q^\dagger\ee^{\ii qx}].
+\]
+乘 $\ee^{\ii px}$ 并积掉空间坐标，第一项给出 $\mathbf{q}=\mathbf{p}$，
+第二项给出 $\mathbf{q}=-\mathbf{p}$，因此分别使系数成为 $-2\ii\omega_p$ 和 $0$。
+对 $\phi^\dagger$ 作同样的分离，两个反演式为
+\begin{align*}
+a(\mathbf{p})&=\ii\int \dd^3x\,\ee^{+\ii{}px}
+\bigl(\dot\phi(x)-\ii\omega_{\mathbf{p}}\phi(x)\bigr),\\
+b(\mathbf{p})&=\ii\int \dd^3x\,\ee^{+\ii{}px}
+\bigl(\dot\phi^\dagger(x)-\ii\omega_{\mathbf{p}}\phi^\dagger(x)\bigr).
+\end{align*}
+其中均在同一固定时刻 $t$ 取值。把反演式代入 $[a(\mathbf{p}),a^\dagger(\mathbf{q})]$ 时，
+只有 $[\phi,\dot\phi^\dagger]$ 与 $[\dot\phi,\phi^\dagger]$ 两项不为零，空间积分后各贡献 $\omega_{\mathbf{p}}(2\pi)^3\delta^3(\mathbf{p}-\mathbf{q})$，故
+\[
+[a(\mathbf{p}),a^\dagger(\mathbf{q})]
+=[b(\mathbf{p}),b^\dagger(\mathbf{q})]
+=(2\pi)^3 2\omega_{\mathbf{p}}\delta^3(\mathbf{p}-\mathbf{q}),
+\]
+其余两种模式之间的一切基本对易子均为零。
+把展开代回 $H$，成对湮灭的 $b_pa_q$ 和成对产生的 $a_p^\dagger b_q^\dagger$ 项
+由 $\mathbf{q}=-\mathbf{p}$ 约束，其系数
+$-\omega_p\omega_q-\mathbf{p}\cdot\mathbf{q}+m^2=0$；
+数目项由 $\mathbf{q}=\mathbf{p}$ 约束，系数为 $2\omega_p^2$。
+总动量的成对项系数正比于
+$\omega_p\mathbf{q}+\omega_q\mathbf{p}$，在 $\mathbf{q}=-\mathbf{p}$ 时也为零，只留下数目项。
+对 $H,\mathbf{P}$ 施正规序，
+\[
+:H:=\int \dd\widetilde p\,\omega_{\mathbf{p}}
+(a^\dagger a+b^\dagger b),\qquad
+:\mathbf{P}:=\int \dd\widetilde p\,\mathbf{p}(a^\dagger a+b^\dagger b).
+\]
+\item 由模式对易关系，
+\begin{align*}
+[\phi(x),\phi(y)]&=[\phi^\dagger(x),\phi^\dagger(y)]=0,\\
+[\phi(x),\phi^\dagger(y)]&=[\phi^\dagger(x),\phi(y)]
+=\int \dd\widetilde p
+\bigl(\ee^{-\ii{}p(x-y)}-\ee^{\ii{}p(x-y)}\bigr)
+=C(x-y),
+\end{align*}
+其中 $C$ 为 Pauli--Jordan 对易函数；非等时的 $[\phi(x),\phi^\dagger(y)]$ 一般不为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $\phi$ 为质量 $m>0$ 的厄米自由 Klein--Gordon 场，$u\in C_c^\infty(\mathbb{R}^4)$。求
+\[
+\ket{u}=\int\dd^4x\,u(x)\phi(x)\ket{0}
+\]
+的范数，并说明它何时为零。
+\begin{solution}
+记 $\dd\widetilde p=\dd^3p/[(2\pi)^3 2\omega_p]$、$\omega_p=\sqrt{\mathbf{p}^2+m^2}$，
+并定义 $U(p)=\int \dd^4x\,u(x)\ee^{+\ii{}px}$。因 $a(\mathbf{p})\ket{0}=0$，
+\[
+\ket{u}=\int \dd\widetilde p\,U(p)a^\dagger(\mathbf{p})\ket{0}.
+\]
+利用模算符的对易关系，
+\[
+\begin{aligned}
+\braket{u}{u}
+&=\int \dd\widetilde p\,\dd\widetilde q\,
+ U(p)U(q)^*\mel{0}{a(\mathbf{q})a^\dagger(\mathbf{p})}{0}\\
+&=\int \dd\widetilde p\,\dd\widetilde q\,U(p)U(q)^*
+(2\pi)^3 2\omega_p\delta^3(\mathbf{p}-\mathbf{q})\\
+&=\int \dd\widetilde p\,|U(p)|^2\ge0.
+\end{aligned}
+\]
+
+被积函数非负，故
+\[
+\boxed{\|u\|_{\mathrm{state}}^2=0\quad\Longleftrightarrow\quad
+U(\omega_p,\mathbf{p})=0\ \text{在正能质量壳上几乎处处成立}.}
+\]
+由于 $U$ 连续，这也等价于其在整个正能质量壳上为零。
+例如取 $u=(\Box+m^2)v$、$v\in C_c^\infty(\mathbb{R}^4)$，则
+$U(p)=(m^2-p^2)\widetilde v(p)$，因而即使 $u\ne0$，所得态仍可为零。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $\phi$ 为质量 $m>0$ 的厄米自由 Klein--Gordon 场，$u\in C_c^\infty(\mathbb{R}^4)$，并令
+\[
+A=\int\dd^4x\,u(x)\phi(x),\qquad
+B_s=\int\dd^4y\,u(y-a_s)\phi(y),\qquad a_s=(0,s,0,0),\quad s>0.
+\]
+当 $s$ 足够大时，两涂抹函数的支撑空间样分离。
+\begin{enumerate}
+\item 分解 $AB_s\ket{0}$ 的真空分量和二粒子分量。
+\item 求 $s\to\infty$ 时真空系数与二粒子分量范数的极限，并判断该态的弱收敛与强收敛。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\dd\widetilde p=\dd^3p/[(2\pi)^3 2\omega_p]$、$\omega_p=\sqrt{\mathbf{p}^2+m^2}$。
+令 $U_+(p)=\int \dd^4x\,u(x)\ee^{\ii{}px}$，$U_-(p)=\int \dd^4x\,u(x)\ee^{-\ii{}px}$。变量代换 $y=z+a_s$ 后
+\[
+A=\int \dd\widetilde p\,[U_-(p)a_p+U_+(p)a_p^\dagger],\quad
+B_s=\int \dd\widetilde p\,[\ee^{-\ii{}p\cdot a_s}U_-(p)a_p+\ee^{+\ii{}p\cdot a_s}U_+(p)a_p^\dagger].
+\]
+乘积作用于真空后，$a_pa_q^\dagger$ 项留下对易子的真空部分，$a_p^\dagger a_q^\dagger$ 项给出二粒子部分，故
+\begin{align*}
+\ket{\psi}={}&\left[\int \dd\widetilde p\,U_+(p)U_-(p)\ee^{+\ii{}p\cdot a_s}\right]\ket{0}\\
+&+\int \dd\widetilde p\,\dd\widetilde q\,U_+(p)U_+(q)\ee^{+\ii{}q\cdot a_s}
+a_p^\dagger a_q^\dagger\ket{0}.
+\end{align*}
+\item 第一项的真空系数记为 $C_0(s)$。由 $a_s=(0,s,0,0)$，相因子 $\ee^{+\ii{}p\cdot a_s}=\ee^{-\ii p^1s}$；由于 $u\in C_c^\infty$，其 Fourier 变换在实动量上快速下降，$U_+U_-/(2\omega_p)$ 可积。由 Riemann--Lebesgue 引理，
+\[
+\boxed{\lim_{s\to\infty}C_0(s)=0.}
+\]
+记 $N=\int \dd\widetilde p\,|U_+(p)|^2$，
+$J(s)=\int \dd\widetilde p\,|U_+(p)|^2\ee^{\ii p\cdot a_s}$。
+由真空收缩
+\[
+\begin{aligned}
+&\mel{0}{a_{q'}a_{p'}a_p^\dagger a_q^\dagger}{0}\\
+&\quad=(2\pi)^6(2\omega_p)(2\omega_q)
+\bigl[\delta^3(\mathbf{p}'-\mathbf{p})
+\delta^3(\mathbf{q}'-\mathbf{q})
++\delta^3(\mathbf{p}'-\mathbf{q})
+\delta^3(\mathbf{q}'-\mathbf{p})\bigr],
+\end{aligned}
+\]
+得二粒子分量的范数平方为
+\[
+\|\psi_2(s)\|^2=N^2+|J(s)|^2.
+\]
+由 Riemann--Lebesgue 引理 $J(s)\to0$，因此
+$\lim_{s\to\infty}\|\psi_2(s)\|^2=N^2$；若 $N>0$，整体态的范数不趋于零。
+若以波包 $\ket{f,g}=\int \dd\widetilde p\,\dd\widetilde q\,
+ f(p)g(q)a_p^\dagger a_q^\dagger\ket{0}$ 测试其弱极限，则
+\begin{align*}
+\braket{f,g}{\psi_2(s)}
+={}&\left(\int \dd\widetilde p\,f(p)^*U_+(p)\right)
+\left(\int \dd\widetilde q\,g(q)^*U_+(q)\ee^{\ii q\cdot a_s}\right)\\
+&+\left(\int \dd\widetilde p\,g(p)^*U_+(p)\right)
+\left(\int \dd\widetilde q\,f(q)^*U_+(q)\ee^{\ii q\cdot a_s}\right).
+\end{align*}
+对具有光滑紧支撑动量波函数的 $f,g$，每个含 $\ee^{\ii q\cdot a_s}$ 的积分均由
+Riemann--Lebesgue 引理趋于零。此类波包在二粒子 Hilbert 空间中稠密，
+且 $\|\psi_2(s)\|$ 一致有界。对任意测试态 $\ket{h}$，用这类有限波包和 $\ket{h_n}$ 逼近，有
+\[
+|\braket{h}{\psi_2(s)}|
+\le |\braket{h_n}{\psi_2(s)}|
++\|h-h_n\|\sup_s\|\psi_2(s)\|.
+\]
+先令 $s\to\infty$，再令 $n\to\infty$，便得所有固定测试态的内积均趋零，即弱收敛
+$\psi_2(s)\rightharpoonup0$，
+真空分量也趋于零，故整个态 $AB_s\ket{0}\rightharpoonup0$。
+若 $N>0$，其范数趋于 $N$ 而非零；强极限若存在必须与弱极限相同，因此此时不存在强极限。
+若 $N=0$，$U_+$ 在质量壳上几乎处处为零，$B_s\ket{0}=0$，整个态恒为零，此时强、弱极限均为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $\phi$ 为四维自由实标量场，质量为 $m>0$，满足 Klein--Gordon 方程与标准正则对易关系。
+计算 $\Delta(x)=\ii\mel{0}{T\phi(x)\phi(0)}{0}$ 及其 Fourier 变换
+$\widetilde\Delta(k)=\int\dd^4x\,\ee^{\ii k\cdot x}\Delta(x)$。
+\begin{solution}
+取 $t=x^0$，记 $\omega_p=\sqrt{\mathbf{p}^2+m^2}$、
+$\dd\widetilde p=\dd^3p/[(2\pi)^3 2\omega_p]$。模式展开给出
+\[
+\mel{0}{T\phi(x)\phi(0)}{0}=\int \dd\widetilde p\left[
+\theta(t)\ee^{-\ii{}p\cdot x}+
+\theta(-t)\ee^{\ii{}p\cdot x}\right].
+\]
+对时间变量 Fourier 积分并取真空 $\ii\epsilon$ 边界值，
+\[
+\int_{0}^{\infty}\dd t\,\ee^{\ii{}at-\epsilon t}=
+\frac{\ii}{a+\ii0},\qquad
+\int_{-\infty}^{0}\dd t\,\ee^{\ii{}at+\epsilon t}=-\frac{\ii}{a-\ii0}.
+\]
+按 $\ee^{-\ii k\cdot x}$ 作逆 Fourier 展开，先完成空间积分并固定 $\mathbf{k}$，两项时间积分分别出现分母
+$k^0-\omega_k+\ii0$ 与 $k^0+\omega_k-\ii0$。
+利用
+\[
+\frac{1}{2\omega_k}\left(\frac{1}{k^0-\omega_k+\ii0}
+-\frac{1}{k^0+\omega_k-\ii0}\right)
+=\frac{1}{(k^0)^2-\omega_k^2+\ii0}
+\]
+（右边的 $\ii0$ 表示 Feynman 边界值），得到
+\[
+\boxed{\Delta(x)=\int\frac{\dd^4k}{(2\pi)^4}
+\frac{\ee^{-\ii{}kx}}{m^2-k^2-\ii0},\qquad
+\widetilde\Delta(k)=\frac{1}{m^2-k^2-\ii0}.}
+\]
+其中 $k^2=(k^0)^2-\mathbf{k}^2$。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{24\baselineskip}\fi
+\begin{question}
+取参考能标 $E_*>0$。若物理频差、模频率、开关时刻及积分半宽分别为
+$\nu_{\mathrm{phys}},\Omega_p,t_\pm,a_{\mathrm{phys}}$，定义无量纲变量
+$\nu=\nu_{\mathrm{phys}}/E_*$、$\omega_p=\Omega_p/E_*$、$T_\pm=E_*t_\pm$、$a=a_{\mathrm{phys}}/E_*$。
+取 $\omega_p=1$，对下表四组参数绘制无量纲复函数
+\[
+f(\nu)=\frac{\ee^{\ii\nu T_-}-\ee^{\ii\nu T_+}}{-2\omega_p\nu-\nu^2}
+\]
+的实部和虚部，并计算 $\int_{-a}^a f(\nu)\dd\nu$，数值保留至少 8 位有效数字。对快速振荡情形，给出幅值包络及原点附近的放大图。
+\[
+\begin{array}{c|rrr}
+ &T_-&T_+&a\\\hline
+\text{第一组}&-20&8&1\\
+\text{第二组}&-100&40&1\\
+\text{第三组}&-10^{10}&4\times10^9&1\\
+\text{第四组}&-10^{10}&4\times10^9&10^{-5}
+\end{array}
+\]
+\begin{solution}
+记 $\omega=\omega_p$，将分母分解为
+\[
+\frac{1}{-2\omega\nu-\nu^2}
+=-\frac{1}{2\omega}\left(\frac{1}{\nu}-\frac{1}{\nu+2\omega}\right).
+\]
+对 $0<a<2\omega$、$T\ne0$，记
+\[
+F_a(T)=\PV\int_{-a}^a
+\frac{\ee^{\ii\nu T}}{-2\omega\nu-\nu^2}\dd\nu.
+\]
+由奇偶性及换元 $z=\nu+2\omega$，
+\begin{align*}
+\PV\int_{-a}^a\frac{\ee^{\ii\nu T}}{\nu}\dd\nu
+ &=2\ii\int_0^a\frac{\sin(\nu T)}{\nu}\dd\nu
+ =2\ii\operatorname{Si}(aT),\\
+\int_{-a}^a\frac{\ee^{\ii\nu T}}{\nu+2\omega}\dd\nu
+ &=\ee^{-2\ii\omega T}\int_{2\omega-a}^{2\omega+a}\frac{\ee^{\ii zT}}{z}\dd z.
+\end{align*}
+其中 $\operatorname{Si}(x)=\int_0^x(\sin t/t)\dd t$，
+$\operatorname{Ci}(x)=-\int_x^\infty(\cos t/t)\dd t$（$x>0$）。故
+\begin{align*}
+F_a(T)=-\frac{1}{2\omega}\Bigl\{2\ii\operatorname{Si}(aT)
+ -\ee^{-2\ii\omega T}\bigl[&\operatorname{Ci}((2\omega+a)|T|)
+ -\operatorname{Ci}((2\omega-a)|T|)\\
+ &+\ii\operatorname{Si}((2\omega+a)T)
+ -\ii\operatorname{Si}((2\omega-a)T)\bigr]\Bigr\}.
+\end{align*}
+所求积分为 $F_a(T_-)-F_a(T_+)$。虽然两项单独写为主值积分，但原被积函数在原点的奇点可去：
+\[
+\ee^{\ii\nu T_-}-\ee^{\ii\nu T_+}
+=\ii\nu(T_--T_+)+O(\nu^2),\qquad
+f(0)=-\frac{\ii(T_--T_+)}{2\omega}.
+\]
+因此两主值之差等于补上连续值后的普通积分。快速振荡时，可直接对光滑因子 $(2\omega+\nu)^{-1}$ 作正弦、余弦加权积分，避免两个趋近 $\pm\pi/2$ 的 $\operatorname{Si}$ 值相减丢失精度。代入四组参数得
+\[
+\begin{array}{c|r}
+ &\displaystyle\int_{-a}^a f(\nu)\dd\nu\\\hline
+\text{第一组}&-0.0490169734+3.1307566026\ii\\
+\text{第二组}&-0.0155590137+3.1521146085\ii\\
+\text{第三组}&-1.5571490598\times10^{-10}+3.1415926537\ii\\
+\text{第四组}&-1.1653001720\times10^{-10}+3.1415945819\ii
+\end{array}
+\]
+积分接近 $\ii\pi/\omega$ 可从前面的公式直接看出。固定 $0<a<2\omega$ 时，
+$\int_{-a}^a\ee^{\ii\nu T}(2\omega+\nu)^{-1}\dd\nu$
+对 $\nu$ 分部积分一次即为 $O(|T|^{-1})$，而
+\[
+\operatorname{Si}(aT)=\frac{\pi}{2}\sgn(T)
+-\frac{\cos(aT)}{aT}+O((aT)^{-2}).
+\]
+故 $T_-\to-\infty$、$T_+\to+\infty$ 时，
+$F_a(T_-)-F_a(T_+)\to\ii\pi/\omega$。
+控制端点振荡修正的是 $a|T_\pm|$；第四组缩小积分区间后，该乘积比第三组小，
+因此其积分偏离极限的程度反而较大。此积分极限并不意味着被积函数逐点收敛。
+由 $|\ee^{\ii a}-\ee^{\ii b}|\le\min(|a-b|,2)$，令
+$u=|\nu|$、$D=|T_+-T_-|$，则在 $0<u<2\omega$ 内两侧均满足
+\[
+|f(\pm u)|\le
+\frac{\min(Du,2)}{u(2\omega-u)}.
+\]
+此上界在 $u\to0$ 时趋于 $D/(2\omega)=|f(0)|$。
+下图前两组直接显示振荡，后两组同时显示双侧幅值上界和原点放大图。
+\pyfig[\linewidth]{figures/第2次作业-fig01.pdf}{前两组参数的实部与虚部；坐标按题设无量纲变量标示。}
+\pyfig[\linewidth]{figures/第2次作业-fig02.pdf}{后两组参数的共同双侧幅值上界与原点附近振荡。上图覆盖 $a=1$ 的范围，竖虚线标出 $a=10^{-5}$；下图采用足以分辨振荡的采样。}
+\end{solution}
+\end{question}

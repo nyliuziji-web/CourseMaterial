@@ -1,0 +1,236 @@
+\heading{量子力学-wf-18秋-期末}
+
+\begin{question}
+两个可区分的自旋为 $1$ 的角动量 $\mathbf{S}_1,\mathbf{S}_2$ 满足 $S_1^2=S_2^2=2\hbar^2$。令未扰动哈密顿量为
+\[
+  H_0=-\frac{J}{\hbar^2}\mathbf{S}_1\cdot\mathbf{S}_2,
+  \qquad J>0,
+\]
+其中 $J$ 是能量。定义无量纲双线性算符
+\[
+  \chi_z=\frac{S_{1x}S_{2y}-S_{1y}S_{2x}}{\hbar^2}.
+\]
+\begin{enumerate}
+  \item 写出 $H_0$ 的本征值和总角动量本征态；
+  \item 证明 $[\chi_z,S_z]=0$，其中 $S_z=S_{1z}+S_{2z}$；
+  \item 取实无量纲角参数 $\theta$，计算 $\ee^{-\ii\theta(S_{1z}-S_{2z})/\hbar}\chi_z\ee^{\ii\theta(S_{1z}-S_{2z})/\hbar}$；
+  \item 对 $H=H_0+D\chi_z$，其中 $D$ 为实能量且 $|D|\ll J$，求对应于原基态的能量至 $D^2$；
+  \item 在 $t=0$ 开启并保持 $D\chi_z$。初态为直积态 $\ket{m_1=1,m_2=-1}_{\mathrm{p}}$ 时，在固定 $t\ge0$ 下用含时微扰展开至 $D^2$，求处于原基态子空间的概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 用 $\mathbf{S}=\mathbf{S}_1+\mathbf{S}_2$，
+  \[
+    H_0=-{\frac{J}{2\hbar^2}}S^2+2J.
+  \]
+  因而 $S=2,1,0$ 的能量分别为 $-J,J,2J$。记 $\ket{S,M}$ 为耦合态，$\ket{m_1,m_2}_{\mathrm{p}}$ 为直积态。九个归一化态为
+\[
+\begin{aligned}
+ \ket{2,\pm2}&=\ket{\pm1,\pm1}_{\mathrm{p}},\\
+ \ket{2,\pm1}&=(\ket{\pm1,0}_{\mathrm{p}}+\ket{0,\pm1}_{\mathrm{p}})/\sqrt2,\\
+ \ket{2,0}&=(\ket{1,-1}_{\mathrm{p}}+2\ket{0,0}_{\mathrm{p}}+\ket{-1,1}_{\mathrm{p}})/\sqrt6,\\
+ \ket{1,\pm1}&=(\ket{\pm1,0}_{\mathrm{p}}-\ket{0,\pm1}_{\mathrm{p}})/\sqrt2,\\
+ \ket{1,0}&=(\ket{1,-1}_{\mathrm{p}}-\ket{-1,1}_{\mathrm{p}})/\sqrt2,\\
+ \ket{0,0}&=(\ket{1,-1}_{\mathrm{p}}-\ket{0,0}_{\mathrm{p}}+\ket{-1,1}_{\mathrm{p}})/\sqrt3.
+\end{aligned}
+\]
+各态的整体相位不影响结果。
+  \item 直接利用 $[S_z,S_{i\pm}]=\pm\hbar S_{i\pm}$，并写作
+  \[
+    \chi_z={\frac{1}{2\ii\hbar^2}}(S_{1-}S_{2+}-S_{1+}S_{2-}),
+  \]
+  可见每一项都保持总 $S_z$，故 $[\chi_z,S_z]=0$。
+  \item 令 $K=S_{1z}-S_{2z}$，则 $[K,S_{1\pm}S_{2\mp}]=\pm2\hbar S_{1\pm}S_{2\mp}$，
+各项在共轭变换下分别乘 $\ee^{\mp2\ii\theta}$，故
+  \[
+    \ee^{-\ii\theta(S_{1z}-S_{2z})/\hbar}\chi_z\ee^{\ii\theta(S_{1z}-S_{2z})/\hbar}
+    =\chi_z\cos2\theta+\frac{S_{1x}S_{2x}+S_{1y}S_{2y}}{\hbar^2}\sin2\theta.
+  \]
+  \item 因 $S_z$ 守恒，可在固定 $M$ 子空间中作非简并微扰。对原 $S=2$ 五重基态，能量为
+  \[
+    M=\pm2:\quad E=-J,
+  \]
+  \[
+    M=\pm1:\quad E=-J-{\frac{D^2}{2J}}+O(D^4/J^3),
+  \]
+  \[
+    M=0:\quad E=-J-{\frac{2D^2}{3J}}+O(D^4/J^3).
+  \]
+  其中一阶修正均为零。非零耦合的模方为
+$|\mel{1,\pm1}{\chi_z}{2,\pm1}|^2=1$、
+$|\mel{1,0}{\chi_z}{2,0}|^2=4/3$，分母均为 $-2J$，即得上述二阶项。
+  \item 原基态子空间由 $\ket{S=2,M}$ 张成。由 $S_z$ 守恒，初态 $\ket{1,-1}_{\mathrm{p}}$ 只需投影到 $M=0$ 子空间。在 $(\ket{2,0},\ket{1,0},\ket{0,0})$ 基中，
+\[
+ H_0=\diag(-J,J,2J),\quad
+ \chi_z=\begin{pmatrix}0&-2\ii/\sqrt3&0\\2\ii/\sqrt3&0&-\ii\sqrt{2/3}\\0&\ii\sqrt{2/3}&0\end{pmatrix},
+\]
+初态系数为 $(1/\sqrt6,1/\sqrt2,1/\sqrt3)$。
+设相互作用表象中原 $\ket{2,0}$ 分量为 $a(t)$。一阶仅经由
+$\ket{1,0}$，二阶的两条路径为 $2\to1\to2$ 和 $0\to1\to2$，故
+\[
+\begin{aligned}
+ a^{(1)}(t)&=-\frac{2D}{\sqrt6\hbar}
+ \int_0^t\ee^{-2\ii Jt_1/\hbar}\dd t_1,\\
+ a^{(2)}(t)&=-\frac{D^2}{\hbar^2}\int_0^t\dd t_1\,
+ \ee^{-2\ii Jt_1/\hbar}\int_0^{t_1}\dd t_2
+ \left[\frac{4}{3\sqrt6}\ee^{2\ii Jt_2/\hbar}
+ -\frac{2\sqrt2}{3\sqrt3}\ee^{-\ii Jt_2/\hbar}\right].
+\end{aligned}
+\]
+先对 $t_2$ 积分，再用 $\int_0^t\ee^{-\ii\nu t_1}\dd t_1=(1-\ee^{-\ii\nu t})/(\ii\nu)$，得到
+\[
+\begin{aligned}
+ a(t)={}&\frac{1}{\sqrt6}+\frac{\ii D}{\sqrt6J}(1-\ee^{-2\ii Jt/\hbar})\\
+ &+\frac{\sqrt6D^2}{54J^2}
+ \left(\frac{6\ii Jt}{\hbar}-5+9\ee^{-2\ii Jt/\hbar}-4\ee^{-3\ii Jt/\hbar}\right)+O((D/J)^3).
+\end{aligned}
+\]
+保留 $|a(t)|^2$ 至二阶，得
+  \[
+    P_0(t)\simeq {\frac{1}{6}}-{\frac{D}{3J}}\sin{\frac{2Jt}{\hbar}}
+    -{\frac{4D^2}{27J^2}}\left(\cos{\frac{3Jt}{\hbar}}-1\right),
+  \]
+  且 $t=0$ 时回到 $|\braket{2,0}{1,-1}_{\mathrm{p}}|^2=1/6$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三个可分辨的自旋 $1/2$ 粒子按 $1,2,3$ 位于等边三角形顶点。取 $C_3=(123)$、$\sigma=(23)$ 主动置换格点。考虑体系的 $D_3$ 对称性以及哈密顿量
+\[
+  H=\frac{J}{\hbar^2}\bigl[(S_{1x}S_{2x}+S_{1y}S_{2y})+(S_{2x}S_{3x}+S_{2y}S_{3y})
+  +(S_{3x}S_{1x}+S_{3y}S_{1y})\bigr],\qquad J>0.
+\]
+\begin{enumerate}
+  \item 写出固定 $S_z$ 子空间中 $C_3$ 和反射 $\sigma$ 的表示矩阵；
+  \item 构造按 $D_3$ 不可约表示分类的正交归一基；
+  \item 求 $H$ 的本征值和本征态；
+  \item 说明简并原因。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 在 $S_z=\pm3\hbar/2$ 子空间中表示均为 $(1)$。在 $S_z=\pm\hbar/2$ 子空间，按
+  \[
+    (\ket{\downarrow\uparrow\uparrow},\ket{\uparrow\downarrow\uparrow},\ket{\uparrow\uparrow\downarrow})
+  \]
+  或同时翻转后的顺序取基，有
+  \[
+    R(C_3)=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},
+    \qquad
+    R(\sigma)=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}.
+  \]
+  \item 归一化基可取
+  \[
+    \ket{3/2,3/2}=\ket{\uparrow\uparrow\uparrow},
+  \]
+  \[
+    \ket{3/2,1/2}={\frac{\ket{\downarrow\uparrow\uparrow}+\ket{\uparrow\downarrow\uparrow}+\ket{\uparrow\uparrow\downarrow}}{\sqrt3}},
+  \]
+  以及 $S=1/2,M=1/2$ 的二维不可约表示基
+  \[
+    \ket{u_1}={\frac{2\ket{\downarrow\uparrow\uparrow}-\ket{\uparrow\downarrow\uparrow}-\ket{\uparrow\uparrow\downarrow}}{\sqrt6}},
+    \quad
+    \ket{u_2}={\frac{\ket{\uparrow\downarrow\uparrow}-\ket{\uparrow\uparrow\downarrow}}{\sqrt2}}.
+  \]
+  $M<0$ 的对应态由全体自旋翻转得到。
+  \item 利用
+  \[
+    H=\frac{J}{2\hbar^2}(S^2-S_z^2)-\frac{3J}{4},
+    \qquad \mathbf{S}=\mathbf{S}_1+\mathbf{S}_2+\mathbf{S}_3,
+  \]
+  可直接读出本征值。$S=3/2,M=\pm3/2$ 时 $E=0$；$S=3/2,M=\pm1/2$ 时 $E=J$；$S=1/2,M=\pm1/2$ 的两个 $D_3$ 二维表示态均有
+  \[
+    E=-{\frac{J}{2}}.
+  \]
+  \item 简并来自两个事实：$H$ 具有 $D_3$ 对称性，二维不可约表示给出二重简并；此外，全体自旋翻转把 $M$ 变成 $-M$ 而保持 $H$，这两类子空间正交且等能。因此 $E=-J/2$ 由每个 $M=\pm1/2$ 中的二维表示合成四重简并，另外两个能级各二重。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $\Gamma_1,\Gamma_2,\Gamma_3,\Gamma_4$ 是 $4\times4$ 的无迹厄米矩阵，满足 $\Gamma_i^2=1$。其中 $\Gamma_1$ 与 $\Gamma_2$ 反对易，$\Gamma_3$ 与 $\Gamma_4$ 反对易，而任意一个前两者与任意一个后两者相互对易。求
+\[
+  A=a_1\Gamma_1+a_2\Gamma_2+a_3\Gamma_3+a_4\Gamma_4
+\]
+的本征值，其中 $a_1,a_2,a_3,a_4\in\mathbb{R}$ 为无量纲参数。
+\begin{solution}
+记 $A_1=a_1\Gamma_1+a_2\Gamma_2$、$A_2=a_3\Gamma_3+a_4\Gamma_4$。由组内反对易、组间对易，
+\[
+ A_i^2=\lambda_i^2I_4,\quad [A_1,A_2]=0,\qquad
+ \lambda_1=\sqrt{a_1^2+a_2^2},\quad \lambda_2=\sqrt{a_3^2+a_4^2}.
+\]
+因此可同时对角化，$A=A_1+A_2$ 的候选本征值为
+\[
+ \lambda=\pm\lambda_1\pm\lambda_2.
+\]
+当 $\lambda_1\lambda_2\ne0$，令
+$B_1=-a_2\Gamma_1+a_1\Gamma_2$、$B_2=-a_4\Gamma_3+a_3\Gamma_4$。
+$B_1$ 可逆且把 $(\mu_1,\mu_2)$ 变为 $(-\mu_1,\mu_2)$，$B_2$ 同理只翻转第二个符号，
+所以四种符号组合确实都出现，且四维空间中各一次。
+若某个 $\lambda_i=0$，相应两组合并为二重简并；两者均零时四重简并。另当 $\lambda_1=\lambda_2>0$ 时，中间两组符号给出同一零本征值，故零本征值二重简并。
+\end{solution}
+\end{question}
+
+\begin{question}
+三个费米模 $f_{1,2,3}$ 满足标准反对易关系。$E_0,t$ 为实能量参数；当 $E_0\ne0$ 时取 $|t|\ll|E_0|$ 作展开。未扰动哈密顿量为 $H_0=E_0(n_1-n_3)$。先考虑普通跃迁微扰
+\[
+  V=-t[(f_1^\dagger f_2+f_2^\dagger f_3)+(f_2^\dagger f_1+f_3^\dagger f_2)],
+\]
+再考虑加入配对项后的
+\[
+  V'=V-t(f_1f_3+f_3^\dagger f_1^\dagger).
+\]
+\begin{enumerate}
+\item 对 $H_0+V$，求福克空间的完整能谱并展开到最低非零修正阶。
+\item 对 $H_{\mathrm{p}}=H_0+V'$，给出精确能谱，将趋近于 $0$ 的分支展开至 $t^3$、趋近于 $\pm|E_0|$ 的分支展开至 $t^2$，并解释其简并；另讨论 $E_0=0$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 无配对项时，单粒子矩阵为
+\[
+ h=\begin{pmatrix}E_0&-t&0\\-t&0&-t\\0&-t&-E_0\end{pmatrix},\quad
+ \det(\epsilon I-h)=\epsilon(\epsilon^2-E_0^2-2t^2).
+\]
+因此单粒子能量为 $0,\pm\epsilon$，$\epsilon=\sqrt{E_0^2+2t^2}$。
+任意占据求和给出多体谱
+\[
+ \boxed{0\ (4\text{ 重}),\qquad \pm\epsilon\ (\text{各 }2\text{ 重}),\quad
+ \epsilon=|E_0|+\frac{t^2}{|E_0|}+O(t^4/|E_0|^3).}
+\]
+\item 含配对项时，在偶宇称基 $(\ket{0},\ket{12},\ket{13},\ket{23})$ 中，
+\[
+ H_{\mathrm{e}}=\begin{pmatrix}0&0&t&0\\0&E_0&-t&0\\t&-t&0&-t\\0&0&-t&-E_0\end{pmatrix}.
+\]
+其特征方程为
+\[
+ E^4-(E_0^2+3t^2)E^2+E_0^2t^2=0.
+\]
+故精确谱可写为 $\boxed{E=\pm\lambda_1\pm\lambda_2}$，其中
+\[
+ \lambda_1=\frac{1}{2}\sqrt{(E_0+t)^2+2t^2},\qquad
+ \lambda_2=\frac{1}{2}\sqrt{(E_0-t)^2+2t^2}.
+\]
+每个符号组合出现两次。相应低阶谱为
+\[
+ \boxed{\pm\left(t-\frac{t^3}{E_0^2}\right)+O(t^5/|E_0|^4),\qquad
+ \pm\left(|E_0|+\frac{t^2}{|E_0|}\right)+O(t^4/|E_0|^3),}
+\]
+各为二重简并。定义费米宇称 $P=(-1)^{n_1+n_2+n_3}$。一个把偶、奇宇称空间互换的对称变换为
+\[
+ Uf_1U^\dagger=f_3^\dagger,\qquad
+ Uf_2U^\dagger=-f_2^\dagger,\qquad Uf_3U^\dagger=f_1^\dagger.
+\]
+为具体构造 $U$，按升序定义 $\ket{ij}=f_i^\dagger f_j^\dagger\ket{0}$、$\ket{123}=f_1^\dagger f_2^\dagger f_3^\dagger\ket{0}$。取
+\[
+\begin{aligned}
+ U(\ket{0},\ket{1},\ket{2},\ket{3})&=(\ket{123},\ket{12},\ket{13},\ket{23}),\\
+ U(\ket{12},\ket{13},\ket{23},\ket{123})&=(-\ket{1},-\ket{2},-\ket{3},-\ket{0}).
+\end{aligned}
+\]
+$U$ 是带符号的正交基置换，故为酉算符。按此映射核对费米算符后，逐项代入得 $UH_{\mathrm{p}}U^\dagger=H_{\mathrm{p}}$，
+同时 $UPU^\dagger=-P$，故它将每个能量本征态送到相反宇称的同能伙伴。
+\end{enumerate}
+若 $E_0=0$，应直接使用精确谱：无配对时为 $0$ 四重、$\pm\sqrt2|t|$ 各二重；
+有配对时为 $0$ 四重、$\pm\sqrt3|t|$ 各二重。
+\end{solution}
+\end{question}

@@ -1,0 +1,95 @@
+\heading{数学物理方法（上）-gcy-模拟题3-期中}
+
+\begin{question}
+定义 $F(0)=0$，且对 $z\ne0$ 定义 $F(z)=\overline{z}^{3}/z$。
+\begin{enumerate}
+\item 求 $F$ 的连续点与复可导点，并在可导点计算导数。
+\item 用 $\partial_{\overline z}=\tfrac{1}{2}(\partial_x+\ii\partial_y)$ 计算非零点的反全纯导数，判断是否存在解析邻域。
+\item 沿正向圆 $|z|=R$（$R>0$）计算 $\oint F(z)\dd z$，并说明结果与前一问是否矛盾。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 非零点处光滑，原点满足 $|F(z)|=|z|^2\to0$，故处处连续。又 $|F(z)/z|=|z|\to0$，所以 $F'(0)=0$；下一问的 Cauchy--Riemann 条件排除其余复可导点。
+\item 在 $z\ne0$ 处，$\partial_{\overline z}z=0$、$\partial_{\overline z}\overline z=1$，所以 $\partial_{\overline z}F=3\overline{z}^{2}/z\ne0$。对实可微函数，令该导数为零恰等于两个 Cauchy--Riemann 方程，故非零点不可导。原点的每个邻域都含非零点，也不是解析邻域。
+\item 在圆上 $\overline z=R^2/z$，故 $F=R^6z^{-4}$。参数化 $z=R\ee^{\ii\theta}$ 得
+\[\oint F\dd z=\ii R^3\int_0^{2\pi}\ee^{-3\ii\theta}\dd\theta=0.\]
+一族同心圆上的积分为零不足以保证圆内解析，故与前问不矛盾。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+定义函数项级数 $\displaystyle S(z)=\sum_{n=1}^{\infty}n\left(\frac{z}{1+z}\right)^n$，其中 $z\ne-1$，$n$ 为正整数。
+\begin{enumerate}
+\item 求其全部收敛域，说明边界与 $z=-1$ 的情况。
+\item 在收敛域求和，并证明允许对几何级数逐项求导。
+\item 求和函数的解析延拓，比较延拓在 $z=-1$ 的值与原级数，并解释两者不同的定义域。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $w=z/(1+z)$。$|w|<1$ 时 $\sum n|w|^n$ 收敛；$|w|\ge1$ 时通项模不趋于零。条件 $|z|<|1+z|$ 等价于 $\Re z>-1/2$。边界上通项模为 $n$，故发散；$z=-1$ 时各项没有定义。
+\item 任意紧子集上 $|w|\le r<1$，而 $\sum nr^{n-1}$ 收敛，所以导数级数一致收敛；因此可对 $\sum_{n=0}^\infty w^n=(1-w)^{-1}$ 逐项求导。乘以 $w$ 后
+\[S(z)=\frac{w}{(1-w)^2}=z(1+z),\qquad\Re z>-\tfrac{1}{2}.\]
+\item 整函数延拓为 $z(1+z)$，在 $z=-1$ 取 $0$。延拓只要求在原域与和函数相等，无须在新域仍由原级数表示；原级数在 $z=-1$ 仍无定义。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $a\in\mathbb{C}$，在穿孔平面 $G=\mathbb{C}\setminus\{0\}$ 上定义 $h_a(z)=\ee^z(z^{-1}+az^{-2})$。
+\begin{enumerate}
+\item 求 $h_a$ 在原点的留数，并计算它沿任意闭路的积分与该闭路绕原点的绕数的关系。
+\item 求在 $G$ 上存在单值解析原函数的全部参数 $a$，并给出原函数。
+\item 在第 (a) 问参数任意时，在割线域 $\mathbb{C}\setminus(-\infty,0]$ 上构造原函数的收敛级数表示，并写出绕原点一次的增量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\ee^z=1+z+z^2/2+\cdots$，$z^{-1}$ 系数为 $1+a$。定义闭路绕数 $N_C=(2\pi\ii)^{-1}\oint_Cz^{-1}\dd z$。将 Laurent 级数中除 $z^{-1}$ 外各项逐项积分，它们均有单值原函数，故 $\oint_C h_a(z)\dd z=2\pi\ii(1+a)N_C$。
+\item 原函数存在要求每条闭路积分为零，取 $N_C=1$ 得 $a=-1$ 必要。此时
+\[\frac{\dd}{\dd z}\left(\frac{\ee^z}{z}\right)=\ee^z(z^{-1}-z^{-2})=h_{-1}(z),\]
+所以 $H(z)=\ee^z/z+C$（$C$ 为任意复常数）是全域原函数，条件充分。
+\item 取 $\operatorname{Log}z=\ln|z|+\ii\arg z$、$-\pi<\arg z<\pi$。Laurent 展开及逐项积分给出
+\[
+\begin{aligned}
+h_a(z)&=az^{-2}+(1+a)z^{-1}+\sum_{k=0}^\infty\left(\frac{1}{(k+1)!}+\frac{a}{(k+2)!}\right)z^k,\\
+H(z)&=-\frac{a}{z}+(1+a)\operatorname{Log} z+\sum_{k=0}^\infty\frac{z^{k+1}}{k+1}\left(\frac{1}{(k+1)!}+\frac{a}{(k+2)!}\right).
+\end{aligned}
+\]
+幂级数有无限收敛半径；其余项除对数外单值，故一周增量为 $2\pi\ii(1+a)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $f$ 在包含闭单位圆盘的开区域内解析，且在 $|z|=1$ 上满足 $|f(z)|\le1$。另外给定 $f(0)=0$。
+\begin{enumerate}
+\item 证明圆盘内 $|f(z)|\le|z|$，不得直接引用 Schwarz 引理。
+\item 若某个 $0<|z_0|<1$ 满足 $|f(z_0)|=|z_0|$，确定 $f$ 的全部可能形式。
+\item 证明 $|f\,\!\prime(0)|\le1$；给出达到等号的全部函数，并说明 $f(z)=z^2$ 是否达到等号。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $f(0)=0$，$g(z)=f(z)/z$ 在原点的奇点可去，补值为 $f'(0)$ 后在闭圆盘邻域解析。边界上 $|g|=|f|\le1$。最大模原理给出圆盘内 $|g|\le1$，于是 $|f(z)|\le|z|$。
+\item 所给等号意味着 $|g(z_0)|=1$，达到全域最大值；故 $g$ 必须为常数 $\ee^{\ii\theta}$，其中 $\theta\in\mathbb{R}$。因此 $f(z)=\ee^{\ii\theta}z$，这些函数也都满足条件。
+\item 由 $g(0)=f'(0)$ 得 $|f'(0)|\le1$。若等号成立，则 $g$ 在内部点 $0$ 达到最大模，同理得到 $f(z)=\ee^{\ii\theta}z$。$f=z^2$ 的原点导数为零，故不达到等号。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取主值对数 $\operatorname{Log} z=\ln|z|+\ii\operatorname{Arg}z$，$-\pi<\operatorname{Arg}z<\pi$，在割线域定义 $F(z)=\operatorname{Log} z/z$。设 $R>0$。
+\begin{enumerate}
+\item 计算沿上半圆 $z=R\ee^{\ii\theta}$、$0\le\theta<\pi$ 从 $R$ 到 $-R+\ii0$ 的积分。
+\item 计算沿下半圆从 $R$ 到 $-R-\ii0$ 的积分，并比较两个终点处的原函数值。
+\item 改为沿完整圆周连续解析延拓对数，由 $\log R=\ln R$ 出发绕一周，求 $\oint (\log z)/z\,\dd z$；解释为何这不是单值解析函数在闭路上的原函数定理应用。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $L=\ln R$。上半圆上 $\operatorname{Log} z=L+\ii\theta$、$\dd z/z=\ii\dd\theta$，故积分为
+\[\int_0^\pi(\ii L-\theta)\dd\theta=\ii\pi L-\frac{\pi^2}{2}.\]
+\item 下半圆用 $0\ge\theta> -\pi$，积分为 $-\ii\pi L-\pi^2/2$。局部原函数 $(\operatorname{Log}z)^2/2$ 的两岸终值差为 $\tfrac{1}{2}[(L+\ii\pi)^2-(L-\ii\pi)^2]=2\pi\ii L$，与两路径积分之差相等。
+\item 连续分支上 $0\le\theta\le2\pi$，积分为 $2\pi\ii L-2\pi^2$。回到 $R$ 时对数已变为 $L+2\pi\ii$，原函数终值也改变；整条闭路邻域不存在这一延拓的单值分支，故原函数闭路积分定理的前提不成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+

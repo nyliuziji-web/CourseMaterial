@@ -1,61 +1,45 @@
-﻿\heading{数学物理方法（下）-第1次作业}
+\heading{第1次作业}
 
 
 \begin{question}
-在弦的横振动问题中，若弦受到一个与速度成正比（比例系数为 \(d\)）的阻尼，
-试导出弦的有阻尼振动方程。又若除了阻尼力之外，弦还受到与弦的位移成正比
-（比例系数为 \(k\)）的回复力，则此时弦的振动满足的方程是什么？
+一根张力为 $T>0$、线密度为 $\rho>0$ 的均匀弦作小振幅横振动，位移为 $u(x,t)$。
+\begin{enumerate}
+\item 单位长度受到阻尼力 $-d u_t$，其中 $d\ge0$ 的单位为 $\mathrm{kg/(m\,s)}$，导出振动方程。
+\item 若另有单位长度回复力 $-ku$，其中 $k\ge0$ 的单位为 $\mathrm{N/m^2}$，写出振动方程。
+\end{enumerate}
 \begin{solution}
-设弦的线密度为 \(\rho\)，张力为 \(T\)，横位移为 \(u(x,t)\)。小振幅近似下，张力在横向的合力为
+\begin{enumerate}
+\item 长为 $\dd{x}$ 的弦元所受张力横向合力为
+$T[u_x(x+\dd{x},t)-u_x(x,t)]=Tu_{xx}\dd{x}$，故
 \[
-T\frac{\partial^2u}{\partial x^2}\,\dd{x}.
+ \rho u_{tt}\dd{x}=Tu_{xx}\dd{x}-du_t\dd{x},\qquad
+ \boxed{u_{tt}+\frac{d}{\rho} u_t=\frac{T}{\rho} u_{xx}}.
 \]
-阻尼力与速度反向，单位长度阻尼力为
+\item 将回复力 $-ku\dd{x}$ 加入弦元运动方程，得到
 \[
--d\frac{\partial u}{\partial t}.
+ \rho u_{tt}\dd{x}=Tu_{xx}\dd{x}-du_t\dd{x}-ku\dd{x},\qquad
+ \boxed{u_{tt}+\frac{d}{\rho} u_t+\frac{k}{\rho} u=\frac{T}{\rho} u_{xx}}.
 \]
-由牛顿第二定律得
-\[
-\rho\,\dd{x}\,\frac{\partial^2u}{\partial t^2}
-=T\frac{\partial^2u}{\partial x^2}\,\dd{x}
--d\frac{\partial u}{\partial t}\,\dd{x}.
-\]
-因此有阻尼弦振动方程为
-\[
-\frac{\partial^2u}{\partial t^2}
-=a^2\frac{\partial^2u}{\partial x^2}
--\gamma\frac{\partial u}{\partial t},
-\qquad
-a^2=\frac{T}{\rho},\quad \gamma=\frac{d}{\rho}.
-\]
-若再有与位移成正比且方向相反的回复力 \(-ku\)，则
-\[
-\rho\frac{\partial^2u}{\partial t^2}
-=T\frac{\partial^2u}{\partial x^2}
--d\frac{\partial u}{\partial t}-ku,
-\]
-即
-\[
-\frac{\partial^2u}{\partial t^2}
-=a^2\frac{\partial^2u}{\partial x^2}
--\gamma\frac{\partial u}{\partial t}
--\omega_0^2u,
-\qquad
-\omega_0^2=\frac{k}{\rho}.
-\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-一截面不均匀的细杆（如图），杆的截面积与离杆尖距离的平方成正比，
-比例系数为 \(k\)。写出此杆的纵振动方程。
+一根长为 $l>0$ 的细杆，截面积随离杆尖的距离 $x$ 按 $S(x)=kx^2$ 变化，$k>0$ 为无量纲常数。杆的杨氏模量为 $E>0$、体密度为 $\rho>0$，均与位置无关。写出其小振幅纵振动方程。
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw[thick] (0,0)--(4,0.65)--(4,-0.65)--cycle;
+\draw[->] (-.3,0)--(4.8,0) node[right] {$x$};
+\draw[dashed] (2,-.325)--(2,.325);
+\node[above] at (2,.45) {$S(x)=kx^2$};
+\node[below] at (0,-.15) {$0$};\node[below] at (4,-.7) {$l$};
+\end{tikzpicture}
+\end{center}
 
 \begin{solution}
-设纵向位移为 \(u(x,t)\)，杆的杨氏模量为 \(E\)，密度为 \(\rho\)，截面积为
-\[
-S(x)=kx^2.
-\]
-变截面杆纵振动的一般方程为
+设纵向位移为 $u(x,t)$。小应变为 $u_x$，应力为 $Eu_x$，故截面上的轴向内力为 $ESu_x$。
+长度为 $\dd x$ 的杆元质量为 $\rho S\dd x$，两端内力之差为
+$\partial_x(ESu_x)\dd x$。代入 Newton 定律并除以 $\dd x$，得
 \[
 \rho S(x)\frac{\partial^2u}{\partial t^2}
 =\frac{\partial}{\partial x}
@@ -77,98 +61,72 @@ a^2=\frac{E}{\rho},\quad 0<x<l.
 
 \begin{question}
 在铀块中，除了中子的扩散运动外，还存在中子的吸收和增殖过程。设在单位时间内、
-单位体积中吸收和增殖的中子数均正比于该时刻、该处的中子浓度 \(u(\bm r,t)\)，
-因而净增中子数可表示为 \(\alpha u(\bm r,t)\)，\(\alpha\) 为比例常数。
-试导出 \(u(\bm r,t)\) 所满足的偏微分方程。
+单位体积中吸收和增殖的中子数均正比于该时刻、该处的中子浓度 \(u(\mathbf{r},t)\)，
+因而净增中子数可表示为 \(\alpha u(\mathbf{r},t)\)，\(\alpha\in\mathbb{R}\) 的单位为 $\mathrm{s^{-1}}$。
+设扩散各向同性，扩散系数 $D>0$ 为常数，单位为 $\mathrm{m^2/s}$。
+试导出 \(u(\mathbf{r},t)\) 所满足的偏微分方程。
 \begin{solution}
 扩散通量满足 Fick 定律
 \[
-\bm J=-D\nabla u.
+\mathbf{J}=-D\nabla u.
 \]
 守恒律给出
 \[
-\frac{\partial u}{\partial t}+\nabla\cdot\bm J=\alpha u.
+\frac{\partial u}{\partial t}+\nabla\cdot\mathbf{J}=\alpha u.
 \]
 代入通量表达式，得到
 \[
 \frac{\partial u}{\partial t}
 =D\nabla^2u+\alpha u.
 \]
-这就是带吸收、增殖源项的扩散方程；若 \(\alpha>0\) 表示净增殖，若 \(\alpha<0\) 表示净吸收。
 \end{solution}
 \end{question}
 
 \begin{question}
-由 Maxwell 方程组
+记 $\rho_e$ 为体电荷密度、$\mathbf{j}$ 为电流密度，$\epsilon_0,\mu_0$ 分别为真空介电常数和磁导率，$\mathbf{V}$ 为二阶连续可微的三维向量场。由 Maxwell 方程组
 \[
 \begin{cases}
-\nabla\cdot\bm E=\dfrac{\rho_e}{\varepsilon_0},\\
-\nabla\times\bm E=-\dfrac{\partial\bm B}{\partial t},\\
-\nabla\cdot\bm B=0,\\
-\nabla\times\bm B=\varepsilon_0\mu_0\dfrac{\partial\bm E}{\partial t}+\mu_0\bm j,
+\nabla\cdot\mathbf{E}=\dfrac{\rho_e}{\epsilon_0},\\
+\nabla\times\mathbf{E}=-\dfrac{\partial\mathbf{B}}{\partial t},\\
+\nabla\cdot\mathbf{B}=0,\\
+\nabla\times\mathbf{B}=\epsilon_0\mu_0\dfrac{\partial\mathbf{E}}{\partial t}+\mu_0\mathbf{j},
 \end{cases}
 \]
 以及恒等式
 \[
-\nabla^2\bm V\equiv
-\nabla(\nabla\cdot\bm V)-\nabla\times(\nabla\times\bm V)
+\nabla^2\mathbf{V}\equiv
+\nabla(\nabla\cdot\mathbf{V})-\nabla\times(\nabla\times\mathbf{V})
 \]
-推导电场强度 \(\bm E\) 和磁场强度 \(\bm B\) 所满足的微分方程，并说明由此可得出的结论。
+推导电场强度 \(\mathbf{E}\) 和磁感应强度 \(\mathbf{B}\) 所满足的微分方程，并说明由此可得出的结论。
 \begin{solution}
-对 Faraday 定律取旋度：
+对 Faraday 定律取旋度，并代入散度方程与 Ampere--Maxwell 方程，得
 \[
-\nabla\times(\nabla\times\bm E)
-=-\frac{\partial}{\partial t}(\nabla\times\bm B).
+\frac{1}{\epsilon_0}\nabla\rho_e-\nabla^2\mathbf{E}
+=\nabla\times(\nabla\times\mathbf{E})
+=-\epsilon_0\mu_0\mathbf{E}_{tt}-\mu_0\mathbf{j}_t.
 \]
-这一步的目的，是把一阶旋度方程变成含二阶空间导数的方程。由
+故电场满足
 \[
-\nabla\times(\nabla\times\bm E)
-=\nabla(\nabla\cdot\bm E)-\nabla^2\bm E
+\nabla^2\mathbf{E}-\epsilon_0\mu_0\mathbf{E}_{tt}
+=\frac{1}{\epsilon_0}\nabla\rho_e+\mu_0\mathbf{j}_t.
 \]
-以及
+对 Ampere--Maxwell 方程取旋度，利用 $\nabla\cdot\mathbf{B}=0$ 和 Faraday 定律，得
 \[
-\nabla\cdot\bm E=\frac{\rho_e}{\varepsilon_0},\qquad
-\nabla\times\bm B=\varepsilon_0\mu_0\bm E_t+\mu_0\bm j,
+-\nabla^2\mathbf{B}
+=\nabla\times(\nabla\times\mathbf{B})
+=-\epsilon_0\mu_0\mathbf{B}_{tt}+\mu_0\nabla\times\mathbf{j},
 \]
-右端变为
+即
 \[
--\frac{\partial}{\partial t}(\nabla\times\bm B)
-=-\varepsilon_0\mu_0\bm E_{tt}-\mu_0\bm j_t.
+\nabla^2\mathbf{B}-\epsilon_0\mu_0\mathbf{B}_{tt}
+=-\mu_0\nabla\times\mathbf{j}.
 \]
-因此
+在无源区域 $\rho_e=0$、$\mathbf{j}=0$ 中，二者均为波速
 \[
-\begin{split}
-\nabla(\nabla\cdot\bm E)-\nabla^2\bm E
-&=-\mu_0\frac{\partial\bm j}{\partial t}
--\varepsilon_0\mu_0\frac{\partial^2\bm E}{\partial t^2},\\
-\nabla^2\bm E-\varepsilon_0\mu_0\frac{\partial^2\bm E}{\partial t^2}
-&=\frac{1}{\varepsilon_0}\nabla\rho_e+\mu_0\frac{\partial\bm j}{\partial t}.
-\end{split}
+c=\frac{1}{\sqrt{\epsilon_0\mu_0}}
 \]
-对 Ampere-Maxwell 方程取旋度：
-\[
-\nabla\times(\nabla\times\bm B)
-=\varepsilon_0\mu_0\frac{\partial}{\partial t}(\nabla\times\bm E)
-+\mu_0\nabla\times\bm j.
-\]
-再用
-\[
-\nabla\times(\nabla\times\bm B)
-=\nabla(\nabla\cdot\bm B)-\nabla^2\bm B=-\nabla^2\bm B,
-\]
-以及 \(\nabla\times\bm E=-\bm B_t\)，得到
-\[
-\nabla^2\bm B-\varepsilon_0\mu_0\frac{\partial^2\bm B}{\partial t^2}
-=-\mu_0\nabla\times\bm j.
-\]
-在无源区域 \(\rho_e=0,\ \bm j=0\) 中，二者化为波动方程
-\[
-\nabla^2\bm E-\frac{1}{c^2}\bm E_{tt}=0,\qquad
-\nabla^2\bm B-\frac{1}{c^2}\bm B_{tt}=0,
-\qquad
-c=\frac{1}{\sqrt{\varepsilon_0\mu_0}}.
-\]
-因此电磁场可以在真空中以速度 \(c\) 传播，这就是电磁波。
+的波动方程，表明电磁场可在真空中以速度 $c$ 传播。
+这些波动方程的解仍须满足原 Maxwell 方程的散度与旋度约束。
 \end{solution}
 \end{question}
 
@@ -178,70 +136,33 @@ c=\frac{1}{\sqrt{\varepsilon_0\mu_0}}.
 \[
 \begin{cases}
 \dfrac{\partial u}{\partial t}-\kappa\dfrac{\partial^2u}{\partial x^2}
-=\kappa x^2,\qquad 0<x<L,\ t>0,\\
+=\kappa b x^2,\qquad 0<x<L,\ t>0,\\
 u(x,t)|_{x=0}=T,\qquad t\ge0,\\
 \left.\dfrac{\partial u}{\partial x}\right|_{x=L}=0,\qquad t\ge0,\\
 u(x,t)|_{t=0}=f(x),\qquad 0\le x\le L.
 \end{cases}
 \]
-其中温度传导率 \(\kappa\) 以及 \(x=0\) 端的温度 \(T\) 都是常数。
-设杆的密度为 \(\rho\)，比热容为 \(c\)。
+其中热扩散率 \(\kappa>0\) 以及 \(x=0\) 端的温度 \(T\) 都是常数。
+其中 $L>0$，初始函数 $f$ 平方可积，初值按均方极限取到。
+设杆的体密度 $\rho>0$、比热容 $c>0$、横截面积 $S>0$ 均为常数，
+$b>0$ 为给定热源系数，单位为 $\mathrm{K/m^4}$。
 \begin{solution}
-平衡态与时间无关，记为 \(U(x)\)。由原方程得
+平衡温度 $U(x)$ 满足 $U''=-bx^2$。积分并使用 $U'(L)=0$、$U(0)=T$，得
 \[
--\kappa U''(x)=\kappa x^2,
+U'=\frac{b}{3}(L^3-x^3),\qquad
+\boxed{U(x)=T+b\left(\frac{L^3x}{3}-\frac{x^4}{12}\right)}.
 \]
-即
+体积热源强度为 $\rho c\kappa b x^2$，
+全杆产热功率与两端向外散热功率为
 \[
-U''(x)=-x^2.
+\begin{aligned}
+Q_{\mathrm{gen}}&=S\int_0^L\rho c\kappa b x^2\,\dd{x}
+=\frac{\rho c\kappa b S L^3}{3},\\
+Q_0&=\rho c\kappa S U'(0)=\frac{\rho c\kappa b S L^3}{3},\qquad
+Q_L=-\rho c\kappa S U'(L)=0.
+\end{aligned}
 \]
-两次积分：
-\[
-U'(x)=-\frac{x^3}{3}+C_1,\qquad
-U(x)=-\frac{x^4}{12}+C_1x+C_2.
-\]
-边界条件给出
-\[
-U(0)=T,\qquad U'(L)=0.
-\]
-因此
-\[
-C_2=T,\qquad C_1=\frac{L^3}{3}.
-\]
-平衡温度分布为
-\[
-U(x)=T+\frac{L^3}{3}x-\frac{x^4}{12}.
-\]
-由热传导方程
-\[
-u_t=\kappa u_{xx}+\kappa x^2
-\]
-可知单位体积单位时间内的热源强度为
-\[
-\rho c\,\kappa x^2.
-\]
-故全杆单位时间产生的热量为
-\[
-Q_{\rm gen}=\int_0^L \rho c\kappa x^2\,\dd{x}
-=\frac{\rho c\kappa L^3}{3}.
-\]
-热流密度为
-\[
-q=-\rho c\kappa U'(x).
-\]
-在 \(x=L\) 端，因 \(U'(L)=0\)，散热为
-\[
-Q_L=0.
-\]
-在 \(x=0\) 端，
-\[
-U'(0)=\frac{L^3}{3},
-\]
-热流指向负 \(x\) 方向，因此从 \(x=0\) 端散出的热量为
-\[
-Q_0=\rho c\kappa\frac{L^3}{3}.
-\]
-这与全杆内部产生的热量相等，符合稳态能量守恒。
+
 \end{solution}
 \end{question}
 

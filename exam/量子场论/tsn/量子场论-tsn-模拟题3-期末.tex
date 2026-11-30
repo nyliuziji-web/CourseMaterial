@@ -1,0 +1,135 @@
+\heading{量子场论-tsn-模拟题3-期末}
+
+\begin{question}
+质量为 $m>0$ 的实标量场具有相互作用 $\mathcal{L}_{\mathrm{int}}=-\lambda\phi^4/4!$，$\lambda>0$。考虑固定四个带标号外点、无真空分支的二阶连通四点 1PI 图。设动量均流入，$\sum_{j=1}^4p_j=0$。
+\begin{enumerate}
+\item 由 Wick 缩并直接数出每个通道的组合系数，并写出三个通道的环积分。
+\item 对 欧氏 外动量 $Q$ 求每个泡图在硬球截断 $|k|\le\Lambda$ 下 $Q=0$ 的精确环积分。
+\item 说明 $\Lambda\to\infty$ 的发散结构，比较 $Q=0$ 与非零 $Q$ 泡积分之差的紫外收敛性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 二阶 Dyson 系数为 $(-\ii\lambda)^2/[2!(4!)^2]$。固定外点配对 $(12)|(34)$，先选哪一个顶点接 $1,2$（2 种），在两个顶点各为两条带标号外线选位置（各 $4\times3$ 种），再配对余下各两条内线（$2!$ 种）。总缩并数为 $2\times12^2\times2=576$，除以 $2!(4!)^2=1152$，得 $1/2$。另两种配对 $(13)|(24)$、$(14)|(23)$ 同理。令 $D(k)=\ii/(k^2-m^2+\ii0)$，截肢图之和为
+\[
+ \ii\mathcal{M}_1=\frac{(-\ii\lambda)^2}{2}\sum_{Q\in\{p_1+p_2,\,p_1+p_3,\,p_1+p_4\}}\int\frac{\dd^4k}{(2\pi)^4}D(k)D(k+Q).
+\]
+两个顶点之间必须有两条内线才保持 1PI；单线连接且含自缩并的图不属于该类。
+\item 欧氏零动量泡积分为
+\[
+ B_\Lambda(0)=\int_{|k|\le\Lambda}\frac{\dd^4k}{(2\pi)^4}\frac{1}{(k^2+m^2)^2}=\frac{1}{8\pi^2}\int_0^\Lambda\frac{k^3\dd k}{(k^2+m^2)^2}.
+\]
+四维球面面积系数 $2\pi^2$ 来自高斯积分 $\int\dd^4k\,\ee^{-k^2}=\pi^2$。令 $u=k^2+m^2$，$k^3\dd k=(u-m^2)\dd u/2$，所以
+\[
+ B_\Lambda(0)=\frac{1}{16\pi^2}\left[\ln\frac{\Lambda^2+m^2}{m^2}+\frac{m^2}{\Lambda^2+m^2}-1\right].
+\]
+\item 当 $\Lambda/m\gg1$，$B_\Lambda(0)=(\ln(\Lambda^2/m^2)-1+O(m^2/\Lambda^2))/(16\pi^2)$，是对数发散。固定欧氏 $Q$ 时，直接相减：
+\[
+ \frac{1}{(k^2+m^2)((k+Q)^2+m^2)}-\frac{1}{(k^2+m^2)^2}
+ =-\frac{2k\cdot Q+Q^2}{(k^2+m^2)^2((k+Q)^2+m^2)}.
+\]
+大 $|k|$ 时其绝对值为 $O(|k|^{-5})$，四维径向测度为 $k^3\dd k$，因此绝对可积；$m>0$ 也排除红外奇异。发散系数与外动量无关，零动量局域反项足以消去此阶四点发散。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+某实标量场的精确二点函数具有谱表示
+\[
+ G(p)=\ii\int_0^\infty\dd s\,\frac{\rho(s)}{p^2-s+\ii0},\quad
+ \rho(s)=Z\delta(s-m^2)+\rho_c(s),
+\]
+其中 $m>0$ 为单粒子质量，$0<Z<1$ 为离散极点权重，$s$ 为质量平方谱变量，$\rho_c(s)\ge0$ 且支撑在 $s\ge s_0>m^2$，$\int\dd s\,\rho(s)=1$。
+\begin{enumerate}
+\item 求质量极点的留数，并说明重标度场 $\phi_R=\phi/\sqrt Z$ 对传播子的影响。
+\item 对 欧氏 零空间动量的时间相关函数 $C(\tau)=\int\dd p_4\,\ee^{\ii p_4\tau}G_E(p_4^2)/(2\pi)$（$G_E(P^2)=\int\dd s\,\rho(s)/(P^2+s)$）求谱表示。
+\item 对 $\tau>0$ 定义有效质量 $m_{\mathrm{eff}}(\tau)=-C(\tau)^{-1}\dd C(\tau)/\dd\tau$，证明它不小于 $m$ 且单调不增，求大时间极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由于 $\rho_c$ 的支撑与 $m^2$ 之间有谱隙，连续部分在 $p^2=m^2$ 的邻域解析。故 $\lim_{p^2\to m^2}(p^2-m^2)G(p)=\ii Z$（取离开实轴的解析极限）。二点函数在场重标度后乘 $Z^{-1}$，单粒子极点的系数变为 $\ii$。
+\item 因为谱权重非负、$s\ge m^2>0$，$\int\dd s\,\rho(s)\int\dd p_4/(p_4^2+s)\le\pi/m$，可交换积分。对 $\tau>0$ 将 $p_4$ 积分上半平面闭合，极点 $p_4=\ii\sqrt s$ 的留数为 $\ee^{-\sqrt s\tau}/(2\ii\sqrt s)$；$\tau<0$ 的结果由偶性给出。于是
+\[
+ C(\tau)=\frac{Z}{2m}\ee^{-m|\tau|}+\int_{s_0}^\infty\dd s\,\frac{\rho_c(s)}{2\sqrt s}\ee^{-\sqrt s|\tau|}.
+\]
+\item 令 $\dd w_\tau(s)=\rho(s)\ee^{-\sqrt s\tau}\dd s/[2\sqrt s C(\tau)]$，它是总质量为 1 的非负测度（包含 delta 项）。求导得
+\[
+ m_{\mathrm{eff}}=\int\sqrt s\,\dd w_\tau(s)\ge m.
+\]
+再求导，得到 $\dd m_{\mathrm{eff}}/\dd\tau=-[\int s\,\dd w_\tau-(\int\sqrt s\,\dd w_\tau)^2]\le0$，括号内为方差。$\tau>0$ 时指数衰减保证求导所需矩存在。连续部分与极点项的比值至多为 $(1-Z)m\ee^{-(\sqrt{s_0}-m)\tau}/(Z\sqrt{s_0})$；其一阶导数与极点项的比值也指数趋零。因此 $\lim_{\tau\to\infty}m_{\mathrm{eff}}(\tau)=m$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维实标量理论有 $N\ge2$ 个分量 $\phi_a$（$a=1,\ldots,N$），拉氏密度为
+\[
+ \mathcal{L}=\tfrac{1}{2}\sum_a\partial_\mu\phi_a\partial^\mu\phi_a-\tfrac{\lambda}{4}\left(\sum_a\phi_a^2-v^2\right)^2,
+\]
+其中 $v>0$ 为质量维数为 $1$ 的真空幅度，$\lambda>0$ 为无量纲耦合常数。研究经典均匀真空及围绕真空的树级理论。
+\begin{enumerate}
+\item 求全部最低能量均匀真空，并证明 $O(N)$ 旋转对称性。
+\item 选 $\phi_N=v+h$、$\phi_i=\pi_i$（$i=1,\ldots,N-1$），展开势能至四阶，求所有小振动质量及 $h\pi_i\pi_j$ 顶点。
+\item 对无穷小旋转 $\delta\phi_i=\alpha\phi_N$、$\delta\phi_N=-\alpha\phi_i$ 推导 Noether 流，指出线性阶无质量模与流的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 势能 $V=\lambda(\sum_a\phi_a^2-v^2)^2/4\ge0$，等号成立当且仅当 $\sum_a\phi_a^2=v^2$。梯度项对均匀场为零，因此真空构成半径 $v$ 的 $(N-1)$ 维球面。对任意实矩阵 $R\in O(N)$，$R^{\mathsf T}R=I_N$，故 $(R\phi)^{\mathsf T}R\phi=\phi^{\mathsf T}\phi$ 且导数平方和不变，作用量具有该对称性。选定沿第 $N$ 方向的真空后，保持真空不变的子群为 $O(N-1)$。
+\item 记 $\pi^2=\sum_{i=1}^{N-1}\pi_i^2$。有 $\sum_a\phi_a^2-v^2=2vh+h^2+\pi^2$，故
+\[
+ V=\lambda v^2h^2+\lambda vh(h^2+\pi^2)+\frac{\lambda}{4}(h^2+\pi^2)^2.
+\]
+动能仍为各分量的标准二次型，故 $m_h^2=2\lambda v^2$、$m_{\pi_i}^2=0$。相互作用 $-\lambda vh\sum_i\pi_i^2$ 中，对两条带标号 $\pi$ 外线求导产生 $2\delta_{ij}$，所以顶点为 $-2\ii\lambda v\delta_{ij}$。
+\item 将 $\alpha$ 推广为函数，变分势能为零，而动能给 $\delta\mathcal{L}=(\phi_N\partial^\mu\phi_i-\phi_i\partial^\mu\phi_N)\partial_\mu\alpha$。故流为
+\[
+ j_i^\mu=\phi_N\partial^\mu\phi_i-\phi_i\partial^\mu\phi_N.
+\]
+其散度为 $\phi_N\Box\phi_i-\phi_i\Box\phi_N$；运动方程 $\Box\phi_a=-\lambda(\sum_b\phi_b^2-v^2)\phi_a$ 使二者抵消。围绕真空，$j_i^\mu=v\partial^\mu\pi_i+h\partial^\mu\pi_i-\pi_i\partial^\mu h$，线性阶守恒给 $v\Box\pi_i=0$，对应沿真空球面切向的 $N-1$ 个无质量振动。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+质量为 $M>0$ 的实标量 $H$ 与质量为 $m>0$ 的 Dirac 场 $\psi$ 耦合，$\mathcal{L}_{\mathrm{int}}=-yH\bar\psi\psi$，$y$ 为实无量纲常数。求 $H$ 静止系中最低阶衰变 $H\to\psi\bar\psi$。外态采用相对论归一化，旋量约定为
+\[
+ \sum_su_s(p)\bar u_s(p)=\slashed{p}+m,\qquad
+ \sum_sv_s(p)\bar v_s(p)=\slashed{p}-m,
+\]
+其中 $\bar u=u^\dagger\gamma^0$、$\slashed{p}=\gamma^\mu p_\mu$，Dirac 矩阵为四阶，满足 Clifford 代数 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$，$I_4$ 为四阶单位矩阵。
+\begin{enumerate}
+\item 写出树级自旋分辨振幅，用旋量完备性与迹运算计算所有末态自旋求和的 $|\mathcal{M}|^2$。
+\item 从两体相空间求总衰变率，说明有无初态自旋平均和末态 $1/2!$。
+\item 给出 $M\downarrow2m$ 与 $m/M\to0$ 的行为；对比相互作用 $-\ii yH\bar\psi\gamma^5\psi$ 的赝标量情形，推导其阈值幂次。规定 $(\gamma^5)^\dagger=\gamma^5$、$(\gamma^5)^2=I_4$、$\{\gamma^5,\gamma^\mu\}=0$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设末态动量为 $p,q$，则 $p+q=(M,\mathbf{0})$、$p^2=q^2=m^2$。顶点 $-\ii y$ 给 $\mathcal{M}_{sr}=-y\bar u_s(p)v_r(q)$。其共轭双线性为 $\bar v_r(q)u_s(p)$，故
+\begin{align*}
+ \sum_{s,r}|\mathcal{M}_{sr}|^2
+ &=y^2\Tr[(\slashed{p}+m)(\slashed{q}-m)]\\
+ &=4y^2(p\cdot q-m^2)=2y^2(M^2-4m^2).
+\end{align*}
+这里 $\Tr\gamma^\mu=0$ 可由与 $\gamma^5$ 的反对易和迹的循环性推出；对 Clifford 关系取迹得 $\Tr(\gamma^\mu\gamma^\nu)=4\eta^{\mu\nu}$，并使用 $2p\cdot q=M^2-2m^2$。
+\item 标量初态只有一个自旋态；末态粒子和反粒子可区分，没有 $1/2!$。令 $\beta=\sqrt{1-4m^2/M^2}$，由三动量 delta 和能量 delta 的 Jacobian，
+\[
+ \int\dd\Phi_2=\frac{1}{4\pi}\int_0^\infty\frac{k^2\dd k}{E_k^2}\delta(M-2E_k)
+ =\frac{\beta}{8\pi},\qquad E_k=\sqrt{k^2+m^2}.
+\]
+因此
+\[
+ \Gamma_H=\frac{1}{2M}\,2y^2(M^2-4m^2)\frac{\beta}{8\pi}
+ =\frac{y^2M}{8\pi}\beta^3\quad(M>2m),
+\]
+阈值及阈值以下为零。
+\item 标量率在阈值处按 $\beta^3$ 消失，其中一个 $\beta$ 来自相空间，另两个来自振幅平方。无质量极限为 $y^2M/(8\pi)$。
+赝标量顶点为 $y\gamma^5$，故可取 $\mathcal{M}_P=-\ii y\bar u\gamma^5v$。由于
+$\gamma^0(\gamma^5)^\dagger\gamma^0=-\gamma^5$，双线性共轭带负号，得到
+\begin{align*}
+ \sum|\mathcal{M}_P|^2
+ &=-y^2\Tr[(\slashed{p}+m)\gamma^5(\slashed{q}-m)\gamma^5]\\
+ &=4y^2(p\cdot q+m^2)=2y^2M^2.
+\end{align*}
+因此 $\Gamma_P=y^2M\beta/(8\pi)$，只受一个相空间阈值因子抑制。两者在 $m/M\to0$ 时一致，在有质量阈值附近则不同。
+\end{enumerate}
+\end{solution}
+\end{question}

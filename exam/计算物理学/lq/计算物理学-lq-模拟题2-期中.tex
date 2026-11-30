@@ -1,0 +1,147 @@
+\heading{计算物理学-lq-模拟题2-期中}
+
+\begin{question}
+方程 $F(x)=x+\ln x-2=0$ 定义在 $x>0$。采用 Newton 迭代，初值 $x_0=1$。
+\begin{enumerate}
+\item 证明正根唯一，并写出迭代式。
+\item 证明该初值产生的序列不越出定义域、单调收敛到根；给出二阶误差关系。
+\item 构造基于残差的停止标准，将根计算到六位有效数字，并说明为何仅看相邻迭代差一般不足。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 有 $F'=1+1/x>0$，且 $F(1)=-1,F(2)=\ln2>0$，故存在唯一根 $r\in(1,2)$。切线的零点给
+\[
+ x_{n+1}=x_n-\frac{x_n+\ln x_n-2}{1+1/x_n}.
+\]
+\item 在 $[1,r]$，$F\le0$，故 $x_{n+1}\ge x_n$。又 $F''=-1/x^2<0$，凹函数位于切线下方；在 $r$ 处切线值非负，故切线零点不超过 $r$。
+序列递增且有上界，极限代入连续迭代式只能为 $r$。令 $e_n=x_n-r$，Taylor 展开给
+\[
+ e_{n+1}=\frac{F''(\xi_n)}{2F'(x_n)}e_n^2,
+\]
+因此误差非正，且渐近常数为 $-1/[2r(r+1)]$。
+\item 在 $[1,2]$ 有 $F'\ge3/2$。中值定理给 $|x-r|\le2|F(x)|/3$，所以 $|F(x)|<7.5\times10^{-7}$ 足以保证绝对误差小于 $5\times10^{-7}$。迭代得到
+$r\simeq1.557145599$，六位有效数字为 $1.55715$。一般迭代若接近停滞、导数奇异或发生舍入，相邻差很小不保证残差小；本题的残差界给出独立保证。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+用有理函数逼近 $f(x)=\ln(1+x)$ 在 $x=0$ 附近的级数，限定分母常数项为 $1$。
+\begin{enumerate}
+\item 求型为 $[2/1]$、即分子次数至多二且分母次数至多一的 Padé 逼近，使误差为 $O(x^4)$。
+\item 给出首个误差系数，比较有理式极点与原函数实定义域的关系。
+\item 证明对于 $g(x)=x^2$，不存在分母在零点非零的 $[1/1]$ 有理式使误差为 $O(x^3)$；说明线性方程可能不相容。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $R=(a_0+a_1x+a_2x^2)/(1+b_1x)$，要求 $(1+b_1x)f-(a_0+a_1x+a_2x^2)=O(x^4)$。
+代入 $f=x-x^2/2+x^3/3-x^4/4+\cdots$，逐项得
+$a_0=0,a_1=1,a_2=b_1-1/2,1/3-b_1/2=0$。故
+\[
+ R(x)=\frac{x+x^2/6}{1+2x/3}.
+\]
+\item 乘积的四次系数为 $-1/4+(2/3)(1/3)=-1/36$，分母在零点为 $1$，所以 $f-R=-x^4/36+O(x^5)$。
+有理式极点在 $x=-3/2$，而实对数只在 $x>-1$ 定义，并在 $-1$ 发散；近零点的匹配不使有理式在远处具有原函数的同一奇点结构。
+\item 设 $R=(a_0+a_1x)/(1+bx)$。条件等价于
+$(1+bx)x^2-(a_0+a_1x)=O(x^3)$。
+常数项与一次项要求 $a_0=a_1=0$，但二次项仍为 $1$，无法消去。因此该归一化类型的精确匹配不存在。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+节点 $x_{i-1}=x_i-h_L$、$x_{i+1}=x_i+h_R$ 中 $h_L,h_R>0$。对光滑函数 $u$，记节点值为 $u_{i-1},u_i,u_{i+1}$。另考虑分层稳态导热：界面两侧导热率为 $k_L,k_R>0$，距离为 $h_L,h_R$，界面无热源。
+\begin{enumerate}
+\item 推导非均匀三点二阶导近似，并求首个截断误差。
+\item 说明何种网格渐变条件足以保留二阶精度。
+\item 从温度连续、热流连续推出跨界面的等效导热率，比较它与算术平均的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 要求线性组合对 $1,x,x^2$ 精确，解得
+\[
+ D_2u_i=\frac{2u_{i-1}}{h_L(h_L+h_R)}-\frac{2u_i}{h_Lh_R}
+       +\frac{2u_{i+1}}{h_R(h_L+h_R)}.
+\]
+两端 Taylor 展开后，三阶项系数为 $(h_R-h_L)/3$，四阶项系数为 $(h_L^2-h_Lh_R+h_R^2)/12$。因此
+\[
+ D_2u_i=u''(x_i)+\frac{h_R-h_L}{3}u^{(3)}(x_i)
+ +\frac{h_L^2-h_Lh_R+h_R^2}{12}u^{(4)}(x_i)+O(h^3),
+\]
+其中 $h=\max(h_L,h_R)$，余项要求五阶导有界且两步长比保持有界。
+\item 一般非均匀网格有 $h_R-h_L=O(h)$，所以只能保证一阶。若由光滑单调坐标变换生成，使 $h_R-h_L=O(h^2)$ 且相邻步长比有界，则三阶导项也为 $O(h^2)$，保持二阶。等距网格是其特例。
+\item 记两端温度为 $T_L,T_R$，界面温度为 $T_I$，向右的热流密度为 $J$。有
+\[
+ J=-k_L\frac{T_I-T_L}{h_L}=-k_R\frac{T_R-T_I}{h_R}.
+\]
+两温降相加消去 $T_I$，得
+\[
+ J=-\frac{T_R-T_L}{h_L/k_L+h_R/k_R}
+   =-k_{\mathrm{eff}}\frac{T_R-T_L}{h_L+h_R},\qquad
+ k_{\mathrm{eff}}=\frac{h_L+h_R}{h_L/k_L+h_R/k_R}.
+\]
+这是厚度加权调和平均。两层热阻串联；若某层导热率趋零，总热流也趋零，算术平均一般不能给出此极限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+实矩阵与观测向量为
+\[
+ A=\begin{pmatrix}1&1\\2&2\\0&0\end{pmatrix},\qquad \mathbf{y}=(1,0,1)^{\mathsf T}.
+\]
+求解最小二乘问题 $\min_{\mathbf{x}\in\mathbb{R}^2}\|A\mathbf{x}-\mathbf{y}\|_2^2$。
+\begin{enumerate}
+\item 构造非零奇异值及左右奇异向量，给出全部最小二乘解。
+\item 求最小范数解、拟合值和最小残差平方和，说明第三个观测为何不可拟合。
+\item 对 $\lambda>0$ 推导 Tikhonov 解 $\min(\|A\mathbf{x}-\mathbf{y}\|^2+\lambda\|\mathbf{x}\|^2)$，讨论 $\lambda\downarrow0$ 与 $\lambda\to\infty$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写 $A=\sqrt{10}\,\mathbf{u}\mathbf{v}^{\mathsf T}$，其中
+$\mathbf{u}=(1,2,0)^{\mathsf T}/\sqrt5$、$\mathbf{v}=(1,1)^{\mathsf T}/\sqrt2$。唯一非零奇异值为 $\sqrt{10}$；零空间由 $(1,-1)^{\mathsf T}$ 张成。
+令 $s=x_1+x_2$，目标为 $(s-1)^2+4s^2+1$，导数 $10s-2=0$，故全部解为
+$\mathbf{x}=(1/10,1/10)^{\mathsf T}+t(1,-1)^{\mathsf T}$，$t\in\mathbb{R}$。
+\item 两分量正交，范数在 $t=0$ 最小。故 $\mathbf{x}^+=(1/10,1/10)^{\mathsf T}$，拟合值为 $(1/5,2/5,0)^{\mathsf T}$，残差平方和为 $4/5+1=9/5$。
+第三行恒为零，第三个观测属于列空间正交补，任何参数都不能改变它；这与参数零空间造成的不唯一是不同的几何问题。
+\item 目标严格凸，梯度为零给 $(A^{\mathsf T}A+\lambda I_2)\mathbf{x}=A^{\mathsf T}\mathbf{y}$。右端为 $(1,1)^{\mathsf T}$，且 $A^{\mathsf T}A$ 在此方向的特征值为 $10$，故
+\[
+ \mathbf{x}_\lambda=\frac{(1,1)^{\mathsf T}}{10+\lambda}.
+\]
+当 $\lambda\downarrow0$ 收敛到最小范数解；当 $\lambda\to\infty$ 收敛到零。罚项选择零空间分量为零，并收缩可观测方向，代价是对该方向引入偏差。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对非对称矩阵
+\[
+ A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&1\end{pmatrix},\qquad \mathbf{x}_0=(0,1,1)^{\mathsf T},
+\]
+用幂法生成方向向量 $\mathbf{v}_k=A^k\mathbf{x}_0/\|A^k\mathbf{x}_0\|_2$。
+\begin{enumerate}
+\item 不对角化 $A$，求 $A^k\mathbf{x}_0$ 的闭式。
+\item 求极限方向和收敛率，并解释为何不能用 $|1/2|^k$ 描述主导误差。
+\item 计算 Rayleigh 商 $R_k=\mathbf{v}_k^{\mathsf T}A\mathbf{v}_k$ 的闭式，判断它是否受最大特征值 $2$ 的上界约束。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 左上块为 $2I_2+N$，其中 $N_{12}=1$、$N^2=0$。二项展开仅保留前两项，故
+\[
+ A^k\mathbf{x}_0=(k2^{k-1},2^k,1)^{\mathsf T}.
+\]
+$k=0$ 时首分量按零理解。
+\item 对 $k\ge1$ 除以 $k2^{k-1}$，得到方向比
+$(1,2/k,2^{1-k}/k)^{\mathsf T}$。归一化后趋于 $(1,0,0)^{\mathsf T}$，夹角正弦主项为 $2/k$。
+特征值 $2$ 的代数重数二而几何重数一，广义本征向量产生多项式因子 $k$；来自同一 Jordan 块的误差先按 $1/k$ 衰减，压过第三方向的指数项。
+\item 令 $a=k2^{k-1},b=2^k$。有
+\[
+ R_k=\frac{2a^2+ab+2b^2+1}{a^2+b^2+1}
+ =2+\frac{ab-1}{a^2+b^2+1}.
+\]
+对 $k\ge1$，$ab>1$，所以 $R_k>2$，并以主项 $2/k$ 从上方趋近 $2$。
+非对称矩阵的 Rayleigh 商由对称部分控制，不能套用实对称矩阵的特征值夹逼。
+\end{enumerate}
+\end{solution}
+\end{question}
+

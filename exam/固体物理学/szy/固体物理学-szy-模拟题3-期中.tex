@@ -1,0 +1,279 @@
+\heading{固体物理学-szy-模拟题3-期中}
+
+\begin{question}
+二维布拉伐格子 $\Lambda$ 允许绕某格点作 $2\pi/n$ 的旋转，其中 $n\ge2$ 为整数。
+设旋转矩阵为 $R$。
+\begin{enumerate}
+\item 证明 $n$ 只能为 $2,3,4,6$。
+\item 说明为何正五边形可以具有五重对称，却不能作为二维周期布拉伐格子点群的纯转动对称。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以旋转中心为原点，取原始基矩阵 $A=(\mathbf{a}_1,\mathbf{a}_2)$。因旋转把格子映到自身，$R\mathbf{a}_i$ 必是格基的整数线性组合，所以
+\[
+RA=AU,\qquad R=AUA^{-1},\qquad U\in\mathrm{GL}(2,\mathbb{Z}).
+\]
+相似矩阵的迹相等，而二维旋转的迹为 $2\cos(2\pi/n)$，因此
+\[
+2\cos\frac{2\pi}{n}=\Tr U\in\mathbb{Z}.
+\]
+其值只能是 $-2,-1,0,1,2$。对有限整数 $n\ge2$，旋转角在 $(0,\pi]$，逐一对应
+\[
+\boxed{n=2,3,4,6}.
+\]
+迹为 $2$ 的恒等旋转不在本题 $n\ge2$ 的非平凡角内。这些允许阶数确可实现：矩形格子有二重旋转，正方格子有四重旋转，三角格子有六重及三重旋转。
+
+\item 正五边形的 $2\pi/5$ 旋转具有
+\[
+\Tr R=2\cos\frac{2\pi}{5}=\frac{\sqrt5-1}{2}\notin\mathbb{Z}.
+\]
+它不能同时保持一个由两个独立平移矢量生成的二维布拉伐格子。有限正五边形没有这样的平移格子，故不受整数迹条件限制，具有五重对称完全允许。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维周期 $a>0$ 的晶体，每个原胞有两种散射中心 $A,B$，分别位于 $0$ 与 $a/3$。
+在选定入射能量附近允许\emph{复散射因子} $f_A,f_B\in\mathbb{C}$，并假定其对 $+G_m,-G_m$ 方向近似相同
+（例如忽略散射因子的方向依赖），其中 $G_m=2\pi m/a$，$m\in\mathbb{Z}$。
+\begin{enumerate}
+\item 求原胞结构因子 $S_m$ 及 $I_m=|S_m|^2$，并证明把原点平移 $x_0$ 不改变测得的强度。
+\item 求 $I_m-I_{-m}$ 的解析式；证明若所有散射因子都为实数，则即使基元不具有反演对称性，
+仍满足 $I_m=I_{-m}$。
+\item 以同一参考振幅归一化散射因子，取无量纲 $f_A=1$、$f_B=1+\ii$，求强度差 $I_1-I_{-1}$（以参考振幅的模方为强度单位）并解释为何这不违反实空间电子密度对应的
+通常 Friedel 定律的适用条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\theta_m=2\pi m/3$，
+\[
+\boxed{S_m=f_A+f_B\ee^{\ii\theta_m}},
+\qquad
+\boxed{I_m=|f_A|^2+|f_B|^2+2\Re(f_A^*f_B\ee^{\ii\theta_m})}.
+\]
+将坐标原点移到 $x_0$，新坐标为 $x'=x-x_0$，故
+$S'_m=\ee^{-\ii G_mx_0}S_m$。共同相位的模为 1，因此 $|S'_m|^2=I_m$。
+
+\item 设 $C=f_A^*f_B=C_R+\ii C_I$，则
+\[
+\Re(C\ee^{\pm\ii\theta_m})
+=C_R\cos\theta_m\mp C_I\sin\theta_m.
+\]
+两式相减得
+\[
+\boxed{I_m-I_{-m}=-4\Im(f_A^*f_B)\sin\frac{2\pi m}{3}}.
+\]
+若所有 $f$ 为实数，$S_{-m}=S_m^*$，故 $I_m=I_{-m}$。这只需要散射振幅是实散射密度的 Fourier 变换，不需要实空间基元有反演中心。
+
+\item $f_A^*f_B=1+\ii$，故
+\[
+\boxed{I_1-I_{-1}=-2\sqrt3}.
+\]
+
+
+通常的 Friedel 关系来自实函数 $\rho(x)$ 的 Fourier 共轭性质。本题复散射因子包含共振响应的相位和吸收效应，测得的有效散射振幅已不能简单等同于静态实电子密度的 Fourier 变换，因此这一推导前提不再成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+面质量密度为 $\rho>0$ 的均匀、无限二维各向同性弹性膜，其二维 Lam\'e 模量为 $\lambda,\mu$（单位 $\mathrm{N\,m^{-1}}$）。面内位移 $\mathbf{u}(x,y,t)$ 满足
+\[
+\rho\,\partial_t^2\mathbf{u}=(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})+\mu\nabla^2\mathbf{u},
+\]
+$\mu>0$ 且 $\lambda+2\mu>0$。取平面波 $\mathbf{u}=\mathbf{e} \ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega t)}$，其中 $\mathbf{r}=(x,y)$，$\mathbf{k}$ 为面内波矢、$\omega$ 为角频率，$\mathbf{e}$ 为常复振幅。
+\begin{enumerate}
+\item 求动力学矩阵及其纵、横本征矢。
+\item 给出两个声速及稳定性条件的含义。
+\item 证明声波长波时纵、横模可彼此独立传播。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 代入平面波并约去公共相位，得到
+\[
+\omega^2e_i=D_{ij}e_j,\qquad
+\boxed{D_{ij}(\mathbf{k})=\frac{1}{\rho}[\mu k^2\delta_{ij}+(\lambda+\mu)k_ik_j]}.
+\]
+当 $k\ne0$，取
+\[
+\mathbf{e}_L=\frac{1}{k}(k_x,k_y),\qquad
+\mathbf{e}_T=\frac{1}{k}(-k_y,k_x).
+\]
+则
+\[
+D\mathbf{e}_L=\frac{\lambda+2\mu}{\rho}k^2\mathbf{e}_L,
+\qquad D\mathbf{e}_T=\frac{\mu}{\rho} k^2\mathbf{e}_T.
+\]
+$k=0$ 时两本征值均为零，极化方向任意，对应两个整体平移。
+
+\item
+\[
+\boxed{c_L=\sqrt{(\lambda+2\mu)/\rho}},\qquad
+\boxed{c_T=\sqrt{\mu/\rho}}.
+\]
+题设 $\mu>0$、$\lambda+2\mu>0$ 保证所有非零波矢的这两类体平面波具有正频率平方；若相应模量为负，则出现指数增长的不稳定波动，为零则相应声速为零。
+
+若还要求任意均匀应变的弹性能严格正定，二维各向同性弹性能
+\[
+w=\frac{\lambda}{2}(\Tr\epsilon)^2+\mu\epsilon_{ij}\epsilon_{ij}
+=\frac{\lambda+\mu}{2}(\Tr\epsilon)^2
++\mu\epsilon_{ij}^{\mathrm{dev}}\epsilon_{ij}^{\mathrm{dev}}
+\]
+其中 $\epsilon_{ij}^{\mathrm{dev}}=\epsilon_{ij}-\delta_{ij}\Tr\epsilon/2$，正定性还要求 $\lambda+\mu>0$。因此题设的平面波稳定条件不等同于包括自由均匀膨胀在内的完整弹性正定条件。又
+$c_L^2-c_T^2=(\lambda+\mu)/\rho$，题设本身不足以断言纵波更快。
+
+\item 对每个非零 $\mathbf{k}$，定义
+\[
+P_L(\mathbf{k})=\hat{\mathbf{k}}\hat{\mathbf{k}}^{\mathsf T},\qquad P_T(\mathbf{k})=I-P_L(\mathbf{k}).
+\]
+它们满足 $P_L^2=P_L$、$P_T^2=P_T$、$P_LP_T=0$，且
+\[
+D=k^2(c_L^2P_L+c_T^2P_T).
+\]
+对 Fourier 位移作 $\mathbf{u}_L=P_L\mathbf{u}$、$\mathbf{u}_T=P_T\mathbf{u}$ 的分解，两分量分别满足
+$\ddot{\mathbf{u}}_{L,T}+c_{L,T}^2k^2\mathbf{u}_{L,T}=0$，没有混合项。因此在均匀无限介质或相容周期边界下，纵、横波独立传播。
+
+此解耦在题定连续模型内精确成立，用于晶格时要求长波近似。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一种晶体按固定参考体积定义的自由能密度，在小均匀线应变 $\varepsilon$ 下为
+$f(T,\varepsilon)=f_0(T)+\tfrac{1}{2}C\varepsilon^2-gT\varepsilon$，其中 $C>0$、$g$ 为常数；
+外加共轭应力为 $\sigma$，规定平衡时 $\partial_\varepsilon f=\sigma$。
+$\varepsilon$ 无量纲，$f$ 的单位为 $\mathrm{J\,m^{-3}}$，$C,\sigma$ 的单位为 $\mathrm{Pa}$，$g$ 的单位为 $\mathrm{Pa\,K^{-1}}$。
+\begin{enumerate}
+\item 在定应力下求平衡应变与线性热膨胀系数 $\alpha=(\partial\varepsilon/\partial T)_\sigma$。
+\item 计算等温弹性模量，并证明弹性稳定性。
+\item 讨论 $g=0$ 时的物理意义与本模型的有效范围。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定应力应极小化 $\varphi(T,\varepsilon)=f-\sigma\varepsilon$。平衡条件为
+\[
+\partial_\varepsilon\varphi=C\varepsilon-gT-\sigma=0,
+\]
+所以
+\[
+\boxed{\varepsilon_{\mathrm{eq}}=\frac{\sigma+gT}{C}},\qquad
+\boxed{\alpha=\left(\frac{\partial\varepsilon_{\mathrm{eq}}}{\partial T}\right)_\sigma=\frac{g}{C}}.
+\]
+$g$ 的符号决定该温区内是正热膨胀还是负热膨胀。
+
+\item 应力关系为 $\sigma=C\varepsilon-gT$，因此等温弹性模量为
+\[
+\boxed{C_T=\left(\frac{\partial\sigma}{\partial\varepsilon}\right)_T=C>0}.
+\]
+配方得到
+\[
+\varphi=f_0(T)-\frac{(\sigma+gT)^2}{2C}
++\frac{C}{2}(\varepsilon-\varepsilon_{\mathrm{eq}})^2,
+\]
+故平衡应变是唯一严格极小点，具有弹性稳定性；热稳定性还要求 $f_0$ 给出正热容。
+
+\item $g=0$ 时，模型中温度与应变没有耦合，$\varepsilon_{\mathrm{eq}}=\sigma/C$、$\alpha=0$。
+
+小应变展开要求 $|\sigma+gT|/C\ll1$，并要求所讨论温区内 $C,g$ 近似不变；大应变、结构相变及强烈的温度依赖都超出适用范围。若 $g\ne0$，熵密度
+\[
+s=-\partial_Tf=-f_0'(T)+g\varepsilon
+\]
+在该形式下保留温度无关的应变项，因此一般不能直接外推到要求零温熵差消失的极低温区。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item 惯用立方胞边长为 $a$ 的 FCC 格子，每原胞的体积是多少？
+\item 同边长 BCC 格子的最近邻距离和配位数是多少？
+\item HCP 的两层原子位置是否意味着 Bravais 格子本身是“两层格子”？
+\item 金刚石惯用立方胞与平移原胞分别含多少原子？
+\item 单原子 FCC 的消光规则如何从四个位置的相位得到？
+\item 两种元素构成的闪锌矿与相同元素构成的金刚石，额外消光一定相同吗？
+\item 晶格常数与离子对最近邻距离为何不可互换？
+\item 晶体有三重旋转轴，是否推出有六重旋转轴？
+\item 证明波矢加倒格矢不改变格点上的 Bloch 相位。
+\item 为什么斜晶格的晶面法向一般不平行于 $h\mathbf{a}_1+k\mathbf{a}_2+l\mathbf{a}_3$？
+\item 晶体均匀缩放 $\mathbf{r}\mapsto\lambda\mathbf{r}$ 后，倒格矢和 Bragg 角如何变化？
+\item 简正模极化矢量的正交条件何时要使用质量内积？
+\item 在区心光学模中，原胞质心为何可保持不动？
+\item 三维弹性中的应力与力是否具有相同单位？
+\item 在无偶应力的普通连续介质中，应力张量为何对称？
+\item 纵声波与横声波如何从位移极化定义？
+\item 声速由弹性常数单独决定吗？
+\item Debye 近似的共同波矢截止与共同频率截止是否总能同时成立？
+\item 弹性能对任意均匀应变正定与仅某个方向声速为实，哪个条件更强？
+\item 在平衡晶体中为何不能通过给一个声学零模任意负频率平方来模拟阻尼？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 惯用胞含四个格点，故原胞体积为 $a^3/4$。
+\item 体心到八个角点的矢量为 $(a/2)(\pm1,\pm1,\pm1)$，所以最近邻距离为 $\sqrt3a/2$，配位数为八。
+\item HCP 的 Bravais 格子为六方格子，平移原胞含两个原子基元。两层的相对错位是基元结构的一部分，不是把每层各视为不同 Bravais 格子。
+\item 其 Bravais 格子为 FCC，每格点有两个原子的基元，故惯用胞含八个原子，原胞含两个。
+\item 四相位和为 $1+(-1)^{h+k}+(-1)^{h+l}+(-1)^{k+l}$，只有 $h,k,l$ 全奇或全偶时为四；奇偶混合时为零。
+\item 不一定。其二原子基元振幅为 $f_A+f_B\ee^{\ii\pi(h+k+l)/2}$。金刚石 $f_A=f_B$ 在某些全偶级次额外消光，异种散射因子不等时这类消光可解除。
+\item 前者指定平移结构的尺度，后者还取决于基元位置。比如 NaCl 常规立方胞的最近异号离子距离为 $a/2$。
+\item 不能。三重只要求 $120^\circ$ 转动保持全部原子环境，$60^\circ$ 可能交换不等价子格。实际点群须检查完整基元，而非只看投影外形。
+\item 对 $\mathbf{R}=\sum_i n_i\mathbf{a}_i$、$\mathbf{G}=\sum_i h_i\mathbf{b}_i$，有 $\mathbf{G}\cdot\mathbf{R}=2\pi\sum_i h_in_i$。因此 $\ee^{\ii(\mathbf{k}+\mathbf{G})\cdot\mathbf{R}}=\ee^{\ii\mathbf{k}\cdot\mathbf{R}}$。
+\item 晶面法向属于倒格空间，是 $h\mathbf{b}_1+k\mathbf{b}_2+l\mathbf{b}_3$。只有特殊正交等尺度基矢才可忽略正、倒基的区别；一般需要晶格度量矩阵。
+\item 倒格矢缩为原来的 $1/\lambda$，实空间面间距乘以 $\lambda$。固定射线波长与反射级次时，Bragg 关系给 $\sin\theta$ 缩为原来的 $1/\lambda$，前提是反射仍可达。
+\item 若直接用不同质量原子的实际位移矢量，则内积应为 $u^{(s)\dagger}Mu^{(s')}$。质量加权矢量 $e^{(s)}=M^{1/2}u^{(s)}$ 才采用普通欧氏正交。
+\item 保守力常数与平移对称使非零频率本征模与均匀平移模质量正交。对一胞内位移就是 $\sum_\alpha m_\alpha\mathbf{u}_\alpha=0$，描述基元内部的相对运动。
+\item 应力是单位面积上的力，SI 单位为 $\mathrm{Pa=N\,m^{-2}}$。弹性常数将无量纲应变映到应力，因此也是压力单位。
+\item 对任意小体元要求角动量守恒，反对称应力会产生随体积量级的净力矩而没有相应体偶矩抵消。因此 $\sigma_{ij}=\sigma_{ji}$；含独立微转动自由度的理论须另论。
+\item 若位移本征矢平行传播波矢，称为纵波；垂直时称为横波。一般各向异性晶体的本征极化可只有近似纵、横特征，应从动力学矩阵实际求解。
+\item 不单独决定。线性动量方程还含质量密度，典型关系为 $c^2=C/\rho$。不同同位素或密度变化可在弹性势近似不变时改变声速。
+\item 若不同支的声速不同，同一波矢截止对应不同的最高频率。可采用等效声速的共同频率模型，但必须重新按总模数归一化，不能把两种约定混用。
+\item 前者检验全部六个三维对称应变方向；后者仅检验指定传播方向的少数动态组合。某方向声速正常不能排除其他剪切或体积应变的失稳。
+\item 负频率平方改动的是恢复力并导致指数不稳定。阻尼应来自含速度的耗散项，改变复频率的虚部而非把稳定刚度任意改为负值。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+均匀三维立方弹性体的质量密度为 $\rho>0$，位移为 $\mathbf{u}(\mathbf{r},t)$，小应变为 $\epsilon_{ij}=(\partial_i u_j+\partial_j u_i)/2$。弹性能密度
+\[
+W=\frac{C_{11}}{2}\sum_i\epsilon_{ii}^2+
+C_{12}(\epsilon_{xx}\epsilon_{yy}+\epsilon_{yy}\epsilon_{zz}+\epsilon_{zz}\epsilon_{xx})
++2C_{44}(\epsilon_{xy}^2+\epsilon_{yz}^2+\epsilon_{zx}^2).
+\]
+三个弹性常数单位为 Pa，忽略耗散、外应力与更高阶梯度。
+\begin{enumerate}
+\item 求应力与应变的关系，写出位移动力学方程。
+\item 代入平面波 $\mathbf{u}=\mathbf{e}\ee^{\ii(q\hat{\mathbf{n}}\cdot\mathbf{r}-\omega t)}$，$q>0$ 为波数，$\hat{\mathbf{n}}$ 为单位传播方向，$\mathbf{e}$ 为常复振幅；求满足 $\rho v^2\mathbf{e}=\Gamma(\hat{\mathbf{n}})\mathbf{e}$ 的 Christoffel 矩阵，$v=\omega/q$。
+\item 求沿 $[100]$ 方向的三个声速及极化。
+\item 求沿 $[110]$ 方向的三个声速及归一化极化。
+\item 求沿 $[111]$ 方向的纵声速和两条横声速，解释横向简并。
+\item 从任意均匀应变的能量正定性求稳定条件，并给出各向同性条件。
+\item 取 $C_{11}=2.40\times10^{11}\,\mathrm{Pa}$、$C_{12}=1.00\times10^{11}\,\mathrm{Pa}$、$C_{44}=6.00\times10^{10}\,\mathrm{Pa}$、$\rho=8.00\times10^3\,\mathrm{kg\,m^{-3}}$，计算 $[110]$ 的三个声速，保留三位有效数字。
+\item 若 $C_{11}-C_{12}\to0^+$ 而其他稳定组合保持正值，指出最先软化的上述波与相应均匀应变，说明其与体积压缩失稳不同。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 由 $\delta W=\sum_{ij}\sigma_{ij}\delta\epsilon_{ij}$，有 $\sigma_{ii}=C_{11}\epsilon_{ii}+C_{12}\sum_{j\ne i}\epsilon_{jj}$，以及 $\sigma_{ij}=2C_{44}\epsilon_{ij}$（$i\ne j$）。无体力时 $\rho\partial_t^2u_i=\sum_j\partial_j\sigma_{ij}$。
+\item 空间导数替换为 $\ii q n_i$，时间二阶导数替换为 $-\omega^2$，消去公共 $q^2$ 后得
+\[
+\Gamma_{ii}=C_{11}n_i^2+C_{44}(1-n_i^2),\qquad
+\Gamma_{ij}=(C_{12}+C_{44})n_in_j\quad(i\ne j).
+\]
+实对称矩阵的三个本征矢可正交归一；$\rho v^2$ 具有弹性常数单位。
+\item 取 $\hat{\mathbf{n}}=(1,0,0)$，矩阵为 $\diag(C_{11},C_{44},C_{44})$。因此 $v_L=\sqrt{C_{11}/\rho}$，极化沿 $x$；两横波速度均为 $\sqrt{C_{44}/\rho}$，可取 $y,z$ 两方向。
+\item 取 $\hat{\mathbf{n}}=(1,1,0)/\sqrt2$。面内矩阵对角为 $(C_{11}+C_{44})/2$，非对角为 $(C_{12}+C_{44})/2$。故
+\[
+v_L^2=\frac{C_{11}+C_{12}+2C_{44}}{2\rho},\quad
+v_{T1}^2=\frac{C_{11}-C_{12}}{2\rho},\quad
+v_{T2}^2=\frac{C_{44}}{\rho}.
+\]
+对应极化分别为 $(1,1,0)/\sqrt2$、$(1,-1,0)/\sqrt2$、$(0,0,1)$。
+\item 此时各对角元为 $(C_{11}+2C_{44})/3$，非对角元为 $(C_{12}+C_{44})/3$。行和给纵本征值，正交于 $(1,1,1)$ 的任意两方向共享横本征值：
+\[
+v_L^2=\frac{C_{11}+2C_{12}+4C_{44}}{3\rho},\qquad
+v_T^2=\frac{C_{11}-C_{12}+C_{44}}{3\rho}.
+\]
+可选横向基 $(1,-1,0)/\sqrt2$、$(1,1,-2)/\sqrt6$。
+\item 纯剪切要求 $C_{44}>0$。对角应变的三维二次型在体积方向 $(1,1,1)$ 上的本征值为 $C_{11}+2C_{12}$，在两条无迹方向为 $C_{11}-C_{12}$，故还需这两者均正。各向同性要求 $C_{11}=C_{12}+2C_{44}$，此时可认 $\lambda=C_{12}$、$\mu=C_{44}$，三个方向的速度化为共同纵、横值。
+\item 依次代入，$v_L^2=2.875\times10^7\,\mathrm{m^2s^{-2}}$，$v_{T1}^2=8.75\times10^6\,\mathrm{m^2s^{-2}}$，$v_{T2}^2=7.50\times10^6\,\mathrm{m^2s^{-2}}$。所以
+\[
+v_L=5.36\times10^3\,\mathrm{m\,s^{-1}},\quad
+v_{T1}=2.96\times10^3\,\mathrm{m\,s^{-1}},\quad
+v_{T2}=2.74\times10^3\,\mathrm{m\,s^{-1}}.
+\]
+两条横波不等速，体现该参数组不是各向同性。
+\item 沿 $[110]$、极化 $(1,-1,0)/\sqrt2$ 的横波速度趋零。对应均匀应变可取 $\epsilon_{xx}=\eta$、$\epsilon_{yy}=-\eta$，其余为零，能量为 $(C_{11}-C_{12})\eta^2$。它保持体积到一阶不变；体积压缩刚度则由 $C_{11}+2C_{12}$ 控制，两种失稳不能混同。
+\end{enumerate}\end{solution}\end{question}

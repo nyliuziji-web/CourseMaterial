@@ -1,32 +1,20 @@
-﻿\heading{实验物理中的统计方法-yzw-模拟题3-期中}
+\heading{实验物理中的统计方法-yzw-模拟题3-期中}
 
 \begin{question}
-从 $\{1,2,\cdots,n\}$ 中随机取一个数 $X$，再从 $\{1,2,\cdots,X\}$ 中随机取一个数 $Y$。
+设 $n\ge1$ 为整数。从 $\{1,2,\cdots,n\}$ 中等概率取一个数 $X$，再从 $\{1,2,\cdots,X\}$ 中等概率取一个数 $Y$。
 \begin{enumerate}
 \item 求 $P(Y=m)$（其中 $1\le m\le n$）；
-\item 求 $\operatorname{E}[Y]$。
+\item 求 $\E[Y]$。
 \end{enumerate}
 \begin{solution}
-对 $1\le m\le n$，有
+\begin{enumerate}
+\item 按 \(X\) 的值分解，
 \[
-P(Y=m)=\sum_{x=m}^{n}P(X=x)P(Y=m\mid X=x)
-=\frac1n\sum_{x=m}^{n}\frac1x.
+P(Y=m)=\frac{1}{n}\sum_{x=m}^n\frac{1}{x},\qquad 1\le m\le n,
 \]
-因此
-\ansmath{P(Y=m)=\frac1n\sum_{x=m}^{n}\frac1x=\frac{H_n-H_{m-1}}{n}}
-其中 $H_k=\sum_{j=1}^k\frac1j$ 为调和数。
-又由条件期望公式，
-\[
-\operatorname{E}[Y\mid X=x]=\frac{x+1}{2},
-\qquad
-\operatorname{E}[Y]=\operatorname{E}\bigl(\operatorname{E}[Y\mid X]\bigr)=\frac{\operatorname{E}[X]+1}{2}.
-\]
-而
-\[
-\operatorname{E}[X]=\frac{n+1}{2}.
-\]
-故
-\ansmath{\operatorname{E}[Y]=\frac{\frac{n+1}{2}+1}{2}=\frac{n+3}{4}}
+其余取值概率为零。
+\item 由 \(\E[Y\mid X]=(X+1)/2\)，得 \(\E[Y]=(\E[X]+1)/2=(n+3)/4\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
@@ -40,45 +28,21 @@ U=\min(X,Y),\qquad V=\max(X,Y).
 \item 求 $P(V-U<t)$，其中 $0<t<1$。
 \end{enumerate}
 \begin{solution}
-在区域 $0<u<v<1$ 上，$(u,v)$ 对应 $(x,y)$ 的两个排列，因此联合密度为
-\[
-f_{U,V}(u,v)=2,
-\qquad 0<u<v<1.
-\]
-故
-\ansmath{f_{U,V}(u,v)=\begin{cases}2,&0<u<v<1,\\0,&\text{其他} .\end{cases}}
-再求
-\[
-P(V-U<t)=P(|X-Y|<t).
-\]
-在单位正方形中，满足 $|x-y|\ge t$ 的区域是两块边长为 $1-t$ 的直角三角形，总面积为 $(1-t)^2$。因此
-\[
-P(|X-Y|<t)=1-(1-t)^2=2t-t^2.
-\]
+\begin{enumerate}
+\item 每个 \(0<u<v<1\) 对应 \((x,y)=(u,v),(v,u)\) 两个原像，雅可比行列式绝对值均为1，故
+\(f_{U,V}(u,v)=2\mathbf{1}_{0<u<v<1}\)。
+\item 在单位正方形中，\(|X-Y|\ge t\) 对应两块直角三角形，总面积为 \((1-t)^2\)。因此
+\(P(V-U<t)=1-(1-t)^2=2t-t^2\)，\(0<t<1\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-某电路由三个相互独立、同分布的元件 $A,B,C$ 组成。只有当元件 $A$ 正常，且元件 $B,C$ 至少有一个正常时，整个电路才正常。设单个元件正常工作时间的累积分布函数为 $F(t)$。求整个电路正常工作时间 $T$ 的累积分布函数。
+某电路由三个元件 $A,B,C$ 组成，其寿命非负、相互独立且同分布，失效后不修复。只有当元件 $A$ 正常，且元件 $B,C$ 至少有一个正常时，整个电路才正常。设单个元件正常工作时间的累积分布函数为 $F(t)$。求整个电路正常工作时间 $T$ 的累积分布函数。
 \begin{solution}
-电路在时刻 $t$ 仍正常工作的条件是：
+记三个元件寿命为 $T_A,T_B,T_C$，则系统寿命为 $T=\min(T_A,\max(T_B,T_C))$。由独立性，$P(T>t)=[1-F(t)][1-F(t)^2]$，故
 \[
-A>t,\qquad B>t\ \text{或}\ C>t.
-\]
-因此
-\[
-P(T>t)=P(A>t)P(B>t\ \text{或}\ C>t).
-\]
-又
-\[
-P(A>t)=1-F(t),
-\]
-\[
-P(B>t\ \text{或}\ C>t)=1-P(B\le t,C\le t)=1-F(t)^2.
-\]
-故
-\[
-P(T>t)=[1-F(t)][1-F(t)^2].
+F_T(t)=1-[1-F(t)][1-F(t)^2].
 \]
 \end{solution}
 \end{question}
@@ -95,108 +59,51 @@ f(x,y)=\begin{cases}
 \item 求常数 $c$；
 \item 求边缘密度 $f_X(x)$；
 \item 求 $P\!\left(Y>\dfrac{X}{2}\right)$；
-\item 求 $\operatorname{E}[Y\mid X=x]$。
+\item 求 $\E[Y\mid X=x]$。
 \end{enumerate}
 \begin{solution}
-由归一化条件，
+\begin{enumerate}
+\item 归一化给出 \(1=c\int_0^1\int_0^x(x+2y)\dd y\dd x=2c/3\)，故 \(c=3/2\)。
+\item \(f_X(x)=\int_0^x\frac{3}{2}(x+2y)\dd y=3x^2\)，\(0<x<1\)，区间外为零。
+\item \(P(Y>X/2)=\frac{3}{2}\int_0^1\int_{x/2}^x(x+2y)\dd y\dd x=\frac{3}{2}\int_0^1\frac{5}{4}x^2\dd x=5/8\)。
+\item 对 \(0<x<1\)，条件密度为 \((x+2y)/(2x^2)\)，\(0<y<x\)，故
 \[
-1=c\int_0^1\int_0^x (x+2y)\dd{y}\dd{x}
-=c\int_0^1 2x^2\,dx
-=\frac{2c}{3}.
+\E[Y\mid X=x]=\int_0^x\frac{y(x+2y)}{2x^2}\dd y=\frac{7x}{12}.
 \]
-故
-\ansmath{c=\frac32}
-边缘密度为
-\[
-f_X(x)=\int_0^x \frac32(x+2y)\dd{y}
-=\frac32\cdot 2x^2=3x^2,
-\qquad 0<x<1.
-\]
-所以
-再算概率：
-\[
-P\!\left(Y>\frac X2\right)=\int_0^1\int_{x/2}^{x}\frac32(x+2y)\dd{y}\dd{x}.
-\]
-计算得
-\[
-\int_{x/2}^{x}(x+2y)\dd{y}=\frac{5x^2}{4},
-\]
-故
-\[
-P\!\left(Y>\frac X2\right)=\int_0^1 \frac32\cdot \frac{5x^2}{4}\dd{x}=\frac58.
-\]
-条件密度为
-\[
-f_{Y\mid X}(y\mid x)=\frac{\frac32(x+2y)}{3x^2}=\frac{x+2y}{2x^2},
-\qquad 0<y<x.
-\]
-于是
-\[
-\operatorname{E}[Y\mid X=x]=\int_0^x y\,\frac{x+2y}{2x^2}\dd{y}=\frac{7x}{12}.
-\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $\{N(t),t\ge 0\}$ 是参数为 $\lambda$ 的泊松过程，$T_1<T_2<T_3<\cdots$ 为各次到达时刻。求条件密度 $f_{T_2\mid T_3=t}(u)$。
+设 $\{N(t),t\ge 0\}$ 是强度为 $\lambda>0$ 的齐次泊松过程，$T_1<T_2<T_3<\cdots$ 为各次到达时刻。对 $t>0$，求条件密度 $f_{T_2\mid T_3=t}(u)$。
 \begin{solution}
-条件于 $T_3=t$ 后，$T_1,T_2$ 就是在区间 $(0,t)$ 上两个独立均匀点的顺序统计量。因此
+各段独立等待时间的密度为 $\lambda\ee^{-\lambda v}$（$v>0$）。将前两段卷积，得
 \[
-\frac{T_2}{t}
+f_{T_2}(u)=\int_0^u\lambda\ee^{-\lambda v}\lambda\ee^{-\lambda(u-v)}\dd v=\lambda^2u\ee^{-\lambda u}.
 \]
-服从两个 $U(0,1)$ 样本中较大者的分布，其密度为
+$T_2$ 与下一段指数等待时间相互独立，故
 \[
-f(w)=2w,
-\qquad 0<w<1.
+f_{T_2,T_3}(u,t)=\lambda^3u\ee^{-\lambda t},\quad0<u<t,
+\qquad f_{T_3}(t)=\tfrac{1}{2}\lambda^3t^2\ee^{-\lambda t}.
 \]
-令 $w=u/t$，则
-\[
-f_{T_2\mid T_3=t}(u)=2\frac{u}{t}\cdot \frac1t
-=\frac{2u}{t^2},
-\qquad 0<u<t.
-\]
+其中 $f_{T_3}(t)=\int_0^t\lambda^3u\ee^{-\lambda t}\dd u$。取比值得 \(f_{T_2\mid T_3=t}(u)=2u/t^2\)，\(0<u<t\)，区间外密度为零。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\clearpage\fi
 \begin{question}
-用宇宙射线标定探测器。把两块完全相同、相互独立的待测闪烁体串联放在上下两块触发闪烁体之间。现记录到“上下两块都击中”的有效穿过共 $3000$ 次，其中两块待测闪烁体都击中的次数为 $2523$ 次。
+用宇宙射线标定探测器。把两块完全相同、相互独立的待测闪烁体串联放在上下两块触发闪烁体之间。几何接受条件保证每次触发事例均穿过两块待测闪烁体；在此条件下两块待测闪烁体的响应独立，忽略偶然符合和噪声。各次有效穿过相互独立，且单块效率保持不变。现记录到“上下两块都击中”的有效穿过共 $3000$ 次，其中两块待测闪烁体都击中的次数为 $2523$ 次。
 \begin{enumerate}
 \item 设单块待测闪烁体效率为 $\varepsilon$，求 $\varepsilon$ 的估计值；
 \item 求该估计值的统计不确定度；
 \item 若把这两块闪烁体改成“只要至少一块击中就算通过”，求系统效率的估计值。
 \end{enumerate}
 \begin{solution}
-设两块都击中的概率为 $p=\varepsilon^2$。由数据得
-\[
-\hat p=\frac{2523}{3000}=0.841.
-\]
-故
-\[
-\hat\varepsilon=\sqrt{\hat p}=\sqrt{0.841}\approx 0.9171.
-\]
-按二项分布近似，
-\[
-\sigma_{\hat p}=\sqrt{\frac{\hat p(1-\hat p)}{N}}
-=\sqrt{\frac{0.841\times 0.159}{3000}}
-\approx 0.00668.
-\]
-又因 $\varepsilon=\sqrt p$，故
-\[
-\sigma_{\hat\varepsilon}\approx \left|\frac{d\varepsilon}{dp}\right|\sigma_{\hat p}
-=\frac{1}{2\hat\varepsilon}\sigma_{\hat p}
-\approx \frac{0.00668}{2\times 0.9171}
-\approx 0.00364.
-\]
-因此
-\ansmath{\hat\varepsilon=0.917\pm 0.004}
-若改成“至少一块击中”，则系统效率为
-\[
-\varepsilon_{\rm sys}=1-(1-\varepsilon)^2.
-\]
-代入估计值得
-\[
-\hat\varepsilon_{\rm sys}=1-(1-0.9171)^2\approx 0.9931.
-\]
+\begin{enumerate}
+\item 两块同时击中的概率为 \(p=\varepsilon^2\)，故 \(\hat p=2523/3000=0.841\)，\(\hat\varepsilon=\sqrt{0.841}=0.917061\)。
+\item 由二项方差 $\Var(\hat p)=p(1-p)/3000$ 及导数 $\dd\sqrt p/\dd p=1/(2\sqrt p)$，一阶误差传播给出 $\hat\sigma_\varepsilon\simeq\sqrt{(1-0.841)/(4\times3000)}=0.00364005$。
+\item 至少一块击中的概率为 \(1-(1-\varepsilon)^2\)，估计值为 \(1-(1-\sqrt{0.841})^2=0.993121\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
@@ -206,49 +113,70 @@ f_{T_2\mid T_3=t}(u)=2\frac{u}{t}\cdot \frac1t
 \pi(\varepsilon)\propto \varepsilon(1-\varepsilon)^2,
 \qquad 0<\varepsilon<1.
 \]
-现做了 $10$ 次标准刻度，其中有 $8$ 次探测到信号。
+给定 $\varepsilon$ 时，各次刻度响应相互独立。现做了 $10$ 次标准刻度，其中有 $8$ 次探测到信号。
 \begin{enumerate}
 \item 求后验分布；
 \item 求后验均值；
 \item 求接下来两次刻度都探测到信号的后验预测概率。
 \end{enumerate}
 \begin{solution}
-先验可写成
-\[
-\varepsilon\sim \mathrm{Beta}(2,3).
-\]
-观测到 $8$ 次成功、$2$ 次失败后，后验分布为
-\[
-\varepsilon\mid D\sim \mathrm{Beta}(10,5).
-\]
-后验均值为
-\[
-\operatorname{E}[\varepsilon\mid D]=\frac{10}{15}=\frac23.
-\]
-后面两次都成功的后验预测概率为
-\[
-\operatorname{E}[\varepsilon^2\mid D]
-=\frac{10\cdot 11}{15\cdot 16}
-=\frac{11}{24}.
-\]
+\begin{enumerate}
+\item 记 $D$ 为十次刻度试验的观测数据，并定义 $B(a,b)=\int_0^1u^{a-1}(1-u)^{b-1}\dd u$。用 $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ 归一化。先验为 \(\operatorname{Beta}(2,3)\)，乘以似然 \(\varepsilon^8(1-\varepsilon)^2\)，得 \(\varepsilon\mid D\sim\operatorname{Beta}(10,5)\)，即 \(p(\varepsilon\mid D)=10010\varepsilon^9(1-\varepsilon)^4\)，\(0<\varepsilon<1\)。
+\item 后验均值为 $B(11,5)/B(10,5)=10/15=2/3$。
+\item 未来响应在给定 \(\varepsilon\) 时独立，故两次均成功的预测概率为
+\(\E[\varepsilon^2\mid D]=B(12,5)/B(10,5)=10\cdot11/(15\cdot16)=11/24\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-某稀有事件搜索中，本底计数服从参数为 $3$ 的泊松分布。现观测到 $7$ 个候选事例。若只考虑“本底涨落到不小于观测值”的显著性水平，求对应的 $p$ 值。
+某稀有事件搜索在预先固定的观测窗口中记录到总计数 $7$。在只有本底的原假设下，该计数服从均值为 $3$ 的泊松分布，且本底均值已知。针对计数过量计算单侧 $p$ 值。
 \begin{solution}
-所求为
-\[
-p=P(N\ge 7\mid \lambda=3)=1-P(N\le 6\mid \lambda=3).
-\]
-即
-\[
-p=1-\ee^{-3}\sum_{k=0}^{6}\frac{3^k}{k!}.
-\]
-数值上
-\[
-p\approx 0.0335.
-\]
+右尾 \(p\) 值为 \(P(N\ge7\mid\lambda=3)=1-\ee^{-3}\sum_{k=0}^6 3^k/k!\approx0.0335085\)。
 \end{solution}
 \end{question}
 
+\begin{question}
+真实粒子到达构成率为 $\lambda>0$（$\mathrm{s^{-1}}$）的齐次泊松过程。探测器在 $t=0$ 可工作，每记录一个粒子便有固定死时间 $\delta\ge0$（秒）；死时间内的粒子不记录，也不延长死时间。记第 $m$ 次记录时刻为 $T_m$，在 $[0,T]$ 内的记录数为 $K_T$，$T>0$。
+\begin{enumerate}
+\item 求相邻记录间隔的分布，并写出 $T_m$ 的分布表示。
+\item 求 $P(K_T\ge m)$ 和 $P(K_T=m)$，完整讨论时间不足以容纳 $m$ 次记录的分支。
+\item 将 $\E[K_T]$ 和 $\Var(K_T)$ 写成可直接数值求和的精确公式。
+\item 在固定 $\lambda,\delta$ 且 $T\to\infty$ 时，推导平均记录率和计数方差的首项，判断记录过程是否仍是泊松过程。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由泊松过程的独立增量和指数等待的无记忆性，首次等待 $E_1$ 服从 $\Exp(\lambda)$；从第二次起，每个间隔为 $\delta+E_j$，其中 $E_j$ 独立且同为指数等待。因此 $T_m=(m-1)\delta+S_m$，其中 $S_m=\sum_{j=1}^mE_j$。
+卷积归纳给出 $f_{S_m}(s)=\lambda^m s^{m-1}\ee^{-\lambda s}/(m-1)!$，$s>0$。
+\item 定义 $u_m=T-(m-1)\delta$，并记 $q_m=P(K_T\ge m)$。若 $u_m\le0$，则 $q_m=0$；若 $u_m>0$，积分上一密度并逐次分部积分得
+\[
+ q_m=1-\ee^{-\lambda u_m}\sum_{j=0}^{m-1}\frac{(\lambda u_m)^j}{j!}.
+\]
+令 $q_0=1$，则 $P(K_T=m)=q_m-q_{m+1}$，$m=0,1,\ldots$。特别地 $P(K_T=0)=\ee^{-\lambda T}$，首次等待前没有死时间。
+\item 对非负整数 $k$，有 $k=\sum_{m=1}^k1$、$k^2=\sum_{m=1}^k(2m-1)$。交换非负求和得
+\[
+ \E[K_T]=\sum_{m\ge1}q_m,\qquad
+ \Var(K_T)=\sum_{m\ge1}(2m-1)q_m-
+ \left(\sum_{m\ge1}q_m\right)^2.
+\]
+当 $\delta>0$ 时只有 $u_m>0$ 的有限项；$\delta=0$ 时恢复泊松分布，均值与方差都为 $\lambda T$。
+\item 记平均间隔 $a=\delta+1/\lambda$、等待时间的标准差 $b=1/\lambda$。独立指数等待的中心极限定理给出 $T_m=ma-\delta+b\sqrt m\,Z_m$，其中 $Z_m\xrightarrow{d}\N(0,1)$。
+事件 $K_T\ge m$ 等价于 $T_m\le T$；对固定无量纲实数 $x$ 取
+$m=\lfloor T/a+x\sqrt{T/a}\rfloor$，得到
+\[
+ \frac{K_T-T/a}{\sqrt{T/a}}
+ \xrightarrow{d}\N(0,b^2/a^2).
+\]
+
+$\E\exp[t(E_j-b)]=\ee^{-bt}/(1-bt)$（$t<1/b$），
+在 $|bt|\le1/2$ 内展开对数并用马尔可夫不等式，可将计数尾概率界为
+$C\exp[-c\min\{x^2,x\sqrt{T/a}\}]$，其中 $C,c>0$ 只依赖固定的 $\lambda\delta$，适用于充分大的 $T/a$ 和 $x\ge0$。
+该界使标准化计数的二阶矩一致可积，故
+\[
+ \E[K_T]=\frac{\lambda T}{1+\lambda\delta}+o(\lambda T),\qquad
+ \Var(K_T)=\frac{\lambda T}{(1+\lambda\delta)^3}+o(\lambda T).
+\]
+当 $\delta>0$ 时，方差与均值之比趋于 $(1+\lambda\delta)^{-2}<1$，相邻记录还具有不小于 $\delta$ 的间隔，故记录过程不再是泊松过程。
+\end{enumerate}
+\end{solution}
+\end{question}

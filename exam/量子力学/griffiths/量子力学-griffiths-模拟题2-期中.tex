@@ -1,0 +1,165 @@
+\heading{量子力学-griffiths-模拟题2-期中}
+
+\begin{question}
+质量为 $m>0$ 的自由粒子在长度 $L>0$ 的环上，波函数满足
+$\psi(L)=\ee^{\ii\theta}\psi(0)$、$\psi'(L)=\ee^{\ii\theta}\psi'(0)$，$0\le\theta<2\pi$。
+哈密顿算符为 $H=-\hbar^2\dd^2/(2m\dd x^2)$。
+\begin{enumerate}
+\item 由边界型核对自伴性，求归一化动量与能量本征态。
+\item 将任意初态展开后，求 $T_*=mL^2/(\pi\hbar)$ 时的波函数，说明它与初态的空间平移关系。
+\item 判断何时对所有初态存在整数倍 $T_*$ 的完全复现；若 $\theta/\pi=p/q$ 为既约有理数，求最小这样的倍数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在边界型 $[f^*g'-f'^*g]_0^L$ 中，端点相位互相抵消；反向令此型对所有满足边界条件的 $f$ 消失，会得到 $g$ 的相同两条边界条件，故定义域自伴。
+本征态为 $u_n=L^{-1/2}\exp[\ii(2\pi n+\theta)x/L]$，$n\in\mathbb{Z}$，
+动量 $p_n=\hbar(2\pi n+\theta)/L$，能量 $p_n^2/(2m)$。不同整数的重叠是完整周期指数积分，故正交归一。
+\item 若 $\psi(x,0)=\sum_nc_nu_n(x)$，则在 $T_*$ 时每项的相位为
+$\ee^{-\ii[2\pi n^2+2n\theta+\theta^2/(2\pi)]}$。
+将初态按扭转条件延拓到全轴后，逐项比较得到
+\[
+ \psi(x,T_*)=\ee^{\ii\theta^2/(2\pi)}
+ \psi\left(x-\frac{L\theta}{\pi},0\right).
+\]
+因此模平方整体沿环平移 $L\theta/\pi$，而非一般地原位复现。
+\item 在 $rT_*$ 的相对相位为 $\ee^{-2\ii rn\theta}$，它对所有整数 $n$ 相同当且仅当
+$r\theta/\pi\in\mathbb{Z}$。若 $\theta/\pi$ 无理，不存在这种整数倍复现；若为既约 $p/q$，最小正整数倍是 $q$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+粒子在重力场中沿竖直坐标 $x>0$ 运动，$V(x)=mgx$，在 $x=0$ 有无限高墙，$m>0$ 为粒子质量，$g>0$ 为重力加速度。
+艾里函数 $\Ai(z)$ 定义为 $y''=zy$ 在正无穷衰减的标准实解，其负零点记为 $-a_n$，$0<a_1<a_2<\cdots$。
+动量分布按波函数在 $x<0$ 零延拓后的全轴 Fourier 变换
+$\widetilde\psi(p)=(2\pi\hbar)^{-1/2}\int_{\mathbb{R}}\ee^{-\ii px/\hbar}\psi(x)\dd x$ 定义。
+\begin{enumerate}
+\item 求归一化束缚态和能谱，并明确长度尺度。
+\item 用积分分部求 $\langle x\rangle$、$\langle x^2\rangle$ 和 $\langle p^2\rangle$。
+\item 求不确定度乘积并说明大 $n$ 时与经典转折点概率密度的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\ell=(\hbar^2/(2m^2g))^{1/3}$、$z=x/\ell$。一维定态方程化为
+$-y''+zy=\varepsilon y$，其中 $\varepsilon=E/(mg\ell)$。
+墙条件要求 $\varepsilon=a_n$，故
+\[
+ E_n=mg\ell a_n,\qquad
+ \psi_n(x)=\frac{\Ai(x/\ell-a_n)}{\sqrt\ell\,|\Ai'(-a_n)|}.
+\]
+归一化来自
+$\dd\bigl[(z-a_n)y^2-y'^2\bigr]/\dd z=y^2$，在零点及无穷远取值可得 $\int_0^\infty y^2\dd z=y'(0)^2$。
+\item 对归一化实解，记 $K_j=\int_0^\infty z^j(y')^2\dd z$。
+方程分别乘 $y,zy$ 与 $zy',z^2y'$ 后分部积分；由 $y(0)=0$ 和指数衰减，边界项消失，得
+\[
+ K_0=a_n-\langle z\rangle=2\langle z\rangle-a_n,\qquad
+ K_1=a_n\langle z\rangle-\langle z^2\rangle
+ =\frac{3}{2}\langle z^2\rangle-a_n\langle z\rangle.
+\]
+所以 $3\langle z\rangle=2a_n$、$5\langle z^2\rangle=4a_n\langle z\rangle$。
+零延拓属于 $H^1(\mathbb{R})$，故 Fourier 二矩为
+$\langle p^2\rangle=\hbar^2\int_0^\infty|\psi_n'|^2\dd x$。
+因此
+\[
+ \langle x\rangle=\frac{2a_n\ell}{3},\quad
+ \langle x^2\rangle=\frac{8a_n^2\ell^2}{15},\quad
+ \langle p^2\rangle=2m(E_n-mg\langle x\rangle)=\frac{\hbar^2a_n}{3\ell^2}.
+\]
+\item 实定态有 $\langle p\rangle=0$，所以
+$\Delta x\Delta p=2\hbar a_n^{3/2}/(3\sqrt{15})$。
+经典转折点为 $x_t=a_n\ell$；匀时采样给出
+$\rho_{\mathrm{cl}}(x)=[2\sqrt{x_t(x_t-x)}]^{-1}$，$0<x<x_t$。
+其前两个位置矩恰与上式相同。大 $n$ 时量子密度在允许区快速振荡，其局部平均趋近此经典密度；量子解在转折点仍有限，并有禁戒区尾部。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维界面两侧的有效质量分别为 $m_L,m_R>0$，势能分别为 $0,V_0>0$。
+采用自伴微分表达式
+$H=-(\hbar^2/2)\dd\bigl[m(x)^{-1}\dd/\dd x\bigr]/\dd x+V(x)$，界面为 $x=0$，无附加点势。
+\begin{enumerate}
+\item 从方程与边界型推导界面匹配条件和概率流。
+\item 对左入射的 $E>V_0$ 求振幅及通量反射、透射率，确定何时可以完全透射。
+\item 对 $0<E<V_0$ 求反射振幅及衰减长度，解释右侧密度不为零而透射通量为零。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 排除额外的分布源要求 $\psi$ 连续；跨界面积分方程要求 $\psi'/m$ 连续。
+边界型是 $-\hbar^2[f^*g'/m-f'^*g/m]/2$，两条件使左右贡献抵消。
+连续性方程对应 $j=\hbar\Im(\psi^*\psi'/m)$，在界面连续。
+\item 令 $k_L=\sqrt{2m_LE}/\hbar$、$k_R=\sqrt{2m_R(E-V_0)}/\hbar$，$u=k_L/m_L$、$w=k_R/m_R$。
+由 $1+r=t$、$u(1-r)=wt$ 得
+\[
+ r=\frac{u-w}{u+w},\quad t=\frac{2u}{u+w},\quad
+ R=\frac{(u-w)^2}{(u+w)^2},\quad T=\frac{w}{u}|t|^2=\frac{4uw}{(u+w)^2}.
+\]
+完全透射要求 $u=w$，即
+$E=m_LV_0/(m_L-m_R)$；存在此正能量当且仅当 $m_L>m_R$，且它自动大于 $V_0$。
+\item 令 $\kappa=\sqrt{2m_R(V_0-E)}/\hbar$，右侧取 $t\ee^{-\kappa x}$，匹配式给出
+$r=(u-\ii\kappa/m_R)/(u+\ii\kappa/m_R)$，故 $|r|=1$。
+波函数衰减长度为 $1/\kappa$。右侧 $\psi^*\psi'$ 为实数，故 $j=0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+玻色模满足 $[a,a^\dagger]=1$，数态为 $\ket{n}$。相干态定义为 $a\ket{\alpha}=\alpha\ket{\alpha}$、$\braket{\alpha}{\alpha}=1$，取实 $\alpha>0$。
+研究 $\ket{\psi}=N(\ket{\alpha}+\ee^{\ii\phi}\ket{-\alpha})$，$\phi$ 为实数、$N>0$。
+\begin{enumerate}
+\item 从数态递推求相干态展开及 $N$，给出全部数分布。
+\item 求平均量子数，并讨论 $\phi=0,\pi$ 的宇称及 $\alpha\to0$ 极限。
+\item 对 $\phi=0$，求无量纲正交分量 $Q=(a+a^\dagger)/\sqrt2$、$P=(a-a^\dagger)/(\ii\sqrt2)$ 的方差，判断是否出现压缩。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 展开系数满足 $\sqrt{n+1}c_{n+1}=\alpha c_n$，归一化后
+$\ket{\alpha}=\ee^{-\alpha^2/2}\sum_{n\ge0}\alpha^n\ket{n}/\sqrt{n!}$。
+因 $S=\braket{\alpha}{-\alpha}=\ee^{-2\alpha^2}$，
+$N=[2(1+S\cos\phi)]^{-1/2}$，而
+\[
+ P_n=\frac{\ee^{-\alpha^2}\alpha^{2n}}{n!}
+       \frac{1+(-1)^n\cos\phi}{1+S\cos\phi}.
+\]
+\item 对指数级数求导可得
+$\langle n\rangle=\alpha^2(1-S\cos\phi)/(1+S\cos\phi)$。
+$\phi=0$ 只有偶数项，趋于 $\ket{0}$；$\phi=\pi$ 只有奇数项，归一化后趋于 $\ket{1}$。后一极限中 $N\sim1/(2\alpha)$、$\ket{\alpha}-\ket{-\alpha}\sim2\alpha\ket{1}$。
+\item 偶宇称使 $\langle a\rangle=0$，而 $a^2$ 在两分量上有相同本征值 $\alpha^2$。
+令 $s=\alpha^2$，$\langle n\rangle=s\tanh s$，所以
+\[
+ (\Delta Q)^2=\frac{1}{2}+s+s\tanh s,\qquad
+ (\Delta P)^2=\frac{1}{2}-s+s\tanh s.
+\]
+对任意有限 $s>0$，$\tanh s<1$，所以 $P$ 方差小于真空值 $1/2$；$Q$ 的方差相应增大。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\clearpage\fi
+\begin{question}
+两个可区分的自旋 $1/2$ 粒子具有 $H=J\mathbf{S}_1\cdot\mathbf{S}_2/\hbar^2$，$J>0$ 为能量，初态为 $\ket{\uparrow\downarrow}$。
+$S_{jz}\ket{\uparrow}_j=\hbar\ket{\uparrow}_j/2$，向下态本征值为 $-\hbar/2$。
+\begin{enumerate}
+\item 构造总自旋单态和三重态，求能量及时间演化态。
+\item 求第一粒子的约化密度矩阵、纠缠熵及首次达到最大纠缠的时间。
+\item 在任意时刻测量第一粒子的 $S_z$，给出结果概率及第二粒子的条件态；说明它与测量前单体混合态的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $S=1,M=0$ 的态为 $\ket{t}=(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})/\sqrt2$，
+$S=0$ 的态为 $\ket{s}=(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$。
+三重态的另两态为 $\ket{t_+}=\ket{\uparrow\uparrow}$、$\ket{t_-}=\ket{\downarrow\downarrow}$。
+由 $2\mathbf{S}_1\cdot\mathbf{S}_2=\mathbf{S}^2-3\hbar^2/2$，得 $E_t=J/4$、$E_s=-3J/4$，故
+\[
+ \ket{\psi(t)}=\ee^{\ii Jt/(4\hbar)}
+ [\cos\vartheta\ket{\uparrow\downarrow}-\ii\sin\vartheta\ket{\downarrow\uparrow}],
+ \quad\vartheta=Jt/(2\hbar).
+\]
+\item 对第二体取迹得到 $\rho_1=\diag(\cos^2\vartheta,\sin^2\vartheta)$。
+令 $p=\cos^2\vartheta$，纠缠熵为 $-p\ln p-(1-p)\ln(1-p)$。
+它在 $p=1/2$ 时最大，值为 $\ln2$；首次发生于 $t=\pi\hbar/(2J)$。
+\item 第一体向上、向下的概率分别为 $p,1-p$，第二体的条件态分别为 $\ket{\downarrow},\ket{\uparrow}$。
+若不保留测量记录，第二体仍为 $p\ket{\downarrow}\bra{\downarrow}+(1-p)\ket{\uparrow}\bra{\uparrow}$，与测量前的偏迹完全相同。
+\end{enumerate}
+\end{solution}
+\end{question}

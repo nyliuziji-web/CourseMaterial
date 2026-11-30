@@ -1,0 +1,337 @@
+\heading{电动力学-slj-模拟题2-期中}
+
+\begin{question}
+真空中无限宽绝缘厚板占 $-a<z<a$（$a>0$），体电荷密度 $\rho(z)=\rho_0(1-z^2/a^2)$，$\rho_0>0$，板外无电荷。
+无外加电场，全部边界条件保持平面平移、绕 $z$ 轴旋转及 $z\mapsto-z$ 对称，且电场有限。
+$\rho_0$ 的单位为 $\mathrm{C/m^3}$，$\Phi$ 表示电势。
+\begin{enumerate}
+\item 求全空间电场及板外单位面积所对应的电通量。
+\item 求 $\Phi(z)-\Phi(0)$ 并检验场连接条件。
+\item 仅积分板内电场，求单位平面面积的电场能量。
+\item 求电场对上半板 $0<z<a$ 的向外力每单位面积，并与 $z=a$ 处的麦克斯韦应力核对。电荷视为给定且由材料约束维持。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按平面分布的对称性，$\mathbf{E}=E_z(z)\hat{\mathbf{z}}$ 且 $E_z(-z)=-E_z(z)$，所以 $E_z(0)=0$。板内由 $\partial_zE_z=\rho(z)/\epsilon_0$ 得
+\[
+ E_z(z)=\frac{\rho_0}{\epsilon_0}\int_0^z\left(1-\frac{z'^2}{a^2}\right)\dd z'
+ =\frac{\rho_0}{\epsilon_0}\left(z-\frac{z^3}{3a^2}\right).
+\]
+板外无电荷，电场为常量。界面无面电荷，故场连续，得到
+\[
+ \boxed{\mathbf{E}(z)=\begin{cases}
+ \dfrac{\rho_0}{\epsilon_0}\left(z-\dfrac{z^3}{3a^2}\right)\hat{\mathbf{z}},&|z|\leq a,\\[0.5em]
+ \dfrac{2\rho_0a}{3\epsilon_0}\sgn(z)\hat{\mathbf{z}},&|z|>a.
+ \end{cases}}
+\]
+单位面积的总电荷为 $\int_{-a}^a\rho\dd z=4\rho_0a/3$。每一侧单位面积向外的电通量为 $2\rho_0a/(3\epsilon_0)$；包住整块板的单位底面积药盒，两底面总通量为 $4\rho_0a/(3\epsilon_0)$。
+
+\item 用 $\Phi(z)-\Phi(0)=-\int_0^zE_z(z')\dd z'$，并在 $\pm a$ 连续接续，得到
+\[
+ \boxed{\Phi(z)-\Phi(0)=\begin{cases}
+ -\dfrac{\rho_0}{\epsilon_0}\left(\dfrac{z^2}{2}-\dfrac{z^4}{12a^2}\right),&|z|\leq a,\\[0.7em]
+ -\dfrac{5\rho_0a^2}{12\epsilon_0}
+ -\dfrac{2\rho_0a}{3\epsilon_0}(|z|-a),&|z|>a.
+ \end{cases}}
+\]
+在 $z=\pm a$ 两侧，$\Phi$ 与 $\partial_z\Phi=-E_z$ 均连续，符合无面电荷的连接条件。外部电势随 $|z|$ 线性下降，故以有限位置 $z=0$ 的电势为参考。
+\item 由场关于 $z$ 为奇函数，单位面积板内能量为
+\[
+ U_A=\epsilon_0\int_0^a E_z^2\dd z
+ =\frac{\rho_0^2a^3}{\epsilon_0}\int_0^1\left(u-\frac{u^3}{3}\right)^2\dd u
+ =\frac{68\rho_0^2a^3}{315\epsilon_0},
+\]
+其中 $u=z/a$、$\dd z=a\dd u$。
+\item 上半板体力密度为 $\rho E_z\hat{\mathbf{z}}$。利用 $\rho=\epsilon_0\partial_zE_z$，
+\[
+ f_A=\int_0^a\rho E_z\dd z
+ =\frac{\epsilon_0}{2}[E_z(a)^2-E_z(0)^2]
+ =\frac{2\rho_0^2a^2}{9\epsilon_0}.
+\]
+这与纯法向电场的应力 $T_{zz}=\epsilon_0E_z^2/2$ 在两端的差相同，方向为 $+z$；下半板方向相反，整个板的矢量合力为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+薄导电圆环半径 $R>0$、均匀横截面积 $S>0$，采用截面内电流密度均匀的一维电阻模型。电导率随方位角变化为
+$\sigma(\phi)=\sigma_0[1+\alpha\cos\phi]$，$\sigma_0>0$、$|\alpha|<1$。在 $\phi=0$ 处开缝并施加固定直流电压 $V=\Phi(0^+)-\Phi(2\pi^-)>0$，
+电流沿环单向流过 $0<\phi<2\pi$。忽略引线与自感。
+$\sigma_0$ 的单位为 $\mathrm{S/m}$，$\phi$ 从开缝沿电流方向量起，$I$ 表示总电流，$\Phi$ 表示电势。
+\begin{enumerate}
+\item 求电流与局部电场 $E_\phi(\phi)$。
+\item 证明圆环的总焦耳耗散功率等于 $IV$。
+\item 取 $\Phi(0^+)=0$，给出整个导电弧上的连续电势函数，正确处理半角换元在 $\phi=\pi$ 的分支。
+\item 当 $\alpha\ne0$，求电导率不大于 $\sigma_0$ 的半圆弧所耗功率占总功率的比例；$\alpha=0$ 时取任意半圆，讨论此情形和 $|\alpha|\to1^-$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 稳恒电荷守恒要求各截面的电流相等。截面积 $S$ 不变，故电流密度也是常量 $J_\phi=I/S$，局部欧姆定律给出
+\[
+ E_\phi(\phi)=\frac{I}{\sigma_0S(1+\alpha\cos\phi)}.
+\]
+沿开缝后的导电弧段，从高电势端到低电势端积分，
+\[
+ V=R\int_0^{2\pi}E_\phi\dd\phi
+ =\frac{IR}{\sigma_0S}\int_0^{2\pi}\frac{\dd\phi}{1+\alpha\cos\phi}.
+\]
+半角换元 $t=\tan(\phi/2)$，将 $0<\phi<\pi$ 与 $\pi<\phi<2\pi$ 两段合并，得
+\[
+ \int_0^{2\pi}\frac{\dd\phi}{1+\alpha\cos\phi}
+ =2\int_{-\infty}^\infty\frac{\dd t}{(1+\alpha)+(1-\alpha)t^2}
+ =\frac{2\pi}{\sqrt{1-\alpha^2}}.
+\]
+因此
+\[
+ \boxed{I=\frac{\sigma_0SV}{2\pi R}\sqrt{1-\alpha^2},\qquad
+ E_\phi(\phi)=\frac{V\sqrt{1-\alpha^2}}{2\pi R(1+\alpha\cos\phi)}}.
+\]
+低电导率处电场较强，但 $\sigma E_\phi=I/S$ 始终相同。$\alpha>0$ 时低电导段在 $\phi=\pi$，$\alpha<0$ 时在开缝两端附近。
+
+\item 焦耳耗散功率为
+\[
+ \boxed{P=\int_0^{2\pi}\sigma E_\phi^2SR\dd\phi
+ =I\int_0^{2\pi}E_\phi R\dd\phi=IV}.
+\]
+\item 定义 $\beta=\sqrt{(1-\alpha)/(1+\alpha)}>0$，并令连续函数
+\[
+ F(\phi)=\begin{cases}
+ \arctan[\beta\tan(\phi/2)],&0\le\phi<\pi,\\
+ \pi/2,&\phi=\pi,\\
+ \pi+\arctan[\beta\tan(\phi/2)],&\pi<\phi\le2\pi.
+ \end{cases}
+\]
+半角积分给 $\int_0^\phi\dd\varphi/(1+\alpha\cos\varphi)=2F(\phi)/\sqrt{1-\alpha^2}$，故
+$\Phi(\phi)=-VF(\phi)/\pi$。两侧在 $\pi$ 连续，且 $\Phi(2\pi^-)=-V$。
+\item 耗散线密度正比于 $(1+\alpha\cos\phi)^{-1}$。若 $\alpha>0$，低电导半圆为 $\pi/2<\phi<3\pi/2$。其补集积分为 $4\arctan\beta/\sqrt{1-\alpha^2}$，除以总积分后得到
+\[
+ \frac{P_{\mathrm{low}}}{P}=1-\frac{2}{\pi}\arctan\sqrt{\frac{1-|\alpha|}{1+|\alpha|}}.
+\]
+$\alpha<0$ 时低电导半圆转过 $\pi$，结果只含 $|\alpha|$。$\alpha=0$ 时任意半圆均耗散总功率的一半；$|\alpha|\to1^-$ 时比例趋于 $1$，虽然固定电压下总功率同时趋零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空中密绕薄壁螺线管半径 $a>0$，匝数密度 $n>0$，占 $-L/2<z'<L/2$（$L>0$），稳恒电流 $I>0$ 沿从 $+z$ 观察的逆时针方向绕行。
+$n$ 的单位为 $\mathrm{m^{-1}}$，$z$ 为轴上观测坐标。
+\begin{enumerate}
+\item 求整个螺线管轴上 $B_z(z)$。
+\item 验证中点与无限长极限。
+\item 求远轴区 $|z|\gg\max(a,L)$ 的领先磁场，并从各匝磁矩求和核对其系数。
+\item 证明轴上场在中点最大；求端口 $z=L/2$ 的场及其 $L/a\to\infty$ 极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 毕奥–萨伐尔定律给出单环轴场 $B_z(s)=\mu_0 I\int_0^{2\pi}a^2\dd\varphi/[4\pi(a^2+s^2)^{3/2}]=\mu_0Ia^2/[2(a^2+s^2)^{3/2}]$，方向为 $+z$。厚度为 $\dd z'$ 的管段含 $n\dd z'$ 匝，故
+\[
+ B_z(z)=\frac{\mu_0nI}{2}\int_{-L/2}^{L/2}
+ \frac{a^2\dd z'}{[a^2+(z-z')^2]^{3/2}}.
+\]
+令 $u=z-z'$，并用
+$\dd\bigl[u/\sqrt{a^2+u^2}\bigr]/\dd u=a^2/(a^2+u^2)^{3/2}$，得到
+\[
+ \boxed{B_z(z)=\frac{\mu_0nI}{2}\left[
+ \frac{z+L/2}{\sqrt{a^2+(z+L/2)^2}}
+ -\frac{z-L/2}{\sqrt{a^2+(z-L/2)^2}}\right]}.
+\]
+轴上横向分量由对称性为零。
+
+\item 中点场为
+\[
+ \boxed{B_z(0)=\mu_0nI\frac{L/2}{\sqrt{a^2+L^2/4}}
+ =\frac{\mu_0nI}{\sqrt{1+4a^2/L^2}}}.
+\]
+当 $L\gg a$，$B_z(0)=\mu_0nI[1-2a^2/L^2+O(a^4/L^4)]$。
+更一般地，对固定的轴上位置 $z$ 令 $L\to\infty$，第 (a) 问两个分式分别趋于 $+1,-1$，所以
+\[
+ \boxed{B_z\longrightarrow\mu_0nI}.
+\]
+\item 对固定源位置 $z'$，远区积分核的领先项为 $a^2/|z|^3$，故
+\[
+ B_z(z)=\frac{\mu_0nILa^2}{2|z|^3}
+ \left[1+O\left(\frac{a^2+L^2}{z^2}\right)\right].
+\]
+每匝磁矩为 $I\pi a^2\hat{\mathbf{z}}$，共有 $nL$ 匝，总磁矩为 $\mathbf{m}=nLI\pi a^2\hat{\mathbf{z}}$；其轴向偶极场为 $\mu_0m_z/(2\pi|z|^3)$，与上式一致。
+\item 对第 (a) 问求导，得到
+\[
+ B_z'(z)=\frac{\mu_0nIa^2}{2}
+ \left[\frac{1}{[a^2+(z+L/2)^2]^{3/2}}
+       -\frac{1}{[a^2+(z-L/2)^2]^{3/2}}\right].
+\]
+对 $z>0$，第一项严格小于第二项，故导数为负；结合 $B_z(-z)=B_z(z)$，最大值唯一位于中点。端口值为
+\[
+ B_z(L/2)=\frac{\mu_0nIL}{2\sqrt{a^2+L^2}}
+ \longrightarrow\frac{\mu_0nI}{2}.
+\]
+观测点随端口移动的极限与固定观测点的无限长极限不同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两理想圆导体板半径 $R>0$、间距 $0<d\ll R$，同轴放置，板间为真空，忽略边缘场。引线从两板背面沿共同轴心接入，保持轴对称，提供恒定充电电流 $I>0$；所求磁场只计此充电过程的场，不叠加外加静磁场。
+两板间 $E_z(t)$ 均匀，方向与充电电流的正方向一致。只讨论充电电流已经稳定、可忽略启动瞬态的阶段。
+以共同轴为 $z$ 轴，柱坐标为 $(r,\phi,z)$。
+\begin{enumerate}
+\item 根据位移电流求板间 $0<r<R$ 的环向磁场。
+\item 说明当安培环路选择跨越导线的曲面与穿过间隙的曲面时得到相同结果。
+\item 求单位时间增长的储能与端电压功率。
+\item 计算板间磁场能，令极板电荷为 $Q(t)>0$，比较它与电场能的比值。若 $Q(t)=It$，说明比值给出的时间尺度及启动瞬态为什么不能忽略。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 $E_z=Q/(\epsilon_0\pi R^2)$、$\dot Q=I$，
+\[
+ \epsilon_0\dot E_z=\frac{I}{\pi R^2}.
+\]
+半径为 $r<R$ 的圆盘包围位移电流 $I_d=Ir^2/R^2$。安培环路给出
+\[
+ 2\pi rB_\phi=\mu_0I_d
+ \quad\Longrightarrow\quad
+ \boxed{B_\phi(r)=\frac{\mu_0Ir}{2\pi R^2}}.
+\]
+
+\item 对同一闭曲线所张成的两张曲面，广义电流
+$\mathbf{J}_{\mathrm{tot}}=\mathbf{J}+\partial_t\mathbf{D}$ 满足
+\[
+ \nabla\cdot\mathbf{J}_{\mathrm{tot}}
+ =\nabla\cdot\mathbf{J}+\partial_t\rho=0.
+\]
+两张面拼成闭合面后，其通量差为零。因此传导与位移电流之和与张面选择无关。
+对第 (a) 问的 $r<R$ 环路，间隙圆盘给出的总通量为 $Ir^2/R^2$，不能换一张面后直接把它变成全引线电流 $I$。若张面穿过中央引线，还须计入极板径向电流等贡献。
+在均匀充电模型中，半径 $r$ 内的极板电荷增长率为 $Ir^2/R^2$，故径向流出电流为
+\[
+ 2\pi rK_r=I-\frac{Ir^2}{R^2}.
+\]
+相应跨线张面的有符号总电流为
+$I-2\pi rK_r=Ir^2/R^2$，仍与间隙张面相同。
+
+\item 电容、端电压和电场储能为
+\[
+ C=\frac{\epsilon_0\pi R^2}{d},\qquad V=E_zd=\frac{Q}{C},
+ \qquad U_E=\frac{1}{2}CV^2.
+\]
+所以
+\[
+ \boxed{\frac{\dd U_E}{\dd t}=\frac{Q}{C}\dot Q=VI}.
+\]
+\item 只积分半径 $R$、高度 $d$ 的间隙，
+\[
+ U_B=\int_0^R\frac{B_\phi^2}{2\mu_0}2\pi rd\dd r
+ =\frac{\mu_0I^2d}{16\pi},\qquad
+ U_E=\frac{Q^2d}{2\epsilon_0\pi R^2}.
+\]
+因此 $U_B/U_E=I^2R^2/(8c^2Q^2)$，其中 $c^{-2}=\mu_0\epsilon_0$。若形式上令 $Q=It$，比值为 $R^2/(8c^2t^2)$。稳定充电阶段应在传播时间 $R/c$ 之后使用此准静态模型；不能把恒定磁场已经建立的解延伸到瞬间接通的 $t=0$。启动阶段需建立磁场能并处理波传播，恒流阶段则 $\dd U_B/\dd t=0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+真空中同心导体为半径 $a$ 的内球，以及半径 $b,c$ 的薄球壳，$0<a<b<c$。三者电势记作 $V_1,V_2,V_3$，以无穷远为零；净电荷为 $Q_1,Q_2,Q_3$。导体间无其他电荷。
+\begin{enumerate}
+\item 由球对称场求电势差与净电荷关系，写出 $3\times3$ 电容系数矩阵 $C$，使 $\mathbf{Q}=C\mathbf{V}$，其中 $\mathbf{Q}=(Q_1,Q_2,Q_3)^{\mathsf T}$、$\mathbf{V}=(V_1,V_2,V_3)^{\mathsf T}$。
+\item 从场能证明 $C$ 对称正定，写出能量的三个独立平方项。
+\item 中间球壳浮置且 $Q_2=0$，外壳接地 $V_3=0$。消去 $V_2$，求内球相对外壳的等效电容，并讨论其与 $b$ 的关系。
+\item 在固定 $Q_1=Q$、$Q_2=0$、$V_3=0$ 的条件下，求外壳内表面的电场压力，并与场能对 $c$ 的虚位移导数核对。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $q_{12}=Q_1$、$q_{23}=Q_1+Q_2$、$q_\infty=Q_1+Q_2+Q_3$，分别为三个真空区的高斯面所围电荷。电场为 $q/(4\pi\epsilon_0r^2)\hat{\mathbf{r}}$，积分得
+\[
+ V_1-V_2=\frac{q_{12}}{4\pi\epsilon_0}\left(\frac{1}{a}-\frac{1}{b}\right),\quad
+ V_2-V_3=\frac{q_{23}}{4\pi\epsilon_0}\left(\frac{1}{b}-\frac{1}{c}\right),\quad
+ V_3=\frac{q_\infty}{4\pi\epsilon_0c}.
+\]
+定义正电容 $C_{12}=4\pi\epsilon_0ab/(b-a)$、$C_{23}=4\pi\epsilon_0bc/(c-b)$、$C_{3\infty}=4\pi\epsilon_0c$。由净电荷为相邻场区电荷之差，得到
+\[
+ C=\begin{pmatrix}
+ C_{12}&-C_{12}&0\\
+ -C_{12}&C_{12}+C_{23}&-C_{23}\\
+ 0&-C_{23}&C_{23}+C_{3\infty}
+ \end{pmatrix}.
+\]
+\item 各真空区直接积分 $\epsilon_0E^2/2$，给出
+\[
+ U=\frac{1}{2}C_{12}(V_1-V_2)^2
+ +\frac{1}{2}C_{23}(V_2-V_3)^2+\frac{1}{2}C_{3\infty}V_3^2
+ =\frac{1}{2}\mathbf{V}^TC\mathbf{V}.
+\]
+矩阵对称；能量为零时三个平方项均为零，依次推出 $V_3=V_2=V_1=0$，所以对非零电势向量严格为正。
+\item $Q_2=0$ 要求
+$C_{12}(V_2-V_1)+C_{23}V_2=0$，因而
+\[
+ V_2=\frac{C_{12}}{C_{12}+C_{23}}V_1,\qquad
+ C_{\mathrm{eff}}=\frac{C_{12}C_{23}}{C_{12}+C_{23}}
+ =\frac{4\pi\epsilon_0ac}{c-a}.
+\]
+零厚度浮置中间球壳不改变等效电容；两段电势降恰好串联相加。
+\item 外壳外场为零，其内表面真空场大小为 $|Q|/(4\pi\epsilon_0c^2)$。表面电荷不受自身局域片场，应使用两侧场的平均值，故法向吸引压力为
+\[
+ p=\frac{\epsilon_0E(c^-)^2}{2}
+ =\frac{Q^2}{32\pi^2\epsilon_0c^4}.
+\]
+它使外壳向内收缩。固定 $Q$ 时
+\[
+ U=\frac{Q^2}{8\pi\epsilon_0}\left(\frac{1}{a}-\frac{1}{c}\right),\qquad
+ -\frac{\partial U}{\partial c}=-\frac{Q^2}{8\pi\epsilon_0c^2}=-4\pi c^2p.
+\]
+这里对 $c$ 的广义力是各处径向力对共同半径位移所作功的系数，不是整个球壳的矢量合力；后者由球对称性为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半径 $a>0$ 的球具有给定且均匀的磁化强度 $\mathbf{M}=M_0\hat{\mathbf{z}}$，$M_0$ 为实常数、单位 $\mathrm{A/m}$。球外是真空，球内除这项给定磁化外不含额外线性磁响应；全空间无自由电流或外加场，场在无穷远衰减。取球坐标 $(r,\theta,\phi)$，$\theta$ 从 $+z$ 轴量起。
+磁标势 $\Phi_m$ 的单位为 $\mathrm{A}$。
+\begin{enumerate}
+\item 求束缚体电流及面电流，并由电流积分求总磁偶极矩。
+\item 定义 $\mathbf{H}=-\nabla\Phi_m$，用界面条件求内、外磁标势以及 $\mathbf{H},\mathbf{B}$。
+\item 直接计算全空间磁场能 $\int B^2/(2\mu_0)\dd^3r$，分别给出球内和球外贡献。
+\item 将题给磁化改为线性本构 $\mathbf{M}=\chi_m\mathbf{H}_{\mathrm{in}}$，外加均匀场为 $\mathbf{H}_0=H_0\hat{\mathbf{z}}$，其中 $\chi_m>-1$。由第 (b) 问的退磁场求自洽磁化与内部磁场，并讨论 $\chi_m\to\infty$ 的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 体内 $\mathbf{J}_b=\nabla\times\mathbf{M}=0$；外法向为 $\hat{\mathbf{r}}$，所以
+\[
+ \mathbf{K}_b=\mathbf{M}\times\hat{\mathbf{r}}=M_0\sin\theta\hat{\boldsymbol{\phi}}.
+\]
+面电流的磁矩为 $\mathbf{m}=\tfrac{1}{2}\int\mathbf{r}\times\mathbf{K}_b\dd a$。横向分量在方位积分中抵消；用 $\int_0^\pi\sin^3\theta\dd\theta=4/3$，得
+\[
+ \mathbf{m}=\frac{4\pi a^3}{3}M_0\hat{\mathbf{z}}.
+\]
+\item $\nabla\times\mathbf{H}=0$，磁标势在源外与均匀磁化球内均调和。取
+$\Phi_{\mathrm{in}}=Ar\cos\theta$、$\Phi_{\mathrm{out}}=B\cos\theta/r^2$。
+切向 $H$ 连续给 $B=Aa^3$。法向 $B$ 连续，且球内 $\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})$，给
+$-A+M_0=2B/a^3$。因此
+\[
+ A=M_0/3,\qquad B=M_0a^3/3,
+ \qquad \mathbf{H}_{\mathrm{in}}=-\mathbf{M}/3,\qquad \mathbf{B}_{\mathrm{in}}=2\mu_0\mathbf{M}/3.
+\]
+球外场为
+\[
+ \mathbf{H}_{\mathrm{out}}=\frac{M_0a^3}{3r^3}
+ (2\cos\theta\hat{\mathbf{r}}+\sin\theta\hat{\boldsymbol{\theta}}),
+ \qquad \mathbf{B}_{\mathrm{out}}=\mu_0\mathbf{H}_{\mathrm{out}},
+\]
+与第 (a) 问磁矩的偶极场一致。
+\item 球内均匀场给
+$U_{\mathrm{in}}=8\pi\mu_0M_0^2a^3/27$。球外利用
+$\int(4\cos^2\theta+\sin^2\theta)\dd\Omega=8\pi$，得到
+\[
+ U_{\mathrm{out}}=\frac{\mu_0M_0^2a^6}{18}
+ \int_a^\infty\frac{\dd r}{r^4}\int(1+3\cos^2\theta)\dd\Omega
+ =\frac{4\pi\mu_0M_0^2a^3}{27}.
+\]
+故 $U=4\pi\mu_0M_0^2a^3/9$。
+\item 外场与退磁场叠加，$\mathbf{H}_{\mathrm{in}}=\mathbf{H}_0-\mathbf{M}/3$。代入本构方程得到
+\[
+ \mathbf{M}=\frac{3\chi_m}{3+\chi_m}\mathbf{H}_0,\qquad
+ \mathbf{H}_{\mathrm{in}}=\frac{3}{3+\chi_m}\mathbf{H}_0,\qquad
+ \mathbf{B}_{\mathrm{in}}=\mu_0\frac{3(1+\chi_m)}{3+\chi_m}\mathbf{H}_0.
+\]
+当 $\chi_m\to\infty$，内部 $H$ 趋零，但 $M\to3H_0$、$B_{\mathrm{in}}\to3\mu_0H_0$；内部磁感应强度并不发散。
+\end{enumerate}
+\end{solution}
+\end{question}

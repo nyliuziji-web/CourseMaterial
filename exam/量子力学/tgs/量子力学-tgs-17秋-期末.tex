@@ -1,0 +1,287 @@
+\heading{量子力学-tgs-17秋-期末}
+
+\begin{question}
+一个质量为 $m>0$、电荷为实常数 $q$ 的粒子在均匀静电场 $\mathbf{E}$ 中运动。
+\begin{enumerate}
+  \item 写出系统的薛定谔方程；
+  \item 对归一化解 $\Psi(\mathbf{r},t)$，假定所需位置、动量期望有限且边界项消失，证明牛顿方程
+  \[
+    {\frac{\dd\langle \hat{\mathbf{r}}\rangle}{\dd t}}={\frac{\langle \hat{\mathbf{p}}\rangle}{m}},
+    \qquad {\frac{\dd\langle \hat{\mathbf{p}}\rangle}{\dd t}}=q\mathbf{E}.
+  \]
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 势能为 $V=-q\mathbf{E}\cdot\mathbf{r}$，故
+\[
+ \ii\hbar\partial_t\Psi=\left[-\frac{\hbar^2}{2m}\nabla^2-q\mathbf{E}\cdot\mathbf{r}\right]\Psi.
+\]
+\item 由薛定谔方程及其伴随式，对不显含时间的算符 $A$，
+\[
+ \frac{\dd\langle A\rangle}{\dd t}
+ =\mel{\partial_t\Psi}{A}{\Psi}+\mel{\Psi}{A}{\partial_t\Psi}
+ =\frac{\langle[A,H]\rangle}{\ii\hbar}.
+\]
+正则对易关系给出
+\[
+ [x_i,H]=\frac{[x_i,p_j]p_j+p_j[x_i,p_j]}{2m}
+ =\frac{\ii\hbar}{m}p_i,\qquad
+ [p_i,H]=-\ii\hbar\partial_iV=\ii\hbar qE_i.
+\]
+代入即得
+\[
+ \frac{\dd\langle\mathbf{r}\rangle}{\dd t}=\frac{\langle\mathbf{p}\rangle}{m},\qquad
+ \frac{\dd\langle\mathbf{p}\rangle}{\dd t}=q\mathbf{E}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+忽略精细结构及自旋，记 $\psi_{n\ell m}$ 为归一化氢原子定态，能量为 $E_n=E_1/n^2$。$t=0$ 时波函数为
+\[
+  \psi(0)={\frac{1}{\sqrt{10}}}\left(2\psi_{100}+\psi_{210}+\sqrt2\psi_{211}+\sqrt3\psi_{21,-1}\right).
+\]
+\begin{enumerate}
+  \item 令 $E_1$ 为 $\psi_{100}$ 能量本征值，求能量平均值；
+  \item 求 $t$ 时刻波函数；
+  \item 求 $t$ 时刻测得轨道角动量量子数 $\ell=1,m=1$ 的概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $n=1,2$ 的概率分别为 $4/10,6/10$，因此
+\[
+ \langle E\rangle=\frac{4}{10}E_1+\frac{6}{10}\frac{E_1}{4}=\frac{11E_1}{20}.
+\]
+\item 同一能级内的各项具有相同时间相位，故
+\[
+ \psi(t)=\frac{1}{\sqrt{10}}\left[2\ee^{-\ii E_1t/\hbar}\psi_{100}
+ +\ee^{-\ii E_1t/(4\hbar)}\left(\psi_{210}+\sqrt2\psi_{211}+\sqrt3\psi_{21,-1}\right)\right].
+\]
+\item 只有 $\psi_{211}$ 具有 $\ell=1,m=1$，测量概率为
+$|\sqrt{2/10}\,\ee^{-\ii E_1t/(4\hbar)}|^2=1/5$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子被约束在半径为 $R>0$ 的圆环上，角坐标为 $\phi$，波函数及其一阶导数均满足 $2\pi$ 周期边界条件，满足定态方程
+\[
+  -{\frac{\hbar^2}{2mR^2}}{\frac{\dd^2\psi}{\dd\phi^2}}=E\psi.
+\]
+\begin{enumerate}
+  \item 求能谱与波函数；
+  \item 加微扰 $H'=A\sin\phi\cos\phi$，其中 $A$ 为实能量参数且 $|A|\ll\hbar^2/(2mR^2)$，求基态和第一激发态的一阶能量修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 周期条件使 $\ee^{\ii k\phi}$ 的波数取整数 $k=n$。由
+$\int_0^{2\pi}|\psi_n|^2\dd\phi=1$，得
+\[
+ \psi_n(\phi)=\frac{\ee^{\ii n\phi}}{\sqrt{2\pi}},\qquad
+ E_n=\frac{\hbar^2n^2}{2mR^2},\qquad n\in\mathbb{Z}.
+\]
+基态 $n=0$ 单重，其余能级由 $n, -n$ 两态组成。
+\item 微扰
+$H'=A(\ee^{2\ii\phi}-\ee^{-2\ii\phi})/(4\ii)$
+只连接相差 $2$ 的角动量态，因此基态一阶能移为零。在第一激发子空间 $(\ket{1},\ket{-1})$ 中，
+\[
+ H'=\frac{A}{4\ii}\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \Delta E=\pm\frac{A}{4}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子在三维全空间的球对称壳层吸引势
+\[
+  V(r)=-C\delta(r-a),\qquad a>0,\quad C>0,\quad [C]=\mathrm{J\,m}
+\]
+中运动。只考虑 $s$ 波束缚态，求出现束缚态的临界耦合强度，并说明阈值是否包含在有束缚态的参数范围内。
+\begin{solution}
+令 $u=rR$，则
+\[
+ -\frac{\hbar^2}{2m}u''-C\delta(r-a)u=Eu,\qquad u(0)=0.
+\]
+负能 $E=-\hbar^2\kappa^2/(2m)$（$\kappa>0$）的两段解为
+$u_<=A\sinh\kappa r$、$u_>=B\ee^{-\kappa r}$。
+波函数连续且积分跨过壳层给出
+\[
+ A\sinh\kappa a=B\ee^{-\kappa a},\qquad
+ u'(a^+)-u'(a^-)=-\frac{2mC}{\hbar^2}u(a).
+\]
+用第一式消去 $B$，第二式化为
+\[
+ \kappa(1+\coth\kappa a)=\frac{2mC}{\hbar^2}.
+\]
+令 $z=\kappa a$。函数 $2z/(1-\ee^{-2z})$ 从 $1$ 严格增至无穷，因其导数的分子为
+$2[1-(1+2z)\ee^{-2z}]>0$。因此
+\[
+ \boxed{C>C_c=\frac{\hbar^2}{2ma}}
+\]
+时恰有一个 $s$ 波束缚态。等号对应 $\kappa=0$，外区 $u$ 不衰减，不能归一化，故阈值不包含在内。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{20\baselineskip}\fi
+\begin{question}
+质量为 $m>0$ 的粒子在三维全空间的二次势场
+\[
+  V(x,y,z)=A(x^2+y^2+2\lambda xy)+B(z^2+2\mu z)
+\]
+中运动，其中 $A,B>0$ 的量纲为能量除以长度平方，$\lambda$ 为实无量纲参数，$\mu$ 为实长度参数。为对角化势能，作坐标变换
+\[
+  x={\frac{\tilde x+\tilde y}{\sqrt2}},\qquad y={\frac{\tilde x-\tilde y}{\sqrt2}},\qquad z=\tilde z.
+\]
+证明该正交变换下拉普拉斯算符形式不变；将势能改写成解耦形式，并确定归一化基态存在的条件及其能量。
+\begin{solution}
+链式法则给出
+\[
+ \partial_x=\frac{\partial_{\tilde x}+\partial_{\tilde y}}{\sqrt2},\qquad
+ \partial_y=\frac{\partial_{\tilde x}-\partial_{\tilde y}}{\sqrt2}.
+\]
+平方相加时交叉项抵消，加上不变的 $z$ 方向，即
+$\nabla^2=\partial_{\tilde x}^2+\partial_{\tilde y}^2+\partial_{\tilde z}^2$。
+又因 $x^2+y^2=\tilde x^2+\tilde y^2$、$2xy=\tilde x^2-\tilde y^2$，配方得
+\[
+ V=A(1+\lambda)\tilde x^2+A(1-\lambda)\tilde y^2
+ +B(\tilde z+\mu)^2-B\mu^2.
+\]
+三个二次项均为正当且仅当 $|\lambda|<1$，此时基态能量为
+\[
+ E_0=\frac{\hbar}{2}\left[\sqrt{\frac{2A(1+\lambda)}{m}}
+ +\sqrt{\frac{2A(1-\lambda)}{m}}+\sqrt{\frac{2B}{m}}\right]-B\mu^2.
+\]
+$|\lambda|=1$ 时有一个自由方向，谱下确界等于上式极限，但无归一化基态；$|\lambda|>1$ 时势能无下界。
+\end{solution}
+\end{question}
+
+\begin{question}
+三个可区分的自旋 $1/2$ 离子相互耦合，哈密顿量为
+\[
+  H={\frac{A}{\hbar^2}}\mathbf{s}_1\cdot\mathbf{s}_2+{\frac{B}{\hbar^2}}(\mathbf{s}_1+\mathbf{s}_2)\cdot\mathbf{s}_3.
+\]
+其中 $A,B$ 为实能量参数。令 $\mathbf{S}_{12}=\mathbf{s}_1+\mathbf{s}_2$、$\mathbf{S}=\mathbf{s}_1+\mathbf{s}_2+\mathbf{s}_3$。
+\begin{enumerate}
+  \item 将 $H$ 写成 $S_{12}^2,S^2$ 的函数；
+  \item 求全部本征值与简并度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $S_{12}^2=s_1^2+s_2^2+2\mathbf{s}_1\cdot\mathbf{s}_2$ 与
+$S^2=S_{12}^2+s_3^2+2\mathbf{S}_{12}\cdot\mathbf{s}_3$，并代入 $s_i^2=3\hbar^2/4$，得
+\[
+ \boxed{H=\frac{A}{2\hbar^2}\left(S_{12}^2-\frac{3\hbar^2}{2}\right)
+ +\frac{B}{2\hbar^2}\left(S^2-S_{12}^2-\frac{3\hbar^2}{4}\right).}
+\]
+\item $S_{12}^2,S^2,S_z$ 构成一组共同好量子数。依次代入角动量耦合允许的 $(s_{12},s)$：
+\[
+ \begin{array}{c|c|c}
+ (s_{12},s)&E&2s+1\\\hline
+ (0,1/2)&-3A/4&2\\
+ (1,1/2)&A/4-B&2\\
+ (1,3/2)&A/4+B/2&4
+ \end{array}
+\]
+三组态共 $8$ 个；若 $A=B$、$A=-B/2$ 或 $B=0$ 导致相应能量相等，简并度应相加；$A=B=0$ 时八重简并。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+多电子原子的哈密顿量为 $H=T+U$，其中库仑势满足齐次缩放关系
+\[U(\lambda r_1,\ldots,\lambda r_N)=\lambda^{-1}U(r_1,\ldots, r_N).\]
+对动能和势能期望均有限的归一化试探态 $\Psi$，取 $\lambda>0$，定义缩放波函数
+\[
+  \Phi_\lambda(r_1,\ldots, r_N)=\lambda^{3N/2}\Psi(\lambda r_1,\ldots,\lambda r_N).
+\]
+证明 $\Phi_\lambda$ 仍归一化，并求 $\langle T\rangle,\langle U\rangle$ 随 $\lambda$ 的标度；再利用真实基态能量 $-B$（束缚能 $B>0$）求基态中的 $\langle T\rangle$ 和 $\langle U\rangle$。
+\begin{solution}
+取 $\lambda>0$ 并令 $R_i=\lambda r_i$，测度满足 $\dd^{3N}R=\lambda^{3N}\dd^{3N}r$，所以
+\[
+ \int|\Phi_\lambda|^2\dd^{3N}r
+ =\int|\Psi(R)|^2\dd^{3N}R=1.
+\]
+由 $\nabla_{r_i}=\lambda\nabla_{R_i}$ 与 $U(R/\lambda)=\lambda U(R)$，分别有
+\[
+ \boxed{\langle T\rangle_{\Phi_\lambda}=\lambda^2\langle T\rangle_\Psi,
+ \qquad \langle U\rangle_{\Phi_\lambda}=\lambda\langle U\rangle_\Psi.}
+\]
+以真实基态作 $\Psi$ 时，变分原理要求
+$E(\lambda)=\lambda^2\langle T\rangle+\lambda\langle U\rangle$
+在 $\lambda=1$ 取极小值。因此
+\[
+ E'(1)=2\langle T\rangle+\langle U\rangle=0.
+\]
+再与 $\langle T\rangle+\langle U\rangle=-B$ 联立，得
+\[
+ \boxed{\langle T\rangle=B,\qquad \langle U\rangle=-2B.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+某离子自由时轨道角动量量子数为 $\ell=1$、自旋量子数为 $s=0$。嵌入晶体并加外磁场后，有效哈密顿量包含
+\[
+  H_1={\frac{\alpha}{\hbar^2}}(L_x^2-L_y^2),
+  \qquad H_2={\frac{\beta B}{\hbar}}L_z.
+\]
+其中 $\alpha$ 是实能量参数，$\beta B$ 是实能量，$B$ 为外磁场强度。
+\begin{enumerate}
+  \item 用升降算符表示 $H=H_1+H_2$；
+  \item 写出在 $\ket{1,-1},\ket{1,0},\ket{1,1}$ 中的矩阵；
+  \item 求能量本征值；
+  \item $B=0$ 时求基态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $L_x=(L_++L_-)/2$、$L_y=(L_+-L_-)/(2\ii)$，得
+\[
+ H=\frac{\alpha}{2\hbar^2}(L_+^2+L_-^2)+\frac{\beta B}{\hbar}L_z.
+\]
+\item $L_+^2\ket{1,-1}=2\hbar^2\ket{1,1}$、$L_-^2\ket{1,1}=2\hbar^2\ket{1,-1}$，其余相应作用为零。
+在题定顺序中，
+\[
+ H=\begin{pmatrix}-\beta B&0&\alpha\\0&0&0\\\alpha&0&\beta B\end{pmatrix}.
+\]
+\item $\ket{1,0}$ 的能量为零；在 $m=\pm1$ 子空间，特征方程为
+$E^2-\alpha^2-\beta^2B^2=0$，故
+\[
+ \boxed{E=0,\quad E_\pm=\pm\sqrt{\alpha^2+\beta^2B^2}.}
+\]
+\item 当 $B=0,\alpha\ne0$，归一化基态为
+\[
+ \boxed{\Phi_0=\frac{\ket{1,-1}-\sgn(\alpha)\ket{1,1}}{\sqrt2},\qquad E_0=-|\alpha|.}
+\]
+若 $\alpha=0$，三维空间内任意归一化态都是零能基态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+中心场电子的自旋轨道耦合为 $H_{S-L}=\xi(r)\mathbf{S}\cdot\mathbf{L}$，其中 $\xi(r)$ 为实函数，量纲为能量除以角动量平方。角动量基的相位取为使升降算符的非零矩阵元均为实正数。
+\begin{enumerate}
+\item 在通常的 $\ket{\ell,m}\ket{1/2,m_s}$ 角动量基中求矩阵 $H_{S-L}^*$。
+\item 在该基中给出实正交矩阵 $U$，使 $U^\dagger H_{S-L}U=H_{S-L}^*$。
+\item 改用坐标表象及 $S_z$ 自旋基，重新求 $H_{S-L}^*$，并给出仅作用于自旋、满足同一关系的实正交矩阵。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在角动量基中，$L_x,L_z,S_x,S_z$ 的矩阵为实，$L_y,S_y$ 为纯虚。两个纯虚因子同时共轭后符号抵消，故
+\[
+ H_{S-L}^*=\xi(r)(S_xL_x+S_yL_y+S_zL_z)=H_{S-L}.
+\]
+\item 因 $H_{S-L}$ 在该基中为实矩阵，取 $U=I$ 即满足 $U^TU=I$ 及题设关系。
+\item 坐标表象中 $\mathbf{L}=-\ii\hbar\mathbf{r}\times\nabla$，所以 $L_i^*=-L_i$。同时 $S_x^*=S_x$、$S_y^*=-S_y$、$S_z^*=S_z$，因此
+\[
+ H_{S-L}^*=\xi(r)(-S_xL_x+S_yL_y-S_zL_z).
+\]
+取
+\[
+ U=\ii\sigma_y=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad U^TU=I.
+\]
+直接矩阵乘法给 $U^\dagger(S_x,S_y,S_z)U=(-S_x,S_y,-S_z)$；$U$ 仅作用于自旋，与各 $L_i$ 对易，故 $U^\dagger H_{S-L}U=H_{S-L}^*$。
+\end{enumerate}
+\end{solution}
+\end{question}

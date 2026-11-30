@@ -1,0 +1,194 @@
+\heading{统计力学-wzc-模拟题1-期末}
+
+\begin{question}
+\begin{enumerate}
+\item 含 $g$ 个单粒子态的能级上放入 $n$ 个相同粒子。分别求玻色、费米占据方式数，并说明费米计数的允许范围。
+\item 单个玻色轨道能量为 $\varepsilon$，与温度 $T>0$、化学势 $\mu$ 的热库平衡。由几何级数求占据均值和方差，明确归一化条件。
+\item 封闭腔内光子与可吸收、发射光子的壁达到平衡。由自由能变分解释光子化学势的取值；只反射而完全不交换光子的壁是否自动保证同一结论？
+\item 三维周期体积 $V$ 内有质量 $m>0$ 的自由费米粒子，内部简并度为 $g$。写出波矢测度和零温费米波矢 $k_{\mathrm{F}}$ 与数密度 $n=N/V$ 的关系，说明自旋简并应计入何处。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 玻色计数相当于以 $g-1$ 个隔板分配 $n$ 个相同粒子，故为 $\binom{n+g-1}{n}$。费米粒子每态至多一个，只能从 $g$ 个态选出 $n$ 个，故为 $\binom gn$，且 $0\le n\le g$；超出范围没有允许态。
+\item 令 $y=\exp[-(\varepsilon-\mu)/(\kB T)]$。配分函数 $\xi=\sum_{j\ge0}y^j=(1-y)^{-1}$ 仅在 $0<y<1$、即 $\mu<\varepsilon$ 时有限。由 $\bar n=y\partial_y\ln\xi$ 得 $\bar n=y/(1-y)$，再对概率求导得到 $\Var(n)=y\partial_y\bar n=\bar n(1+\bar n)$。
+\item 不固定光子数时，平衡自由能对允许数目变化满足 $\partial_NF=\mu=0$；数目由温度和模式谱决定。若理想化壁严格只反射，初始光子数是额外守恒量，单凭反射不能推出零化学势或黑体平衡，需要能交换或产生、湮灭光子的机制。
+\item 每个内部态的波矢测度为 $V\dd^3k/(2\pi)^3$，球内计数给 $N=gVk_{\mathrm{F}}^3/(6\pi^2)$，故 $k_{\mathrm{F}}=(6\pi^2n/g)^{1/3}$。若 $g$ 已含两个自旋方向，不能在所得态密度上再乘2。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+$N\gg1$ 个无相互作用、单一内部态的玻色原子束缚在一维谐振阱。减去零点能后能级为 $\varepsilon_j=j\hbar\omega$，$j=0,1,\ldots$，$\omega>0$。温度 $T>0$，定义 $x=\hbar\omega/(\kB T)$。以 $N_{\mathrm{ex}}^{\max}(T)$ 表示化学势从负侧趋于0时激发态的饱和数。
+\begin{enumerate}
+\item 从离散求和证明 $x\ll1$ 时 $N_{\mathrm{ex}}^{\max}=x^{-1}[\ln(1/x)+O(1)]$，不能直接把最低激发能删掉。
+\item 在基态占据很大、激发态可取饱和近似且 $x\ll1$ 时，求热激发能量和热容的首项。
+\item 定义有限粒子数交叉温度 $T_*$ 为 $N_{\mathrm{ex}}^{\max}(T_*)=N$。求其大 $N$ 主导尺度，并讨论 $N\to\infty$、$N\omega$ 固定时是否有非零凝聚温度。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 离散表达式为 $N_{\mathrm{ex}}^{\max}=\sum_{j=1}^{\infty}(\ee^{jx}-1)^{-1}$。令 $f(t)=(\ee^{xt}-1)^{-1}$，它单调递减，故
+\[
+\int_1^\infty f(t)\dd t\le\sum_{j\ge1}f(j)
+\le f(1)+\int_1^\infty f(t)\dd t.
+\]
+积分为 $-x^{-1}\ln(1-\ee^{-x})=x^{-1}[\ln(1/x)+O(x)]$，而 $f(1)=O(x^{-1})$，即得所述主项。若把积分下限直接设为0，便有红外对数发散，丢失离散能级提供的截断。
+\item 基态能量为零，热激发能量为 $U=\hbar\omega\sum_{j\ge1}j/(\ee^{jx}-1)$。这里乘 $j$ 后的低能积分可积，连续近似给
+\[
+U\simeq\frac{(\kB T)^2}{\hbar\omega}
+\int_0^\infty\frac{t\dd t}{\ee^t-1}
+=\frac{\frac{\pi^2}{6}(\kB T)^2}{\hbar\omega},
+\qquad
+C\simeq\frac{2\frac{\pi^2}{6}\kB^2T}{\hbar\omega}.
+\]
+积分由展开为 $\sum_{\ell\ge1}\ee^{-\ell t}$ 后逐项积分得到 $\sum\ell^{-2}$。
+\item 令 $y=\kB T_*/(\hbar\omega)$，主导方程为 $y\ln y=N$。以 $w>0$ 定义 $w\ee^w=N$，则
+\[
+\kB T_*\sim\frac{N\hbar\omega}{w},\qquad
+w=\ln N-\ln\ln N+o(1).
+\]
+在 $N\omega$ 固定的阱热力学极限下，$T_*\to0$。任意固定非零温度的激发态容量足以容纳全部粒子，故没有通常意义的有限温凝聚相变。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+三维自由电子气体的电子质量为 $m>0$、电荷为 $-e$，$e>0$，数密度为 $n$；只计自旋简并2，忽略相互作用。均匀磁感应强度 $B\ge0$ 沿 $z$ 轴，轨道能级为
+\[
+\varepsilon_{j,p_z}=\hbar\omega_c(j+1/2)+\frac{p_z^2}{2m},\quad
+\omega_c=\frac{eB}{m},\quad j=0,1,\ldots,
+\]
+每个自旋的单位面积朗道简并为 $eB/(2\pi\hbar)$；自旋另有塞曼能 $\mp\mu_{\mathrm{B}}B$，$\mu_{\mathrm{B}}=e\hbar/(2m)$。以 $F$ 为亥姆霍兹自由能，定义磁矩密度 $M=-\partial_B(F/V)$ 及响应 $\chi_B=\partial_BM|_{B=0}$。取先弱场、后低温的平滑极限 $\hbar\omega_c\ll \kB T\ll\varepsilon_{\mathrm{F}}$。
+\begin{enumerate}
+\item 求零场费米能 $\varepsilon_{\mathrm{F}}$ 和含两自旋的单位体积态密度 $D(\varepsilon)/V$。
+\item 求自旋顺磁响应，说明固定总密度时化学势的一阶场修正。
+\item 用中点求和展开计算 $B^2$ 阶修正，导出轨道反磁响应并与自旋响应比较。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 动量球计数给 $n=p_{\mathrm{F}}^3/(3\pi^2\hbar^3)$，所以
+\[
+p_{\mathrm{F}}=\hbar(3\pi^2n)^{1/3},\qquad
+\varepsilon_{\mathrm{F}}=\frac{p_{\mathrm{F}}^2}{2m},\qquad
+\frac{D(\varepsilon)}{V}=\frac{m\sqrt{2m\varepsilon}}{\pi^2\hbar^3}\quad(\varepsilon>0).
+\]
+\item 两自旋密度分别是零场单自旋密度函数在 $\mu\pm\mu_{\mathrm{B}}B$ 的值。总密度的一阶场项抵消，故固定 $n$ 时 $\mu-\varepsilon_{\mathrm{F}}=O[(\mu_{\mathrm{B}}B)^2/\varepsilon_{\mathrm{F}}]+O[(\kB T)^2/\varepsilon_{\mathrm{F}}]$。密度差为 $\mu_{\mathrm{B}}B D(\varepsilon_{\mathrm{F}})/V$，乘每粒子磁矩 $\mu_{\mathrm{B}}$ 得
+\[
+\chi_{B,P}=\mu_{\mathrm{B}}^2\frac{D(\varepsilon_{\mathrm{F}})}{V}
+=\frac{e^2p_{\mathrm{F}}}{4\pi^2m\hbar}.
+\]
+\item 先不计塞曼能，令 $a=\hbar\omega_c$、$\beta=(\kB T)^{-1}$，并定义
+\[
+f(E)=-\kB T\int_{-\infty}^{\infty}\frac{\dd p_z}{2\pi\hbar}
+\ln\left[1+\ee^{-\beta(E+p_z^2/(2m)-\mu)}\right].
+\]
+轨道巨势密度为 $\Omega_{\mathrm{orb}}/V=2[eB/(2\pi\hbar)]\sum_{j\ge0}f[a(j+1/2)]$。对每个宽 $a$ 的区间在中点泰勒展开并积分，得积分值为 $af_{\mathrm{mid}}+a^3f''_{\mathrm{mid}}/24+\cdots$；求和且用 $f'(\infty)=0$ 后，
+\[
+\sum_{j\ge0}f[a(j+1/2)]
+=\frac{1}{a}\int_0^\infty f(E)\dd E+\frac{a}{24}f'(0)+O(a^3).
+\]
+其中 $f'(0)=\int\dd p_z\,n_{\mathrm{F}}(p_z^2/(2m))/(2\pi\hbar)\to p_{\mathrm{F}}/(\pi\hbar)$，$n_{\mathrm{F}}(E)=[\ee^{\beta(E-\mu)}+1]^{-1}$。因此
+\[
+\frac{\Omega_{\mathrm{orb}}(B)-\Omega_{\mathrm{orb}}(0)}{V}
+=\frac{e^2p_{\mathrm{F}}}{24\pi^2m\hbar}B^2+o\!\left(\frac{e^2p_{\mathrm{F}}B^2}{m\hbar}\right),
+\qquad
+\chi_{B,L}=-\frac{e^2p_{\mathrm{F}}}{12\pi^2m\hbar}=-\frac{1}{3}\chi_{B,P}.
+\]
+固定 $n$ 的勒让德变换不改变该二次系数，因为零场 $\partial_\mu\Omega=-N$ 使化学势修正相消。总响应为 $2\chi_{B,P}/3$，单位 $\mathrm{A/(m\,T)}$。题定弱场次序用于压低离散能级引起的量子振荡；在固定非零场直接降温，不能只保留此平滑展开。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一张边长 $L$、面积 $\mathcal{A}=L^2$ 的二维薄膜取周期边界，面质量密度为 $\rho>0$。有两支面内声子 $\omega_i=c_i k$（$i=1,2$）和一支面外弯曲声子 $\omega_f=\alpha k^2$，$c_i>0$ 为速度，$\alpha>0$ 的单位为 $\mathrm{m^2/s}$。各支用共同波矢截止 $k_D$，令每支模式数为 $N$；零平移模不计。弯曲刚度为 $\kappa_b=\rho\alpha^2$，单位焦耳。忽略张力、非线性和零点能，温度满足 $\hbar c_i/L,\hbar\alpha/L^2\ll \kB T\ll\min(\hbar c_i k_D,\hbar\alpha k_D^2)$。
+$\zeta(s)=\sum_{j=1}^\infty j^{-s}$（$s>1$）。
+\begin{enumerate}
+\item 从波矢计数求 $k_D$ 及各支频率态密度。
+\item 求三支低温热容主项，比较其温度幂次。
+\item 面外位移为 $h(\mathbf{r})=\mathcal{A}^{-1/2}\sum_{\mathbf{k}}h_{\mathbf{k}}\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$，经典低波矢模式满足 $\langle|h_{\mathbf{k}}|^2\rangle=\kB T/(\kappa_b k^4)$。积分 $k_{\mathrm{min}}=2\pi/L\le k\le k_0$，其中 $k_{\mathrm{min}}\ll k_0\ll k_D$ 且 $\hbar\alpha k_0^2\ll \kB T$，求位移和斜率方差，并说明谐振近似的限制。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 每支每单位波矢面积有 $\mathcal{A}/(2\pi)^2$ 个态，故 $\mathcal{A} k_D^2/(4\pi)=N$。频率态密度 $D_i(\omega)$ 使 $D_i\dd\omega$ 等于相应环带态数，因此
+\[
+k_D=\sqrt{\frac{4\pi N}{\mathcal{A}}},\quad
+D_i(\omega)=\frac{\mathcal{A}\omega}{2\pi c_i^2},\quad
+D_f(\omega)=\frac{\mathcal{A}}{4\pi\alpha}.
+\]
+各自在其截止频率外为零。
+\item 每支能量 $U_s=\int\hbar\omega D_s(\omega)/(\ee^{\hbar\omega/(\kB T)}-1)\dd\omega$。低温将上限延至无穷，令 $t=\hbar\omega/(\kB T)$；展开玻色分布给 $\int t^2/(\ee^t-1)\dd t=2\zeta(3)$、$\int t/(\ee^t-1)\dd t=\zeta(2)$。因此
+\[
+\frac{C_i}{\mathcal{A}}=\frac{3\zeta(3)\kB^3T^2}{\pi\hbar^2c_i^2}\quad(i=1,2),\qquad
+\frac{C_f}{\mathcal{A}}=\frac{\pi \kB^2T}{12\hbar\alpha}.
+\]
+弯曲支的线性温度项在本模型的低温连续区领先；有限尺寸最终会截断这一连续近似。
+\item 对低波矢环带积分，
+\begin{align*}
+\langle h^2\rangle_<&=\frac{\kB T}{2\pi\kappa_b}\int_{k_{\mathrm{min}}}^{k_0}\frac{\dd k}{k^3}
+=\frac{\kB T}{4\pi\kappa_b}(k_{\mathrm{min}}^{-2}-k_0^{-2}),\\
+\langle|\nabla h|^2\rangle_<&=\frac{\kB T}{2\pi\kappa_b}\int_{k_{\mathrm{min}}}^{k_0}\frac{\dd k}{k}
+=\frac{\kB T}{2\pi\kappa_b}\ln\frac{k_0}{k_{\mathrm{min}}}.
+\end{align*}
+随 $L$ 增大，位移方差按 $L^2$、斜率方差按 $\ln L$ 增长；若斜率不再远小于1，平膜小斜率谐振近似失效。不能把低温热容积分收敛误当作形状涨落也有有限热力学极限。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+恰有两个无相互作用、单一内部态的相同粒子，只能占据三个非简并轨道，能量分别为 $0,\Delta,2\Delta$，$\Delta>0$。体系与温度 $T>0$ 的热库平衡，粒子数严格固定。分别考虑玻色、费米统计，记 $x=\ee^{-\Delta/(\kB T)}$。
+\begin{enumerate}
+\item 列出允许占据向量 $(n_0,n_1,n_2)$，求两种正则配分函数。
+\item 用有限多项式求内能和热容的可计算表达，并给出低温主项。
+\item 求高温熵极限及热容首项；解释为何不能在有限能级计数中简单采用可分辨粒子结果再除 $2!$。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 玻色允许 $(2,0,0),(1,1,0),(1,0,1),(0,2,0),(0,1,1),(0,0,2)$，对应能量为 $0,\Delta,2\Delta,2\Delta,3\Delta,4\Delta$，因此
+\[
+Z_B=1+x+2x^2+x^3+x^4.
+\]
+费米每轨道至多一个，允许 $(1,1,0),(1,0,1),(0,1,1)$，故 $Z_{\mathrm{F}}=x+x^2+x^3$。
+\item 对任一多项式 $Z=\sum_jg_jx^j$，概率 $P_j=g_jx^j/Z$，直接求和得到
+\[
+U=\Delta\frac{xZ'}{Z},\qquad
+C=\kB (\beta\Delta)^2
+\left[\frac{xZ'+x^2Z''}{Z}-\left(\frac{xZ'}{Z}\right)^2\right],
+\quad \beta=(\kB T)^{-1}.
+\]
+撇号表示对 $x$ 求导。低温时玻色基态能量为0、费米基态能量为 $\Delta$，两者最低激发均为再升高 $\Delta$ 且非简并，故
+\[
+U_B\sim\Delta\ee^{-\beta\Delta},\qquad
+U_{\mathrm{F}}-\Delta\sim\Delta\ee^{-\beta\Delta},\qquad
+C_{B,F}\sim \kB (\beta\Delta)^2\ee^{-\beta\Delta}.
+\]
+\item 高温微观态等概率，故 $S_B\to \kB \ln6$、$S_{\mathrm{F}}\to \kB \ln3$。两类能量均值均为 $2\Delta$；二阶矩分别为 $17\Delta^2/3$、$14\Delta^2/3$，因此方差为 $5\Delta^2/3$、$2\Delta^2/3$，给出
+\[
+C_B\sim\frac{5}{3} \kB \left(\frac{\Delta}{\kB T}\right)^2,
+\qquad C_{\mathrm{F}}\sim\frac{2}{3} \kB \left(\frac{\Delta}{\kB T}\right)^2.
+\]
+可分辨计数为 $(1+x+x^2)^2$；除以2后得到非整数的基态权重及高温总态数 $9/2$，既不等于6也不等于3。经典 $1/N!$ 近似需要稀疏占据的大相空间，不能代替本题的精确量子占据约束。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+三维周期体积 $V$ 内的理想费米气体有两个独立抛物能带，能量为 $\varepsilon_1(\mathbf{p})=|\mathbf{p}|^2/(2m_1)$、$\varepsilon_2(\mathbf{p})=\Delta+|\mathbf{p}|^2/(2m_2)$，$m_1,m_2,\Delta>0$。两带内部简并度为整数 $g_1,g_2\ge1$，总数密度 $n$ 固定，带间可交换粒子，共用化学势 $\mu$。定义 $A_i=g_i(2m_i)^{3/2}/(6\pi^2\hbar^3)$，单位为 $\mathrm{m^{-3}J^{-3/2}}$。
+\begin{enumerate}
+\item 求零温数密度、能量密度和压强随 $\mu$ 的表达，给出第二带开始占据的临界密度 $n_c$。
+\item 当 $n\downarrow n_c$ 从高密度侧接近时，求 $\mu-\Delta$ 和第二带密度的首项，说明此处态密度的非光滑性。
+\item 严格固定 $n=n_c$，求 $T\to0^+$ 时化学势相对于 $\Delta$ 的首项。不得将光滑态密度的普通 $T^2$ 展开跨过带边。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 记 $y_+=\max(y,0)$。球内计数给
+\begin{align*}
+n&=A_1\mu^{3/2}+A_2(\mu-\Delta)_+^{3/2},\\
+u&=\frac{3}{5}A_1\mu^{5/2}+A_2\left[\Delta(\mu-\Delta)_+^{3/2}
++\frac{3}{5}(\mu-\Delta)_+^{5/2}\right],\\
+p&=n\mu-u=\frac{2}{5}\left[A_1\mu^{5/2}+A_2(\mu-\Delta)_+^{5/2}\right].
+\end{align*}
+这里 $u=U/V$，$n>0$ 保证 $\mu>0$。临界密度为 $n_c=A_1\Delta^{3/2}$。
+\item 令 $\delta=\mu-\Delta\downarrow0$。展开第一带而保留第二带非解析项，
+\[
+n-n_c=\frac{3}{2}A_1\sqrt\Delta\,\delta+A_2\delta^{3/2}+o(A_2\delta^{3/2}),
+\]
+所以 $\delta\sim2(n-n_c)/(3A_1\sqrt\Delta)$，第二带密度
+\[
+n_2\sim A_2\left[\frac{2(n-n_c)}{3A_1\sqrt\Delta}\right]^{3/2}.
+\]
+第二带态密度为 $\tfrac{3}{2}A_2\sqrt{\varepsilon-\Delta}$，在带边连续趋零但其能量导数发散，因此普通索末菲展开不一致。
+\item 定义 $\tau=\kB T$。若 $\mu-\Delta=o(\tau)$，第二带热激发首项为
+\[
+n_2\sim\frac{3}{2}A_2\tau^{3/2}\int_0^\infty\frac{t^{1/2}}{\ee^t+1}\dd t
+=\frac{3}{2}A_2\tau^{3/2}\Gamma(3/2)(1-2^{-1/2})\zeta(3/2).
+\]
+这里 $\Gamma(3/2)=\sqrt\pi/2$、$\zeta(3/2)=\sum_{\ell\ge1}\ell^{-3/2}$；展开交错指数级数并逐项积分即得该系数。第一带在 $\Delta>0$ 附近光滑，其粒子数变化首项为 $\tfrac{3}{2}A_1\sqrt\Delta(\mu-\Delta)$，普通热修正为二阶温度、较上述 $T^{3/2}$ 项更小。固定总密度要求两首项相消，得到
+\[
+\mu-\Delta\sim-\frac{A_2}{A_1\sqrt\Delta}
+\Gamma(3/2)(1-2^{-1/2})\zeta(3/2)(\kB T)^{3/2}.
+\]
+所得位移除以 $\kB T$ 趋零，验证了积分中取带边化学势的自洽性。
+\end{enumerate}\end{solution}\end{question}

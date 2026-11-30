@@ -1,0 +1,180 @@
+\heading{电动力学-lc-模拟题4-期中}
+
+\begin{question}
+半径为 $b>0$ 的理想金属球带自由电荷 $Q$，外面覆盖厚度为 $a-b$ 的均匀线性各向同性介质球壳
+（$a>b$，绝对介电常数 $\varepsilon_1>0$）；$r>a$ 为无限均匀线性各向同性介质，
+绝对介电常数 $\varepsilon_2>0$。两介质中及其界面没有额外自由电荷，取无穷远电势为零，$r$ 为距球心的距离，$\mathbf{E},\mathbf{D}$ 分别为电场与电位移。
+\begin{enumerate}
+\item 用位移场的高斯定律求金属外 $D_r,E_r$ 的分段形式。
+\item 求金属球电势 $V(b)$、由 $Q=CV(b)$ 定义的等效自电容 $C$ 与储能 $U(Q)$。
+\item 检验 $\varepsilon_1=\varepsilon_2$ 以及 $a\to b^+$ 的极限，并解释介质界面处 $E_r$ 不必连续。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 球对称下，包住金属球的任意同心高斯面均只包围自由电荷 $Q$，因此
+\[
+\boxed{D_r(r)=\frac{Q}{4\pi r^2}},\quad r>b,
+\qquad
+\boxed{E_r(r)=\begin{cases}Q/(4\pi\varepsilon_1r^2),&b<r<a,\\
+Q/(4\pi\varepsilon_2r^2),&r>a.\end{cases}}
+\]
+金属内部电场为零。界面法向 $D$ 连续，且 $\varepsilon_2E_r(a^+)=\varepsilon_1E_r(a^-)$。
+\item 将电场从球面分段积分至无穷远，得
+\[
+\boxed{V(b)=\frac{Q}{4\pi}
+\left[\frac{1}{\varepsilon_1}\left(\frac{1}{b}-\frac{1}{a}\right)+\frac{1}{\varepsilon_2a}\right]}.
+\]
+记方括号为 $S>0$，由 $Q=CV(b)$，并将充电功 $U=\int_0^Q V(q)\dd q$ 积分，得
+\[
+\boxed{C=\frac{4\pi}{S}},\qquad
+\boxed{U(Q)=\frac{Q^2S}{8\pi}=\frac{Q^2}{2C}}.
+\]
+\item 若 $\varepsilon_1=\varepsilon_2=\varepsilon$，则 $S=1/(\varepsilon b)$，
+恢复 $C=4\pi\varepsilon b$。若 $a\to b^+$，第一层贡献消失，$C\to4\pi\varepsilon_2b$。
+
+无自由面电荷要求 $\varepsilon_2E_r(a^+)=\varepsilon_1E_r(a^-)$，不要求 $E_r$ 相等。
+由各层极化强度 $\mathbf{P}_j=(\varepsilon_j-\epsilon_0)\mathbf{E}_j$，$j=1,2$，界面净束缚面电荷为
+\[
+\sigma_b=(\mathbf{P}_1-\mathbf{P}_2)\cdot\hat{\mathbf{r}}
+=\epsilon_0[E_r(a^+)-E_r(a^-)]
+=\frac{\epsilon_0Q}{4\pi a^2}
+\left(\frac{1}{\varepsilon_2}-\frac{1}{\varepsilon_1}\right),
+\]
+它正好承担电场法向分量的跳变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+理想无限导体占 $z<0$ 且接地。真空点偶极子 $\mathbf{p}=p\hat{\mathbf{z}}$ 位于 $(0,0,h)$，$p>0$、$h>0$，
+其偶极矩按正负电荷极限定义，单位为 $\mathrm{C m}$。
+\begin{enumerate}
+\item 求像偶极的方向，并写出真空半空间的电势，验证接地条件。
+\item 求偶极子所受净力。
+\item 在固定 $p$、缓慢改变 $h$ 时，求相互作用势能（取无穷远为零），说明感应能的系数。
+\end{enumerate}
+\ifShowSolutions\Needspace{10\baselineskip}\fi
+\begin{solution}
+\begin{enumerate}
+\item 把真偶极写成位于 $h+\ell/2$ 的 $+q$ 和位于 $h-\ell/2$ 的 $-q$，保持 $p=q\ell$。
+各电荷关于接地平面的镜像同时变号，因此像电荷为 $-q$（位于 $-h-\ell/2$）
+和 $+q$（位于 $-h+\ell/2$）。取极限得到
+\[
+\boxed{\mathbf{p}_{\mathrm{im}}=p\hat{\mathbf{z}},\quad z_{\mathrm{im}}=-h}.
+\]
+每对真像电荷在 $z=0$ 上的势相消，所以该同向像偶极满足接地条件。若 $s=\sqrt{x^2+y^2}$，真空半空间（除真实偶极位置）的电势为
+\[
+ \Phi(s,z)=\frac{p}{4\pi\epsilon_0}
+ \left[\frac{z-h}{[s^2+(z-h)^2]^{3/2}}
+ +\frac{z+h}{[s^2+(z+h)^2]^{3/2}}\right].
+\]
+在 $z=0$ 两项相消，且无穷远衰减；像源位于导体内部，故真空域中仅保留真实源。
+\item 在轴线上 $z>-h$，由上问像偶极的电势 $\Phi_{\mathrm{im}}(z)=p/[4\pi\epsilon_0(z+h)^2]$，
+\[
+E_{{\mathrm{im}},z}(z)=\frac{2p}{4\pi\epsilon_0(z+h)^3}.
+\]
+真偶极两电荷受到的合力为
+$\lim_{\ell\to0,\,q\ell=p}q[E_{{\mathrm{im}},z}(h+\ell/2)-E_{{\mathrm{im}},z}(h-\ell/2)]
+=p\partial_zE_{{\mathrm{im}},z}|_{z=h}$。
+这里求梯度时仅改变场点，像位置暂时固定。因此
+\[
+\boxed{F_z=p\left.\partial_zE_{{\mathrm{im}},z}\right|_{z=h}
+=-\frac{3p^2}{32\pi\epsilon_0h^4}},
+\]
+方向指向导体。
+\item 准静态相互作用势能由 $F_z=-\dd U/\dd h$ 且 $U(\infty)=0$ 得
+\[
+\boxed{U(h)=-\frac{p^2}{32\pi\epsilon_0h^3}}.
+\]
+以 $\rho$ 表示建立偶极的源电荷密度、$\Phi_{\mathrm{ind}}$ 表示导体感应电势，亦可用导体感应能 $U=\tfrac{1}{2}\int\rho\Phi_{\mathrm{ind}}\dd^3r$
+得到 $U=-\tfrac{1}{2}\mathbf{p}\cdot\mathbf{E}_{\mathrm{im}}$。
+这个 $1/2$ 属于随真实电荷建立的感应场；若把像偶极当作独立固定源，直接使用完整偶极相互作用能再对 $h$ 求导，
+就会重复计算镜像随位置变化的贡献。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无限长圆柱半径 $R>0$，柱坐标半径记为 $r$；给定静态磁化强度 $\mathbf{M}=M_0(1-r^2/R^2)\hat{\mathbf{z}}$（$r<R$），
+$M_0$ 为给定磁化强度，单位为 $\mathrm{A/m}$。柱外为真空，磁化强度为零，全空间没有自由电流。设无外加均匀场，轴线上无奇异电流，除给定磁化外没有其他场源。
+\begin{enumerate}
+\item 求束缚体电流密度 $\mathbf{J}_b$ 和束缚面电流密度 $\mathbf{K}_b$。
+\item 求磁感应强度 $\mathbf{B}$ 和磁场强度 $\mathbf{H}=\mathbf{B}/\mu_0-\mathbf{M}$，检查连接条件。
+\item 求单位轴向长度的磁矩，以及 $\int B^2/(2\mu_0)\,\dd^{3}{r}$ 所定义的磁场能量。这里磁化由外部约束维持，不将场能等同于磁化介质的全部热力学能。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 磁化体电流和表面电流分别为
+\[
+\boxed{\mathbf{J}_b=\nabla\times\mathbf{M}=-\partial_rM_z\hat{\boldsymbol{\phi}}
+=\frac{2M_0r}{R^2}\hat{\boldsymbol{\phi}}},\qquad r<R,
+\]
+\[
+\boxed{\mathbf{K}_b=\mathbf{M}(R)\times\hat{\mathbf{r}}=0}.
+\]
+\item 由轴对称与沿 $z$ 平移不变，$\nabla\cdot\mathbf{B}=0$ 给出 $rB_r$ 为常数，轴上正则性及法向连续性使 $B_r=0$。绕轴的圆形安培环路不包围轴向电流，故 $2\pi rB_\phi=0$。于是只剩 $\mathbf{B}=B_z(r)\hat{\mathbf{z}}$。
+安培方程给出
+\[
+-\frac{\dd B_z}{\dd r}=\mu_0J_{b,\phi}
+=\begin{cases}2\mu_0M_0r/R^2,&r<R,\\0,&r>R.\end{cases}
+\]
+外部轴向场为常数，由无外加均匀场条件取零；又无表面电流，$B_z$ 在 $R$ 连续。
+从 $R$ 向内积分得到
+\[
+\boxed{\mathbf{B}=\begin{cases}
+\mu_0M_0(1-r^2/R^2)\hat{\mathbf{z}},&r<R,\\0,&r>R.
+\end{cases}}
+\]
+因此 $\mathbf{H}=\mathbf{B}/\mu_0-\mathbf{M}=0$。
+界面法向 $B_r$ 两侧均为零，切向 $B_z$ 两侧也趋于零；
+$\hat{\mathbf{r}}\times(\mathbf{H}_>-\mathbf{H}_<)=0$ 与无自由面电流一致。
+\item 记单位长度磁矩、磁场能分别为 $m_z',U_B'$，定义积分给出
+\[
+\begin{aligned}
+ m_z'=2\pi M_0\int_0^R\left(1-\frac{r^2}{R^2}\right)r\,\dd r
+ &=\frac{\pi M_0R^2}{2},\\
+ U_B'=\mu_0\pi M_0^2\int_0^R\left(1-\frac{r^2}{R^2}\right)^2r\,\dd r
+ &=\frac{\mu_0\pi M_0^2R^2}{6}.
+\end{aligned}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+理想电导体占据 $z>0$，内部无电磁场；真空中的单色平面波从 $z<0$ 沿法线方向入射表面 $z=0$，
+入射电场 $E_i\cos(kz-\omega t)\hat{\mathbf{x}}$，$E_i>0$、$\omega>0$、$k=\omega/c$。
+\begin{enumerate}
+\item 求反射波和真空侧的总电磁场。
+\item 从界面条件求表面电流密度 $\mathbf{K}$。
+\item 从麦克斯韦应力求时间平均压强及单位面积受力方向。
+\item 从入射、反射波的动量通量独立验证，说明镜面不吸收能量为何仍可受力。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 切向电场在 $z=0$ 必须为零，所以反射场为
+\[
+\boxed{\mathbf{E}_r=-E_i\cos(kz+\omega t)\hat{\mathbf{x}},\qquad
+\mathbf{B}_r=\frac{E_i}{c}\cos(kz+\omega t)\hat{\mathbf{y}}}.
+\]
+与入射波合成后，
+\[
+E_x=2E_i\sin kz\sin\omega t,
+\qquad B_y=\frac{2E_i}{c}\cos kz\cos\omega t.
+\]
+表面 $E_x=0$、$B_y=2E_i\cos\omega t/c$。
+\item 取从真空指向导体的法向 $+\hat{\mathbf{z}}$，边界条件 $\hat{\mathbf{z}}\times(\mathbf{H}_{\mathrm{metal}}-\mathbf{H}_{\mathrm{vac}})=\mathbf{K}$ 给出的表面电流为
+$\mathbf{K}=2E_i\cos\omega t\hat{\mathbf{x}}/(\mu_0c)$。
+\item 记表面计量面积为 $A$、力为 $\mathbf{F}$、压强为 $p$。表面真空侧麦克斯韦应力的 $zz$ 分量为 $-B_y^2/(2\mu_0)$；
+取包围导体的外法线朝 $-z$，得到导体受到向 $+z$ 的压力
+\[
+\boxed{\langle p\rangle=\frac{\langle B_y^2\rangle}{2\mu_0}
+=\epsilon_0E_i^2},\qquad
+\boxed{\frac{\langle\mathbf{F}\rangle}{A}=\epsilon_0E_i^2\hat{\mathbf{z}}}.
+\]
+\item 入射强度为 $I=\epsilon_0cE_i^2/2$。反射使每单位面积、单位时间的光动量从
+$+I/c$ 变为 $-I/c$，故镜面接收 $2I/c$，与应力所得压强相等。
+镜面静止，力的机械功率为零，因此动量传递不要求镜面吸收能量。
+\end{enumerate}
+\end{solution}
+\end{question}

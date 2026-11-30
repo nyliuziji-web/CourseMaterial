@@ -1,0 +1,253 @@
+\heading{群论I-zy-模拟题2-期中}
+
+\begin{question}
+设 $G=S_4$，作用在以六个二元子集 $\{\{i,j\}:1\le i<j\le4\}$ 为基的复向量空间上。
+\begin{enumerate}
+\item 不依赖现成特征标表，计算置换表示在五种轮换型
+$1,(12),(12)(34),(123),(1234)$ 上的特征标。
+\item 构造两个不同的不变子空间：常数子空间，以及由四点的标准表示嵌入得到的三维子空间。
+\item 求剩余表示的维数和特征标，利用正交性检验不可约性。
+\item 在六条边的置换空间中定义“取对边”线性算符 $T$。证明 $T$ 与 $S_4$ 作用对易，
+并确定其 $\pm1$ 本征空间的维数及表示类型。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以六个正交归一向量 \(e_{ij}=e_{ji}\)（\(i<j\)）为基，作用为
+\(P(g)e_{ij}=e_{g(i)g(j)}\)。置换矩阵的迹等于固定基向量的数目。
+一个二元子集固定，当且仅当其两点各自固定，或两点组成一个二循环。
+单位元固定全部六条边；\((12)\) 固定 \(\{1,2\},\{3,4\}\)；
+\((12)(34)\) 也仅固定这两条边；三轮换和四轮换均不固定二元子集。因此
+\[
+\chi_P=(6,2,2,0,0).
+\]
+\item 常数向量 \(u=\sum_{i<j}e_{ij}\) 张成平凡子空间。定义
+\[
+J:\mathbb{C}^4\longrightarrow\mathbb{C}^6,\qquad
+Jv=\sum_{i<j}(v_i+v_j)e_{ij}.
+\]
+若四点空间中的作用为 \((P_4(g)v)_i=v_{g^{-1}(i)}\)，则逐坐标得到
+\(J P_4(g)=P(g)J\)，故 \(J\) 将不变子空间映入不变子空间。
+若 \(Jv=0\)，前三点给 \(v_1+v_2=v_1+v_3=v_2+v_3=0\)，从而前三个分量及 \(v_4\) 都为零，故 \(J\) 单射。
+因此
+\[
+V_3=J\{v\in\mathbb{C}^4:\textstyle\sum_iv_i=0\}
+\]
+为三维不变子空间，且
+\(\langle u,Jv\rangle=3\sum_i v_i=0\)。四点置换表示分为常数线与零和空间，
+故 \(\chi_{V_3}=\chi_{P_4}-1=(3,1,-1,0,-1)\)。
+零和空间不可约也可直接证明：若其中非零不变子空间含 \(v\ne0\)，则某 \(v_i\ne v_j\)，
+\(v-P_4((ij))v=(v_i-v_j)(e_i-e_j)\) 落在该子空间内；
+再作所有置换得到全部 \(e_k-e_l\)，它们张成零和空间。
+\item 由于 \(P(g)\) 为酉矩阵，正交补
+\(W=(\mathbb{C}u\oplus V_3)^\perp\) 也不变。其维数为2，特征标为
+\[
+\chi_W=\chi_P-1-\chi_{V_3}=(2,0,2,-1,0).
+\]
+五类大小为 \((1,6,3,8,6)\)，所以
+\[
+\langle\chi_W,\chi_W\rangle
+=\frac{1\cdot4+6\cdot0+3\cdot4+8\cdot1+6\cdot0}{24}=1.
+\]
+该范数等于不可约分量重数的平方和，故 $W$ 不可约。
+\item 定义 \(Te_{ij}=e_{kl}\)，其中 \(\{k,l\}\) 是 \(\{i,j\}\) 在四顶点中的补集。
+因为 \(g(\{i,j\}^{c})=(g\{i,j\})^{c}\)，逐基向量有 \(TP(g)=P(g)T\)。
+它交换三对对边，因而 \(T^2=I\)、\(\Tr T=0\)，两个本征空间维数各为3。
+对 \(\sum_i v_i=0\)，补边系数 \(v_k+v_l=-(v_i+v_j)\)，所以 \(TJv=-Jv\)，
+整个 \(-1\) 本征空间就是 \(V_3\)。令
+\[
+f_1=e_{12}+e_{34},\quad f_2=e_{13}+e_{24},\quad f_3=e_{14}+e_{23}.
+\]
+它们张成 \(+1\) 本征空间，其中 \(u=f_1+f_2+f_3\)，
+\(W=\Span\{f_1-f_2,f_2-f_3\}\)。故 \(+1\) 本征空间的类型为 \(\mathbf{1}\oplus W\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考察 $S_4$ 对四个顶点的自然作用。
+\begin{enumerate}
+\item 列出按轮换型分类的共轭类及大小。
+\item 证明 $A_4$ 正规。
+\item 求 $S_4/A_4$，并判断由双换位与单位元构成的 $V_4$ 是否为正规子群。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 共轭 \(g(i_1\cdots i_l)g^{-1}=(g(i_1)\cdots g(i_l))\) 保持轮换长度；
+反过来，相同轮换型可通过重标号互相得到，所以轮换型恰分类共轭类。
+换位有 \(\binom42=6\) 个；双换位有 \(\binom42/2=3\) 个；
+三轮换有 \(\binom43(3-1)!=8\) 个；四轮换有 \((4-1)!=6\) 个。因此
+\[
+\begin{array}{c|ccccc}
+\text{代表}&e&(12)&(12)(34)&(123)&(1234)\\\hline
+\text{类大小}&1&6&3&8&6
+\end{array}.
+\]
+\item 置换矩阵相乘对应置换复合，故其行列式
+\(\sgn:S_4\to\{\pm1\}\) 是同态。
+换位行列式为 \(-1\)，所以映射满；其核是偶置换组成的 \(A_4\)。
+同态的核正规，故 $A_4\triangleleft S_4$。
+\item 映射 \(gA_4\mapsto\sgn(g)\) 定义良好且为双射同态，故
+\(S_4/A_4\cong C_2\)。令
+\(A=(12)(34),B=(13)(24),C=(14)(23)\)。有
+\(A^2=B^2=C^2=e\)、\(AB=BA=C\)，其余乘积同理，故
+\(V_4=\{e,A,B,C\}\cong C_2^2\) 为子群。
+共轭保持双换位的轮换型，因而保持此集合，故 \(V_4\triangleleft S_4\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+正三角柱的中心在原点、主轴为 $z$ 轴，上下底面平行于 $xy$ 平面，顶点一一正对且六顶点原子相同。
+\begin{enumerate}
+\item 求其点群。
+\item 证明其自然复置换表示在六个顶点构成的空间中含几个平凡表示。
+\item 给出 $z$、$(x,y)$ 的复不可约表示类型，并说明 $xy$ 应与哪些二次函数一起组成不变子空间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取一条顶点与柱心连线在 \(xz\) 平面内。保持柱体的操作包括
+\(r=C_{3z}\)、水平二重转动 \(t=C_{2x}\) 和水平反射 \(h=\sigma_h\)。
+它们满足 \(r^3=t^2=h^2=e\)、\(trt=r^{-1}\)，且 \(h\) 与 \(r,t\) 都对易，
+生成 \(r^j t^l h^m\)（\(0\le j<3,\ l,m=0,1\)）共12个不同操作。
+任何对称操作必须将两个三角形底面互换或分别保持；去掉可能的 \(h\) 后，
+其平面内作用是正三角形的六个对称之一，故没有更多操作。点群为
+\(D_{3h}=D_3\times C_s\)。
+\item 在顶点基 \(e_v\) 上定义 \(P(g)e_v=e_{gv}\)。
+\(r\) 可置换同一底面的三个顶点，\(h\) 又交换上下底面，故六顶点构成单一轨道。
+若 \(\sum_v c_v e_v\) 在全部操作下不变，则 \(c_{gv}=c_v\)，六个系数必须相同。
+因此不变空间由六顶点的等权和张成，平凡表示重数为1。
+\item 采用函数作用 \((U(g)f)(\mathbf{r})=f(g^{-1}\mathbf{r})\)。
+\(z\) 在 \(r\) 下取 \(+1\)，在 \(t,h\) 下取 \(-1\)，即 \(D_3\) 的 \(A_2\) 型且水平反射为奇，
+所以 \(z\sim A_2''\)。在有序基 \((x,y)\) 上，\(r\) 的表示矩阵为平面 \(120^\circ\) 转动，
+\(t\) 为 \(\diag(1,-1)\)，\(h\) 为单位矩阵，故 \((x,y)\sim E'\)。
+对二次函数，令 \(q_1=x^2-y^2,q_2=2xy\)。由
+\(U(C_\varphi)x=x\cos\varphi+y\sin\varphi\)、
+\(U(C_\varphi)y=-x\sin\varphi+y\cos\varphi\)，直接展开平方得到
+\[
+U(C_\varphi)q_1=\cos2\varphi\,q_1+\sin2\varphi\,q_2,\qquad
+U(C_\varphi)q_2=-\sin2\varphi\,q_1+\cos2\varphi\,q_2.
+\]
+在 \(r\) 下这是 \(240^\circ\) 的二维表示，\(t\) 对 \((q_1,q_2)\) 给 \((q_1,-q_2)\)，\(h\) 给恒等。
+将第二个基向量反号即可把 \(240^\circ\) 转动变为 \(120^\circ\)，而 \(t,h\) 的矩阵不变，
+所以该空间也是 \(E'\)。因此 $xy$ 与 $x^2-y^2$ 共同张成 $E'$ 子空间。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $G=C_{12}\times C_{18}=\langle a\rangle\times\langle b\rangle$，
+定义 $f:G\to C_6$ 为 $f(a^ib^j)=\overline{i+j}$。
+\begin{enumerate}
+\item 证明 $f$ 定义良好并求 $\ker f$ 的结构；
+\item 判断短正合列 $1\to\ker f\to G\overset f\to C_6\to1$ 是否分裂，
+若分裂给出截面 $s$ 并逐项核验；
+\item 求 $G$ 中恰为六阶的元素个数，并用另一种计数法交叉检验。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 \(6\mid12,18\)，改变 \(i,j\) 的代表不改变 \(\overline{i+j}\)，故定义良好；指数相加说明同态性，\(f(a)=\bar1\) 说明满射。因此核阶为 \(12\cdot18/6=36\)。元素 \(c=ab^{-1}\) 在核中，且
+\(c^k=e\iff12\mid k\text{ 且 }18\mid k\iff36\mid k\)，所以 \(\ker f=\langle ab^{-1}\rangle\cong C_{36}\)。
+\item 令 \(h=a^{10}b^9\)。直积中元素阶是两个分量阶的最小公倍数，故 \(\operatorname{ord}(h)=\operatorname{lcm}(6,2)=6\)。定义 \(s(\bar k)=h^k\)，由 \(h^6=e\) 可知定义良好且为同态；又 \(f(h)=\overline{19}=\bar1\)，故 \(f(s(\bar k))=\bar k\)，截面成立，正合列分裂。
+\item 方程 \(x^d=e\) 对 \(x=a^ib^j\) 等价于 \(di\equiv0\pmod{12}\)、\(dj\equiv0\pmod{18}\)，故解数为 \(\gcd(12,d)\gcd(18,d)\)。阶整除6但不等于6的元素，恰是阶整除2或3的元素之并，交集仅单位元。因此恰六阶数为
+\[
+36-4-9+1=24.
+\]
+另由 \(G[6]\cong C_6^2\cong C_2^2\times C_3^2\)，恰六阶要求两个素数部分都非零，数目为 \((4-1)(9-1)=24\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $G=C_4\times C_2=\langle a,b\mid a^4=b^2=e,ab=ba\rangle$，
+$H=\langle a^2b\rangle$。
+\begin{enumerate}
+\item 确定 $G/H$ 的群结构。
+\item 求商群全部复不可约特征标，并解释哪些 $G$ 的一维表示可以下降为商群表示。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 群 \(G\) 交换，故 \(H=\{e,a^2b\}\) 正规，商群阶为 \(8/2=4\)。
+因为 \(a^2\notin H\)，\((aH)^2\ne H\)，而 \((aH)^4=H\)，所以 \(aH\) 的阶为4。
+于是 \(G/H=\langle aH\rangle\cong C_4\)，且由 \(a^2bH=H\) 得 \(bH=a^2H\)。
+\item $D(aH)^4=I$ 使生成元可对角化，各本征线不变，故复不可约表示均为一维：
+\[
+\chi_k((aH)^j)=\ii^{kj},\qquad k=0,1,2,3.
+\]
+\(G\) 的一维表示由 \(\rho(a)=\ii^k\)、\(\rho(b)=(-1)^\ell\) 给出，\(\ell=0,1\)。
+若定义 \(\bar\rho(gH)=\rho(g)\)，换代表 \(g\mapsto gh\) 不改变结果的充要条件是
+每个 \(h\in H\) 都满足 \(\rho(h)=1\)。本题即
+\[
+\rho(a^2b)=\ii^{2k}(-1)^\ell=(-1)^{k+\ell}=1.
+\]
+所以恰有 \(\ell\equiv k\pmod2\) 的四个表示下降；其在 \(aH,bH\) 上的值为
+\(\ii^k,(-1)^k\)，与上面的四个商群特征标一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ 满足 $i^2=j^2=k^2=ijk=-1$。
+\begin{enumerate}
+\item 求共轭类、中心与 Abel 化。
+\item 由平方维数定理确定不可约复表示维数，并写出二维表示的特征标。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \(\pm1\) 与全部元素交换，而 \(i,j,k\) 两两不交换。
+由 \(jij^{-1}=-i\)、\(iki^{-1}=-k\) 等式，五个共轭类为
+\(\{1\},\{-1\},\{\pm i\},\{\pm j\},\{\pm k\}\)，中心为 \(\{\pm1\}\)。
+交换子 \([i,j]=iji^{-1}j^{-1}=-1\)，而模掉 \(\{\pm1\}\) 后所有元素都交换，故
+\(Q_8'=\{\pm1\}\)。商群阶为4，每个非单位元平方为单位元，所以
+\(Q_8^{\mathrm{ab}}=Q_8/Q_8'\cong C_2^2\)。
+\item 在一维表示中，\(i,j\) 可独立取 \(\pm1\)，\(k=ij\)，\(-1\) 必须映为1，故有四个一维表示。
+五个共轭类对应五个复不可约表示，剩余一个的维数满足 \(4+d^2=8\)，所以 \(d=2\)。
+具体在 \(\mathbb{C}^2\) 的标准基上取
+\[
+D(i)=\begin{pmatrix}0&\ii\\\ii&0\end{pmatrix},\quad
+D(j)=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+D(k)=\begin{pmatrix}-\ii&0\\0&\ii\end{pmatrix},\quad D(-1)=-I_2.
+\]
+矩阵直接相乘给 \(D(i)D(j)=D(k)\)，且三者平方均为 \(-I_2\)，故满足题给关系。
+\(D(k)\) 有两条不同的本征线，而 \(D(i)\) 交换这两条线，因而没有共同不变直线，表示不可约。
+取迹得到特征标 \((2,-2,0,0,0)\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $G=S_4$，$H=\langle(12)(34),(13)(24)\rangle$。
+\begin{enumerate}
+\item 证明 $H\cong C_2\times C_2$ 是正规子群，并构造 $S_4/H$ 与 $S_3$ 的显式同构。
+\item 求共轭作用 $S_4\to\operatorname{Aut}(H)$ 的核，
+解释为什么商映射不是 $S_4$ 的符号同态。
+\item 写出该三维复置换作用（置换 $H$ 的三个非单位元素）的特征标在 $S_4$
+五种轮换型上的值。
+\end{enumerate}
+\begin{solution}
+令 \(A=(12)(34),B=(13)(24),C=(14)(23)\)。
+\begin{enumerate}
+\item 它们满足 \(A^2=B^2=C^2=e\)、\(AB=BA=C\)，故
+\(H=\{e,A,B,C\}\cong C_2^2\)。共轭保持双换位的型，故 \(H\) 正规。
+定义 \(\varphi(g)(x)=gxg^{-1}\)，其中 \(x\in\{A,B,C\}\)。
+因为 \(\varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)\)，这是到三个对象置换群的同态。
+用共轭重标号逐项算得
+\[
+\varphi((12))=(B\ C),\qquad \varphi((123))=(A\ C\ B).
+\]
+一个换位与一个三轮换生成 \(S_3\)，故 \(\varphi\) 满射，核的阶为 \(24/6=4\)。
+\(H\) 交换，故其元素都共轭固定 \(A,B,C\)，即 \(H\subseteq\ker\varphi\)；两者阶相同，核恰为 \(H\)。
+因此所求同构为 \(gH\mapsto\varphi(g)\)，其良好定义和单射性均由核等于 \(H\) 保证。
+\item \(H\) 的三个非单位元任意两者的乘积都是第三个，因此它们的任意置换保持乘法；
+所有自同构也必置换这三个元素，故 \(\operatorname{Aut}(H)\cong S_3\)。
+共轭到自同构群的核仍为 \(H\)，而符号同态的核是阶12的 \(A_4\)，两者不同。
+例如 \((123)\) 的符号为 \(+1\)，其在 \(\{A,B,C\}\) 上的作用却是非平凡三轮换。
+\item 在基 \(e_A,e_B,e_C\) 上定义 \(P(g)e_x=e_{\varphi(g)x}\)。
+\(e\) 与 \((12)(34)\in H\) 固定全部三个基向量；\((12)\) 仅固定 \(A\)；
+\((123)\) 无不动点；\((1234)\) 交换 \(A,C\) 并固定 \(B\)。
+故按题给五种轮换型，三维置换特征标为
+\[
+\chi_P=(3,1,3,0,1).
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

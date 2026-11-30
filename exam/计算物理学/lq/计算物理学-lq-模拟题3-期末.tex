@@ -1,0 +1,161 @@
+\heading{计算物理学-lq-模拟题3-期末}
+
+\begin{question}
+对有限区间 $[a,b]$ 上的实函数 $f$，记一次 Simpson 求积为 $S_0$，把区间等分后分别求积再相加为 $S_1$。先假设 $f\in C^6[a,b]$，再考虑 $I=\int_0^1x^{-1/2}\ee^{-x}\dd x$。
+\begin{enumerate}
+\item 由局部误差展开推导 $1/15$ 误差估计与外推公式。
+\item 给出递归自适应接受准则和容差分配，说明误差估计成立的局部平滑条件。
+\item 对给定奇异积分先作变量替换，再给出适合自适应求积的光滑被积函数和积分值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $H=b-a$，中点为 $c$。围绕 $c$ 展开并积分得
+$S_0-I=H^5f^{(4)}(c)/2880+O(H^7)$。
+两半区间的五次尺度之和为原来的 $1/16$，故
+$S_1-I=(S_0-I)/16+O(H^7)$。相减得到
+\[
+ I-S_1=\frac{S_1-S_0}{15}+O(H^7),\qquad
+ I\simeq S_1+\frac{S_1-S_0}{15}.
+\]
+\item 局部预算为 $\tau>0$ 时，若 $|S_1-S_0|/15\le\tau$，返回校正值；否则二分，左右各分配 $\tau/2$ 并求和。所有叶子预算之和不超过全局容差，因而在误差模型有效时总绝对误差受其控制。
+实际还应限制递归深度，检测端点与中点因舍入重合，以及大幅振荡或内部奇点；这些情况下相邻规则偶然相同也可能漏掉函数结构，估计不构成无条件严格误差证明。
+\item 设 $x=t^2$，$0\le t\le1$，Jacobian 为 $\dd x=2t\dd t$，故
+\[
+ I=2\int_0^1\ee^{-t^2}\dd t\simeq1.4936482656.
+\]
+变换后的被积函数在闭区间上光滑，在 $t=0$ 取值 $2$。直接在原函数的零端点应用 Simpson 会遇到无穷值，且不满足前两问的导数条件。六位有效数字为 $1.49365$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+谐振子哈密顿量为 $H(q,p)=p^2/(2m)+m\omega^2q^2/2$，$m,\omega>0$。速度 Verlet 法按半步势能、整步动能、半步势能推进，步长为 $h>0$。
+\begin{enumerate}
+\item 推导完整一步矩阵和稳定条件，保留临界点的 Jordan 情形。
+\item 求一个由该映射严格保持的二次型，并与物理能量比较。
+\item 给出稳定区内物理能量的有界误差和相位误差，说明为何能量不逐步漂移。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 三个显式子步消元后给
+\[
+ \begin{pmatrix}q'\\p'\end{pmatrix}=
+ \begin{pmatrix}1-\zeta^2/2&h/m\\-hm\omega^2(1-\zeta^2/4)&1-\zeta^2/2\end{pmatrix}
+ \begin{pmatrix}q\\p\end{pmatrix},\qquad\zeta=h\omega.
+\]
+矩阵行列式为 $1$，迹为 $2-\zeta^2$。$0<\zeta<2$ 时两不同特征值在单位圆上；$\zeta>2$ 时有指数增长方向。
+$\zeta=2$ 时矩阵为 $\left(\begin{smallmatrix}-1&h/m\\0&-1\end{smallmatrix}\right)$，除特殊初值外按步数线性增长，故临界点不属于一般有界稳定区。
+\item 设 $D=\diag(m\omega^2(1-\zeta^2/4),1/m)$。矩阵相乘可逐项验证 $M^{\mathsf T}DM=D$，因此
+\[
+ H_h=\frac{p^2}{2m}+\frac{m\omega^2}{2}(1-\zeta^2/4)q^2
+\]
+严格守恒。它在 $0<\zeta<2$ 正定；与物理能量之差为
+$H-H_h=m\omega^2\zeta^2q^2/8$。
+\item 由正定性，$m\omega^2(1-\zeta^2/4)q_n^2/2\le H_h$，于是
+\[
+ 0\le H_n-H_h\le\frac{\zeta^2}{4-\zeta^2}H_h.
+\]
+因此固定足够小的 $h$ 时，所有步的物理能量都限制在宽度 $O(h^2)$ 的区间，尽管它不逐步完全相等。
+一步相角满足 $\cos\theta=1-\zeta^2/2$，即 $\theta=2\arcsin(\zeta/2)=\zeta+\zeta^3/24+O(\zeta^5)$，固定总时间 $T=Nh$ 的相位超前为 $\omega^3Th^2/24+O(h^4)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维 Poisson 问题为 $-u''(x)=f(x)$，$0<x<1$，$u(0)=u(1)=0$。设 $N\ge2$，$h=1/N$。随机游走 $X_n$ 在整数节点 $0,1,\ldots,N$ 上，每次以概率 $1/2$ 向左右相邻节点移动，在首次到达端点的时刻 $\tau$ 停止。
+\begin{enumerate}
+\item 从一步条件期望推导内点中心差分解的随机表示。
+\item 求从节点 $i$ 出发的平均停止步数，解释采样成本随网格细化的变化。
+\item 取 $f\equiv2$，求离散解，并证明此时它与连续解的网格值完全一致。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 差分方程可重写为
+$U_i=(U_{i-1}+U_{i+1})/2+h^2f(ih)/2$。
+令 $\E_i$ 表示 $X_0=i$ 下的期望，则逐步条件化给
+\[
+ U_i=\E_i\left[\sum_{n=0}^{\tau-1}\frac{h^2}{2}f(hX_n)\right].
+\]
+有限吸收链的停止时间有有限均值，若网格 $f$ 有界，上式可积。右端满足同一离散边界方程；离散最大值原理保证其解唯一。
+\item 记 $t_i=\E_i\tau$，则 $t_0=t_N=0$，并有
+$t_i=1+(t_{i-1}+t_{i+1})/2$。二阶差分恒为 $-2$，解为
+\[
+ t_i=i(N-i).
+\]
+在固定内点比例 $i/N\to x\in(0,1)$ 时，平均步数为 $N^2x(1-x)=O(h^{-2})$。因而每条随机路径的平均成本随网格细化按 $h^{-2}$ 增长。
+\item 每步累计量为 $h^2$，故
+$U_i=h^2t_i=ih(1-ih)$。连续函数 $u=x(1-x)$ 满足两端零值且 $-u''=2$。
+中心差分对二次多项式的二阶导精确，所以没有空间截断误差；随机算法仍有有限采样误差，两种误差来源应分开。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维实高斯向量的目标均值为 $(\mu_1,\mu_2)^{\mathsf T}$，边缘标准差为 $\sigma_1,\sigma_2>0$，相关系数为 $-1\le\rho\le1$。
+\begin{enumerate}
+\item 用两个独立标准正态变量构造目标向量，验证协方差并处理 $\rho=\pm1$。
+\item 在 $|\rho|<1$ 时写出联合密度及条件分布，给出 Jacobian。
+\item 对中心向量采用正负成对的反变量抽样，分别讨论线性观测与平方观测的方差变化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取独立标准正态变量 $Z_1,Z_2$，令
+\[
+ X_1=\mu_1+\sigma_1Z_1,\qquad
+ X_2=\mu_2+\sigma_2(\rho Z_1+\sqrt{1-\rho^2}Z_2).
+\]
+直接计算给两方差 $\sigma_i^2$、协方差 $\rho\sigma_1\sigma_2$。
+$\rho=\pm1$ 时第二个随机方向消失，分布支撑在直线
+$(X_2-\mu_2)/\sigma_2=\rho(X_1-\mu_1)/\sigma_1$ 上；它存在，但没有二维 Lebesgue 密度。
+\item 令 $a=(x_1-\mu_1)/\sigma_1,b=(x_2-\mu_2)/\sigma_2$。线性变换的 Jacobian 绝对值为 $\sigma_1\sigma_2\sqrt{1-\rho^2}$，因此
+\[
+ p(x_1,x_2)=\frac{\ee^{-(a^2-2\rho ab+b^2)/(2(1-\rho^2))}}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}.
+\]
+固定 $X_1=x_1$ 后配方，得
+$X_2\mid X_1=x_1\sim\N(\mu_2+\rho\sigma_2a,\sigma_2^2(1-\rho^2))$。
+\item 记中心向量为 $\mathbf{Y}=\mathbf{X}-\boldsymbol{\mu}$。一对 $\mathbf{Y},-\mathbf{Y}$ 的线性观测平均
+$[\mathbf{c}^{\mathsf T}\mathbf{Y}+\mathbf{c}^{\mathsf T}(-\mathbf{Y})]/2=0$，故线性均值估计的方差为零。
+但平方观测 $g(\mathbf{Y})=(\mathbf{c}^{\mathsf T}\mathbf{Y})^2$ 在一对中完全相同。若 $v=\Var(\mathbf{c}^{\mathsf T}\mathbf{Y})>0$，高斯四阶矩为 $3v^2$，所以一对的平均方差仍为 $2v^2$；两个独立样本的平均方差却为 $v^2$。按相同函数评价次数比较，反变量对平方观测反而更差；若 $v=0$，两种估计的方差均为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单位截面材料的一维稳态导热模型为 $-\partial_x(k(x)\partial_xu)=f(x)$，$0<x<L$，$k(x)>0$，两端给定向右的通量 $J(0)=J_L,J(L)=J_R$，其中 $J=-k\partial_xu$。温度 $u$ 的单位为 $\mathrm{K}$，导热率 $k$ 的单位为 $\mathrm{W\,m^{-1}K^{-1}}$，向右热流密度 $J$ 的单位为 $\mathrm{W\,m^{-2}}$，体热源 $f$ 的单位为 $\mathrm{W\,m^{-3}}$。材料界面无面热源，温度连续。采用整数 $N\ge2$ 个等长控制体，中心温度为 $U_i$（$i=1,\ldots,N$），间距为 $h=L/N$。
+\begin{enumerate}
+\item 推导有限体积方程、兼容条件及解的不唯一性。
+\item 对跨材料界面的通量系数，推出适用的调和平均；写出离散能量证明矩阵半正定。
+\item 给出固定平均值后的投影共轭梯度构造，并说明不兼容右端的处理。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对第 $i$ 个控制体积分，得 $J_{i+1/2}-J_{i-1/2}=hf_i$，其中 $f_i$ 为该体的平均源强。
+内部通量取 $J_{i+1/2}=-k_{i+1/2}(U_{i+1}-U_i)/h$。将边界通量移到右端，定义矩阵 $A$ 的内部边贡献为 $a_i=k_{i+1/2}/h$，则
+\[
+ A\mathbf{U}=\mathbf{b},\quad b_1=hf_1+J_L,\quad b_N=hf_N-J_R,
+ \quad b_i=hf_i\ (1<i<N).
+\]
+行和为零，所以必须 $\sum_i hf_i=J_R-J_L$。加任意常数不改变通量，因此兼容时仍须指定平均值。
+\item 若界面位于两中心正中，令其温度连续，两个半步通量相同，得到
+$k_{i+1/2}=2k_i k_{i+1}/(k_i+k_{i+1})$；非对称位置按各自半段长度加权热阻。
+所有 $a_i>0$，因此
+\[
+ \mathbf{v}^{\mathsf T}A\mathbf{v}=\sum_{i=1}^{N-1}a_i(v_{i+1}-v_i)^2\ge0.
+\]
+等号仅当所有分量相同，零空间恰为常数方向。
+\item 指定 $N^{-1}\sum_iU_i=\bar U$。令 $\mathbf{U}=\bar U\mathbf{1}+\mathbf{w}$，$\mathbf{1}^{\mathsf T}\mathbf{w}=0$，并定义
+$P=I_N-\mathbf{1}\mathbf{1}^{\mathsf T}/N$。在子空间 $P\mathbb{R}^N$ 上矩阵 $PAP$ 正定。
+取零均值初值，残差 $\mathbf{r}=P(\mathbf{b}-A\mathbf{w})$、搜索向量 $\mathbf{p}=\mathbf{r}$。先检查 $\|\mathbf{r}\|\le\tau$（$\tau\ge0$ 为规定残差容差），满足则停止，因而零源或已收敛初值不会形成 $0/0$。否则迭代
+\[
+ \alpha=\frac{\mathbf{r}^{\mathsf T}\mathbf{r}}{\mathbf{p}^{\mathsf T}A\mathbf{p}},\quad
+ \mathbf{w}\leftarrow\mathbf{w}+\alpha\mathbf{p},\quad
+ \mathbf{r}' =P(\mathbf{r}-\alpha A\mathbf{p}),\quad
+ \beta=\frac{\mathbf{r}'^{\mathsf T}\mathbf{r}'}{\mathbf{r}^{\mathsf T}\mathbf{r}},\quad
+ \mathbf{p}\leftarrow\mathbf{r}'+\beta\mathbf{p},\quad\mathbf{r}\leftarrow\mathbf{r}'.
+\]
+每次求得 $\mathbf{r}'$ 后，若 $\|\mathbf{r}'\|\le\tau$，立即以更新后的 $\mathbf{w}$ 结束，毋须再构造搜索方向；否则完成 $\beta,\mathbf{p},\mathbf{r}$ 的更新。非零搜索向量的分母为正，舍入后可再投影以保持零均值。
+若 $\mathbf{1}^{\mathsf T}\mathbf{b}\ne0$，原通量边界问题无解；直接投影右端等于修改总源强，只有在明确采用该修正模型时才可进行。
+\end{enumerate}
+\end{solution}
+\end{question}
+

@@ -1,95 +1,107 @@
-﻿\heading{数学物理方法（下）-第13次作业}
+\heading{第13次作业}
 
 
 \begin{question}
 求下列常微分方程边值问题相应的 Green 函数：
 \[
-\frac d{dx}\left[(1-x^2)y'\right]=-\phi(x),\qquad
+\frac{\dd}{\dd x}\left[(1-x^2)y'\right]=-\phi(x),\qquad
  y(-1),y(1)\text{ 有界}.
 \]
+方程在 $-1<x<1$ 上成立，其中 $\phi\in C[-1,1]$。若普通逆核不存在，应给出相容条件、零均值广义 Green 函数及全部有界解。
 \begin{solution}
-算子有常数零模，所以需满足相容条件
+由方程积分，通量 $(1-x^2)y'$ 在两端都有有限极限。
+若任一极限非零，则 $y'$ 在该端点附近含 $1/(1\mp x)$ 项，积分后产生对数发散，
+与有界性矛盾。因此两端通量均趋零，再积分原方程得到相容条件
+$\int_{-1}^1\phi(x)\,\dd{x}=0$。常数为零模，故不存在通常的逆核。
+定义 $L_x=\dd/\dd x\,[(1-x^2)\dd/\dd x]$，Dirac 分布 $\delta$ 满足 $\int\delta(x-\xi)v(x)\dd x=v(\xi)$。对 $-1<\xi<1$，取广义 Green 函数满足
 \[
-\int_{-1}^1\phi(x)\,\dd{x}=0.
+L_xG=-\delta(x-\xi)+\frac{1}{2},\qquad\int_{-1}^1G(x,\xi)\,\dd{x}=0.
 \]
-在零均值意义下令
+源点两侧积分并排除端点对数发散，得
 \[
-L_xG(x,\xi)=-\delta(x-\xi)+\frac12.
+(1-x^2)G_x=\begin{cases}(x+1)/2,&x<\xi,\\(x-1)/2,&x>\xi.
+\end{cases}
 \]
-由跳跃条件
+通量跳跃为 $-1$。两侧再积分后，由源点连续性可合写为
 \[
-\left[(1-x^2)G_x\right]_{\xi-}^{\xi+}=-1
+ G(x,\xi)=-\frac{1}{2}\ln[(1-x_<)(1+x_>)]+C,
+ \qquad x_<=\min(x,\xi),\quad x_>=\max(x,\xi).
 \]
-及端点有界性可得 Green 函数。常数规范任意；取零均值规范时，解写为
+其对数部分的积分为
 \[
-y(x)=\int_{-1}^1G(x,\xi)\phi(\xi)\,\dd{\xi} .
+ -\frac{1}{2}\left[\int_{-1}^\xi\ln[(1-x)(1+\xi)]\dd x
+ +\int_\xi^1\ln[(1-\xi)(1+x)]\dd x\right]=1-2\ln2.
 \]
+故零均值要求 $2C=2\ln2-1$，得到
+\[
+\boxed{G(x,\xi)=-\frac{1}{2}\ln[(1-x_<)(1+x_>)]+\ln2-\frac{1}{2}}.
+\]
+相容条件成立时全部有界解为
+$y(x)=C+\int_{-1}^1G(x,\xi)\phi(\xi)\,\dd{\xi}$；否则无有界解。
 \end{solution}
 \end{question}
 
 \begin{question}
-求一维和二维无界空间 Helmholtz 方程散射问题的 Green 函数。时间因子取 \(e^{-i\omega t}\)。
+记 $\delta^{(d)}$ 为相对于 $d$ 维笛卡尔体积元的单位点源分布，$\mathbf{r},\mathbf{r}'$ 分别为观测点和源点，$\omega$ 为角频率，$k$ 为波数。零阶第一类 Hankel 函数定义为 $H_0^{(1)}=J_0+\ii Y_0$，其中 $J_0,Y_0$ 分别为方程 $z^2v''+zv'+z^2v=0$ 的正则解和对数解，取 $J_0(0)=1$、$Y_0(z)\sim(2/\pi)[\ln(z/2)+\gamma_{\mathrm{E}}]$；$\gamma_{\mathrm{E}}=\lim_{N\to\infty}(\sum_{n=1}^Nn^{-1}-\ln N)$。
+求一维和二维无界空间的出射 Helmholtz Green 函数，分别规定
+$(\nabla^2+k^2)G=-\delta^{(d)}(\mathbf{r}-\mathbf{r}')$，$d=1,2$、$k>0$。时间因子为 $\ee^{-\ii\omega t}$。
 \begin{solution}
-出射 Green 函数满足
+一维出射解为 $G=C\ee^{\ii k|x-x'|}$。
+在源点积分方程，得导数跳跃
 \[
-(\nabla^2+k^2)G=-\delta.
+G_x(x'+0,x')-G_x(x'-0,x')=2\ii kC=-1.
 \]
-一维中在 \(x\ne x'\) 处有
-\[
-G''+k^2G=0.
-\]
-出射条件要求 \(x>x'\) 时取 \(\ee^{\ii k(x-x')}\)，\(x<x'\) 时取 \(\ee^{\ii k(x'-x)}\)，所以设
-\[
-G=C \ee^{\ii k|x-x'|}.
-\]
-在 \(x=x'\) 附近积分方程，得到导数跳跃
-\[
-G_x(x'+0,x')-G_x(x'-0,x')=-1.
-\]
-代入上式得 \(2ikC=-1\)，因此
+因此
 \[
 G_1(x,x')=\frac{\ii}{2k}\ee^{\ii k|x-x'|}.
 \]
-二维中因平移和旋转不变性，\(G\) 只依赖 \(R=|\bm r-\bm r'|\)。在 \(R>0\) 处径向方程为
+二维令 $R=|\mathbf{r}-\mathbf{r}'|$，源点外满足
+$G_{RR}+R^{-1}G_R+k^2G=0$。
+由 $H_0^{(1)}(kR)\sim\sqrt{2/(\pi kR)}\ee^{\ii(kR-\pi/4)}$，
+与 $\ee^{-\ii\omega t}$ 配合的出射解为 $G=CH_0^{(1)}(kR)$。
+小 $R$ 时有
 \[
-G_{RR}+\frac1R G_R+k^2G=0,
+H_0^{(1)}(kR)=1+\frac{2\ii}{\pi}
+\left[\ln\frac{kR}{2}+\gamma_{\mathrm{E}}\right]
++O((kR)^2[1+|\ln(kR)|]).
 \]
-其出射解为 \(H_0^{(1)}(kR)\)。由小量展开
+在半径 $\epsilon$ 的小圆内积分，得
 \[
-H_0^{(1)}(kR)\sim 1+\frac{2\ii}{\pi}\ln R
+2\pi\epsilon G_R(\epsilon)+k^2\int_{R<\epsilon}G\dd^2r=-1.
 \]
-与二维基本解的对数奇性匹配，得
+第二项为 $O(\epsilon^2|\ln\epsilon|)$，第一项趋于 $4\ii C$，故
 \[
-G_2(\bm r,\bm r')=\frac{\ii}{4}H_0^{(1)}(k|\bm r-\bm r'|).
+G_2(\mathbf{r},\mathbf{r}')=\frac{\ii}{4}H_0^{(1)}(k|\mathbf{r}-\mathbf{r}'|).
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
+记 $\mathbf{r}=(x,y)$、$\mathbf{r}'=(x',y')$，$\delta$ 为一维 Dirac 分布，满足 $\int\delta(x-x')v(x)\dd x=v(x')$。
 求二维 Poisson 方程
 \[
 \nabla^2G(x,y;x',y')=-4\pi\delta(x-x')\delta(y-y')
 \]
 的通解。
 \begin{solution}
-由
+记 $R=|\mathbf{r}-\mathbf{r}'|$。在 $R>0$ 时，
+$\Delta\ln R=R^{-1}(R/R)'=0$；包围源点的半径为 $\epsilon$ 的圆周上，
+$\oint\partial_n\ln R\dd s=(1/\epsilon)2\pi\epsilon=2\pi$。
+因此在分布意义下有
 \[
-\nabla^2\ln |\bm r-\bm r'|=2\pi\delta(\bm r-\bm r')
-\]
-知一个特解为
-\[
-G_0=-2\ln |\bm r-\bm r'|.
+\nabla^2\ln |\mathbf{r}-\mathbf{r}'|=2\pi\delta(\mathbf{r}-\mathbf{r}')
 \]
 故通解为
 \[
-G=-2\ln |\bm r-\bm r'|+H(\bm r,\bm r'),
+G=-2\ln\frac{|\mathbf{r}-\mathbf{r}'|}{\ell_0}+H(\mathbf{r},\mathbf{r}'),
 \]
-其中 \(H\) 关于 \(\bm r\) 调和，由边界条件确定。
+其中 $\ell_0>0$ 为任一参考长度，其改变可吸收入调和项；$H$ 关于 $\mathbf{r}$ 在整个平面上调和且无额外奇点。
 \end{solution}
 \end{question}
 
 \begin{question}
-求无界空间二维波动问题
+记 $\mathbf{r}=(x,y)$、$\mathbf{r}'=(x',y')$ 为观测点与源点；$\delta^{(2)}$ 和 $\delta$ 分别是对面积元、时间元归一化的单位点源分布。$f$ 是给定源，$\psi,\xi$ 分别是初位移、初速度，取光滑且足够快衰减的数据以保证下述卷积存在。
+设波速 $a>0$。求无界空间二维波动问题
 \[
 \begin{cases}
 u_{tt}-a^2\nabla^2u=f(x,y,t),\qquad -\infty<x,y<\infty,
@@ -97,47 +109,69 @@ u_{tt}-a^2\nabla^2u=f(x,y,t),\qquad -\infty<x,y<\infty,
 u|_{t=0}=\psi(x,y),\qquad u_t|_{t=0}=\xi(x,y)
 \end{cases}
 \]
-相应的 Green 函数。
+相应的迟滞 Green 函数，归一化为
+$(\partial_t^2-a^2\Delta)G=\delta(t-t')\delta^{(2)}(\mathbf{r}-\mathbf{r}')$，且 $t<t'$ 时为零。
 \begin{solution}
-迟滞 Green 函数为
+记 $\tau=t-t'$、$R=|\mathbf{r}-\mathbf{r}'|$。记 $H(s)$ 在 $s<0$ 取零、$s>0$ 取一，$\mathbf{k}$ 为二维波矢、$k=|\mathbf{k}|$；$J_0(z)=\pi^{-1}\int_0^\pi\cos(z\cos\phi)\dd\phi$ 为零阶 Bessel 函数。采用空间变换 $\widehat G(\mathbf{k},\tau)=\int_{\mathbb{R}^2}G(\mathbf{R},\tau)\ee^{-\ii\mathbf{k}\cdot\mathbf{R}}\dd^2R$，逆变换系数为 $(2\pi)^{-2}$。方程化为
 \[
-G(\bm r,t;\bm r',t')=
-\frac{H(t-t'-R/a)}{2\pi a^2\sqrt{(t-t')^2-R^2/a^2}},
-\qquad R=|\bm r-\bm r'|.
+\widehat G_{\tau\tau}+a^2k^2\widehat G=\delta(\tau),\qquad
+\widehat G=H(\tau)\frac{\sin(ak\tau)}{ak}.
 \]
-这个式子可由空间 Fourier 变换推出。对
+对波矢方位角积分得
 \[
-G_{tt}-a^2\nabla^2G=\delta(\bm r-\bm r')\delta(t-t')
+G=\frac{H(\tau)}{2\pi a}\int_0^\infty J_0(kR)\sin(ak\tau)\,\dd{k}.
 \]
-作空间变换，得到每个波数的受迫振子
+对实数 $s>0$，用 $J_0$ 的上述积分表示并交换绝对可积积分，得
 \[
-\hat G_{tt}+a^2|\bm k|^2\hat G=\ee^{-\ii\bm k\cdot\bm r'}\delta(t-t').
+\begin{aligned}
+\int_0^\infty\ee^{-sk}J_0(kR)\,\dd k
+&=\frac{2}{\pi}\int_0^{\pi/2}\frac{s\,\dd\phi}{s^2+R^2\cos^2\phi}\\
+&=\frac{2}{\pi}\int_0^\infty\frac{s\,\dd u}{s^2(1+u^2)+R^2}
+=\frac{1}{\sqrt{s^2+R^2}},
+\end{aligned}
 \]
-迟滞条件给出
+其中 $u=\tan\phi$。两侧在 $\Re s>0$ 解析，所以该式延拓到这一半平面。
+在原振荡积分中加 $\ee^{-\epsilon k}$，再取 $s=\epsilon-\ii a\tau$ 的虚部。平方根采用从 $\Re s>0$ 连续延拓的支。
+当 $\tau>0$ 且 $R<a\tau$ 时，$s^2+R^2$ 趋于负实轴下侧，
+其平方根趋于 $-\ii\sqrt{a^2\tau^2-R^2}$，倒数的虚部为正；
+在 $R>a\tau$ 时平方根为实数，虚部为零。因此令 $\epsilon\downarrow0$ 得
 \[
-\hat G=\frac{\sin(a|\bm k|(t-t'))}{a|\bm k|}H(t-t')\ee^{-\ii\bm k\cdot\bm r'}.
+\boxed{G(\mathbf{r},t;\mathbf{r}',t')=\frac{H(\tau-R/a)}{2\pi a\sqrt{a^2\tau^2-R^2}}}.
 \]
-反变换后得到上面的二维迟滞核。因二维波动有尾项，核在圆锥内部 \(t-t'>R/a\) 也不为零。
+此式在 $\tau>R/a$ 内取实值，在光锥外为零，锥面奇性按局部可积核理解。
+初值贡献为 $\partial_t(G*\psi)+G*\xi$，源项贡献为
+$\int_0^tG(t-s)*f(s)\,\dd{s}$，这里 $*$ 为空间卷积。
 \end{solution}
 \end{question}
 
 \begin{question}
-求三维无界空间热传导问题的 Green 函数。
+$\kappa$ 为热扩散率，$\mathbf{r},\mathbf{r}'\in\mathbb{R}^3$，$\delta^{(3)}$ 对体积元归一化，$\delta$ 对时间元归一化；二者均按 $\int\delta(s-s_0)v(s)\dd s=v(s_0)$ 的取样性质理解。
+设 $\kappa>0$，求三维无界空间的迟滞热传导 Green 函数，即
+\[
+ (\partial_t-\kappa\nabla^2)G(\mathbf{r},t;\mathbf{r}',t')
+ =\delta^{(3)}(\mathbf{r}-\mathbf{r}')\delta(t-t'),\qquad G=0\quad(t<t').
+\]
 \begin{solution}
-热方程
+记 $H$ 为单位阶跃函数，$\tau=t-t'$、$\mathbf{R}=\mathbf{r}-\mathbf{r}'$。空间 Fourier 变换给出
+$\partial_\tau\widehat G+\kappa|\mathbf{k}|^2\widehat G=\delta(\tau)$，
+迟滞解为 $\widehat G=H(\tau)\ee^{-\kappa|\mathbf{k}|^2\tau}$。
+当 $\tau>0$ 时，以 $(2\pi)^{-3}$ 为逆变换系数，对三个分量分别使用高斯积分
 \[
-G_t-\kappa\nabla^2G=\delta(\bm r-\bm r')\delta(t-t'),\qquad G=0\quad(t<t')
+\int_{-\infty}^{\infty}\ee^{-\kappa\tau k^2+\ii kR_j}\dd{k}
+=\sqrt{\frac{\pi}{\kappa\tau}}\ee^{-R_j^2/(4\kappa\tau)},
 \]
-的基本解为
+得到
 \[
-G=\frac{H(t-t')}{[4\pi\kappa(t-t')]^{3/2}}
-\exp\left[-\frac{|\bm r-\bm r'|^2}{4\kappa(t-t')}\right].
+\boxed{G=\frac{1}{(4\pi\kappa\tau)^{3/2}}
+\exp\left[-\frac{|\mathbf{R}|^2}{4\kappa\tau}\right]},\qquad\tau>0.
 \]
+当 $\tau<0$ 时 $G=0$。
 \end{solution}
 \end{question}
 
 \begin{question}
-用 Green 函数方法解三维无界空间热传导问题
+设 $\kappa>0$ 为热扩散率，$\phi$ 与 $f$ 为给定光滑有界数据。
+用 Green 函数方法求三维无界空间热传导问题的有界解
 \[
 \begin{cases}
 u_t-\kappa\nabla^2u=f(x,y,z,t),\\
@@ -145,51 +179,85 @@ u|_{t=0}=\phi(x,y,z).
 \end{cases}
 \]
 \begin{solution}
-由三维热核得
+记 $\mathbf{r}$、$\mathbf{r}'$ 为观测位置与源位置。正时间热核为
 \[
-u(\bm r,t)=\int_{\mathbb R^3}G(\bm r,t;\bm r',0)\phi(\bm r')\,\dd{\bm r'}
-+\int_0^t\int_{\mathbb R^3}G(\bm r,t;\bm r',\tau)f(\bm r',\tau)\,\dd{\bm r'}\dd{\tau}.
+K(\mathbf{r}-\mathbf{r}',\tau)=\frac{1}{(4\pi\kappa\tau)^{3/2}}
+\exp\left[-\frac{|\mathbf{r}-\mathbf{r}'|^2}{4\kappa\tau}\right],\qquad\tau>0.
 \]
-其中 \(G\) 为上一题热核。
+它满足 $\partial_\tau K=\kappa\Delta K$、$K(\cdot,0^+)=\delta^{(3)}$，故初值和源的响应为
+\[
+\begin{aligned}
+u(\mathbf{r},t)={}&\int_{\mathbb{R}^3}K(\mathbf{r}-\mathbf{r}',t)\phi(\mathbf{r}')\dd^3r'\\
+&+\int_0^t\int_{\mathbb{R}^3}K(\mathbf{r}-\mathbf{r}',t-s)f(\mathbf{r}',s)\dd^3r'\dd s.
+\end{aligned}
+\]
+第二项对上限求导产生 $f(\mathbf{r},t)$，其余时间导数等于 $\kappa\Delta u$；
+当 $t\downarrow0$ 时，两项分别趋于 $\phi$ 和 $0$。
+由 $K\ge0$、$\int K\dd^3r'=1$，还有
+\[
+\|u(t)\|_\infty\le\|\phi\|_\infty+
+\int_0^t\|f(s)\|_\infty\dd s,
+\]
+所以该解在有限时间区间内有界。
 \end{solution}
 \end{question}
 
 \begin{question}
-求泛函
+在实函数空间 $H^1$ 中，取题给边界迹；$H^1$ 表示函数及一阶弱导数平方可积。求泛函
 \[
-J[u]=\iiint_{x^2+y^2+z^2<a^2}\left[(\nabla u)^2-k^2u^2\right]dxdydz
+J[u]=\iiint_{x^2+y^2+z^2<a^2}\left[(\nabla u)^2-k^2u^2\right]\dd^3r
 \]
-在边界条件 \(u|_{x^2+y^2+z^2=a^2}=z\) 下的极值函数，其中 \(ka\ne\tan ka\)。
+在边界条件 \(u|_{x^2+y^2+z^2=a^2}=z\) 下的驻值函数，并分类讨论其极值性质。已知 $a,k>0$ 且 $j_1(ka)\ne0$，其中 $j_1$ 为第一类球 Bessel 函数。
 \begin{solution}
-Euler 方程为
+取 $\eta|_{r=a}=0$，分部积分得
 \[
-\nabla^2u+k^2u=0.
+\delta J=2\int_\Omega(\nabla u\cdot\nabla\eta-k^2u\eta)\,\dd^3r
+=-2\int_\Omega(\nabla^2u+k^2u)\eta\,\dd^3r.
 \]
-边界值 \(z=r\cos\theta\) 只含 \(l=1\) 模态，故令
+故驻值函数满足 $\nabla^2u+k^2u=0$。边界 $a\cos\theta$ 属于 $l=1$ 模态，
+原点有界的一个驻值函数为
 \[
-u(r,\theta)=Cj_1(kr)\cos\theta.
+\boxed{u_*(r,\theta)=a\frac{j_1(kr)}{j_1(ka)}\cos\theta}.
 \]
-由 \(u(a,\theta)=a\cos\theta\) 得
+其中 $j_1(z)=(\sin z-z\cos z)/z^2$，全部驻值函数为
 \[
-C=\frac{a}{j_1(ka)}.
+u=u_*+\sum_{\substack{\ell\ge0:\ j_\ell(ka)=0}}\sum_{m=-\ell}^{\ell}
+c_{\ell m}j_\ell(kr)Y_\ell^m(\theta,\phi),
 \]
-因此
+这里 $Y_\ell^m$ 是正交归一球谐函数，满足 $-\Delta_{S^2}Y_\ell^m=\ell(\ell+1)Y_\ell^m$；系数 $c_{\ell m}$ 任取但须使 $u$ 为实函数。求和指标集为空时驻值函数唯一。
+对零边界变分，
 \[
-u(r,\theta)=a\frac{j_1(kr)}{j_1(ka)}\cos\theta.
+J[u_*+\eta]-J[u_*]=\int_\Omega(|\nabla\eta|^2-k^2\eta^2)\,\dd^3r.
 \]
-条件 \(ka\ne\tan ka\) 保证 \(j_1(ka)\ne0\)。
+取 $\varphi_1=\sin(\pi r/a)/r$，原点按极限定义。它在球内为正，
+在球面为零，且 $-\Delta\varphi_1=(\pi/a)^2\varphi_1$。
+将零边界变分写为 $\eta=\varphi_1w$，展开平方并对交叉项分部积分，得
+\[
+\int_\Omega\left[|\nabla\eta|^2-\frac{\pi^2}{a^2}\eta^2\right]\dd V
+=\int_\Omega\varphi_1^2|\nabla w|^2\dd V\ge0.
+\]
+先对内部紧支撑函数证明，再取 $H_0^1$ 极限即可；等号要求 $\eta$ 正比于 $\varphi_1$。
+故 $k<\pi/a$ 时，任意非零变分都使 $J$ 增大，$u_*$ 为唯一极小函数。
+$k=\pi/a$ 时可加任意 $C\varphi_1$ 而不改变泛函，极小函数不唯一。
+若 $k>\pi/a$，取 $\eta=\varphi_1$ 得负变化；再取
+$\eta_N=\sin(N\pi r/a)/r$，其中整数 $N$ 满足 $N\pi/a>k$，则
+\[
+\int_\Omega(|\nabla\eta_N|^2-k^2\eta_N^2)\dd V
+=\left[(N\pi/a)^2-k^2\right]\int_\Omega\eta_N^2\dd V>0.
+\]
+同一驻值函数附近同时存在增加和减少方向，故为鞍点，无极小或极大值。
 \end{solution}
 \end{question}
 
 \begin{question}
-写出常微分方程定解问题
+设 $n\in\mathbb{R}$。写出常微分方程定解问题
 \[
 \begin{cases}
 y''-2xy'+2ny=0,\\
 y(0)=0,\qquad y(1)=1
 \end{cases}
 \]
-所对应的泛函极值问题。
+所对应的泛函驻值问题。
 \begin{solution}
 乘以积分因子 \(\ee^{-x^2}\)，方程化为
 \[
@@ -199,53 +267,139 @@ y(0)=0,\qquad y(1)=1
 \[
 J[y]=\int_0^1 \ee^{-x^2}\left[(y')^2-2ny^2\right]\dd{x},
 \]
-边界条件为 \(y(0)=0,\ y(1)=1\)。
+边界条件为 \(y(0)=0,\ y(1)=1\)。对端点固定的变分 $\eta$，
+\[
+\delta J=-2\int_0^1\left[(\ee^{-x^2}y')'+2n\ee^{-x^2}y\right]\eta\dd x,
+\]
+故驻值条件恰为题给方程。
 \end{solution}
 \end{question}
 
 \begin{question}
-求泛函
+考虑下列实函数泛函。要求 $y$ 在 $(0,1]$ 上局部绝对连续，
+在 $x=0$ 有界，且所写积分有限：
 \[
-J[y]=\int_0^1\left[\left(x\frac{dy}{dx}\right)^2+2y^2\right]dx
+J[y]=\int_0^1\left[\left(x\frac{\dd y}{\dd x}\right)^2+2y^2\right]\dd{x}
 \]
-在边界条件 \(y(0)\) 有界、\(y(1)=0\) 及约束
+求其在边界条件 \(y(1)=0\) 及约束
 \[
-J_1[y]=\int_0^1y^2(x)x^2\,dx=1
+J_1[y]=\int_0^1y^2(x)x^2\,\dd{x}=1
 \]
 下的最小值。
 \begin{solution}
-引入 Lagrange 乘子 \(\lambda\)，Euler 方程为
+令 $\delta(J-\lambda J_1)=0$，分部积分得
 \[
--(x^2y')'+2y=\lambda x^2y,
+-(x^2y')'+2y=\lambda x^2y,\qquad y(0)\text{ 有界},\quad y(1)=0.
 \]
-即
+$J$ 对非零函数严格为正，故 $\lambda>0$。令 $\lambda=\alpha^2$，则
 \[
-x^2y''+2xy'+(\lambda x^2-2)y=0.
+x^2y''+2xy'+(\alpha^2x^2-2)y=0.
 \]
-这是球 Bessel 型方程，满足有界性和 \(y(1)=0\) 的基模给出最小值；最小值等于对应的最小本征值 \(\lambda_1\)。
+记 $j_1(z)=(\sin z-z\cos z)/z^2$，原点按极限取值。有界性排除球 Neumann 解，故 $y=Cj_1(\alpha x)$；
+$y(1)=0$ 要求 $j_1(\alpha)=0$，即 $\tan\alpha=\alpha$，$\alpha>0$。
+取最小正根 $\alpha_1\simeq4.493409$，记 $v=j_1(\alpha_1x)$，则 $v>0$（$0<x<1$）。
+它满足 $-(x^2v')'+2v=\alpha_1^2x^2v$。
+将任意允许的 $y$ 写成 $y=vw$，展开并分部积分，得到
+\[
+J[y]-\alpha_1^2J_1[y]=\int_0^1x^2v^2(w')^2\dd x\ge0.
+\]
+端点项在 $x=0$ 因 $v\sim\alpha_1x/3$ 及 $y$ 有界而趋零，
+在 $x=1$ 因零边界和有限导数能量而趋零；也可先截去端点再取极限。
+等号恰在 $y=Cv$ 时成立，取
+\[
+y(x)=\frac{\pm v(x)}{\sqrt{\int_0^1s^2v(s)^2\dd s}}
+\]
+便满足约束且达到等号。因此
+\[
+\boxed{J_{\min}=\alpha_1^2\simeq20.19073}.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
+取球面极角 $0\le\theta\le\pi$、方位角 $\phi\equiv\phi+2\pi$；$S$ 为球面上的复值函数，算符定义域取具有平方可积二阶弱导数的球面函数。
 写出算符
 \[
-\hat L^2S(\theta,\phi)=-\left\{\frac1{\sin\theta}\frac\partial{\partial\theta}\left[\sin\theta\frac{\partial S}{\partial\theta}\right]+\frac1{\sin^2\theta}\frac{\partial^2S}{\partial\phi^2}\right\}
+\hat L^2S(\theta,\phi)=-\hbar^2\left\{\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left[\sin\theta\frac{\partial S}{\partial\theta}\right]+\frac{1}{\sin^2\theta}\frac{\partial^2S}{\partial\phi^2}\right\}
 \]
 在球面周期和端点有界条件下的本征值问题，并写出其本征值和本征函数。
 \begin{solution}
-本征值问题为
+本征值问题为 $\hat L^2S=\lambda S$，要求 $S(\theta,\phi+2\pi)=S(\theta,\phi)$ 且在两极有界。
+设 $S(\theta,\phi)=\Theta(\theta)\Phi(\phi)$。方位角周期性给出
 \[
-\hat L^2S=\lambda S,
+ \Phi''+m^2\Phi=0,\qquad \Phi(\phi)=\ee^{\ii m\phi},\qquad m\in\mathbb{Z}.
 \]
-其中 \(S(0,\phi),S(\pi,\phi)\) 有界，且关于 \(\phi\) 以 \(2\pi\) 为周期。分离变量得球谐函数
+令 $x=\cos\theta$，极角方程为
 \[
-S(\theta,\phi)=Y_l^m(\theta,\phi),
+ \frac{\dd}{\dd x}[(1-x^2)\Theta']
+ +\left[\frac{\lambda}{\hbar^2}-\frac{m^2}{1-x^2}\right]\Theta=0.
 \]
-本征值为
+令 $M=|m|$、$\Lambda=\lambda/\hbar^2$，把端点幂次提取为
+$\Theta=(1-x^2)^{M/2}v(x)$。求导代入后，$v$ 满足
 \[
-\lambda=l(l+1),\qquad l=0,1,2,\ldots,
-\quad m=-l,-l+1,\ldots,l.
+(1-x^2)v''-2(M+1)xv'+[\Lambda-M(M+1)]v=0.
 \]
+再取 $t=(1-x)/2$、$v=\sum_{n\ge0}a_nt^n$，得到
+\[
+a_{n+1}=\frac{(n+M)(n+M+1)-\Lambda}{(n+1)(n+M+1)}a_n.
+\]
+这是在 $x=1$ 选出的正则支。若级数不截断，递推系数展开为
+\[
+\frac{a_{n+1}}{a_n}=1+\frac{M-1}{n}+O(n^{-2}).
+\]
+分离 $n^{M-1}$ 后，剩余比值为 $1+O(n^{-2})$；收敛乘积中无零因子，故 $a_n\sim Cn^{M-1}$，$C\ne0$。
+当 $M>0$ 时对几何级数作 $(t\dd/\dd t)^{M-1}$ 运算，并以任意小的常数倍主项控制系数余项，可得 $t\to1^-$ 时
+\[
+v(t)\sim\begin{cases}
+-C\ln(1-t),&M=0,\\
+C(M-1)!(1-t)^{-M},&M>0.
+\end{cases}
+\]
+其中 $M=0$ 用 $\sum_{n\ge1}t^n/n=-\ln(1-t)$。
+乘回 $(1-x^2)^{M/2}$ 后，两种情形仍分别按对数和 $(1-t)^{-M/2}$ 发散。
+所以必须在某个 $n\ge0$ 截断，即 $\Lambda=\ell(\ell+1)$、$\ell=M+n$。
+相应角函数正比于连带 Legendre 多项式。全部本征值为
+\[
+ \boxed{\lambda_\ell=\hbar^2\ell(\ell+1)},\qquad \ell=0,1,2,\ldots.
+\]
+采用含 Condon--Shortley 相位的
+$P_\ell^m=(-1)^m(1-x^2)^{m/2}\dd^mP_\ell/\dd x^m$。
+令
+$T_m=\dd^m[(1-x^2)^mP_\ell^{(m)}]/\dd x^m$。
+对勒让德方程求 $m$ 次导数，再乘 $(1-x^2)^m$，得到
+\[
+\frac{\dd}{\dd x}[(1-x^2)^{m+1}P_\ell^{(m+1)}]
+=-(\ell-m)(\ell+m+1)(1-x^2)^mP_\ell^{(m)}.
+\]
+再求 $m$ 次导数，所以 $T_{m+1}=-(\ell-m)(\ell+m+1)T_m$。由 $T_0=P_\ell$，
+\[
+T_m=(-1)^m\frac{(\ell+m)!}{(\ell-m)!}P_\ell.
+\]
+对模方积分分部积分 $m$ 次，边界项因 $(1-x^2)^m$ 的零点阶数而消失，故
+\[
+\int_{-1}^1(P_\ell^m)^2\,\dd x
+=\frac{(\ell+m)!}{(\ell-m)!}\int_{-1}^1P_\ell^2\,\dd x.
+\]
+最后，Rodrigues 公式和 $P_\ell$ 的最高次系数给出
+\[
+\int_{-1}^1P_\ell^2\,\dd x
+=\frac{(2\ell)!}{2^{2\ell}(\ell!)^2}\int_{-1}^1(1-x^2)^\ell\,\dd x
+=\frac{2}{2\ell+1}.
+\]
+这里最后的积分在 $t=(1+x)/2$ 下为
+$2^{2\ell+1}\int_0^1t^\ell(1-t)^\ell\dd t
+=2^{2\ell+1}(\ell!)^2/(2\ell+1)!$，后一个等式连续分部积分 $\ell$ 次即得。
+方位角模方积分另给出 $2\pi$，因此一组正交归一本征函数为
+\[
+ Y_\ell^m(\theta,\phi)=
+ \sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-m)!}{(\ell+m)!}}
+ P_\ell^m(\cos\theta)\ee^{\ii m\phi},\qquad 0\le m\le\ell,
+\]
+\[
+ Y_\ell^{-m}=(-1)^m\overline{Y_\ell^m},\qquad 1\le m\le\ell.
+\]
+同一本征值的本征空间为这些 $2\ell+1$ 个函数的线性张成，内积使用球面测度
+$\sin\theta\dd\theta\dd\phi$。
 \end{solution}
 \end{question}
 

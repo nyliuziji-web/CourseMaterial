@@ -1,31 +1,98 @@
-\heading{数学物理方法（上）-第14次作业}
+\heading{第14次作业}
 
 \begin{question}
-证明 \(\delta\) 函数的下列性质：
+设 $g$ 在原点附近属于 $C^1$，即一阶连续可微。记 $\delta$ 为 Dirac 分布，定义为 $\langle\delta,\varphi\rangle=\varphi(0)$；$\delta'$ 为它的分布导数。在分布意义下证明下列恒等式：
 \begin{enumerate}
   \item \(g(x) \delta'(x)=g(0)\delta'(x)-g'(0)\delta(x)\);
   \item \(x \delta'(x)=-\delta(x)\);
-  \item \(\delta(x^2-a^2)=\dfrac1{2a}\bigl(\delta(x-a)+\delta(x+a)\bigr),\quad a>0\)
+  \item \(\delta(x^2-a^2)=\dfrac{1}{2a}\bigl(\delta(x-a)+\delta(x+a)\bigr),\quad a>0\)
 \end{enumerate}
 \begin{solution}
+取任意试验函数 \(\varphi\in C_c^\infty(\mathbb{R})\)。
 \begin{enumerate}
-  \item 对于任意在 \(x=0\) 邻域内的连续函数 \(f(x)\)，有 \[ \int_{-\infty}^\infty f(x) g(x) \delta'(x)\dd{x} =\bigl.f(x)g(x)\delta(x)\bigr|_{-\infty}^\infty-\int_{-\infty}^\infty (f(x)g(x))' \delta(x)\dd{x} \] \[ =-\int_{-\infty}^\infty f'(x) g(x) \delta(x)\dd{x} - \int_{-\infty}^\infty f(x) g'(x) \delta(x)\dd{x} \] \[ =-\int_{-\infty}^{\infty} f'(x) g(0) \delta(x)\dd{x}-\int_{-\infty}^\infty f(x) g'(0) \delta(x)\dd{x} \] \[ =\int_{-\infty}^\infty f(x) \bigl(g(0) \delta'(x) - g'(0) \delta(x)\bigr)\dd{x} \]因此可以得到 \(g(x) \delta'(x)=g(0) \delta'(x)-g'(0)\delta(x)\)。
-  \item 根据 (1)，可以轻松得到 \(x \delta'(x)=0\cdot\delta'(x)-1\cdot\delta(x)=-\delta(x)\)。
-  \item 对于任意在 \(x=\pm a\) 邻域内的连续函数 \(f(x)\)，有 \[ \int_{-\infty}^\infty f(x) \delta(x^2-a^2)\dd{x} \overset{y=x^2}{=} \int_0^\infty \frac{f(\sqrt{y})}{2\sqrt{y}} \delta(y-a^2)\dd{y} + \int_0^{\infty} \frac{f(-\sqrt{y})}{2\sqrt{y}} \delta(y-a^2)\dd{y} \] \[ =\frac{f(a)}{2a}+\frac{f(-a)}{2a}=\int_{-\infty}^\infty \frac1{2a}\bigl(\delta(x-a)+\delta(x+a)\bigr) f(x)\dd{x} \]因此有 \(\delta(x^2-a^2)=\dfrac1{2a}\bigl(\delta(x-a)+\delta(x+a)\bigr)\)。
+\item 按分布导数的定义，
+\[
+\langle g\delta',\varphi\rangle=-(g\varphi)'(0)
+=-g(0)\varphi'(0)-g'(0)\varphi(0)
+=\langle g(0)\delta'-g'(0)\delta,\varphi\rangle.
+\]
+\item 在第一式中取 \(g(x)=x\)，得到 \(x\delta'(x)=-\delta(x)\)。
+\item \(x^2-a^2\) 在 \(x=\pm a\) 有两个单零点，且两处导数的绝对值均为 \(2a\)。分别在正、负半轴作代换 \(u=x^2\)，有
+\[
+\int_{\mathbb{R}}\varphi(x)\delta(x^2-a^2)\dd{x}
+=\int_0^\infty\frac{\varphi(\sqrt u)+\varphi(-\sqrt u)}{2\sqrt u}\delta(u-a^2)\dd{u}
+=\frac{\varphi(a)+\varphi(-a)}{2a}.
+\]
+故 \(\delta(x^2-a^2)=[\delta(x-a)+\delta(x+a)]/(2a)\)。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求三维空间中半径为 \(a\)，总电量为 \(q\)，电荷均匀分布的一维圆环的电荷密度分布函数分别在直角坐标系、柱坐标系和球坐标系中的表达式。
+半径为 $a>0$ 的细圆环位于 $z=0$ 平面，圆心在原点，总电荷 $q$ 沿圆周均匀分布。分别在下列坐标中写出其体电荷密度，并验证总电荷：
+\begin{enumerate}
+\item 直角坐标 $(x,y,z)$；
+\item 柱坐标 $(s,\phi,z)$；
+\item 球坐标 $(r,\theta,\phi)$，其中 $\theta$ 为极角。
+\end{enumerate}
 \begin{solution}
-在柱坐标系下，有 \(\rho(s,\phi,z)=A\delta(s-a)\delta(z)\)。因此有 \[ \int_{\text{all space}} \rho(\bm{r})\dd{\tau} = A\int_0^{2\pi} d\phi \int_0^\infty \delta(s-a)s\dd{s} \int_{-\infty}^\infty \delta(z)\dd{z} = A\cdot 2\pi a = q \]因此可以得到 \(\rho(s,\phi,z)=\dfrac{q}{2\pi a} \delta(s-a)\delta(z)\)。在直角坐标系下，只需作替换 \(s\to\sqrt{x^2+y^2}\)，有 \[ \rho(x,y,z)=\frac{q}{2\pi a} \delta(\sqrt{x^2+y^2}-a)\,\delta(z) \]在球坐标系下，有 \(\rho(r,\theta,\phi)=B\delta(r-a)\delta(\cos\theta)\)。因此有 \[ \int_{\text{all space}} \rho(\bm{r})\dd{\tau} = B\int_0^{2\pi} d\phi \int_0^{\infty} r^2\delta(r-a)\dd{r} \int_0^\pi \delta(\cos\theta)\sin\theta\dd{\theta} = B\cdot 2\pi a^2 \]因此可以得到 \(\rho(r,\theta,\phi)=\dfrac{q}{2\pi a^2} \delta(r-a)\,\delta(\cos\theta)\)。
+圆环的线电荷密度为 $q/(2\pi a)$。以下 $\rho$ 为体电荷密度（$\mathrm{C/m^3}$），$\delta$ 为 Dirac 分布。
+\begin{enumerate}
+\item 直角坐标中的密度为
+\[
+\rho(x,y,z)=\frac{q}{2\pi a}\delta\!\left(\sqrt{x^2+y^2}-a\right)\delta(z).
+\]
+在 $xy$ 平面改用极坐标，有
+$\int\rho\,\dd x\,\dd y\,\dd z
+=[q/(2\pi a)]\int_0^{2\pi}\dd\phi\int_0^\infty s\delta(s-a)\,\dd s=q$。
+\item 由于体积元为 $s\,\dd s\,\dd\phi\,\dd z$，密度写成
+\[
+\rho(s,\phi,z)=\frac{q}{2\pi a}\delta(s-a)\delta(z).
+\]
+归一化积分与第 (a) 问相同；分母中的 $a$ 来自径向体积因子。
+\item 球坐标中的圆环由 $r=a$、$\theta=\pi/2$ 确定，故
+\[
+\rho(r,\theta,\phi)=\frac{q}{2\pi a^2}\delta(r-a)\delta(\cos\theta).
+\]
+与体积元配对后，
+\[
+\int\rho\,\dd V=\frac{q}{2\pi a^2}\int_0^{2\pi}\dd\phi
+\int_0^\infty r^2\delta(r-a)\,\dd r
+\int_0^\pi\delta(\cos\theta)\sin\theta\,\dd\theta=q.
+\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求三维空间中半径为 \(a\)，总质量为 \(m\)，厚度可忽略的均匀薄圆盘的质量密度分布函数分别在直角坐标系、柱坐标系和球坐标系中的表达式。
+半径为 $a>0$、总质量为 $m>0$ 的均匀薄圆盘位于 $z=0$ 平面，圆心在原点，厚度忽略。分别在下列坐标中写出体质量密度，并验证总质量：
+\begin{enumerate}
+\item 直角坐标 $(x,y,z)$；
+\item 柱坐标 $(s,\phi,z)$；
+\item 球坐标 $(r,\theta,\phi)$，其中 $\theta$ 为极角。
+\end{enumerate}
 \begin{solution}
-在直角坐标系下，有 \(\rho(x,y,z)=\dfrac{m}{\pi a^2}\,\delta(z)\,\eta(a-\sqrt{x^2+y^2})\)。在柱坐标系下，有 \(\rho(s,\phi,z)=\dfrac{m}{\pi a^2}\,\delta(z)\,\eta(a-s)\)。在球坐标系下，有 \[ \rho(r,\theta,\phi)=\frac{m}{\pi a^2}\,\delta(r\cos\theta)\,\eta(a-r)=\frac{m}{\pi a^2 r}\,\delta(\cos\theta)\,\eta(a-r) \]
+圆盘的面密度为 $\sigma=m/(\pi a^2)$。以下 $\rho$ 为体质量密度（$\mathrm{kg/m^3}$），$\delta$ 为 Dirac 分布。以 $H$ 表示单位阶跃函数，其跳点取值不影响下列分布。
+\begin{enumerate}
+\item 在直角坐标中，
+\[
+\rho(x,y,z)=\sigma\delta(z)H\!\left(a-\sqrt{x^2+y^2}\right).
+\]
+对 $z$ 积分后，再在半径为 $a$ 的圆面上积分，得到 $\sigma\pi a^2=m$。
+\item 在柱坐标中，
+\[
+\rho(s,\phi,z)=\sigma\delta(z)H(a-s),\qquad
+\int\rho\,\dd V=2\pi\sigma\int_0^a s\,\dd s=m.
+\]
+\item 由 $z=r\cos\theta$，在 $r>0$ 处有 $\delta(z)=r^{-1}\delta(\cos\theta)$，所以
+\[
+\rho(r,\theta,\phi)=\frac{m}{\pi a^2r}\delta(\cos\theta)H(a-r).
+\]
+该式作为与球坐标体积元配对的分布理解，$1/r$ 并不表示原点存在集中质量。归一化为
+\[
+\int\rho\,\dd V=\frac{m}{\pi a^2}\int_0^{2\pi}\dd\phi
+\int_0^a r\,\dd r\int_0^\pi\delta(\cos\theta)\sin\theta\,\dd\theta=m.
+\]
+\end{enumerate}
 \end{solution}
 \end{question}

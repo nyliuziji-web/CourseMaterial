@@ -1,0 +1,167 @@
+\heading{计算物理学-lq-模拟题2-期末}
+
+\begin{question}
+考虑光滑初值问题 $\dot{\mathbf{y}}=\mathbf{f}(\mathbf{y})$，$\mathbf{y}\in\mathbb{R}^d$，及显式三阶段格式
+\[
+ \mathbf{k}_1=\mathbf{f}(\mathbf{y}_n),\quad
+ \mathbf{k}_2=\mathbf{f}(\mathbf{y}_n+h\mathbf{k}_1/2),\quad
+ \mathbf{k}_3=\mathbf{f}(\mathbf{y}_n-h\mathbf{k}_1+2h\mathbf{k}_2),\quad
+ \mathbf{y}_{n+1}=\mathbf{y}_n+\frac{h}{6}(\mathbf{k}_1+4\mathbf{k}_2+\mathbf{k}_3).
+\]
+\begin{enumerate}
+\item 用向量 Taylor 展开证明三阶精度，并说明如何处理显含时间的方程。
+\item 求测试方程 $\dot y=\lambda y$ 的稳定多项式与负实轴稳定区间。
+\item 求纯振荡测试方程的稳定区间，并解释为何该法不能无条件处理刚性衰减。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $\mathbf{y}_n$ 处记 $F=\mathbf{f}$、$A=\mathbf{f}'$ 为 Jacobian，$B=\mathbf{f}''$ 为双线性二阶导。逐级展开给
+\begin{align*}
+ \mathbf{k}_2&=F+\tfrac{h}{2}AF+\tfrac{h^2}{8}B(F,F)+O(h^3),\\
+ \mathbf{k}_3&=F+hAF+h^2[A^2F+\tfrac{1}{2}B(F,F)]+O(h^3).
+\end{align*}
+代入加权和得到
+$\mathbf{y}_{n+1}=\mathbf{y}_n+hF+h^2AF/2+h^3[A^2F+B(F,F)]/6+O(h^4)$。
+连续方程的二、三阶时间导正是 $AF$ 与 $A^2F+B(F,F)$，故局部误差四阶；在固定时间和 Lipschitz 条件下全局三阶。
+显含时间时增加分量 $\dot t=1$，对增广自治向量应用相同展开。
+\item 置 $z=h\lambda$，逐级代入得
+$R(z)=1+z+z^2/2+z^3/6$。负实轴写 $z=-s$、$s\ge0$，有
+$\dd R(-s)/\dd s=-1+s-s^2/2<0$。
+因此从 $R(0)=1$ 下降到 $-1$ 之前稳定，端点由
+\[
+ s_*^3-3s_*^2+6s_*-12=0,\qquad s_*\simeq2.51275
+\]
+确定，区间为 $-s_*\le z\le0$。
+\item 取 $z=\ii\zeta$，模平方为
+\[
+ |R(\ii\zeta)|^2=(1-\zeta^2/2)^2+(\zeta-\zeta^3/6)^2
+ =1-\zeta^4/12+\zeta^6/36.
+\]
+故振荡稳定区间为 $|\zeta|\le\sqrt3$。对负实数 $\lambda$，即使精确解单调快速衰减，仍须 $h|\lambda|\le s_*$；多尺度问题中的最快衰减率会限制步长，这就是显式稳定性约束。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+周期平流方程为 $\partial_tu+c\partial_xu=0$，$c\in\mathbb{R}$ 为速度。均匀空间步长为 $h>0$，时间步长为 $\Delta t>0$，周期网格数取偶数。
+\begin{enumerate}
+\item 由时间二阶展开推导 Lax--Wendroff 格式，定义 Courant 数。
+\item 求 Fourier 放大因子、线性稳定条件及低波数相位误差主项。
+\item 判断该格式是否保持单调性，并说明线性稳定时仍可能在间断附近振荡的原因。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由方程有 $u_{tt}=c^2u_{xx}$。用中心差分近似一、二阶空间导数，得到
+\[
+ u_j^{n+1}=u_j^n-\frac{\nu}{2}(u_{j+1}^n-u_{j-1}^n)
+ +\frac{\nu^2}{2}(u_{j+1}^n-2u_j^n+u_{j-1}^n),\qquad \nu=\frac{c\Delta t}{h}.
+\]
+在光滑解及固定 $\nu$ 下，空间和时间均为二阶。
+\item 对 $u_j^n=G^n\ee^{\ii j\xi}$，有
+\[
+ G=1-\ii\nu\sin\xi+\nu^2(\cos\xi-1),\qquad
+ |G|^2=1-4\nu^2(1-\nu^2)\sin^4(\xi/2).
+\]
+所以任意波数不放大的充要条件是 $|\nu|\le1$。在 $\xi=kh\ll1$ 时
+$\arg G=-\nu\xi+\nu(1-\nu^2)\xi^3/6+O(\xi^5)$，故数值角频率为
+$\omega_h=ck-c(1-\nu^2)k^3h^2/6+O(h^4)$。
+\item 三个系数依次为 $\nu(\nu+1)/2$、$1-\nu^2$、$\nu(\nu-1)/2$。对 $0<\nu<1$，右邻系数为负；对 $-1<\nu<0$，左邻系数为负。给该邻点一个正的孤立值、其他点零，即可生成负值，所以不保持单调。
+上述非单调例要求左右邻点互异，即周期节点数 $N\ge4$。若 $N=2$，两邻点重合，更新退化为 $(1-\nu^2)u_j+\nu^2u_{1-j}$，在 $|\nu|\le1$ 内反而保持单调。
+对一般网格，在 $\nu=0,\pm1$ 时分别为恒等或整格平移，系数非负。其余稳定区间内的负系数及波数相关相位，使陡峭轮廓可能出现超调；Fourier 模态模长受限不等价于逐点保序。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+矩形周期区域 $[0,L_x)\times[0,L_y)$ 上求解 $-\nabla^2u=f$，其中 $L_x,L_y>0$。取 $N_x,N_y$ 个均匀网格点，$h_x=L_x/N_x,h_y=L_y/N_y$；给定实数组 $f_{jk}$，$0\le j<N_x,0\le k<N_y$。
+\begin{enumerate}
+\item 明确离散 Fourier 正逆变换，给出谱法解及零模兼容条件。
+\item 用同一变换对五点有限差分方程求解，比较两个分母。
+\item 说明混叠、平均值规范及实值性处理，给出单模态情况下两种算法的误差差别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义
+\begin{align*}
+ \widehat f_{pq}&=\frac{1}{N_xN_y}\sum_{j,k}f_{jk}\ee^{-2\pi\ii(pj/N_x+qk/N_y)},\\
+ f_{jk}&=\sum_{p,q}\widehat f_{pq}\ee^{2\pi\ii(pj/N_x+qk/N_y)}.
+\end{align*}
+频率指标取每方向一个完整整数剩余类，并以最小绝对值代表定义
+$k_{xp}=2\pi p/L_x,k_{yq}=2\pi q/L_y$。
+非零频率有 $\widehat u_{pq}=\widehat f_{pq}/(k_{xp}^2+k_{yq}^2)$。
+零模要求 $\widehat f_{00}=0$，即样本平均为零；解可加任意常数，可固定 $\widehat u_{00}=0$。
+\item 五点矩阵作用于同一离散平面波给出特征值
+\[
+ \Lambda_{pq}=\frac{4}{h_x^2}\sin^2\frac{\pi p}{N_x}
+             +\frac{4}{h_y^2}\sin^2\frac{\pi q}{N_y}.
+\]
+故差分解应除以 $\Lambda_{pq}$。这是五点差分方程的精确 Fourier 解。
+对固定的低频模态，$\Lambda_{pq}=k_{xp}^2+k_{yq}^2-(k_{xp}^4h_x^2+k_{yq}^4h_y^2)/12+O(h_x^4+h_y^4)$。
+\item 频率 $p$ 与 $p+N_x$ 在网格上的样值相同，故未解析的高频会混入低频。若输入本身是网格可解析的有限 Fourier 和，谱法除零模外直接给出连续方程对应样值；五点法仍有上式的二阶分母误差。
+实输入的系数满足共轭对称，实的偶分母保持这一性质，逆变换应为实数，仅可丢弃舍入量级虚部。偶数网格的 Nyquist 模态使用唯一代表；平方波数对其符号不敏感。若实际平均不为零，原周期方程无解；除非题目另行定义减去平均后的模型，不能静默删去该输入。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+要在 $[-1,1]$ 上生成密度 $p(x)=3(1-x^2)/4$ 的独立样本。可调用相互独立的均匀随机数，拟以 $q(x)=1/2$ 为提议密度。
+\begin{enumerate}
+\item 求最小拒绝包络常数，写出完整接受条件并证明接受样本的分布。
+\item 计算接受率、生成 $M$ 个接受样本所需提议次数的期望与方差。
+\item 用接受样本估计 $\E X^2$，求精确标准误差；另给固定提议次数的无偏估计及方差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 最大比值为 $\max p/q=3/2$。生成 $X=2U-1$，另取独立 $V\sim U(0,1)$；当 $V\le1-X^2$ 时接受。
+联合接受密度为 $q(x)(1-x^2)=(1-x^2)/2$，其积分为 $2/3$；条件化后除以 $2/3$，恰得目标密度。
+\item \begin{minipage}[t]{\linewidth}接受概率为 $a=2/3$。等待一次成功的提议数 $K$ 满足 $P(K=k)=(1-a)^{k-1}a$，由几何级数求导得
+$\E K=1/a$、$\Var K=(1-a)/a^2$。
+独立相加到 $M$ 次成功后，提议总数期望为 $3M/2$、方差为 $3M/4$。
+\end{minipage}
+\item 积分给 $\E X^2=1/5$、$\E X^4=3/35$，故 $M$ 个接受样本平方的平均值标准误差为
+$\sqrt{8/(175M)}$。
+若固定提议次数为 $N$，定义每次贡献 $Y=(3/2)X^2\mathbf{1}_{\{V\le1-X^2\}}$。则
+\[
+ \E Y=\frac{1}{5},\qquad
+ \E Y^2=\frac{9}{4}\cdot\frac{2}{3}\cdot\frac{3}{35}=\frac{9}{70},\qquad
+ \Var\frac{1}{N}\sum_iY_i=\frac{31}{350N}.
+\]
+此估计不以随机接受数作分母，连零次接受的情况也有明确定义。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+矩阵 $A\in\mathbb{R}^{m\times n}$ 的秩为 $r>0$，非零奇异值为 $s_i>0$，对应单位左右奇异向量为 $\mathbf{u}_i,\mathbf{v}_i$。观测为 $\mathbf{b}=A\mathbf{x}_*+\boldsymbol{\epsilon}$，其中噪声均值零、协方差为 $\eta^2I_m$。所有数组均无量纲。
+\begin{enumerate}
+\item 推导带惩罚 $\lambda\|\mathbf{x}\|_2^2$（$\lambda>0$）的最小二乘解，写出每个奇异方向的滤波因子。
+\item 求估计均方误差的偏差与方差分解，显式保留 $A$ 的零空间分量。
+\item 若以残差范数等于指定噪声阈值 $\delta>0$ 选取参数，证明其单调性并给出存在、唯一条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\lambda>0$ 最小化 $\|A\mathbf{x}-\mathbf{b}\|^2+\lambda\|\mathbf{x}\|^2$，正规方程为
+$(A^{\mathsf T}A+\lambda I_n)\mathbf{x}_\lambda=A^{\mathsf T}\mathbf{b}$。在奇异基展开得到
+\[
+ \mathbf{x}_\lambda=\sum_{i=1}^r\frac{s_i}{s_i^2+\lambda}(\mathbf{u}_i^{\mathsf T}\mathbf{b})\mathbf{v}_i.
+\]
+与伪逆解相比，各可观测方向的乘子为 $s_i^2/(s_i^2+\lambda)$；零空间被设为零。
+\item 记 $a_i=\mathbf{v}_i^{\mathsf T}\mathbf{x}_*$，且 $\mathbf{x}_{*,0}$ 为真解在零空间的投影。第 $i$ 个误差的均值为 $-\lambda a_i/(s_i^2+\lambda)$，方差为 $\eta^2s_i^2/(s_i^2+\lambda)^2$。
+正交性给
+\[
+ \E\|\mathbf{x}_\lambda-\mathbf{x}_*\|^2
+ =\|\mathbf{x}_{*,0}\|^2+
+ \sum_{i=1}^r\frac{\lambda^2a_i^2+\eta^2s_i^2}{(s_i^2+\lambda)^2}.
+\]
+\item 令 $b_i=\mathbf{u}_i^{\mathsf T}\mathbf{b}$，$\mathbf{b}_\perp=\mathbf{b}-\sum_ib_i\mathbf{u}_i$。残差平方为
+\[
+ D(\lambda)=\|\mathbf{b}_\perp\|^2+\sum_i\frac{\lambda^2b_i^2}{(s_i^2+\lambda)^2},\qquad
+ D'(\lambda)=\sum_i\frac{2\lambda s_i^2b_i^2}{(s_i^2+\lambda)^3}.
+\]
+若至少一个 $b_i\ne0$，函数严格递增，从 $\|\mathbf{b}_\perp\|^2$ 趋于 $\|\mathbf{b}\|^2$。因此有限正参数唯一存在，当且仅当
+$\|\mathbf{b}_\perp\|<\delta<\|\mathbf{b}\|$。等号只对应参数端点极限；若阈值更小，残差正交补本身已使条件不可满足。
+若所有 $b_i=0$，残差恒为 $\|\mathbf{b}\|$：阈值恰等于此值时任意 $\lambda>0$ 都满足，否则无解，均不能唯一确定参数。
+\end{enumerate}
+\end{solution}
+\end{question}
+

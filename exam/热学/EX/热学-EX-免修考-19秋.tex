@@ -1,73 +1,102 @@
-﻿\heading{热学-EX-免修考-19秋}
+\heading{热学-EX-免修考-19秋}
 
-\textbf{一、简答题（共 40 分）}
+\Needspace{7\baselineskip}
 
 \begin{question}
-在热物理学中，根据组成系统的粒子的内禀属性和遵守的统计规律，微观粒子可以分为哪几类？写出这些系统中的微观粒子按能量的分布规律的表达式，并说明为什么说麦克斯韦速度（速率）分布律是处于平衡态的经典理想气体系统中分子的速度（速率）的实际分布律。
+\begin{enumerate}
+\item 对通常三维空间中的粒子，按内禀自旋与交换统计分为哪两类？
+\item 写出温度 $T>0$ 下玻色、费米和经典稀薄气体的平均能级占据数。
+\item 从最概然分布说明，为什么麦克斯韦速度及速率分布可以描述平衡态经典理想气体中实际测得的分布。
+\end{enumerate}
 \begin{solution}
-按自旋与统计规律可分为经典可分辨粒子、玻色子和费米子。能级 $\varepsilon_i$、简并度 $g_i$ 上的平均占有数可写为
+\begin{enumerate}
+\item 整数自旋粒子为玻色子，服从玻色统计；半整数自旋粒子为费米子，服从费米统计。麦克斯韦--玻尔兹曼统计是量子交换效应可忽略时的经典稀薄极限。
+\item 用整数 $i$ 标记单粒子能级，$\varepsilon_i$ 为其能量，$g_i$ 为简并度，$\mu$ 为化学势；$\bar n_i$ 表示该能级全部简并态的平均总占据数，则
 \[
-\bar n_i^{\rm MB}=g_i \ee^{(\mu-\varepsilon_i)/(k_BT)},\qquad
-\bar n_i^{\rm BE}=\frac{g_i}{\ee^{(\varepsilon_i-\mu)/(k_BT)}-1},\qquad
-\bar n_i^{\rm FD}=\frac{g_i}{\ee^{(\varepsilon_i-\mu)/(k_BT)}+1}.
+\bar n_i^{\mathrm{BE}}=\frac{g_i}{\ee^{(\varepsilon_i-\mu)/(\kB T)}-1},\qquad
+\bar n_i^{\mathrm{FD}}=\frac{g_i}{\ee^{(\varepsilon_i-\mu)/(\kB T)}+1},\qquad
+\bar n_i^{\mathrm{MB}}=g_i\ee^{(\mu-\varepsilon_i)/(\kB T)}.
 \]
-经典稀薄理想气体满足 MB 分布，由
+玻色气体的化学势不高于最低单粒子能量；经典近似要求各单粒子态的平均占据远小于一。
+\item 记 $N_i$ 为第 $i$ 个能级中的粒子数，$N$ 为总粒子数，$U$ 为总能量。经典粒子在各能级的分配数为
+$W=N!\prod_i g_i^{N_i}/N_i!$。对满足 $N_i\gg1$ 的宏观能量区间，用斯特林公式 $\ln N_i!=N_i\ln N_i-N_i+O(\ln N_i)$。引入约束乘子 $\alpha,\beta$，在
+$\sum_iN_i=N$、$\sum_iN_i\varepsilon_i=U$ 的约束下令
 \[
-f(\mathbf v)=n\left(\frac{m}{2\pi k_BT}\right)^{3/2}
-\exp\!\left(-\frac{mv^2}{2k_BT}\right)
+\frac{\partial}{\partial N_i}
+\left(\ln W-\alpha\sum_jN_j-\beta\sum_jN_j\varepsilon_j\right)=0,
 \]
-对方向积分得 Maxwell 速率分布
+得 $\ln(g_i/N_i)=\alpha+\beta\varepsilon_i$，即
+$N_i=g_i\ee^{-\alpha-\beta\varepsilon_i}$。
+约束切空间中的二次变分为 $\delta^2\ln W=-\sum_i(\delta N_i)^2/N_i<0$，故驻点确为最大值。记 $V$ 为体积、$S$ 为熵；在固定 $N,V$ 下改变约束能量 $U$，最优值的变化为 $\dd\ln W_{\max}=\beta\dd U$；
+结合 $S=\kB\ln W_{\max}$ 和 $(\partial S/\partial U)_{V,N}=1/T$，得 $\beta=1/(\kB T)$。
+记分子质量为 $m$，速度为 $\mathbf{v}$，速率为 $v=|\mathbf{v}|$；$f(\mathbf{v})$ 和 $f_v(v)$ 分别为速度与速率概率密度。对平动能 $mv^2/2$，利用三个高斯积分归一化后
 \[
-f(v)=4\pi n\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2
-\exp\!\left(-\frac{mv^2}{2k_BT}\right).
+f(\mathbf{v})=\left(\frac{m}{2\pi \kB T}\right)^{3/2}\ee^{-mv^2/(2\kB T)},\qquad
+f_v(v)=4\pi v^2\left(\frac{m}{2\pi \kB T}\right)^{3/2}\ee^{-mv^2/(2\kB T)}.
 \]
-平衡态宏观粒子数极大，最概然分布附近的相对涨落为 $O(N^{-1/2})$，因此最概然分布、平均分布和实际观测分布几乎一致。
+速率密度中的 $4\pi v^2$ 来自速度空间球壳测度。若一个固定速度区间的概率为 $q\in(0,1)$，独立取样 $N$ 次的计数 $N_q$ 满足
+$\langle N_q\rangle=Nq$、$\Var N_q=Nq(1-q)$。
+当 $Nq\gg1$ 时，相对标准差为 $\sqrt{(1-q)/(Nq)}$，随样本量增大而缩小。
+这说明足够多粒子的实际速度频率集中在上面的平衡分布附近；稀少尾部仍可能有明显相对涨落。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-根据低温下稀薄气体的容器壁上可吸附气体分子的现象，人们发明了可以提高真空度的“低温泵”。考虑一半径为 $0.2\,\mathrm m$ 的球形容器，除对其壁上一面积为 $1.0\,\mathrm{cm^2}$ 的区域冷却到 $77\,\mathrm K$ 外，其余部分及其内部都保持温度 $300\,\mathrm K$。假设初始时刻容器中水蒸气的压强为 $1.33\,\mathrm{Pa}$，每个水分子碰到上述被冷却的区域即被吸附或凝结到上面，试问需要多长时间可以使容器内的压强降低到 $1.33\times10^{-6}\,\mathrm{Pa}$？
+取摩尔气体常数 $R=8.31446\,\mathrm{J\,mol^{-1}K^{-1}}$，数值结果保留三位有效数字。
+考虑一半径为 $0.2\,\mathrm{m}$ 的球形容器，除对其壁上一面积为 $1.0\times10^{-4}\,\mathrm{m^2}$ 的区域冷却到 $77\,\mathrm{K}$ 外，其余部分及其内部都保持温度 $300\,\mathrm{K}$。将未被吸附的气体视为空间均匀、始终处于 $300\,\mathrm{K}$ 热平衡态，忽略再蒸发。假设初始时刻容器中水蒸气的压强为 $1.33\,\mathrm{Pa}$，每个水分子碰到上述被冷却的区域即被吸附或凝结到上面，取水的摩尔质量为 $18.0\times10^{-3}\,\mathrm{kg\,mol^{-1}}$。试问需要多长时间可以使容器内的压强降低到 $1.33\times10^{-6}\,\mathrm{Pa}$？
 \begin{solution}
-冷却面积 $A$ 吸附分子，单位面积单位时间撞击数为
+记 $T=300\,\mathrm{K}$、分子质量为 $m$、气相分子数为 $N$、数密度为 $n=N/V$；$\kB$ 为玻尔兹曼常数，$R=N_A\kB$，$N_A$ 为阿伏伽德罗常数，水的摩尔质量为 $M_{\mathrm{H_2O}}=N_Am$。
+取朝向冷面的法向为 $z$，$v_z$ 是对应速度分量，$t$ 为时间。单位面积在时间 $\dd t$ 内能收到法向速度为 $v_z>0$、距表面不超过 $v_z\dd t$ 的分子，故撞击通量为
 \[
-\Gamma=\frac14 n\bar v,
-\qquad \bar v=\sqrt{\frac{8RT}{\pi M_{\rm H_2O}}}.
+\Gamma=n\int_0^\infty v_z
+\sqrt{\frac{m}{2\pi \kB T}}\ee^{-mv_z^2/(2\kB T)}\,\dd v_z
+=n\sqrt{\frac{\kB T}{2\pi m}}.
 \]
-容器体积 $V=4\pi R^3/3$，且 $p\propto n$，故
+用平均速率表示，冷却面积 $A$ 上单位面积单位时间的撞击数即为
 \[
-\frac{dN}{dt}=-\frac14\frac{N}{V}\bar v A,
+\Gamma=\frac{1}{4} n\bar v,
+\qquad \bar v=\sqrt{\frac{8RT}{\pi M_{\mathrm{H_2O}}}}.
+\]
+记容器半径为 $r_c$，体积 $V=4\pi r_c^3/3$；温度固定时 $p\propto n$，故
+\[
+\frac{\dd N}{\dd t}=-\frac{1}{4}\frac{N}{V}\bar v A,
 \qquad
 p(t)=p_0\exp\!\left(-\frac{A\bar v}{4V}t\right).
 \]
-因此
+记 $p_0$ 和 $p_f$ 为题给初、末压强，因此
 \[
 t=\frac{4V}{A\bar v}\ln\frac{p_0}{p_f}.
 \]
-代入 $R=0.2\,\mathrm m$、$A=1.0\times10^{-4}\,\mathrm{m^2}$、$T=300\,\mathrm K$、$M_{\rm H_2O}=18.0\times10^{-3}\,\mathrm{kg\,mol^{-1}}$，得 $\bar v\simeq5.94\times10^2\,\mathrm{m\,s^{-1}}$，
+代入 $r_c=0.2\,\mathrm{m}$、$A=1.0\times10^{-4}\,\mathrm{m^2}$、$T=300\,\mathrm{K}$、$M_{\mathrm{H_2O}}=18.0\times10^{-3}\,\mathrm{kg\,mol^{-1}}$，得 $\bar v\simeq5.94\times10^2\,\mathrm{m\,s^{-1}}$，
 \[
-t\simeq 31.2\,\mathrm s.
+t\simeq 31.2\,\mathrm{s}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-一定量的气体先经过一个等体过程，使其温度升高一倍；再经过一个等温过程，使其体积膨胀为原来的两倍。试问在上列过程达到的状态下，这种气体的粘度 $\eta$、热导率 $\kappa$、扩散系数 $D$ 及组成该气体的分子的平均自由程 $\bar\lambda$ 分别变化为原来的多少倍？
+$T_0>0$ 为初温，下标 $0$ 表示初态；模型限于稀薄气体及经典充分激发温区。
+一定量的稀薄硬球气体（碰撞截面和分子热容均不随温度变化）先经过一个等体过程，使其绝对温度由 $T_0$ 升至 $2T_0$；再经过一个等温过程，使其体积膨胀为原来的两倍。试问在上列过程达到的状态下，这种气体的粘度 $\eta$、热导率 $\kappa$、扩散系数 $D$ 及组成该气体的分子的平均自由程 $\bar\lambda$ 分别变化为原来的多少倍？
 \begin{solution}
-末态温度为 $2T_0$，体积为 $2V_0$，数密度为 $n_0/2$。稀薄气体中
+稀薄硬球模型中，分子质量为 $m$、平均速率为 $\bar v$、数密度为 $n$，碰撞截面为常量 $\sigma_c$，所以
 \[
-\eta\propto \sqrt T,
-\qquad \kappa\propto \sqrt T,
-\qquad \bar\lambda\propto \frac1n,
-\qquad D\sim \frac13\bar\lambda\bar v\propto \frac{\sqrt T}{n}.
+\bar\lambda=\frac{1}{\sqrt2n\sigma_c},\qquad \bar v\propto\sqrt T.
 \]
-故
+由动量、能量和粒子数输运分别有
 \[
-\frac{\eta}{\eta_0}=\sqrt2,\quad
-\frac{\kappa}{\kappa_0}=\sqrt2,
-\quad
-\frac{\bar\lambda}{\bar\lambda_0}=2,
-\quad
-\frac{D}{D_0}=2\sqrt2.
+\eta\sim\frac{1}{3}nm\bar v\bar\lambda\propto\sqrt T,
+\qquad \kappa\sim\frac{1}{3}nc_V\bar v\bar\lambda\propto\sqrt T,
+\qquad D\sim\frac{1}{3}\bar v\bar\lambda\propto\frac{\sqrt T}{n},
+\]
+其中 $c_V$ 为每个分子的定容热容，题设中保持不变。
+第一步等体升温后 $T_1=2T_0$、$n_1=n_0$；第二步等温膨胀后 $T_2=2T_0$、$n_2=n_0/2$。两步末态相对初态的比值分别为
+\[
+\begin{array}{c|cccc}
+ &\eta/\eta_0&\kappa/\kappa_0&D/D_0&\bar\lambda/\bar\lambda_0\\\hline
+\text{等体升温后}&\sqrt2&\sqrt2&\sqrt2&1\\
+\text{等温膨胀后}&\sqrt2&\sqrt2&2\sqrt2&2
+\end{array}
 \]
 \end{solution}
 \end{question}
@@ -81,13 +110,13 @@ t\simeq 31.2\,\mathrm s.
 \[
 \kappa_T=\frac{b}{p^2V},
 \]
-其中 $a,b$ 为数值大于零的常量，试确定该系统的状态方程。
+取 $T,p,V>0$，其中 $a,b$ 为正的常量，单位分别为 $\mathrm{m^3\,K^{-3}}$ 和 $\mathrm{Pa\,m^3}$。假定上述关系在所考察的连通状态域内成立，求状态方程的一般形式，并说明还需什么信息才能确定积分常量。
 \begin{solution}
 由定义
 \[
-\alpha=\frac1V\left(\frac{\partial V}{\partial T}\right)_p,
+\alpha=\frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_p,
 \qquad
-\kappa_T=-\frac1V\left(\frac{\partial V}{\partial p}\right)_T,
+\kappa_T=-\frac{1}{V}\left(\frac{\partial V}{\partial p}\right)_T,
 \]
 可得
 \[
@@ -99,7 +128,7 @@ t\simeq 31.2\,\mathrm s.
 \[
 V=aT^3+\frac{b}{p}+C,
 \]
-其中 $C$ 为积分常量。等价地，状态方程可写为
+其中 $C$ 为具有体积量纲的积分常量。给出域内一个参考状态 $(T_0,p_0,V_0)$ 后，才可确定 $C=V_0-aT_0^3-b/p_0$；仅有局域响应系数不能固定它。等价地，状态方程可写为
 \[
 p\,(V-aT^3-C)=b.
 \]
@@ -107,284 +136,323 @@ p\,(V-aT^3-C)=b.
 \end{question}
 
 \begin{question}
-在 LHC 大型对撞机中，高速铅原子核与铅原子核对撞，在极高温下产生新物质，一般认为在对撞结束小段时间内形成夸克-胶子等离子体。求这种物质的摩尔热容量。
+
+用固定粒子数、经典稀薄的三维极端相对论理想气体描述一种高温物质，单粒子能量为 $\varepsilon=pc$，其中 $p$ 为动量大小。求其定容和定压摩尔热容。
 \begin{solution}
-夸克-胶子等离子体中的组分可近似看作极端相对论性气体。对极端相对论性理想气体
+记 $T>0$ 为温度，$N$ 为粒子数，$\nu$ 为物质的量，$V$ 为体积，$U$ 为内能，$H$ 为焓，$v=c$ 为粒子速率。
+令 $\beta=1/(\kB T)$。三维动量空间测度给出
 \[
-p=\frac13\varepsilon,
-\qquad pV=\nu RT,
+\langle\varepsilon\rangle
+=\frac{c\int_0^\infty p^3\ee^{-\beta cp}\dd p}{\int_0^\infty p^2\ee^{-\beta cp}\dd p}
+=\frac{c\,3!/(\beta c)^4}{2!/(\beta c)^3}=3\kB T.
 \]
-故内能
+故 $U=3\nu RT$。$P$ 为宏观压强，$p$ 为单粒子动量。
+各向同性动量流给出 $PV=N\langle pv\rangle/3=N\langle pc\rangle/3=U/3=\nu RT$，
+从而 $H=U+PV=4\nu RT$。于是
 \[
-U=\varepsilon V=3pV=3\nu RT.
+\boxed{C_{V,m}=3R,\qquad C_{p,m}=4R.}
 \]
-所以摩尔定容热容
-\[
-C_{V,m}=\left(\frac{\partial U}{\partial T}\right)_V\frac1\nu=3R.
-\]
-若题目要求定压热容，由 $H=U+pV=4\nu RT$ 得 $C_{p,m}=4R$。
 \end{solution}
 \end{question}
 
 \begin{question}
-假定组成一质量为 $M$ 的星体的物质可以近似为单原子分子理想气体，试确定其在一个过程方程可以表示为
+取温度 $T>0$；过程常量 $a_0$ 的单位为 $\mathrm{m^3\,Pa^{5/6}}$。
+以固定质量 $M$、摩尔质量 $\mu$ 的单原子理想气体作为星体物质的简化热力学模型，不把自引力势能计入气体内能，试确定其在一个过程方程可以表示为
 \[
 V=\frac{a_0}{p^{5/6}}
 \]
-（其中 $a_0$ 为正的常量）的过程中的比热容。
+（其中 $a_0$ 为正的常量）的过程中的单位质量过程热容。该过程为准静态过程，气体只作可逆体积功。
 \begin{solution}
-设物质的量为 $\nu=M/\mu$。由 $pV=\nu RT$ 与 $V=a_0p^{-5/6}$，有
+以 $\delta Q$ 表示气体吸收的微量热，第一定律为 $\delta Q=\dd U+p\dd V$；$U$ 为气体内能。定义总过程热容 $C=\delta Q/\dd T$、单位质量过程热容 $c=C/M$。
+设摩尔质量为 $\mu$，物质的量 $\nu=M/\mu$。由 $pV=\nu RT$ 与
+$V=a_0p^{-5/6}$ 得 $T\propto p^{1/6}$、$V\propto T^{-5}$，即
+$\dd V/\dd T=-5V/T$。因此
 \[
-pV=a_0p^{1/6}=\nu RT,
+C=\frac{\delta Q}{\dd T}
+=\frac{3}{2}\nu R+p\frac{\dd V}{\dd T}
+=-\frac{7}{2}\nu R,
+\qquad\boxed{c=\frac{C}{M}=-\frac{7R}{2\mu}}.
 \]
-因此 $p\propto T^6$，$V\propto T^{-5}$，即
-\[
-\frac{dV}{dT}=-5\frac{V}{T}.
-\]
-单原子理想气体 $U=\frac32\nu RT$，于是
-\[
-\delta Q=dU+p\,dV=\frac32\nu R\,dT+p\left(-5\frac{V}{T}dT\right)
-=\left(\frac32-5\right)\nu R\,dT.
-\]
-过程热容为
-\[
-C=-\frac72\nu R=-\frac72\frac{M}{\mu}R.
-\]
+
 \end{solution}
 \end{question}
 
 \begin{question}
-一级相变的主要特征有哪些？二级相变与一级相变的主要差别有哪些？对有序无序相变，通常可由序参量的演化来表示其相变过程，并与对称性的高低相联系，对称性的高低与序参量的大小的对应关系是什么？用对称性的语言来讲，可以呈现超导态的金属由正常导体相到超导相的相变过程是一个对称性破缺的过程还是一个对称性恢复的过程？水的沸腾是一个对称性破缺的过程还是一个对称性恢复的过程？
+\begin{enumerate}
+\item 比较一级相变和连续相变的热力学特征。
+\item 在通常的对称性破缺型有序--无序相变中，序参量与对称性有何关系？
+\item 分别用对称性语言讨论金属的正常态到超导态转变以及水的沸腾。
+\end{enumerate}
 \begin{solution}
-一级相变的典型特征是相变时熵、体积等 Gibbs 自由能的一阶导数发生有限跳变，存在潜热、相共存和滞后等现象，并满足 Clausius-Clapeyron 方程。二级相变通常无潜热，熵和体积连续，而热容、压缩系数、膨胀系数等二阶导数不连续或发散，序参量连续地从零变为非零。
-
-有序无序相变中，高对称相通常对应序参量为零，低对称相对应序参量非零。正常金属到超导态时，超导序参量出现并破坏整体规范相位对称性，通常称为对称性破缺。水的沸腾是液-气一级相变，通常不属于严格的对称性破缺相变；若只按“有序度降低、高温相更对称”的直观语言，可说从液体到气体更接近对称性恢复。
+\begin{enumerate}
+\item 一级相变时吉布斯自由能连续而至少一个一阶导数发生跳变；气液相变表现为熵、体积跃变及潜热，并可出现平衡相共存。连续相变的一阶导数连续、无潜热；热容、压缩率等响应量可出现非解析异常，如跃变、尖点或发散。
+\item 高对称相的序参量为零，低对称相中序参量非零。非零序参量选定一种有序结构，其保持不变的对称变换构成原对称群的子群。
+\item 超导态出现宏观相干的配对序参量，在通常平均场描述中称为全局相位对称性破缺；局域规范变换是描述冗余。普通液体和气体具有相同的空间对称性，水的沸腾不属于上述对称性恢复型相变。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-液体的热运动具有什么性质？液体的粘滞系数满足什么规律？其物理本质是什么？液体的表面张力系数与哪些因素有关？其物理本质是什么？证明液体的表面内能密度 $u_S$ 可以由液体的表面张力系数 $\sigma$ 及温度 $T$ 表示为
+\begin{enumerate}
+\item 液体的热运动具有什么性质？
+\item 在适用热活化迁移模型的温区，液体黏度可用什么经验规律近似描述？其物理本质是什么？
+\item 液体的表面张力系数与哪些因素有关？其物理本质是什么？
+\item 取面积为 $A_S$ 的单组分平面界面，忽略吸附与曲率效应，选表面过剩粒子数为零的分界面，并假定固定温度下表面张力不显含总面积。证明液体的表面内能密度 $u_S$ 可以由液体的表面张力系数 $\sigma$ 及温度 $T$ 表示为
 \[
-u_S=\sigma-T\left(\frac{\partial\sigma}{\partial T}\right)_{A_S},
+u_S=\sigma-T\left(\frac{\partial\sigma}{\partial T}\right)_{A_S}.
 \]
-其中 $A_S$ 为表面面积。
+\end{enumerate}
 \begin{solution}
-液体分子热运动兼有固体和气体特征：具有短程有序，分子在暂时平衡位置附近振动，同时不断发生迁移。液体黏滞系数通常随温度升高而减小，常用经验式近似为
+以下 $T$ 为绝对温度，$R$ 为摩尔气体常数；$\eta$ 为黏度，$A$ 的单位为 $\mathrm{Pa\,s}$。
+\begin{enumerate}
+\item
+液体分子热运动兼有固体和气体特征：具有短程有序，分子在暂时平衡位置附近振动，同时不断发生迁移。
+\item 液体黏滞系数通常随温度升高而减小，常用经验式近似为
 \[
 \eta=A\ee^{E/(RT)},
 \]
-其本质是分子克服局域势垒发生迁移的活化过程。表面张力系数与液体种类、温度、杂质、溶质以及相邻介质有关，其本质是表面层分子受内聚力不平衡而使表面积趋于减小。
+其中 $E>0$ 为摩尔活化能，$A$ 在所考察温区近似为常量；其本质是分子克服局域势垒发生迁移的活化过程。
+\item 表面张力系数与液体种类、温度、杂质、溶质以及相邻介质有关。界面分子的环境不同于体相，产生增加表面积所需的自由能代价，因而界面有减小面积的趋势。
 
-表面 Helmholtz 自由能为
+\item 在题设单组分平面界面与分界面的选取下，表面过剩粒子数为零，表面亥姆霍兹自由能为
 \[
 F_S=\sigma A_S.
 \]
-表面熵
+表面过剩熵 $S_S$ 为
 \[
 S_S=-\left(\frac{\partial F_S}{\partial T}\right)_{A_S}
 =-A_S\left(\frac{\partial\sigma}{\partial T}\right)_{A_S}.
 \]
-由 $U_S=F_S+TS_S$，得
-\[
-U_S=A_S\left[\sigma-T\left(\frac{\partial\sigma}{\partial T}\right)_{A_S}\right].
-\]
-故表面内能密度
+由表面过剩内能 $U_S=F_S+TS_S$，得
 \[
 u_S=\frac{U_S}{A_S}=\sigma-T\left(\frac{\partial\sigma}{\partial T}\right)_{A_S}.
 \]
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\textbf{二、计算和证明题（共 60 分）}
+\par\Needspace{7\baselineskip}
+
 
 \begin{question}
-设由离子源射出的电子束在数密度为 $n$、分子有效直径为 $d$ 的气体中行进。
-
-(1) 若电子的体积与气体分子的体积相比可以忽略不计，并且电子运动的速度比气体分子运动的速率大得多，试求电子的平均自由程 $\bar\lambda$；
-
-(2) 假设离子源处电子流强度为 $5.00\,\mu\mathrm A$ 的电子束射入压强为 $1.00\,\mathrm{Pa}$ 的气体中时，在与离子源距离为 $0.10\,\mathrm m$ 处的探测器测得的电子流强度为 $1.85\,\mu\mathrm A$。试问：(i) 该情况下，电子的平均自由程 $\bar\lambda'$ 为多大？(ii) 如果气体分子的有效直径为 $0.10\,\mathrm{nm}$，则气体的温度为多高？(iii) 考虑实际工程情况，电子直线加速器的离子源与加速电极之间会有小的“空隙”，记该空隙长度为 $0.20\,\mathrm m$，为使进入加速腔的电子流强不低于离子源处的 $99.999999\%$，则该空隙中真空度至少为多高？
+取 $\kB=1.380649\times10^{-23}\,\mathrm{J\,K^{-1}}$ 为玻尔兹曼常数；气体满足经典理想气体状态方程，数值结果保留三位有效数字。
+电子束穿过数密度为 $n$、分子有效直径为 $d$ 的稀薄气体。把气体分子视为硬球，电子尺寸可忽略，电子速率远大于分子热运动速率。探测器只接收未碰撞电子。
+\begin{enumerate}
+\item 求电子的平均自由程 $\bar\lambda$。
+\item 初始束流为 $5.00\times10^{-6}\,\mathrm{A}$，通过压强为 $1.00\,\mathrm{Pa}$ 的气体后，在 $0.10\,\mathrm{m}$ 处测得 $1.85\times10^{-6}\,\mathrm{A}$，求平均自由程。
+\item 若 $d=1.00\times10^{-10}\,\mathrm{m}$，求气体温度。
+\item 在相同温度下，长 $0.20\,\mathrm{m}$ 的加速器空隙应保持多低的压强，才能使未碰撞束流不少于入射束流的 $0.99999999$？
+\end{enumerate}
 \begin{solution}
-电子速度远大于气体分子速度且电子体积可忽略时，碰撞截面为 $\sigma=\pi d^2$，没有相同分子碰撞中的 $\sqrt2$ 因子，故
+\begin{enumerate}
+\item 几何截面为 $\sigma=\pi(d/2)^2$。电子速度远大于气体分子速率，单位路程碰撞概率为 $n\sigma$，故
 \[
-\bar\lambda=\frac1{n\pi d^2}.
+\boxed{\bar\lambda=\frac{1}{n\sigma}=\frac{4}{n\pi d^2}.}
 \]
-电子束强度按
+\item 记 $x$ 为沿束流的路程，$I(x)$ 为未碰撞电流，$I_0=I(0)$。未碰撞束满足 $\dd I/\dd x=-I/\bar\lambda$，积分得 $I(x)=I_0\ee^{-x/\bar\lambda}$，所以
 \[
-I(x)=I_0\ee^{-x/\bar\lambda'}
+\bar\lambda=-\frac{0.10}{\ln(1.85/5.00)}\,\mathrm{m}\simeq0.101\,\mathrm{m}.
 \]
-衰减，因此
+\item 以 $p$ 为气体压强、$T$ 为气体温度，由 $p=n\kB T$ 得
 \[
-\bar\lambda'=-\frac{x}{\ln(I/I_0)}
-=-\frac{0.10}{\ln(1.85/5.00)}\,\mathrm m
-\simeq 1.01\times10^{-1}\,\mathrm m.
+T=\frac{p\pi d^2\bar\lambda}{4\kB}=57.2\,\mathrm{K}.
 \]
-由 $n=p/(k_BT)$ 和 $\bar\lambda'=1/(n\pi d^2)$，
+\item 令 $r=0.99999999$、$L=0.20\,\mathrm{m}$。条件 $\ee^{-L/\bar\lambda}\ge r$ 给出
+$\bar\lambda\ge-L/\ln r\simeq2.00\times10^7\,\mathrm{m}$。再用 $\bar\lambda=4\kB T/(p\pi d^2)$，得
 \[
-T=\frac{p\pi d^2\bar\lambda'}{k_B}.
+\boxed{p\le\frac{4\kB T(-\ln r)}{\pi d^2 L}
+=5.03\times10^{-9}\,\mathrm{Pa}.}
 \]
-代入 $p=1.00\,\mathrm{Pa}$、$d=1.0\times10^{-10}\,\mathrm m$，得
-\[
-T\simeq 2.29\times10^2\,\mathrm K.
-\]
-要求 $I/I_0\ge 0.99999999$，长度 $L=0.20\,\mathrm m$，则
-\[
-\lambda_{\min}=-\frac{L}{\ln(0.99999999)}\simeq2.0\times10^7\,\mathrm m.
-\]
-若取上一步温度，最大允许压强为
-\[
-p_{\max}=\frac{k_BT}{\pi d^2\lambda_{\min}}
-\simeq5.0\times10^{-9}\,\mathrm{Pa}.
-\]
-若按室温 $300\,\mathrm K$ 估计，则 $p_{\max}\simeq6.6\times10^{-9}\,\mathrm{Pa}$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-研究表明，$p$-$V$-$T$ 系统的状态方程既可以由状态参量之间的关系 $p=p(V,T)$ 表述，也可以由系统的压强与能量密度 $\varepsilon$ 之间的函数关系 $p=p(\varepsilon)$ 表示，其中的能量密度即单位体积内的系统的能量。
+各向同性系统的状态方程可写为 $p=p(V,T)$；某些模型还允许写成 $p=p(\varepsilon)$，其中 $\varepsilon=E/V$。在第 (a)、(b) 问中，气体粒子只有平动自由度，且能量不计静质量能。
 
-(1) 试从分子动理论出发证明，理想气体的状态方程可以一般地表示为 $p_{IG}=K\varepsilon_{IG}$，其中 $K$ 为正的常数，并且，对非相对论性理想气体，$K=2/3$，对极端相对论性理想气体，$K=1/3$。
+\begin{enumerate}
+\item 从分子动理论出发证明，在非相对论和极端相对论这两个极限中，理想气体的状态方程分别可以表示为 $p_{IG}=K\varepsilon_{IG}$，其中 $K$ 为正的常数，并且，对非相对论性理想气体，$K=2/3$，对极端相对论性理想气体，$K=1/3$。
 
-(2) 在 (1) 的基础上，给出理想气体的绝热压缩系数由常数 $K$ 和压强 $p$ 表示的表达式。
+\item 在第 (a) 问的基础上，给出理想气体的绝热压缩系数由常数 $K$ 和压强 $p$ 表示的表达式。
 
-(3) 近年来的宇宙学观测表明，我们所处的宇宙在加速膨胀，这表明，宇宙的组分除包含物质外，还包含着被称为暗能量的成分。假设暗能量的状态方程也可以表示为 $p=K_{DE}\varepsilon$。试在 $E$ 与理想气体的 $E_{IG}$ 有相同特征的假设下，根据相（不）稳定条件，给出系数 $K_{DE}$ 的取值范围。
+\item 设暗能量的状态方程为 $p=K_{DE}\varepsilon$。设该组分 $E=E(T)>0$，$K_{DE}$ 为常数，并用 $\varepsilon+3p<0$ 表示加速膨胀条件。求允许的 $K_{DE}$ 范围，并按等温压缩系数判断它能否作为普通简单流体的稳定均匀相。
+\end{enumerate}
 \begin{solution}
-分子动理论给出
+\begin{enumerate}
+\item 记粒子数密度为 $n$、单粒子动量为 $\mathbf{q}$、速率向量为 $\mathbf{v}$，$q=|\mathbf{q}|$，$m$ 为粒子质量、$c$ 为真空光速。对各向同性非相互作用粒子，动量流给出
 \[
-p=\frac13 n\langle \mathbf p\cdot\mathbf v\rangle.
+p=\frac{n}{3}\langle\mathbf{q}\cdot\mathbf{v}\rangle.
 \]
-非相对论情形 $\mathbf p=m\mathbf v$，单个粒子动能为 $mv^2/2$，所以
-\[
-p=\frac13 nm\langle v^2\rangle=\frac23\varepsilon.
-\]
-极端相对论情形 $\varepsilon_{\rm single}=pc$ 且 $v=c$，于是
-\[
-p=\frac13 n\langle pc\rangle=\frac13\varepsilon.
-\]
-因此 $p=K\varepsilon$，非相对论 $K=2/3$，极端相对论 $K=1/3$。
+非相对论平动能为 $q^2/(2m)$，且 $\mathbf{q}\cdot\mathbf{v}=q^2/m$，故 $p=2\varepsilon/3$；极端相对论能量为 $qc$，且 $|\mathbf{v}|=c$，故 $p=\varepsilon/3$。
 
-绝热过程满足 $dE=-p\,dV$，而 $E=\varepsilon V=pV/K$，故
 \[
-d\left(\frac{pV}{K}\right)=-p\,dV.
+\boxed{K_{\mathrm{nr}}=\frac{2}{3},\qquad K_{\mathrm{er}}=\frac{1}{3}}.
 \]
-整理得
+\item 定义熵 $S$、绝热压缩系数 $\kappa_S=-V^{-1}(\partial V/\partial p)_S$。固定组成的可逆绝热过程有 $\dd E=-p\dd V$。由 $p=KE/V$、常数 $K\ne0$，
 \[
-V\,dp=-(K+1)p\,dV,
-\qquad pV^{K+1}=\text{const}.
-\]
-绝热压缩系数
-\[
-\kappa_S=-\frac1V\left(\frac{\partial V}{\partial p}\right)_S
-=\frac1{(K+1)p}.
+V\dd p=-(K+1)p\dd V,
+\qquad \boxed{\kappa_S=\frac{1}{(K+1)p}}.
 \]
 
-宇宙加速膨胀需要引力意义上的有效压强足够负，即
+\item 由 $\varepsilon>0$ 和 $\varepsilon+3p=(1+3K_{DE})\varepsilon<0$，得
 \[
-\varepsilon+3p<0\quad\Rightarrow\quad K_{DE}<-\frac13.
+\boxed{K_{DE}<-\frac{1}{3}.}
 \]
-若还要求暗能量密度随膨胀像通常能量那样减小，则由 $d\varepsilon/\varepsilon=-(K_{DE}+1)dV/V$ 得 $K_{DE}>-1$，于是
+在固定温度下，$E(T)$ 不变，因而
 \[
--1<K_{DE}<-\frac13.
+\left(\frac{\partial p}{\partial V}\right)_T
+=-\frac{K_{DE}E(T)}{V^2}=-\frac{p}{V},\qquad
+\kappa_T=-\frac{1}{V}\left(\frac{\partial V}{\partial p}\right)_T=\frac{1}{p}<0.
 \]
-但此区间内 $p<0$ 且按上式给出的机械稳定性条件 $(K+1)p>0$ 不满足，表现为相不稳定。若强制要求该流体本身机械稳定且 $p<0$，则需 $K_{DE}<-1$。因此常见物理结论是：加速膨胀要求 $K_{DE}< -1/3$，而 $-1<K_{DE}<-1/3$ 对应负压但机械不稳定的情形。
+若同时要求满足简单流体的热力学恒等式，则
+\[
+0=\left(\frac{\partial E}{\partial V}\right)_T
+=T\left(\frac{\partial p}{\partial T}\right)_V-p
+=\frac{K_{DE}}{V}\bigl[TE'(T)-E(T)\bigr],
+\]
+还须有 $E(T)=C T$，其中 $C>0$ 的单位为 $\mathrm{J\,K^{-1}}$。上述负压分支满足 $\kappa_T<0$，因此在所给模型内不能作为普通简单流体的稳定均匀相。该判断限于题设 $E=E(T)$；能量密度恒定的真空能满足 $E=\varepsilon V$，不满足这里的假设。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-实验测得某液体表面张力波的频率为 $\nu$，波长为 $\lambda$，密度为 $\rho$，求该液体的表面张力系数。
+把深液体视为密度 $\rho>0$ 的不可压缩理想流体。小振幅毛细波的频率为 $\nu>0$、波长为 $\lambda>0$。忽略上方气体密度及重力对色散的贡献，求液体表面张力系数。
 \begin{solution}
-对深液体的毛细波，在忽略重力项时色散关系为
+取静止液面为 $z=0$，液体占据 $z<0$。记 $t$ 为时间、$x$ 为水平坐标，$\zeta(x,t)$ 为液面位移。速度 $\mathbf{v}=\nabla\phi$ 所定义的小振幅、无旋流动速度势满足
+$\nabla^2\phi=0$，并在深处衰减。令波数 $k=2\pi/\lambda>0$、角频率 $\omega=2\pi\nu$，复振幅分别为 $\zeta_0$（长度）和 $\Phi$（单位 $\mathrm{m^2\,s^{-1}}$），平面波写成
 \[
-\omega^2=\frac{\sigma}{\rho}k^3.
+\zeta(x,t)=\Re[\zeta_0\ee^{\ii(kx-\omega t)}],\qquad
+\phi(x,z,t)=\Re[\Phi\ee^{kz}\ee^{\ii(kx-\omega t)}].
 \]
-其中 $\omega=2\pi\nu$、$k=2\pi/\lambda$。故
+运动学条件 $\partial_t\zeta=\partial_z\phi|_{z=0}$ 给出
+$-\ii\omega\zeta_0=k\Phi$。线性伯努利方程给出液面压强扰动
+$p'=-\rho\partial_t\phi$，而曲率压差为 $p'=-\sigma\partial_x^2\zeta$。
+比较振幅，得到
 \[
-\sigma=\rho\frac{\omega^2}{k^3}
-=\rho\frac{(2\pi\nu)^2}{(2\pi/\lambda)^3}
-=\frac{\rho\nu^2\lambda^3}{2\pi}.
+\ii\rho\omega\Phi=\sigma k^2\zeta_0,
+\qquad
+\frac{\rho\omega^2}{k}\zeta_0=\sigma k^2\zeta_0,
+\qquad \omega^2=\frac{\sigma}{\rho}k^3.
 \]
+代入 $\omega=2\pi\nu$、$k=2\pi/\lambda$，可得
+\[
+\boxed{\sigma=\rho\frac{(2\pi\nu)^2}{(2\pi/\lambda)^3}
+=\frac{\rho\nu^2\lambda^3}{2\pi}}.
+\]
+以 $g$ 为重力加速度，忽略重力的条件为 $\sigma k^2\gg\rho g$，深水条件为液深远大于 $1/k$。
 \end{solution}
 \end{question}
 
 \begin{question}
-半径为 $r_0$ 的微小粒子在粘滞系数为 $\eta$、密度为 $\rho$ 的液体中作布朗运动。试证明粒子在液体中的平均位移 $s$ 满足 $\overline{s^2}=2Dt$，并求出扩散系数 $D$ 的表达式。说明为什么粒子的半径不能太大。
+$t\ge0$ 为自初始位置起算的时间；$D$ 的单位为 $\mathrm{m^2\,s^{-1}}$。
+半径为 $r_0$ 的微小粒子在粘滞系数为 $\eta$、密度为 $\rho$ 的液体中作布朗运动。设粒子所受阻力满足斯托克斯定律，温度为 $T$。在长于惯性松弛时间的扩散区间内，证明一个笛卡尔方向上的位移 $s$ 满足 $\overline{s^2}=2Dt$，并求出扩散系数 $D$ 的表达式。说明为什么粒子的半径不能太大。
 \begin{solution}
-一维扩散方程
+设粒子初始位于原点，长时间扩散区间内的沿坐标 $x$ 的一维位置概率密度 $f(x,t)$ 满足
 \[
-\frac{\partial f}{\partial t}=D\frac{\partial^2 f}{\partial x^2}
+\frac{\partial f}{\partial t}=D\frac{\partial^2f}{\partial x^2},\qquad
+\int_{-\infty}^{\infty}f(x,t)\dd x=1.
 \]
-在初始点源条件下的解为
+利用无穷远处 $f$ 及其导数的衰减，两次分部积分给出
 \[
-f(x,t)=\frac1{\sqrt{4\pi Dt}}\exp\left(-\frac{x^2}{4Dt}\right).
+\frac{\dd\langle x^2\rangle}{\dd t}
+=D\int_{-\infty}^{\infty}x^2\frac{\partial^2f}{\partial x^2}\dd x
+=-2D\int_{-\infty}^{\infty}x\frac{\partial f}{\partial x}\dd x
+=2D\int_{-\infty}^{\infty}f\dd x=2D.
 \]
-由 Gaussian 积分得
+由 $\langle x^2(0)\rangle=0$ 得 $\boxed{\overline{s^2}=2Dt}$。
+
+为确定 $D$，在弱势场 $U(x)$ 中令粒子的迁移率为 $\mu$，定义平均漂移速度为 $\mu F$。平衡浓度满足
+$n(x)\propto\ee^{-U(x)/(\kB T)}$，故对 $F=-U'(x)$ 有
+$n'=Fn/(\kB T)$。漂移与扩散通量之和为
 \[
-\overline{x^2}=\int_{-\infty}^{\infty}x^2 f(x,t)\,dx=2Dt.
+j=\mu Fn-Dn'=Fn\left(\mu-\frac{D}{\kB T}\right).
 \]
-写 $s=x$ 即得 $\overline{s^2}=2Dt$。由 Einstein 关系 $D=\mu k_BT$，球形粒子的 Stokes 迁移率
+平衡时 $j=0$，得到爱因斯坦关系 $D=\mu \kB T$。由斯托克斯阻力
+$F_{\mathrm{drag}}=6\pi\eta r_0v$，迁移率为 $\mu=1/(6\pi\eta r_0)$，从而
 \[
-\mu=\frac1{6\pi\eta r_0},
+\boxed{D=\frac{\kB T}{6\pi\eta r_0}}.
 \]
-所以
-\[
-D=\frac{k_BT}{6\pi\eta r_0}.
-\]
-粒子半径过大时 $D\propto1/r_0$ 很小，布朗位移不易观测，同时重力沉降等宏观效应会掩盖热涨落。
+该结果要求粒子尺度大于液体的微观结构尺度，并在所考察的漂移速度 $v$ 下有
+$\Re=2\rho r_0v/\eta\ll1$，以保证斯托克斯阻力近似。
+若粒子质量为 $m_p$，惯性松弛时间为 $\tau=m_p/(6\pi\eta r_0)$，扩散公式要求 $t\gg\tau$。粒子半径过大时 $D\propto r_0^{-1}$ 很小，布朗位移不易观测；若粒子与液体密度不同，重力沉降也更容易掩盖热涨落。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{25\baselineskip}\fi
+\ifShowSolutions\clearpage\fi
 \begin{question}
-熵是物理系统的重要的态函数，是系统的有序无序程度的度量；剪切黏度是表征物理系统输运性质的重要物理量。近年来，剪切黏度与熵（或熵密度）的比值和声速被作为描述系统由组分粒子间耦合较强的相到组分粒子间耦合较弱的相之间的相变的重要物理量而备受关注。现有一系统，其温度由低于沸点（记为 $T_B$）的 $T_L$ 上升到高于沸点的 $T_G$，系统发生明显的液气相变。范德瓦尔斯模型是一个能够同时描述气液两相并能描述相变的模型。
-
-(1) 试分析该过程中系统的剪切黏度和摩尔熵分别随温度变化的行为；
-
-(2) 试通过计算和分析上述相变过程中系统的剪切黏度与摩尔熵的比值随温度变化的行为，说明由组分粒子间耦合较强的相到组分粒子间耦合较弱的相的相变过程中系统的剪切黏度与摩尔熵的比值随温度变化的规律；
-
-(3) 根据范德瓦尔斯模型，分别求出在压强等于临界压强、大于和小于临界压强的情况下系统中声速随温度变化的表达式并作出示意图，解释为什么声速可以作为表征相变的依据。
+$C_{p,m}$ 表示定压摩尔热容，$L_m$ 为摩尔汽化潜热，$T_B$ 为给定压强下的汽化温度。
+一摩尔流体满足 $p=RT/(v-b)-a/v^2$，其中 $T>0$、$v>b$，$v$ 为摩尔体积；$a,b>0$ 的单位分别为 $\mathrm{Pa\,m^6\,mol^{-2}}$ 和 $\mathrm{m^3\,mol^{-1}}$，摩尔质量为 $M_m$，定容摩尔热容为 $C_{V,m}=3R/2$。以 $T_0>0,v_0>b$ 的参考状态 $(T_0,v_0)$ 的摩尔熵 $S_0$ 固定熵零点：
+\[
+S_m(T,v)=S_0+C_{V,m}\ln\frac{T}{T_0}+R\ln\frac{v-b}{v_0-b}.
+\]
+所考察状态均有 $S_m>0$。液相和稀薄气相的黏度分别用
+$\eta_l=A\ee^{E_a/(RT)}$、$\eta_g=B\sqrt{T/T_0}$ 描述，其中 $A,B$ 的单位为 $\mathrm{Pa\,s}$，$E_a$ 为摩尔活化能，单位为 $\mathrm{J\,mol^{-1}}$，三者均为正。各过程按稳定平衡支取值，相共存由两相化学势相等确定。
+\begin{enumerate}
+\item 在 $0<p<p_c$ 下定压升温并发生汽化的过程中，分析黏度和摩尔熵随温度的变化，其中 $p_c$ 为临界压强。
+\item 求 $Y=\eta/S_m$ 在两单相区内的温度导数及汽化处两侧值的比，给出气相中 $Y$ 随温度上升的条件。
+\item 求单相声速 $c(T;p)$，分别讨论 $p<p_c$、$p=p_c$、$p>p_c$，画出示意图并说明声速与相变的关系。两相共存时分别给出两侧单相声速。
+\end{enumerate}
 \begin{solution}
-液体可近似采用经验规律
+\begin{enumerate}
+\item 在定压升温、热容为正的稳定单相内，$\dd S_m/\dd T=C_{p,m}/T>0$。
+汽化时熵跃变为 $S_{m,g}-S_{m,l}=L_m/T_B$。
+由给定黏度关系，液相黏度随温度升高而降低，气相黏度随温度升高而增大。两相黏度的跃变由 $A,B,E_a$ 及汽化温度共同确定。
+\item 令 $Y=\eta/S_m$，则在上述近似且 $S_m>0$ 时
 \[
-\eta_l(T)=A\exp\left(\frac{E}{RT}\right),
+\frac{\dd Y_l}{\dd T}
+=-Y_l\left(\frac{E_a}{RT^2}+\frac{C_{p,m,l}}{TS_{m,l}}\right)<0,
+\qquad
+\frac{\dd Y_g}{\dd T}
+=Y_g\left(\frac{1}{2T}-\frac{C_{p,m,g}}{TS_{m,g}}\right).
 \]
-故温度升高时液体黏度显著降低。气体可近似用稀薄气体规律
+因此液相中的比值下降，而气相中上升的条件为 $S_{m,g}>2C_{p,m,g}$。
+相变处两侧比值之比为
 \[
-\eta_g(T)\propto \sqrt T,
+\frac{Y_g}{Y_l}=\frac{\eta_g}{\eta_l}\frac{S_{m,l}}{S_{m,l}+L_m/T_B}.
 \]
-故气体黏度随温度缓慢增大。摩尔熵随温度升高而增加，并在沸点处因潜热发生跃增
+定压热容也须由同一模型计算。对状态方程取定压微分，得
 \[
-\Delta S_m=\frac{L_m}{T_B}.
+\left(\frac{\partial v}{\partial T}\right)_p
+=\frac{R/(v-b)}{RT/(v-b)^2-2a/v^3}.
 \]
-因此从液相到气相时，$\eta/S_m$ 一般随温度先下降，在液气相变处明显降低或出现尖锐极小，进入气相后由于 $\eta_g\sim\sqrt T$ 而 $S_m$ 只对数式增加，$\eta/S_m$ 可缓慢上升。这个低谷反映了从强耦合液体相到弱耦合气体相的转变。
-
-范德瓦尔斯方程写为
+把它代入题设熵的微分
+$\dd S_m=C_{V,m}\dd T/T+R\dd v/(v-b)$，再用 $C_{p,m}=T(\partial S_m/\partial T)_p$，得到
 \[
-p=\frac{RT}{v-b}-\frac{a}{v^2},
+C_{p,m}=C_{V,m}+\frac{TR^2/(v-b)^2}{RT/(v-b)^2-2a/v^3}.
 \]
-其中 $v$ 为摩尔体积。取摩尔定容热容 $C_V$ 近似为常数，熵微分给出
+分母在等温机械稳定单相中为正。
+\item 定熵时 $\partial T/\partial v=-RT/[C_{V,m}(v-b)]$，故
 \[
-dS_m=C_V\frac{dT}{T}+R\frac{dv}{v-b}.
+\left(\frac{\partial p}{\partial v}\right)_{S_m}
+=-\left(1+\frac{R}{C_{V,m}}\right)\frac{RT}{(v-b)^2}+\frac{2a}{v^3}.
 \]
-绝热条件 $dS_m=0$ 下
+由 $\rho=M_m/v$ 得单相声速
 \[
-\left(\frac{\partial T}{\partial v}\right)_S=-\frac{RT}{C_V(v-b)}.
+\boxed{c^2(T;p)=\frac{v(T;p)^2}{M_m}
+\left[\left(1+\frac{R}{C_{V,m}}\right)\frac{RT}{(v(T;p)-b)^2}-\frac{2a}{v(T;p)^3}\right]}.
 \]
-于是
+各压力下的 $v(T;p)>b$ 由
 \[
-\left(\frac{\partial p}{\partial v}\right)_S
-=-\frac{RT}{(v-b)^2}+\frac{2a}{v^3}
-+\frac{R}{v-b}\left(\frac{\partial T}{\partial v}\right)_S
-=-\gamma\frac{RT}{(v-b)^2}+\frac{2a}{v^3},
+pv^3-(pb+RT)v^2+av-ab=0
 \]
-其中 $\gamma=1+R/C_V$。若摩尔质量为 $M_m$，声速平方为
+求出，并选吉布斯自由能最低且 $(\partial p/\partial v)_T<0$ 的稳定根。
+临界参数为 $p_c=a/(27b^2)$、$T_c=8a/(27Rb)$、$v_c=3b$。
+当 $p>p_c$ 时稳定根单值，声速连续变化；$p=p_c$ 时体积响应奇异，但在本题有限
+$C_{V,m}$ 的模型中
 \[
-c^2=\left(\frac{\partial p}{\partial \rho}\right)_S
-=-\frac{v^2}{M_m}\left(\frac{\partial p}{\partial v}\right)_S
-=\frac{v^2}{M_m}\left[\gamma\frac{RT}{(v-b)^2}-\frac{2a}{v^3}\right].
+\boxed{c_c^2=\frac{2aR}{3bM_mC_{V,m}}>0},
 \]
-这里 $v=v(T;p)$ 由范德瓦尔斯方程确定。临界参量为
+不能将等温压缩性的发散直接解释为绝热声速为零。
+当 $0<p<p_c$ 时，汽化温度及两端体积由同压和等化学势确定。由麦克斯韦条件 $\int_{v_l}^{v_g}[p(v,T_B)-p]\dd v=0$ 积分，得到
 \[
-p_c=\frac{a}{27b^2},\qquad T_c=\frac{8a}{27Rb},\qquad v_c=3b.
+p(v_g-v_l)=RT_B\ln\frac{v_g-b}{v_l-b}+a\left(\frac{1}{v_g}-\frac{1}{v_l}\right).
 \]
-当 $p>p_c$ 时只有单一稳定支，$c(T)$ 随 $T$ 平滑变化；当 $p=p_c$ 时在临界点附近出现显著软化或极小；当 $p<p_c$ 时存在气液共存，$v$ 在沸点处从液相支跳到气相支，因而 $c(T)$ 也出现跳变或尖锐异常。故声速能反映压缩性和相变时的力学软化，是表征相变的量。
+把 $v_l,v_g$ 分别代入声速式得到两侧单相声速；混合两相中的传播还依赖相变松弛，不能直接用范德瓦耳斯方程的不稳定支代替。
+图中横坐标为 $T/T_c$，纵坐标为无量纲声速 $\widetilde c=c\sqrt{M_mb/a}$；三图分别固定 $p/p_c$。曲线由上述三次方程和共存条件数值求解。
+\pyfig[0.97\linewidth]{figures/热学-EX-免修考-19秋-fig01.pdf}{取 $C_{V,m}=3R/2$；虚线连接共存两侧单相值，不表示两相声速。}
+声速测量反映定熵压缩性，临界异常和两相两侧的突变可作为相变的依据。
+\end{enumerate}
 \end{solution}
 \end{question}
 

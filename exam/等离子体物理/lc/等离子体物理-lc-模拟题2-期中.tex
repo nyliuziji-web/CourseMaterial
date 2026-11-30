@@ -1,0 +1,166 @@
+\heading{等离子体物理-lc-模拟题2-期中}
+
+\begin{question}
+一维弱电离等离子体处于准中性扩散阶段，$n_e(x,t)\simeq n_i(x,t)=n(x,t)>0$，两种粒子均单价。电子、离子迁移率 $\mu_e,\mu_i>0$ 定义为速度对电场大小的比例，扩散系数为 $D_e,D_i>0$。粒子通量为 $\Gamma_e=-\mu_enE-D_e\partial_xn$、$\Gamma_i=\mu_inE-D_i\partial_xn$。没有外加电流，边界不积累电荷。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 由双极条件求自洽电场。
+\item 求公共粒子通量与双极扩散系数。
+\item 若满足爱因斯坦关系 $D_s=\mu_s\kB T_s/e$，且 $\mu_e\gg\mu_i$，求主导结果并解释温度作用。
+\item 在区间 $0<x<L$ 上取吸收边界 $n(0,t)=n(L,t)=0$、初始 $n(x,0)=n_a\sin(\pi x/L)$，$n_a>0$。求模型内的密度与损失时间，并指出边界附近的适用限制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 零电流为 $e(\Gamma_i-\Gamma_e)=0$，所以 $(\mu_e+\mu_i)nE=(D_i-D_e)\partial_xn$，
+\[
+E=\frac{D_i-D_e}{\mu_e+\mu_i}\partial_x\ln n.
+\]
+\item 代入离子通量，$\Gamma=-D_A\partial_xn$，其中
+\[
+D_A=\frac{\mu_iD_e+\mu_eD_i}{\mu_e+\mu_i}>0.
+\]
+连续方程为 $\partial_tn=D_A\partial_x^2n$。
+\item $D_A=\mu_e\mu_i \kB (T_e+T_i)/[e(\mu_e+\mu_i)]\simeq\mu_i \kB (T_e+T_i)/e$。因此慢离子迁移率控制总体扩散，但电子温度通过自洽电场贡献离子的有效驱动力。
+\item 该初态就是最低拉普拉斯本征函数，故 $n=n_a\sin(\pi x/L)\ee^{-D_A\pi^2t/L^2}$，总粒子数的指数损失时间为 $\tau_D=L^2/(\pi^2D_A)$。零密度边界处 $\partial_x\ln n$ 发散，准中性近似失效；此有效边界须与真实鞘层匹配。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$、正电荷 $q>0$ 的磁化粒子沿缓变磁通管运动，磁场大小 $B(s)$ 与静电势 $\phi(s)$ 只依赖沿磁力线弧长 $s$。入口 $s=0$ 处 $B=B_0>0,\phi=0$，粒子总速率 $v_0>0$，俯仰角 $0\leq\alpha_0\leq\pi/2$，初始平行速度非负。磁矩 $\mu=mv_\perp^2/(2B)$ 绝热守恒。
+
+\begin{enumerate}
+\item 写出能量不变量并求沿程平行速度平方。
+\item 仅有磁镜、$\phi=0$ 且最大磁场 $B_m>B_0$ 时，求反射与通过条件。
+\item 若磁场和电势在同一点达到最大值 $B_m$、$\phi_m\geq0$，求新的损失锥条件，分支讨论所有角度均不能穿越的情况。
+\item 对入口朝向磁镜的各向同性速度方向分布，求仅有磁镜时的通过粒子比例；区分按粒子数与按入射通量加权。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 静态磁力不做功，$mv_\parallel^2/2+\mu B+q\phi=mv_0^2/2$。入口 $\mu=mv_0^2\sin^2\alpha_0/(2B_0)$，所以
+\[
+v_\parallel^2(s)=v_0^2\left[1-\frac{B(s)}{B_0}\sin^2\alpha_0\right]-\frac{2q\phi(s)}{m}.
+\]
+转向点为右端首次达到零的位置。
+\item 通过整个磁镜需 $\sin^2\alpha_0<B_0/B_m$；大于该值时中途反射。临界等号在最高场点平行速度为零，属于分界而非有有限通过速度的轨道。镜比 $R_m=B_m/B_0$ 给损失锥半角 $\alpha_c=\arcsin R_m^{-1/2}$。
+\item 此时 $\mu B+q\phi$ 的最大值也在指定点，通过条件为
+\[
+\sin^2\alpha_0<\frac{1}{R_m}\left(1-\frac{2q\phi_m}{mv_0^2}\right).
+\]
+若 $2q\phi_m\geq mv_0^2$，所有入口角都不能以非零平行速度越过势垒；严格小于时右边在 $(0,1)$，定义新的损失锥。等号须按有效势顶的临界轨道处理，不能一概算作有限时反射。
+\item 朝向半球的均匀立体角测度为 $\sin\alpha\dd\alpha$，通过粒子比例为 $\int_0^{\alpha_c}\sin\alpha\dd\alpha=1-\cos\alpha_c=1-\sqrt{1-1/R_m}$。穿过入口平面的通量还带法向速度 $v_0\cos\alpha$ 权重，归一化后比例为 $2\int_0^{\alpha_c}\sin\alpha\cos\alpha\dd\alpha=1/R_m$，两者不是同一统计。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+均匀冷电子--单价离子等离子体的两组分数密度均为 $n_0$，背景磁场 $B_0\hat{\mathbf{z}}$，$B_0>0$。考虑 $k\hat{\mathbf{x}}$ 方向的静电波，$k>0$，采用 $kc\gg|\omega|$，无碰撞、无压强。记 $q_e=-e,q_i=e$，$\Omega_s=q_sB_0/m_s$ 为有符号回旋频率，$\omega_{ps}^2=n_0q_s^2/(\epsilon_0m_s)$。
+$e>0$ 为元电荷。扰动取 $\exp[\ii(kx-\omega t)]$，物理场取实部。
+\begin{enumerate}
+\item 求每个组分沿电场方向的速度响应。
+\item 结合连续与泊松方程求静电介电函数。
+\item 将色散关系写成关于 $X=\omega^2$ 的二次方程，求两条正频支。
+\item 在 $m_i\gg m_e$ 下，写出高频与低频支的物理尺度，并指出何时可以固定离子背景。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 分量方程为 $-\ii\omega u_{sx}=q_sE_x/m_s+\Omega_su_{sy}$、$-\ii\omega u_{sy}=-\Omega_su_{sx}$。第二式给 $u_{sy}=-\ii\Omega_su_{sx}/\omega$，所以
+\[
+u_{sx}=\frac{\ii q_s\omega}{m_s(\omega^2-\Omega_s^2)}E_x.
+\]
+这里保留有符号 $\Omega_s$，电子与离子横向运动旋向相反。
+\item 连续方程给 $n_{s1}=kn_0u_{sx}/\omega$。代入 $\ii kE_x=\sum_sq_sn_{s1}/\epsilon_0$，非零电场要求
+\[
+\epsilon_L(\omega)=1-\frac{\omega_{pe}^2}{\omega^2-\Omega_e^2}
+-\frac{\omega_{pi}^2}{\omega^2-\Omega_i^2}=0.
+\]
+推导在非共振分母处进行，乘开分母后须检查没有把极点当作根。
+\item 令 $A=\Omega_e^2+\Omega_i^2+\omega_{pe}^2+\omega_{pi}^2$、$B=\Omega_e^2\Omega_i^2+\omega_{pe}^2\Omega_i^2+\omega_{pi}^2\Omega_e^2$，则 $X^2-AX+B=0$，
+\[
+\omega_\pm^2=\frac{A\pm\sqrt{A^2-4B}}{2}.
+\]
+若 $\Omega_e^2\ne\Omega_i^2$，在两个回旋极点之间与较大极点以上，$\epsilon_L$ 对 $X$ 的导数
+\[
+\frac{\dd\epsilon_L}{\dd X}
+=\frac{\omega_{pe}^2}{(X-\Omega_e^2)^2}
++\frac{\omega_{pi}^2}{(X-\Omega_i^2)^2}>0
+\]
+均为正；结合各端的极限可知两区间各有唯一根，均为正且不在极点上。若 $\Omega_e^2=\Omega_i^2=\Omega_c^2$，原介电函数仅有电场波支
+$X=\Omega_c^2+\omega_{pe}^2+\omega_{pi}^2$；二次式的另根 $X=\Omega_c^2$ 是乘分母产生的伪根。
+
+\item 高根近似 $\omega_+^2\simeq\Omega_e^2+\omega_{pe}^2$，为上混杂频率。低频区若 $\Omega_i^2\ll\omega_-^2\ll\Omega_e^2$，则
+\[
+\omega_-^2\simeq\frac{\omega_{pi}^2}{1+\omega_{pe}^2/\Omega_e^2},
+\]
+是相应下混杂近似；若这些不等式不满足，应使用精确二次根。固定离子只适用于其惯性响应对所选高频支很小的条件，不能采用固定离子近似讨论下混杂支。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{13\baselineskip}\fi
+\begin{question}
+均匀、无外部功率和粒子损失的等离子体中，电子与单价离子各自已热化为麦克斯韦分布，密度均为 $n_0$。温度为 $T_e(t),T_i(t)>0$。能量交换模型为
+$\tfrac{3}{2}n_0\kB \dot T_e=-A(T_e-T_i)$、$\tfrac{3}{2}n_0\kB \dot T_i=A(T_e-T_i)$，$A>0$ 为常数，单位 $\mathrm{W\,m^{-3}K^{-1}}$。
+
+\begin{enumerate}
+\item 求能量不变量和共同最终温度。
+\item 精确求两温度随时间演化。
+\item 从理想气体熵微分 $\dd s_s=(3/2)n_0\kB \dd T_s/T_s$ 求总熵产生率，证明非负。
+\item 解释各自麦克斯韦分布是否要求 $T_e=T_i$，以及何种时间尺度层次使本模型成立。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 相加得 $\partial_t(T_e+T_i)=0$。记初温为 $T_{e0},T_{i0}$，最终共同温度 $T_f=(T_{e0}+T_{i0})/2$；总热能密度 $3n_0\kB T_f$ 守恒。
+\item 温差 $\Delta T=T_e-T_i$ 满足 $\partial_t\Delta T=-4A\Delta T/(3n_0\kB)$。定义 $\tau_E=3n_0\kB/(4A)$，则
+\[
+T_e=T_f+\frac{T_{e0}-T_{i0}}{2}\ee^{-t/\tau_E},\quad
+T_i=T_f-\frac{T_{e0}-T_{i0}}{2}\ee^{-t/\tau_E}.
+\]
+\item $s=s_e+s_i$ 为单位体积熵。代入温度方程，
+\[
+\dot s=-\frac{A(T_e-T_i)}{T_e}+\frac{A(T_e-T_i)}{T_i}
+=\frac{A(T_e-T_i)^2}{T_eT_i}\geq0.
+\]
+
+\item 同种碰撞先各自热化，跨种碰撞再使温度相等。须同种热化时间 $\ll\tau_E$，研究时段远短于宏观输运、加热时间；且该温区内 $A$ 变化很小，否则应恢复 $A(T_e,T_i)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\clearpage\fi
+\begin{question}
+均匀理想磁流体的平衡为 $\rho_0>0,p_0>0,\mathbf{B}_0=B_0\hat{\mathbf{z}}$、零流速。压强闭合 $p_1=c_s^2\rho_1$，$c_s>0$ 为常声速；波矢 $\mathbf{k}=(k_\perp,0,k_\parallel)$，$k=|\mathbf{k}|>0$。忽略电阻、黏性和位移电流，$B_0>0$，$v_A=B_0/\sqrt{\mu_0\rho_0}$。
+扰动取 $\exp[\ii(\mathbf{k}\cdot\mathbf{r}-\omega t)]$，物理场取实部。
+\begin{enumerate}
+\item 写线性连续、动量、感应方程并消去密度和磁扰动。
+\item 求独立的剪切极化分支。
+\item 在 $xz$ 平面给出二阶系数矩阵，求快、慢磁声速度。
+\item 讨论平行与垂直传播极限，保留零频支与简并。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 傅里叶方程为 $\omega\rho_1=\rho_0\mathbf{k}\cdot\mathbf{v}$、$-\ii\omega\rho_0\mathbf{v}=-\ii\mathbf{k}p_1+(\ii\mathbf{k}\times\mathbf{b})\times\mathbf{B}_0/\mu_0$、$-\ii\omega\mathbf{b}=\ii\mathbf{k}\times(\mathbf{v}\times\mathbf{B}_0)$。对 $\omega\ne0$，
+\[
+\rho_1=\rho_0\mathbf{k}\cdot\mathbf{v}/\omega,\qquad
+\mathbf{b}=[\mathbf{B}_0(\mathbf{k}\cdot\mathbf{v})-(\mathbf{k}\cdot\mathbf{B}_0)\mathbf{v}]/\omega.
+\]
+这些表达同时满足 $\mathbf{k}\cdot\mathbf{b}=0$。
+\item 取 $\mathbf{v}=v_y\hat{\mathbf{y}}$，密度扰动为零，感应给 $b_y=-k_\parallel B_0v_y/\omega$。动量式化为 $\omega^2=k_\parallel^2v_A^2$，是剪切阿尔芬支；它只受沿磁力线的张力恢复。
+\item 对 $(v_x,v_z)$，
+\[
+\begin{pmatrix}\omega^2-v_A^2k^2-c_s^2k_\perp^2&-c_s^2k_\perp k_\parallel\\
+-c_s^2k_\perp k_\parallel&\omega^2-c_s^2k_\parallel^2\end{pmatrix}
+\begin{pmatrix}v_x\\v_z\end{pmatrix}=0.
+\]
+行列式给 $\omega^4-k^2(v_A^2+c_s^2)\omega^2+k^2k_\parallel^2v_A^2c_s^2=0$。令 $\cos\theta=k_\parallel/k$，相速度平方为
+\[
+v_{f,s}^2=\frac{v_A^2+c_s^2\pm\sqrt{(v_A^2+c_s^2)^2-4v_A^2c_s^2\cos^2\theta}}{2}.
+\]
+\item 平行传播的快、慢速度为 $\max(v_A,c_s)$、$\min(v_A,c_s)$，横磁支与剪切支简并；$v_A=c_s$ 时三支同速。垂直传播快支速度 $\sqrt{v_A^2+c_s^2}$，另两支为零频。对 $\mathbf{k}=k\hat{\mathbf{x}}$，直接在原线性方程中置 $\omega=0$，得到
+\[
+v_x=b_x=0,\qquad c_s^2\rho_1+\frac{B_0b_z}{\mu_0}=0.
+\]
+其余 $v_y,v_z,b_y$ 可为任意静态振幅，$\rho_1,b_z$ 则形成总压强平衡的静态扰动。这些零频解不能用含 $1/\omega$ 的消元式求取。
+\end{enumerate}
+\end{solution}
+\end{question}

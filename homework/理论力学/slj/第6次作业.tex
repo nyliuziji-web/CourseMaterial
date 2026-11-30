@@ -1,392 +1,333 @@
-\heading{理论力学-第6次作业}
-
-
+\heading{第6次作业}
 
 \begin{question}
-一弹性系数为 \(k\) 的弦原长为 \(L_0\)，现在于弹性限度内将其拉伸至 \(L>L_0\)，并在此长度时将两端固定。这时弦线的线密度为 \(\mu\)。求该体系横振动的 Lagrange 密度，再求其运动方程，并根据运动方程求出体系中的振动传播速度 \(v\)。如果密度 \(\mu\) 是位置的函数，则运动方程如何？
+一整根弦的伸长劲度系数为 \(k>0\)，原长为 \(L_0>0\)，现在于弹性限度内将其拉伸至 \(L>L_0\)，并在此长度时将两端固定。这时弦线的线密度为 \(\mu>0\)。忽略弯曲刚度、重力引起的下垂和耗散，只保留小斜率横振动的线性近似。求横振动的拉格朗日密度、运动方程和传播速度 $v$。若线密度为光滑正函数 $\mu(x)$，求相应运动方程。
 \begin{solution}
-设横振动位移为 \(y(x,t)\)。取一段微元 \(\ddx\)，其动能为
+取拉伸后平衡位置 $x\in[0,L]$ 为坐标，横位移为 $y(x,t)$，$s$ 为弦的实际弧长。
+平衡张力 $T_0=k(L-L_0)$。
+在小斜率 $|y_x|\ll1$ 下，弧长增量为 $\dd s-\dd x=\tfrac{1}{2}y_x^2\dd x$，
+因此保留振动的二次项后
 \[
-\dd{T}=\frac12\mu\,\dot y^2\,\dd{x} .
+\boxed{\mathcal{L}=\frac{\mu}{2} y_t^2-\frac{T_0}{2}y_x^2}.
 \]
-弦已拉伸至 \(L\)，张力 \(T_0=k(L-L_0)\)（近似常数）。横振动使线元从 \(\ddx\) 伸长为
+增量张力对这一线性横振动方程的贡献属于更高阶。欧拉--拉格朗日方程给出
 \[
-\dd{s}=\sqrt{\dd{x}^2+\dd{y}^2}\approx\dd{x}\!\left(1+\frac12 y_x^2\right),
+\boxed{\mu y_{tt}-T_0y_{xx}=0},\qquad
+ y(0,t)=y(L,t)=0,
+\qquad\boxed{v=\sqrt{\frac{k(L-L_0)}{\mu}}}.
 \]
-张力所做的功（势能）为
+若平衡线密度为 $\mu(x)$ 而张力仍为常数，则
 \[
-\dd{U}=T_0(\dd{s}-\dd{x})=\frac12 T_0 y_x^2\,\dd{x} .
+\boxed{\mu(x)y_{tt}=T_0y_{xx}}.
 \]
-故 Lagrange 密度为
-\[
-\mathcal L=\frac12\mu\,\dot y^2-\frac12 T_0 y_x^2 .
-\]
-Euler--Lagrange 方程
-\[
-\frac{\partial}{\partial t}\frac{\partial\mathcal L}{\partial\dot y}
-+\frac{\partial}{\partial x}\frac{\partial\mathcal L}{\partial y_x}=0
-\]
-给出
-\[
-\mu\,\ddot y-T_0 y_{xx}=0\quad\Longrightarrow\quad
-\ddot y=v^2 y_{xx},\qquad
-v=\sqrt{\frac{T_0}{\mu}}=\sqrt{\frac{k(L-L_0)}{\mu}} .
-\]
-若 \(\mu=\mu(x)\)，则动能密度变为 \(\frac12\mu(x)\dot y^2\)，运动方程为
-\[
-\mu(x)\,\ddot y=T_0 y_{xx}.
-\]
+$\mu$ 只出现在惯性项中，不会产生 $\mu'(x)y_x$ 项。
+局部传播速度为 $\sqrt{T_0/\mu(x)}$，但一般不能再用一个常数速度的平移波表示全局解。
 \end{solution}
 \end{question}
 
 \begin{question}
-以 Hamilton 形式描述空气内的声振动场，并求出相应的 Hamilton 运动方程。
+忽略黏性与热传导，保留声扰动的一阶运动方程。
+考虑均匀、无背景流空气中的小振幅无旋声波。设平衡密度为 $\rho_0>0$，绝热体积模量为 $K>0$。以速度势为场变量，用哈密顿形式描述该声场并求其运动方程；场在无穷远充分衰减，或取周期边界条件。
 \begin{solution}
-引入速度势 \(\phi\)，满足 \(\boldsymbol v=-\nabla\phi\)。空气质量密度为 \(\rho_0\)，体积模量为 \(\kappa\)，声速 \(v=\sqrt{\kappa/\rho_0}\)。Lagrange 密度可取为
+令 $c_s=\sqrt{K/\rho_0}$ 为声速，$\mathbf{v}$ 为流体速度，取速度势 $\phi$（单位 $\mathrm{m^2\,s^{-1}}$），使 $\mathbf{v}=-\nabla\phi$。记声压为 $p'$、密度扰动为 $\rho'$，满足 $|\rho'|\ll\rho_0$、$|\mathbf{v}|\ll c_s$。
+线性欧拉方程给出 $\nabla(p'-\rho_0\dot\phi)=0$。借 $\phi$ 可加时间函数的自由度取 $p'=\rho_0\dot\phi$，故 $\rho'=p'/c_s^2$。与声能密度一致的拉氏密度为
 \[
-\mathcal L=\frac12\rho_0\bigl(\dot\phi^2-v^2(\nabla\phi)^2\bigr).
+\mathcal{L}=\frac{\rho_0}{2c_s^2}\dot\phi^2-\frac{\rho_0}{2}|\nabla\phi|^2.
 \]
-正则动量密度
+正则动量密度及哈密顿密度为
 \[
-\pi=\frac{\partial\mathcal L}{\partial\dot\phi}=\rho_0\dot\phi .
+\pi=\frac{\rho_0}{c_s^2}\dot\phi=\rho',\qquad
+\boxed{\mathcal{H}=\frac{c_s^2\pi^2}{2\rho_0}+\frac{\rho_0}{2}|\nabla\phi|^2}
+=\frac{p'^2}{2K}+\frac{\rho_0v^2}{2}.
 \]
-Hamilton 密度为
+令 $H=\int\mathcal{H}\dd^3x$。对梯度项分部积分，边界项在题设条件下消失，故
 \[
-\mathcal H=\pi\dot\phi-\mathcal L
-=\frac{1}{2\rho_0}\pi^2+\frac12\rho_0 v^2(\nabla\phi)^2 .
+\delta H=\int\left(\frac{c_s^2}{\rho_0}\pi\,\delta\pi
+-\rho_0\nabla^2\phi\,\delta\phi\right)\dd^3x.
 \]
-Hamilton 场方程
+哈密顿场方程为
 \[
-\begin{aligned}
-\dot\phi &= \frac{\delta H}{\delta\pi}= \frac{\pi}{\rho_0},\\
-\dot\pi &= -\frac{\delta H}{\delta\phi}= \rho_0 v^2\nabla^2\phi .
-\end{aligned}
+\boxed{\dot\phi=\frac{\delta H}{\delta\pi}=\frac{c_s^2}{\rho_0}\pi,
+\qquad\dot\pi=-\frac{\delta H}{\delta\phi}=\rho_0\nabla^2\phi}.
 \]
-结合两式即得波动方程 \(\ddot\phi=v^2\nabla^2\phi\)。
+两式合成 $\ddot\phi=c_s^2\nabla^2\phi$；第二式也正是线性连续性方程
+$\dot\rho'+\rho_0\nabla\cdot\mathbf{v}=0$。
 \end{solution}
 \end{question}
 
 \begin{question}
-已知一体系的 \(\mathcal L=\mathcal L(\eta_\alpha,\eta_{\alpha,\mu},x^\mu)\)，并且体系的 \(\mathcal H\) 不显含 \(\eta_\alpha\)，求该体系的守恒量。
+取 $x^\mu=(ct,\mathbf{x})$；$\alpha=1,\ldots,N$ 标记实场分量，重复时空指标在 $0,1,2,3$ 上求和，$\eta_{\alpha,\mu}=\partial_\mu\eta_\alpha$。
+已知一体系的 \(\mathcal{L}=\mathcal{L}(\eta_\alpha,\eta_{\alpha,\mu},x^\mu)\)，假设关于时间导数的勒让德变换正则，得到的哈密顿密度 \(\mathcal{H}\) 不显含场值 \(\eta_\alpha\)，但可以含其空间导数。求局域守恒律，并给出无边界净通量时的积分守恒量。
 \begin{solution}
-\(\mathcal H\) 不显含 \(\eta_\alpha\) 意味着 \(\eta_\alpha\) 是循环坐标。由 Hamilton 场方程
+记正则动量密度 $\pi_\alpha=\partial\mathcal{L}/\partial\dot\eta_\alpha$。
+对于正则的时间勒让德变换，$\mathcal{H}_{\eta_\alpha}=-\mathcal{L}_{\eta_\alpha}$，
+因此题设意味着场的常量平移 $\eta_\alpha\mapsto\eta_\alpha+\epsilon_\alpha$ 是对称性。
+由于 $\mathcal{L}_{\eta_\alpha}=0$，场的欧拉--拉格朗日方程直接变为 $\partial_\mu\mathcal{L}_{\eta_{\alpha,\mu}}=0$。相应流为
 \[
-\dot\pi_\alpha =-\frac{\delta\mathcal H}{\delta\eta_\alpha}
-= -\left(\frac{\partial\mathcal H}{\partial\eta_\alpha}
--\partial_i\frac{\partial\mathcal H}{\partial(\partial_i\eta_\alpha)}\right)=0,
+j_\alpha^\mu=\frac{\partial\mathcal{L}}{\partial\eta_{\alpha,\mu}},
+\qquad\boxed{\partial_\mu j_\alpha^\mu=0}.
 \]
-故正则动量密度 \(\pi_\alpha\) 满足 \(\partial_\mu\pi_\alpha^\mu=0\)（其中 \(\pi_\alpha^\mu=\partial\mathcal L/\partial(\eta_{\alpha,\mu})\)），从而
+不能由 $\mathcal{H}_{\eta_\alpha}=0$ 断言每点的 $\dot\pi_\alpha=0$，因为哈密顿方程使用的是泛函导数：
 \[
-P_\alpha=\int\pi_\alpha^0\,\dd^3x=\int\frac{\partial\mathcal L}{\partial\dot\eta_\alpha}\,\dd^3x
+\dot\pi_\alpha=-\frac{\delta H}{\delta\eta_\alpha}
+=\partial_i\frac{\partial\mathcal{H}}{\partial(\partial_i\eta_\alpha)}.
 \]
-是守恒量（总正则动量守恒）。
+取 $x^0=ct$，有 $j_\alpha^0=c\pi_\alpha$，空间流是
+$j_\alpha^i=-\partial\mathcal{H}/\partial(\partial_i\eta_\alpha)$。
+对固定空间区域 $V$ 积分，以 $\dd\mathbf{S}$ 为外向面积元，得
+\[
+\frac{\dd}{\dd t}\int_V\pi_\alpha\dd^3x
+=-\oint_{\partial V}\mathbf{j}_\alpha\cdot\dd\mathbf{S}.
+\]
+因此无边界净通量、周期边界或无穷远通量消失时，
+$\boxed{P_\alpha=\int\pi_\alpha\dd^3x}$ 为守恒量。
 \end{solution}
 \end{question}
 
 \begin{question}
-对薛定谔场
+对质量参数 $m>0$、给定实势 $V(\mathbf{x},t)$ 的薛定谔场
 \[
-\mathcal L = -\frac{\hbar^2}{2m}\nabla\psi^*\!\cdot\!\nabla\psi
+\mathcal{L} = -\frac{\hbar^2}{2m}\nabla\psi^*\!\cdot\!\nabla\psi
 -V\psi^*\psi+\frac{\ii\hbar}{2}\bigl(\psi^*\dot\psi-\dot\psi^*\psi\bigr),
 \]
-求其 Hamilton 密度，即体系的能量密度。其中哪项是势能密度，哪项是动能密度？
+求其哈密顿密度，即体系的能量密度。其中哪项是势能密度，哪项是动能密度？
 \begin{solution}
-正则动量：
+将 $\psi,\psi^*$ 作为独立场变分，两个正则动量为
 \[
-\pi=\frac{\partial\mathcal L}{\partial\dot\psi}=\frac{\ii\hbar}{2}\psi^*,\qquad
-\pi^*=\frac{\partial\mathcal L}{\partial\dot\psi^*}=-\frac{\ii\hbar}{2}\psi .
+\pi_\psi=\frac{\ii\hbar}{2}\psi^*,\qquad
+\pi_{\psi^*}=-\frac{\ii\hbar}{2}\psi.
 \]
-Hamilton 密度：
+拉氏密度对时间导数为一次，因此这些动量之间存在约束；但其勒让德能量密度仍可直接计算。
+时间导数项恰好抵消，得到
 \[
-\begin{aligned}
-\mathcal H &=\pi\dot\psi+\pi^*\dot\psi^*-\mathcal L \\
-&=\frac{\ii\hbar}{2}(\psi^*\dot\psi-\psi\dot\psi^*)
--\Bigl[-\frac{\hbar^2}{2m}\nabla\psi^*\!\cdot\!\nabla\psi
--V\psi^*\psi+\frac{\ii\hbar}{2}(\psi^*\dot\psi-\dot\psi^*\psi)\Bigr] \\
-&=\frac{\hbar^2}{2m}\nabla\psi^*\!\cdot\!\nabla\psi+V\psi^*\psi .
-\end{aligned}
+\boxed{\mathcal{H}=\pi_\psi\dot\psi+\pi_{\psi^*}\dot\psi^*-\mathcal{L}
+=\frac{\hbar^2}{2m}|\nabla\psi|^2+V|\psi|^2}.
 \]
-其中
-\begin{itemize}
-  \item 动能密度：\(\displaystyle \frac{\hbar^2}{2m}|\nabla\psi|^2\)，
-  \item 势能密度：\(\displaystyle V|\psi|^2\)。
-\end{itemize}
+第一项是动能密度，第二项是势能密度。若 $V$ 显含时间，仍可这样定义瞬时能量，
+但总能量并不因此自动守恒。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+采用度规 $\eta^{\mu\nu}=\diag(1,-1,-1,-1)$，时空指标取 $0,1,2,3$，重复指标求和；$\partial_\mu=\partial/\partial x^\mu$、$\partial^\mu=\eta^{\mu\nu}\partial_\nu$。
+令 $x^\mu=(ct,\mathbf{x})$，达朗贝尔算符为
+$\Box=\partial_\mu\partial^\mu$。
+\begin{enumerate}
+\item 写出 $\Box$ 的时间和空间导数形式。
+\item 对质量为 $m>0$ 的自由复标量场，取 $\kappa=mc/\hbar$，
+\[
+ \mathcal{L}=\frac{\hbar c}{2}
+ \left[(\partial_\mu\varphi)^*\partial^\mu\varphi-\kappa^2|\varphi|^2\right],
+\]
+其中 $\varphi$ 的量纲为长度的倒数。分别变分 $\varphi,\varphi^*$，求场方程，并求平面波的色散关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\partial_0=c^{-1}\partial_t$，有
+\[
+ \boxed{\Box=\frac{1}{c^2}\partial_t^2-\nabla^2.}
+\]
+\item 对 $\varphi^*$ 的两类偏导为
+\[
+ \frac{\partial\mathcal{L}}{\partial(\partial_\nu\varphi^*)}
+ =\frac{\hbar c}{2}\partial^\nu\varphi,\qquad
+ \frac{\partial\mathcal{L}}{\partial\varphi^*}
+ =-\frac{\hbar c}{2}\kappa^2\varphi.
+\]
+欧拉--拉格朗日方程给出 $(\Box+\kappa^2)\varphi=0$，
+对 $\varphi$ 变分则得 $(\Box+\kappa^2)\varphi^*=0$。
+取实波矢 $\mathbf{k}$、$k=|\mathbf{k}|$。代入非零振幅平面波 $\varphi=\varphi_0\ee^{\ii(\mathbf{k}\cdot\mathbf{x}-\omega t)}$，
+\[
+ \left(-\frac{\omega^2}{c^2}+k^2+\frac{m^2c^2}{\hbar^2}\right)\varphi=0,
+ \qquad
+ \boxed{\omega^2=c^2k^2+\frac{m^2c^4}{\hbar^2}.}
+\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-在一个伪欧式四维空间内，d'Alembert 算符为
+取度规 $\eta^{\mu\nu}=\diag(1,-1,-1,-1)$，重复时空指标求和；$\partial_\mu=\partial/\partial x^\mu$、$\partial^\mu=\eta^{\mu\nu}\partial_\nu$。$\phi,\mathbf{A}$ 分别为电标势和磁矢势。
+质量为 $m>0$ 的复标量场 $\varphi$ 与给定实背景电磁势
+$A^\mu=(\phi/c,\mathbf{A})$ 作线性耦合。令 $x^\mu=(ct,\mathbf{x})$、$\kappa=mc/\hbar$，并取
 \[
-\square = \eta^{\mu\nu}\frac{\partial^2}{\partial x^\mu\partial x^\nu},
+ \begin{aligned}
+ \mathcal{L}&=\hbar c\left(\partial_\mu\varphi\partial^\mu\varphi^*
+                      -\kappa^2|\varphi|^2\right)+qcA_\mu j^\mu,\\
+ j^\mu&=\ii(\varphi\partial^\mu\varphi^*
+                    -\varphi^*\partial^\mu\varphi).
+ \end{aligned}
 \]
-这里 \(\eta^{\mu\nu}\) 是逆变度规张量。
-\begin{itemize}
-  \item[\textup{(i)}] 就迹为 \(-2\) 的度规张量（即 \(\operatorname{diag}\{+,-,-,-\}\)），求出 d'Alembert 算符的显式表示；
-  \item[\textup{(ii)}] 带电标量介子场的 Lagrange 函数密度为
-  \[
-  \mathcal L=\frac12\Bigl(\eta^{\mu\nu}\frac{\partial\varphi}{\partial x^\mu}
-  \frac{\partial\varphi^*}{\partial x^\nu}-\mu_0^2\varphi\varphi^*\Bigr),
-  \]
-  证明相应的场方程之一为 \((\square+\mu_0^2)\varphi=0\)；再证明，根据 (i) 的结论，这一方程实际上与 \(\eta^{\mu\nu}\) 取迹为 \(+2\) 时（即 \(\operatorname{diag}\{-,+,+,+\}\)）得到的方程 \((\square-\mu_0^2)\varphi=0\) 是一致的。
-\end{itemize}
+其中 $q$ 为电荷常数，$\varphi$ 的量纲为长度的倒数；模型不包含二次于 $A_\mu$ 的耦合项。
+求 $\varphi$ 与 $\varphi^*$ 的场方程，以及整体相位对称性对应的守恒流；在空间边界无净通量时，写出积分守恒量。
 \begin{solution}
-\begin{itemize}
-  \item[\textup{(i)}] 对 \(\eta^{\mu\nu}=\operatorname{diag}\{+,-,-,-\}\)，
-  \[
-  \square = \eta^{\mu\nu}\partial_\mu\partial_\nu
-  =\frac{\partial^2}{\partial t^2}-\frac{\partial^2}{\partial x^2}
-  -\frac{\partial^2}{\partial y^2}-\frac{\partial^2}{\partial z^2}
-  =\frac{\partial^2}{\partial t^2}-\nabla^2 .
-  \]
+对 $\varphi^*$ 的偏导数为
+\[
+ \mathcal{L}_{\partial_\mu\varphi^*}
+ =\hbar c\partial^\mu\varphi+\ii qcA^\mu\varphi,\qquad
+ \mathcal{L}_{\varphi^*}
+ =-\hbar c\kappa^2\varphi-\ii qcA^\mu\partial_\mu\varphi.
+\]
+对第一式取散度并代入欧拉--拉格朗日方程，约去 $\hbar c$，得
+\[
+ \boxed{(\Box+\kappa^2)\varphi
+ +\frac{\ii q}{\hbar}\left[2A^\mu\partial_\mu\varphi
+                        +(\partial_\mu A^\mu)\varphi\right]=0.}
+\]
+对 $\varphi$ 变分给出共轭方程
+\[
+ \boxed{(\Box+\kappa^2)\varphi^*
+ -\frac{\ii q}{\hbar}\left[2A^\mu\partial_\mu\varphi^*
+                        +(\partial_\mu A^\mu)\varphi^*\right]=0.}
+\]
+整体相位变化 $\delta\varphi=\ii\epsilon\varphi$、
+$\delta\varphi^*=-\ii\epsilon\varphi^*$ 保持 $\mathcal{L}$ 不变。
+将诺特流除以常数 $\hbar c$，得到
+\begin{align*}
+ J^\mu
+ &=\frac{1}{\hbar c}
+ \left[\mathcal{L}_{\partial_\mu\varphi}(\ii\varphi)
+       -\mathcal{L}_{\partial_\mu\varphi^*}(\ii\varphi^*)\right]\\
+ &=\ii(\varphi\partial^\mu\varphi^*
+                -\varphi^*\partial^\mu\varphi)
+   +\frac{2q}{\hbar}A^\mu|\varphi|^2.
+\end{align*}
+由两场方程分别乘 $\varphi^*$、$\varphi$ 后相减，
+\[
+ \partial_\mu j^\mu
+ =-\frac{2q}{\hbar}\partial_\mu(A^\mu|\varphi|^2),
+ \qquad \boxed{\partial_\mu J^\mu=0.}
+\]
+对固定区域 $V$ 积分，以 $\dd\mathbf{S}$ 为外向面积元，得
+\[
+ \frac{\dd}{\dd t}\int_V J^0\,\dd^3x
+ =-c\oint_{\partial V}\mathbf{J}\cdot\dd\mathbf{S}.
+\]
+所以边界净通量为零时，$N=\int_VJ^0\,\dd^3x$ 守恒；
+守恒流包含背景场项，$j^\mu$ 本身一般不守恒。
+\end{solution}
+\end{question}
 
-  \item[\textup{(ii)}] 对 \(\varphi^*\) 变分的 Euler--Lagrange 方程
-  \[
-  \partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\varphi^*)}
-  -\frac{\partial\mathcal L}{\partial\varphi^*}=0
-  \]
-  给出
-  \[
-  \frac12\eta^{\mu\nu}\partial_\mu\partial_\nu\varphi+\frac12\mu_0^2\varphi=0
-  \;\Longrightarrow\; (\square+\mu_0^2)\varphi=0 .
-  \]
-  若改用迹为 \(+2\) 的度规 \(g^{\mu\nu}=\operatorname{diag}\{-,+,+,+\}\)，则 Lagrange 密度写作
-  \[
-  \mathcal L=\frac12\Bigl(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi^*
-  +\mu_0^2\varphi\varphi^*\Bigr).
-  \]
-  场方程变为
-  \[
-  g^{\mu\nu}\partial_\mu\partial_\nu\varphi-\mu_0^2\varphi=0 .
-  \]
-  而 \(g^{\mu\nu}\partial_\mu\partial_\nu=-\partial_t^2+\nabla^2=-\square\)，代入得
-  \[
-  -\square\varphi-\mu_0^2\varphi=0\;\Longrightarrow\;(\square+\mu_0^2)\varphi=0,
-  \]
-  与前一形式完全相同，故两者一致。
-\end{itemize}
+\ifShowSolutions\else\Needspace{25\baselineskip}\fi
+\begin{question}
+$\mathcal{V}$ 为具有分段光滑边界的四维时空区域，$\alpha=1,\ldots,N$ 标记实场分量，重复时空指标在 $0,1,2,3$ 上求和；逗号后指标表示坐标偏导。
+令 $x^0=ct$、$S=c^{-1}\int_{\mathcal{V}}\mathcal{L}\,\dd^4x$。假设哈密顿原理中的拉格朗日密度是场量 \(\eta_\alpha\) 及其一、二阶导数的函数
+\[
+\mathcal{L} = \mathcal{L}(\eta_\alpha,\eta_{\alpha,\mu},\eta_{\alpha,\mu\nu},x^\mu),
+\]
+取区域内部的紧支撑变分，或在边界同时固定场值及全部一阶导数。求对应的场方程，并写出一般变分的边界项。
+\begin{solution}
+记 $A_\alpha^\mu=\partial\mathcal{L}/\partial\eta_{\alpha,\mu}$、
+$B_\alpha^{\mu\nu}=\partial\mathcal{L}/\partial\eta_{\alpha,\mu\nu}$，
+其中二阶导数的指标对称，$B$ 也按相应对称约定定义。
+作用量变分为
+\[
+c\delta S=\int\left[\mathcal{L}_{\eta_\alpha}\delta\eta_\alpha
++A_\alpha^\mu\partial_\mu\delta\eta_\alpha
++B_\alpha^{\mu\nu}\partial_\mu\partial_\nu\delta\eta_\alpha\right]\dd^4x.
+\]
+对一次导数项积分分部一次，对二次导数项两次，得体积分
+\[
+\int\left[\mathcal{L}_{\eta_\alpha}-\partial_\mu A_\alpha^\mu
++\partial_\mu\partial_\nu B_\alpha^{\mu\nu}\right]\delta\eta_\alpha\dd^4x
+\]
+及边界项
+\[
+\int_{\partial\mathcal{V}}
+\left[(A_\alpha^\mu-\partial_\nu B_\alpha^{\mu\nu})\delta\eta_\alpha
++B_\alpha^{\mu\nu}\partial_\nu\delta\eta_\alpha\right]\dd\Sigma_\mu.
+\]
+其中 $\dd\Sigma_\mu$ 为有向边界面元。
+按题设消去边界项后，由变分任意性得
+\[
+\boxed{\frac{\partial\mathcal{L}}{\partial\eta_\alpha}
+-\partial_\mu\frac{\partial\mathcal{L}}{\partial\eta_{\alpha,\mu}}
++\partial_\mu\partial_\nu\frac{\partial\mathcal{L}}{\partial\eta_{\alpha,\mu\nu}}=0}.
+\]
+仅有边界上 $\delta\eta_\alpha=0$ 并不使第二类边界项消失；
+若不固定相应一阶导数，还需施加由该边界项产生的自然边界条件。
 \end{solution}
 \end{question}
 
 \begin{question}
-在标量带电介子的 Lagrange 密度
+考虑仅依赖 \(x\) 和 \(t\) 的标量场 \(\eta\)。哈密顿密度是 \(\eta\) 和正则动量密度 \(\pi\) 及其空间导数的函数：
 \[
-\mathcal L=c^2\varphi_{,\mu}\varphi^{*,\mu}-\mu_0^2c^2\varphi\varphi^*
+\mathcal{H} = \mathcal{H}(\eta,\eta_{,x},\pi,\pi_{,x},\pi_{,xx}).
 \]
-中，加上代表电磁场相互作用的项 \(j^\mu A_\mu\)。这里
-\[
-j^\mu=\ii\bigl(\varphi\varphi^{*,\mu}-\varphi^{*}\varphi^{,\mu}\bigr).
-\]
-求 \(\varphi\) 和 \(\varphi^*\) 的场方程如何，以及守恒流和守恒定理。
+取内部紧支撑变分，或采用足以消去分部积分边界项的边界条件。求相应的哈密顿运动方程。
 \begin{solution}
-相互作用后的总 Lagrange 密度为
+对总哈密顿泛函 $H=\int\mathcal{H}\dd x$，相空间作用量为
+$S=\iint(\pi\dot\eta-\mathcal{H})\dd x\dd t$。
+取时间端点场变分为零，并采用题设空间边界条件。
+将 $\delta\eta_x$ 分部积分一次，将 $\delta\pi_x,\delta\pi_{xx}$ 分别分部积分一、二次，得
 \[
-\mathcal L_{\text{int}} = c^2\varphi_{,\mu}\varphi^{*,\mu}
--\mu_0^2c^2\varphi\varphi^* + \ii A_\mu
-\bigl(\varphi\varphi^{*,\mu}-\varphi^{*}\varphi^{,\mu}\bigr).
+\delta S=\iint\left\{
+\left[-\dot\pi-\mathcal{H}_\eta+\partial_x\mathcal{H}_{\eta_x}\right]\delta\eta
++\left[\dot\eta-\mathcal{H}_\pi+\partial_x\mathcal{H}_{\pi_x}
+-\partial_x^2\mathcal{H}_{\pi_{xx}}\right]\delta\pi\right\}\dd x\dd t.
 \]
-对 \(\varphi^*\) 求变分：
+因此哈密顿运动方程是
 \[
-\frac{\partial\mathcal L}{\partial(\varphi^*_{,\mu})}=c^2\varphi^{,\mu}+\ii A^\mu\varphi,\qquad
-\frac{\partial\mathcal L}{\partial\varphi^*}=-\mu_0^2c^2\varphi-\ii A^\mu\varphi_{,\mu}.
+\boxed{\begin{aligned}
+\dot\eta&=\frac{\delta H}{\delta\pi}
+=\frac{\partial\mathcal{H}}{\partial\pi}
+-\partial_x\frac{\partial\mathcal{H}}{\partial\pi_x}
++\partial_x^2\frac{\partial\mathcal{H}}{\partial\pi_{xx}},\\
+\dot\pi&=-\frac{\delta H}{\delta\eta}
+=-\frac{\partial\mathcal{H}}{\partial\eta}
++\partial_x\frac{\partial\mathcal{H}}{\partial\eta_x}.
+\end{aligned}}
 \]
-Euler--Lagrange 方程给出
-\[
-c^2\square\varphi+\ii(\partial_\mu A^\mu)\varphi+2\ii A^\mu\partial_\mu\varphi
-+\mu_0^2c^2\varphi=0 .
-\]
-在 Lorentz 规范 \(\partial_\mu A^\mu=0\) 下简化为
-\[
-\bigl(\square+\mu_0^2\bigr)\varphi = -\frac{2\ii}{c^2}A^\mu\partial_\mu\varphi .
-\]
-类似地，对 \(\varphi\) 变分得
-\[
-\bigl(\square+\mu_0^2\bigr)\varphi^* = \frac{2\ii}{c^2}A^\mu\partial_\mu\varphi^* .
-\]
- 总 Lagrange 密度在整体 \(U(1)\) 变换 \(\varphi\to \ee^{\ii\alpha}\varphi\) 下不变，Noether 定理给出守恒流
-\[
-J^\mu = \frac{\partial\mathcal L}{\partial(\partial_\mu\varphi)}(\ii\varphi)
-+\frac{\partial\mathcal L}{\partial(\partial_\mu\varphi^*)}(-\ii\varphi^*)
-= \ii c^2\bigl(\varphi\varphi^{*,\mu}-\varphi^{*}\varphi^{,\mu}\bigr)
-+2A^\mu\varphi\varphi^* .
-\]
-满足 \(\partial_\mu J^\mu=0\)，相应的守恒定理为
-\[
-\frac{\dd}{\dd t}\int J^0\,\dd^3x = 0 .
-\]
-\end{solution}
-\end{question}
-
-\begin{question}
-假设 Hamilton 原理中的 Lagrange 密度是场量 \(\eta_\rho\) 的高阶微商的函数
-\[
-\mathcal L = \mathcal L(\eta_\alpha,\eta_{\alpha,\mu},\eta_{\alpha,\mu\nu},x^\mu),
-\]
-又假设端点处的变分为零，求对应的场方程。
-\begin{solution}
-变分 \(\delta S=0\) 给出
-\[
-\delta S = \int\Bigl(
-\frac{\partial\mathcal L}{\partial\eta_\alpha}\delta\eta_\alpha
-+\frac{\partial\mathcal L}{\partial(\eta_{\alpha,\mu})}\delta(\eta_{\alpha,\mu})
-+\frac{\partial\mathcal L}{\partial(\eta_{\alpha,\mu\nu})}\delta(\eta_{\alpha,\mu\nu})
-\Bigr)\dd^4x = 0 .
-\]
-分部积分两次处理二阶微商项：
-\[
-\int\frac{\partial\mathcal L}{\partial(\eta_{\alpha,\mu\nu})}\partial_\mu\partial_\nu(\delta\eta_\alpha)
-= \int\partial_\mu\partial_\nu\!\left(\frac{\partial\mathcal L}{\partial(\eta_{\alpha,\mu\nu})}\right)
-\delta\eta_\alpha\,\dd^4x
-+(\text{边界项}),
-\]
-边界项在端点变分为零的条件下消失。故
-\[
-\int\Bigl[
-\frac{\partial\mathcal L}{\partial\eta_\alpha}
--\partial_\mu\frac{\partial\mathcal L}{\partial(\eta_{\alpha,\mu})}
-+\partial_\mu\partial_\nu\frac{\partial\mathcal L}{\partial(\eta_{\alpha,\mu\nu})}
-\Bigr]\delta\eta_\alpha\,\dd^4x = 0 .
-\]
-由 \(\delta\eta_\alpha\) 的任意性得高阶 Euler--Lagrange 方程
-\[
-\frac{\partial\mathcal L}{\partial\eta_\alpha}
--\partial_\mu\frac{\partial\mathcal L}{\partial(\eta_{\alpha,\mu})}
-+\partial_\mu\partial_\nu\frac{\partial\mathcal L}{\partial(\eta_{\alpha,\mu\nu})}=0 .
-\]
-\end{solution}
-\end{question}
-
-\begin{question}
-考虑一标量场 \(\eta\)，为简单起见，设它仅是 \(x\) 和 \(t\) 的函数。今假设 Hamilton 密度是 \(\eta\) 和 \(\pi\) 的高阶空间微商的函数，即
-\[
-\mathcal H = \mathcal H(\eta,\eta_{,x},\pi,\pi_{,x},\pi_{,xx}).
-\]
-求相应的 Hamilton 运动方程。
-\begin{solution}
-一维标量场的 Hamilton 作用量为
-\[
-S = \int\Bigl(\pi\dot\eta-\mathcal H\Bigr)\ddx\,\ddt .
-\]
-
-对 \(\eta\) 和 \(\pi\) 独立变分。先变分 \(\eta\)：
-\[
-\delta S = \iint\Bigl(
-\pi\,\delta\dot\eta
--\frac{\partial\mathcal H}{\partial\eta}\delta\eta
--\frac{\partial\mathcal H}{\partial\eta_{,x}}\delta\eta_{,x}
-\Bigr)\ddx\,\ddt = 0 .
-\]
-
-分部积分 \(\pi\,\delta\dot\eta = -\dot\pi\,\delta\eta\)（时间端点固定），以及
-\[
-\int\frac{\partial\mathcal H}{\partial\eta_{,x}}\delta\eta_{,x}\,\ddx
-= -\int\partial_x\!\left(\frac{\partial\mathcal H}{\partial\eta_{,x}}\right)\delta\eta\,\ddx
-\]
-（空间端点固定）。故
-\[
-\dot\pi = -\frac{\delta\mathcal H}{\delta\eta}
-= -\Bigl(\frac{\partial\mathcal H}{\partial\eta}
--\partial_x\frac{\partial\mathcal H}{\partial\eta_{,x}}\Bigr).
-\]
-
-再变分 \(\pi\)：
-\[
-\delta S = \iint\Bigl(
-\dot\eta\,\delta\pi
--\frac{\partial\mathcal H}{\partial\pi}\delta\pi
--\frac{\partial\mathcal H}{\partial\pi_{,x}}\delta\pi_{,x}
--\frac{\partial\mathcal H}{\partial\pi_{,xx}}\delta\pi_{,xx}
-\Bigr)\ddx\,\ddt = 0 .
-\]
-
-分部积分空间导数项：
-\[
-\int\Bigl(
-\frac{\partial\mathcal H}{\partial\pi_{,x}}\delta\pi_{,x}
-+\frac{\partial\mathcal H}{\partial\pi_{,xx}}\delta\pi_{,xx}
-\Bigr)\ddx
-= \int\Bigl[
--\partial_x\frac{\partial\mathcal H}{\partial\pi_{,x}}
-+\partial_x^2\frac{\partial\mathcal H}{\partial\pi_{,xx}}
-\Bigr]\delta\pi\,\ddx .
-\]
-
-因此
-\[
-\dot\eta = \frac{\delta\mathcal H}{\delta\pi}
-= \frac{\partial\mathcal H}{\partial\pi}
--\partial_x\frac{\partial\mathcal H}{\partial\pi_{,x}}
-+\partial_x^2\frac{\partial\mathcal H}{\partial\pi_{,xx}} .
-\]
-
-Hamilton 运动方程为
-\[
-\boxed{\;\dot\eta = \frac{\partial\mathcal H}{\partial\pi}
--\partial_x\!\left(\frac{\partial\mathcal H}{\partial\pi_{,x}}\right)
-+\partial_x^2\!\left(\frac{\partial\mathcal H}{\partial\pi_{,xx}}\right),
-\qquad
-\dot\pi = -\frac{\partial\mathcal H}{\partial\eta}
-+\partial_x\!\left(\frac{\partial\mathcal H}{\partial\eta_{,x}}\right)
-\;\}.
+若采用有限空间端点，只固定 $\delta\pi=0$ 一般还不够，因为二次分部积分留下
+$\mathcal{H}_{\pi_{xx}}\delta\pi_x$；若 $\delta\pi_x$ 可自由变化，则可取自然边界条件 $\mathcal{H}_{\pi_{xx}}=0$；也可固定该导数使 $\delta\pi_x=0$。
 \end{solution}
 \end{question}
 
 
 \begin{question}
-根据自由电磁场的对称化应力--能量张量
+取度规 $\eta=\diag(1,-1,-1,-1)$。希腊指标取 $0,1,2,3$，拉丁指标取 $1,2,3$，重复指标求和；$\partial_\mu=\partial/\partial x^\mu$，指标由度规升降。电磁场为 $\mathbf{E}=-\nabla\phi-\partial_t\mathbf{A}$、$\mathbf{B}=\nabla\times\mathbf{A}$。
+令 $x^\mu=(ct,\mathbf{x})$、$A^\mu=(\phi/c,\mathbf{A})$、
+$F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu$。
+真空电磁场的对称应力能量张量为
 \[
-T^\mu_{\;\nu}= \frac1{\mu_0}F^{\mu\rho}F_{\nu\rho}
--\frac1{4\mu_0}\delta^\mu_{\;\nu}F^{\rho\lambda}F_{\rho\lambda}
-= \frac1{\mu_0}F^{\mu\rho}F_{\nu\rho}+\mathcal L\delta^\mu_{\;\nu},
+ T^\mu{}_{\nu}
+ =-\frac{1}{\mu_0}F^{\mu\rho}F_{\nu\rho}
+  +\frac{1}{4\mu_0}\delta^\mu{}_{\nu}F^{\rho\lambda}F_{\rho\lambda}.
 \]
-求 \(T^j_{\;0}\) 和 \(T^i_{\;j}\) 的值。这些分量的物理意义是什么？
+求 $T^j{}_{0}$ 和 $T^i{}_{j}$，并说明这些分量与能流、动量密度和麦克斯韦应力的关系。
 \begin{solution}
-采用度规 \(\eta^{\mu\nu}=\operatorname{diag}\{+,-,-,-\}\)，电磁场张量
+场张量分量满足
 \[
-F^{\mu\nu}=
-\begin{pmatrix}
-0 & -E_x & -E_y & -E_z\\
-E_x & 0 & -B_z & B_y\\
-E_y & B_z & 0 & -B_x\\
-E_z & -B_y & B_x & 0
-\end{pmatrix},
-\qquad
-F_{\mu\nu}=
-\begin{pmatrix}
-0 & E_x & E_y & E_z\\
--E_x & 0 & -B_z & B_y\\
--E_y & B_z & 0 & -B_x\\
--E_z & -B_y & B_x & 0
-\end{pmatrix}.
+ F^{0i}=-\frac{E_i}{c},\qquad F_{0i}=\frac{E_i}{c},\qquad
+ F^{ij}=-\varepsilon^{ijk}B_k,
 \]
-
-\textbf{\(T^j_{\;0}\)（\(j=1,2,3\)）：}
+所以 $F^{\rho\lambda}F_{\rho\lambda}=2(B^2-E^2/c^2)$。
+当 $j=1,2,3$ 时，
 \[
-T^j_{\;0}= \frac1{\mu_0}F^{j\rho}F_{0\rho}
-+\underbrace{\mathcal L\delta^j_{\;0}}_{=0}
-= \frac1{\mu_0}\bigl(F^{j0}F_{00}+F^{jk}F_{0k}\bigr).
+ T^j{}_0=-\frac{1}{\mu_0}F^{jk}F_{0k}
+ =\frac{1}{\mu_0c}\varepsilon^{jkl}E_kB_l
+ =\boxed{\frac{S_j}{c}},\qquad
+ \mathbf{S}=\frac{1}{\mu_0}\mathbf{E}\times\mathbf{B}.
 \]
-\(F_{00}=0\)，而 \(F^{j0}=E_j\)，\(F_{0k}=-E_k\)，\(F^{jk}=-\varepsilon^{jkl}B_l\)，故
+因此 $\mathbf{S}$ 是能流密度，而场动量密度为 $\mathbf{g}=\mathbf{S}/c^2$。
+对空间分量，利用 $\sum_k\varepsilon^{ik\ell}\varepsilon^{jkm}
+=\delta_{ij}\delta_{\ell m}-\delta_{im}\delta_{j\ell}$，得
 \[
-T^j_{\;0}= \frac1{\mu_0}(-\varepsilon^{jkl}B_l)(-E_k)
-= \frac1{\mu_0}\varepsilon^{jkl}E_kB_l = \frac1{\mu_0}(\boldsymbol E\times\boldsymbol B)^j .
+ F^{i\rho}F_{j\rho}=-\frac{E_iE_j}{c^2}
+                      +\delta_{ij}B^2-B_iB_j.
 \]
-即 Poynting 矢量 \(\boldsymbol S=\dfrac1{\mu_0}\boldsymbol E\times\boldsymbol B\) 的第 \(j\) 分量——\textbf{能流密度}（也是动量密度乘以 \(c^2\)）。
-
-\textbf{\(T^i_{\;j}\)（\(i,j=1,2,3\)）：}
+代入张量并使用 $1/(\mu_0c^2)=\varepsilon_0$，
 \[
-T^i_{\;j}= \frac1{\mu_0}F^{i\rho}F_{j\rho}
--\frac1{4\mu_0}\delta^i_{\;j}F^{\rho\lambda}F_{\rho\lambda}.
+ \boxed{T^i{}_j=
+ \varepsilon_0\left(E_iE_j-\frac{1}{2}\delta_{ij}E^2\right)
+ +\frac{1}{\mu_0}\left(B_iB_j-\frac{1}{2}\delta_{ij}B^2\right)
+ =\sigma_{ij}.}
 \]
-展开后得
-\[
-T^i_{\;j}= -\frac1{\mu_0}\!\left(E_iE_j + B_iB_j\right)
-+\frac1{2\mu_0}\delta_{ij}\bigl(E^2+B^2\bigr).
-\]
-这就是 \textbf{Maxwell 应力张量}（差一整体符号取决于度规约定），其物理意义：
-\begin{itemize}
-  \item 对角元 \((i=j)\) 代表电磁场对单位面积的正压力（或负的压强）；
-  \item 非对角元 \((i\neq j)\) 代表电磁场的切向应力。
-\end{itemize}
-整体上 \(T^i_{\;j}\) 描述电磁场的动量流密度（即单位时间通过单位面积的动量）。
+$\sigma_{ij}n_j$ 是外向单位法向为 $\mathbf{n}$ 的边界所受麦克斯韦牵引应力。
+实际动量通量是两个上指标的分量 $T^{ij}=-\sigma_{ij}$；
+若空间还含电荷密度 $\rho_e$ 与电流密度 $\mathbf{j}_e$，定义洛伦兹力密度 $\mathbf{f}=\rho_e\mathbf{E}+\mathbf{j}_e\times\mathbf{B}$。相应局域动量守恒方程为 $\partial_tg_i-\partial_j\sigma_{ij}=-f_i$。
+对角元对应法向应力，非对角元对应切向应力。
 \end{solution}
 \end{question}
+

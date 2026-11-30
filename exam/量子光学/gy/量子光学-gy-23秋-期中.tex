@@ -1,0 +1,337 @@
+\heading{量子光学-gy-23秋-期中}
+
+\begin{question}
+三个全同费米子分别占据相互正交归一的单粒子态 $\varphi_\alpha$、$\varphi_\beta$、$\varphi_\gamma$。
+以 $x=(\mathbf{r},\sigma)$ 表示位置和自旋变量，积分 $\int\dd{x}$ 包括对自旋指标求和。
+单粒子态的固定次序为 $\alpha<\beta<\gamma$，其产生、湮灭算符满足
+$\{c_r,c_s^\dagger\}=\delta_{rs}$、$\{c_r,c_s\}=0$。真空 $\ket{0}$ 被所有 $c_r$ 湮灭。
+\begin{enumerate}
+\item 写出归一化的坐标表象波函数，并说明交换任意两个粒子的作用。
+\item 写出同一状态的粒子数表象，建立它与坐标表象的联系。
+\item 分别用这两个表象证明泡利不相容原理。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对乘积态作反对称化，得到
+\[
+\Psi(x_1,x_2,x_3)=\frac{1}{\sqrt{3!}}
+\begin{vmatrix}
+\varphi_\alpha(x_1)&\varphi_\beta(x_1)&\varphi_\gamma(x_1)\\
+\varphi_\alpha(x_2)&\varphi_\beta(x_2)&\varphi_\gamma(x_2)\\
+\varphi_\alpha(x_3)&\varphi_\beta(x_3)&\varphi_\gamma(x_3)
+\end{vmatrix}.
+\]
+单粒子态正交，使行列式展开的 $3!$ 项两两正交且各有范数一，故系数 $1/\sqrt{3!}$ 保证归一化。
+交换 $x_i,x_j$ 相当于交换行列式的两行，故波函数变号。
+\item 固定模式次序后，粒子数态为
+\[
+\ket{\Psi}=c_\alpha^\dagger c_\beta^\dagger c_\gamma^\dagger\ket{0}
+=\ket{\ldots,n_\alpha=1,\ldots,n_\beta=1,\ldots,n_\gamma=1,\ldots},
+\]
+其余模式的占据数均为零。由反对易关系，
+$\mel{0}{c_\gamma c_\beta c_\alpha c_\alpha^\dagger c_\beta^\dagger c_\gamma^\dagger}{0}=1$。
+定义场湮灭算符 $\widehat\psi(x)=\sum_r\varphi_r(x)c_r$，则
+\[
+\Psi(x_1,x_2,x_3)=\frac{1}{\sqrt{3!}}
+\mel{0}{\widehat\psi(x_3)\widehat\psi(x_2)\widehat\psi(x_1)}{\Psi}.
+\]
+把三个场算符展开，只有各湮灭一次 $\alpha,\beta,\gamma$ 的六项非零；
+将湮灭算符移至对应产生算符处所得的置换符号，正是上一问行列式展开的符号。
+\item 若两个粒子占据同一单粒子态，行列式有两列相同，因而恒为零，不能归一化为物理态。
+在粒子数表象中，$\{c_r^\dagger,c_r^\dagger\}=2(c_r^\dagger)^2=0$，故同一模式不能产生两个费米子。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个相互独立的角动量算符为 $\mathbf{J}_1,\mathbf{J}_2$，固定量子数
+$j_1,j_2\in\{0,\tfrac{1}{2},1,\ldots\}$，总角动量为 $\mathbf{J}=\mathbf{J}_1+\mathbf{J}_2$。各算符作用在两个有限维自旋空间的张量积上，$\mathbf{J}_a^2$ 的本征值为 $\hbar^2j_a(j_a+1)$。
+\begin{enumerate}
+\item 写出各分量的基本对易关系，求总角动量分量的对易关系。
+\item 定义非耦合基与耦合基，列出各量子数的取值，并分别计算空间维数。
+\item 用两组基矢的内积定义克莱布施—戈登系数，写出基变换、选择规则和归一化关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用 $\delta_{ab}$ 表示克罗内克符号，$\epsilon_{ijk}$ 表示 $\epsilon_{xyz}=1$ 的完全反对称张量。对 $a,b\in\{1,2\}$ 和 $i,j\in\{x,y,z\}$，
+\[
+[J_{ai},J_{bj}]=\ii\hbar\delta_{ab}\sum_k\epsilon_{ijk}J_{ak}.
+\]
+不同子系统的分量相互对易，因此
+\[
+[J_i,J_j]=[J_{1i},J_{1j}]+[J_{2i},J_{2j}]
+=\ii\hbar\sum_k\epsilon_{ijk}J_k.
+\]
+\item 非耦合基
+\[
+\ket{j_1m_1;j_2m_2}=\ket{j_1m_1}\otimes\ket{j_2m_2}
+\]
+同时对角化 $\mathbf{J}_1^2,J_{1z},\mathbf{J}_2^2,J_{2z}$，其中
+$m_a=-j_a,-j_a+1,\ldots,j_a$，维数为 $(2j_1+1)(2j_2+1)$。
+
+耦合基 $\ket{(j_1j_2)JM}$ 同时对角化
+$\mathbf{J}_1^2,\mathbf{J}_2^2,\mathbf{J}^2,J_z$，并满足
+\[
+J=|j_1-j_2|,|j_1-j_2|+1,\ldots,j_1+j_2,\qquad
+M=-J,-J+1,\ldots,J.
+\]
+若 $j_1\geq j_2$，维数之和为
+\[
+\sum_{J=j_1-j_2}^{j_1+j_2}(2J+1)
+=(2j_2+1)\frac{[2(j_1-j_2)+1]+[2(j_1+j_2)+1]}{2}
+=(2j_1+1)(2j_2+1).
+\]
+交换 $j_1,j_2$ 后覆盖另一种大小关系，两组基张成同一空间。
+\item 定义
+\[
+C^{JM}_{j_1m_1,j_2m_2}
+=\braket{j_1m_1;j_2m_2}{(j_1j_2)JM},
+\]
+则
+\[
+\begin{aligned}
+\ket{(j_1j_2)JM}
+&=\sum_{m_1,m_2}C^{JM}_{j_1m_1,j_2m_2}\ket{j_1m_1;j_2m_2},\\
+\ket{j_1m_1;j_2m_2}
+&=\sum_{J,M}\bigl(C^{JM}_{j_1m_1,j_2m_2}\bigr)^*\ket{(j_1j_2)JM}.
+\end{aligned}
+\]
+在内积两侧作用 $J_z=J_{1z}+J_{2z}$，得到
+$(M-m_1-m_2)C^{JM}_{j_1m_1,j_2m_2}=0$；故只有 $M=m_1+m_2$ 的项可能非零，且 $J$ 必须满足上一问的范围。
+两组正交归一基之间的变换是酉变换，所以
+\[
+\begin{aligned}
+\sum_{m_1,m_2}\bigl(C^{JM}_{j_1m_1,j_2m_2}\bigr)^*
+C^{J'M'}_{j_1m_1,j_2m_2}&=\delta_{JJ'}\delta_{MM'},\\
+\sum_{J,M}C^{JM}_{j_1m_1,j_2m_2}
+\bigl(C^{JM}_{j_1m'_1,j_2m'_2}\bigr)^*
+&=\delta_{m_1m'_1}\delta_{m_2m'_2}.
+\end{aligned}
+\]
+每个 $J$ 多重态的共同相位可任意选定。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑原子能级的辐射修正及光学腔对它的影响。
+\begin{enumerate}
+\item 说明氢原子的兰姆位移是什么，以及仅用静态库仑势的狄拉克方程为何不能给出这一位移。
+\item 讨论光学腔为何能够改变原子能级位移。为确定变化的符号，考虑跃迁频率 $\omega_0>0$ 的二能级原子
+与频率 $\omega_c>0$ 的一个腔模，在旋波近似下由
+\[
+H=\frac{\hbar\omega_0}{2}\sigma_z+\hbar\omega_c a^\dagger a
++\hbar g(a\sigma_++a^\dagger\sigma_-)
+\]
+描述。这里 $\ket{e},\ket{g}$ 为正交归一的激发态、基态，$a$ 为满足 $[a,a^\dagger]=1$ 的腔模湮灭算符；$g>0$ 为耦合角频率，$\sigma_+=\ket{e}\bra{g}$、$\sigma_-=\sigma_+^\dagger$、$\sigma_z=\ket{e}\bra{e}-\ket{g}\bra{g}$。
+腔处于归一化真空，$g\ll|\Delta|\ll\omega_0+\omega_c$，$\Delta=\omega_0-\omega_c$。
+求该腔模引起的最低非零阶跃迁频移，并说明正、负失谐和接近共振时的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 兰姆位移是原子辐射修正引起的能级移动；其典型表现是氢原子
+$2S_{1/2}$ 与 $2P_{1/2}$ 能级的分裂。
+只含静态库仑势的狄拉克模型中，能量只依赖 $n,j$，两态因此简并。
+电子与量子电磁场相互作用产生自能修正，真空极化也改变有效作用，两态的修正不同，简并随之解除。
+
+\item 腔的边界改变模函数、频谱及原子与光场的耦合，因而改变辐射能移；位移符号取决于失谐和各模贡献。
+
+给定模型中，$\ket{g,0}$ 被相互作用项湮灭，能量仍为 $-\hbar\omega_0/2$。
+与 $\ket{e,0}$ 耦合的状态是 $\ket{g,1}$，在这个二维子空间内
+\[
+H=\hbar
+\begin{pmatrix}
+\omega_0/2&g\\
+g&\omega_c-\omega_0/2
+\end{pmatrix}.
+\]
+由非简并二阶微扰，
+\[
+\delta E_{e,0}
+=\frac{|\hbar g|^2}{\hbar\omega_0/2-\hbar(\omega_c-\omega_0/2)}
+=\frac{\hbar g^2}{\Delta},
+\qquad
+\boxed{\delta\omega_{eg}=\frac{g^2}{\Delta}
++O\!\left(\frac{g^4}{\Delta^3}\right).}
+\]
+因此 $\Delta>0$ 时跃迁频率上移，$\Delta<0$ 时下移。
+当 $|\Delta|$ 与 $g$ 可比时，非简并展开失效；矩阵的两个本征值为
+\[
+E_\pm=\frac{\hbar\omega_c}{2}
+\pm\frac{\hbar}{2}\sqrt{\Delta^2+4g^2}.
+\]
+在 $\Delta=0$ 处两态混合并相隔 $2\hbar g$，不存在 $g^2/\Delta$ 所暗示的无限频移。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维理想驻波腔长 $L>0$，横截面积 $A>0$，仅考虑沿 $x$ 方向偏振、横向均匀的模式。
+两端 $z=0,L$ 的切向电场为零，$k_j=j\pi/L$、$\omega_j=ck_j$，$j=1,\ldots,M$，$M$ 为任意给定正整数，以下所有模求和均取此有限截断；$\epsilon_0,\mu_0$ 为真空介电常数、磁导率。
+设
+\[
+E_x^{(+)}(z,t)=\sum_j\varepsilon_j a_j\ee^{-\ii\omega_jt}\sin(k_jz),
+\qquad E_x=E_x^{(+)}+E_x^{(-)},\quad E_x^{(-)}=(E_x^{(+)})^\dagger,
+\]
+其中 $\varepsilon_j>0$ 的单位为 $\mathrm{V\,m^{-1}}$，$a_j$ 为模式 $j$ 的湮灭算符，$[a_j,a_l^\dagger]=\delta_{jl}$，其余同类对易子为零；$\ket{0}$ 为所有模式的归一化真空，$\ket{1_j}=a_j^\dagger\ket{0}$。
+由电磁场能量与 $H=\sum_j\hbar\omega_j(a_j^\dagger a_j+1/2)$ 确定 $\varepsilon_j$，
+再计算 $\mel{0}{E_x^{(+)}(z,t)}{1_j}$，证明 $\varepsilon_j$ 是该模式波腹处的单量子激发振幅。
+\begin{solution}
+由 $\partial_tB_y=-\partial_zE_x$，与电场对应的磁场为
+\[
+B_y(z,t)=-\frac{\ii}{c}\sum_j\varepsilon_j
+\bigl(a_j\ee^{-\ii\omega_jt}-a_j^\dagger\ee^{\ii\omega_jt}\bigr)\cos(k_jz).
+\]
+模式的正交关系为
+\[
+\int_0^L\sin(k_jz)\sin(k_lz)\dd{z}
+=\int_0^L\cos(k_jz)\cos(k_lz)\dd{z}
+=\frac{L}{2}\delta_{jl}.
+\]
+在 $t=0$ 计算能量，并用 $1/\mu_0=\epsilon_0c^2$，得到
+\[
+\begin{aligned}
+H&=\frac{\epsilon_0A}{2}\int_0^L(E_x^2+c^2B_y^2)\dd{z}\\
+&=\frac{\epsilon_0AL}{4}\sum_j\varepsilon_j^2
+\bigl[(a_j+a_j^\dagger)^2-(a_j-a_j^\dagger)^2\bigr]\\
+&=\epsilon_0AL\sum_j\varepsilon_j^2\left(a_j^\dagger a_j+\frac{1}{2}\right).
+\end{aligned}
+\]
+逐模比较系数，
+\[
+\boxed{\varepsilon_j=\sqrt{\frac{\hbar\omega_j}{\epsilon_0AL}}.}
+\]
+由于 $\ket{1_j}=a_j^\dagger\ket{0}$ 且
+$a_l\ket{1_j}=\delta_{lj}\ket{0}$，
+\[
+\mel{0}{E_x^{(+)}(z,t)}{1_j}
+=\varepsilon_j\ee^{-\ii\omega_jt}\sin(k_jz).
+\]
+该吸收矩阵元在波腹处的模为 $\varepsilon_j$；单光子态的平均电场仍为零，因为 $E_x$ 改变光子数。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\clearpage\fi
+\begin{question}
+单模场的湮灭算符 $a$ 与其伴随满足 $[a,a^\dagger]=1$。数态 $\ket{n}$ 满足 $a^\dagger a\ket{n}=n\ket{n}$，$n=0,1,\ldots$，彼此正交归一；相干态为
+\[
+\ket{\alpha}=\ee^{-|\alpha|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\ket{n},
+\qquad \alpha=\alpha_R+\ii\alpha_I,\qquad
+\dd^{2}{\alpha}=\dd{\alpha_R}\dd{\alpha_I}.
+\]
+设密度算符 $\rho=\sum_{m,n=0}^{N}\rho_{mn}\ket{m}\bra{n}$，其中 $N$ 是非负整数截断，$\rho_{mn}=\mel{m}{\rho}{n}$，$\rho\geq0$、$\Tr\rho=1$。复变量 $\alpha$ 及下文的 $\lambda$ 均无量纲，$\dd^{2}{\lambda}=\dd{\Re\lambda}\dd{\Im\lambda}$；核的下标 $\mathrm{nor}$ 表示正规序。
+在广义函数意义下，证明下列两式等价：
+\[
+\rho=\int_{\mathbb{C}}\dd^{2}{\alpha}\,P(\alpha,\alpha^*)\ket{\alpha}\bra{\alpha},
+\qquad
+P(\alpha,\alpha^*)=\Tr\!\left[\rho\,\delta_{\mathrm{nor}}^{(2)}(\alpha-a)\right].
+\]
+这里的正规序二维 $\delta$ 核定义为
+\[
+\delta_{\mathrm{nor}}^{(2)}(\alpha-a)
+=\frac{1}{\pi^2}\int_{\mathbb{C}}\dd^{2}{\lambda}\,
+\ee^{\lambda^*\alpha-\lambda\alpha^*}
+\ee^{\lambda a^\dagger}\ee^{-\lambda^*a}.
+\]
+它也记作 $\delta(\alpha^*-a^\dagger)\delta(\alpha-a)$，其中算符次序按上述定义理解。
+\begin{solution}
+由相干态展开直接得到 $a\ket{\alpha}=\alpha\ket{\alpha}$，故
+\[
+\mel{\alpha}{\ee^{\lambda a^\dagger}\ee^{-\lambda^*a}}{\alpha}
+=\ee^{\lambda\alpha^*-\lambda^*\alpha}.
+\]
+若密度算符具有题给的对角表示，则其正规序特征函数
+\[
+\chi_{\mathrm{nor}}(\lambda)=\Tr\!\left(\rho\ee^{\lambda a^\dagger}\ee^{-\lambda^*a}\right)
+=\int\dd^{2}{\alpha}\,P(\alpha,\alpha^*)
+\ee^{\lambda\alpha^*-\lambda^*\alpha}.
+\]
+令 $\lambda=u+\ii v$，则
+$\lambda^*\alpha-\lambda\alpha^*=2\ii(u\alpha_I-v\alpha_R)$，从而
+\[
+\frac{1}{\pi^2}\int\dd^{2}{\lambda}\,
+\ee^{\lambda^*(\alpha-\beta)-\lambda(\alpha^*-\beta^*)}
+=\delta(\alpha_R-\beta_R)\delta(\alpha_I-\beta_I).
+\]
+傅里叶反演因此给出
+\[
+P(\alpha,\alpha^*)
+=\frac{1}{\pi^2}\int\dd^{2}{\lambda}\,
+\ee^{\lambda^*\alpha-\lambda\alpha^*}\chi_{\mathrm{nor}}(\lambda)
+=\Tr\!\left[\rho\delta_{\mathrm{nor}}^{(2)}(\alpha-a)\right].
+\]
+
+反过来，对题给的有限矩阵构造
+\[
+P_0(\alpha,\alpha^*)=
+\ee^{|\alpha|^2}\sum_{m,n=0}^{N}
+\frac{(-1)^{m+n}\rho_{mn}}{\sqrt{m!n!}}
+\partial_\alpha^m\partial_{\alpha^*}^{n}\delta^{(2)}(\alpha),
+\]
+其中 $\partial_\alpha=(\partial_{\alpha_R}-\ii\partial_{\alpha_I})/2$，
+$\partial_{\alpha^*}=(\partial_{\alpha_R}+\ii\partial_{\alpha_I})/2$。
+展开 $\ket{\alpha}\bra{\alpha}$ 并按广义函数的定义分部积分，得到
+\[
+\begin{aligned}
+\int\dd^{2}{\alpha}\,P_0
+\braket{r}{\alpha}\braket{\alpha}{s}
+&=\sum_{m,n=0}^{N}\frac{\rho_{mn}}{\sqrt{m!n!r!s!}}
+\left.\partial_\alpha^m\partial_{\alpha^*}^{n}
+\bigl(\alpha^r(\alpha^*)^s\bigr)\right|_{\alpha=0}\\
+&=\rho_{rs},
+\end{aligned}
+\]
+其中 $r>N$ 或 $s>N$ 时结果为零。因此 $P_0$ 的对角表示等于 $\rho$。
+由正向关系，$P_0$ 的傅里叶变换为 $\chi_{\mathrm{nor}}$；逆变换唯一，故迹公式给出的 $P=P_0$，反向关系成立。
+$P$ 可含 $\delta$ 的导数，不必是非负普通函数。
+\end{solution}
+\end{question}
+
+\begin{question}
+取一组正交归一的自由电磁模式，$a_j$ 为模式 $j$ 的湮灭算符，满足 $[a_j,a_l^\dagger]=\delta_{jl}$，其余同类对易子为零；$\ket{0}$ 为归一化共同真空。
+光子以离散能量量子被探测，而光场又能显示确定的波形与干涉条纹。
+解释这两种性质为何相容。以归一化单光子波包
+\[
+\ket{1_f}=\sum_jf_j a_j^\dagger\ket{0},\qquad\sum_j|f_j|^2=1,\quad\sum_j\omega_j|f_j|^2<\infty,
+\qquad E^{(+)}(\mathbf{r},t)=\sum_j\mathcal{E}_j(\mathbf{r},t)a_j
+\]
+为例，其中 $f_j$ 为无量纲模振幅，$\mathcal{E}_j(\mathbf{r},t)$ 为具有电场单位的模式函数，$\omega_j$ 为对应角频率；$E^{(-)}=(E^{(+)})^\dagger$。计算平均电场、一阶光探测关联及理想双光子符合关联，并据此解释波形、单次点击和双路干涉。
+假定场关联中的模求和收敛。
+\begin{solution}
+电场改变总光子数，而 $\ket{1_f}$ 有确定的一个光子，所以
+\[
+\mel{1_f}{E^{(+)}+E^{(-)}}{1_f}=0.
+\]
+光探测的振幅来自湮灭一个光子的矩阵元：
+\[
+E^{(+)}(\mathbf{r},t)\ket{1_f}
+=\left[\sum_jf_j\mathcal{E}_j(\mathbf{r},t)\right]\ket{0}
+\equiv\mathcal{A}_f(\mathbf{r},t)\ket{0}.
+\]
+因此一阶关联及与它成正比的理想吸收计数率为
+\[
+\boxed{G^{(1)}(\mathbf{r},t)
+=\mel{1_f}{E^{(-)}E^{(+)}}{1_f}
+=|\mathcal{A}_f(\mathbf{r},t)|^2.}
+\]
+模式函数按电磁波方程传播，复系数 $f_j$ 的相对相位控制上述振幅的叠加，
+从而形成波包包络和干涉条纹。
+由于第一次湮灭后已是真空，任意两个探测点 $1,2$ 的理想符合关联满足
+\[
+G^{(2)}(1,2)=\mel{1_f}{E_1^{(-)}E_2^{(-)}E_2^{(+)}E_1^{(+)}}{1_f}=0.
+\]
+一次制备至多产生一次理想吸收点击；多次独立制备的点击分布却可以逐渐描出 $G^{(1)}$ 的波形。
+若窄带波包的中心角频率为 $\omega_0$，单次吸收能量约为 $\hbar\omega_0$；一般波包的平均场能量增量为
+$\sum_j\hbar\omega_j|f_j|^2$，并不要求所有频率成分具有相同能量。
+
+若单光子到达探测点有两条不可区分路径，其振幅为
+$\mathcal{A}=(\mathcal{A}_u+\ee^{\ii\phi}\mathcal{A}_v)/\sqrt2$，则
+\[
+G^{(1)}=\frac{1}{2}\left(|\mathcal{A}_u|^2+|\mathcal{A}_v|^2
++2\Re[\ee^{\ii\phi}\mathcal{A}_u^*\mathcal{A}_v]\right).
+\]
+干涉发生在同一量子事件的概率振幅之间。
+若两路径分别与正交的路径记录态关联，对未读出的记录求迹后交叉项为零；
+是否保留路径相干性决定干涉，光子数的离散性决定计数事件的粒子性。
+\end{solution}
+\end{question}

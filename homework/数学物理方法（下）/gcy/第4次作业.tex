@@ -1,8 +1,8 @@
-﻿\heading{数学物理方法（下）-第4次作业}
+\heading{第4次作业}
 
 
 \begin{question}
-已知 \((x,y,z)\) 为三维直角坐标系，判断坐标系 \((\xi,\zeta,\eta)\) 和 \((\rho',\phi',z')\) 是否为正交曲面坐标系。变换为
+已知 \((x,y,z)\) 为三维直角坐标系，判断坐标系 \((\xi,\zeta,\eta)\) 和 \((\rho',\phi',z')\) 是否为正交曲面坐标系。其中 $A\in\mathbb{R}$ 为长度、$k\in\mathbb{R}$ 为逆长度参数；柱形坐标在 $\rho'>0$ 上讨论，$\phi'$ 为角变量。变换为
 \[
 \begin{cases}
 \xi=x+A\sin kz,\\
@@ -17,46 +17,42 @@
 \end{cases}
 \]
 \begin{solution}
-判断正交曲面坐标的基本方法，是看坐标曲线切向量
+欧氏度规分量为 $g_{ij}=\partial_i\mathbf{r}\cdot\partial_j\mathbf{r}$，正交性要求非对角分量全为零。由逆变换
 \[
-\bm r_i=\frac{\partial\bm r}{\partial q_i}
+\mathbf{r}=(\xi-A\sin k\eta,\ \zeta+A\cos k\eta,\ \eta)
 \]
-是否两两正交；等价地，度量张量的非对角元 \(g_{ij}=\bm r_i\cdot\bm r_j\) 是否全为零。
+得
+\[
+\mathbf{r}_\xi=(1,0,0),\quad \mathbf{r}_\zeta=(0,1,0),\quad
+\mathbf{r}_\eta=(-Ak\cos k\eta,-Ak\sin k\eta,1).
+\]
+因此
+\[
+g_{\xi\eta}=-Ak\cos k\eta,\qquad g_{\zeta\eta}=-Ak\sin k\eta.
+\]
+当 $Ak\ne0$ 时二者不能同时为零，故 $(\xi,\zeta,\eta)$ 非正交；
+当 $Ak=0$ 时它退化为平移后的直角坐标系。
 
-第一组坐标的坐标曲线切向量可由逆变换
+代入第二组变换得
 \[
-x=\xi-A\sin k\eta,\qquad y=\zeta+A\cos k\eta,\qquad z=\eta
+\mathbf{r}=(\rho'\cos\phi'-A\sin kz',\ 
+\rho'\sin\phi'+A\cos kz',\ z').
 \]
-求出：
+于是
 \[
-\bm r_\xi=(1,0,0),\qquad
-\bm r_\zeta=(0,1,0),\qquad
-\bm r_\eta=(-Ak\cos k\eta,-Ak\sin k\eta,1).
+\begin{aligned}
+\mathbf{r}_{\rho'}&=(\cos\phi',\sin\phi',0),\\
+\mathbf{r}_{\phi'}&=(-\rho'\sin\phi',\rho'\cos\phi',0),\\
+\mathbf{r}_{z'}&=(-Ak\cos kz',-Ak\sin kz',1),
+\end{aligned}
 \]
-有
 \[
-\bm r_\xi\cdot\bm r_\eta=-Ak\cos k\eta,\qquad
-\bm r_\zeta\cdot\bm r_\eta=-Ak\sin k\eta,
+g_{\rho'\phi'}=0,\qquad
+g_{\rho'z'}=-Ak\cos(\phi'-kz'),\qquad
+g_{\phi'z'}=Ak\rho'\sin(\phi'-kz').
 \]
-一般不为零。这说明度量中存在 \(\dd{\xi}\,\dd{\eta}\) 和 \(\dd{\zeta}\,\dd{\eta}\) 的交叉项，所以 \((\xi,\zeta,\eta)\) 不是正交曲面坐标系。
-
-第二组是柱坐标在 \((\xi,\zeta,\eta)\) 空间中的通常形式：
-\[
-\bm r_{\rho'}=(\cos\phi',\sin\phi',0),\quad
-\bm r_{\phi'}=(-\rho'\sin\phi',\rho'\cos\phi',0),\quad
-\bm r_{z'}=(0,0,1),
-\]
-直接计算得
-\[
-\bm r_{\rho'}\cdot\bm r_{\phi'}=0,\qquad
-\bm r_{\rho'}\cdot\bm r_{z'}=0,\qquad
-\bm r_{\phi'}\cdot\bm r_{z'}=0.
-\]
-其 Lamé 系数为
-\[
-h_{\rho'}=1,\qquad h_{\phi'}=\rho',\qquad h_{z'}=1,
-\]
-故 \((\rho',\phi',z')\) 是正交曲面坐标系。
+在 $\rho'>0$、$Ak\ne0$ 时后两项不能同时为零，故 $(\rho',\phi',z')$ 也非正交。
+$Ak=0$ 时它为正交柱坐标系。
 \end{solution}
 \end{question}
 

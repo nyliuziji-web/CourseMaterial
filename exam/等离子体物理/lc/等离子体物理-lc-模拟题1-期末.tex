@@ -1,0 +1,143 @@
+\heading{等离子体物理-lc-模拟题1-期末}
+
+\begin{question}
+无磁电子等离子体的离子背景固定，电子一维平衡分布为
+$f_0(v)=n_0\exp[-v^2/(2v_T^2)]/(\sqrt{2\pi}v_T)$，$v_T=\sqrt{\kB T_e/m_e}$。线性弗拉索夫--泊松系统采用 $k>0$，定义 $\omega_p^2=n_0e^2/(\epsilon_0m_e)$、$\lambda_{\mathrm{D}}=v_T/\omega_p$。取 $k\lambda_{\mathrm{D}}\ll1$。
+$e>0$ 为元电荷。扰动取 $\exp[\ii(kx-\omega t)]$，物理场取实部。
+\begin{enumerate}
+\item 从线性弗拉索夫方程求介电函数，并定义因果朗道积分。
+\item 以大相速度展开求实频率至 $k^2$ 阶，保留决定阻尼指数的热修正。
+\item 求最低阶弱阻尼率，说明符号、量纲及为何 $\Im\omega$ 不是能量衰减率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 线性方程为 $-\ii(\omega-kv)f_1-(e/m_e)E_1f_0'=0$。代入泊松方程，得到
+\[
+\epsilon(\omega,k)=1-\frac{\omega_p^2}{n_0k^2}\int_{\mathcal{L}}\frac{f_0'(v)}{v-\omega/k}\dd v
+=1+\frac{1+\zeta Z(\zeta)}{k^2\lambda_{\mathrm{D}}^2},\quad
+\zeta=\frac{\omega}{\sqrt2kv_T}.
+\]
+其中 $Z(\zeta)=\pi^{-1/2}\int_{-\infty}^{\infty}\ee^{-u^2}(u-\zeta)^{-1}\dd u$ 先在 $\Im\zeta>0$ 定义，再按初值问题向下解析延拓；穿越实轴时路径从极点下方绕过，记为 $\mathcal{L}$。
+\item 对实部将 $(u-\zeta)^{-1}$ 展成 $-\zeta^{-1}\sum_{j\geq0}(u/\zeta)^j$；奇矩为零，偶矩给出逆幂实部，实轴极点下方的因果绕行贡献 $\ii\sqrt\pi\ee^{-\zeta^2}$。合并为
+\[
+Z(\zeta)\sim-\frac{1}{\zeta}-\frac{1}{2\zeta^3}-\frac{3}{4\zeta^5}+\ii\sqrt\pi\ee^{-\zeta^2}.
+\]
+所以 $\epsilon_r\simeq1-\omega_p^2/\omega^2-3k^2v_T^2\omega_p^2/\omega^4$。设 $\omega_r^2=\omega_p^2+\delta$ 并保留 $k^2$，得 $\delta=3k^2v_T^2$。因此阻尼指数中 $\zeta_r^2=1/(2k^2\lambda_{\mathrm{D}}^2)+3/2+O(k^2\lambda_{\mathrm{D}}^2)$。
+\item 写 $\omega=\omega_r+\ii\gamma$，$|\gamma|\ll\omega_r$。线性展开 $0\simeq\epsilon_r(\omega_r)+\ii[\gamma\partial_\omega\epsilon_r+\epsilon_i]$，故 $\gamma=-\epsilon_i/\partial_\omega\epsilon_r$。用 $\epsilon_i=\sqrt\pi\zeta_r\ee^{-\zeta_r^2}/(k^2\lambda_{\mathrm{D}}^2)$、$\partial_\omega\epsilon_r\simeq2/\omega_p$，
+\[
+\gamma\simeq-\sqrt{\frac{\pi}{8}}\frac{\omega_p}{(k\lambda_{\mathrm{D}})^3}
+\exp\left[-\frac{1}{2k^2\lambda_{\mathrm{D}}^2}-\frac{3}{2}\right]<0.
+\]
+其单位为角频率，振幅按 $\ee^{\gamma t}$ 衰减，波能近似按 $\ee^{2\gamma t}$ 衰减。该式依赖大相速度与弱阻尼，不能外推至 $k\lambda_{\mathrm{D}}\sim1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无磁等离子体中电子服从等温玻尔兹曼响应 $n_{e1}=n_0e\phi_1/(\kB T_e)$；单价离子质量 $m_i$、平衡密度 $n_0$、温度 $T_i\geq0$，压强闭合 $p_{i1}=\Gamma_i \kB T_i n_{i1}$，$\Gamma_i>0$ 给定。考虑一维静电扰动，保留泊松方程，不预设精确准中性。
+$e>0$ 为元电荷。扰动取 $\exp[\ii(kx-\omega t)]$，物理场取实部。
+\begin{enumerate}
+\item 从离子连续和动量方程以及泊松方程求色散关系。
+\item 求长波声速与短波极限，分别讨论冷离子和有限离子压强。
+\item 说明电子玻尔兹曼近似与弱离子朗道阻尼同时成立的速度层次，指出离子声波通常要求的温度关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 连续式给 $u_{i1}=\omega n_{i1}/(kn_0)$；动量式给 $(\omega^2-k^2c_i^2)n_{i1}=k^2n_0e\phi_1/m_i$，$c_i^2=\Gamma_i \kB T_i/m_i$。泊松式 $k^2\phi_1=e(n_{i1}-n_{e1})/\epsilon_0$，故 $n_{i1}=n_0e\phi_1(1+k^2\lambda_{\mathrm{D}e}^2)/(\kB T_e)$，$\lambda_{\mathrm{D}e}^2=\epsilon_0\kB T_e/(n_0e^2)$。消去振幅，
+\[
+\omega^2=k^2c_i^2+\frac{k^2\kB T_e/m_i}{1+k^2\lambda_{\mathrm{D}e}^2}.
+\]
+\item 长波声速 $c_{\mathrm{ia}}^2=\kB (T_e+\Gamma_iT_i)/m_i$。冷离子时短波频率趋于 $\omega_{pi}=\sqrt{n_0e^2/(\epsilon_0m_i)}$；有限离子压强时还保留 $k^2c_i^2$，不能把整个高 $k$ 分支视为定频振荡。短波继续增大时流体压强闭合可能先失效。
+\item 电子需能快速沿波电势重分布，典型条件为 $|\omega/k|\ll v_{Te}=\sqrt{\kB T_e/m_e}$；若希望共振离子少，又需 $|\omega/k|\gg v_{Ti}=\sqrt{\kB T_i/m_i}$。长波时由 $c_{\mathrm{ia}}$ 可见 $T_e\gg T_i$ 有利于此双重层次。若两温度相近，离子动理学阻尼可能很强，给定实流体色散式不等于一个长寿命声波。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+均匀等离子体支持沿 $B_0\hat{\mathbf{z}}$ 的横向扰动。质量密度 $\rho_0$ 不变，动量和感应方程为
+\[
+\begin{aligned}
+\partial_tv&=\frac{B_0}{\mu_0\rho_0}\partial_zb+\nu_v\partial_z^2v,\\
+\partial_tb&=B_0\partial_zv+D_m\partial_z^2b.
+\end{aligned}
+\]
+$\nu_v>0$ 是运动黏性系数，$D_m>0$ 是磁扩散率，单位均为 $\mathrm{m^2s^{-1}}$；取周期边界及单一 $k>0$。
+扰动取 $\exp[\ii(kz-\omega t)]$，物理场取实部。
+\begin{enumerate}
+\item 求完整复频率，给出传播与非传播分支条件。
+\item 推导扰动能量平衡式并说明两种耗散的系数与单位。
+\item 在振荡分支证明空间平均磁能与动能相等，求总耗散与能量之比，并说明临界点须单独处理。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用增长率 $s=-\ii\omega$，振幅方程行列式为 $(s+\nu_vk^2)(s+D_mk^2)+k^2v_A^2=0$，$v_A=B_0/\sqrt{\mu_0\rho_0}$。所以
+\[
+\omega_\pm=\pm\sqrt{k^2v_A^2-\frac{(\nu_v-D_m)^2k^4}{4}}
+-\ii\frac{(\nu_v+D_m)k^2}{2}.
+\]
+根号内正时传播，负时为两种非振荡衰减，零时重根。两扩散率相等时只使振幅衰减，不改变振荡频率，也不产生这一过阻尼阈值。
+\item 分别乘 $\rho_0v$ 与 $b/\mu_0$，周期积分使磁张力通量和分部积分边界项为零，
+\[
+\frac{\dd\mathcal{E}}{\dd t}=-\mathcal{W},\quad
+\mathcal{E}=\left\langle\frac{\rho_0v^2}{2}+\frac{b^2}{2\mu_0}\right\rangle,
+\quad\mathcal{W}=\rho_0\nu_v\langle(\partial_zv)^2\rangle+\frac{D_m}{\mu_0}\langle(\partial_zb)^2\rangle.
+\]
+尖括号为一波长平均，$\mathcal{E}$ 单位为 $\mathrm{J\,m^{-3}}$，$\mathcal{W}$ 为 $\mathrm{W\,m^{-3}}$；磁项等于电阻率 $\eta=\mu_0D_m$ 乘电流平方。
+\item 振荡根满足 $|s+\nu_vk^2|^2=k^2v_A^2$。由 $(s+\nu_vk^2)\widetilde v=\ii kB_0\widetilde b/(\mu_0\rho_0)$ 得 $\rho_0|\widetilde v|^2=|\widetilde b|^2/\mu_0$。空间平均后 $\mathcal{W}/\mathcal{E}=(\nu_v+D_m)k^2=2\gamma$，$\gamma=(\nu_v+D_m)k^2/2$。临界重根一般还有 $t\ee^{-\gamma t}$ 的广义本征解，任意初值不必是单纯指数，不能不加条件继续用单模能量比。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维通道 $0<x<L$ 内粒子密度 $n(x)$ 的稳态方程为
+$D n''-u n'+S\delta(x-x_0)=0$，$0<x_0<L$，$D>0$、$u\in\mathbb{R}$ 为常数，$S>0$ 是单位截面积注入率。两端吸收边界 $n(0)=n(L)=0$，通量 $J=un-Dn'$；$\delta$ 是满足 $\int\delta(x-x_0)\dd x=1$ 的狄拉克函数。
+\begin{enumerate}
+\item 求稳态密度，写出点源处的连续条件与导数跳跃。
+\item 求左右端的外流率，并验证其和等于 $S$。
+\item 求零漂移极限的密度、两端逃逸比例和平均驻留时间 $\tau=\int_0^Ln\dd x/S$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $n=\ee^{u(x-x_0)/(2D)}g$，$\kappa=|u|/(2D)$，则 $g''-\kappa^2g=-(S/D)\delta(x-x_0)$。密度连续，积分方程给 $D[n']_{x_0^-}^{x_0^+}=-S$。满足两端边界的解为
+\[
+n(x)=\frac{S\ee^{u(x-x_0)/(2D)}}{D\kappa\sinh\kappa L}
+\sinh(\kappa x_<)\sinh[\kappa(L-x_>)],
+\]
+其中 $x_<=\min(x,x_0)$、$x_>=\max(x,x_0)$；$u=0$ 按连续极限理解。
+\item 在边界 $n=0$，$J=-Dn'$。直接微分得到右逃逸比例
+\[
+p_R=\frac{J(L)}{S}=\frac{1-\ee^{-ux_0/D}}{1-\ee^{-uL/D}},\qquad
+p_L=\frac{-J(0)}{S}=1-p_R
+\]
+（$u\ne0$）。也可由源处 $J(x_0^+)-J(x_0^-)=S$ 核对总外流为 $S$。指数的符号在 $u<0$ 时仍给 $0<p_R<1$。
+\item 用 $\sinh\kappa x\sim\kappa x$，得 $n=Sx_<(L-x_>)/(DL)$，是两段连续直线。$p_R=x_0/L,p_L=1-x_0/L$。分两区积分，$\int n\dd x=Sx_0(L-x_0)/(2D)$，所以 $\tau=x_0(L-x_0)/(2D)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半径 $a$、轴向周期长度 $L$ 的圆柱区域内，轴对称磁场为 $\mathbf{B}=B_\theta(r)\hat{\boldsymbol{\theta}}+B_z(r)\hat{\mathbf{z}}$，$B_r=0$。要求轴上正则，且满足常数力自由条件 $\nabla\times\mathbf{B}=\alpha\mathbf{B}$，$\alpha\ne0$ 为实常数、单位 $\mathrm{m^{-1}}$，$B_z(0)=B_c$。
+
+\begin{enumerate}
+\item 推导 $B_z$ 的径向方程，通过正则级数定义并求出 $B_z,B_\theta$。
+\item 证明此场所需静态压强为常数，说明侧壁边界是否产生法向磁通。
+\item 选取光滑周期矢势 $\mathbf{A}=\mathbf{B}/\alpha$，求磁能与磁螺旋度的关系，并说明所考虑规范变换下的不变性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 柱坐标旋度给 $-B_z'=\alpha B_\theta$、$(rB_\theta)'/r=\alpha B_z$，合成 $B_z''+B_z'/r+\alpha^2B_z=0$。设 $B_z=B_c\sum_{m\geq0}c_m(\alpha r)^{2m}$，$c_0=1$，代入得 $c_{m+1}=-c_m/[4(m+1)^2]$，因此
+\[
+B_z=B_cJ_0(\alpha r),\quad
+J_0(x)=\sum_{m=0}^{\infty}\frac{(-1)^m(x^2/4)^m}{(m!)^2},\quad
+B_\theta=B_cJ_1(\alpha r),\quad J_1(x)=-J_0'(x).
+\]
+另一独立径向解在轴上奇异，已由正则条件排除。
+\item 电流为 $\mathbf{J}=\alpha\mathbf{B}/\mu_0$，故 $\mathbf{J}\times\mathbf{B}=0$。静态平衡 $\nabla p=\mathbf{J}\times\mathbf{B}$ 要求连通区域内 $p$ 常数。侧壁法向为 $\hat{\mathbf{r}}$，$B_r=0$，没有法向磁通；轴向两端按周期配对而非封闭端盖处理。
+\item 由 $\nabla\times(\mathbf{B}/\alpha)=\mathbf{B}$，定义 $H=\int_V\mathbf{A}\cdot\mathbf{B}\dd^3x$、$U_B=\int_VB^2\dd^3x/(2\mu_0)$，则
+\[
+H=\frac{1}{\alpha}\int_VB^2\dd^3x,\qquad U_B=\frac{\alpha}{2\mu_0}H.
+\]
+对光滑单值且轴向周期的规范函数 $\chi$，$\Delta H=\int_V\nabla\chi\cdot\mathbf{B}\dd^3x=\int_{\partial V}\chi\mathbf{B}\cdot\hat{\mathbf{n}}\dd S=0$，侧壁为零、周期端面相消。$H$ 的符号可随 $\alpha$ 改变，而能量始终非负。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,257 @@
+\heading{量子力学-zsl-模拟题2-期末}
+
+\begin{question}
+质量 $M>0$ 的粒子在整数维数 $D\ge2$ 的全空间中运动，势能为 $-g/r$，$g>0$ 的单位为 $\mathrm{J\,m}$。球面角函数归一化，角拉普拉斯本征值为 $-l(l+D-2)$；$D=2$ 时 $l=|m_\phi|$，$m_\phi\in\mathbb{Z}$。原点取正则边界，特别是在二维 $l=0$ 通道排除对数项。
+\begin{enumerate}
+\item 令 $u=r^{(D-1)/2}R(r)$，推导约化径向方程、束缚能级及多项式终止条件。
+\item 求归一化径向函数。
+\item 对 $D=2,3$，按共同能量分组计算简并度，明确最低主量子数和连续谱起点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\nabla^2=\partial_r^2+(D-1)\partial_r/r+\nabla_\Omega^2/r^2$，代入 $R=r^{-(D-1)/2}u$ 得
+\[
+ -\frac{\hbar^2}{2M}u''+
+ \left[\frac{\hbar^2(\nu-1)\nu}{2Mr^2}-\frac{g}{r}\right]u=Eu,
+ \quad \nu=l+\frac{D-1}{2}.
+\]
+令 $E=-\hbar^2\kappa^2/(2M)$、$z=2\kappa r$、$u=z^\nu\ee^{-z/2}F(z)$，化为
+\[
+ zF''+(2\nu-z)F'+\left(\frac{Mg}{\hbar^2\kappa}-\nu\right)F=0.
+\]
+若 $F=\sum c_sz^s$，则
+$c_{s+1}=(s+\nu-Mg/(\hbar^2\kappa))c_s/[(s+1)(s+2\nu)]$。
+原点正则的级数若不终止，会包含抵消 $\ee^{-z/2}$ 衰减的指数增长支；终止在非负整数 $n_r$ 给
+\[
+ \kappa=\frac{Mg}{\hbar^2(n_r+\nu)},\qquad
+ E=-\frac{Mg^2}{2\hbar^2(n_r+\nu)^2},\quad n_r=0,1,\ldots.
+\]
+\item 解为 $u=N z^\nu\ee^{-z/2}L_{n_r}^{2\nu-1}(z)$。
+由罗德里格斯公式 $L_n^\alpha(z)=z^{-\alpha}\ee^z\dd^n(\ee^{-z}z^{n+\alpha})/(n!\dd z^n)$，分部积分 $n$ 次，边界项由 $\alpha>-1$、指数衰减及多项式次数消失，给出
+\[
+ \int_0^\infty z^\alpha\ee^{-z}L_n^\alpha L_m^\alpha\dd z
+ =\frac{\Gamma(n+\alpha+1)}{n!}\delta_{nm},\quad
+ \Gamma(t)=\int_0^\infty s^{t-1}\ee^{-s}\dd s.
+\]
+再用系数比较可得的递推
+$zL_n^\alpha=(2n+\alpha+1)L_n^\alpha-(n+1)L_{n+1}^\alpha-(n+\alpha)L_{n-1}^\alpha$，得到额外一因子 $z$ 的积分。
+因此由 $\int|u|^2\dd r=1$，
+\[
+ N=\left[\frac{\kappa\,n_r!}{(n_r+\nu)\Gamma(n_r+2\nu)}\right]^{1/2},\qquad R=r^{-(D-1)/2}u.
+\]
+\item 二维令 $N_2=n_r+|m_\phi|=0,1,\ldots$，能量分母为 $(N_2+1/2)^2$。$m_\phi=0$ 一态，$|m_\phi|=1,\ldots,N_2$ 各两态，故简并度 $2N_2+1$。
+三维令 $n=n_r+l+1=1,2,\ldots$，每个 $l=0,\ldots,n-1$ 有 $2l+1$ 个磁量子数，总简并度为 $n^2$。两者势能在无穷远趋零，连续谱从 $E=0$ 开始；该端点不属于此处平方可积束缚态序列。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{10\baselineskip}
+\begin{question}
+三维各向同性振子为 $H_0=p^2/(2m)+m\omega^2r^2/2$，$m>0$ 为质量、$\omega>0$ 为角频率，令 $\ell=\sqrt{\hbar/(m\omega)}$。加入 $W=\lambda r^4$，$\lambda>0$ 的单位为 $\mathrm{J/m^4}$，且 $\lambda\ell^4\ll\hbar\omega$。
+\begin{enumerate}
+\item 在总激发数 $N=2$ 的六维子空间中，求一阶劈裂及简并度，说明为什么无需对角化一般六阶矩阵。
+\item 用产生算符计算 $r^4\ket{0}$，求基态二阶能量修正，列出全部非零中间态。
+\item 求弱耦合基态的 $\langle r^4\rangle$ 至 $O(\lambda)$，并从能量对耦合的凹性解释二阶修正的符号。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $r^4$ 是转动标量，故与 $L^2,L_z$ 对易。$N=2$ 分解为一维 $l=0$ 和五维 $l=2$，每种 $l$ 只出现一次，标量在各块为常数。
+令 $s=r^2/\ell^2$。$l=0$ 的径向概率权重正比 $s^{1/2}(2s-3)^2\ee^{-s}$，$l=2$ 的权重正比 $s^{5/2}\ee^{-s}$。
+用 $\int_0^\infty s^a\ee^{-s}\dd s=\Gamma(a+1)$ 分子、分母逐项积分得
+\[
+ E^{(1)}_{2,0}=\frac{75}{4}\lambda\ell^4\quad\text{（一重）},
+ \qquad E^{(1)}_{2,2}=\frac{63}{4}\lambda\ell^4\quad\text{（五重）}.
+\]
+\item 令 $Q^\dagger=a_x^{\dagger2}+a_y^{\dagger2}+a_z^{\dagger2}$、$N=\sum_i a_i^\dagger a_i$，则
+$r^2=\ell^2(Q^\dagger+Q+2N+3)/2$。
+由 $[a_i,a_j^\dagger]=\delta_{ij}$ 得 $[Q,Q^\dagger]=4N+6$、$[N,Q^\dagger]=2Q^\dagger$，因而
+\[
+Q Q^\dagger\ket{0}=6\ket{0},\qquad
+Q Q^{\dagger2}\ket{0}=[(4N+6)Q^\dagger+Q^\dagger(4N+6)]\ket{0}
+=20Q^\dagger\ket{0}.
+\]
+所以 $\|Q^\dagger\ket{0}\|^2=6$、$\|Q^{\dagger2}\ket{0}\|^2=20\cdot6=120$，并且
+\[
+r^4\ket{0}=\frac{\ell^4}{4}
+(Q^\dagger+Q+2N+3)(Q^\dagger+3)\ket{0}
+=\frac{\ell^4}{4}(Q^{\dagger2}+10Q^\dagger+15)\ket{0}.
+\]
+定义归一化标量态 $\ket{2s}=Q^\dagger\ket{0}/\sqrt6$、$\ket{4s}=Q^{\dagger2}\ket{0}/\sqrt{120}$，则
+\[
+ r^4\ket{0}=\ell^4\left(\frac{15}{4}\ket{0}+
+ \frac{5\sqrt6}{2}\ket{2s}+\frac{\sqrt{120}}{4}\ket{4s}\right).
+\]
+故仅两个激发中间态贡献，能差为 $-2\hbar\omega,-4\hbar\omega$，
+\[
+ E_0=\frac{3\hbar\omega}{2}+\frac{15\lambda\ell^4}{4}
+ -\frac{165\lambda^2\ell^8}{8\hbar\omega}+O(\lambda^3).
+\]
+\item 对归一化基态方程求 $\lambda$ 导数，左右乘基态后由归一化导数消去波函数项，得
+$\dd E_0/\dd\lambda=\langle\partial_\lambda H\rangle=\langle r^4\rangle$。因此
+\[
+ \langle r^4\rangle=\frac{15\ell^4}{4}
+ -\frac{165\lambda\ell^8}{4\hbar\omega}+O(\lambda^2).
+\]
+基态能量是所有归一化态的线性函数
+$\langle H_0\rangle+\lambda\langle r^4\rangle$ 的下确界，故对 $\lambda$ 为凹函数；二阶导数非正，与显式的负二阶修正一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维自由粒子的波矢态归一化为
+$\braket{\mathbf{r}}{\mathbf{k}}=(2\pi)^{-3/2}\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$，$k=|\mathbf{k}|>0$。$Y_{lm}(\Omega)$ 是单位球面正交归一球谐函数，$m=-l,\ldots,l$。定义
+\[
+ U_{klm}(\mathbf{r})=\sqrt{\frac{2}{\pi}}\,k\,j_l(kr)Y_{lm}(\Omega_r),
+\]
+其中 $j_l$ 为原点正则、满足 $z^2j_l''+2zj_l'+[z^2-l(l+1)]j_l=0$ 的球 Bessel 函数，取 $j_l(z)\sim z^l/(2l+1)!!$。
+\begin{enumerate}
+\item 从 Legendre 多项式的 Rodrigues 式推导平面波的球波展开，明确变换系数。
+\item 推导 $U_{klm}$ 的径向 $\delta$ 归一化及完备关系，说明径向测度为何是 $\dd k$。
+\item 对 $\widetilde\psi(\mathbf{k})=f(k)Y_{LM}(\Omega_k)$，求位置波函数及归一化条件，判断轨道角动量测量结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $\mathbf{k}$ 为极轴，$u=\cos\theta$。Legendre 系数为
+$(2l+1)\int_{-1}^1\ee^{\ii zu}P_l(u)\dd u/2$。
+由 $P_l=(2^ll!)^{-1}\dd^l(u^2-1)^l/\dd u^l$，分部积分 $l$ 次，边界项全部为零，得到
+\[
+ \int_{-1}^1\ee^{\ii zu}P_l(u)\dd u
+ =\frac{(\ii z)^l}{2^ll!}\int_{-1}^1\ee^{\ii zu}(1-u^2)^l\dd u=2\ii^lj_l(z).
+\]
+最后一个积分满足题给微分方程且有相同原点首项，所以确定为该正则解。
+再用球谐加法式
+\[
+P_l(\widehat{\mathbf{k}}\cdot\widehat{\mathbf{r}})
+=\frac{4\pi}{2l+1}\sum_mY_{lm}^*(\Omega_k)Y_{lm}(\Omega_r),
+\]
+得到
+\[
+ (2\pi)^{-3/2}\ee^{\ii\mathbf{k}\cdot\mathbf{r}}
+ =\sum_{lm}\frac{\ii^l}{k}Y_{lm}^*(\Omega_k)U_{klm}(\mathbf{r}).
+\]
+\item 平面波归一化给 $\braket{\mathbf{k}}{\mathbf{k}'}=\delta^{(3)}(\mathbf{k}-\mathbf{k}')$。
+将上问的展开乘以 $Y_{lm}(\Omega_k)$ 后作角积分，得到球波态的逆变换
+\[
+\ket{U_{klm}}=k\,\ii^{-l}\int_{S^2}Y_{lm}(\Omega)\ket{k\widehat{\mathbf{k}}(\Omega)}\dd\Omega.
+\]
+对 $k,k'>0$，球坐标中的分布为
+$\delta^{(3)}(\mathbf{k}-\mathbf{k}')=k^{-2}\delta(k-k')\delta_{S^2}(\Omega-\Omega')$，
+其中球面 $\delta_{S^2}$ 按 $\dd\Omega$ 归一化。于是
+\[
+\begin{aligned}
+\braket{U_{klm}}{U_{k'l'm'}}
+&=\frac{k'}{k}\,\ii^{l-l'}\delta(k-k')
+\int_{S^2}Y_{lm}^*(\Omega)Y_{l'm'}(\Omega)\dd\Omega\\
+&=\delta(k-k')\delta_{ll'}\delta_{mm'}.
+\end{aligned}
+\]
+再用位置表象的角正交性，便得径向恒等式
+\[
+\int_0^\infty r^2j_l(kr)j_l(k'r)\dd r
+=\frac{\pi}{2kk'}\delta(k-k'),
+\]
+其等式均按连续谱的分布意义理解。
+把球波展开代入平面波完备式 $\int\dd^3k\,\ket{\mathbf{k}}\bra{\mathbf{k}}=I$，角正交性及 $k^2$ 与两个 $1/k$ 相消，得到
+$\sum_{lm}\int_0^\infty\dd k\,\ket{U_{klm}}\bra{U_{klm}}=I$。
+\item 代入展开完成角积分，
+\[
+ \psi(\mathbf{r})=\ii^L\sqrt{\frac{2}{\pi}}Y_{LM}(\Omega_r)
+ \int_0^\infty k^2f(k)j_L(kr)\dd k,
+ \qquad \int_0^\infty k^2|f(k)|^2\dd k=1.
+\]
+该态为 $L^2,L_z$ 的共同本征态，确定测得 $\hbar^2L(L+1),\hbar M$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个全同自旋 $1$ 玻色子占据同一归一化空间轨道 $\phi(\mathbf{r})$，忽略轨道激发。两体接触相互作用在总自旋 $S=0,2$ 通道的常数为 $g_0,g_2$，单位为 $\mathrm{J\,m^3}$。定义 $I=\int|\phi|^4\dd^3r$ 和自旋哈密顿量 $H=I(g_0P_0+g_2P_2)$；$P_S$ 为相应总自旋投影。初始自旋态为 $\ket{0,0}$，每个下标表示单粒子的 $S_z/\hbar$。
+\begin{enumerate}
+\item 说明 $S=1$ 通道为何缺席，在 $M=0$ 子空间构造归一化耦合态。
+\item 求任意时刻两粒子分别占据 $m=+1,-1$ 的总概率，以及其最大值。
+\item 求单粒子约化密度矩阵、平均 $S_z$ 与 $S_z^2$；讨论自旋变化是否违反总磁量守恒。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \begin{minipage}[t]{\linewidth}
+空间态对称，因此反对称的 $S=1$ 自旋态被排除。取
+\[
+\ket{p}=(\ket{1,-1}+\ket{-1,1})/\sqrt2,\qquad \ket{z}=\ket{0,0}.
+\]
+\end{minipage}
+从 $\ket{2,2}$ 下降及正交化得到
+\[
+ \ket{2,0}=\frac{\ket{p}+\sqrt2\ket{z}}{\sqrt3},\qquad
+ \ket{0,0}_{S}=\frac{\sqrt2\ket{p}-\ket{z}}{\sqrt3},\qquad
+ \ket{z}=\sqrt{\frac{2}{3}}\ket{2,0}-\frac{1}{\sqrt3}\ket{0,0}_{S}.
+\]
+\item 记 $e_S=Ig_S$，演化后投到 $p$ 的振幅为
+$A_p=\sqrt2(\ee^{-\ii e_2t/\hbar}-\ee^{-\ii e_0t/\hbar})/3$。于是
+\[
+ P_p=\frac{8}{9}\sin^2\frac{I(g_2-g_0)t}{2\hbar},\qquad
+ P_z=1-P_p.
+\]
+若 $g_2\ne g_0$，最大概率为 $8/9$；若 $g_2=g_0$，仅有整体相位，转化概率恒零。
+\item 总态为 $A_p\ket{p}+A_z\ket{z}$。对第二粒子偏迹时，三个不同第二粒子磁量正交，故
+\[
+ \rho_1=\diag(P_p/2,1-P_p,P_p/2)_{m=1,0,-1},\quad
+ \langle S_{1z}\rangle=0,\quad \langle S_{1z}^2\rangle=\hbar^2P_p.
+\]
+相互作用保持总 $S_z=0$：转化总是同时产生一正一负磁量，不改变总磁量，但单粒子磁量涨落增加。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{22\baselineskip}\fi
+\begin{question}
+自旋 $1$ 的缓慢含时哈密顿量为
+\[
+H(t)=D[\mathbf{n}(t)\cdot\mathbf{J}]^2/\hbar^2,\qquad
+\mathbf{n}=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta).
+\]
+
+
+$D>0$ 为能量，固定 $0<\theta<\pi$，$\varphi(t)=2\pi t/T$，$0\le t\le T$。
+$J_z\ket{m}=\hbar m\ket{m}$，$m=1,0,-1$。取瞬时基
+\[\ket{m;t}=\ee^{-\ii\varphi J_z/\hbar}\ee^{-\ii\theta J_y/\hbar}\ket{m}.\]
+\begin{enumerate}
+\item 给出瞬时能级，计算简并的 $m=\pm1$ 子空间中的联络矩阵 $\mathcal{A}_{mn}=\ii\mel{m;t}{\partial_\varphi}{n;t}$。
+\item 由含时薛定谔方程的投影推导一个周期内两态的几何相位。
+\item 初态为 $(\ket{1;0}+\ket{-1;0})/\sqrt2$。求一个周期后返回初态的概率，并写出抑制向 $m=0$ 泄漏的定量条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $m=\pm1$ 的能量均为 $D$，$m=0$ 为零。
+旋转后的 $J_z$ 为 $J_z\cos\theta-J_x\sin\theta$，所以
+$\mathcal{A}_{mn}=\mel{m}{(J_z\cos\theta-J_x\sin\theta)/\hbar}{n}$。
+$J_x$ 只连接相邻磁量，不能连接 $+1,-1$，因而在简并子空间
+$\mathcal{A}=\diag(\cos\theta,-\cos\theta)$。
+\item 写 $\ket{\psi}=\ee^{-\ii Dt/\hbar}\sum_{m=\pm1}c_m(t)\ket{m;t}$，忽略向能量零子空间的绝热小泄漏。投影薛定谔方程给
+$\dot c_m=-\sum_n\braket{m;t}{\dot n;t} c_n
+=\ii\dot\varphi\sum_n\mathcal{A}_{mn}c_n$。
+本题联络始终对角且恒定，因此 $c_m(T)=\ee^{\ii2\pi m\cos\theta}c_m(0)$。
+自旋为整数，题定基在 $\varphi=2\pi$ 返回自身，几何相位为
+$\gamma_m=2\pi m\cos\theta\pmod{2\pi}=-m\Omega\pmod{2\pi}$，其中 $\Omega=2\pi(1-\cos\theta)$ 为定向立体角。
+\item 在绝热极限，两分支共同动力学相位相消，返回振幅为
+$\ee^{-\ii DT/\hbar}\cos(2\pi\cos\theta)$，故 $P_{\mathrm{ret}}\to\cos^2\Omega$。
+为控制有限 $T$ 的修正，令 $\omega=2\pi/T$，将完整三分量波函数写成
+$\ket{\psi(t)}=\ee^{-\ii\varphi J_z/\hbar}\ee^{-\ii\theta J_y/\hbar}\ket{\chi(t)}$。
+旋转系中的精确、时间无关哈密顿量是
+\[
+H_{\mathrm{rot}}=D\frac{J_z^2}{\hbar^2}-\omega(J_z\cos\theta-J_x\sin\theta)
+=\begin{pmatrix}
+D-\hbar\omega\cos\theta&\hbar\omega\sin\theta/\sqrt2&0\\
+\hbar\omega\sin\theta/\sqrt2&0&\hbar\omega\sin\theta/\sqrt2\\
+0&\hbar\omega\sin\theta/\sqrt2&D+\hbar\omega\cos\theta
+\end{pmatrix}.
+\]
+在固定 $\theta$ 下取 $\epsilon=\hbar\omega/D=2\pi\hbar/(DT)\ll1$，两个高能态与零能态的旋转系失谐均至少为 $D-\hbar\omega$，排除了驱动共振。
+向 $m=0$ 的振幅为 $O(\epsilon\sin\theta)$，泄漏概率为 $O(\epsilon^2\sin^2\theta)$。
+虚跃迁能移为 $O((\hbar\omega)^2/D)$，积累一个周期的相位修正为 $O(\epsilon)$，因而
+\[
+P_{\mathrm{ret}}=\cos^2\Omega+O(\epsilon).
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

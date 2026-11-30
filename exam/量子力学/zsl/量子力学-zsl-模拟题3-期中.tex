@@ -1,0 +1,210 @@
+\heading{量子力学-zsl-模拟题3-期中}
+
+\begin{question}
+质量 $m>0$ 的粒子在 $L^2(0,\infty)$ 中运动，$H=-\hbar^2\dd^2/(2m\dd x^2)$。定义域中的波函数和一阶导数局部绝对连续、二阶导数平方可积，并满足 $\psi'(0)=\lambda\psi(0)$，$\lambda\in\mathbb{R}$ 的单位为长度倒数。
+\begin{enumerate}
+\item 由边界型证明该边界条件使 $H$ 自伴，求原点概率流。
+\item 对从 $+\infty$ 入射的能量 $E=\hbar^2k^2/(2m)>0$ 的波求反射振幅；求相位对能量的导数所定义的延迟 $\tau(E)=\hbar\dd(\arg r)/\dd E$。
+\item 求负能谱和归一化束缚态，讨论 $\lambda=0$ 的零能解及 $\lambda\to+\infty$ 的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两次分部积分给出边界型
+\[
+ \langle f,Hg\rangle-\langle Hf,g\rangle
+ =\frac{\hbar^2}{2m}[f^*(0)g'(0)-f'^*(0)g(0)].
+\]
+无穷远端对平方可积定义域函数没有独立边界自由度。实 $\lambda$ 使此式为零。
+反之，属于伴随域的 $g$ 必须使此式对所有满足 $f'(0)=\lambda f(0)$ 的 $f$ 消失；$f(0)$ 任意，故 $g'(0)=\lambda g(0)$。伴随域与原域相同，得到自伴性。
+$j(0)=(\hbar/m)\Im[\psi^*(0)\lambda\psi(0)]=0$。
+\item 写 $\psi=\ee^{-\ii kx}+r\ee^{\ii kx}$，代入边界条件得到
+\[
+ r=\frac{\ii k+\lambda}{\ii k-\lambda},\qquad |r|=1.
+\]
+在任意连续相位支上，$\dd\arg r/\dd k=2\lambda/(k^2+\lambda^2)$，且 $\dd k/\dd E=m/(\hbar^2k)$，因此
+\[
+ \tau(E)=\frac{2m\lambda}{\hbar k(k^2+\lambda^2)}.
+\]
+$\tau$ 是扣除自由往返时间后的延迟，可为负。
+\item 负能平方可积解只能为 $C\ee^{-\kappa x}$，$\kappa>0$。边界要求 $-\kappa=\lambda$，故仅 $\lambda<0$ 时有一个束缚态：
+\[
+ E_b=-\frac{\hbar^2\lambda^2}{2m},\qquad
+ \psi_b=\sqrt{-2\lambda}\,\ee^{\lambda x}.
+\]
+$\lambda=0$ 的零能解为常数，不平方可积；它是阈值解而不是离散本征态。$\lambda\to+\infty$ 给 $\psi(0)=0$、$r\to-1$，恢复硬墙边界，无束缚态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维粒子质量 $m>0$，势能 $V(r)=g\ee^{-\mu r}/r$，其中 $r=|\mathbf{r}|$，$\mu>0$ 为倒长度，$g\in\mathbb{R}$ 的单位为 $\mathrm{J\,m}$。采用
+\[
+ \braket{\mathbf{r}}{\mathbf{p}}=(2\pi\hbar)^{-3/2}\ee^{\ii\mathbf{p}\cdot\mathbf{r}/\hbar},\qquad
+ \int |\psi(\mathbf{p})|^2\dd^3p=1.
+\]
+\begin{enumerate}
+\item 从球坐标积分求 $\mel{\mathbf{p}}{V}{\mathbf{p}'}$，写出完整动量表象薛定谔方程并核对量纲。
+\item 对球对称束缚态 $\psi(\mathbf{p})=f(p)$，完成角积分，把方程化为一维径向积分方程；给出 $p=0$ 极限和归一化条件。
+\item 对 $g<0$ 采用试探态 $\phi_a(\mathbf{r})=(\pi a^3)^{-1/2}\ee^{-r/a}$，$a>0$，计算能量上界，给出保证至少有一个束缚态的耦合条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\mathbf{q}=(\mathbf{p}'-\mathbf{p})/\hbar$、$q=|\mathbf{q}|$，取其方向为极轴。球面积分为 $4\pi\sin(qr)/(qr)$，故
+\[
+ \int V(r)\ee^{\ii\mathbf{q}\cdot\mathbf{r}}\dd^3r
+ =\frac{4\pi g}{q}\int_0^\infty\ee^{-\mu r}\sin(qr)\dd r
+ =\frac{4\pi g}{q^2+\mu^2}.
+\]
+由 $\Im(\mu-\ii q)^{-1}=q/(\mu^2+q^2)$ 得矩阵核
+$\mel{\mathbf{p}}{V}{\mathbf{p}^{\prime}}=g/[2\pi^2\hbar(|\mathbf{p}-\mathbf{p}^{\prime}|^2+\hbar^2\mu^2)]$，故
+\[
+ \ii\hbar\partial_t\psi(\mathbf{p},t)=\frac{p^2}{2m}\psi(\mathbf{p},t)
+ +\frac{g}{2\pi^2\hbar}\int\frac{\psi(\mathbf{p}',t)\dd^3p'}{|\mathbf{p}-\mathbf{p}'|^2+\hbar^2\mu^2}.
+\]
+矩阵核单位是能量除以动量立方；积分后与左边同为能量乘动量的 $-3/2$ 次方。
+\item 对 $\mathbf{p}$ 取极轴，令 $u=\cos\theta$，$b=\hbar\mu$。由
+$\int_{-1}^1\dd u/(p^2+p'^2+b^2-2pp'u)
+=(2pp')^{-1}\ln[((p+p')^2+b^2)/((p-p')^2+b^2)]$，得到
+\[
+ \left(E-\frac{p^2}{2m}\right)f(p)
+ =\frac{g}{2\pi\hbar p}\int_0^\infty p'f(p')
+ \ln\frac{(p+p')^2+b^2}{(p-p')^2+b^2}\dd p'.
+\]
+$4\pi\int_0^\infty p^2|f(p)|^2\dd p=1$。
+$p\to0$ 时对数为 $4pp'/(p'^2+b^2)+O(p^3)$，故右边趋于
+$2g(\pi\hbar)^{-1}\int_0^\infty p'^2f(p')/(p'^2+b^2)\dd p'$，没有额外奇点。
+\item $\langle T\rangle=\hbar^2/(2ma^2)$，径向积分给
+$\langle V\rangle=4g/[a(2+\mu a)^2]$。定义 $y=\mu a>0$ 和
+$\eta=m|g|/(\hbar^2\mu)>0$，则
+\[
+ \frac{2m\langle H\rangle}{\hbar^2\mu^2}
+ =\frac{1}{y^2}-\frac{8\eta}{y(2+y)^2}.
+\]
+存在负的试探能量当且仅当 $\eta>(2+y)^2/(8y)$ 对某个 $y$ 成立。
+该函数等于 $y/8+1/2+1/(2y)$，最小值在 $y=2$ 为 $1$。
+因此 $\eta>1$ 保证束缚态；$\eta\le1$ 仅表示此族试探态未给出负上界，不能据此排除束缚态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+有两组独立玻色算符 $a,b$，满足 $[a,a^\dagger]=[b,b^\dagger]=1$，其余交叉对易子为零；共同真空 $\ket{0,0}$ 归一。定义
+\[
+ J_+=\hbar a^\dagger b,\quad J_-=\hbar b^\dagger a,\quad
+ J_z=\frac{\hbar}{2}(a^\dagger a-b^\dagger b),\quad N=a^\dagger a+b^\dagger b,
+\]
+以及 $J_x=(J_++J_-)/2,J_y=(J_+-J_-)/(2\ii)$。
+\begin{enumerate}
+\item 推导角动量代数和 $J^2$，证明固定 $N=n$ 的空间是单个自旋 $j=n/2$ 表示。
+\item 写出该空间的全部标准归一化 $\ket{j,m}$，由玻色算符直接给出升降系数。
+\item 求态 $\ket{\theta,\phi}=\ee^{-\ii\phi J_z/\hbar}\ee^{-\ii\theta J_y/\hbar}\ket{j,j}$ 的展开、$J_z$ 概率分布、平均值和方差，$0\le\theta\le\pi$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $n_a=a^\dagger a,n_b=b^\dagger b$。直接展开得
+$[a^\dagger b,b^\dagger a]=n_a(n_b+1)-n_b(n_a+1)=n_a-n_b$，故
+$[J_+,J_-]=2\hbar J_z$，同理 $[J_z,J_\pm]=\pm\hbar J_\pm$，且 $[N,J_i]=0$。
+\[
+ J^2=J_z^2+\frac{J_+J_-+J_-J_+}{2}
+ =\frac{\hbar^2}{4}[N^2+2N].
+\]
+固定 $N=n$ 时共有 $n+1$ 个态，每个 $J_z$ 权重只出现一次，且相邻权重由非零升降系数连接，故不存在非平凡不变子空间。
+\item 对 $j=n/2,m=-j,\ldots,j$，
+\[
+ \ket{j,m}=\frac{(a^\dagger)^{j+m}(b^\dagger)^{j-m}}{\sqrt{(j+m)!(j-m)!}}\ket{0,0}.
+\]
+$a^\dagger b$ 将占据数 $(j+m,j-m)$ 变为 $(j+m+1,j-m-1)$，系数为
+$\sqrt{(j-m)(j+m+1)}$。因此恰得到标准的 $J_+$ 作用，$J_-$ 为其伴随。
+\item 由生成元与 $a^\dagger,b^\dagger$ 的对易关系解二阶旋转方程，旋转后的 $a^\dagger$ 为
+$\ee^{-\ii\phi/2}\cos(\theta/2)a^\dagger+
+ \ee^{\ii\phi/2}\sin(\theta/2)b^\dagger$。二项式展开给
+\[
+ \ket{\theta,\phi}=\sum_{m=-j}^j
+ \sqrt{\binom{2j}{j+m}}
+ \cos^{j+m}\frac{\theta}{2}\sin^{j-m}\frac{\theta}{2}
+ \ee^{-\ii m\phi}\ket{j,m}.
+\]
+令 $r=j+m$，其概率是 $2j$ 次试验、成功率 $p=\cos^2(\theta/2)$ 的二项分布。
+由生成函数 $(1-p+pz)^{2j}$ 求前两阶导数，得到
+$\langle J_z\rangle=\hbar j\cos\theta$、
+$\Var J_z=(\hbar^2j/2)\sin^2\theta$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\clearpage\fi
+\begin{question}
+两个自旋 $1/2$ 可分辨粒子的哈密顿量为
+\[
+ H=J\,\mathbf{S}_1\cdot\mathbf{S}_2/\hbar^2
+   +d(S_{1x}S_{2y}-S_{1y}S_{2x})/\hbar^2,
+\]
+$J,d\in\mathbb{R}$ 为能量，$\mathbf{S}_i=\hbar\boldsymbol{\sigma}_i/2$，$\boldsymbol{\sigma}_i$ 是作用于第 $i$ 个二维自旋空间的 Pauli 矩阵。
+\begin{enumerate}
+\item 在 $S_{1z}+S_{2z}=0$ 的子空间中写出矩阵，求全部四个能级和归一化本征态。
+\item 初态为 $\ket{\uparrow\downarrow}$，求任意时刻的交换概率和单粒子约化密度矩阵，确定形成最大纠缠的时刻。
+\item 构造只旋转第二个自旋绕 $z$ 轴的幺正变换，把反对称交换项消去；说明哪些能谱特征与旋转的相位无关。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $S_{1x}S_{2y}-S_{1y}S_{2x}
+=(\ii/2)(S_{1+}S_{2-}-S_{1-}S_{2+})$。在有序基 $(\uparrow\downarrow,\downarrow\uparrow)$ 中
+\[
+ H_0=-\frac{J}{4}I_2+\frac{1}{2}\begin{pmatrix}0&J+\ii d\\J-\ii d&0\end{pmatrix}.
+\]
+令 $R=\sqrt{J^2+d^2}$。若 $R>0$，取 $J+\ii d=R\ee^{\ii\varphi}$，本征态为
+$(\ee^{\ii\varphi}\ket{\uparrow\downarrow}\pm\ket{\downarrow\uparrow})/\sqrt2$，能量 $-J/4\pm R/2$。平行自旋态各有能量 $J/4$；$R=0$ 时 $H=0$，整个空间简并。
+\item 演化态为
+\[
+ \ket{\psi(t)}=\ee^{\ii Jt/(4\hbar)}
+ \left[\cos\frac{Rt}{2\hbar}\ket{\uparrow\downarrow}
+ -\ii\ee^{-\ii\varphi}\sin\frac{Rt}{2\hbar}\ket{\downarrow\uparrow}\right].
+\]
+交换概率为 $\sin^2(Rt/(2\hbar))$；偏迹得到
+$\rho_1=\diag(\cos^2(Rt/(2\hbar)),\sin^2(Rt/(2\hbar)))$。
+$R>0$ 时最大纠缠对应两个本征值都为 $1/2$，即
+$t=(\pi/2+n\pi)\hbar/R$，$n=0,1,\ldots$。$R=0$ 时初态不变，无交换也不产生纠缠。
+\item 令 $U=\exp(-\ii\varphi S_{2z}/\hbar)$。由
+$US_{2-}U^\dagger=\ee^{\ii\varphi}S_{2-}$，取变换后的哈密顿量为 $U^\dagger HU$，便得
+\[
+ U^\dagger HU=\frac{J}{\hbar^2}S_{1z}S_{2z}
+ +\frac{R}{\hbar^2}(S_{1x}S_{2x}+S_{1y}S_{2y}).
+\]
+能谱只依赖 $J,R$，与被吸收到局部基底中的相位无关。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维粒子的 Hilbert 空间为 $L^2(\mathbb{R})$，$x$ 为位置乘法算符，$p=-\ii\hbar\dd/\dd x$为全轴自伴动量。定义平移 $T(a)=\exp(-\ii ap/\hbar)$ 和动量提升 $B(b)=\exp(\ii bx/\hbar)$，其中 $a$ 为长度、$b$ 为动量。
+\begin{enumerate}
+\item 从微分方程求 $T(a)\psi$、$B(b)\psi$，推导它们的精确交换关系，说明它们为何仍为幺正。
+\item 对 $H=p^2/(2m)+m\omega^2x^2/2$，$m>0$ 为质量、$\omega>0$ 为角频率，求 $B(b)T(a)\ket{0}$ 的平均能量、位置与动量均值及方差，$\ket{0}$ 为振子基态。
+\item 把 $B(b)T(a)$ 写成振子位移算符乘相位，求其在数态 $\ket{n}$ 上的概率；说明调整 $a,b$ 能否使该态成为纯第一激发态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\partial_aT(a)\psi=-\partial_xT(a)\psi$ 且初值为 $\psi(x)$，故
+$T(a)\psi(x)=\psi(x-a)$；$B(b)\psi(x)=\ee^{\ii bx/\hbar}\psi(x)$。因此
+\[
+ T(a)B(b)=\ee^{-\ii ab/\hbar}B(b)T(a).
+\]
+平移保持积分测度，提升只乘单位模相位，所以两者都保范且有逆，故乘积也为幺正。
+\item 操作后态为 $\ee^{\ii bx/\hbar}\psi_0(x-a)$。代入 $x,p$ 或用共轭关系可得
+\[
+ \langle x\rangle=a,\quad\langle p\rangle=b,\quad
+ (\Delta x)^2=\frac{\hbar}{2m\omega},\quad
+ (\Delta p)^2=\frac{m\hbar\omega}{2},\quad
+ \langle H\rangle=\frac{\hbar\omega}{2}+\frac{b^2}{2m}+\frac{m\omega^2a^2}{2}.
+\]
+\item 记振子湮灭算符 $c=\sqrt{m\omega/(2\hbar)}x+\ii p/\sqrt{2m\hbar\omega}$，令
+$\alpha=\sqrt{m\omega/(2\hbar)}a+\ii b/\sqrt{2m\hbar\omega}$。
+指数的中心对易子为 $[\ii bx/\hbar,-\ii ap/\hbar]=\ii ab/\hbar$，所以
+\[
+ B(b)T(a)=\ee^{\ii ab/(2\hbar)}\exp(\alpha c^\dagger-\alpha^*c).
+\]
+正规排序后作用于真空得到 $P_n=\ee^{-|\alpha|^2}|\alpha|^{2n}/n!$。
+特别地 $P_1=r\ee^{-r}$，$r=|\alpha|^2\ge0$，其最大值在 $r=1$ 为 $1/\ee<1$，因此任意平移与提升均不能把真空变为纯第一激发态。
+\end{enumerate}
+\end{solution}
+\end{question}

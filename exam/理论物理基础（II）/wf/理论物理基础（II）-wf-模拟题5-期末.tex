@@ -1,25 +1,26 @@
-﻿\heading{理论物理基础（II）-wf-模拟题5-期末}
+\heading{理论物理基础（II）-wf-模拟题5-期末}
 
 \begin{question}
-考虑区间 $-a<x<a$ 内的粒子，边界处为无限高势垒，并在中心加入 $\delta$ 势：
+考虑区间 $-a<x<a$（$a>0$）内质量为 $m>0$ 的非相对论粒子，边界处为无限高势垒，并在中心加入 $\delta$ 势：
 \[
 V(x)=
 \begin{cases}
 +\infty,& |x|\ge a,\\
 \lambda\delta(x),& |x|<a,
 \end{cases}
-\qquad \lambda\in\mathbb R.
+\qquad \lambda\in\mathbb{R}\ \text{（量纲为能量乘长度）}.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 说明奇宇称本征态不受 $\delta$ 势影响，并写出其能量；
-  \item 写出偶宇称本征态波函数形式，并导出允许波数 $k$ 满足的方程；
+  \item 写出偶宇称本征态的波函数形式及本征值方程，分别讨论正能、零能和负能分支；
   \item 讨论 $\lambda\to 0$ 时偶宇称本征值方程如何回到普通无限深方势阱；
   \item 讨论强排斥极限 $\lambda\to +\infty$ 时的能谱结构。
 \end{enumerate}
 
 \begin{solution}
-若本征态为奇宇称，则 $\psi(0)=0$，因此 $\delta$ 势不产生任何作用。此时在 $0<x<a$ 内波函数可取为
+\begin{enumerate}
+\item 若本征态为奇宇称，则 $\psi(0)=0$，因此 $\delta$ 势不产生任何作用。此时在 $0<x<a$ 内波函数可取为
 \[
 \psi(x)=A\sin kx,
 \]
@@ -32,11 +33,11 @@ ka=n\pi,
 \ansmath{E_n^{(-)}=\frac{\hbar^2}{2m}\left(\frac{n\pi}{a}\right)^2,
 \qquad n=1,2,3,\dots.}
 
-对偶宇称，可在 $0<x<a$ 内写成
+\item 对偶宇称，可在 $0<x<a$ 内写成
 \[
 \psi(x)=C\sin k(a-x),
 \]
-它自动满足 $\psi(a)=0$。在 $x=0$ 处用导数跳跃条件
+它自动满足 $\psi(a)=0$。将定态方程在 $(-\epsilon,\epsilon)$ 上积分，并令 $\epsilon\to0^+$，有限能量项积分消失，得到 $x=0$ 处的导数跳跃条件
 \[
 \psi'(0+)-\psi'(0-)=\frac{2m\lambda}{\hbar^2}\psi(0),
 \]
@@ -49,54 +50,72 @@ ka=n\pi,
 -k\cos(ka)=\frac{m\lambda}{\hbar^2}\sin(ka),
 \]
 因此偶宇称允许波数满足
-\ansmath{k\cot(ka)=-\frac{m\lambda}{\hbar^2}.}
-
-当 $\lambda\to 0$ 时，上式化为 $\cot(ka)=0$，故
+\ansmath{k\cot(ka)=-\frac{m\lambda}{\hbar^2},\qquad E=\frac{\hbar^2k^2}{2m},\quad k>0.}
+完整偶态为 $C\sin[k(a-|x|)]$。若能量为负，写作
+$C\sinh[\kappa(a-|x|)]$，并满足
 \[
-ka=\left(n+\frac12\right)\pi,
+\kappa\coth(\kappa a)=-m\lambda/\hbar^2,\qquad E=-\frac{\hbar^2\kappa^2}{2m},\quad\kappa>0.
+\]
+令 $x=\kappa a>0$，函数 $x\coth x$ 从 $1$ 严格增至无穷，因为
+\[
+\frac{\dd}{\dd x}(x\coth x)
+=\frac{\sinh x\cosh x-x}{\sinh^2x}>0,
+\]
+分子在 $x=0$ 为零、导数为 $2\sinh^2x>0$。
+因此仅当 $\lambda<-\hbar^2/(ma)$ 时有唯一负能根；等号时零能态正比于 $a-|x|$。
+
+\item 当 $\lambda\to 0$ 时，上式化为 $\cot(ka)=0$，故
+\[
+ka=\left(n+\frac{1}{2}\right)\pi,
 \qquad n=0,1,2,\dots,
 \]
-这正是区间 $[-a,a]$ 的普通无限深方势阱的偶宇称能级，说明结果正确回到无 $\delta$ 势的情形。
+这正是区间 $[-a,a]$ 的普通无限深方势阱的偶宇称能级。
 
-当 $\lambda\to +\infty$ 时，偶宇称方程要求 $\sin(ka)\to 0$，即
+\item 当 $\lambda\to +\infty$ 时，偶宇称方程要求 $\sin(ka)\to 0$，即
 \[
 ka\to n\pi.
 \]
-所以偶宇称能级逼近奇宇称能级。物理上，中心的强排斥 $\delta$ 势把区间 $[-a,a]$ 有效切成两个彼此独立的半阱，于是左右局域态可线性组合成奇偶两类、且对应能量趋于简并。
-
-故在 $\lambda\to +\infty$ 时，能谱趋于
+偶宇称能级逼近奇宇称能级，故能谱趋于
 \ansmath{E_n\to \frac{\hbar^2}{2m}\left(\frac{n\pi}{a}\right)^2,
 \qquad n=1,2,3,\dots,}
-并且每一级都表现为近似二重简并。
+有限正 $\lambda$ 仍有奇偶分裂；严格不可穿透极限下，左右半阱解耦，每一级精确二重简并。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑一维自由粒子的初态高斯波包
+考虑质量为 $m>0$ 的一维自由粒子，其初态高斯波包为
 \[
-\psi(x,0)=\frac{1}{(2\pi\sigma^2)^{1/4}}\exp\left(-\frac{x^2}{4\sigma^2}+ik_0x\right),
+\psi(x,0)=\frac{1}{(2\pi\sigma^2)^{1/4}}\exp\left(-\frac{x^2}{4\sigma^2}+\ii k_0x\right),
 \]
-其中 $\sigma>0$、$k_0$ 为实数。哈密顿量为
+其中 $\sigma>0$ 为长度，$k_0$ 为实波数。哈密顿量为
 \[
 \hat H=\frac{\hat p^2}{2m}.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求动量表象 $\tilde\psi(p,0)$；
   \item 求 $t=0$ 时的 $\langle x\rangle$、$\langle p\rangle$、$\Delta x$、$\Delta p$，并验证它是最小不确定度波包；
   \item 写出任意时刻的 $\Delta x(t)$，并求使得波包宽度变为初始宽度两倍的全部时刻。
 \end{enumerate}
 
 \begin{solution}
-用 Fourier 变换
+\begin{enumerate}
+\item 用傅里叶变换
 \[
 \tilde\psi(p,0)=\frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\ee^{-\ii px/\hbar}\psi(x,0)\,\dd{x}
 \]
-可得高斯型动量表象
+令 $b=(p-\hbar k_0)/\hbar$，利用
+\[
+\int_{-\infty}^\infty\ee^{-x^2/(4\sigma^2)-\ii bx}\dd x
+=2\sqrt\pi\sigma\ee^{-\sigma^2b^2},
+\]
+得
 \ansmath{\tilde\psi(p,0)=\left(\frac{2\sigma^2}{\pi\hbar^2}\right)^{1/4}
 \exp\left[-\frac{\sigma^2}{\hbar^2}(p-\hbar k_0)^2\right].}
 
-由该分布立刻得到
+\item 由动量概率密度的高斯中心和方差得到
 \[
 \langle p\rangle=\hbar k_0,
 \qquad
@@ -108,23 +127,20 @@ ka\to n\pi.
 \qquad
 \Delta x=\sigma.
 \]
-于是
-\ansmath{\langle x\rangle=0,
-\qquad
-\langle p\rangle=\hbar k_0,
-\qquad
-\Delta x=\sigma,
-\qquad
-\Delta p=\frac{\hbar}{2\sigma}.}
 从而
 \ansmath{\Delta x\,\Delta p=\frac{\hbar}{2},}
-说明它在初始时刻达到 Heisenberg 不确定度下界。
+说明它在初始时刻达到海森堡不确定度下界。
 
-自由演化下，高斯波包仍保持高斯形式，其中心按经典速度
+\item 由海森堡方程 $\dot x=p/m$、$\dot p=0$，有 $x(t)=x(0)+p(0)t/m$。
+初态满足 $p\psi=(\hbar k_0+\ii\hbar x/(2\sigma^2))\psi$，故
 \[
-v_0=\frac{\hbar k_0}{m}
+\frac{1}{2}\langle x(p-\hbar k_0)+(p-\hbar k_0)x\rangle=\Re\langle x(p-\hbar k_0)\rangle=0.
 \]
-平移，而宽度随时间展宽为
+于是
+\[
+(\Delta x(t))^2=\sigma^2+\frac{t^2}{m^2}\frac{\hbar^2}{4\sigma^2},
+\]
+故
 \ansmath{\Delta x(t)=\sigma\sqrt{1+\left(\frac{\hbar t}{2m\sigma^2}\right)^2}.}
 若要求 $\Delta x(t)=2\sigma$，则
 \[
@@ -133,9 +149,12 @@ v_0=\frac{\hbar k_0}{m}
 故全部这样的时刻为
 \ansmath{t=\pm\frac{2\sqrt3\,m\sigma^2}{\hbar}.}
 若只考虑 $t>0$，则取正号即可。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
 \begin{question}
 考虑一维有限方势垒
 \[
@@ -144,51 +163,122 @@ V(x)=
 V_0,& 0<x<a,\\
 0,& x<0\ \text{或}\ x>a,
 \end{cases}
-\qquad V_0>0.
+\qquad V_0>0,\quad a>0.
 \]
-有一束能量为 $E$ 的粒子自左向右入射。
+有一束质量为 $m>0$、能量为 $E>0$ 的非相对论粒子自左向右入射，右侧无入射波；透射率按概率流之比定义。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 当 $E>V_0$ 时，写出透射系数 $T$；
-  \item 证明此时存在共振透射，并给出共振条件；
+  \item 证明此时存在共振透射，给出共振条件，并另求阈值 $E=V_0$ 的透射率；
   \item 当 $0<E<V_0$ 时，写出透射系数 $T$ 的表达式，并说明厚势垒极限下的渐近行为。
 \end{enumerate}
 
 \begin{solution}
-当 $E>V_0$ 时，定义
+\begin{enumerate}
+\item 当 $E>V_0$ 时，定义
 \[
 k=\frac{\sqrt{2mE}}{\hbar},
 \qquad
 q=\frac{\sqrt{2m(E-V_0)}}{\hbar}.
 \]
-由三段波函数在 $x=0,a$ 处连续及导数连续，可得标准结果
+取三段波函数分别为 $\ee^{\ii kx}+r\ee^{-\ii kx}$、
+$A\ee^{\ii qx}+B\ee^{-\ii qx}$、$t\ee^{\ii kx}$。在 $x=a$ 匹配给出
+\[
+A\ee^{\ii qa}=\tfrac{t}{2}\ee^{\ii ka}(1+k/q),\qquad
+B\ee^{-\ii qa}=\tfrac{t}{2}\ee^{\ii ka}(1-k/q).
+\]
+再用 $x=0$ 处的 $1+r=A+B$、$k(1-r)=q(A-B)$ 消去 $r,A,B$，得
+\[
+t=\frac{\ee^{-\ii ka}}{\cos(qa)-\ii(k^2+q^2)\sin(qa)/(2kq)}.
+\]
+两侧速度相等，故 $T=|t|^2$，即
 \ansmath{T=\left[1+\frac{V_0^2}{4E(E-V_0)}\sin^2(qa)\right]^{-1},
 \qquad (E>V_0).}
 
-当
+\item 当
 \[
 \sin(qa)=0
 \]
 时，上式给出 $T=1$，即发生共振透射。因此共振条件是
 \ansmath{qa=n\pi,
 \qquad n=1,2,3,\dots.}
-也就是说，当势垒区内部恰好容纳整数个半波长时，反射完全相消。
+也就是说，当势垒区内部恰好容纳整数个半波长时，反射完全相消。不能将 $n=0$ 算作共振：阈值 $E=V_0$ 须取极限，得到 $T=[1+mV_0a^2/(2\hbar^2)]^{-1}<1$。
 
-当 $0<E<V_0$ 时，定义
+\item 当 $0<E<V_0$ 时，定义
 \[
 \kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}.
 \]
-此时势垒区波函数为指数型，透射系数变为
+在前述匹配式中取 $q=\ii\kappa$，有 $\sin(qa)=\ii\sinh(\kappa a)$、$E-V_0=-(V_0-E)$，
+分子和分母的两个负号相消，故透射系数为
 \ansmath{T=\left[1+\frac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)\right]^{-1},
 \qquad (0<E<V_0).}
 
-在厚势垒极限 $\kappa a\gg 1$ 下，$\sinh(\kappa a)\sim \tfrac12 \ee^{\kappa a}$，故
+在厚势垒极限 $\kappa a\gg 1$ 下，$\sinh(\kappa a)\sim \tfrac{1}{2} \ee^{\kappa a}$，故
 \[
 T\sim \frac{16E(V_0-E)}{V_0^2}\ee^{-2\kappa a}.
 \]
-因此
-\ansmath{T\propto \ee^{-2\kappa a}\qquad (\kappa a\gg 1),}
-表现出典型的量子隧穿指数压低。
+
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\begin{question}
+在自旋 $1$ 的三维希尔伯特空间中，取正交归一基 $\ket{+},\ket{0},\ket{-}$，满足 $S_z\ket{m_z}=m_z\hbar\ket{m_z}$，$m_z=1,0,-1$。$S_\pm=S_x\pm\ii S_y$ 的相位约定为
+$S_\pm\ket{m_z}=\hbar\sqrt{2-m_z(m_z\pm1)}\ket{m_z\pm1}$。
+考虑哈密顿量
+\[
+H=D\frac{S_z^2}{\hbar^2}+K\frac{S_x^2-S_y^2}{\hbar^2}+b\frac{S_z}{\hbar},
+\]
+其中 $D,K,b$ 均为实能量参数。
+\begin{enumerate}
+\item 在所给基中计算 $H$ 的矩阵，说明哪些子空间在演化中封闭。
+\item 求全部能量与一组归一化本征态，包含 $K=b=0$ 的情形。
+\item 讨论全部能级简并条件，并随参数说明基态及其简并度。
+\item 初态为 $\ket{+}$。求任意时间 $t$ 的态，结果须在 $K=b=0$ 时有明确含义。
+\item 对分别制备的两份相同末态，各自测量 $S_z$ 或 $S_x^2$，求全部结果及概率。
+\item 求完全翻转为 $\ket{-}$（允许整体相位）的充要条件及全部正时刻。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 $S_x^2-S_y^2=(S_+^2+S_-^2)/2$，它只在 $\ket{+}$ 与 $\ket{-}$ 之间有矩阵元 $\hbar^2$。逐列作用得到
+\[
+H=\begin{pmatrix}D+b&0&K\\0&0&0\\K&0&D-b\end{pmatrix}.
+\]
+一维空间 $\Span\{\ket{0}\}$ 与二维空间 $\Span\{\ket{+},\ket{-}\}$ 分别封闭。
+\item \begin{minipage}[t]{\linewidth}
+定义 $r=\sqrt{K^2+b^2}$。特征多项式为 $-E[(D-E)^2-r^2]$，能量为 $0,D+r,D-r$。$r>0$ 时取实角 $\theta$ 满足 $\cos\theta=b/r$、$\sin\theta=K/r$，则对应 $D+r,D-r$ 的态可取
+\[
+\ket{u_+}=\cos\frac{\theta}{2}\ket{+}+\sin\frac{\theta}{2}\ket{-},
+\qquad \ket{u_-}=-\sin\frac{\theta}{2}\ket{+}+\cos\frac{\theta}{2}\ket{-}.
+\]
+\end{minipage}\par
+能量 $0$ 的态为 $\ket{0}$。$r=0$ 时原来的 $\ket{+},\ket{-}$ 均有能量 $D$，无需定义 $\theta$。
+\item \begin{minipage}[t]{\linewidth}
+$r>0$ 时两个 $D\pm r$ 不相等；在 $D=r$ 时 $D-r$ 与零能级简并，在 $D=-r$ 时 $D+r$ 与零能级简并。基态在 $D<r$ 时为 $\ket{u_-}$，在 $D>r$ 时为 $\ket{0}$，均非简并；$D=r$ 时二重简并。$D=-r$ 的简并发生在激发能级。若 $r=0$，$D<0$ 时基态二重、$D>0$ 时基态为非简并的 $\ket{0}$；$D=0$ 时全空间三重简并。
+\end{minipage}\par
+\item 在二维块中，$H-DI_2=\left(\begin{smallmatrix}b&K\\K&-b\end{smallmatrix}\right)$，平方为 $r^2I_2$，其中 $I_2$ 为二阶单位矩阵。把指数的奇偶次幂分别求和，令 $u=rt/\hbar$，得
+\[
+\ket{\psi(t)}=\ee^{-\ii Dt/\hbar}
+\left[\left(\cos u-\ii\frac{b}{r}\sin u\right)\ket{+}
+-\ii\frac{K}{r}\sin u\ket{-}\right]\quad(r>0).
+\]
+$r=0$ 时直接为 $\ee^{-\ii Dt/\hbar}\ket{+}$。
+\item $r>0$ 时 $P_z(+\hbar)=1-(K^2/r^2)\sin^2u$、$P_z(-\hbar)=(K^2/r^2)\sin^2u$、$P_z(0)=0$。此外
+\[
+\frac{S_x^2}{\hbar^2}=\begin{pmatrix}1/2&0&1/2\\0&1&0\\1/2&0&1/2\end{pmatrix},
+\]
+零本征态为 $(\ket{+}-\ket{-})/\sqrt2$；另两个正交方向的本征值均为 $1$。把上一问两振幅记为 $a_+,a_-$，有 $\Re(a_+^*a_-)=bK\sin^2u/r^2$，于是
+\[
+P_x(S_x^2=0)=\frac{1}{2}-\frac{bK}{r^2}\sin^2u,\qquad
+P_x(S_x^2=\hbar^2)=\frac{1}{2}+\frac{bK}{r^2}\sin^2u.
+\]
+由 $2|bK|\le r^2$ 两概率均非负。$r=0$ 时 $S_z$ 恒为 $+\hbar$，$S_x^2$ 的两种结果各占 $1/2$。
+\item 完全翻转要求 $P_z(-\hbar)=1$，故 $b=0$、$K\ne0$ 且 $\sin^2(|K|t/\hbar)=1$。全部正时刻为
+\[
+t=\frac{\hbar}{|K|}\left(\frac{\pi}{2}+n\pi\right),\qquad n=0,1,\ldots.
+\]
+其余参数无完全翻转，$D$ 只改变本初态所在封闭子空间的整体相位。
+\end{enumerate}
+\end{solution}
+\end{question}

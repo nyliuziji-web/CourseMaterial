@@ -1,0 +1,153 @@
+\heading{第6次作业}
+
+\begin{question}
+质量为 \(m>0\) 的物质波从 \(z>0\) 区域入射到平面界面 \(z=0\)。界面两侧的势能为
+\[
+V(x,y,z)=
+\begin{cases}
+0, & z>0,\\
+V_0, & z\le 0.
+\end{cases}
+\]
+入射波位于 \(yz\) 平面内，动量为
+\[
+\mathbf{p}_0=(0,p_{y0},p_{z0}),\qquad p_{z0}<0,
+\]
+其入射总能量为 $E=|\mathbf{p}_0|^2/(2m)>0$，传播直线与界面法线的夹角为 $0\le\theta<\pi/2$，$V_0$ 为实常数。下图示意 $p_{y0}>0$ 且 $0<V_0<E\cos^2\theta$ 的传播情形。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm,line cap=round]
+  \draw[->,line width=0.55pt] (-3.10,0)--(3.30,0)
+    node[above right=-1pt] {$y$};
+  \draw[->,line width=0.55pt] (0,-2.10)--(0,2.30)
+    node[right] {$z$};
+  \draw[line width=1.15pt] (-3.05,0)--(3.00,0);
+  \node[anchor=south west] at (-3.05,0.15) {$V=0$};
+  \node[anchor=north west] at (-3.05,-0.15) {$V=V_0$};
+
+  \draw[->,line width=1.05pt] (-2.25,1.75)--(0,0);
+  \draw[->,line width=1.05pt] (0,0)--(2.20,1.75);
+  \draw[->,line width=1.05pt] (0,0)--(2.60,-1.20);
+  \node[anchor=south east] at (-2.32,1.91) {$\mathbf{p}_0$};
+  \node[anchor=south west] at (2.30,1.89) {$\mathbf{p}_r$};
+  \node[anchor=north west] at (2.70,-1.30) {$\mathbf{p}_t$};
+
+  \draw[line width=0.6pt] (0,0.73)
+      arc[start angle=90,end angle=142.1,radius=0.73];
+  \node at (-0.67,1.03) {$\theta$};
+  \draw[line width=0.6pt] (0,-0.69)
+      arc[start angle=-90,end angle=-24.8,radius=0.69];
+  \node at (0.83,-0.68) {$\theta_t$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item 给出体系的守恒量。
+  \item 利用守恒量确定反射波的传播方向。
+  \item 利用守恒量确定折射波的传播方向。
+  \item 利用界面处波函数与法向导数的连续条件，求反射波、透射波的波函数和反射率、透射率，并判断全反射发生的条件。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item $H=\mathbf{p}^2/(2m)+V(z)$ 不显含时间，且
+$[H,p_x]=[H,p_y]=[H,L_z]=0$，其中 $L_z=xp_y-yp_x$。
+因此能量、切向动量与绕法线的轨道角动量守恒。记 $p_z=|p_{z0}|>0$，则 $p_x=0$、$p_y=p_{y0}$、$E=(p_{y0}^2+p_z^2)/(2m)$。
+\item 反射波的切向动量及能量不变，法向动量反号，故
+\[
+\mathbf{p}_r=(0,p_{y0},p_z),\qquad \theta_r=\theta.
+\]
+\item 透射侧满足 $p_{ty}=p_{y0}$、$p_{tz}^2=p_z^2-2mV_0$。若
+$q_z=\sqrt{p_z^2-2mV_0}>0$，取向负 $z$ 传播的分支，
+\[
+\mathbf{p}_t=(0,p_{y0},-q_z),\qquad
+\sin\theta_t=\sqrt{\frac{E}{E-V_0}}\sin\theta.
+\]
+$q_z=0$ 时法向流为零；$q_z^2<0$ 时无传播型折射波。
+\item 令 $k_y=p_{y0}/\hbar$、$k_z=p_z/\hbar$、$q=q_z/\hbar$。对 $q>0$，
+\[
+\psi_>=A\ee^{\ii(k_yy-k_zz)}+B\ee^{\ii(k_yy+k_zz)},\qquad
+\psi_<=C\ee^{\ii(k_yy-qz)}.
+\]
+有限阶跃处波函数及法向导数连续，给出
+\[
+A+B=C,\qquad k_z(A-B)=qC,
+\]
+故
+\[
+r=\frac{B}{A}=\frac{k_z-q}{k_z+q},\qquad
+ t=\frac{C}{A}=\frac{2k_z}{k_z+q}.
+\]
+由 $j_z=(\hbar/m)\Im(\psi^*\partial_z\psi)$，
+\[
+R=|r|^2=\frac{(k_z-q)^2}{(k_z+q)^2},\qquad
+T=\frac{q}{k_z}|t|^2=\frac{4k_zq}{(k_z+q)^2},\qquad R+T=1.
+\]
+全反射条件为 $E\cos^2\theta\le V_0$。当 $0<V_0<E$，
+$\sin\theta_c=\sqrt{1-V_0/E}$，$\theta\ge\theta_c$ 时 $T=0$；若 $E\le V_0$，所有入射角均满足该条件。
+在严格倏逝区令 $q=\ii\kappa$、$\kappa=\sqrt{2mV_0-p_z^2}/\hbar>0$，则
+\[
+\psi_<=C\ee^{\ii k_yy+\kappa z},\qquad
+r=\frac{k_z-\ii\kappa}{k_z+\ii\kappa},\qquad
+ t=\frac{2k_z}{k_z+\ii\kappa},\qquad R=1,\quad T=0.
+\]
+临界处 $q=0$，$r=1$、$t=2$，透射侧波函数沿法向为常数，仍无法向透射流。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{24\baselineskip}\fi
+\begin{question}
+质量为 $m>0$、自旋为 $1/2$ 的粒子从 $z>0$ 入射到界面 $z=0$。两侧体势均为零，界面上存在自旋依赖的 $\delta$ 型势
+\[
+V(z)=\lambda\sigma_x\delta(z),
+\]
+其中 $\sigma_x$ 为 Pauli 矩阵，$\lambda$ 为实常数，量纲为能量乘长度。入射粒子的自旋态为
+\[
+\chi_{\uparrow}=\begin{pmatrix}1\\0\end{pmatrix},
+\]
+入射动量记为 \(\mathbf{p}_0=(0,p_{y0},p_{z0})\)，其中 \(p_{z0}<0\)。
+\begin{enumerate}
+  \item 给出体系的守恒量。
+  \item 求反射波和透射波。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item $H=\mathbf{p}^2/(2m)+\lambda\sigma_x\delta(z)$ 不显含时间，且与
+$p_x,p_y,L_z,\sigma_x$ 对易，故这些量和能量守恒；这里的 $L_z$ 只转动轨道坐标。
+令 $k_y=p_{y0}/\hbar$、$k_z=|p_{z0}|/\hbar>0$，则 $E=\hbar^2(k_y^2+k_z^2)/(2m)$。
+\item 界面没有 $\delta'$ 势，波函数连续。对薛定谔方程跨界面积分，得
+\[
+\Psi(0^+)=\Psi(0^-),\qquad
+\partial_z\Psi(0^+)-\partial_z\Psi(0^-)
+=\frac{2m\lambda}{\hbar^2}\sigma_x\Psi(0).
+\]
+写
+\[
+\Psi_>=\ee^{\ii k_yy}\left(\ee^{-\ii k_zz}\chi_\uparrow+\ee^{\ii k_zz}\mathbf{r}\right),
+\qquad
+\Psi_<=\ee^{\ii(k_yy-k_zz)}\mathbf{t}.
+\]
+两条边界条件化为
+\[
+\mathbf{t}=\chi_\uparrow+\mathbf{r},\qquad
+2\ii k_z\mathbf{r}=\frac{2m\lambda}{\hbar^2}\sigma_x\mathbf{t}.
+\]
+定义 $\eta=m\lambda/(\hbar^2k_z)$。由 $\sigma_x^2=I_2$，
+\[
+\mathbf{t}=(I_2+\ii\eta\sigma_x)^{-1}\chi_\uparrow
+=\frac{1}{1+\eta^2}\begin{pmatrix}1\\-\ii\eta\end{pmatrix},
+\qquad
+\mathbf{r}=\mathbf{t}-\chi_\uparrow
+=\frac{1}{1+\eta^2}\begin{pmatrix}-\eta^2\\-\ii\eta\end{pmatrix}.
+\]
+因此反射波为 $\ee^{\ii(k_yy+k_zz)}\mathbf{r}$，透射波为 $\ee^{\ii(k_yy-k_zz)}\mathbf{t}$。
+两侧法向速度大小相同，故
+\[
+R=\mathbf{r}^\dagger\mathbf{r}=\frac{\eta^2}{1+\eta^2},\qquad
+T=\mathbf{t}^\dagger\mathbf{t}=\frac{1}{1+\eta^2}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

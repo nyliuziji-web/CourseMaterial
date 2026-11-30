@@ -1,0 +1,250 @@
+\heading{第5次作业}
+
+\begin{question}
+半径为 $a>0$ 的球面上，$z>0$ 的半球电势为 $+V$，$z<0$ 的半球为 $-V$（分别取赤道两侧的边界极限），球外无电荷且电势在无穷远趋于零。
+求正、负 $z$ 轴上 $|z|>a$ 处的电势。
+
+\begin{solution}
+球外狄利克雷格林函数为
+\[
+G_D(\mathbf{r},\mathbf{r}')=\frac{1}{|\mathbf{r}-\mathbf{r}'|}
+-\frac{a}{r'}\frac{1}{|\mathbf{r}-a^2\mathbf{r}'/r'^2|}.
+\]
+在 $r'=a$ 上，区域外法向指向球心，故 $\partial_{n'}G_D=-(r^2-a^2)/(a|\mathbf{r}-a\hat{\mathbf{r}}'|^3)$。格林表示给出
+\[
+\phi(\mathbf{r})=\frac{a(r^2-a^2)}{4\pi}
+\int\frac{\phi(a,\theta',\phi')}{|\mathbf{r}-a\hat{\mathbf{r}}'|^3}\dd\Omega'.
+\]
+取球心为原点、极轴为 $+z$。轴线上距离平方为 $z^2+a^2-2az\cos\theta'$，令 $u=\cos\theta'$，得到（$|z|>a$）
+\[
+\phi(z)=\frac{aV(z^2-a^2)}{2}\int_0^1\!\left[
+\frac{1}{(z^2+a^2-2azu)^{3/2}}
+-\frac{1}{(z^2+a^2+2azu)^{3/2}}
+\right]\dd u.
+\]
+其中两个原函数分别为 $\pm[az\sqrt{z^2+a^2\mp2azu}]^{-1}$，在 $u=0,1$ 代入后得
+\[
+\phi(z)=\frac{V(z^2-a^2)}{2z}
+\left(\frac{1}{|z-a|}+\frac{1}{|z+a|}
+-\frac{2}{\sqrt{z^2+a^2}}\right).
+\]
+因而
+\[
+\boxed{\phi(z)=
+\begin{cases}
+V\left(1-\dfrac{z^2-a^2}{z\sqrt{z^2+a^2}}\right),&z>a,\\[5pt]
+-V\left(1+\dfrac{z^2-a^2}{z\sqrt{z^2+a^2}}\right),&z<-a.
+\end{cases}}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+真空中半径为 $a>0$ 的薄圆盘位于 $xy$ 平面，盘心为原点，面电荷密度为
+$\sigma(\rho)=k/\sqrt{a^2-\rho^2}$，$0\le\rho<a$。其中 $\rho=\sqrt{x^2+y^2}$，$k$ 为单位 $\mathrm{C/m}$ 的实常数。采用球坐标 $(r,\theta,\phi)$，$\theta$ 从 $+z$ 量起；$P_l$ 为归一化 $P_l(1)=1$ 的 $l$ 阶勒让德多项式。取无穷远电势为零。
+\begin{enumerate}
+\item 求整个 $z$ 轴上的电势，包括 $z=0$ 的极限。
+\item 由轴上解的展开和轴对称调和函数的形式，求 $r>a$ 处的勒让德级数。
+\item 用同样方法分别求 $r<a$ 的上、下半球区域内的级数。
+\item 求圆盘表面电势，并说明径向边缘处的极限。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 在 $z$ 轴上作库仑积分：
+\begin{align*}
+\Phi(z)
+&=\frac{k}{2\epsilon_0}\int_0^a\frac{\rho\,\dd\rho}{\sqrt{a^2-\rho^2}\sqrt{\rho^2+z^2}}\\
+&=\frac{k}{2\epsilon_0}\int_0^a\frac{\dd u}{\sqrt{a^2+z^2-u^2}}
+=\frac{k}{2\epsilon_0}\arcsin\frac{a}{\sqrt{a^2+z^2}}\\
+&=\frac{k}{2\epsilon_0}\arctan\frac{a}{|z|}\qquad(z\ne0).
+\end{align*}
+其中作了代换 $u=\sqrt{a^2-\rho^2}$、$\rho\,\dd\rho=-u\,\dd u$；$z\to0$ 时 $\Phi(0)=\frac{\pi k}{4\epsilon_0}$。
+
+  \item 对 $z>a$，
+\[
+\Phi(z)=\frac{ka}{2\epsilon_0z}\sum_{n=0}^\infty
+\frac{(-1)^n}{2n+1}\left(\frac{a}{z}\right)^{2n}.
+\]
+在 $r>a$ 区域，轴对称且在无穷远衰减的调和解为
+$\sum_{l\ge0}D_lr^{-l-1}P_l(\cos\theta)$。由 $P_l(1)=1$ 逐幂比较，奇数阶系数为零，
+$D_{2n}=ka^{2n+1}(-1)^n/[2\epsilon_0(2n+1)]$。因此
+\[
+\boxed{\Phi(r,\theta)=\frac{ka}{2\epsilon_0r}
+\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}
+\left(\frac{a}{r}\right)^{2n}P_{2n}(\cos\theta)}.
+\]
+
+  \item 对 $0<z<a$，
+\[
+\Phi(z)=\frac{\pi k}{4\epsilon_0}-\frac{k}{2\epsilon_0}\arctan\frac{z}{a}
+=\frac{\pi k}{4\epsilon_0}-\frac{k}{2\epsilon_0}\sum_{n=0}^\infty
+\frac{(-1)^n}{2n+1}\left(\frac{z}{a}\right)^{2n+1}.
+\]
+将轴上各幂 $z^l$ 替换成正则调和项 $r^lP_l(\cos\theta)$，可构造在 $r<a$ 收敛的上半球解。
+这种轴外推的唯一性可由柱坐标拉普拉斯方程直接看出：在轴附近写
+$\Phi(\rho,z)=\sum_{j\ge0}f_j(z)\rho^{2j}$，则
+\[
+ 4(j+1)^2f_{j+1}(z)+f_j''(z)=0.
+\]
+轴值 $f_0(z)$ 因而确定全部系数；构造的调和函数与库仑积分在轴附近相同，遂在连通的上半球相同。
+再利用 $z\mapsto-z$ 对称性，得 $r<a$ 时
+\[
+\boxed{\Phi(r,\theta)=\frac{\pi k}{4\epsilon_0}-\frac{k}{2\epsilon_0}
+\sgn(\cos\theta)
+\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}
+\left(\frac{r}{a}\right)^{2n+1}P_{2n+1}(\cos\theta)}
+\quad(\theta\ne\pi/2).
+\]
+
+  \item 奇数阶勒让德多项式有 $P_{2n+1}(0)=0$。当 $r<a$ 时级数绝对收敛，可逐项取 $\theta\to\pi/2$，故盘面电势为常数。
+边缘的电荷密度虽发散，其电势仍有有限连续极限：以距边缘的内向距离 $s$ 和沿边缘坐标 $t$ 表示局部积分，奇异部分受
+\[
+ C\int_0^\delta\frac{\dd s}{\sqrt{s}}
+   \int_{-\delta}^{\delta}\frac{\dd t}{\sqrt{s^2+t^2}}
+ =2C\int_0^\delta\frac{\arsinh(\delta/s)}{\sqrt{s}}\,\dd s
+ =O(\sqrt\delta)
+\]
+控制，其中 $C$ 与小邻域尺度 $\delta$ 无关。这部分在 $\delta\to0$ 时趋零，邻域外的积分连续。
+所以包含径向边缘极限在内，
+\[
+ \boxed{\Phi(r,\pi/2)=\frac{\pi k}{4\epsilon_0}\quad(0\le r\le a).}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+矩形盒的内部为 $0<x<a$、$0<y<b$、$0<z<d$，其中 $a,b,d>0$，盒内无电荷。顶面 $z=d$ 的电势为常数 $V_0$，其他五面接地；这些边界值在各面的内部给定；$m,n$ 为正整数模指标。
+\begin{enumerate}
+\item 将盒内电势展开为
+$\sum_{m,n\ge1}A_{mn}\sin(m\pi x/a)\sin(n\pi y/b)\sinh(\kappa_{mn}z)$，其中
+$\kappa_{mn}=\pi\sqrt{m^2/a^2+n^2/b^2}$，求系数 $A_{mn}$。
+\item 将中心电势 $\phi(a/2,b/2,d/2)$ 写成尽可能简洁的双重级数。
+\item 当 $a=b=d$ 时，仅用叠加原理和对称性求中心电势的精确值。
+\item 对立方体数值计算双重级数，保留至少三个奇数模，并与精确值比较收敛情况。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 由正弦级数正交性，
+\[
+a_{mn}=\frac{4V_0}{ab}\int_0^a\sin\frac{m\pi x}{a}\dd x
+\int_0^b\sin\frac{n\pi y}{b}\dd y
+=\frac{4V_0[1-(-1)^m][1-(-1)^n]}{\pi^2mn}.
+\]
+在 $z=d$ 比较系数 $A_{mn}\sinh(\kappa_{mn}d)=a_{mn}$，故
+\[
+\boxed{A_{mn}=\begin{cases}
+\dfrac{16V_0}{\pi^2mn\sinh(\kappa_{mn}d)},&m,n\ \text{均为奇数},\\[5pt]
+0,&\text{其他}.
+\end{cases}}
+\]
+
+  \item 在中心代入 $\sin[(2p+1)\pi/2]=(-1)^p$ 和
+$\sinh(2u)=2\sinh u\cosh u$，得到
+\[
+\boxed{\phi\left(\frac{a}{2},\frac{b}{2},\frac{d}{2}\right)
+=\frac{8V_0}{\pi^2}\sum_{p,q=0}^\infty
+\frac{(-1)^{p+q}}{(2p+1)(2q+1)\cosh\!\left[
+\dfrac{\pi d}{2}\sqrt{\dfrac{(2p+1)^2}{a^2}+\dfrac{(2q+1)^2}{b^2}}
+\right]}}.
+\]
+
+  \item 立方体六个面分别施加电势 $V_0$、其他五面接地，各问题在中心的电势相同。叠加后各面内部的边界电势均为 $V_0$。由狄利克雷问题的唯一性，盒内即为常数解 $V_0$，故
+\[
+6\phi_{\mathrm{center}}=V_0,\qquad
+\boxed{\phi_{\mathrm{center}}=\frac{V_0}{6}}.
+\]
+
+  \item 令 $a=b=d$，对两个指标均取 $p,q=0,\ldots,N-1$。
+每个方向保留奇数模 $1,3,\ldots,2N-1$，以 $V_0=1$ 计算。
+用 $1/\cosh x=2\ee^{-x}/(1+\ee^{-2x})$ 避免大模数时的溢出：
+\begin{pycode}
+from math import pi, hypot, exp, fsum
+
+def center_potential(N):
+    if isinstance(N, bool) or not isinstance(N, int) or N < 1:
+        raise ValueError("N must be a positive integer")
+
+    def term(p, q):
+        m, n = 2*p + 1, 2*q + 1
+        u = exp(-pi * hypot(m, n) / 2)
+        sign = 1 if (p + q) % 2 == 0 else -1
+        return 16 * sign * u / (pi**2 * m * n * (1 + u*u))
+
+    return fsum(term(p, q) for p in range(N) for q in range(N))
+
+for N in (3, 4, 6):
+    value = center_potential(N)
+    print(N, f"{value:.12f}", f"{value - 1/6:+.3e}")
+\end{pycode}
+结果为
+\[
+\begin{array}{c|c|r}
+N&\phi_{\mathrm{center}}^{(N)}/V_0&
+\phi_{\mathrm{center}}^{(N)}/V_0-1/6\\\hline
+3&0.166672553295&+5.887\times10^{-6}\\
+4&0.166666468771&-1.979\times10^{-7}\\
+6&0.166666666411&-2.556\times10^{-10}
+\end{array}
+\]
+三个奇数模时的绝对误差已小于 $6\times10^{-6}$；增加到六个时降至 $3\times10^{-10}$ 以下。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{32\baselineskip}\fi
+\begin{question}
+椭圆柱坐标 $(\mu,\phi,z)$ 与直角坐标的关系为
+\[
+ x=a\cosh\mu\cos\phi,\qquad y=a\sinh\mu\sin\phi,\qquad z=z,
+ \qquad a>0,\quad \mu>0,\quad0\le\phi<2\pi,\quad z\in\mathbb{R}.
+\]
+\begin{enumerate}
+\item 求尺度因子，写出此坐标系中的拉普拉斯方程。
+\item 令 $\varphi(\mu,\phi,z)=A(\mu)B(\phi)Z(z)$，分离变量并指出独立分离常数的个数。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 由坐标变换直接计算尺度因子：
+\[
+h_\mu^2=\left(\frac{\partial x}{\partial \mu}\right)^2+\left(\frac{\partial y}{\partial \mu}\right)^2
+=a^2(\sinh^2\mu+\sin^2\phi),
+\]
+\[
+h_\phi^2=\left(\frac{\partial x}{\partial \phi}\right)^2+\left(\frac{\partial y}{\partial \phi}\right)^2
+=a^2(\sinh^2\mu+\sin^2\phi),\qquad h_z=1.
+\]
+且 $\partial_\mu\mathbf{r}\cdot\partial_\phi\mathbf{r}=0$。代入正交坐标的拉普拉斯算符，得到
+\[
+\nabla^2\varphi=\frac{1}{h_\mu^2}
+\left(\frac{\partial^{2} \varphi}{\partial \mu^{2}}+\frac{\partial^{2} \varphi}{\partial \phi^{2}}\right)
++\frac{\partial^{2} \varphi}{\partial z^{2}}.
+\]
+令上式等于零即为所求拉普拉斯方程。
+
+  \item 代入 $\varphi=ABZ$ 后除以 $ABZ$，有
+\[
+\frac{A''}{A}+\frac{B''}{B}
++a^2(\sinh^2\mu+\sin^2\phi)\frac{Z''}{Z}=0.
+\]
+前两项与 $z$ 无关，故 $Z''/Z=\alpha$ 为常数。再令
+\[
+ \frac{A''}{A}+a^2\alpha\sinh^2\mu=\lambda,
+ \qquad
+ \frac{B''}{B}+a^2\alpha\sin^2\phi=-\lambda,
+\]
+得到
+\[
+\boxed{\begin{cases}
+ Z''-\alpha Z=0,\\
+ A''+(a^2\alpha\sinh^2\mu-\lambda)A=0,\\
+ B''+(a^2\alpha\sin^2\phi+\lambda)B=0.
+\end{cases}}
+\]
+这里各因子的撇号表示对各自单一自变量求导。共有两个独立分离常数：$\alpha$ 的量纲为长度的负二次方，$\lambda$ 无量纲。未给定边界条件时，不能预定 $\alpha$ 的正负号；零值也应保留。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,222 @@
+\heading{固体物理学-yjb-模拟题1-期末}
+
+\begin{question}
+三维均匀电子气的数密度为 $n>0$，电子电荷为 $-e$（$e>0$）、质量为 $m>0$，能谱为 $E=\hbar^2k^2/(2m)$，计入两重自旋简并。无磁场，弱直流电场沿 $x$ 方向，弛豫时间 $\tau>0$ 与波矢无关。
+\begin{enumerate}
+\item 从线性化 Boltzmann 方程解释为什么电导率为 $\sigma=ne^2\tau/m$。
+\item 写出该公式失效的两种典型情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记平衡 Fermi 分布为 $f_0(E)$、线性偏离为 $\delta f$，群速度为 $\mathbf{v}=\hbar^{-1}\nabla_{\mathbf{k}}E$。对电荷 $-e$ 的电子，均匀稳态线性化 Boltzmann 方程为
+\[
+-\frac{e}{\hbar}\mathbf{E}\cdot\nabla_{\mathbf{k}}f_0=-\frac{\delta f}{\tau},
+\qquad\delta f=e\tau\mathbf{E}\cdot\mathbf{v}\,\partial_Ef_0.
+\]
+
+计自旋二重简并，
+\[
+\sigma=2e^2\tau\int\frac{\dd^{3}{k}}{(2\pi)^3}
+ v_x^2(-\partial_Ef_0).
+\]
+抛物谱给出 $\partial_{k_x}f_0=\hbar v_x\partial_Ef_0$ 和
+$\partial_{k_x}v_x=\hbar/m$。分部积分且无穷远边界项消失，
+\begin{align*}
+2\int\frac{\dd^{3}{k}}{(2\pi)^3}v_x^2(-\partial_Ef_0)
+&=-\frac{2}{\hbar}\int\frac{\dd^{3}{k}}{(2\pi)^3}v_x\partial_{k_x}f_0\\
+&=\frac{2}{m}\int\frac{\dd^{3}{k}}{(2\pi)^3}f_0=\frac{n}{m}.
+\end{align*}
+所以
+\[
+\boxed{\sigma=\frac{ne^2\tau}{m}}.
+\]
+这一积分恒等式不要求 $T=0$；只要保持抛物谱、常数 $\tau$ 和线性响应，就成立。
+
+\item 两种典型超出条件的情形是：
+其一，非抛物或各向异性多带色散，使群速度及曲率不能用同一个标量质量描述，需计算电导张量并对能带求和；
+其二，弛豫时间显著依赖能量或波矢方向，不能从积分中提出一个常数 $\tau$，必须保留速度和占据导数加权的碰撞响应。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维半导体导带每单位体积、每单位能量的态密度为 $g_c(E)=A\sqrt{E-E_c}$（$E\ge E_c$），带底以下为零。其中 $A>0$ 的单位为 $\mathrm{m^{-3}\,J^{-3/2}}$，已计入全部简并因子，并在所研究温区内不随温度改变。设 $T>0$ 且 $E_c-\mu\gg \kB T$。采用 Maxwell--Boltzmann 近似，积分求电子数密度 $n(T,\mu)$ 并给出其温度标度。
+\begin{solution}
+
+\[
+n=A\int_{E_c}^{\infty}\sqrt{E-E_c}\,\ee^{-(E-\mu)/(\kB T)}\dd E.
+\]
+令 $x=(E-E_c)/(\kB T)$，得到
+\[
+n=A(\kB T)^{3/2}\ee^{-(E_c-\mu)/(\kB T)}
+\int_0^\infty x^{1/2}\ee^{-x}\dd x.
+\]
+令 $x=y^2$ 并分部积分，
+\[
+ \int_0^\infty x^{1/2}\ee^{-x}\dd x
+ =2\int_0^\infty y^2\ee^{-y^2}\dd y
+ =\int_0^\infty\ee^{-y^2}\dd y=\frac{\sqrt\pi}{2}.
+\]
+于是
+\[
+\boxed{n(T,\mu)=\frac{A\sqrt\pi}{2}(\kB T)^{3/2}
+\ee^{-(E_c-\mu)/(\kB T)}}.
+\]
+有效态密度前因子按 $T^{3/2}$ 变化；即使 $\mu,E_c$ 固定，完整浓度仍有激活因子，并非单纯 $T^{3/2}$ 律。
+
+若 $\mu$ 由电中性等其他条件决定，浓度的温度依赖还须代入相应的 $\mu(T)$。
+\end{solution}
+\end{question}
+
+\begin{question}
+给定一维紧束缚能带 $\epsilon(k)=-2t\cos(ka)$，$t>0$、$a>0$，取周期边界条件的宏观极限。求态密度 $D(E)$ 的能量依赖（每格点、每自旋），证明能带边缘出现平方根奇异性。
+\begin{solution}
+每格点、每自旋的总态数应为 1，因此
+\[
+D(E)=\frac{a}{2\pi}\int_{-\pi/a}^{\pi/a}
+\delta(E+2t\cos ka)\dd k.
+\]
+当 $|E|<2t$ 时有两个不同根 $\pm k$，且
+\[
+\left|\frac{\dd\epsilon}{\dd k}\right|
+=2ta|\sin ka|=a\sqrt{4t^2-E^2}.
+\]
+用 $\delta(F(k))=\sum_i\delta(k-k_i)/|F'(k_i)|$，
+\[
+\boxed{D(E)=\frac{1}{\pi\sqrt{4t^2-E^2}}\quad(|E|<2t)},
+\]
+带外为零。代 $E=2t\sin\theta$ 可验
+\[
+\int_{-2t}^{2t}D(E)\dd E
+=\frac{1}{\pi}\int_{-\pi/2}^{\pi/2}\dd\theta=1.
+\]
+靠近任一带边，记距边缘的正能量差为 $\delta=2t-|E|$，则
+\[
+4t^2-E^2=\delta(4t-\delta),\qquad
+\boxed{D(E)\sim\frac{1}{2\pi\sqrt{t\delta}}}.
+\]
+这是一维带边群速度趋零所产生的平方根发散；奇点可积，不导致总态数发散。
+\end{solution}
+\end{question}
+
+\begin{question}
+三维自由电子气体含 $N>0$ 个电子，体积为 $V>0$，质量 $m>0$，每个 $\mathbf{k}$ 有二重自旋简并，满足周期边界条件并取宏观极限。温度 $T=0$，单电子色散为 $\epsilon(k)=\hbar^2k^2/(2m)$。
+\begin{enumerate}
+\item 求 $k_{\mathrm{F}}$ 与 $E_{\mathrm{F}}$。
+\item 求总基态动能 $U_0$。
+\item 在固定 $N$ 下由 $P=-\partial U_0/\partial V$ 求简并压强。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在宏观极限用波矢积分计数，
+\[
+N=2\frac{V}{(2\pi)^3}\frac{4\pi k_{\mathrm{F}}^3}{3}
+=\frac{Vk_{\mathrm{F}}^3}{3\pi^2}.
+\]
+所以
+\[
+\boxed{k_{\mathrm{F}}=(3\pi^2N/V)^{1/3}},\qquad
+\boxed{E_{\mathrm{F}}=\frac{\hbar^2}{2m}(3\pi^2N/V)^{2/3}}.
+\]
+\item 将每个占据态的动能相加，
+\begin{align*}
+U_0&=2\frac{V}{(2\pi)^3}\int_0^{k_{\mathrm{F}}}
+\frac{\hbar^2k^2}{2m}4\pi k^2\dd k\\
+&=\frac{V\hbar^2k_{\mathrm{F}}^5}{10\pi^2m}
+=\boxed{\frac{3}{5}NE_{\mathrm{F}}}.
+\end{align*}
+\item 固定 $N$ 时 $E_{\mathrm{F}}\propto V^{-2/3}$，故
+\[
+P=-\left(\frac{\partial U_0}{\partial V}\right)_N
+=\frac{2}{3}\frac{U_0}{V}
+=\boxed{\frac{2}{5}\frac{N}{V} E_{\mathrm{F}}}.
+\]
+
+该压强来自 Pauli 占据迫使电子填充至非零动量，即使没有电子间排斥、温度为零也存在。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item Bloch 波矢 $\mathbf{k}$ 是实动量算符的本征值除以 $\hbar$ 吗？
+\item 把一个完全填满的、处处可微的普通能带平移一小段波矢，能否产生纵向电流？忽略 Berry 曲率。
+\item 满带群速度总和为零，是否表示每个 Bloch 态速度都为零？
+\item 带顶负曲率能否直接解释成电子的静质量为负？
+\item 一个普通空间轨道构成的能带在 $N$ 个原胞中，含两重自旋简并时共有多少单粒子态？
+\item 给出三维态密度 $D(E)$ 与单粒子占据 $f(E)$ 的量纲，并写出电子数密度。
+\item 半导体中导带电子浓度低，是否表示样品带正净电荷？
+\item 热导率与电导率能否直接相除得到无量纲数？
+\item 在椭球费米面中，态密度质量与沿某方向的输运质量是否相同？
+\item 零场电导张量的对称非对角元是否属于 Hall 电导？
+\item Einstein 声子模型的低温热容为何不能给出无钉扎三维晶体的声学领先项？
+\item 费米能 $E_{\mathrm{F}}$ 与有限温度化学势 $\mu(T)$ 是否恒等？
+\item 在理想周期晶体中，单靠周期离子势是否产生有限直流电阻率？
+\item “非简并半导体”中的非简并是否表示自旋简并被解除？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 一般不是。Bloch 态展开含 $\mathbf{k}+\mathbf{G}$ 多个平面波分量，真实动量可取多种值。$\mathbf{k}$ 标记离散平移算符的本征相位，只按倒格矢等价。
+\item 不能。电流正比于布里渊区周期函数的梯度积分 $\int_{\mathrm{BZ}}\nabla_kE\dd^dk$，相对的区边界面相消。仅重排满带态不产生净群速度。
+\item 不是。一般 $\mathbf{v}=\hbar^{-1}\nabla_kE$ 非零；总电流为零来自完整布里渊区各态的贡献相消。只有光滑带边等驻点处群速度为零。
+\item 不能。曲率有效质量来自半经典加速度与外力的响应 $m_{ij}^{*-1}=\hbar^{-2}\partial_i\partial_jE$。带顶电子的曲率负，缺位空穴可用正电荷与正曲率质量描述。
+\item 周期边界在第一布里渊区给出 $N$ 个独立波矢，每个有两个自旋态，故总数为 $2N$。
+\item 按单位体积定义的 $D(E)$ 单位为 $\mathrm{m^{-3}J^{-1}}$，$f$ 为无量纲概率。数密度 $n=\int D(E)f(E)\dd E$；是否含自旋须由 $D$ 的定义明确。
+\item 不能。宏观电中性还计入价带电子、离化施主与受主以及离子背景。通常的中性条件为 $n+N_A^-=p+N_D^+$，其中各项为相应电荷数密度。
+\item 不能。$\kappa/\sigma$ 的单位为 $\mathrm{W}\,\Omega\,\mathrm{K^{-1}}=\mathrm{V^2K^{-1}}$；即使再除以温度，Lorenz 比 $\kappa/(\sigma T)$ 仍有 $\mathrm{V^2K^{-2}}$ 的量纲。
+\item 一般不同。三维抛物椭球的态密度质量是 $(m_xm_ym_z)^{1/3}$，而常数弛豫时间下 $\sigma_{ii}=ne^2\tau/m_i$。前者来自波矢体积的 Jacobian，后者来自对应方向的加速度。
+\item Hall 响应由反对称部分 $(\sigma_{ij}-\sigma_{ji})/2$ 定义。将各向异性晶体主轴旋转到测量轴可产生对称非对角元，但它仍不构成 Hall 电导。
+\item Einstein 模型把频率取为固定非零值，低温占据按指数冻结。真实稳定声学支在 $q\to0$ 有无隙线性色散，低频态密度正比于 $\omega^2$，因此有 $T^3$ 热容。
+\item $E_{\mathrm{F}}$ 通常指固定粒子数在零温的填充能量。有限温度须由 $N=\int D(E)f(E,\mu,T)\dd E$ 决定 $\mu$；除特殊对称情形外它随温度变化。
+\item 理想周期势已被包含在 Bloch 本征态中，不会把这些定态随机散射成另一波矢态。有限耗散须来自能松弛电流的无序、非谐散射等机制；恒场下无散射单带模型本身不能给出通常的稳态电阻率。
+\item 不是。这里指载流子占据足够稀薄，可把 Fermi 分布近似为 Maxwell--Boltzmann 因子。自旋及谷简并仍须正确计入有效态密度。
+\end{enumerate}\end{solution}\end{question}
+\Needspace{23\baselineskip}
+\begin{question}
+面积为 $A$ 的二维电子层有两条相互独立的抛物子带
+$E_1(\mathbf{k})=\hbar^2k^2/(2m_1)$、$E_2(\mathbf{k})=\Delta+\hbar^2k^2/(2m_2)$，$m_1,m_2,\Delta>0$。
+两带均有两重自旋简并，无谷简并，采用周期边界条件和宏观极限。温度为零，总电子面密度为 $n>0$，忽略相互作用。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 由波矢计数求每带每面积态密度，并写出占据面密度与化学势的关系。
+\item 求第二带刚开始占据时的临界面密度 $n_c$。
+\item 在 $n<n_c$ 与 $n>n_c$ 分别求化学势。
+\item 求 $n>n_c$ 时两带载流子的密度分配，核验总数。
+\item 对两种填充情形分别求每面积基态能量，并验证对 $n$ 求导等于化学势。
+\item 求电子压强 $P=n\mu-u$，其中 $u=U/A$，并判断在开启点是否连续。
+\item 用 $C_Q/A=e^2\partial n/\partial\mu$ 定义量子电容密度，求其在两侧的值，说明有限温度对不连续跃变的影响。
+\item 若两带弛豫时间分别为常数 $\tau_1,\tau_2>0$，求面电导随总密度的分段关系，并判断开启点处电导本身及斜率是否连续。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 带 $i$ 的已占波矢圆面积为 $\pi k_i^2$，含自旋后 $n_i=2\pi k_i^2/(2\pi)^2$。记 $D_i=m_i/(\pi\hbar^2)$，则
+\[
+D_1(E)=D_1\Theta(E),\quad D_2(E)=D_2\Theta(E-\Delta),\quad
+n_1=D_1\mu,\quad n_2=D_2(\mu-\Delta)\Theta(\mu-\Delta).
+\]
+$\Theta$ 为阶跃函数，且本题 $n>0$ 保证 $\mu>0$。
+\item 开启点 $\mu=\Delta$，第一带含 $D_1\Delta$ 个每面积电子，所以 $n_c=D_1\Delta$。第二带在端点仅有零测度的 $\mathbf{k}=0$ 态，不造成宏观密度突跳。
+\item 单带区有 $\mu=n/D_1$。两带区从 $n=(D_1+D_2)\mu-D_2\Delta$ 得
+\[
+\mu=\frac{n+D_2\Delta}{D_1+D_2}.
+\]
+两侧在 $n_c$ 都等于 $\Delta$，化学势连续而斜率由 $1/D_1$ 降至 $1/(D_1+D_2)$。
+\item 代入上式，$n_1=D_1(n+D_2\Delta)/(D_1+D_2)$、$n_2=D_2(n-D_1\Delta)/(D_1+D_2)$。两者都非负且相加为 $n$；
+\item 单带区 $u=D_1\mu^2/2=n^2/(2D_1)$。两带区为
+\[
+u=\frac{D_1\mu^2}{2}+\frac{D_2(\mu^2-\Delta^2)}{2}
+=\frac{(n+D_2\Delta)^2}{2(D_1+D_2)}-\frac{D_2\Delta^2}{2}.
+\]
+各带能量由 $\int E D_i(E)\dd E$ 给出；两段均满足 $\partial u/\partial n=\mu$。
+\item 单带区 $P=n^2/(2D_1)$；两带区可写为
+\[
+P=\frac{D_1\mu^2}{2}+\frac{D_2(\mu-\Delta)^2}{2}.
+\]
+在 $n_c$，第二项趋零，第一项等于 $D_1\Delta^2/2$，故压强连续。二维压强的单位为 $\mathrm{J\,m^{-2}}$。
+\item 两侧分别有 $C_Q/A=e^2D_1$ 与 $e^2(D_1+D_2)$。在理想零温、无展宽近似中有阶跃；有限温度用 $-\partial_Ef$ 对台阶态密度卷积，开启过程在约 $\kB T$ 的能量范围内被平滑。
+\item 独立通道的面电导相加，$\sigma=e^2(n_1\tau_1/m_1+n_2\tau_2/m_2)$。因此
+\[
+\sigma=\begin{cases}
+e^2n\tau_1/m_1,&n<n_c,\\
+\displaystyle\frac{e^2[D_1\tau_1(n+D_2\Delta)/m_1+D_2\tau_2(n-D_1\Delta)/m_2]}{D_1+D_2},&n>n_c.
+\end{cases}
+\]
+端点 $n_2=0$，故电导连续。斜率由 $e^2\tau_1/m_1$ 变为 $e^2(D_1\tau_1/m_1+D_2\tau_2/m_2)/(D_1+D_2)$；只有 $\tau_1/m_1=\tau_2/m_2$ 时斜率也连续。
+\end{enumerate}\end{solution}\end{question}

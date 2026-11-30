@@ -1,0 +1,227 @@
+\heading{统计力学-hhq-模拟题2-期末}
+
+\begin{question}
+一种经典稀薄独立粒子气体的单粒子态密度为 $D(\varepsilon)=CV\varepsilon^{\nu-1}$，$\varepsilon>0$，$\nu>0$。$V$ 为体积，常数 $C>0$ 的单位为 $\mathrm{m}^{-3}\,\mathrm{J}^{-\nu}$。温度为 $T>0$、每粒子化学势为 $\mu$，$\beta=(\kB T)^{-1}$、$z=\ee^{\beta\mu}$。用 $\mathcal{N}$ 表示随机粒子数、$E$ 表示总能量。
+伽马函数定义为 $\Gamma(s)=\int_0^\infty t^{s-1}\ee^{-t}\dd t$（$s>0$）。
+\begin{enumerate}
+\item 求单粒子配分函数、巨配分函数及平均粒子数 $\bar N$。
+\item 求单粒子归一化能量概率密度和前两个能量矩。
+\item 求 $\Var\mathcal{N}$、$\Cov(E,\mathcal{N})$、$\Var E$，明确哪些部分来自粒子数涨落。
+\item 求能量与粒子数的相关系数，验证协方差矩阵正定。
+\item 若改为严格固定 $N=\bar N$ 的正则系综，求能量方差，并比较两系综的相对能量涨落。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用 $x=\beta\varepsilon$ 换元，$q_1=CV\Gamma(\nu)\beta^{-\nu}$。不可分辨经典粒子有 $Z_N=q_1^N/N!$，所以 $\Xi=\sum_Nz^N Z_N=\ee^{zq_1}$、$\bar N=zq_1$；$\mathcal{N}$ 服从均值 $\bar N$ 的泊松分布。
+\item 能量密度为 $p(\varepsilon)=\beta^\nu\varepsilon^{\nu-1}\ee^{-\beta\varepsilon}/\Gamma(\nu)$。用分部积分关系 $\Gamma(s+1)=s\Gamma(s)$，得到
+\[
+\langle\varepsilon\rangle=\nu \kB T,\quad
+\langle\varepsilon^2\rangle=\nu(\nu+1)(\kB T)^2,\quad
+\Var\varepsilon=\nu(\kB T)^2.
+\]
+\item 固定 $\mathcal{N}=j$ 时，独立粒子的总能量均值为 $j\nu \kB T$、方差为 $j\nu(\kB T)^2$。先对给定粒子数求平均，再对泊松分布平均，
+\[
+\begin{aligned}
+\Var\mathcal{N}&=\bar N,\\
+\Cov(E,\mathcal{N})&=\nu \kB T\bar N,\\
+\Var E&=\nu\bar N(\kB T)^2+\nu^2\bar N(\kB T)^2.
+\end{aligned}
+\]
+最后一式第二项是条件均值随粒子数波动产生的贡献。
+\item 相关系数为 $\rho=\sqrt{\nu/(\nu+1)}<1$。协方差行列式为 $\nu\bar N^2(\kB T)^2>0$，两对角元也正，故矩阵正定。
+\item 固定 $N$ 时只保留独立单粒子能量方差，$\Var E=\nu N(\kB T)^2$。两系综的平均能量均为 $\nu N\kB T$；相对均方根涨落分别为 $1/\sqrt{\nu N}$ 和 $\sqrt{(\nu+1)/(\nu N)}$。二者均随 $N^{-1/2}$ 消失，但有限系数不同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维面积 $A$ 内的中性狄拉克准粒子具有两支色散
+\[
+\varepsilon_\pm(\mathbf{k})=\pm\sqrt{\Delta^2+\hbar^2v^2k^2},
+\]
+其中 $v>0$ 为速度，$\Delta\ge0$ 为半能隙，$k=|\mathbf{k}|$，每支内部简并为整数 $g\ge1$。负能支零温填满，正能支零温空置；内能取相对该基态的热激发能。谱关于零对称，并有远高于 $\kB T,\Delta$ 的对称截止。忽略相互作用。
+$\zeta(s)=\sum_{j=1}^\infty j^{-s}$（$s>1$）。
+\begin{enumerate}
+\item 从粒子--空穴对称性确定化学势，计算正能支每单位面积的态密度。
+\item 建立热激发能密度和电子、空穴总数密度的积分，说明两个因子二的来源。
+\item 在 $\Delta=0$ 时计算热容系数，不能只给出温度幂次。
+\item 在 $\kB T\ll\Delta$ 时求能量与热容的激活主阶，保留能量积分中的完整二次多项式。
+\item 小幅偏离中性，定义净电子数密度 $n_Q=n_e-n_h$。求 $\chi_Q=(\partial n_Q/\partial\mu)_{\mu=0,T}$，并给出无隙极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 费米函数 $f(E)=1/(\ee^{\beta E}+1)$ 在 $\mu=0$ 时有 $f(-E)=1-f(E)$，每对正负能态的总占据等于一，保持中性，故 $\mu=0$。正支不超过能量 $E\ge\Delta$ 的每面积态数为 $g(E^2-\Delta^2)/(4\pi\hbar^2v^2)$。令 $\mathcal{D}=g/(2\pi\hbar^2v^2)$，则 $D_+(E)/A=\mathcal{D} E$（$E\ge\Delta$），低于阈值为零。
+\item 正支电子能量为 $E$，负支的一个空穴也使激发能增加 $E$。它们热占据相等，所以
+\[
+\frac{U}{A}=2\mathcal{D}\int_\Delta^\infty\frac{E^2\dd E}{\ee^{\beta E}+1},\qquad
+n_e+n_h=2\mathcal{D}\int_\Delta^\infty\frac{E\dd E}{\ee^{\beta E}+1}.
+\]
+这里两个积分前的二都计电子与空穴；内部简并已在 $\mathcal{D}$ 中，不能再次重复计数。
+\item 令 $x=\beta E$，展开 $1/(\ee^x+1)=\sum_{j\ge1}(-1)^{j+1}\ee^{-jx}$。每项积分为 $\int_0^\infty x^2\ee^{-jx}\dd x=2/j^3$，交错和为 $(1-2^{-2})\zeta(3)$，故
+\[
+\frac{U}{A}=3\mathcal{D}\zeta(3)(\kB T)^3,\qquad
+\frac{C_V}{A}=9\mathcal{D}\zeta(3)\kB (\kB T)^2.
+\]
+\item 令 $\delta=\Delta/(\kB T)\gg1$。用 $f(E)\simeq\ee^{-\beta E}$ 并分部积分两次，
+\[
+\frac{U}{A}\simeq2\mathcal{D}(\kB T)^3\ee^{-\delta}(\delta^2+2\delta+2),
+\]
+忽略项相对为指数小量。固定 $\Delta$ 求导得
+\[
+\frac{C_V}{A}\simeq2\mathcal{D}\kB (\kB T)^2\ee^{-\delta}
+(\delta^3+3\delta^2+6\delta+6).
+\]
+最主项为 $2\mathcal{D}\Delta^3\ee^{-\delta}/T$，不同于无隙的纯 $T^2$ 律。
+\item 非零小化学势下 $n_Q=\mathcal{D}\int_\Delta^\infty E[f(E-\mu)-f(E+\mu)]\dd E$。因 $-\partial_Ef=\beta f(1-f)$，分部积分得到
+\[
+\chi_Q=2\mathcal{D}\left[\frac{\Delta}{\ee^{\beta\Delta}+1}
++\kB T\ln(1+\ee^{-\beta\Delta})\right].
+\]
+$\Delta=0$ 时 $\chi_Q=2\mathcal{D}\kB T\ln2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$N$ 个质量为 $m>0$、无内部简并的理想玻色子处于三维球对称四次陷阱 $V_{\mathrm{tr}}(\mathbf{r})=\kappa r^4$，$\kappa>0$ 的单位为 $\mathrm{J\,m^{-4}}$。零点取单粒子基态能量，激发态用半经典相空间积分，要求典型热能远大于离散能级间距。定义 $\beta=(\kB T)^{-1}$、$z=\ee^{\beta\mu}$，$g_s(z)=\sum_{j\ge1}z^j/j^s$。
+伽马函数定义为 $\Gamma(s)=\int_0^\infty t^{s-1}\ee^{-t}\dd t$（$s>0$）。
+$\zeta(s)=g_s(1)$（$s>1$）。
+\begin{enumerate}
+\item 计算 $q_j=h^{-3}\int\exp[-j\beta(p^2/2m+\kappa r^4)]\dd^3p\dd^3r$，明确温度幂次与系数。
+\item 求激发态粒子数、内能和凝聚临界温度。
+\item 求凝聚分数及 $T<T_c$ 热容；再求 $T_c$ 两侧热容之差。
+\item 分别计算激发态的动能与势能占总能量的比例，不能直接套用二次振子的均分结果。
+\item 给出保持非零有限 $T_c$ 的陷阱热力学极限，写出半经典近似的量级条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 动量高斯积分给出 $(2\pi m/(j\beta))^{3/2}$。位置积分令 $x=j\beta\kappa r^4$，则
+\[
+4\pi\int_0^\infty r^2\ee^{-j\beta\kappa r^4}\dd r
+=\pi\Gamma(3/4)(j\beta\kappa)^{-3/4}.
+\]
+定义 $\mathcal{A}=\pi\Gamma(3/4)(2\pi m)^{3/2}/(h^3\kappa^{3/4})$。于是 $q_j=\mathcal{A}(\kB T)^{9/4}j^{-9/4}$。
+\item 玻色占据展开为 $\sum_{j\ge1}z^j\ee^{-j\beta\varepsilon}$。令 $\alpha=9/4$，则
+\[
+N_{\mathrm{ex}}=\mathcal{A}(\kB T)^\alpha g_\alpha(z),\qquad
+U=\alpha\mathcal{A}(\kB T)^{\alpha+1}g_{\alpha+1}(z).
+\]
+能量积分由每个 $q_j$ 对 $j\beta$ 求负导数获得。因为 $\alpha>1$，激发态数可饱和，$\kB T_c=[N/(\mathcal{A}\zeta(\alpha))]^{1/\alpha}$。
+\item 凝聚相取 $z=1$，$N_0/N=1-(T/T_c)^\alpha$，
+\[
+\frac{C_V^-}{N\kB}=\alpha(\alpha+1)\frac{\zeta(\alpha+1)}{\zeta(\alpha)}(T/T_c)^\alpha.
+\]
+正常相固定 $N$ 给出 $\dd\ln z/\dd\ln T=-\alpha g_\alpha/g_{\alpha-1}$，因此 $C_V/(N\kB)=\alpha(\alpha+1)g_{\alpha+1}/g_\alpha-\alpha^2g_\alpha/g_{\alpha-1}$。由于 $\alpha-1>1$，临界处第二项有限，故
+\[
+C_V(T_c^+)-C_V(T_c^-)=-N\kB \alpha^2\frac{\zeta(\alpha)}{\zeta(\alpha-1)}<0.
+\]
+\item 每个 $j$ 项中，动量积分对 $j\beta$ 求导产生系数 $3/2$，位置积分产生 $3/4$，两者共同乘 $\mathcal{A}(\kB T)^{\alpha+1}g_{\alpha+1}$。所以 $U_{\mathrm{kin}}/U=(3/2)/(9/4)=2/3$、$U_{\mathrm{pot}}/U=1/3$。
+\item $\mathcal{A}\propto\kappa^{-3/4}$，保持 $N\kappa^{3/4}$ 为有限正值，同时令 $N\to\infty$、$\kappa\to0$，可使 $T_c$ 有有限正极限。平衡动能尺度 $\hbar^2/(m\ell^2)$ 与势能尺度 $\kappa\ell^4$ 给出离散能量尺度 $E_0\sim(\hbar^4\kappa/m^2)^{1/3}$；要求 $\kB T\gg E_0$，在该极限中任意固定正温均可满足。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维经典对称电解质由等数目的 $+q$、$-q$ 离子组成，$q>0$，每种数密度为 $n$，总密度为 $n_t=2n$，溶剂绝对介电常数为 $\epsilon>0$。温度 $T>0$，$\beta=(\kB T)^{-1}$。离子具有有限硬芯以保证热力学稳定，讨论硬芯远小于屏蔽长度且静电耦合弱的区域。定义 $\kappa^2=\beta n_tq^2/\epsilon$。
+\begin{enumerate}
+\item 在电势 $\phi$ 足够弱时线性化局部玻尔兹曼密度，导出测试电荷 $Q$ 的屏蔽泊松方程。
+\item 在无限空间、无穷远电势趋零条件下求 $\phi(r)$，由诱导电荷验证完全屏蔽。
+\item 给定静电环图自由能 $F_{\mathrm{ex}}=-V\kB T\kappa^3/(12\pi)$，独立求压强与内能修正；求导时必须说明保持的变量。
+\item 求沿电中性方向增加一对离子时的过剩化学势 $\mu_{\mathrm{pair,ex}}$，并给出每种离子的对称分摊值。
+\item 若把上述压强外推到 $\partial p/\partial n_t=0$，求该条件，并证明它超出 $n_t\kappa^{-3}\gg1$ 的弱耦合区域。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 局部密度为 $n_\pm=n\ee^{\mp\beta q\phi}\simeq n(1\mp\beta q\phi)$，故诱导电荷密度 $\rho_{\mathrm{ind}}=q(n_+-n_-)=-2\beta nq^2\phi=-\epsilon\kappa^2\phi$。泊松方程变成
+\[
+(-\nabla^2+\kappa^2)\phi(\mathbf{r})=\frac{Q}{\epsilon}\delta^{(3)}(\mathbf{r}),
+\]
+其中 $\delta^{(3)}$ 为三维狄拉克分布。
+\item 对 $r>0$，球对称方程令 $u=r\phi$ 后成为 $u''-\kappa^2u=0$；无穷远边界排除增长解。原点小球的电通量固定系数，故
+\[
+\phi(r)=\frac{Q\ee^{-\kappa r}}{4\pi\epsilon r}.
+\]
+因此 $\int\rho_{\mathrm{ind}}\dd^3r=-Q\kappa^2\int_0^\infty r\ee^{-\kappa r}\dd r=-Q$。点源附近的线性近似需由硬芯匹配，远场和总屏蔽结论适用于所用弱耦合近似。
+\item 固定两种离子数、温度时 $\kappa^3\propto V^{-3/2}$，所以
+\[
+p_{\mathrm{ex}}=-\left(\frac{\partial F_{\mathrm{ex}}}{\partial V}\right)_{T,N_+,N_-}
+=-\frac{\kB T\kappa^3}{24\pi}.
+\]
+固定体积和粒子数时 $F_{\mathrm{ex}}\propto-T^{-1/2}$，$U_{\mathrm{ex}}=F_{\mathrm{ex}}-T\partial_TF_{\mathrm{ex}}=3F_{\mathrm{ex}}/2=-V\kB T\kappa^3/(8\pi)$。
+\item 令 $N_p=N_+=N_-$，固定 $T,V$ 时 $\partial_{N_p}\kappa^2=2\beta q^2/(\epsilon V)$，故
+\[
+\mu_{\mathrm{pair,ex}}=\partial_{N_p}F_{\mathrm{ex}}=-\frac{q^2\kappa}{4\pi\epsilon}.
+\]
+两种离子完全对称，各自分摊为 $-q^2\kappa/(8\pi\epsilon)$；配对变化保持了电中性。
+\item 总压强为 $p=\kB T[n_t-\kappa^3/(24\pi)]$。因 $\partial_{n_t}\kappa^3=3\kappa^3/(2n_t)$，外推驻点条件为 $\kappa^3=16\pi n_t$，即 $n_t\kappa^{-3}=1/(16\pi)$。它远小于一，违背一个屏蔽体积中有大量粒子的前提，不能据此宣称弱耦合理论预言了可信的相变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+具有 $N$ 个格点、配位数 $z_c$ 的晶格上，自旋 $s_i\in\{-1,0,1\}$，哈密顿量为
+\[
+H=-\frac{J}{z_c}\sum_{\langle i,j\rangle}s_i s_j+D\sum_i s_i^2,
+\]
+其中每条近邻键只计一次，$J>0$、$D$ 均有能量量纲。温度为 $T>0$，$\beta=(\kB T)^{-1}$。采用空间均匀平均场 $m=\langle s_i\rangle$。
+\begin{enumerate}
+\item 由 $s_is_j\simeq m(s_i+s_j)-m^2$ 导出每格点平均场自由能与自洽方程。
+\item 令 $r=2\ee^{-\beta D}/(1+2\ee^{-\beta D})$，把自由能展开到 $m^4$，写出两个系数。
+\item 求二次、四次系数同时为零的位置，并计算此处的六次系数，确认局部稳定性。
+\item 说明四次系数为正、为负时，小 $m$ 展开的相变类型有何不同；写出判断一阶转变所需的附加条件。
+\item 比较零温完全有序态和全零态的能量，求其能量交叉点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 每个格点出现于 $z_c$ 条键，故平均场能量为 $NJm^2/2+\sum_i(Ds_i^2-Jms_i)$。单格点求和为 $1+2\ee^{-\beta D}\cosh(\beta Jm)$，因而
+\[
+f(m)=\frac{J}{2}m^2-\kB T\ln[1+2\ee^{-\beta D}\cosh(\beta Jm)],
+\]
+\[
+m=\frac{2\ee^{-\beta D}\sinh(\beta Jm)}{1+2\ee^{-\beta D}\cosh(\beta Jm)}.
+\]
+\item 记 $x=\beta Jm$。先展开 $1+r(x^2/2+x^4/24+\cdots)$ 的对数，得到 $\ln[\cdots]-\ln(1+2\ee^{-\beta D})=rx^2/2+r(1-3r)x^4/24+\cdots$。写 $f=f_0+A_2m^2+A_4m^4+\cdots$，则
+\[
+A_2=\frac{J}{2}-\frac{\kB T}{2}r(\beta J)^2,\qquad
+A_4=\frac{\kB T}{24}r(3r-1)(\beta J)^4.
+\]
+\item $A_4=0$ 的非零占据解为 $r=1/3$，再由 $A_2=0$ 得 $\beta J=3$，因此 $\kB T_t=J/3$、$D_t=J\ln4/3$。对数的六次系数为 $(r-15r^2+30r^3)/720$；在 $r=1/3$ 时为 $-1/3240$，故
+\[
+A_6=\frac{\kB T_t(\beta_tJ)^6}{3240}=\frac{3J}{40}>0.
+\]
+这保证三临界点附近六次截断的局部稳定。
+\item $A_4>0$ 时，$A_2$ 变号产生连续小磁化分支。$A_4<0$、$A_6>0$ 时可出现远离零的极小值；一阶共存还必须满足 $f'(m_*)=0$、$f''(m_*)>0$、$f(m_*)=f(0)$，不能只用 $A_2=0$ 定位。在六次截断内这给出 $m_*^2=-A_4/(2A_6)$、$A_2=A_4^2/(4A_6)>0$。
+\item 全同向自旋的每格点能量为 $D-J/2$，全零态为零，交叉在 $D=J/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+长度为 $L$ 个格点的开链上放置不可分辨粒子，每格点至多一个，且相邻格点不能同时占据。所有允许构型能量均为零。粒子数为 $N$，温度 $T>0$，化学势为 $\mu$，逸度 $z=\exp[\mu/(\kB T)]>0$。这里 $L$ 是格点数。
+\begin{enumerate}
+\item 证明固定 $N$ 的允许构型数为 $\binom{L-N+1}{N}$，并给出 $N$ 的上界。
+\item 从末端格点是否占据导出巨配分函数递推，求其两个特征根及热力学极限每格点巨势。
+\item 求占据密度 $\rho=\lim\langle N\rangle/L$，反解 $\mu(\rho,T)$。
+\item 求 $\lim\Var N/L$，讨论稀薄和接近最大填充的极限。
+\item 判断任意有限 $z>0$ 是否存在热力学奇点，说明最大填充极限与有限化学势状态的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将占据位置排序为 $1\le x_1<\cdots<x_N\le L$，约束为 $x_{j+1}-x_j\ge2$。令 $y_j=x_j-(j-1)$，则从 $L-N+1$ 个格点中任取 $N$ 个严格递增位置，故构型数为所给二项式。允许 $N\le\lfloor(L+1)/2\rfloor$。
+\item 末格为空时贡献 $\Xi_{L-1}$，末格有粒子时前一格必须空，贡献 $z\Xi_{L-2}$。因此 $\Xi_L=\Xi_{L-1}+z\Xi_{L-2}$，$\Xi_0=1$、$\Xi_1=1+z$。特征方程 $\lambda^2=\lambda+z$ 的根为 $\lambda_\pm=(1\pm\sqrt{1+4z})/2$；正根绝对值较大，故每格点巨势为 $\omega=-\kB T\ln\lambda_+$。
+\item 记 $s=\sqrt{1+4z}$，$\rho=z\partial_z\ln\lambda_+=(1-1/s)/2$。反解得
+\[
+z=\frac{\rho(1-\rho)}{(1-2\rho)^2},\qquad
+\mu=\kB T\ln\frac{\rho(1-\rho)}{(1-2\rho)^2},\qquad 0<\rho<\frac{1}{2}.
+\]
+\item 由粒子数响应公式，
+\[
+\lim_{L\to\infty}\frac{\Var N}{L}
+=z\frac{\dd\rho}{\dd z}=\frac{z}{(1+4z)^{3/2}}
+=\rho(1-\rho)(1-2\rho).
+\]
+稀薄极限为 $\rho$，恢复泊松主阶；$\rho\uparrow1/2$ 时涨落被相邻排斥和最大填充约束压低到零。
+\item 对所有有限 $z>0$，$\lambda_+>0$ 且严格大于 $|\lambda_-|$，根与对数均解析，故体相巨势没有奇点。最大填充只能在 $z\to\infty$、$\mu/(\kB T)\to\infty$ 时达到。
+\end{enumerate}
+\end{solution}
+\end{question}

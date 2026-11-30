@@ -1,57 +1,73 @@
-﻿\heading{数学物理方法（下）-第10次作业}
+\heading{第10次作业}
 
 
 \begin{question}
-求解圆形薄膜的受迫振动。设膜半径为 \(R\)，边缘固定，初位移和初速度均为零，膜上单位质量受周期力
+求解圆形薄膜的受迫振动。设膜半径为 \(R>0\)，边缘固定，初位移和初速度均为零，膜上单位质量受周期力
 \[
 f(\rho,t)=A\left(1-\frac{\rho^2}{R^2}\right)\sin\omega t
 \]
-作用。
+作用，其中 $A$ 为加速度幅度，$\omega\ge0$ 为角频率，膜的波速为 $a>0$。
 \begin{solution}
 轴对称振动满足
 \[
-u_{tt}=a^2\left(u_{\rho\rho}+\frac1\rho u_\rho\right)+
-A\left(1-\frac{\rho^2}{R^2}\right)\sin\omega t,\qquad u(R,t)=0.
+u_{tt}=a^2\left(u_{\rho\rho}+\frac{1}{\rho} u_\rho\right)
++A\left(1-\frac{\rho^2}{R^2}\right)\sin\omega t,
+\qquad u(R,t)=0.
 \]
-令 \(\alpha_n\) 为 \(J_0\) 的正零点，取
+令 $\alpha_n$ 为 $J_0$ 的第 $n$ 个正零点，展开为
 \[
-u(\rho,t)=\sum_{n=1}^{\infty}q_n(t)J_0\left(\alpha_n\frac{\rho}{R}\right).
+u(\rho,t)=\sum_{n=1}^{\infty}q_n(t)J_0(\alpha_n\rho/R),
+\qquad \Omega_n=\frac{a\alpha_n}{R}.
 \]
-设
+由
 \[
-A\left(1-\frac{\rho^2}{R^2}\right)=\sum_{n=1}^{\infty}F_nJ_0\left(\alpha_n\frac{\rho}{R}\right),
+\frac{\dd}{\dd s}\left\{\frac{s^2}{2}
+[J_0(\alpha_ns)^2+J_1(\alpha_ns)^2]\right\}
+=sJ_0(\alpha_ns)^2
 \]
-其中
+得径向模的归一化积分
+$N_n=\int_0^R\rho J_0^2(\alpha_n\rho/R)\dd\rho
+=R^2J_1^2(\alpha_n)/2$。
+又由 $[sJ_1(\alpha_ns)]'=\alpha_nsJ_0(\alpha_ns)$ 和
+$[s^2J_2(\alpha_ns)]'=\alpha_ns^2J_1(\alpha_ns)$，分部积分得
 \[
-F_n=\frac{8A}{\alpha_n^3J_1(\alpha_n)}.
+\int_0^1s(1-s^2)J_0(\alpha_ns)\dd s
+=\frac{2}{\alpha_n}\int_0^1s^2J_1(\alpha_ns)\dd s
+=\frac{2J_2(\alpha_n)}{\alpha_n^2}.
 \]
-模态方程为
+因 $J_0(\alpha_n)=0$、$J_2(\alpha_n)=2J_1(\alpha_n)/\alpha_n$，受力的投影系数为
 \[
-q_n''+\Omega_n^2q_n=F_n\sin\omega t,\qquad
-\Omega_n=\frac{a\alpha_n}{R}.
+F_n=\frac{A}{N_n}\int_0^R\rho(1-\rho^2/R^2)J_0(\alpha_n\rho/R)\dd\rho
+=\frac{8A}{\alpha_n^3J_1(\alpha_n)}.
 \]
-若 \(\omega\ne\Omega_n\)，
+于是 $q_n''+\Omega_n^2q_n=F_n\sin\omega t$，且 $q_n(0)=q_n'(0)=0$。
+非共振时取正弦特解并补齐初值；共振项取 $\omega\to\Omega_n$ 的极限，得到
 \[
-q_n(t)=\frac{F_n}{\Omega_n^2-\omega^2}
-\left(\sin\omega t-\frac{\omega}{\Omega_n}\sin\Omega_nt\right).
+q_n(t)=
+\begin{cases}
+\displaystyle\frac{F_n}{\Omega_n^2-\omega^2}
+\left(\sin\omega t-\frac{\omega}{\Omega_n}\sin\Omega_nt\right),&\omega\ne\Omega_n,\\[6pt]
+\displaystyle\frac{F_n}{2\Omega_n^2}
+(\sin\Omega_nt-\Omega_nt\cos\Omega_nt),&\omega=\Omega_n.
+\end{cases}
 \]
-共振时取相应极限。
+代入本征展开即得位移。
 \end{solution}
 \end{question}
 
 \begin{question}
-高为 \(h\)、半径为 \(a\) 的圆柱体，上下底保持温度为零，柱体侧面绝热，初温为 \(u_0f(\rho)\)，求柱体内温度的分布和变化。
+高为 $h>0$、半径为 $a>0$、热扩散率为 $\kappa>0$ 的圆柱体，上下底保持温差为零，柱体侧面绝热，初温差为 $u_0f(\rho)$。其中 $u_0$ 为温差常数，$f$ 无量纲且在 $L^2((0,a),\rho\dd{\rho})$ 中。求柱体内的温差随时间的变化，初值按 $L^2$ 意义取到。
 \begin{solution}
 温度满足柱坐标热方程
 \[
-u_t=\kappa\left(u_{\rho\rho}+\frac1\rho u_\rho+u_{zz}\right),
+u_t=\kappa\left(u_{\rho\rho}+\frac{1}{\rho} u_\rho+u_{zz}\right),
 \quad u(\rho,0,t)=u(\rho,h,t)=0,\quad u_\rho(a,z,t)=0.
 \]
 径向本征值由
 \[
 J_1(\alpha_m a)=0
 \]
-给出，其中 \(\alpha_0=0\) 对应常数径向模。故
+给出，其中 $\alpha_0=0$ 对应常数径向模，$m\ge1$ 时按递增顺序取正根。故
 \[
 u(\rho,z,t)=\sum_{m=0}^{\infty}\sum_{n=1}^{\infty}
 A_{mn}J_0(\alpha_m\rho)\sin\frac{n\pi z}{h}
@@ -75,26 +91,21 @@ A_{mn}=\frac{8u_0}{n\pi a^2J_0^2(\alpha_ma)}
 \end{question}
 
 \begin{question}
-高为 \(h\)、半径为 \(a\) 的圆柱体，上下底保持温度为零，柱体侧面温度保持为 \(u_0\)，求柱体内稳态温度分布。
+高为 $h>0$、半径为 $a>0$ 的均匀各向同性导热圆柱体，内部无热源。
+以固定参考温度定义温差 $u$，上下底温差为零，侧面温差为常数 $u_0$。
+求内部有界的稳态温差，边界值只在各面的内部取到，不要求上下底与侧面的棱线上连续。
 \begin{solution}
 稳态解满足
 \[
-u_{\rho\rho}+\frac1\rho u_\rho+u_{zz}=0,\quad
+u_{\rho\rho}+\frac{1}{\rho} u_\rho+u_{zz}=0,\quad
 u(\rho,0)=u(\rho,h)=0,\quad u(a,z)=u_0.
 \]
-设
+由轴向零边界取 $Z_n(z)=\sin(n\pi z/h)$。
+径向方程为 $R''+\rho^{-1}R'-(n\pi/h)^2R=0$，轴上有界选修正 Bessel 函数
+$I_0(n\pi\rho/h)$。侧面边界的正弦系数为
 \[
-u(\rho,z)=\sum_{n=1}^{\infty}A_n
-\frac{I_0(n\pi\rho/h)}{I_0(n\pi a/h)}
-\sin\frac{n\pi z}{h}.
-\]
-由侧面边界 \(u_0\) 的正弦展开
-\[
-u_0=\sum_{n=1}^{\infty}A_n\sin\frac{n\pi z}{h}
-\]
-得
-\[
-A_n=\frac{2u_0}{n\pi}\bigl(1-(-1)^n\bigr).
+A_n=\frac{2u_0}{h}\int_0^h\sin\frac{n\pi z}{h}\dd z
+=\frac{2u_0}{n\pi}\bigl(1-(-1)^n\bigr).
 \]
 因此
 \[
@@ -107,20 +118,21 @@ u(\rho,z)=\sum_{n=1}^{\infty}
 \end{question}
 
 \begin{question}
-计算
+以 $J_n$ 表示第一类 Bessel 函数，对任意实数 $x$ 计算
 \[
 \sum_{n=0}^{\infty}(2n+1)J_{2n+1}(x).
 \]
 \begin{solution}
-利用 Bessel 函数生成函数或平面波展开。由
+在生成函数
+$\exp[\tfrac{x}{2}(t-t^{-1})]=\sum_{m\in\mathbb{Z}}J_m(x)t^m$ 中取 $t=\ee^{\ii\theta}$，
+再用 $J_{-m}=(-1)^mJ_m$ 合并正、负指标的虚部，得到
 \[
 \sin(x\sin\theta)=2\sum_{n=0}^{\infty}J_{2n+1}(x)\sin(2n+1)\theta
 \]
-对 \(\theta\) 求导并令 \(\theta=0\)，得
-\[
-x=2\sum_{n=0}^{\infty}(2n+1)J_{2n+1}(x).
-\]
-故
+对固定 $x$，Bessel 级数给出
+$|J_m(x)|\le(|x|/2)^m\ee^{x^2/4}/m!$（$m\ge0$），
+所以乘上 $m$ 后仍绝对可求和，关于 $\theta$ 的求导可逐项进行。
+求导并令 $\theta=0$，得
 \[
 \sum_{n=0}^{\infty}(2n+1)J_{2n+1}(x)=\frac{x}{2}.
 \]
@@ -128,104 +140,138 @@ x=2\sum_{n=0}^{\infty}(2n+1)J_{2n+1}(x).
 \end{question}
 
 \begin{question}
-求解底面绝热的半球内热传导问题
+设 $a>0$、$\kappa>0$ 分别为半球半径和热扩散率，$u$ 为温差，
+$S_0$ 为单位 $\mathrm{K/(m\,s)}$ 的实常数。求解底面绝热的半球内热传导问题
 \[
 \begin{cases}
-u_t-\kappa\nabla^2u=z,\qquad x^2+y^2+z^2<a^2,\ z>0,\ t>0,\\
+u_t-\kappa\nabla^2u=S_0z,\qquad x^2+y^2+z^2<a^2,\ z>0,\ t>0,\\
 \text{半球底面绝热},\\
 u|_{x^2+y^2+z^2=a^2}=0,\\
 u|_{t=0}=0.
 \end{cases}
 \]
 \begin{solution}
-由轴对称性设 \(z=r\cos\theta\)。底面 \(\theta=\pi/2\) 绝热，源项正比 \(P_1(\cos\theta)\)，故只需 \(l=1\) 模态：
+令 $\mu=\cos\theta\in[0,1]$。底面绝热要求 $u_\theta(r,\pi/2,t)=0$，
+故角向本征函数为 $P_{2j}(\mu)$，$j=0,1,\ldots$。
+源项为 $S_0z=S_0r\mu$。先在半球上展开其角向因子：
 \[
-u(r,\theta,t)=U(r,t)\cos\theta.
+\mu=\sum_{j=0}^{\infty}c_jP_{2j}(\mu),\qquad
+c_j=(4j+1)\int_0^1\mu P_{2j}(\mu)\,\dd{\mu}.
 \]
-径向本征函数取球 Bessel 函数
+记 $I_l=\int_0^1\mu P_l(\mu)\,\dd\mu$，把
+$[(1-\mu^2)P_l']'+l(l+1)P_l=0$ 乘以 $\mu$ 后积分；端点的 $\mu(1-\mu^2)P_l'$ 为零，故
 \[
-R_n(r)=j_1(\alpha_nr/a),\qquad j_1(\alpha_n)=0.
+0=-\int_0^1(1-\mu^2)P_l'\,\dd\mu+l(l+1)I_l
+=P_l(0)+[l(l+1)-2]I_l.
 \]
-展开
+取 $l=2j\ge2$，于是 $I_{2j}=-P_{2j}(0)/[(2j-1)(2j+2)]$。
+Rodrigues 公式中 $(\mu^2-1)^{2j}$ 的 $\mu^{2j}$ 系数给出
+$P_{2j}(0)=(-1)^j(2j)!/[2^{2j}(j!)^2]$。另外直接积分得 $I_0=1/2$，所以
 \[
-r=\sum_{n=1}^{\infty}F_nj_1(\alpha_nr/a),
+c_0=\frac{1}{2},\qquad
+c_j=\frac{(4j+1)(-1)^{j+1}(2j-2)!}{2^{2j}(j-1)!(j+1)!}\quad(j\ge1).
 \]
-则
+令 $\alpha_{jn}$ 为球 Bessel 函数 $j_{2j}$ 的第 $n$ 个正零点。
+径向投影给出
 \[
-u(r,\theta,t)=\cos\theta
-\sum_{n=1}^{\infty}
-\frac{F_n}{\kappa(\alpha_n/a)^2}
-\left(1-\ee^{-\kappa(\alpha_n/a)^2t}\right)
-j_1(\alpha_nr/a).
+N_{jn}=\int_0^a r^2j_{2j}^2(\alpha_{jn}r/a)\,\dd{r}
+=\frac{a^3}{2}j_{2j+1}^2(\alpha_{jn}),\qquad
+F_{jn}=\frac{S_0c_j}{N_{jn}}\int_0^a r^3j_{2j}(\alpha_{jn}r/a)\,\dd{r}.
 \]
-其中
+径向积分可由处处收敛的球 Bessel 级数逐项求出：
 \[
-F_n=-\frac{2a(1+\alpha_n^2)\cos\alpha_n}{\alpha_n},
-\qquad \tan\alpha_n=\alpha_n.
+ j_\ell(x)=\sum_{k=0}^{\infty}
+ \frac{(-1)^kx^{\ell+2k}}{2^kk!(2\ell+2k+1)!!},\qquad
+ \int_0^a r^3j_\ell(\alpha r/a)\dd{r}
+ =a^4\sum_{k=0}^{\infty}
+ \frac{(-1)^k\alpha^{\ell+2k}}{2^kk!(2\ell+2k+1)!!(\ell+2k+4)}.
+\]
+这里 $\ell=2j$、$\alpha=\alpha_{jn}$。
+每个模态满足 $q_{jn}'+\kappa(\alpha_{jn}/a)^2q_{jn}=F_{jn}$、$q_{jn}(0)=0$，因此
+\[
+\boxed{u(r,\theta,t)=\sum_{j=0}^{\infty}\sum_{n=1}^{\infty}
+\frac{F_{jn}[1-\ee^{-\kappa(\alpha_{jn}/a)^2t}]}{\kappa(\alpha_{jn}/a)^2}
+ j_{2j}(\alpha_{jn}r/a)P_{2j}(\cos\theta)}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-求长圆柱形和球形轴块的临界半径。
+均匀材料中的中子浓度满足 $u_t=D\nabla^2u+\alpha u$，其中 $D>0$ 为扩散系数，$\alpha>0$ 为净增殖率。外表面中子浓度为零，无限长圆柱中忽略轴向变化。求下列形状的临界半径，并说明半径偏离临界值时基模如何变化：
+\begin{enumerate}
+\item 无限长圆柱。
+\item 球体。
+\end{enumerate}
 \begin{solution}
-临界条件来自中子扩散方程的基模：
+若 $-\nabla^2\Phi_1=\lambda_1\Phi_1$，基模振幅为 $\ee^{(\alpha-D\lambda_1)t}$，
+故临界条件为 $\lambda_1=\alpha/D$。
+\begin{enumerate}
+\item 圆柱的原点正则基模为 $J_0(j_{0,1}\rho/R)$，其中 $j_{0,1}$ 是 $J_0$ 的首个正零点，最低本征值为 $j_{0,1}^2/R^2$。因此
 \[
-\nabla^2u+B^2u=0,\qquad u|_{\partial\Omega}=0.
+R_{c,\mathrm{cylinder}}=j_{0,1}\sqrt{D/\alpha},\qquad j_{0,1}\simeq2.40483.
 \]
-长圆柱的基模为 \(J_0(\alpha_1\rho/R)\)，其中 \(\alpha_1\) 是 \(J_0\) 的第一个正零点，故
+\item 球的原点正则基模为 $\sin(\pi r/R)/r$，最低本征值为 $\pi^2/R^2$。因此
 \[
-R_c=\frac{\alpha_1}{B}.
+R_{c,\mathrm{sphere}}=\pi\sqrt{D/\alpha}.
 \]
-球形轴块的基模为 \(\sin Br/r\)，边界给出
-\[
-BR_c=\pi,\qquad R_c=\frac{\pi}{B}.
-\]
+\end{enumerate}
+半径大于临界值时基模增长，小于临界值时衰减，等于临界值时基模幅度不变。
+
 \end{solution}
 \end{question}
 
 \begin{question}
-将
+对固定 $z\in\mathbb{C}\setminus\{0\}$，将
 \[
-\frac1z\cos\sqrt{z^2-2zt}
+\frac{1}{z}\cos\sqrt{z^2-2zt}
 \]
 在 \(t=0\) 邻域作 Taylor 展开，规定 \(\sqrt{z^2-2zt}|_{t=0}=z\)。
 \begin{solution}
-由球 Bessel 函数生成关系可写成
+令 $w=\sqrt{z^2-2zt}$。由 $\partial_tF(w)=-(z/w)F'(w)$，得
 \[
-\frac1z\cos\sqrt{z^2-2zt}
-=\sum_{n=0}^{\infty}\frac{t^n}{n!}
-\left(\frac1z\frac{\dd}{\dd{z}}\right)^n\frac{\cos z}{z}.
+\left.\partial_t^n\frac{\cos w}{z}\right|_{t=0}
+=\frac{(-z)^n}{z}\left(\frac{1}{z}\frac{\dd}{\dd z}\right)^n\cos z.
 \]
-该式即所需 Taylor 展开，前几项为
+记 $j_l(z)=(-z)^l(z^{-1}\dd/\dd z)^l(\sin z/z)$（$l\ge0$）为球 Bessel 函数。其递推式 $\frac{1}{z}\frac{\dd}{\dd z}[z^{-l}j_l(z)]=-z^{-l-1}j_{l+1}(z)$
+及 $j_{-1}(z)=\cos z/z$ 给出
 \[
-\frac{\cos z}{z}
-+t\left(-\frac{\sin z}{z^2}-\frac{\cos z}{z^3}\right)+\cdots .
+\left(\frac{1}{z}\frac{\dd}{\dd z}\right)^n\cos z=(-1)^nz^{1-n}j_{n-1}(z).
 \]
+所以
+\[
+\boxed{\frac{1}{z}\cos\sqrt{z^2-2zt}=\sum_{n=0}^{\infty}\frac{j_{n-1}(z)}{n!}t^n}
+=\frac{\cos z}{z}+\frac{\sin z}{z}t+\frac{\sin z-z\cos z}{2z^2}t^2+\cdots .
+\]
+因为 $\cos\sqrt q=\sum_{k\ge0}(-1)^kq^k/(2k)!$ 是 $q$ 的整函数，
+所求函数不依赖平方根的符号，得到的 $t$ 的 Taylor 级数实际上对所有有限复数 $t$ 收敛。
 \end{solution}
 \end{question}
 
 \begin{question}
-将函数 \(e^{r\cos\theta}J_0(r\sin\theta)\) 按 Legendre 多项式 \(P_l(\cos\theta)\) 展开。
+设 $r\ge0$ 为无量纲参数、$0\le\theta\le\pi$。将函数 \(\ee^{r\cos\theta}J_0(r\sin\theta)\) 按 Legendre 多项式 \(P_l(\cos\theta)\) 展开。
 \begin{solution}
-该函数满足 Laplace 方程，故有
+在柱坐标中该函数为 $F(\rho,z)=\ee^zJ_0(\rho)$。零阶 Bessel 方程给出
 \[
-e^{r\cos\theta}J_0(r\sin\theta)
-=\sum_{l=0}^{\infty}c_lr^lP_l(\cos\theta).
+\nabla^2F=\ee^z\left[J_0''(\rho)+\rho^{-1}J_0'(\rho)+J_0(\rho)\right]=0.
 \]
-令 \(\theta=0\)，得
+按角变量 $\mu=\cos\theta$ 作 Legendre 投影，令
 \[
-e^r=\sum_{l=0}^{\infty}c_lr^l.
+F_l(r)=\frac{2l+1}{2}\int_{-1}^1F(r,\mu)P_l(\mu)\,\dd\mu.
 \]
-由 Taylor 展开唯一性，
+把拉普拉斯方程乘以 $P_l$ 后积分，并对角向算符两次分部积分；
+因 $(1-\mu^2)$ 在端点为零，角向项由勒让德方程化为 $-l(l+1)F_l$。因而
 \[
-c_l=\frac1{l!}.
+r^2F_l''+2rF_l'-l(l+1)F_l=0,
+\qquad F_l=c_lr^l+d_lr^{-l-1}.
 \]
+原函数在原点解析，投影亦有界，故 $d_l=0$，其 Legendre 展开系数为 $c_lr^l$。
+令 $\theta=0$，由 $P_l(1)=J_0(0)=1$ 得 $\ee^r=\sum_{l=0}^\infty c_lr^l$；Taylor 系数的唯一性给出 $c_l=1/l!$。
 因此
 \[
-e^{r\cos\theta}J_0(r\sin\theta)
+\ee^{r\cos\theta}J_0(r\sin\theta)
 =\sum_{l=0}^{\infty}\frac{r^l}{l!}P_l(\cos\theta).
 \]
+对 $-1\le\mu\le1$，$|P_l(\mu)|\le1$，故右端在任意有限 $r$ 区间上一致绝对收敛，取轴线值及逐项比较系数合法。
 \end{solution}
 \end{question}
 

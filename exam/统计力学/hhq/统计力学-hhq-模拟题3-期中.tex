@@ -1,0 +1,225 @@
+\heading{统计力学-hhq-模拟题3-期中}
+
+\begin{question}
+温度为 $T>0$ 的正则系统具有与温度无关的能级 $E_i(\lambda)$，$\lambda$ 是一个外部参数，$i$ 遍历离散微观态。令 $\beta=(\kB T)^{-1}$、$Z=\sum_i\ee^{-\beta E_i}$、$P_i=\ee^{-\beta E_i}/Z$、$F=-\kB T\ln Z$，假设求和和所用求导可交换。定义 $\Cov(A,B)=\langle AB\rangle-\langle A\rangle\langle B\rangle$。
+\begin{enumerate}
+\item 求 $\partial_\lambda P_i$，从中导出 $\partial_\lambda\langle A\rangle$ 的公式；允许 $A_i$ 本身依赖 $\lambda$。
+\item 证明 $F_\lambda=\langle E_\lambda\rangle$、$F_{\lambda\lambda}=\langle E_{\lambda\lambda}\rangle-\beta\Var(E_\lambda)$。
+\item 若 $E_i=E_i^0-\lambda X_i$，$X_i$ 与 $T,\lambda$ 无关，求响应 $\partial_\lambda\langle X\rangle$ 的符号，并判断 $F$ 关于 $\lambda$ 的凹凸性。
+\item 由概率求导证明定参数热容 $C_\lambda=\Var(E)/(\kB T^2)$。
+\item 在上一线性耦合模型中，证明 $\partial_T\langle X\rangle=\Cov(X,E)/(\kB T^2)$。
+\item 写出 $E$、$X$ 的二阶协方差矩阵，并证明其行列式非负。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $Z_\lambda/Z=-\beta\langle E_\lambda\rangle$，
+\[
+\partial_\lambda P_i=-\beta(E_{i,\lambda}-\langle E_\lambda\rangle)P_i,
+\qquad
+\partial_\lambda\langle A\rangle
+=\langle A_\lambda\rangle-\beta\Cov(A,E_\lambda).
+\]
+
+\item 直接对 $F$ 求导得 $F_\lambda=\langle E_\lambda\rangle$；再在上一问中取 $A=E_\lambda$，得到所求二阶公式。
+\item 此时 $E_\lambda=-X$、$E_{\lambda\lambda}=0$，故 $\partial_\lambda\langle X\rangle=\beta\Var X\ge0$、$F_{\lambda\lambda}=-\beta\Var X\le0$。自由能关于与 $-X$ 线性耦合的外场是凹函数。
+\item 在固定 $\lambda$ 时 $\partial_\beta P_i=-(E_i-\langle E\rangle)P_i$，于是 $\partial_\beta\langle E\rangle=-\Var E$。用 $\partial_T\beta=-1/(\kB T^2)$ 即得热容公式。
+\item 对 $\langle X\rangle$ 同样求 $\beta$ 导数，$\partial_\beta\langle X\rangle=-\Cov(X,E)$，再使用上一问的链式法则即可。
+\item 该矩阵为
+\[
+\Sigma=\begin{pmatrix}\Var E&\Cov(E,X)\\
+\Cov(E,X)&\Var X\end{pmatrix}.
+\]
+令 $a,b$ 为使 $aE+bX$ 有一致量纲的实系数，则 $(a,b)\Sigma(a,b)^{\mathsf T}=\langle[a(E-\langle E\rangle)+b(X-\langle X\rangle)]^2\rangle\ge0$。取二次式判别式非正，得 $\det\Sigma\ge0$；零方差情形用连续极限或直接代入亦成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$N$ 个有固定编号、互不作用的一维经典振子具有哈密顿量
+\[
+H=\sum_{i=1}^N\left(\frac{p_i^2}{2m}+\kappa x_i^4\right),
+\qquad (x_i,p_i)\in\mathbb{R}^2,
+\]
+其中 $m>0$ 为质量，$\kappa>0$ 的单位为 $\mathrm{J\,m^{-4}}$。相空间单元为 $h$，温度为 $T>0$。定义 $\Gamma(s)=\int_0^\infty t^{s-1}\ee^{-t}\dd t$（$s>0$）。
+\begin{enumerate}
+\item 计算配分函数，明确四次势积分的变量替换与雅可比。
+\item 求内能、热容和广义力 $Y=\langle\partial_\kappa H\rangle$，分别给出平均动能与势能。
+\item 可逆绝热地把 $\kappa_0$ 调到 $\kappa_1$，从初温 $T_0$ 出发求末温和外功。忽略量子冻结且不改变振子数。
+\item 求总势能的方差，使用对 $\kappa$ 的响应恒等式，并说明与总能量方差的一致性。
+\end{enumerate}
+\ifShowSolutions\Needspace{6\baselineskip}\fi
+\begin{solution}
+\begin{enumerate}
+\item 令 $\beta=(\kB T)^{-1}$。动量积分为 $\sqrt{2\pi m/\beta}$。位置积分利用偶性，在正半轴令 $t=\beta\kappa x^4$，$\dd x=(\beta\kappa)^{-1/4}t^{-3/4}\dd t/4$，得
+\[
+q_1=\frac{1}{h}\sqrt{\frac{2\pi m}{\beta}}\frac{\Gamma(1/4)}{2(\beta\kappa)^{1/4}},\qquad Z=q_1^N.
+\]
+振子有固定编号，故没有 $N!$ 因子。
+\item $\ln q_1$ 中 $\beta$ 的系数为 $-3/4$，所以 $U=3N\kB T/4$、$C=3N\kB/4$。又
+\[
+Y=-\frac{1}{\beta}\partial_\kappa\ln Z=\frac{N\kB T}{4\kappa}.
+\]
+因此总势能 $W=\kappa\sum_i x_i^4$ 的均值为 $N\kB T/4$，动能均值为 $N\kB T/2$。
+\item 熵为 $S=\kB (\ln Z+\beta U)=N\kB (\ln q_1+3/4)$。取两平衡态之差：
+\[
+\Delta S=\frac{N\kB}{4}\ln\left[\left(\frac{T_1}{T_0}\right)^3\frac{\kappa_0}{\kappa_1}\right].
+\]
+可逆绝热要求 $\Delta S=0$，故 $T_1=T_0(\kappa_1/\kappa_0)^{1/3}$。外功为 $\Delta U=3N\kB (T_1-T_0)/4$。
+\item 令 $X=\sum_i x_i^4$，它不显含 $\kappa$。由 $\partial_\kappa\langle X\rangle=-\beta\Var X$，
+\[
+\Var W=\kappa^2\Var X
+=\frac{N}{4}(\kB T)^2.
+\]
+动量与位置权重因子化，二者独立；动能方差为 $N(\kB T)^2/2$。相加得 $\Var H=3N(\kB T)^2/4=\kB T^2C$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个半径 $R>0$ 的球形界面包住 $N\gg1$ 个经典单原子理想气体粒子，外部压强为 $p_e\ge0$。界面只有一个表面，面积 $A=4\pi R^2$，内部体积 $V=4\pi R^3/3$；其自由能为 $F_s=A\sigma(T)$，$\sigma(T)=\sigma_0-bT^2$，$\sigma_0,b>0$，$b$ 的单位为 $\mathrm{J\,m^{-2}\,K^{-2}}$。讨论 $0<T<\sqrt{\sigma_0/b}$，忽略界面弯曲能和气体量子效应。
+\begin{enumerate}
+\item 求界面的熵、内能和定面积热容，说明为何表面内能不等于 $A\sigma$。
+\item 在固定 $T,p_e,N$ 时，极小化气体、界面及外压项的总势 $\mathcal{F}=F_g+F_s+p_eV$，求平衡半径方程，并证明正根唯一。
+\item 计算平衡处 $\partial_R^2\mathcal{F}$，判断径向局部稳定性。
+\item 把内部气体与界面合为绝热系统，准静态调节外压改变 $R$。推导 $(\partial T/\partial R)_{S,N}$，判断膨胀时温度变化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定 $A$ 对 $F_s$ 求导，
+\[
+S_s=-\partial_TF_s=2bAT,\qquad
+U_s=F_s+TS_s=A(\sigma_0+bT^2),\qquad C_{A,s}=2bAT.
+\]
+$A\sigma$ 是自由能，已扣除了 $TS_s$，所以不能作为内能。
+\item 气体自由能满足 $\partial_VF_g=-N\kB T/V$。因而
+\[
+\partial_R\mathcal{F}=-\frac{3N\kB T}{R}+8\pi\sigma R+4\pi p_eR^2=0,
+\]
+即 $N\kB T/V-p_e=2\sigma/R$。等价的半径方程为
+\[
+4\pi p_eR^3+8\pi\sigma R^2=3N\kB T.
+\]
+左端在 $R>0$ 严格递增，从零增至无穷，故恰有一个正根；当 $p_e=0$ 时仍因 $\sigma>0$ 成立。
+\item 一般二阶导数为 $3N\kB T/R^2+8\pi\sigma+8\pi p_eR$。在平衡点用上一问消去气体项，得到
+\[
+\left.\partial_R^2\mathcal{F}\right|_{\mathrm{eq}}=16\pi\sigma+12\pi p_eR>0.
+\]
+故唯一正根是径向稳定平衡。
+\item 单原子理想气体的熵微分为 $\dd S_g=(3N\kB/2T)\dd T+(N\kB/V)\dd V$。界面熵为 $8\pi bR^2T$，因此
+\[
+\dd S=\left(\frac{3N\kB}{2T}+8\pi bR^2\right)\dd T
++\left(\frac{3N\kB}{R}+16\pi bRT\right)\dd R.
+\]
+令其为零，
+\[
+\left(\frac{\partial T}{\partial R}\right)_{S,N}
+=-\frac{3N\kB/R+16\pi bRT}{3N\kB/(2T)+8\pi bR^2}
+=-\frac{2T}{R}<0.
+\]
+因此可逆绝热膨胀使温度下降。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+处于热平衡的空腔辐射具有内能 $U=aVT^4$、压强 $p=U/(3V)$，其中 $a>0$ 的单位为 $\mathrm{J\,m^{-3}\,K^{-4}}$，$V$ 为体积、$T>0$ 为温度。不存在独立守恒的辐射粒子数。取零温熵为零。
+\begin{enumerate}
+\item 从第一定律求熵与自由能，验证它们给出的压强。
+\item 求可逆绝热关系及定体积热容，说明为什么不能直接定义通常固定粒子数气体的 $C_p$。
+\item 两个刚性腔体体积分别为 $V_1,V_2>0$，初温为 $T_1,T_2>0$。打开小孔使它们交换辐射，整体绝热，求共同末温。
+\item 证明上一过程总熵不减少，并写出等号条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $T\dd S=\dd U+p\dd V$，
+\[
+\dd S=4aVT^2\dd T+\frac{4a}{3}T^3\dd V
+=\dd\left(\frac{4a}{3}VT^3\right).
+\]
+零温边界固定常数，故 $S=4aVT^3/3$、$F=U-TS=-aVT^4/3$，并有 $-F_V|_T=aT^4/3=p$。
+\item 熵不变给出 $VT^3=\text{常数}$，即 $TV^{1/3}=\text{常数}$，$pV^{4/3}=\text{常数}$。定体积热容为 $C_V=4aVT^3$。这里 $p$ 仅依赖 $T$，固定压强就固定温度；体积和辐射能仍可改变，不能把 $C_p=(\partial H/\partial T)_p$ 当作有限的独立响应函数。
+\item 刚性外壁使总内能守恒，故
+\[
+T_f=\left(\frac{V_1T_1^4+V_2T_2^4}{V_1+V_2}\right)^{1/4}.
+\]
+\item 令 $w_i=V_i/(V_1+V_2)$，$x_i=T_i^4$，$i=1,2$。函数 $x^{3/4}$ 对 $x>0$ 的二阶导数为 $-3x^{-5/4}/16<0$，所以凹性给出 $\sum_iw_ix_i^{3/4}\le(\sum_iw_ix_i)^{3/4}=T_f^3$。乘以 $4a(V_1+V_2)/3$，即
+\[
+\Delta S=\frac{4a}{3}[(V_1+V_2)T_f^3-V_1T_1^3-V_2T_2^3]\ge0.
+\]
+由于两权重均为正，等号仅在 $T_1=T_2$ 时成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个可压缩模型的体积坐标 $V$ 仅允许 $V>0$，有效弹性能为 $E(V)=K(V-V_0)^2/(2V_0)$，$K>0$ 的单位为压强，$V_0>0$ 为参考体积。与温度 $T>0$、压强 $P\ge0$ 的环境平衡时，体积概率密度正比于 $\exp[-\beta(E(V)+PV)]$，$\beta=(\kB T)^{-1}$，积分测度为 $\dd V/V_*$，其中 $V_*>0$ 为固定参考体积。该能量作为 $V>0$ 全域的数学模型使用。
+\begin{enumerate}
+\item 配方并求无量纲配分函数。可使用 $\Phi(z)=(2\pi)^{-1/2}\int_{-\infty}^z\ee^{-t^2/2}\dd t$。
+\item 求平均体积，必须保留 $V>0$ 边界的修正。
+\item 求体积方差，并验证 $-\partial_P\langle V\rangle=\beta\Var V$。
+\item 固定 $P$ 令 $T\downarrow0$，求 $P<K$、$P=K$、$P>K$ 各分支的均值与方差，判断无边界高斯近似。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $v_c=V_0(1-P/K)$、$\sigma^2=\kB TV_0/K$，$z=v_c/\sigma$，则
+\[
+E(V)+PV=\frac{K}{2V_0}(V-v_c)^2+PV_0-\frac{P^2V_0}{2K}.
+\]
+用 $t=(V-v_c)/\sigma$ 换元，下限为 $-z$，故
+\[
+Y=\frac{\sqrt{2\pi}\sigma}{V_*}\Phi(z)
+\exp\left[-\beta\left(PV_0-\frac{P^2V_0}{2K}\right)\right].
+\]
+\item 记 $\phi(z)=(2\pi)^{-1/2}\ee^{-z^2/2}$、$r(z)=\phi(z)/\Phi(z)$。分部积分 $\int_{-z}^\infty t\phi(t)\dd t=\phi(z)$，因此
+\[
+\langle V\rangle=v_c+\sigma r(z).
+\]
+\item 同样有 $\int_{-z}^\infty t^2\phi(t)\dd t=\Phi(z)-z\phi(z)$，故
+\[
+\Var V=\sigma^2[1-zr(z)-r(z)^2].
+\]
+由 $r'=-zr-r^2$、$\partial_Pv_c=-V_0/K$、$\partial_Pz=-V_0/(K\sigma)$，
+\[
+-\partial_P\langle V\rangle=\frac{V_0}{K}[1-zr-r^2]
+=\beta\Var V>0.
+\]
+\item 若 $P<K$，$v_c>0$、$z\to\infty$，边界修正指数小，$\langle V\rangle\to v_c$、$\Var V\simeq\sigma^2$。若 $P=K$，$z=0$，为半高斯分布，$\langle V\rangle=\sigma\sqrt{2/\pi}$、方差为 $\sigma^2(1-2/\pi)$。若 $P>K$，在 $V\ll V_0$ 时指数中随 $V$ 变化的主项为 $\beta(P-K)V$，归一化后的边界层为指数分布，故
+\[
+\langle V\rangle\simeq\frac{\kB T}{P-K},\qquad
+\Var V\simeq\left(\frac{\kB T}{P-K}\right)^2.
+\]
+后两支不能忽略正体积边界；无限直线高斯会在 $P>K$ 时错误地给出负平均体积。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{30\baselineskip}\fi
+\begin{question}
+一个孤立系统由 $N\gg1$ 个有编号的两能级单元组成，每个单元能量为 $0$ 或 $\epsilon>0$。恰有 $M$ 个单元处于激发态，总能量为 $E=M\epsilon$。只在热力学极限中将 $u=M/N\in(0,1)$ 视为连续变量。
+\begin{enumerate}
+\item 计数能壳状态数，求广延熵，并以 $(\partial S/\partial E)_N=1/T$ 定义温度。
+\item 讨论 $u<1/2$、$u=1/2$、$u>1/2$ 的温度分支，说明存在负温度所需的能谱条件。
+\item 写出任意非零正温或负温的正则概率、内能和热容，判断热容的符号。
+\item 若本系统初始处于负温度，与一个正温度的普通热库弱接触，判断最初的能量流向，直接使用总熵变化证明。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 激发位置可任选，故 $\Omega=\binom NM$。用 $\ln n!=n\ln n-n+o(n)$，
+\[
+S=-N\kB [u\ln u+(1-u)\ln(1-u)]+o(N),\qquad
+\frac{1}{T}=\frac{\kB}{\epsilon}\ln\frac{1-u}{u}.
+\]
+\item $u<1/2$ 对应正温度，$u>1/2$ 对应负温度；$u=1/2$ 对应逆温度零，即 $T\to\pm\infty$ 的共同状态。由于能量上界为 $N\epsilon$，高能端态数减少，熵随能量下降。没有能量上界的通常平动系统不能用负逆温度归一化玻尔兹曼权重。
+\item 令 $\beta=(\kB T)^{-1}$，单元配分函数为 $q=1+\ee^{-\beta\epsilon}$，激发概率 $u=1/(1+\ee^{\beta\epsilon})$，$U=N\epsilon u$。求温度导数得
+\[
+C=N \kB (\beta\epsilon)^2u(1-u)>0
+\]
+（有限非零 $T$）。负温度并不意味着负热容。
+\item 令 $\delta Q>0$ 表示本系统向正温热库输出的能量，记其温度为 $T_s<0$、热库温度为 $T_b>0$。总熵的一阶变化为
+\[
+\delta S_{\mathrm{tot}}=\delta Q\left(\frac{1}{T_b}-\frac{1}{T_s}\right)>0.
+\]
+因此初始能量从负温系统流向正温热库；负温态在此热交换意义上比任何正温态更热。
+\end{enumerate}
+\end{solution}
+\end{question}

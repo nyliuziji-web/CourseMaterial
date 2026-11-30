@@ -1,0 +1,221 @@
+\heading{电动力学-lc-模拟题2-期末}
+
+\begin{question}
+均匀、线性、各向同性的非磁介质占据 $z>0$，绝对介电常数为实常数 $\varepsilon>0$，电导率 $\sigma>0$，满足 $\mathbf{J}=\sigma\mathbf{E}$；
+考虑 $\ee^{\ii(kz-\omega t)}$ 平面波，角频率 $\omega>0$，$k$ 为复波数，$\mathbf{E}$、$\mathbf{H}$ 分别为电场与磁场强度的复振幅。
+\begin{enumerate}
+\item 由麦克斯韦方程求 $k^2$。
+\item 在良导体 $\sigma\gg\omega\varepsilon$ 极限求 $k$、趋肤深度 $\delta$、相速度，并讨论电流相位。
+\item 不作良导体近似，求 $k$ 的实部与虚部；用平均坡印廷通量证明每单位体积的能流损失等于焦耳热。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对时间因子 $\ee^{-\ii\omega t}$，麦克斯韦方程为
+\[
+\ii k\hat{\mathbf{z}}\times\mathbf{E}=\ii\omega\mu_0\mathbf{H},
+\qquad
+\ii k\hat{\mathbf{z}}\times\mathbf{H}=(\sigma-\ii\omega\varepsilon)\mathbf{E}.
+\]
+对第二式取与 $\hat{\mathbf{z}}$ 的内积，因 $\sigma-\ii\omega\varepsilon\ne0$，有 $E_z=0$；同理由第一式得 $H_z=0$。于是
+\[
+\mathbf{H}=\frac{k}{\mu_0\omega}\hat{\mathbf{z}}\times\mathbf{E},
+\qquad-\frac{\ii k^2}{\mu_0\omega}\mathbf{E}
+=(\sigma-\ii\omega\varepsilon)\mathbf{E},
+\]
+对非零场得到
+\[
+\boxed{k^2=\mu_0\varepsilon\omega^2+\ii\mu_0\sigma\omega}.
+\]
+\item 良导体极限中首项相对第二项可忽略。沿 $+z$ 传播且随深度衰减应选
+$\Re k,\Im k>0$，故
+\[
+\boxed{k\simeq(1+\ii)\sqrt{\frac{\mu_0\sigma\omega}{2}}
+=\frac{1+\ii}{\delta}},\qquad
+\boxed{\delta=\sqrt{\frac{2}{\mu_0\sigma\omega}}},
+\qquad\boxed{v_{\mathrm{ph}}=\frac{\omega}{\Re k}\simeq\omega\delta}.
+\]
+场振幅按 $\ee^{-z/\delta}$ 衰减，平均能流按 $\ee^{-2z/\delta}$ 衰减。
+
+实的欧姆系数使 $\mathbf{J}=\sigma\mathbf{E}$ 与局部电场同相。
+由 $H_y=kE_x/(\mu_0\omega)$，在固定位置取 $E_x=E_a\cos\omega t$ 时，
+$H_y=H_a\cos(\omega t-\pi/4)$，即磁场的时间振动落后电场及传导电流 $\pi/4$。
+\item 记 $u=\sigma/(\varepsilon\omega)>0$，写 $k=k_R+\ii k_I$，选取 $k_R,k_I>0$。实虚部方程与模长方程为
+\[
+ k_R^2-k_I^2=\mu_0\varepsilon\omega^2,\quad
+ 2k_Rk_I=\mu_0\sigma\omega,\quad
+ k_R^2+k_I^2=\mu_0\varepsilon\omega^2\sqrt{1+u^2}.
+\]
+从而
+\[
+ k_{R,I}=\omega\sqrt{\frac{\mu_0\varepsilon}{2}}
+ \left(\sqrt{1+u^2}\mathbin{\pm}1\right)^{1/2},
+\]
+上号给实部，下号给虚部。以 $E_0$ 为表面电场复振幅，则
+\[
+ \langle S_z(z)\rangle=\frac{k_R}{2\mu_0\omega}|E_0|^2\ee^{-2k_Iz},\qquad
+ -\frac{\dd\langle S_z\rangle}{\dd z}
+ =\frac{\sigma}{2}|E_0|^2\ee^{-2k_Iz}
+ =\frac{1}{2}\Re(\mathbf{J}\cdot\mathbf{E}^*).
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空--介质薄膜--真空三层结构，膜折射率 $n>0$、厚度 $d\ge0$，均无耗、非磁，
+入射为正入射单色光（真空波长 $\lambda_0>0$），两界面无限大，反射系数按电场复振幅定义。
+\begin{enumerate}
+\item 用两界面振幅系数写总反射系数。
+\item 对 $n\ne1$ 求所有零反射厚度，并解释这与常见四分之一波长抗反射膜的不同。
+\item 求功率反射率和透射率的完整相位依赖，并在任一零反射点附近展开至相位偏离的二阶。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $r_{01}=(1-n)/(1+n)=r_0$，则 $r_{12}=-r_0$。
+膜内单程相位为 $\delta=2\pi nd/\lambda_0$。
+界面切向 $E,H$ 连续给出 $1+r_{ij}=t_{ij}$、
+$n_i(1-r_{ij})=n_jt_{ij}$，故 $r_{ij}=(n_i-n_j)/(n_i+n_j)$。
+膜内每增加一次往返，反射振幅便乘上 $r_{10}r_{12}\ee^{2\ii\delta}$，其模为 $r_0^2<1$。因而
+\[
+\sum_{j=0}^{\infty}(r_{10}r_{12}\ee^{2\ii\delta})^j
+=\frac{1}{1-r_{10}r_{12}\ee^{2\ii\delta}},
+\]
+对全部多次反射求和得
+\[
+r_{\mathrm{tot}}=r_0+
+\frac{t_{01}t_{10}r_{12}\ee^{2\ii\delta}}{1-r_{10}r_{12}\ee^{2\ii\delta}}
+=\boxed{\frac{r_0(1-\ee^{2\ii\delta})}{1-r_0^2\ee^{2\ii\delta}}},
+\]
+其中 $r_{10}=-r_0$、$t_{01}t_{10}=1-r_0^2$。
+\item $n\ne1$ 时 $r_0\ne0$，且正折射率保证 $|r_0|<1$，因此分母不为零。
+零反射恰要求 $\ee^{2\ii\delta}=1$，所以
+\[
+\boxed{d=\frac{m\lambda_0}{2n},\qquad m=0,1,2,\ldots}.
+\]
+若要求薄膜厚度严格为正，则取 $m\ge1$；$m=0$ 是无膜极限。
+这是膜内单程光学厚度为半波长整数倍的透射共振。
+两个裸界面反射系数本来反号，往返相位为 $2\pi m$ 时，总反射恰好抵消。
+
+常见四分之一波长减反膜的两侧折射率不同，并要求膜折射率满足 $n_1^2=n_0n_2$。
+该条件下两个界面系数同号，需用额外的往返 $\pi$ 相位实现抵消。
+两侧介质相同，四分之一波长厚度下有
+$r_{\mathrm{tot}}=2r_0/(1+r_0^2)\ne0$。若 $n=1$，界面不存在，任意厚度均零反射。
+\item 记功率反射率为 $\mathcal{R}=|r_{\mathrm{tot}}|^2$。分母的模方可写为
+\[
+ |1-r_0^2\ee^{2\ii\delta}|^2=(1-r_0^2)^2+4r_0^2\sin^2\delta.
+\]
+故引入无量纲 $F=4r_0^2/(1-r_0^2)^2$，得到
+\[
+ \mathcal{R}=\frac{F\sin^2\delta}{1+F\sin^2\delta},\qquad
+ \mathcal{T}=\frac{1}{1+F\sin^2\delta}.
+\]
+透射式也可由振幅 $t=(1-r_0^2)\ee^{\ii\delta}/(1-r_0^2\ee^{2\ii\delta})$ 直接取模；两式满足 $\mathcal{R}+\mathcal{T}=1$。
+令 $\delta=m\pi+\epsilon$，$m$ 为非负整数，则
+$\mathcal{R}=F\epsilon^2+O(\epsilon^4)$、$\mathcal{T}=1-F\epsilon^2+O(\epsilon^4)$。
+此截断须 $|\epsilon|\ll1$ 且 $F\epsilon^2\ll1$；$n=1$ 时 $F=0$，反射恒为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空中局域源的电偶极矩为 $\mathbf{p}(t)=p_0\cos\omega t\,\hat{\mathbf{z}}$，其中 $p_0>0$、$\omega>0$；真空常数为 $\epsilon_0$ 和 $c$，$\mathbf{n}=\mathbf{r}/r$ 为观测方向、$r=|\mathbf{r}|$。源尺度远小于 $c/\omega$，在 $r\gg c/\omega$ 的辐射区观测，只保留电偶极辐射。
+
+\begin{enumerate}
+\item 求瞬时及时间平均辐射功率的角分布，其中 $\dd\Omega$ 为立体角元。
+\item 对全部立体角积分，求时间平均总辐射功率。
+\item 指出辐射极值方向，并解释偶极轴上的零辐射。
+\item 在固定 $p_0$ 下将频率加倍，比较功率与角分布，说明近似仍成立的条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 $\theta$ 表示观察方向与 $z$ 轴夹角，推迟时刻为 $t_r=t-r/c$。
+电偶极远场为 $\mathbf{E}_{\mathrm{rad}}=[\mathbf{n}\times(\mathbf{n}\times\ddot{\mathbf{p}}(t_r))]/(4\pi\epsilon_0c^2r)$，$\mathbf{B}_{\mathrm{rad}}=\mathbf{n}\times\mathbf{E}_{\mathrm{rad}}/c$，故径向瞬时能流为
+$\epsilon_0cE_{\mathrm{rad}}^2$。由于
+$|\mathbf{n}\times(\mathbf{n}\times\ddot{\mathbf{p}})|=|\ddot p|\sin\theta$，
+\[
+\boxed{\frac{\dd P}{\dd\Omega}
+=\frac{p_0^2\omega^4}{16\pi^2\epsilon_0c^3}
+\cos^2(\omega t_r)\sin^2\theta}.
+\]
+时间平均后 $\langle\cos^2\omega t_r\rangle=1/2$，所以
+\[
+\boxed{\left\langle\frac{\dd P}{\dd\Omega}\right\rangle
+=\frac{p_0^2\omega^4}{32\pi^2\epsilon_0c^3}\sin^2\theta}.
+\]
+\item 利用 $\int\sin^2\theta\dd\Omega=2\pi\int_0^\pi\sin^3\theta\dd\theta=8\pi/3$，得到
+\[
+\boxed{\langle P\rangle=\frac{p_0^2\omega^4}{12\pi\epsilon_0c^3}}.
+\]
+\item 沿偶极轴 $\theta=0,\pi$ 无辐射；垂直偶极轴的全部方向 $\theta=\pi/2$ 上辐射最强。
+偶极轴上 $\ddot{\mathbf{p}}$ 与 $\mathbf{n}$ 平行，其横向投影为零，故远区场为零。
+\item 保持 $p_0$ 不变而把频率加倍，角分布形状不变，各方向平均强度及总功率均变为原来的 $16$ 倍。
+这一比较要求加倍后仍满足源尺度远小于波长及远区观测条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空中的电荷、电流密度 $\rho(\mathbf{r},t),\mathbf{J}(\mathbf{r},t)$ 足够光滑，空间支撑始终包含在某一固定有界区域内，满足
+$\partial_t\rho+\nabla\cdot\mathbf{J}=0$，其中 $\rho$ 的单位为 $\mathrm{C/m^3}$，$\mathbf{J}$ 的单位为 $\mathrm{A/m^2}$。真空常数满足 $c^{-2}=\epsilon_0\mu_0$。在无入射自由波的条件下定义迟滞势
+\[
+\Phi=\frac{1}{4\pi\epsilon_0}\int\frac{\rho(\mathbf{r}',t-R/c)}{R}\,\dd^{3}{r}',
+\qquad
+\mathbf{A}=\frac{\mu_0}{4\pi}\int\frac{\mathbf{J}(\mathbf{r}',t-R/c)}{R}\,\dd^{3}{r}',
+\ R=|\mathbf{r}-\mathbf{r}'|.
+\]
+积分遍及源坐标 $\mathbf{r}'\in\mathbb{R}^3$，$t$ 为观察时间。
+\begin{enumerate}
+\item 写出推迟格林函数，验证波动方程及其点源归一化，并给出格林函数的量纲。
+\item 将势写为时空卷积，用电荷连续性方程及分部积分证明洛伦茨规范，说明全部端点项。
+\item 从势构造 $\mathbf{E},\mathbf{B}$，逐项验证四条麦克斯韦方程。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记波动算符 $\mathcal{D}=\nabla^2-c^{-2}\partial_t^2$，推迟格林函数为
+\[
+G_{\mathrm{ret}}(\mathbf{r}-\mathbf{r}',t-t')=
+\frac{\delta(t-t'-|\mathbf{r}-\mathbf{r}'|/c)}{4\pi|\mathbf{r}-\mathbf{r}'|},
+\qquad\mathcal{D} G_{\mathrm{ret}}=-\delta^{(3)}(\mathbf{r}-\mathbf{r}')\delta(t-t').
+\]
+这里 $\delta$、$\delta^{(3)}$ 分别为对时间、空间积分归一到 $1$ 的狄拉克分布，因此 $G_{\mathrm{ret}}$ 的量纲为 $\mathrm{m^{-1}s^{-1}}$，$t^\prime$ 为源时间。上述格林方程的归一化可由原点附近的通量确定。记 $r=|\mathbf{r}-\mathbf{r}'|$、$\tau=t-t'$；当 $r>0$ 时，$rG_{\mathrm{ret}}=\delta(\tau-r/c)/(4\pi)$ 满足一维波动方程，故 $\mathcal{D} G_{\mathrm{ret}}=0$。包围原点的小球给出
+\[
+4\pi r^2\partial_rG_{\mathrm{ret}}
+=-\delta(\tau-r/c)-\frac{r}{c}\delta'(\tau-r/c)
+\longrightarrow-\delta(\tau).
+\]
+球内时间二阶导数项对光滑测试函数的积分为 $O(r^2)$，所以仅留下所写的负单位点源。
+
+\item 以 $G*f=\int_{-\infty}^{\infty}\dd t^\prime\int_{\mathbb{R}^3}\dd^{3}{r}^\prime G(\mathbf{r}-\mathbf{r}^\prime,t-t^\prime)f(\mathbf{r}^\prime,t^\prime)$ 定义时空卷积。题给势等价于四维卷积 $\Phi=\epsilon_0^{-1}G_{\mathrm{ret}}*\rho$、
+$\mathbf{A}=\mu_0G_{\mathrm{ret}}*\mathbf{J}$，因此
+\[
+\mathcal{D}\Phi=-\rho/\epsilon_0,\qquad
+\mathcal{D}\mathbf{A}=-\mu_0\mathbf{J}.
+\]
+设 $C=\nabla\cdot\mathbf{A}+c^{-2}\partial_t\Phi$。由 $\nabla G_{\mathrm{ret}}=-\nabla'G_{\mathrm{ret}}$、
+$\partial_tG_{\mathrm{ret}}=-\partial_{t'}G_{\mathrm{ret}}$，分别对源坐标及源时间积分分部，得
+\[
+C=\mu_0\int G_{\mathrm{ret}}
+[\nabla'\cdot\mathbf{J}(\mathbf{r}',t')+\partial_{t'}\rho(\mathbf{r}',t')]
+\dd^3r'\dd t'=0.
+\]
+空间边界项由源的局域支撑消失；对固定观察点，源空间有界使 $G_{\mathrm{ret}}$ 只在有限的源时间区间内有支撑，故时间积分的无穷远端点项也为零。故两势满足
+\[
+\boxed{\nabla\cdot\mathbf{A}+\frac{1}{c^2}\partial_t\Phi=0}.
+\]
+\item 场定义为
+\[
+\boxed{\mathbf{E}=-\nabla\Phi-\partial_t\mathbf{A},\qquad
+\mathbf{B}=\nabla\times\mathbf{A}}.
+\]
+由旋度的散度和梯度的旋度均为零，立即有 $\nabla\cdot\mathbf{B}=0$、$\nabla\times\mathbf{E}=-\partial_t\mathbf{B}$。另外，
+\begin{align*}
+ \nabla\cdot\mathbf{E}
+ &=-\nabla^2\Phi-\partial_t\nabla\cdot\mathbf{A}
+ =-\mathcal{D}\Phi=\rho/\epsilon_0,\\
+ \nabla\times\mathbf{B}-c^{-2}\partial_t\mathbf{E}
+ &=\nabla(\nabla\cdot\mathbf{A}+c^{-2}\partial_t\Phi)
+   -\mathcal{D}\mathbf{A}=\mu_0\mathbf{J}.
+\end{align*}
+\end{enumerate}
+\end{solution}
+\end{question}

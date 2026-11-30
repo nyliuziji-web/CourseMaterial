@@ -1,0 +1,211 @@
+\heading{统计力学-wzc-模拟题3-期末}
+
+\begin{question}
+\begin{enumerate}
+\item 对三维稀薄单组分气体的一次弹性二体碰撞，写出粒子数、动量、动能对应的碰撞不变量；无外力时为何碰撞不能使总动量衰减？
+\item 一维自由布朗运动满足 $\dd\langle x^2\rangle/\dd t=2D$，$D$ 为扩散系数。若观测时间短于速度弛豫时间，此关系为何不能继续外推至 $t=0$？写初始热速度导致的首项。
+\item 两个离散态之间的跃迁率为 $w_{12},w_{21}>0$，平衡概率为 $p_1,p_2$。写细致平衡条件及净概率流；只知道稳态概率不随时间变，是否就能在含环的多态系统推出每条边流为零？
+\item 实平稳随机变量 $x(t)$ 的关联为 $C(t)=\langle x(t)x(0)\rangle$，定义双边谱 $S(\omega)=\int_{-\infty}^{\infty}\ee^{\ii\omega t}C(t)\dd t$。写方差与谱的归一化关系及 $S$ 的单位。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 对等质量粒子 $\mathbf{v},\mathbf{v}_1\to\mathbf{v}',\mathbf{v}_1'$，有 $1+1=1+1$、$m(\mathbf{v}+\mathbf{v}_1)=m(\mathbf{v}'+\mathbf{v}_1')$、$m(v^2+v_1^2)/2=m(v'^2+v_1'^2)/2$。各碰撞的动量变化成对相消，故碰撞项的一阶动量矩为零；动量弛豫需要壁、杂质或外界等动量汇。
+\item 惯性区 $x(t)-x(0)=v(0)t+o(t)$，热速度方差 $\langle v(0)^2\rangle=\kB T/m$ 给均方位移 $\kB Tt^2/m$，$m,T$ 为质量和温度。扩散式是速度关联已衰减后的长时间近似，不能描述这段弹道区。
+\item 细致平衡为 $p_1w_{12}=p_2w_{21}$，净流为两者之差。多态稳态只要求每个结点流入等于流出，可以有沿闭环的非零持续流，故不推出逐边细致平衡。
+\item 傅里叶逆变换在 $t=0$ 给 $\langle x^2\rangle=\int_{-\infty}^{\infty}S(\omega)\dd\omega/(2\pi)$，所以 $\Var(x)=\int S(\omega)\dd\omega/(2\pi)-\langle x\rangle^2$。只有均值为零时，谱积分才直接等于方差；非零均值在谱中贡献 $2\pi\langle x\rangle^2\delta(\omega)$。若 $x$ 的单位为米，$S$ 的单位为 $\mathrm{m^2s}$。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+左右两大热库各有同种质量 $m>0$、无内部自由度的经典单原子理想气体，温度、数密度为 $T_L,T_R>0$、$n_L,n_R>0$。以面积 $A>0$ 的薄壁小孔相连，孔径远小于平均自由程，且足够大可忽略量子衍射。各库参数由外界维持，穿孔事件相互独立；从左右向另一侧的事件分别是泊松过程。正的净粒子数、能量均定义为从左向右。
+\begin{enumerate}
+\item 从麦克斯韦速度分布求两个穿孔率 $\Gamma_i$，以及穿孔粒子动能 $E>0$ 的归一化概率密度，$i=L,R$。
+\item 在观测时间 $t>0$ 内，以 $\Delta N,\Delta U$ 表示净转移数与能量。求两者均值和完整 $2\times2$ 协方差矩阵。
+\item 在线性响应的共同参考态 $(T_0,\mu_0)$ 附近，取力 $X_N=\mu_L/T_L-\mu_R/T_R$、$X_U=1/T_R-1/T_L$，$\mu_i=\kB T_i\ln(n_i\lambda_i^3)$、$\lambda_i=h/\sqrt{2\pi m\kB T_i}$。求通量 $(\langle\Delta N\rangle/t,\langle\Delta U\rangle/t)$ 的昂萨格矩阵，并核对平衡噪声关系。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 麦克斯韦速度数密度为 $f_i(\mathbf{v})=n_i[m/(2\pi \kB T_i)]^{3/2}\ee^{-mv^2/(2\kB T_i)}$，其中 $v=|\mathbf{v}|$。取局部 $+z$ 轴从该库指向孔，对半空间积分法向速度，$\int_{v_z>0}v_zf_i(\mathbf{v})\dd^3v=n_i\sqrt{\kB T_i/(2\pi m)}$，故
+\[
+\Gamma_i=An_i\sqrt{\frac{\kB T_i}{2\pi m}}.
+\]
+穿孔速率权重正比于 $v^3\ee^{-mv^2/(2\kB T_i)}\dd v$。以 $E=mv^2/2$ 换元并归一化，得到
+\[
+p_i(E)=\beta_i^2E\ee^{-\beta_iE},\quad \beta_i=(\kB T_i)^{-1},
+\quad \langle E\rangle_i=\frac{2}{\beta_i},\quad \langle E^2\rangle_i=\frac{6}{\beta_i^2}.
+\]
+能量分布是通量加权后的分布，均值不是体内气体的 $3\kB T_i/2$。
+\item 单次左右事件的转移向量分别为 $(1,E)$、$(-1,-E)$。独立泊松事件的协方差率为事件率乘单事件二阶原点矩；左右两过程相加，得
+\[
+\frac{\langle\Delta N\rangle}{t}=\Gamma_L-\Gamma_R,
+\qquad\frac{\langle\Delta U\rangle}{t}=\frac{2\Gamma_L}{\beta_L}-\frac{2\Gamma_R}{\beta_R},
+\]
+\[
+\frac{1}{t}\Cov\begin{pmatrix}\Delta N\\\Delta U\end{pmatrix}
+=\begin{pmatrix}
+\Gamma_L+\Gamma_R&2\Gamma_L/\beta_L+2\Gamma_R/\beta_R\\
+2\Gamma_L/\beta_L+2\Gamma_R/\beta_R&6\Gamma_L/\beta_L^2+6\Gamma_R/\beta_R^2
+\end{pmatrix}.
+\]
+能流噪声用单事件二阶原点矩6，而不是单事件方差2，因为事件总数本身也涨落。
+\item 由 $n_i=\lambda_i^{-3}\ee^{\beta_i\mu_i}$ 得 $\Gamma_i\propto\ee^{\beta_i\mu_i}\beta_i^{-2}$。记参考穿孔率为 $\Gamma_0$，则
+$\delta\ln\Gamma=\delta(\beta\mu)-2\delta\beta/\beta_0$。左右差满足 $\Delta_{L-R}(\beta\mu)=X_N/\kB$、$\Delta_{L-R}\beta=-X_U/\kB$，所以
+\[
+\begin{pmatrix}J_N\\J_U\end{pmatrix}
+=\mathsf L\begin{pmatrix}X_N\\X_U\end{pmatrix},\qquad
+\mathsf L=\frac{\Gamma_0}{\kB}
+\begin{pmatrix}1&2\kB T_0\\2\kB T_0&6(\kB T_0)^2\end{pmatrix}.
+\]
+交叉元相同，行列式为 $2\Gamma_0^2T_0^2>0$，故熵产生 $J_NX_N+J_UX_U$ 非负。平衡时上一问协方差率恰为 $2\kB \mathsf L$。力与通量的单位使该熵产生为 $\mathrm{J/(K\,s)}$，不同矩阵分量的单位随相应共轭量而异。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一维热平衡布朗颗粒满足
+\[
+m\ddot x+\zeta\dot x+\kappa x=\xi(t),\qquad
+\langle\xi(t)\rangle=0,\quad
+\langle\xi(t)\xi(t')\rangle=2\zeta \kB T\delta(t-t'),
+\]
+$m,\zeta,\kappa,T>0$，分别为质量、阻力系数（$\mathrm{kg/s}$）、弹簧系数、温度；$\delta(t-t')$ 的单位为 $\mathrm{s^{-1}}$。过程已在 $t=0$ 前达到平稳态。定义 $v=\dot x$、$\omega_0^2=\kappa/m$、$\gamma=\zeta/(2m)$。
+\begin{enumerate}
+\item 由二阶矩的演化方程求平稳协方差，不能只引用能量均分结论。
+\item 求 $C(t)=\langle x(t)x(0)\rangle$ 的欠阻尼、临界阻尼和过阻尼三支，并求均方位移的短、长时间行为。
+\item 求双边位移谱及其归一化。讨论 $\kappa\to0$ 时出现自由扩散的时间窗口。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 白噪声对应的速度扩散项为 $2\zeta \kB T/m^2$。矩方程为
+\begin{align*}
+\partial_t\langle x^2\rangle&=2\langle xv\rangle,\\
+\partial_t\langle xv\rangle&=\langle v^2\rangle-\omega_0^2\langle x^2\rangle-2\gamma\langle xv\rangle,\\
+\partial_t\langle v^2\rangle&=-2\omega_0^2\langle xv\rangle-4\gamma\langle v^2\rangle
++\frac{4\gamma \kB T}{m}.
+\end{align*}
+令三导数为零，得到 $\langle xv\rangle=0$、$\langle v^2\rangle=\kB T/m$、$\langle x^2\rangle=\kB T/\kappa$。
+\item 对 $t>0$，未来噪声与 $x(0)$ 不相关，因此 $C''+2\gamma C'+\omega_0^2C=0$，初值为 $C(0)=C_0=\kB T/\kappa$、$C'(0)=0$。解为
+\[
+\frac{C(t)}{C_0}=\begin{cases}
+\ee^{-\gamma t}[\cos(\Omega t)+(\gamma/\Omega)\sin(\Omega t)],&\gamma<\omega_0,\quad\Omega=\sqrt{\omega_0^2-\gamma^2},\\
+\ee^{-\gamma t}(1+\gamma t),&\gamma=\omega_0,\\
+\ee^{-\gamma t}[\cosh(\nu t)+(\gamma/\nu)\sinh(\nu t)],&\gamma>\omega_0,\quad\nu=\sqrt{\gamma^2-\omega_0^2}.
+\end{cases}
+\]
+负时间由 $C(-t)=C(t)$ 延拓。均方位移为 $2[C_0-C(t)]$，故短时间首项 $\kB Tt^2/m$，长时间饱和为 $2\kB T/\kappa$，不是无限增长的扩散。
+\item 取傅里叶约定 $S_x(\omega)=\int\ee^{\ii\omega t}C(t)\dd t$。线性响应分母为 $\kappa-m\omega^2-\ii\zeta\omega$，白噪声双边谱为 $2\zeta \kB T$，从而
+\[
+S_x(\omega)=\frac{2\zeta \kB T}{(\kappa-m\omega^2)^2+\zeta^2\omega^2}.
+\]
+为核对归一化，对分母除以 $m^2$ 后的有理函数在上半平面取极点 $\ii\gamma\pm\sqrt{\omega_0^2-\gamma^2}$，两留数之和为 $1/(4\ii\gamma\omega_0^2)$，得到
+\[
+\int_{-\infty}^{\infty}\frac{\dd\omega}{(\omega_0^2-\omega^2)^2+4\gamma^2\omega^2}
+=\frac{\pi}{2\gamma\omega_0^2},\quad
+\int\frac{S_x(\omega)}{2\pi}\dd\omega=\frac{\kB T}{\kappa}.
+\]
+临界重极点由连续极限给出。小 $\kappa$ 时，在 $m/\zeta\ll t\ll\zeta/\kappa$ 有均方位移 $2Dt$，$D=\kB T/\zeta$。严格 $\kappa=0$ 没有归一化的平稳位置分布。
+\begin{center}
+\includegraphics[width=0.98\linewidth]{exam/统计力学/wzc/figures/统计力学-wzc-模拟题3-期末-fig01.pdf}
+\end{center}
+横轴为 $\omega_0t$；两图以 $C(0)=\kB T/\kappa$ 归一化，欠阻尼关联会变号，使均方位移暂时超过平台；临界阻尼和过阻尼两支单调趋于平台。
+
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一个粒子在三个离散态 $j=0,1,2$ 上作连续时间随机跃迁，状态标号按模3计算。从 $j$ 到 $j+1$ 的率为 $w_+=k\ee^{\mathcal{A}/6}$，到 $j-1$ 的率为 $w_-=k\ee^{-\mathcal{A}/6}$，$k>0$ 的单位为 $\mathrm{s^{-1}}$，$\mathcal{A}\in\mathbb{R}$ 为外界维持的无量纲循环亲和力。概率为 $p_j(t)$，初始 $p_0(0)=1$、$p_1(0)=p_2(0)=0$。
+\begin{enumerate}
+\item 写主方程、稳态概率及每条顺时针边上的稳态净流。
+\item 对主方程矩阵对角化，求完整 $p_j(t)$，明确全部衰减率和可能的振荡。
+\item 求稳态总熵产生率，判断细致平衡条件，并解释为何稳态系统的概率熵导数为零仍能耗散。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 主方程为 $\dot p_j=w_+p_{j-1}+w_-p_{j+1}-(w_++w_-)p_j$，三式相加为零，保持归一化。均匀概率 $p_j^*=1/3$ 满足该式；所有率为正，链不可约，故稳态唯一。每条顺时针边流为 $J=(w_+-w_-)/3$。
+\item 对三个离散傅里叶向量 $v_j^{(\ell)}=\ee^{2\pi\ii\ell j/3}$，$\ell=0,1,2$，矩阵本征值为
+\[
+\lambda_0=0,\qquad \lambda_\pm=-\frac{3}{2}(w_++w_-)\pm\ii\frac{\sqrt3}{2}(w_+-w_-).
+\]
+令 $a=3(w_++w_-)/2>0$、$b=\sqrt3(w_+-w_-)/2$，按给定初值合成共轭模，得到
+\[
+p_j(t)=\frac{1}{3}\left[1+2\ee^{-at}\cos\left(bt-\frac{2\pi j}{3}\right)\right].
+\]
+三个概率之和恒为1，初始导数 $\dot p_1(0)=w_+$、$\dot p_2(0)=w_-$ 与跃迁方向一致。$\mathcal{A}=0$ 时 $b=0$，仅有指数弛豫；非零亲和力产生衰减振荡。
+\item 每条双向边的熵产生为 $\kB (w_+p_j-w_-p_{j+1})\ln[w_+p_j/(w_-p_{j+1})]$，由 $(u-v)\ln(u/v)\ge0$ 可知非负。稳态求和三边给
+\[
+\dot S_{\mathrm{tot}}=3\kB J\ln\frac{w_+}{w_-}
+=\frac{\kB \mathcal{A}}{3}(w_+-w_-)
+=\frac{2\kB k\mathcal{A}}{3}\sinh\frac{\mathcal{A}}{6}\ge0.
+\]
+环上正反率乘积之比为 $(w_+/w_-)^3=\ee^{\mathcal{A}}$，仅在 $\mathcal{A}=0$ 满足细致平衡。稳态概率熵 $-\kB \sum_jp_j\ln p_j$ 不再变化，但外界维持循环流并承担相应熵输出；非零稳态流不是平衡涨落。
+\end{enumerate}\end{solution}\end{question}
+
+\Needspace{18\baselineskip}
+\begin{question}
+空间均匀的经典稀薄硬球气体，粒子质量 $m>0$、碰撞直径 $d>0$，速度数密度 $f(\mathbf{v},t)>0$ 按 $\int f\dd^3v=n$ 归一化，且足够光滑、衰减使下述积分收敛。弹性碰撞为 $\mathbf{v},\mathbf{v}_1\to\mathbf{v}',\mathbf{v}_1'$，相对速度 $\mathbf{g}=\mathbf{v}-\mathbf{v}_1$，接触法线 $\hat{\mathbf{n}}$ 取 $\mathbf{g}\cdot\hat{\mathbf{n}}>0$ 的入射半球。碰撞积分为
+\[
+C[f](\mathbf{v})=d^2\int\dd^3v_1\int_{\mathbf{g}\cdot\hat{\mathbf{n}}>0}\dd\Omega\,
+(\mathbf{g}\cdot\hat{\mathbf{n}})(f'f_1'-ff_1).
+\]
+其中 $f_1=f(\mathbf{v}_1,t)$、$f^\prime=f(\mathbf{v}^\prime,t)$、$f_1^\prime=f(\mathbf{v}_1^\prime,t)$；无外力和空间流项。定义 $H[f]=\int f\ln(f/f_*)\dd^3v$，$f_*>0$ 为与 $f$ 同单位的固定常数。
+\begin{enumerate}
+\item 交换两粒子及碰前、碰后变量，写碰撞矩的对称形式，并证明数目、动量、能量守恒。
+\item 推导 $\dd H/\dd t\le0$，由等号条件导出麦克斯韦平衡分布；说明为什么碰撞不变量只给二次速度多项式。
+\item 另以 $C_{\mathrm{R}}=-(f-M[f])/\tau$ 近似碰撞项，$\tau>0$，其中 $M[f]$ 为与 $f$ 有相同数目、动量、能量的麦克斯韦分布。证明该近似的守恒性及熵单调性。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 记正测度 $\dd\Lambda=d^2\dd^3v\dd^3v_1\dd\Omega(\mathbf{g}\cdot\hat{\mathbf{n}})$，并记 $A=ff_1$、$B=f'f_1'$。弹性变换保持六维速度测度，交换碰前、碰后时同时翻转法线保持入射半球。对任意可积函数 $\psi$，四次对称化给
+\[
+\int\psi C[f]\dd^3v=\frac{1}{4}\int\dd\Lambda
+(\psi+\psi_1-\psi'-\psi_1')(B-A).
+\]
+分别取 $\psi=1,m\mathbf{v},mv^2/2$，括号由弹性守恒逐次为零，故三个碰撞矩为零。
+\item 数目守恒消去 $H$ 求导中的常数项。取 $\psi=\ln(f/f_*)$，得到
+\[
+\frac{\dd H}{\dd t}=-\frac{1}{4}\int\dd\Lambda\,(A-B)\ln\frac{A}{B}\le0.
+\]
+等号要求所有允许碰撞满足 $\ln f+\ln f_1=\ln f'+\ln f_1'$。固定质心速度 $\mathbf{V}$ 和相对速率，弹性碰撞任意转动相对速度，故 $\psi(\mathbf{V}+\mathbf{g}/2)+\psi(\mathbf{V}-\mathbf{g}/2)$ 与 $\mathbf{g}$ 的方向无关。对小 $\mathbf{g}$ 展开，得 $\partial_i\partial_j\psi=a(\mathbf{V})\delta_{ij}$；三阶导数的对易性使 $\partial_k a=0$，所以 $\psi=A_0+\mathbf{B}_0\cdot\mathbf{v}+C_0v^2$。可积性要求 $C_0<0$，配方并用三个守恒矩归一化，得到
+\[
+M(\mathbf{v})=n\left(\frac{m}{2\pi \kB T}\right)^{3/2}
+\exp\left[-\frac{m|\mathbf{v}-\mathbf{u}|^2}{2\kB T}\right],
+\]
+其中 $\mathbf{u}=n^{-1}\int\mathbf{v}f\dd^3v$、$3n\kB T/2=\int m|\mathbf{v}-\mathbf{u}|^2f\dd^3v/2$。
+\item 三个守恒矩因 $M[f]$ 的定义而相等，所以 $\int(1,\mathbf{v},v^2)C_{\mathrm{R}}\dd^3v=0$。又 $\ln(M/f_*)$ 是这些不变量的线性组合，故
+\[
+\left.\frac{\dd H}{\dd t}\right|_{\mathrm{R}}
+=-\frac{1}{\tau}\int(f-M)\ln\frac{f}{f_*}\dd^3v
+=-\frac{1}{\tau}\int(f-M)\ln\frac{f}{M}\dd^3v\le0.
+\]
+最后用同一对数不等式，等号仅在 $f=M$。
+\end{enumerate}\end{solution}\end{question}
+
+\Needspace{16\baselineskip}
+\begin{question}
+经典单原子稀薄气体质量为 $m>0$、局域数密度为 $n$、温度为 $T>0$，取速度无关的弛豫时间 $\tau>0$。局域麦克斯韦分布为
+\[
+f_0(\mathbf{v})=n\left(\frac{m}{2\pi \kB T}\right)^{3/2}
+\ee^{-m|\mathbf{v}-\mathbf{u}|^2/(2\kB T)}.
+\]
+一阶稳态近似为 $\delta f=-\tau v_x\partial_x f_0$。先取无流动 $\mathbf{u}=0$、压强 $p=n\kB T$ 均匀而有小温度梯度；再独立考虑等温等密度的小剪切速度 $u_y(x)$，在所考察点取 $\mathbf{u}=0$。
+取 $\kB =1.380649\times10^{-23}\,\mathrm{J\,K^{-1}}$。
+\begin{enumerate}
+\item 热传导情形求 $\delta f$，并验证粒子流为零。
+\item 由能流 $J_q=\int(mv^2/2)v_x\delta f\dd^3v$ 求导热系数 $\kappa$，由动量流 $\Pi_{xy}=m\int v_xv_y\delta f\dd^3v$ 求剪切黏度 $\eta$。
+\item 求该模型的普朗特数 $\mathrm{Pr}=c_p\eta/\kappa$，$c_p=5\kB/(2m)$ 为单位质量定压热容；给出适用条件，并对 $n=2.50\times10^{25}\,\mathrm{m^{-3}}$、$m=4.65\times10^{-26}\,\mathrm{kg}$、$T=300\,\mathrm{K}$、$\tau=2.00\times10^{-10}\,\mathrm{s}$ 计算 $\kappa,\eta$。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 固定压强给 $\partial_x n/n=-\partial_x T/T$，所以
+\[
+\delta f=-\tau v_xf_0\left(\frac{mv^2}{2\kB T}-\frac{5}{2}\right)\frac{\partial_xT}{T}.
+\]
+记单分量热速度方差为 $s^2=\kB T/m$。三个独立高斯分量满足 $\langle v_x^2\rangle=s^2$、$\langle v_x^2v^2\rangle=5s^4$，故粒子流中的括号平均为 $5s^2/2-5s^2/2=0$。
+\item 六阶高斯矩由 $\langle v_x^6\rangle=15s^6$、$\langle v_x^4v_y^2\rangle=3s^6$、$\langle v_x^2v_y^2v_z^2\rangle=s^6$ 得 $\langle v_x^2v^4\rangle=35s^6$。于是
+\[
+J_q=-\frac{n\tau m}{2T}\left[\frac{35s^6}{2s^2}-\frac{25s^4}{2}\right]\partial_xT
+=-\kappa\partial_xT,
+\qquad \kappa=\frac{5}{2}\frac{n\kB^2T\tau}{m}.
+\]
+剪切情形 $\partial_x f_0=(mv_y/\kB T)f_0\partial_xu_y$，所以
+\[
+\Pi_{xy}=-\frac{n\tau m^2}{\kB T}\langle v_x^2v_y^2\rangle\partial_xu_y
+=-\eta\partial_xu_y,
+\qquad\eta=n\kB T\tau.
+\]
+\item 两系数相除给 $\mathrm{Pr}=1$。这是使用同一常数弛豫时间对能量流和剪切应力同时弛豫的结果，不是所有气体的普遍恒等式。需要平均自由程远小于宏观变化尺度、梯度在热速度主要分布区内使 $|\delta f|\ll f_0$，且无强稀薄边界层；能量相关碰撞时间会改变矩加权结果。代入数据，
+\[
+\eta=2.07\times10^{-5}\ \mathrm{Pa\,s},\qquad
+\kappa=1.54\times10^{-2}\ \mathrm{W/(m\,K)}.
+\]
+\end{enumerate}\end{solution}\end{question}

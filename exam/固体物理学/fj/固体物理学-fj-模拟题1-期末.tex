@@ -1,0 +1,100 @@
+\heading{固体物理学-fj-模拟题1-期末}
+
+\begin{question}
+二维电子的抛物色散为 $\varepsilon=\hbar^2k_x^2/(2m_x)+\hbar^2k_y^2/(2m_y)$，$m_x,m_y>0$，面密度 $n$，电子电荷 $-e$。外磁场为 $B\hat{\mathbf{z}}$，弛豫时间为 $\tau>0$。采用稳态 Drude 方程，不计量子振荡和 Berry 曲率。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 在题设经典近似内求完整片电阻张量及电导张量。
+\item 在开路横向条件 $j_y=0$ 下求 Hall 系数和纵向磁阻，说明把 $E_y=0$ 当作 $j_y=0$ 会导致什么不同结果。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 稳态方程是 $m_xv_x/\tau=-e(E_x+Bv_y)$、$m_yv_y/\tau=-e(E_y-Bv_x)$。用 $j_i=-nev_i$ 消去速度，
+\[
+\begin{pmatrix}E_x\\E_y\end{pmatrix}
+=\rho\begin{pmatrix}j_x\\j_y\end{pmatrix},\quad
+\rho=\frac{1}{ne^2}\begin{pmatrix}m_x/\tau&eB\\-eB&m_y/\tau\end{pmatrix}.
+\]
+令 $\mathcal{D}=m_xm_y/\tau^2+e^2B^2>0$，求逆得
+\[
+\sigma=\frac{ne^2}{\mathcal{D}}\begin{pmatrix}m_y/\tau&-eB\\eB&m_x/\tau\end{pmatrix}.
+\]
+
+\item $j_y=0$ 时 $E_y=-Bj_x/(ne)$，因此 $R_H=E_y/(Bj_x)=-1/(ne)$。同时 $E_x/j_x=m_x/(ne^2\tau)$ 不随 $B$ 变，本模型无纵向磁阻。若反而强制 $E_y=0$，会存在 $j_y=\sigma_{yx}E_x$，且 $j_x/E_x=\sigma_{xx}$ 随 $B$ 减小；这是不同边界条件下的电导分量，不是开路 Hall 测量的纵向电阻。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+两个不等价谷由 $H_\eta=\hbar v(\eta k_x\sigma_x+k_y\sigma_y)+m_\eta\sigma_z$ 描述，$\eta=\pm1$，$v>0$，非零实能量 $m_\eta$。忽略自旋，零温化学势位于共同带隙内。两谷之外的高能态按共同晶格正则化相互抵消；每谷价带曲率取
+$\Omega_{\eta,-}=\eta m_\eta\hbar^2v^2/[2(m_\eta^2+\hbar^2v^2k^2)^{3/2}]$。
+其中 $\sigma_x,\sigma_y,\sigma_z$ 为作用于两分量轨道基的 $2\times2$ Pauli 矩阵；这一轨道指标不计入真实自旋简并。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 积分求两谷合计的 Chern 数 $C=(2\pi)^{-1}\sum_\eta\int\Omega_{\eta,-}\dd^2k$，以及 $\sigma_{xy}=-e^2C/h$。
+\item 分别讨论 $m_+=m_-$ 与 $m_+=-m_-$，说明质量变号时为何必须经过隙闭合。以旋量投影说明曲率中的谷手性因子来源。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 径向积分令 $R=\sqrt{m_\eta^2+\hbar^2v^2k^2}$，$k\dd k=R\dd R/(\hbar^2v^2)$，则
+\[
+C_\eta=\frac{\eta m_\eta}{2}\int_{|m_\eta|}^\infty\frac{\dd R}{R^2}
+=\frac{\eta}{2}\sgn m_\eta.
+\]
+因此 $C=[\sgn m_+-\sgn m_-]/2$，总数为整数。单谷半整数只是连续模型的贡献，题定共同正则化使其组合成为晶格响应。
+\item 同号同质量时 $C=0$，两谷横向电流抵消；相反质量时 $C=\sgn m_+$，$\sigma_{xy}=-(e^2/h)\sgn m_+$。以 $\mathbf{d}_\eta=(\eta\hbar vk_x,\hbar vk_y,m_\eta)$ 表示矩阵，令 $\hat{\mathbf{d}}=\mathbf{d}/|\mathbf{d}|$，价带投影为 $P_-=(I-\hat{\mathbf{d}}\cdot\boldsymbol{\sigma})/2$。用
+$[\mathbf{a}\cdot\boldsymbol{\sigma},\mathbf{b}\cdot\boldsymbol{\sigma}]=2\ii(\mathbf{a}\times\mathbf{b})\cdot\boldsymbol{\sigma}$
+及 $\Tr(P_-\boldsymbol{\sigma})=-\hat{\mathbf{d}}$，得到
+\begin{align*}
+\Omega_{\eta,-}
+&=\ii\Tr\!\left(P_-[\partial_{k_x}P_-,\partial_{k_y}P_-]\right)\\
+&=\frac{1}{2}\hat{\mathbf{d}}\cdot(\partial_{k_x}\hat{\mathbf{d}}\times\partial_{k_y}\hat{\mathbf{d}})
+=\frac{\mathbf{d}\cdot(\partial_{k_x}\mathbf{d}\times\partial_{k_y}\mathbf{d})}{2|\mathbf{d}|^3}.
+\end{align*}
+叉积中的两个导数分别为 $(\eta\hbar v,0,0)$ 和 $(0,\hbar v,0)$，故分子为 $\eta m_\eta\hbar^2v^2$。这给出题定曲率及相反的两谷手性。连续改变质量符号必须使某谷 $m_\eta=0$，该谷的 $k=0$ 两能级相遇，非简并占据带假设失效，Chern 数才可能改变。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+三维费米海上方两电子以零总动量、自旋单态配对。体积为 $V$，用有序自旋对态 $\ket{\mathbf{k}\uparrow;-\mathbf{k}\downarrow}$ 作为正交基，偶系数 $a_{\mathbf{k}}=a_{-\mathbf{k}}$ 表示自旋单态。单粒子激发能为 $\xi_k=\varepsilon_k-E_{\mathrm{F}}$。吸引矩阵元为 $-g/V$，$g>0$，只作用于 $0<\xi_k<W$，其中 $W>0$ 为能量截止。每体积、每自旋态密度近似为常数 $D_s$。
+\begin{enumerate}
+\item 从二电子 Schr\"odinger 方程求相对 $2E_{\mathrm{F}}$ 的束缚能 $-\Delta$，证明任意弱 $g$ 均有唯一正的 $\Delta$。
+\item 求归一化的动量振幅与弱耦合能标，明确连续极限、态密度和自旋计数。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 展开配对态 $\sum_k a_k\ket{\mathbf{k}\uparrow;-\mathbf{k}\downarrow}$，则
+$(2\xi_k+\Delta)a_k=(g/V)\sum_{k'}a_{k'}$。非零解要求
+\[
+1=\frac{g}{V}\sum_k\frac{1}{2\xi_k+\Delta}
+=gD_s\int_0^W\frac{\dd\xi}{2\xi+\Delta}
+=\frac{gD_s}{2}\ln\frac{2W+\Delta}{\Delta}.
+\]
+右端随 $\Delta>0$ 严格递减，从无穷到零，故有唯一根
+$\Delta=2W/[\exp(2/(gD_s))-1]$。
+\item 设 $a_k=C/(2\xi_k+\Delta)$。单位范数给
+\[
+1=VD_s|C|^2\int_0^W\frac{\dd\xi}{(2\xi+\Delta)^2}
+=VD_s|C|^2\frac{W}{\Delta(2W+\Delta)}.
+\]
+取 $C>0$ 即 $C=\sqrt{\Delta(2W+\Delta)/(VD_sW)}$。每个 $k$ 标记一个有序自旋对态，$k$ 与 $-k$ 对应正交的不同占据；系数取偶保证单态。故全波矢求和使用每自旋态密度，不额外乘二。$gD_s\ll1$ 时 $\Delta\simeq2W\ee^{-2/(gD_s)}$。连续积分还要求能级间距远小于 $\Delta$。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+三维扩散金属有扩散系数 $D>0$、弹性长度 $\ell>0$、相干长度 $L_\phi>\ell$。模型的体电导修正规定为
+\[
+\delta\sigma=-\frac{2e^2D}{\pi\hbar}
+\int_{1/L_\phi<|\mathbf{q}|<1/\ell}\frac{\dd^3q}{(2\pi)^3}\frac{1}{Dq^2}.
+\]
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 算出修正并说明为什么三维的红外行为与二维对数不同。
+\item 若 $L_\phi=L_0(T_0/T)^{p/2}$，其中 $T,T_0>0$ 分别为温度与参考温度，$L_0>0$ 为参考相干长度，$p>0$ 为无量纲指数，求低温电导变化。讨论此有限微扰是否足以断言任意无序下存在扩展态。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 球壳测度为 $4\pi q^2\dd q$，故
+\[
+\delta\sigma=-\frac{e^2}{\pi^3\hbar}\int_{1/L_\phi}^{1/\ell}\dd q
+=-\frac{e^2}{\pi^3\hbar}\left(\frac{1}{\ell}-\frac{1}{L_\phi}\right).
+\]
+三维测度中的 $q^2$ 抵消扩散极点的 $q^{-2}$，下限趋零仍收敛；二维则留下 $\dd q/q$。
+\item 若其余参数不随温度变化，定义 $\sigma(0)=\sigma_0-e^2/(\pi^3\hbar\ell)$，则
+\[
+\sigma(T)-\sigma(0)=\frac{e^2}{\pi^3\hbar L_0}\left(\frac{T}{T_0}\right)^{p/2}.
+\]
+其中 $\sigma_0$ 为 Drude 电导率。该结果要求 $k_{\mathrm{F}}\ell\gg1$（$k_{\mathrm{F}}$ 为费米波数）且 $|\delta\sigma|\ll\sigma_0$。三维弱无序下红外修正有限，允许稳定金属行为；强无序时微扰失控，不能据此排除 Anderson 转变或证明所有能量上均有扩展态。
+\end{enumerate}\end{solution}\end{question}

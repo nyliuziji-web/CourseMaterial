@@ -1,0 +1,191 @@
+\heading{电动力学-lc-模拟题1-期末}
+
+\begin{question}
+无限大均匀薄导电平面位于 $z=0$，面电导为实常数 $G>0$，单位为西门子。真空中线偏振单色平面波沿 $+z$ 法向入射。面电流满足 $\mathbf{K}=G\mathbf{E}_\parallel$，其中 $\mathbf{E}_\parallel$ 为平面处的总切向电场；$+$、$-$ 分别表示 $z>0$、$z<0$ 两侧。采用时间因子 $\ee^{-\ii\omega t}$，其中 $\omega>0$ 为角频率。
+\begin{enumerate}
+\item 定义电场振幅反射系数 $r$ 和透射系数 $t$，由边界条件求二者。
+\item 求平均功率吸收率 $\mathcal{A}$，并用面电流的焦耳热验证能量守恒。
+\item 改变 $G$，求可达到的最大吸收率及其条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\eta_0=\sqrt{\mu_0/\epsilon_0}$，取入射电场沿 $x$，并定义
+$r=E_r/E_i$、$t=E_t/E_i$。反射波沿 $-z$ 传播，其磁场的 $y$ 分量与电场振幅关系带负号。
+在薄层两侧，
+\[
+E_-=E_i(1+r),\quad E_+=tE_i,
+\qquad H_-=(1-r)E_i/\eta_0,\quad H_+=tE_i/\eta_0.
+\]
+电场连续给出 $t=1+r$。取法向 $\hat{\mathbf{z}}$ 从负侧指向正侧，磁边界条件为
+$-(H_+-H_-)=GE_t$，因此
+\[
+-\frac{2r}{\eta_0}=G(1+r).
+\]
+令 $g=G\eta_0$，可得
+\[
+\boxed{r=-\frac{g}{2+g},\qquad t=\frac{2}{2+g}}.
+\]
+\item 两侧均为真空，故反射率和透射率分别为 $|r|^2,|t|^2$，吸收率为
+\[
+\boxed{\mathcal{A}=1-|r|^2-|t|^2=\frac{4g}{(2+g)^2}}.
+\]
+
+单位面积的平均热功率为 $P_J=G|E_t|^2/2$，入射平均能流为 $S_i=|E_i|^2/(2\eta_0)$，故 $P_J/S_i=g|t|^2=\mathcal{A}$。
+\item 由
+\[
+\frac{\dd\mathcal{A}}{\dd g}=\frac{4(2-g)}{(2+g)^3}
+\]
+可知唯一最大值在 $g=2$，即
+\[
+\boxed{G=\frac{2}{\eta_0},\qquad\mathcal{A}_{\max}=\frac{1}{2}}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半径为 $R>0$ 的无限长薄圆柱壳位于真空中，其表面具有均匀、稳恒的面电流密度
+$\mathbf{K}=K_z\hat{\mathbf{z}}+K_\phi\hat{\boldsymbol{\phi}}$，$K_z,K_\phi$ 为实常数，单位为 $\mathrm{A/m}$；$(r,\phi,z)$ 为柱坐标。
+假设圆柱内外没有其他电流，磁场在径向无穷远趋于零。
+\begin{enumerate}
+\item 求壳内、壳外的磁场，并核对表面电流边界条件。
+\item 求半径 $L>R$ 的同轴圆柱区域内单位长度磁能。
+\item 讨论 $L\to\infty$ 时不同电流分量对磁能收敛性的影响。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由柱面对称性，场只依赖柱坐标半径 $r$。方程 $\nabla\cdot\mathbf{B}=0$ 给出 $rB_r$ 为常数，轴线正则性及界面 $B_r$ 连续使内外 $B_r$ 都为零。无体电流条件 $\nabla\times\mathbf{B}=0$ 又给出 $\partial_rB_z=0$、$\partial_r(rB_\phi)=0$，故两区域内 $B_z$ 为常数、$rB_\phi$ 为常数。
+原点正则性排除内部的 $1/r$ 方位场，径向无穷远的零场条件排除外部常量轴向场。
+对半径为 $r$ 的圆形安培环路，
+\[
+2\pi r B_\phi=\begin{cases}0,&r<R,\\\mu_0(2\pi RK_z),&r>R.\end{cases}
+\]
+同时面电流边界条件
+$\hat{\mathbf{r}}\times(\mathbf{B}_>-\mathbf{B}_<)=\mu_0\mathbf{K}$ 的方位分量给出
+$B_z^<-B_z^>=\mu_0K_\phi$。所以
+\[
+\boxed{\mathbf{B}(r)=\begin{cases}
+\mu_0K_\phi\hat{\mathbf{z}},&r<R,\\
+\mu_0K_zR\hat{\boldsymbol{\phi}}/r,&r>R.
+\end{cases}}
+\]
+\item 以 $\ell>0$ 为轴向计量长度。单位长度磁能按两个区域分别积分：
+\begin{align*}
+\frac{U_<}{\ell}&=\frac{\mu_0K_\phi^2}{2}\pi R^2,\\
+\frac{U_>}{\ell}&=\int_R^L\frac{\mu_0K_z^2R^2}{2r^2}2\pi r\dd r
+=\mu_0\pi K_z^2R^2\ln\frac{L}{R}.
+\end{align*}
+因此
+\[
+\boxed{\frac{U(r<L)}{\ell}=\frac{\mu_0\pi R^2K_\phi^2}{2}
++\mu_0\pi R^2K_z^2\ln\frac{L}{R}}.
+\]
+\item 若 $K_z\ne0$，外域磁能随 $L\to\infty$ 对数发散；若 $K_z=0$，则全部磁能限于柱内并为有限值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无碰撞冷等离子体的电子数密度为 $n>0$，电子质量为 $m>0$、电荷为 $-e$（$e>0$）；离子提供静止中性背景，外加静磁场为零。考察电场沿 $x$、波矢沿 $z$ 的横向单色波，角频率 $\omega>0$，以 $x(t)$ 表示电子沿电场方向的微小位移、$E_0$ 表示电场复振幅，真空常数满足 $c=(\epsilon_0\mu_0)^{-1/2}$。局部电子线性响应满足 $m\ddot x=-eE_0\ee^{-\ii\omega t}$。
+\begin{enumerate}
+\item 由电子运动求极化强度 $P$、绝对介电函数及等离子体角频率 $\omega_p$。
+\item 从麦克斯韦方程求横波色散关系、传播条件和向 $+z$ 传播分支的群速度。
+\item 令等离子体占 $z>0$、真空占 $z<0$。讨论从真空正入射且 $0<\omega<\omega_p$ 时介质内有界解的场相位、平均能流与反射性质。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设电子位移振幅为 $x_0$，代入 $\ddot x=-\omega^2x$ 得
+$x_0=eE_0/(m\omega^2)$。数密度为 $n$ 的电子对静止正离子背景的极化为
+$P=-nex_0=-ne^2E_0/(m\omega^2)$，所以绝对介电函数为
+\[
+\boxed{\varepsilon(\omega)=\epsilon_0\left(1-\frac{\omega_p^2}{\omega^2}\right)},
+\qquad \omega_p^2=\frac{ne^2}{m\epsilon_0}.
+\]
+\item 以 $k$ 为轴向波数，$\mathbf{k}=k\hat{\mathbf{z}}$。对波因子 $\ee^{\ii(kz-\omega t)}$，法拉第与安培--麦克斯韦方程分别给出
+\[
+ \mathbf{k}\times\mathbf{E}=\omega\mathbf{B},\qquad
+ \mathbf{k}\times\mathbf{B}=-\mu_0\varepsilon(\omega)\omega\mathbf{E}.
+\]
+对第一式再叉乘 $\mathbf{k}$，用横向条件 $\mathbf{k}\cdot\mathbf{E}=0$，得到
+$-k^2\mathbf{E}=-\mu_0\varepsilon(\omega)\omega^2\mathbf{E}$，所以
+\[
+k^2=\mu_0\varepsilon(\omega)\omega^2
+=\frac{\omega^2-\omega_p^2}{c^2},
+\qquad\boxed{\omega^2=\omega_p^2+c^2k^2}.
+\]
+$\omega>\omega_p$ 时存在实波数的传播波，沿正向分支的群速度为
+\[
+\boxed{v_g=\frac{\dd\omega}{\dd k}=\frac{c^2k}{\omega}
+=c\sqrt{1-\frac{\omega_p^2}{\omega^2}}}.
+\]
+在截止点 $\omega=\omega_p$，$k=0$、$v_g=0$。
+\item 当 $0<\omega<\omega_p$ 时，$k=\ii\kappa$，
+$\kappa=\sqrt{\omega_p^2-\omega^2}/c$，向半无限介质内有界的解按 $\ee^{-\kappa z}$ 衰减。
+这是倏逝场，穿透长度为 $1/\kappa$；对单个衰减分支，$B_y=(\ii\kappa/\omega)E_x$，因此
+\[
+ \langle S_z\rangle=\frac{1}{2\mu_0}\Re(E_xB_y^*)=0.
+\]
+电、磁场相差 $\pi/2$，沿衰减方向没有平均能流。因此真空入射到这种无损半无限等离子体时发生全反射。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+非磁、无吸收的三层平面介质沿 $z$ 排列，折射率依次为 $n_0>0$（$z<0$）、
+$n_1>0$（$0<z<d$）和  $n_2>0$（$z>d$），其中 $d>0$。单色光以真空波长 $\lambda_0>0$ 正入射，
+入射电场振幅为 $E_i$，时间因子为 $\ee^{-\ii\omega t}$。
+角频率 $\omega=2\pi c/\lambda_0$。
+\begin{enumerate}
+\item 求薄膜两侧综合振幅反射系数 $r$。
+\item 当 $n_1d=\lambda_0/4$ 时，求零反射条件并解释光学厚度与两束反射波相位的作用。
+\item 求总振幅透射系数 $t=E_t(z=d)/E_i(z=0)$ 和功率透射率，验证无吸收时的能流守恒。
+\item 在 $n_1^2=n_0n_2$ 固定时，令单程相位为 $\delta=\pi/2+\epsilon$，$|\epsilon|\ll1$。求反射率关于厚度误差的首个非零项，并讨论 $n_0=n_2$ 的退化情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\delta=2\pi n_1d/\lambda_0$，以 $i,j\in\{0,1,2\}$ 标记介质层。单界面的切向场连续给出 $1+r_{ij}=t_{ij}$、$n_i(1-r_{ij})=n_jt_{ij}$，因此 $r_{ij}=(n_i-n_j)/(n_i+n_j)$、$t_{ij}=2n_i/(n_i+n_j)$。
+第一界面的直接反射为 $r_{01}$；膜内每多往返一次，振幅乘以 $r_{10}r_{12}\ee^{2\ii\delta}$。正折射率保证 $|r_{10}r_{12}|<1$，故返回的总振幅由收敛几何级数给出：
+\[
+\begin{aligned}
+ r&=r_{01}+t_{01}t_{10}r_{12}\ee^{2\ii\delta}
+ \sum_{m=0}^{\infty}(r_{10}r_{12}\ee^{2\ii\delta})^m\\
+ &=r_{01}+\frac{t_{01}t_{10}r_{12}\ee^{2\ii\delta}}{1-r_{10}r_{12}\ee^{2\ii\delta}}.
+\end{aligned}
+\]
+使用 $r_{10}=-r_{01}$ 和 $t_{01}t_{10}=1-r_{01}^2$，通分得到
+\[
+\boxed{r=\frac{r_{01}+r_{12}\ee^{2\ii\delta}}{1+r_{01}r_{12}\ee^{2\ii\delta}}}.
+\]
+\item 当 $n_1d=\lambda_0/4$ 时 $\delta=\pi/2$，故
+\[
+r=\frac{r_{01}-r_{12}}{1-r_{01}r_{12}}.
+\]
+正折射率保证分母非零，所以零反射要求
+\[
+\frac{n_0-n_1}{n_0+n_1}=\frac{n_1-n_2}{n_1+n_2}
+\quad\Longleftrightarrow\quad
+\boxed{n_1^2=n_0n_2}.
+\]
+四分之一波长光学厚度使膜内往返增加 $\pi$ 相位；几何平均的折射率条件使两个界面反射系数匹配。
+将全部内部多次反射求和后，直接反射与薄膜返回的总反射振幅恰好抵消。
+\item 到达第二界面的首束振幅为 $t_{01}t_{12}\ee^{\ii\delta}$；每次往返的比值仍为 $-r_{01}r_{12}\ee^{2\ii\delta}$，故
+\[
+ t=\frac{t_{01}t_{12}\ee^{\ii\delta}}{1+r_{01}r_{12}\ee^{2\ii\delta}},\qquad
+ \mathcal{T}=\frac{n_2}{n_0}|t|^2.
+\]
+记 $a=r_{01}$、$b=r_{12}$ 为本项中两个实系数，代入界面透射系数可得
+$ (n_2/n_0)t_{01}^2t_{12}^2=(1-a^2)(1-b^2)$。又
+\[
+ |1+ab\ee^{2\ii\delta}|^2-|a+b\ee^{2\ii\delta}|^2
+ =(1-a^2)(1-b^2),
+\]
+所以 $|r|^2+\mathcal{T}=1$。
+\item 此时 $a=r_{01}=r_{12}$ 且 $|a|<1$，直接取模得
+\[
+ |r|^2=\frac{4a^2\sin^2\epsilon}{(1-a^2)^2+4a^2\sin^2\epsilon}
+ =\frac{4a^2}{(1-a^2)^2}\epsilon^2+O(\epsilon^4).
+\]
+其中 $\epsilon=2\pi n_1\Delta d/\lambda_0$，$\Delta d$ 为相对设计厚度的长度误差。二次近似还须满足 $2|a\epsilon|\ll1-a^2$。当 $n_0=n_2$，几何平均条件给出 $n_1=n_0$，所有界面消失，任意厚度的反射率均为零。
+\end{enumerate}
+\end{solution}
+\end{question}

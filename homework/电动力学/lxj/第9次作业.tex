@@ -1,0 +1,427 @@
+\heading{第9次作业}
+
+\begin{question}
+$B_0$ 为有符号实磁场参数，$t$ 为实验室时间。
+一质量为 $m>0$、电荷为 $q\ne0$ 的粒子初始位于接地理想导体平面 $z=0$ 上方的 $(0,0,d)$，其中 $d>0$。初速度为 $\mathbf{v}(0)=-v_0\hat{\mathbf{z}}$，$v_0>0$；外加匀强磁场为 $\mathbf{B}=B_0\hat{\mathbf{x}}$。忽略辐射反作用。设所考察运动段内始终有 $v\ll c$，且运动的最短特征时间 $\tau$ 满足 $d/(c\tau)\ll1$；在此准静态近似下，只保留导体的瞬时镜像静电力。
+\begin{enumerate}
+  \item 求粒子的初始加速度。
+  \item 判断粒子能否在有限时间内、抵达平面之前转向；若能，求最近距离，另讨论临界渐近情形。所有结论均限于所给近似仍有效的运动段。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 瞬时镜像电荷 $-q$ 位于 $(0,0,-d)$，给出吸引力 $-q^2\hat{\mathbf{z}}/(16\pi\epsilon_0d^2)$；磁力为 $-qv_0B_0\hat{\mathbf{y}}$。因此
+  \[
+  \boxed{\mathbf{a}(0)
+  =-\frac{q^2}{16\pi\epsilon_0md^2}\hat{\mathbf{z}}
+   -\frac{qv_0B_0}{m}\hat{\mathbf{y}}.}
+  \]
+
+  \item 设粒子高度为 $z(t)>0$。由 $\dot v_x=0$ 和初值知 $v_x=0$，其余运动方程为
+  \begin{align*}
+  m\dot v_y&=qB_0v_z,\\
+  m\dot v_z&=-\frac{q^2}{16\pi\epsilon_0z^2}-qB_0v_y,
+  \qquad v_z=\dot z.
+  \end{align*}
+  令带符号的回旋角频率为
+  \[
+  \Omega=\frac{qB_0}{m}.
+  \]
+  由第一式积分，并代入 $v_y(0)=0$、$z(0)=d$，得
+  \[
+  v_y(t)=\Omega\,[z(t)-d].
+  \]
+  代入第二式得
+  \[
+  \ddot z=-\frac{q^2}{16\pi\epsilon_0m z^2}
+          -\Omega^2(z-d).
+  \]
+  两边同乘 $m\dot z$ 后积分，  \[
+  \frac{1}{2}m\dot z^2
+  -\frac{q^2}{16\pi\epsilon_0z}
+  +\frac{1}{2}m\Omega^2(z-d)^2
+  =\frac{1}{2}mv_0^2-\frac{q^2}{16\pi\epsilon_0d},
+  \]
+  若有有限时转向，记最近点为 $z=z_{\min}$；此时 $\dot z=0$，故
+  \[
+  \Omega^2(d-z_{\min})^2
+  =v_0^2+\frac{q^2}{8\pi\epsilon_0m}
+       \left(\frac{1}{z_{\min}}-\frac{1}{d}\right).
+  \]
+  两边同乘 $z_{\min}$ 并移项，得到
+  \[
+  \boxed{\Omega^2z^3-2\Omega^2dz^2
+  +\left(\Omega^2d^2-v_0^2
+       +\frac{q^2}{8\pi\epsilon_0md}\right)z
+  -\frac{q^2}{8\pi\epsilon_0m}=0.}
+  \]
+  当 $B_0=0$ 时，$\ddot z<0$，不发生转向。以下设 $\Omega\ne0$，定义无量纲
+\[
+ x=\frac{z}{d},\qquad w=\frac{v_0}{|\Omega|d}>0,\qquad
+ \eta=\frac{q^2}{16\pi\epsilon_0m\Omega^2d^3}>0.
+\]
+能量方程等价于 $\dot z^2/(\Omega^2d^2)=w^2-H(x)$，其中
+$H(x)=(1-x)^2-2\eta(1/x-1)$，$0<x<1$。由于
+$H(x)=(1-x)[x(1-x)-2\eta]/x$，出现正势垒的必要条件是 $\eta<1/8$；若 $\eta\ge1/8$，$H\le0$，不会转向。
+当 $0<\eta<1/8$，方程 $x_*^2(1-x_*)=\eta$ 在 $(0,1/2)$ 有唯一根：左端在该区间严格递增。由
+$H'=2[\eta/x^2-(1-x)]$、$H(0^+)=-\infty$、$H(1)=0$，此根是唯一的正最大值点，并有
+\[
+ H_{\max}=(1-2x_*)(1-x_*)^2.
+\]
+由初始 $\dot z<0$，向平面运动所需的时间为
+\[
+t(x)=\frac{1}{|\Omega|}\int_x^1\frac{\dd u}{\sqrt{w^2-H(u)}}.
+\]
+若 $w^2<H_{\max}$，首先遇到的是上述三次方程在 $(0,d)$ 内的最大实根 $z_{\min}=dx_{\min}$。此根满足 $H'(x_{\min})<0$，故
+\[
+w^2-H(x)\sim-H'(x_{\min})(x-x_{\min}),\qquad
+\ddot z\big|_{z_{\min}}=-\frac{\Omega^2d}{2}H'(x_{\min})>0.
+\]
+时间积分在单根处收敛，粒子在有限时间转向。若 $w^2=H_{\max}$，则
+\[
+H''(x_*)=2\left(3-\frac{2}{x_*}\right)<0,\qquad
+w^2-H(x)\sim-\frac{1}{2}H''(x_*)(x-x_*)^2.
+\]
+时间积分按 $\int\dd x/|x-x_*|$ 发散，粒子只能无限时间趋于 $z_*=dx_*$。若 $w^2>H_{\max}$，则没有可达转向点。
+
+  由能量守恒，总速率还满足
+  \[
+  v^2=v_y^2+v_z^2
+  =v_0^2+\frac{q^2}{8\pi\epsilon_0m}
+       \left(\frac{1}{z}-\frac{1}{d}\right).
+  \]
+  在首次靠近平面的运动段中，速率随 $z$ 减小而增大；若在有限时间转向，最近点处的最大速率为
+  \[
+  v_{\max}=|\Omega|(d-z_{\min}).
+  \]
+  因此转向解须满足 $|\Omega|(d-z_{\min})\ll c$，并与题设的准静态时间尺度条件一致。无转向时，上述总速率随 $z\to0$ 发散，非相对论近似必先失效，不能据此模型断言实际碰壁过程。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$E,B$ 为可为零的实场参数，$t$ 为实验室时间。
+静质量为 $m>0$、非零电荷为 $e$ 的粒子在匀强静电场和静磁场
+\[
+\mathbf{E}=E\hat{\mathbf{x}},\qquad \mathbf{B}=B\hat{\mathbf{x}}
+\]
+中运动。初始位置为原点，初速度为 $\mathbf{v}(0)=u_1\hat{\mathbf{x}}+u_2\hat{\mathbf{y}}$，其中 $u_1^2+u_2^2<c^2$。忽略粒子自身的辐射反作用，求完整的相对论轨迹，并包含 $E=0$ 或 $B=0$ 的情形。
+
+\begin{solution}
+粒子的相对论动量为 $\mathbf{p}=\gamma m\mathbf{v}$，运动方程为
+\[
+\gamma=\frac{1}{\sqrt{1-v^2/c^2}},\qquad
+\dot{\mathbf{p}}=e(\mathbf{E}+\mathbf{v}\times\mathbf{B}).
+\]
+令
+\[
+\gamma_0=\frac{1}{\sqrt{1-(u_1^2+u_2^2)/c^2}},\qquad
+p_{x0}=\gamma_0mu_1,\qquad p_{y0}=\gamma_0mu_2.
+\]
+各分量满足
+\begin{align*}
+\dot p_x&=eE,\\
+\dot p_y&=eBv_z=\frac{eB}{m\gamma}p_z,\\
+\dot p_z&=-eBv_y=-\frac{eB}{m\gamma}p_y.
+\end{align*}
+由第一式积分得
+\[
+p_x(t)=p_{x0}+eEt.
+\]
+后两式给出 $\dd(p_y^2+p_z^2)/\dd t=0$，故 $p_y^2+p_z^2=p_{y0}^2$。由能量动量关系 $\gamma^2 m^2c^2=m^2c^2+\mathbf{p}^2$ 得
+\[
+\gamma(t)=\sqrt{1+\frac{p_x(t)^2+p_{y0}^2}{m^2c^2}}.
+\]
+令
+\[
+\rho=\sqrt{1+\frac{p_{y0}^2}{m^2c^2}},\qquad
+\xi(t)=\arsinh\!\left(\frac{p_x(t)}{mc\rho}\right),
+\qquad \xi_0=\arsinh\!\left(\frac{p_{x0}}{mc\rho}\right).
+\]
+于是 $p_x=mc\rho\sinh\xi$、$\gamma=\rho\cosh\xi$，且
+\[
+\dot\xi=\frac{\dot p_x}{mc\gamma}
+=\frac{eE}{mc\gamma}.
+\]
+定义横向动量的旋转角
+\[
+\dot\theta=\frac{eB}{m\gamma},\qquad \theta(0)=0.
+\]
+横向动量方程化为
+$\dot p_y=\dot\theta p_z$ 和 $\dot p_z=-\dot\theta p_y$。因此
+\[
+\frac{\dd}{\dd t}(p_y+\ii p_z)=-\ii\dot\theta(p_y+\ii p_z),\qquad p_y+\ii p_z=p_{y0}\ee^{-\ii\theta}.
+\]
+取实部与虚部，得
+\[
+p_y=p_{y0}\cos\theta,\qquad
+p_z=-p_{y0}\sin\theta.
+\]
+当 $E\ne0$ 时，两式相除得
+\[
+\frac{\dd\theta}{\dd\xi}=\frac{cB}{E},\qquad
+\theta(t)=\frac{cB}{E}[\xi(t)-\xi_0].
+\]
+
+由 $\gamma=\rho\cosh\xi$ 得 $\dd\gamma/\dd\xi=\rho\sinh\xi=p_x/(mc)$。当 $EB\ne0$ 时，由速度与动量的关系 $\dot{\mathbf{r}}=\mathbf{p}/(m\gamma)$ 及 $\dot\xi=eE/(mc\gamma)$，得
+\[
+\frac{\dd x}{\dd\xi}=\frac{cp_x}{eE}=\frac{mc^2}{eE}\frac{\dd\gamma}{\dd\xi},\qquad
+\frac{\dd y}{\dd\theta}=\frac{p_{y0}\cos\theta}{eB},\qquad
+\frac{\dd z}{\dd\theta}=-\frac{p_{y0}\sin\theta}{eB}.
+\]
+积分得
+\[
+\boxed{\begin{aligned}
+ x(t)&=\frac{mc^2}{eE}[\gamma(t)-\gamma_0],\\
+ y(t)&=\frac{p_{y0}}{eB}\sin\theta(t),\\
+ z(t)&=-\frac{p_{y0}}{eB}[1-\cos\theta(t)].
+\end{aligned}}
+\]
+当 $E\ne0$、$B=0$ 时，$p_y=p_{y0}$、$p_z=0$，由 $\dot y/\dot\xi=cp_{y0}/(eE)$ 得
+\[
+ x=\frac{mc^2}{eE}(\gamma-\gamma_0),\qquad
+ y=\frac{cp_{y0}}{eE}(\xi-\xi_0),\qquad z=0.
+\]
+当 $E=0$、$B\ne0$ 时，$\gamma=\gamma_0$、$p_x=p_{x0}$，直接积分得
+\[
+\theta(t)=\frac{eB}{m\gamma_0}t,
+\quad x=u_1t,
+\quad y=\frac{p_{y0}}{eB}\sin\theta,
+\quad z=-\frac{p_{y0}}{eB}(1-\cos\theta).
+\]
+当 $E=B=0$ 时，粒子做匀速直线运动：
+\[
+\mathbf{r}(t)=u_1t\hat{\mathbf{x}}+u_2t\hat{\mathbf{y}}.
+\]
+
+\end{solution}
+\end{question}
+
+\begin{question}
+$\phi,\mathbf{A}$ 为标势与矢势，四维列维—奇维塔符号完全反对称。时空指标遍历 $0,1,2,3$，空间指标遍历 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，采用度规 $\eta_{\mu\nu}=\diag(1,-1,-1,-1)$，$\delta$ 为相应克罗内克符号。
+在时空区域 $\mathcal{M}$ 内，设四维势二次连续可微。令 $x^\mu=(ct,\mathbf{x})$、$A^\mu=(\phi/c,\mathbf{A})$，定义
+\[
+F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu,
+\qquad \epsilon^{0123}=+1,
+\qquad \widetilde F_{\mu\nu}
+  =\frac{1}{2}\epsilon_{\mu\nu\rho\sigma}F^{\rho\sigma}.
+\]
+\begin{enumerate}
+  \item 证明比安基恒等式
+  \[
+  \partial_\mu F_{\nu\rho}+\partial_\nu F_{\rho\mu}
+  +\partial_\rho F_{\mu\nu}=0
+  \]
+  等价于 $\partial^\mu\widetilde F_{\mu\nu}=0$。
+  \item 证明 $V^\mu=\epsilon^{\mu\nu\rho\sigma}A_\nu F_{\rho\sigma}$ 满足
+  \[
+  \partial_\mu V^\mu
+  =\frac{1}{2}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}.
+  \]
+  \item 令 $I_2=\tfrac{1}{2}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}$。证明当 $\kappa$ 为无量纲常数，且边界上的变分 $\delta A_\mu=0$ 时，作用量
+  \[
+  S_2=\frac{\kappa}{\mu_0c}\int I_2\,\dd^4x
+  \]
+  不产生体内的运动方程。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 将比安基恒等式与 $\epsilon^{\lambda\mu\nu\rho}$ 缩并，得
+  \[
+  \begin{aligned}
+0&=\epsilon^{\lambda\mu\nu\rho}\bigl(\partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}\bigr)\\
+&=3\epsilon^{\lambda\mu\nu\rho}\partial_\lambda F_{\mu\nu}.
+\end{aligned}
+  \]
+  故
+  \[
+  \partial_\lambda\widetilde F^{\lambda\rho}
+  =\frac{1}{2}\epsilon^{\lambda\rho\mu\nu}
+       \partial_\lambda F_{\mu\nu}
+  =\frac{1}{2}\epsilon^{\lambda\mu\nu\rho}
+       \partial_\lambda F_{\mu\nu}=0.
+  \]
+  降下自由指标，利用 $\partial_\lambda\eta_{\mu\nu}=0$，得
+  \[
+  \partial^\mu\widetilde F_{\mu\nu}=0.
+  \]
+
+  反之，记 $H_{\lambda\mu\nu}=\partial_\lambda F_{\mu\nu}
+  +\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}$。
+  它对三个指标完全反对称；方程 $\partial_\lambda\widetilde F^{\lambda\rho}=0$
+  等价于 $\epsilon^{\lambda\mu\nu\rho}H_{\lambda\mu\nu}=0$。
+  对每个固定的 $\rho$，此式为其余三个互异指标对应的 $H$ 分量带符号的 $6$ 倍，
+  故所有独立分量均为零，即比安基恒等式成立。
+
+  \item 由乘积求导法则得
+  \[
+  \partial_\mu V^\mu
+  =\epsilon^{\mu\nu\rho\sigma}
+       (\partial_\mu A_\nu)F_{\rho\sigma}
+   +\epsilon^{\mu\nu\rho\sigma}
+       A_\nu\partial_\mu F_{\rho\sigma}.
+  \]
+  第二项由第（a）问的对偶散度恒等式为零。利用 $\epsilon^{\mu\nu\rho\sigma}$ 对前两个指标的反对称性，有
+  \[
+  \epsilon^{\mu\nu\rho\sigma}\partial_\mu A_\nu
+  =\frac{1}{2}\epsilon^{\mu\nu\rho\sigma}
+       (\partial_\mu A_\nu-\partial_\nu A_\mu)
+  =\frac{1}{2}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}.
+  \]
+  故
+  \[
+  \boxed{\partial_\mu V^\mu
+  =\frac{1}{2}\epsilon^{\mu\nu\rho\sigma}
+       F_{\mu\nu}F_{\rho\sigma}=I_2.}
+  \]
+
+  \item 对 $I_2$ 变分，利用 $\epsilon^{\mu\nu\rho\sigma}=\epsilon^{\rho\sigma\mu\nu}$，得
+  \begin{align*}
+  \delta I_2
+  &=\epsilon^{\mu\nu\rho\sigma}
+       F_{\rho\sigma}\,\delta F_{\mu\nu}\\
+  &=\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}
+       (\partial_\mu\delta A_\nu-\partial_\nu\delta A_\mu)\\
+  &=2\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}
+       \partial_\mu\delta A_\nu.
+  \end{align*}
+  因此
+  \begin{align*}
+  \delta S_2
+  &=\frac{2\kappa}{\mu_0c}
+    \int_{\mathcal{M}}
+       \epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}
+       \partial_\mu\delta A_\nu\,\dd^4x\\
+  &=\frac{2\kappa}{\mu_0c}
+    \int_{\partial\mathcal{M}}
+       n_\mu\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}
+       \delta A_\nu\,\dd\Sigma\\
+  &\quad-\frac{2\kappa}{\mu_0c}
+    \int_{\mathcal{M}}
+       \epsilon^{\mu\nu\rho\sigma}
+       (\partial_\mu F_{\rho\sigma})\delta A_\nu\,\dd^4x.
+  \end{align*}
+  这里 $n_\mu\dd\Sigma$ 是 $\partial\mathcal{M}$ 上的外向四维超曲面元。边界上 $\delta A_\nu=0$，故第一项为零。对偶散度为零，故第二项亦为零。因此任意满足边界条件的变分均有 $\delta S_2=0$，不能由 $S_2$ 得到关于 $A_\mu$ 的独立运动方程。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\phi,\mathbf{A}$ 为标势与矢势。时空指标遍历 $0,1,2,3$，空间指标遍历 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，采用度规 $\eta_{\mu\nu}=\diag(1,-1,-1,-1)$，$\delta$ 为相应克罗内克符号。
+记 $x^\mu=(ct,\mathbf{r})$。质量参数为 $m>0$ 的普罗卡场及外给电流满足
+\[
+\kappa=\frac{mc}{\hbar},\qquad
+A^\mu=(\phi/c,\mathbf{A}),\qquad
+J^\mu=(c\rho,\mathbf{J}),\qquad
+F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu.
+\]
+其拉格朗日密度和作用量为
+\[
+\mathcal{L}=-\frac{1}{4\mu_0}F^{\mu\nu}F_{\mu\nu}
+ +\frac{\kappa^2}{2\mu_0}A^\mu A_\mu-J^\mu A_\mu,
+\qquad S=\frac{1}{c}\int_{\mathcal{M}}\mathcal{L}\,\dd^4x.
+\]
+\begin{enumerate}
+  \item 从作用量变分推导场方程，并求电荷守恒时四维势满足的约束。
+  \item 求原点处静止点电荷 $q$ 产生的标势 $\phi(r)$；无外加场，且 $\phi(r)\to0$ 当 $r\to\infty$。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 场张量及四维势二次项的变分分别为
+  \[
+  \delta F_{\mu\nu}
+  =\partial_\mu\delta A_\nu-\partial_\nu\delta A_\mu,
+  \qquad
+  \delta(A^\mu A_\mu)=2A^\nu\delta A_\nu.
+  \]
+  利用 $F^{\mu\nu}=-F^{\nu\mu}$，有
+  \begin{align*}
+  \delta\mathcal{L}
+  &=-\frac{1}{2\mu_0}F^{\mu\nu}\delta F_{\mu\nu}
+    +\frac{\kappa^2}{\mu_0}A^\nu\delta A_\nu
+    -J^\nu\delta A_\nu\\
+  &=-\frac{1}{\mu_0}F^{\mu\nu}\partial_\mu\delta A_\nu
+    +\frac{\kappa^2}{\mu_0}A^\nu\delta A_\nu
+    -J^\nu\delta A_\nu.
+  \end{align*}
+  以 $\mathcal{M}$ 为时空积分区域，$n_\mu\dd\Sigma$ 为其边界外向超曲面元，对含变分导数的项分部积分，得
+  \begin{align*}
+  \delta S
+  &=-\frac{1}{c\mu_0}
+    \int_{\partial\mathcal{M}}
+       n_\mu F^{\mu\nu}\delta A_\nu\,\dd\Sigma\\
+  &\quad+\frac{1}{c}\int_{\mathcal{M}}
+    \left[\frac{1}{\mu_0}\partial_\mu F^{\mu\nu}
+          +\frac{\kappa^2}{\mu_0}A^\nu-J^\nu\right]
+       \delta A_\nu\,\dd^4x.
+  \end{align*}
+  取边界上的 $\delta A_\nu=0$，而区域内部的 $\delta A_\nu$ 任意，由 $\delta S=0$ 得
+  \[
+  \boxed{\partial_\mu F^{\mu\nu}+\kappa^2A^\nu
+        =\mu_0J^\nu.}
+  \]
+  对上式取四维散度，得
+  \[
+  \partial_\nu\partial_\mu F^{\mu\nu}
+  +\kappa^2\partial_\nu A^\nu
+  =\mu_0\partial_\nu J^\nu.
+  \]
+  由于 $F^{\mu\nu}$ 反对称且偏导可交换，$\partial_\nu\partial_\mu F^{\mu\nu}=0$。由 $\kappa\ne0$ 得 $\partial_\nu A^\nu=(\mu_0/\kappa^2)\partial_\nu J^\nu$。当电荷守恒，即 $\partial_\nu J^\nu=0$ 时，有
+  \[
+  \partial_\nu A^\nu=0.
+  \]
+  将 $F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu$ 代入场方程，得
+  \[
+  \boxed{(\Box+\kappa^2)A^\nu=\mu_0J^\nu,
+  \qquad \Box=\frac{1}{c^2}\frac{\partial^2}{\partial t^2}-\nabla^2.}
+  \]
+
+  \item 静止点电荷的电荷密度与电流密度为
+  \[
+  \rho(\mathbf{r})=q\delta^{(3)}(\mathbf{r}),\qquad
+  \mathbf{J}=0,\qquad J^0=cq\delta^{(3)}(\mathbf{r}).
+  \]
+  由静态球对称性及无外加场的边界条件，取
+  $A^\mu=(\phi(r)/c,\mathbf{0})$。普罗卡方程的 $\nu=0$ 分量为
+  \[
+  \frac{1}{c}\nabla\cdot\mathbf{E}+\frac{\kappa^2}{c}\phi
+  =\mu_0cq\delta^{(3)}(\mathbf{r}),
+  \qquad \mathbf{E}=-\nabla\phi.
+  \]
+  两边同乘 $c$，代入 $\mu_0c^2=1/\epsilon_0$，得
+  \[
+  (\nabla^2-\kappa^2)\phi
+  =-\frac{q}{\epsilon_0}\delta^{(3)}(\mathbf{r}).
+  \]
+  当 $r>0$ 时，径向方程为
+  \[
+  \frac{1}{r^2}\frac{\dd}{\dd r}
+     \left(r^2\frac{\dd\phi}{\dd r}\right)-\kappa^2\phi=0.
+  \]
+  令 $u=r\phi$，径向拉普拉斯为 $u''/r$，故 $u''-\kappa^2u=0$，其通解为
+  \[
+  u=C_+\ee^{\kappa r}+C_-\ee^{-\kappa r}.
+  \]
+  由无穷远处 $\phi\to0$ 得 $C_+=0$，故 $\phi=C_-\ee^{-\kappa r}/r$。对以原点为球心、半径为 $a$ 的球体积分，得
+  \[
+  \oint_{r=a}\mathbf{E}\cdot\dd\mathbf{S}
+  +\kappa^2\int_{r<a}\phi\,\dd^3r
+  =\frac{q}{\epsilon_0}.
+  \]
+  其中体积分 $\int_{r<a}\phi\,\dd^3r=4\pi C_-\int_0^a r\ee^{-\kappa r}\dd r=O(a^2)$，当 $a\to0$ 时趋于零。又
+  \[
+  -4\pi a^2\phi'(a)
+  =4\pi C_-\ee^{-\kappa a}(1+\kappa a)
+  \longrightarrow4\pi C_-,
+  \]
+  故 $4\pi C_-=q/\epsilon_0$，从而
+  \[
+  \boxed{\phi(r)=\frac{q}{4\pi\epsilon_0}
+        \frac{\ee^{-mc r/\hbar}}{r},\qquad r>0.}
+  \]
+  
+\end{enumerate}
+\end{solution}
+\end{question}

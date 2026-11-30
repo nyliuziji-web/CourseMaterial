@@ -1,0 +1,279 @@
+\heading{固体物理学-szy-模拟题2-期中}
+
+\begin{question}
+二维矩形布拉伐格子的原始基矢为 $\mathbf{a}_1=a\hat{\mathbf{x}}$、$\mathbf{a}_2=2a\hat{\mathbf{y}}$，
+其中 $a>0$。周期边界条件下考虑一个平面波 $\mathbf{k}$。
+\begin{enumerate}
+\item 求倒格基矢、第一布里渊区及其面积。
+\item 从弹性散射条件 $|\mathbf{k}|=|\mathbf{k}-\mathbf{G}|$ 导出对应倒格矢 $\mathbf{G}$ 的布拉格面方程。
+\item 讨论沿 $k_x=k_y>0$ 从原点出发最先触及哪一个布拉格面，并说明它与最近倒格点的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\mathbf{a}_i\cdot\mathbf{b}_j=2\pi\delta_{ij}$，
+\[
+\boxed{\mathbf{b}_1=\frac{2\pi}{a}\hat{\mathbf{x}},\qquad
+\mathbf{b}_2=\frac{\pi}{a}\hat{\mathbf{y}}}.
+\]
+倒格子也是矩形点阵，其 Wigner--Seitz 原胞为
+\[
+\boxed{|k_x|\le\frac{\pi}{a},\qquad |k_y|\le\frac{\pi}{2a}},
+\qquad
+\boxed{S_{\mathrm{BZ}}=\frac{2\pi^2}{a^2}}.
+\]
+面积等于 $(2\pi)^2/(2a^2)$。边界分别由 $\pm\mathbf{b}_1,\pm\mathbf{b}_2$ 的垂直平分线形成。
+
+\item 对非零倒格矢 $\mathbf{G}$，两边平方得到
+\[
+k^2=k^2-2\mathbf{k}\cdot\mathbf{G}+G^2,
+\qquad\boxed{\mathbf{k}\cdot\mathbf{G}=\frac{G^2}{2}}.
+\]
+它是连接原点与 $\mathbf{G}$ 的线段的垂直平分线。
+
+\item 沿 $\mathbf{k}=t(1,1)$、$t>0$ 前进，在 $t=\pi/(2a)$ 时先到达矩形的上边，而右边要到 $t=\pi/a$。故首次接触的是
+\[
+\boxed{k_y=\frac{\pi}{2a},\qquad\mathbf{G}=\mathbf{b}_2},
+\]
+接触点为 $(\pi/(2a),\pi/(2a))$。
+
+一般方向 $\hat{\mathbf{n}}$ 上的接触距离为
+$G^2/(2\hat{\mathbf{n}}\cdot\mathbf{G})$，仅需比较正投影的 $\mathbf{G}$，因此最短倒格矢本身并不保证在每个方向上最先遇到。本题的方向恰好最先触及最近倒格点 $+\mathbf{b}_2$ 的平分线。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{15\baselineskip}
+\begin{question}
+无限一维周期格点 $x_n=na$（$a>0$）上有平均为零的散射振幅涨落 $\delta f_n$。
+假设样品平移统计均匀，二点相关函数为
+\[
+\langle\delta f_n\delta f_{n+m}^*\rangle=C\rho^{|m|},\qquad C>0,\quad0<\rho<1.
+\]
+对 $N$ 个格点定义涨落散射振幅 $A_N(q)=\sum_{n=0}^{N-1}\delta f_n\ee^{\ii qna}$。
+\begin{enumerate}
+\item 求热力学极限的每格点平均强度 $S(q)=\lim_{N\to\infty}\langle|A_N(q)|^2\rangle/N$。
+\item 给出相关长度 $\xi$ 的定义，讨论 $\rho\to0$ 与 $\rho\to1^-$ 时的峰形。
+\item 验证一个第一布里渊区的强度积分与 $C$ 的关系，说明为什么这里的峰宽由相关长度而非样品长度控制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按两格点的间距 $m$ 重排双和，
+\[
+\frac{\langle|A_N(q)|^2\rangle}{N}
+=C\sum_{m=-(N-1)}^{N-1}\left(1-\frac{|m|}{N}\right)\rho^{|m|}\ee^{\ii qam}.
+\]
+$0<\rho<1$ 保证绝对可和，可取逐项极限。求几何级数并取实部，
+\begin{align*}
+S(q)&=C\left[1+2\Re\frac{\rho\ee^{\ii qa}}{1-\rho\ee^{\ii qa}}\right]\\
+&=\boxed{C\frac{1-\rho^2}{1-2\rho\cos(qa)+\rho^2}}.
+\end{align*}
+\item 按 $\rho^{|m|}=\ee^{-|m|a/\xi}$ 定义
+\[
+\boxed{\xi=-\frac{a}{\log\rho}}.
+\]
+$\rho\to0$ 时关联仅剩同一点的方差，$S(q)\to C$，是平坦背景。
+$\rho\to1^-$ 时 $\xi\to\infty$；在 $q=G_\ell+\delta q$、$G_\ell=2\pi\ell/a$ 附近，
+\[
+S(q)\simeq\frac{2C(1-\rho)}{(1-\rho)^2+a^2\delta q^2}
+\simeq\frac{2C\xi/a}{1+\xi^2\delta q^2}.
+\]
+因此长关联极限形成 Lorentz 峰，峰高约 $2C\xi/a$，半高半宽约 $1/\xi$。严格的分布极限为
+\[
+S(q)\longrightarrow\frac{2\pi C}{a}\sum_{\ell\in\mathbb{Z}}\delta(q-G_\ell).
+\]
+\item 一个 BZ 内，$\int_{-\pi/a}^{\pi/a}\ee^{\ii qam}\dd q=(2\pi/a)\delta_{m0}$，所以
+\[
+\boxed{\frac{a}{2\pi}\int_{-\pi/a}^{\pi/a}S(q)\dd q=C}.
+\]
+积分强度只由同点方差决定，关联增强只是使强度向倒格点附近集中。先取 $N\to\infty$ 而保持有限 $\xi$，实际相关的格点数约为 $\xi/a$，因此峰宽由 $\xi^{-1}$ 控制。有限样品若满足 $Na\gg\xi$ 也有此结果；若 $\xi$ 接近或超过 $Na$，有限尺寸的宽度 $\sim1/(Na)$ 就不可忽略，两个极限不能无条件互换。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+由质量均为 $M>0$ 的原子组成的一维链，其单键结合势为 $U(r)=A/r^{12}-B/r^6$，$A,B>0$，其单位分别为 $\mathrm{J\,m^{12}}$、$\mathrm{J\,m^6}$。仅考虑最近邻相互作用，平衡时无外加张力。
+\begin{enumerate}
+\item 求唯一稳定平衡间距 $r_0$ 与单键结合能。
+\item 求平衡点的谐性弹簧常数 $K=U''(r_0)$，以及长波纵向声速。
+\item 将势在 $r_0+u$ 附近展开到三阶，讨论谐近似在何种尺度下有效。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 平衡间距满足
+\[
+U'(r)=-\frac{12A}{r^{13}}+\frac{6B}{r^7}=0,
+\qquad\boxed{r_0=(2A/B)^{1/6}}.
+\]
+对 $r>0$ 只有这个有限根；$U'$ 在其左侧为负、右侧为正，因此是唯一稳定极小值。代入得
+\[
+\boxed{U(r_0)=-\frac{B^2}{4A}}.
+\]
+若以从平衡处拆散到无穷远所需的正能量定义单键结合能，则 $E_b=B^2/(4A)$。
+
+\item 利用 $A=Br_0^6/2$，
+\[
+K=U''(r_0)=\frac{156A}{r_0^{14}}-\frac{42B}{r_0^8}
+=\boxed{\frac{36B}{r_0^8}}>0.
+\]
+最近邻链满足 $M\ddot u_j=K(u_{j+1}+u_{j-1}-2u_j)$，取格距 $r_0$ 得
+\[
+\omega(k)=2\sqrt{K/M}\,|\sin(kr_0/2)|.
+\]
+长波 $\omega\simeq c|k|$，因此
+\[
+\boxed{c=r_0\sqrt{K/M}=6\sqrt{\frac{B}{Mr_0^6}}}.
+\]
+
+
+\item
+\[
+U^{(3)}(r_0)=-\frac{2184A}{r_0^{15}}+\frac{336B}{r_0^9}
+=-\frac{756B}{r_0^9},
+\]
+故
+\[
+\boxed{U(r_0+u)=U(r_0)+\frac{18B}{r_0^8}u^2
+-\frac{126B}{r_0^9}u^3+O(Bu^4/r_0^{10})}.
+\]
+三阶能量与二阶能量的绝对比值为 $7|u|/r_0$，因此需
+\[
+7|u|/r_0\ll1.
+\]
+这里 $u$ 是相邻原子的相对伸长，不是整条一维链的绝对位移。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维晶格在每个位置 $na$（$a>0$）有质量为 $M>0$ 的原子，原子通过弹簧常数 $K>0$ 与左右近邻耦合，
+仅考虑沿链位移；同时每个原子通过劲度系数为 $\kappa\ge0$ 的弹簧与固定背景相连。背景不具有连续平移对称性。
+\begin{enumerate}
+\item 从牛顿方程得到振动色散。
+\item 求 $k=0$ 频率、声速极限是否存在以及带宽。
+\item 解释 $\kappa\to0$ 后为什么恢复 Goldstone 型声学零模。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 牛顿方程为
+\[
+M\ddot u_n=K(u_{n+1}+u_{n-1}-2u_n)-\kappa u_n.
+\]
+取 $u_n=u\ee^{\ii(kna-\omega t)}$，得到
+\[
+\boxed{\omega(k)=\sqrt{\frac{\kappa}{M}+\frac{4K}{M}\sin^2\frac{ka}{2}}},
+\qquad |k|\le\pi/a.
+\]
+原胞只有一个纵向位移自由度，因而只有一支；存在背景钉扎时，这一支不必是无隙声学支。
+
+\item
+\[
+\boxed{\omega(0)=\sqrt{\kappa/M}},\qquad
+\boxed{\Delta\omega=\sqrt{(\kappa+4K)/M}-\sqrt{\kappa/M}}.
+\]
+若 $\kappa>0$，记 $\omega_0=\sqrt{\kappa/M}$，则
+\[
+\omega(k)=\omega_0+\frac{Ka^2}{2M\omega_0}k^2+O(k^4).
+\]
+此时群速度在 $k\to0$ 时趋于零，而 $\omega/|k|$ 发散，不能定义通常无隙声学波的有限线性声速。
+
+若 $\kappa=0$，应直接使用原色散，不能代入上述含 $1/\omega_0$ 的展开：
+\[
+\omega\simeq c|k|,\qquad\boxed{c=a\sqrt{K/M}},\qquad
+\Delta\omega=2\sqrt{K/M}.
+\]
+\item $\kappa=0$ 时，势能仅含位移差
+$\frac{K}{2}\sum_n(u_{n+1}-u_n)^2$，在 $u_n\mapsto u_n+u_0$ 下不变；整体平移没有恢复力，所以有零频声学模。$\kappa>0$ 时多出
+$\frac{\kappa}{2}\sum_nu_n^2$，显式破坏这种连续平移不变性，把零模抬到 $\sqrt{\kappa/M}$。
+
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item Born--Oppenheimer 近似利用什么质量尺度分离？是否等于把核永远固定？
+\item 晶体结合能必须说明什么能量零点？
+\item 离子结合与共价结合的方向性有何来源区别？
+\item 金属中的离子背景与巡游电子能否分别忽略而仍保留结合？
+\item Madelung 常数的量纲是什么，取决于哪些结构信息？
+\item 长程 Coulomb 格点和为何不能随意重排条件收敛项？
+\item 势能的一阶导数为零是否足以证明稳定？
+\item 两原子分子的键伸缩频率为何使用约化质量？
+\item 孤立分子的势能最低点能否直接当作晶体晶格常数？
+\item 用硬球半径推得的晶格常数是否就是量子力学中唯一的原子半径定义？
+\item 短距离排斥仅由两个正核的 Coulomb 斥力决定吗？
+\item 在非迟滞、非简并基态的二阶微扰中，若偶极耦合按 $r^{-3}$ 衰减，为什么可得到吸引的 $r^{-6}$ 能量？
+\item 以平衡点为原点的纯谐势为何没有平均位移？
+\item 平均位移为零是否意味着没有零点振动？
+\item 外部拉力固定时，应极小化 $U(x)$ 还是 $U(x)-Fx$？
+\item 平移不变性对谐力常数有什么求和约束？
+\item 为什么质量加权后力矩阵应是厄米矩阵？
+\item 加入粘性阻尼后复频率的虚部必须如何判断稳定性？
+\item 两个相同频率本征模的本征矢是否有唯一方向？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 电子与原子核质量相差很大，可先在给定核位置求电子态，得到核运动的有效势能面。核随后仍可在该势面上振动；固定理想晶格是进一步的近似。
+\item 通常以相距无穷远的指定中性原子或离子组态为零点，结合能为将晶体分解到该参考态所需的正能量。不同解离产物对应不同零点，数值不能直接混比。
+\item 理想点离子 Coulomb 相互作用只依赖距离，方向性主要来自结构和额外电子效应。共价结合与定向轨道重叠及电子共享有关，键能通常强烈依赖键角。
+\item 不能。离子--电子吸引、电子动能及各类排斥共同决定稳定能量。只留单一吸引项会错误预测塌缩，单独留正背景也不能给电中性的金属基态。
+\item 按选定最近邻距离提出 Coulomb 能量尺度后，Madelung 常数为无量纲的带电格点和。它取决于电荷排列、相对位置与求和的宏观边界约定，不含整体长度尺度。
+\item 条件收敛级数的重排可改变结果。晶体求和须按电中性单元及指定边界处理，或采用等价且收敛受控的求和方法；不能把绝对收敛的运算法则直接搬用。
+\item 它只给驻点。单自由度二阶导数为正足以保证严格局域极小，为负则不稳定，为零时须检查更高阶。多自由度先检查约束允许方向上的 Hessian：负本征值表示失稳；排除平移等对称零模后若仍有零本征值，半正定本身还不足以判定局域稳定。
+\item 分离质心与相对坐标 $r=x_1-x_2$ 后，动能为总质量的质心项加 $\mu\dot r^2/2$，其中 $\mu=m_1m_2/(m_1+m_2)$。键势只依赖相对坐标，故 $\omega^2=U''(r_0)/\mu$。
+\item 通常不行。晶体中每个原子与多个邻居相互作用，平衡需对全部键和电子能求导。最近邻距离与惯用晶格常数还由结构几何联系。
+\item 不是。硬球半径是特定几何模型中的接触参数，电子云没有普适锐利边界。共价半径、离子半径与金属半径依赖环境及定义。
+\item 不完全。电子波函数重叠时的反对称化、动能上升及电子--电子相互作用都重要。有效排斥幂律或指数势是这些效应的模型化结果。
+\item 二阶修正为 $-\sum_n|V_{0n}|^2/(E_n-E_0)$，激发能分母为正，矩阵元平方按 $r^{-6}$，故给负的 $r^{-6}$ 项。结论依赖弱耦合及非迟滞范围。
+\item 经典和量子热平衡的位置分布均关于 $x=0$ 对称，故奇函数平均 $\langle x\rangle=0$。温度虽增大方差，不能单靠该对称势产生热膨胀。
+\item 不意味着。量子谐振子基态仍有 $\langle x^2\rangle=\hbar/(2m\omega)>0$，只因反演对称而 $\langle x\rangle=0$。平均位置与涨落幅度是不同量。
+\item 力源对位移做功，固定外力条件下局域平衡来自 $U(x)-Fx$ 的驻点，即 $U'(x)=F$。固定伸长与固定力属于不同的力学控制条件。
+\item 若 $U=\frac{1}{2}\sum_{ij}u_i\Phi_{ij}u_j$，均匀平移不产生力，故每行满足 $\sum_j\Phi_{ij}=0$。多分量时逐笛卡尔分量成立，保证声学平移零模。
+\item 真实保守二次势的 Hessian 对称，Fourier 变换后满足 $K(\mathbf{q})^\dagger=K(\mathbf{q})$。正质量变换 $D=M^{-1/2}KM^{-1/2}$ 保持厄米性，才可用正交本征模与实频率平方描述。
+\item 在时间约定 $\ee^{-\ii\omega t}$ 下，$\Im\omega<0$ 对应衰减，正虚部对应增长。复频率本身并非不稳定，须结合采用的时间符号和根的虚部。
+\item 没有。简并子空间内任意正交线性组合仍为本征模。应给出一组归一化基并说明其空间，而不把任一任选的单个矢量当作唯一物理极化。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+两个原子质量为 $m_1,m_2>0$，相对伸长 $x=r-r_0$，平衡键长 $r_0>0$。有效键势为
+\[
+U(x)=D(1-\ee^{-\alpha x})^2,\qquad D>0,\quad\alpha>0,
+\]
+$D$ 为能量，$\alpha$ 为长度倒数。讨论井内的准静态局域平衡。为使经典热积分正规化，设置固定的远处反射壁 $|x|<L<r_0$、$\alpha L\gg1$；热平均只取 $\kB T\ll D$ 时局域井内的代数领先项，边界贡献指数小。
+\begin{enumerate}
+\item 将势能在 $x=0$ 展开到四次项，写出谐刚度。
+\item 分离质心与相对运动，求小振动角频率。
+\item 施加拉力 $F\ge0$ 后求井内驻点方程，给出所有实正的 $y=\ee^{-\alpha x}$ 分支。
+\item 判断哪个分支局域稳定，求最大可承受拉力与失稳伸长。
+\item 回到无外力 $F=0$，在经典范围 $\hbar\omega_0\ll \kB T\ll D$，用三次项的一阶微扰求 $\langle x\rangle$。
+\item 求 $\langle x^2\rangle$ 的领先项，并写出热微扰的小参数。
+\item 由平均键长定义线膨胀系数 $\alpha_\ell=r_0^{-1}\partial_T\langle r\rangle$，求其领先值并说明质量依赖。
+\item 从稳定拉伸分支求小振动频率在 $F$ 接近失稳力时的软化幂次，不假定仍为谐刚度的常数值。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 由指数展开后平方，
+\[
+U(x)=D\alpha^2x^2-D\alpha^3x^3+\frac{7}{12}D\alpha^4x^4+O(D\alpha^5x^5).
+\]
+因此 $K=U''(0)=2D\alpha^2$，单位为力每长度。
+\item 令 $R=(m_1x_1+m_2x_2)/(m_1+m_2)$，相对坐标为 $x_1-x_2$，动能分成 $(m_1+m_2)\dot R^2/2+\mu\dot x^2/2$，$\mu=m_1m_2/(m_1+m_2)$。故 $\omega_0=\sqrt{2D\alpha^2/\mu}$。
+\item 对固定外力势 $U-Fx$ 求导，$F=2D\alpha y(1-y)$。令 $F_s=D\alpha/2$，则
+\[
+y_\pm=\frac{1\pm\sqrt{1-F/F_s}}{2}.
+\]
+当 $0<F<F_s$，两根均正；$F=F_s$ 合并为 $1/2$；$F>F_s$ 无实驻点。$F=0$ 的 $y=0$ 对应无穷远，不是井内有限驻点。
+\item 二阶导数为 $U''=2D\alpha^2y(2y-1)$，故 $y_+>1/2$ 分支稳定，$y_-<1/2$ 分支为势垒顶。局域失稳在 $F_s=D\alpha/2$、$x_s=\ln2/\alpha$ 发生。
+\item 取谐平均下 $\langle x^2\rangle_0=\kB T/K$、$\langle x^4\rangle_0=3(\kB T/K)^2$。将 $\ee^{-U/(\kB T)}$ 对三次项展开，分母的一阶奇项为零，分子为
+\[
+\langle x\rangle\simeq\frac{D\alpha^3}{\kB T}\langle x^4\rangle_0
+=\frac{3\kB T}{4D\alpha}>0.
+\]
+势在拉伸方向较软，故热平均向正伸长偏移。
+\item 二阶矩的领先项为 $\langle x^2\rangle\simeq \kB T/(2D\alpha^2)$。典型 $|\alpha x|$ 量级是 $\sqrt{\kB T/(2D)}$，故 $\kB T/D\ll1$ 保证局域展开；同时典型位移应远小于 $L$ 与 $r_0$。
+\item 平均键长为 $r_0+\langle x\rangle$，所以 $\alpha_\ell=3\kB/(4D\alpha r_0)$ 到所保留阶数成立。经典位置分布只依赖势能，因而该领先值不含原子质量；质量仍决定经典近似的低温边界 $\hbar\omega_0\ll \kB T$。
+\item 记 $\varepsilon=1-F/F_s\to0^+$。稳定根 $y_+=(1+\sqrt\varepsilon)/2$ 给
+\[
+U''=D\alpha^2(1+\sqrt\varepsilon)\sqrt\varepsilon,
+\qquad
+\omega(F)=\sqrt{U''/\mu}\sim\alpha\sqrt{D/\mu}\,\varepsilon^{1/4}.
+\]
+频率按四分之一次方软化，因为稳定极小与势垒顶合并时曲率先按平方根消失。
+\end{enumerate}\end{solution}\end{question}

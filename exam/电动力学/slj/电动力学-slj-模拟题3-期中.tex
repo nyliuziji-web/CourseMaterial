@@ -1,0 +1,322 @@
+\heading{电动力学-slj-模拟题3-期中}
+
+\begin{question}
+真空 $z$ 轴上有三个点电荷：$+q$ 位于 $z=\pm a$，$-2q$ 位于 $z=0$，$a>0$、$q\ne0$；无其他电荷，电势在无穷远取零。
+$\Phi$ 表示电势。
+\begin{enumerate}
+\item 求总电荷、偶极矩与四极矩张量（定义
+$Q_{ij}=\sum_{k=1}^3 q_k(3x_{ki}x_{kj}-r_k^2\delta_{ij})$）；其中 $q_k,\mathbf{r}_k$ 为第 $k$ 个电荷及其位置，$r_k=|\mathbf{r}_k|$，$i,j=x,y,z$，$x_{ki}$ 为第 $i$ 个坐标分量。
+\item 写出最低非零多极阶对应的远区电势首项并说明轴向正负 $z$ 是否对称。
+\item 求 $|z|>a$ 轴线上的精确电势，并展开到 $|z|^{-5}$。
+\item 在三个点电荷分别保持刚性位置的模型中，求去掉固定点自能的相互作用能；将两外电荷对称地向外移动，求与间距参数 $a$ 共轭的广义力，并直接用库仑力核对。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 三个电荷的总量与偶极矩分别为
+\[
+ \boxed{q_{\mathrm{tot}}=q+q-2q=0,\qquad
+ \mathbf{p}=qa\hat{\mathbf{z}}-qa\hat{\mathbf{z}}=0}.
+\]
+原点电荷不贡献四极矩。每个轴上电荷对 $Q_{xx},Q_{yy},Q_{zz}$ 的贡献为
+$-qa^2,-qa^2,2qa^2$，非对角元为零。因此
+\[
+ \boxed{Q_{ij}=\diag(-2qa^2,-2qa^2,4qa^2)}.
+\]
+
+\item 当 $r\gg a$，将库仑核展开到二阶，
+\[
+\frac{1}{|\mathbf{r}-\mathbf{r}'|}
+=\frac{1}{r}+\frac{\hat{\mathbf{r}}\cdot\mathbf{r}'}{r^2}
++\frac{3(\hat{\mathbf{r}}\cdot\mathbf{r}')^2-r'^2}{2r^3}
++O(r'^3/r^4).
+\]
+对三个电荷求和，前两阶由第 (a) 问消失，且
+$Q_{ij}\hat{r}_i\hat{r}_j=2qa^2(3\cos^2\theta-1)$，故领先非零项为
+\[
+ \boxed{\Phi(r,\theta)=\frac{qa^2}{4\pi\epsilon_0r^3}(3\cos^2\theta-1)
+ +O\left(\frac{|q|a^4}{\epsilon_0r^5}\right)}.
+\]
+源分布关于 $z\mapsto-z$ 对称，所有奇阶多极矩消失，故余项从 $r^{-5}$ 开始。正、负轴向电势相同，领先值均为 $2qa^2/(4\pi\epsilon_0r^3)$。
+\item 在 $|z|>a$ 上逐项相加，
+\[
+ \Phi(z)=\frac{q}{4\pi\epsilon_0}
+ \left(\frac{1}{|z-a|}+\frac{1}{|z+a|}-\frac{2}{|z|}\right)
+ =\frac{2qa^2}{4\pi\epsilon_0|z|(z^2-a^2)}.
+\]
+几何级数给
+$\Phi(z)=2qa^2[1+a^2/z^2+O(a^4/z^4)]/(4\pi\epsilon_0|z|^3)$。
+\item 三对电荷距离分别为 $a,a,2a$，故
+\[
+ U=\frac{1}{4\pi\epsilon_0}\left(-\frac{2q^2}{a}-\frac{2q^2}{a}+\frac{q^2}{2a}\right)
+ =-\frac{7q^2}{8\pi\epsilon_0a},\qquad
+ F_a=-\frac{\partial U}{\partial a}=-\frac{7q^2}{8\pi\epsilon_0a^2}.
+\]
+正轴外电荷的轴向力为 $-2q^2/(4\pi\epsilon_0a^2)+q^2/(16\pi\epsilon_0a^2)=-7q^2/(16\pi\epsilon_0a^2)$。两外电荷的对称位移各贡献同样负功，因此广义力为此单粒子力的两倍。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半径 $a>0$ 的薄球面具有时变均匀自由面电荷密度 $\sigma(t)$，忽略磁场的反馈，
+在其北极注入总电流 $I(t)=4\pi a^2\dot\sigma(t)$，并由球面上的轴对称面电流向各处输送电荷
+（南极无点源）。极角 $\theta$ 从北极量起，$\sigma(t)$ 连续可微；只求满足给定均匀充电分布的面电流。
+点表示对时间求导；$\sigma$ 和 $K_\theta$ 的单位分别为 $\mathrm{C/m^2}$ 和 $\mathrm{A/m}$，$K_\theta$ 的正向为增大 $\theta$ 的方向。
+\begin{enumerate}
+\item 求 $0<\theta<\pi$ 的面电流 $K_\theta(\theta,t)$。
+\item 验证靠近北极的总通量。
+\item 将点馈电改为在北极帽 $0\le\theta<\theta_0$ 上均匀注入法向电流，$0<\theta_0<\pi$，总电流仍为 $I(t)$，其余处不注入。球面电荷仍均匀增长。求极帽内外的面电流并检查连续性。
+\item 求有限极帽馈电时面电流大小的最大值及位置，讨论 $\theta_0\to0^+$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 北极以外没有法向注入，轴对称面连续性方程为
+\[
+ \dot\sigma+\frac{1}{a\sin\theta}\partial_\theta(\sin\theta K_\theta)=0.
+\]
+积分得 $\sin\theta K_\theta=a\dot\sigma\cos\theta+C(t)$。
+南极没有点源或点汇，故 $\sin\theta K_\theta\to0$ 当 $\theta\to\pi$，从而
+$C(t)=a\dot\sigma(t)$。因此
+\[
+ \boxed{K_\theta=a\dot\sigma\frac{1+\cos\theta}{\sin\theta}
+ =a\dot\sigma\cot\frac{\theta}{2}
+ =\frac{I}{4\pi a}\cot\frac{\theta}{2}}.
+\]
+$I>0$ 时电流沿增大 $\theta$ 的方向，由北向南输送。南极附近电流趋零；北极的 $1/\theta$ 奇点对应理想点馈电。
+
+\item 纬线上的向南流出量为
+\[
+ I_{\mathrm{out}}(\theta)=2\pi a\sin\theta K_\theta
+ =2\pi a^2\dot\sigma(1+\cos\theta).
+\]
+所以
+\[
+ \boxed{\lim_{\theta\to0^+}I_{\mathrm{out}}(\theta)=4\pi a^2\dot\sigma=I}.
+\]
+北极处面电流密度虽发散，总通量仍有限。
+\item 极帽面积为 $2\pi a^2(1-\cos\theta_0)$，故注入密度为 $j_0=I/[2\pi a^2(1-\cos\theta_0)]$，单位 $\mathrm{A/m^2}$。局部连续性变为
+$\dot\sigma+(a\sin\theta)^{-1}\partial_\theta(\sin\theta K_\theta)=j_0$ 于帽内，帽外右端为零。
+帽内要求北极无点奇源，积分给
+\[
+ K_\theta=\begin{cases}
+ a\dot\sigma\cot^2(\theta_0/2)\tan(\theta/2),&0\le\theta\le\theta_0,\\
+ a\dot\sigma\cot(\theta/2),&\theta_0\le\theta\le\pi.
+ \end{cases}
+\]
+两支在 $\theta_0$ 相等，且两极处电流均趋零；注入密度的有限跳跃只改变面电流导数。
+\item 当 $I\ne0$ 时，$|K_\theta|$ 在帽内随 $\theta$ 增大，在帽外随 $\theta$ 减小，故
+\[
+ |K_\theta|_{\max}=\frac{|I|}{4\pi a}\cot\frac{\theta_0}{2},
+ \qquad \theta=\theta_0.
+\]
+若 $I=0$，各处面电流均为零。固定非零 $I$ 时，小帽极限为 $|I|/(2\pi a\theta_0)$，随接触缩为点而发散。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空中无限长圆柱金属线半径 $a>0$，稳恒电流 $I>0$ 沿 $+z$ 方向在截面内均匀分布，无外加磁场。忽略材料磁响应、假设 $\mu=\mu_0$。
+以圆柱轴为 $z$ 轴，柱坐标为 $(r,\phi,z)$，$\mathbf{J}$ 为体电流密度；压力单位为 $\mathrm{Pa}$。
+\begin{enumerate}
+\item 求内外 $B_\phi$。
+\item 求线内磁场能量每单位长度与 $I$ 的关系。
+\item 由 $\mathbf{J}\times\mathbf{B}$ 求导线内部沿径向的力密度并解释方向。
+\item 把导线视为可承受各向同性压力 $p(r)$ 的连续介质，外部压力为 $p_{\mathrm{ext}}$。仅用所求磁力与压力梯度平衡，求满足 $p(a)=p_{\mathrm{ext}}$ 的压力分布和轴心超压。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 轴对称安培环路上 $2\pi rB_\phi=\mu_0I_{\mathrm{enc}}$，均匀电流密度为 $J_z=I/(\pi a^2)$。因此
+\[
+ \boxed{B_\phi(r)=\begin{cases}
+ \dfrac{\mu_0Ir}{2\pi a^2},&r<a,\\[0.4em]
+ \dfrac{\mu_0I}{2\pi r},&r>a.
+ \end{cases}}
+\]
+
+\item 内场每单位长度能量为
+\[
+ U'_B=\int_0^a\frac{B_\phi^2}{2\mu_0}2\pi r\dd r
+ =\frac{\mu_0I^2}{4\pi a^4}\int_0^ar^3\dd r
+ =\boxed{\frac{\mu_0I^2}{16\pi}}.
+\]
+
+\item 用 $\hat{\mathbf{z}}\times\hat{\boldsymbol{\phi}}=-\hat{\mathbf{r}}$，
+\[
+ \boxed{\mathbf{f}=\mathbf{J}\times\mathbf{B}
+ =-\frac{\mu_0I^2r}{2\pi^2a^4}\hat{\mathbf{r}}},\qquad r<a.
+\]
+力密度指向轴心，表现为磁箍缩。
+\item 径向静力平衡为 $-\partial_rp+f_r=0$。代入第 (c) 问的体力并从 $a$ 积分，得到
+\[
+ p(r)=p_{\mathrm{ext}}+\frac{\mu_0I^2}{4\pi^2a^4}(a^2-r^2),\qquad
+ p(0)-p_{\mathrm{ext}}=\frac{\mu_0I^2}{4\pi^2a^2}.
+\]
+轴心压力高于边界，向外压力力抵消向内磁箍缩力。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空中两组固定、光滑且具有有限自能的局域电荷 $\rho_1,\rho_2$ 对应静电势 $\Phi_1,\Phi_2$，取无穷远为零且表面项消失。
+$\rho_i$ 为体电荷密度，$\mathbf{E}_i=-\nabla\Phi_i$ 为对应电场，$i=1,2$；$\mathbf{r}$ 是空间位置，$\dd^3r$ 是体积元。
+\begin{enumerate}
+\item 将总场能减去各自场能之差记为 $U_{12}$，证明它等于 $\int\rho_1\Phi_2\,\dd^{3}{r}$。
+\item 对两点电荷 $q_1,q_2$ 间距 $R>0$ 求点电荷极限下的相互作用能，并解释为何无需额外因子 $1/2$。
+\item 记两组源各自的有限场能为 $U_1,U_2$。证明 $|U_{12}|\le2\sqrt{U_1U_2}$，并说明等号条件。
+\item 将第二组源刚性平移向量 $\mathbf{R}$，保持其形状和电荷不变。从相互作用能的导数推出它所受的总电力。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将总电场平方展开，交叉相互作用能为
+\[
+ U_{12}=U-U_1-U_2
+ =\epsilon_0\int\mathbf{E}_1\cdot\mathbf{E}_2\,\dd^{3}r
+ =\epsilon_0\int\nabla\Phi_1\cdot\nabla\Phi_2\,\dd^{3}r.
+\]
+分部积分并使用题定的零表面项及泊松方程，
+\[
+ U_{12}=-\epsilon_0\int\Phi_2\nabla^2\Phi_1\,\dd^{3}r
+ =\boxed{\int\rho_1\Phi_2\,\dd^{3}r}.
+\]
+交换 $1,2$ 可得同值的 $\int\rho_2\Phi_1\dd^{3}r$，因为左端交叉场积分本身对称。
+
+\item 对相隔 $R>0$ 的两个点电荷，
+\[
+ \boxed{U_{12}=q_1\Phi_2(\mathbf{r}_1)
+ =\frac{q_1q_2}{4\pi\epsilon_0R}}.
+\]
+点电荷自能发散；先以有限尺寸正则化减去自能，再取点电荷极限，交叉项保持有限。
+无需再加 $1/2$，因为场能的 $1/2$ 已与平方展开中的两个相同交叉项相消。
+\item 对任意实数 $s$，积分平方非负给
+\[
+ 0\le\frac{\epsilon_0}{2}\int|\mathbf{E}_1+s\mathbf{E}_2|^2\dd^3r
+ =U_1+sU_{12}+s^2U_2.
+\]
+若 $U_2>0$，该二次式判别式不正，故 $U_{12}^2\le4U_1U_2$；若 $U_2=0$，第二组场为零，结论仍成立。非零场时等号要求存在实常数 $s$ 使 $\mathbf{E}_1+s\mathbf{E}_2=0$ 几乎处处，即两场成固定比例；由高斯定律源也成比例。
+\item 以 $\mathbf{u}$ 为第二组源的固连坐标，平移后的作用能为
+\[
+ U_{12}(\mathbf{R})=\int\rho_2(\mathbf{u})\Phi_1(\mathbf{u}+\mathbf{R})\dd^3u.
+\]
+光滑局域源允许对 $\mathbf{R}$ 求导移入积分，因而
+\[
+ \mathbf{F}_2=-\nabla_{\mathbf{R}}U_{12}
+ =\int\rho_2(\mathbf{u})\mathbf{E}_1(\mathbf{u}+\mathbf{R})\dd^3u.
+\]
+这正是每个电荷元所受外场力的叠加，不含第二组源的自力。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\ifShowSolutions\else\Needspace{17\baselineskip}\fi
+\begin{question}
+理想导体内有半径 $a>0$ 的真空球形空腔，导体接地。点电荷 $q\ne0$ 位于空腔内 $d\hat{\mathbf{z}}$，$0<d<a$。以空腔中心为原点，球坐标为 $(r,\theta,\phi)$，$\theta$ 从 $+z$ 轴量起。
+\begin{enumerate}
+\item 构造物理空腔以外的像电荷并求空腔电势，逐点证明球面势为零。
+\item 求导体内表面的自由面电荷密度 $\sigma(\theta)$，直接积分求其总电荷。
+\item 求真实电荷的受力及去除固定点电荷自能后的相互作用能，核对二者关系。
+\item 讨论 $d\to0$ 的平衡稳定性，以及壁距 $h=a-d\ll a$ 时的平面极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取像电荷 $q'=-aq/d$，位置为 $d'\hat{\mathbf{z}}$，其中 $d'=a^2/d>a$。空腔内候选势为
+\[
+ \Phi(\mathbf{r})=\frac{1}{4\pi\epsilon_0}
+ \left[\frac{q}{|\mathbf{r}-d\hat{\mathbf{z}}|}
+       -\frac{aq/d}{|\mathbf{r}-(a^2/d)\hat{\mathbf{z}}|}\right].
+\]
+当 $r=a$ 时，平方距离给出
+$|\mathbf{r}-d'\hat{\mathbf{z}}|=(a/d)|\mathbf{r}-d\hat{\mathbf{z}}|$，两项恰好相消。像源在空腔之外，候选势只在真实源处具有正确库仑奇点。两解之差调和、边界为零，对差势应用 $\int|\nabla u|^2\dd^3r=\oint u\partial_nu\dd a=0$，即知解唯一。
+\item 导体指向空腔的法向为 $-\hat{\mathbf{r}}$，所以
+$\sigma=-\epsilon_0E_r(a^-)=\epsilon_0\partial_r\Phi(a^-)$。求导并使用上述距离关系，得
+\[
+ \sigma(\theta)=-\frac{q}{4\pi a}
+ \frac{a^2-d^2}{(a^2+d^2-2ad\cos\theta)^{3/2}}.
+\]
+令 $u=\cos\theta$，则
+\[
+ Q_{\mathrm{inner}}=-\frac{qa(a^2-d^2)}{2}
+ \int_{-1}^1\frac{\dd u}{(a^2+d^2-2adu)^{3/2}}=-q,
+\]
+其中积分为 $2/[a(a^2-d^2)]$。
+\item 像电荷与真实电荷间距为 $(a^2-d^2)/d$，因此真实电荷所受力沿最近球壁方向，
+\[
+ \mathbf{F}=\frac{q^2ad}{4\pi\epsilon_0(a^2-d^2)^2}\hat{\mathbf{z}}.
+\]
+逐步充电时像电荷和真实电荷同步线性增加，因而
+\[
+ U=\frac{1}{2}q\Phi_{\mathrm{image}}(d\hat{\mathbf{z}})
+ =-\frac{q^2a}{8\pi\epsilon_0(a^2-d^2)},
+ \qquad -\frac{\dd U}{\dd d}=F_z.
+\]
+\item 小偏移时
+\[
+ U=-\frac{q^2}{8\pi\epsilon_0a}
+ \left(1+\frac{d^2}{a^2}+O(d^4/a^4)\right),\qquad
+ F_z=\frac{q^2}{4\pi\epsilon_0a^3}d+O(d^3).
+\]
+中心虽受力为零，却是能量局部极大值，偏心扰动会增大。若 $h=a-d\ll a$，则 $a^2-d^2=2ah-h^2$，故
+\[
+ U=-\frac{q^2}{16\pi\epsilon_0h}[1+O(h/a)],\qquad
+ F_z=\frac{q^2}{16\pi\epsilon_0h^2}[1+O(h/a)].
+\]
+这与点电荷到接地平面的距离为 $h$ 时的镜像结果一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空薄球壳半径 $a>0$，均匀带总电荷 $Q$，以恒定角速度 $\boldsymbol{\Omega}=\Omega\hat{\mathbf{z}}$ 刚性转动，$|\Omega|a\ll c$。外力维持球壳形状及转速；忽略材料磁响应，以给定表面电荷和电流作为源。取球坐标 $(r,\theta,\phi)$，$\theta$ 从 $+z$ 轴量起，场在无穷远衰减。
+\begin{enumerate}
+\item 求面电荷、面电流及磁偶极矩。
+\item 取矢势仅有方位分量，球内、外分别为 $A_\phi=Cr\sin\theta$、$A_\phi=D\sin\theta/r^2$。由磁场的边界条件求 $C,D$ 及两侧磁场。
+\item 求内、外电场和全空间磁场能 $U_B$。
+\item 计算电磁场的总角动量 $\mathbf{L}_{\mathrm{em}}=\int\mathbf{r}\times(\epsilon_0\mathbf{E}\times\mathbf{B})\dd^3r$，核对 $L_{{\mathrm{em}},z}=\partial U_B/\partial\Omega$，并解释为何此稳恒源没有辐射。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 面电荷密度为 $\sigma=Q/(4\pi a^2)$，表面速度为 $\Omega a\sin\theta\hat{\boldsymbol{\phi}}$，故
+\[
+ \mathbf{K}=\sigma\Omega a\sin\theta\hat{\boldsymbol{\phi}}.
+\]
+磁矩定义 $\mathbf{m}=\tfrac{1}{2}\int\mathbf{r}\times\mathbf{K}\dd a$。方位积分消去横向分量，利用 $\int_0^\pi\sin^3\theta\dd\theta=4/3$ 得
+\[
+ \mathbf{m}=\frac{4\pi}{3}\sigma\Omega a^4\hat{\mathbf{z}}
+ =\frac{Q\Omega a^2}{3}\hat{\mathbf{z}}.
+\]
+\item 方位矢势的旋度分量为
+$B_r=(r\sin\theta)^{-1}\partial_\theta(\sin\theta A_\phi)$、
+$B_\theta=-r^{-1}\partial_r(rA_\phi)$。因此球内为 $2C\hat{\mathbf{z}}$，球外为
+$D(2\cos\theta\hat{\mathbf{r}}+\sin\theta\hat{\boldsymbol{\theta}})/r^3$。
+法向 $B$ 连续给 $D=Ca^3$；切向跳跃
+$(B_{\theta,\mathrm{out}}-B_{\theta,\mathrm{in}})/\mu_0=K_\phi$ 给
+$3C/\mu_0=\sigma\Omega a$。于是
+\[
+ C=\frac{\mu_0Q\Omega}{12\pi a},\qquad
+ D=\frac{\mu_0Q\Omega a^2}{12\pi}=\frac{\mu_0m_z}{4\pi}.
+\]
+\item 电荷分布不随时间变，球对称高斯定律给
+$\mathbf{E}=0$ 于 $r<a$，$\mathbf{E}=Q\hat{\mathbf{r}}/(4\pi\epsilon_0r^2)$ 于 $r>a$。
+球内磁能为 $8\pi C^2a^3/(3\mu_0)$。球外利用
+$\dd\Omega_s=\sin\theta\dd\theta\dd\phi$ 和
+$\int(1+3\cos^2\theta)\dd\Omega_s=8\pi$，得 $4\pi D^2/(3\mu_0a^3)$。
+相加并用 $D=Ca^3$，
+\[
+ U_B=\frac{4\pi C^2a^3}{\mu_0}
+ =\frac{\mu_0Q^2\Omega^2a}{36\pi}.
+\]
+\item 内部电场为零，无场角动量。外部动量密度沿方位方向，大小
+\[
+ g_\phi=\epsilon_0E_rB_\theta
+ =\frac{QD\sin\theta}{4\pi r^5}.
+\]
+取 $\mathbf{r}\times\mathbf{g}$ 的 $z$ 分量并积分，得到
+\[
+ L_{{\mathrm{em}},z}=\frac{QD}{4\pi}\int_a^\infty\frac{\dd r}{r^2}
+ \int\sin^2\theta\dd\Omega_s
+ =\frac{2QD}{3a}=\frac{\mu_0Q^2\Omega a}{18\pi}
+ =\frac{\partial U_B}{\partial\Omega}.
+\]
+横向分量由轴对称性为零。虽然场储有角动量，连续的均匀电荷和稳恒电流在实验室中均不随时间变，远场没有 $r^{-1}$ 的辐射项。
+\end{enumerate}
+\end{solution}
+\end{question}

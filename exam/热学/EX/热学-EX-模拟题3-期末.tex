@@ -1,0 +1,369 @@
+\heading{热学-EX-模拟题3-期末}
+
+\begin{question}
+
+\begin{enumerate}
+\item 一个循环热机的工质每一循环恢复原态，为什么仍可有总熵产生？
+\item 什么条件下一个准静态过程仍然不可逆？给出一个具体能量耗散机制。
+\item 有表面能的液体在绝热合并时，为什么不能只用 $\sigma\Delta A$ 计算温升？
+\item 固定外压下求气泡平衡时，为什么需要同时计入外压功与表面自由能？
+\item 给出“局部平衡”在导热方程中的含义；它是否要求整个物体等温？
+\item 解释等温模量与绝热模量可以不同，并指出快速测量是否必然实现绝热极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 工质熵一循环的净变化为零，但冷热库的熵变一般不抵消。若热机从 $T_h$ 热库吸热 $Q_h$、向 $T_c$ 热库放热 $Q_c$，总熵变为 $Q_c/T_c-Q_h/T_h\ge0$；差值来自工质内部耗散和有限温差换热。
+\item 准静态只要求状态缓慢变化、可用平衡变量描述；摩擦、黏性滑移或有电阻的电流仍能耗散有序功并产生熵。例如活塞缓慢移动时的干摩擦功转化为热，反向操作不能恢复所有环境状态。
+\item 表面张力是单位面积表面自由能。若它依赖温度，单位面积表面熵为 $-\dd\sigma/\dd T$，单位面积内能为 $\sigma-T\dd\sigma/\dd T$；绝热能量守恒应使用表面内能。
+\item 气泡体积改变既影响气体自由能，也需要排开外部流体、对外压做功，并改变界面面积。极小化的势中应包含 $F_{\mathrm{gas}}+p_{\mathrm{e}}V+\sigma A$；漏掉任何一项都会给出错误压力平衡。
+\item 局部平衡指一个小体积内的分布已足够接近平衡，可用局部温度、密度等变量及平衡状态方程描述；小体积仍远大于微观弛豫尺度。不同位置可以有不同温度，温度梯度正是导热的驱动力。
+\item 绝热变形会引起温度变化，而温度又改变应力，所以绝热刚度包含热弹耦合。测量时间需短于热扩散时间，同时长于局部微观平衡时间，才可用绝热平衡模量；任意快速激励也可能进入非平衡或惯性区。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\nu$ 摩尔理想气体的定容摩尔热容为常数 $C_V>0$。斯特林循环依次为：在 $T_h$ 等温膨胀，从体积 $V_1$ 到 $V_2$；定容冷却到 $T_c<T_h$；在 $T_c$ 等温压缩回 $V_1$；定容加热回 $T_h$。再生器每一循环恢复原态，回收定容显热的比例为 $0\le\epsilon\le1$，未回收部分分别由 $T_h,T_c$ 热库提供或接收。忽略摩擦，令 $r=V_2/V_1>1$。
+\begin{enumerate}
+\item 求各段功和循环输出功。
+\item 求冷热库交换热量与热机效率，讨论 $\epsilon=0$ 和 $\epsilon=1$。
+\item 求每周期总熵产生，证明有限再生效率下的热机效率低于卡诺值，并讨论在给定模型中增大 $r$ 的趋势。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 等温理想气体功为 $\nu RT\ln(V_f/V_i)$，定容段功为零。因此
+\[
+W_h=\nu RT_h\ln r,\qquad W_c=-\nu RT_c\ln r,
+\quad W_{\mathrm{out}}=\nu R(T_h-T_c)\ln r.
+\]
+\item 两个定容段的显热均为 $\nu C_V(T_h-T_c)$，比例 $\epsilon$ 由再生器回收，其余由冷热库交换：
+\begin{align*}
+Q_h&=\nu RT_h\ln r+(1-\epsilon)\nu C_V(T_h-T_c),\\
+Q_c&=\nu RT_c\ln r+(1-\epsilon)\nu C_V(T_h-T_c),\\
+\eta&=\frac{R(T_h-T_c)\ln r}{RT_h\ln r+(1-\epsilon)C_V(T_h-T_c)}.
+\end{align*}
+$\epsilon=0$ 对应没有再生，$\epsilon=1$ 时 $\eta=1-T_c/T_h$。
+\item 工质与再生器每一循环熵恢复，故总熵产生为
+\[
+S_{\mathrm{gen}}=\frac{Q_c}{T_c}-\frac{Q_h}{T_h}
+=(1-\epsilon)\nu C_V(T_h-T_c)
+\left(\frac{1}{T_c}-\frac{1}{T_h}\right)\ge0.
+\]
+只要 $\epsilon<1$ 且温差非零，分母比完全再生时大，效率严格低于卡诺值。固定 $\epsilon$ 的理想化模型中增大 $\ln r$ 可降低显热损失的相对份额，使效率趋近卡诺值；实际装置的体积、传热与再生性能不一定允许这一外推。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单个二能级工质的能量为 $0,\varepsilon$。奥托循环中，高、低能隙分别为 $\varepsilon_h>\varepsilon_c>0$；两段绝热变能隙过程保持能级占据数。工质在温度 $T_h>T_c>0$ 的热库分别停留有限时间，高、低温接触使激发概率按
+\[
+p_{\mathrm{after}}=p_{\mathrm{eq}}+q(p_{\mathrm{before}}-p_{\mathrm{eq}}),\qquad
+p_{\mathrm{eq}}=[1+\ee^{\varepsilon/(\kB T)}]^{-1}
+\]
+变化，其中对应的 $q_h,q_c$ 满足 $0\le q_h,q_c<1$。考虑已经达到周期稳态的循环。
+\begin{enumerate}
+\item 求高温接触前后激发概率之差 $\Delta p$。
+\item 求两热库交换热量、输出功与热机效率，给出热机、零流和制冷机的全部参数分支。
+\item 求制冷分支的制冷系数，并说明有限接触时间如何影响每周期功以及效率或制冷系数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记高温接触前后的激发概率分别为 $p_A,p_B$，热平衡概率为
+$p_h=[1+\ee^{\varepsilon_h/(\kB T_h)}]^{-1}$、
+$p_c=[1+\ee^{\varepsilon_c/(\kB T_c)}]^{-1}$。
+周期稳态要求
+\[
+p_B=(1-q_h)p_h+q_hp_A,\qquad
+p_A=(1-q_c)p_c+q_cp_B.
+\]
+消去 $p_A,p_B$，得到
+\[
+\Delta p=p_B-p_A
+=\frac{(1-q_h)(1-q_c)}{1-q_hq_c}(p_h-p_c).
+\]
+分母为正，故有限接触不改变 $\Delta p$ 的符号。
+\item 以吸入工质的热量为正，高温段 $Q_h=\varepsilon_h\Delta p$，低温段 $Q_c=-\varepsilon_c\Delta p$。循环输出功为
+$W_{\mathrm{out}}=(\varepsilon_h-\varepsilon_c)\Delta p$。
+令 $r=\varepsilon_h/\varepsilon_c>1$。因激发概率随 $\varepsilon/T$ 单调减小：
+\[
+\begin{array}{ll}
+1<r<T_h/T_c:&\Delta p>0,\quad\text{热机},\\
+r=T_h/T_c:&\Delta p=0,\quad\text{无净热流与功},\\
+r>T_h/T_c:&\Delta p<0,\quad\text{制冷机}.
+\end{array}
+\]
+热机分支 $\eta=W_{\mathrm{out}}/Q_h=1-1/r<1-T_c/T_h$。
+\item 制冷分支从冷库吸热 $\varepsilon_c(-\Delta p)$，输入功为
+$(\varepsilon_h-\varepsilon_c)(-\Delta p)$，故
+\[
+\varepsilon_{\mathrm{ref}}=\frac{1}{r-1}
+<\frac{T_c}{T_h-T_c}.
+\]
+有限接触使所有热量与功乘以
+$A=(1-q_h)(1-q_c)/(1-q_hq_c)$，其中 $0<A\le1$，所以在同样能隙与热库温度下每周期交换量减少，但这些比值不变。功率还依赖接触时间与绝热段耗时，不能只由每周期功判断。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+小应变热弹性杆的参考体积为 $V_0$，均匀纵向应变为 $\epsilon$，温度为 $T>0$。其自由能模型为
+\[
+F(T,\epsilon)=-C_0[T\ln(T/T_0)-T]
++\frac{1}{2}YV_0[\epsilon-\alpha(T-T_0)]^2,
+\]
+其中 $T_0>0$ 为参考温度，$Y>0$ 为杨氏模量，$\alpha>0$ 为线膨胀系数，$C_0>0$ 的单位为 $\mathrm{J\,K^{-1}}$。外界可逆功为 $V_0\sigma\dd\epsilon$，$\sigma$ 为应力。
+\begin{enumerate}
+\item 求应力、熵与固定应变热容。
+\item 求可逆绝热变形时 $(\partial T/\partial\epsilon)_S$，解释拉伸时温度变化的方向。
+\item 求等温和绝热杨氏模量，给出模型的热稳定条件，并讨论失稳边界附近不能直接外推的原因。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\sigma=F_\epsilon/V_0$、$S=-F_T$，
+\[
+\sigma=Y[\epsilon-\alpha(T-T_0)],\qquad
+S=C_0\ln(T/T_0)+YV_0\alpha[\epsilon-\alpha(T-T_0)].
+\]
+固定应变热容为
+\[
+C_\epsilon=T\left(\frac{\partial S}{\partial T}\right)_\epsilon
+=C_0-YV_0\alpha^2T.
+\]
+\item 熵的微分是
+$\dd S=(C_\epsilon/T)\dd T+YV_0\alpha\dd\epsilon$。
+故在可逆绝热条件下
+\[
+\left(\frac{\partial T}{\partial\epsilon}\right)_S
+=-\frac{TYV_0\alpha}{C_\epsilon}.
+\]
+稳定域内 $C_\epsilon>0$，因此缓慢绝热拉伸使温度降低。
+\item 等温模量为 $Y_T=(\partial\sigma/\partial\epsilon)_T=Y$。沿绝热线，
+\[
+Y_S=Y-Y\alpha\left(\frac{\partial T}{\partial\epsilon}\right)_S
+=Y+\frac{TY^2V_0\alpha^2}{C_\epsilon}
+=Y\frac{C_0}{C_\epsilon}>Y.
+\]
+模型要求 $C_\epsilon>0$、$|\epsilon|\ll1$，且系数在所考察温区近似不变。形式上 $C_\epsilon\to0^+$ 时绝热响应发散，此时小温变、小应变近似很容易失效，不能把发散当作任意真实材料的预测。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空中有 $N\ge2$ 个相同液滴，初始半径为 $r_0$、温度为 $T_0>0$，最终合并为一个静止球滴。液体不可压缩，总质量为 $M$，比热为常数 $c_l>0$，体积不变；忽略蒸发、辐射和对外功，动能最终全部耗散在液体内。表面张力为 $\sigma(T)=\sigma_0-a(T-T_0)$，$\sigma_0,a>0$，界面可用局域平衡描述。
+\begin{enumerate}
+\item 求总面积减少量、单位面积表面内能和表面熵。
+\item 由总内能守恒求最终温度，说明与直接使用 $\sigma_0$ 作为表面能密度的差别。
+\item 求总熵变，并证明在最终表面张力仍为正时熵变非负；给出适用条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 体积守恒给出最终半径 $r_f=N^{1/3}r_0$。面积减少量
+\[
+\Delta A=A_i-A_f=4\pi r_0^2(N-N^{2/3})>0.
+\]
+单位面积表面熵与内能分别为
+\[
+s_s=-\frac{\dd\sigma}{\dd T}=a,\qquad
+u_s=\sigma+Ts_s=\sigma_0+aT_0.
+\]
+在所给线性模型中 $u_s$ 为常数。
+\item 总内能包括液体体相与界面两部分。故
+\[
+Mc_l(T_f-T_0)=u_s\Delta A,\qquad
+T_f=T_0+\frac{(\sigma_0+aT_0)\Delta A}{Mc_l}.
+\]
+温升的能量密度为 $\sigma_0+aT_0$，不只是表面自由能密度 $\sigma_0$；少掉的 $aT_0$ 正是表面熵在内能中的贡献。
+\item 体相熵增加 $Mc_l\ln(T_f/T_0)$，表面熵减少 $a\Delta A$，所以
+\[
+\Delta S=Mc_l\ln\left(1+\frac{u_s\Delta A}{Mc_lT_0}\right)-a\Delta A.
+\]
+将其看成面积减少量的函数，有
+$\dd(\Delta S)/\dd(\Delta A)=u_s/T_f-a=\sigma(T_f)/T_f$。
+如果最终 $\sigma(T_f)>0$，则从零到该面积减少量的整个区间内该导数都正，故 $\Delta S>0$。还需液滴半径远大于分子尺度，$c_l$ 与线性表面张力模型在实际温升范围内适用，且未达到沸腾或其他相变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+温度 $T>0$ 下，一个球形气泡含固定粒子数 $N$ 的理想气体，半径为 $r>0$，与无限大液体之间的单界面表面张力为常数 $\sigma>0$。液体施加外压 $p_{\mathrm{e}}$，可为负值以描述受拉伸的亚稳液体。忽略重力、气体溶解和液体压缩；气体自由能的体积部分为 $-N\kB T\ln(V/V_*)$，其中 $V=4\pi r^3/3$，$V_*>0$ 为参考体积。
+\begin{enumerate}
+\item 构造固定外压下的势函数，求气泡平衡方程；证明 $p_{\mathrm{e}}\ge0$ 时平衡半径存在且唯一。
+\item 当 $p_{\mathrm{e}}=-P<0$、$P>0$ 时，求平衡解存在的粒子数条件和临界半径。
+\item 用二阶变分判断负外压时两个半径分支的稳定性，并讨论临界点及超过阈值后的行为。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 应极小化
+\[
+\Phi(r)=-N\kB T\ln\frac{4\pi r^3}{3V_*}
++\frac{4\pi}{3}p_{\mathrm{e}}r^3+4\pi\sigma r^2.
+\]
+由 $\Phi'=0$ 得
+\[
+N\kB T=\frac{4\pi}{3}p_{\mathrm{e}}r^3+\frac{8\pi}{3}\sigma r^2,
+\]
+等价于 $p_{\mathrm{gas}}=p_{\mathrm{e}}+2\sigma/r$。
+$p_{\mathrm{e}}\ge0$ 时右端从零严格增到无穷，故对 $N>0$ 存在唯一正根。
+\item 写成
+$3N\kB T/(4\pi)=g(r)$，其中
+$g(r)=2\sigma r^2-Pr^3$。
+正值区为 $0<r<2\sigma/P$，最大值在
+\[
+r_*=\frac{4\sigma}{3P},\qquad
+g(r_*)=\frac{32\sigma^3}{27P^2}.
+\]
+因此
+\[
+N\kB T<\frac{128\pi\sigma^3}{81P^2}
+\]
+时有两个正平衡根，等号时两根合并，超过此值时没有平衡根。
+\item 在平衡点消去 $N\kB T$ 后，
+\[
+\Phi''=4\pi(4\sigma+3p_{\mathrm{e}}r)
+=4\pi(4\sigma-3Pr).
+\]
+所以 $r<r_*$ 的较小气泡为局部极小值，$r>r_*$ 的较大气泡为局部极大值。临界点二阶导数为零，极小与极大合并；此时三阶项不为零，不能判为稳定极小。超过阈值，$\Phi'<0$ 对所有 $r>0$ 成立，模型预言气泡持续膨胀。对负外压，$\Phi(r)\to-\infty$ 当 $r\to\infty$，所以小半径稳定只是局部亚稳，越过大半径势垒也会膨胀。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个处于共同温度 $T>0$ 的封闭系统含 $N$ 个单原子理想气体粒子和黑体辐射，体积为 $V$。气体粒子质量为 $m$，内能与总压强为
+\[
+U=\frac{3}{2}N\kB T+aVT^4,\qquad
+p=\frac{N\kB T}{V}+\frac{aT^4}{3},
+\]
+其中 $a>0$ 为辐射常数。气体与辐射能在局部迅速交换能量，粒子数固定。
+\begin{enumerate}
+\item 求熵的状态函数，并写出可逆绝热线的隐式方程。
+\item 求绝热体积模量 $B_S=-V(\partial p/\partial V)_S$，以气体分压 $p_g$ 与辐射压 $p_r$ 表示。
+\item 求有效绝热指数 $\Gamma_1=B_S/(p_g+p_r)$ 的气体、辐射主导极限，并说明何时可用 $c_s^2=B_S/\rho$ 计算声速。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $T\dd S=\dd U+p\dd V$，
+\[
+\dd S=\left(\frac{3N\kB}{2T}+4aVT^2\right)\dd T
++\left(\frac{N\kB}{V}+\frac{4}{3}aT^3\right)\dd V.
+\]
+取固定参考状态 $(T_*,V_*)$，$T_*,V_*>0$，其熵为 $S_*$，积分得到
+\[
+S=S_*+N\kB\left[\frac{3}{2}\ln\frac{T}{T_*}+\ln\frac{V}{V_*}\right]
++\frac{4}{3}a(VT^3-V_*T_*^3).
+\]
+绝热线由该表达式为常数确定；若以初态 $(T_i,V_i)$ 为参考，
+$N\kB[\tfrac{3}{2}\ln(T/T_i)+\ln(V/V_i)]
++\tfrac{4}{3}a(VT^3-V_iT_i^3)=0$。
+\item 定义 $p_g=N\kB T/V$、$p_r=aT^4/3$，且
+$C_V=(\partial U/\partial T)_V=(V/T)(3p_g/2+12p_r)$。
+记 $A=(\partial p/\partial T)_V=(p_g+4p_r)/T$。
+由 $\dd S=(C_V/T)\dd T+A\dd V$，
+$(\partial T/\partial V)_S=-TA/C_V$。因此
+\[
+B_S=-V\left[-\frac{p_g}{V}
++A\left(-\frac{TA}{C_V}\right)\right]
+=p_g+\frac{(p_g+4p_r)^2}{3p_g/2+12p_r}.
+\]
+\item 令 $x=p_r/p_g\ge0$，则
+\[
+\Gamma_1=\frac{1+(1+4x)^2/(3/2+12x)}{1+x}.
+\]
+$x\to0$ 时 $\Gamma_1\to5/3$，$x\to\infty$ 时 $\Gamma_1\to4/3$。
+若惯性主要来自气体质量密度 $\rho=Nm/V$，即 $aT^4/c^2\ll\rho$，且扰动时间长于局部气体--辐射热化时间、短于宏观热泄漏时间，可取 $c_s^2=B_S/\rho$。辐射惯性不可忽略时须用相对论流体惯性，不能继续使用这个质量密度近似。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+均匀半无限固体占据 $x\ge0$，$x$ 为由表面向内的坐标，$t$ 为时间。导热系数为 $\kappa>0$，体积热容为 $C_v>0$，单位分别为 $\mathrm{W\,m^{-1}K^{-1}}$、$\mathrm{J\,m^{-3}K^{-1}}$；热扩散率 $D=\kappa/C_v$。表面长期受到小幅周期温度驱动 $T(0,t)=T_0+\Delta T\cos\omega t$，其中 $T_0>0$、$|\Delta T|\ll T_0$、$\omega>0$ 为驱动角频率；深处温度趋于 $T_0$。只考虑初始瞬态消失后的周期稳态。
+\begin{enumerate}
+\item 求导热方程 $\partial_tT=D\partial_x^2T$ 的周期解，给出穿透深度。
+\item 求表面向内热流密度及其相对表面温度的相位；写出深度 $x$ 处振幅与相位。
+\item 计算周期平均、按单位表面积积分的熵产生率到 $(\Delta T)^2$ 阶，并用表面熵流独立核对。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $T-T_0=\Re[\Theta(x)\ee^{\ii\omega t}]$，则
+$D\Theta''=\ii\omega\Theta$。满足远处衰减的根为
+$(1+\ii)/\delta$，其中 $\delta=\sqrt{2D/\omega}$，故
+\[
+T(x,t)-T_0=\Delta T\,\ee^{-x/\delta}
+\cos(\omega t-x/\delta).
+\]
+
+\item 按 $+x$ 方向定义热流 $j=-\kappa\partial_xT$，于是
+\[
+j(x,t)=\frac{\kappa\Delta T}{\delta}\ee^{-x/\delta}
+[\cos(\omega t-x/\delta)-\sin(\omega t-x/\delta)].
+\]
+表面为 $j(0,t)=\sqrt2\kappa\Delta T\,\cos(\omega t+\pi/4)/\delta$，热流相位超前温度 $\pi/4$。温度振幅随深度乘 $\ee^{-x/\delta}$，温度相位滞后 $x/\delta$。
+\item \begin{samepage}
+局域熵产生密度为 $\kappa(\partial_xT)^2/T^2$。一周期平均给出
+\[
+\langle(\partial_xT)^2\rangle=(\Delta T)^2\ee^{-2x/\delta}/\delta^2.
+\]
+\end{samepage}
+到二阶可把分母换为 $T_0^2$，因此
+\[
+\frac{\langle\dot S_{\mathrm{gen}}\rangle}{A}
+=\int_0^\infty\frac{\kappa\langle(\partial_xT)^2\rangle}{T_0^2}\dd x
+=\frac{\kappa(\Delta T)^2}{2T_0^2\delta}+O((\Delta T)^4).
+\]
+$A$ 是所选表面面积。周期稳态的固体熵不积累，表面向内熵流为 $j(0,t)/T(0,t)$。展开倒数，线性项平均为零，
+$\langle j/T\rangle=-\kappa(\Delta T)^2/(2T_0^2\delta)+O((\Delta T)^4)$，其负值恰被内部熵产生抵消。奇数阶周期平均因半周期变号而消失。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一摩尔简单气体的模型状态方程为
+\[
+p=T\left(\frac{R}{v}-\frac{a}{v^2}\right),\qquad
+u=C_VT+u_*,
+\]
+其中 $p,T,u$ 分别为压强、温度和摩尔内能，$v>0$ 为摩尔体积，$a>0$ 的单位为 $\mathrm{J\,m^3\,mol^{-2}K^{-1}}$，$C_V>0$ 为常定容摩尔热容，$u_*$ 为固定参考摩尔内能。只考虑 $T>0$、$p>0$、机械稳定的均匀分支。
+\begin{enumerate}
+\item 检查给定内能与状态方程是否热力学相容，求摩尔熵差及绝热线。
+\item 求机械稳定域和 $C_p-C_V$，说明热容差的符号。
+\item 求焦耳--汤姆孙系数，判断稳定域内节流冷却或加热；比较绝热自由膨胀。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 基本关系要求
+$(\partial u/\partial v)_T=T(\partial p/\partial T)_v-p$。
+右端为零，与给定 $u$ 相容。由 $\dd s=(\dd u+p\dd v)/T$，
+\[
+s-s_*=C_V\ln\frac{T}{T_*}
++R\ln\frac{v}{v_*}
++a\left(\frac{1}{v}-\frac{1}{v_*}\right),
+\]
+其中 $T_*,v_*>0$ 为参考状态。绝热线因此满足
+\[
+\frac{T}{T_*}\left(\frac{v}{v_*}\right)^{R/C_V}
+\exp\!\left[\frac{a}{C_V}\left(\frac{1}{v}-\frac{1}{v_*}\right)\right]
+=\text{常数}.
+\]
+\item 正压强要求 $v>a/R$。等温导数
+$p_v=-T(Rv-2a)/v^3$，所以机械稳定进一步要求
+$v>2a/R$。
+用 $C_p-C_V=T p_T^2/(-p_v)$，得到
+\[
+C_p-C_V=\frac{(Rv-a)^2}{v(Rv-2a)}>0.
+\]
+
+\item 固定压强下
+\[
+T\left(\frac{\partial v}{\partial T}\right)_p
+=\frac{v(Rv-a)}{Rv-2a}.
+\]
+于是
+\[
+\mu_{\mathrm{JT}}
+=\frac{T(\partial v/\partial T)_p-v}{C_p}
+=\frac{av}{C_p(Rv-2a)}>0.
+\]
+节流降压 $\dd p<0$ 时温度下降。绝热自由膨胀则无热无功，保持内能；因 $u$ 仅依赖温度，故温度不变。两个过程分别保持焓与内能，不能互换。
+\end{enumerate}
+\end{solution}
+\end{question}
+

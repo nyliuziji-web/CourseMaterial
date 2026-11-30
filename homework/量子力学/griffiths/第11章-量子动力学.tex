@@ -1,1109 +1,1688 @@
 \heading{第11章-量子动力学}
 \begin{question}
-为什么求解依赖于时间 $t$ 的含时薛定谔方程(式 (11.1))不是小事?
+$t$ 为时间，$t_0$ 为初时刻，$f$ 是给定初值的复标量函数。算符作用于 $\mathbb{C}^d$（$d$ 为正整数），$\ket{\psi}$ 为归一化态，$I$ 为单位矩阵，$U(t,t_0)$ 将初态映射到时刻 $t$ 的态。
+设 $t\ge t_0$，标量 $k(t)$ 可为复数，量纲为时间的倒数，并在所考察时间区间可积。对算符问题先考虑有限维、分段连续的厄米哈密顿量。比较标量微分方程与含时薛定谔方程的求解，说明算符不对易造成的差别。
 \begin{enumerate}
 \item 如果 $k$ 是常数,如何求解 $\frac{\dd f}{\dd t}=kf$?
 \item 如果 $k$ 本身是 $t$ 的函数,又该如何?这里 $k(t)$ 和 $f(t)$ 可能还依赖于其他变量。
 \item 为什么不对具有含时哈密顿量的薛定谔方程做同样的事情?考虑分段常数哈密顿量的简单情形,并说明非对易性带来的困难。
 \end{enumerate}
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (11.1):含时薛定谔方程:$\ii\hbar\dd|\psi(t)\rangle/\dd t=H(t)|\psi(t)\rangle$。}
+含时薛定谔方程为
+\[\ii\hbar\frac{\dd}{\dd t}\ket{\psi(t)}=H(t)\ket{\psi(t)}.\]
 
 \begin{solution}
-(a) 若 $k$ 为常数,解为
+\begin{enumerate}
+\item 乘积分因子得 $\dd\bigl[\ee^{-k(t-t_0)}f\bigr]/\dd t=0$，故 $f(t)=f(t_0)\ee^{k(t-t_0)}$，也包含零初值解。
+\item 若 $k(t)$ 只是数乘函数，令 $K(t)=\int_{t_0}^t k(s)\dd s$，则
+$\dd(\ee^{-K}f)/\dd t=\ee^{-K}(\dot f-kf)=0$。因此
 \[
-f(t)=f(0)\ee^{kt}.
+f(t)=f(t_0)\exp\left[\int_{t_0}^t k(s)\,\dd s\right].
 \]
-(b) 若 $k=k(t)$ 且与 $f$ 只是数乘关系,则
+若另有变量 $x$，它在这一步中作为参数保留，例如 $f(x,t)=f(x,t_0)\exp[\int_{t_0}^t k(x,s)\dd s]$；关键是 $k$ 不对 $x$ 作微分等算符操作。
+\item 薛定谔方程中的 $H(t)$ 是算符。取 $0<\tau<t$，$H_1,H_2$ 为两段各自不变的厄米矩阵。若先由 $H_1$ 演化时间 $\tau$，再由 $H_2$ 演化至 $t$，则
 \[
-f(t)=f(0)\exp\left(\int_0^t k(t')\,\dd t'\right).
+U(t,0)=\ee^{-\ii H_2(t-\tau)/\hbar}\ee^{-\ii H_1\tau/\hbar}.
 \]
-(c) 含时薛定谔方程形式上为
+后发生的操作必须在左边。记两个指数中的算符为 $B$ 与 $A$，将它们都视为小量，展开到二阶（$O(3)$ 表示关于 $A,B$ 总次数至少为三的项）：
 \[
-\ii\hbar{\dd\over\dd t}|\psi\rangle=H(t)|\psi\rangle.
+\begin{aligned}
+\ee^B\ee^A&=I+A+B+\tfrac{1}{2}A^2+BA+\tfrac{1}{2}B^2+O(3),\\
+\ee^{A+B}&=I+A+B+\tfrac{1}{2}(A^2+AB+BA+B^2)+O(3).
+\end{aligned}
 \]
-若 $H(t)$ 在不同时刻不对易,不能简单写成 $\exp[-(\ii/\hbar)\int H\dd t]$。例如先作用 $H_1$ 一段时间再作用 $H_2$,演化为
+两式之差为 $(BA-AB)/2+O(3)$，所以一般不能合并指数。若 $[H_1,H_2]=0$，则可以合并。
+
+一般情形的连续乘积极限写成
 \[
-U=\ee^{-\ii H_2(t-\tau)/\hbar}\ee^{-\ii H_1\tau/\hbar},
+U(t,t_0)=\mathcal{T}\exp\left[-\frac{\ii}{\hbar}\int_{t_0}^tH(s)\dd s\right],
 \]
-一般不等于 $\ee^{-\ii[H_1\tau+H_2(t-\tau)]/\hbar}$,除非 $[H_1,H_2]=0$。
+其中 $\mathcal{T}$ 将较晚时刻的算符置于左侧。
+若任意两时刻均有 $[H(t_1),H(t_2)]=0$，则可直接去掉时间排序。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-将氢原子置于含时电场 $\mathbf E=E(t)\hat{\mathbf z}$ 中,计算微扰 $\hat H'=eEz$ 在基态 $(n=1)$ 与四重简并第一激发态 $(n=2)$ 的所有矩阵元 $H'_{\ii j}$,并证明对于这五个态,对角元均为零。
+$m_e$ 为电子质量，$\epsilon_0$ 为真空介电常量；$\mathbf{r}=(x,y,z)$ 为电子相对质子的位置，$(r,\theta,\phi)$ 为以 $z$ 轴为极轴的球坐标，$\hat{\mathbf{z}}$ 为该轴单位矢量。$\ket{n\ell m}$ 的三个标记分别是主量子数、轨道角动量量子数及磁量子数，位置波函数写为 $R_{n\ell}(r)Y_{\ell m}(\theta,\phi)$，球谐函数在单位球面归一化，$\dd\Omega=\sin\theta\dd\theta\dd\phi$。
+忽略氢原子的自旋、精细结构和核反冲，记玻尔半径 $a_0=4\pi\epsilon_0\hbar^2/(m_ee^2)$，其中 $e>0$ 为元电荷，$E(t)$ 为实电场强度，单位为 $\mathrm{V/m}$。将氢原子置于含时电场 $\mathbf{E}=E(t)\hat{\mathbf{z}}$ 中,计算微扰 $\hat H'=eEz$ 在基态 $(n=1)$ 与四重简并第一激发态 $(n=2)$ 的所有矩阵元 $H'_{ij}$,并证明对于这五个态,对角元均为零。
 \begin{solution}
-微扰为 $H'=eE(t)z=eE(t)r\cos\theta$。宇称给出所有对角元为零,因为 $z$ 是奇宇称算符而定态有确定宇称。基态 $|100\rangle$ 只通过 $z$ 与 $|210\rangle$ 耦合;与 $|200\rangle$ 及 $|21,\pm1\rangle$ 的角积分为零。
+取通常的实径向函数与 $Y_{10}=\sqrt{3/(4\pi)}\cos\theta$ 相位约定，取 $Y_{00}=1/\sqrt{4\pi}$，在基
+$\{\ket{100},\ket{200},\ket{210},\ket{211},\ket{21,-1}\}$ 中按所列顺序以 $i,j=1,\ldots,5$ 标记，$H'_{ij}=\mel{i}{H'}{j}$。由于 $z=r\cos\theta$ 为奇宇称，五个态的对角元均为零；角积分还要求 $\Delta\ell=\pm1$、$\Delta m=0$。因此可能非零的独立元有 $1s\leftrightarrow2p_0$ 和 $2s\leftrightarrow2p_0$ 两个。
+
+两者的角积分均为
 \[
-\langle100|z|210\rangle=\int R_{10}Y_{00}^*r\cos\theta R_{21}Y_{10}r^2\dd r\dd\Omega
-=-{128\sqrt2\over243}a_0
+\int Y_{00}^*\cos\theta Y_{10}\dd\Omega=\frac{1}{\sqrt3}.
 \]
-(符号取决于球谐函数相位约定)。因此在基 $\{|100\rangle,|200\rangle,|210\rangle,|211\rangle,|21,-1\rangle\}$ 中,唯一非零元是
+用
 \[
-H'_{13}=H'_{31}=eE(t)\langle100|z|210\rangle,
+R_{10}=\frac{2}{a_0^{3/2}}\ee^{-r/a_0},\quad
+R_{20}=\frac{2-r/a_0}{2\sqrt2a_0^{3/2}}\ee^{-r/(2a_0)},\quad
+R_{21}=\frac{r/a_0}{2\sqrt6a_0^{3/2}}\ee^{-r/(2a_0)},
 \]
-其余由选择定则 $\Delta\ell=\pm1,\Delta m=0$ 和宇称为零。
+令 $x=r/a_0$。由分部积分递推
+$\int_0^\infty x^p\ee^{-\lambda x}\dd x=p!/\lambda^{p+1}$（$p\ge0$ 为整数、$\lambda>0$），得
+\[
+\begin{aligned}
+\mel{100}{z}{210}
+&=\frac{1}{\sqrt3}\int_0^\infty R_{10}R_{21}r^3\dd r
+=\frac{a_0}{\sqrt{18}}\frac{4!}{(3/2)^5}
+=\frac{128\sqrt2}{243}a_0,\\
+\mel{200}{z}{210}
+&=\frac{1}{\sqrt3}\int_0^\infty R_{20}R_{21}r^3\dd r
+=\frac{a_0}{24}(2\cdot4!-5!)=-3a_0.
+\end{aligned}
+\]
+因此全部矩阵元为
+\[
+\boxed{H'=eE(t)a_0
+\begin{pmatrix}
+0&0&128\sqrt2/243&0&0\\
+0&0&-3&0&0\\
+128\sqrt2/243&-3&0&0&0\\
+0&0&0&0&0\\
+0&0&0&0&0
+\end{pmatrix}}.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $c_a(0)=1$ 和 $c_b(0)=0$,在不含时微扰情况下求解方程 (11.17),并验证 $|c_a|^2+|c_b|^2=1$。讨论表面上是否与一般结论相矛盾,并解释为什么不矛盾。
+$t$ 为时间。以 $H_0\ket{j}=E_j\ket{j}$（$j=a,b$）的正交归一本征基写态 $\ket{\psi(t)}=\sum_{j=a,b}c_j(t)\ee^{-\ii E_jt/\hbar}\ket{j}$；$c_j$ 是无量纲相互作用绘景振幅，$H'_{ij}=\mel{i}{H'}{j}$。
+取正交归一基 $\ket{a},\ket{b}$，$E_a,E_b$ 为实能量，$H'_{aa}=H'_{bb}=0$，$H'_{ab}=V$、$H'_{ba}=V^*$，其中 $V$ 是具有能量量纲的复常数，$t\ge0$。
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (11.17):二能级相互作用绘景方程:}\[
+设 $c_a(0)=1$ 和 $c_b(0)=0$,对下列二能级方程，在不含时微扰情况下求精确解,并验证 $|c_a|^2+|c_b|^2=1$。说明占据概率的振荡是否与总能量守恒矛盾。
+
+二能级相互作用绘景方程为\[
 \begin{aligned}\dot c_a&=-(\ii/\hbar)H'_{ab}\ee^{-\ii\omega_0t}c_b,\\\dot c_b&=-(\ii/\hbar)H'_{ba}\ee^{\ii\omega_0t}c_a,\\\omega_0&=(E_b-E_a)/\hbar.\end{aligned}\]
 
 \begin{solution}
-不含时二能级耦合设 $H'_{ab}=(H'_{ba})^*=V$,频率差为 $\omega_0=(E_b-E_a)/\hbar$。相互作用绘景方程为
+定义
 \[
-\dot c_a=-{\ii\over\hbar}V \ee^{-\ii\omega_0t}c_b,
-\qquad
-\dot c_b=-{\ii\over\hbar}V^* \ee^{\ii\omega_0t}c_a.
+\Omega=\sqrt{\frac{|V|^2}{\hbar^2}+\frac{\omega_0^2}{4}}.
 \]
-将第二式对时间求导:
+由第二个方程求导并代入第一个方程，得
 \[
-\ddot c_b=-{\ii\over\hbar}V^*\left(\ii\omega_0 \ee^{\ii\omega_0t}c_a+\ee^{\ii\omega_0t}\dot c_a\right).
+\ddot c_b-\ii\omega_0\dot c_b+\frac{|V|^2}{\hbar^2}c_b=0.
 \]
-代入 $\dot c_a$ 的表达式:
+其特征根为 $\ii\omega_0/2\pm\ii\Omega$。用 $c_b(0)=0$、$\dot c_b(0)=-\ii V^*/\hbar$ 确定系数，再求 $c_a$，得到
 \[
-\ddot c_b=-{\ii\over\hbar}V^*\left[\ii\omega_0 \ee^{\ii\omega_0t}c_a
-+\ee^{\ii\omega_0t}\left(-{\ii\over\hbar}V \ee^{-\ii\omega_0t}c_b\right)\right]
-={\omega_0\over\hbar}V^* \ee^{\ii\omega_0t}c_a-{|V|^2\over\hbar^2}c_b.
+\boxed{\begin{aligned}
+c_a(t)&=\ee^{-\ii\omega_0t/2}
+\left[\cos\Omega t+\frac{\ii\omega_0}{2\Omega}\sin\Omega t\right],\\
+c_b(t)&=-\frac{\ii V^*}{\hbar\Omega}
+\ee^{\ii\omega_0t/2}\sin\Omega t.
+\end{aligned}}
 \]
-注意到第一项正是 $\ii\omega_0\dot c_b$,故
+于是
 \[
-\ddot c_b=\ii\omega_0\dot c_b-{|V|^2\over\hbar^2}c_b.
+|c_a|^2+|c_b|^2
+=\cos^2\Omega t+
+\frac{\omega_0^2/4+|V|^2/\hbar^2}{\Omega^2}\sin^2\Omega t=1.
 \]
-这是常系数二阶齐次线性微分方程。设 $c_b=\ee^{rt}$,代入得特征方程
+跃迁概率为 $P_{a\to b}=|V|^2\sin^2(\Omega t)/(\hbar^2\Omega^2)$。若 $V=\omega_0=0$，以上商按连续极限取值，直接得到 $c_a=1,c_b=0$。
+
+总哈密顿量 $H=H_0+H'$ 不含时，故
 \[
-r^2-\ii\omega_0 r+{|V|^2\over\hbar^2}=0.
+\frac{\dd}{\dd t}\langle H\rangle
+=\frac{\ii}{\hbar}\langle[H,H]\rangle=0,
+\qquad \langle H\rangle=E_a.
 \]
-解为
-\[
-r_\pm={\ii\omega_0\pm\sqrt{-\omega_0^2-4|V|^2/\hbar^2}\over2}
-={\ii\over2}\left(\omega_0\pm\sqrt{\omega_0^2+{4|V|^2\over\hbar^2}}\right).
-\]
-定义 Rabi 频率
-\[
-\Omega_R={1\over2}\sqrt{\omega_0^2+{4|V|^2\over\hbar^2}}
-=\sqrt{{|V|^2\over\hbar^2}+\left({\omega_0\over2}\right)^2}.
-\]
-一般解为
-\[
-c_b(t)=\ee^{\ii\omega_0t/2}\left(A \ee^{\ii\Omega_R t}+B \ee^{-\ii\Omega_R t}\right).
-\]
-代入初值 $c_a(0)=1$、$c_b(0)=0$ 以及由第一式确定的初始斜率 $\dot c_b(0)=-(\ii/\hbar)V^*$,解得 $A=-B=-V^*/(2\hbar\Omega_R)$。因此
-\[
-c_b(t)=-{\ii V^*\over\hbar\Omega_R}\ee^{\ii\omega_0t/2}\sin(\Omega_R t).
-\]
-类似地可得 $c_a(t)$。跃迁概率为
-\[
-P_{a\to b}(t)=|c_b(t)|^2
-={|V|^2/\hbar^2\over\Omega_R^2}\sin^2(\Omega_R t)
-=\boxed{{|V|^2/\hbar^2\over|V|^2/\hbar^2+(\omega_0/2)^2}
-\sin^2\left(t\sqrt{|V|^2/\hbar^2+(\omega_0/2)^2}\right).}
-\]
-并且 $|c_a|^2=1-P_{a\to b}$,故归一性保持。它不与一般结论矛盾,因为常微扰并不意味着能量守恒跃迁只能在一阶长期极限发生;有限二能级系统会发生相干振荡。
+$\ket{a},\ket{b}$ 一般不是 $H$ 的本征基，因此其占据概率振荡与总能量守恒并不矛盾。
 \end{solution}
 \end{question}
 
 \begin{question}
-设微扰采用含时 $\delta$ 函数形式 $\hat H'=\hat U\delta(t)$。假设 $U_{aa}=U_{bb}=0$,取 $U_{ab}=U_{ba}^*=\alpha$。若 $c_a(-\infty)=1$ 且 $c_b(-\infty)=0$,求 $c_a(t)$ 和 $c_b(t)$,并验证归一性。发生跃迁的净几率是多少?
+$t$ 为时间。以 $H_0\ket{j}=E_j\ket{j}$（$j=a,b$）的正交归一本征基写态 $\ket{\psi(t)}=\sum_{j=a,b}c_j(t)\ee^{-\ii E_jt/\hbar}\ket{j}$；$c_j$ 是无量纲相互作用绘景振幅，$H'_{ij}=\mel{i}{H'}{j}$。
+二能级系统在相互作用绘景中的振幅为 $c_a,c_b$。$\delta(t)$ 为满足 $\int_{\mathbb{R}}\delta(t)\dd t=1$、量纲为时间倒数的 Dirac 分布。设微扰采用含时 $\delta$ 函数形式 $\hat H'=\hat U\delta(t)$。假设 $U_{aa}=U_{bb}=0$,取 $U_{ab}=U_{ba}^*=\alpha$，其中 $\alpha\in\mathbb{C}$，单位为 $\mathrm{J\,s}$。若 $c_a(-\infty)=1$ 且 $c_b(-\infty)=0$,求 $c_a(t)$ 和 $c_b(t)$,并验证归一性。发生跃迁的净概率是多少?
 \begin{solution}
-时间演化跨过 $t=0$ 的瞬间为
+将 $\delta$ 脉冲理解为宽度趋零、积分保持为 $\hat U$ 的脉冲，跨越脉冲的演化算符为
 \[
-U=\exp(-\ii U/\hbar),
+\mathcal{U}(0^+,0^-)=\exp(-\ii\hat U/\hbar),
+\qquad \hat U=\begin{pmatrix}0&\alpha\\\alpha^*&0\end{pmatrix}.
 \]
-其中在 $\{|a\rangle,|b\rangle\}$ 子空间中
+以 $I$ 为此二能级空间的单位矩阵，因为 $\hat U^2=|\alpha|^2I$，令 $\theta=|\alpha|/\hbar$，有
 \[
-U=\begin{pmatrix}0&\alpha\\ \alpha^*&0\end{pmatrix}.
+\mathcal{U}=I\cos\theta-\ii\frac{\hat U}{|\alpha|}\sin\theta.
 \]
-设 $\Omega=|\alpha|/\hbar$。由于 $U^2=|\alpha|^2 I$,
+在相互作用绘景中，脉冲之外 $c_a,c_b$ 不变，故
 \[
-\exp(-\ii U/\hbar)=I\cos\Omega-\ii {U\over|\alpha|}\sin\Omega.
+\boxed{(c_a(t),c_b(t))=
+\begin{cases}
+(1,0),&t<0,\\
+\left(\cos\theta,-\ii\dfrac{\alpha^*}{|\alpha|}\sin\theta\right),&t>0.
+\end{cases}}
 \]
-初态为 $|a\rangle$ 时
+$\alpha=0$ 时取连续极限，始终为 $(1,0)$。两项模平方之和为 $\cos^2\theta+\sin^2\theta=1$，净跃迁概率为
 \[
-c_a(0^+)=\cos\Omega,
-\qquad
-c_b(0^+)=-\ii {\alpha^*\over|\alpha|}\sin\Omega.
-\]
-$t\ne0$ 后仅有自由相位。归一性显然成立,净跃迁概率为
-\[
-\boxed{P_{a\to b}=\sin^2(|\alpha|/\hbar).}
+\boxed{P_{a\to b}=\sin^2(|\alpha|/\hbar)}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-若不假设 $H'_{aa}=H'_{bb}=0$:
+$t$ 为时间，$H_0$ 为未扰哈密顿量，$H'_{ij}=\mel{i}{H'}{j}$；$c_a,c_b$ 是下述展开中的无量纲振幅。
+设 $H_0\ket{j}=E_j\ket{j}$，$j=a,b$，微扰 $H'(t)$ 为分段连续的厄米二阶矩阵，允许非零对角元，基矢正交归一，考察固定的有限时间区间 $0\le t\le T$。
 \begin{enumerate}
-\item 在 $c_a(0)=1,c_b(0)=0$ 的情况下,利用一阶微扰理论求 $c_a(t)$ 和 $c_b(t)$,取 $H'$ 的一阶近似,并验证归一性。
-\item 引入相位变换 $d_a,d_b$ 以吸收对角矩阵元,证明方程组化为与式 (11.17) 相同的结构。
+\item 在 $c_a(0)=1,c_b(0)=0$ 的情况下,利用一阶微扰理论求 $c_a(t)$ 和 $c_b(t)$,取 $H'$ 的一阶近似,并验证所保留阶数内的归一性。
+\item 引入相位变换 $d_a,d_b$ 以吸收对角矩阵元,证明变换后的方程只含非对角耦合。
 \item 在一阶微扰理论中,用 (b) 的方法求 $c_a(t)$ 和 $c_b(t)$,并与 (a) 的结果比较。
 \end{enumerate}
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (11.17):二能级相互作用绘景方程:}\[
+定义 $\omega_0=(E_b-E_a)/\hbar$，并将态写成
+$\ket{\psi(t)}=c_a(t)\ee^{-\ii E_at/\hbar}\ket{a}+c_b(t)\ee^{-\ii E_bt/\hbar}\ket{b}$。
+
+\begin{solution}
+用无量纲形式参数 $\lambda$ 标记 $H'$ 的阶数。
+\begin{enumerate}
+\item 初态为 $a$ 时，一阶迭代给出
+\[
+\begin{aligned}
+c_a(t)&=1-\frac{\ii}{\hbar}\int_0^tH'_{aa}(s)\dd s+O(\lambda^2),\\
+c_b(t)&=-\frac{\ii}{\hbar}\int_0^tH'_{ba}(s)\ee^{\ii\omega_0s}\dd s+O(\lambda^2).
+\end{aligned}
+\]
+厄米性保证 $H'_{aa}$ 为实数，所以 $c_a$ 的一阶修正为纯虚数，与常数项的模平方交叉项为零。因而 $|c_a|^2+|c_b|^2=1+O(\lambda^2)$，在所保留的一阶精度内归一。
+\item 定义
+\[
+\phi_j(t)=\frac{1}{\hbar}\int_0^tH'_{jj}(s)\dd s,
+\qquad d_j(t)=\ee^{\ii\phi_j(t)}c_j(t).
+\]
+求导时 $\dot\phi_j$ 正好抵消对角项，得到
+\[
+\begin{aligned}
+\dot d_a&=-\frac{\ii}{\hbar}H'_{ab}(t)
+\ee^{-\ii[\omega_0t+\phi_b(t)-\phi_a(t)]}d_b,\\
+\dot d_b&=-\frac{\ii}{\hbar}H'_{ba}(t)
+\ee^{\ii[\omega_0t+\phi_b(t)-\phi_a(t)]}d_a.
+\end{aligned}
+\]
+两个方程只含互为共轭的非对角耦合。
+\item 在新变量中作一阶非对角耦合近似，有
+\[
+d_a\simeq1,\qquad
+d_b\simeq-\frac{\ii}{\hbar}\int_0^tH'_{ba}(s)
+\ee^{\ii[\omega_0s+\phi_b(s)-\phi_a(s)]}\dd s.
+\]
+变回原变量，
+\[
+\begin{aligned}
+c_a&\simeq\ee^{-\ii\phi_a(t)},\\
+c_b&\simeq-\frac{\ii}{\hbar}\ee^{-\ii\phi_b(t)}
+\int_0^tH'_{ba}(s)\ee^{\ii\omega_0s+\ii\phi_b(s)-\ii\phi_a(s)}\dd s.
+\end{aligned}
+\]
+若所有 $H'$ 元素均按同一小参数展开，$\phi_j=O(\lambda)$。第一式展开为 $1-\ii\phi_a$；第二式中的额外相位只产生二阶以上项，故严格取到一阶便与 (a) 一致。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$t$ 为时间。以 $H_0\ket{j}=E_j\ket{j}$（$j=a,b$）的正交归一本征基写态 $\ket{\psi(t)}=\sum_{j=a,b}c_j(t)\ee^{-\ii E_jt/\hbar}\ket{j}$；$c_j$ 是无量纲相互作用绘景振幅，$H'_{ij}=\mel{i}{H'}{j}$。
+取正交归一本征基、实能量 $E_a,E_b$ 和 $t\ge0$，各扰动矩阵元在有限时间区间可积；微扰阶数按统一耦合因子计数。
+
+以 $a,b\in\mathbb{C}$ 为初始振幅常数。对一般归一化初始条件 $c_a(0)=a$、$c_b(0)=b$、$|a|^2+|b|^2=1$，求下列二能级方程的二阶微扰解。矩阵元允许含时，并满足 $H'_{ba}=(H'_{ab})^*$。
+
+二能级相互作用绘景方程为\[
 \begin{aligned}\dot c_a&=-(\ii/\hbar)H'_{ab}\ee^{-\ii\omega_0t}c_b,\\\dot c_b&=-(\ii/\hbar)H'_{ba}\ee^{\ii\omega_0t}c_a,\\\omega_0&=(E_b-E_a)/\hbar.\end{aligned}\]
 
 \begin{solution}
-(a) 保留对角元时,一阶近似为
+记 $\Omega(t)=H'_{ab}(t)\ee^{-\ii\omega_0t}/\hbar$，另一耦合为 $\Omega^*(t)$。
+积分方程为
 \[
-c_a(t)=1-{\ii\over\hbar}H'_{aa}t,
-\qquad
-c_b(t)=-{\ii\over\hbar}H'_{ba}\int_0^t \ee^{\ii\omega_0t'}\dd t'.
+\begin{aligned}
+c_a(t)&=a-\ii\int_0^t\Omega(t_1)c_b(t_1)\dd t_1,\\
+c_b(t)&=b-\ii\int_0^t\Omega^*(t_1)c_a(t_1)\dd t_1.
+\end{aligned}
 \]
-于是 $|c_a|^2+|c_b|^2=1+O(H'^2)$,在一阶精度内归一。
-
-(b) 保留对角元后,相互作用绘景方程变为
+先代入零阶常数 $a,b$，再把一阶结果代回。定义
 \[
-\dot c_a=-{\ii\over\hbar}\big(H'_{aa}c_a+H'_{ab}\ee^{-\ii\omega_0t}c_b\big),\qquad
-\dot c_b=-{\ii\over\hbar}\big(H'_{bb}c_b+H'_{ba}\ee^{\ii\omega_0t}c_a\big).
+J(t)=\int_0^t\Omega(t_1)\dd t_1,\qquad
+K(t)=\int_0^t\dd t_1\int_0^{t_1}\dd t_2\,
+\Omega(t_1)\Omega^*(t_2).
 \]
-做相位变换以吸收对角项。定义
+以无量纲形式参数 $\lambda$ 标记耦合阶数，则二阶解为
 \[
-d_a=c_a \ee^{\ii H'_{aa}t/\hbar},\qquad
-d_b=c_b \ee^{\ii H'_{bb}t/\hbar}.
+\boxed{\begin{aligned}
+c_a(t)&=a-\ii bJ(t)-aK(t)+O(\lambda^3),\\
+c_b(t)&=b-\ii aJ^*(t)-bK^*(t)+O(\lambda^3).
+\end{aligned}}
 \]
-求导:
-\[
-\begin{aligned}\dot d_a={}&\dot c_a \ee^{\ii H'_{aa}t/\hbar}+{\ii H'_{aa}\over\hbar}c_a \ee^{\ii H'_{aa}t/\hbar}\\={}&-{\ii\over\hbar}\big(H'_{aa}c_a+H'_{ab}\ee^{-\ii\omega_0t}c_b\big)\ee^{\ii H'_{aa}t/\hbar}\\&+{\ii H'_{aa}\over\hbar}c_a \ee^{\ii H'_{aa}t/\hbar}\\={}&-{\ii\over\hbar}H'_{ab}\ee^{-\ii\omega_0t}\ee^{\ii H'_{aa}t/\hbar}c_b.\end{aligned}
-\]
-利用 $c_b=d_b \ee^{-\ii H'_{bb}t/\hbar}$,得
-\[
-\dot d_a=-{\ii\over\hbar}H'_{ab}\ee^{-\ii\omega_0t+\ii(H'_{aa}-H'_{bb})t/\hbar}d_b
-=-{\ii\over\hbar}H'_{ab}\ee^{-\ii\tilde\omega_0 t}d_b,
-\]
-其中 $\tilde\omega_0=\omega_0+(H'_{bb}-H'_{aa})/\hbar$。类似可得
-\[
-\dot d_b=-{\ii\over\hbar}H'_{ba}\ee^{\ii\tilde\omega_0 t}d_a.
-\]
-这正是与式 (11.17) 同构的方程,但 $\omega_0$ 被替换为修正频率 $\tilde\omega_0$,且没有对角项。
-
-(c) 用 $d$ 变量做一阶微扰,得到 $d_a^{(1)}=1$、$d_b^{(1)}$ 的表达式,再通过逆变换 $c_i=d_i \ee^{-\ii H'_{\ii i}t/\hbar}$ 变回 $c$,展开到 $H'$ 一阶,与 (a) 完全一致。
 \end{solution}
 \end{question}
 
 \begin{question}
-对一般初始条件 $c_a(0)=a$、$c_b(0)=b$,用微扰理论求解方程 (11.17) 至二阶近似。
+$t$ 为时间。以 $H_0\ket{j}=E_j\ket{j}$（$j=a,b$）的正交归一本征基写态 $\ket{\psi(t)}=\sum_{j=a,b}c_j(t)\ee^{-\ii E_jt/\hbar}\ket{j}$；$c_j$ 是无量纲相互作用绘景振幅，$H'_{ij}=\mel{i}{H'}{j}$。
+基矢正交归一，$E_a,E_b$ 为实能量，$V\in\mathbb{C}$ 的单位为焦耳，$t\ge0$。
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (11.17):二能级相互作用绘景方程:}\[
-\begin{aligned}\dot c_a&=-(\ii/\hbar)H'_{ab}\ee^{-\ii\omega_0t}c_b,\\\dot c_b&=-(\ii/\hbar)H'_{ba}\ee^{\ii\omega_0t}c_a,\\\omega_0&=(E_b-E_a)/\hbar.\end{aligned}\]
-
+设二能级系统 $H_0\ket{a}=E_a\ket{a}$、$H_0\ket{b}=E_b\ket{b}$，常数微扰满足 $H'_{aa}=H'_{bb}=0$、$H'_{ab}=V$、$H'_{ba}=V^*$，初始相互作用绘景振幅为 $(1,0)$。求 $c_a(t),c_b(t)$ 至耦合二阶，并与该二能级系统的精确演化比较；记 $\omega_0=(E_b-E_a)/\hbar$。
 \begin{solution}
-把方程积分迭代。记
+用无量纲形式参数 $\lambda$ 标记 $V$ 的阶数。对 $\omega_0\ne0$，迭代中的积分为
 \[
-\Omega(t)={1\over\hbar}H'_{ab}\ee^{-\ii\omega_0t},
-\qquad
-\Omega^*(t)={1\over\hbar}H'_{ba}\ee^{\ii\omega_0t}.
+\begin{aligned}
+I_1&=\int_0^t\ee^{\ii\omega_0s}\dd s
+=\frac{\ee^{\ii\omega_0t}-1}{\ii\omega_0},\\
+I_2&=\int_0^t\dd t_1\int_0^{t_1}\dd t_2\,
+\ee^{-\ii\omega_0(t_1-t_2)}
+=-\frac{\ii t}{\omega_0}+\frac{1-\ee^{-\ii\omega_0t}}{\omega_0^2}.
+\end{aligned}
 \]
-则方程化为
+由 $c_b^{[1]}=-\ii V^*I_1/\hbar$、$c_a^{[2]}=-|V|^2I_2/\hbar^2$，得到
 \[
-\dot c_a=-\ii\Omega(t)c_b,\qquad
-\dot c_b=-\ii\Omega^*(t)c_a.
+\boxed{\begin{aligned}
+c_a(t)&=1+\frac{\ii|V|^2t}{\hbar^2\omega_0}
++\frac{|V|^2}{\hbar^2\omega_0^2}(\ee^{-\ii\omega_0t}-1)
++O(\lambda^4),\\
+c_b(t)&=-\frac{V^*}{\hbar\omega_0}(\ee^{\ii\omega_0t}-1)
++O(\lambda^3).
+\end{aligned}}
 \]
-对两边从 $0$ 到 $t$ 积分,得到积分方程组
+每次非对角耦合都翻转态标记，故 $c_a$ 仅含偶数阶、$c_b$ 仅含奇数阶。
+
+消去 $c_a$ 得
 \[
-c_a(t)=a-\ii\int_0^t\Omega(t_1)c_b(t_1)\dd t_1,
-\qquad
-c_b(t)=b-\ii\int_0^t\Omega^*(t_1)c_a(t_1)\dd t_1.
+\ddot c_b-\ii\omega_0\dot c_b+\frac{|V|^2}{\hbar^2}c_b=0.
 \]
-这个形式已隐含了迭代结构。零阶近似为 $c_a^{(0)}=a$、$c_b^{(0)}=b$。代入右侧得一阶近似:
+令 $\Omega=\sqrt{\omega_0^2/4+|V|^2/\hbar^2}$，特征根为
+$\ii\omega_0/2\pm\ii\Omega$。用 $c_b(0)=0$、$\dot c_b(0)=-\ii V^*/\hbar$ 得精确解
 \[
-c_a^{(1)}(t)=a-\ii b\int_0^t\Omega(t_1)\dd t_1,
-\qquad
-c_b^{(1)}(t)=b-\ii a\int_0^t\Omega^*(t_1)\dd t_1.
+\begin{aligned}
+c_a^{\mathrm{ex}}(t)&=\ee^{-\ii\omega_0t/2}
+\left(\cos\Omega t+\frac{\ii\omega_0}{2\Omega}\sin\Omega t\right),\\
+c_b^{\mathrm{ex}}(t)&=-\frac{\ii V^*}{\hbar\Omega}
+\ee^{\ii\omega_0t/2}\sin\Omega t.
+\end{aligned}
 \]
-再将一阶结果回代到右侧得到二阶近似。对 $c_a$ 而言,需将 $c_b\approx c_b^{(1)}$ 代入:
+对固定的非零 $\omega_0$，
+$\Omega=|\omega_0|/2+|V|^2/(\hbar^2|\omega_0|)+O(\lambda^4)$；
+将其代入上式并在固定 $t$ 下展开，即给出前面的二阶振幅。
+
+当 $\omega_0=0$ 时取可去奇点极限，得
 \[
-c_a^{(2)}(t)=a-\ii\int_0^t\Omega(t_1)\left[b-\ii a\int_0^{t_1}\Omega^*(t_2)\dd t_2\right]\dd t_1.
+c_a=1-\frac{|V|^2t^2}{2\hbar^2}+O(\lambda^4),
+\qquad c_b=-\frac{\ii V^*t}{\hbar}+O(\lambda^3),
 \]
-展开后即为
-\[
-c_a(t)=a-\ii b\int_0^t\Omega_1\dd t_1
--a\int_0^t\dd t_1\int_0^{t_1}\dd t_2\,\Omega_1\Omega_2^*+O(\Omega^3).
-\]
-同理,
-\[
-c_b(t)=b-\ii a\int_0^t\Omega_1^*\dd t_1
--b\int_0^t\dd t_1\int_0^{t_1}\dd t_2\,\Omega_1^*\Omega_2+O(\Omega^3),
-\]
-其中下标 $1,2$ 表示对应时间 $t_1,t_2$。这是含时微扰下的一般二阶解。注意二阶项中两时间变量先后有序($t_2<t_1$),反映了时间排序的要求。
+与精确余弦、正弦解的低阶展开相同，适用条件为 $|V|t/\hbar\ll1$。
+非退化的弱耦合区 $|V|\ll\hbar|\omega_0|$ 中，相位的二阶展开还要求
+$|V|^2t/(\hbar^2|\omega_0|)\ll1$。
 \end{solution}
 \end{question}
 
 \begin{question}
-计算习题 11.3 中 $c_a(t)$ 和 $c_b(t)$ 至二阶近似,并将结果同精确解比较。
-\begin{solution}
-习题 11.3 的精确概率为 Rabi 形式。这里从含时微扰方程出发逐阶展开。相互作用绘景方程为
-\[
-\dot c_a=-{\ii V\over\hbar}\ee^{-\ii\omega_0t}c_b,\qquad
-\dot c_b=-{\ii V^*\over\hbar}\ee^{\ii\omega_0t}c_a,
-\]
-初值 $c_a(0)=1$、$c_b(0)=0$。零阶解:$c_a^{(0)}=1$、$c_b^{(0)}=0$。
-
-一阶:将零阶解代入右端,对时间积分:
-\[
-c_a^{(1)}(t)=1,\qquad
-c_b^{(1)}(t)=-{\ii V^*\over\hbar}\int_0^t \ee^{\ii\omega_0t_1}\dd t_1
-=-{V^*\over\hbar\omega_0}\big(\ee^{\ii\omega_0t}-1\big).
-\]
-因此一阶跃迁概率为
-\[
-P_{a\to b}^{(1)}={4|V|^2\over\hbar^2\omega_0^2}\sin^2{\omega_0t\over2}.
-\]
-二阶:将 $c_a\approx c_a^{(1)}=1$ 和 $c_b\approx c_b^{(1)}$ 回代:
-\[
-c_a^{(2)}(t)=1-{\ii V\over\hbar}\int_0^t \ee^{-\ii\omega_0t_1}c_b^{(1)}(t_1)\dd t_1
-=1-{\ii V\over\hbar}\int_0^t \ee^{-\ii\omega_0t_1}\left[-{V^*\over\hbar\omega_0}(\ee^{\ii\omega_0t_1}-1)\right]\dd t_1
-\]
-\[
-=1+{\ii|V|^2\over\hbar^2\omega_0}\int_0^t\left(1-\ee^{-\ii\omega_0t_1}\right)\dd t_1
-=1+{\ii|V|^2\over\hbar^2\omega_0}t+{|V|^2\over\hbar^2\omega_0^2}(\ee^{-\ii\omega_0t}-1).
-\]
-因此
-\[
-c_a^{(2)}(t)=1+{\ii |V|^2t\over\hbar^2\omega_0}+{ |V|^2\over\hbar^2\omega_0^2}(\ee^{-\ii\omega_0t}-1),
-\]
-(整体相位约定可有差异)。$c_b$ 的二阶修正来自将 $c_a\approx c_a^{(1)}=1$ 代入二阶迭代,但 $c_b^{(1)}$ 已是一阶量,其零阶项 $c_a^{(0)}=1$ 已被使用;再下一阶将给出 $c_a$ 的二阶修正对 $c_b$ 的影响。展开精确 Rabi 解到 $|V|^2$ 阶可得到一致结果:
-\[
-P_{a\to b}^{(2)}={4|V|^2\over\hbar^2\omega_0^2}\sin^2{\omega_0t\over2},
-\]
-这正是微扰论在一阶给出的一致结果。
-\end{solution}
-\end{question}
-
-\begin{question}
-考虑二能级系统,其微扰矩阵元为
+$t$ 为时间。以 $H_0\ket{j}=E_j\ket{j}$（$j=a,b$）的正交归一本征基写态 $\ket{\psi(t)}=\sum_{j=a,b}c_j(t)\ee^{-\ii E_jt/\hbar}\ket{j}$；$c_j$ 是无量纲相互作用绘景振幅，$H'_{ij}=\mel{i}{H'}{j}$。
+考虑未扰能隙 $E_b-E_a=\hbar\omega_0>0$ 的二能级系统，其微扰矩阵元为
 \[
 H'_{ab}=H'_{ba}=\frac{\alpha}{\sqrt{\pi}\tau}\ee^{-(t/\tau)^2},\qquad H'_{aa}=H'_{bb}=0.
 \]
-其中 $\tau$ 和 $\alpha$ 是正常数。
+其中 $\tau>0$ 的单位为秒，$\alpha>0$ 的单位为 $\mathrm{J\,s}$，一阶微扰取 $\alpha/\hbar\ll1$。
 \begin{enumerate}
-\item 按照一阶微扰理论,若系统在 $t=-\infty$ 时处于 $a$ 态,求 $t=\infty$ 时发现状态 $b$ 的几率。
-\item 在 $\tau\to0$ 的极限下,$H'_{ab}=\alpha\delta(t)$。计算 (a) 的极限表达式,并与习题 11.4 比较。
+\item 按照一阶微扰理论,若系统在 $t=-\infty$ 时处于 $a$ 态,求 $t=\infty$ 时发现状态 $b$ 的概率。
+\item 在 $\tau\to0$ 的极限下,$H'_{ab}=\alpha\delta(t)$。计算 (a) 的极限表达式,并与 $\delta$ 脉冲的精确跃迁概率 $\sin^2(\alpha/\hbar)$ 比较。
 \item 考虑相反极限 $\omega_0\tau\gg1$,说明结果体现绝热定理。
 \end{enumerate}
 \begin{solution}
-一阶跃迁振幅
+\begin{enumerate}
+\item 一阶振幅由扰动在跃迁频率处的傅里叶分量决定：
 \[
-c_b(\infty)=-{\ii\over\hbar}\int_{-\infty}^{\infty}{\alpha\over\sqrt\pi\tau}\ee^{-(t/\tau)^2}\ee^{\ii\omega_0t}\dd t.
+c_b^{[1]}(\infty)=-\frac{\ii\alpha}{\sqrt\pi\tau\hbar}
+\int_{-\infty}^{\infty}\ee^{-t^2/\tau^2+\ii\omega_0t}\dd t.
 \]
-计算高斯型积分。被积函数 $\exp(-t^2/\tau^2+\ii\omega_0t)$,对指数配方法:
+令 $\nu\in\mathbb{R}$ 为角频率，定义
+$G(\nu)=\int_{-\infty}^\infty\ee^{-t^2/\tau^2+\ii\nu t}\dd t$。
+对 $\nu$ 求导，再用 $t\ee^{-t^2/\tau^2}=-(\tau^2/2)\partial_t\ee^{-t^2/\tau^2}$ 分部积分，边界项为零，得到
+$G'(\nu)=-(\tau^2\nu/2)G(\nu)$。
+由 $G(0)=\sqrt\pi\tau$，有 $G(\nu)=\sqrt\pi\tau\ee^{-\nu^2\tau^2/4}$。故
 \[
--{t^2\over\tau^2}+\ii\omega_0t
-=-{1\over\tau^2}\left(t^2-\ii\omega_0\tau^2 t\right)
-=-{1\over\tau^2}\left[\left(t-{\ii\omega_0\tau^2\over2}\right)^2+{\omega_0^2\tau^4\over4}\right]
-=-{1\over\tau^2}\left(t-{\ii\omega_0\tau^2\over2}\right)^2-{\omega_0^2\tau^2\over4}.
+\boxed{P_{a\to b}^{[1]}=\frac{\alpha^2}{\hbar^2}
+\ee^{-\omega_0^2\tau^2/2}}.
+\]
+这是概率的最低非零阶，误差为 $O((\alpha/\hbar)^4)$。
+\item $\tau\to0$ 时，$P^{[1]}\to\alpha^2/\hbar^2$。题给精确概率的弱脉冲展开为
+\[
+\sin^2(\alpha/\hbar)=\frac{\alpha^2}{\hbar^2}
++O((\alpha/\hbar)^4),
+\]
+故二者在所保留阶数内一致。
+\item 当 $\omega_0\tau\gg1$ 时，一阶结果受到指数抑制。固定正能隙下，扰动缓慢打开又关闭，系统在绝热极限回到原本征态并积累相位，与这一跃迁概率趋零的结果相符。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$t$ 为时间。以 $H_0\ket{j}=E_j\ket{j}$（$j=a,b$）的正交归一本征基写态 $\ket{\psi(t)}=\sum_{j=a,b}c_j(t)\ee^{-\ii E_jt/\hbar}\ket{j}$；$c_j$ 是无量纲相互作用绘景振幅，$H'_{ij}=\mel{i}{H'}{j}$。
+二能级系统满足 $E_b-E_a=\hbar\omega_0>0$，其微扰矩阵元为
+\[
+H'_{ab}(t)=V\cos\omega t,\qquad H'_{ba}(t)=V^*\cos\omega t,
+\qquad H'_{aa}=H'_{bb}=0,\qquad\omega>0.
+\]
+其中 $V\in\mathbb{C}$ 的单位为焦耳，$t\ge0$。初始相互作用绘景振幅为 $c_a(0)=1,c_b(0)=0$。给出完整余弦驱动的精确解（可用收敛级数表示），再求旋波近似下的解析解，与一阶微扰跃迁概率比较，并说明两种近似各自的适用条件。
+\begin{solution}
+去掉平均能量的整体相位后，薛定谔绘景的二分量 $\mathbf{f}$ 满足
+\[
+\ii\dot{\mathbf{f}}=[D+W\cos\omega t]\mathbf{f},
+\quad D=\begin{pmatrix}-\omega_0/2&0\\0&\omega_0/2\end{pmatrix},
+\quad W=\frac{1}{\hbar}\begin{pmatrix}0&V\\V^*&0\end{pmatrix}.
+\]
+将完整矩阵方程在 $t=0$ 展开，设
+\[
+\mathbf{f}(t)=\sum_{n=0}^\infty\mathbf{v}_nt^n,
+\qquad \mathbf{v}_0=\binom10,
+\]
+\[
+\boxed{\mathbf{v}_{n+1}=-\frac{\ii}{n+1}
+\left[D\mathbf{v}_n+
+W\sum_{m=0}^{\lfloor n/2\rfloor}
+\frac{(-1)^m\omega^{2m}}{(2m)!}\mathbf{v}_{n-2m}\right]}.
+\]
+递推式由比较 $t^n$ 系数得到。在任意复时间圆盘 $|t|\le R_t$ 上，系数矩阵的范数有有限上界 $M_{R_t}$；积分方程逐次迭代的第 $j$ 项至多为 $(M_{R_t}R_t)^j/j!$。故其和在每个圆盘上一致收敛，是整函数；上述 Taylor 级数因而对任意有限时间收敛。相互作用绘景振幅为
+$c_a=\ee^{-\ii\omega_0t/2}f_a$、$c_b=\ee^{\ii\omega_0t/2}f_b$，精确跃迁概率为 $|f_b(t)|^2$。
+
+在近共振情形，令 $\delta=\omega_0-\omega$、$\Omega=|V|/\hbar$。将
+\[
+\dot c_b=-\frac{\ii V^*}{2\hbar}
+\left[\ee^{\ii\delta t}+\ee^{\ii(\omega_0+\omega)t}\right]c_a
+\]
+中的快速反旋项略去，并对 $c_a$ 的共轭方程作相同处理。令
+\[
+\mathbf{d}=\binom{\ee^{\ii\delta t/2}c_a}{\ee^{-\ii\delta t/2}c_b},
+\qquad
+H_{\mathrm{eff}}=\frac{1}{2}\begin{pmatrix}-\hbar\delta&V\\V^*&\hbar\delta\end{pmatrix}.
+\]
+则 $\ii\hbar\dot{\mathbf{d}}=H_{\mathrm{eff}}\mathbf{d}$。
+以 $I$ 为 $2\times2$ 单位矩阵，记 $R=\sqrt{\delta^2+\Omega^2}$，矩阵乘法给出
+$H_{\mathrm{eff}}^2=\hbar^2R^2I/4$，所以指数中的偶、奇次幂分别求和为
+\[
+\ee^{-\ii H_{\mathrm{eff}}t/\hbar}
+=I\cos\frac{Rt}{2}-\frac{2\ii H_{\mathrm{eff}}}{\hbar R}\sin\frac{Rt}{2}.
+\]
+作用于初值 $(1,0)^{\mathsf T}$ 并变回 $c_a,c_b$，得到
+\[
+\begin{aligned}
+c_a^{\mathrm{RWA}}&=\ee^{-\ii\delta t/2}
+\left[\cos\frac{Rt}{2}+\frac{\ii\delta}{R}\sin\frac{Rt}{2}\right],\\
+c_b^{\mathrm{RWA}}&=-\frac{\ii V^*}{\hbar R}
+\ee^{\ii\delta t/2}\sin\frac{Rt}{2},
+\end{aligned}
+\]
+\[
+\boxed{P^{\mathrm{RWA}}_{a\to b}
+=\frac{\Omega^2}{\Omega^2+\delta^2}
+\sin^2\left(\frac{\sqrt{\Omega^2+\delta^2}}{2}t\right)}.
+\]
+$R=0$ 时取连续极限，得到 $c_a=1$、$c_b=0$。
+
+完整微扰的一阶振幅则为
+\[
+\boxed{c_b^{[1]}=-\frac{V^*}{2\hbar}
+\left[\frac{\ee^{\ii\delta t}-1}{\delta}
++\frac{\ee^{\ii(\omega_0+\omega)t}-1}{\omega_0+\omega}\right]},
+\]
+其中 $\delta=0$ 时按 $(\ee^{\ii xt}-1)/x\to\ii t$ 取极限，完整的一阶微扰概率为 $|c_b^{[1]}|^2$。若也略去反旋项，其最低非零阶概率为
+\[
+P^{[1]}_{\mathrm{RWA}}=\Omega^2\frac{\sin^2(\delta t/2)}{\delta^2},
+\]
+在共振时化为 $\Omega^2t^2/4$，与拉比解在固定时间、弱耦合下的最低阶一致。
+一阶微扰对完整余弦驱动的一个充分条件是 $\Omega t\ll1$；它可由 $\int_0^t\|H'(s)\|\dd s/\hbar\le\Omega t$ 控制。仅有某一时刻的跃迁概率小，并不足以保证长时间微扰展开准确。
+
+旋波近似要求 $|\delta|,\Omega\ll\omega_0+\omega$，适用于快速周期平均后的慢动力学。它不能给出极短时间概率的正确首项：当 $t\ll1/(\omega_0+\omega)$，完整余弦驱动给出 $P=\Omega^2t^2+O(t^4)$，而旋波式为 $\Omega^2t^2/4+O(t^4)$。若还要求相位误差小，须控制反旋项频移的积累，例如 $t\Omega^2/(\omega_0+\omega)\ll1$。
+\end{solution}
+\end{question}
+
+\begin{question}
+$\delta(x)$ 为对角频率变量 $x$ 的 Dirac 分布，满足 $\int\delta(x)\dd x=1$，因而其单位为秒；$K_T$ 是题给的归一化核。
+令 $x\in\mathbb{R}$ 表示角频率差，单位为 $\mathrm{s^{-1}}$。对简谐扰动持续时间 $T>0$，证明归一化函数 $2\sin^2(xT/2)/(\pi Tx^2)$ 在 $T\to\infty$ 时以分布意义趋于 $\delta(x)$，并说明这一极限用于跃迁概率积分的条件。
+\begin{solution}
+对 $T>0$ 定义
+\[
+K_T(x)=\frac{2}{\pi T}\frac{\sin^2(xT/2)}{x^2}
+=\frac{1}{2\pi T}\left|\int_0^T\ee^{\ii xt}\dd t\right|^2.
+\]
+该核非负。为求其积分，取无量纲变量 $u,b,\eta$，对 $\eta>0$、$b\ge0$ 定义
+\[
+J_\eta(b)=\int_0^\infty\ee^{-\eta u}\frac{\sin(bu)}{u}\dd u.
+\]
+对 $b$ 求导，指数积分给出
+$J_\eta'(b)=\int_0^\infty\ee^{-\eta u}\cos(bu)\dd u=\eta/(\eta^2+b^2)$。
+结合 $J_\eta(0)=0$，得到 $J_\eta(b)=\arctan(b/\eta)$。
+再利用 $\sin^2u=(1-\cos2u)/2$ 对 $b$ 积分，
+\[
+\int_0^\infty\ee^{-\eta u}\frac{\sin^2u}{u^2}\dd u
+=\frac{1}{2}\int_0^2J_\eta(b)\dd b\longrightarrow\frac{\pi}{2}.
+\]
+左侧在 $\eta\downarrow0$ 时单调趋于不带阻尼的积分，故
+$\int_{-\infty}^\infty(\sin u/u)^2\dd u=\pi$。换元 $u=xT/2$ 即得 $\int K_T(x)\dd x=1$。
+
+对任意连续有界的检验函数 $F(x)$，换元 $u=xT/2$ 得
+\[
+\int_{-\infty}^\infty K_T(x)F(x)\dd x
+=\frac{1}{\pi}\int_{-\infty}^\infty
+\frac{\sin^2u}{u^2}F(2u/T)\dd u\longrightarrow F(0),
+\]
+其中用可积函数 $(\sin u/u)^2$ 控制积分。因此在分布意义下
+\[
+\boxed{\lim_{T\to\infty}\frac{2}{\pi T}
+\frac{\sin^2(xT/2)}{x^2}=\delta(x)}.
+\]
+它不是逐点函数极限。用于连续末态积分时，可以将长时间的
+$\sin^2[(\omega-\omega_0)T/2]/(\omega-\omega_0)^2$ 替换为
+$(\pi T/2)\delta(\omega-\omega_0)$，前提是末态可近似为连续谱、其余谱权重在共振点连续且在宽度约 $1/T$ 内变化缓慢，积分尾部可控，并且初态耗尽仍可忽略；$\omega_0$ 为共振角频率，$\omega$ 为待积分的末态角频率。
+\end{solution}
+\end{question}
+
+\begin{question}
+$H_0$ 为未扰哈密顿量，$E_i$ 是初态能量，$\ket{f}$ 为能量 $E_f$ 的末态；$t\ge0$ 为扰动持续时间，$V_{fi}=\mel{f}{V}{i}$，$c_f^{[1]}$ 是一阶相互作用绘景振幅，$P_f=|c_f^{[1]}|^2$。连续谱先由归一化箱中离散态取极限。
+设弱扰动为 $H'(t)=V\ee^{-\ii\omega t}+V^\dagger\ee^{\ii\omega t}$，$\omega>0$。$V$ 为具有能量量纲的算符，系统从归一化束缚初态 $\ket{i}$ 吸收能量并跃迁到平滑连续谱，证明总吸收跃迁率可由费米黄金规则给出，说明态密度因子的来源及所需时间范围。
+\begin{solution}
+对 $E_f\simeq E_i+\hbar\omega$ 的末态保留吸收分量。把态展开为 $\sum_f c_f(t)\ee^{-\ii E_ft/\hbar}\ket{f}$，薛定谔方程给出 $\dot c_f=-(\ii/\hbar)\sum_j H'_{fj}\ee^{\ii(E_f-E_j)t/\hbar}c_j$；用零阶振幅 $c_j=\delta_{ji}$（$\delta_{ji}$ 为 Kronecker 符号）代入，得到一阶吸收振幅
+\[
+c_f^{[1]}(t)=-\frac{\ii V_{fi}}{\hbar}\int_0^t
+\ee^{\ii(\omega_{fi}-\omega)s}\dd s,
+\qquad \omega_{fi}=\frac{E_f-E_i}{\hbar}.
 \]
 因此
 \[
-\int_{-\infty}^{\infty}\ee^{-t^2/\tau^2}\ee^{\ii\omega_0t}\dd t
-=\ee^{-\omega_0^2\tau^2/4}\int_{-\infty}^{\infty}
-\exp\left[-{1\over\tau^2}\left(t-{\ii\omega_0\tau^2\over2}\right)^2\right]\dd t
-=\ee^{-\omega_0^2\tau^2/4}\cdot\sqrt\pi\,\tau.
+\frac{P_f(t)}{t}=\frac{4|V_{fi}|^2}{\hbar^2t}
+\frac{\sin^2[(\omega_{fi}-\omega)t/2]}{(\omega_{fi}-\omega)^2}
+\longrightarrow\frac{2\pi}{\hbar}|V_{fi}|^2
+\delta(E_f-E_i-\hbar\omega),
 \]
-乘以归一化因子 $1/(\sqrt\pi\tau)$ 后得
+其中用了 $2\sin^2(xt/2)/(\pi tx^2)\to\delta(x)$ 的分布极限及
+$\delta[(E_f-E_i-\hbar\omega)/\hbar]=\hbar\delta(E_f-E_i-\hbar\omega)$。
+
+以 $\nu$ 标记独立的连续谱通道，$\rho_\nu(E)\dd E$ 为能量区间 $\dd E$ 内的末态数。
+记共振能量 $E_*=E_i+\hbar\omega$。对末态求和，并在谱权重光滑时计算 $\delta$ 积分，得
 \[
-\int_{-\infty}^{\infty}{1\over\sqrt\pi\tau}\ee^{-(t/\tau)^2}\ee^{\ii\omega_0t}\dd t=\ee^{-\omega_0^2\tau^2/4}.
+\begin{aligned}
+W_i&=\frac{2\pi}{\hbar}\sum_\nu\int
+\rho_\nu(E)|V_{E\nu,i}|^2\delta(E-E_*)\dd E\\
+&=\frac{2\pi}{\hbar}\sum_\nu
+\rho_\nu(E_*)|V_{E_*\nu,i}|^2.
+\end{aligned}
 \]
-所以跃迁概率为
+态密度来自 $\sum_f\to\sum_\nu\int\rho_\nu(E)\dd E$，包括所有尚未在矩阵元中求和的末态简并。若矩阵元本身已采用能量归一化连续态，态密度可能已吸收入定义，不能重复乘入。
+
+若谱权重在能量尺度 $\Delta E$ 上显著变化，分布极限要求 $t\gg\hbar/\Delta E$；分开吸收与反旋分量还需 $t\gg1/\omega$，而一阶概率要求 $W_it\ll1$。因此取时间区间
 \[
-\boxed{P_{a\to b}^{(1)}={\alpha^2\over\hbar^2}\ee^{-\omega_0^2\tau^2/2}.}
+\max\!\left(\frac{\hbar}{\Delta E},\frac{1}{\omega}\right)\ll t\ll\frac{1}{W_i}.
 \]
-当 $\tau\to0$,高斯脉冲趋于 $\delta$ 函数,$\ee^{-\omega_0^2\tau^2/2}\to1$,得 $P\to\alpha^2/\hbar^2$,这正是习题 11.4 结果 $\sin^2(\alpha/\hbar)$ 在弱耦合 $\alpha/\hbar\ll1$ 时的展开首项。若 $\omega_0\tau\gg1$,指数抑制 $\exp(-\omega_0^2\tau^2/2)\to0$,说明缓慢扰动不能有效激发非简并系统,符合绝热定理。
+若在有限盒中近似连续谱，还须 $t\ll\hbar/\delta E$，以免分辨出末态的离散能级间隔 $\delta E$。弱耦合与平滑连续谱使这些时间条件可以同时满足。
 \end{solution}
 \end{question}
 
 \begin{question}
-求解正弦微扰情形的二能级系统的精确解,并将跃迁几率与一阶微扰理论结果相比较。讨论旋波近似及其适用条件。
+$t\ge0$ 是从激发态制备起算的时间，$P(t)$ 为存活概率，$\tau$ 为平均寿命，$c(t)$ 为存活振幅；$E$ 为谱中的能量变量。发射率 $A$ 的单位为 $\mathrm{s^{-1}}$；FWHM 与 HWHM 分别表示谱峰的半高全宽与半高半宽。
+在弱耦合、平滑辐射连续谱且可忽略记忆效应的近似下，设总自发发射率为常数 $A>0$，辐射引起的实能量位移也取为常数并计入 $E_0$。推导激发态的指数衰减律、平均寿命与共振附近能级宽度的关系。
 \begin{solution}
-正弦微扰可写成 $H'(t)=V\cos\omega t$,其中 $V$ 为不含时算符。在薛定谔绘景中,微扰矩阵元
+在小时间间隔 $\Delta t$ 内，恒定发射率给出
 \[
-H'_{ba}(t)=\langle b|V|a\rangle\cos\omega t
-=V_{ba}\cos\omega t={V_{ba}\over2}\left(\ee^{\ii\omega t}+\ee^{-\ii\omega t}\right).
+P(t+\Delta t)=P(t)[1-A\Delta t+o(\Delta t)],
+\qquad \dot P=-AP.
 \]
-相互作用绘景方程为
+由 $P(0)=1$，得到 $P(t)=\ee^{-At}$。衰变时刻的概率密度为
+$p_{\mathrm{d}}(t)=-\dot P(t)=A\ee^{-At}$，故平均寿命为
 \[
-\dot c_a=-{\ii\over\hbar}H'_{ab}\ee^{-\ii\omega_0t}c_b,\qquad
-\dot c_b=-{\ii\over\hbar}H'_{ba}\ee^{\ii\omega_0t}c_a,
+\tau=\int_0^\infty t p_{\mathrm{d}}(t)\dd t
+=\int_0^\infty P(t)\dd t=\frac{1}{A}.
 \]
-其中 $\omega_0=(E_b-E_a)/\hbar$。代入余弦微扰的具体形式:
+取题给的恒定能量 $E_0$，存活振幅为
 \[
-\dot c_a=-{\ii V_{ab}\over2\hbar}\left(\ee^{\ii\omega t}+\ee^{-\ii\omega t}\right)\ee^{-\ii\omega_0t}c_b
-=-{\ii V_{ab}\over2\hbar}\left[\ee^{-\ii(\omega_0-\omega)t}+\ee^{-\ii(\omega_0+\omega)t}\right]c_b,
+c(t)=\ee^{-\ii E_0t/\hbar}\ee^{-t/(2\tau)},\qquad t\ge0.
 \]
+对衰减信号作 Fourier 变换，
 \[
-\dot c_b=-{\ii V_{ba}\over2\hbar}\left(\ee^{\ii\omega t}+\ee^{-\ii\omega t}\right)\ee^{\ii\omega_0t}c_a
-=-{\ii V_{ba}\over2\hbar}\left[\ee^{\ii(\omega_0-\omega)t}+\ee^{\ii(\omega_0+\omega)t}\right]c_a.
+\int_0^\infty c(t)\ee^{\ii Et/\hbar}\dd t
+=\frac{1}{1/(2\tau)-\ii(E-E_0)/\hbar}.
 \]
-其中 $\ee^{\pm\ii(\omega_0-\omega)t}$ 项在 $\omega\approx\omega_0$ 时缓慢变化(称为旋波项),而 $\ee^{\pm\ii(\omega_0+\omega)t}$ 项随 $(\omega_0+\omega)$ 快速振荡(称为反旋项)。旋波近似忽略反旋项,则方程简化为
+其模平方在共振附近为 Lorentz 线型，半高点满足
+$|E-E_0|=\hbar/(2\tau)$。所以
 \[
-\dot c_a=-{\ii V_{ab}\over2\hbar}\ee^{-\ii(\omega_0-\omega)t}c_b,\qquad
-\dot c_b=-{\ii V_{ba}\over2\hbar}\ee^{\ii(\omega_0-\omega)t}c_a.
+\boxed{\Gamma_E^{\mathrm{FWHM}}=\frac{\hbar}{\tau}=\hbar A},
+\qquad \Gamma_E^{\mathrm{HWHM}}=\frac{\hbar}{2\tau}.
 \]
-定义失谐 $\Delta=\omega-\omega_0$ 和 Rabi 频率 $\Omega=|V_{ba}|/\hbar$,并取 $V_{ab}=V_{ba}^*$,则方程化为
-\[
-\dot c_a=-{\ii\Omega\over2}\ee^{\ii\Delta t}c_b,\qquad
-\dot c_b=-{\ii\Omega\over2}\ee^{-\ii\Delta t}c_a.
-\]
-对第二式求导:
-\[
-\ddot c_b=-{\ii\Omega\over2}\left(-\ii\Delta \ee^{-\ii\Delta t}c_a+\ee^{-\ii\Delta t}\dot c_a\right).
-\]
-代入 $\dot c_a$ 的表达式:
-\[
-\ddot c_b=-{\ii\Omega\over2}\left[-\ii\Delta \ee^{-\ii\Delta t}c_a
-+\ee^{-\ii\Delta t}\left(-{\ii\Omega\over2}\ee^{\ii\Delta t}c_b\right)\right]
-=-{\Delta\Omega\over2}\ee^{-\ii\Delta t}c_a-{\Omega^2\over4}c_b.
-\]
-而第一项 $-{\Delta\Omega\over2}\ee^{-\ii\Delta t}c_a=-\ii\Delta\dot c_b$,故
-\[
-\ddot c_b=-\ii\Delta\dot c_b-{\Omega^2\over4}c_b.
-\]
-这是常系数二阶微分方程。设 $c_b=\ee^{rt}$,特征方程为
-\[
-r^2+\ii\Delta r+{\Omega^2\over4}=0,
-\]
-解为
-\[
-r_\pm={-\ii\Delta\pm\sqrt{-\Delta^2-\Omega^2}\over2}
-=-{\ii\Delta\over2}\pm{\ii\over2}\sqrt{\Delta^2+\Omega^2}.
-\]
-定义有效 Rabi 频率 $\Omega_R={1\over2}\sqrt{\Omega^2+\Delta^2}$,一般解为
-\[
-c_b(t)=\ee^{-\ii\Delta t/2}\left(A \ee^{\ii\Omega_R t}+B \ee^{-\ii\Omega_R t}\right).
-\]
-取初值 $c_a(0)=1$、$c_b(0)=0$,得 $A+B=0$;由 $\dot c_b(0)=-\ii\Omega/2$ 得 $-\ii\Delta(A+B)/2+\ii\Omega_R(A-B)=-\ii\Omega/2$,解得 $A=-B=\Omega/(4\Omega_R)$。因此
-\[
-c_b(t)={\ii\Omega\over2\Omega_R}\ee^{-\ii\Delta t/2}\sin(\Omega_R t).
-\]
-跃迁概率为
-\[
-\boxed{P_{a\to b}(t)=|c_b(t)|^2={\Omega^2/4\over\Omega_R^2}\sin^2(\Omega_R t)
-={\Omega^2\over\Omega^2+\Delta^2}
-\sin^2\left({1\over2}\sqrt{\Omega^2+\Delta^2}\,t\right).}
-\]
-一阶微扰对应短时或弱耦合极限,将 $\sin^2(\Omega_R t)\approx\Omega_R^2 t^2$ 展开即得一阶结果:
-\[
-P_{a\to b}^{(1)}(t)={\Omega^2 t^2\over4}.
-\]
-旋波近似要求 $|\Delta|,\Omega\ll\omega+\omega_0$,即反旋项在一个振荡周期内平均为零,否则需要保留完整方程。
 \end{solution}
 \end{question}
 
 \begin{question}
-作为对下述讨论的一种预备,证明对简谐扰动在长时间极限下可用 $\sin^2 x/x^2$ 型函数表示近似 $\delta$ 函数。
+$\mathbf{r}=(x,y,z)$ 为电子相对核的位置，$r=|\mathbf{r}|$，$(\theta,\phi)$ 是以 $z$ 轴为极轴的球角，$\dd\Omega=\sin\theta\dd\theta\dd\phi$；$\hat{\mathbf{x}},\hat{\mathbf{y}},\hat{\mathbf{z}}$ 为正交单位矢量。$R_{n\ell}$ 是归一化径向函数，$Y_{\ell m}$ 是满足 $\int|Y_{\ell m}|^2\dd\Omega=1$ 的 Condon--Shortley 相位球谐函数，$n$ 标记径向能级。$\mathbf{L}=\mathbf{r}\times(-\ii\hbar\nabla)$ 为轨道角动量，$L_\pm=L_x\pm\ii L_y$；$\Delta$ 表示末态量子数减去初态量子数，撇号标记末态。
+在中心场单电子态 $\ket{n\ell m}$ 中忽略自旋，$\ell=0,1,\ldots$、$m=-\ell,\ldots,\ell$，以 $z$ 为量子化轴，证明电偶极跃迁的选择定则；特别地，求出 $\Delta \ell$ 与 $\Delta m$ 的限制。
 \begin{solution}
-恒等式
+在电偶极近似下，空间因子 $\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$ 取为 $1$，跃迁由 $\mel{n'\ell'm'}{\mathbf{r}}{n\ell m}$ 决定。定义球分量
 \[
-\lim_{T\to\infty}{\sin^2(xT/2)\over\pi T x^2/2}=\delta(x)
+r_0=z,\qquad r_{+1}=-\frac{x+\ii y}{\sqrt2},\qquad
+r_{-1}=\frac{x-\ii y}{\sqrt2},
 \]
-可由检验函数积分证明:令 $u=xT/2$,则
+这里 $q=0,\pm1$ 为球分量指标，则 $r_q=r\sqrt{4\pi/3}\,Y_{1q}$。矩阵元为径向积分与
 \[
-\int_{-\infty}^{\infty}{\sin^2(xT/2)\over x^2}F(x)\dd x
-={T\over2}\int_{-\infty}^{\infty}{\sin^2u\over u^2}F(2u/T)\dd u
-\to {\pi T\over2}F(0).
+\sqrt{\frac{4\pi}{3}}\int Y_{\ell'm'}^*Y_{1q}Y_{\ell m}\dd\Omega
 \]
-因此长时间跃迁概率中的 $\sin^2[(\omega-
-\omega_0)T/2]/(
-\omega-
-\omega_0)^2$ 可替换为与时间成正比的 $\delta(\omega-
-\omega_0)$。
+的乘积。方位角积分首先要求 $-m'+q+m=0$，即 $\Delta m=q$。
+
+对 $q=0$，球谐函数的递推关系给出
+\[
+\cos\theta\,Y_{\ell m}=A_{\ell m}Y_{\ell+1,m}
++B_{\ell m}Y_{\ell-1,m},
+\]
+\[
+ A_{\ell m}=\sqrt{\frac{(\ell+1)^2-m^2}{(2\ell+1)(2\ell+3)}},
+ \qquad
+ B_{\ell m}=\sqrt{\frac{\ell^2-m^2}{(2\ell-1)(2\ell+1)}}.
+\]
+$\ell=0$ 时第二项不存在。正交性说明 $r_0=r\cos\theta$ 仅连接 $\ell'=\ell\pm1$。
+由 $[L_j,r_k]=\ii\hbar\sum_l\epsilon_{jkl}r_l$（$\epsilon_{jkl}$ 为右手坐标中的 Levi--Civita 符号）得到 $[L_\pm,r_0]=\sqrt2\hbar r_{\pm1}$：$L_\pm$ 只改变 $m$，不改变 $\ell$，所以 $r_{\pm1}$ 也只能连接这两个轨道角动量值，同时使 $m$ 分别增加或减少 $1$。
+因此
+\[
+\Delta\ell=\pm1,\qquad\Delta m=0,\pm1.
+\]
+对只含 $r_q$ 的扰动，须进一步固定 $\Delta m=q$。这些是非零的必要条件，径向积分或其他对称性仍可能使满足条件的特定矩阵元为零。
 \end{solution}
 \end{question}
 
 \begin{question}
-若系统从一个束缚态跃迁到连续态,证明总跃迁率可由费米黄金规则给出,并说明态密度因子的来源。
+$\mathbf{r}=(x,y,z)$ 为电子相对核的位置，$r=|\mathbf{r}|$，$(\theta,\phi)$ 是以 $z$ 轴为极轴的球角，$\dd\Omega=\sin\theta\dd\theta\dd\phi$；$\hat{\mathbf{x}},\hat{\mathbf{y}},\hat{\mathbf{z}}$ 为正交单位矢量。$R_{n\ell}$ 是归一化径向函数，$Y_{\ell m}$ 是满足 $\int|Y_{\ell m}|^2\dd\Omega=1$ 的 Condon--Shortley 相位球谐函数，$n$ 标记径向能级。$\ell=0,1$ 分别对应 $s,p$ 轨道，$m=-\ell,\ldots,\ell$ 为磁量子数；$e>0$ 为元电荷。径向函数为实，采用 $Y_{00}=1/\sqrt{4\pi}$、$Y_{10}=\sqrt{3/(4\pi)}\cos\theta$。
+忽略自旋、精细结构和核反冲，在电偶极近似下取 $z$ 为量子化轴。对氢原子的 $2p\to1s$ 跃迁，计算角向矩阵元,并确定辐射的角分布。
 \begin{solution}
-考虑简谐微扰 $H'(t)=V \ee^{-\ii\omega t}+V^\dagger \ee^{\ii\omega t}$,从初始束缚态 $|\ii\rangle$ 跃迁到连续态 $|f\rangle$。一阶振幅为
+令径向积分为 $R=\int_0^\infty R_{10}(r)R_{21}(r)r^3\dd r$。三个角向向量为
 \[
-c_f^{(1)}(t)=-{\ii\over\hbar}\int_0^t H'_{fi}(t')\ee^{\ii\omega_{fi}t'}\dd t'
-=-{\ii\over\hbar}V_{fi}\int_0^t \ee^{\ii(\omega_{fi}-\omega)t'}\dd t'
-=-{V_{fi}\over\hbar}{\ee^{\ii(\omega_{fi}-\omega)t}-1\over\omega_{fi}-\omega},
+\begin{aligned}
+\int Y_{00}^*\hat{\mathbf{r}}Y_{10}\dd\Omega&=\frac{\hat{\mathbf{z}}}{\sqrt3},\\
+\int Y_{00}^*\hat{\mathbf{r}}Y_{11}\dd\Omega&=-\frac{\hat{\mathbf{x}}+\ii\hat{\mathbf{y}}}{\sqrt6},\\
+\int Y_{00}^*\hat{\mathbf{r}}Y_{1,-1}\dd\Omega&=\frac{\hat{\mathbf{x}}-\ii\hat{\mathbf{y}}}{\sqrt6}.
+\end{aligned}
 \]
-其中 $\omega_{fi}=(E_f-E_i)/\hbar$,并假设只有共振项 $\ee^{-\ii\omega t}$ 起主导作用(旋波近似)。跃迁概率为
+第一式的 $z$ 分量为
+$\sqrt3(4\pi)^{-1}\int\cos^2\theta\dd\Omega=1/\sqrt3$；$m=1$ 时，$Y_{11}=-\sqrt{3/(8\pi)}\sin\theta\ee^{\ii\phi}$，所以
 \[
-P_f=|c_f^{(1)}(t)|^2={|V_{fi}|^2\over\hbar^2}
-\left|{\ee^{\ii(\omega_{fi}-\omega)t}-1\over\omega_{fi}-\omega}\right|^2
-={|V_{fi}|^2\over\hbar^2}
-{4\sin^2[(\omega_{fi}-\omega)t/2]\over(\omega_{fi}-\omega)^2}.
+\int Y_{00}^*\hat r_xY_{11}\dd\Omega
+=-\frac{\sqrt3}{4\sqrt2\pi}
+\left(\int_0^\pi\sin^3\theta\dd\theta\right)
+\left(\int_0^{2\pi}\cos\phi\ee^{\ii\phi}\dd\phi\right)
+=-\frac{1}{\sqrt6}.
 \]
-引入函数
-\[
-f_t(x)={\sin^2(xt/2)\over\pi t x^2/2},\qquad x=\omega_{fi}-\omega,
-\]
-则 $\lim_{t\to\infty}f_t(x)=\delta(x)$(习题11.10的结果)。于是长时间极限下
-\[
-P_f={2\pi t\over\hbar^2}|V_{fi}|^2\cdot{\sin^2[(\omega_{fi}-\omega)t/2]\over\pi t(\omega_{fi}-\omega)^2/2}
-\to{2\pi t\over\hbar^2}|V_{fi}|^2\,\delta(\omega_{fi}-\omega).
-\]
-对连续态,需要将所有可能的末态求和(积分)。末态能量在 $E_f$ 附近 $\dd E_f$ 范围内的态数为 $\rho(E_f)\dd E_f$,其中 $\rho(E_f)$ 为态密度。因此总跃迁概率为
-\[
-P_{\ii\to}(t)=\int P_f\rho(E_f)\dd E_f
-={2\pi t\over\hbar}\int|V_{fi}|^2\,\delta(E_f-E_i-\hbar\omega)\rho(E_f)\dd E_f.
-\]
-单位时间的跃迁率(跃迁概率除以 $t$)为
-\[
-W={P_{\ii\to}(t)\over t}
-={2\pi\over\hbar}\int|V_{fi}|^2\,\delta(E_f-E_i-\hbar\omega)\rho(E_f)\dd E_f.
-\]
-若矩阵元 $V_{fi}$ 和态密度 $\rho(E_f)$ 在共振能量附近变化平缓,可提出积分号:
-\[
-W={2\pi\over\hbar}|V_{fi}|^2\rho(E_f)\bigg|_{E_f=E_i+\hbar\omega}.
-\]
-这是费米黄金规则的标准形式:
-\[
-\boxed{W={2\pi\over\hbar}|V_{fi}|^2\rho(E_f).}
-\]
-态密度 $\rho(E)=\dd N/\dd E$ 来自把对离散末态 $\sum_f$ 改写为对连续能量的积分 $\int\rho(E_f)\dd E_f$。例如对三维自由粒子,$\rho(E)\propto\sqrt{E}$;对光子,$\rho(\omega)\propto\omega^2$。
-\end{solution}
-\end{question}
+这里两个积分分别为 $4/3$ 和 $\pi$；将 $\cos\phi$ 换成 $\sin\phi$，第二个积分为 $\ii\pi$，得到 $y$ 分量 $-\ii/\sqrt6$。
+$m=-1$ 的结果由 $Y_{1,-1}=-Y_{11}^*$ 得到，$z$ 分量则因方位角积分为零而消失。偶极矩阵元为上述向量乘以 $-eR$，三者的模平方均为 $e^2R^2/3$。
 
-\begin{question}
-激发态的有限寿命(lifetime)。在自发辐射近似中,推导指数衰减律与能级宽度之间的关系。
-\begin{solution}
-设激发态振幅以指数形式衰减:
+令 $\mathbf{d}=-e\mel{1s}{\mathbf{r}}{2p,m}$。对观察方向 $\hat{\mathbf{n}}$，两单位横向偏振 $\boldsymbol{\epsilon}_s$（$s=1,2$）与 $\hat{\mathbf{n}}$ 构成正交完备基；$j,k=x,y,z$ 为分量指标，$\delta_{jk}$ 为 Kronecker 符号，故 $\sum_s\epsilon_{s,j}\epsilon_{s,k}^*=\delta_{jk}-\hat n_j\hat n_k$。求和偏振后，角分布正比于
 \[
-c(t)=\ee^{-\ii E_0t/\hbar}\ee^{-t/(2\tau)}\Theta(t),
+\sum_s|\boldsymbol{\epsilon}_s^*\cdot\mathbf{d}|^2
+=|\mathbf{d}|^2-|\hat{\mathbf{n}}\cdot\mathbf{d}|^2.
 \]
-其中 $\Theta(t)$ 为阶跃函数,表示 $t<0$ 时系统处于激发态,$t>0$ 后按指数衰减。能量振幅通过对时间的傅里叶变换获得:
+以量子化轴为极轴、总辐射率记为 $A$，归一化结果为
 \[
-\tilde c(E)=\int_0^\infty c(t)\ee^{\ii Et/\hbar}\dd t
-=\int_0^\infty \ee^{-\ii E_0t/\hbar}\ee^{-t/(2\tau)}\ee^{\ii Et/\hbar}\dd t
-=\int_0^\infty \ee^{\ii(E-E_0)t/\hbar-t/(2\tau)}\dd t.
-\]
-计算该积分:
-\[
-\tilde c(E)=\int_0^\infty
-\exp\left[{\ii\over\hbar}(E-E_0)t-{t\over2\tau}\right]\dd t
-={1\over{1\over2\tau}-{\ii\over\hbar}(E-E_0)}
-={\hbar\over{\hbar\over2\tau}-\ii(E-E_0)}.
-\]
-能量分布的概率密度为
-\[
-|\tilde c(E)|^2={\hbar^2\over\left({\hbar\over2\tau}\right)^2+(E-E_0)^2}
-\propto{1\over(E-E_0)^2+(\hbar/2\tau)^2}.
-\]
-这是标准的洛伦兹线型。半高全宽(FWHM)由分母 $(E-E_0)^2+(\hbar/2\tau)^2$ 决定:当 $E-E_0=\pm\hbar/(2\tau)$ 时,$|\tilde c|^2$ 降至峰值一半。故半高半宽为
-\[
-\Delta E_{1/2}={\hbar\over2\tau},
-\]
-全宽
-\[
-\boxed{\Gamma={\hbar\over\tau}.}
-\]
-这便是能量-时间不确定性关系 $\Gamma\tau\sim\hbar$ 的体现。
-\end{solution}
-\end{question}
-
-\begin{question}
-证明原子与辐射场相互作用中电偶极近似的选择定则;特别地,求出 $\Delta \ell$ 与 $\Delta m$ 的限制。
-\begin{solution}
-电偶极相互作用矩阵元为 $\langle n'\ell' m'|\mathbf r|n\ell m\rangle$。将直角坐标 $\mathbf r=(x,y,z)$ 写成球张量形式:
-\[
-r_q = \begin{cases}
--\dfrac{x+\ii y}{\sqrt2} & (q=+1),\\[4pt]
-z & (q=0),\\[4pt]
-\dfrac{x-\ii y}{\sqrt2} & (q=-1).
+\frac{1}{A}\frac{\dd A}{\dd\Omega}=
+\begin{cases}
+\dfrac{3}{8\pi}\sin^2\theta,&m=0,\\[4pt]
+\dfrac{3}{16\pi}(1+\cos^2\theta),&m=\pm1.
 \end{cases}
 \]
-球谐函数的加法定理表明,$r_q$ 与 $Y_{1q}$ 成正比:
+两式的立体角积分均为 $1$；对三个 $m$ 态作等概率非相干平均，得到各向同性分布 $1/(4\pi)$。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{14\baselineskip}\fi
+\begin{question}
+取元电荷 $e=1.602176634\times10^{-19}\,\mathrm{C}$、约化 Planck 常量 $\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$、真空光速 $c=299792458\,\mathrm{m\,s^{-1}}$，电子与质子质量分别为 $m_e=9.1093837\times10^{-31}\,\mathrm{kg}$、$m_p=1.67262192369\times10^{-27}\,\mathrm{kg}$，真空介电常量 $\epsilon_0=8.8541878128\times10^{-12}\,\mathrm{F\,m^{-1}}$。数值结果保留四位有效数字。$r$ 是电子与质子的相对距离；$R_{n\ell}$ 为实径向函数，满足 $\int_0^\infty R_{n\ell}^2r^2\dd r=1$。$2p$ 指 $n=2,\ell=1$，磁量子数 $m=-1,0,1$；$1s$ 指 $n=1,\ell=0$。
+采用非相对论电偶极近似，以电子与质子的约化质量 $\mu=m_em_p/(m_e+m_p)$ 描述相对运动。对氢原子任一 $2p$ 磁子态，计算自发跃迁到 $1s$ 的总率和寿命，并与给定的两条精细结构分辨跃迁率 $6.2648\times10^8$、$6.2649\times10^8\,\mathrm{s^{-1}}$ 比较。理论计算忽略精细结构，并对末态光子的方向、偏振求和。
+\begin{solution}
+令 $a=4\pi\epsilon_0\hbar^2/(\mu e^2)$。径向积分及每个 $2p$ 磁子态的向量矩阵元模平方为
 \[
-r_q = r\sqrt{4\pi\over3}\,Y_{1q}(\theta,\phi).
+R=\int_0^\infty R_{10}R_{21}r^3\dd r
+=\frac{128\sqrt6}{243}a,
+\qquad
+|\mel{1s}{\mathbf{r}}{2p,m}|^2
+=\frac{R^2}{3}=\left(\frac{128\sqrt2}{243}a\right)^2.
 \]
-因此矩阵元分解为径向部分和角向部分:
+第一式由 $R_{10}R_{21}=r\ee^{-3r/(2a)}/(\sqrt6a^4)$ 及
+$\int_0^\infty r^4\ee^{-3r/(2a)}\dd r=24(2a/3)^5$ 得到。
+
+为求辐射率，将光子置于周期归一化体积 $\mathcal{V}$ 中。$\mathbf{k}$ 是光子波矢，$k=|\mathbf{k}|$，$\omega=ck$；$s=1,2$ 标记垂直于 $\mathbf{k}$ 的两单位偏振 $\boldsymbol{\epsilon}_s$，$\dd\Omega$ 为出射方向立体角元，$i=2p,m$、$f=1s$ 为初末原子态。真空到一个光子的电场矩阵元为 $-\ii\sqrt{\hbar\omega/(2\epsilon_0\mathcal{V})}\,\boldsymbol{\epsilon}^*$；以 $\mathbf{d}=-e\mel{f}{\mathbf{r}}{i}$ 表示原子偶极矩阵元，黄金规则给出
 \[
-\langle n'\ell' m'|r_q|n\ell m\rangle
-=\int R_{n'\ell'}^* r^3 R_{n\ell}\dd r
-\cdot\int Y_{\ell'm'}^* Y_{1q}Y_{\ell m}\dd\Omega.
+ A=\frac{2\pi}{\hbar}\frac{\mathcal{V}}{(2\pi)^3}
+ \sum_s\int k^2\dd k\dd\Omega\,
+ \frac{\hbar ck}{2\epsilon_0\mathcal{V}}
+ |\boldsymbol{\epsilon}_s^*\cdot\mathbf{d}|^2
+ \delta(E_i-E_f-\hbar ck).
 \]
-角向积分由两个球谐函数乘积的 Clebsch--Gordan 耦合决定。根据 Wigner--Eckart 定理,
+积分 $k$ 时，能量 $\delta$ 函数贡献 $1/(\hbar c)$，因此
 \[
-\langle \ell' m'|Y_{1q}|\ell m\rangle
-=(-1)^{\ell'-m'}\begin{pmatrix}\ell'&1&\ell\\ -m'&q&m\end{pmatrix}
-\langle\ell'\|Y_1\|\ell\rangle.
+ A=\frac{\omega^3}{8\pi^2\epsilon_0\hbar c^3}
+ \int\dd\Omega\bigl(|\mathbf{d}|^2-|\hat{\mathbf{k}}\cdot\mathbf{d}|^2\bigr).
 \]
-$3j$ 符号非零的条件为:
-\begin{enumerate}
-\item $\Delta\ell\equiv\ell'-\ell=\pm1$(因为 $j$ 三角形的边长为 $\ell$、$\ell'$、$1$,排除 $\ell'=0$ 时 $\ell=0$ 的平庸情况);
-\item $\Delta m=m'-m=q$,其中 $q=0,\pm1$;
-\item 宇称条件:$Y_{\ell m}$ 的宇称为 $(-1)^\ell$,而 $r_q$ 的宇称为奇($(-1)^1=-1$),故要求 $(-1)^{\ell'}=-(-1)^\ell$,即 $\ell'$ 与 $\ell$ 奇偶性相反,与 $\Delta\ell=\pm1$ 一致。
-\end{enumerate}
-因此选择定则为
+以 $\hat{\mathbf{k}}=\mathbf{k}/k$ 为传播单位矢量、$j,l=x,y,z$ 为分量指标、$\delta_{jl}$ 为 Kronecker 符号。由 $\int\hat k_j\hat k_l\dd\Omega=(4\pi/3)\delta_{jl}$，角积分为 $8\pi|\mathbf{d}|^2/3$。取 $\omega=(E_2-E_1)/\hbar$，遂得
 \[
-\boxed{\Delta\ell=\pm1,\qquad\Delta m=0,\pm1.}
+A_{2p\to1s}=\frac{e^2\omega^3}{3\pi\epsilon_0\hbar c^3}
+\left(\frac{128\sqrt2}{243}a\right)^2.
 \]
-线偏振 $z$ 分量对应 $q=0$,故 $\Delta m=0$;圆偏振对应 $q=\pm1$,故 $\Delta m=\pm1$。
+由 $E_n=-\hbar^2/(2\mu a^2n^2)$ 得 $\omega=3\hbar/(8\mu a^2)$。代入题设常数，得到
+\[
+\omega\simeq1.549\times10^{16}\,\mathrm{s^{-1}},\qquad
+A\simeq6.265\times10^8\,\mathrm{s^{-1}},
+\qquad\tau=A^{-1}\simeq1.596\,\mathrm{ns}.
+\]
+$2p$ 的主导电偶极衰变通道为 $1s$，故该跃迁率就是总衰变率；计算结果与题给的两条跃迁率均相符。
 \end{solution}
 \end{question}
 
 \begin{question}
-对氢原子的 $2p\to1s$ 跃迁,计算角向矩阵元,并确定辐射的角分布。
+$\mathbf{r}=(x,y,z)$ 为位置，$t$ 为时间；波函数在六个阱壁为零。$\mathbf{n}=(n_x,n_y,n_z)$ 标记初态 $\ket{i}$，$\mathbf{n}'=(n_x',n_y',n_z')$ 标记末态 $\ket{f}$，$c_f^{[1]}$ 为去掉未扰能量相位后的一阶跃迁振幅。
+质量为 $M>0$ 的粒子处于矩形无限深势阱
+$0<x<L_x$、$0<y<L_y$、$0<z<L_z$，其中 $L_x,L_y,L_z>0$，初态量子数 $n_x,n_y,n_z$ 均为正整数。从 $t=0$ 起施加弱扰动
+\[
+H'(t)=F_0x\cos\omega t,\qquad F_0\in\mathbb{R},\quad [F_0]=\mathrm{N},\quad \omega>0.
+\]
+求到任意不同末态的一阶跃迁振幅，并给出选择定则。
 \begin{solution}
-$2p\to1s$ 的角向部分取决于 $m$ 和偏振。对 $2p$ 态 $|n=2,\ell=1,m\rangle$ 和 $1s$ 态 $|n=1,\ell=0,m'=0\rangle$,球谐函数的具体形式为
+令 $x_x=x,x_y=y,x_z=z$，$j$ 遍历三个坐标方向。未扰动本征函数和能量为
 \[
-Y_{00}={1\over\sqrt{4\pi}},\qquad
-Y_{10}=\sqrt{3\over4\pi}\cos\theta,\qquad
-Y_{1,\pm1}=\mp\sqrt{3\over8\pi}\sin\theta\,\ee^{\pm\ii\phi}.
+\psi_{\mathbf{n}}=\sqrt{\frac{8}{L_xL_yL_z}}
+\prod_{j=x,y,z}\sin\frac{n_j\pi x_j}{L_j},
+\qquad E_{\mathbf{n}}=\frac{\pi^2\hbar^2}{2M}
+\sum_j\frac{n_j^2}{L_j^2}.
 \]
-若 $2p$ 态为 $m=0$(对应 $Y_{10}$),矩阵元为
+若初态为 $i$，一阶振幅为
 \[
-\langle1s|z|2p,m=0\rangle
-=\int Y_{00}^* r\cos\theta Y_{10}\,\dd\Omega
-\propto\int Y_{00}^*\cos\theta Y_{10}\,\dd\Omega.
+c_f^{[1]}(t)=-\frac{\ii}{\hbar}\int_0^t
+\mel{f}{H'(s)}{i}\ee^{\ii(E_f-E_i)s/\hbar}\dd s.
 \]
-代入具体函数:
+扰动矩阵元为
+$F_0\cos(\omega t)X_{n_x'n_x}\delta_{n_y'n_y}\delta_{n_z'n_z}$，这里 $\delta$ 为 Kronecker 符号。对正整数 $m,n$，归一化的一维坐标矩阵 $X_{mn}=\mel{m}{x}{n}$ 为
 \[
-\begin{aligned}\int Y_{00}^*\cos\theta Y_{10}\,\dd\Omega={}&\int_0^{2\pi}\dd\phi\int_0^\pi\sin\theta\dd\theta\,{1\over\sqrt{4\pi}}\cos\theta\sqrt{3\over4\pi}\cos\theta\\={}&{1\over4\pi}\sqrt3\cdot2\pi\int_{-1}^{1}\cos^2\theta\,\dd(\cos\theta)\\={}&{\sqrt3\over2}\cdot{2\over3}={1\over\sqrt3}.\end{aligned}
-\]
-相应的偶极矩沿 $z$ 方向,辐射角分布与经典振荡偶极相同:
-\[
-{\dd P\over\dd\Omega}\propto\sin^2\theta.
-\]
-若 $m=\pm1$,矩阵元来自 $x\pm\ii y$ 分量,对应圆偏振偶极,其角分布呈环状:
-\[
-{\dd P\over\dd\Omega}\propto{1\over2}(1+\cos^2\theta).
-\]
-对未取向的 $2p$ 态(对三个 $m$ 子态平均),角分布各向同性。
-\end{solution}
-\end{question}
-
-\begin{question}
-对氢原子 $2p$ 态的自发辐射,计算跃迁率和寿命,并与实验值或文中结果比较。
-\begin{solution}
-电偶极自发发射率为
-\[
-A_{\ii\to f}={\omega^3\over3\pi\epsilon_0\hbar c^3}|\mathbf d_{fi}|^2,
-\qquad \mathbf d=-e\mathbf r.
-\]
-对氢原子 $2p\to1s$,径向和角向积分给出 $|\mathbf d_{fi}|$ 为 $ea_0$ 量级,精确计算得到
-\[
-A_{2p\to1s}\simeq 6.25\times10^8\ {\rm s}^{-1}.
-\]
-因此寿命
-\[
-\boxed{\tau\simeq1.6\times10^{-9}\ {\rm s}.}
-\]
-这与氢原子 Lyman-$\alpha$ 跃迁的标准结果一致。
-\end{solution}
-\end{question}
-
-\begin{question}
-如果原子处在三维无限深势阱中,研究其在外加含时扰动下的跃迁;写出一阶跃迁振幅并讨论选择定则。
-\begin{solution}
-三维无限深势阱本征态为
-\[
-\psi_{n_xn_yn_z}=\left({2\over a}\right)^{3/2}
-\sin{n_x\pi x\over a}\sin{n_y\pi y\over a}\sin{n_z\pi z\over a}.
-\]
-一阶跃迁振幅
-\[
-c_f^{(1)}(t)=-{\ii\over\hbar}\int_0^t
-\langle f|H'(t')|\ii\rangle \ee^{\ii\omega_{fi}t'}\dd t'.
-\]
-若扰动为电偶极型 $H'=-q\mathbf E(t)\cdot\mathbf r$,矩阵元分解为三个一维积分。考虑 $x$ 方向的矩阵元:
-\[
-\int_0^a \sin{n_x\pi x\over a}\,x\,\sin{n_x'\pi x\over a}\dd x
-=\begin{cases}
-0, & n_x,n_x' \text{ 同奇偶},\\[4pt]
-\dfrac{8a}{\pi^2}\dfrac{n_x n_x'}{(n_x^2-n_x'^2)^2}, & n_x,n_x' \text{ 奇偶相反}.
+X_{mn}=
+\begin{cases}
+L_x/2,&m=n,\\
+0,&m\ne n,\ m+n\text{ 为偶数},\\
+-\dfrac{8L_xmn}{\pi^2(m^2-n^2)^2},&m+n\text{ 为奇数}.
 \end{cases}
 \]
-因此选择定则为 $\boxed{\Delta n_x=\pm1,\pm3,\pm5,\ldots}$(奇偶性相反),未被坐标算符作用的方向(如 $H'\propto x$ 时的 $y,z$)要求量子数不变:$\Delta n_y=\Delta n_z=0$。
+为算出矩阵元，令
+$I_k=\int_0^{L_x}x\cos(k\pi x/L_x)\dd x$。
+当非零整数 $k$ 给定时，分部积分得到
+$I_k=L_x^2[(-1)^k-1]/(k^2\pi^2)$，而 $I_0=L_x^2/2$。
+再用 $2\sin A\sin B=\cos(A-B)-\cos(A+B)$，得
+$X_{mn}=(I_{m-n}-I_{m+n})/L_x$。当 $m+n$ 为奇数时，
+$1/(m-n)^2-1/(m+n)^2=4mn/(m^2-n^2)^2$，由此得到所列负号和系数。故非对角跃迁要求 $x$ 方向量子数奇偶相反，其余两个量子数不变。对角元非零只给一阶相位，不是到另一态的跃迁。
+
+记 $\Delta=(E_f-E_i)/\hbar$。将 $\cos\omega t$ 分解成两个指数并完成时间积分，得到
+\[
+\begin{aligned}
+c_f^{[1]}(t)={}&-\frac{F_0X_{n_x'n_x}}{2\hbar}
+\delta_{n_y'n_y}\delta_{n_z'n_z}\\
+&\times\left[\frac{\ee^{\ii(\Delta+\omega)t}-1}{\Delta+\omega}
++\frac{\ee^{\ii(\Delta-\omega)t}-1}{\Delta-\omega}\right].
+\end{aligned}
+\]
+当某个分母为零时，按 $(\ee^{\ii\xi t}-1)/\xi\to\ii t$ 取连续极限。该一阶结果要求更高阶振幅可忽略；尤其总跃迁概率必须远小于 $1$。
 \end{solution}
 \end{question}
 
 \begin{question}
-在受迫二能级系统中,求振荡跃迁几率的最大值和周期;说明共振情形与非共振情形的差别。
+$P(t)$ 表示测得高能态的概率；$P_{\max}$ 为其最大值，$T$ 为概率的振荡周期。
+二能级系统在旋波近似下从低能态出发，跃迁概率为
+\[
+P(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\sin^2\!\left(\frac{\sqrt{\Omega^2+\Delta^2}}{2}t\right),
+\]
+其中 $t\ge0$，$\Omega\ge0$ 为共振拉比角频率，$\Delta\in\mathbb{R}$ 为角频率失谐，两者单位均为 $\mathrm{s^{-1}}$；$\Omega=\Delta=0$ 时按连续极限取 $P(t)=0$。求最大跃迁概率、概率振荡周期和首次达到最大值的时刻，并比较共振与非共振情形。
 \begin{solution}
-受迫二能级系统在旋波近似下跃迁概率为
+先取 $\Omega>0$。正弦平方的最大值为 $1$、自变量周期为 $\pi$，所以最大跃迁概率、振荡周期及首次极大时刻分别为
 \[
-P(t)={\Omega^2\over\Omega^2+\Delta^2}
-\sin^2\left({\sqrt{\Omega^2+\Delta^2}\over2}t\right).
+P_{\max}=\frac{\Omega^2}{\Omega^2+\Delta^2},\qquad
+T=\frac{2\pi}{\sqrt{\Omega^2+\Delta^2}},\qquad
+t_{\max}=\frac{T}{2}.
 \]
-最大值为
-\[
-\boxed{P_{\max}={\Omega^2\over\Omega^2+\Delta^2}.}
-\]
-共振 $\Delta=0$ 时可达到 $1$,周期为 $\boxed{T=2\pi/\Omega}$。非共振时振荡更快,但振幅小于 $1$。
+固定 $\Omega>0$，共振时 $P_{\max}=1$，可完全翻转占据；非共振时 $P_{\max}<1$，周期缩短。若 $\Omega=0$，概率恒为零，最大值已在 $t=0$ 达到，没有可观测的振荡周期。
 \end{solution}
 \end{question}
 
 \begin{question}
-对于寿命为 $\tau$ 的不稳定态,证明其能量分布具有洛伦兹线型,并求半高宽与 $\tau$ 的关系。
+$t$ 是从制备起算的时间，$\tau$ 是平均寿命，$E$ 为能量谱变量。$\chi$ 为在时间半轴归一化的包络，$p(E)$ 为每单位能量的概率密度。半高半宽（HWHM）指峰值降为一半所需的单侧能量偏离，半高全宽（FWHM）是其两倍。
+在存活概率为 $P(t)=\ee^{-t/\tau}$（$t\ge0$、$\tau>0$）的指数衰减近似下，再设存活振幅的相位由固定实能量 $E_0$ 给出，即为 $-E_0t/\hbar$。证明共振附近的能量谱具有洛伦兹线型，并求半高宽与 $\tau$ 的关系。
 \begin{solution}
-若不稳定态振幅为 $\ee^{-t/(2\tau)}\ee^{-\ii E_0t/\hbar}$,傅里叶变换给出
+存活振幅按 $\ee^{-t/(2\tau)}$ 衰减，取归一化时间包络
 \[
-P(E)\propto {1\over(E-E_0)^2+(\hbar/2\tau)^2}.
+\chi(t)=\frac{1}{\sqrt\tau}\ee^{-t/(2\tau)}\ee^{-\ii E_0t/\hbar},
+\qquad t\ge0.
 \]
-这是洛伦兹线型。半高半宽 $\Delta E_{1/2}=\hbar/(2\tau)$,全宽
+其能量傅里叶振幅为
 \[
-\boxed{\Gamma={\hbar\over\tau}.}
+\widetilde\chi(E)=\frac{1}{\sqrt{2\pi\hbar\tau}}
+\int_0^\infty\ee^{\ii(E-E_0)t/\hbar-t/(2\tau)}\dd t
+=\frac{1}{\sqrt{2\pi\hbar\tau}}
+\frac{1}{1/(2\tau)-\ii(E-E_0)/\hbar}.
 \]
+因此归一化洛伦兹线型为
+\[
+p(E)=\frac{1}{\pi}\frac{\hbar/(2\tau)}{(E-E_0)^2+[\hbar/(2\tau)]^2}.
+\]
+在 $|E-E_0|=\hbar/(2\tau)$ 处降为峰值的一半，故
+\[
+\mathrm{HWHM}=\frac{\hbar}{2\tau},\qquad
+\mathrm{FWHM}=\frac{\hbar}{\tau}.
+\]
+这是指数衰减模型在共振附近的谱线；精确的物理能谱下界会限制其远尾。洛伦兹分布的标准差不有限，因此这里的半高宽不能解释为能量均方差。
 \end{solution}
 \end{question}
 
 \begin{question}
-原子辐射线宽。利用不稳定态的指数衰减,推导谱线的自然宽度,并估计典型原子跃迁的数量级。
+$t\ge0$ 为从激发态制备起算的时间，$\omega_0$ 为跃迁中心角频率，$\omega$ 为谱变量；普通频率 $\nu=\omega/(2\pi)$，能量 $E=\hbar\omega$（$\hbar$ 为约化普朗克常数，单位为 $\mathrm{J\,s}$）。$\Delta\omega,\Delta\nu,\Gamma_E$ 分别为角频率、普通频率和能量的半高全宽。取 $\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$，结果保留三位有效数字。
+设辐射下能级稳定，除激发态衰减外无额外退相干，能量位移为常数。利用激发态的指数衰减振幅，推导谱线自然宽度的半高全宽，并用氢 $2p$ 态寿命 $\tau=1.596\times10^{-9}\,\mathrm{s}$ 估计数量级。
 \begin{solution}
-自然线宽来自激发态有限寿命。若上能级寿命为 $\tau$,则能量宽度
+上能级的存活概率为 $\ee^{-t/\tau}$。辐射振幅的包络为 $\ee^{-t/(2\tau)}$，其傅里叶变换
 \[
-\boxed{\Gamma={\hbar\over\tau},}
+\int_0^\infty\ee^{-t/(2\tau)}\ee^{\ii(\omega-\omega_0)t}\dd t
+=\frac{1}{1/(2\tau)-\ii(\omega-\omega_0)}
 \]
-角频率宽度
+给出洛伦兹功率谱。相应半高全宽为
 \[
-\Delta\omega={1\over\tau},
+\Delta\omega=\frac{1}{\tau},\qquad
+\Delta\nu=\frac{1}{2\pi\tau},\qquad
+\Gamma_E=\frac{\hbar}{\tau}.
 \]
-普通频率宽度 $\boxed{\Delta\nu=1/(2\pi\tau)}$。典型原子偶极跃迁 $\tau\sim10^{-9}{\rm s}$,所以 $\Delta\nu\sim10^8{\rm Hz}$,远小于光学频率本身。
-\end{solution}
-\end{question}
-
-\begin{question}
-对含时微扰理论的高阶展开进行整理,写出传播子形式,并说明为什么各阶项必须按时间排序。
-\begin{solution}
-相互作用绘景中
+代入题设寿命，得
 \[
-\ii\hbar {\dd U_I\over\dd t}=H_I'(t)U_I(t).
-\]
-积分迭代得 Dyson 级数
-\[
-U_I(t)=1+\left({-\ii\over\hbar}\right)\int^t H_I'(t_1)\dd t_1
-+\left({-\ii\over\hbar}\right)^2\int^t\dd t_1\int^{t_1}\dd t_2 H_I'(t_1)H_I'(t_2)+\cdots.
-\]
-等价写为
-\[
-U_I(t)=\mathcal T\exp\left[-{\ii\over\hbar}\int^t H_I'(t')\dd t'\right].
-\]
-由于不同时间的 $H_I'(t)$ 一般不对易,必须保持时间排序。
-\end{solution}
-\end{question}
-
-\begin{question}
-证明若微扰在有限时间内缓慢打开和关闭,则在绝热极限下系统保持在瞬时本征态中;讨论相位因子的物理意义。
-\begin{solution}
-绝热定理的证明从瞬时本征态展开
-\[
-|\psi(t)\rangle=\sum_n c_n(t)\ee^{-\frac{\ii}{\hbar}\int^t E_n(t')\dd t'}|n(t)\rangle
-\]
-开始。代入薛定谔方程得非绝热耦合项
-\[
-\dot c_m=-\sum_n c_n\langle m|\dot n\rangle \ee^{\frac{\ii}{\hbar}\int(E_m-E_n)dt}.
-\]
-若哈密顿量变化时间尺度远大于能级间隔的倒数,这些快速振荡项平均为零,系统保持在同一瞬时本征态。总相位包含动力学相位和几何相位
-\[
-\gamma_n=\ii\int\langle n(t)|\dot n(t)\rangle\dd t.
-\]
-后者只依赖参数空间路径。
-\end{solution}
-\end{question}
-
-\begin{question}
-若 $\hat H'=\hat H'(t)$ 的不同时间值彼此对易,证明时间演化算符可写成普通指数形式;若不对易,则必须使用时间排序指数。
-\begin{solution}
-若 $[H(t),H(t')]=0$ 对任意 $t,t'$ 成立,则
-\[
-U(t)=\exp\left[-{\ii\over\hbar}\int_0^t H(t')\dd t'\right]
-\]
-直接满足 $\ii\hbar\dot U=H(t)U$。若不对易,求导普通指数会产生额外对易子项。正确形式为
-\[
-\boxed{U(t)=\mathcal T\exp\left[-{\ii\over\hbar}\int_0^t H(t')\dd t'\right].}
+\Delta\omega\simeq6.27\times10^8\,\mathrm{s^{-1}},\qquad\Delta\nu\simeq9.97\times10^7\,\mathrm{Hz},
+\qquad\Gamma_E\simeq6.61\times10^{-26}\,\mathrm{J}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-说明式 $\ee^{-\ii\hat H_2(t-\tau)/\hbar}\ee^{-\ii\hat H_1\tau/\hbar}$ 与 $\ee^{-\ii[\hat H_1\tau+\hat H_2(t-\tau)]/\hbar}$ 何时相等,并给出反例。
+系统希尔伯特空间为 $\mathbb{C}^d$，$d$ 为正整数，$I$ 为单位矩阵。$t$ 为时间、$t_0$ 为初时刻，$U_I(t,t_0)$ 是把相互作用绘景初态映到时刻 $t$ 的幺正演化算符；上标 $\dagger$ 表示厄米共轭。
+设 $H=H_0+H'(t)$ 为有限维哈密顿量，$H_0$ 不含时，$H'(t)$ 为分段连续的厄米矩阵。相互作用绘景以 $t_0$ 为参考时刻，
+\[
+ H'_I(t)=\ee^{\ii H_0(t-t_0)/\hbar}H'(t)\ee^{-\ii H_0(t-t_0)/\hbar},\qquad t\ge t_0.
+\]
+整理其高阶微扰展开，写出演化算符的积分级数，说明为什么各阶项必须按时间排序。
 \begin{solution}
-二者相等当且仅当指数中的算符可合并,即
+相互作用绘景演化满足
 \[
-[H_1,H_2]=0.
+\ii\hbar\partial_tU_I(t,t_0)=H'_I(t)U_I(t,t_0),
+\qquad U_I(t_0,t_0)=I.
 \]
-若不对易,Baker--Campbell--Hausdorff (BCH) 公式给出
+先从 $t_0$ 积到 $t$，得到
 \[
-\ee^A\ee^B=\exp\left(A+B+{1\over2}[A,B]+{1\over12}[A,[A,B]]-{1\over12}[B,[A,B]]+\cdots\right),
+U_I(t,t_0)=I-\frac{\ii}{\hbar}\int_{t_0}^t
+H'_I(t_1)U_I(t_1,t_0)\dd t_1.
 \]
-其中多出对易子及高阶对易子项。具体到本问题,令 $A=-\ii H_2(t-\tau)/\hbar$、$B=-\ii H_1\tau/\hbar$,则
+迭代此积分方程，得到
+\[
+\begin{aligned}
+U_I(t,t_0)=I&-\frac{\ii}{\hbar}\int_{t_0}^tH'_I(t_1)\dd t_1\\
+&+\left(-\frac{\ii}{\hbar}\right)^2
+\int_{t_0}^t\dd t_1\int_{t_0}^{t_1}\dd t_2\,
+H'_I(t_1)H'_I(t_2)+\cdots.
+\end{aligned}
+\]
+一般第 $n$ 阶项的积分域为 $t_0<t_n<\cdots<t_1<t$，较早的算符在右侧先作用。把有序积分域扩成整个 $n$ 维方体，同时加入 $1/n!$ 和排序符号，可写为
+\[
+U_I(t,t_0)=\sum_{n=0}^\infty\frac{1}{n!}
+\left(-\frac{\ii}{\hbar}\right)^n
+\int_{t_0}^t\dd t_1\cdots\int_{t_0}^t\dd t_n\,
+\mathcal{T}[H'_I(t_1)\cdots H'_I(t_n)].
+\]
+这就是 $\mathcal{T}\exp[-(\ii/\hbar)\int H'_I\dd t]$ 的定义。
+取算符范数，并令 $K=\hbar^{-1}\int_{t_0}^t\|H'_I(s)\|\dd s$。有序积分给出第 $n$ 阶项的范数界 $K^n/n!$；有限区间内 $K<\infty$，故级数绝对收敛。不同时间的算符一般不对易，交换顺序会改变乘积。若所有时刻的生成元互相对易，便可将时间排序指数化为普通指数。
+\end{solution}
+\end{question}
+
+\begin{question}
+系统希尔伯特空间为 $\mathbb{C}^d$，$d$ 为正整数；$t$ 为物理时间，$s=t/T$ 是无量纲慢参数。瞬时本征对写为 $\mathcal{H}(s)\ket{j(s)}=E_j(s)\ket{j(s)}$，$j=1,\ldots,d$，本征矢归一化，所选标记为 $n$。$I$ 为单位矩阵，$\|\cdot\|$ 为算符范数，$\|\cdot\|_\infty$ 表示沿 $s\in[0,1]$ 的上确界。
+设 $T>0$ 为演化持续时间，有限维系统 $H(t)=\mathcal{H}(t/T)$，厄米矩阵 $\mathcal{H}(s)$ 在 $0\le s\le1$ 上二阶连续可微，初态是沿路径始终非简并且与其余谱保持非零间隙的本征态。证明当 $T\to\infty$ 时系统随对应瞬时本征态演化，并讨论动力学相位与几何相位。
+\begin{solution}
+简记 $H(s)=\mathcal{H}(s)$，撇号表示对慢参数 $s$ 求导。
+
+对瞬时本征方程求导并左乘另一个本征矢，得到
+\[
+\begin{aligned}
+H'\ket{n}+H\ket{n'}&=E_n'\ket{n}+E_n\ket{n'},\\
+\braket{m}{n'}&=\frac{\mel{m}{H'}{n}}{E_n-E_m},\qquad m\ne n.
+\end{aligned}
+\]
+令具有能量量纲的小参数 $\epsilon=\hbar/T$。
+精确演化满足 $\ii\epsilon U'=HU$、$U(0)=I$。
+设所选能级为 $E_n(s)$，其谱投影为 $P(s)=\ket{n(s)}\bra{n(s)}$，令 $Q=I-P$。
+能隙在紧区间上有正下界 $g>0$。
+在 $Q$ 空间上，$H-E_n$ 可逆且逆算符范数不超过 $1/g$；因此上面的微分本征方程可以逐次求出 $\ket{n'}$、$\ket{n''}$ 的垂直分量。沿区间取 $\braket{n}{n'}=0$ 的平行输运规范，可得二阶光滑的本征矢和投影 $P$，不要求其余能级彼此不简并。
+
+对 $P^2=P$ 求导，有 $P'P+PP'=P'$。故 $PP'P=QP'Q=0$。定义厄米算符
+\[
+K=\ii[P',P],\qquad
+\ii\epsilon U_A'=(H+\epsilon K)U_A,\qquad U_A(0)=I.
+\]
+因为 $[[P',P],P]=P'$，有
+\[
+\frac{\dd}{\dd s}(U_A^\dagger PU_A)
+=U_A^\dagger\bigl(P'+\ii[K,P]\bigr)U_A=0.
+\]
+故 $P(s)U_A(s)=U_A(s)P(0)$，即辅助演化严格保持所选瞬时本征子空间。
+
+在 $Q$ 子空间定义约化逆算符
+\[
+R=Q(H-E_n)^{-1}Q,\qquad X=RKP-PKR.
+\]
+$K$ 只有 $P,Q$ 间的非对角块，故 $K=PKQ+QKP$。
+利用 $HP=E_nP$ 和 $(H-E_n)R=R(H-E_n)=Q$，逐项计算为
+\[
+[H,RKP]=QKP,\qquad [H,-PKR]=PKQ,
+\]
+相加得 $[H,X]=K$；能隙下界及光滑性保证 $X,X',K$ 均有与 $T$ 无关的一致界。
+令 $W=U_A^\dagger U$、$B=U_A^\dagger XU_A$，则
+\[
+W'=\ii U_A^\dagger KU_AW,\qquad
+B'=\frac{\ii}{\epsilon}U_A^\dagger KU_A+C,
+\quad C=U_A^\dagger\bigl(X'+\ii[K,X]\bigr)U_A.
+\]
+代入并分部积分，得到精确恒等式
+\[
+W(s)-I=\epsilon[BW]_0^s
+-\epsilon\int_0^s BW'\dd u
+-\epsilon\int_0^s CW\dd u.
+\]
+$U,U_A,W$ 都是幺正算符，且 $\|W'\|\le\|K\|$，故
+\[
+\|W(s)-I\|\le\epsilon\left[
+2\|X\|_\infty+
+\int_0^1\bigl(\|X'\|+3\|K\|\|X\|\bigr)\dd u\right].
+\]
+方括号与 $T$ 无关，所以在整个 $0\le s\le1$ 上，
+\[
+\|U(s)-U_A(s)\|=O(T^{-1}),\qquad
+\|Q(s)U(s)P(0)\|^2=O(T^{-2}).
+\]
+这证明系统在绝热极限保持所选瞬时本征态。
+
+现用任意归一化光滑本征矢 $\ket{n(s)}$ 表示同一投影 $P(s)$。由于 $\mel{n}{K}{n}=0$，写
+$U_A(s)\ket{n(0)}=\ee^{\ii\varphi(s)}\ket{n(s)}$，代回辅助演化方程并左乘 $\bra{n}$，得到
+$-\epsilon\varphi'+\ii\epsilon\braket{n}{n'}=E_n$。
+积分后恢复物理时间，记 $\widetilde E_n(t)=E_n(t/T)$、$\ket{\widetilde n(t)}=\ket{n(t/T)}$，得到
+\[
+\begin{aligned}
+\ket{\psi(t)}&=
+\exp\left[-\frac{\ii}{\hbar}\int_0^t \widetilde E_n(u)\dd u
++\ii\gamma_n(t)\right]\ket{\widetilde n(t)}+O(T^{-1}),\\
+\gamma_n(t)&=\ii\int_0^t\braket{\widetilde n(u)}{\partial_u\widetilde n(u)}\dd u.
+\end{aligned}
+\]
+第一项为动力学相位，依赖过程所用时间；几何项依赖参数路径。
+开路径上的联络积分会随端点规范改变。对闭合回路，在首尾一致的规范中
+$\ee^{\ii\gamma_n}$ 不变；若首尾本征矢只相差一个相位，应将
+$\arg\braket{\widetilde n(0)}{\widetilde n(T)}$ 加入几何相位，抵消端点规范的影响。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{18\baselineskip}\fi
+\begin{question}
+系统希尔伯特空间为 $\mathbb{C}^d$，$d$ 为正整数，$I$ 为单位矩阵。$t$ 为时间、$t_0$ 为初时刻，$U_I(t,t_0)$ 是把相互作用绘景初态映到时刻 $t$ 的幺正演化算符；上标 $\dagger$ 表示厄米共轭。
+取有限维系统，$H_0$ 不含时，$H'(t)$ 分段连续且厄米；定义 $H'_I(t)=\ee^{\ii H_0(t-t_0)/\hbar}H'(t)\ee^{-\ii H_0(t-t_0)/\hbar}$。
+
+相互作用绘景演化算符满足
+\[
+\ii\hbar\partial_tU_I(t,t_0)=H'_I(t)U_I(t,t_0),\qquad U_I(t_0,t_0)=I.
+\]
+若 $[H'_I(t),H'_I(s)]=0$ 对所有 $s,t$ 成立，证明 $U_I$ 可写成普通指数。说明一般不对易情形为何需要时间排序；仅有薛定谔绘景的扰动 $H'(t)$ 彼此对易是否足够？
+\begin{solution}
+设
+\[
+A(t)=-\frac{\ii}{\hbar}\int_{t_0}^tH'_I(s)\dd s.
+\]
+在 $H'_I$ 连续的时段内，由对易条件得 $[A(t),\dot A(t)]=0$。乘积法则给出
+$\dd A^n/\dd t=\sum_{j=0}^{n-1}A^j\dot A A^{n-1-j}$。
+由于 $A$ 与 $\dot A$ 对易，所有 $n$ 项都等于 $\dot A A^{n-1}$。再对指数级数求和，便有
+\[
+\frac{\dd}{\dd t}\ee^{A(t)}=\dot A(t)\ee^{A(t)}.
+\]
+所以
+\[
+U_I(t,t_0)=\exp\left[-\frac{\ii}{\hbar}\int_{t_0}^tH'_I(s)\dd s\right]
+\]
+满足演化方程和初值，按连续性接合各时段即可。若不同时间不对易，二阶迭代已经要求有序乘积，通用表达则是相同指数的时间排序形式。
+
+仅有薛定谔绘景扰动的 $[H'(t),H'(s)]=0$，不能保证
+$H'_I(t)$ 在不同时刻对易，因而不足以把 $U_I$ 写成上述普通指数。取泡利矩阵
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\qquad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+例如取 $t_0=0$、$H_0=\hbar\omega\sigma_z/2$、$H'=g\sigma_x$，其中 $\omega,g$ 为非零实数，$g$ 具有能量量纲。矩阵乘法给出
+\[
+ H'_I(t)=g(\cos\omega t\,\sigma_x-\sin\omega t\,\sigma_y),
+ \qquad
+ [H'_I(t),H'_I(s)]=2\ii g^2\sin[\omega(t-s)]\sigma_z.
+\]
+该对易子一般非零，构成所需反例。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $H_1,H_2$ 为作用于 $\mathbb{C}^d$ 的厄米矩阵，$d\ge1$，$I$ 为同阶单位矩阵。体系先在 $H_1$ 下演化时间 $\tau>0$，再在 $H_2$ 下演化时间 $t-\tau>0$。比较
 \[
 \ee^{-\ii H_2(t-\tau)/\hbar}\ee^{-\ii H_1\tau/\hbar}
-=\exp\left[-\ii(H_1\tau+H_2(t-\tau))/\hbar
-+{1\over2}(t-\tau)\tau[H_1,H_2]/\hbar^2+\cdots\right].
+\quad\text{与}\quad
+\ee^{-\ii[H_1\tau+H_2(t-\tau)]/\hbar}.
 \]
-当 $[H_1,H_2]\neq0$ 时,额外的对易子项破坏了普通指数合并形式。反例可取自旋 $1/2$ 系统:设 $H_1=\hbar\omega\sigma_x/2$,$H_2=\hbar\omega\sigma_z/2$,由于 $[\sigma_x,\sigma_z]=-2\ii\sigma_y\neq0$,两个表达式显然不相等。此时先后作用 $H_1$ 再 $H_2$ 的演化路径与反向次序给出不同的结果。
+求两者对任意正持续时间都相等的充要条件，并给出不相等的例子。讨论仅在个别时刻相等时的情况。
+\begin{solution}
+令 $A=-\ii H_1\tau/\hbar$、$B=-\ii H_2(t-\tau)/\hbar$。若 $[H_1,H_2]=0$，则
+\[
+\ee^B\ee^A=\ee^{A+B}.
+\]
+反之，以两段持续时间为独立小量，比较混合二阶项，$\ee^B\ee^A-\ee^{A+B}=(BA-AB)/2+O((\|A\|+\|B\|)^3)$，也得到 $[H_1,H_2]=0$。因此，对任意正持续时间相等的充要条件为 $[H_1,H_2]=0$；对个别时刻相等，对易只是充分条件。
+
+取泡利矩阵
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\qquad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+令 $d=2$，取
+\[
+\frac{H_1\tau}{\hbar}=\frac{\pi}{2}\sigma_x,
+\qquad
+\frac{H_2(t-\tau)}{\hbar}=\frac{\pi}{2}\sigma_z.
+\]
+先后演化给出
+\[
+\ee^{-\ii\pi\sigma_z/2}\ee^{-\ii\pi\sigma_x/2}
+=(-\ii\sigma_z)(-\ii\sigma_x)=-\ii\sigma_y,
+\]
+合并指数却给出
+\[
+\ee^{-\ii\pi(\sigma_x+\sigma_z)/2}
+=\cos\frac{\pi}{\sqrt2}\,I
+-\frac{\ii}{\sqrt2}\sin\frac{\pi}{\sqrt2}(\sigma_x+\sigma_z),
+\]
+两者的迹不同，故不相等。
+
+对特殊时间，若两段指数中的厄米矩阵分别为 $6\pi\sigma_x$ 和 $8\pi\sigma_z$，两个单独指数均为 $I$，合并矩阵的本征值为 $\pm10\pi$，其指数也为 $I$，尽管两矩阵不对易。
 \end{solution}
 \end{question}
 
 \begin{question}
-对图示多次散射或多步跃迁过程,写出相应的二阶振幅;解释虚中间态分母的含义。
-\begin{solution}
-考虑单频简谐扰动 $H'(t)=V \ee^{-\ii\omega t}+V^\dagger \ee^{\ii\omega t}$。二阶跃迁振幅的一般形式由含时微扰的积分迭代给出:
+$t$ 为扰动持续时间，$\ket{j}$ 是 $H_0$ 的本征基；$i,f,n$ 分别标记初态、末态和中间态。定义 $V_{mn}=\mel{m}{V}{n}$，$c_f^{[2]}$ 是二阶相互作用绘景跃迁振幅。
+设 $H_0\ket{j}=E_j\ket{j}$，本征态构成完备正交基，初态 $\ket{i}$ 已归一化；若有连续谱，中间态的求和相应包含谱积分；假设所用矩阵元及二阶求和或积分收敛。$V$ 是具有能量量纲的弱耦合算符。在 $t=0$ 起施加
 \[
-c_f^{(2)}(t)=\left(-{\ii\over\hbar}\right)^2
-\sum_n\int_0^t\dd t_1\int_0^{t_1}\dd t_2
-H'_{fn}(t_1)H'_{ni}(t_2)\ee^{\ii\omega_{fn}t_1}\ee^{\ii\omega_{ni}t_2}.
+H'(t)=V\ee^{-\ii\omega t}+V^\dagger\ee^{\ii\omega t},\qquad \omega>0.
 \]
-其中中间态 $|n\rangle$ 遍历所有可能的本征态。对于吸收过程(系统从 $|\ii\rangle$ 吸收一个 $\hbar\omega$ 的光子跃迁到 $|f\rangle$),二阶过程可经历虚中间态 $|n\rangle$。对时间积分:
+考虑两次吸收的二阶通道，如下图所示，所有中间态 $\ket{n}$ 均须求和。
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\node (i) at (0,0) {$\ket{i}$};
+\node (n) at (3.2,0) {$\ket{n}$};
+\node (f) at (6.4,0) {$\ket{f}$};
+\draw[->,thick] (i)--node[above] {$V_{ni}\ee^{-\ii\omega t_2}$} (n);
+\draw[->,thick] (n)--node[above] {$V_{fn}\ee^{-\ii\omega t_1}$} (f);
+\node[below=8pt] at (3.2,0) {$0<t_2<t_1<t$};
+\end{tikzpicture}
+\end{center}
+求有限时间的二阶振幅，并在绝热开关的长时间极限下提取有效二阶矩阵元，解释中间态能量分母的含义及近共振时的限制。
+\begin{solution}
+记 $\omega_{mn}=(E_m-E_n)/\hbar$。两次吸收各取相互作用分量 $V\ee^{-\ii\omega t}$，故
+\[
+c_f^{[2,\mathrm{abs}]}(t)=-\frac{1}{\hbar^2}\sum_n V_{fn}V_{ni}
+\int_0^t\dd t_1\int_0^{t_1}\dd t_2\,
+\ee^{\ii(\omega_{fn}-\omega)t_1+\ii(\omega_{ni}-\omega)t_2}.
+\]
+定义
+\[
+\alpha_n=\omega_{ni}-\omega,\qquad
+\beta_n=\omega_{fn}-\omega,\qquad
+F_t(x)=\frac{\ee^{\ii xt}-1}{\ii x},\quad F_t(0)=t.
+\]
+则时间积分的完整结果为
 \[
 \int_0^t\dd t_1\int_0^{t_1}\dd t_2\,
-\ee^{\ii(\omega_{fn}-\omega)t_1}\ee^{\ii(\omega_{ni}-\omega)t_2}
-={\ee^{\ii(\omega_{fi}-2\omega)t}-1\over\ii(\omega_{fi}-2\omega)}
-\cdot{1\over\ii(\omega_{ni}-\omega)}+\text{交叉项}.
+\ee^{\ii\beta_nt_1+\ii\alpha_nt_2}
+=\frac{F_t(\alpha_n+\beta_n)-F_t(\beta_n)}{\ii\alpha_n},
 \]
-在长时间极限下,最主要的贡献来自最终能量守恒的项,以及中间态 $|n\rangle$ 导致的能量分母。具体取 $t\to\infty$ 时主值积分给出:
+因此两次吸收的有限时间振幅为
 \[
-M_{fi}^{(2)}=\sum_n {V_{fn}V_{ni}\over E_i+\hbar\omega-E_n+\ii0^+}.
+c_f^{[2,\mathrm{abs}]}(t)=-\frac{1}{\hbar^2}\sum_n V_{fn}V_{ni}
+\frac{F_t(\alpha_n+\beta_n)-F_t(\beta_n)}{\ii\alpha_n}.
 \]
-分母中的 $\ii0^+$ 保证了因果性(推迟格林函数),它与时间积分的收敛性有关:若先进行绝热绝热开关 $\ee^{\eta t}$ 再取 $\eta\to0^+$,则自动得到 $\ii0^+$ 项。该分母表示中间态不必满足能量守恒($E_n\neq E_i+\hbar\omega$),因此称为虚中间态;只有最终态仍由总能量守恒的 $\delta(E_f-E_i-\hbar\omega)$ 函数约束。
+当 $\alpha_n=0$ 时，内积分就是 $t_1$，故该比值应取
+$\int_0^t t_1\ee^{\ii\beta_nt_1}\dd t_1=F_t'(\beta_n)/\ii$，并不存在有限时间的发散。
+若同时 $\beta_n=0$，二重积分为 $t^2/2$。因 $\alpha_n+\beta_n=\omega_{fi}-2\omega$，这个分支最终吸收的是两个量子，最终能量条件为 $E_f=E_i+2\hbar\omega$。
+
+为提取稳态共振项，另取从遥远过去缓慢开启的场：每个吸收因子乘 $\ee^{\eta t_j}$，$\eta>0$ 的单位为 $\mathrm{s^{-1}}$，最后取 $\eta\to0^+$。较早时刻的积分变为
+\[
+ \int_{-\infty}^{t_1}\ee^{(\eta+\ii\alpha_n)t_2}\dd t_2
+ =\frac{\ee^{(\eta+\ii\alpha_n)t_1}}{\eta+\ii\alpha_n}
+ =\frac{\ii\hbar\,\ee^{(\eta+\ii\alpha_n)t_1}}{E_i+\hbar\omega-E_n+\ii\hbar\eta}.
+\]
+与二阶因子 $-1/\hbar^2$ 相乘后，余下的 $t_1$ 积分具有一阶形式 $-(\ii/\hbar)\int\dd t_1\ee^{[2\eta+\ii(\omega_{fi}-2\omega)]t_1}$。取 $\eta\to0^+$，其系数为有效二阶矩阵元
+\[
+M_{fi}^{[2]}=\sum_n
+\frac{V_{fn}V_{ni}}{E_i+\hbar\omega-E_n+\ii0^+}.
+\]
+分母是初态吸收一个量子后的能量与中间本征能量的失配。中间态一般不在共振壳上，只是展开中的振幅项，不能视为已被测量占据的实末态；$+\ii0^+$ 来自因果开关，其中 $0^+$ 具有能量量纲。
+
+若中间失谐与相关耦合矩阵元同量级，非共振的二阶有效矩阵元近似不再可靠；须保留有限时间演化，必要时将中间态纳入耦合动力学，并计入实际寿命。
 \end{solution}
 \end{question}
 
 \begin{question}
-对正弦微扰 $V(\mathbf r)\cos\omega t$,推导吸收和受激发射的跃迁率,并与费米黄金规则相联系。
+$\mathbf{r}$ 为粒子的位置，$t\ge0$ 为扰动持续时间。$H_0$ 的初末态写为 $\ket{i},\ket{f}$，能量为 $E_i,E_f$，$V_{fi}=\mel{f}{V}{i}$，$\omega_{fi}=(E_f-E_i)/\hbar$；$c_f^{[1]}$ 是一阶相互作用绘景振幅。$\rho(E)\dd E$ 表示能区间内可用末态数；若有多个独立通道，下列式对它们分别计算后求和。
+令 $V(\mathbf{r})$ 为厄米的能量算符，初态为归一化未扰能量本征态，末态位于平滑连续谱。对 $\omega>0$ 的弱余弦微扰 $V(\mathbf{r})\cos\omega t$，推导吸收和受激发射的跃迁率,并与费米黄金规则相联系。
 \begin{solution}
-对 $H'=V(\mathbf r)\cos\omega t$,展开为
+将微扰分解为
 \[
-H'(t)={V\over2}\ee^{\ii\omega t}+{V\over2}\ee^{-\ii\omega t}.
+H'(t)=\frac{V}{2}\ee^{-\ii\omega t}+\frac{V}{2}\ee^{\ii\omega t}.
 \]
-一阶振幅为两项之和:
+从初态 $i$ 出发，一阶振幅为
 \[
-c_f^{(1)}(t)=-{\ii\over\hbar}\int_0^t H'_{fi}(t')\ee^{\ii\omega_{fi}t'}\dd t'
-=-{\ii V_{fi}\over2\hbar}\left[\int_0^t \ee^{\ii(\omega_{fi}+\omega)t'}\dd t'
-+\int_0^t \ee^{\ii(\omega_{fi}-\omega)t'}\dd t'\right].
+c_f^{[1]}=-\frac{\ii V_{fi}}{2\hbar}\int_0^t
+\left[\ee^{\ii(\omega_{fi}-\omega)s}
++\ee^{\ii(\omega_{fi}+\omega)s}\right]\dd s.
 \]
-第二项在 $\omega\approx\omega_{fi}$ 时共振(吸收),第一项在 $\omega\approx-\omega_{fi}$ 时共振(受激发射)。仅考虑吸收项:
+在频率分辨的长时间极限，两项分别以 $E_f=E_i+\hbar\omega$ 和 $E_f=E_i-\hbar\omega$ 为中心。每个 Fourier 分量的矩阵元都是 $V_{fi}/2$。积分的模平方为 $4\sin^2[(\omega_{fi}\mp\omega)t/2]/(\omega_{fi}\mp\omega)^2$，除以 $t$ 并用 $2\sin^2(xt/2)/(\pi t x^2)\to\delta(x)$ 及 $\delta((E-E_*)/\hbar)=\hbar\delta(E-E_*)$，给出对末态的率分布
 \[
-c_f^{(1)}(t)=-{V_{fi}\over2\hbar}{\ee^{\ii(\omega_{fi}-\omega)t}-1\over\omega_{fi}-\omega}.
+w_{fi}=\frac{\pi}{2\hbar}|V_{fi}|^2
+\left[\delta(E_f-E_i-\hbar\omega)
++\delta(E_f-E_i+\hbar\omega)\right].
 \]
-跃迁概率的长时间极限(利用习题11.10的 $\delta$ 函数表示):
+对连续末态求和，即对该式乘 $\rho(E_f)$ 后积分，得到
 \[
-P_{\ii\to f}=|c_f^{(1)}(t)|^2
-={|V_{fi}|^2\over4\hbar^2}{4\sin^2[(\omega_{fi}-\omega)t/2]\over(\omega_{fi}-\omega)^2}
-\to{\pi t\over2\hbar^2}|V_{fi}|^2\delta(\omega_{fi}-\omega).
+\boxed{\begin{aligned}
+W_{\mathrm{abs}}&=\frac{\pi}{2\hbar}
+|V_{E_i+\hbar\omega,i}|^2\rho(E_i+\hbar\omega),\\
+W_{\mathrm{stim}}&=\frac{\pi}{2\hbar}
+|V_{E_i-\hbar\omega,i}|^2\rho(E_i-\hbar\omega).
+\end{aligned}}
 \]
-对连续态求和,乘以态密度 $\rho(E_f)$,得跃迁率
-\[
-W_{\ii\to f}={\pi\over2\hbar}|V_{fi}|^2
-\left[\delta(E_f-E_i-\hbar\omega)+\delta(E_f-E_i+\hbar\omega)\right]\rho(E_f).
-\]
-其中第一项 $\delta(E_f-E_i-\hbar\omega)$ 对应吸收(系统从辐射场获得能量 $\hbar\omega$),第二项 $\delta(E_f-E_i+\hbar\omega)$ 对应受激发射(系统释放能量 $\hbar\omega$ 给辐射场)。这就是费米黄金规则在周期微扰下的形式:
-\[
-\boxed{W_{\ii\to f}^{\rm(abs)}={\pi\over2\hbar}|V_{fi}|^2\rho(E_f)\big|_{E_f=E_i+\hbar\omega},\qquad
-W_{\ii\to f}^{\rm(emit)}={\pi\over2\hbar}|V_{fi}|^2\rho(E_f)\big|_{E_f=E_i-\hbar\omega}.}
-\]
+若相应能量处没有可用末态，该项为零。受激发射依赖外场振幅，不包含无外场时的自发发射。
+
+若矩阵元与态密度在能标 $\Delta E$ 上变化，且总率为 $W=W_{\mathrm{abs}}+W_{\mathrm{stim}}$，所需时间范围为 $\max(\omega^{-1},\hbar/\Delta E)\ll t\ll W^{-1}$；在有限时间两项振幅还会干涉，在单个离散共振二能级系统中应使用相干演化。
 \end{solution}
 \end{question}
 
 \begin{question}
-对具有偏振方向 $\boldsymbol\epsilon$ 的电磁波,写出电偶极跃迁矩阵元,并推导相应的选择定则。
+$\mathbf{r}=(x,y,z)$ 为电子相对核的位置，$r=|\mathbf{r}|$，$(\theta,\phi)$ 是以 $z$ 轴为极轴的球角，$\dd\Omega=\sin\theta\dd\theta\dd\phi$；$\hat{\mathbf{x}},\hat{\mathbf{y}},\hat{\mathbf{z}}$ 为正交单位矢量。$R_{n\ell}$ 是归一化径向函数，$Y_{\ell m}$ 是满足 $\int|Y_{\ell m}|^2\dd\Omega=1$ 的 Condon--Shortley 相位球谐函数，$n$ 标记径向能级。$t$ 为时间，$\boldsymbol{\epsilon}$ 为复偏振单位矢量。$\ket{i}=\ket{n_i\ell_i m_i}$、$\ket{f}=\ket{n_f\ell_fm_f}$ 分别是初末态，$\ell$ 为轨道角动量量子数、$m$ 为磁量子数；$\Delta\ell=\ell_f-\ell_i$、$\Delta m=m_f-m_i$。
+考虑中心场单电子的轨道态，忽略自旋，以 $z$ 为量子化轴，$e>0$ 为元电荷。$E_0\in\mathbb{C}$ 是电场复振幅，其单位为 $\mathrm{V/m}$，$\omega>0$。
+
+对电场 $\mathbf{E}(t)=\Re[E_0\boldsymbol{\epsilon}\ee^{-\ii\omega t}]$，其中 $\boldsymbol{\epsilon}^*\cdot\boldsymbol{\epsilon}=1$，写出电偶极跃迁矩阵元,并推导相应的选择定则。
 \begin{solution}
-电偶极相互作用为
+电偶极相互作用为 $H'=-\mathbf{d}\cdot\mathbf{E}$。吸收所用的正频率分量矩阵元为
 \[
-H'=-q\mathbf E_0\cdot\mathbf r=-qE_0\boldsymbol\epsilon\cdot\mathbf r.
+\boxed{V^{\mathrm{abs}}_{fi}=-\frac{E_0}{2}
+\mel{f}{\boldsymbol{\epsilon}\cdot\mathbf{d}}{i}}.
 \]
-矩阵元为
+电子的偶极算符为 $\mathbf{d}=-e\mathbf{r}$。
+
+采用 $r_0=z$、$r_{\pm1}=\mp(x\pm\ii y)/\sqrt2$，将
+$\boldsymbol{\epsilon}\cdot\mathbf{r}=\sum_{q=-1}^1\xi_qr_q$ 展开，其中
 \[
-H'_{fi}=-qE_0\langle f|\boldsymbol\epsilon\cdot\mathbf r|\ii\rangle.
+ \xi_0=\epsilon_z,\qquad
+ \xi_{+1}=\frac{-\epsilon_x+\ii\epsilon_y}{\sqrt2},\qquad
+ \xi_{-1}=\frac{\epsilon_x+\ii\epsilon_y}{\sqrt2}.
 \]
-把 $\mathbf r$ 写成球张量分量 $r_q$,偏振 $q=0,\pm1$ 分别对应线偏振和圆偏振。选择定则:
+因 $r_q\propto Y_{1q}\propto\ee^{\ii q\phi}$，方位角积分要求 $m_f=m_i+q$。
+对 $q=0$，递推式
 \[
-\Delta\ell=\pm1,
+\cos\theta Y_{\ell m}=
+\sqrt{\frac{(\ell+1)^2-m^2}{(2\ell+1)(2\ell+3)}}Y_{\ell+1,m}
++\sqrt{\frac{\ell^2-m^2}{(2\ell-1)(2\ell+1)}}Y_{\ell-1,m}
+\]
+表明只有 $\ell\pm1$（$\ell=0$ 时省略第二项）。定义 $\mathbf{L}=\mathbf{r}\times(-\ii\hbar\nabla)$、$L_\pm=L_x\pm\ii L_y$，再由位置与角动量的对易关系得到
+$r_{\pm1}=[L_\pm,r_0]/(\sqrt2\hbar)$，另外两个分量也不产生其他 $\ell_f$。
+因此每个非零的 $\xi_q$ 只能连接
+\[
+\boxed{\Delta\ell=\pm1,\qquad \Delta m=q}.
+\]
+径向积分还可能使满足这些必要条件的矩阵元为零。明确的偏振例子是
+\[
+\boldsymbol{\epsilon}=\hat{\mathbf{z}}:\ \Delta m=0;
 \qquad
-\Delta m=q.
+\boldsymbol{\epsilon}=\frac{\hat{\mathbf{x}}\pm\ii\hat{\mathbf{y}}}{\sqrt2}:
+\ \Delta m=\pm1
 \]
-一般偏振是这些分量的线性组合。
+（采用上述 $\ee^{-\ii\omega t}$ 吸收约定）。受激发射使用 $E_0^*\boldsymbol{\epsilon}^*\ee^{\ii\omega t}/2$ 这一共轭场分量。沿 $x$ 的线偏振同时含 $q=\pm1$，因此“线偏振”本身并不普遍意味着 $\Delta m=0$；还必须说明它相对于量子化轴的方向。
 \end{solution}
 \end{question}
 
 \begin{question}
-计算氢原子若干低能级之间允许的电偶极跃迁率,并指出哪些跃迁因选择定则而禁戒。
+取元电荷 $e=1.602176634\times10^{-19}\,\mathrm{C}$、约化 Planck 常量 $\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$、真空光速 $c=299792458\,\mathrm{m\,s^{-1}}$，电子与质子质量分别为 $m_e=9.1093837\times10^{-31}\,\mathrm{kg}$、$m_p=1.67262192369\times10^{-27}\,\mathrm{kg}$，真空介电常量 $\epsilon_0=8.8541878128\times10^{-12}\,\mathrm{F\,m^{-1}}$。数值结果保留四位有效数字。$r$ 为电子与质子的相对距离，$n=1,2,\ldots$ 为主量子数，$\ell=0,\ldots,n-1$、$m=-\ell,\ldots,\ell$ 分别为轨道角动量量子数和磁量子数，$s,p,d$ 分别表示 $\ell=0,1,2$。$R_{n\ell}(r)Y_{\ell m}(\theta,\phi)$ 为归一化能量本征函数，$\dd\Omega=\sin\theta\dd\theta\dd\phi$；下标 $i,f$ 标记初末态，$\omega_{if}=(E_i-E_f)/\hbar>0$。
+忽略氢原子的精细结构，取电子与质子的约化质量 $\mu=m_em_p/(m_e+m_p)$，令 $a=4\pi\epsilon_0\hbar^2/(\mu e^2)$、$E_n=-\hbar^2/(2\mu a^2n^2)$。计算 $n\le3$ 各能级之间所有向下的单光子电偶极跃迁率，并指出其余通道为何禁戒。总率应对末态磁量子数和光子方向、偏振求和。
 \begin{solution}
-允许跃迁由电偶极选择定则决定:
+\begin{minipage}[t]{\linewidth}
+对偶极矩阵元 $\mathbf{d}_{fi}=-e\mel{f}{\mathbf{r}}{i}$，光子方向与两偏振求和给 $\int\sum_s|\boldsymbol{\epsilon}_s^*\cdot\mathbf{d}_{fi}|^2\dd\Omega=8\pi|\mathbf{d}_{fi}|^2/3$。真空单光子电场振幅平方为 $\hbar\omega/(2\epsilon_0\mathcal{V})$，周期箱的模式测度为 $\mathcal{V} k^2\dd k\dd\Omega/(2\pi)^3$；黄金规则的能量分布 $\delta(E_i-E_f-\hbar ck)$ 积分贡献 $1/(\hbar c)$。三个因子与 $2\pi/\hbar$ 相乘，得到 $A=\omega_{if}^3|\mathbf{d}_{fi}|^2/(3\pi\epsilon_0\hbar c^3)$。这里 $\mathcal{V}$ 为箱体积，$k=\omega/c$，$\boldsymbol{\epsilon}_s$ 是两横向单位偏振。对一个给定初始磁子态，
 \[
-\Delta\ell=\pm1,
-\qquad \Delta m=0,\pm1.
+A_{n_i\ell_i\to n_f\ell_f}
+=\frac{e^2\omega_{if}^3}{3\pi\epsilon_0\hbar c^3}
+R_{fi}^2\,S_{\ell_i\ell_f},
+\quad
+R_{fi}=\int_0^\infty R_{n_f\ell_f}R_{n_i\ell_i}r^3\dd r.
 \]
-跃迁率为
+\end{minipage}
+
+这里 $S_{\ell_i\ell_f}$ 是对全部末态磁量子数求和后的无量纲角因子，$q=0,\pm1$ 是偶极球分量指标。电偶极允许 $\ell_f=\ell_i\pm1$ 时，球谐积分求和给出
 \[
-A_{\ii\to f}={\omega_{\ii f}^3\over3\pi\epsilon_0\hbar c^3}|e\langle f|\mathbf r|\ii\rangle|^2.
+S_{\ell_i\ell_f}=\sum_{m_f,q}
+\left|\int Y_{\ell_fm_f}^*\sqrt{\frac{4\pi}{3}}Y_{1q}
+Y_{\ell_im_i}\dd\Omega\right|^2
+=\frac{\max(\ell_i,\ell_f)}{2\ell_i+1}.
 \]
-例如 $2p\to1s$ 允许,$2s\to1s$ 的单光子电偶极跃迁禁戒,$3d\to1s$ 也因 $\Delta\ell=2$ 禁戒。具体数值由径向积分与 Clebsch--Gordan 系数相乘得到。
+这个角因子可直接由球谐递推验证。$z/r$ 连接 $\ell$ 与 $\ell+1$ 的系数平方为
+$[(\ell+1)^2-m^2]/[(2\ell+1)(2\ell+3)]$，连接 $\ell-1$ 的系数平方为
+$[\ell^2-m^2]/[(2\ell-1)(2\ell+1)]$。
+对全部末态和三个分量求和后所得算符在转动下不变：它与 $L_z$ 对易，故在 $m$ 基中对角；再与 $L_\pm$ 对易，故相邻 $m$ 的对角元相同。因此总率与 $m_i$ 无关。
+计算它对全部初态 $m$ 的迹时，三个笛卡尔分量贡献相等。利用
+$\sum_{m=-\ell}^{\ell}m^2=\ell(\ell+1)(2\ell+1)/3$，得到
+\[
+\begin{aligned}
+ S_{\ell,\ell+1}&=\frac{3}{2\ell+1}\sum_{m=-\ell}^{\ell}
+ \frac{(\ell+1)^2-m^2}{(2\ell+1)(2\ell+3)}
+ =\frac{\ell+1}{2\ell+1},\\
+ S_{\ell,\ell-1}&=\frac{3}{2\ell+1}\sum_{m=-\ell}^{\ell}
+ \frac{\ell^2-m^2}{(2\ell-1)(2\ell+1)}
+ =\frac{\ell}{2\ell+1}\quad(\ell\ge1).
+\end{aligned}
+\]
+令 $x=r/a$、$u_{n\ell}(x)=a^{3/2}R_{n\ell}(ax)$，则
+\[
+\begin{aligned}
+u_{10}&=2\ee^{-x},&
+u_{20}&=\frac{2-x}{2\sqrt2}\ee^{-x/2},&
+u_{21}&=\frac{x}{2\sqrt6}\ee^{-x/2},\\
+u_{30}&=\frac{2(27-18x+2x^2)}{81\sqrt3}\ee^{-x/3},&
+u_{31}&=\frac{4x(6-x)}{81\sqrt6}\ee^{-x/3},&
+u_{32}&=\frac{4x^2}{81\sqrt{30}}\ee^{-x/3}.
+\end{aligned}
+\]
+对非负整数 $p$ 与无量纲 $\lambda>0$，令 $J_p(\lambda)=\int_0^\infty x^p\ee^{-\lambda x}\dd x=p!/\lambda^{p+1}$；该式从 $J_0=1/\lambda$ 反复分部积分即可得到。
+每一项径向积分都由 $R_{fi}/a=\int_0^\infty u_fu_ix^3\dd x$ 给出，具体为
+\[
+\begin{aligned}
+\frac{R_{1s,2p}}{a}&=\frac{J_4(3/2)}{\sqrt6},\\
+\frac{R_{1s,3p}}{a}&=\frac{8}{81\sqrt6}\bigl[6J_4(4/3)-J_5(4/3)\bigr],\\
+\frac{R_{2p,3s}}{a}&=\frac{27J_4(5/6)-18J_5(5/6)+2J_6(5/6)}{243\sqrt2},\\
+\frac{R_{2s,3p}}{a}&=\frac{12J_4(5/6)-8J_5(5/6)+J_6(5/6)}{81\sqrt3},\\
+\frac{R_{2p,3d}}{a}&=\frac{J_6(5/6)}{243\sqrt5}.
+\end{aligned}
+\]
+逐项代入阶乘、幂次并使用 $\omega_{if}=\hbar(n_f^{-2}-n_i^{-2})/(2\mu a^2)$，得到
+\[
+\begin{array}{c|c|c|c}
+\text{跃迁}&R_{fi}/a&S_{\ell_i\ell_f}&A\ (\mathrm{s^{-1}})\\\hline
+2p\to1s&128\sqrt6/243&1/3&6.265\times10^8\\
+3p\to1s&27\sqrt6/128&1/3&1.673\times10^8\\
+3s\to2p&10368\sqrt2/15625&1&6.314\times10^6\\
+3p\to2s&27648\sqrt3/15625&1/3&2.245\times10^7\\
+3d\to2p&165888\sqrt5/78125&2/5&6.465\times10^7
+\end{array}
+\]
+若某初态有多个通道，其总衰减率是各行部分率之和，寿命不能一律取某一个部分率的倒数。
+
+$2s\to1s$、$3s\to1s$ 和 $3p\to2p$ 因 $\Delta\ell=0$ 而单光子电偶极禁戒，$3d\to1s$ 和 $3d\to2s$ 因 $\Delta\ell=-2$ 禁戒；允许轨道对中仍须满足 $\Delta m=0,\pm1$。同一主量子数内的态在本题近似中简并，$\omega=0$，不能放出正能量的光子。
+这些单光子电偶极禁戒不排除双光子或更高多极跃迁。
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑自发发射中光子态密度。由单位体积中允许的 $\mathbf k$ 态数推导频率区间 $\dd\omega$ 内的态数。
+$c$ 为真空光速，$\mathbf{k}=(k_x,k_y,k_z)$ 为波矢，$k=|\mathbf{k}|$，$\omega$ 为角频率；$N$ 为模式数。
+考虑真空中自由光子，色散为 $\omega=ck$、$\omega>0$，在远大于波长的体积中取连续谱近似。由单位体积中允许的 $\mathbf{k}$ 态数推导频率区间 $\dd\omega$ 内的态数。
+\ifShowSolutions\Needspace{8\baselineskip}\fi
 \begin{solution}
-考虑边长为 $L$ 的立方体,采用周期边界条件。波矢 $\mathbf k$ 的分量为
+在体积 $V=L^3$ 中取周期边界条件，允许波矢为 $k_j=2\pi n_j/L$，其中 $j=x,y,z$、$n_j\in\mathbb{Z}$，$L>0$ 为箱边长，$\dd\Omega$ 为波矢方向立体角元，$s=1,2$ 标记横向偏振。对一个偏振，$\mathbf{k}$ 空间每态占体积 $(2\pi)^3/V$，所以
 \[
-k_x={2\pi n_x\over L},\quad k_y={2\pi n_y\over L},\quad k_z={2\pi n_z\over L},\qquad n_x,n_y,n_z\in\mathbb Z.
+\dd N_s=\frac{V}{(2\pi)^3}k^2\dd k\dd\Omega
+=\frac{V\omega^2}{(2\pi)^3c^3}\dd\omega\dd\Omega.
 \]
-在 $\mathbf k$ 空间中,每个态占体积 $(2\pi/L)^3$,故单位体积中 $\mathbf k$ 态的密度为
+积分全部方向，并计入两个横向偏振，得到
 \[
-{\dd^3k\over(2\pi)^3}.
+\dd N=2\frac{V}{(2\pi)^3}4\pi\frac{\omega^2}{c^3}\dd\omega.
 \]
-光子的色散关系为 $\omega=ck$,即 $k=\omega/c$。从 $k$ 空间变换到频率空间:$\dd k=(\dd k/\dd\omega)\dd\omega=\dd\omega/c$。$k$ 空间球壳体积元为
+故单位体积、单位角频率的模式密度为
 \[
-\dd^3k=4\pi k^2\dd k=4\pi\left({\omega\over c}\right)^2{\dd\omega\over c}
-={4\pi\omega^2\over c^3}\dd\omega.
-\]
-光子有两个独立的横向偏振态(两个偏振方向),因此频率在 $\omega$ 到 $\omega+\dd\omega$ 之间的态数密度(单位体积内的态数)为
-\[
-2\times{\dd^3k\over(2\pi)^3}
-=2\times{1\over(2\pi)^3}{4\pi\omega^2\over c^3}\dd\omega
-={\omega^2\over\pi^2c^3}\dd\omega.
-\]
-即光子态密度(单位体积)为
-\[
-\boxed{\rho(\omega)={\omega^2\over\pi^2c^3}.}
-\]
-若在有限体积 $V$ 中,总态数为
-\[
-\dd N=V\rho(\omega)\dd\omega={V\omega^2\over\pi^2c^3}\dd\omega.
+\boxed{\rho_\omega(\omega)=\frac{1}{V}\frac{\dd N}{\dd\omega}
+=\frac{\omega^2}{\pi^2c^3}}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-由含时微扰理论导出自发发射的爱因斯坦 $A$ 系数,并说明它与受激发射系数的关系。
+$\epsilon_0$ 为真空介电常量，$c$ 为真空光速，$e>0$ 为元电荷；$\mathbf{r}$ 是电子相对核的位置，$\omega_{if}=(E_i-E_f)/\hbar$。$V$ 为周期归一化箱体积，$\mathbf{k}$ 为光子波矢，$\omega_k=c|\mathbf{k}|$，$s=1,2$ 标记两单位横向偏振 $\boldsymbol{\epsilon}_s$。$a_{\mathbf{k},s},a^\dagger_{\mathbf{k},s}$ 是该模式的湮灭、产生算符，满足 $[a_{\mathbf{k},s},a^\dagger_{\mathbf{k}',s'}]=\delta_{\mathbf{k}\mathbf{k}'}\delta_{ss'}$；$\delta$ 为 Kronecker 符号，$\ket{0},\ket{1_{\mathbf{k},s}}$ 分别为真空、单光子态。
+对电偶极近似下原子的一对分辨态 $\ket{i},\ket{f}$，$E_i>E_f$，由含时微扰理论导出真空自发发射的爱因斯坦 $A$ 系数。再对各向同性、非偏振辐射定义受激发射系数，明确能量密度按角频率还是普通频率计数，并给出两者关系。
 \begin{solution}
-考虑一个原子从激发态 $|\ii\rangle$ 自发辐射光子跃迁到低能态 $|f\rangle$。将辐射场量子化后,电偶极相互作用的哈密顿量为
+\begin{minipage}[t]{\linewidth}
+取偶极算符 $\mathbf{d}=-e\mathbf{r}$，相互作用为 $H'=-\mathbf{d}\cdot\mathbf{E}$。在偶极近似中把场取在原子中心，每个横向模式等价于谐振子，令其正交象限为 $Q,\Pi$，$[Q,\Pi]=\ii\hbar$，模式能量为 $(\Pi^2+\omega_k^2Q^2)/2=\hbar\omega_k(a^\dagger a+1/2)$。由 $a=(\omega_k Q+\ii\Pi)/\sqrt{2\hbar\omega_k}$ 及场能量 $\frac{1}{2}\int_V(\epsilon_0\mathbf{E}^2+\mathbf{B}^2/\mu_0)\dd^3r$ 固定归一化，得到原子中心处的量子化电场（$\mathbf{B}$ 为磁感应强度、$\mu_0=1/(\epsilon_0c^2)$）
 \[
-H'=-e\mathbf r\cdot\mathbf E=-e\sum_{\mathbf k,s}\ii\sqrt{\hbar\omega\over2\epsilon_0 V}
-\left(a_{\mathbf k,s}\boldsymbol\epsilon_s\ee^{\ii\mathbf k\cdot\mathbf r}-a^\dagger_{\mathbf k,s}\boldsymbol\epsilon_s^* \ee^{-\ii\mathbf k\cdot\mathbf r}\right)\cdot\mathbf r,
+\mathbf{E}=\ii\sum_{\mathbf{k},s}\sqrt{\frac{\hbar\omega_k}{2\epsilon_0V}}
+\left(\boldsymbol{\epsilon}_s a_{\mathbf{k},s}
+-\boldsymbol{\epsilon}_s^*a^\dagger_{\mathbf{k},s}\right).
 \]
-其中 $a_{\mathbf k,s}$ 和 $a^\dagger_{\mathbf k,s}$ 分别为光子的湮灭和产生算符,$\boldsymbol\epsilon_s$ 为偏振矢量。对于自发辐射,初态无光子,末态有一个光子。矩阵元为
+\end{minipage}
+
+记 $\mathbf{d}_{fi}=\mel{f}{\mathbf{d}}{i}$。从 $\ket{i;0}$ 到 $\ket{f;1_{\mathbf{k},s}}$ 的矩阵元为
 \[
-\langle f,1_{\mathbf k,s}|H'|\ii,0\rangle
-=-\ii e\sqrt{\hbar\omega\over2\epsilon_0 V}\,\boldsymbol\epsilon_s^*\cdot\langle f|\mathbf r|\ii\rangle.
+M_{\mathbf{k},s}=\ii\sqrt{\frac{\hbar\omega_k}{2\epsilon_0V}}
+\boldsymbol{\epsilon}_s^*\cdot\mathbf{d}_{fi}.
 \]
-代入费米黄金规则:
+黄金规则给出
 \[
-W={2\pi\over\hbar}|H'_{fi}|^2\rho(E_f).
+A_{if}=\frac{2\pi}{\hbar}\sum_{\mathbf{k},s}|M_{\mathbf{k},s}|^2
+\delta(E_i-E_f-\hbar\omega_k).
 \]
-末态为光子态,其能量 $E_f=\hbar\omega$。需要遍历所有可能的光子模。单位体积中 $\mathbf k$ 空间的态密度在上一题中已计算:
+用 $\sum_{\mathbf{k}}\to V(2\pi)^{-3}\int\omega^2\dd\omega\dd\Omega/c^3$，并对能量 $\delta$ 积分时保留 $1/\hbar$，得到
 \[
-\rho(k)\dd^3k={V\over(2\pi)^3}\dd^3k.
+\frac{\dd A_{if}}{\dd\Omega}
+=\frac{\omega_{if}^3}{8\pi^2\epsilon_0\hbar c^3}
+\sum_s|\boldsymbol{\epsilon}_s^*\cdot\mathbf{d}_{fi}|^2.
 \]
-变换到频率和立体角:
+以 $\dd\Omega$ 为出射方向立体角元、$\hat{\mathbf{k}}=\mathbf{k}/k$ 为方向单位矢量，$j,l=x,y,z$ 为分量指标。对可能为复向量的偶极矩阵元也有
 \[
-\dd^3k=k^2\dd k\dd\Omega={\omega^2\over c^3}\dd\omega\dd\Omega.
+\sum_s|\boldsymbol{\epsilon}_s^*\cdot\mathbf{d}|^2
+=|\mathbf{d}|^2-|\hat{\mathbf{k}}\cdot\mathbf{d}|^2,
+\quad
+\int\dd\Omega\,\hat k_j\hat k_l=\frac{4\pi}{3}\delta_{jl}.
 \]
-因此末态密度为
+因此角积分为 $8\pi|\mathbf{d}|^2/3$，最终
 \[
-\rho(\hbar\omega)\dd(\hbar\omega)={V\over(2\pi)^3}{\omega^2\over c^3}\dd\omega\dd\Omega,
+\boxed{A_{if}=\frac{\omega_{if}^3}{3\pi\epsilon_0\hbar c^3}
+|\mathbf{d}_{fi}|^2}.
+\]
+
+由 $a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$（$n$ 为非负整数），若某模式处于含 $n$ 个光子的数态，产生算符使向该模式发射的矩阵元相对于真空增加因子 $\sqrt{n+1}$，相应率增加因子 $n+1$。
+对光子数分布平均后，率中的因子为 $\bar n+1$。
+对各向同性、非偏振且共振模式具有相同平均占据数 $\bar n$ 的场，
+总发射率分成自发项 $A$ 与受激项 $A\bar n$。用单位体积、单位角频率的能量密度
+\[
+u_\omega(\omega)=\frac{\hbar\omega^3}{\pi^2c^3}\bar n(\omega)
+\]
+定义受激发射率 $B_\omega u_\omega$，则
+\[
+\boxed{B_\omega=\frac{\pi|\mathbf{d}_{fi}|^2}{3\epsilon_0\hbar^2},
+\qquad \frac{A}{B_\omega}=\frac{\hbar\omega^3}{\pi^2c^3}}.
+\]
+若改用普通频率 $\nu=\omega/(2\pi)$，同一小频段的能量必须满足
+$u_\nu\dd\nu=u_\omega\dd\omega$，所以 $u_\nu=2\pi u_\omega$。
+同一受激发射率满足 $B_\nu u_\nu=B_\omega u_\omega$，于是
+\[
+B_\nu=\frac{B_\omega}{2\pi},\qquad
+\frac{A}{B_\nu}=\frac{2\hbar\omega^3}{\pi c^3}
+=\frac{8\pi h\nu^3}{c^3},\qquad h=2\pi\hbar.
+\]
+单个分辨态对的吸收与受激发射系数相等，因为互逆偶极矩阵元互为复共轭。
+\end{solution}
+\end{question}
+
+\begin{question}
+取元电荷 $e=1.602176634\times10^{-19}\,\mathrm{C}$、约化 Planck 常量 $\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$、真空光速 $c=299792458\,\mathrm{m\,s^{-1}}$，电子与质子质量分别为 $m_e=9.1093837\times10^{-31}\,\mathrm{kg}$、$m_p=1.67262192369\times10^{-27}\,\mathrm{kg}$，真空介电常量 $\epsilon_0=8.8541878128\times10^{-12}\,\mathrm{F\,m^{-1}}$。数值结果保留四位有效数字。$t$ 为制备后经过的时间，$\omega$ 为跃迁角频率，$\mathbf{d}$ 为电偶极跃迁矩阵元；$P(t)$ 表示每个初始激发原子的平均辐射功率，$\tau$ 为平均寿命，$\Gamma_E,\Delta\nu$ 分别为能量和普通频率的半高全宽。
+一个氢原子在 $t=0$ 制备于 $2p$ 态，此后无外部泵浦，下态 $1s$ 稳定，采用指数衰减近似。对 $2p\to1s$ 自发跃迁，已知偶极矩阵元模长 $|\mathbf{d}|=e(128\sqrt2/243)a$，其中 $\mu=m_em_p/(m_e+m_p)$ 为电子与质子的约化质量，
+$a=4\pi\epsilon_0\hbar^2/(\mu e^2)$，
+$\omega=3\hbar/(8\mu a^2)\simeq1.5495\times10^{16}\,\mathrm{s^{-1}}$。
+两者均采用相同的非相对论约化质量模型。用自发发射率 $A=\omega^3|\mathbf{d}|^2/(3\pi\epsilon_0\hbar c^3)$ 求平均辐射功率随时间的变化、平均寿命和自然线宽。
+\begin{solution}
+约化质量使 $a\simeq5.29465\times10^{-11}\,\mathrm{m}$；将未舍入的 $a$、$\omega$ 一起代入发射率公式，得到
+\[
+\boxed{A\simeq6.265\times10^8\,\mathrm{s^{-1}},
+\qquad\tau=A^{-1}\simeq1.596\times10^{-9}\,\mathrm{s}}.
+\]
+激发态振幅按 $\ee^{-At/2}$ 衰减。其频谱满足
+\[
+\left|\int_0^\infty\ee^{-At/2+\ii(\omega'-\omega)t}\dd t\right|^2
+=\frac{1}{(\omega'-\omega)^2+(A/2)^2},
+\]
+故角频率的半高全宽为 $A$，相应的能量与普通频率线宽为
+\[
+\boxed{\Gamma_E=\hbar A\simeq6.607\times10^{-26}\,\mathrm{J},
+\qquad\Delta\nu=\frac{A}{2\pi}\simeq9.971\times10^7\,\mathrm{Hz}}.
+\]
+每次发射释放能量 $\hbar\omega\simeq1.634\times10^{-18}\,\mathrm{J}$，激发态占据概率为 $\ee^{-At}$，故
+\[
+\boxed{P(t)=\hbar\omega A\ee^{-At}
+\simeq(1.024\times10^{-9}\,\mathrm{W})\ee^{-t/\tau}}.
+\]
+其中 $\hbar\omega A$ 为初始功率。
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{r}=(x,y,z)$ 为电子相对核的位置，$(r,\theta,\phi)$ 为球坐标，$t$ 为时间，$\boldsymbol{\epsilon}$ 为复偏振矢量；$\hat{\mathbf{x}},\hat{\mathbf{y}},\hat{\mathbf{z}}$ 为正交单位矢量。$\ell$ 是轨道角动量量子数，$m=-\ell,\ldots,\ell$ 为磁量子数，$i,f$ 标记初末态，$\Delta m=m_f-m_i$，$\Delta\ell=\ell_f-\ell_i$，$q=0,\pm1$ 标记偶极球分量。
+考虑忽略自旋的中心场轨道态，选 $z$ 为量子化轴，以 $\boldsymbol{\epsilon}\ee^{-\ii\omega t}$（$\omega>0$）表示吸收所用的正频率电场。在电偶极近似下，分析线偏振和圆偏振光诱导的跃迁，给出 $\Delta m$ 的选择定则。
+\begin{solution}
+球分量取
+$r_0=z$、$r_{\pm1}=\mp(x\pm\ii y)/\sqrt2$。矩阵元的方位角因子为
+$\int_0^{2\pi}\ee^{\ii(m_i+q-m_f)\phi}\dd\phi$。
+由于指数系数是整数，该积分只在 $m_i+q-m_f=0$ 时为 $2\pi$，其余情况均为零；因此 $r_q$ 只连接 $m_f=m_i+q$。
+
+沿 $z$ 的线偏振仅含 $r_0$，所以 $\Delta m=0$；沿 $x$ 或 $y$ 的线偏振同时含 $r_{+1}$ 和 $r_{-1}$，所以允许 $\Delta m=\pm1$，各通道的概率还取决于角向矩阵元。
+
+若光沿 $z$ 传播，明确取
+\[
+\boldsymbol{\epsilon}_\pm=\frac{\hat{\mathbf{x}}\pm\ii\hat{\mathbf{y}}}{\sqrt2},
+\]
+则吸收矩阵元分别正比于 $x\pm\ii y$，对应
+\[
+\boxed{\Delta m=\pm1}.
+\]
+发射时使用共轭场分量，并注意原子与光子的角动量变化方向相反。所有这些电偶极通道还须满足 $\Delta\ell=\pm1$。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{18\baselineskip}\fi
+\begin{question}
+$x$ 为位置，$t$ 为时间；$\ket{n}$ 为能量 $E_n=\hbar\omega_0(n+1/2)$ 的归一化谐振子态，$n=0,1,\ldots$。$c_n^{[1]}$ 表示一阶相互作用绘景振幅。
+质量为 $M>0$、角频率为 $\omega_0>0$ 的一维谐振子在脉冲前处于基态。分别考虑以下两种弱脉冲：
+\begin{enumerate}
+\item $H'(t)=F_0\ee^{-t^2/\tau^2}x$；
+\item $H'(t)=g_0\ee^{-t^2/\tau^2}x^2$。
+\end{enumerate}
+其中 $\tau>0$ 的单位为秒，$F_0,g_0$ 为实常数，单位分别为 $\mathrm{N}$ 和 $\mathrm{J/m^2}$。求从 $t=-\infty$ 到 $+\infty$ 的最低非零阶激发概率，列出能够到达的激发态。
+\begin{solution}
+以 $a,a^\dagger$ 为谐振子的湮灭、产生算符。令 $x_0=\sqrt{\hbar/(2M\omega_0)}$，由 $x=x_0(a+a^\dagger)$，
+\[
+x\ket{0}=x_0\ket{1},\qquad
+x^2\ket{0}=x_0^2(\ket{0}+\sqrt2\ket{2}).
+\]
+一阶振幅为
+\[
+c_n^{[1]}=-\frac{\ii}{\hbar}\int_{-\infty}^{\infty}
+\mel{n}{H'(t)}{0}\ee^{\ii n\omega_0t}\dd t,
+\]
+定义 $G(\nu)=\int_{-\infty}^{\infty}\ee^{-t^2/\tau^2+\ii\nu t}\dd t$。
+对 $\nu$ 求导并对 $t$ 分部积分，得 $G'=-\tau^2\nu G/2$；结合 $G(0)=\sqrt\pi\tau$，有
+$G(\nu)=\sqrt\pi\tau\ee^{-\nu^2\tau^2/4}$。
+\begin{enumerate}
+\item 只有 $n=1$ 的激发振幅非零：
+\[
+c_1^{[1]}=-\frac{\ii F_0x_0\sqrt\pi\tau}{\hbar}\ee^{-\omega_0^2\tau^2/4},
 \qquad
-\rho(E_f)={V\omega^2\over(2\pi)^3\hbar c^3}\dd\Omega.
+\boxed{P_{0\to1}=\frac{\pi F_0^2\tau^2}{2M\hbar\omega_0}
+\ee^{-\omega_0^2\tau^2/2}.}
 \]
-将矩阵元平方和对两个偏振求和:
+到 $n\ge2$ 的振幅在一阶为零。
+\item 二次耦合的非对角作用只产生 $n=2$，故
 \[
-\sum_{s=1,2}|\boldsymbol\epsilon_s^*\cdot\langle f|\mathbf r|\ii\rangle|^2
-=|\langle f|\mathbf r|\ii\rangle|^2-|(\hat{\mathbf k}\cdot\langle f|\mathbf r|\ii\rangle)|^2
-=|\mathbf d_{fi}|^2\sin^2\theta,
+c_2^{[1]}=-\frac{\ii\sqrt{2\pi}\,g_0x_0^2\tau}{\hbar}\ee^{-\omega_0^2\tau^2},
+\qquad
+\boxed{P_{0\to2}=\frac{\pi g_0^2\tau^2}{2M^2\omega_0^2}
+\ee^{-2\omega_0^2\tau^2}.}
 \]
-其中 $\mathbf d_{fi}=e\langle f|\mathbf r|\ii\rangle$,$\theta$ 为 $\mathbf d_{fi}$ 与 $\mathbf k$ 的夹角。对 $\dd\Omega$ 积分得 $8\pi/3$。综上,自发辐射总跃迁率为
+$\ket{0}$ 分量的一阶修正为 $-\ii g_0x_0^2\sqrt\pi\tau/\hbar$，只改变基态相位。其余激发态的一阶振幅为零。
+\end{enumerate}
+上述概率保留耦合的最低非零阶，要求弱脉冲条件 $|F_0|x_0\tau/\hbar\ll1$ 或 $|g_0|x_0^2\tau/\hbar\ll1$。
+\end{solution}
+\end{question}
+
+\begin{question}
+$t$ 为时间；$H_i,H_f$ 分别为改变前后的自伴哈密顿量，$U(t,0)$ 是改变期间的幺正演化算符，$I$ 为单位算符，$\|\cdot\|$ 为算符范数。$\ket{n_i},\ket{m_f}$ 分别为初、末哈密顿量的归一化能量本征态，$n,m$ 为谱标记。
+研究突然近似：系统在同一希尔伯特空间内，哈密顿量由 $H_i$ 在时间 $\delta t$ 内改变为 $H_f$，且没有在 $\delta t\to0$ 时保持有限时间积分的冲量项。说明近似的适用条件，求旧能量本征态向新能量本征态的跃迁概率，并与绝热近似比较。
+\begin{solution}
+突然近似要求改变持续时间 $\delta t$ 内除整体相位外的演化很小。对有限维系统，减去任意公共能量 $h(t)I$ 后，演化算符的积分方程给出
 \[
-A_{\ii\to f}=\int{W\over V}\dd\Omega
-={2\pi\over\hbar}\left(e\sqrt{\hbar\omega\over2\epsilon_0 V}\right)^2
-{8\pi\over3}|\langle f|\mathbf r|\ii\rangle|^2{V\omega^2\over(2\pi)^3\hbar c^3}
-={\omega^3\over3\pi\epsilon_0\hbar c^3}|\mathbf d_{fi}|^2.
+ \left\|\ee^{(\ii/\hbar)\int_0^{\delta t}h(s)\dd s}
+ U(\delta t,0)-I\right\|
+ \le\frac{1}{\hbar}\int_0^{\delta t}\|H(s)-h(s)I\|\dd s.
+\]
+这里用到了幺正演化的算符范数为 $1$。右侧远小于 $1$ 是一个充分条件，常写成 $\delta t\,\Delta H/\hbar\ll1$，其中 $\Delta H$ 表示去掉公共能量后的相关能量尺度。对于无界哈密顿量，须在实际占据的能量范围内控制演化，不能直接使用无穷大的全空间算符范数。在题设条件下，波函数在瞬间保持为旧态。
+
+若初态为旧本征态 $\ket{n_i}$，在新哈密顿量的完备本征基中展开
+\[
+\ket{\psi(0^+)}=\ket{n_i}
+=\sum_m\braket{m_f}{n_i}\ket{m_f},
 \]
 因此
 \[
-\boxed{A_{\ii\to f}={\omega^3\over3\pi\epsilon_0\hbar c^3}|\mathbf d_{fi}|^2.}
+\boxed{P_{n\to m}=|\braket{m_f}{n_i}|^2}.
 \]
-受激发射系数与吸收系数由同一矩阵元 $|\mathbf d_{fi}|^2$ 决定;热平衡条件下,细致平衡原理给出 Einstein 关系 $A/B\propto\omega^3$。
+若新谱含连续部分，还需把连续态概率积分计入归一性；改变后各分量按新能量积累相位。
+
+绝热过程则要求沿路径有适当能隙且变化足够慢，初始本征态随哈密顿量连续变为对应的瞬时本征态，仅获得动力学和几何相位。突然过程保留原波函数，故一般会占据多个新能级。
+
 \end{solution}
 \end{question}
 
 \begin{question}
-对氢原子 $2p\to1s$ 跃迁,求辐射功率、平均寿命和自然线宽。
+$x$ 为位置，$\psi$ 为归一化位置波函数，撇号表示空间导数；$m=1,2,\ldots$ 标记新阱本征态，$c_m$ 为展开系数。
+质量为 $M>0$ 的粒子初始处于 $0<x<a$ 无限深势阱的第 $n$ 本征态，其中 $a>0$、$n=1,2,\ldots$。左壁始终固定在 $0$。
+\begin{enumerate}
+\item 右壁突然移至 $b\ge a$，波函数在新增区域作零延拓。求它在新阱本征基中的展开系数。
+\item 求扩阱后的能量期望值。
+\item 若 $0<b<a$，改为先测量并选取粒子位于 $[0,b]$ 的事件，再施加硬壁。求选取概率，讨论条件态归一化和能量是否有限。
+\end{enumerate}
 \begin{solution}
-对 $2p\to1s$,使用
+\begin{enumerate}
+\item 波函数在 $0<x<a$ 保持
+$\sqrt{2/a}\sin(n\pi x/a)$，在 $a<x<b$ 为零。新基底为
+$\phi_m^{(b)}=\sqrt{2/b}\sin(m\pi x/b)$，因此
 \[
-A={\omega^3\over3\pi\epsilon_0\hbar c^3}|e\langle1s|\mathbf r|2p\rangle|^2.
+\begin{aligned}
+c_m&=\frac{2}{\sqrt{ab}}\int_0^a
+\sin\frac{n\pi x}{a}\sin\frac{m\pi x}{b}\dd x\\
+&=\boxed{(-1)^{n+1}\frac{2n}{\pi}\sqrt{\frac{a}{b}}
+\frac{\sin(m\pi a/b)}{n^2-m^2a^2/b^2}}.
+\end{aligned}
 \]
-计算径向积分和角向平均后得到
+当 $ma/b=n$ 时取可去奇点的极限 $c_m=\sqrt{a/b}$；$b=a$ 时全部结果退化为 $c_m=\delta_{mn}$。由完备性，$\sum_m|c_m|^2=1$。
+
+\item 新能量为 $E_m^{(b)}=m^2\pi^2\hbar^2/(2Mb^2)$。对零边界正弦基，导数的余弦正交性给出 $\int|\psi'|^2=\sum_m|c_m|^2(m\pi/b)^2$；先对有限部分和成立，再以一阶导数平方可积的范数取极限。故利用 Dirichlet 动能二次型，
 \[
-\boxed{A\simeq6.25\times10^8\,\mathrm{s}^{-1}},\qquad
-\boxed{\tau=A^{-1}\simeq1.6\,\mathrm{ns}}.
+\boxed{\langle E\rangle
+=\sum_m|c_m|^2E_m^{(b)}
+=\frac{\hbar^2}{2M}\int_0^b|\psi'(x)|^2\dd x
+=\frac{n^2\pi^2\hbar^2}{2Ma^2}}.
 \]
-自然线宽
+延拓波函数在 $x=a$ 连续而导数可跳变，属于动能二次型定义域，故上式合法。
+
+\item $b<a$ 时，投影到 $[0,b]$ 的事件概率为
+
 \[
-\boxed{\Gamma=\hbar A},\qquad
-\Delta\nu={A\over2\pi}.
+p=\int_0^b|\psi_n^{(a)}|^2\dd x
+=\frac{b}{a}-\frac{\sin(2n\pi b/a)}{2n\pi}<1.
 \]
-辐射功率等于跃迁能量乘跃迁率:
+条件态须除以 $\sqrt p$ 归一化。当 $\psi_n^{(a)}(b)\ne0$ 时，截断态在新硬壁处不满足零边界条件。记其在 $[0,b]$ 内的归一化表达式为 $f(x)$，则 $f(0)=0$、$f(b)\ne0$。以 $c_m$ 表示此条件态在新阱基中的系数，分部积分得
 \[
-\boxed{P=\hbar\omega A}.
+c_m=\sqrt{\frac{2}{b}}\int_0^bf(x)\sin\frac{m\pi x}{b}\dd x
+=-\sqrt{\frac{2}{b}}\frac{b(-1)^mf(b)}{m\pi}+O(m^{-2}).
 \]
+所以 $|c_m|^2$ 按 $m^{-2}$ 衰减，而 $E_m$ 按 $m^2$ 增长；$E_m|c_m|^2$ 甚至不趋于零，平均动能因而发散。特殊地，若 $nb/a$ 为整数，边界恰落在节点，条件态成为新阱的第 $nb/a$ 本征态，能量为 $n^2\pi^2\hbar^2/(2Ma^2)$，仍然有限。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-在电偶极近似下,分析线偏振和圆偏振光诱导的跃迁,给出 $\Delta m$ 的选择定则。
+$x$ 为位置，$t$ 为时间；$s=t/T$ 为无量纲慢参数，$\phi_n$ 为归一化瞬时本征函数，上点表示对物理时间求导。$m=1,2,\ldots$ 为其他瞬时能级标记，$L_f=L(T)$ 是终阱宽。
+质量为 $M>0$ 的粒子处于 $0<x<L(t)$ 的无限深势阱，左壁固定，初态为第 $n$ 本征态，$n=1,2,\ldots$。用固定形状的移动方案
+$L(t)=\mathcal{L}(t/T)$、$0\le t\le T$ 定义慢过程，其中 $\mathcal{L}(s)$ 在 $[0,1]$ 上二阶连续可微，并有正下界；令 $T$ 增大实现绝热极限。求缓慢移动右壁时的绝热演化，给出非绝热耦合和小参数，并与右壁突然外移的结果比较。
 \begin{solution}
-线偏振沿 $z$ 对应球张量分量 $q=0$,所以 $\Delta m=0$。右、左圆偏振对应 $q=+1$ 和 $q=-1$,所以
+瞬时本征函数和能量为
 \[
-\Delta m=+1\quad\text{或}\quad \Delta m=-1.
+\phi_n(x;L)=\sqrt{\frac{2}{L}}\sin\frac{n\pi x}{L},
+\qquad E_n(L)=\frac{n^2\pi^2\hbar^2}{2ML^2}.
 \]
-任意椭圆偏振是三种球分量的线性组合,跃迁振幅为相应选择定则允许项的叠加。
+在此实函数规范下，包含移动积分上限的归一条件仍给出
+$\braket{n}{\partial_Ln}=0$，因为壁处波函数为零。因此绝热极限的状态为
+\[
+\boxed{\psi(x,t)\simeq
+\sqrt{\frac{2}{L(t)}}\sin\frac{n\pi x}{L(t)}
+\exp\left[-\frac{\ii n^2\pi^2\hbar}{2M}
+\int_0^t\frac{\dd t'}{L(t')^2}\right]}.
+\]
+这个单参数区间中几何相位可取为零。移动区间可经 $y=x/L(t)$、$\widetilde\psi(y,t)=\sqrt{L(t)}\psi(L(t)y,t)$ 幺正映到固定的 $0<y<1$，其零边界保持，生成元为 $-\hbar^2\partial_y^2/(2ML^2)+\ii\hbar(\dot L/L)(y\partial_y+1/2)$。第二项正是由基底移动产生的耦合，因而应与瞬时能隙一起控制。
+
+对 $m\ne n$，先求
+\[
+ \partial_L\phi_n=-\frac{\phi_n}{2L}
+ -\sqrt{\frac{2}{L}}\frac{n\pi x}{L^2}\cos\frac{n\pi x}{L}.
+\]
+第一项因正交性不贡献非对角矩阵元。第二项用积化和差并在端点积分，得到
+\[
+ \int_0^Lx\sin\frac{m\pi x}{L}\cos\frac{n\pi x}{L}\dd x
+ =-(-1)^{m+n}\frac{L^2m}{\pi(m^2-n^2)}.
+\]
+乘以 $-2n\pi\dot L/L^3$，便得
+\[
+\braket{m}{\dot n}
+=(-1)^{m+n}\frac{2mn\dot L}{L(m^2-n^2)}.
+\]
+典型绝热要求为
+\[
+\frac{\hbar|\braket{m}{\dot n}|}{|E_m-E_n|}
+=\frac{4M|\dot L|Lmn}{\pi^2\hbar(m^2-n^2)^2}\ll1,
+\]
+这是各能级间的局部小参数。题设固定 $\mathcal{L}$ 而令 $T$ 增大时，$\dot L=\mathcal{L}'/T$，所有与给定初态有关的近邻耦合都随 $1/T$ 缩小；大 $m$ 的上式还按 $m^{-3}$ 衰减。
+固定的光滑路径和非零能隙使快速动力学相位抑制累计跃迁，从而给出所写的绝热主项。
+缓慢扩阱保持量子数 $n$，终态能量为 $n^2\pi^2\hbar^2/(2ML_f^2)$，壁的运动对粒子做功。突然扩阱则将旧波函数投影到许多新本征态，平均能量保留初值，二者的状态和能量分布均不同。
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑与时间有关的谐振子扰动,计算从基态到低激发态的一阶跃迁概率。
+$t$ 为时间；采用 $S_z$ 本征基 $(\ket{\uparrow},\ket{\downarrow})$，两个自旋投影为 $\pm\hbar/2$，$\mathbf{S}=\hbar\boldsymbol{\sigma}/2$，$\boldsymbol{\sigma}=(\sigma_x,\sigma_y,\sigma_z)$。
+在所选二分量正交基中，$I$ 为单位矩阵，泡利矩阵定义为
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\qquad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+自旋 $1/2$ 粒子的哈密顿量为 $H(t)=-\hbar\omega_B\mathbf{n}(t)\cdot\boldsymbol{\sigma}/2$，$\omega_B>0$ 的单位为 $\mathrm{s^{-1}}$，$0\le\theta\le\pi$，磁场方向以固定极角 $\theta$ 缓慢绕 $z$ 轴转一周，方位角从 $0$ 增至 $2\pi$。求沿 $\mathbf{n}\cdot\boldsymbol{\sigma}$ 的两个本征态演化时的几何相位，再用有向立体角表示一般闭合路径的结果。
 \begin{solution}
-设扰动为 $H'(t)=\lambda(t)x$,其中 $\lambda(t)$ 为含时标量函数。一维谐振子的坐标算符可用升降算符表示为
+设 $\mathbf{n}=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$ 为磁场方向，$\ket{\pm\mathbf{n}}$ 表示 $\mathbf{n}\cdot\boldsymbol{\sigma}$ 的本征值为 $\pm1$ 的态。可取
 \[
-x=\sqrt{\hbar\over2m\omega}(a+a^\dagger).
-\]
-升降算符的作用为
-\[
-a|n\rangle=\sqrt{n}|n-1\rangle,\qquad
-a^\dagger|n\rangle=\sqrt{n+1}|n+1\rangle.
-\]
-因此矩阵元
-\[
-\langle m|x|n\rangle=\sqrt{\hbar\over2m\omega}
-\big(\sqrt{n}\,\delta_{m,n-1}+\sqrt{n+1}\,\delta_{m,n+1}\big).
-\]
-基态 $|0\rangle$ 在 $H'(t)$ 作用下仅与 $|1\rangle$ 耦合($\Delta n=\pm1$):
-\[
-\langle1|x|0\rangle=\sqrt{\hbar\over2m\omega}.
-\]
-一阶跃迁振幅为
-\[
-c_1^{(1)}(\infty)=-{\ii\over\hbar}\int_{-\infty}^{\infty}\lambda(t)
-\langle1|x|0\rangle \ee^{\ii\omega_{10}t}\dd t
-=-{\ii\over\hbar}\sqrt{\hbar\over2m\omega}\int_{-\infty}^{\infty}\lambda(t)\ee^{\ii\omega t}\dd t,
-\]
-其中利用了谐振子能量差 $\hbar\omega_{10}=\hbar\omega$。跃迁概率为
-\[
-\boxed{P_{0\to1}=|c_1^{(1)}|^2
-= {1\over2m\hbar\omega}\left|\int_{-\infty}^{\infty}\lambda(t)\ee^{\ii\omega t}\dd t\right|^2.}
-\]
-若扰动为 $H'(t)=\mu(t)x^2$,则用
-\[
-x^2={\hbar\over2m\omega}(a^2+a^{\dagger2}+a^\dagger a+aa^\dagger)
-={\hbar\over2m\omega}(a^2+a^{\dagger2}+2a^\dagger a+1)
-\]
-展开。基态下 $\langle0|x^2|0\rangle=\hbar/(2m\omega)$ 非零(对角),而 $\langle2|x^2|0\rangle\propto\langle0|a^2|0\rangle^*$ 也非零,因此选择定则为 $\Delta n=0,\pm2$。
-\end{solution}
-\end{question}
-
-\begin{question}
-研究 sudden approximation(突然近似):若哈密顿量在极短时间内突变,求跃迁概率,并与绝热近似比较。
-\begin{solution}
-突然近似中,哈密顿量改变得很快,波函数在突变瞬间来不及改变。若初态是旧哈密顿量本征态 $|n^{(\ii)}\rangle$,突变后展开为
-\[
-|n^{(\ii)}\rangle=\sum_m c_m|m^{(f)}\rangle,
+\ket{+\mathbf{n}}=\binom{\cos(\theta/2)}{\ee^{\ii\phi}\sin(\theta/2)},
 \qquad
-c_m=\langle m^{(f)}|n^{(\ii)}\rangle.
+\ket{-\mathbf{n}}=\binom{-\ee^{-\ii\phi}\sin(\theta/2)}{\cos(\theta/2)}.
 \]
-跃迁概率为
+\par\noindent\begin{minipage}[t]{\linewidth}
+令 $A_\theta^\pm=\ii\mel{\pm\mathbf{n}}{\partial_\theta}{\pm\mathbf{n}}$、$A_\phi^\pm=\ii\mel{\pm\mathbf{n}}{\partial_\phi}{\pm\mathbf{n}}$ 为参数空间 Berry 联络，按 $\gamma_\pm=\oint(A_\theta^\pm\dd\theta+A_\phi^\pm\dd\phi)$ 的约定，
 \[
-\boxed{P_{n\to m}=|\langle m^{(f)}|n^{(\ii)}\rangle|^2.}
+\ii\mel{+\mathbf{n}}{\partial_\phi}{+\mathbf{n}}
+=-\frac{1-\cos\theta}{2},
+\qquad
+\ii\mel{-\mathbf{n}}{\partial_\phi}{-\mathbf{n}}
+=+\frac{1-\cos\theta}{2},
 \]
-绝热近似则相反:系统保持在对应的瞬时本征态中,跃迁到其他本征态的概率趋于零。
+\end{minipage}
+
+而该规范的 $\theta$ 分量为零。因此沿固定极角、$\phi$ 从 $0$ 增至 $2\pi$ 的闭合回路，
+\[
+\boxed{\gamma_\pm=\mp\pi(1-\cos\theta)}\pmod{2\pi}.
+\]
+对一般闭合路径，先在一个光滑规范片内计算
+$F_{\theta\phi}^{\pm}=\partial_\theta A_\phi^{\pm}-\partial_\phi A_\theta^{\pm}=\mp\sin\theta/2$。
+将回路积分用斯托克斯公式改写为它围成的曲面积分，而球面单位面积元就是 $\sin\theta\dd\theta\dd\phi$，得到
+\[
+\boxed{\gamma_\pm=\mp\frac{\Omega_s}{2}}\pmod{2\pi},
+\]
+其中 $\Omega_s$ 为带方向的立体角，曲面取单位球面的外法向，边界方向与此法向按 Stokes 定向相容。在题给哈密顿量中，$+$ 支为低能态，$-$ 支为高能态。需保持非零塞曼能隙且方向转动足够慢，才能沿单一瞬时本征态使用这个结果。固定极角时，
+$|\mel{-\mathbf{n}}{\partial_t}{+\mathbf{n}}|=|\dot\phi|\sin\theta/2$，相应局部小参数为 $|\dot\phi|\sin\theta/(2\omega_B)$。
+若更换围成回路的曲面，有向立体角可相差 $4\pi$，相位相差 $2\pi$，因此物理相位因子不变。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{38\baselineskip}\fi
 \begin{question}
-若一维无限深势阱的宽度突然改变,求初态在新本征态中的展开系数,并计算能量期望值。
+$\mathbf{R}=(R_1,\ldots,R_p)$ 为实参数向量，$p$ 为正整数，$H$ 作用于 $\mathbb{C}^d$（$d$ 为正整数）。本征对满足 $H\ket{n}=E_n\ket{n}$，$m,n=1,\ldots,d$ 为谱标记；$\partial_j=\partial/\partial R_j$，$j,k=1,\ldots,p$。$\chi(\mathbf{R})$ 为实规范相位，$\gamma$ 为无量纲几何相位。
+设有限维厄米矩阵 $H(\mathbf{R})$ 关于实参数二阶连续可微，所考察本征值非简并且与其余谱隔开。在允许选择光滑归一本征矢的局部区域内，证明贝里曲率可由本征态的参数导数表示，再导出含能隙分母的表达式，并讨论规范变换下几何相位的不变性。
 \begin{solution}
-若势阱宽度从 $a$ 突然变为 $b$,初态
+设 $\ket{n(\mathbf{R})}$ 是光滑、非简并的归一化瞬时本征态。定义
 \[
-\psi_n^{(a)}(x)=\sqrt{2/a}\sin(n\pi x/a)
+A_j=\ii\braket{n}{\partial_jn}.
 \]
-在新本征态
+曲率张量为
 \[
-\phi_m^{(b)}(x)=\sqrt{2/b}\sin(m\pi x/b)
+\begin{aligned}
+F_{jk}&=\partial_jA_k-\partial_kA_j\\
+&=\boxed{\ii\left(\braket{\partial_jn}{\partial_kn}
+-\braket{\partial_kn}{\partial_jn}\right)}
+=-2\Im\braket{\partial_jn}{\partial_kn}.
+\end{aligned}
 \]
-中展开,系数
+二阶混合导数在相减时抵消。对 $H\ket{n}=E_n\ket{n}$ 求参数导数，再左乘 $\bra{m}$（$m\ne n$），得到
 \[
-c_m=\int_0^{\min(a,b)}\phi_m^{(b)}(x)^*\psi_n^{(a)}(x)\dd x.
+ (E_n-E_m)\braket{m}{\partial_kn}
+ =\mel{m}{\partial_kH}{n}.
 \]
-测得新能量 $E_m^{(b)}=m^2\pi^2\hbar^2/(2mb^2)$ 的概率为 $|c_m|^2$,能量期望为
+在 $\braket{\partial_jn}{\partial_kn}$ 中插入完备基。
+归一化条件使 $\braket{n}{\partial_jn}$ 为纯虚数，故 $m=n$ 项是实数，不贡献虚部；其余项代入上式，便得
 \[
-\langle E\rangle=\sum_m |c_m|^2E_m^{(b)}
+F_{jk}=-2\Im\sum_{m\ne n}
+\frac{\mel{n}{\partial_jH}{m}
+\mel{m}{\partial_kH}{n}}{(E_n-E_m)^2}.
 \]
-(也可直接用新哈密顿量对未变的波函数求期望)。
+
+规范变换 $\ket{n}\mapsto\ee^{\ii\chi(\mathbf{R})}\ket{n}$ 给出
+$\mathbf{A}\mapsto\mathbf{A}-\nabla\chi$，所以曲率不变。闭合回路相位
+$\gamma=\oint\mathbf{A}\cdot\dd\mathbf{R}$ 在沿回路单值的相位变换下只改变 $2\pi$ 的整数倍，故 $\ee^{\ii\gamma}$ 不变。
+
+开路径的联络积分本身依赖两端规范。若端点态重叠非零，规范不变的组合为
+\[
+\boxed{\gamma_{\mathrm{geom}}
+=\int_{\mathbf{R}_i}^{\mathbf{R}_f}\mathbf{A}\cdot\dd\mathbf{R}
++\arg\braket{n(\mathbf{R}_i)}{n(\mathbf{R}_f)}}
+\pmod{2\pi}.
+\]
+两项在规范变换下分别增加 $-\chi_f+\chi_i$ 和 $\chi_f-\chi_i$，正好抵消。
+闭合回路若采用首尾一致的规范，端点项为零；若需多个规范片覆盖路径，则应保留相应的过渡相位。上述单态公式不适用于简并子空间中任意选取的单一本征矢，那里需要相应的矩阵联络。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{40\baselineskip}\fi
 \begin{question}
-对势阱边界缓慢移动的情形,利用绝热近似求系统状态的演化,并与突然近似结果比较。
+$t$ 为时间；采用 $S_z$ 本征基 $(\ket{\uparrow},\ket{\downarrow})$，两个自旋投影为 $\pm\hbar/2$，$\mathbf{S}=\hbar\boldsymbol{\sigma}/2$，$\boldsymbol{\sigma}=(\sigma_x,\sigma_y,\sigma_z)$。
+在所选二分量正交基中，$I$ 为单位矩阵，泡利矩阵定义为
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\qquad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+令 $\mathbf{n}(t)=(\sin\theta\cos\omega t,\sin\theta\sin\omega t,\cos\theta)$ 为单位方向，$\theta$ 为极角，$\omega$ 为方向旋转角频率，$\omega_0$ 是能隙除以 $\hbar$。考虑旋转磁场中的二能级模型
+\[
+H(t)=\frac{\hbar\omega_0}{2}\bigl[
+\sin\theta\cos(\omega t)\sigma_x+
+\sin\theta\sin(\omega t)\sigma_y+\cos\theta\sigma_z\bigr],
+\qquad \omega_0,\omega>0,\quad 0\le\theta\le\pi.
+\]
+初态为 $H(0)$ 的正能本征态 $\ket{+\mathbf{n}(0)}$。
+\begin{enumerate}
+\item 在转动坐标系中求精确演化算符，以及转入瞬时负能态的概率。
+\item 求慢旋转极限下的动力学相位与一周的几何相位，并由精确概率说明绝热近似何时失效。
+\end{enumerate}
 \begin{solution}
-边界缓慢移动时,绝热定理给出
+\begin{enumerate}
+\item 令 $R(t)=\ee^{-\ii\omega t\sigma_z/2}$，则 $H(t)=R(t)H(0)R^\dagger(t)$。写 $\ket{\psi(t)}=R(t)\ket{\chi(t)}$，代入薛定谔方程得
 \[
-\psi_n(x,t)=\ee^{\ii\gamma_n(t)}\ee^{-{\ii\over\hbar}\int^t E_n(t')\dd t'}\phi_n(x;L(t)),
+\ii\hbar\partial_t\ket{\chi}
+=\left[R^\dagger HR-\ii\hbar R^\dagger\dot R\right]\ket{\chi}
+=\frac{\hbar}{2}\left[\omega_0\sin\theta\,\sigma_x+
+(\omega_0\cos\theta-\omega)\sigma_z\right]\ket{\chi}.
 \]
-其中
+定义
 \[
-E_n(t)={n^2\pi^2\hbar^2\over2mL(t)^2}.
+\mathbf{h}=(\omega_0\sin\theta,0,\omega_0\cos\theta-\omega),\qquad
+\Omega=|\mathbf{h}|=\sqrt{\omega_0^2+\omega^2-2\omega_0\omega\cos\theta}.
 \]
-对一维实本征函数可取规范使 Berry 相位为零。与突然近似相比,绝热过程中量子数 $n$ 保持不变,能量随 $L(t)^{-2}$ 连续改变,而不是投影到许多新本征态。
-\end{solution}
-\end{question}
-
-\begin{question}
-求 Berry phase(几何相位)的一个简单例子:自旋 $1/2$ 粒子在缓慢旋转的磁场中演化,计算几何相位。
-\begin{solution}
-自旋 $1/2$ 在缓慢旋转磁场中保持在瞬时自旋本征态。若磁场方向在 Bloch 球上闭合一圈,包围立体角 $\Omega_s$,几何相位为
+由泡利矩阵乘积关系，有 $(\mathbf{h}\cdot\boldsymbol{\sigma})^2=\Omega^2I$。将指数的奇、偶次幂分开求和，得到精确演化
 \[
-\boxed{\gamma_\pm=\mp{\Omega_s\over2}.}
+\boxed{U(t)=R(t)\left[\cos\frac{\Omega t}{2}I-
+\ii\frac{\mathbf{h}\cdot\boldsymbol{\sigma}}{\Omega}\sin\frac{\Omega t}{2}\right].}
 \]
-若磁场以固定极角 $\theta$ 绕 $z$ 轴一周,$\Omega_s=2\pi(1-
-\cos\theta)$,故
+$\Omega=0$ 时按连续极限取值。瞬时本征态可取为 $R(t)\ket{\pm\mathbf{n}(0)}$，因此转入负能态的振幅模不受 $R$ 影响。
+$\mathbf{h}=\omega_0\mathbf{n}(0)-\omega\hat{\mathbf{z}}$ 中的第一项在初始本征基中对角，而
+$|\mel{-\mathbf{n}(0)}{\sigma_z}{+\mathbf{n}(0)}|=|\sin\theta|$。故
 \[
-\gamma_\pm=\mp\pi(1-
-\cos\theta).
+\boxed{P_{+\to-}(t)=\frac{\omega^2\sin^2\theta}{\Omega^2}
+\sin^2\frac{\Omega t}{2}.}
 \]
-\end{solution}
-\end{question}
-
-\begin{question}
-证明 Berry 曲率可由瞬时本征态的参数导数表示,并讨论规范变换下几何相位的不变性。
-\begin{solution}
-Berry 联络为
+若 $\theta=0$ 或 $\pi$，哈密顿量实际不变，跃迁概率恒为零，包括 $\theta=0,\omega=\omega_0$ 的可去退化点。
+\item 正能本征值始终为 $E_+=\hbar\omega_0/2$，动力学相位为 $-\omega_0t/2$。选择首尾一致的本征矢
 \[
-\mathbf A_n(\mathbf R)=\ii\langle n(\mathbf R)|\nabla_\mathbf R n(\mathbf R)\rangle,
+\ket{+\mathbf{n}(t)}=
+\begin{pmatrix}\cos(\theta/2)\\\ee^{\ii\omega t}\sin(\theta/2)\end{pmatrix},
 \]
-曲率
+则
 \[
-\mathbf B_n=\nabla_\mathbf R\times\mathbf A_n.
+\ii\mel{+\mathbf{n}}{\partial_t}{+\mathbf{n}}
+=-\frac{\omega}{2}(1-\cos\theta).
 \]
-等价写法为
+在一周 $T=2\pi/\omega$ 后，
 \[
-(B_n)_i=\ii\epsilon_{\ii jk}\langle\partial_j n|\partial_k n\rangle.
+\boxed{\gamma_+=-\pi(1-\cos\theta)\pmod{2\pi},\qquad
+\Phi_+(T)=-\frac{\pi\omega_0}{\omega}-\pi(1-\cos\theta).}
 \]
-规范变换 $|n\rangle\to \ee^{\ii\chi(\mathbf R)}|n\rangle$ 使 $\mathbf A\to\mathbf A-\nabla\chi$,但闭合回路相位
-\[
-\gamma=\oint\mathbf A\cdot\dd\mathbf R
-\]
-只改变 $2\pi$ 的整数倍,因此物理上不变;曲率完全不变。
-\end{solution}
-\end{question}
-
-\begin{question}
-对文中最后给出的模型哈密顿量,计算绝热演化相位和跃迁概率;说明何时会偏离绝热近似。
-\begin{solution}
-把模型哈密顿量写成瞬时本征态形式。绝热近似下,第 $n$ 态获得相位
-\[
-\Phi_n(t)=-{1\over\hbar}\int_0^tE_n(t')\dd t'+\ii\int_0^t\langle n(t')|\dot n(t')\rangle\dd t'.
-\]
-非绝热跃迁振幅的一阶估计为
-\[
-c_m(t)\simeq-\int_0^t\langle m|\dot n\rangle
-\exp\left[{\ii\over\hbar}\int_0^{t'}(E_m-E_n)\dd t''\right]\dd t'.
-\]
-当
-\[
-\left|{\hbar\langle m|\dot n\rangle\over E_m-E_n}\right|\ll1
-\]
-时绝热近似好;能隙变小或参数变化太快时,跃迁概率增大并偏离绝热结果。
+当 $\omega/\omega_0\ll1$ 时，精确概率满足
+$P_{+\to-}\le(\omega/\omega_0)^2\sin^2\theta+O((\omega/\omega_0)^3)$，因此单周演化随瞬时本征态的误差趋于零。
+一般情形的最大跃迁概率为 $\omega^2\sin^2\theta/\Omega^2$；该比值不小时，绝热占据近似失效。
+\end{enumerate}
 \end{solution}
 \end{question}

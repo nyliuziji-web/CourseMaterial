@@ -1,0 +1,259 @@
+\heading{固体物理学-cjh\&lxj-模拟题3-期末}
+
+\begin{question}
+两个费米子在填满的费米海上方形成零总动量自旋单态。以费米能为零点，
+样品体积为 $V$，成对散射矩阵元在 $0<\xi<\Omega$ 内为 $-|g|/V$，其他能量处为零，$\Omega>0$。
+$N(\xi)$ 表示进入成对求和的每单位体积、每自旋、每单位能量态密度，
+且随能量线性变化 $N(\xi)=N_0\xi/\Omega$，$N_0>0$。
+设束缚能为 $-\Delta$，$\Delta>0$。
+\begin{enumerate}
+\item 由 Cooper 方程求束缚能满足的隐式关系。
+\item 证明这里有非零吸引阈值。
+\item 求临界耦合 $|g|_c$。
+
+\item 令 $\lambda=|g|N_0/2=1+\eta$，$0<\eta\ll1$。求阈值附近 $\Delta/(2\Omega)$ 的领先渐近尺度，并判断它是否服从常态密度 Cooper 问题的指数律。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $A_0=\sum_{\mathbf{k}}a_{\mathbf{k}}$，配对方程为
+\[
+(2\xi_{\mathbf{k}}+\Delta)a_{\mathbf{k}}=\frac{|g|}{V}A_0.
+\]
+非零 $A_0$ 给出
+\begin{align*}
+1&=\frac{|g|N_0}{\Omega}\int_0^\Omega
+\frac{\xi}{2\xi+\Delta}\dd\xi\\
+&=\boxed{\frac{|g|N_0}{2}
+\left[1-\frac{\Delta}{2\Omega}
+\ln\left(1+\frac{2\Omega}{\Delta}\right)\right]}.
+\end{align*}
+这里用了 $\xi/(2\xi+\Delta)=1/2-\Delta/[2(2\xi+\Delta)]$。
+\item 记不含 $|g|$ 的积分为 $I(\Delta)$。对 $\Delta>0$，
+\[
+I'(\Delta)=-\frac{N_0}{\Omega}\int_0^\Omega
+\frac{\xi}{(2\xi+\Delta)^2}\dd\xi<0,
+\quad I(0^+)=\frac{N_0}{2},\quad I(\infty)=0.
+\]
+因此 $1=|g|I(\Delta)$ 有唯一正根当且仅当
+$|g|N_0/2>1$，存在非零吸引阈值。
+\item 临界耦合为
+\[\boxed{|g|_c=\frac{2}{N_0}.}\]
+能量低于连续谱的可归一化束缚态要求 $|g|>|g|_c$。等号只给出 $\Delta\to0$；此时振幅的归一化积分
+$\int_0^\Omega N(\xi)/(2\xi)^2\dd\xi\propto\int_0^\Omega\dd\xi/\xi$
+发散，所以临界点没有可归一化的带外束缚态。
+
+\item 记 $x=\Delta/(2\Omega)$，隐式方程变为
+\[
+x\ln(1+1/x)=1-\lambda^{-1}=\frac{\eta}{1+\eta}.
+\]
+阈值处 $x\to0$，故 $x\ln(1/x)\sim\eta$。试取 $x=\eta/\ln(1/\eta)$，其左端为
+$\eta[1+\ln\ln(1/\eta)/\ln(1/\eta)]$，相对误差趋零。因此
+\[
+\Delta\sim\frac{2\Omega\eta}{\ln(1/\eta)}\qquad(\eta\to0^+).
+\]
+这是带对数修正的阈值律，不服从常态密度情形的弱耦合指数律。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+体积为 $V$ 的三维单带金属中，成对吸引矩阵元 $-|g|/V$ 只作用在 $|\xi|<\Omega$，其中 $\xi=\varepsilon-\mu$，$|g|>0$、$\Omega>0$，
+态密度 $N_0$ 取为每单位体积、每自旋、每单位能量在费米面的常数。
+假定零温均匀 $s$ 波 BCS 平均场，有准粒子谱 $E(\xi)=\sqrt{\xi^2+\Delta^2}$，
+能隙自洽条件为
+\[
+1=|g|N_0\int_0^\Omega\frac{\dd{\xi}}{\sqrt{\xi^2+\Delta^2}}.
+\]
+\begin{enumerate}
+\item 求任意 $|g|N_0>0$ 的精确 $\Delta$。
+\item 推导弱耦合极限并检查 $\Delta\ll\Omega$ 的自洽条件。
+\item 与通常的常态密度 Cooper 问题比较：后者采用相同的 $N_0,|g|$，
+吸引只作用在费米海上方 $0<\xi<\Omega$，束缚能记为 $\Delta_{\mathrm{pair}}$。
+比较两种弱耦合指数，说明为什么不能混用。
+
+\item 以 $c_{\mathbf{k}\sigma}$ 湮灭波矢 $\mathbf{k}$、自旋 $\sigma=\uparrow,\downarrow$ 的电子。在 Nambu 基 $\Psi_{\mathbf{k}}=(c_{\mathbf{k}\uparrow},c^\dagger_{-\mathbf{k}\downarrow})^{\mathsf T}$ 中，取实正能隙的矩阵
+\[
+h_\xi=\begin{pmatrix}\xi&-\Delta\\-\Delta&-\xi\end{pmatrix}.
+\]
+求正能本征矢 $(u_\xi,-v_\xi)^{\mathsf T}$ 的实非负归一化系数 $u_\xi,v_\xi$，推导 $u_\xi v_\xi=\Delta/(2E)$，并说明此关系如何给出题设自洽积分。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\lambda=|g|N_0>0$，取 $\xi=\Delta\sinh u$，则
+\[
+\frac{1}{\lambda}=\int_0^{\arsinh(\Omega/\Delta)}\dd u
+=\arsinh\frac{\Omega}{\Delta}.
+\]
+故题给截断平均场模型内的精确正解为
+\[\boxed{\Delta=\frac{\Omega}{\sinh(1/\lambda)}.}\]
+积分随 $\Delta>0$ 从无穷严格降至零，故该正解唯一。
+\item 当 $\lambda\ll1$ 时，
+\[
+\Delta=\frac{2\Omega\ee^{-1/\lambda}}{1-\ee^{-2/\lambda}}
+=\boxed{2\Omega\ee^{-1/\lambda}[1+O(\ee^{-2/\lambda})]}.
+\]
+此时 $\Delta/\Omega\simeq2\ee^{-1/\lambda}\ll1$，满足弱耦合近似的条件。
+\item 题给常态密度 Cooper 问题在费米海上方的两粒子传播分母为 $2\xi+\Delta_{\mathrm{pair}}$，故
+\[
+1=\lambda\int_0^\Omega\frac{\dd\xi}{2\xi+\Delta_{\mathrm{pair}}}
+=\frac{\lambda}{2}\ln\left(1+\frac{2\Omega}{\Delta_{\mathrm{pair}}}\right),
+\quad
+\Delta_{\mathrm{pair}}\simeq2\Omega\ee^{-2/\lambda}.
+\]
+它与本题的 $2\Omega\ee^{-1/\lambda}$ 有不同指数：前者是费米海上方两电子的束缚能，后者是多体自洽的准粒子能隙，配对核及占据范围不同。
+
+\item 特征方程为 $E^2=\xi^2+\Delta^2$。对 $E>0$，$(E-\xi)u_\xi=\Delta v_\xi$。
+取 $u_\xi,v_\xi$ 实非负并令 $u_\xi^2+v_\xi^2=1$，得到
+\[
+u_\xi=\sqrt{\frac{1+\xi/E}{2}},\qquad
+v_\xi=\sqrt{\frac{1-\xi/E}{2}},\qquad
+u_\xi v_\xi=\frac{\Delta}{2E}.
+\]
+在零温配对基态的约定中，$\langle c_{-\mathbf{k}\downarrow}c_{\mathbf{k}\uparrow}\rangle=u_\xi v_\xi$，故
+$\Delta=(|g|/V)\sum_{\mathbf{k}}u_\xi v_\xi$。
+替换 $V^{-1}\sum_{\mathbf{k}}=N_0\int_{-\Omega}^{\Omega}\dd\xi$，除以非零 $\Delta$ 并用偶性，恰得题设 $1=|g|N_0\int_0^\Omega\dd\xi/E$。
+自旋已由成对基指定，不再另乘 $2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{25\baselineskip}
+\begin{question}
+具有短程交换和连续旋转对称性的 $d$ 维各向同性铁磁体，在线性自旋波近似中，
+低动量磁振子满足 $\hbar\omega_{\mathbf{k}}=D|\mathbf{k}|^2$（$D>0$），
+每个磁振子使总 $S^z$ 降低一个 $\hbar$。
+令系统尺寸为 $L$，低动量截止 $k_{\min}\sim 2\pi/L$，高动量截止 $\Lambda$。
+\begin{enumerate}
+\item 考察任意 $T>0$ 时 $d=1,2,3$ 的热激发磁振子数密度积分的红外收敛性。
+\item 说明何种维数的线性自旋波有序态受到热涨落破坏。
+
+\item 对 $d=3$，在 $D(2\pi/L)^2\ll \kB T\ll D\Lambda^2$ 的连续低温区间，求 $n_{\mathrm{mag}}$ 的完整系数及角动量密度的低温下降量。
+\item 对 $d=2$，取热力学极限。若小各向异性使色散改为 $\hbar\omega=\Delta_a+Dk^2$，$\Delta_a>0$，求连续低温近似的 $n_{\mathrm{mag}}$；比较 $\Delta_a\gg \kB T$ 与 $\Delta_a\ll \kB T$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 化学势为零的磁振子数密度是
+\[
+n_{\mathrm{mag}}=\int\frac{\dd^dk}{(2\pi)^d}
+\frac{1}{\ee^{Dk^2/(\kB T)}-1}.
+\]
+任意固定 $T>0$ 下，在 $k\ll\sqrt{\kB T/D}$ 的红外区，
+$n_B\simeq \kB T/(Dk^2)$。记单位 $(d-1)$ 维球面的面积为 $S_{d-1}=2\pi^{d/2}/\Gamma(d/2)$。取该区上限为与 $L$ 无关的 $k_*\le\Lambda$，则
+\[
+n_{\mathrm{mag}}^{\mathrm{IR}}\sim\frac{S_{d-1}}{(2\pi)^d}\frac{\kB T}{D}
+\int_{2\pi/L}^{k_*}k^{d-3}\dd k.
+\]
+三种维数分别给出
+\[
+\boxed{\begin{array}{c|c|c}
+d&\text{径向积分}&L\to\infty\\\hline
+1&L/(2\pi)-1/k_*&\text{线性发散}\\
+2&\ln(k_*L/(2\pi))&\text{对数发散}\\
+3&k_*-2\pi/L&\text{收敛}
+\end{array}}
+\]
+\item 设自旋中心密度为 $n_s$、每中心自旋量子数为 $S$。自旋波近似给出单位 $d$ 维空间体积的角动量
+$\langle S^z_{\mathrm{tot}}\rangle/V=\hbar(n_sS-n_{\mathrm{mag}})$。
+$d=1,2$ 时任意非零温度的修正在热力学极限发散，因而以非零均匀磁化为起点的线性自旋波有序态不自洽；不能把发散公式外推成负无穷磁化。
+$d=3$ 时红外修正有限，低温 $n_{\mathrm{mag}}\propto T^{3/2}\to0$，故这类长波热涨落不破坏低温有序态。
+
+\item 角积分给出 $4\pi/(2\pi)^3=1/(2\pi^2)$。令 $x=Dk^2/(\kB T)$，则
+\[
+k^2\dd k=\frac{1}{2}\left(\frac{\kB T}{D}\right)^{3/2}x^{1/2}\dd x.
+\]
+展开 Bose 因子并逐项积分，$\int_0^\infty x^{1/2}/(\ee^x-1)\dd x=\Gamma(3/2)\sum_{r\ge1}r^{-3/2}$，其中 $\Gamma(3/2)=\sqrt\pi/2$。得
+\[
+n_{\mathrm{mag}}\simeq\frac{1}{4\pi^2}\left(\frac{\kB T}{D}\right)^{3/2}
+\Gamma(3/2)\zeta(3/2).
+\]
+因此
+\[
+n_{\mathrm{mag}}\simeq\frac{\zeta(3/2)}{8\pi^{3/2}}
+\left(\frac{\kB T}{D}\right)^{3/2},\qquad
+\frac{\langle S^z_{\mathrm{tot}}\rangle_{T=0}-\langle S^z_{\mathrm{tot}}\rangle_T}{V}
+=\hbar n_{\mathrm{mag}}.
+\]
+线性自旋波还要求 $n_{\mathrm{mag}}\ll n_sS$。
+\item 在二维作 $E=Dk^2$ 换元，$k\dd k=\dd E/(2D)$。取热力学极限，并要求 $\kB T\ll D\Lambda^2$，有
+\begin{align*}
+n_{\mathrm{mag}}&\simeq\frac{1}{4\pi D}\int_0^\infty
+\frac{\dd E}{\ee^{(E+\Delta_a)/(\kB T)}-1}\\
+&=\frac{\kB T}{4\pi D}
+\left[\ln(1-\ee^{-x})\right]_{x=\Delta_a/(\kB T)}^{\infty}\\
+&=-\frac{\kB T}{4\pi D}\ln\left(1-\ee^{-\Delta_a/(\kB T)}\right).
+\end{align*}
+大能隙时为 $(\kB T/4\pi D)\ee^{-\Delta_a/(\kB T)}$；小能隙时为 $(\kB T/4\pi D)\ln(\kB T/\Delta_a)$。
+有限能隙截断红外发散，但当后式不再远小于自旋密度时线性近似仍会失效。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两站点 Hubbard 模型含两个电子。$c_{i\sigma}$ 湮灭站点 $i=1,2$、自旋 $\sigma=\uparrow,\downarrow$ 的电子，$n_{i\sigma}=c^\dagger_{i\sigma}c_{i\sigma}$ 为占据数算符，$\ket{0}$ 为真空态。哈密顿量为
+\[
+H=-t\sum_{\sigma=\uparrow,\downarrow}
+(c_{1\sigma}^\dagger c_{2\sigma}+c_{2\sigma}^\dagger c_{1\sigma})
++U\sum_{i=1}^2n_{i\uparrow}n_{i\downarrow},\qquad t>0,\ U>0.
+\]
+\begin{enumerate}
+\item 证明三重态能量为 $0$。
+\item 选取一电子占据每站点的自旋单态 $\ket{S}$ 与偶宇称双占据态 $\ket{D_+}$，
+给出这两个态张成的不变单态子空间中的 $2\times2$ 矩阵，求最低能级。
+\item 在 $U\gg t$ 时导出等效反铁磁交换常数 $J$
+（约定使用无量纲自旋 $1/2$ 算符，$H_{\mathrm{eff}}=J(\mathbf{S}_1\cdot\mathbf{S}_2-1/4)$）。
+
+\item 求基态总双占据概率 $P_D=\langle n_{1\uparrow}n_{1\downarrow}+n_{2\uparrow}n_{2\downarrow}\rangle$，并讨论 $U/t\to0$ 与 $U/t\to\infty$。可通过对归一化本征方程求导证明所用的能量导数关系。
+\end{enumerate}
+\begin{solution}
+费米算符满足 $\{c_{i\sigma},c^\dagger_{j\sigma'}\}=\delta_{ij}\delta_{\sigma\sigma'}$、$\{c_{i\sigma},c_{j\sigma'}\}=0$。
+定义
+$\ket{\uparrow,\downarrow}=c_{1\uparrow}^\dagger c_{2\downarrow}^\dagger\ket{0}$、
+$\ket{\downarrow,\uparrow}=c_{1\downarrow}^\dagger c_{2\uparrow}^\dagger\ket{0}$，
+以及 $\ket{D_i}=c_{i\uparrow}^\dagger c_{i\downarrow}^\dagger\ket{0}$，固定此费米算符次序。
+\begin{enumerate}
+\item 同自旋三重态的跃迁被 Pauli 原理阻塞，且无双占据，故能量为零。对中间分量，例如
+\[
+c_{1\downarrow}^\dagger c_{2\downarrow}\ket{\uparrow,\downarrow}=\ket{D_1},\qquad
+c_{2\uparrow}^\dagger c_{1\uparrow}\ket{\uparrow,\downarrow}=\ket{D_2},
+\]
+另两种跃迁因出发自旋轨道为空而为零。对 \(\ket{\downarrow,\uparrow}\) 按固定产生算符次序交换一次则两项各多一个负号。因此
+\[
+H_t\ket{\uparrow,\downarrow}=-t(\ket{D_1}+\ket{D_2}),\qquad
+H_t\ket{\downarrow,\uparrow}=+t(\ket{D_1}+\ket{D_2}).
+\]
+所以 $\ket{T_0}=(\ket{\uparrow,\downarrow}+\ket{\downarrow,\uparrow})/\sqrt2$
+的两项相消。三个三重态均满足 $\boxed{E_T=0}$。
+\item 取
+\[
+\ket{S}=\frac{\ket{\uparrow,\downarrow}-\ket{\downarrow,\uparrow}}{\sqrt2},\qquad
+\ket{D_+}=\frac{\ket{D_1}+\ket{D_2}}{\sqrt2}.
+\]
+由上式及厄米性，
+$H\ket{S}=-2t\ket{D_+}$、
+$H\ket{D_+}=U\ket{D_+}-2t\ket{S}$，因此
+\[
+\boxed{H_{S,D_+}=\begin{pmatrix}0&-2t\\-2t&U\end{pmatrix}.}
+\]
+特征方程为 $E^2-UE-4t^2=0$，最低能级为
+\[
+\boxed{E_- =\frac{U-\sqrt{U^2+16t^2}}{2}<0.}
+\]
+另一个单态 \(\ket{D_-}=(\ket{D_1}-\ket{D_2})/\sqrt2\) 的两项跃迁振幅相消，与此子空间解耦，能量为 $U$，所以 $E_-$ 也是完整二电子体系的最低能级。
+\item 将精确能量展开为 $E_-=-4t^2/U+O(t^4/U^3)$，而三重态能量仍为零。
+由于 $\mathbf{S}_1\cdot\mathbf{S}_2-1/4$ 在单态、三重态上的本征值分别为 $-1,0$，匹配能级得
+\[
+H_{\mathrm{eff}}=\frac{4t^2}{U}(\mathbf{S}_1\cdot\mathbf{S}_2-1/4)+O(t^4/U^3),
+\qquad \boxed{J\simeq\frac{4t^2}{U}>0.}
+\]
+虚跃迁只降低单态能量，因此交换为反铁磁。
+
+\item 对 $H(U)\ket{\psi}=E_-(U)\ket{\psi}$ 求导并左乘 $\bra{\psi}$，本征方程与 $\partial_U\braket{\psi}{\psi}=0$ 使波函数导数项抵消，得到
+$\partial_UE_-=\langle\partial_UH\rangle=P_D$。因此
+\[
+P_D=\frac{1}{2}\left(1-\frac{U}{\sqrt{U^2+16t^2}}\right).
+\]
+当 $U/t\to0$，$P_D\to1/2$，两个电子占据成键轨道仍有双占据振幅；当 $U\gg t$，$P_D=4t^2/U^2+O(t^4/U^4)$。
+
+\end{enumerate}
+\end{solution}
+\end{question}

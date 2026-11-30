@@ -1,0 +1,498 @@
+\heading{第7次作业}
+
+\begin{question}
+考虑包含两个实标量场 $\phi_1,\phi_2$ 的四维理论，其质量平方参数分别为 $m_1^2,m_2^2$，要求理论在两个独立的 $Z_2$ 变换下不变：
+\[
+(\phi_1,\phi_2)\longmapsto(-\phi_1,\phi_2),\qquad
+(\phi_1,\phi_2)\longmapsto(\phi_1,-\phi_2).
+\]
+\begin{enumerate}
+\item 写出最一般的拉格朗日密度，只考虑经典量纲不超过 $4$ 的算符。讨论各算符系数满足真空稳定性要求的可能取值，并画出不同取值情况下势能（包含质量项）的定性形状。动能项取正号并规范归一化，相差全导数的拉氏量视为等价。
+\item 取满足第 (a) 问势能下有界条件的耦合，并令 $m_1^2>0,m_2^2>0$，写出该理论的费曼规则。本问及以下各问均围绕对称真空 $\phi_1=\phi_2=0$ 展开。
+\item 令 $x,y$ 为时空点，$\ket{0}$ 为归一化真空，$\mathrm{T}$ 为时间排序。对于二点函数
+\[
+G_{1,F}(x,y)=\mel{0}{\mathrm{T}\{\phi_1(x)\phi_1(y)\}}{0},
+\]
+画出直到两圈的所有连通费曼图（去掉所有真空非连通部分），并计算相应的对称因子。
+\item 写出单圈水平的动量空间结果
+\[
+\int \dd^4x\,\dd^4y\,\ee^{\ii p\cdot x}\ee^{-\ii q\cdot y}
+G_{1,F}(x,y).
+\]
+其中 $p,q$ 为傅里叶共轭四动量，$p\cdot x=p_\mu x^\mu$。不需要计算圈动量积分。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 四维作用量无量纲，$\partial_\mu$ 的质量量纲为 $1$，所以由规范动能项得到
+$[\phi_i]=1$。两个独立的 $\mathbb{Z}_2$ 对称性要求每个场分别为偶次：
+这排除了 $\phi_1\phi_2$、混合动能以及所有奇数次相互作用。
+量纲不超过 $4$ 的剩余势能项只有常数、两个质量项和三种四次项；
+$\phi_i\Box\phi_i$ 分部积分后已包含在动能中。
+所有系数取实数；记常数能量密度为 $V_0$、三种无量纲四次耦合为 $\lambda_1,\lambda_2,\lambda_{12}$，则
+\begin{equation*}
+\boxed{\begin{aligned}
+\mathcal{L}&=\frac{1}{2}\sum_{i=1}^2\partial_\mu\phi_i\partial^\mu\phi_i-V,\\
+V&=V_0+\frac{1}{2}(\mu_1\phi_1^2+\mu_2\phi_2^2)
++\frac{1}{24}(\lambda_1\phi_1^4+6\lambda_{12}\phi_1^2\phi_2^2+\lambda_2\phi_2^4),
+\qquad \mu_i=m_i^2\in\mathbb{R}.
+\end{aligned}}
+\end{equation*}
+
+令 $u=\phi_1^2\ge0,\ v=\phi_2^2\ge0$。四次型满足
+\[
+24V_4=\bigl(\sqrt{\lambda_1}u-\sqrt{\lambda_2}v\bigr)^2
++2\bigl(3\lambda_{12}+\sqrt{\lambda_1\lambda_2}\bigr)uv,
+\]
+沿两条坐标轴趋于无穷大，必须有 $\lambda_i\ge0$。
+当两者均正时，再取 $\sqrt{\lambda_1}u=\sqrt{\lambda_2}v>0$，
+上式第一项为零，所以还必须有 $3\lambda_{12}+\sqrt{\lambda_1\lambda_2}\ge0$；
+这三个条件反过来使右边两项均非负。
+某个 $\lambda_i=0$ 时，检查 $u/v$ 趋于零或无穷的方向同样给出 $\lambda_{12}\ge0$。
+四次项严格为正的方向可控制任意二次项；沿四次型的零方向则须二次项非负。
+零方向只可能是零自耦合的坐标轴，或上述配方平方为零的混合方向，
+故势能下有界的充要条件为
+\begin{equation*}
+\begin{gathered}
+\lambda_1\ge0,\quad \lambda_2\ge0,\quad
+3\lambda_{12}\ge-\sqrt{\lambda_1\lambda_2},\\[-1pt]
+\lambda_1=0\Longrightarrow\mu_1\ge0,\qquad
+\lambda_2=0\Longrightarrow\mu_2\ge0,\\[-1pt]
+\lambda_1\lambda_2>0,\quad3\lambda_{12}=-\sqrt{\lambda_1\lambda_2}
+\Longrightarrow\frac{\mu_1}{\sqrt{\lambda_1}}+\frac{\mu_2}{\sqrt{\lambda_2}}\ge0.
+\end{gathered}
+\end{equation*}
+
+若两个自耦合均为零，即 $\lambda_1=\lambda_2=0$，必须有 $\lambda_{12},\mu_1,\mu_2\ge0$。驻点与全局极小值完全相同，恰为
+\[
+\boxed{\mathcal{M}=\{(\phi_1,\phi_2):\ \mu_1\phi_1^2=\mu_2\phi_2^2
+=\lambda_{12}\phi_1^2\phi_2^2=0\}.}
+\]
+两质量均正时仅有原点；恰有一个质量为零时是一条坐标轴；两质量均为零时，$\lambda_{12}>0$ 给出两坐标轴的并集，$\lambda_{12}=0$ 给出整个平面。
+
+若 $\lambda_1=0,\ \lambda_2>0$，必须有 $\lambda_{12},\mu_1\ge0$。驻点方程为
+\[
+\phi_1\Bigl(\mu_1+\tfrac{1}{2}\lambda_{12}\phi_2^2\Bigr)=0,
+\quad \phi_2\Bigl(\mu_2+\tfrac{1}{2}\lambda_{12}\phi_1^2
++\tfrac{1}{6}\lambda_2\phi_2^2\Bigr)=0.
+\]
+\begin{enumerate}
+\item $\mu_1>0$：驻点为原点，以及 $\mu_2<0$ 时的
+$P_\pm=(0,\pm\sqrt{-6\mu_2/\lambda_2})$；其中，$\mu_2\ge0$ 时原点是真空，$\mu_2<0$ 时 $P_\pm$ 是真空、原点是鞍点。
+\item $\mu_1=0$：整条 $\phi_1$ 轴均为驻点。若 $\mu_2\ge0$，此轴全为真空；若 $\mu_2<0$，真空为 $P_\pm$（$\lambda_{12}>0$）或两条直线
+$\phi_2=\pm\sqrt{-6\mu_2/\lambda_2}$（$\lambda_{12}=0$）。对轴上点 $(a,0)$，记
+$D(a)=\mu_2+\lambda_{12}a^2/2$，则 $D>0$ 时该点是沿 $\phi_2$ 横向稳定的非严格局部极小点；$D<0$ 时是沿横向不稳定的非严格局部极大点。沿整条 $\phi_1$ 轴势能恒定，故这些极值均非严格。若 $D=0$，在 $(a,0)$ 附近令 $\phi_1=a+x,\phi_2=y$，展开得
+\[
+V(a+x,y)-V(a,0)
+=\frac{\lambda_{12}a}{2}xy^2
++\frac{\lambda_{12}}{4}x^2y^2
++\frac{\lambda_2}{24}y^4.
+\]
+当 $\lambda_{12}a\ne0$ 时，首项可随 $x$ 的符号改变，故任意邻域内同时存在势能高于和低于该点的构型，该点为鞍点（特别是 $\mu_2<0$ 时的 $D=0$ 临界点）。当 $\lambda_{12}a=0$ 时，三次项消失，而余下两项均非负，因此该点是非严格局部极小点；这包括 $\mu_2=0,a=0$ 以及 $\mu_2=\lambda_{12}=0$ 的退化情形。
+\end{enumerate}
+
+若 $\lambda_2=0,\ \lambda_1>0$，下有界要求 $\lambda_{12},\mu_2\ge0$；将上面 $\lambda_1=0,\lambda_2>0$ 的分类中指标 $1\leftrightarrow2$ 互换，即得全部驻点及其性质。
+
+当 $\lambda_1,\lambda_2>0$ 时，作代换
+\[
+X_i=\Bigl(\frac{\lambda_i}{6}\Bigr)^{1/4}\phi_i,\qquad
+\nu_i=\mu_i\sqrt{\frac{6}{\lambda_i}},\qquad
+\kappa=\frac{3\lambda_{12}}{\sqrt{\lambda_1\lambda_2}},
+\]
+则
+\begin{equation*}
+\boxed{V-V_0=\frac{1}{2}(\nu_1X_1^2+\nu_2X_2^2)
++\frac{1}{4}(X_1^4+2\kappa X_1^2X_2^2+X_2^4),\quad\kappa\ge-1.}
+\end{equation*}
+驻点满足 $X_1(\nu_1+X_1^2+\kappa X_2^2)=X_2(\nu_2+\kappa X_1^2+X_2^2)=0$。除原点 $O$ 外，可能有
+\begin{equation*}
+\begin{gathered}
+A_\pm=(\pm\sqrt{-\nu_1},0)\ (\nu_1<0),\qquad
+B_\pm=(0,\pm\sqrt{-\nu_2})\ (\nu_2<0),\\
+C_{\pm\pm}=(\pm\sqrt u,\pm\sqrt v),\quad
+u=\frac{\kappa\nu_2-\nu_1}{1-\kappa^2},\quad
+v=\frac{\kappa\nu_1-\nu_2}{1-\kappa^2}>0 \quad(\kappa^2\ne1),
+\end{gathered}
+\end{equation*}
+其中 $C$ 要求 $u>0$ \emph{且} $v>0$。以 $H_{ab}=\partial^2V/(\partial X_a\partial X_b)$（$a,b=1,2$）定义二维海森矩阵，各点的判据为
+\[
+\begin{aligned}
+H_O&=\begin{pmatrix}\nu_1&0\\0&\nu_2\end{pmatrix},&
+H_A&=\begin{pmatrix}-2\nu_1&0\\0&\nu_2-\kappa\nu_1\end{pmatrix},\\
+H_B&=\begin{pmatrix}\nu_1-\kappa\nu_2&0\\0&-2\nu_2\end{pmatrix},&
+\det H_C&=4uv(1-\kappa^2).
+\end{aligned}
+\]
+零曲率时还需看四阶项。在 $A_\pm$ 附近有 $X_1\ne0$，
+条件 $\partial V/\partial X_1=0$ 给出 $X_1^2=-\nu_1-\kappa X_2^2$；
+对足够小的 $X_2$，右边仍为正，而且沿 $X_1$ 的曲率接近 $-2\nu_1>0$。
+将此极小化条件代回 $V$，得到
+\begin{equation*}
+\boxed{V_{\mathrm{eff}}(X_2)-V(A_\pm)
+=\frac{1}{2}(\nu_2-\kappa\nu_1)X_2^2
++\frac{1}{4}(1-\kappa^2)X_2^4.}
+\end{equation*}
+故 $A_\pm$ 在 $\nu_2>\kappa\nu_1$ 时为局部极小值，在 $\nu_2<\kappa\nu_1$ 时为鞍点；等号时，$|\kappa|<1$ 仍稳定，$\kappa>1$ 则为鞍点。$B_\pm$ 同理，交换指标即可。
+
+在吸引耦合的稳定性边界 $\kappa=-1$ 上，
+\[
+V-V_0=\frac{1}{4}(X_1^2-X_2^2)^2
++\frac{1}{2}(\nu_1X_1^2+\nu_2X_2^2),\qquad
+\nu_1+\nu_2\ge0.
+\]
+\begin{enumerate}
+\item $\nu_1+\nu_2>0$：无混合驻点。$\nu_1,\nu_2\ge0$ 时 $O$ 为真空；否则唯一负的 $\nu_i$ 对应的 $A_\pm$ 或 $B_\pm$ 为真空。
+\item $\nu_1+\nu_2=0$：配方得
+$V-V_0=\tfrac{1}{4}(X_1^2-X_2^2+\nu_1)^2-\nu_1^2/4$；全部真空为$X_1^2-X_2^2=-\nu_1$。
+$\nu_1<0$、$\nu_1>0$ 分别给出沿 $X_1$、$X_2$ 方向开口的双曲线；$\nu_1=0$ 为两条交叉直线。$\nu_1\ne0$ 时原点为鞍点。
+\end{enumerate}
+
+当 $\kappa=1$ 时，四次项具有旋转对称性， $V_4=(X_1^2+X_2^2)^2/4$，无需额外限制 $\nu_i$。
+\begin{enumerate}
+\item $\nu_1\ne\nu_2$：无混合驻点；若 $\nu_1,\nu_2\ge0$，真空为 $O$；否则取较小的负质量参数，其对应的 $A_\pm$ 或 $B_\pm$ 为真空。
+\item $\nu_1=\nu_2=\nu$：$\nu\ge0$ 时真空为 $O$；$\nu<0$ 时真空为圆
+$X_1^2+X_2^2=-\nu$，原点为局部极大值。
+\end{enumerate}
+
+其余 $\kappa\ne\pm1$ 的情形中，下有界要求 $-1<\kappa<1$ 或 $\kappa>1$。记 $O,A,B,C$ 分别代表原点、轴向双驻点及四个混合驻点，则全局真空分区为
+\begin{center}
+\begin{tabular}{@{}c p{10.8cm}@{}}
+\hline
+范围 & 参数条件 $\longrightarrow$ 全局真空 \\
+\hline
+$-1<\kappa<1$ & $\nu_1,\nu_2\ge0\to O$；$\nu_1<0,\ \nu_2\ge\kappa\nu_1\to A$；
+$\nu_2<0,\ \nu_1\ge\kappa\nu_2\to B$；
+$\nu_1<\kappa\nu_2,\ \nu_2<\kappa\nu_1\to C$。\\
+$\kappa>1$ & $\nu_1,\nu_2\ge0\to O$；$\nu_1<\min(0,\nu_2)\to A$；
+$\nu_2<\min(0,\nu_1)\to B$；$\nu_1=\nu_2<0\to A\cup B$。\\
+\hline
+\end{tabular}
+\end{center}
+在 $-1<\kappa<1$ 时，以 $u=X_1^2,v=X_2^2$ 为变量的二阶矩阵为
+$\tfrac{1}{2}\begin{pmatrix}1&\kappa\\\kappa&1\end{pmatrix}$，其本征值
+$(1\pm\kappa)/2$ 均正，所以函数严格凸；存在的内部驻点 $C$ 必为全局极小值。
+在 $\kappa>1$ 时，$\det H_C<0$，故内部驻点是鞍点，极小值只能在坐标轴上。
+由 $V(A)-V_0=-\nu_1^2/4$、$V(B)-V_0=-\nu_2^2/4$ 比较两组候选，就得到表中的全局真空分区。$\kappa>1$ 且$\nu_1,\nu_2<0,\quad \kappa\nu_1<\nu_2<\tfrac{\nu_1}{\kappa}$
+时，两组轴向驻点同时局部稳定；势能较高者是亚稳态，$\nu_1=\nu_2$ 时二者简并。原点在 $\nu_1,\nu_2>0$ 时为严格局部极小、$\nu_1,\nu_2<0$ 时为局部极大；异号时为鞍点，零质量边界直接由 $V$ 判断。
+
+为给出带明确尺度的数值图，固定参考质量 $M_*>0$，令
+$\widehat\nu_i=\nu_i/M_*^2$、$\widehat\mu_i=\mu_i/M_*^2$。
+图的横纵坐标分别为 $X_i/M_*$ 或 $\phi_i/M_*$，计算的势能是
+$(V-V_0)/M_*^4$；每个等势图的色阶独立线性归一化，亮度只表示该面板内的相对势能。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/第7次作业-fig01.pdf}
+\captionof{figure}{重标度势能 $V(X_1,X_2)$ 的等势线；各图上方给出 $(\widehat\nu_1,\widehat\nu_2)$ 与 $\kappa$。白点为全局极小值，黄点为亚稳极小值，亮色对应较高势能。}\label{fig:vacua}
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/第7次作业-fig02.pdf}
+\captionof{figure}{固定 $\kappa$ 时，真空随无量纲质量参数 $(\widehat\nu_1,\widehat\nu_2)$ 的分区。$O$ 为对称真空，$A,B$ 为轴向真空，$C$ 为两场均凝聚的混合真空；点状阴影表示两组轴向极小值共存，白色虚线表示二者能量相等。}\label{fig:phase}
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/第7次作业-fig03.pdf}
+\captionof{figure}{退化耦合与零曲率边界的势能。前四幅的参数 $(\widehat\mu_1,\widehat\mu_2;\lambda_1,\lambda_2,\lambda_{12})$ 依次为 $(0,0;0,0,1)$、$(0,0.6;0,1,0.4)$、$(-0.6,0;1,0,0)$、$(0,-0.4;0,1,0.55)$；后五幅采用重标度场坐标。浅色虚线为连续局部极小值，其中 (d) 仅为亚稳平坦支，其余为全局真空谷；白点为孤立真空，橙色叉号为鞍点。}\label{fig:degenerate}
+\end{minipage}
+\end{center}
+
+\item 将 $\mathcal{L}=\mathcal{L}_0+\mathcal{L}_{\mathrm{int}}$，其中
+\[
+\mathcal{L}_{\mathrm{int}}=-\frac{\lambda_1}{4!}\phi_1^4
+-\frac{\lambda_2}{4!}\phi_2^4-\frac{\lambda_{12}}{4}\phi_1^2\phi_2^2.
+\]
+自由场传播子在动量空间为
+\[
+\boxed{D_{ij}(p)=\delta_{ij}\frac{\ii}{p^2-m_i^2+\ii0}.}
+\]
+顶点来自 $\ee^{\ii\int\mathcal{L}_{\mathrm{int}}}$ 的展开。
+对 $\phi_i^4$，四条带标记的同种外线有 $4!$ 种配对，抵消拉氏量中的 $1/4!$；
+对混合项，两条 $\phi_1$ 和两条 $\phi_2$ 各有 $2!$ 种配对，抵消 $1/4$。
+因此按照所有动量流入顶点的约定，三个四价顶点因子为
+\[
+\boxed{\phi_1^4:\;-\ii\lambda_1,\qquad
+\phi_2^4:\;-\ii\lambda_2,\qquad
+\phi_1^2\phi_2^2:\;-\ii\lambda_{12}.}
+\]
+每个顶点附上 $(2\pi)^4\delta^{(4)}(\sum p)$；内部线积分 $\int\dd^4\ell/(2\pi)^4$；连通图除以相应对称因子 $S$。
+
+\item \tikzset{
+  qone/.style={draw=black,line width=.95pt},
+  qtwo/.style={draw=black,line width=.95pt,dash pattern=on 5pt off 3pt}
+}
+图中实线表示 $\phi_1$，虚线表示 $\phi_2$，黑点表示四价顶点；两条外腿 $x,y$ 均固定。$V$ 个四价顶点共有 $4V$ 个线端，
+扣除两个外线端，其余两两配对，故内部线数 $I=(4V-2)/2=2V-1$。
+连接 $V$ 个顶点的无圈树需要 $V-1$ 条内部线，每多一条内部线增加一个独立圈，因此圈数为
+\[
+L=I-V+1=V.
+\]
+连同自由传播子，只需枚举 $V=0,1,2$。两圈时 $I=3$；按两顶点间连线数为 $3,2,1$，依次得到日落图、嵌套蝌蚪图与双蝌蚪图。最后一类可由切断单条内部线分开，称为单粒子可约图（1PR），同样属于本题所求的连通图。
+按场种类分类后，三类分别有 $2,4,4$ 种。标记外点 $x,y$ 固定，混合顶点与纯 $\phi_1^4$ 顶点接在不同外点的两幅 1PR 图须分别计数。
+以下 $S_\Gamma$ 为保持外点和场种类的图自同构群阶数，图的展开系数为 $1/S_\Gamma$。零圈与单圈图如下。
+\begin{center}
+\begin{tabular}{@{}p{4.15cm} p{6.65cm} c@{}}
+\hline
+顶点类型 & 连通费曼图 & $S$ \\
+\hline
+\parbox[c][2.25cm][c]{4.1cm}{$V=0$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.1,0) -- (2.1,0);
+\node[left] at (-2.1,0) {$x$};
+\node[right] at (2.1,0) {$y$};
+\end{tikzpicture}} & $1$ \\
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.1,0) -- (0,0);
+\draw[qone] (0,0) -- (2.1,0);
+\draw[qone] (0,0) .. controls (-0.900,.53) and (-0.680,1.17) .. (0,1.08) .. controls (0.680,1.17) and (0.900,.53) .. (0,0);
+\fill (0,0) circle (1.7pt);
+\node[left] at (-2.1,0) {$x$};
+\node[right] at (2.1,0) {$y$};
+\end{tikzpicture}} & $2$ \\
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.1,0) -- (0,0);
+\draw[qone] (0,0) -- (2.1,0);
+\draw[qtwo] (0,0) .. controls (-0.900,.53) and (-0.680,1.17) .. (0,1.08) .. controls (0.680,1.17) and (0.900,.53) .. (0,0);
+\fill (0,0) circle (1.7pt);
+\node[left] at (-2.1,0) {$x$};
+\node[right] at (2.1,0) {$y$};
+\end{tikzpicture}} & $2$ \\
+\hline
+\end{tabular}
+\end{center}
+
+两圈中，三条内部线连接两个顶点的日落图为
+\begin{center}
+\begin{tabular}{@{}p{4.15cm} p{6.65cm} c@{}}
+\hline
+顶点类型 & 连通费曼图 & $S$ \\
+\hline
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.16,0) -- (-0.77,0);
+\draw[qone] (0.77,0) -- (2.16,0);
+\draw[qone] (-0.77,0) -- (0.77,0);
+\draw[qone] (-0.77,0) .. controls (-.40,0.86) and (.40,0.86) .. (0.77,0);
+\draw[qone] (-0.77,0) .. controls (-.40,-0.86) and (.40,-0.86) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.16,0) {$x$};
+\node[right] at (2.16,0) {$y$};
+\end{tikzpicture}} & $6$ \\
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.16,0) -- (-0.77,0);
+\draw[qone] (0.77,0) -- (2.16,0);
+\draw[qone] (-0.77,0) -- (0.77,0);
+\draw[qtwo] (-0.77,0) .. controls (-.40,0.86) and (.40,0.86) .. (0.77,0);
+\draw[qtwo] (-0.77,0) .. controls (-.40,-0.86) and (.40,-0.86) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.16,0) {$x$};
+\node[right] at (2.16,0) {$y$};
+\end{tikzpicture}} & $2$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+两条内部线连接两个顶点、远端另带一个自环的图为
+\begin{center}
+\begin{tabular}{@{}p{4.15cm} p{6.65cm} c@{}}
+\hline
+顶点类型 & 连通费曼图 & $S$ \\
+\hline
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.12,0.58) -- (-0.77,0);
+\draw[qone] (-2.12,-0.58) -- (-0.77,0);
+\draw[qone] (-0.77,0) .. controls (-.40,0.77) and (.40,0.77) .. (0.77,0);
+\draw[qone] (-0.77,0) .. controls (-.40,-0.77) and (.40,-0.77) .. (0.77,0);
+\draw[qone] (0.77,0) .. controls (1.110,.94) and (1.990,.94) .. (2.010,0) .. controls (1.990,-.94) and (1.110,-.94) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.12,.58) {$x$};
+\node[left] at (-2.12,-.58) {$y$};
+\end{tikzpicture}} & $4$ \\
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.12,0.58) -- (-0.77,0);
+\draw[qone] (-2.12,-0.58) -- (-0.77,0);
+\draw[qone] (-0.77,0) .. controls (-.40,0.77) and (.40,0.77) .. (0.77,0);
+\draw[qone] (-0.77,0) .. controls (-.40,-0.77) and (.40,-0.77) .. (0.77,0);
+\draw[qtwo] (0.77,0) .. controls (1.110,.94) and (1.990,.94) .. (2.010,0) .. controls (1.990,-.94) and (1.110,-.94) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.12,.58) {$x$};
+\node[left] at (-2.12,-.58) {$y$};
+\end{tikzpicture}} & $4$ \\
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.12,0.58) -- (-0.77,0);
+\draw[qone] (-2.12,-0.58) -- (-0.77,0);
+\draw[qtwo] (-0.77,0) .. controls (-.40,0.77) and (.40,0.77) .. (0.77,0);
+\draw[qtwo] (-0.77,0) .. controls (-.40,-0.77) and (.40,-0.77) .. (0.77,0);
+\draw[qone] (0.77,0) .. controls (1.110,.94) and (1.990,.94) .. (2.010,0) .. controls (1.990,-.94) and (1.110,-.94) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.12,.58) {$x$};
+\node[left] at (-2.12,-.58) {$y$};
+\end{tikzpicture}} & $4$ \\
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_2^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.12,0.58) -- (-0.77,0);
+\draw[qone] (-2.12,-0.58) -- (-0.77,0);
+\draw[qtwo] (-0.77,0) .. controls (-.40,0.77) and (.40,0.77) .. (0.77,0);
+\draw[qtwo] (-0.77,0) .. controls (-.40,-0.77) and (.40,-0.77) .. (0.77,0);
+\draw[qtwo] (0.77,0) .. controls (1.110,.94) and (1.990,.94) .. (2.010,0) .. controls (1.990,-.94) and (1.110,-.94) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.12,.58) {$x$};
+\node[left] at (-2.12,-.58) {$y$};
+\end{tikzpicture}} & $4$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{minipage}\par
+
+两端各带一个自环、由单条内部线相连的单粒子可约图为
+\begin{center}
+\begin{tabular}{@{}p{4.15cm} p{6.65cm} c@{}}
+\hline
+顶点类型 & 连通费曼图 & $S$ \\
+\hline
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.15,0) -- (-0.77,0);
+\draw[qone] (-0.77,0) -- (0.77,0);
+\draw[qone] (0.77,0) -- (2.15,0);
+\draw[qone] (-0.77,0) .. controls (-1.670,.53) and (-1.450,1.17) .. (-0.77,1.08) .. controls (-0.090,1.17) and (0.130,.53) .. (-0.77,0);
+\draw[qone] (0.77,0) .. controls (-0.130,.53) and (0.090,1.17) .. (0.77,1.08) .. controls (1.450,1.17) and (1.670,.53) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.15,0) {$x$};
+\node[right] at (2.15,0) {$y$};
+\end{tikzpicture}} & $4$ \\
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.15,0) -- (-0.77,0);
+\draw[qone] (-0.77,0) -- (0.77,0);
+\draw[qone] (0.77,0) -- (2.15,0);
+\draw[qone] (-0.77,0) .. controls (-1.670,.53) and (-1.450,1.17) .. (-0.77,1.08) .. controls (-0.090,1.17) and (0.130,.53) .. (-0.77,0);
+\draw[qtwo] (0.77,0) .. controls (-0.130,.53) and (0.090,1.17) .. (0.77,1.08) .. controls (1.450,1.17) and (1.670,.53) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.15,0) {$x$};
+\node[right] at (2.15,0) {$y$};
+\end{tikzpicture}} & $4$ \\
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.15,0) -- (-0.77,0);
+\draw[qone] (-0.77,0) -- (0.77,0);
+\draw[qone] (0.77,0) -- (2.15,0);
+\draw[qtwo] (-0.77,0) .. controls (-1.670,.53) and (-1.450,1.17) .. (-0.77,1.08) .. controls (-0.090,1.17) and (0.130,.53) .. (-0.77,0);
+\draw[qone] (0.77,0) .. controls (-0.130,.53) and (0.090,1.17) .. (0.77,1.08) .. controls (1.450,1.17) and (1.670,.53) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.15,0) {$x$};
+\node[right] at (2.15,0) {$y$};
+\end{tikzpicture}} & $4$ \\
+\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
+\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
+\draw[qone] (-2.15,0) -- (-0.77,0);
+\draw[qone] (-0.77,0) -- (0.77,0);
+\draw[qone] (0.77,0) -- (2.15,0);
+\draw[qtwo] (-0.77,0) .. controls (-1.670,.53) and (-1.450,1.17) .. (-0.77,1.08) .. controls (-0.090,1.17) and (0.130,.53) .. (-0.77,0);
+\draw[qtwo] (0.77,0) .. controls (-0.130,.53) and (0.090,1.17) .. (0.77,1.08) .. controls (1.450,1.17) and (1.670,.53) .. (0.77,0);
+\fill (-0.77,0) circle (1.7pt);
+\fill (0.77,0) circle (1.7pt);
+\node[left] at (-2.15,0) {$x$};
+\node[right] at (2.15,0) {$y$};
+\end{tikzpicture}} & $4$ \\
+\hline
+\end{tabular}
+\end{center}
+
+
+
+计数时，把顶点中的同种场暂时编号，再数出形成指定内部线与外线的配对数。记
+\[
+A=\phi_1^4,\qquad B=\phi_1^2\phi_2^2,\qquad C=\phi_2^4.
+\]
+下表中“桥线”指连接两个四价顶点的内部线；“自环”指同一顶点上的闭合内部线。$N_{\mathrm{W}}$ 是实现该行指定拓扑和场种类的 Wick 缩并数，$D_{\mathrm{exp}}$ 是相互作用展开中的顶点阶乘及相同顶点的 $2!$ 因子。故
+\[
+\frac{N_{\mathrm{W}}}{D_{\mathrm{exp}}}=\frac{1}{S_\Gamma}.
+\]
+对于两个相同顶点，$D_{\mathrm{exp}}=2!(\prod_j n_j!)^2$；对于两个不同顶点，$D_{\mathrm{exp}}=(\prod_j n_j!)(\prod_j n'_j!)$，其中 $n_j$ 是该顶点中第 $j$ 种场的重数。外部点 $x,y$ 始终视为有标记的外腿。
+
+\begin{center}
+\begin{tabular}{@{}p{3.35cm}p{4.35cm}p{4.05cm}c@{}}
+\hline
+图类、顶点及外腿分布 & 桥线与自环的场种类 & Wick 系数 $N_{\mathrm{W}}/D_{\mathrm{exp}}$ & $S_\Gamma$\\
+\hline
+日落图：$A+A$；$x,y$ 分接两顶点
+& 三条桥线均为 $\phi_1$
+& $\dfrac{2\cdot4^2\cdot3!}{2!(4!)^2}=\dfrac{1}{6}$ & $6$\\
+日落图：$B+B$；$x,y$ 分接两顶点
+& 一条 $\phi_1$、两条 $\phi_2$
+& $\dfrac{2\cdot2^2\cdot2!}{2!(2!2!)^2}=\dfrac{1}{2}$ & $2$\\
+\hline
+嵌套蝌蚪图：$A+A$；$x,y$ 接同一顶点
+& 两条桥线为 $\phi_1$；远端自环为 $\phi_1$
+& $\dfrac{2\cdot(4\cdot3)\binom42\cdot2!}{2!(4!)^2}=\dfrac{1}{4}$ & $4$\\
+嵌套蝌蚪图：$A+B$；$x,y$ 接 $A$
+& 两条桥线为 $\phi_1$；$B$ 端自环为 $\phi_2$
+& $\dfrac{(4\cdot3)\cdot2!}{4!(2!2!)}=\dfrac{1}{4}$ & $4$\\
+嵌套蝌蚪图：$B+B$；$x,y$ 接同一顶点
+& 两条桥线为 $\phi_2$；远端自环为 $\phi_1$
+& $\dfrac{2\cdot2!\cdot2!}{2!(2!2!)^2}=\dfrac{1}{4}$ & $4$\\
+嵌套蝌蚪图：$B+C$；$x,y$ 接 $B$
+& 两条桥线为 $\phi_2$；$C$ 端自环为 $\phi_2$
+& $\dfrac{2!\binom42\cdot2!}{(2!2!)4!}=\dfrac{1}{4}$ & $4$\\
+\hline
+1PR 双蝌蚪：$A+A$；$x,y$ 分接两顶点
+& 桥线为 $\phi_1$；两端自环均为 $\phi_1$
+& $\dfrac{2\cdot(4\cdot3)^2}{2!(4!)^2}=\dfrac{1}{4}$ & $4$\\
+1PR 双蝌蚪：$A+B$；$x\to A,\ y\to B$
+& 桥线为 $\phi_1$；$A,B$ 自环依次为 $\phi_1,\phi_2$
+& $\dfrac{(4\cdot3)\cdot2}{4!(2!2!)}=\dfrac{1}{4}$ & $4$\\
+1PR 双蝌蚪：$B+A$；$x\to B,\ y\to A$
+& 桥线为 $\phi_1$；$B,A$ 自环依次为 $\phi_2,\phi_1$
+& $\dfrac{2\cdot(4\cdot3)}{(2!2!)4!}=\dfrac{1}{4}$ & $4$\\
+1PR 双蝌蚪：$B+B$；$x,y$ 分接两顶点
+& 桥线为 $\phi_1$；两端自环均为 $\phi_2$
+& $\dfrac{2\cdot2^2}{2!(2!2!)^2}=\dfrac{1}{4}$ & $4$\\
+\hline
+\end{tabular}
+\end{center}
+分子中，最左的 $2$ 在相同顶点时表示选择哪个顶点接 $x$ 或接两条外腿；
+$4\cdot3$ 表示从四个同种场槽中有序选择外线与另一指定线端，
+$\binom42$ 表示从远端四个场槽中选两个接桥线，最后的 $2!$ 或 $3!$ 表示相同桥线端点的匹配。
+单个自环余下的两个场槽只有一种配对。不同顶点的两种展开次序抵消二阶项的 $1/2!$，故表中不同顶点的分母不含这一因子。
+
+\item 记
+\[
+\Delta_i(p)=\frac{\ii}{p^2-m_i^2+\ii0},\qquad
+\mathcal{I}_i=\int\frac{\dd^4\ell}{(2\pi)^4}
+\frac{\ii}{\ell^2-m_i^2+\ii0},\qquad i=1,2.
+\]
+两个蝌蚪图的 Wick 系数分别为 $(4\cdot3)/4!=1/2$ 与 $2!/(2!2!)=1/2$。
+将树图和单圈图相加，得到
+\[
+\boxed{\widetilde G_{1,F}(p,q)\big|_{L\leq1}
+=(2\pi)^4\delta^{(4)}(p-q)
+\left[\Delta_1(p)-\frac{\ii}{2}\Delta_1(p)^2
+(\lambda_1\mathcal{I}_1+\lambda_{12}\mathcal{I}_2)\right].}
+\]
+两个蝌蚪积分须采用同一正规化方式。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,29 +1,34 @@
-﻿\heading{理论物理基础（II）-wf-模拟题6-期中}
+\heading{理论物理基础（II）-wf-模拟题6-期中}
 
 \begin{question}
-考虑一个非理想单元气体，满足状态方程
-\[
-p=\frac{Nk_B T}{V}-\frac{aN^2}{V^2},
-\]
-其中 $a>0$ 为常数。设定容比热 $c_V\equiv C_V/N$ 为常数。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+考虑一个非理想单组分气体，满足状态方程
+\[
+p=\frac{N\kB T}{V}-\frac{aN^2}{V^2},
+\]
+其中 $N>0$、$V>0$，$a>0$ 为常数，单位为 $\mathrm{J\,m^3}$。设每粒子定容热容 $c_V\equiv C_V/N>0$ 为常数。只讨论 $T>0$ 且 $\kB T>2aN/V$ 的稳定单相区域，膨胀后的平衡态也满足这些条件。
+
+\begin{enumerate}
   \item 求内能 $U(T,V,N)$；
-  \item 若体系在绝热、刚性容器中发生自由膨胀，从初态 $(T_i,V_i)$ 变到末态 $(T_f,V_f)$，求 $T_f$；
-  \item 求 Joule 系数
+  \item 若体系在绝热、刚性容器中发生自由膨胀，从初占体积 $V_i>0$ 向容器内其余真空部分膨胀，最终占据 $V_f>V_i$，初末温度为 $T_i,T_f$，求 $T_f$；
+  \item 求焦耳系数
   \[
   \left(\frac{\partial T}{\partial V}\right)_{U,N}.
   \]
+\item 求两平衡态之间的熵差，并证明题给稳定单相条件下的自由膨胀熵增。
 \end{enumerate}
 
 \begin{solution}
-由热力学恒等式
+\begin{enumerate}
+\item 固定 $N$ 时，$\dd F=-S\,\dd T-p\,\dd V$ 给出
+$(\partial S/\partial V)_{T,N}=(\partial p/\partial T)_{V,N}$。
+再对 $\dd U=T\,\dd S-p\,\dd V$ 取固定温度的体积导数，得到
 \[
 \left(\frac{\partial U}{\partial V}\right)_{T,N}=T\left(\frac{\partial p}{\partial T}\right)_{V,N}-p
 \]
 可得
 \[
-\left(\frac{\partial U}{\partial V}\right)_{T,N}=T\cdot \frac{Nk_B}{V}-\left(\frac{Nk_B T}{V}-\frac{aN^2}{V^2}\right)=\frac{aN^2}{V^2}.
+\left(\frac{\partial U}{\partial V}\right)_{T,N}=T\cdot \frac{N\kB}{V}-\left(\frac{N\kB T}{V}-\frac{aN^2}{V^2}\right)=\frac{aN^2}{V^2}.
 \]
 又因为
 \[
@@ -31,9 +36,9 @@ p=\frac{Nk_B T}{V}-\frac{aN^2}{V^2},
 \]
 故积分后得到
 \ansmath{U(T,V,N)=Nc_V T-\frac{aN^2}{V}+U_0,}
-其中 $U_0$ 为与 $T,V$ 无关的常数。
+其中 $U_0$ 与 $T,V$ 无关；要求广延性时可写作 $Nu_0$。
 
-自由膨胀过程中体系绝热且对外不做功，因此总内能守恒：
+\item 自由膨胀过程中体系绝热且对外不做功，因此总内能守恒：
 \[
 Nc_V T_i-\frac{aN^2}{V_i}=Nc_V T_f-\frac{aN^2}{V_f}.
 \]
@@ -41,34 +46,56 @@ Nc_V T_i-\frac{aN^2}{V_i}=Nc_V T_f-\frac{aN^2}{V_f}.
 \ansmath{T_f=T_i+\frac{aN}{c_V}\left(\frac{1}{V_f}-\frac{1}{V_i}\right).}
 由于 $V_f>V_i$，所以 $T_f<T_i$，体系在自由膨胀中降温。
 
-在 $U$ 固定时对上式微分，得
+\item 在 $U$ 固定时对上式微分，得
 \[
-0=Nc_V\,dT+\frac{aN^2}{V^2}dV.
+0=Nc_V\,\dd T+\frac{aN^2}{V^2}\dd V.
 \]
 因此
 \ansmath{\left(\frac{\partial T}{\partial V}\right)_{U,N}=-\frac{aN}{c_V V^2}.}
+
+\item 
+固定 $N$ 时，用已得 $U$ 及状态方程代入 $T\dd S=\dd U+p\dd V$，吸引项相消，得到
+\[
+\dd S=\frac{Nc_V}{T}\dd T+\frac{N\kB}{V}\dd V,\qquad
+\Delta S=Nc_V\ln(T_f/T_i)+N\kB\ln(V_f/V_i).
+\]
+沿连接初末平衡态的等内能状态曲线，$\dd S/\dd V=p/T$。
+稳定条件 $\kB T>2aN/V$ 保证 $p>0$。由 $T(V)=T_i+(aN/c_V)(V^{-1}-V_i^{-1})$ 可知
+$\kB T(V)-2aN/V$ 对 $1/V$ 为仿射函数；若两端严格为正，则中间也为正，且 $T>0$。
+因此 $\Delta S=\int_{V_i}^{V_f}[p(V)/T(V)]\dd V>0$。积分路径只是计算状态函数的等内能平衡曲线，不把实际自由膨胀当作准静态过程。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑一个高度为 $h$、半径为 $R$ 的圆柱容器，内含 $N$ 个质量为 $m$ 的经典理想气体分子。容器绕其对称轴以角速度 $\Omega$ 匀速转动，系统与温度为 $T$ 的热库接触。于共转参考系中，单粒子的有效势能为
+柱坐标为 $(r,\phi,z)$，$0\le\phi<2\pi$、$0\le z\le h$；$\boldsymbol{\Omega}=\Omega\hat{\mathbf{z}}$，$\mathbf{p}$ 为惯性系动量，$H$ 为单粒子动能，$L_z=(\mathbf{r}\times\mathbf{p})_z$。
+考虑一个高度为 $h>0$、半径为 $R>0$ 的圆柱容器，内含 $N>0$ 个质量为 $m>0$ 的经典理想气体分子。容器绕其对称轴以角速度 $\Omega$ 匀速转动，系统与共同旋转、温度为 $T>0$ 的热库接触，忽略重力，取 $|\Omega|R\ll c$ 且热运动速率远小于 $c$ 的非相对论范围。于共转参考系中，单粒子的有效势能为
 \[
-U(r)=-\frac12 m\Omega^2 r^2,
+U(r)=-\frac{1}{2} m\Omega^2 r^2,
 \qquad 0\le r\le R.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求单粒子配分函数 $Z_1$；
   \item 求平衡时的数密度分布 $n(r)$；
   \item 求边缘与中心处压强之比 $p(R)/p(0)$。
+\item 求总角动量 $\langle L_z^{\mathrm{tot}}\rangle$ 与惯性系总能量 $U_{\mathrm{lab}}$，并说明为何 $-\partial_\beta\ln Z_N$ 不是后者；这里 $Z_N=Z_1^N/N!$，求导固定 $\Omega$。
 \end{enumerate}
 
 \begin{solution}
-单粒子配分函数为
+\begin{enumerate}
+\item 记 $\beta=1/(\kB T)$。共转平衡权重由
 \[
-Z_1=\frac{1}{h^3}\int \dd[3]{p}\,\ee^{-\beta p^2/(2m)}\int_0^h \dd{z}\int_0^{2\pi}\dd{\phi}\int_0^R r\,\dd{r}\,\ee^{\beta m\Omega^2 r^2/2}.
+H-\Omega L_z=\frac{[\mathbf{p}-m\boldsymbol{\Omega}\times\mathbf{r}]^2}{2m}
+-\frac{1}{2}m\Omega^2r^2
 \]
-动量积分给出 $(2\pi m k_B T)^{3/2}$，再做空间积分得
+确定。对动量作平移 $\mathbf{p}\mapsto\mathbf{p}-m\boldsymbol{\Omega}\times\mathbf{r}$ 不改变积分测度，故可用题给离心势计算配分函数。用容器高度 $h$ 及热波长
+$\lambda=\sqrt{2\pi\hbar^2/(m\kB T)}$。单粒子配分函数为
+\[
+Z_1=\frac{1}{(2\pi\hbar)^3}\int \dd^{3}{p}\,\ee^{-\beta p^2/(2m)}\int_0^h \dd{z}\int_0^{2\pi}\dd{\phi}\int_0^R r\,\dd{r}\,\ee^{\beta m\Omega^2 r^2/2}.
+\]
+动量积分给出 $(2\pi m \kB T)^{3/2}$，再做空间积分得
 \[
 \int_0^R r \ee^{\beta m\Omega^2 r^2/2}\dd{r}
 =\frac{1}{\beta m\Omega^2}\left(\ee^{\beta m\Omega^2 R^2/2}-1\right).
@@ -76,9 +103,9 @@ Z_1=\frac{1}{h^3}\int \dd[3]{p}\,\ee^{-\beta p^2/(2m)}\int_0^h \dd{z}\int_0^{2\p
 故
 \ansmath{Z_1=\frac{h\,2\pi}{\lambda^3}\cdot \frac{1}{\beta m\Omega^2}\left(\ee^{\beta m\Omega^2 R^2/2}-1\right).}
 
-平衡数密度满足玻尔兹曼分布
+\item 平衡数密度满足玻尔兹曼分布
 \[
-n(r)=C\exp\left(\frac{m\Omega^2 r^2}{2k_B T}\right).
+n(r)=C\exp\left(\frac{m\Omega^2 r^2}{2\kB T}\right).
 \]
 由归一化条件
 \[
@@ -87,28 +114,44 @@ n(r)=C\exp\left(\frac{m\Omega^2 r^2}{2k_B T}\right).
 可得
 \ansmath{n(r)=\frac{N\alpha}{\pi h\left(\ee^{\alpha R^2}-1\right)}\ee^{\alpha r^2},
 \qquad
-\alpha\equiv \frac{m\Omega^2}{2k_B T}.}
+\alpha\equiv \frac{m\Omega^2}{2\kB T}.}
 
-局域上仍满足理想气体状态方程 $p(r)=n(r)k_B T$，因此
+\item 当 $\Omega=0$ 时取连续极限，$Z_1=\pi R^2h/\lambda^3$、$n=N/(\pi R^2h)$。
+局域上仍满足理想气体状态方程 $p(r)=n(r)\kB T$，因此
+\ansmath{\frac{p(R)}{p(0)}=\frac{n(R)}{n(0)}
+=\exp\left(\frac{m\Omega^2R^2}{2\kB T}\right).}
+
+\item 
+令无量纲参数 $y=m\Omega^2R^2/(2\kB T)$。对位置归一化积分求导得
 \[
-\frac{p(R)}{p(0)}=\frac{n(R)}{n(0)}=\ee^{\alpha R^2}.
+\langle r^2\rangle=R^2\left(\frac{\ee^y}{\ee^y-1}-\frac{1}{y}\right),\qquad
+\langle r^2\rangle\longrightarrow R^2/2\quad(y\to0).
 \]
-即
-\ansmath{\frac{p(R)}{p(0)}=\exp\left(\frac{m\Omega^2 R^2}{2k_B T}\right).}
-这表明离转轴越远，气体越容易聚集，压强也越大。
+平移动量的高斯分布以 $m\boldsymbol{\Omega}\times\mathbf{r}$ 为中心，因此
+\[
+\langle L_z^{\mathrm{tot}}\rangle=Nm\Omega\langle r^2\rangle,\qquad
+U_{\mathrm{lab}}=\frac{3}{2}N\kB T+\frac{1}{2}Nm\Omega^2\langle r^2\rangle.
+\]
+另一方面，权重为 $\exp[-\beta(H_{\mathrm{lab}}-\Omega L_z^{\mathrm{tot}})]$，故
+$-\partial_\beta\ln Z_N=U_{\mathrm{lab}}-\Omega\langle L_z^{\mathrm{tot}}\rangle
+=3N\kB T/2-Nm\Omega^2\langle r^2\rangle/2$，与惯性系能量相差旋转功项。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
 \begin{question}
-考虑体积为 $V$ 的三维自由电子气。电子视为自旋为 $1/2$ 的非相对论性费米子，在外磁场 $B$ 下的单粒子能量为
+$\mathbf{p}$ 为动量，$p=|\mathbf{p}|$，$\mu$ 为平衡化学势；$N_{\uparrow,\downarrow}$ 为两自旋粒子数。
+考虑体积为 $V>0$ 的三维自由电子气，采用热力学极限，忽略边界修正。电子视为自旋为 $1/2$ 的非相对论性费米子，只考虑自旋塞曼耦合，忽略轨道磁响应；在沿固定轴的有符号磁感应强度 $B$ 下的单粒子能量为
 \[
-\varepsilon_{\uparrow,\mathbf p}=\frac{p^2}{2m}-\gamma B,
+\varepsilon_{\uparrow,\mathbf{p}}=\frac{p^2}{2m}-\gamma B,
 \qquad
-\varepsilon_{\downarrow,\mathbf p}=\frac{p^2}{2m}+\gamma B,
+\varepsilon_{\downarrow,\mathbf{p}}=\frac{p^2}{2m}+\gamma B,
 \]
-其中 $\gamma>0$。设系统处于零温，且自旋翻转过程足够快，从而总粒子数 $N$ 固定但 $N_\uparrow,N_\downarrow$ 可自动调节。假设弱场条件 $\gamma B\ll \varepsilon_F$ 成立，其中 $\varepsilon_F$ 为 $B=0$ 时的费米能。
+其中 $m>0$ 为电子质量，$\gamma>0$ 的量纲为磁矩（$\mathrm{J/T}$）。设系统处于零温，且自旋翻转过程足够快，从而总粒子数 $N$ 固定但 $N_\uparrow,N_\downarrow$ 可自动调节。假设弱场条件 $|\gamma B|\ll \varepsilon_{\mathrm{F}}$ 成立，其中 $\varepsilon_{\mathrm{F}}$ 为 $B=0$ 时的费米能。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求到 $B$ 的一阶为止的 $N_\uparrow-N_\downarrow$；
   \item 求磁矩
   \[
@@ -118,78 +161,118 @@ n(r)=C\exp\left(\frac{m\Omega^2 r^2}{2k_B T}\right).
   \[
   \chi=\left(\frac{\partial M}{\partial B}\right)_{T=0,V,N}.
   \]
+\item 继续在固定总粒子数下展开，求化学势的 $B^2$ 修正及磁矩的 $B^3$ 修正。
+\item 放宽弱场假设，求发生完全自旋极化的阈值 $|B|$，以及阈值以上的化学势与总磁矩。
 \end{enumerate}
 
 \begin{solution}
-零温下两种自旋分别填满各自的费米球。设单自旋的态密度为 $g_1(\varepsilon)$，则在弱场下
+\begin{enumerate}
+\item 零温下两种自旋分别填满各自的费米球。设单自旋的态密度为 $g_1(\varepsilon)$，则在弱场下
 \[
 N_\uparrow=\int_0^{\mu+\gamma B} g_1(\varepsilon)\,\dd{\varepsilon},
 \qquad
 N_\downarrow=\int_0^{\mu-\gamma B} g_1(\varepsilon)\,\dd{\varepsilon}.
 \]
-在一阶近似中，可取 $\mu=\varepsilon_F$，于是
+两自旋数之和对 $B$ 为偶函数，固定 $N$ 得 $\mu=\varepsilon_{\mathrm{F}}+O((\gamma B)^2/\varepsilon_{\mathrm{F}})$，于是
 \[
-N_\uparrow-N_\downarrow=2g_1(\varepsilon_F)\gamma B.
+N_\uparrow-N_\downarrow=2g_1(\varepsilon_{\mathrm{F}})\gamma B
++O\!\left[N\left(\frac{\gamma B}{\varepsilon_{\mathrm{F}}}\right)^3\right].
 \]
-若记总态密度为 $g(\varepsilon)=2g_1(\varepsilon)$，则
+总态密度 $g(\varepsilon)=2g_1(\varepsilon)=C\sqrt\varepsilon$，零场粒子数
+$N=\int_0^{\varepsilon_{\mathrm{F}}}C\sqrt\varepsilon\,\dd\varepsilon
+=(2/3)C\varepsilon_{\mathrm{F}}^{3/2}$，所以费米面处的总态密度满足
 \[
-N_\uparrow-N_\downarrow=g(\varepsilon_F)\gamma B.
-\]
-三维自由电子气在费米面处的总态密度满足
-\[
-g(\varepsilon_F)=\frac{3N}{2\varepsilon_F}.
+g(\varepsilon_{\mathrm{F}})=\frac{3N}{2\varepsilon_{\mathrm{F}}}.
 \]
 因此
-\ansmath{N_\uparrow-N_\downarrow=\frac{3N}{2\varepsilon_F}\gamma B.}
+\ansmath{N_\uparrow-N_\downarrow=\frac{3N}{2\varepsilon_{\mathrm{F}}}\gamma B
++O\!\left[N\left(\frac{\gamma B}{\varepsilon_{\mathrm{F}}}\right)^3\right].}
 
-于是磁矩为
-\ansmath{M=\gamma(N_\uparrow-N_\downarrow)=\frac{3N\gamma^2}{2\varepsilon_F}B.}
-故 Pauli 顺磁磁化率为
-\ansmath{\chi=\frac{3N\gamma^2}{2\varepsilon_F}.}
-这说明三维简并自由电子气在零温下表现出与磁场成正比的弱顺磁响应。
+\item 于是磁矩为
+\ansmath{M=\frac{3N\gamma^2}{2\varepsilon_{\mathrm{F}}}B
++O\!\left[N\gamma\left(\frac{\gamma B}{\varepsilon_{\mathrm{F}}}\right)^3\right].}
+故泡利顺磁磁化率为
+\ansmath{\chi=\frac{3N\gamma^2}{2\varepsilon_{\mathrm{F}}}
++O\!\left[\frac{N\gamma^2}{\varepsilon_{\mathrm{F}}}\left(\frac{\gamma B}{\varepsilon_{\mathrm{F}}}\right)^2\right].}
+这里 $M$ 为总磁矩，所以 $\chi$ 也是总磁化率；单位体积对 $B$ 的磁响应系数为 $\chi/V$。
+
+\item 
+令 $b=\gamma B/\varepsilon_{\mathrm{F}}$、$u=\mu/\varepsilon_{\mathrm{F}}$。单自旋费米球计数给出
+\[
+\frac{(u+b)^{3/2}+(u-b)^{3/2}}{2}=1,
+\qquad \frac{M}{N\gamma}=\frac{(u+b)^{3/2}-(u-b)^{3/2}}{2}.
+\]
+设 $u=1+cb^2+O(b^4)$。用 $(1+x)^{3/2}=1+3x/2+3x^2/8-x^3/16+O(x^4)$，
+第一式的二次项为 $3c/2+3/8$，故 $c=-1/4$。代入第二式得到
+\[
+\mu=\varepsilon_{\mathrm{F}}\left(1-\frac{b^2}{4}+O(b^4)\right),\qquad
+M=N\gamma\left(\frac{3}{2}b-\frac{1}{4}b^3+O(b^5)\right).
+\]
+
+\item 
+以 $B\ge0$ 为例，少数自旋消失的阈值为 $\mu=\gamma B$。
+此时总数方程变为 $(2\gamma B/\varepsilon_{\mathrm{F}})^{3/2}/2=1$，故
+\[
+\gamma B_c=2^{-1/3}\varepsilon_{\mathrm{F}}.
+\]
+阈值以上只有向上分支占据，固定总数给出
+$\mu+\gamma B=2^{2/3}\varepsilon_{\mathrm{F}}$，即
+$\mu=2^{2/3}\varepsilon_{\mathrm{F}}-\gamma B$、$M=N\gamma$。
+对 $B<0$ 交换两自旋，统一为 $\mu=2^{2/3}\varepsilon_{\mathrm{F}}-\gamma|B|$、
+$M=N\gamma\sgn B$（$|B|\ge B_c$）。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{25\baselineskip}\fi
 \begin{question}
-考虑一个由 $N$ 个彼此独立的量子简谐振子组成的固体，其中一半振子的频率为 $\omega$，另一半振子的频率为 $2\omega$。每个振子的能级都取为
+指标 $\nu\in\{\omega,2\omega\}$ 表示模角频率；定义 $C_V=(\partial U/\partial T)_{N,\omega}$。
+考虑由 $N$ 个定域、彼此独立的一维量子谐振模组成的模型，其中 $N$ 为正偶数。一半振子的角频率为 $\omega>0$，另一半振子的角频率为 $2\omega$。每个振子的能级都取为
 \[
-\varepsilon_n^{(\nu)}=\left(n+\frac12\right)\hbar\nu,
+\varepsilon_n^{(\nu)}=\left(n+\frac{1}{2}\right)\hbar\nu,
 \qquad n=0,1,2,\dots.
 \]
-系统与温度为 $T$ 的热库接触。
+系统与温度为 $T>0$ 的热库接触，计算热容时两组频率均保持固定。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求系统总配分函数 $Z$；
   \item 求内能 $U$；
   \item 求定容热容 $C_V$，并讨论高温极限。
+\item 把总激发能写成 $q\hbar\omega$，其中 $q$ 是非负整数。给出有限 $N$ 的激发态多重度，并写出正则系综中测得 $q$ 的归一化概率；总零点能须保留。
 \end{enumerate}
 
 \begin{solution}
-频率为 $\nu$ 的单振子配分函数为
+\begin{enumerate}
+\item 记 $\beta=1/(\kB T)$。角频率为 $\nu$ 的单振子按几何级数求和，得
 \[
-z(\nu)=\sum_{n=0}^{\infty}\ee^{-\beta(n+1/2)\hbar\nu}
+z(\nu)=\sum_{n=0}^\infty\ee^{-\beta\hbar\nu(n+1/2)}
 =\frac{\ee^{-\beta\hbar\nu/2}}{1-\ee^{-\beta\hbar\nu}}.
 \]
-因此整个系统的配分函数为
-\ansmath{Z=[z(\omega)]^{N/2}[z(2\omega)]^{N/2}.}
-
-内能为
+振子定域且独立，故 $Z=[z(\omega)z(2\omega)]^{N/2}$。
+\item 由 $U=-\partial_\beta\ln Z$ 逐项求导，得到
 \[
-U=-\frac{\partial}{\partial\beta}\ln Z
-=\frac{N}{2}\left[\hbar\omega\left(\frac12+\frac{1}{\ee^{\beta\hbar\omega}-1}\right)+2\hbar\omega\left(\frac12+\frac{1}{\ee^{2\beta\hbar\omega}-1}\right)\right].
+U=\frac{N}{2}\hbar\omega\left(\frac{3}{2}+\frac{1}{\ee^{\beta\hbar\omega}-1}
++\frac{2}{\ee^{2\beta\hbar\omega}-1}\right).
 \]
-即
-
-\ansmath{U=\frac{N}{2}\hbar\omega\left(\frac32+\frac{1}{\ee^{\beta\hbar\omega}-1}+\frac{2}{\ee^{2\beta\hbar\omega}-1}\right).}
-
-令 $x=\beta\hbar\omega=\hbar\omega/(k_B T)$，则热容为
-\ansmath{C_V=\frac{N}{2}k_B\left[\frac{x^2\ee^x}{(\ee^x-1)^2}+\frac{(2x)^2\ee^{2x}}{(\ee^{2x}-1)^2}\right].}
-
-当 $T\to\infty$ 时，两个种类的振子都进入经典极限，每个振子贡献 $k_B$，故
+\item 令 $x=\hbar\omega/(\kB T)$。利用 $\dd x/\dd T=-x/T$，定频率求导为
 \[
-C_V\to Nk_B.
+C_V=\frac{N}{2} \kB\left[\frac{x^2\ee^x}{(\ee^x-1)^2}
++\frac{(2x)^2\ee^{2x}}{(\ee^{2x}-1)^2}\right].
 \]
-这与广义 Dulong--Petit 定律一致。
+当 $T\to\infty$，由 $\ee^x-1=x+O(x^2)$，方括号中两项都趋于 $1$，故 $C_V\to N\kB$。
+\item 记每组振子数 $M=N/2$。在频率 $2\omega$ 的组中分配 $j$ 个激发量子时，频率 $\omega$ 的组须分配 $q-2j$ 个；将量子分到 $M$ 个有标号振子的组合数分别为 $\binom{j+M-1}{M-1}$ 与 $\binom{q-2j+M-1}{M-1}$。因此
+\[
+\Omega(q)=\sum_{j=0}^{\lfloor q/2\rfloor}
+\binom{j+M-1}{M-1}\binom{q-2j+M-1}{M-1}.
+\]
+零点能为 $E_0=3N\hbar\omega/4$，总能量 $E_q=E_0+q\hbar\omega$。
+令 $z=\ee^{-\beta\hbar\omega}$；由两组几何级数的乘积，生成函数为
+\[
+\sum_{q\ge0}\Omega(q)z^q=(1-z)^{-M}(1-z^2)^{-M}.
+\]
+故正则概率为 $P(q)=(1-z)^M(1-z^2)^M\Omega(q)z^q$，对 $q$ 求和等于 $1$。零点能因子在归一化概率中抵消，但在内能中保留。
+\end{enumerate}
 \end{solution}
 \end{question}
 

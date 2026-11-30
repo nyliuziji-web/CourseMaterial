@@ -1,0 +1,188 @@
+\heading{量子力学-cqh-模拟题3-期末}
+
+\begin{question}
+三维粒子质量为 $m>0$，中心势为
+$V(r)=-A/r+\hbar^2g/(2mr^2)$，其中 $A>0$ 的单位为能量乘长度、$g>-1/4$ 为无量纲数。
+采用归一化球谐函数 $Y_{\ell m_z}$，$\ell=0,1,\ldots$、$m_z=-\ell,\ldots,\ell$，写
+$\psi(\mathbf{r})=u_\ell(r)Y_{\ell m_z}(\theta,\phi)/r$，并对径向算符选非负奇异部分的 Friedrichs 边界行为。
+\begin{enumerate}
+\item 推导径向方程及零点幂律，写明所选分支。
+\item 对 $E<0$ 从幂级数递推推导离散能谱，给出径向波函数与归一化条件。
+\item 讨论 $g=0$ 的简并恢复、$g\ne0$ 的简并改变，以及 $g\to-1/4^+$ 时 $\ell=0$ 基态的行为。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 球坐标拉普拉斯作用于 $u(r)Y/r$ 后径向一阶导数抵消，得到
+\[
+ -\frac{\hbar^2}{2m}u''+
+ \left[\frac{\hbar^2(\ell(\ell+1)+g)}{2mr^2}-\frac{A}{r}\right]u=Eu,
+ \quad\int_0^\infty|u|^2\dd r=1.
+\]
+令 $\nu_\ell=\sqrt{(\ell+1/2)^2+g}>0$，零点两支为 $r^{1/2\pm\nu_\ell}$。
+题定实现选取 $u\sim r^{1/2+\nu_\ell}$，排除另一支的系数。
+\item 令 $\kappa=\sqrt{-2mE}/\hbar$、$z=2\kappa r$、
+$u=z^{\nu_\ell+1/2}\ee^{-z/2}f(z)$，代入径向方程得
+\[
+ zf''+(2\nu_\ell+1-z)f'+
+ \left(\frac{mA}{\hbar^2\kappa}-\nu_\ell-\frac{1}{2}\right)f=0.
+\]
+写 $f=\sum_{j\ge0}c_jz^j$，定义
+$q=mA/(\hbar^2\kappa)-\nu_\ell-1/2$，则
+$c_{j+1}=(j-q)c_j/[(j+1)(j+2\nu_\ell+1)]$。
+非终止级数在正无穷含 $\ee^z$ 的增长支，不能归一化，故 $q=n_r$ 为非负整数。于是
+\[
+ E_{n_r\ell}=-\frac{mA^2}{2\hbar^2(n_r+\nu_\ell+1/2)^2},\quad
+ u=N z^{\nu_\ell+1/2}\ee^{-z/2}L_{n_r}^{2\nu_\ell}(z).
+\]
+这里 $L_n^a$ 为广义拉盖尔多项式。其归一化积分为
+\[
+ \int_0^\infty z^{a+1}\ee^{-z}[L_n^a(z)]^2\dd z
+ =(2n+a+1)\frac{\Gamma(n+a+1)}{n!},
+\]
+故由 $\int|u|^2\dd r=1$ 得
+\[
+ |N|^2=\frac{2\kappa n_r!}{(2n_r+2\nu_\ell+1)\Gamma(n_r+2\nu_\ell+1)}.
+\]
+\item $g=0$ 时 $\nu_\ell=\ell+1/2$，能量仅依赖 $n=n_r+\ell+1$；
+$\sum_{\ell=0}^{n-1}(2\ell+1)=n^2$，恢复不计自旋的库仑简并。
+$g\ne0$ 通常解除不同 $\ell$ 的库仑简并，球对称性保留每个 $(n_r,\ell)$ 的 $2\ell+1$ 重简并；特殊 $g$ 下满足 $n_r+\nu_\ell=n_r'+\nu_{\ell'}$ 的能级仍可偶然重合。
+当 $g\to-1/4^+$，$\nu_0\to0$，基态能量趋于 $-2mA^2/\hbar^2$，而非发散；
+零点两幂律在临界点合并，第二解变成 $\sqrt r\ln(r/r_0)$，$r_0>0$ 为参考长度。Friedrichs 极限要求该对数支的系数为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{12\baselineskip}
+\begin{question}
+两个可区分、质量均为 $m>0$ 的粒子在一维运动，
+\[
+ H=\sum_{j=1}^2\left(\frac{p_j^2}{2m}+\frac{m\omega^2x_j^2}{2}\right)
+       +\frac{\kappa}{2}(x_1-x_2)^2,
+ \qquad \omega>0,\quad\kappa\ge0,
+\]
+其中 $x_j,p_j$ 为第 $j=1,2$ 个粒子的位置和正则动量，$\omega$ 为束缚角频率，$\kappa$ 为弹性系数，单位为 $\mathrm{N\,m^{-1}}$。
+\begin{enumerate}
+\item 作正交正则变换求完整能谱及基态波函数，并求 $\langle x_1x_2\rangle$。
+\item 对基态积分掉第二个坐标，计算第一粒子的约化密度核及纯度，判断何时纠缠。
+\item 若改为两个无自旋全同玻色子或两个无自旋全同费米子，分别给出允许的模占据及基态能量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $q_\pm=(x_1\pm x_2)/\sqrt2$、$p_\pm=(p_1\pm p_2)/\sqrt2$；变换行列式绝对值为一，且 $[q_a,p_b]=\ii\hbar\delta_{ab}$。
+简正模频率为 $\omega_+=\omega$、$\omega_-=\sqrt{\omega^2+2\kappa/m}$，故
+\[
+ E_{n_+,n_-}=\hbar\omega_+(n_++1/2)+\hbar\omega_-(n_-+1/2).
+\]
+令 $a=m\omega_+/\hbar$、$b=m\omega_-/\hbar$，基态为
+\[
+ \Psi(x_1,x_2)=\frac{(ab)^{1/4}}{\sqrt\pi}
+ \exp\left[-\frac{a+b}{4}(x_1^2+x_2^2)-\frac{a-b}{2}x_1x_2\right].
+\]
+由 $\langle q_\pm^2\rangle=\hbar/(2m\omega_\pm)$，
+$\langle x_1x_2\rangle=\hbar(\omega_+^{-1}-\omega_-^{-1})/(4m)$。
+\item 记 $s=a+b$、$d=a-b$，配方计算
+$\rho_1(x,x')=\int\Psi(x,y)\Psi^*(x',y)\dd y$，得到
+\[
+ \rho_1(x,x')=\sqrt{\frac{2ab}{\pi s}}
+ \exp\left[-\frac{s}{4}(x^2+x'^2)+\frac{d^2(x+x')^2}{8s}\right].
+\]
+它在 $x=x'$ 时的高斯积分为一。再用 $u=(x+x')/\sqrt2$、$v=(x-x')/\sqrt2$，
+$|\rho_1|^2$ 的指数化为 $-2ab\,u^2/s-sv^2/2$，所以
+\[
+ \Tr\rho_1^2=\iint|\rho_1(x,x')|^2\dd x\dd x'
+ =\frac{2\sqrt{ab}}{a+b}=\frac{2\sqrt{\omega_+\omega_-}}{\omega_++\omega_-}.
+\]
+纯整体态的单体纯度等于一当且仅当波函数可因子分解，因此仅 $\kappa=0$ 时不纠缠；$\kappa>0$ 时纯度严格小于一。
+\item 交换两粒子使 $q_-$ 变号、$q_+$ 不变，故玻色态要求 $n_-$ 偶，费米态要求 $n_-$ 奇，$n_+$ 均可为任意非负整数。
+玻色基态为 $(0,0)$，能量 $\hbar(\omega_++\omega_-)/2$；费米基态为 $(0,1)$，能量 $\hbar\omega_+/2+3\hbar\omega_-/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子在三维中心势
+$V(r)=-V_0$（$r<R$）、$V(r)=0$（$r\ge R$）中散射，$V_0,R>0$。
+仅讨论轨道角动量 $\ell=0$，正能量为 $E=\hbar^2k^2/(2m)$，$k>0$。
+远区径向函数取 $u(r)\propto\sin(kr+\delta_0)$。
+\begin{enumerate}
+\item 由匹配求相移关系，取 $k\to0$ 得散射长度 $a_s$，定义为零能量远区解 $u(r)\propto r-a_s$ 中的截距。
+\item 推导有效程展开 $k\cot\delta_0=-1/a_s+r_ek^2/2+O(k^4)$ 中的 $r_e$，假定 $a_s$ 有限且非零。
+\item 求首个束缚态出现的阈值，说明阈值两侧 $a_s$ 的符号，并求阈值上方的浅束缚态能量与低能散射截面。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $q=\sqrt{k^2+K^2}$、$K=\sqrt{2mV_0}/\hbar$。零点正则性选择内解 $u=A\sin qr$。
+在 $R$ 匹配对数导数，得 $q\cot qR=k\cot(kR+\delta_0)$。
+零能量内解与 $r-a_s$ 匹配，故
+\[
+ a_s=R-\frac{\tan KR}{K}.
+\]
+\item 记 $F(k)=q\cot qR$、$C(k)=k\cot kR$。余切加法公式整理为
+\[
+ k\cot\delta_0=\frac{k^2+F(k)C(k)}{C(k)-F(k)}.
+\]
+逐项展开
+\[
+ C(k)=R^{-1}-Rk^2/3+O(k^4),\quad
+ F(k)=K\cot KR+
+ \left[\frac{\cot KR}{2K}-\frac{R}{2}\csc^2KR\right]k^2+O(k^4).
+\]
+将 $K\cot KR=(R-a_s)^{-1}$ 代入上述分式，常数项为 $-1/a_s$，二次项给出
+\[
+ r_e=R-\frac{1}{K^2a_s}-\frac{R^3}{3a_s^2}.
+\]
+若 $KR$ 为非零整数倍的 $\pi$，$F(k)$ 本身在 $k=0$ 有极点，不能直接使用上述 Taylor 式；此时改用 $F(k)^{-1}=\tan(qR)/q=Rk^2/(2K^2)+O(k^4)$，将分式同除以 $F$ 后展开，得到 $a_s=R$、$r_e=2R/3-1/(K^2R)$，与同一结果的连续极限一致。
+\item 对 $E=-\hbar^2\kappa^2/(2m)$，外解为 $\ee^{-\kappa r}$，内波数为 $\sqrt{K^2-\kappa^2}$，条件为
+$\sqrt{K^2-\kappa^2}\cot[R\sqrt{K^2-\kappa^2}]=-\kappa$。
+临界值为 $KR=\pi/2$，严格超过此值才有负能束缚态。略低于阈值时 $a_s\to-\infty$，略高于阈值时 $a_s\to+\infty$。
+在 $a_s\gg R$ 的浅束缚区，将散射振幅分母 $k\cot\delta_0-\ii k$ 延拓到 $k=\ii\kappa$，得
+$-a_s^{-1}-r_e\kappa^2/2+\kappa=0$，领先阶为
+\[
+ E_b\simeq-\frac{\hbar^2}{2ma_s^2},\qquad
+ \sigma_0(k)\simeq\frac{4\pi a_s^2}{1+k^2a_s^2}.
+\]
+后式要求 $kR\ll1$ 且有效程项可忽略；正好在阈值处零能径向常数解不平方可积，属于阈值共振。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\clearpage\fi
+\begin{question}
+二能级系统的目标哈密顿算符为
+$H_0(t)=\Delta\sigma_x+vt\sigma_z$，$-T\le t\le T$，
+其中 $\Delta,v,T>0$，$\Delta$ 为能量、$v$ 为能量变化率；$\sigma_x,\sigma_y,\sigma_z$ 为二维泡利矩阵。
+希望增加一个控制项 $H_c(t)$，使初始瞬时基态精确沿 $H_0(t)$ 的瞬时基态演化。
+\begin{enumerate}
+\item 选择连续实本征矢，推导通常绝热条件及最危险时刻。
+\item 从旋转参考系中的薛定谔方程构造仅含 $\sigma_y$ 的 $H_c(t)$，证明它消除非绝热跃迁。
+\item 计算控制强度 $\int_{-T}^T\|H_c(t)\|\dd t$ 和二次代价
+$\mathcal{A}=\int_{-T}^T\Tr[H_c(t)^2]\dd t$，其中范数为算符范数；给出 $T\to\infty$ 的极限并核对单位。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $R(t)=\sqrt{\Delta^2+v^2t^2}$、$\cos\theta=vt/R$、$\sin\theta=\Delta/R$，取 $0<\theta<\pi$ 连续支。
+定义 $U=\exp(-\ii\theta\sigma_y/2)$，则 $H_0=UR\sigma_zU^\dagger$，基态为 $U\ket{\downarrow}$，激发态为 $U\ket{\uparrow}$。
+由 $\dot\theta=-\Delta v/R^2$，非对角导数耦合模为 $|\dot\theta|/2$；与能隙频率 $2R/\hbar$比较，要求
+$\hbar\Delta v/(4R^3)\ll1$。最严格处为 $t=0$，即 $\hbar v/(4\Delta^2)\ll1$。
+\item 写 $\ket{\psi}=U\ket{\chi}$，则
+\[
+ \ii\hbar\partial_t\ket{\chi}=
+ [R\sigma_z+U^\dagger H_cU-\ii\hbar U^\dagger\dot U]\ket{\chi},
+ \quad-\ii\hbar U^\dagger\dot U=-\frac{\hbar\dot\theta}{2}\sigma_y.
+\]
+因 $U$ 与 $\sigma_y$ 对易，取
+\[
+ H_c=\frac{\hbar\dot\theta}{2}\sigma_y
+ =-\frac{\hbar\Delta v}{2(\Delta^2+v^2t^2)}\sigma_y
+\]
+即可使参考系哈密顿量严格对角。故从 $\ket{\downarrow}$ 出发始终不跃迁，末态仅累积动力学相位；此结论不要求 $v$ 小。
+\item 泡利矩阵的算符范数为一，平方的迹为二。令 $z=vT/\Delta$，直接作变量替换 $u=vt/\Delta$，得
+\begin{align*}
+ \int_{-T}^T\|H_c\|\dd t&=\hbar\arctan z,\\
+ \mathcal{A}&=\frac{\hbar^2v}{2\Delta}
+ \left(\arctan z+\frac{z}{1+z^2}\right).
+\end{align*}
+两式的极限分别为 $\pi\hbar/2$、$\pi\hbar^2v/(4\Delta)$，单位分别为 $\mathrm{J\,s}$、$\mathrm{J^2\,s}$。
+\end{enumerate}
+\end{solution}
+\end{question}

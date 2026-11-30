@@ -1,0 +1,338 @@
+\heading{理论力学-zpw-模拟题3-期中}
+
+\begin{question}
+$x$ 沿轴线，$y$ 为到轴线的距离；允许变分为 $y\mapsto y+\epsilon\eta$，其中 $\eta$ 光滑、为偶函数且满足 $\eta(\pm\ell)=0$。
+将连接两条同轴圆环的旋转曲面母线写为 $y=y(x)>0$，利用面积变分求这类旋转曲面的驻值解；
+端环位于 $x=\pm \ell$，其中 $\ell>0$，半径为 $h>0$，
+只考虑以 $x=0$ 为对称面的光滑驻值曲面，旋转面积
+\[\mathcal{A}[y]=2\pi\int_{-\ell}^{\ell}y\sqrt{1+y'^2}\,\dd{x}.\]
+\begin{enumerate}
+\item 用贝尔特拉米第一积分求对称驻值曲面的一般形式。
+\item 将边值条件化成参数方程并判断什么时候至少存在这类驻值曲面。
+\item 解释为什么欧拉--拉格朗日方程的驻值解未必给出全局面积最小值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $f=y\sqrt{1+y'^2}$。因 $f$ 不显含 $x$，
+\[
+\frac{\dd}{\dd x}(f-y'f_{y'})
+=y'\left(f_y-\frac{\dd}{\dd x}f_{y'}\right)=0,
+\]
+最后一步用了欧拉--拉格朗日方程。因此贝尔特拉米第一积分为
+\[
+f-y'f_{y'}=\frac{y}{\sqrt{1+y'^2}}=a>0.
+\]
+原欧拉--拉格朗日方程为 $yy''=1+y'^2$，故常数支不是驻值解。由第一积分，$y'^2=y^2/a^2-1$；在每个单调支上分离变量，
+$\dd y/\sqrt{y^2-a^2}=\pm\dd x/a$，积分得
+$\operatorname{arcosh}(y/a)=\pm(x-x_0)/a$。两侧分支拼成光滑悬链线
+$y=a\cosh[(x-x_0)/a]$。对称条件 $y'(0)=0$ 要求 $x_0=0$，故
+\[
+\boxed{y(x)=a\cosh(x/a)},\qquad a>0.
+\]
+\item 边界条件为 $h=a\cosh(\ell/a)$。令 $t=\ell/a>0$，则
+\[
+\frac{h}{\ell}=g(t):=\frac{\cosh t}{t},\qquad
+ g'(t)=\frac{\cosh t}{t^2}(t\tanh t-1).
+\]
+函数 $t\tanh t$ 严格递增，从 $0$ 增至无穷，故唯一临界点 $t_c$ 满足
+$t_c\tanh t_c=1$。又 $g(0^+)=g(+\infty)=+\infty$，所以存在驻值曲面的充要条件是
+\[
+\boxed{\frac{h}{\ell}\ge\frac{\cosh t_c}{t_c}},\qquad
+ t_c\approx1.200,\quad g(t_c)\approx1.509.
+\]
+严格大于时有两支，分别满足 $t<t_c$ 和 $t>t_c$；等号时两支合并；小于时无解。
+\item 驻值方程只令一阶变分消失。即使
+$f_{y'y'}=y/(1+y'^2)^{3/2}>0$，也不能据此判断整个区间上的二阶变分为正。
+在悬链面上，
+$f_{yy}=0$、$f_{yy'}=\tanh(x/a)$、
+$f_{y'y'}=a\sech^2(x/a)$。
+对端点为零的扰动 $\eta$，二阶变分中的交叉项
+$2\tanh(x/a)\eta\eta'=\tanh(x/a)(\eta^2)'$；
+将它分部积分，得到
+\[
+\delta^2\mathcal{A}
+=2\pi\int_{-\ell}^{\ell}\sech^2(x/a)
+\left[a\eta'^2-\frac{\eta^2}{a}\right]\dd x,
+\]
+可以在题设允许的函数类内给出负方向。令 $u=x/a$、$t=\ell/a$，取
+\[
+ v(u)=t\tanh t-u\tanh u,\qquad
+ \eta(x)=a\cosh u\,v(u).
+\]
+此扰动在 $x=\pm\ell$ 为零，且足够小的扰动幅度仍保持 $y>0$。
+将它代入二阶变分，并把 $2\tanh u\,vv'$ 分部积分，得到
+\[
+ \delta^2\mathcal{A}
+ =2\pi a^2\int_{-t}^{t}\left[v'^2-2\sech^2u\,v^2\right]\dd u.
+\]
+这里 $v'$ 表示对 $u$ 求导，且直接微分给出
+\[
+ -v''-2\sech^2u\,v
+ =2(1-t\tanh t)\sech^2u.
+\]
+再次分部积分、利用 $v(\pm t)=0$，可得
+\[
+ \delta^2\mathcal{A}
+ =4\pi a^2(1-t\tanh t)
+       \int_{-t}^{t}v(u)\sech^2u\,\dd u.
+\]
+由于 $u\tanh u$ 为偶函数且在 $u>0$ 时严格递增，区间内部的 $v>0$。
+故细颈分支 $t>t_c$ 的上述二阶变分严格为负；
+它虽满足驻值方程，却连局部面积极小都不是，更不可能是全局极小。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\phi$ 从固定水平轴量起，$\Omega(t)$ 连续可微。取随杆转动的正交基 $\mathbf{e}_r,\mathbf{e}_\phi$，横向力 $N_\phi$ 沿 $\mathbf{e}_\phi$ 为正，转矩 $\tau$ 沿竖直正轴为正。
+忽略自身质量和转动惯量的水平光滑直杆穿过固定原点，在外部电机驱动下以给定角速度 $\Omega(t)=\dot\phi(t)$ 转动。
+质量 $m>0$ 的小珠可沿杆滑动，距原点的有向距离 $r$，另受保守径向弹力 $-kr$（$k>0$）。
+\begin{enumerate}
+\item 写出只含 $r$ 的拉格朗日量和径向方程；在常 $\Omega$ 时讨论原点的稳定性。
+\item 求杆对珠子的横向约束力 $N_\phi$ 和所需电机转矩 $\tau$。
+\item 写出实验室系机械能 $E$，证明 $\dot E=\tau\Omega$，区分 $E$ 与约化哈密顿函数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 随杆基矢满足 $\dot{\mathbf{e}}_r=\Omega\mathbf{e}_\phi$，故速度为
+$\dot{\mathbf{r}}=\dot r\mathbf{e}_r+r\Omega\mathbf{e}_\phi$。于是
+\[
+L=\frac{m}{2}\dot r^2+\frac{1}{2}(m\Omega^2-k)r^2,\qquad
+\boxed{m\ddot r=(m\Omega^2-k)r}.
+\]
+常 $\Omega$ 时，若 $k>m\Omega^2$，原点稳定，振动频率为 $\sqrt{k/m-\Omega^2}$；
+若 $k<m\Omega^2$，存在指数增长解，原点不稳定。
+临界 $k=m\Omega^2$ 时 $r=A+Bt$（$A,B$ 为初值确定的位置与速率常数），任意静止位置都是平衡位置，但任意小的非零径向初速度都会产生长期漂移，
+故相空间中的指定平衡点并非李雅普诺夫稳定。
+\item 加速度的横向分量为 $r\dot\Omega+2\dot r\Omega$，所以
+\[
+\boxed{N_\phi=m(r\dot\Omega+2\dot r\Omega)},\qquad
+\boxed{\tau=rN_\phi=m(r^2\dot\Omega+2r\dot r\Omega)}.
+\]
+这里 $\tau$ 是电机经杆传给珠子的转矩，等于珠子角动量 $J=mr^2\Omega$ 的变化率。
+
+\item 实验室系机械能为
+\[
+E=\frac{m}{2}(\dot r^2+r^2\Omega^2)+\frac{k}{2}r^2.
+\]
+利用径向方程，
+\[
+\dot E=\dot r(m\ddot r+mr\Omega^2+kr)+mr^2\Omega\dot\Omega
+=2mr\dot r\Omega^2+mr^2\Omega\dot\Omega
+=\boxed{\tau\Omega}.
+\]
+对唯一动力学坐标 $r$ 作勒让德变换，$p_r=m\dot r$，得
+\[
+H=\frac{p_r^2}{2m}+\frac{1}{2}(k-m\Omega^2)r^2
+=E-\Omega J,
+\qquad \dot H=\frac{\partial H}{\partial t}=-mr^2\Omega\dot\Omega.
+\]
+因此恒定角速度下守恒的是约化的 $H$，而 $E$ 仍可因电机对珠子做功而改变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+记有限时平均 $\langle f\rangle_{\mathcal{T}}=\mathcal{T}^{-1}\int_0^{\mathcal{T}}f(t)\,\dd t$，长期平均取其 $\mathcal{T}\to\infty$ 的极限。
+$N$ 个质量 $m_i>0$ 的粒子在三维空间内受所给势能的保守力运动，动能为
+\[
+T=\frac{1}{2}\sum_i m_i\dot{\mathbf{r}}_i^2,
+\]
+势能 $V(\mathbf{r}_1,\ldots,\mathbf{r}_N)$ 不显含时间。假设势能在所考察轨道附近可微，并对任意缩放参数 $\rho>0$ 满足
+$V(\rho\mathbf{r}_1,\ldots,\rho\mathbf{r}_N)=\rho^n V$，
+并令 $G=\sum_i m_i\mathbf{r}_i\cdot\dot{\mathbf{r}}_i$。
+\begin{enumerate}
+\item 从牛顿方程推导精确恒等式 $\dot G=2T-nV$。
+\item 证明何种充分条件下 $2\langle T\rangle=n\langle V\rangle$；特别讨论
+$V=\lambda\sum_i|\mathbf{r}_i|^4$、$\lambda>0$（单位为 $\mathrm{J/m^4}$） 的平均动能占总能量比例。
+\item 给出一个不满足上述长期平均关系的合理例子，指出证明失败的环节。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $G$ 求导并用牛顿方程，
+\[
+\dot G=\sum_i m_i\dot{\mathbf{r}}_i^2+
+\sum_i\mathbf{r}_i\cdot m_i\ddot{\mathbf{r}}_i
+=2T-\sum_i\mathbf{r}_i\cdot\nabla_iV.
+\]
+对齐次性等式关于缩放参数求导并取参数为 $1$，得
+$\sum_i\mathbf{r}_i\cdot\nabla_iV=nV$，故逐时刻成立
+\[
+\boxed{\dot G=2T-nV}.
+\]
+\item 在 $[0,\mathcal{T}]$ 积分，
+\[
+2\langle T\rangle_{\mathcal{T}}-n\langle V\rangle_{\mathcal{T}}
+=\frac{G(\mathcal{T})-G(0)}{\mathcal{T}}.
+\]
+只要右端趋于零且所需长期平均存在，就有 $2\langle T\rangle=n\langle V\rangle$。
+坐标和动量均有界是使右端消失的充分条件。对于自治系统，结合
+$\langle T\rangle_{\mathcal{T}}+\langle V\rangle_{\mathcal{T}}=E$，当 $n\ne-2$ 时该边界条件还直接保证两平均的存在。
+
+对 $V=\lambda\sum_i|\mathbf{r}_i|^4$，$n=4$，$\lambda>0$ 和有限能量保证坐标、动量有界。因此
+\[
+2\langle T\rangle=4\langle V\rangle,\qquad
+\boxed{\langle T\rangle=\frac{2E}{3},\quad\langle V\rangle=\frac{E}{3}}.
+\]
+当 $E=0$ 时两者均为零；只有 $E>0$ 时才将平均动能比例写为 $2/3$。
+\item 取非静止自由粒子 $V=0$、$\mathbf{r}=\mathbf{r}_0+\mathbf{v}t$。则
+\[
+G=m\mathbf{r}_0\cdot\mathbf{v}+mv^2t,\qquad
+\frac{G(\mathcal{T})-G(0)}{\mathcal{T}}=mv^2.
+\]
+边界项不消失，故 $2\langle T\rangle=mv^2\ne0=n\langle V\rangle$。
+失效的是丢弃长期边界项的步骤，精确恒等式本身仍成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取释放初态 $x(0)=A_0$、$y(0)=\dot x(0)=\dot y(0)=0$，其中 $0<A_0\ll\ell$；进动角从东朝北为正。
+纬度为 $\lambda$ 的地球实验室中，一摆长 $\ell>0$、摆球质量为 $m>0$ 的单摆在水平面内做小振幅运动，忽略阻尼、
+离心力修正及地球自转矢量的水平分量影响。以当地东方为 $x$、北方为 $y$，自转角速率为 $\Omega$。
+已知小摆回复频率 $\omega_0=\sqrt{g/\ell}$，且 $\Omega\ll\omega_0$。
+\begin{enumerate}
+\item 在随地球旋转的坐标中写出水平科里奥利力与两分量运动方程；
+\item 用复坐标 $\zeta=x+\ii y$ 化简并求振动平面相对地面的进动角速度；
+\item 检查赤道、北极及南极的极限，并说明本题近似不适用于何种大幅度运动。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取向上方向为 $z$ 轴，保留 $\Omega_z=\Omega\sin\lambda$。水平科里奥利力为
+\[
+\mathbf{F}_C=-2m\Omega_z\mathbf{e}_z\times(\dot x\mathbf{e}_x+\dot y\mathbf{e}_y)
+=2m\Omega_z(\dot y\mathbf{e}_x-\dot x\mathbf{e}_y).
+\]
+加上小摆回复力，得到
+\[
+\ddot x+\omega_0^2x=2\Omega_z\dot y,\qquad
+\ddot y+\omega_0^2y=-2\Omega_z\dot x.
+\]
+
+\item 令 $\zeta=x+\ii y$，则
+\[
+\ddot\zeta+2\ii\Omega_z\dot\zeta+\omega_0^2\zeta=0.
+\]
+以 $\zeta=\ee^{-\ii\Omega_zt}w$ 消去一阶导数，得
+\[
+\ddot w+(\omega_0^2+\Omega_z^2)w=0,
+\qquad
+w=A\cos\omega't+B\sin\omega't,\quad
+\omega'=\sqrt{\omega_0^2+\Omega_z^2}.
+\]
+题给初值使 $A=A_0$、$B=\ii\Omega_zA_0/\omega'$，故 $w$ 描述主轴方向固定、长短轴比为 $1:|\Omega_z|/\omega'$ 的椭圆；在保留的自转一阶精度下，它是近似直线摆动。
+前面的旋转因子使该直线或椭圆主轴相对地面以
+\[
+\boxed{\Omega_{\mathrm{prec}}=-\Omega\sin\lambda}
+\]
+进动。从当地上方观察，北半球为顺时针。题设只保留自转的一阶效应，故
+$\omega'-\omega_0=O(\Omega^2/\omega_0)$ 不应解释为包括全部二阶效应的频率修正。
+\item 赤道的进动率为零；北极为 $-\Omega$；南极为 $+\Omega$。
+后两种情形相对地面转一圈的时间均为一个恒星日。
+
+本题要求摆角远小于 $1$，因而水平位移远小于 $\ell$。大摆角的平面振动具有振幅依赖的周期，
+大幅椭圆或锥摆运动还需处理球面约束和自身非线性进动，不能由上述两个线性水平分量方程描述。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+刚体绕质心的三个主转动惯量为 $0<I_1<I_2<I_3$，在无外力矩下运动。
+$\omega_i$ 是角速度在右手主轴随体系中的分量。
+讨论的是随体系角速度的稳定性。给定非零常量 $\Omega$。
+\begin{enumerate}
+\item 从角动量在惯性系守恒导出欧拉方程，证明动能与角动量模平方守恒。
+\item 分别在线性近似下考察绕三根主轴的匀速转动，求扰动的振动频率或增长率。
+\item 用两个精确运动积分说明极小、极大惯量轴的稳定性；解释中间轴失稳与能量守恒为何相容。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义随体系角动量 $\mathbf{J}=(I_1\omega_1,I_2\omega_2,I_3\omega_3)$。
+惯性导数为 $\dot{\mathbf{J}}+\boldsymbol{\omega}\times\mathbf{J}=0$，故
+\[
+I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3,\quad
+I_2\dot\omega_2=(I_3-I_1)\omega_3\omega_1,\quad
+I_3\dot\omega_3=(I_1-I_2)\omega_1\omega_2.
+\]
+分别乘 $\omega_i$ 后求和，系数 $(I_2-I_3)+(I_3-I_1)+(I_1-I_2)$ 为零，故
+$E=\tfrac{1}{2}\sum_{i=1}^3I_i\omega_i^2$ 守恒。
+由 $\mathbf{J}\cdot(\boldsymbol{\omega}\times\mathbf{J})=0$，$J^2=\sum_iI_i^2\omega_i^2$ 也守恒。
+\item 绕第一轴时取 $\omega_1=\Omega+\delta\omega_1$，横向扰动满足
+\[
+\delta\dot\omega_2=\frac{I_3-I_1}{I_2}\Omega\delta\omega_3,
+\quad
+\delta\dot\omega_3=-\frac{I_2-I_1}{I_3}\Omega\delta\omega_2.
+\]
+故横向频率平方为
+$\nu_1^2=\Omega^2(I_2-I_1)(I_3-I_1)/(I_2I_3)>0$，轴向扰动在本阶恒定。
+同样，绕第三轴得到
+\[
+\nu_3^2=\frac{(I_3-I_2)(I_3-I_1)}{I_1I_2}\Omega^2>0.
+\]
+绕第二轴时，$\delta\dot\omega_1=(I_2-I_3)\Omega\delta\omega_3/I_1$、
+$\delta\dot\omega_3=(I_1-I_2)\Omega\delta\omega_1/I_3$，两个负系数相乘为正，故有增长、衰减指数
+\[
+\pm\sigma,\qquad
+\sigma=|\Omega|\sqrt{\frac{(I_3-I_2)(I_2-I_1)}{I_1I_3}}.
+\]
+\item 绕第一轴时，守恒组合
+\[
+\frac{J^2}{2I_1}-E
+=\frac{1}{2}\sum_{i=2,3}I_i\left(\frac{I_i}{I_1}-1\right)\omega_i^2
+\]
+为横向正定二次型，使小横向初扰动始终很小；$J^2$ 再控制非零 $\omega_1$ 的大小与符号。
+绕第三轴用 $E-J^2/(2I_3)$ 得到同样论证。
+绕第二轴的相应组合在第一、第三轴方向异号，守恒曲面允许偏离中间轴的分支，故不能据守恒量排除指数增长。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+参考质点在质量 $M>0$ 的固定引力中心外作半径 $R>0$ 的圆轨道，角速度 $\Omega=\sqrt{GM/R^3}$，$G$ 为万有引力常数。
+在以参考质点为原点的共转系中，$x$ 指向径向外方，$y$ 沿其轨道速度方向，$z$ 垂直轨道平面，构成右手系。
+另一无质量影响的试验质点仅受该中心引力；其相对位移、速度分别为 $(x,y,z)$、$(\dot x,\dot y,\dot z)$。
+在 $|x|,|y|,|z|\ll R$ 下保留位移一阶项。
+\begin{enumerate}
+\item 展开引力差并写出三个相对运动方程，保留科里奥利项。
+\item 求一般线性解，并给出相对轨道在全部时间有界的初值条件。
+\item 对 $x(0)=A>0,y(0)=z(0)=\dot x(0)=\dot z(0)=0$、$\dot y(0)=-2\Omega A$，求平面轨道并作图；讨论不满足上述条件时近似的有效时长。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写中心到质点的位置为 $R\mathbf{e}_x+\boldsymbol{\delta}$，$\boldsymbol{\delta}=(x,y,z)$。
+对 $-GM\mathbf{r}/r^3$ 求一阶变分，得到相对引力加速度
+$\Omega^2(2x,-y,-z)$。
+转动系另有 $-2\boldsymbol{\Omega}\times\dot{\boldsymbol{\delta}}$ 和相对离心加速度 $\Omega^2(x,y,0)$，其中 $\boldsymbol{\Omega}=\Omega\mathbf{e}_z$。
+于是
+\[
+\ddot x-2\Omega\dot y-3\Omega^2x=0,
+\qquad \ddot y+2\Omega\dot x=0,
+\qquad \ddot z+\Omega^2z=0.
+\]
+\item 第二式给出常量 $C=\dot y+2\Omega x$，单位为速率。
+代入第一式得 $\ddot x+\Omega^2x=2\Omega C$。因此一般解为
+\[
+\begin{aligned}
+x&=A_1\cos\Omega t+B_1\sin\Omega t+2C/\Omega,\\
+y&=D_1-3Ct-2A_1\sin\Omega t+2B_1\cos\Omega t,\\
+z&=E_1\cos\Omega t+F_1\sin\Omega t,
+\end{aligned}
+\]
+其中 $A_1,B_1,D_1,E_1,F_1$ 为初值确定的长度常数。
+唯一世俗项为 $-3Ct$，所以全部时间有界当且仅当
+\[
+C=\dot y(0)+2\Omega x(0)=0.
+\]
+\item 题给初值满足 $C=0$，并给出
+\[
+x=A\cos\Omega t,\qquad y=-2A\sin\Omega t,\qquad z=0,\qquad
+\frac{x^2}{A^2}+\frac{y^2}{4A^2}=1.
+\]
+从 $(A,0)$ 朝 $y<0$ 方向运动，其相对轨道如下。
+\pyfig[0.48\linewidth]{figures/理论力学-zpw-模拟题3-期中-fig01.pdf}{有界相对轨道，横纵轴分别以给定初始径向距离 $A$ 归一化，箭头表示时间增加的方向。}
+若 $C\ne0$，除要求初始振幅远小于 $R$，还须 $3|C|t\ll R$，否则线性展开失效。
+无世俗项只保证线性模型有界；长期非线性轨道还取决于更高阶初值修正。
+\end{enumerate}
+\end{solution}
+\end{question}

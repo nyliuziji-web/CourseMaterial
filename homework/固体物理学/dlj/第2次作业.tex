@@ -1,0 +1,149 @@
+\heading{第2次作业}
+
+\begin{question}
+简述三维非相对论弹性势散射中的第一 Born 近似，写出质量为 $m>0$ 的粒子在实的静态局域势 $V(\mathbf{r})$ 下的近似散射振幅，并说明它的适用条件。设势在远处足够快衰减，使题给的平面入射波与球面出射波渐近形式成立，且 \(|\mathbf{k}_i|=|\mathbf{k}_f|=k>0\)。入射、出射波矢分别为 $\mathbf{k}_i,\mathbf{k}_f$，散射态在远场写成 $\ee^{\ii\mathbf{k}_i\cdot\mathbf{r}}+f(\mathbf{k}_f,\mathbf{k}_i)\ee^{\ii kr}/r$。
+\begin{solution}
+具有出射边界的 Lippmann--Schwinger 方程为
+\[
+\ket{\psi^{(+)}}=\ket{\mathbf{k}_i}+G_0^{(+)}(E)V\ket{\psi^{(+)}},
+\qquad G_0^{(+)}(E)=(E-H_0+\ii0)^{-1}.
+\]
+第一 Born 近似在右端以未扰入射态替代真实散射态：
+\[
+\ket{\psi^{(+)}}\simeq\ket{\mathbf{k}_i}+G_0^{(+)}(E)V\ket{\mathbf{k}_i}.
+\]
+这里 \(H_0=-\hbar^2\nabla^2/(2m)\)、\(E=\hbar^2k^2/(2m)\)。出射自由 Green 函数为
+\[
+G_0^{(+)}(\mathbf{r},\mathbf{r}')=-\frac{m}{2\pi\hbar^2}
+\frac{\ee^{\ii k|\mathbf{r}-\mathbf{r}'|}}{|\mathbf{r}-\mathbf{r}'|}.
+\]
+把它代入一次迭代，远场使用 $|\mathbf{r}-\mathbf{r}'|\simeq r-\hat{\mathbf{r}}\cdot\mathbf{r}'$，便得
+\[
+\boxed{f^{(1)}(\mathbf{k}_f,\mathbf{k}_i)=-\frac{m}{2\pi\hbar^2}
+\int\ee^{-\ii(\mathbf{k}_f-\mathbf{k}_i)\cdot\mathbf{r}'}V(\mathbf{r}')\,\dd^3r'.}
+\]
+振幅由势在波矢转移 $\mathbf{q}=\mathbf{k}_f-\mathbf{k}_i$ 处的 Fourier 分量决定，微分截面为 $\dd\sigma/\dd\Omega\simeq|f^{(1)}|^2$。
+
+近似要求势作用区域内的散射修正相对入射波足够小，使更高阶 $G_0^{(+)}VG_0^{(+)}V$ 等项可忽略；它保留一次散射，忽略多重散射造成的明显畸变。对作用半径为 $R$、强度尺度为 $V_0$ 的有限程势，$m|V_0|R^2/\hbar^2\ll1$ 是常用的弱势充分尺度条件。仅说粒子能量高并不足以覆盖所有长程势或共振情形，应检查所研究势的具体小参数。
+\end{solution}
+\end{question}
+
+\begin{question}
+写出 \(S_6\) 点群的群元。它与 \(C_{3h}\) 群相同吗？
+
+\begin{solution}
+取主轴为 \(z\) 轴，\(C_n\) 表示绕该轴转动 \(2\pi/n\)，\(E\) 为恒等操作，\(i\) 为关于原点的反演。六重旋转反射操作可写为
+\[
+S_6=C_6\sigma_h,
+\]
+其中 \(\sigma_h\) 是垂直于主轴的镜面反射。由于 \(C_6\) 与 \(\sigma_h\) 对易，且 \(\sigma_h^2=E\)，有
+\[
+S_6^2=C_3,
+\qquad
+S_6^3=C_2\sigma_h=i,
+\qquad
+S_6^4=C_3^2,
+\qquad
+S_6^6=E.
+\]
+因此
+\[
+\boxed{S_6=\{E,\,C_3,\,C_3^2,\,i,\,S_6,\,S_6^5\}.}
+\]
+这个点群也记作 \(C_{3i}\)（晶体学记号为 \(\bar 3\)）。
+
+另一方面，
+\[
+C_{3h}=\{E,\,C_3,\,C_3^2,\,\sigma_h,\,C_3\sigma_h,\,C_3^2\sigma_h\}.
+\]
+所以二者作为空间点群并不相同：\(S_6\) 含反演 \(i\) 而不含 \(\sigma_h\)，\(C_{3h}\) 则含 \(\sigma_h\) 而不含反演 \(i\)。两者作为抽象群均为六阶循环群，分别由 \(S_6\) 与 \(C_3\sigma_h\) 生成。
+\end{solution}
+\end{question}
+
+\begin{question}
+在局域线性介电响应、忽略空间色散的条件下，证明保持正四面体点群 $T_d$ 的晶体，其相对介电张量必为标量乘单位阵。
+
+\begin{solution}
+写介电响应为 $D_i=\epsilon_0\varepsilon_{ij}E_j$，其中 $\epsilon_0$ 为真空介电率。$\mathbf{D},\mathbf{E}$ 均为极矢量，因此晶体对称操作 $R$ 要求
+\[
+\boldsymbol{\varepsilon}=R\boldsymbol{\varepsilon} R^{\mathsf T}.
+\]
+取正四面体顶点沿 $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$。其绕 $x,y$ 轴的二重旋转为
+\[
+R_x=\diag(1,-1,-1),\qquad
+R_y=\diag(-1,1,-1).
+\]
+$R_x$ 不变性给 $\varepsilon_{xy}=\varepsilon_{yx}=\varepsilon_{xz}=\varepsilon_{zx}=0$，$R_y$ 再给 $\varepsilon_{yz}=\varepsilon_{zy}=0$。绕 $[111]$ 的三重旋转循环置换 $x,y,z$，故三个对角元相等，即
+\[
+\boxed{\varepsilon_{ij}=\varepsilon\delta_{ij}}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+把单原子体心立方晶格写成边长为 $a>0$ 的简单立方平移胞加两点基元，两个散射中心的因子同为 $f\ne0$。求惯用立方倒格指标 $(hkl)$ 中的系统消光条件。
+
+\begin{solution}
+选择简单立方非原始平移胞，并在每胞放置两点基元
+\[
+\mathbf{d}_1=(0,0,0),
+\qquad
+\mathbf{d}_2=\frac{a}{2}(1,1,1).
+\]
+简单立方倒格矢为
+\[
+\mathbf{G}_{hkl}=\frac{2\pi}{a}(h,k,l).
+\]
+结构因子为
+\begin{align*}
+F_{hkl}
+&=f\sum_{j=1}^{2}\exp\!\bigl(\ii\mathbf{G}_{hkl}\cdot\mathbf{d}_j\bigr)\\
+&=f\left[1+\exp\!\bigl(\ii\pi(h+k+l)\bigr)\right]\\
+&=f\left[1+(-1)^{h+k+l}\right].
+\end{align*}
+由题设 $f
+e0$，
+\[
+\boxed{F_{hkl}=0\quad\Longleftrightarrow\quad h+k+l\text{ 为奇数}.}
+\]
+而 \(h+k+l\) 为偶数的点允许出现衍射峰。
+\end{solution}
+\end{question}
+
+\begin{question}
+对于无限三维 Bravais 格子，$\mathbf{R}_l$ 遍历全部正格点、$\mathbf{G}_h$ 遍历全部倒格点，原胞体积为 $\Omega_0$。以包含 $N$ 个原胞、体积为 $V$ 的周期样品定义 $\Omega_0=V/N$，证明下列分布恒等式。
+\[
+\frac{1}{\Omega_0}
+\sum_{\mathbf{G}_h}
+\ee^{\ii\mathbf{G}_h\cdot\mathbf{r}}
+\ee^{-\ii\mathbf{G}_h\cdot\mathbf{r}'}
+=
+\sum_{\mathbf{R}_l}
+\delta^{(3)}\!\left(\mathbf{r}-\mathbf{r}'-\mathbf{R}_l\right),
+\qquad
+\Omega_0=\frac{V}{N}.
+\]
+
+\begin{solution}
+令 \(\mathbf{x}=\mathbf{r}-\mathbf{r}'\)。以下等式按分布理解，考虑晶格周期分布
+\[
+f(\mathbf{x})=\sum_{\mathbf{R}}\delta^{(3)}(\mathbf{x}-\mathbf{R}).
+\]
+将其按倒格矢展开为傅里叶级数：
+\[
+f(\mathbf{x})=\sum_{\mathbf{G}}c_{\mathbf{G}}\ee^{\ii\mathbf{G}\cdot\mathbf{x}}.
+\]
+系数为
+\[
+c_{\mathbf{G}}
+=\frac{1}{\Omega_0}\int_{\Omega_0}f(\mathbf{x})\ee^{-\ii\mathbf{G}\cdot\mathbf{x}}\dd^{3}{x}
+=\frac{1}{\Omega_0},
+\]
+取原点位于内部的原胞，积分中恰有一个晶格点。于是
+\[
+\sum_{\mathbf{R}}\delta^{(3)}(\mathbf{x}-\mathbf{R})
+=\frac{1}{\Omega_0}\sum_{\mathbf{G}}\ee^{\ii\mathbf{G}\cdot\mathbf{x}}.
+\]
+代入 \(\mathbf{x}=\mathbf{r}-\mathbf{r}'\) 即得题式。
+\end{solution}
+\end{question}

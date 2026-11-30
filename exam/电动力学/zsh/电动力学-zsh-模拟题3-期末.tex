@@ -1,0 +1,459 @@
+\heading{电动力学-zsh-模拟题3-期末}
+
+\begin{question}
+$\mathbf{I}$ 为三维恒等矩阵，$\mathbf{n}\mathbf{n}$ 表示分量为 $n_in_j$ 的矩阵。
+真空电偶极近似中，两等量反号电荷 $\pm q$（$q>0$） 在 $z$ 方向以小幅位移相对振动，
+偶极矩为 $\mathbf{p}(t)=p_0\cos\omega t\,\hat{\mathbf{z}}$，$p_0,\omega>0$，源尺寸远小于 $c/\omega$，粒子速度远小于 $c$。
+\begin{enumerate}
+\item 导出每周期辐射能量与偶极矩振幅的关系。
+\item 假设系统可看作约化质量 $\mu>0$、固有频率 $\omega$ 的谐振子，
+求在弱辐射阻尼近似下其机械能衰减率 $\Gamma$。
+\item 说明当 $\Gamma/\omega$ 不再很小时把轨迹直接当成未阻尼正弦波为何不自洽。
+\item 对任意光滑局域简谐源 $\mathbf{J}_\omega$（与电荷密度满足连续性方程），在出射边界条件下用推迟时间傅里叶展开说明辐射场由电流的横向分量决定，
+并给出出现非辐射电流分布的一个必要检验。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+令 $\theta$ 为观察方向 $\mathbf{n}$ 与 $+\hat{\mathbf{z}}$ 的夹角，$t_r=t-r/c$，且 $r\gg c/\omega$。
+推迟势的远区项为 $\mathbf{A}=\mu_0\dot{\mathbf{p}}(t_r)/(4\pi r)$、
+$\Phi_{\mathrm{rad}}=\mathbf{n}\cdot\dot{\mathbf{p}}(t_r)/(4\pi\epsilon_0cr)$。
+在 $\mathbf{E}=-\nabla\Phi-\partial_t\mathbf{A}$ 中用 $\nabla t_r=-\mathbf{n}/c$，
+只保留 $1/r$ 项，得到 $\mathbf{E}_{\mathrm{rad}}=\mu_0[\mathbf{n}(\mathbf{n}\cdot\ddot{\mathbf{p}})-\ddot{\mathbf{p}}]/(4\pi r)$。
+代入偶极矩后，电场振幅为 $\mu_0\omega^2p_0\sin\theta/(4\pi r)$。取周期平均，
+\[
+ \left\langle\frac{\dd P}{\dd\Omega}\right\rangle
+  =\frac{\omega^4p_0^2}{32\pi^2\epsilon_0c^3}\sin^2\theta,
+ \qquad
+ \langle P\rangle=\frac{\omega^4p_0^2}{12\pi\epsilon_0c^3} .
+\]
+乘以周期 $2\pi/\omega$，得到
+\[
+ \boxed{\Delta E_{\mathrm{cycle}}=\frac{\omega^3p_0^2}{6\epsilon_0c^3}} .
+\]
+
+\item
+相对位移振幅为 $A$ 时，$p_0=qA$，谐振子的总机械能为
+\[
+ U=\frac{1}{2}\mu\omega^2A^2=\frac{\mu\omega^2p_0^2}{2q^2} .
+\]
+弱阻尼时可以逐周期用瞬时缓变振幅计算平均功率，故
+\[
+ \frac{\dd U}{\dd t}=-\Gamma U,\qquad
+ \boxed{\Gamma=\frac{q^2\omega^2}{6\pi\epsilon_0\mu c^3}} .
+\]
+这里 $\Gamma$ 是能量衰减率：$U\propto\ee^{-\Gamma t}$，
+振幅的衰减率为 $\Gamma/2$。每周期的相对损失约为 $2\pi\Gamma/\omega$，
+应远小于一。
+
+\item
+若写 $p(t)=a(t)\cos\omega t$，则
+\[
+ \ddot p=(\ddot a-\omega^2a)\cos\omega t-2\omega\dot a\sin\omega t .
+\]
+上两问忽略了含 $\dot a,\ddot a$ 的项，这需要振幅变化时间远大于 $1/\omega$。
+当 $\Gamma/\omega$ 不小时，不能继续用 $\ddot p=-\omega^2p$、固定单一频率及
+未阻尼的能量—振幅关系计算一个周期的损失。
+此时实际频率和振幅须由自洽的动力学确定。
+
+\item
+取时间因子 $\ee^{-\ii\omega t}$，令源尺度为 $L$。
+在 $r\gg L,1/k$、$kL^2/r\ll1$ 的远区，$k=\omega/c$，推迟矢势为
+\[
+ \mathbf{A}_\omega\simeq\frac{\mu_0\ee^{\ii kr}}{4\pi r}
+    \widetilde{\mathbf{J}}(k\mathbf{n}),\qquad
+ \widetilde{\mathbf{J}}(\mathbf{k})=\int\mathbf{J}_\omega(\mathbf{r}')
+         \ee^{-\ii\mathbf{k}\cdot\mathbf{r}'}\dd V' .
+\]
+这是在 $|\mathbf{r}-\mathbf{r}'|\simeq r-\mathbf{n}\cdot\mathbf{r}'$ 中保留传播相位得到的。
+远区 $\mathbf{B}_\omega=\ii k\mathbf{n}\times\mathbf{A}_\omega$，
+$\mathbf{E}_\omega=c\mathbf{B}_\omega\times\mathbf{n}$，故
+\[
+ \boxed{\mathbf{E}_\omega\simeq
+   \frac{\ii\mu_0\omega\ee^{\ii kr}}{4\pi r}
+      (\mathbf{I}-\mathbf{n}\mathbf{n})\widetilde{\mathbf{J}}(k\mathbf{n})} .
+\]
+对满足连续性方程的局域简谐源，一个必要检验是对所有方向均有
+\[
+ (\mathbf{I}-\mathbf{n}\mathbf{n})\widetilde{\mathbf{J}}(k\mathbf{n})=0 .
+\]
+在出射边界条件下，这也足以令该频率的远区辐射为零。
+仅检验 $\widetilde{\mathbf{J}}(0)=0$ 不够：它只消去电偶极项，未约束整个 $|\mathbf{k}|=k$ 球面上的横向分量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+以球心为原点，$\mathbf{r}$ 为观察位置、$r=|\mathbf{r}|$，$\hat{\mathbf{z}}$ 指向外电荷。
+半径为 $a>0$ 的孤立理想金属球置于真空，初始总电荷为零、\emph{不接地}。
+球外 $z$ 轴上距球心 $d>a$ 处固定一点电荷 $q$。无其他物体或外加场，电势以无穷远为零。
+\begin{enumerate}
+\item 在接地球的标准像电荷基础上，构造满足球面等势且金属球总感应电荷为零的等效像电荷组，
+求球面电势。
+\item 计算实际电荷受到的径向力，验证 $d\gg a$ 时的幂次，并比较接地球情形。
+\item 写出把外电荷从无穷远准静态移动至 $d$ 的系统能量变化；指出为何不能仅用一个接地球像电荷。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+先在球内轴上设置像源 $q'$、位置 $d'\hat{\mathbf{z}}$。
+取 $d'=a^2/d$ 时，球面 $r=a$ 上有
+$|\mathbf{r}-d'\hat{\mathbf{z}}|=(a/d)|\mathbf{r}-d\hat{\mathbf{z}}|$；
+要使两项球面势相消，像电荷必须为 $q'=-qa/d$，位于 $d'=a^2/d$。
+该像源使球面电势为零，却使球的净感应电荷为 $q'$。
+为满足孤立中性条件，在球心再加像电荷 $Q_0=qa/d$，
+它在球面只增加常量电势。因此外区势为
+\[
+ \Phi(\mathbf{r})=\frac{1}{4\pi\epsilon_0}
+  \left[\frac{q}{|\mathbf{r}-d\hat{\mathbf{z}}|}
+       -\frac{qa/d}{|\mathbf{r}-(a^2/d)\hat{\mathbf{z}}|}
+       +\frac{qa/d}{r}\right],\qquad r\ge a,
+\]
+\[
+ \boxed{q'+Q_0=0,\qquad V_{\mathrm{sphere}}=\frac{q}{4\pi\epsilon_0d}} .
+\]
+球面等势、总电荷为零、无穷远势为零与真实源奇性共同确定该外区解。
+
+\item
+真实电荷受到两个像电荷的作用，
+\[
+ F_z=\frac{q^2a}{4\pi\epsilon_0}
+   \left[-\frac{d}{(d^2-a^2)^2}+\frac{1}{d^3}\right]
+   =\boxed{-\frac{q^2a^3(2d^2-a^2)}{4\pi\epsilon_0d^3(d^2-a^2)^2}} .
+\]
+对 $q\ne0$、$d>a$，力总指向球心。
+远处展开给出
+\[
+ F_z=-\frac{q^2a^3}{2\pi\epsilon_0d^5}
+     +O\left(\frac{q^2a^5}{\epsilon_0d^7}\right) .
+\]
+接地球只保留 $q'$，其远处力为 $-q^2a/(4\pi\epsilon_0d^3)$。
+中性条件消去了球的净电荷响应，首项来自诱导偶极，故多衰减两个距离幂次。
+
+\item
+线性响应的组装积分给出 $U=\frac{1}{2}q\Phi_{\mathrm{ind}}(d)$，
+其中已去除与位置无关的点电荷自能。由
+\[
+ \Phi_{\mathrm{ind}}(d)=\frac{1}{4\pi\epsilon_0}
+     \left[-\frac{qa}{d^2-a^2}+\frac{qa}{d^2}\right],
+\]
+取 $U(\infty)=0$，有
+\[
+ \boxed{U(d)=-\frac{q^2a^3}{8\pi\epsilon_0d^2(d^2-a^2)}} .
+\]
+求负导数可恢复第 (b) 问的力；从无穷远准静态移动到 $d$ 的外力功等于这一负能量变化。
+仅用接地球像电荷会令球的净电荷变为 $-qa/d$，
+破坏题设电荷守恒，并同时改变球面电势、力和能量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$r=|\mathbf{r}|$；$\delta$ 和 $\delta^{(3)}$ 为单位积分的一维、三维狄拉克分布。$\dd V'$ 是源体积元，$\mathbf{n}=\mathbf{r}/r$。
+设 $\Box=c^{-2}\partial_t^2-\nabla^2$，空间三维推迟格林函数为
+$G_{\mathrm{ret}}(\mathbf{r},t)=\delta(t-r/c)/(4\pi r)$，$r>0$，满足
+$\Box G_{\mathrm{ret}}=\delta^{(3)}(\mathbf{r})\delta(t)$。
+\begin{enumerate}
+\item 选 $\ee^{-\ii\omega t}$ 时间约定，对格林函数做时间傅里叶变换，得到频域核
+$G_\omega(r)$ 并验证其满足 $(\nabla^2+k^2)G_\omega=-\delta^{(3)}(\mathbf{r})$，其中 $k=\omega/c$，$\omega>0$。
+\item 说明同样的亥姆霍兹方程为何也容许入射核 $\ee^{-\ii kr}/(4\pi r)$，
+但这不对应所给推迟边界条件（考虑 $\omega>0$）。
+\item 对满足 $(\nabla^2+k^2)u_\omega=-f_\omega$ 的局域简谐标量源 $f_\omega(\mathbf{r}')$，写出出射解 $u_\omega$ 并推导远场 $1/r$ 项；
+解释远场角分布如何包含源的空间傅里叶变换。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+与 $\ee^{-\ii\omega t}$ 时间约定对应，正向变换取 $\int\ee^{\ii\omega t}\dd t$，故
+\[
+ \boxed{G_\omega(r)=\int\ee^{\ii\omega t}
+      \frac{\delta(t-r/c)}{4\pi r}\dd t
+     =\frac{\ee^{\ii kr}}{4\pi r}},\qquad k=\omega/c .
+\]
+对时域方程作傅里叶变换，$\Box$ 变为 $-(\nabla^2+k^2)$，于是
+\[
+ \boxed{(\nabla^2+k^2)G_\omega=-\delta^{(3)}(\mathbf{r})} .
+\]
+直接核验时，$r>0$ 满足齐次方程；原点附近
+$G_\omega=1/(4\pi r)+O(1)$，半径 $\epsilon$ 的球面上
+$\oint\partial_rG_\omega\dd S\to-1$，而体积分
+$k^2\int_{r<\epsilon}G_\omega\dd V\to0$，故狄拉克分布源系数确为 $-1$。
+
+\item
+$\ee^{-\ii kr}/(4\pi r)$ 也在 $r>0$ 满足相同径向方程，且具有同样的原点奇性。
+微分方程本身因此不能区分入射、出射解。
+对 $\omega>0$，出射核满足索末菲条件
+$\partial_rG_\omega-\ii kG_\omega=O(r^{-2})$。
+入射核的逆时间变换为 $\delta(t+r/c)/(4\pi r)$，是超前于原点脉冲源的核，
+与题设 $t=r/c$ 才到达的推迟响应不同。因此所给推迟条件选出出射核。
+
+\item
+按题给源方程，出射解为
+\[
+ u_\omega(\mathbf{r})=\int\frac{\ee^{\ii k|\mathbf{r}-\mathbf{r}'|}}{4\pi|\mathbf{r}-\mathbf{r}'|}
+                   f_\omega(\mathbf{r}')\dd V' .
+\]
+若源尺度为 $L$，在 $r\gg L$、$kL^2/r\ll1$ 下，
+\[
+ |\mathbf{r}-\mathbf{r}'|=r-\mathbf{n}\cdot\mathbf{r}'
+  +\frac{r'^2-(\mathbf{n}\cdot\mathbf{r}')^2}{2r}+O(L^3/r^2) .
+\]
+保留一阶相位及 $1/r$ 振幅，得到
+\[
+ \boxed{u_\omega(\mathbf{r})=\frac{\ee^{\ii kr}}{4\pi r}
+    F_\omega(k\mathbf{n})+O(r^{-2}),\qquad
+ F_\omega(\mathbf{q})=\int f_\omega(\mathbf{r}')\ee^{-\ii\mathbf{q}\cdot\mathbf{r}'}\dd V'} .
+\]
+在固定源和频率的远场极限，角分布取决于三维傅里叶谱在 $|\mathbf{q}|=k$ 球面上的取值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+采用柱坐标 $(r,\varphi,z)$。$\lambda_0$ 的单位为 $\mathrm{C/m}$，$\delta$ 为单位积分的一维狄拉克分布。时空指标取 $0,1,2,3$，四电流分量按 $(c\rho,\mathbf{J})$ 定义。
+给定静止系中沿 $z$ 轴无限长直线电荷的线密度 $\lambda_0$，电荷静止，周围为真空，不叠加外场。
+另一惯性系相对它沿 $+z$ 运动，速度为 $v$，$0<v<c$，记 $\gamma=(1-v^2/c^2)^{-1/2}$。
+\begin{enumerate}
+\item 在原系求 $\mathbf{E},\mathbf{B}$。
+\item 用四电流变换得到新系的线电荷密度和电流，明确收缩因子的来源。
+\item 用场强的洛伦兹变换核对新系的电、磁场与安培定律，注意电流方向。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+由柱对称性及包含 $z$ 轴的反射面对称性，电场沿径向。
+同轴高斯面给出
+\[
+ \boxed{\mathbf{E}=\frac{\lambda_0}{2\pi\epsilon_0r}\hat{\mathbf{r}},\qquad
+ \mathbf{B}=0} .
+\]
+结果适用于 $r>0$。
+
+\item
+原系四电流为
+$J^\mu=(c\lambda_0\delta(x)\delta(y),0,0,0)$。
+沿 $+z$ 的洛伦兹推进给出 $J'^0=\gamma J^0$、$J'^3=-\gamma(v/c)J^0$。
+横向坐标不变，对横截面积分后
+\[
+ \boxed{\lambda'=\gamma\lambda_0,\qquad I'_z=-\gamma v\lambda_0=-v\lambda'} .
+\]
+$\gamma$ 来自沿运动方向的电荷间距收缩：相同数量的电荷在新系占据原长的 $1/\gamma$。
+电荷载体在新系沿 $-z$ 运动。
+
+\item
+原场垂直于相对运动方向且 $\mathbf{B}=0$，故
+\[
+ \boxed{\mathbf{E}'=\gamma\mathbf{E}
+    =\frac{\lambda'}{2\pi\epsilon_0r}\hat{\mathbf{r}}},
+\]
+\[
+ \boxed{\mathbf{B}'=-\frac{\gamma}{c^2}\mathbf{v}\times\mathbf{E}
+   =-\frac{\mu_0\gamma v\lambda_0}{2\pi r}\hat{\boldsymbol{\varphi}}
+   =\frac{\mu_0I'_z}{2\pi r}\hat{\boldsymbol{\varphi}}} .
+\]
+第一式与新系高斯定律相符，第二式与安培定律相符。
+若 $\lambda_0>0$、$v>0$，新系电流沿 $-z$，磁场沿 $-\hat{\boldsymbol{\varphi}}$；
+负线电荷时两者均反向。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{20\baselineskip}
+\begin{question}
+真空中采用直角坐标 $\mathbf{r}=(x,y,z)$；时间因子为 $\ee^{-\ii\omega t}$，$\omega>0$。
+$k=\omega/c$、$\lambda=2\pi/k$。
+局域电流复振幅为
+\[
+ \mathbf{J}_\omega(\mathbf{r})=K_0\hat{\mathbf{y}}\,
+ 1_{\{|x|<a/2\}}1_{\{|y|<b/2\}}\delta(z),
+\]
+其中 $a,b>0$，$K_0\ne0$ 为复面电流幅度，单位 $\mathrm{A/m}$；
+$1_A$ 为区域 $A$ 的示性函数，$\delta$ 为单位积分的狄拉克分布。
+电荷复振幅 $\rho_\omega$ 由连续性方程决定，取推迟场、无外加入射场。
+\begin{enumerate}
+\item 求 $\rho_\omega$、总电荷和电偶极矩复振幅 $\mathbf{p}_\omega$。
+\item 对观察方向 $\mathbf{n}$，计算
+$\mathbf{J}_\omega(k\mathbf{n})=\int\mathbf{J}_\omega(\mathbf{r}')\ee^{-\ii k\mathbf{n}\cdot\mathbf{r}'}\dd^3r'$，
+从标势与矢势推导远区电场及时间平均角功率分布。
+\item 在 $ka,kb\ll1$ 时求总辐射功率。
+取 $a=\lambda,b=\lambda/2$，绘出 $xz$ 与 $yz$ 两个平面的归一化角分布，
+区分偏振零点和有限尺寸干涉零点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 连续性方程 $-\ii\omega\rho_\omega+\nabla\cdot\mathbf{J}_\omega=0$ 给出
+\[
+ \rho_\omega=\frac{K_0}{\ii\omega}1_{\{|x|<a/2\}}
+ \big[\delta(y+b/2)-\delta(y-b/2)\big]\delta(z).
+\]
+两条边的电荷相反，总积分为零。乘 $y$ 积分得到
+\[
+ \mathbf{p}_\omega=\int\mathbf{r}\,\rho_\omega\dd^3r
+ =\frac{\ii K_0ab}{\omega}\hat{\mathbf{y}}.
+\]
+
+\item 定义 $\sinc u=\sin u/u$，在 $u=0$ 连续定义为 $1$。
+分别积分 $x',y',z'$，
+\[
+ \mathbf{J}_\omega(k\mathbf{n})=K_0ab\,\hat{\mathbf{y}}\,f(\mathbf{n}),
+ \quad
+ f(\mathbf{n})=\sinc(ka n_x/2)\sinc(kb n_y/2).
+\]
+这里 $n_x,n_y$ 为单位矢量 $\mathbf{n}$ 的分量。
+在观察距离 $r=|\mathbf{r}|$ 满足 $r\gg a,b,\lambda$ 且
+$k(a^2+b^2)/r\ll1$ 时，对推迟核保留 $r^{-1}$ 项及源相位，
+\[
+ \mathbf{A}_\omega=\frac{\mu_0\ee^{\ii kr}}{4\pi r}\mathbf{J}_\omega(k\mathbf{n}),
+ \quad
+ \Phi_\omega=\frac{\ee^{\ii kr}}{4\pi\epsilon_0r}
+ \int\rho_\omega(\mathbf{r}')\ee^{-\ii k\mathbf{n}\cdot\mathbf{r}'}\dd^3r'.
+\]
+对连续性方程分部积分，边界项因局域支集为零，得到
+$\int\rho_\omega\ee^{-\ii k\mathbf{n}\cdot\mathbf{r}'}\dd^3r'
+ =\mathbf{n}\cdot\mathbf{J}_\omega(k\mathbf{n})/c$。
+于是 $-\nabla\Phi_\omega+\ii\omega\mathbf{A}_\omega$ 中的纵向部分相消：
+\[
+ \mathbf{E}_\omega=
+ \frac{\ii\mu_0\omega K_0ab\,\ee^{\ii kr}}{4\pi r}
+ f(\mathbf{n})(\hat{\mathbf{y}}-n_y\mathbf{n}),\qquad
+ \mathbf{B}_\omega=\frac{1}{c}\mathbf{n}\times\mathbf{E}_\omega .
+\]
+角功率为 $r^2|\mathbf{E}_\omega|^2/(2\mu_0c)$，故
+\[
+ \left\langle\frac{\dd P}{\dd\Omega}\right\rangle
+ =\frac{\mu_0\omega^2|K_0ab|^2}{32\pi^2c}
+  (1-n_y^2)\sinc^2(ka n_x/2)\sinc^2(kb n_y/2).
+\]
+$\dd\Omega$ 为单位球面立体角测度。
+
+\item 在小尺寸极限，两个 $\sinc$ 因子均趋 $1$；
+球面对称性给 $\int n_y^2\dd\Omega=4\pi/3$，因此
+\[
+ \langle P\rangle
+ =\frac{\mu_0\omega^2|K_0ab|^2}{12\pi c}
+ =\frac{\omega^4|\mathbf{p}_\omega|^2}{12\pi\epsilon_0c^3}.
+\]
+令 $\theta$ 为方向与 $+z$ 轴的夹角，$0\le\theta\le\pi$。
+以第 (b) 问的公共前因子归一化，两个切面分别为
+\[
+ I_{xz}(\theta)=\sinc^2(\pi\sin\theta),\qquad
+ I_{yz}(\theta)=\cos^2\theta\,\sinc^2\!\left(\frac{\pi}{2}\sin\theta\right).
+\]
+在 $xz$ 面，$\theta=\pi/2$ 的零点来自有限宽度两侧的相位抵消；
+在 $yz$ 面，同角度的零点来自电场横向投影 $1-n_y^2=0$。
+一般干涉零点满足 $ka n_x/2$ 或 $kb n_y/2$ 为非零整数倍 $\pi$。
+\pyfig[0.86\linewidth]{figures/电动力学-zsh-模拟题3-期末-fig01.pdf}{矩形电流片辐射的两个角切面；纵轴为除去公共前因子后的角功率，横轴为观察角 $\theta$。}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+时空指标取 $0,1,2,3$，空间指标取 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，$\eta_{\mu\nu}$ 为时空度规。三维完全反对称符号满足 $\epsilon_{123}=1$。$\phi,\mathbf{A}$ 为标势与矢势；$k^\mu=(\omega/c,\mathbf{k})$，$k\cdot x=k_\mu x^\mu$。
+记 $x^\mu=(ct,\mathbf{r})$、$A^\mu=(\phi/c,\mathbf{A})$。真空中电磁势的四维傅里叶变换为
+\[
+A_\mu(x)=\int\frac{\dd^4 k}{(2\pi)^4}\,\widetilde A_\mu(k)\ee^{-\ii k\cdot x},
+\qquad
+\widetilde A_\mu(k)=\int\dd^4x\,A_\mu(x)\ee^{\ii k\cdot x}.
+\]
+两式对平面波按温和分布理解，即与光滑且快速衰减的测试函数积分后成立；$k^\mu$ 的量纲为 $\mathrm{m^{-1}}$。
+\begin{enumerate}
+\item 在洛伦茨规范下，由无源麦克斯韦方程导出允许的波矢与极化约束。
+\item 说明 $\varepsilon_\mu\to\varepsilon_\mu+\alpha k_\mu$ 为什么不改变场强。
+\end{enumerate}
+\begin{solution}
+记 $k\cdot x=\omega t-\mathbf{k}\cdot\mathbf{r}$；$\varepsilon_\mu$ 为单个平面波的四势振幅，$\alpha$ 为规范变换振幅参数。
+\begin{enumerate}
+\item
+由 $F_{\nu\mu}=\partial_\nu A_\mu-\partial_\mu A_\nu$，无源麦克斯韦方程是
+$\partial^\nu F_{\nu\mu}=\partial^\nu\partial_\nu A_\mu-\partial_\mu(\partial^\nu A_\nu)=0$。
+在洛伦茨规范下便化为
+\[
+ \partial_\nu\partial^\nu A_\mu=0,\qquad \partial^\mu A_\mu=0 .
+\]
+代入傅里叶展开，得到
+\[
+ k^2\widetilde A_\mu(k)=0,\qquad k^\mu\widetilde A_\mu(k)=0 .
+\]
+对非零波矢、非平凡平面波极化，
+\[
+ \boxed{k^2=\omega^2/c^2-|\mathbf{k}|^2=0,\qquad k^\mu\varepsilon_\mu=0} .
+\]
+正频支为 $\omega=c|\mathbf{k}|$，实场还含对应的负频共轭分量。
+若 $k^\mu=(\omega/c,0,0,\omega/c)$，
+则对下指标极化有 $\varepsilon_0+\varepsilon_3=0$；
+等价地，对上指标写作 $\varepsilon^0=\varepsilon^3$。
+$k^\mu=0$ 的常量势本身无场，不属于这里的传播偏振计数。
+
+\item
+平面波场强振幅为
+\[
+ \widetilde F_{\mu\nu}=-\ii(k_\mu\varepsilon_\nu-k_\nu\varepsilon_\mu) .
+\]
+替换 $\varepsilon_\mu\mapsto\varepsilon_\mu+\alpha k_\mu$ 后，增量为
+$-\ii\alpha(k_\mu k_\nu-k_\nu k_\mu)=0$，所以场不变。
+又因 $k^2=0$，洛伦茨条件仍满足。
+对上一问沿 $+z$ 的波，$k_\mu=(\omega/c,0,0,-\omega/c)$，
+选择 $\alpha=-c\varepsilon_0/\omega$ 可同时消去 $\varepsilon_0,\varepsilon_3$，
+仅剩两个独立横向分量 $\varepsilon_1,\varepsilon_2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{12\baselineskip}\fi
+\begin{question}
+时空指标取 $0,1,2,3$，空间指标取 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，$\eta_{\mu\nu}$ 为时空度规。三维完全反对称符号满足 $\epsilon_{123}=1$。
+在真空实验室系考虑常量交叉场 $\mathbf{E}=E_0\hat{\mathbf{x}}$、$\mathbf{B}=(E_0/c)\hat{\mathbf{y}}$，$E_0>0$。
+记 $x^0=ct$。
+\begin{enumerate}
+\item 求两个洛伦兹标量不变量并解释为何 $\mathbf{E}\ne0$、$\mathbf{B}\ne0$，
+却无法通过有限速度的洛伦兹推进变为纯电场系或纯磁场系。
+\item 求能量密度 $u$、坡印廷矢量 $\mathbf{S}$ 与动量密度 $\mathbf{g}$，
+给出应力能量张量的 $4\times4$ 逆变分量矩阵 $T^{\mu\nu}$；
+证明它为秩一且混合张量满足 $(T^\mu{}_{\nu})^2=0$。
+\item 对沿 $+z$ 速度 $\beta c$（$0\le\beta<1$）的洛伦兹推进，求 $u'$ 与 $u$ 的比值并解释 $\beta\to1^-$ 的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+记 $B_0=|\mathbf{B}|=E_0/c$。两场正交且 $E_0=cB_0$，所以
+\[
+ \boxed{E^2-c^2B^2=0,\qquad\mathbf{E}\cdot\mathbf{B}=0} .
+\]
+本题是非零的零型场。若某惯性系成为纯电场或纯磁场，
+第一个不变量为零会迫使余下的场也为零；
+而有限洛伦兹变换可逆，不可能将原来的非零场变为零。
+
+\item
+\[
+ \boxed{u=\epsilon_0E_0^2,\qquad
+ \mathbf{S}=cu\hat{\mathbf{z}},\qquad\mathbf{g}=\frac{u}{c}\hat{\mathbf{z}}} .
+\]
+逆变应力能量张量的空间部分是动量流密度，
+\[
+ T^{ij}=u\delta_{ij}-\epsilon_0E_iE_j-\frac{1}{\mu_0}B_iB_j,
+ \qquad T^{0i}=T^{i0}=S_i/c .
+\]
+因此
+\[
+ \boxed{T^{\mu\nu}=u
+ \begin{pmatrix}1&0&0&1\\0&0&0&0\\0&0&0&0\\1&0&0&1\end{pmatrix}
+   =u\ell^\mu\ell^\nu},\qquad \ell^\mu=(1,0,0,1) .
+\]
+$u>0$ 且 $\ell$ 是非零向量，故外积矩阵秩为一。
+但 $\ell^\mu\ell_\mu=0$，所以混合张量满足
+\[
+ \boxed{T^\mu{}_{\alpha}T^\alpha{}_{\nu}
+    =u^2\ell^\mu(\ell_\alpha\ell^\alpha)\ell_\nu=0} .
+\]
+
+\item
+沿 $+z$ 以 $\beta c$ 作洛伦兹推进，有
+$\ell'^0=\ell'^3=\gamma(1-\beta)$，从而
+\[
+ \boxed{\frac{u'}{u}=\gamma^2(1-\beta)^2=\frac{1-\beta}{1+\beta}} .
+\]
+任意 $|\beta|<1$ 的观察者仍测得 $u'>0$；在 $\beta\to1^-$ 的不可达极限，
+两场振幅及能量密度同时趋零，并未得到一个有限速度下的纯场系。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,306 @@
+\heading{量子场论-zhx-模拟题2-期中}
+
+
+\begin{question}
+考虑四维时空的无质量两分量 Weyl 自旋场，使用
+$\sigma^\mu=(I,\boldsymbol{\sigma})$ 与 $\bar\sigma^\mu=(I,-\boldsymbol{\sigma})$，
+其中 $I$ 为二阶单位矩阵，$\boldsymbol{\sigma}=(\sigma_1,\sigma_2,\sigma_3)$ 为二阶 Pauli 矩阵，满足 $\sigma_i\sigma_j=\delta_{ij}I+\ii\epsilon_{ijk}\sigma_k$。
+\begin{enumerate}
+\item 写出 Weyl 方程的平面波解条件，分析给定非零动量的螺旋度。
+\item 从 $\sigma^\mu\bar\sigma^\nu+\sigma^\nu\bar\sigma^\mu=2\eta^{\mu\nu}$ 证明 Weyl 方程蕴含无质量
+Klein--Gordon 方程。
+\item 说明为什么 Weyl 质量项与 Dirac 质量项要求的场自由度和对称性不同。
+\item 说明为何单个带非零 $U(1)$ 电荷的 Weyl 场不能具有不破坏该对称性的 Majorana 质量项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对左手场 $\ii \bar\sigma^\mu\partial_\mu\chi=0$，正频平面波
+$\chi=u(p)\ee^{-\ii px}$ 满足
+\[
+(p^0+\boldsymbol{\sigma}\cdot\mathbf{p})u=0.
+\]
+非零解要求 $p^2=0$。取 $p^0=|\mathbf{p}|>0$，则
+$\boldsymbol{\sigma}\cdot\hat{\mathbf{p}}\,u=-u$，螺旋度为 $-1/2$，每个非零动量的核是一维。
+右手方程 $\ii \sigma^\mu\partial_\mu\xi=0$ 给出正频粒子的螺旋度 $+1/2$。
+为识别反粒子的旋转性质，取共轭场 $\chi^c=\ii\sigma^2\chi^*$。
+由 $\sigma^2\sigma^{i*}\sigma^2=-\sigma^i$，左手方程的复共轭变成
+$\ii\sigma^\mu\partial_\mu\chi^c=0$，所以反粒子的正能波函数服从右手条件，螺旋度为 $+1/2$。
+右手场的反粒子同理具有螺旋度 $-1/2$。
+\item 左乘 $\ii \sigma^\nu\partial_\nu$，利用偏导数对称性，
+\[
+0=-\sigma^\nu\bar\sigma^\mu\partial_\nu\partial_\mu\chi
+=-\frac{1}{2}(\sigma^\nu\bar\sigma^\mu+\sigma^\mu\bar\sigma^\nu)
+\partial_\nu\partial_\mu\chi=-\Box\chi.
+\]
+所以各分量满足无质量 Klein--Gordon 方程。
+\item 单个两分量 Grassmann 场可以具有 Majorana 质量
+\[
+\mathcal{L}_M=-\frac{1}{2}\bigl(m\chi^{\mathsf T} \ii \sigma^2\chi+\text{h.c.}\bigr),
+\]
+这里 ``h.c.'' 表示厄米共轭，Grassmann 场的分量满足反交换，故
+$\chi^{\mathsf T}\ii\sigma^2\chi=\chi_1\chi_2-\chi_2\chi_1=2\chi_1\chi_2$ 并不为零。
+内部对称性允许时，这一项将单个 Weyl 场 $\chi$ 与其共轭联系，描述具有两个自旋态的自共轭有质量粒子。
+Dirac 质量则需要独立的左右手场，
+\[
+\mathcal{L}_D=-m(\bar\psi_L\psi_R+\bar\psi_R\psi_L).
+\]
+这是一个粒子与其反粒子各有两个自旋态的 Dirac 场；若左右手场同带电荷 $q$，该质量项保持矢量 $U(1)$。
+等价地，用两个左手 Weyl 场写 Dirac 质量时，两场应带相反电荷。
+\item 由 $M^{\mathsf T}\ii\sigma^2M=(\det M)\ii\sigma^2=\ii\sigma^2$，Majorana 双线性在 $SL(2,\mathbb{C})$ 下为标量。
+但在 $\chi\mapsto \ee^{\ii q\alpha}\chi$ 下，
+\[
+\chi^{\mathsf T}\ii\sigma^2\chi\mapsto \ee^{2\ii q\alpha}\chi^{\mathsf T}\ii\sigma^2\chi.
+\]
+非零常数质量系数不能抵消此相位，因此 $q\ne0$ 时该项不保持连续 $U(1)$。
+禁阻来自内部电荷，与 Lorentz 不变性无冲突。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维 Dirac 场质量 $m\ge0$，定义 $\bar\psi=\psi^\dagger\gamma^0$、$\slashed{\partial}=\gamma^\mu\partial_\mu$。其全局相位对称为 $\psi\to \ee^{-\ii\alpha}\psi$。
+$\gamma^\mu$ 为四阶 Dirac 矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$，其中 $I_4$ 为四阶单位矩阵。
+\begin{enumerate}
+\item 由 $\mathcal{L}=\bar\psi(\ii\slashed{\partial}-m)\psi$ 推导 Noether 流。
+\item 取 $\psi$ 及 $\bar\psi$ 独立变分，证明流守恒。
+\item 写出费米子等时反对易关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 把参数暂取为 $\alpha(x)$，由 $\delta\psi=-\ii \alpha\psi$、
+$\delta\bar\psi=\ii \alpha\bar\psi$ 得
+\[
+\delta\mathcal{L}=(\partial_\mu\alpha)\bar\psi\gamma^\mu\psi.
+\]
+取 $\partial_\mu\alpha$ 的系数，得到 Noether 流
+\[
+j^\mu=\bar\psi\gamma^\mu\psi.
+\]
+\item 将 $\psi,\bar\psi$ 独立变分，并对含 $\partial_\mu\delta\psi$ 的项分部积分：
+\[
+\delta S=\int\dd^4x\left[
+\delta\bar\psi(\ii \gamma^\mu\partial_\mu-m)\psi
++(-\ii \partial_\mu\bar\psi\gamma^\mu-m\bar\psi)\delta\psi\right].
+\]
+故
+$\gamma^\mu\partial_\mu\psi=-\ii m\psi$、
+$(\partial_\mu\bar\psi)\gamma^\mu=\ii m\bar\psi$，从而
+\[
+\partial_\mu j^\mu
+=(\partial_\mu\bar\psi)\gamma^\mu\psi+\bar\psi\gamma^\mu\partial_\mu\psi
+=\ii m\bar\psi\psi-\ii m\bar\psi\psi=0.
+\]
+\item 正则动量为 $\pi_\psi=\ii \psi^\dagger$，量子化后的等时关系为
+\[
+\{\psi_\alpha(t,\mathbf{x}),\psi_\beta^\dagger(t,\mathbf{y})\}
+=\delta_{\alpha\beta}\delta^3(\mathbf{x}-\mathbf{y}),
+\qquad
+\{\psi_\alpha,\psi_\beta\}=\{\psi_\alpha^\dagger,\psi_\beta^\dagger\}=0.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $m\ge0$ 为常数，$\gamma^\mu$ 为四阶 Dirac 矩阵，$I$ 为四阶单位矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$、
+$(\gamma^0)^\dagger=\gamma^0$、$(\gamma^i)^\dagger=-\gamma^i$，
+定义 $\bar\psi=\psi^\dagger\gamma^0$、$\slashed{\partial}=\gamma^\mu\partial_\mu$。
+\begin{enumerate}
+\item 证明 Dirac 方程 $(\ii\slashed{\partial}-m)\psi=0$ 蕴含 Klein--Gordon 方程。
+\item 从 $\bar\psi\psi$ 与 $\bar\psi\gamma^\mu\psi$ 的洛伦兹变换说明标量质量项与矢量流的不同协变性质。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 左乘 $\ii \slashed{\partial}+m$，由 $m$ 为常数，
+\[
+0=(\ii \slashed{\partial}+m)(\ii \slashed{\partial}-m)\psi
+=-(\gamma^\mu\gamma^\nu\partial_\mu\partial_\nu+m^2)\psi.
+\]
+因 $\partial_\mu\partial_\nu$ 对称，
+$\gamma^\mu\gamma^\nu\partial_\mu\partial_\nu
+=\tfrac{1}{2}\{\gamma^\mu,\gamma^\nu\}\partial_\mu\partial_\nu=\Box$，
+故 $(\Box+m^2)\psi=0$。
+\item 令 $\sigma^{\mu\nu}=\ii[\gamma^\mu,\gamma^\nu]/2$，
+对实反对称参数 $\omega_{\mu\nu}$ 记
+$A=-\ii\omega_{\mu\nu}\sigma^{\mu\nu}/4$、$S=\ee^A$。
+Clifford 代数给出 $[\gamma^\rho,A]=\omega^\rho{}_\nu\gamma^\nu$，
+题设厄米条件给出 $A^\dagger\gamma^0=-\gamma^0A$。将这两式指数化，取 $x'=\Lambda x$、$\psi'(x')=S(\Lambda)\psi(x)$ 时，满足
+\[
+S^{-1}\gamma^\mu S=\Lambda^\mu{}_{\nu}\gamma^\nu,
+\qquad S^\dagger\gamma^0=\gamma^0S^{-1}.
+\]
+则 $\bar\psi'=\bar\psi S^{-1}$，所以
+\[
+\bar\psi'\psi'=\bar\psi\psi,
+\qquad
+\bar\psi'\gamma^\mu\psi'=\Lambda^\mu{}_{\nu}\bar\psi\gamma^\nu\psi.
+\]
+前者是 Lorentz 标量，可乘质量系数直接进入拉氏量；后者是四矢量，
+例如与 $A_\mu$ 缩并后给出标量相互作用。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对四维实标量场四点相互作用 $\mathcal{L}_{\mathrm{int}}=-\lambda\phi^4/4!$，其中自由场质量 $m>0$、$\lambda$ 为实常数。采用相互作用绘景，定义收缩
+$D_{\mathrm{F}}(x-y)=\mel{0}{T\phi(x)\phi(y)}{0}$；$T$ 把较晚时刻的场排到左边。
+Wick 展开将偶数个自由场的真空编时乘积写成所有完全两两配对的收缩乘积之和。
+\begin{enumerate}
+\item 从 Dyson 级数给出四个外场的一阶连通贡献，逐项计算外线收缩的组合数。
+\item 写出动量空间四点树图顶点规则及总动量 $\delta$ 函数。
+\item 比较真空泡、非连通项与经 LSZ 截肢的散射振幅，解释为何不能直接把所有收缩计入 $\mathcal{M}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item Dyson 一阶项为
+$S^{(1)}=-\ii \lambda\int\dd^4z\,\phi(z)^4/4!$。
+要使四个带标记外场全部连到该顶点，依次有 $4,3,2,1$ 种选择，故
+\[
+G^{(4)}_{{\mathrm{conn}},1}(x_1,\ldots,x_4)
+=\frac{-\ii \lambda}{4!}\,4!\int\dd^4z\prod_{a=1}^4D_{\mathrm{F}}(x_a-z).
+\]
+四条外腿对应同种场并不改变这里的收缩计数，因为外坐标仍有标记。
+\item 每条传播子作 Fourier 变换，顶点坐标积分给
+\[
+\int\dd^4z\,\ee^{\ii z\cdot\sum_a p_a}
+=(2\pi)^4\delta^{(4)}\!\left(\sum_a p_a\right).
+\]
+截去外传播子后，四点顶点为 $-\ii \lambda$，所有动量取流入方向。
+故树级 $\ii \mathcal{M}=-\ii \lambda$；整体动量守恒 $\delta$ 函数从 $\mathcal{M}$ 中另行提出。
+\item 八个场共有 $7!!=105$ 种完全收缩，可分为
+\[
+24+72+9=105.
+\]
+第一类是上述四点连通图。第二类先选一对外场直接收缩（$6$ 种），
+其余两外场接顶点（$4\cdot3$ 种），剩余两顶点场自缩；它是一个自由二点函数与一个含蝌蚪修正二点函数的乘积。
+第三类是外场两两配对（$3$ 种）乘顶点内部配对（$3$ 种），含纯真空泡。
+归一化
+\[
+G^{(4)}=\frac{\mel{0}{T\phi(x_1)\cdots\phi(x_4)S}{0}}{\mel{0}{S}{0}}
+\]
+消去真空泡因子，但不会消去所有非连通的二点函数乘积。它们属于无相互作用传播及外腿修正的部分，
+与连通散射振幅分开。
+具体地，Fourier 变换后连通函数在各外动量的单粒子极点附近含有
+\[
+\widetilde G_{\mathrm{conn}}^{(4)}
+\sim(2\pi)^4\delta^4\!\left(\sum_a p_a\right)
+\prod_{a=1}^4\frac{\ii Z^{1/2}}{p_a^2-m_{\mathrm{phys}}^2+\ii0}\;(\ii\mathcal{M}),
+\]
+其中 $m_{\mathrm{phys}}$ 是极点质量，$Z$ 是两点函数的极点留数。
+提取每条外线的极点系数并除去 $Z^{1/2}$，才得到散射振幅；这就是这里的 LSZ 截肢。
+本题树级 $m_{\mathrm{phys}}=m$、$Z=1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的自由标量场，其 Feynman 二点函数定义为 $D_{\mathrm{F}}(x-y)=\mel{0}{T\phi(x)\phi(y)}{0}$。
+\begin{enumerate}
+\item 由正负时间排序的积分推导其四动量表示。
+\item 解释 $\ii\epsilon$ 处方如何区分 Feynman 传播子与推迟传播子。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 
+令 $t=x^0-y^0$、$\mathbf{r}=\mathbf{x}-\mathbf{y}$。由正频二点函数 $D^+(z)=\mel{0}{\phi(z)\phi(0)}{0}=\int\dd^3p\,\ee^{-\ii pz}/[(2\pi)^3 2E_{\mathbf{p}}]$，其中 $E_{\mathbf{p}}=\sqrt{\mathbf{p}^2+m^2}$，再按时间排序，
+\[
+D_{\mathrm{F}}(x-y)=\int\frac{\dd^3p}{(2\pi)^3\,2E_{\mathbf{p}}}
+ \ee^{\ii \mathbf{p}\cdot\mathbf{r}}
+ [\theta(t)\ee^{-\ii E_{\mathbf{p}}t}+\theta(-t)\ee^{\ii E_{\mathbf{p}}t}].
+\]
+考虑能量积分
+\[
+\int\frac{\dd p^0}{2\pi}\frac{\ii  \ee^{-\ii p^0t}}{(p^0)^2-E_{\mathbf{p}}^2+\ii 0}.
+\]
+正能极点位于 $E_{\mathbf{p}}-\ii 0$，负能极点位于 $-E_{\mathbf{p}}+\ii 0$。
+$t>0$ 时向下半平面顺时针闭合，得到 $\ee^{-\ii Et}/(2E)$；
+$t<0$ 时向上半平面逆时针闭合，得到 $\ee^{\ii Et}/(2E)$。因此
+\[
+\boxed{D_{\mathrm{F}}(x-y)=\int\frac{\dd^4p}{(2\pi)^4}
+\frac{\ii  \ee^{-\ii p\cdot(x-y)}}{p^2-m^2+\ii 0}}.
+\]
+\item 推迟传播子要求两个极点均在下半平面，即以 $(p^0+\ii 0)^2-E_{\mathbf{p}}^2$ 为分母，
+这样 $t<0$ 时上半平面无极点，积分为零。
+Feynman 处方则使正频沿正时间、负频沿负时间传播，通常在正负时间均非零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在四维时空中，实标量场 $\phi$ 的动能项为 $\tfrac{1}{2}(\partial_\mu\phi)^2$。考虑带截止能标
+$\Lambda>0$ 的低能有效拉氏量，$m\ge0$，所有耦合系数均取实数：
+\[
+\mathcal{L}_{\mathrm{EFT}}=\tfrac{1}{2}(\partial\phi)^2-\tfrac{1}{2}m^2\phi^2
+-\frac{\lambda}{4!}\phi^4-\frac{c_6}{6!\Lambda^2}\phi^6
++\frac{c_8}{\Lambda^4}(\partial_\mu\phi\partial^\mu\phi)^2.
+\]
+\begin{enumerate}
+\item 求场、$m$、$\lambda$、$c_6$、$c_8$ 的质量维度，解释为什么两个高维算符需要 $\Lambda$ 的反幂。
+\item 在 $m\ll E\ll\Lambda$ 且无异常大的无量纲系数时，估计四点导数顶点相对于无导数 $\lambda\phi^4$
+顶点的能标幂次。
+\item 讨论 $E\sim\Lambda$ 为什么不能只保留有限个高维算符便宣称理论仍高精度有效。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 $[\mathcal{L}]=4$、$[\partial]=1$，动能项给 $2+2[\phi]=4$，故
+\[
+[\phi]=1,\qquad [m]=[\Lambda]=1,\qquad [\lambda]=[c_6]=[c_8]=0.
+\]
+$\phi^6$ 与 $(\partial_\mu\phi\partial^\mu\phi)^2$ 的维度分别为 $6,8$，
+对应系数须有维度 $-2,-4$；题设用 $\Lambda^{-2},\Lambda^{-4}$ 显式提出这些维度。
+\item 导数顶点含四个外动量因子；在一般散射角度下，每个动量因子为 $O(E)$，故
+\[
+\mathcal{M}_\lambda=-\lambda,\qquad
+\mathcal{M}_8=O\!\left(c_8\frac{E^4}{\Lambda^4}\right),\qquad
+\frac{|\mathcal{M}_8|}{|\mathcal{M}_\lambda|}
+=O\!\left(\frac{|c_8|}{|\lambda|}\left(\frac{E}{\Lambda}\right)^4\right).
+\]
+若 $\lambda\ne0$ 但很小，该比值可以很大；若 $\lambda=0$，无导数顶点消失，比值没有定义。
+导数项本身仍受 $\Lambda^{-4}$ 抑制，比较不同顶点时还须计入各自的耦合系数。
+\item 对过程相关且未被对称性禁止的高维算符，截断依据是 $E/\Lambda$ 的幂次递减。
+当 $E\sim\Lambda$ 时这一小参数消失，许多更高阶导数项可能与保留项同阶，
+截断余项不再受控；重自由度的阈值也可能出现，不能由有限项的局域展开描述。
+有限截断能否继续近似还需额外结构或独立误差依据，单凭低能有效拉氏量不能宣称高精度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{13\baselineskip}\fi
+\begin{question}
+四维 Dirac 场的四阶矩阵记为 $\gamma^\mu$，$I$ 为四阶单位矩阵。场满足 $\mathcal{L}=\bar\psi(\ii \gamma^\mu\partial_\mu-m)\psi$，$m\ge0$，规定
+$\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$、
+$(\gamma^0)^\dagger=\gamma^0$、$(\gamma^i)^\dagger=-\gamma^i$，
+以及 $\{\gamma^5,\gamma^\mu\}=0$、$(\gamma^5)^2=I$、$(\gamma^5)^\dagger=\gamma^5$。
+\begin{enumerate}
+\item 从运动方程和伴随方程证明矢量流 $j^\mu=\bar\psi\gamma^\mu\psi$ 守恒。
+\item 求轴矢流 $j_5^\mu=\bar\psi\gamma^\mu\gamma^5\psi$ 的四维散度，并解释质量项的作用。
+\item 说明为什么 $m=0$ 时的经典计算本身不能用于断言所有量子规范理论的轴矢流严格守恒。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 场方程给
+$\gamma^\mu\partial_\mu\psi=-\ii m\psi$、
+$(\partial_\mu\bar\psi)\gamma^\mu=\ii m\bar\psi$，因此
+\[
+\partial_\mu(\bar\psi\gamma^\mu\psi)
+=\ii m\bar\psi\psi-\ii m\bar\psi\psi=0.
+\]
+\item 用 $\{\gamma^5,\gamma^\mu\}=0$，
+\begin{align*}
+\partial_\mu j_5^\mu
+&=(\partial_\mu\bar\psi)\gamma^\mu\gamma^5\psi
++\bar\psi\gamma^\mu\gamma^5\partial_\mu\psi\\
+&=\ii m\bar\psi\gamma^5\psi-\bar\psi\gamma^5\gamma^\mu\partial_\mu\psi
+=2\ii m\bar\psi\gamma^5\psi.
+\end{align*}
+质量项在 $\psi\mapsto \ee^{\ii \alpha\gamma^5}\psi$ 下变为
+$m\bar\psi \ee^{2\ii \alpha\gamma^5}\psi$，故 $m\ne0$ 显式破坏轴变换；$m=0$ 时经典轴流守恒。
+\item 量子流含有同点场乘积，须先正规化再定义。在规范场背景中，保持规范对称性的正规化可使轴流散度留下有限的反常项
+$C F_{\mu\nu}\widetilde F^{\mu\nu}$，其中
+$\widetilde F^{\mu\nu}=\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}/2$，
+$C$ 由费米子表示、电荷及所选轴流决定，$m=0$ 时也可能非零。
+经典场方程未包含这个量子项，因此还须检查 $C$ 是否为零。
+题设自由无质量 Dirac 场在平直时空、无外规范背景时，轴流可以保持量子守恒。
+\end{enumerate}
+\end{solution}
+\end{question}

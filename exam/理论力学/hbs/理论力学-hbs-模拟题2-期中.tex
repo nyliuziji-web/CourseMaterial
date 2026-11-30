@@ -1,0 +1,232 @@
+\heading{理论力学-hbs-模拟题2-期中}
+
+\begin{question}
+半径 $a>0$ 的光滑刚性圆环处于竖直平面，并由电机维持绕其竖直直径以恒定角速度 $\Omega\ge0$ 转动。环上穿有质量 $m>0$ 的小珠，重力加速度为 $g>0$。以圆心为原点、$z$ 向上，$\theta\in(-\pi,\pi]$ 从最低点沿环计角。
+\begin{enumerate}
+\item 写出惯性系中的位置与拉格朗日量，导出 $\theta$ 的运动方程。
+\item 求全部相对平衡点，讨论线性稳定性。
+\item 在临界转速讨论最低点的非线性稳定性；求其他稳定平衡点的小振动频率。
+\item 分别写出约化能量积分和小珠的实际机械能，求电机施加的轴向力矩及其功率，解释二者的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 位置为 $\mathbf{r}=(a\sin\theta\cos\Omega t,a\sin\theta\sin\Omega t,-a\cos\theta)$，故
+\[
+ L=\frac{ma^2}{2}(\dot\theta^2+\Omega^2\sin^2\theta)+mga\cos\theta,
+ \qquad \ddot\theta=(\Omega^2\cos\theta-g/a)\sin\theta.
+\]
+虽约束显含时间，消去受驱动的方位角后 $L$ 不显含时间。
+\item 定义约化有效势
+\[
+ U(\theta)=mga(1-\cos\theta)-\frac{ma^2\Omega^2}{2}\sin^2\theta.
+\]
+平衡点有 $\theta=0,\pi$；若 $\Omega^2>g/a$，另有 $\theta=\pm\theta_*$，其中 $\cos\theta_*=g/(a\Omega^2)$。临界等号时这两点与最低点合并。
+线性频率平方为 $U''/(ma^2)$：最低点为 $g/a-\Omega^2$，最高点为 $-g/a-\Omega^2<0$。故最低点在临界以下线性稳定、以上不稳定，最高点始终不稳定。
+\item 在 $\Omega^2=g/a$，
+\[
+ U=mga\left[\frac{\theta^4}{8}+O(\theta^6)\right].
+\]
+其二次项为零但四次项为正，故最低点仍是严格局部极小值，能量守恒将足够小扰动限制在小邻域内；不存在非零的振幅无关线性频率。
+对临界以上的两个平衡点，令 $c_*=g/(a\Omega^2)$，代入二阶导数得到
+\[
+ \nu_*^2=\Omega^2(1-c_*^2)>0.
+\]
+两者均稳定，小振动要求 $|\theta\mp\theta_*|$ 足够小；接近分岔点时，不能忽略与二次项竞争的高阶项。
+\item 约化积分为 $\mathcal{E}=ma^2\dot\theta^2/2+U(\theta)$，沿运动恒定。小珠实际机械能为
+\[
+ E=\frac{ma^2}{2}(\dot\theta^2+\Omega^2\sin^2\theta)+mga(1-\cos\theta)
+ =\mathcal{E}+ma^2\Omega^2\sin^2\theta.
+\]
+轴向角动量为 $L_z=ma^2\Omega\sin^2\theta$；重力的轴向力矩为零，环施加的力矩必须为
+\[
+ \tau_z=\dot L_z=2ma^2\Omega\sin\theta\cos\theta\dot\theta.
+\]
+因此 $\dot E=\Omega\tau_z$，正是电机通过运动约束提供的功率。$\mathcal{E}=E-\Omega L_z$ 守恒，并不意味着 $E$ 守恒；当 $\Omega=0$ 时二者重合。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个质量均为 $m>0$ 的质点在水平无摩擦直线上运动，两端各通过劲度 $k>0$ 的弹簧连接固定墙，中间通过劲度 $\kappa>0$ 的弹簧相连。$x_1,x_2$ 是各自相对静态平衡位置、向右为正的位移，所有弹簧在讨论范围内服从胡克定律。
+\begin{enumerate}
+\item 写出拉格朗日量、运动方程和频率特征方程。
+\item 构造正交归一的简正坐标，求两个模态及其能量。
+\item 从 $x_1(0)=A$、$x_2(0)=\dot x_1(0)=\dot x_2(0)=0$ 释放，$A$ 为给定长度，求精确运动。
+\item 在 $\kappa/k\ll1$ 时，求快振动平均后的能量交换包络和首次转移的时间尺度；说明何处使用了近似。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+\[
+ L=\frac{m}{2}(\dot x_1^2+\dot x_2^2)-\frac{k}{2}(x_1^2+x_2^2)-\frac{\kappa}{2}(x_2-x_1)^2.
+\]
+故 $m\ddot x_1+(k+\kappa)x_1-\kappa x_2=0$，另一式交换 $1,2$。设位移正比于 $\exp(\ii\nu t)$，则
+\[
+ (k+\kappa-m\nu^2)^2-\kappa^2=0.
+\]
+\item 取 $q_+=(x_1+x_2)/\sqrt2$、$q_-=(x_1-x_2)/\sqrt2$；代入得
+\[
+ L=\frac{m}{2}(\dot q_+^2-\nu_+^2q_+^2)+\frac{m}{2}(\dot q_-^2-\nu_-^2q_-^2),
+ \qquad \nu_+=\sqrt{\frac{k}{m}},\quad\nu_-=\sqrt{\frac{k+2\kappa}{m}}.
+\]
+同相、反相模态分别沿 $(1,1)^{\mathsf T}/\sqrt2$、$(1,-1)^{\mathsf T}/\sqrt2$。每个模态能量
+$E_\pm=m(\dot q_\pm^2+\nu_\pm^2q_\pm^2)/2$ 独立守恒。
+\item 初值给出 $q_\pm(0)=A/\sqrt2$，故
+\[
+ x_1=\frac{A}{2}(\cos\nu_+t+\cos\nu_-t),\qquad
+ x_2=\frac{A}{2}(\cos\nu_+t-\cos\nu_-t).
+\]
+定义 $\bar\nu=(\nu_-+\nu_+)/2$、$\Delta=\nu_--\nu_+>0$，等价地
+$x_1=A\cos\bar\nu t\cos(\Delta t/2)$、$x_2=A\sin\bar\nu t\sin(\Delta t/2)$。
+\item 展开根号，$\Delta=\nu_+\kappa/k+O[\nu_+(\kappa/k)^2]$，所以包络变化远慢于 $\bar\nu$。定义两个端弹簧及对应质点的能量 $\mathcal{E}_i=(m\dot x_i^2+kx_i^2)/2$，在
+$1/\bar\nu\ll\delta t\ll1/\Delta$ 的时间窗内平均快振动，忽略包络导数和频率的相对 $O(\kappa/k)$ 修正，得到
+\[
+ \langle\mathcal{E}_1\rangle=\frac{kA^2}{2}\cos^2\frac{\Delta t}{2}
+ +O(\kappa A^2),\qquad
+ \langle\mathcal{E}_2\rangle=\frac{kA^2}{2}\sin^2\frac{\Delta t}{2}
+ +O(\kappa A^2).
+\]
+首次近乎全部转移的时间为 $t_{\mathrm{tr}}=\pi/\Delta\simeq\pi k/(\nu_+\kappa)$。
+精确总能量还含中间弹簧能量 $\kappa(x_2-x_1)^2/2$，初始值为 $(k+\kappa)A^2/2$；上述包络只给出弱耦合主导项；有限 $\kappa$ 时不保证在 $t_{\mathrm{tr}}$ 完全转移。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的质点在平面中心势
+\[
+ V(r)=-\frac{\alpha}{r}+\frac{\beta}{2r^2}
+\]
+中运动，其中 $\alpha>0$ 的单位为 $\mathrm{J\,m}$，$\beta$ 为任意实参数、单位为 $\mathrm{J\,m^2}$。取绕法向的角动量 $\ell>0$，能量为 $E$，定义 $D=\ell^2+m\beta$。
+\begin{enumerate}
+\item 求有效势；当 $D>0$ 时求圆轨道及其稳定性。
+\item 以 $u=1/r$ 推导轨道方程，求 $D>0$ 的一般轨道。
+\item 给出偏心参数与能量的关系、允许的束缚能量区间，以及相邻近心点角距；说明进动方向和非束缚分支。
+\item 当 $D\le0$ 时，是否存在离心屏障和稳定圆轨道？向内的可达运动是否在有限时间到达 $r=0$？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 径向能量式为
+\[
+ E=\frac{m}{2}\dot r^2+U(r),\qquad U(r)=\frac{D}{2mr^2}-\frac{\alpha}{r}.
+\]
+$D>0$ 时 $U'(r_c)=0$ 给出 $r_c=D/(m\alpha)$；
+$U''(r_c)=\alpha/r_c^3>0$，故圆轨道稳定，最低能量为 $E_c=-m\alpha^2/(2D)$。
+\item 由 $\dot\varphi=\ell/(mr^2)$ 得 $\dot r=-(\ell/m)u'$，撇号表示对 $\varphi$ 求导。代入径向牛顿方程，得到
+\[
+ u''+\frac{D}{\ell^2}u=\frac{m\alpha}{\ell^2}.
+\]
+以近心点为 $\varphi=0$，设 $\gamma=\sqrt D/\ell>0$，解为
+\[
+ u(\varphi)=\frac{m\alpha}{D}[1+e\cos(\gamma\varphi)],\qquad e\ge0.
+\]
+物理轨道只取右端为正的区间。
+\item 将 $\dot r=-(\ell/m)u'$ 代回能量式，三角平方项合并为常数，得
+\[
+ E=\frac{m\alpha^2}{2D}(e^2-1),\qquad
+ e^2=1+\frac{2ED}{m\alpha^2}.
+\]
+束缚轨道满足 $E_c\le E<0$；等号为圆，非圆束缚轨道有 $0<e<1$。
+相邻近心点角距为 $2\pi/\gamma$，相对完整一周的进动量为
+\[
+ \Delta\varphi=2\pi\left(\frac{\ell}{\sqrt{\ell^2+m\beta}}-1\right).
+\]
+$\beta>0$ 时为退行，$-\ell^2/m<\beta<0$ 时为顺行；$\beta=0$ 恢复闭合 Kepler 椭圆。
+$E=0$ 对应 $e=1$、无穷远速率为零的临界逃逸；$E>0$ 对应 $e>1$、无穷远速率 $\sqrt{2E/m}$ 的散射。二者均只有一个有限的径向近心转向点，没有远心点。
+\item $D=0$ 时 $U=-\alpha/r$；$D<0$ 时 $U$ 的 $r^{-2}$ 项也为吸引项。两者在 $r>0$ 都严格单调上升，没有极小值，也没有内侧势垒。向内运动一旦进入允许区间便继续下落。
+到达原点所需时间由
+\[
+ t_{\mathrm{fall}}=\sqrt{\frac{m}{2}}\int_0^{r_i}\frac{\dd r}{\sqrt{E-U(r)}}
+\]
+决定，$r_i$ 是给定的可达初始半径。$D=0$ 时原点附近被积函数正比于 $r^{1/2}$，$D<0$ 时正比于 $r$，两者可积，因此在有限时间到达势的奇点。该理想模型不能规定穿过奇点后的继续运动；向外运动且 $E\ge0$ 的轨道则可逃逸。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无外力矩的轴对称刚体绕质心转动，主惯量为 $I_1=I_2=I>0$、$I_3=J>0$。随体右手主轴为 $\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3$，初始随体角速度分量为 $(u,v,w)$，三者单位均为 $\mathrm{s^{-1}}$。
+\begin{enumerate}
+\item 从惯性系角动量守恒推导随体系欧拉方程。
+\item 求随体角速度的完整时间解，包括 $I=J$ 与 $w=0$。
+\item 求角动量大小、动能及对称轴与固定角动量的夹角。
+\item 求对称轴在惯性系中的进动角速度，说明它与随体横向分量转动频率的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写 $\mathbf{L}=I\omega_1\mathbf{e}_1+I\omega_2\mathbf{e}_2+J\omega_3\mathbf{e}_3$。
+因 $\dot{\mathbf{e}}_i=\boldsymbol{\omega}\times\mathbf{e}_i$，惯性系导数为随体系分量导数加 $\boldsymbol{\omega}\times\mathbf{L}$。令其为零，逐分量得到
+\[
+ I\dot\omega_1=(I-J)\omega_2\omega_3,\quad
+ I\dot\omega_2=(J-I)\omega_3\omega_1,\quad J\dot\omega_3=0.
+\]
+\item 故 $\omega_3=w$。定义有符号频率 $\sigma=(J-I)w/I$，前两式合为
+$\dd(\omega_1+\ii\omega_2)/\dd t=\ii\sigma(\omega_1+\ii\omega_2)$，因此
+\[
+ \omega_1=u\cos\sigma t-v\sin\sigma t,\qquad
+ \omega_2=u\sin\sigma t+v\cos\sigma t,\qquad \omega_3=w.
+\]
+$\sigma=0$ 时直接给出三个分量均恒定，涵盖球形惯量和 $w=0$。
+\item 设 $L_0=|\mathbf{L}|$，则
+\[
+ L_0^2=I^2(u^2+v^2)+J^2w^2,\qquad
+ T=\frac{I}{2}(u^2+v^2)+\frac{J}{2}w^2.
+\]
+若 $L_0>0$，令 $\vartheta$ 为 $\mathbf{e}_3$ 与固定 $\mathbf{L}$ 的夹角，便有 $\cos\vartheta=Jw/L_0$，为常数。若 $L_0=0$，刚体静止，角动量方向和该夹角均无定义。
+\item 由 $\mathbf{L}=I\boldsymbol{\omega}+(J-I)w\mathbf{e}_3$，
+\[
+ \dot{\mathbf{e}}_3=\boldsymbol{\omega}\times\mathbf{e}_3
+ =\frac{\mathbf{L}}{I}\times\mathbf{e}_3.
+\]
+因此对称轴绕惯性系固定方向 $\mathbf{L}$ 匀速进动，角速度矢量为 $\mathbf{L}/I$，速率为 $L_0/I$。当 $\mathbf{e}_3\parallel\mathbf{L}$ 时轴本身不改变方向，进动方位角没有独立几何意义。
+$\sigma$ 描述角速度横向分量相对于转动的随体基的转动，$L_0/I$ 描述对称轴在惯性空间的转动，不能将两者互换；即使 $I=J$，一般仍有对称轴在空间的转动。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+长 $l>0$、摆球质量 $m>0$ 的理想单摆，其悬点按已给规律 $X(t)=A\cos\Omega t$ 水平运动，$A$ 为长度、$\Omega\ge0$。摆角 $\theta$ 从竖直向下朝右为正，重力加速度 $g>0$，无摩擦、无阻尼。
+\begin{enumerate}
+\item 从惯性系动能导出精确运动方程。
+\item 在线性近似下，由 $\theta(0)=\dot\theta(0)=0$ 求非共振解。
+\item 求共振解，并给出其小角度近似的时间适用范围。
+\item 定义相对悬点的摆动能量，求输入功率；解释无阻尼时为何不能丢弃自由振动项而只保留受迫项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 摆球坐标为 $(X+l\sin\theta,-l\cos\theta)$。代入动能后
+\[
+ L=\frac{ml^2}{2}\dot\theta^2+ml\dot X\cos\theta\dot\theta
+ +\frac{m}{2}\dot X^2+mgl\cos\theta.
+\]
+欧拉方程中的两项 $-ml\dot X\sin\theta\dot\theta$ 相消，得到
+\[
+ l\ddot\theta+g\sin\theta=-\ddot X\cos\theta.
+\]
+\item 令 $\omega_0=\sqrt{g/l}$。当 $|\theta|\ll1$ 时，
+$\ddot\theta+\omega_0^2\theta=A\Omega^2\cos\Omega t/l$。
+$\Omega\ne\omega_0$ 时，以一个余弦特解加自由解并代入初值得
+\[
+ \theta(t)=\frac{A\Omega^2}{l(\omega_0^2-\Omega^2)}
+ (\cos\Omega t-\cos\omega_0t).
+\]
+保证线性解振幅始终很小的充分条件是
+$2|A|\Omega^2/[l|\omega_0^2-\Omega^2|]\ll1$，但非线性相位误差仍可随时间积累。$\Omega=0$ 时悬点静止，解为零。
+\item 令 $\Omega\to\omega_0$，分子、分母同时取一阶展开，得
+\[
+ \theta(t)=\frac{A\omega_0}{2l}t\sin\omega_0t.
+\]
+令 $\varepsilon=|A|/l\ll1$。小角度要求 $\varepsilon\omega_0t\ll1$；在多周期尺度上还须控制累计误差。将线性解代入立方回复力，其共振分量为 $O[\omega_0^2\varepsilon^3(\omega_0t)^3]$，产生的解修正为 $O[\varepsilon^3(\omega_0t)^4]$。故相对于线性振幅，还需
+\[
+\varepsilon^2(\omega_0t)^3\ll1.
+\]
+振幅尚小时，非线性频移也可能先破坏线性共振增长律。
+\item 定义 $E_{\mathrm{rel}}=ml^2\dot\theta^2/2+mgl(1-\cos\theta)$。以精确方程消去 $\ddot\theta$，
+\[
+ \dot E_{\mathrm{rel}}=-ml\ddot X\cos\theta\dot\theta
+ =mlA\Omega^2\cos\Omega t\cos\theta\dot\theta.
+\]
+这是在随悬点平移的参考系中驱动力对摆动的功率；它不包含悬点平移所贡献的惯性系动能。
+无阻尼时自由解振幅不会衰减，且它负责满足初始条件。删去 $-\cos\omega_0t$ 项会使 $t=0$ 的摆角错误，也会丢掉近共振时的拍振。
+\end{enumerate}
+\end{solution}
+\end{question}

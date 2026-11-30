@@ -1,8 +1,7 @@
 \heading{数据结构与算法B-common-22春-期末}
-\textbf{一、选择题(30 分，每小题 2 分)}
 
 \begin{question}
-双向链表中的每个结点有两个引用域 \texttt{prev} 和 \texttt{next}，分别引用当前结点的前驱与后继。设 \texttt{p} 引用链表中的一个结点，\texttt{q} 引用一待插入结点，现要求在 \texttt{p} 前插入 \texttt{q}，正确的插入操作为(\quad)。
+双向链表中的每个结点有两个引用域 \texttt{prev} 和 \texttt{next}，分别引用当前结点的前驱与后继。设 $\texttt{p}$ 指向一个具有非空前驱的结点，\texttt{q} 引用一待插入结点，现要求在 \texttt{p} 前插入 \texttt{q}，正确的插入操作为\blank{}。
 \begin{choiceoptions}[1]
   \item \texttt{p.prev=q; q.next=p; p.prev.next=q; q.prev=p.prev;}
   \item \texttt{q.prev=p.prev; p.prev.next=q; q.next=p; p.prev=q.next;}
@@ -10,12 +9,12 @@
   \item \texttt{p.prev.next=q; q.next=p; q.prev=p.prev; p.prev=q;}
 \end{choiceoptions}
 \begin{solution}
-选 D。该操作先令原前驱指向 \texttt{q}，再令 \texttt{q} 指向 \texttt{p}，最后修正 \texttt{q.prev} 与 \texttt{p.prev}。
+选 D。设原前驱为 $r=\texttt{p.prev}$。插入后四条链接必须满足 $r.next=q$、$q.prev=r$、$q.next=p$、$p.prev=q$。选项 D 在最后一步才覆盖旧前驱引用，正确建立这四条链接；其余选项要么先覆盖旧前驱引用，要么把后继关系写错。
 \end{solution}
 \end{question}
 
 \begin{question}
-给定一个 $N$ 个相异元素构成的有序数列，设计递归算法实现二分查找。考察递归过程中栈的使用情况，该递归调用栈的最小容量应为(\quad)。
+在 $N\ge1$ 个互异元素的有序数列上递归二分查找。每次取中点，只对子区间非空时发起递归调用，最外层也计一个栈帧。保证任意查询不溢出的最小栈容量为\blank{}。
 \begin{choiceoptions}[2]
   \item $N$
   \item $N/2$
@@ -23,12 +22,17 @@
   \item $\lceil \log_2 (N+1)\rceil$
 \end{choiceoptions}
 \begin{solution}
-选 D。递归二分查找的最大递归深度等于判定树的高度，量级为 $\lceil\log_2(N+1)\rceil$。
+选 D。最坏情况下每次进入较大的非空子区间，其长度为 $\lfloor N/2\rfloor$，故
+\[
+D(1)=1,\qquad D(N)=1+D(\lfloor N/2\rfloor)\quad(N\ge2).
+\]
+连续减半至1需 $\lfloor\log_2N\rfloor$ 次，因此最小安全容量为
+$D(N)=\lfloor\log_2N\rfloor+1=\lceil\log_2(N+1)\rceil$。
 \end{solution}
 \end{question}
 
 \begin{question}
-数据结构有三个基本要素：逻辑结构、存储结构以及基于结构定义的行为(运算)。下列概念中，(\quad)属于存储结构。
+下列概念中，\blank{}属于存储结构。
 \begin{choiceoptions}[2]
   \item 线性表
   \item 链表
@@ -36,12 +40,12 @@
   \item 二叉树
 \end{choiceoptions}
 \begin{solution}
-选 B。链表是线性表的一种链式存储结构；其余选项通常指逻辑结构。
+选 B。线性表、字符串和二叉树描述的是数据元素之间的逻辑组织关系；链表则用结点和指针域实际保存这些关系，是一种链式存储结构。
 \end{solution}
 \end{question}
 
 \begin{question}
-采用数组 $Q[0..m-1]$ 实现循环队列，变量 \texttt{rear} 表示队尾元素的实际位置，添加结点时按 $\texttt{rear}=(\texttt{rear}+1)\%m$ 移动，变量 \texttt{length} 表示当前队列中的元素个数，则队首元素的实际位置是(\quad)。
+采用数组 $Q[0..m-1]$ 实现循环队列，变量 \texttt{rear} 表示队尾元素的实际位置，添加结点时按 $\texttt{rear}=(\texttt{rear}+1)\%m$ 移动，变量 \texttt{length} 表示当前队列中的元素个数，设 $1\le\texttt{length}\le m$，则队首元素的实际位置是\blank{}。
 \begin{choiceoptions}[1]
   \item $\texttt{rear}-\texttt{length}$
   \item $(1+\texttt{rear}+m-\texttt{length})\%m$
@@ -49,25 +53,30 @@
   \item $m-\texttt{length}$
 \end{choiceoptions}
 \begin{solution}
-选 B。队尾为最后一个元素，因此队首下标为 $\texttt{rear}-\texttt{length}+1$，取模后即选项 B。
+选 B。队列含 $\texttt{length}$ 个连续循环位置，队尾下标为 $\texttt{rear}$，从队首到队尾共跨越 $\texttt{length}-1$ 个位置。因此
+\[
+\texttt{front}=(\texttt{rear}-\texttt{length}+1)\bmod m
+=(1+\texttt{rear}+m-\texttt{length})\bmod m.
+\]
+这里加 $m$ 是为了使取模前的数非负。
 \end{solution}
 \end{question}
 
 \begin{question}
-给定一棵二叉树，若前序遍历序列与中序遍历序列相同，则该二叉树是(\quad)。
-\begin{choiceoptions}[2]
+非空二叉树的结点标识互异。下列哪项完整刻画了“前序遍历序列与中序遍历序列相同”的充要树形条件？\blank{}。
+\begin{choiceoptions}[1]
   \item 根结点无左子树的二叉树
   \item 根结点无右子树的二叉树
   \item 只有根结点的二叉树或非叶子结点只有左子树的二叉树
   \item 只有根结点的二叉树或非叶子结点只有右子树的二叉树
 \end{choiceoptions}
 \begin{solution}
-选 D。若每个非叶结点都无左子树，则前序和中序都按“根、右子树”访问；反之若某结点有左子树，则中序会先访问其左子树，与前序不同。
+选 D。若前序与中序完全相同，前序第一个结点是根，中序第一个结点也是根，因此根的左子树必须为空。删除根后，剩余部分仍须满足前序与中序相同；对右子树重复这一论证，可知每个非叶结点都没有左孩子，整棵树只能是右单链。反过来，右单链的前序和中序都按根到叶的顺序输出，二者相同。
 \end{solution}
 \end{question}
 
 \begin{question}
-用 Huffman 算法构造最优二叉编码树，待编码字符权值为 $\{3,4,5,6,8,9,11,12\}$，该树的带权外部路径长度为(\quad)。
+用 Huffman 算法构造最优二叉编码树，待编码字符权值为 $\{3,4,5,6,8,9,11,12\}$，以字符权值乘叶深度后求和，得到带权外部路径长度 $WPL$（根深度为零），其值为\blank{}。
 \begin{choiceoptions}[2]
   \item $58$
   \item $169$
@@ -75,12 +84,22 @@
   \item $182$
 \end{choiceoptions}
 \begin{solution}
-选 B。依次合并 $3,4$；$5,6$；$7,8$；$9,11$；$11,12$；$15,20$；$23,35$，合并权值和为 $7+11+15+20+23+35+58=169$。
+选 B。Huffman 算法每次取当前权值最小的两棵树合并，合并序列为
+\[
+3+4=7,\quad5+6=11,\quad7+8=15,\quad9+11=20,
+\]
+\[
+11+12=23,\quad15+20=35,\quad23+35=58.
+\]
+每次合并产生的新结点权值，恰等于该次合并使所有叶结点深度增加 $1$ 所增加的 WPL。因此
+\[
+WPL=7+11+15+20+23+35+58=\boxed{169}.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-若需要对存储开销约 $1\mathrm{GB}$ 的数据排序，而当前可用 RAM 只有 $100\mathrm{MB}$，最适合的排序算法是(\quad)。
+若需要对存储开销约 $1\mathrm{GB}$ 的数据排序，而当前可用随机存取内存（RAM）只有 $100\mathrm{MB}$，最适合的排序算法是\blank{}。
 \begin{choiceoptions}[2]
   \item 堆排序
   \item 归并排序
@@ -88,20 +107,30 @@
   \item 插入排序
 \end{choiceoptions}
 \begin{solution}
-选 B。外部排序常采用多路归并思想，适合数据量显著大于内存容量的情形。
+选 B。外部归并排序先把能装入内存的数据块排成有序段，再以多路归并顺序读写这些段，适合数据量超过可用内存的情形。
 \end{solution}
 \end{question}
 
 \begin{question}
-一个无向图 $G$ 含有 $18$ 条边，其中度数为 $4$ 的顶点有 $3$ 个，度数为 $3$ 的顶点有 $4$ 个，其他顶点的度数均小于 $3$，则 $G$ 的顶点数至少为(\quad)。
-\begin{choiceoptions}[1]
+一个简单无向图 $G$ 含有 $18$ 条边，其中度数为 $4$ 的顶点有 $3$ 个，度数为 $3$ 的顶点有 $4$ 个，其他顶点的度数均小于 $3$，则 $G$ 的顶点数至少为\blank{}。
+\begin{choiceoptions}[2]
   \item $10$
   \item $11$
   \item $13$
   \item $15$
 \end{choiceoptions}
 \begin{solution}
-选 C。总度数为 $2|E|=36$。已知顶点贡献度数 $3\cdot4+4\cdot3=24$，还差 $12$；其余顶点度数均至多为 $2$，至少还需 $6$ 个顶点，所以总顶点数至少为 $3+4+6=13$。
+选 C。记顶点集为 $V$、边集为 $E$。每条边贡献两个端点度数，故所有顶点度数之和为 $2|E|=36$。已知三个四度顶点和四个三度顶点贡献
+\[
+3\times4+4\times3=24.
+\]
+设其余顶点数为 $r$。它们的度均不超过 $2$，故 $12\le2r$，即 $r\ge6$，从而 $|V|\ge7+6=13$。
+
+该下界可以达到：取顶点 $0,1,\ldots,12$ 的 $13$ 环，再加五条弦
+\[
+(0,2),(0,3),(1,4),(1,5),(2,6).
+\]
+此时顶点 $0,1,2$ 的度为 $4$，顶点 $3,4,5,6$ 的度为 $3$，其余六个顶点的度为 $2$；总边数为 $13+5=18$。因此最小顶点数确为 $13$。
 \end{solution}
 \end{question}
 
@@ -110,7 +139,7 @@
 \[
 \{(V_0,V_1),(V_0,V_4),(V_1,V_2),(V_1,V_3),(V_4,V_5),(V_5,V_6)\}.
 \]
-则下列哪条边不可能出现在 $G$ 中？(\quad)
+则下列哪条边不可能出现在 $G$ 中？\blank{}
 \begin{choiceoptions}[2]
   \item $(V_0,V_2)$
   \item $(V_4,V_6)$
@@ -118,14 +147,14 @@
   \item $(V_0,V_6)$
 \end{choiceoptions}
 \begin{solution}
-选 C。无向图 DFS 中非树边只能连接祖先与后代。$(V_4,V_3)$ 位于 DFS 树的两个不同分支之间，不可能作为非树边出现。
+选 C。$V_3,V_4$ 位于给定 DFS 树的不同子树。若二者有边，先被遍历的一端会在回溯前发现另一端，使两者归入同一子树，与题给树边矛盾。
 \end{solution}
 \end{question}
 
 \begin{question}
-已知有向图 $G$ 的邻接边表如下图所示，
+已知有向图 $G$ 的邻接边表如下图所示，$\varnothing$ 表示空链接。
 \begin{center}
-\begin{tikzpicture}[x=8mm,y=8mm,every node/.style={font=\small,inner sep=1pt}]
+\begin{tikzpicture}[x=12mm,y=12mm,every node/.style={font=\FigureFont,inner sep=1pt}]
 % header vertex boxes
 \foreach \i/\v in {0/$V_0$,1/$V_1$,2/$V_2$,3/$V_3$,4/$V_4$}{
   \draw (0,-\i) rectangle (1,-\i-0.55);
@@ -136,25 +165,25 @@
 \draw (1.65,0) rectangle (2.55,-0.55); \node at (2.1,-0.275) {1};
 \draw[->] (2.55,-0.275) -- (3.2,-0.275);
 \draw (3.2,0) rectangle (4.1,-0.55); \node at (3.65,-0.275) {3};
-\draw (4.1,0) rectangle (4.55,-0.55); \node at (4.325,-0.275) {$\wedge$};
+\draw (4.1,0) rectangle (4.55,-0.55); \node at (4.325,-0.275) {$\varnothing$};
 % V1: 0 -> 2 -> null
 \draw (1.65,-1) rectangle (2.55,-1.55); \node at (2.1,-1.275) {0};
 \draw[->] (2.55,-1.275) -- (3.2,-1.275);
 \draw (3.2,-1) rectangle (4.1,-1.55); \node at (3.65,-1.275) {2};
-\draw (4.1,-1) rectangle (4.55,-1.55); \node at (4.325,-1.275) {$\wedge$};
+\draw (4.1,-1) rectangle (4.55,-1.55); \node at (4.325,-1.275) {$\varnothing$};
 % V2 null
-\node at (1.45,-2.275) {$\wedge$};
+\node at (2.1,-2.275) {$\varnothing$};
 % V3: 2 -> 4 -> null
 \draw (1.65,-3) rectangle (2.55,-3.55); \node at (2.1,-3.275) {2};
 \draw[->] (2.55,-3.275) -- (3.2,-3.275);
 \draw (3.2,-3) rectangle (4.1,-3.55); \node at (3.65,-3.275) {4};
-\draw (4.1,-3) rectangle (4.55,-3.55); \node at (4.325,-3.275) {$\wedge$};
+\draw (4.1,-3) rectangle (4.55,-3.55); \node at (4.325,-3.275) {$\varnothing$};
 % V4: 1 -> null
 \draw (1.65,-4) rectangle (2.55,-4.55); \node at (2.1,-4.275) {1};
-\draw (2.55,-4) rectangle (3.0,-4.55); \node at (2.775,-4.275) {$\wedge$};
+\draw (2.55,-4) rectangle (3.0,-4.55); \node at (2.775,-4.275) {$\varnothing$};
 \end{tikzpicture}
 \end{center}
-从 $V_0$ 出发进行深度优先周游，得到的 DFS 结点序列为(\quad)。
+从 $V_0$ 出发，按各邻接链从左至右的顺序作深度优先遍历，得到的结点序列为\blank{}。
 \begin{choiceoptions}[2]
   \item $V_0,V_1,V_4,V_3,V_2$
   \item $V_0,V_1,V_2,V_3,V_4$
@@ -162,12 +191,12 @@
   \item $V_0,V_2,V_1,V_3,V_4$
 \end{choiceoptions}
 \begin{solution}
-选 B。按邻接表顺序访问：$V_0\to V_1\to V_2$，回溯后由 $V_0\to V_3\to V_4$，故序列为 $V_0,V_1,V_2,V_3,V_4$。
+选 B。先沿 $V_0\to V_1\to V_2$ 访问；回溯到 $V_0$ 后，再沿 $V_0\to V_3\to V_4$ 访问，序列为 $V_0,V_1,V_2,V_3,V_4$。
 \end{solution}
 \end{question}
 
 \begin{question}
-若按排序的稳定性对排序算法分类，下列算法中不稳定的是(\quad)。
+若按排序的稳定性对排序算法分类，下列算法中不稳定的是\blank{}。
 \begin{choiceoptions}[2]
   \item 冒泡排序
   \item 归并排序
@@ -175,12 +204,12 @@
   \item 希尔排序
 \end{choiceoptions}
 \begin{solution}
-选 D。希尔排序可能使相同关键码的元素跨间隔交换，通常不稳定。
+选 D。例如对 $(2_a,2_b,1)$ 取增量2，先得到 $(1,2_b,2_a)$；再作增量1的稳定插入，两个等值记录仍为 $2_b,2_a$，相对次序已改变。
 \end{solution}
 \end{question}
 
 \begin{question}
-下列哪组排序算法的最好情况下时间复杂度的大 $O$ 表示相同？(\quad)
+对 $n$ 个互异关键字采用以下实现：冒泡排序带提前结束标志；堆排序删除堆顶时，先把根处的空位沿较大孩子一路下移到叶，再把原末元素从该位置向上插入，恢复最大堆。其余算法采用通常的比较排序实现。下列哪组算法的最好情况紧确渐近阶相同？\blank{}
 \begin{choiceoptions}[2]
   \item 快速排序和堆排序
   \item 归并排序和插入排序
@@ -188,12 +217,13 @@
   \item 堆排序和冒泡排序
 \end{choiceoptions}
 \begin{solution}
-选 A。快速排序最好为 $O(n\log n)$，堆排序各情形均为 $O(n\log n)$。
+选 A。快排最好时近似均分，$T(n)=2T(n/2)+\Theta(n)$，故为 $\Theta(n\log n)$。
+题定堆排序每次把空位下移到叶；大小为 $m$ 的完全二叉堆，其叶深度为 $\Theta(\log m)$，故一次取顶必需 $\Theta(\log m)$ 时间。前 $n/2$ 次已需 $\Omega(n\log n)$，全部操作又有 $O(n\log n)$ 上界，所以最好情形同为 $\Theta(n\log n)$。
 \end{solution}
 \end{question}
 
 \begin{question}
-设结点 $X$ 和 $Y$ 是二叉树中任意两个结点。若在该树的先根周游序列中 $X$ 出现在 $Y$ 之前，而在其后根周游序列中 $X$ 出现在 $Y$ 之后，则 $X$ 与 $Y$ 的关系是(\quad)。
+设结点 $X$ 和 $Y$ 是二叉树中任意两个结点。若在该树的先根周游序列中 $X$ 出现在 $Y$ 之前，而在其后根周游序列中 $X$ 出现在 $Y$ 之后，则 $X$ 与 $Y$ 的关系是\blank{}。
 \begin{choiceoptions}[1]
   \item $X$ 是 $Y$ 的左兄弟
   \item $X$ 是 $Y$ 的右兄弟
@@ -201,50 +231,51 @@
   \item $X$ 是 $Y$ 的后裔
 \end{choiceoptions}
 \begin{solution}
-选 C。祖先结点在前序中先于后代访问，在后序中后于后代访问。
+选 C。$Y$ 若为 $X$ 的祖先，则先序中应先访问 $Y$，矛盾；若二者互非祖先，则位于最近公共祖先的不同子树，先序和后序相对次序相同，也矛盾。因此 $X$ 必为 $Y$ 的祖先。
 \end{solution}
 \end{question}
 
 \begin{question}
-森林 $F$ 中每个结点的子结点数均不超过 $2$。若森林 $F$ 中叶子结点总数为 $L$，度数为 $2$ 的结点总数为 $N$，则森林 $F$ 中树的个数为(\quad)。
-\begin{choiceoptions}[1]
+森林 $F$ 中每个结点的子结点数均不超过 $2$。若森林 $F$ 中叶子结点总数为 $L$，度数为 $2$ 的结点总数为 $N$，则森林 $F$ 中树的个数为\blank{}。
+\begin{choiceoptions}[2]
   \item $L-N-1$
   \item 无法确定
   \item $L-N$
   \item $N-L$
 \end{choiceoptions}
 \begin{solution}
-选 C。设度为 $1$ 的结点数为 $N_1$，树的棵数为 $t$。边数为 $L+N_1+N-t$，也等于 $N_1+2N$，所以 $t=L-N$。
+选 C。记度为1的结点数为 $N_1$、树数为 $t$。边数既等于孩子数之和，又等于总结点数减 $t$，故
+\[
+N_1+2N=L+N_1+N-t,\qquad t=L-N.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-回溯法是一类广泛使用的算法，下列叙述中不正确的是(\quad)。
-\begin{choiceoptions}[2]
+关于回溯法，下列叙述中不正确的是\blank{}。
+\begin{choiceoptions}[1]
   \item 回溯法可以系统地搜索一个问题的所有解或者任意解
   \item 回溯法是一种既具系统性又具跳跃性的搜索算法
   \item 回溯算法需要借助队列数据结构来保存从根结点到当前扩展结点的路径
   \item 回溯法在生成解空间的任一结点时，先判断当前结点是否可能包含问题的有效解；若肯定不包含，则跳过对该结点为根的子树的搜索，逐层向祖先结点回溯
 \end{choiceoptions}
 \begin{solution}
-选 C。回溯通常借助递归栈或显式栈保存路径，而不是队列。
+选 C。回溯须先退回最近尚有未探索分支的祖先，按后进先出保存当前路径，因此使用递归调用栈或显式栈。
 \end{solution}
 \end{question}
 
 
-\textbf{二、判断题(10 分，每小题 1 分；对填 Y，错填 N)}
-
 \begin{question}
-对任意一个连通的、无环的无向图，从图中移除任何一条边得到的图均不连通。(\quad)
+对任意一个连通的、无环的无向图，从图中移除任何一条边得到的图均不连通。\blank{}
 \begin{solution}
-答案：Y。连通且无环的无向图就是树。树中任意一条边都是桥，删除任何一条边都会把原来的树分成两个连通分量，因此所得图不再连通。
+正确。连通且无环的无向图就是树。删除边 $(u,v)$ 后，若两端仍可由另一条路径连通，则该路径与原边构成环，与题设无环矛盾。因此删除任意边都会把树分成两个连通分量。
 \end{solution}
 \end{question}
 
 \begin{question}
-给定二叉树，前序周游序列为 \texttt{HGEDBFCA}、中序周游序列为 \texttt{EGBDHFAC} 时，其后序周游序列必为 \texttt{EBDGACFH}。(\quad)
+给定二叉树，前序周游序列为 \texttt{HGEDBFCA}、中序周游序列为 \texttt{EGBDHFAC} 时，其后序周游序列必为 \texttt{EBDGACFH}。\blank{}
 \begin{solution}
-答案：Y。前序第一个结点 $H$ 是根；中序序列以 $H$ 分成左子树 \texttt{EGBD} 和右子树 \texttt{FAC}。递归划分左子树可得后序 \texttt{EBDG}，右子树可得后序 \texttt{ACF}，最后访问根 $H$，合并为 \texttt{EBDGACFH}。
+正确。前序第一个结点 $H$ 是根；中序序列以 $H$ 分成左子树 \texttt{EGBD} 和右子树 \texttt{FAC}。递归划分左子树可得后序 \texttt{EBDG}，右子树可得后序 \texttt{ACF}，最后访问根 $H$，合并为 \texttt{EBDGACFH}。
 \end{solution}
 \end{question}
 
@@ -252,181 +283,177 @@
 对结点值在 $1$ 到 $1000$ 之间的二叉搜索树查找 $363$，以下三个序列皆可能为查找路径：
 \[
 \begin{array}{@{}l@{}}
-\text{A}.\ 2,252,401,398,330,344,397,363;\\
-\text{B}.\ 925,202,911,240,912,245,363;\\
-\text{C}.\ 935,278,347,621,299,392,358,363.
+2,252,401,398,330,344,397,363;\\
+925,202,911,240,912,245,363;\\
+935,278,347,621,299,392,358,363.
 \end{array}
 \]
-(\quad)
+\blank{}
 \begin{solution}
-答案：N。二叉搜索树查找路径必须满足逐步收缩的区间约束：若当前结点大于 $363$，下一步只能进入左子树，上界随之变小；若当前结点小于 $363$，下一步只能进入右子树，下界随之变大。序列 A 满足区间约束；序列 B 中，访问 $911$ 后若目标 $363$ 位于其左子树，则后续结点必须小于 $911$，但下一步出现 $912$，矛盾；序列 C 中，访问 $347$ 后目标位于其右子树，后续结点必须大于 $347$，但之后出现 $299$，矛盾。因此不能说“三个序列皆可能”。
+错误。第一个序列满足逐步收缩的查找区间；第二个序列在访问 $911$ 后的左子树中出现 $912$，违反上界；第三个序列在访问 $347$ 后的右子树中出现 $299$，违反下界。
 \end{solution}
 \end{question}
 
 \begin{question}
-构建一个含 $N$ 个结点的(二叉)最小值堆，建堆时间复杂度的大 $O$ 表示为 $O(N\log N)$。(\quad)
+使用 Floyd 自底向上方法构建 $N$ 个结点的二叉最小堆，其运行时间属于 $O(N\log N)$。\blank{}
 \begin{solution}
-答案：N。若采用自底向上的筛选建堆方法(常称 Floyd 建堆)，从最后一个非叶子结点开始下滤调整，整体时间复杂度为 $O(N)$。$O(N\log N)$ 是逐个插入建堆的一种上界，不是通常“建堆”算法的紧确复杂度。
+正确。Floyd 建堆的紧确时间为 $\Theta(N)$。对 $N\ge2$，$N\le N\log_2N$，所以 $O(N)\subset O(N\log N)$，题中的上界合法，只是不紧。
 \end{solution}
 \end{question}
 
 \begin{question}
-队列是动态集合，其定义的出队列操作所移除的元素总是在集合中存在时间最长的元素。(\quad)
+先进先出队列是动态集合，其定义的出队列操作所移除的元素总是在集合中存在时间最长的元素。\blank{}
 \begin{solution}
-答案：Y。队列遵循先进先出(FIFO)原则，最早进入队列且尚未出队的元素会最先被删除。因此出队操作删除的是当前队列中等待时间最长的元素。
+正确。先进先出保证最早入队且尚未出队的元素先被移除，即删除当前等待时间最长者。
 \end{solution}
 \end{question}
 
 \begin{question}
-任一有向图的拓扑序列既可以通过深度优先搜索求解，也可以通过宽度优先搜索求解。(\quad)
+任一有向图的拓扑序列既可以通过深度优先搜索求解，也可以通过宽度优先搜索求解。\blank{}
 \begin{solution}
-答案：Y。拓扑排序可用 DFS：按完成时间逆序输出；也可用 BFS 思想的 Kahn 算法：反复选取入度为 $0$ 的顶点并删除其出边。两类方法都能求有向无环图的拓扑序列。
+错误。有向环上的先后约束无法排成拓扑序，故须先假设图为有向无环图。此时可用 DFS 完成时间逆序或维护入度的 Kahn 算法；普通 BFS 并不保证得到拓扑序。
 \end{solution}
 \end{question}
 
 \begin{question}
-对任一连通无向图 $G$，其中 $E$ 是权值最小的边，那么 $E$ 必然属于任何一个最小生成树。(\quad)
+对任一连通无向图 $G$，其中 $E$ 是权值最小的边，那么 $E$ 必然属于任何一个最小生成树。\blank{}
 \begin{solution}
-答案：N。若权值最小的边不唯一，某一条最小权边未必出现在所有最小生成树中。例如一个三角形三条边权相同，任取两条即可构成最小生成树，第三条最小权边就不在该生成树中。若额外说明“唯一最小边”，结论才成立。
+错误。取三条边权均为1的三角形，任意两条边都构成最小生成树；因此任一最轻边都可被某棵最小生成树排除。
 \end{solution}
 \end{question}
 
 \begin{question}
-对一个包含负权值边的图，Dijkstra 算法总能够给出最短路径问题的正确答案。(\quad)
+对一个包含负权值边的图，Dijkstra 算法总能够给出最短路径问题的正确答案。\blank{}
 \begin{solution}
-答案：N。Dijkstra 算法依赖“当前最小暂定距离一旦选定就不会再被改小”的性质，该性质要求边权非负。存在负权边时，已经确定的顶点距离可能通过之后的负边再次变小，因此算法不保证正确。
+错误。取三条有向边 $s\to a$、$s\to b$、$b\to a$，权重分别为 $1,2,-2$。
+标准 Dijkstra 先以距离 $1$ 永久确定 $a$；但路径 $s\to b\to a$ 长为 $0$，得到的结果错误。
+此图没有环，故错误不依赖负环。
 \end{solution}
 \end{question}
 
 \begin{question}
-分治算法通常将原问题分解为几个规模较小但类似于原问题的子问题，递归求解这些子问题，然后再合并子问题的解来建立原问题的解。(\quad)
+分治算法通常将原问题分解为几个规模较小但类似于原问题的子问题，递归求解这些子问题，然后再合并子问题的解来建立原问题的解。\blank{}
 \begin{solution}
-答案：Y。这正是分治法的基本框架：分解、递归求解、合并。归并排序就是典型例子，它先把序列分成较小子序列，分别排序，再把有序子序列合并。
+正确。题述正是分治的分解、递归求解和合并三个步骤。
 \end{solution}
 \end{question}
 
 \begin{question}
-考察某个具体问题是否适合应用动态规划算法，必须判定它是否具有最优子结构性质。(\quad)
+对最优化问题使用动态规划，若准备通过子问题的最优值组合得到全局最优值，就必须证明所选状态和递推具有最优子结构。\blank{}
 \begin{solution}
-答案：Y。动态规划要求原问题的最优解能够由子问题的最优解组合而来，这称为最优子结构。若不具备该性质，就不能直接通过保存并组合子问题最优解来保证原问题最优。
-\end{solution}
-\end{question}
-
-\textbf{三、填空题(20 分，每题 2 分)}
-
-\begin{question}
-目标串长为 $n$、模式串长为 $m$，朴素模式匹配算法中字符最多比较次数为 \blank。
-\begin{solution}
-答案：$(n-m+1)m$，数量级为 $O(nm)$。朴素匹配最多要尝试 $n-m+1$ 个起始位置；在最坏情况下，每个起始位置都比较到模式串最后一个字符才失败或成功，因此最多比较 $(n-m+1)m$ 次。
+正确。必须证明全局最优解在相关子问题上的组成部分也能由相应子问题最优解替代，否则“只保留每个状态的最优值”可能丢失全局最优方案。这个要求针对题干中的最优化递推；状态还必须包含影响未来决策的全部必要信息。
 \end{solution}
 \end{question}
 
 \begin{question}
-一棵含 $n$ 个结点的树中，只有度为 $k$ 的分支结点和度为 $0$ 的终端结点，则终端结点数为 \blank。
+目标串长为 $n\ge0$，模式串长为 $m\ge0$。朴素匹配逐一检查能容纳完整模式的起点，空模式直接匹配且不比较字符。字符比较次数的最大值为 \blank。
 \begin{solution}
-答案：$\dfrac{(k-1)n+1}{k}$。设度为 $k$ 的分支结点数为 $x$，终端结点数为 $n_0$，则 $x+n_0=n$。树的边数为 $n-1$，又等于所有结点度数之和 $kx$，所以 $kx=n-1$，$x=(n-1)/k$，从而 $n_0=n-(n-1)/k=\dfrac{(k-1)n+1}{k}$。
+当 $1\le m\le n$ 时，最坏比较次数为 $(n-m+1)m$：取文本为 $n$ 个 $0$，模式为 $m-1$ 个 $0$ 后接 $1$，每次对齐均在最后一个字符失配。若 $m>n$，没有候选起点，比较次数为 $0$。当 $m=0$ 时，按题给规则比较次数为 0。
 \end{solution}
 \end{question}
 
 \begin{question}
-对关键码序列 $\{46,70,56,38,40,80\}$ 作快速排序，以第一个记录为基准的一次划分结果为 \blank。
+一棵非空树有 $n$ 个结点，每个分支结点恰有 $k\ge1$ 个孩子，则终端结点数为 \blank。
 \begin{solution}
-答案：$40,38,46,56,70,80$。以 $46$ 为基准，划分后所有小于 $46$ 的关键码应在其左侧，所有大于 $46$ 的关键码应在其右侧。按常见左右交替扫描的划分过程，可得到 $40,38,46,56,70,80$。
+设分支结点数为 $x$、终端结点数为 $n_0$。由 $x+n_0=n$，且每个分支结点恰有 $k$ 个孩子，树的边数既为 $n-1$，又为 $kx$，所以
+\[
+x=\frac{n-1}{k},\qquad
+n_0=n-x=\frac{(k-1)n+1}{k}.
+\]
+
 \end{solution}
 \end{question}
 
 \begin{question}
-长度为 $3$ 的顺序表中，查找第一个、第二个、第三个元素的概率分别为 $1/2,1/4,1/8$。若剩余概率理解为查找失败且失败需比较 $3$ 次，则平均比较次数为 \blank。
+对关键码序列 $\{46,70,56,38,40,80\}$ 作快速排序，保存首元素作枢轴，采用左右交替填空法：先从右向左找小于枢轴者填左空位，再从左向右找大于枢轴者填右空位，指针相遇时填回枢轴。一次划分结果为 \blank。
 \begin{solution}
-答案：$\dfrac{7}{4}$。查找成功时，三个位置的比较次数分别为 $1,2,3$；成功概率总和为 $1/2+1/4+1/8=7/8$，剩余失败概率为 $1/8$，失败需比较 $3$ 次。因此平均比较次数为 $1\cdot\frac12+2\cdot\frac14+3\cdot\frac18+3\cdot\frac18=\frac74$。
+保存枢轴 $46$，依次以 $40$ 填左空位、$70$ 填右空位，再移动 $38,56$，最后填回枢轴，得到 $40,38,46,56,70,80$。
+\end{solution}
+\end{question}
+
+\begin{question}
+长度为 $3$ 的顺序表中，查找第一个、第二个、第三个元素的概率分别为 $1/2,1/4,1/8$。失败概率为 $1/8$，失败时比较全部 $3$ 个元素，则平均比较次数为 \blank。
+\begin{solution}
+三个成功位置与失败的比较次数分别为 $1,2,3,3$，故平均比较次数为
+\[
+1\cdot\frac{1}{2}+2\cdot\frac{1}{4}+3\cdot\frac{1}{8}+3\cdot\frac{1}{8}=\frac{7}{4}.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
 关键码为 $\{19,14,23,1,68,20,84,27,55,11,10,79\}$，用链地址法和 $H(\mathrm{key})=\mathrm{key}\bmod 13$ 构造散列表，则地址为 $1$ 的链中有 \blank 个记录。
 \begin{solution}
-答案：$4$。逐个计算模 $13$ 的余数：$14\bmod13=1$，$1\bmod13=1$，$27\bmod13=1$，$79\bmod13=1$。其余关键码的余数不是 $1$，所以地址 $1$ 的链中共有 $4$ 个记录。
+关键码 $14,1,27,79$ 模13的余数均为1，其余关键码均不是，故该链有4个记录。
 \end{solution}
 \end{question}
 
 \begin{question}
-删除长度为 $n$ 的顺序表第 $i$ 个数据元素需要移动表中的 \blank 个数据元素。
+删除长度为 $n$ 的顺序表第 $i$ 个数据元素（位置从 1 开始，$1\le i\le n$）需要移动表中的 \blank 个数据元素。
 \begin{solution}
-答案：$n-i$。顺序表删除第 $i$ 个元素后，原来第 $i+1$ 到第 $n$ 个元素都要依次前移一位，共有 $n-i$ 个元素需要移动。
+原第 $i+1$ 至第 $n$ 个元素各向前移动一位，共 $n-i$ 个。
 \end{solution}
 \end{question}
 
 \begin{question}
-小根堆为 $[8,15,10,21,34,16,12]$，删除关键字 $8$ 并重新建堆时，关键字比较次数为 \blank。
+小根堆为 $[8,15,10,21,34,16,12]$，删除堆顶 8 后，以末元素补根并下滤；每层先比较两个孩子选较小者，再与待下滤关键字比较，只有一个孩子时直接比较。关键字比较次数为 \blank。
 \begin{solution}
-答案：$3$。删除堆顶 $8$ 后，用最后一个元素 $12$ 补到根，得到 $[12,15,10,21,34,16]$。先比较两个孩子 $15$ 和 $10$，再比较 $12$ 与较小孩子 $10$，交换后再比较 $12$ 与其孩子 $16$，共 $3$ 次关键字比较。
+删除堆顶 $8$ 后，用最后一个元素 $12$ 补到根，得到 $[12,15,10,21,34,16]$。先比较两个孩子 $15$ 和 $10$，再比较 $12$ 与较小孩子 $10$，交换后再比较 $12$ 与其孩子 $16$，共 $3$ 次关键字比较。
 \end{solution}
 \end{question}
 
 \begin{question}
 在广度优先遍历、拓扑排序、求最短路径三种算法中，可判断有向图是否有环的是 \blank。
 \begin{solution}
-答案：拓扑排序。有向图存在拓扑序列当且仅当它是有向无环图。若拓扑排序过程中仍有顶点未输出但不存在入度为 $0$ 的顶点，则说明图中存在有向环。
+拓扑排序。使用 Kahn 算法反复移去入度为零的顶点；若仍有顶点而无零入度顶点，则有环，若全部输出则无环。
 \end{solution}
 \end{question}
 
 \begin{question}
 $n\;(n\ge2)$ 个顶点的有向强连通图最少有 \blank 条边。
 \begin{solution}
-答案：$n$。要使每个顶点都能到达其他顶点，最少可以构成一个包含全部 $n$ 个顶点的有向环，此时有 $n$ 条有向边，并且任意两点互相可达。少于 $n$ 条边不可能让所有顶点都处在同一个强连通结构中。
+记边数为 $m$，顶点 $v$ 的出度为 $d^+(v)$。强连通有向图中每个顶点至少有一条出边，因此 $m=\sum_v d^+(v)\ge n$；由全部 $n$ 个顶点组成的有向环恰有 $n$ 条边且强连通，故此界能达到。
 \end{solution}
 \end{question}
 
 \begin{question}
-栈 $S_1$ 中操作数自栈底到栈顶为 $5,8,3,2$，栈 $S_2$ 中运算符自栈底到栈顶为 $*, -, /$，按题给函数调用三次后，若按整数除法计算，$S_1$ 栈顶为 \blank。
+栈 $S_1$ 中操作数自栈底到栈顶为 $5,8,3,2$，栈 $S_2$ 中运算符自栈底到栈顶为 $*, -, /$，每次弹出一个运算符，再依次弹出右、左操作数，将“左操作数 运算符 右操作数”的结果压回 $S_1$。连续执行三次，除法按整数商计算，$S_1$ 栈顶为 \blank。
 \begin{solution}
-答案：$35$。第一次弹出运算符 $/$，用栈顶两个操作数计算 $3/2=1$(整数除法)，$S_1$ 变为 $5,8,1$；第二次弹出 $-$，计算 $8-1=7$，$S_1$ 变为 $5,7$；第三次弹出 $*$，计算 $5\times7=35$，故最终栈顶为 $35$。
+第一次弹出运算符 $/$，用栈顶两个操作数计算 $3/2=1$(整数除法)，$S_1$ 变为 $5,8,1$；第二次弹出 $-$，计算 $8-1=7$，$S_1$ 变为 $5,7$；第三次弹出 $*$，计算 $5\times7=35$，故最终栈顶为 $35$。
 \end{solution}
 \end{question}
 
-\textbf{四、简答题(3 题，共 20 分)}
-\begin{question}[Dijkstra 算法]
-试用 Dijkstra 算法求题图中顶点 $1$ 到其余各顶点的最短路径，写出算法执行过程中各步状态。
+\begin{question}
+对下图从顶点 1 执行 Dijkstra 算法。
+\begin{enumerate}
+\item 写出每次确定顶点后的距离估计向量及确定次序。
+\item 给出从 1 到各其他顶点的一条最短路径。
+\end{enumerate}
 \begin{center}
-\begin{tikzpicture}[x=9mm,y=9mm,every node/.style={draw,circle,font=\small,minimum size=5mm,inner sep=0pt},>=stealth]
+\begin{tikzpicture}[x=15mm,y=17mm,every node/.style={draw,circle,font=\FigureFont,minimum size=8mm,inner sep=0pt},>=stealth]
 \node (v1) at (0,1) {1}; \node (v2) at (2,1) {2}; \node (v3) at (4,1) {3}; \node (v4) at (6,1) {4};
 \node (v5) at (0,0) {5}; \node (v6) at (2,0) {6}; \node (v7) at (4,0) {7}; \node (v8) at (6,0) {8};
-\draw[->] (v1) -- node[above,draw=none,fill=white] {30} (v2);
-\draw[->] (v1) -- node[left,draw=none,fill=white] {10} (v5);
-\draw[->] (v1) to[bend left=13] node[above,draw=none,fill=white] {60} (v4);
-\draw[->] (v5) -- node[above,draw=none,fill=white] {7} (v6);
-\draw[->] (v5) -- node[above left,draw=none,fill=white] {15} (v2);
-\draw[->] (v6) -- node[right,draw=none,fill=white] {3} (v2);
-\draw[->] (v2) -- node[above,draw=none,fill=white] {20} (v3);
-\draw[->] (v6) -- node[above,draw=none,fill=white] {8} (v7);
-\draw[->] (v6) -- node[above left,draw=none,fill=white] {16} (v3);
-\draw[->] (v7) -- node[right,draw=none,fill=white] {6} (v3);
-\draw[->] (v7) -- node[above,draw=none,fill=white] {10} (v8);
-\draw[->] (v7) -- node[above left,draw=none,fill=white] {3} (v4);
-\draw[->] (v3) -- node[above,draw=none,fill=white] {15} (v4);
-\draw[->] (v8) -- node[right,draw=none,fill=white] {6} (v4);
+\draw[->] (v1) -- node[above=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {30} (v2);
+\draw[->] (v1) -- node[left=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {10} (v5);
+\draw[->] (v1) to[bend left=30] node[above=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {60} (v4);
+\draw[->] (v5) -- node[above=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {7} (v6);
+\draw[->] (v5) -- node[above left=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {15} (v2);
+\draw[->] (v6) -- node[right=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {3} (v2);
+\draw[->] (v2) -- node[above=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {20} (v3);
+\draw[->] (v6) -- node[above=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {8} (v7);
+\draw[->] (v6) -- node[above left=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {16} (v3);
+\draw[->] (v7) -- node[right=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {6} (v3);
+\draw[->] (v7) -- node[above=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {10} (v8);
+\draw[->] (v7) -- node[above left=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {3} (v4);
+\draw[->] (v3) -- node[above=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {15} (v4);
+\draw[->] (v8) -- node[right=3pt,draw=none,fill=none,shape=rectangle,minimum size=0pt,inner sep=1pt] {6} (v4);
 \end{tikzpicture}
 \end{center}
-\begin{center}
-\footnotesize
-\begin{tabular}{c c c c c c c c c c}
-\toprule
-所选顶点 & $U$(已确定最短路径的顶点集合) & $T$(未确定最短路径的顶点集合) & $d_2$ & $d_3$ & $d_4$ & $d_5$ & $d_6$ & $d_7$ & $d_8$ \\
-\midrule
-初始 & $\{1\}$ & $\{2,3,4,5,6,7,8\}$ & 30 & $\infty$ & 60 & 10 & $\infty$ & $\infty$ & $\infty$ \\
- & & & & & & & & & \\
- & & & & & & & & & \\
- & & & & & & & & & \\
- & & & & & & & & & \\
- & & & & & & & & & \\
- & & & & & & & & & \\
- & & & & & & & & & \\
-\bottomrule
-\end{tabular}
-\end{center}
+
 
 \begin{solution}
-按题图边权，从顶点 $1$ 出发。用 $d(i)$ 表示当前从 $1$ 到 $i$ 的最短估计距离，$\infty$ 表示暂不可达。执行过程如下：
+\begin{enumerate}
+\item 按题图边权，从顶点 $1$ 出发。用 $d(i)$ 表示当前从 $1$ 到 $i$ 的最短估计距离，$\infty$ 表示暂不可达。执行过程如下：
 \begin{center}
 \begin{tabular}{c|c|ccccccc}
 \toprule
@@ -443,25 +470,24 @@ $n\;(n\ge2)$ 个顶点的有向强连通图最少有 \blank 条边。
 \bottomrule
 \end{tabular}
 \end{center}
-因此选点次序为 $1,5,6,2,7,4,3,8$，最短距离为
-\[
-(d_2,d_3,d_4,d_5,d_6,d_7,d_8)=(20,31,28,10,17,25,35).
-\]
-一组对应路径为：$1\to5\to6\to2$，$1\to5\to6\to7\to3$，$1\to5\to6\to7\to4$，$1\to5$，$1\to5\to6$，$1\to5\to6\to7$，$1\to5\to6\to7\to8$。
+确定次序为 $1,5,6,2,7,4,3,8$。
+\item 按目标顶点 2 至 8 的顺序，一组对应路径为：$1\to5\to6\to2$，$1\to5\to6\to7\to3$，$1\to5\to6\to7\to4$，$1\to5$，$1\to5\to6$，$1\to5\to6\to7$，$1\to5\to6\to7\to8$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[二叉搜索树]
-给定关键码集合 $\{18,73,5,10,68,99,27\}$。
+\begin{question}
+给定关键码集合 $C=\{18,73,5,10,68,99,27\}$，其列出次序也是第 (a) 问的插入次序。
 \begin{enumerate}
   \item 画出按记录顺序构造形成的二叉排序(搜索)树；
-  \item 画出删除关键码 $73$ 后的二叉排序树；
-  \item 画出对集合 $C$(未删除 $73$ 前)查询效率最高的最优二叉排序树，其中每个关键码被查询概率相等。
+  \item 用中序前驱替换的方法删除关键字 73，画出结果；
+  \item 画出对集合 $C$(未删除 $73$ 前)查询效率最高的最优二叉排序树，仅计成功查找，所有关键字被查询概率相等。
 \end{enumerate}
 \begin{solution}
-顺序插入得到：根为 $18$；左子树为 $5$，且 $5$ 的右孩子为 $10$；右子树根为 $73$，$73$ 的左孩子为 $68$、右孩子为 $99$，$68$ 的左孩子为 $27$。
+\begin{enumerate}
+\item 依次插入各关键码，得到下图。
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={draw,circle,font=\small,minimum size=6mm,inner sep=0pt}]
+\begin{tikzpicture}[x=1cm,y=1.25cm,every node/.style={draw,circle,font=\FigureFont,minimum size=8mm,inner sep=0pt}]
 \node (a18) at (0,0) {18};
 \node (a5) at (-2,-1) {5};
 \node (a73) at (2,-1) {73};
@@ -473,10 +499,9 @@ $n\;(n\ge2)$ 个顶点的有向强连通图最少有 \blank 条边。
   \draw (\u)--(\v);
 \end{tikzpicture}
 \end{center}
-
-删除 $73$ 时，可用其左子树最大结点 $68$ 替代，得到右子树根 $68$，其左孩子为 $27$、右孩子为 $99$。
+\item 用 $73$ 的中序前驱 $68$ 替代，再将原 $68$ 的孩子 $27$ 接入，得到下图。
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={draw,circle,font=\small,minimum size=6mm,inner sep=0pt}]
+\begin{tikzpicture}[x=1cm,y=1.25cm,every node/.style={draw,circle,font=\FigureFont,minimum size=8mm,inner sep=0pt}]
 \node (b18) at (0,0) {18};
 \node (b5) at (-2,-1) {5};
 \node (b68) at (2,-1) {68};
@@ -487,10 +512,9 @@ $n\;(n\ge2)$ 个顶点的有向强连通图最少有 \blank 条边。
   \draw (\u)--(\v);
 \end{tikzpicture}
 \end{center}
-
-若在原集合 $\{5,10,18,27,68,73,99\}$ 上等概率查找，最优二叉排序树可取中位数 $27$ 为根，左子树根为 $10$、右子树根为 $73$，叶结点为 $5,18,68,99$。这是高度尽量平衡的二叉搜索树，成功查找平均比较次数最小。
+\item 将7个关键码按中序排入前三层填满的二叉树，得到下图。
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={draw,circle,font=\small,minimum size=6mm,inner sep=0pt}]
+\begin{tikzpicture}[x=1cm,y=1.25cm,every node/.style={draw,circle,font=\FigureFont,minimum size=8mm,inner sep=0pt}]
 \node (c27) at (0,0) {27};
 \node (c10) at (-2,-1) {10};
 \node (c73) at (2,-1) {73};
@@ -501,14 +525,21 @@ $n\;(n\ge2)$ 个顶点的有向强连通图最少有 \blank 条边。
 \foreach \u/\v in {c27/c10,c27/c73,c10/c5,c10/c18,c73/c68,c73/c99}
   \draw (\u)--(\v);
 \end{tikzpicture}
-\end{center}
+\end{center}成功查找平均比较次数为 $(1+2\times2+4\times3)/7=17/7$。任一二叉树的前两层至多容纳 $1+2$ 个结点，余下至少四个的比较次数不小于 $3$，此树达到下界。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[奇偶交换排序]
-奇偶交换排序如下：第一趟对所有奇数 $i$ 比较 $a_i$ 与 $a_{i+1}$，必要时交换；第二趟对所有偶数 $i$ 比较 $a_i$ 与 $a_{i+1}$，必要时交换；如此交替，直到整个序列有序。对序列 $\{18,73,5,10,68,99,27,10\}$ 写出前 $4$ 趟结果，说明算法是否稳定，并给出正序、逆序输入时的比较次数和交换次数。
+\begin{question}
+下标从 1 开始。第一趟比较所有奇数 $i<n$ 的相邻对 $(a_i,a_{i+1})$，第二趟比较偶数 $i<n$ 的相邻对，之后交替。仅在前项严格大于后项时交换，连续两个不同奇偶性的趟均无交换时停止。
+\begin{enumerate}
+\item 对 $\{18,73,5,10,68,99,27,10\}$ 写出前四趟结果。
+\item 判断该算法是否稳定，并说明理由。
+\item 对 $n\ge2$ 个互异关键字，分别求正序、逆序输入的精确比较次数和交换次数。
+\end{enumerate}
 \begin{solution}
-前 $4$ 趟结果依次为
+\begin{enumerate}
+\item 前四趟结果为
 \[
 \begin{aligned}
 &18,73,5,10,68,99,10,27,\\
@@ -517,30 +548,27 @@ $n\;(n\ge2)$ 个顶点的有向强连通图最少有 \blank 条边。
 &5,10,18,10,73,27,68,99.
 \end{aligned}
 \]
-算法只在相邻元素逆序时交换，相等元素不交换，因此是稳定排序。
+\item 仅在相邻元素严格逆序时交换，相等元素不越过彼此，故稳定。
 
-若初始序列为正序，比较 $n-1$ 次，交换 $0$ 次。若初始序列为逆序，则每个逆序对最终都要通过一次相邻交换消去，交换次数为
+\item 按题给停止规则，正序输入的两个无交换趟合计比较 $n-1$ 次、交换 $0$ 次。
+对严格逆序输入，先把前 $n$ 趟的每个比较位置都当成交换：一个元素会逐趟朝同一端移动，到端点停一趟后折返，原下标 $i$ 最终到达 $n+1-i$，因而全序列变为正序。这 $n$ 趟的比较位置总数为 $n(n-1)/2$：$n$ 为奇数时每趟有 $(n-1)/2$ 对；$n$ 为偶数时每两个趟合计 $n-1$ 对。初始逆序对也恰有 $n(n-1)/2$ 个，而一次相邻交换只能使逆序数增减 $1$；既然最终逆序数为零，前述每次交换必都消去一个逆序对，故实际比较交换过程确实执行了所有这些交换。
+当 $n\ge3$ 时，前 $n$ 趟均有交换，之后再执行两个无交换趟，另比较 $n-1$ 次。$n=2$ 时依次执行一趟交换、一趟空扫描、一趟无交换，比较数为 $2$，也符合下式。故该实现的逆序比较次数为
 \[
-\frac{n(n-1)}{2}.
+\frac{n(n-1)}{2}+n-1,
 \]
-按题给停止条件，最后还需一轮无交换检查，比较次数为
-\[
-\frac{n(n-1)}{2}+n-1.
-\]
+交换次数为 $n(n-1)/2$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\textbf{五、算法填空(2 题，共 20 分)}
+\begin{question}
+填空完成程序：读入整数序列，用单链表存储，然后将该单链表原地逆置后输出。第一行给出 $n\ge0$；$n>0$ 时第二行恰含 $n$ 个整数。程序使用普通头引用 $\texttt{head}$，结点类型为 $\texttt{Node(data)}$。
 
-\begin{question}[单链表逆置]
-填空完成程序：读入整数序列，用单链表存储，然后将该单链表原地逆置后输出。下面程序使用普通头引用 \texttt{head}，链表结点定义为 \texttt{Node(data)}。
-
-\begin{pycode}
+\begin{pycode}[samepage=true]
 class Node:
     def __init__(self, data):
         self.data = data
         self.next = None
-
 
 def print_list(head):
     p = head
@@ -549,82 +577,115 @@ def print_list(head):
         p = p.next
     print()
 
-
 def reverse_list(head):
     if head is not None:
         p = head.next
-        head.next = __________                  # (1)
+        head.next = __________
         while p is not None:
             q = p
-            p = __________                      # (2)
-            q.next = __________                 # (3)
-            __________                          # (4)
+            p = __________
+            q.next = __________
+            __________
     return head
 
 n = int(input())
-a = list(map(int, input().split()))
-head = Node(a[0])
+a = list(map(int, input().split())) if n > 0 else []
+head = Node(a[0]) if n > 0 else None
 p = head
 for i in range(1, n):
-    p.next = __________                         # (5)
-    p = __________                              # (6)
+    p.next = __________
+    p = __________
 
 head = reverse_list(head)
 print_list(head)
 \end{pycode}
 \begin{solution}
-填空答案：(1) \texttt{None}；(2) \texttt{p.next}；(3) \texttt{head}；(4) \texttt{head = q}；(5) \texttt{Node(a[i])}；(6) \texttt{p.next}。
+逆置函数及主程序的建链片段为
+\begin{pycode}[samepage=true]
+def reverse_list(head):
+    if head is not None:
+        p = head.next
+        head.next = None
+        while p is not None:
+            q = p
+            p = p.next
+            q.next = head
+            head = q
+    return head
 
-逆置时，先把原头结点变成新链表的尾结点，即令 \texttt{head.next = None}。随后依次取出原链表剩余结点 \texttt{p}，用头插法插入到新链表头部。变量 \texttt{q} 暂存当前结点，\texttt{p} 先后移，随后令 \texttt{q.next} 指向当前新表头，再把 \texttt{head} 更新为 \texttt{q}。
+head = Node(a[0]) if n > 0 else None
+p = head
+for i in range(1, n):
+    p.next = Node(a[i])
+    p = p.next
+\end{pycode}
+先切断原首结点后继，使其成为新表尾；再逐个把剩余结点头插到新表。
+每次改写链接前先保存下一结点，所以不丢失未处理部分。$n=0$ 时直接返回空表。
 \end{solution}
 \end{question}
 
 
-\begin{question}[由扩充二叉树先序序列构造二叉树]
-输入一棵二叉树的扩充二叉树先序序列，其中 \texttt{@} 表示空结点。递归构造该二叉树，并输出其中序遍历序列。
+\ifShowSolutions\else\Needspace{35\baselineskip}\fi
+\ifShowSolutions\clearpage\fi
+\begin{question}
+输入完整合法的扩充二叉树先序序列，其中 \texttt{@} 表示空结点，每个非空结点的数据为一个非空白且不等于 \texttt{@} 的字符。递归构造该二叉树，并输出其中序遍历序列。
 
-例如输入 \texttt{ABD@@G@@CE@@F@@} 时，对应二叉树的中序遍历为 \texttt{DGBAECF}。
-
-\begin{pycode}
+\begin{pycode}[samepage=true]
 class BinaryTreeNode:
     def __init__(self, data):
         self.data = data
         self.left = None
         self.right = None
 
-
 s = input().strip()
 pos = 0
-
 
 def build_tree():
     global pos
     ch = s[pos]
     pos += 1
     if ch == "@":
-        return __________                       # (1)
+        return __________
 
-    root = __________                           # (2)
-    root.left = __________                      # (3)
-    root.right = __________                     # (4)
+    root = __________
+    root.left = __________
+    root.right = __________
     return root
-
 
 def inorder(root):
     if root is None:
         return
-    __________                                  # (5)
+    __________
     print(root.data, end="")
-    __________                                  # (6)
-
+    __________
 
 tree = build_tree()
 inorder(tree)
 \end{pycode}
+\ifShowSolutions\Needspace{32\baselineskip}\fi
 \begin{solution}
-填空答案：(1) \texttt{None}；(2) \texttt{BinaryTreeNode(ch)}；(3) \texttt{build\_tree()}；(4) \texttt{build\_tree()}；(5) \texttt{inorder(root.left)}；(6) \texttt{inorder(root.right)}。
+按“根、左、右”递归消费输入，空标记立即返回空引用；输出按“左、根、右”递归进行：
+\begin{pycode}[samepage=true]
+def build_tree():
+    global pos
+    ch = s[pos]
+    pos += 1
+    if ch == "@":
+        return None
+    root = BinaryTreeNode(ch)
+    root.left = build_tree()
+    root.right = build_tree()
+    return root
 
-扩充先序序列的读取规则是“根、左子树、右子树”。遇到 \texttt{@} 表示当前子树为空，直接返回 \texttt{None}；否则建立当前根结点，并继续递归构造左、右子树。中序遍历顺序为“左子树、根、右子树”。
+def inorder(root):
+    if root is None:
+        return
+    inorder(root.left)
+    print(root.data, end="")
+    inorder(root.right)
+\end{pycode}
+单个 \texttt{@} 构造空树，输出空序列。
+
 \end{solution}
 \end{question}
 

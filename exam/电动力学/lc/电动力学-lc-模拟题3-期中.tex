@@ -1,0 +1,208 @@
+\heading{电动力学-lc-模拟题3-期中}
+
+\begin{question}
+接地无限金属板位于 $z=0$ 和 $z=L$。板间真空中仅 $0<z<a<L$ 有常数体电荷密度 $\rho_0$，
+其余处为零，场与 $x,y$ 无关。$\rho_0$ 的单位为 $\mathrm{C/m^3}$。
+\begin{enumerate}
+\item 求 $\Phi(z)$ 的分段解析式。
+\item 求两板朝向板间区域的内表面自由电荷密度，检验板间体电荷与这两个内表面电荷之和。
+\item 构造区间 $[0,L]$ 上零端点的格林函数 $G(z,s)$，使 $-\partial_z^2G=\delta_D(z-s)$，并用积分重得电势。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两段满足 $\Phi_1''=-\rho_0/\epsilon_0$、$\Phi_2''=0$。
+先用 $\Phi_1(0)=\Phi_2(L)=0$，写成
+\[
+\Phi_1=-\frac{\rho_0z^2}{2\epsilon_0}+C_1z,
+\qquad\Phi_2=C_2(L-z).
+\]
+$z=a$ 没有面电荷，故 $\Phi$ 和 $\Phi'$ 均连续，给出
+\[
+-\frac{\rho_0a^2}{2\epsilon_0}+C_1a=C_2(L-a),
+\qquad-\frac{\rho_0a}{\epsilon_0}+C_1=-C_2.
+\]
+由第二式 $C_1=\rho_0a/\epsilon_0-C_2$，代入第一式得到
+$C_2L=\rho_0a^2/(2\epsilon_0)$，故
+$C_1=\rho_0a(1-a/(2L))/\epsilon_0$、$C_2=\rho_0a^2/(2\epsilon_0L)$。
+因此
+\[
+\boxed{\Phi(z)=\begin{cases}
+\dfrac{\rho_0}{2\epsilon_0}\left[2a\left(1-\dfrac{a}{2L}\right)z-z^2\right],&0\le z\le a,\\[5pt]
+\dfrac{\rho_0a^2}{2\epsilon_0L}(L-z),&a\le z\le L.
+\end{cases}}
+\]
+\item 导体内场为零，面电荷为 $\sigma=\epsilon_0\mathbf{E}_{\mathrm{vac}}\cdot\hat{\mathbf{n}}$，
+$\hat{\mathbf{n}}$ 从导体指向板间真空。下板法向为 $+\hat{\mathbf{z}}$，上板为 $-\hat{\mathbf{z}}$，所以
+\[
+\boxed{\sigma_0=-\epsilon_0C_1=-\rho_0a\left(1-\frac{a}{2L}\right),
+\qquad\sigma_L=-\epsilon_0C_2=-\frac{\rho_0a^2}{2L}}.
+\]
+按单位面积计，$\sigma_0+\sigma_L+\rho_0a=0$，两内表面感应电荷恰抵消板间体电荷。
+\item 源点 $s\in(0,L)$ 固定，$z\ne s$ 时 $G$ 为线性函数。两端为零、$G$ 连续及
+$\partial_zG|_{s^+}-\partial_zG|_{s^-}=-1$ 共同给出
+\[
+ G(z,s)=\frac{z_<\,(L-z_>)}{L},\qquad
+ z_<=\min(z,s),\quad z_>=\max(z,s).
+\]
+这里 $\delta_D$ 是一维单位积分狄拉克分布，故 $G$ 具有长度量纲。于是
+\[
+ \Phi(z)=\frac{\rho_0}{\epsilon_0}\int_0^a G(z,s)\,\dd s.
+\]
+当 $z\le a$，积分为
+$L^{-1}[(L-z)z^2/2+z(La-a^2/2-Lz+z^2/2)]$，即
+$az-a^2z/(2L)-z^2/2$；当 $z\ge a$，积分为 $(L-z)a^2/(2L)$。分别乘 $\rho_0/\epsilon_0$ 即重得两段电势。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两种线性、无耗、各向同性介质分别占 $z<0$、$z>0$，介电常数 $\varepsilon_1,\varepsilon_2>0$，
+界面无自由面电荷。介质 1 在界面一侧的静电场大小为已知 $E_1>0$，与指向介质 2 的法线成角 $0<\theta_1<\pi/2$。角 $\theta_2$ 也相对此法线定义。电场位于 $xz$ 平面且其切向分量沿 $+x$；两介电常数均为绝对介电常数。
+\begin{enumerate}
+\item 求介质 2 中的 $E$ 大小、方向 $\theta_2$，并求界面两侧能量密度之比。
+\item 讨论 $\varepsilon_2\gg\varepsilon_1$ 极限。
+\item 求界面上的净束缚面电荷密度 $\sigma_b$，并验证它与法向电场跃变相符。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 静电小回路与高斯小扁盒分别给出 $E_{2t}=E_{1t}$、$\varepsilon_2E_{2n}=\varepsilon_1E_{1n}$。
+因此
+\[
+E_{2t}=E_1\sin\theta_1,\qquad
+E_{2n}=\frac{\varepsilon_1}{\varepsilon_2}E_1\cos\theta_1,
+\]
+\[
+\boxed{\tan\theta_2=\frac{\varepsilon_2}{\varepsilon_1}\tan\theta_1},\qquad
+\boxed{E_2=E_1\sqrt{\sin^2\theta_1+
+\left(\frac{\varepsilon_1}{\varepsilon_2}\right)^2\cos^2\theta_1}}.
+\]
+由 $u_i=\varepsilon_iE_i^2/2$，
+\[
+\boxed{\frac{u_2}{u_1}=\frac{\varepsilon_2}{\varepsilon_1}\sin^2\theta_1
++\frac{\varepsilon_1}{\varepsilon_2}\cos^2\theta_1}.
+\]
+\item 保持题设的非零 $\theta_1$ 固定，让 $\varepsilon_2/\varepsilon_1\to\infty$，则
+\[
+\boxed{\theta_2\to\frac{\pi}{2},\qquad E_2\to E_1\sin\theta_1,
+\qquad u_2/u_1\sim(\varepsilon_2/\varepsilon_1)\sin^2\theta_1\to\infty}.
+\]
+法向电场被压小，切向电场仍连续，因此高介电常数侧的场趋于平行界面，并不趋于零。
+\item 第 $j$ 层极化强度为 $\mathbf{P}_j=(\varepsilon_j-\epsilon_0)\mathbf{E}_j$，$j=1,2$。把两层朝向界面的束缚面电荷相加，得到
+\begin{align*}
+ \sigma_b&=(\mathbf{P}_1-\mathbf{P}_2)\cdot\hat{\mathbf{z}}\\
+ &=(\varepsilon_1-\epsilon_0)E_{1n}
+ -(\varepsilon_2-\epsilon_0)E_{2n}\\
+ &=\epsilon_0(E_{2n}-E_{1n})
+ =\epsilon_0E_1\cos\theta_1\left(\frac{\varepsilon_1}{\varepsilon_2}-1\right).
+\end{align*}
+第二行至第三行使用 $\varepsilon_1E_{1n}=\varepsilon_2E_{2n}$。因界面没有自由面电荷，总面电荷就是 $\sigma_b$，故真空形式的高斯边界条件 $E_{2n}-E_{1n}=\sigma_b/\epsilon_0$ 同样成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空 $z=0$ 上有面电流 $\mathbf{K}(x)=K_0\cos(kx)\hat{\mathbf{y}}$，$k>0$，
+$K_0$ 的单位为 $\mathrm{A/m}$，$k$ 的单位为 $\mathrm{m^{-1}}$；$z\ne0$ 无电流。所求磁静场与 $y$ 无关、在 $x$ 方向以 $2\pi/k$ 为周期，随 $|z|\to\infty$ 衰减，不叠加外场。
+\begin{enumerate}
+\item 求 $\mathbf{B}(x,z)$，可取只有 $A_y$ 非零的矢势。
+\item 检验跨界面磁场跳跃与 $\nabla\cdot\mathbf{B}=0$。
+\item 对 $x$ 的一个周期平均，并对 $z$ 全空间积分，求每单位 $xy$ 面积的磁能；再由面电流与矢势独立计算。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $\mathbf{A}=A_y(x,z)\hat{\mathbf{y}}$，自动满足 $\nabla\cdot\mathbf{A}=0$。
+库仑规范的泊松方程为（$\delta_D$ 是单位积分的一维狄拉克分布）
+\[
+(\partial_x^2+\partial_z^2)A_y=-\mu_0K_0\cos(kx)\delta_D(z).
+\]
+衰减解取 $A_y=C\cos(kx)\ee^{-k|z|}$。跨层积分得
+$\partial_zA_y|_{0^+}-\partial_zA_y|_{0^-}=-\mu_0K_0\cos(kx)$，
+故 \mbox{$C=\mu_0K_0/(2k)$}。取旋度得到
+\[
+\boxed{\mathbf{B}=\frac{\mu_0K_0}{2}\ee^{-k|z|}
+[\sgn(z)\cos(kx)\hat{\mathbf{x}}-\sin(kx)\hat{\mathbf{z}}]},\qquad z\ne0.
+\]
+\item $B_z$ 两侧连续，$B_x(0^+)-B_x(0^-)=\mu_0K_0\cos(kx)$，于是
+\[
+\hat{\mathbf{z}}\times(\mathbf{B}_+-\mathbf{B}_-)=\mu_0K_0\cos(kx)\hat{\mathbf{y}}=\mu_0\mathbf{K}.
+\]
+在层外，
+\[
+\partial_xB_x=-\frac{\mu_0K_0k}{2}\sgn(z)\sin(kx)\ee^{-k|z|},
+\qquad\partial_zB_z=-\partial_xB_x.
+\]
+故散度为零。跨层时法向分量 $B_z$ 不跳变，散度也没有 $\delta_D(z)$ 项，
+所以 $\nabla\cdot\mathbf{B}=0$ 在分布意义下同样成立。
+\item 由已求场，$B^2=(\mu_0K_0)^2\ee^{-2k|z|}/4$，与 $x$ 无关。记 $\mathcal{U}$ 为每单位面积磁能，则
+\[
+ \mathcal{U}=\int_{-\infty}^{\infty}\frac{B^2}{2\mu_0}\,\dd z
+ =\frac{\mu_0K_0^2}{8}\,2\int_0^\infty\ee^{-2kz}\dd z
+ =\frac{\mu_0K_0^2}{8k}.
+\]
+另由 $U=\frac{1}{2}\int\mathbf{J}\cdot\mathbf{A}\,\dd^{3}{r}$，面电流使积分化为
+$\mathcal{U}=\frac{1}{2}\langle K_y(x)A_y(x,0)\rangle_x$。
+其中 $\langle f\rangle_x=(k/2\pi)\int_0^{2\pi/k}f(x)\dd x$；用 $\langle\cos^2(kx)\rangle_x=1/2$，得到同一结果，单位为 $\mathrm{J/m^2}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+均匀电中性的冷等离子体由数密度 $n>0$ 的电子和静止正离子背景构成，置于均匀外磁场 $B_0\hat{\mathbf{z}}$（$B_0>0$）中。考虑小振幅横电磁波的线性响应。
+取时谐因子 $\ee^{-\ii\omega t}$、忽略碰撞及空间色散，电子电荷为 $-e$、$e>0$，质量 $m>0$。
+设 $\Omega=eB_0/m>0$、$\omega_p^2=ne^2/(\epsilon_0m)$。
+取 $\omega>0$，所有频段讨论均限于离子可视为静止的模型范围。
+\begin{enumerate}
+\item 定义两个圆极化单位基矢，求电子速度和极化强度的响应。
+\item 从麦克斯韦方程推导沿 $z$ 方向的本征折射率平方 $n_\pm^2$。
+\item 给出每个本征模全部正频率传播区间及截止、共振位置，再讨论两模同时传播的区间。
+\item 在 $\omega\gg\Omega,\omega_p$ 时求沿 $+z$ 传播距离 $L>0$ 的相位差；以从 $+x$ 向 $+y$ 为正，求入口沿 $x$ 线偏振波的旋转率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $\mathbf{e}_\pm=(\hat{\mathbf{x}}\pm\ii\hat{\mathbf{y}})/\sqrt2$，则
+$\mathbf{e}_\pm\times\hat{\mathbf{z}}=\pm\ii\mathbf{e}_\pm$。
+以 $v_\pm,E_\pm,J_\pm,P_\pm,D_\pm$ 分别表示速度、电场、电流密度、极化强度和电位移在该基下的系数。电子线性速度方程
+$-\ii\omega m\mathbf{v}=-e(\mathbf{E}+\mathbf{v}\times B_0\hat{\mathbf{z}})$ 在该基底下解耦为
+\[
+-\ii m(\omega\mp\Omega)v_\pm=-eE_\pm,
+\qquad v_\pm=-\frac{\ii e}{m(\omega\mp\Omega)}E_\pm.
+\]
+由 $J_\pm=-nev_\pm$ 和 $J_\pm=-\ii\omega P_\pm$，得
+\[
+P_\pm=-\frac{\epsilon_0\omega_p^2}{\omega(\omega\mp\Omega)}E_\pm,\qquad
+D_\pm=\epsilon_0E_\pm+P_\pm.
+\]
+\item 对沿 $+z$ 方向的横波，麦克斯韦方程为
+\[
+ k_\pm\hat{\mathbf{z}}\times\mathbf{E}_\pm=\omega\mathbf{B}_\pm,
+\qquad k_\pm\hat{\mathbf{z}}\times\mathbf{B}_\pm=-\mu_0\omega\mathbf{D}_\pm.
+\]
+两式合并给出 $k_\pm^2E_\pm=\mu_0\omega^2D_\pm$。定义本征折射率 $n_\pm=ck_\pm/\omega$，便有
+\[
+\boxed{n_\pm^2=1-\frac{\omega_p^2}{\omega(\omega\mp\Omega)}}.
+\]
+\item 定义两个正截止角频率
+\[
+ \omega_L=\frac{\sqrt{\Omega^2+4\omega_p^2}-\Omega}{2},\qquad
+ \omega_R=\frac{\sqrt{\Omega^2+4\omega_p^2}+\Omega}{2}.
+\]
+对 $+$ 模，$0<\omega<\Omega$ 时分母为负，故 $n_+^2>1$；$\omega>\Omega$ 时，分子 $\omega(\omega-\Omega)-\omega_p^2$ 在 $\omega_R$ 改变符号。因此其传播区为 $(0,\Omega)\cup(\omega_R,\infty)$，$\Omega$ 是回旋共振，$\omega_R$ 为截止。对 $-$ 模，分母恒正，故仅 $\omega>\omega_L$ 传播，$\omega_L$ 为截止。截止点 $k=0$ 不属于非零波数传播区间。
+两模总在 $(\omega_R,\infty)$ 同时传播；仅当 $\omega_p^2<2\Omega^2$，还存在低频交集 $(\omega_L,\Omega)$。等号时该开区间消失。
+\item 高频时
+\[
+n_\pm\simeq1-\frac{\omega_p^2}{2\omega^2}
+\mp\frac{\omega_p^2\Omega}{2\omega^3},
+\qquad
+\boxed{\Delta\phi=(k_+-k_-)L\simeq-\frac{\omega_p^2\Omega L}{c\omega^2}}.
+\]
+等幅圆模在入口合成为 $\hat{\mathbf{x}}$ 方向线偏振，传播后除去公共相位为
+\[
+\hat{\mathbf{x}}\cos(\Delta\phi/2)-\hat{\mathbf{y}}\sin(\Delta\phi/2).
+\]
+故按从 $+x$ 向 $+y$ 为正的角度约定，$\vartheta=-\Delta\phi/2$，旋转率为
+\[
+\boxed{\frac{\dd\vartheta}{\dd z}\simeq\frac{\omega_p^2\Omega}{2c\omega^2}}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

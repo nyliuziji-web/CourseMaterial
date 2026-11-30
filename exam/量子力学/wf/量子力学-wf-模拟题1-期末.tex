@@ -1,0 +1,196 @@
+\heading{量子力学-wf-模拟题1-期末}
+
+\begin{question}
+四个可分辨自旋 $1/2$ 按 $1,2,3,4$ 顺序位于正方形顶点，
+\[
+ H=\frac{J}{\hbar^2}(\mathbf{S}_1\cdot\mathbf{S}_2+\mathbf{S}_2\cdot\mathbf{S}_3+
+ \mathbf{S}_3\cdot\mathbf{S}_4+\mathbf{S}_4\cdot\mathbf{S}_1)
+ +\frac{K}{\hbar^2}(\mathbf{S}_1\cdot\mathbf{S}_3+\mathbf{S}_2\cdot\mathbf{S}_4),
+ \qquad J>0,\ K\ge0.
+\]
+$J,K$ 均为能量。令 $\mathbf{A}=\mathbf{S}_1+\mathbf{S}_3$、$\mathbf{B}=\mathbf{S}_2+\mathbf{S}_4$、$\mathbf{S}=\mathbf{A}+\mathbf{B}$。
+\begin{enumerate}
+\item 构造 $A^2,B^2,S^2,S_z$ 的共同耦合基并求全部能级及简并度，核对总维数。
+\item 给出所有 $K/J$ 下的基态及其归一化耦合态表达，讨论临界比值。
+\item 求非简并基态中每条边和每条对角线的自旋关联，用能量参数导数交叉核对。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两对角线各可耦合为单态 $a,b=0$ 或三重态 $a,b=1$；再将二者耦合，总自旋取 $S=|a-b|,\ldots,a+b$，$M=-S,\ldots,S$。
+边上的和为 $\mathbf{A}\cdot\mathbf{B}$，所以
+\[
+ E_{abS}=\frac{J}{2}S(S+1)+\frac{K-J}{2}[a(a+1)+b(b+1)]-\frac{3K}{2}.
+\]
+各块为 $(0,0,0):-3K/2$（一重），$(1,0,1),(0,1,1):-K/2$（合六重），
+$(1,1,0):K/2-2J$（一重），$(1,1,1):K/2-J$（三重），$(1,1,2):K/2+J$（五重）。维数合计 $16$。
+\item $K>J$ 时基态为对角线单态乘积 $\ket{s}_{13}\ket{s}_{24}$，其中 $\ket{s}=(\uparrow\downarrow-\downarrow\uparrow)/\sqrt2$。
+$0\le K<J$ 时两对角线均为三重态，再组成总单态：
+\[
+ \ket{G}=\frac{\ket{t_+}_{13}\ket{t_-}_{24}-\ket{t_0}_{13}\ket{t_0}_{24}
+ +\ket{t_-}_{13}\ket{t_+}_{24}}{\sqrt3},
+\]
+$\ket{t_\pm}=\ket{\uparrow\uparrow},\ket{\downarrow\downarrow}$，$\ket{t_0}=(\uparrow\downarrow+\downarrow\uparrow)/\sqrt2$。
+$K=J$ 时 $H=J(S^2/\hbar^2-3)/2$，两种独立总单态简并，基态空间二维。
+\item $K<J$ 时每条对角线相关为 $\hbar^2/4$，每条边为 $-\hbar^2/2$；$K>J$ 时对角线为 $-3\hbar^2/4$，边为零。
+由 Hellmann--Feynman 关系
+$\partial_JE_0=\sum_{\mathrm{edge}}\langle\mathbf{S}_i\cdot\mathbf{S}_j\rangle/\hbar^2$、
+$\partial_KE_0=\sum_{\mathrm{diagonal}}\langle\mathbf{S}_i\cdot\mathbf{S}_j\rangle/\hbar^2$，用基态能量两分支分别给 $(-2,1/2)$ 与 $(0,-3/2)$。
+临界点能量不可微，相关取决于简并空间中选择的态，不能赋予单一分支值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单个玻色模满足 $[a,a^\dagger]=1$，哈密顿量为
+\[
+ H=A(a^\dagger a+1/2)+\frac{B}{2}(a^2+a^{\dagger2})+F(a+a^\dagger),
+\]
+$A,B,F$ 是实能量参数。定义无量纲正交分量
+$Q=(a+a^\dagger)/\sqrt2,P=(a-a^\dagger)/(\ii\sqrt2)$。
+\begin{enumerate}
+\item 对 $A>|B|$，通过平移与正则缩放对角化，求全部能级。
+\item 求基态中的 $\langle a\rangle,\langle a^\dagger a\rangle$ 以及 $Q,P$ 方差，说明粒子数为何可非零。
+\item 分别讨论 $A=B>0$、$A=-B>0$ 以及二次型有负方向时的谱下界和归一化基态存在性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $[Q,P]=\ii$，
+$H=(A+B)Q^2/2+(A-B)P^2/2+\sqrt2FQ$。
+平移 $Q_0=-\sqrt2F/(A+B)$，再令
+$Q-Q_0=\ee^r\widetilde Q,P=\ee^{-r}\widetilde P$，
+$\ee^{4r}=(A-B)/(A+B)$，可使两平方系数相等。
+令 $\Omega_E=\sqrt{A^2-B^2}>0$（单位为能量），得到
+\[
+ H=\frac{\Omega_E}{2}(\widetilde Q^2+\widetilde P^2)-\frac{F^2}{A+B},
+ \qquad E_n=\Omega_E(n+1/2)-\frac{F^2}{A+B}.
+\]
+正则缩放保对易子，可由幺正压缩实现，因而此谱在原 Fock 空间中成立。
+\item 基态均值 $\langle Q\rangle=Q_0,\langle P\rangle=0$，所以
+\[
+ \langle a\rangle=-\frac{F}{A+B},\quad
+ (\Delta Q)^2=\frac{1}{2}\sqrt{\frac{A-B}{A+B}},\quad
+ (\Delta P)^2=\frac{1}{2}\sqrt{\frac{A+B}{A-B}},
+\]
+\[
+ \langle a^\dagger a\rangle=\frac{A}{2\Omega_E}-\frac{1}{2}+\frac{F^2}{(A+B)^2}.
+\]
+前一项来自压缩，后一项来自位移；这里数态所用的原始 $a$ 并不是对角化后哈密顿量的湮灭算符。
+\item $A=B>0$ 时只剩 $AQ^2+\sqrt2FQ$，作为位置乘法算符其谱为 $[-F^2/(2A),\infty)$，没有归一化点谱基态。
+$A=-B>0$ 时为 $AP^2+\sqrt2FQ$；若 $F=0$，连续谱为 $[0,\infty)$，无归一化基态；若 $F\ne0$，沿 $Q$ 平移可使能量任意负。
+若 $A+B<0$ 或 $A-B<0$，沿相应正交方向作大位移，负二次项占优，能量无下界。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维各向同性谐振子 $H_0=(p_x^2+p_y^2)/(2m)+m\omega^2(x^2+y^2)/2$，$m>0$ 为质量、$\omega>0$ 为角频率，加入 $W=gx^2y^2$，$g>0$、$g\ell^4\ll\hbar\omega$，$\ell=\sqrt{\hbar/(m\omega)}$。
+\begin{enumerate}
+\item 在总激发数 $N=n_x+n_y=2$ 的三维空间中，完整写出一阶微扰矩阵及其归一化本征态。
+\item 从关于 $x,y$ 反射及交换坐标的作用，判断这三个一阶能级是否受对称性强制简并。
+\item 求原基态能量至 $g^2$，明确全部中间态与能量分母。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $x^2=\ell^2(a_x^2+a_x^{\dagger2}+2n_x+1)/2$，$y$ 类似。
+在 $(\ket{20},\ket{11},\ket{02})$ 中
+\[
+ PWP=\frac{g\ell^4}{4}\begin{pmatrix}5&0&2\\0&9&0\\2&0&5\end{pmatrix}.
+\]
+本征态 $(\ket{20}-\ket{02})/\sqrt2$、$(\ket{20}+\ket{02})/\sqrt2$、$\ket{11}$ 的能移依次为
+$3g\ell^4/4,7g\ell^4/4,9g\ell^4/4$。
+矩阵非对角元来自各方向同时改变两个量子的 $a_x^{\dagger2}a_y^2$ 及伴随项。
+\item 三态分别与多项式 $x^2-y^2$、径向二次多项式、$xy$ 对应。
+前两态对每个坐标反射都为偶，但交换 $x,y$ 时前者奇、后者偶；$xy$ 对每个单独反射均为奇。
+因此它们属于三个不同的一维对称类型，方形对称性不强制其能量相等。
+\item 作用于真空，
+\[
+ x^2y^2\ket{00}=\frac{\ell^4}{4}
+ [\ket{00}+\sqrt2\ket{20}+\sqrt2\ket{02}+2\ket{22}].
+\]
+一阶为 $g\ell^4/4$；二阶中 $20,02$ 的能量分母各 $-2\hbar\omega$，$22$ 为 $-4\hbar\omega$，所以
+\[
+ E_0=\hbar\omega+\frac{g\ell^4}{4}
+ +\frac{g^2\ell^8}{16}\left(\frac{2}{-2\hbar\omega}+\frac{2}{-2\hbar\omega}+\frac{4}{-4\hbar\omega}\right)
+ =\hbar\omega+\frac{g\ell^4}{4}-\frac{3g^2\ell^8}{16\hbar\omega}+O\!\left(\frac{g^3\ell^{12}}{(\hbar\omega)^2}\right).
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{20\baselineskip}\fi
+\begin{question}
+两个费米模满足 $\{f_i,f_j^\dagger\}=\delta_{ij}$，$n_i=f_i^\dagger f_i$，真空归一。考虑
+\[
+ H=\epsilon(n_1+n_2-1)+\delta(n_1-n_2)
+ +\Delta\ee^{\ii\phi}f_1^\dagger f_2^\dagger+\Delta\ee^{-\ii\phi}f_2f_1,
+ \quad\Delta>0,
+\]
+$\epsilon,\delta,\Delta$ 为能量，$\phi$ 为实相位；取有序双占据态 $\ket{12}=f_1^\dagger f_2^\dagger\ket{0}$。
+\begin{enumerate}
+\item 按费米宇称分块，求全部能级、归一化本征态及基态宇称的完整参数分区。
+\item 求偶宇称低能态的平均粒子数及配对期望 $\langle f_2f_1\rangle$。
+\item 缓慢使 $\phi$ 从 $0$ 增至 $2\pi$，求各基态分支的几何相位，并给出偶子空间内的定量绝热条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 宇称 $(-1)^{n_1+n_2}$ 守恒。在 $(\ket{0},\ket{12})$ 中
+$H_e=\left(\begin{smallmatrix}-\epsilon&\Delta\ee^{-\ii\phi}\\\Delta\ee^{\ii\phi}&\epsilon\end{smallmatrix}\right)$，能量为 $\pm R$，$R=\sqrt{\epsilon^2+\Delta^2}$。
+定义 $u=\sqrt{(1+\epsilon/R)/2}$、$v=\sqrt{(1-\epsilon/R)/2}$，低、高态可取
+$u\ket{0}-v\ee^{\ii\phi}\ket{12}$、$v\ket{0}+u\ee^{\ii\phi}\ket{12}$。
+奇态 $f_1^\dagger\ket{0},f_2^\dagger\ket{0}$ 的能量为 $\delta,-\delta$。
+$R>|\delta|$ 时偶低态为唯一基态；$R<|\delta|$ 时能量 $-|\delta|$ 的奇态为唯一基态；等号时偶、奇两态简并。
+\item 粒子数在真空、双占据态上分别为 $0,2$，所以
+$\langle N\rangle=2v^2=1-\epsilon/R$。
+$f_2f_1\ket{12}=\ket{0}$，故
+\[
+ \langle f_2f_1\rangle=-uv\ee^{\ii\phi}=-\frac{\Delta}{2R}\ee^{\ii\phi}.
+\]
+\item 所取偶低态在 $2\pi$ 后单值，
+$\ii\braket{G}{\partial_\phi G}=-v^2$，故
+$\gamma_e=-2\pi v^2=-\pi(1-\epsilon/R)$，按模 $2\pi$ 理解。
+奇态不依赖 $\phi$，几何相位为零。
+偶高低态的导数耦合模为 $\Delta|\dot\phi|/(2R)$，能隙为 $2R$，所以
+$\hbar\Delta|\dot\phi|/(4R^2)\ll1$。
+全循环的控制可取固定 $C^2$ 路径 $\phi(t)=\Phi(t/\tau)$、$\Phi(0)=0$、$\Phi(1)=2\pi$，保持 $\epsilon,\Delta$ 不变并令 $\tau R/\hbar\to\infty$；对非绝热振幅分部积分得误差 $O(\hbar/(\tau R))$。
+在基态宇称交叉处，体系没有唯一全局基态，但本题驱动严格保宇称，不能把偶奇零能隙当成允许它们互相跃迁的矩阵元。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{32\baselineskip}\fi
+\begin{question}
+自旋 $1/2$ 铁磁链含 $N_c$ 个周期单元，每单元两格点 $A,B$，单元间距为 $a>0$。
+单元内交换能为 $J_1>0$，$B_n$ 与 $A_{n+1}$ 之间为 $J_2>0$，
+\[
+ H=-\sum_{\langle ij\rangle}J_{ij}\left(\frac{\mathbf{S}_i\cdot\mathbf{S}_j}{\hbar^2}-\frac{1}{4}\right).
+\]
+全向下态能量为零，$\ket{n,A},\ket{n,B}$ 表示对应格点单翻转的归一化态。
+\begin{enumerate}
+\item 从单个交换键作用导出单翻转子空间的矩阵，进行周期 Fourier 变换。
+\item 求两条精确色散及归一化本征自旋量，给出允许波数和区边能隙。
+\item 推导低波数声学支的首个非零项，并解释 $k=0$ 的零模为何对任意正 $J_1,J_2$ 都存在。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对一条一上一下的键，括号内算符给对角 $-1/2$ 和交换矩阵元 $1/2$；乘 $-J$ 后对角 $J/2$、跳跃 $-J/2$。
+每个体格点连接 $J_1,J_2$ 两条键。定义
+$\ket{k,\alpha}=N_c^{-1/2}\sum_n\ee^{\ii kna}\ket{n,\alpha}$，$k=2\pi j/(N_ca)$，则
+\[
+ H(k)=\frac{J_1+J_2}{2}I_2-\frac{1}{2}
+ \begin{pmatrix}0&J_1+J_2\ee^{-\ii ka}\\J_1+J_2\ee^{\ii ka}&0\end{pmatrix}.
+\]
+\item 令 $f(k)=J_1+J_2\ee^{-\ii ka}=|f|\ee^{\ii\vartheta}$。当 $f\ne0$，低、高支自旋量可取
+$(\ee^{\ii\vartheta},1)^{\mathsf T}/\sqrt2$、$(\ee^{\ii\vartheta},-1)^{\mathsf T}/\sqrt2$，
+\[
+ E_\pm(k)=\frac{J_1+J_2}{2}\pm\frac{1}{2}\sqrt{J_1^2+J_2^2+2J_1J_2\cos ka}.
+\]
+区边 $k=\pi/a$ 的两支间隙为 $|J_1-J_2|$；若 $J_1=J_2$ 且区边允许，$f=0$，整个二维块简并，任取正交基。
+\item 展开 $\cos ka=1-(ka)^2/2+O(k^4a^4)$，得到
+\[
+ E_-(k)=\frac{J_1J_2a^2}{4(J_1+J_2)}k^2+O((J_1+J_2)k^4a^4).
+\]
+$k=0$ 的低支为所有格点等幅翻转，正是总升算符 $S_+=\sum_iS_{i+}$ 作用于全向下态。
+每条各向同性交换键与总自旋对易，所以 $[H,S_+]=0$，该态与全向下态等能为零。
+\end{enumerate}
+\end{solution}
+\end{question}

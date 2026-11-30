@@ -1,11 +1,11 @@
-﻿\heading{实验物理中的统计方法-yzw-模拟题1-期末}
+\heading{实验物理中的统计方法-yzw-模拟题1-期末}
 
 \begin{question}
 设物理量
 \[
 Z=\frac{X}{Y},
 \]
-其中 $X,Y$ 的标准差分别为 $\sigma_X,\sigma_Y$，协方差为 $c=\operatorname{Cov}(X,Y)$。写出小误差近似下 $Z$ 的不确定度公式。
+其中 $X,Y$ 的标准差分别为 $\sigma_X,\sigma_Y$，协方差为 $c=\Cov(X,Y)$。假设展开点处 $Y\ne0$ 且 $\sigma_Y\ll|Y|$，写出一阶误差传播下 $Z$ 的不确定度公式。
 \begin{solution}
 由误差传播公式，
 \[
@@ -16,37 +16,34 @@ Z=\frac{X}{Y},
 \]
 而
 \[
-\frac{\partial Z}{\partial X}=\frac1Y,\qquad
+\frac{\partial Z}{\partial X}=\frac{1}{Y},\qquad
 \frac{\partial Z}{\partial Y}=-\frac{X}{Y^2}.
 \]
 故
 \ansmath{\sigma_Z^2\approx \frac{\sigma_X^2}{Y^2}+\frac{X^2\sigma_Y^2}{Y^4}-\frac{2Xc}{Y^3}}
+导数在题设展开点取值。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X$ 服从自由度为 $2n$ 的卡方分布。$n$ 很大时，$\sqrt{X}$ 近似服从什么分布？
+设 $n\ge1$ 为整数，$X$ 服从自由度为 $2n$ 的卡方分布。$n$ 很大时，$\sqrt{X}$ 近似服从什么分布？
 \begin{solution}
-对卡方分布，
+将 $X$ 写成 $2n$ 个独立标准正态变量的平方和，由中心极限定理和大数定律，
 \[
-\operatorname{E}[X]=2n,\qquad \operatorname{Var}(X)=4n.
+\frac{X-2n}{2\sqrt n}\xrightarrow d \N(0,1),\qquad
+\frac{X}{2n}\xrightarrow p1.
 \]
-令
+利用恒等式
 \[
-g(x)=\sqrt{x},
-\qquad g'(x)=\frac{1}{2\sqrt{x}}.
+\sqrt X-\sqrt{2n}
+=\frac{X-2n}{2\sqrt n}\,
+\frac{2\sqrt n}{\sqrt X+\sqrt{2n}},
 \]
-由 delta 方法，
+第二因子依概率趋于 $1/\sqrt2$，故 $\sqrt X-\sqrt{2n}\xrightarrow d \N(0,1/2)$。
+因此大 $n$ 时，
 \[
-\sqrt{X}\approx N\!\left(g(2n),\ [g'(2n)]^2\operatorname{Var}(X)\right).
+\boxed{\sqrt X\ \text{近似服从}\ \N(\sqrt{2n},1/2).}
 \]
-因此
-\[
-[g'(2n)]^2\operatorname{Var}(X)
-=\frac{1}{4\cdot 2n}\cdot 4n=\frac12.
-\]
-故
-\ansmath{\sqrt{X}\approx N\!\left(\sqrt{2n},\ \frac12\right)}
 \end{solution}
 \end{question}
 
@@ -59,23 +56,24 @@ f(x;\theta)=\begin{cases}
 \end{cases}
 \qquad \theta>-1.
 \]
-现有样本 $X_1,\cdots,X_n$。
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+现有独立同分布样本 $X_1,\cdots,X_n$，其中 $n\ge1$。
+\begin{enumerate}
 \item 求 $\theta$ 的矩估计量；
 \item 求 $\theta$ 的极大似然估计量；
 \item 求极大似然估计量的渐近方差。
 \end{enumerate}
 \begin{solution}
-先算总体均值：
+\begin{enumerate}
+\item 先算总体均值：
 \[
-\operatorname{E}[X]=\int_0^1 x(\theta+1)x^\theta\dd{x}
+\E[X]=\int_0^1 x(\theta+1)x^\theta\dd{x}
 =\frac{\theta+1}{\theta+2}.
 \]
-令 $\bar X=\operatorname{E}[X]$，解得矩估计
+令 $\bar X=\E[X]$，解得矩估计
 \[
-\hat\theta_{\rm MOM}=\frac{2\bar X-1}{1-\bar X}.
+\hat\theta_{\mathrm{MOM}}=\frac{2\bar X-1}{1-\bar X}.
 \]
-似然函数为
+\item 似然函数为
 \[
 L(\theta)=\prod_{i=1}^n (\theta+1)x_i^\theta,
 \qquad
@@ -85,149 +83,144 @@ L(\theta)=\prod_{i=1}^n (\theta+1)x_i^\theta,
 \[
 \frac{n}{\theta+1}+\sum_{i=1}^n \ln x_i=0,
 \]
-故
-\ansmath{\hat\theta_{\rm MLE}=-\frac{n}{\sum_{i=1}^n\ln x_i}-1}
-Fisher 信息为
+由于 $\ell^{\prime\prime}(\theta)=-n/(\theta+1)^2<0$，驻点是唯一极大值，故
+\ansmath{\hat\theta_{\mathrm{MLE}}=-\frac{n}{\sum_{i=1}^n\ln x_i}-1}
+\item 令 $Y_i=-\ln X_i$，变量变换给出
 \[
-I_1(\theta)=-\operatorname{E}\!\left[\frac{\partial^2 \ell_1}{\partial \theta^2}\right]
-=\frac{1}{(\theta+1)^2}.
+f_Y(y)=(\theta+1)\ee^{-(\theta+1)y},\quad y>0,
+\qquad \E[Y_i]=\frac{1}{\theta+1},\quad
+\Var(Y_i)=\frac{1}{(\theta+1)^2}.
 \]
-所以
+记 $\bar Y=n^{-1}\sum_iY_i$。由 $\hat\theta_{\mathrm{MLE}}=1/\bar Y-1$，
 \[
-I_n(\theta)=\frac{n}{(\theta+1)^2}.
+\sqrt n(\hat\theta_{\mathrm{MLE}}-\theta)
+=-\frac{\theta+1}{\bar Y}\sqrt n\left(\bar Y-\frac{1}{\theta+1}\right).
 \]
-于是 MLE 的渐近方差为
-\ansmath{\operatorname{Var}(\hat\theta_{\rm MLE})\approx \frac{(\theta+1)^2}{n}}
+大数定律使前一因子趋于 $-(\theta+1)^2$，后一因子由中心极限定理趋于
+$\N(0,1/(\theta+1)^2)$，故渐近分布及方差为
+\[
+\sqrt n(\hat\theta_{\mathrm{MLE}}-\theta)\xrightarrow d\N(0,(\theta+1)^2),\qquad
+\boxed{\Var(\hat\theta_{\mathrm{MLE}})\sim\frac{(\theta+1)^2}{n}.}
+\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\cdots,X_n$ 独立同分布，且都服从参数为 $\lambda$ 的泊松分布。求 $\lambda$ 的极大似然估计，并说明它是有效估计量。
+设 $n\ge1$，$X_1,\cdots,X_n$ 独立同分布，且都服从参数为 $\lambda\ge0$ 的泊松分布。求 $\lambda$ 的极大似然估计，并说明在 $\lambda>0$ 时它是达到 克拉默—拉奥 下界的有效估计量。
 \begin{solution}
-似然函数为
+似然的对数为
 \[
-L(\lambda)=\prod_{i=1}^n \ee^{-\lambda}\frac{\lambda^{x_i}}{x_i!},
-\qquad
-\ell(\lambda)=-n\lambda+\Bigl(\sum_{i=1}^n x_i\Bigr)\ln\lambda+\text{const}.
+\ell(\lambda)=-n\lambda+\left(\sum_i x_i\right)\ln\lambda-\sum_i\ln(x_i!).
 \]
-令导数为零，
+若 $\sum_i x_i>0$，得分方程 $-n+\sum_i x_i/\lambda=0$ 的唯一解为
+$\hat\lambda=\bar X$，且二阶导数为负；全零样本则在边界 $\hat\lambda=0$ 取极大值。
+由于 $\E[\bar X]=\lambda$，估计无偏。对真值 $\lambda>0$，
 \[
--n+\frac{\sum x_i}{\lambda}=0,
+I_n(\lambda)=n\E\!\left[\left(\frac{X-\lambda}{\lambda}\right)^2\right]
+=\frac{n}{\lambda},\qquad
+\Var(\hat\lambda)=\frac{\lambda}{n}=\frac{1}{I_n(\lambda)}.
 \]
-得
-\[
-\hat\lambda=\bar X.
-\]
-又有
-\[
-\operatorname{E}[\bar X]=\lambda,\qquad \operatorname{Var}(\bar X)=\frac{\lambda}{n}.
-\]
-单个样本的 Fisher 信息为
-\[
-I_1(\lambda)=\frac{1}{\lambda},
-\]
-因此
-\[
-I_n(\lambda)=\frac{n}{\lambda},
-\qquad
-\frac{1}{I_n(\lambda)}=\frac{\lambda}{n}.
-\]
-由于
-\[
-\operatorname{Var}(\hat\lambda)=\frac{\lambda}{n}
-\]
-恰好达到 Cram\'er--Rao 下界，因此
-\anstext{$\hat\lambda=\bar X$ 是有效估计量。}
+因此该估计达到克拉默—拉奥下界，是有效估计量。
 \end{solution}
 \end{question}
 
 \begin{question}
-从某总体中抽取 $16$ 个样本，得到
+从某总体中独立抽取 $16$ 个样本，得到
 \[
-\bar X=10.4,\qquad S=1.2.
+\bar X=10.4,\qquad S=1.2,\qquad S^2=\frac{1}{15}\sum_{i=1}^{16}(X_i-\bar X)^2.
 \]
-假设总体服从正态分布，检验
+假设总体服从正态分布。\begin{enumerate}
+\item 在显著性水平 $0.05$ 下，检验
 \[
 H_0:\mu=10
 \]
-是否能够在 $95\%$ 置信水平下被接受，并给出 $\mu$ 的 $95\%$ 置信区间。已知
+是否应被双侧检验拒绝。
+\item 给出 $\mu$ 的 $95\%$ 等尾置信区间。
+\end{enumerate}
+已知
 \[
-t_{0.975}(15)=2.131.
+t_{15,0.975}=2.131.
 \]
 \begin{solution}
-作双侧 $t$ 检验。统计量为
+\begin{enumerate}
+\item 作双侧 $t$ 检验。统计量为
 \[
 T=\frac{\bar X-\mu_0}{S/\sqrt{n}}
 =\frac{10.4-10}{1.2/4}
 =\frac{0.4}{0.3}
 \approx 1.333.
 \]
-由于
+由于 $|T|<2.131$，在 $5\%$ 显著性水平下不拒绝 $H_0$。
+\item 置信区间为
 \[
-|T|=1.333<2.131,
+\left[\bar X-t_{15,0.975}\frac{S}{\sqrt n},\bar X+t_{15,0.975}\frac{S}{\sqrt n}\right]
+=[10.4-0.6393,\,10.4+0.6393]
+=\boxed{[9.7607,\,11.0393]}.
 \]
-故不能拒绝 $H_0$，也就是说在 $95\%$ 置信水平下，可以认为数据与 $\mu=10$ 相容。
-再求置信区间：
-\[
-\bar X\pm t_{0.975}(15)\frac{S}{\sqrt{n}}
-=10.4\pm 2.131\times 0.3
-=10.4\pm 0.6393.
-\]
-因此
-\ansmath{\mu\in (9.761,\ 11.039)\qquad (95\%\ \text{CI})}
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\cdots,X_n$ 独立同分布于 $U(0,\theta)$，记
+设 $X_1,\cdots,X_n$ 独立同分布于 $U(0,\theta)$，其中 $\theta>0$、$n\ge1$，记
 \[
 Y=\max(X_1,\cdots,X_n).
 \]
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item 求 $\theta$ 的极大似然估计量；
 \item 求一个由 $Y$ 构造的无偏估计量；
 \item 比较二者的均方误差。
 \end{enumerate}
 \begin{solution}
-由似然函数
+\begin{enumerate}
+\item 由似然函数
 \[
-L(\theta)=\theta^{-n}\mathbf 1(\theta\ge Y),
+L(\theta)=\theta^{-n}\mathbf{1}(\theta\ge Y),
 \]
-可知
+对概率为 $1$ 的事件 $Y>0$，似然在 $\theta\ge Y$ 上随 $\theta$ 严格递减，可知
 \[
-\hat\theta_{\rm MLE}=Y.
+\hat\theta_{\mathrm{MLE}}=Y.
 \]
-又因为
+若全体观测恰为零，似然随 $\theta\downarrow0$ 无界而没有极大值；这一事件在任意 $\theta>0$ 下的概率均为零。
+\item 在 $0<y<\theta$，
 \[
-\operatorname{E}[Y]=\frac{n}{n+1}\theta,
+P(Y\le y)=(y/\theta)^n,\qquad f_Y(y)=ny^{n-1}/\theta^n.
 \]
+因而对 $r=1,2$，
+\[
+\E[Y^r]=\int_0^\theta y^r\frac{ny^{n-1}}{\theta^n}\dd y
+=\frac{n}{n+r}\theta^r.
+\]
+特别地，$\E[Y]=n\theta/(n+1)$，
 所以无偏估计量可取
 \[
 \tilde\theta=\frac{n+1}{n}Y.
 \]
-再算
+\item 计算
 \[
-\operatorname{Var}(Y)=\frac{n\theta^2}{(n+1)^2(n+2)},
+\Var(Y)=\frac{n\theta^2}{(n+1)^2(n+2)},
 \qquad
 \operatorname{Bias}(Y)=-\frac{\theta}{n+1}.
 \]
 因此
 \[
-\operatorname{MSE}(Y)=\operatorname{Var}(Y)+\operatorname{Bias}(Y)^2
+\operatorname{MSE}(Y)=\Var(Y)+\operatorname{Bias}(Y)^2
 =\frac{2\theta^2}{(n+1)(n+2)}.
 \]
 而
 \[
-\operatorname{MSE}(\tilde\theta)=\operatorname{Var}(\tilde\theta)
-=\left(\frac{n+1}{n}\right)^2\operatorname{Var}(Y)
+\operatorname{MSE}(\tilde\theta)=\Var(\tilde\theta)
+=\left(\frac{n+1}{n}\right)^2\Var(Y)
 =\frac{\theta^2}{n(n+2)}.
 \]
-比较得
+两者之差为
 \[
-\frac{1}{n(n+2)}<\frac{2}{(n+1)(n+2)}\qquad (n>1).
+\operatorname{MSE}(Y)-\operatorname{MSE}(\tilde\theta)
+=\frac{(n-1)\theta^2}{n(n+1)(n+2)}.
 \]
-故
-\anstext{当 $n>1$ 时，无偏估计量 $\tilde\theta$ 的均方误差更小。}
+故 $n>1$ 时 $\tilde\theta$ 的均方误差更小，$n=1$ 时相等。
+\end{enumerate}
 \end{solution}
 \end{question}
 
@@ -236,9 +229,9 @@ L(\theta)=\theta^{-n}\mathbf 1(\theta\ge Y),
 \[
 y_i=ax_i+\varepsilon_i,\qquad i=1,\cdots,n,
 \]
-其中 $x_i$ 已知，$\varepsilon_i$ 相互独立且
+其中 $n\ge1$ 为整数，$x_i$ 和各 $\sigma_i>0$ 已知，$\varepsilon_i$ 相互独立且
 \[
-\varepsilon_i\sim N(0,\sigma_i^2).
+\varepsilon_i\sim \N(0,\sigma_i^2).
 \]
 求参数 $a$ 的最小二乘估计、该估计量的方差，以及 $\chi^2_{\min}$。
 \begin{solution}
@@ -248,37 +241,38 @@ y_i=ax_i+\varepsilon_i,\qquad i=1,\cdots,n,
 \]
 对 $a$ 求导并令零：
 \[
-\frac{d\chi^2}{da}=-2\sum_{i=1}^n \frac{x_i(y_i-ax_i)}{\sigma_i^2}=0.
+\frac{\dd\chi^2}{\dd a}=-2\sum_{i=1}^n \frac{x_i(y_i-ax_i)}{\sigma_i^2}=0.
 \]
 因此
 \[
-\hat a=\frac{\sum_{i=1}^n \dfrac{x_i y_i}{\sigma_i^2}}
-{\sum_{i=1}^n \dfrac{x_i^2}{\sigma_i^2}}.
+\hat a=\frac{\sum_{i=1}^n \dfrac{x_i y_i}{\sigma_i^2}}{\sum_{i=1}^n \dfrac{x_i^2}{\sigma_i^2}}.
 \]
 又由于 $\hat a$ 是 $y_i$ 的线性组合，故
 \[
-\operatorname{Var}(\hat a)=\frac{1}{\sum_{i=1}^n \dfrac{x_i^2}{\sigma_i^2}}.
+\Var(\hat a)
+=\frac{\sum_i x_i^2\sigma_i^2/\sigma_i^4}{(\sum_i x_i^2/\sigma_i^2)^2}
+=\frac{1}{\sum_i x_i^2/\sigma_i^2}.
 \]
 代回可得
 \[
 \chi^2_{\min}
 =\sum_{i=1}^n \frac{y_i^2}{\sigma_i^2}
--\frac{\left(\sum_{i=1}^n \dfrac{x_i y_i}{\sigma_i^2}\right)^2}
-{\sum_{i=1}^n \dfrac{x_i^2}{\sigma_i^2}}.
+-\frac{\left(\sum_{i=1}^n \dfrac{x_i y_i}{\sigma_i^2}\right)^2}{\sum_{i=1}^n \dfrac{x_i^2}{\sigma_i^2}}.
 \]
+这里要求 \(\sum_i x_i^2/\sigma_i^2>0\)；若所有 \(x_i=0\)，则 \(a\) 不可辨识，最小卡方为 \(\sum_i y_i^2/\sigma_i^2\)。
 \end{solution}
 \end{question}
 
 \begin{question}
 一次稀有事例实验中，信号区计数
 \[
-N_s\sim \mathrm{Poisson}(s+b),
+N_s\sim \Pois(s+b),
 \]
 控制区计数
 \[
-N_c\sim \mathrm{Poisson}(3b),
+N_c\sim \Pois(3b),
 \]
-且二者独立。若观测到
+且二者独立，参数域为 $s,b\ge0$。若观测到
 \[
 N_s=6,\qquad N_c=9,
 \]
@@ -298,16 +292,88 @@ s+b=6.
 \[
 \frac{\partial \ell}{\partial b}=\frac{6}{s+b}-1+\frac{9}{b}-3=0.
 \]
-由 $s+b=6$ 可知前两项抵消，于是
-\[
-\frac{9}{b}-3=0\quad\Longrightarrow\quad b=3.
-\]
-从而
-\[
-s=6-b=3.
-\]
-故
+两得分方程相减得 $9/b-3=0$，结合 $s+b=6$，得
 \ansmath{\hat b=3,\qquad \hat s=3}
+该驻点满足物理参数域 \(s,b\ge0\)。对变量 \((s+b,b)\)，对数似然在正均值域内严格凹，故这是唯一全局极大值。
 \end{solution}
 \end{question}
 
+\begin{question}
+独立寿命 $T_i$ 服从率为 $\lambda>0$ 的指数分布，$i=1,\ldots,n$，$n\ge1$。每个粒子最多跟踪固定时间 $c>0$，实际记录 $Y_i=\min(T_i,c)$ 及衰变指示 $\delta_i=\mathbf{1}\{T_i\le c\}$。所有时间以秒计，$\lambda$ 的单位为 $\mathrm{s^{-1}}$；未衰变事件也保留。
+\begin{enumerate}
+\item 写出同时包含连续衰变时刻和未衰变概率质量的单事件似然。
+\item 记 $D=\sum_i\delta_i$、$S=\sum_iY_i$，求最大似然估计，讨论 $D=0$ 的情形。
+\item 求总 费舍尔信息，并说明删去未衰变事件后直接取已观测衰变时间倒均值是否正确。
+\item 与相同粒子数但无限跟踪时间的实验比较信息；在 $\lambda c\ll1$ 与 $\lambda c\gg1$ 时给出首项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\delta=1$ 时，$0<y<c$ 的概率密度为 $\lambda\ee^{-\lambda y}$；$\delta=0$ 时观测只能为 $y=c$，其概率为 $\ee^{-\lambda c}$。以连续测度加该离散点质量为参考测度，单事件似然的参数部分为 $\lambda^\delta\ee^{-\lambda y}$。
+\item 取固定参考时间 $t_0=1\,\mathrm{s}$，无量纲化似然后的对数参数部分为
+\[
+ \ell(\lambda)=D\ln(\lambda t_0)-\lambda S.
+\]
+几乎必然有 $S>0$。当 $D>0$ 时，得分 $D/\lambda-S$ 在 $\hat\lambda=D/S$ 两侧变号，二阶导数为 $-D/\lambda^2<0$，故该点为唯一最大值。
+当 $D=0$ 时，$S=nc$，似然随 $\lambda$ 严格递减，开参数域中没有最大值；若把零率解释为永不衰变并加入闭参数域，则边界估计为 $\hat\lambda=0$。
+\item 由 $P(\delta_i=1)=1-\ee^{-\lambda c}$，有
+\[
+ I_n(\lambda)=-\E\ell''(\lambda)
+ =\frac{n(1-\ee^{-\lambda c})}{\lambda^2}.
+\]
+若仅保留衰变事件，它们的条件密度是
+$\lambda\ee^{-\lambda t}/(1-\ee^{-\lambda c})$（$0<t<c$），其条件均值为
+\[
+\frac{\int_0^c t\lambda\ee^{-\lambda t}\dd t}{1-\ee^{-\lambda c}}
+=\frac{1}{\lambda}-\frac{c}{\ee^{\lambda c}-1}\ne\frac{1}{\lambda}.
+\]
+因此不能将这些衰变时间的倒均值当作原指数模型的估计。
+\item 无限跟踪的信息为 $n/\lambda^2$，本实验保留其比例 $1-\ee^{-\lambda c}$。
+当 $\lambda c\ll1$ 时，$I_n=nc/\lambda+O(nc^2)$；当 $\lambda c\gg1$ 时，信息以相对误差 $\ee^{-\lambda c}$ 接近完整寿命测量的信息。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+测量同一物理量 $\mu$ 的 $n\ge2$ 个响应满足
+\[
+ Y_i=\mu(1+C)+\varepsilon_i,
+ \qquad C\sim \N(0,s^2),\quad \varepsilon_i\sim \N(0,\sigma_i^2),
+\]
+其中 $C$ 为共同的无量纲校准误差，$s\ge0$ 已知，各 $\sigma_i>0$ 已知；$C,\varepsilon_1,\ldots,\varepsilon_n$ 相互独立，$Y_i,\mu,\sigma_i$ 同量纲。记观测向量为 $y$，$D=\diag(\sigma_1^2,\ldots,\sigma_n^2)$、$\mathbf{1}=(1,\ldots,1)^{\mathsf T}\in\mathbb{R}^n$。
+\begin{enumerate}
+\item 求最佳线性无偏估计及其精确方差。
+\item 若把模型协方差中的 $\mu^2\mathbf{1}\mathbf{1}^{\mathsf T}$ 换成观测矩阵 $yy^{\mathsf T}$，得到 $V_y=D+s^2yy^{\mathsf T}$，求由此构造的广义最小二乘值。将其写成通常的加权均值及残差平方和的函数。
+\item 对 $s>0,\mu>0$，证明第二种估计向下偏，并解释为什么它不等价于第 (a) 问的共同校准模型。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\sum_iw_i=1$，组合方差为 $\sum_iw_i^2\sigma_i^2+s^2\mu^2$。第二项与权重无关；乘子方程 $2w_i\sigma_i^2=\eta$ 给出
+\[
+ S_0=\sum_i\sigma_i^{-2},\qquad
+ w_i=\frac{\sigma_i^{-2}}{S_0},\qquad
+ \widehat\mu=\bar Y_w=\sum_iw_iY_i,
+ \qquad \Var(\widehat\mu)=S_0^{-1}+s^2\mu^2.
+\]
+\item 直接相乘可验证
+\[
+ V_y^{-1}=D^{-1}-\frac{s^2D^{-1}yy^{\mathsf T}D^{-1}}{1+s^2y^{\mathsf T}D^{-1}y}.
+\]
+令 $S_1=\mathbf{1}^{\mathsf T}D^{-1}y$、$S_2=y^{\mathsf T}D^{-1}y$，则
+\[
+ \widehat\mu_y=\frac{\mathbf{1}^{\mathsf T}V_y^{-1}y}{\mathbf{1}^{\mathsf T}V_y^{-1}\mathbf{1}}
+ =\frac{S_1}{S_0(1+s^2S_2)-s^2S_1^2}
+ =\frac{\bar y_w}{1+s^2Q},
+\]
+其中 $\bar y_w=S_1/S_0$、$Q=\sum_i(y_i-\bar y_w)^2/\sigma_i^2=S_2-S_1^2/S_0\ge0$。
+\item 残差 $Y_i-\bar Y_w=\varepsilon_i-\bar\varepsilon_w$ 中共同校准项完全消失。
+又 $\Cov(\bar\varepsilon_w,\varepsilon_i-\bar\varepsilon_w)
+=w_i\sigma_i^2-S_0^{-1}=0$；这些变量联合正态，故加权均值与残差向量独立。对标准化误差作投影，残差平方和为 $n-1$ 个独立标准正态分量的平方和，所以 $Q\sim\chi^2_{n-1}$，且与 $\bar Y_w$ 独立。因此
+\[
+ \E[\widehat\mu_y]
+ =\mu\,\E[(1+s^2Q)^{-1}]<\mu
+ \quad(s>0,\mu>0,n\ge2).
+\]
+严格不等式来自 $Q>0$ 几乎必然。把观测响应同时放进权重引入了与残差有关的随机收缩，这不是使用真实参数所决定的协方差。
+\end{enumerate}
+\end{solution}
+\end{question}

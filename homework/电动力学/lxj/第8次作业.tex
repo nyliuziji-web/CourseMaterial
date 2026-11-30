@@ -1,0 +1,228 @@
+\heading{第8次作业}
+
+\begin{question}
+采用度规 $\eta_{\mu\nu}=\diag(1,-1,-1,-1)$。时空指标遍历 $0,1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，$\delta$ 为相应克罗内克符号。
+令 $x^\mu=(ct,\mathbf{x})$、$R^2=x_\mu x^\mu$。只考虑 $R^2\ne0$ 的区域，并在其中选择 $R$ 的光滑平方根分支。
+\begin{enumerate}
+\item 证明 $\partial_\mu R=x_\mu/R$。
+\item 定义 $\Box=\partial_\mu\partial^\mu$，证明 $\Box(R^{-2})=0$，并写出 $\Box$ 的时间、空间导数形式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $R^2=\eta_{\rho\sigma}x^\rho x^\sigma$ 求偏导，得
+\[
+ 2R\partial_\mu R
+ =\eta_{\rho\sigma}(\delta^\rho_\mu x^\sigma+x^\rho\delta^\sigma_\mu)
+ =2x_\mu.
+\]
+因 $R\ne0$，故 $\partial_\mu R=x_\mu/R$。
+\item 令 $s=R^2$。由
+\[
+ \partial_\mu s=2x_\mu,\qquad
+ (\partial_\mu s)(\partial^\mu s)=4s,\qquad
+ \Box s=\partial_\mu(2x^\mu)=8,
+\]
+复合函数的二阶导数为
+\[
+ \Box f(s)=f''(s)(\partial_\mu s)(\partial^\mu s)+f'(s)\Box s.
+\]
+取 $f(s)=s^{-1}$，得到
+\[
+ \boxed{\Box(R^{-2})=\frac{2}{s^3}(4s)-\frac{1}{s^2}(8)=0,
+ \qquad \Box=\frac{1}{c^2}\partial_t^2-\nabla^2.}
+\]
+等式在所有满足 $x_\mu x^\mu\ne0$ 的点逐点成立，不涉及对光锥奇异性的分布延拓。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+分别以 $\Lambda_x(v_1)$、$\Lambda_y(v_2)$ 表示沿相应坐标轴的标准洛伦兹坐标变换，其中 $|v_1|,|v_2|<c$；$\gamma_1=(1-v_1^2/c^2)^{-1/2}$。约定 $x$ 方向的变换满足 $x'=\gamma_1(x-v_1t)$。每次变换均相对于当前坐标系定义，且不另加空间旋转。
+直接计算两个推进矩阵的乘积，证明当 $v_1v_2\ne0$ 时先后次序会改变变换结果，并指出它们可交换的情形。
+
+\begin{solution}
+令
+\[
+\beta_1=\frac{v_1}{c},\quad
+\beta_2=\frac{v_2}{c},\qquad
+\gamma_a=\frac{1}{\sqrt{1-\beta_a^2}}\quad(a=1,2),
+\]
+并取四维坐标 $X=(ct,x,y,z)^{\mathsf T}$。沿 $x$ 轴和 $y$ 轴的推进矩阵分别为
+\[
+\Lambda_x=
+\begin{pmatrix}
+\gamma_1&-\gamma_1\beta_1&0&0\\
+-\gamma_1\beta_1&\gamma_1&0&0\\
+0&0&1&0\\
+0&0&0&1
+\end{pmatrix},
+\qquad
+\Lambda_y=
+\begin{pmatrix}
+\gamma_2&0&-\gamma_2\beta_2&0\\
+0&1&0&0\\
+-\gamma_2\beta_2&0&\gamma_2&0\\
+0&0&0&1
+\end{pmatrix}.
+\]
+先作 $x$ 推进、再作 $y$ 推进，对应
+\[
+\Lambda_{yx}=\Lambda_y\Lambda_x
+=
+\begin{pmatrix}
+\gamma_1\gamma_2&-\gamma_1\gamma_2\beta_1&-\gamma_2\beta_2&0\\
+-\gamma_1\beta_1&\gamma_1&0&0\\
+-\gamma_1\gamma_2\beta_2&
+\gamma_1\gamma_2\beta_1\beta_2&\gamma_2&0\\
+0&0&0&1
+\end{pmatrix}.
+\]
+反过来先作 $y$ 推进、再作 $x$ 推进，则
+\[
+\Lambda_{xy}=\Lambda_x\Lambda_y
+=
+\begin{pmatrix}
+\gamma_1\gamma_2&-\gamma_1\beta_1&-\gamma_1\gamma_2\beta_2&0\\
+-\gamma_1\gamma_2\beta_1&\gamma_1&
+\gamma_1\gamma_2\beta_1\beta_2&0\\
+-\gamma_2\beta_2&0&\gamma_2&0\\
+0&0&0&1
+\end{pmatrix}.
+\]
+两乘积的 $(x,y)$ 分量分别为 $0$ 与 $\gamma_1\gamma_2\beta_1\beta_2$，故 $v_1v_2\ne0$ 时两变换不交换。
+任一速度为零时，其中一个变换为恒等变换，两者可交换。
+\end{solution}
+\end{question}
+
+\begin{question}
+$\Lambda$ 为实 $4\times4$ 矩阵，采用度规 $\eta_{\mu\nu}=\diag(1,-1,-1,-1)$。时空指标遍历 $0,1,2,3$，空间指标遍历 $1,2,3$，重复上下指标求和，$\delta$ 为相应克罗内克符号。
+设 $\Lambda^\mu{}_{\nu}$ 是洛伦兹变换矩阵，且
+\[
+ \Lambda_\alpha{}^\beta
+ =\eta^{\beta\mu}\eta_{\alpha\nu}\Lambda^\nu{}_\mu.
+\]
+\begin{enumerate}
+\item 写出 $\Lambda_0{}^i$、$\Lambda_j{}^i$、$\Lambda_0{}^0$ 与原矩阵分量的关系，并说明纯推进矩阵的对称性带来何种简化。
+\item 证明 $\Lambda^\alpha{}_\beta\Lambda_\rho{}^\beta=\delta^\alpha_\rho$。判断 $\Lambda^\alpha{}_\beta\Lambda^\beta{}_\rho$ 是否必为单位矩阵，分别举出等于和不等于单位矩阵的例子。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 指标升降给出
+\[
+ \boxed{\Lambda_0{}^i=-\Lambda^0{}_i,\qquad
+ \Lambda_j{}^i=\Lambda^j{}_i,\qquad
+ \Lambda_0{}^0=\Lambda^0{}_0.}
+\]
+对速度 $\mathbf{v}=c\boldsymbol{\beta}$ 的纯推进，
+\[
+ \Lambda^0{}_i=\Lambda^i{}_0=-\gamma\beta_i,\qquad
+ \Lambda^i{}_j=\delta_{ij}+\frac{\gamma^2}{\gamma+1}\beta_i\beta_j,
+ \qquad \gamma=(1-\beta^2)^{-1/2}.
+\]
+矩阵对称，因而还有 $\Lambda_0{}^i=-\Lambda^i{}_0$、
+$\Lambda_j{}^i=\Lambda^i{}_j$。一般洛伦兹变换不具备此对称性；
+例如绕 $z$ 轴旋转时，$\Lambda^x{}_y=-\sin\theta$、$\Lambda^y{}_x=\sin\theta$。
+\item 由洛伦兹条件 $\Lambda^{\mathsf T}\eta\Lambda=\eta$，
+\[
+ \Lambda^{-1}=\eta^{-1}\Lambda^{\mathsf T}\eta,\qquad
+ (\Lambda^{-1})^\beta{}_\rho
+ =\eta^{\beta\mu}\eta_{\rho\nu}\Lambda^\nu{}_\mu
+ =\Lambda_\rho{}^\beta.
+\]
+于是
+\[
+ \boxed{\Lambda^\alpha{}_\beta\Lambda_\rho{}^\beta=\delta^\alpha_\rho.}
+\]
+另一种缩并是 $(\Lambda^2)^\alpha{}_\rho$，一般不为单位阵。
+非零速度的 $x$ 方向推进满足
+\[
+ (\Lambda^2)^0{}_0=\gamma^2(1+\beta^2)>1.
+\]
+相反，恒等变换以及绕固定空间轴旋转 $\pi$ 的变换均有 $\Lambda^2=I$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{14\baselineskip}
+\begin{question}
+$\phi,\mathbf{A}$ 为标势与矢势，$e>0$ 为元电荷。时空指标遍历 $0,1,2,3$，空间指标遍历 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，采用度规 $\eta_{\mu\nu}=\diag(1,-1,-1,-1)$，$\delta$ 为克罗内克符号。在三维分量计算中采用欧氏指标，$\partial_i=\partial/\partial x_i$，$\epsilon_{ijk}$ 为完全反对称符号且 $\epsilon_{123}=1$。
+惯性系 $S'$ 相对 $S$ 以速度 $\mathbf{v}$ 运动，其中 $|\mathbf{v}|<c$；坐标轴按标准推进关联，两个原点在 $t=t'=0$ 重合。
+令 $x^\mu=(ct,\mathbf{x})$、$A^\mu=(\phi/c,\mathbf{A})$、
+$F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu$。
+\begin{enumerate}
+\item 从 $F'^{\mu\nu}=\Lambda^\mu{}_\alpha\Lambda^\nu{}_\beta F^{\alpha\beta}$ 推导任意方向推进下的磁场变换。
+\item 推导相应的电场变换，并分别写出两场平行和垂直于 $\mathbf{v}$ 的分量。
+\item $S$ 系中只有电场 $\mathbf{E}=E_0\hat{\mathbf{x}}$，电子在原点于 $t=0$ 静止。取 $\mathbf{v}=(c/2)\hat{\mathbf{y}}$，求该事件处 $S'$ 系中电子所受的力。
+\end{enumerate}
+\begin{solution}
+记 $\boldsymbol{\beta}=\mathbf{v}/c$、$\gamma=(1-\beta^2)^{-1/2}$，以及
+\[
+ a=\frac{\gamma^2}{\gamma+1},\qquad L_{ij}=\delta_{ij}+a\beta_i\beta_j.
+\]
+推进矩阵为 $\Lambda^0{}_0=\gamma$、$\Lambda^0{}_i=\Lambda^i{}_0=-\gamma\beta_i$、
+$\Lambda^i{}_j=L_{ij}$。由 $\mathbf{E}=-\nabla\phi-\partial_t\mathbf{A}$、$\mathbf{B}=\nabla\times\mathbf{A}$，
+\[
+ F^{0i}=\frac{1}{c}(\partial_t A_i+\partial_i\phi)=-\frac{E_i}{c},
+ \qquad F^{ij}=-\partial_iA_j+\partial_jA_i=-\epsilon^{ijk}B_k,
+\]
+这里 $A_i,E_i,B_i$ 在三维式中表示直角坐标分量。
+\begin{enumerate}
+\item 展开空间分量，
+\[
+ F'^{ij}=\frac{\gamma}{c}\left(\beta_iL_{jk}E_k-\beta_jL_{ik}E_k\right)
+       -L_{i\ell}L_{jm}\epsilon^{\ell mn}B_n.
+\]
+乘以 $-\epsilon_{kij}/2$。因 $\boldsymbol{\beta}\times L\mathbf{E}=\boldsymbol{\beta}\times\mathbf{E}$，前两项给出
+$-(\gamma/c)(\boldsymbol{\beta}\times\mathbf{E})_k$。磁场项直接展开 $L=I+a\boldsymbol{\beta}\boldsymbol{\beta}^{\mathsf T}$。其中二次项含
+$\epsilon_{kij}\beta_i\beta_j=0$，一次项利用两组列维—奇维塔符号的缩并，得
+\begin{align*}
+ \frac{1}{2}\epsilon_{kij}L_{i\ell}L_{jm}\epsilon^{\ell mn}
+ &=\delta_{kn}
+   +\frac{a}{2}\epsilon_{kij}
+    (\beta_i\beta_\ell\delta_{jm}+\delta_{i\ell}\beta_j\beta_m)
+      \epsilon^{\ell mn}\\
+ &=\delta_{kn}+a(\beta^2\delta_{kn}-\beta_k\beta_n)\\
+ &=\gamma\delta_{kn}-a\beta_k\beta_n,
+\end{align*}
+最后用了 $a\beta^2=\gamma-1$。
+由此得到
+\[
+ \boxed{\mathbf{B}'=\gamma\left(\mathbf{B}-\frac{\mathbf{v}\times\mathbf{E}}{c^2}\right)
+ -\frac{\gamma^2}{\gamma+1}\frac{\mathbf{v}(\mathbf{v}\cdot\mathbf{B})}{c^2}.}
+\]
+\item 由 $E'_i=-cF'^{0i}$，
+\begin{align*}
+ E'_i
+ &=\gamma L_{ij}E_j-\gamma^2\beta_i\beta_jE_j
+   -c\gamma\beta_jL_{ik}\epsilon^{jk\ell}B_\ell\\
+ &=\gamma E_i+(\gamma a-\gamma^2)\beta_i(\boldsymbol{\beta}\cdot\mathbf{E})
+   +c\gamma(\boldsymbol{\beta}\times\mathbf{B})_i.
+\end{align*}
+利用 $\gamma a-\gamma^2=-a$，得
+\[
+ \boxed{\mathbf{E}'=\gamma(\mathbf{E}+\mathbf{v}\times\mathbf{B})
+ -\frac{\gamma^2}{\gamma+1}\frac{\mathbf{v}(\mathbf{v}\cdot\mathbf{E})}{c^2}.}
+\]
+平行分量的系数为 $\gamma-a\beta^2=1$，交叉乘积均垂直于 $\mathbf{v}$，因此
+\[
+ \begin{aligned}
+ \mathbf{E}'_\parallel&=\mathbf{E}_\parallel,&
+ \mathbf{E}'_\perp&=\gamma(\mathbf{E}_\perp+\mathbf{v}\times\mathbf{B}),\\
+ \mathbf{B}'_\parallel&=\mathbf{B}_\parallel,&
+ \mathbf{B}'_\perp&=\gamma\left(\mathbf{B}_\perp-\frac{\mathbf{v}\times\mathbf{E}}{c^2}\right).
+ \end{aligned}
+\]
+\item 此时 $\gamma=2/\sqrt3$，所以
+\[
+ \mathbf{E}'=\frac{2E_0}{\sqrt3}\hat{\mathbf{x}},\qquad
+ \mathbf{B}'=\frac{E_0}{\sqrt3c}\hat{\mathbf{z}}.
+\]
+电子的变换后速度为 $\mathbf{u}'=-(c/2)\hat{\mathbf{y}}$。
+\[
+ \boxed{\mathbf{F}'=-e(\mathbf{E}'+\mathbf{u}'\times\mathbf{B}')
+ =-e\left(\frac{2E_0}{\sqrt3}-\frac{E_0}{2\sqrt3}\right)\hat{\mathbf{x}}
+ =-\frac{\sqrt3}{2}eE_0\hat{\mathbf{x}}.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

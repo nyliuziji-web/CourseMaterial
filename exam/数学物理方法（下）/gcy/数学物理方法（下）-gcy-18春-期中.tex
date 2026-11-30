@@ -1,189 +1,157 @@
-﻿\heading{数学物理方法（下）-gcy-18春-期中}
+\heading{数学物理方法（下）-gcy-18春-期中}
 
-\instructions{现已根据拍照页与补录内容整理本套现存四题，并补全答案。}
 
-\begin{question}[第1题（20分）]
 
+\begin{question}
 求解下列定解问题
 \[
 \begin{cases}
-\displaystyle \frac{\partial^2 u(x,t)}{\partial t^2} - a^2 \frac{\partial^2 u(x,t)}{\partial x^2} = \sin\omega t, & -\infty < x < \infty,\ t>0,\\[6pt]
-\displaystyle u(x,t)\big|_{x=-at} = a^2 t^2, & t\geq 0,\\[6pt]
+\displaystyle \frac{\partial^2 u(x,t)}{\partial t^2} - a^2 \frac{\partial^2 u(x,t)}{\partial x^2} =A\sin\omega t, & |x|<at,\ t>0,\\[6pt]
+\displaystyle u(x,t)\big|_{x=-at} = B a^2 t^2, & t\geq 0,\\[6pt]
 \displaystyle u(x,t)\big|_{x=at} = 0, & t\geq 0.
 \end{cases}
 \]
-其中 $a,\omega>0$ 为常数。
+其中 $a>0$ 为波速，$\omega>0$ 为角频率。$u$ 为位移，$A$ 具有加速度量纲，$B$ 具有长度倒数量纲。
 
 \begin{solution}
-
-设
+令 $\xi=x+at$、$\eta=x-at$，则
 \[
-\xi=x+at,\qquad \eta=x-at,\qquad U(\xi,\eta)=u(x,t).
+u_{tt}-a^2u_{xx}=-4a^2U_{\xi\eta},\qquad
+U_{\xi\eta}=-\frac{A}{4a^2}\sin\frac{\omega(\xi-\eta)}{2a}.
 \]
-则
-\[
-\frac{\partial^2 u}{\partial t^2}-a^2\frac{\partial^2 u}{\partial x^2}=4a^2\frac{\partial^2 U}{\partial \xi\partial \eta},
-\qquad t=\frac{\xi-\eta}{2a},
-\]
-故方程化为
-\[
-U_{\xi\eta}=\frac{1}{4a^2}\sin\!\left(\frac{\omega(\xi-\eta)}{2a}\right).
-\]
-边界条件在特征线上变成
-\[
-U(0,\eta)=a^2\!\left(-\frac{\eta}{2a}\right)^2=\frac{\eta^2}{4},
-\qquad
-U(\xi,0)=0.
-\]
-于是由 Goursat 问题积分公式，得到（在两条特征线围成的区域 $|x|<at$ 内）
+在 $|x|<at$ 内，$\xi>0$、$\eta<0$，特征数据为
+$U(\xi,0)=0$、$U(0,\eta)=B\eta^2/4$。积分得
 \[
 \begin{aligned}
-U(\xi,\eta)
-&=U(\xi,0)+U(0,\eta)-U(0,0)
-+\int_0^{\xi}\int_0^{\eta}
-\frac{1}{4a^2}\sin\!\left(\frac{\omega(\xi'-\eta')}{2a}\right)
-\,\dd{\eta'}\,\dd{\xi'}\\
-&=\frac{\eta^2}{4}+\frac{1}{\omega^2}\left[
-\sin\!\left(\frac{\omega\eta}{2a}\right)
--\sin\!\left(\frac{\omega\xi}{2a}\right)
--\sin\!\left(\frac{\omega(\eta-\xi)}{2a}\right)
-\right].
+U&=\frac{B\eta^2}{4}-\frac{A}{4a^2}\int_0^\xi\int_0^\eta
+\sin\frac{\omega(s-r)}{2a}\,\dd{r}\dd{s}\\
+&=\frac{B\eta^2}{4}+\frac{A}{\omega^2}
+\left[\sin\frac{\omega\xi}{2a}-\sin\frac{\omega\eta}{2a}
+-\sin\frac{\omega(\xi-\eta)}{2a}\right].
 \end{aligned}
 \]
-代回 $\xi=x+at,\ \eta=x-at$，并利用 $\eta-\xi=-2at$，得
-\ansmath{u(x,t)=\frac{(x-at)^2}{4}+\frac{1}{\omega^2}\left[
-\sin\!\left(\frac{\omega(x-at)}{2a}\right)
--\sin\!\left(\frac{\omega(x+at)}{2a}\right)
-+\sin(\omega t)
-\right],\quad |x|<at.}
+故
+\[
+\boxed{u(x,t)=\frac{B(x-at)^2}{4}+A
+\frac{2\cos(\omega x/(2a))\sin(\omega t/2)-\sin\omega t}{\omega^2}},
+\quad |x|<at.
+\]
 
 \end{solution}
 \end{question}
 
-\begin{question}[第2题]
-
+\begin{question}
 求解热传导定解问题
 \[
 \begin{cases}
 \dfrac{\partial u(x, t)}{\partial t}-\kappa \dfrac{\partial^{2} u(x, t)}{\partial x^{2}}=0, & 0<x<l,\ t>0,\\
-\left.\dfrac{\partial u}{\partial x}\right|_{x=0}=0,\quad \left.\dfrac{\partial u}{\partial x}\right|_{x=l}=\ee^{-\alpha^{2} t}, & t>0,\\
+\left.\dfrac{\partial u}{\partial x}\right|_{x=0}=0,\quad \left.\dfrac{\partial u}{\partial x}\right|_{x=l}=G\ee^{-\alpha^{2} t}, & t>0,\\
 \left.u\right|_{t=0}=A, & 0<x<l.
 \end{cases}
 \]
-其中 $\kappa,\alpha,A>0$ 为常数。
+其中 $l>0$，$u$ 为温度，$\kappa>0$ 为热扩散率，$A>0$ 为初温，$G>0$ 为温度梯度常数，$\alpha>0$ 的量纲为时间的 $-1/2$ 次方。初值在 $L^2(0,l)$ 意义下取到。
 
 \begin{solution}
-
-令
+记 $p=\alpha^2$，取 $w=Gx^2\ee^{-pt}/(2l)$，令 $u=w+v$。
+于是
 \[
-\beta=\frac{\alpha}{\sqrt{\kappa}},\qquad
-u(x,t)=v(x,t)+\ee^{-\alpha^2 t}\phi(x),
+ v_t-\kappa v_{xx}=G\left(\frac{\kappa}{l}+\frac{px^2}{2l}\right)\ee^{-pt},\qquad
+ v_x(0,t)=v_x(l,t)=0,\qquad v(x,0)=A-\frac{Gx^2}{2l}.
 \]
-其中 $\phi$ 取为满足
+写 $v=c_0(t)+\sum_{n\ge1}c_n(t)\cos(n\pi x/l)$。记
 \[
-\kappa\phi''-\alpha^2\phi=0,\qquad \phi'(0)=0,\qquad \phi'(l)=1
+ s_n=\kappa(n\pi/l)^2,\qquad
+ b_n=\frac{G}{l^2}\int_0^l x^2\cos\frac{n\pi x}{l}\dd{x}
+ =\frac{2Gl(-1)^n}{n^2\pi^2},
 \]
-的函数。解得
+其中两次分部积分使用
 \[
-\phi(x)=\frac{\cosh(\beta x)}{\beta\sinh(\beta l)}.
+\int_0^l x^2\cos(k_nx)\dd{x}
+=\left[\frac{x^2\sin(k_nx)}{k_n}
++\frac{2x\cos(k_nx)}{k_n^2}-\frac{2\sin(k_nx)}{k_n^3}\right]_0^l
+=\frac{2l(-1)^n}{k_n^2},\qquad k_n=\frac{n\pi}{l}.
 \]
-于是 $\ee^{-\alpha^2 t}\phi(x)$ 本身满足热方程，并且正好给出非齐次边界条件，因此 $v$ 满足齐次 Neumann 问题
+逐模投影给出
 \[
-\begin{cases}
- v_t-\kappa v_{xx}=0, & 0<x<l,\ t>0,\\
- v_x(0,t)=0,\quad v_x(l,t)=0, & t>0,\\
- v(x,0)=A-\phi(x), & 0<x<l.
-\end{cases}
+ c_n'+s_nc_n=pb_n\ee^{-pt},\quad c_n(0)=-b_n,
+ \qquad c_0'=G\left(\frac{\kappa}{l}+\frac{pl}{6}\right)\ee^{-pt},\quad c_0(0)=A-\frac{Gl}{6}.
 \]
-故可展开为余弦级数
+由积分因子法，
 \[
-v(x,t)=c_0+\sum_{n=1}^{\infty}c_n \ee^{-\kappa n^2\pi^2 t/l^2}\cos\frac{n\pi x}{l}.
-\]
-其中
-\[
-c_0=\frac1l\int_0^l\bigl(A-\phi(x)\bigr)\dd{x}
-=A-\frac1l\cdot\frac{1}{\beta^2}
-=A-\frac{\kappa}{\alpha^2 l},
-\]
-而对 $n\ge 1$，
-\[
-\begin{aligned}
-c_n
-&=\frac{2}{l}\int_0^l\bigl(A-\phi(x)\bigr)\cos\frac{n\pi x}{l}\dd{x}
-=-\frac{2}{l}\int_0^l\phi(x)\cos\frac{n\pi x}{l}\dd{x}\\
-&=-\frac{2}{l}\cdot\frac{1}{\beta\sinh(\beta l)}
-\int_0^l \cosh(\beta x)\cos\frac{n\pi x}{l}\dd{x}
-=\frac{2\kappa l(-1)^{n+1}}{\alpha^2 l^2+\kappa n^2\pi^2}.
-\end{aligned}
+ c_n(t)=\ee^{-s_nt}\left[-b_n+pb_n\int_0^t\ee^{(s_n-p)\tau}\dd{\tau}\right].
 \]
 因此
-\ansmath{u(x,t)=\frac{\ee^{-\alpha^2 t}\cosh\!\left(\frac{\alpha x}{\sqrt{\kappa}}\right)}{\left(\frac{\alpha}{\sqrt{\kappa}}\right)\sinh\!\left(\frac{\alpha l}{\sqrt{\kappa}}\right)}
-+ A-\frac{\kappa}{\alpha^2 l}
-+\sum_{n=1}^{\infty}
-\frac{2\kappa l(-1)^{n+1}}{\alpha^2 l^2+\kappa n^2\pi^2}
- \ee^{-\kappa n^2\pi^2 t/l^2}\cos\frac{n\pi x}{l}.}
-
+\[
+\begin{aligned}
+ c_0(t)&=A-\frac{Gl}{6}+G\left(\frac{\kappa}{lp}+\frac{l}{6}\right)(1-\ee^{-pt}),\\
+ c_n(t)&=\begin{cases}
+ b_n(p\ee^{-pt}-s_n\ee^{-s_nt})/(s_n-p),&s_n\ne p,\\
+ b_n(pt-1)\ee^{-pt},&s_n=p.
+ \end{cases}
+\end{aligned}
+\]
+所求温度为
+\[
+\boxed{u(x,t)=\frac{Gx^2}{2l}\ee^{-pt}+c_0(t)
+ +\sum_{n=1}^{\infty}c_n(t)\cos\frac{n\pi x}{l}}.
+\]
 \end{solution}
 \end{question}
 
-\begin{question}[第3题]
+\begin{question}
 
 求解球内拉普拉斯定解问题
 \[
 \begin{cases}
 \nabla^{2} u(x, y, z)=0,\quad x^2+y^2+z^2<a^2,\\
-\left.u\right|_{x^2+y^2+z^2=a^2}=\ln(a+z).
+\left.u\right|_{x^2+y^2+z^2=a^2}=\ln\frac{a+z}{\ell_0}.
 \end{cases}
 \]
-规定 $\ln(a+z)\big|_{z=0}=\ln a$，$a>0$ 为常数。
+其中 $a,\ell_0>0$。求该边界函数的 Poisson 延拓，边界值在除南极 $z=-a$ 外各点按内侧极限取到。
 
 \begin{solution}
-
 该边值只与 $r=\sqrt{x^2+y^2+z^2}$ 和 $\mu=\cos\theta=z/r$ 有关，故取球内轴对称调和函数的一般形式
 \[
 u(r,\theta)=\sum_{n=0}^{\infty}A_n r^n P_n(\cos\theta).
 \]
 在球面 $r=a$ 上，边界条件为
 \[
-u(a,\theta)=\ln(a+a\cos\theta)=\ln a+\ln(1+\mu),\qquad \mu=\cos\theta.
+u(a,\theta)=\ln\frac{a+a\cos\theta}{\ell_0}=\ln\frac{a}{\ell_0}+\ln(1+\mu),\qquad \mu=\cos\theta.
 \]
-于是需把 $f(\mu)=\ln a+\ln(1+\mu)$ 展成 Legendre 级数：
+记 $f(\mu)=\ln(a/\ell_0)+\ln(1+\mu)$。由正交性，
 \[
-f(\mu)=\sum_{n=0}^{\infty}A_n a^n P_n(\mu).
+A_0=\frac{1}{2}\int_{-1}^1 f(\mu)\dd{\mu}
+=\ln\frac{a}{\ell_0}+\frac{1}{2}\int_{-1}^1\ln(1+\mu)\dd{\mu}
+=\ln(2a/\ell_0)-1.
 \]
-由正交性，
+对 $n\ge1$，常数项不贡献系数。由 $[(1-\mu^2)P_n']'=-n(n+1)P_n$ 分部积分，
 \[
-A_0=\frac12\int_{-1}^1 f(\mu)\dd{\mu}
-=\ln a+\frac12\int_{-1}^1\ln(1+\mu)\dd{\mu}
-=\ln(2a)-1.
+\begin{aligned}
+n(n+1)\int_{-1}^1\ln(1+\mu)P_n\dd\mu
+&=\int_{-1}^1(1-\mu)P_n'\dd\mu\\
+&=[(1-\mu)P_n]_{-1}^{1}+\int_{-1}^1P_n\dd\mu
+=-2(-1)^n.
+\end{aligned}
 \]
-对 $n\ge 1$，常数项不贡献系数，且
-\[
-\int_{-1}^1\ln(1+\mu)P_n(\mu)\dd{\mu}
-=\frac{2(-1)^{n+1}}{n(n+1)},
-\]
-故
+这里端点项中 $(1-\mu^2)\ln(1+\mu)$ 的极限为零，且 $n\ge1$ 时 $P_n$ 与常数正交。故
 \[
 A_n a^n
 =\frac{2n+1}{2}\int_{-1}^1\ln(1+\mu)P_n(\mu)\dd{\mu}
 =(-1)^{n+1}\frac{2n+1}{n(n+1)}.
 \]
 因此球内解为
-\ansmath{u(r,\theta)=\ln(2a)-1+\sum_{n=1}^{\infty}(-1)^{n+1}\frac{2n+1}{n(n+1)}\left(\frac{r}{a}\right)^nP_n(\cos\theta),\qquad r<a.}
-其中 $r=\sqrt{x^2+y^2+z^2}$，$P_n$ 为 Legendre 多项式。
-
+\ansmath{u(r,\theta)=\ln(2a/\ell_0)-1+\sum_{n=1}^{\infty}(-1)^{n+1}\frac{2n+1}{n(n+1)}\left(\frac{r}{a}\right)^nP_n(\cos\theta),\qquad r<a.}
 \end{solution}
 \end{question}
 
-\begin{question}[第4题（20分）]
-
+\begin{question}
 拉盖尔多项式 $L_n(x)$（$n=0,1,2,\dots$）满足方程
 \[
 xy''+(1-x)y'+ny=0,
 \]
 递推关系
 \[
-\frac{\mathrm{d}}{\mathrm{d}x}L_n(x)=\left(\frac{\mathrm{d}}{\mathrm{d}x}-1\right)L_{n-1}(x),\qquad n=1,2,\dots,
+\frac{\dd}{\dd x}L_n(x)=\left(\frac{\dd}{\dd x}-1\right)L_{n-1}(x),\qquad n=1,2,\dots,
 \]
 生成函数定义为
 \[
@@ -192,56 +160,27 @@ g(x,t)=\sum_{n=0}^{\infty}L_n(x)t^n,\qquad |t|<1.
 已知 $L_0(x)=1$，$L_n(0)=1$。求 $g(x,t)$ 的表达式，并导出 $L_n(x)$ 的另一递推关系。
 
 \begin{solution}
-
-由已知递推关系
+将题给的递推关系两边乘以 $t^n$，再对整数 $n\ge1$ 求和。由 $L_0'=0$，
 \[
-L_n'(x)=\bigl(\tfrac{\mathrm d}{\mathrm dx}-1\bigr)L_{n-1}(x),\qquad n\ge1,
+\partial_xg=t(\partial_xg-g),\qquad
+\partial_xg=-\frac{t}{1-t}g.
 \]
-两边乘以 $t^n$ 并对 $n\ge1$ 求和，得
+在 $|t|<1$ 内，视 $t$ 为参数解此一阶方程，有
+$g(x,t)=C(t)\exp[-xt/(1-t)]$。
+又 $g(0,t)=\sum_{n=0}^\infty t^n=(1-t)^{-1}$，故
 \[
-\sum_{n=1}^{\infty}L_n'(x)t^n
-=t\sum_{m=0}^{\infty}\bigl(L_m'(x)-L_m(x)\bigr)t^m.
+g(x,t)=\frac{1}{1-t}\exp\left(-\frac{xt}{1-t}\right),\qquad |t|<1.
 \]
-即
+直接对 $t$ 求导，得到 $(1-t)^2\partial_tg=(1-x-t)g$。
+将幂级数代回并比较 $t^n$ 的系数，常数项先给出 $L_1=(1-x)L_0=1-x$；对 $n\ge1$，
 \[
-\frac{\partial g}{\partial x}=t\left(\frac{\partial g}{\partial x}-g\right),
-\qquad
-(1-t)\frac{\partial g}{\partial x}+tg=0.
+(n+1)L_{n+1}-2nL_n+(n-1)L_{n-1}
+=(1-x)L_n-L_{n-1}.
 \]
-所以
-\[
-\frac{\partial g}{\partial x}=-\frac{t}{1-t}g.
-\]
-把它看成关于 $x$ 的一阶微分方程，积分得
-\[
-g(x,t)=C(t)\exp\!\left(-\frac{xt}{1-t}\right).
-\]
-再由 $L_n(0)=1$，有
-\[
-g(0,t)=\sum_{n=0}^{\infty}t^n=\frac1{1-t},
-\]
-故
-\[
-C(t)=\frac1{1-t}.
-\]
-从而
-\ansmath{g(x,t)=\frac{1}{1-t}\exp\!\left(-\frac{xt}{1-t}\right),\qquad |t|<1.}
-
-再由上式直接求导，得
-\[
-(1-t)^2\frac{\partial g}{\partial t}=(1-x-t)g.
-\]
-将
-\[
-g(x,t)=\sum_{n=0}^{\infty}L_n(x)t^n
-\]
-代入并比较 $t^n$ 的系数，可得
+同阶项合并，所求另一递推关系为
 \[
 (n+1)L_{n+1}(x)=(2n+1-x)L_n(x)-nL_{n-1}(x),\qquad n\ge1.
 \]
-等价地，把指标下移一位，也可写成熟悉的三项递推式
-\ansmath{nL_n(x)=(2n-1-x)L_{n-1}(x)-(n-1)L_{n-2}(x),\qquad n\ge2.}
-
 \end{solution}
 \end{question}
 

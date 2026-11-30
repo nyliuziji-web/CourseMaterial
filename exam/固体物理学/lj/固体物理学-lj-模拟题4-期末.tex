@@ -1,0 +1,428 @@
+\heading{固体物理学-lj-模拟题4-期末}
+
+\begin{question}
+一维 SSH 链的格点标为 $A_n,B_n$（$n\in\mathbb{Z}$），相邻同子格位点间距为 $a>0$，所有在位能为零。每个 $B_n$ 只与 $A_n,A_{n+1}$ 相连，实际跃迁矩阵元分别为 $t_{1,n},t_{2,n}$，其中
+\[
+(t_{1,n},t_{2,n})=\begin{cases}(t_2,t_1),&n<0,\\(t_1,t_2),&n\ge0,\end{cases}
+\qquad 0<t_1<t_2.
+\]
+这在 $A_0$ 附近形成二聚化图样反转的畴壁。子格算符 $\sigma_z$ 在 A、B 振幅上分别作用为 $+1,-1$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 从零能 Schrödinger 方程证明若波函数仅支撑在 $A$ 子格，则其相邻 $A$ 振幅满足一阶递推关系。
+\item 给出零模在两侧均可归一化的条件、题设界面的归一化波函数及局域长度。
+\item 若加入统一子格交错势（$\Delta$ 为实能量参数）$+\Delta$（$A$）、$-\Delta$（$B$），解释零模的能量如何改变，为什么一般不再受零能钉扎保护。
+\item 取 $\Delta=0$，仅将界面键 $t_{1,0}$ 改为 $\lambda t_1$，$\lambda>0$，其余键不变。重新给出归一化零模，说明局部键改动怎样影响尾部长度与中心权重。
+\item 回到原键与 $\Delta=0$，忽略自旋，负能态全部占满、正能态全空，零模占据数 $n_0=0$ 或 $1$。以每轨道半个电子为中性参考，证明界面零模携带的局域电荷为 $-e(n_0-1/2)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将 $B_n$ 左、右两条键分别记为 $t_{1,n},t_{2,n}$，则
+\[
+H=\begin{pmatrix}0&T\\T^\dagger&0\end{pmatrix},\qquad
+(T^\dagger\psi_A)_n=t_{1,n}\psi_{A_n}+t_{2,n}\psi_{A_{n+1}}.
+\]
+取 $E=0$、$\psi_B=0$，$A$ 分量的方程自动满足，$B$ 分量的方程给出
+\[
+\boxed{\psi_{A_{n+1}}=-\frac{t_{1,n}}{t_{2,n}}\psi_{A_n}}.
+\]
+给定一个 $A$ 位点的振幅即可沿链确定其余振幅。
+
+\item 在远离畴壁的均匀区域，令 $r_L=t_{1,L}/t_{2,L}$、$r_R=t_{1,R}/t_{2,R}$。向右迭代乘 $-r_R$，向左迭代乘 $-1/r_L$，所以纯 $A$ 零模两端可归一化的条件为
+\[
+\boxed{|r_L|>1,\qquad |r_R|<1}.
+\]
+若两侧二聚化方向反过来，可归一化零模改由 $B$ 子格承载。两侧的振幅包络为 $\exp(-|x|/\xi_{L,R})$，其中
+\[
+\xi_L=\frac{a}{\log|r_L|},\qquad
+\xi_R=\frac{a}{-\log|r_R|}.
+\]
+本题两侧跃迁大小相同、图样互换，因此
+\[
+\boxed{\xi_L=\xi_R=\frac{a}{|\log(t_1/t_2)|}}.
+\]
+$t_1=t_2$ 时体能隙闭合，$\xi$ 发散，不再有由该畴壁束缚的零模。
+
+题设连接使 $r=t_1/t_2<1$，从 $A_0$ 向两侧各迭代一步均乘 $-r$，因此完整归一化波函数为
+\[
+\boxed{\psi_{A_n}=\sqrt{\frac{1-r^2}{1+r^2}}(-r)^{|n|},\qquad \psi_{B_n}=0.}
+\]
+归一因子来自 $\sum_{n\in\mathbb{Z}}r^{2|n|}=(1+r^2)/(1-r^2)$。
+
+\item 对上面的纯 $A$ 态，$T^\dagger\psi_A=0$，所以
+\[
+(H+\Delta\sigma_z)\binom{\psi_A}{0}
+=\binom{\Delta\psi_A}{0},\qquad \boxed{E=\Delta}.
+\]
+纯 $B$ 态则为 $E=-\Delta$。这是统一交错势下的精确结果，波函数与局域长度均不变。两侧体能带为
+\[
+E_\pm(k)=\pm\sqrt{\Delta^2+|t_1+t_2\ee^{\ii ka}|^2},
+\]
+其距零能最近处为 $\sqrt{\Delta^2+(t_1-t_2)^2}>|\Delta|$。因此只要 $t_1\ne t_2$，上述界面态对任意有限 $\Delta$ 都仍在体能隙内。
+
+由于 $\{H+\Delta\sigma_z,\sigma_z\}=2\Delta I$，原手征对称已破坏，能量不再钉扎于零。
+\item 令 $r=t_1/t_2$，向左递推不变，向右首次递推多一个 $\lambda$。所以 $\psi_{A_n}=C(-r)^{|n|}$（$n\le0$），$\psi_{A_n}=\lambda C(-r)^n$（$n\ge1$），B 振幅为零。范数给 $C^2[1+(1+\lambda^2)r^2/(1-r^2)]=1$，即
+\[
+C=\sqrt{\frac{1-r^2}{1+\lambda^2r^2}}.
+\]
+任意有限正 $\lambda$ 均保留可归一化零模；两端指数比仍为 $r$，尾部长度不变，中心权重与左右概率则变化。
+\item 手征算符对 E 与 $-E$ 的配对态只改变一个子格符号，故两态在各格点的概率相同。完整谱在格点 $i$ 的完备性给 $2\sum_{E<0}|\psi_E(i)|^2+|\psi_0(i)|^2=1$。于是实际局域占据减去 $1/2$ 为 $\delta n_i=(n_0-1/2)|\psi_0(i)|^2$。对所有格点求和，利用零模归一化得 $Q=-e(n_0-1/2)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+零温下，质量为 $m>0$ 的二维电子在强垂直磁场中的 Landau 能级包含大量简并态。令矩形样品面积为 $A>0$，磁场 $B>0$、电子电荷 $-e$（$e>0$），以下按每个自旋分辨的能级计数。
+\begin{enumerate}
+\item 在 Landau 规范中求导引中心 $x_0$ 与 $k_y$ 的关系，推导每单位面积的简并度。
+\item 引入弱均匀 $E_x$，从半经典 $\mathbf{E}\times\mathbf{B}$ 漂移推导整数填充时 Hall 电流密度及其绝对量子化值。
+\item 指出为什么仅由无序为零的 Landau 谱不能解释实验中有限宽的 Hall 平台。
+\item 把样品做成 $y$ 周期的圆柱，加入贯穿孔洞的磁通，使 $A_y=Bx+\Phi/L_y$。绝热增加 $\Phi$ 一个磁通量子 $h/e$，计算导引中心平移及整数填充时从一边输送到另一边的电子数。
+\item 若实验中另有小而非零的各向同性纵向面电导 $\sigma_d$，而 $\sigma_{yx}=G=\nu e^2/h$，写出完整电阻率张量并求 Hall 电阻偏离理想值的首项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $\mathbf{A}=(0,Bx,0)$，电子机械动量为 $\mathbf{p}+e\mathbf{A}$。令 $\psi=\ee^{\ii k_yy}\varphi(x)$，则
+\[
+H=\frac{p_x^2}{2m}+\frac{(\hbar k_y+eBx)^2}{2m}
+=\frac{p_x^2}{2m}+\frac{m\omega_c^2}{2}(x-x_0)^2,
+\quad \omega_c=\frac{eB}{m},\quad
+\boxed{x_0=-\frac{\hbar k_y}{eB}}.
+\]
+$y$ 方向周期边界给出 $k_y=2\pi j/L_y$，相邻中心的间距绝对值为
+$h/(eBL_y)$。要求中心位于宽度 $L_x$ 的样品内部，忽略边界修正，得到每个自旋分辨的 Landau 能级
+\[
+\boxed{N_\phi=\frac{eBA}{h},\qquad \frac{N_\phi}{A}=\frac{eB}{h}}.
+\]
+
+
+\item 导引中心的漂移由 $\mathbf{E}+\mathbf{v}_D\times\mathbf{B}=0$ 给出：
+\[
+\mathbf{v}_D=\frac{\mathbf{E}\times\mathbf{B}}{B^2}=-\frac{E_x}{B}\hat{\mathbf{y}}.
+\]
+若填满 $\nu$ 个自旋分辨的能级，面密度 $n_e=\nu eB/h$，故二维片电流密度为
+\[
+\boxed{j_y=(-e)n_ev_{D,y}=\nu\frac{e^2}{h}E_x},\qquad
+\boxed{|\sigma_H|=\nu\frac{e^2}{h}}.
+\]
+采用 $j_i=\sum_j\sigma_{ij}E_j$ 的下标约定，有
+$\sigma_{yx}=+\nu e^2/h$、$\sigma_{xy}=-\nu e^2/h$。
+
+\item 对固定密度扫描 $B$，完全填满整数个洁净 Landau 能级只发生在
+\[
+B=\frac{n_eh}{\nu e},\qquad \nu=1,2,\ldots
+\]
+这些离散场值；一般场值对应部分填充。仅凭洁净能谱不能把这些离散点扩展为有限场宽的平台。
+
+通常的整数 Hall 平台还需要无序局域化：展宽的 Landau 能级中存在局域态，化学势在局域态区间内变化时，粒子数可以改变而体输运的整数拓扑指标不变；跨过承载输运的扩展态区间才发生平台转变。低温下的迁移率隙及边缘输运使 $\sigma_{xx}$ 趋近零、$\sigma_H$ 保持量子化。
+\item 固定周期波矢 $k_y$ 时，中心为 $x_0=-(\hbar k_y+e\Phi/L_y)/(eB)$。增加 $h/e$ 使每个中心向负 $x$ 平移 $h/(eBL_y)$，恰好一个允许中心间距。每个填满的自旋分辨能级有一个电子从右边转移到左边；$\nu$ 个填满级总计输运 $\nu$ 个电子。体内占据网格循环重排而仅边缘净变，给出整数 Hall 输运的另一种计数。绝热过程须保持有关体能隙或迁移率隙。
+\item 电导矩阵为
+\[
+\sigma=\begin{pmatrix}\sigma_d&-G\\G&\sigma_d\end{pmatrix},
+\]
+直接求逆得
+\[
+\rho=\frac{1}{\sigma_d^2+G^2}\begin{pmatrix}\sigma_d&G\\-G&\sigma_d\end{pmatrix}.
+\]
+若定义横向电阻为 $\rho_{yx}=E_y/j_x$，则 $\rho_{yx}=-G^{-1}[1-(\sigma_d/G)^2+O((\sigma_d/G)^4)]$，纵向 $\rho_{xx}\simeq\sigma_d/G^2$。因此给定量子化非对角电导时，横向电阻的偏差在该模型中为纵向电导的二阶。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{24\baselineskip}\else\Needspace{14\baselineskip}\fi
+\begin{question}
+在固定的两正交轨道基中，$\sigma_{x,y,z}$ 为 $2\times2$ Pauli 矩阵。二维两能带模型 $H(\mathbf{k})=\hbar v_D(k_x\sigma_x+k_y\sigma_y)+m\sigma_z$，其中 $v_D>0$ 是速度，$m\ne0$ 的量纲为能量，
+$\mathbf{k}\in\mathbb{R}^2$ 仅为一 Dirac 谷附近的连续近似。
+\begin{enumerate}
+\item 求两带色散和下能带 Berry 曲率。
+\item 将下能带曲率在整个连续 $\mathbf{k}$ 平面积分，计算所得半整数并指出依赖的符号约定。
+\item 严格解释为何单个未正规化 Dirac 锥的半整数不是完整二维晶格系统的 Chern 数。
+\item 对补全模型 $d_z=m-bk^2$，$b\ne0$，直接求完整下带曲率。解释固定 $m\ne0$ 改变 $b$ 的符号时，为什么整数可变而没有有限波矢处闭隙。
+\item 把未补全近谷模型推广为 $H=\hbar(v_xk_x\sigma_x+v_yk_y\sigma_y)+m\sigma_z$，实速度 $v_x,v_y\ne0$。求曲率与整平面通量，显式说明变量替换的 Jacobian 与谷定向。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\mathbf{d}=(\hbar v_Dk_x,\hbar v_Dk_y,m)$。由 $(\mathbf{d}\cdot\boldsymbol{\sigma})^2=|\mathbf{d}|^2I$，
+\[
+ E_\pm=\pm\sqrt{\hbar^2v_D^2k^2+m^2}.
+\]
+采用 $\mathcal{A}_i=\ii\braket{u_-}{\partial_{k_i}u_-}$、$\Omega=\partial_{k_x}\mathcal{A}_y-\partial_{k_y}\mathcal{A}_x$ 及 $(k_x,k_y)$ 正定向。下带投影算符为 $P_-=(I-\hat{\mathbf{d}}\cdot\boldsymbol{\sigma})/2$，其中 $\hat{\mathbf{d}}=\mathbf{d}/|\mathbf{d}|$。利用 Pauli 交换关系与 $\Tr(P_-\boldsymbol{\sigma})=-\hat{\mathbf{d}}$，有
+\[
+ \Omega_-=\ii\Tr P_-[\partial_{k_x}P_-,\partial_{k_y}P_-]
+ =\frac{\mathbf{d}\cdot(\partial_{k_x}\mathbf{d}\times\partial_{k_y}\mathbf{d})}{2|\mathbf{d}|^3}
+ =\boxed{\frac{m\hbar^2v_D^2}{2(\hbar^2v_D^2k^2+m^2)^{3/2}}}.
+\]
+\item 极坐标积分并令 $u=\hbar^2v_D^2k^2+m^2$，得到
+\[
+ \frac{1}{2\pi}\int_{\mathbb{R}^2}\Omega_-\dd^2k
+ =\frac{m\hbar^2v_D^2}{2}\int_0^\infty\frac{k\dd k}{(\hbar^2v_D^2k^2+m^2)^{3/2}}
+ =\frac{m}{4}\int_{m^2}^\infty u^{-3/2}\dd u
+ =\boxed{\frac{1}{2}\sgn m}.
+\]
+改用负号 Berry 联络、翻转平面定向或改取上带，结果均反号。
+\item 晶格 Chern 数定义在完整紧致 Brillouin 环面上。相邻规范片满足 $u_b=\ee^{\ii\chi_{ab}}u_a$，连接之差为 $-\nabla\chi_{ab}$；对各片用 Stokes 定理，曲率通量化成衔接相位的整周变化。相位因子单值使其为 $2\pi$ 的整数倍，故 Chern 数为整数。
+
+当前近谷模型没有给出整个 Brillouin 区，且
+\[
+ \hat{\mathbf{d}}(k,\varphi)\longrightarrow(\cos\varphi,\sin\varphi,0)
+ \quad(k\to\infty)
+\]
+依赖方向，不能把无穷远缩成一个光滑点。所得半整数只是未正规化连续锥的通量；完整晶格的大动量区域及其他谷须共同补全整数。
+\item 令 $\alpha=\hbar v_D$，补全后的 $\mathbf{d}=(\alpha k_x,\alpha k_y,m-bk^2)$，其中 $b$ 的量纲为能量乘长度平方。导数叉积为 $(2b\alpha k_x,2b\alpha k_y,\alpha^2)$，所以
+\[
+ \boxed{\Omega_-^{(b)}=\frac{\alpha^2(m+bk^2)}{2[\alpha^2k^2+(m-bk^2)^2]^{3/2}}}.
+\]
+此时 $\hat{\mathbf{d}}(\infty)=-\sgn(b)\hat{\mathbf{z}}$，可作一点紧化。令 $\cos\vartheta=(m-bk^2)/|\mathbf{d}|$，径向积分给
+\[
+ C=\frac{1}{2}\int_0^\infty\sin\vartheta\,\frac{\dd\vartheta}{\dd k}\dd k
+ =\frac{1}{2}[\cos\vartheta(0)-\cos\vartheta(\infty)]
+ =\frac{1}{2}[\sgn m+\sgn b].
+\]
+固定 $m\ne0$ 时有限波矢处始终有隙，但 $b$ 穿零使无穷远的统一极点失效并改变南北方向。该参数族在紧化点不连续，因而不属于同一紧致动量空间上的光滑有隙变形。
+\item 各向异性模型的曲率为
+\[
+ \Omega_- =\frac{m\hbar^2v_xv_y}{2(\hbar^2v_x^2k_x^2+\hbar^2v_y^2k_y^2+m^2)^{3/2}}.
+\]
+令 $p_x=\hbar v_xk_x,p_y=\hbar v_yk_y$，正面积测度为 $\dd^2k=\dd^2p/(\hbar^2|v_xv_y|)$，故
+\[
+ \frac{1}{2\pi}\int\Omega_-\dd^2k=\frac{1}{2}\sgn(mv_xv_y).
+\]
+绝对 Jacobian 决定测度大小，分子中的 $\sgn(v_xv_y)$ 则保留谷的定向。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{27\baselineskip}\else\Needspace{18\baselineskip}\fi
+\begin{question}
+考虑体积 $V$ 内的均匀、零温、弱耦合 $s$ 波 BCS 超导体，以单粒子能量相对化学势的差为 $\xi$，能量窗 $|\xi|<\Omega$（$\Omega>0$）内成对吸引矩阵元为 $-|g|/V$（$|g|>0$），单自旋单位体积态密度为常数 $N_0>0$。为与已知正常态做比较，
+设均匀实能隙 $\Delta\ge0$ 时（在固定化学势、理想模型内）的\emph{巨势密度差}为
+\[\delta\omega(\Delta)=\frac{\Delta^2}{|g|}
+-2N_0\int_0^\Omega\left(\sqrt{\xi^2+\Delta^2}-\xi\right)\dd{\xi}.\]
+\begin{enumerate}
+\item 由巨势驻值条件导出零温能隙方程，指出 $\Delta=0$ 与非零驻值的区别。
+\item 对 $\Delta>0$ 的非零自洽解，\emph{精确}计算 $\delta\omega$，再在 $\Delta\ll\Omega$ 时给出凝聚能的领先项及符号，
+解释为何不能只比较准粒子谱而忽略相互作用能。
+\item 在忽略表面、退磁和其他磁响应的理想 I 类超导体模型中，利用磁场能密度求热力学临界场 $H_c$ 的弱耦合表达式，并说明临界外加磁感应强度为何满足 $B_c=\mu_0H_c$。
+\item 另考虑完全忽略轨道破坏的理想 Pauli 限制模型：磁矩投影为 $\pm\mu_{\mathrm{B}}$（$\mu_{\mathrm{B}}>0$），正常态磁化为 $M_n=2N_0\mu_{\mathrm{B}}^2B$，零温自旋单态超导的自旋磁化近似为零。由磁功与凝聚能推导顺磁极限场，明确它与上一问轨道 Meissner 临界场的模型区别。
+\item 在相同对称截止窗内将单自旋态密度改为 $N(\xi)=N_0+N_1\xi$，$|N_1|\Omega\ll N_0$。在给定小 $\Delta$ 下计算配对引起的固定化学势粒子密度变化首项，并求保持粒子数所需的化学势修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\Delta>0$，
+\[
+\frac{\partial\delta\omega}{\partial\Delta}
+=2\Delta\left[\frac{1}{|g|}-N_0\arsinh\frac{\Omega}{\Delta}\right].
+\]
+非零驻值满足
+\[
+\boxed{\frac{1}{|g|N_0}=\arsinh\frac{\Omega}{\Delta}},\qquad
+\boxed{\Delta=\frac{\Omega}{\sinh[1/(|g|N_0)]}}.
+\]
+积分随 $\Delta$ 单调下降，故对任意 $|g|>0$ 恰有一个正解；弱耦合时 $\Delta\simeq2\Omega\ee^{-1/(|g|N_0)}$。
+
+$\Delta=0$ 是正常态分支。虽然方括号中的积分在该点发散，但
+$\Delta\log(1/\Delta)\to0$，所以 $\delta\omega$ 在原点的右导数仍为零。对任意充分小的 $\Delta>0$，导数为负，正常态在零温下不稳定。非零驻值处
+\[
+\left.\frac{\partial^2\delta\omega}{\partial\Delta^2}\right|_{\mathrm{sc}}
+=\frac{2N_0\Omega}{\sqrt{\Omega^2+\Delta^2}}>0,
+\]
+是极小值。
+
+\item 使用原函数
+\[
+\int\sqrt{\xi^2+\Delta^2}\,\dd{\xi}
+=\frac{1}{2}\left[\xi\sqrt{\xi^2+\Delta^2}
++\Delta^2\arsinh(\xi/\Delta)\right],
+\]
+得到
+\[
+2\int_0^\Omega(\sqrt{\xi^2+\Delta^2}-\xi)\dd{\xi}
+=\Omega\sqrt{\Omega^2+\Delta^2}-\Omega^2
++\Delta^2\arsinh\frac{\Omega}{\Delta}.
+\]
+在非零自洽解上，最后一项恰与 $\Delta^2/|g|$ 抵消，故
+\[
+\boxed{\delta\omega_{\mathrm{sc}}
+=-N_0\Omega(\sqrt{\Omega^2+\Delta^2}-\Omega)<0}.
+\]
+弱耦合展开为
+\[
+\boxed{\delta\omega_{\mathrm{sc}}
+=-\frac{1}{2}N_0\Delta^2+\frac{N_0\Delta^4}{8\Omega^2}
++O(N_0\Delta^6/\Omega^4)}.
+\]
+$\delta\omega_{\mathrm{sc}}$ 是固定化学势下的巨势密度差。
+在本题对称截止、常态密度模型中，$v^2(-\xi)=1-v^2(\xi)$ 保证配对不改变窗内总粒子数，
+因此正常态与超导态具有相同 $N$，两者 Helmholtz 自由能差也等于该巨势差。
+正常态与超导态的比较必须使用完整平均场热力学势，包括相互作用产生的常数项 $\Delta^2/|g|$。正准粒子激发能 $\sqrt{\xi^2+\Delta^2}$ 比 $|\xi|$ 大，并不是逐个激发能下降；只比较激发谱会漏掉基态能和相互作用项之间的抵消。
+
+\item 在题设忽略正常态磁化等效应的模型中，固定温度下磁 Gibbs 势密度满足 $\dd g=-\mu_0M\dd H$。在题设理想几何中，Meissner 态有 $M_s=-H$，正常态近似 $M_n=0$，因此从零场积分到外加场 $H$，
+\[
+ \delta g(H)-\delta g(0)
+ =-\mu_0\int_0^H(M_s-M_n)\dd H'
+ =\mu_0\int_0^H H'\dd H'=\frac{\mu_0H^2}{2}.
+\]
+所以
+\[
+\delta g(H)=\delta\omega_{\mathrm{sc}}+\frac{\mu_0H^2}{2},\qquad
+\delta g(H_c)=0.
+\]
+精确模型表达式及弱耦合形式为
+\[
+H_c^2=\frac{2N_0\Omega}{\mu_0}(\sqrt{\Omega^2+\Delta^2}-\Omega),
+\qquad
+\boxed{H_c\simeq\Delta\sqrt{\frac{N_0}{\mu_0}}},\qquad
+\boxed{B_c=\mu_0H_c\simeq\Delta\sqrt{\mu_0N_0}}.
+\]
+
+
+此处 $B_c$ 指真空中或忽略磁化的正常态中的临界外加磁感应强度。超导体内部的 Meissner 态满足 $\mathbf{M}=-\mathbf{H}$，因而内部 $\mathbf{B}=\mu_0(\mathbf{H}+\mathbf{M})=0$，不能用这条内部关系推出 $B_c=\mu_0H_c$。
+\item 在该仅自旋模型中，正常态随场的磁势变化为 $-\int_0^BM_n(B')\dd B'=-N_0\mu_{\mathrm{B}}^2B^2$；超导态自旋磁势近似不变。因此两态差为 $\delta g=-N_0\Delta^2/2+N_0\mu_{\mathrm{B}}^2B^2$，交叉给
+\[
+B_P=\frac{\Delta}{\sqrt2\mu_{\mathrm{B}}}.
+\]
+$B_P$ 是自旋极化极限，$B_c\simeq\Delta\sqrt{\mu_0N_0}$ 是 Meissner 磁功对应的热力学临界场。
+\item BCS 总占据为 $1-\xi/\sqrt{\xi^2+\Delta^2}$，正常态为 $2\Theta(-\xi)$。配对正负 $\xi$ 后常数态密度项抵消，留下
+\begin{align*}
+\delta n&=2N_1\int_0^\Omega\xi\left(1-\frac{\xi}{\sqrt{\xi^2+\Delta^2}}\right)\dd\xi\\
+&=N_1\left[\Omega^2-\Omega\sqrt{\Omega^2+\Delta^2}+\Delta^2\arsinh(\Omega/\Delta)\right]\\
+&\simeq N_1\Delta^2\left[\ln(2\Omega/\Delta)-\tfrac{1}{2}\right].
+\end{align*}
+正常态压缩响应在本阶为 $\partial n/\partial\mu\simeq2N_0$，故固定总密度需 $\delta\mu\simeq-\delta n/(2N_0)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\clearpage\fi
+\begin{question}
+二维正方晶格格距为 $a>0$，自旋量子数为 $S=1/2,1,3/2,\ldots$；$\mathbf{S}_i$ 是实际自旋角动量除以 $\hbar$ 后的算符。最近邻键各计一次，哈密顿量为
+$H=-J\sum_{\langle ij\rangle}\mathbf{S}_i\cdot\mathbf{S}_j-g\mu_{\mathrm{B}}B\sum_iS_i^z$，$J>0$、$g>0$、$B\ge0$，记 $\mu_{\mathrm{B}}=e\hbar/(2m_e)$ 为 Bohr 磁子，$m_e$ 为自由电子质量，$T$ 为温度。取沿 $+z$ 的极化基态并使用线性自旋波近似。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 用 Holstein--Primakoff 玻色子化保留二次项，求磁振子色散。
+\item 讨论 $B=0$ 的长波色散与磁场造成的能隙。
+\item 利用二维长波磁振子占据数说明有限温度、$B=0$ 时自旋波磁化修正的红外问题；指出结论的适用范围。
+\item 对 $B>0$，取热力学极限，记 $b=g\mu_{\mathrm{B}}B$、$D=JSa^2$。在 $\kB T\ll JS$ 的长波热激发区间积分二维磁振子数，给出 $b\ll \kB T$ 与 $b\gg \kB T$ 两极限。
+\item 对边长 $L\gg a$ 的有限周期样品、$B=0$，固定整体自旋方向并排除零模。估计自旋波磁化修正达到 $S$ 时的尺寸相关交叉温度，解释它为何不是热力学临界温度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $n_i=a_i^\dagger a_i$，Holstein--Primakoff 变换为 $S_i^z=S-n_i$、$S_i^+=\sqrt{2S-n_i}\,a_i$、$S_i^-=a_i^\dagger\sqrt{2S-n_i}$。在 $\langle n_i\rangle\ll2S$ 时保留产生二次哈密顿量的项，得到
+\[
+S_i^z=S-a_i^\dagger a_i,\quad S_i^+\simeq\sqrt{2S}\,a_i,\quad
+S_i^-\simeq\sqrt{2S}\,a_i^\dagger,
+\]
+所以
+\[
+\mathbf{S}_i\cdot\mathbf{S}_j\simeq S^2-S(n_i+n_j)
++S(a_i^\dagger a_j+a_j^\dagger a_i).
+\]
+正方晶格每格点有四个近邻，每条键只计一次。取
+$a_i=N^{-1/2}\sum_{\mathbf{k}}\ee^{\ii\mathbf{k}\cdot\mathbf{R}_i}a_{\mathbf{k}}$，得到
+\[
+H=E_0+\sum_{\mathbf{k}}\epsilon_{\mathbf{k}}a_{\mathbf{k}}^\dagger a_{\mathbf{k}},
+\qquad E_0=-2JNS^2-g\mu_{\mathrm{B}}BNS,
+\]
+\[
+\boxed{\epsilon_{\mathbf{k}}=\hbar\omega_{\mathbf{k}}
+=g\mu_{\mathrm{B}}B+JS[4-2\cos(k_xa)-2\cos(k_ya)]}.
+\]
+
+
+\item $B=0$ 时展开余弦，得到
+\[
+\boxed{\hbar\omega_{\mathbf{k}}=JSa^2k^2+O(JSa^4k^4)}.
+\]
+交换能对整体自旋转动不变，故 $\mathbf{k}=0$ 无隙；最近邻交换的长波代价给出二次色散。
+
+$B>0$ 时磁振子能隙为 $g\mu_{\mathrm{B}}B$。磁场显式破坏完整自旋旋转对称，剩余绕 $z$ 的 $U(1)$ 在极化态中没有自发破缺，因而不要求零能 Goldstone 模。
+
+\item 每个磁振子使总 $S^z$ 减少 1。令 $\beta=1/(\kB T)$，记每格点磁化修正为
+\[
+\delta S=-\frac{1}{N}\sum_{\mathbf{k}}\frac{1}{\ee^{\beta\epsilon_{\mathbf{k}}}-1}.
+\]
+二维样品面积 $A=Na^2$，所以 $N^{-1}\sum_{\mathbf{k}}\to a^2\int\dd^{2}{k}/(2\pi)^2$。在 $B=0$、$Dk^2\ll \kB T$ 的长波区，$D=JSa^2$，
+\[
+\delta S_{\mathrm{IR}}\simeq
+-\frac{a^2}{(2\pi)^2}\int_{k_{\min}}^{k_0}2\pi k\,\dd{k}\,
+\frac{\kB T}{Dk^2}
+=\boxed{-\frac{\kB T}{2\pi JS}\log\frac{k_0}{k_{\min}}}.
+\]
+$k_0$ 为长波和经典占据近似均适用的上限，有限样品 $k_{\min}\sim2\pi/L$；零动量整体转动单独处理，不影响非零动量积分的红外发散。热力学极限 $L\to\infty$ 下，该修正对任意 $T>0$ 对数发散，线性自旋波所假设的有限磁化因而不能自洽。这与严格二维、短程作用、连续自旋旋转对称体系的 Mermin--Wagner 结论一致。
+
+
+\item 热激发的典型波数为 $k_T\sim\sqrt{\kB T/D}$，故 $\kB T\ll JS$ 保证 $k_Ta\ll1$。在此温区用 $\epsilon=b+Dk^2$ 并把长波积分延至无穷，测度满足 $k\dd k=\dd\epsilon/(2D)$，得到领先低温结果
+\[
+\delta S\simeq-\frac{a^2}{2\pi}\int_0^\infty\frac{k\dd k}{\ee^{(b+Dk^2)/(\kB T)}-1}
+=\frac{\kB T}{4\pi JS}\ln(1-\ee^{-b/(\kB T)})<0.
+\]
+小隙时 $\delta S\simeq-[\kB T/(4\pi JS)]\ln(\kB T/b)$，大隙时 $\delta S\simeq-[\kB T/(4\pi JS)]\ee^{-b/(\kB T)}$。前者显示磁场如何截断零场对数，且还须 $|\delta S|\ll S$ 才符合线性自旋波。
+\item 由非零模的红外结果，$|\delta S|\simeq[\kB T/(2\pi JS)]\ln(k_0L/(2\pi))$。因此形式交叉满足 $\kB T_L\sim2\pi JS^2/\ln[k_0(T_L)L/(2\pi)]$，其中 $k_0$ 须位于长波热占据区，常与 $\sqrt{\kB T_L/D}$ 同量级。这是稀薄自旋波失去自洽的尺度，不是临界点计算；它随 $L\to\infty$ 趋零，与严格二维连续对称模型有限温度无自发磁化相容。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维正方晶格的两正交轨道构成无自旋 Bloch 基，$\sigma_x,\sigma_y,\sigma_z$ 为该基中的 $2\times2$ Pauli 矩阵。模型为
+\[
+H(\mathbf{k})=t\sin(k_xa)\sigma_x+t\sin(k_ya)\sigma_y+[M+t\cos(k_xa)+t\cos(k_ya)]\sigma_z,
+\]
+$a,t>0$，$M\in\mathbb{R}$ 是可调在位能差的一半，布里渊区为 $[-\pi/a,\pi/a)^2$，零温下恰填满下带。采用 $\mathcal{A}_i=\ii\braket{u_-}{\partial_{k_i}u_-}$、$\Omega=\partial_{k_x}\mathcal{A}_y-\partial_{k_y}\mathcal{A}_x$，积分取 $(k_x,k_y)$ 的正定向。电子电荷为 $-e$。
+\begin{enumerate}
+\item 求能谱并给出每原胞单粒子态数与当前电子数。
+\item 求全部闭隙参数及闭隙波矢，证明没有遗漏其他闭隙点。
+\item 在四个高对称波矢附近线性化，列出各 Dirac 质量与速度定向符号。
+\item 利用有隙参考相与各闭隙处的局部曲率通量变化，推导下带 Chern 数的完整分段表达式。
+\item 在 $M\simeq-2t$ 的界面，用连续近似 $H_{\mathrm{edge}}=-\ii\alpha\sigma_x\partial_x+\alpha k_y\sigma_y+m(x)\sigma_z$，$\alpha=ta$、$m(x)=m_0\sgn x$、$0<m_0\ll t$，求归一化界面模及传播方向。
+\item 由半经典反常速度推导填满下带时的 Hall 电导符号及大小，并给出两非平庸相的 Hall 电阻绝对值。已知 $e=1.602176634\times10^{-19}\,\mathrm{C}$、$h=6.62607015\times10^{-34}\,\mathrm{J\,s}$，数值保留三位有效数字。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 写 $\mathbf{d}$ 为题中三个 Pauli 系数组成的向量，$I_2$ 为二阶单位矩阵。因 $H^2=|\mathbf{d}|^2I_2$，能谱为
+\[
+E_\pm=\pm\sqrt{t^2\sin^2(k_xa)+t^2\sin^2(k_ya)+[M+t\cos(k_xa)+t\cos(k_ya)]^2}.
+\]
+每个原胞两空间轨道、无自旋，故总容量为两个电子；每条带每原胞一个态，当前填充数为一个电子。
+\item 闭隙须三个平方项同时为零，故 $k_xa,k_ya$ 各为 $0$ 或 $\pi$（模 $2\pi$）。在 $\Gamma=(0,0)$ 要求 $M=-2t$；在 $X=(\pi/a,0)$、$Y=(0,\pi/a)$ 要求 $M=0$；在 $P=(\pi/a,\pi/a)$ 要求 $M=2t$。除此之外至少一个正平方非零，因此没有其他闭隙点。
+\item 令偏移为 $\mathbf{q}$，各处横向线性系数是 $ta(\cos k_xa\,q_x,\cos k_ya\,q_y)$，速度定向为两个余弦之积。因而
+\[
+\begin{array}{c|rrrr}
+\text{点}&\Gamma&X&Y&P\\\hline
+\text{质量}&M+2t&M&M&M-2t\\
+\text{定向 }\chi&+1&-1&-1&+1
+\end{array}
+\]
+为求质量变号的通量，令 $\hat{\mathbf{d}}=\mathbf{d}/|\mathbf{d}|$、下带投影算符
+$P_-=(I_2-\hat{\mathbf{d}}\cdot\boldsymbol{\sigma})/2$。利用
+$[\mathbf{a}\cdot\boldsymbol{\sigma},\mathbf{b}\cdot\boldsymbol{\sigma}]
+=2\ii(\mathbf{a}\times\mathbf{b})\cdot\boldsymbol{\sigma}$，题定联络的曲率为
+\[
+\Omega_- =\ii\Tr\!\left(P_-[\partial_{q_x}P_-,\partial_{q_y}P_-]\right)
+=\frac{1}{2}\hat{\mathbf{d}}\cdot(\partial_{q_x}\hat{\mathbf{d}}\times\partial_{q_y}\hat{\mathbf{d}}).
+\]
+对局部模型 $\mathbf{d}=(v_xq_x,v_yq_y,m)$，得到
+\[
+\Omega_- =\frac{mv_xv_y}{2(v_x^2q_x^2+v_y^2q_y^2+m^2)^{3/2}},\qquad
+\frac{1}{2\pi}\int_{\mathbb{R}^2}\Omega_-\dd^2q
+=\frac{\chi m}{2}\int_0^\infty\frac{p\,\dd p}{(p^2+m^2)^{3/2}}
+=\frac{\chi}{2}\sgn m.
+\]
+这里 $p_i=|v_i|q_i$，$\chi=\sgn(v_xv_y)$。有限近谷区域在 $m\to0^\pm$ 时也趋于这两个值，区域外曲率连续；因此质量由负变正穿零时，完整下带 Chern 数的跳变为 $\chi$。
+\item 当 $M>2t$，全区 $d_z>0$，可连续将横向系数与余弦项缩为零而保持能隙，得到波矢无关轨道态，故参考 $C=0$。从大 $M$ 向下改变参数，经过 $2t$ 时 P 质量由正变负，$C$ 减一；经过零时 X、Y 各增一；经过 $-2t$ 时 $\Gamma$ 再减一。于是
+\[
+C=\begin{cases}
+0,&M>2t\text{ 或 }M<-2t,\\
+-1,&0<M<2t,\\
++1,&-2t<M<0.
+\end{cases}
+\]
+闭隙处孤立下带不存在，不能赋同一能带 Chern 数。其余动量区的曲率随参数光滑变化，完整有隙整数不能连续改变，因此跃变量完全由所列闭隙点决定。
+\item 取 $\sigma_y\chi_+=\chi_+$，$\chi_+=(1,\ii)^{\mathsf T}/\sqrt2$。零横向动量方程左乘 $\ii\sigma_x$ 给 $\alpha\partial_x\psi+m(x)\sigma_y\psi=0$，故可归一化支为
+\[
+\psi_{k_y}(x)=\sqrt{\frac{m_0}{\alpha}}\ee^{-m_0|x|/\alpha}\chi_+,\qquad E(k_y)=\alpha k_y.
+\]
+$x$ 方向范数由 $\int\ee^{-2m_0|x|/\alpha}\dd x=\alpha/m_0$ 验证，沿 $y$ 另取周期平面波归一。群速度 $v_y=\alpha/\hbar>0$；另一 $\sigma_y$ 支在两侧发散，不是第二条反向界面模。该式限于 $m_0\ll t$ 与 $|ak_y|\ll1$ 的单谷界面近似。
+\item 半经典速度为 $\dot{\mathbf{r}}=\hbar^{-1}\nabla_kE-\dot{\mathbf{k}}\times\Omega\hat{\mathbf{z}}$，$\hbar\dot{\mathbf{k}}=-e\mathbf{E}$。填满带的普通梯度积分为零，取 $E_x$ 时反常 $v_y=-eE_x\Omega/\hbar$，电子电流为
+\[
+j_y=\frac{e^2E_x}{\hbar}\int_{\mathrm{BZ}}\frac{\dd^2k}{(2\pi)^2}\Omega=C\frac{e^2}{h}E_x.
+\]
+所以 $\sigma_{yx}=Ce^2/h$、$\sigma_{xy}=-Ce^2/h$。两非平庸相均有 $|\sigma_H|=38.7\times10^{-6}\,\mathrm{S}$；纵向电导为零时 $|R_H|=h/e^2=25.8\times10^3\,\Omega$，符号随 C 反号。
+\end{enumerate}\end{solution}\end{question}

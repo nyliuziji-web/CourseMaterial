@@ -1,1756 +1,1245 @@
 \heading{第10章-散射}
 \begin{question}
-卢瑟福散射(Rutherford scattering)。电荷量为 $q_1$、动能为 $E$ 的入射粒子被另一电荷量为 $q_2$、静止的重粒子散射。
+$r$ 为两粒子距离，$\epsilon_0$ 为真空介电常量。碰撞参量 $b$ 是入射渐近直线到靶的距离，$\theta\in[0,\pi]$ 为入射、出射速度的夹角；微分截面 $D=\dd\sigma/\dd\Omega$，$\dd\Omega=\sin\theta\dd\theta\dd\phi$ 为立体角元，$\phi$ 为方位角，$\sigma$ 为具有面积量纲的散射截面。
+采用非相对论经典轨道，入射粒子质量 $m>0$，两电荷以库仑计，靶的运动与反冲忽略。
+
+考虑卢瑟福散射。电荷量为 $q_1\ne0$、动能为 $E>0$ 的入射粒子被另一电荷量为 $q_2\ne0$、位置固定的重粒子散射。
 \begin{enumerate}
 \item 给出碰撞参量 $b$ 和散射角 $\theta$ 的关系。
 \item 求微分散射截面 $D(\theta)$。
 \item 证明卢瑟福散射的总截面是无穷大。
 \end{enumerate}
 \begin{solution}
-库仑势写作 $V(r)=\kappa/r$,其中 $\kappa=q_1q_2/(4\pi\epsilon_0)$。在经典散射中,粒子的轨道由能量守恒和角动量守恒决定:
+记 $\kappa=q_1q_2/(4\pi\epsilon_0)$。
+\begin{enumerate}
+\item 设入射速率为 $v$、最近距离为 $r_{\min}$，则 $E=mv^2/2$,角动量 $L=mvb$。径向能量方程为
 \[
-E={1\over2}mv^2,\qquad L=mvb.
+ \frac{m}{2}\dot r^{\,2}+\frac{L^2}{2mr^2}+\frac{\kappa}{r}=E.
 \]
-运动轨道可由比耐公式(Binet 公式)导出。令 $u=1/r$,则径向运动方程为
+对 $b>0$,从最近点到无穷远的极角变化为
 \[
-{m\over2}\left[\left({\dd r\over\dd t}\right)^2+{L^2\over m^2r^2}\right]+{\kappa\over r}=E.
+ I=\int_{r_{\min}}^\infty
+ \frac{b\,\dd r}{r^2\sqrt{1-b^2/r^2-\kappa/(Er)}}.
 \]
-通过变量替换 $t\to\theta$,可得轨道方程
+令 $u=b/r$、$A=\kappa/(2Eb)$，有 $b\dd r/r^2=-\dd u$。转向点满足
+$u_{\max}=\sqrt{1+A^2}-A$,故
 \[
-{\dd^2 u\over\dd\theta^2}+u=-{m\kappa\over L^2}.
+ I=\int_0^{\sqrt{1+A^2}-A}
+ \frac{\dd u}{\sqrt{1+A^2-(u+A)^2}}
+ =\frac{\pi}{2}-\arctan A.
 \]
-该非齐次二阶常微分方程的通解为
+有向偏转角为 $\Theta=\pi-2I=2\arctan A$。通常的散射角取
+$\theta=|\Theta|$,因而
 \[
-u={1\over r}=A\cos(\theta-\theta_0)-{m\kappa\over L^2}.
+ \boxed{b=\frac{|\kappa|}{2E}\cot\frac{\theta}{2}},
+ \qquad 0<\theta<\pi.
 \]
-选择入射方向为极轴,即 $\theta\to\pi$ 时 $r\to\infty$,从而确定积分常数 $A$ 和 $\theta_0$。由能量守恒及轨道渐近行为可得散射角 $\theta$ 与碰撞参数 $b$ 的具体关系。对库仑势,该积分可严格计算:
+排斥势与吸引势只改变偏转方向;吸引势的严格正碰 $b=0$
+涉及库仑中心的奇点,不影响上述截面。
+\item 由环形入射束面积 $2\pi b\,|\dd b|$ 对应立体角
+$2\pi\sin\theta\,\dd\theta$,
 \[
-\theta=\pi-2\int_{r_{\min}}^{\infty}{b\,\dd r\over r^2\sqrt{1-b^2/r^2-\kappa/(Er)}}.
-\]
-计算此积分得到经典 Rutherford 公式
-\[
-\boxed{b={|\kappa|\over2E}\cot{\theta\over2}.}
-\]
-
-中心力散射的微分截面为
-\[
-D(\theta)={b\over\sin\theta}\left|{\dd b\over\dd\theta}\right|.
-\]
-代入 $b(\theta)$ 的关系:
-\[
-{b\over\sin\theta}={|\kappa|\over2E}{\cot(\theta/2)\over\sin\theta},
-\qquad
-\left|{\dd b\over\dd\theta}\right|={|\kappa|\over4E}\csc^2{\theta\over2}.
-\]
-利用三角恒等式 $\sin\theta=2\sin(\theta/2)\cos(\theta/2)$,$\cot(\theta/2)=\cos(\theta/2)/\sin(\theta/2)$,得
-\[
-D(\theta)={|\kappa|\over2E}{\cos(\theta/2)/\sin(\theta/2)\over2\sin(\theta/2)\cos(\theta/2)}\cdot{|\kappa|\over4E}\csc^2{\theta\over2}
-=\left({\kappa\over4E}\right)^2\csc^4{\theta\over2},
-\]
-其中正负号取绝对值后平方消去。因此
-\[
-\boxed{D(\theta)=\left({\kappa\over4E}\right)^2\csc^4{\theta\over2}.}
+ \boxed{D(\theta)=\frac{b}{\sin\theta}
+ \left|\frac{\dd b}{\dd\theta}\right|
+ =\left(\frac{\kappa}{4E}\right)^2
+ \csc^4\frac{\theta}{2}}.
 \]
 
-总截面
+\item 先排除 $\theta<\theta_{\min}$ 的前向区域:
 \[
-\sigma=\int D(\theta)\,\dd\Omega=2\pi\int_0^\pi D(\theta)\sin\theta\,\dd\theta
-=2\pi\left({\kappa\over4E}\right)^2\int_0^\pi{\csc^4(\theta/2)\,\sin\theta}\,\dd\theta.
+ \sigma(\theta\ge\theta_{\min})
+ =2\pi\int_{\theta_{\min}}^\pi D(\theta)\sin\theta\,\dd\theta
+ =\frac{\pi\kappa^2}{4E^2}\cot^2\frac{\theta_{\min}}{2}.
 \]
-利用 $\sin\theta=2\sin(\theta/2)\cos(\theta/2)$,$\csc^4(\theta/2)=1/\sin^4(\theta/2)$,故被积函数在 $\theta\to0$ 时行为
-\[
-D(\theta)\sin\theta\propto{1\over\theta^4}\cdot\theta={\cal O}(\theta^{-3}),
-\]
-积分 $\int_0\theta^{-3}\dd\theta$ 在下限发散。因此卢瑟福总截面为无穷大:
-\[
-\boxed{\sigma\to\infty.}
-\]
-物理上这是因为库仑力是长程力,即使碰撞参数 $b\to\infty$ 也有非零的微小偏转,导致向前方向截面发散。
+令 $\theta_{\min}\to0^+$ 得 $\boxed{\sigma=\infty}$。
+任意大的碰撞参量仍产生非零偏转,故无限远处的入射束也计入总截面。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-针对一维和二维散射,构造与式 (10.12) 相对应的表达式。
+$A$ 为入射振幅。三维参考式中 $\mathbf{r}=(x,y,z)$、$r=|\mathbf{r}|$，$\theta$ 从入射 $+z$ 轴量起，$f$ 为长度量纲的散射振幅；二维中用 $(r,\theta)$ 为极坐标、入射方向为 $+x$。
+取粒子质量 $m>0$、入射能量 $E>0$，$k=\sqrt{2mE}/\hbar>0$；远区势趋于同一个零值。
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (10.12):三维散射远区形式:$\psi\sim A[\ee^{\ii kz}+f(\theta)\ee^{\ii kr}/r]$。}
+针对一维和二维短程势散射，构造远区入射波与出射波的渐近表达式，并确定散射振幅和截面的量纲。
+
+所用三维远区约定为
+\[\psi\sim A\left[\ee^{\ii kz}+f(\theta)\frac{\ee^{\ii kr}}{r}\right].\]
 
 \begin{solution}
-三维散射中,当 $r\to\infty$ 时散射波以球面波形式出射,振幅按 $1/r$ 衰减以保证概率流守恒:
+以 $\mathfrak r,\mathfrak t$ 为反射、透射振幅比。一维散射只有向左和向右两个出射通道:
 \[
-\psi(\mathbf r)\;\xrightarrow{r\to\infty}\; \ee^{\ii kz}+f(\theta){\ee^{\ii kr}\over r},
-\qquad
-D(\theta)=|f(\theta)|^2.
+ \boxed{\psi(x)\sim A
+ \begin{cases}
+ \ee^{\ii kx}+\mathfrak r\,\ee^{-\ii kx},&x\to-\infty,\\
+ \mathfrak t\,\ee^{\ii kx},&x\to+\infty.
+ \end{cases}}
 \]
-这里 $D$ 的量纲是面积。
+也可统一写为
+$\psi\sim A[\ee^{\ii kx}+f_{\sgn x}\ee^{\ii k|x|}]$,
+其中 $f_-=\mathfrak r$, $f_+=\mathfrak t-1$。这两个振幅无量纲，一维截面的量纲也是一；
+对实势,反射率和透射率为 $R=|\mathfrak r|^2$, $T=|\mathfrak t|^2$,且 $R+T=1$。
 
-二维散射中,Helmholtz 方程在极坐标下分离变量,径向解在 $r\to\infty$ 时的渐近行为由 Hankel 函数给出。自由粒子出射波为第一类 Hankel 函数 $H_m^{(1)}(kr)$,其渐近式为
+二维出射圆波的通量穿过长度为 $r\,\dd\theta$ 的圆弧。
+为使该通量不依赖 $r$,波幅须按 $r^{-1/2}$ 衰减,故
 \[
-H_m^{(1)}(kr)\sim\sqrt{2\over\pi kr}\,\ee^{\ii(kr-m\pi/2-\pi/4)},
+ \boxed{\psi(r,\theta)\sim A
+ \left[\ee^{\ii kx}+f_{\mathrm{2D}}(\theta)
+ \frac{\ee^{\ii kr}}{\sqrt r}\right]}.
 \]
-振幅按 $1/\sqrt{r}$ 衰减。因此二维散射的远区形式为
+其常数相位与归一化因子包含在
+$f_{\mathrm{2D}}$ 中。由概率流
+$j_{r,\mathrm{sc}}\sim |A|^2(\hbar k/m)|f_{\mathrm{2D}}|^2/r$
+和 $j_{\mathrm{in}}=|A|^2\hbar k/m$（由 $\mathbf{j}=(\hbar/m)\Im\psi^*\nabla\psi$ 求得），
 \[
-\psi\sim \ee^{\ii kx}+f(\theta){\ee^{\ii kr}\over\sqrt r},
-\qquad
-D_{\text{2D}}=|f(\theta)|^2,
+ \frac{\dd\sigma_{\mathrm{2D}}}{\dd\theta}
+ =\frac{rj_{r,\mathrm{sc}}}{j_{\mathrm{in}}}
+ =|f_{\mathrm{2D}}(\theta)|^2.
 \]
-其中 $D_{\text{2D}}$ 的量纲是长度。注意二维散射振幅 $f(\theta)$ 的量纲为 $\sqrt{\text{长度}}$,与三维的 $f$ 量纲(长度)不同。
-
-一维散射只有左右两个通道。设粒子从左侧入射,当 $x\to-\infty$ 时有入射波 $\ee^{\ii kx}$ 和反射波 $r\ee^{-\ii kx}$;当 $x\to+\infty$ 时只有透射波 $t\ee^{\ii kx}$。渐近形式为
-\[
-\psi(x)\sim\begin{cases}
-\ee^{\ii kx}+r\,\ee^{-\ii kx}, & x\to-\infty,\\[4pt]
-t\,\ee^{\ii kx}, & x\to+\infty,
-\end{cases}
-\]
-相应的可观测量是反射率 $R=|r|^2$ 与透射率 $T=|t|^2$。对于实势、无吸收情形,概率流守恒给出
-\[
-\boxed{R+T=1.}
-\]
-注意一维中没有 $f(\theta)$ 的概念,取而代之的是反射振幅 $r$ 和透射振幅 $t$。
+因此二维截面的量纲是长度,$f_{\mathrm{2D}}$ 的量纲是长度的平方根。
 \end{solution}
 \end{question}
 
 \begin{question}
-从式 (10.32) 开始,证明式 (10.33)。提示:利用勒让德多项式的正交性,证明具有不同 $\ell$ 值的系数必须分别等于零。
+$\mathbf{r}=(x,y,z)$ 为位置，$r=|\mathbf{r}|$，$\theta$ 为相对入射 $+z$ 轴的极角；$k$ 为自由波数，$\ell$ 为轨道角动量量子数，$\delta_\ell$ 为该分波的弹性相移，$S_\ell$ 为相对于自由径向波归一的分波 $S$ 矩阵元。$R_\ell$ 为径向分波，$\psi$ 为入射振幅取 $1$ 的散射解，$f$ 为长度量纲的散射振幅。勒让德多项式定义为 $P_\ell(u)=(2^\ell\ell!)^{-1}(\dd/\dd u)^\ell(u^2-1)^\ell$。
+取 $k>0$，$\ell=0,1,\ldots$，仅考虑弹性散射，故相移为实数。
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (10.32--10.33):相移表示:$f(\theta)=k^{-1}\sum_\ell(2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell\,P_\ell(\cos\theta)$。}
-
+对实短程中心势，设 $S_\ell=\ee^{2\ii\delta_\ell}$，径向解的远区形式为
+\[
+R_\ell(r)\sim\frac{S_\ell\ee^{\ii(kr-\ell\pi/2)}-\ee^{-\ii(kr-\ell\pi/2)}}{2\ii kr},\qquad
+\psi=\sum_{\ell=0}^\infty(2\ell+1)\ii^\ell R_\ell(r)P_\ell(\cos\theta).
+\]
+由 $\psi\sim\ee^{\ii kz}+f(\theta)\ee^{\ii kr}/r$，利用勒让德正交性逐项证明
+\[
+f(\theta)=\frac{1}{k}\sum_{\ell=0}^\infty(2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell P_\ell(\cos\theta).
+\]
 \begin{solution}
-散射振幅 $f(\theta)$ 可以按勒让德多项式展开为分波级数:
+记 $\xi_\ell=kr-\ell\pi/2$。
+\par\noindent\begin{minipage}[t]{\linewidth}
+先求平面波的角展开，令无量纲变量 $\rho=kr$。由上述 Rodrigues 公式分部积分 $\ell$ 次，端点处的边界项均为零，得到
 \[
-f(\theta)=\sum_{\ell=0}^{\infty}(2\ell+1)f_\ell\,P_\ell(\cos\theta).
+\int_{-1}^1\ee^{\ii\rho u}P_\ell(u)\dd u
+ =\frac{(\ii \rho)^\ell}{2^\ell\ell!}\int_{-1}^1\ee^{\ii\rho u}(1-u^2)^\ell\dd u
+ =2\ii^\ell j_\ell(\rho).
 \]
-另一方面,从径向方程的解可写出 $r\to\infty$ 时散射波函数的渐近形式。第 $\ell$ 分波的径向波函数可表示为自由球面波与散射球面波的叠加。径向方程在 $V=0$ 时的解为球贝塞尔函数 $j_\ell(kr)$ 和球诺伊曼函数 $n_\ell(kr)$。在势场存在时,外部解可写为
+\end{minipage}\par
+这里 $j_\ell$ 为原点正则的球贝塞尔函数。用 $P_\ell$ 的正交归一积分投影，故
 \[
-R_\ell(r)\sim {1\over kr}\bigl[\sin(kr-\ell\pi/2)+\tan\delta_\ell\cos(kr-\ell\pi/2)\bigr].
+ \psi=\sum_{\ell=0}^\infty(2\ell+1)\ii^\ell
+ R_\ell P_\ell(\cos\theta),\qquad
+ \ee^{\ii kz}=\sum_{\ell=0}^\infty(2\ell+1)\ii^\ell
+ j_\ell(kr)P_\ell(\cos\theta).
 \]
-将其与平面波展开
+将散射振幅展开为 $f(\theta)=\sum_\ell(2\ell+1)f_\ell P_\ell(\cos\theta)$。
+从前式减去后式,利用
+$j_\ell(kr)\sim(\ee^{\ii\xi_\ell}-\ee^{-\ii\xi_\ell})/(2\ii kr)$
+和 $\ii^\ell\ee^{-\ii\ell\pi/2}=1$,再与散射波比较,得
 \[
-\ee^{\ii kz}=\sum_{\ell=0}^{\infty}(2\ell+1)\ii^\ell j_\ell(kr)P_\ell(\cos\theta)
+ \sum_{\ell=0}^\infty(2\ell+1)
+ \left[f_\ell-\frac{S_\ell-1}{2\ii k}\right]P_\ell(\cos\theta)=0.
 \]
-合并,并比较 $r\to\infty$ 的系数,可得
+选任意非负整数 $L$，乘 $P_L(\cos\theta)$，对 $\cos\theta$ 从 $-1$ 到 $1$ 积分。
+以 $\delta_{\ell L}$ 表示 Kronecker 符号。由
 \[
-f_\ell={\ee^{2\ii\delta_\ell}-1\over2\ii k}={\ee^{\ii\delta_\ell}\sin\delta_\ell\over k}.
+ \int_{-1}^1P_\ell(x)P_L(x)\,\dd x
+ =\frac{2}{2\ell+1}\delta_{\ell L},
 \]
-
-现在从式 (10.32) 出发,该式给出了散射波函数的另一种表示。将等式两边均展开为勒让德多项式的级数。利用勒让德多项式的正交性:
+得到 $2[f_L-(S_L-1)/(2\ii k)]=0$。每个 $L$ 均可独立选取,故
 \[
-\int_{-1}^{1}P_\ell(x)P_{\ell'}(x)\,\dd x={2\over2\ell+1}\delta_{\ell\ell'}.
-\]
-具体操作:对等式两边同乘 $P_L(\cos\theta)$,再对 $\cos\theta$ 从 $-1$ 到 $1$ 积分。左边有
-\[
-\int_{-1}^1 f(\theta)P_L(\cos\theta)\,\dd(\cos\theta)
-=\sum_{\ell=0}^\infty(2\ell+1)f_\ell\int_{-1}^1 P_\ell(x)P_L(x)\,\dd x
-=\sum_{\ell=0}^\infty(2\ell+1)f_\ell{2\over2\ell+1}\delta_{\ell L}=2f_L.
-\]
-右边各分波项的系数同样由该正交性投影出来。不同 $\ell$ 的系数彼此独立,故每个分波的系数必须分别相等。这样逐项比较就得到式 (10.33) 中
-\[
-\boxed{f_\ell={\ee^{\ii\delta_\ell}\sin\delta_\ell\over k},\qquad S_\ell=\ee^{2\ii\delta_\ell},\qquad f(\theta)={1\over k}\sum_{\ell=0}^\infty(2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell\,P_\ell(\cos\theta).}
+ f_\ell=\frac{\ee^{2\ii\delta_\ell}-1}{2\ii k}
+ =\frac{\ee^{\ii\delta_\ell}\sin\delta_\ell}{k},
+ \qquad
+ \boxed{f(\theta)=\frac{1}{k}\sum_{\ell=0}^\infty
+ (2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell P_\ell(\cos\theta)}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
+$r>0$ 为到球心的距离，$a$ 为球壳半径，$E$ 为入射能量；这里 $\delta(r-a)$ 是径向一维 Dirac 分布，单位为 $\mathrm{m^{-1}}$。以入射方向为极轴、$\theta$ 为散射角，采用 $\psi\sim\ee^{\ii kz}+f(\theta)\ee^{\ii kr}/r$，定义 $D=|f|^2$、$\sigma=\int D\dd\Omega$，其中 $\dd\Omega$ 为立体角元。$j_0(z)=\sin z/z$、$h_0^{(1)}(z)=-\ii\ee^{\ii z}/z$，$R_0$ 为 $s$ 波径向分量。
+取粒子质量 $m>0$、入射波数 $k=\sqrt{2mE}/\hbar>0$；$\alpha$ 的单位为 $\mathrm{J\,m}$。
+
 考虑球面 $\delta$ 函数壳低能散射:
 \[
 V(r)=\alpha\delta(r-a),
 \]
-其中 $\alpha$ 和 $a$ 是正常数。计算散射振幅 $f(\theta)$、微分截面 $D(\theta)$ 以及总截面 $\sigma$。假定 $ka\ll 1$,从而只有 $\ell=0$ 项起显著作用。主要问题是确定 $C_0$;结果用无量纲量 $\beta=2m\alpha a/\hbar^2$ 表示。
+其中 $\alpha$ 和 $a$ 是正常数。计算散射振幅 $f(\theta)$、微分截面 $D(\theta)$ 以及总截面 $\sigma$。假定 $ka\ll 1$,从而只有 $\ell=0$ 项起显著作用。在壳外以 $R_0=j_0(kr)+C_0h_0^{(1)}(kr)$ 定义系数 $C_0$，并求其低能主项；结果用无量纲量 $\beta=2m\alpha a/\hbar^2$ 表示。
 \begin{solution}
-低能时 $ka\ll1$,$s$ 波($\ell=0$)占主导,更高分波贡献可忽略。令 $u(r)=rR(r)$,则 $s$ 波的径向方程为
+令 $u=rR_0$,在壳内外分别取
+$u_<=A\sin kr$、$u_>=B\sin(kr+\delta_0)$。
+其中 $A,B$ 为匹配常数，$\delta_0$ 为 $s$ 波相移。跨壳积分径向方程 $-\hbar^2u''/(2m)+\alpha\delta(r-a)u=Eu$，连续的 $u$ 满足 $u'(a^+)-u'(a^-)=2m\alpha u(a)/\hbar^2$；若 $u$ 不连续还会产生未被势支持的 $\delta'$ 项。因而在 $r=a$，
 \[
-{\dd^2u\over\dd r^2}+\left[k^2-{2m\over\hbar^2}V(r)\right]u=0.
+ \begin{aligned}
+ A\sin ka&=B\sin(ka+\delta_0),\\
+ Bk\cos(ka+\delta_0)-Ak\cos ka&=\frac{\beta}{a}A\sin ka.
+ \end{aligned}
 \]
-在 $r\neq a$ 处 $V=0$,故方程简化为自由粒子形式。
+令 $x=ka$,消去 $A,B$ 得
+\[
+ [x+\beta\sin x\cos x]\sin\delta_0
+ +\beta\sin^2x\cos\delta_0=0.
+\]
+因 $\beta>0$,在 $x\to0$ 的连续分支上
+\[
+ \delta_0=-\frac{\beta}{1+\beta}\,ka+O((ka)^3),
+ \qquad a_s\equiv-\lim_{k\to0}\frac{\delta_0}{k}=\frac{\beta a}{1+\beta}.
+\]
+由题定 $C_0$ 的归一化，
+\[
+ C_0=\frac{\ee^{2\ii\delta_0}-1}{2}
+ =\ii kf_0=-\ii k\,\frac{\beta a}{1+\beta}+O((ka)^2).
+\]
+在此归一化下,题目所求的低能主项为
+\[
+ \boxed{f(\theta)\simeq-\frac{\beta a}{1+\beta}},\qquad
+ \boxed{D(\theta)\simeq\frac{\beta^2a^2}{(1+\beta)^2},
+ \quad \sigma\simeq\frac{4\pi\beta^2a^2}{(1+\beta)^2}}.
+\]
+这里 $f_0=\ee^{\ii\delta_0}\sin\delta_0/k$,
+高分波的振幅从 $O(k^2a^3)$ 起贡献,故主项各向同性。
+\end{solution}
+\end{question}
 
-壳内区域($r<a$)的解满足 $u(0)=0$(波函数在原点有限),取为
+\ifShowSolutions\else\Needspace{18\baselineskip}\fi
+\begin{question}
+以 $A,B$ 为入射、反射振幅，$R$ 为反射流与入射流之比。
+质量为 $m>0$、能量为 $0<E<V_0$ 的粒子从左入射到势
 \[
-u_{<}(r)=A\sin kr.
+V(x)=\begin{cases}0,&x<-a,\\V_0,&-a\le x\le0,\\\infty,&x>0,\end{cases}
+\qquad V_0,a>0.
 \]
-壳外区域($r>a$)的解可写为出射波形式:
+\begin{enumerate}
+\item 设入射波为 $A\ee^{\ii kx}$，$k=\sqrt{2mE}/\hbar$，求反射波。
+\item 证明反射率等于 $1$。
+\item 以 $B/A=-\ee^{2\ii\delta}$ 定义相移。求 $E\ll V_0$ 时的相移，并给出势垒厚度远大于穿透深度时的结果。
+\end{enumerate}
+\begin{solution}
+令 $\kappa=\sqrt{2m(V_0-E)}/\hbar$，$C$ 为势垒内的匹配振幅。
+\begin{enumerate}
+\item 硬墙条件 $\psi(0)=0$ 给出
 \[
-u_{>}(r)=B\sin(kr+\delta_0),
+\psi(x)=\begin{cases}
+A\ee^{\ii kx}+B\ee^{-\ii kx},&x<-a,\\
+C\sinh(\kappa x),&-a<x<0.
+\end{cases}
 \]
-其中 $\delta_0$ 即为 $s$ 波相移。
-
-在 $r=a$ 处,波函数连续:
+在 $x=-a$ 匹配波函数和导数，得
 \[
-u_{<}(a)=u_{>}(a)\;\Longrightarrow\;A\sin ka=B\sin(ka+\delta_0).
+A\ee^{-\ii ka}+B\ee^{\ii ka}=-C\sinh(\kappa a),\qquad
+\ii k(A\ee^{-\ii ka}-B\ee^{\ii ka})=C\kappa\cosh(\kappa a).
 \]
-$\delta$ 函数势造成一阶导数跃变。对径向方程在 $r=a$ 附近积分:
+消去 $C$，反射波为
 \[
-\int_{a-\varepsilon}^{a+\varepsilon}u''(r)\,\dd r
-={2m\over\hbar^2}\int_{a-\varepsilon}^{a+\varepsilon}V(r)u(r)\,\dd r
-={2m\alpha\over\hbar^2}u(a),
+\boxed{\psi_{\mathrm{ref}}(x)=-A\ee^{-2\ii ka}
+\frac{\kappa\cosh(\kappa a)+\ii k\sinh(\kappa a)}{\kappa\cosh(\kappa a)-\ii k\sinh(\kappa a)}\ee^{-\ii kx}.}
 \]
-从而
+\item 分式的分子与分母互为复共轭，故 $|B|=|A|$。入射与反射波的流速大小相同，因而 \mbox{$R=|B/A|^2=1$}。
+\item 由反射振幅得到
 \[
-u'(a^+)-u'(a^-)={2m\alpha\over\hbar^2}u(a).
+\delta=-ka+\arctan\!\left[\frac{k}{\kappa}\tanh(\kappa a)\right]\pmod\pi.
 \]
-代入 $u$ 的具体形式:
+因 $0<\tanh(\kappa a)<1$，$E\ll V_0$ 保证括号内量很小。固定 $a,V_0$，令 $\kappa_0=\sqrt{2mV_0}/\hbar$，则
 \[
-Bk\cos(ka+\delta_0)-Ak\cos(ka)={2m\alpha\over\hbar^2}A\sin ka.
+\boxed{\delta=-k\left[a-\frac{\tanh(\kappa_0a)}{\kappa_0}\right]+O((ka)^3)\pmod\pi.}
 \]
-利用连续性消去 $A$ 和 $B$ 的比例,得
-\[
-k\bigl[\cot(ka+\delta_0)-\cot(ka)\bigr]={2m\alpha\over\hbar^2}.
-\]
-
-低能极限 $ka\ll1$ 下,$\sin ka\simeq ka$,$\cos ka\simeq1$,$\cot ka\simeq 1/(ka)$。设 $\delta_0$ 也很小,则 $\cot(ka+\delta_0)\simeq 1/(ka+\delta_0)$。代入跃变条件:
-\[
-k\left({1\over ka+\delta_0}-{1\over ka}\right)={2m\alpha\over\hbar^2}.
-\]
-整理得
-\[
-{1\over ka+\delta_0}-{1\over ka}={\beta\over ka},\qquad\beta={2m\alpha a\over\hbar^2}.
-\]
-解得
-\[
-\delta_0=-{ka\,\beta\over1+\beta}.
-\]
-散射振幅
-\[
-f(\theta)={1\over k}\ee^{\ii\delta_0}\sin\delta_0\,
-\simeq{\delta_0\over k}
-=-{a\beta\over1+\beta}\equiv -a_s,
-\]
-其中 $a_s$ 为散射长度:
-\[
-\boxed{a_s={\beta a\over1+\beta},\qquad\beta={2m\alpha a\over\hbar^2}.}
-\]
-低能散射振幅各向同性:
-\[
-\boxed{f(\theta)\simeq -a_s=-{\beta a\over1+\beta}.}
-\]
-
-因此微分截面和总截面分别为
-\[
-\boxed{D=|f|^2={\beta^2a^2\over(1+\beta)^2},
-\qquad
-\sigma=4\pi a_s^2=4\pi{\beta^2a^2\over(1+\beta)^2}.}
-\]
-
-讨论:当 $\beta\ll1$(弱 $\delta$ 壳)时,$a_s\simeq\beta a$,$\sigma\simeq 4\pi\beta^2a^2$;当 $\beta\gg1$(强 $\delta$ 壳)时,$a_s\simeq a$,$\sigma\simeq 4\pi a^2$,相当于半径为 $a$ 的硬球散射截面。
+若再有 $\kappa_0a\gg1$，则 $\tanh(\kappa_0a)=1+O(\ee^{-2\kappa_0a})$，从而
+$\delta\simeq-k(a-\kappa_0^{-1})$；$\kappa_0^{-1}$ 是波进入势垒的穿透深度。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-质量为 $m$、能量为 $E$ 的粒子从左边入射到如下势垒:
+$r$ 为到球心的距离，$\ell=0,1,\ldots$ 为轨道角动量量子数。$R_\ell$ 为径向分波；$j_\ell,n_\ell$ 分别为原点正则与奇异的球贝塞尔函数，满足 $z^2y''+2zy'+[z^2-\ell(\ell+1)]y=0$，并按 $j_0(z)=\sin z/z$、$n_0(z)=-\cos z/z$ 选定归一化。
+粒子被半径为 $a>0$ 的不可穿透硬球散射，$r<a$ 区域禁入，球外势为零。在入射波数 $k>0$ 时，求所有分波相移 $\delta_\ell$，并给出 $ka\ll1$ 时的渐近式。
+\begin{solution}
+以 $A_\ell$ 为匹配振幅，$h_\ell^{(1,2)}=j_\ell\pm\ii n_\ell$ 为出射、入射球汉克尔函数。相移 $\delta_\ell$ 按远区 $R_\ell\propto\sin(kr-\ell\pi/2+\delta_\ell)/r$ 定义；硬球外每个分波可写成
 \[
-V(x)=\begin{cases}
-0,&x<-a,\\
--V_0,&-a\le x\le 0,\\
-\infty,&x>0,
-\end{cases}
+ R_\ell(r)=A_\ell[
+ \cos\delta_\ell\,j_\ell(kr)-\sin\delta_\ell\,n_\ell(kr)].
 \]
-其中 $V_0$ 是正常数。
-\begin{enumerate}
-\item 设入射波是 $A\ee^{\ii kx}$(其中 $k=\sqrt{2mE}/\hbar$,且 $E<V_0$),求反射波。
-\item 验证反射波振幅与入射波振幅相同。
-\item 对于一个非常深的势阱($E\ll V_0$),求相移 $\delta$(式 (10.40))。
-\end{enumerate}
+边界条件 $R_\ell(a)=0$ 给出
+\[
+ \boxed{\tan\delta_\ell=\frac{j_\ell(ka)}{n_\ell(ka)}}.
+\]
+相移按模 $\pi$ 确定;若 $n_\ell(ka)=0$,应读作
+$\delta_\ell=\pi/2\pmod\pi$。不含这一商的等价表达是
+$\ee^{2\ii\delta_\ell}=-h_\ell^{(2)}(ka)/h_\ell^{(1)}(ka)$。
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (10.40):硬球/球势低能相移常由边界条件给出;硬球情形 $\tan\delta_\ell=j_\ell(ka)/n_\ell(ka)$。}
+对 $\ell=0$,由 $j_0(x)=\sin x/x$、$n_0(x)=-\cos x/x$,
+得到精确关系 $\delta_0=-ka\pmod\pi$。
+对一般 $\ell$，由递推生成式 $j_\ell(x)=(-x)^\ell(x^{-1}\dd/\dd x)^\ell(\sin x/x)$ 与 $n_\ell(x)=-(-x)^\ell(x^{-1}\dd/\dd x)^\ell(\cos x/x)$，将正弦、余弦逐项展开，得到小 $x$ 渐近式
+\[
+ j_\ell(x)\sim\frac{x^\ell}{(2\ell+1)!!},\qquad
+ n_\ell(x)\sim-\frac{(2\ell-1)!!}{x^{\ell+1}},
+\]
+在趋于零的相移分支上，
+\[
+ \delta_\ell\sim-\frac{(ka)^{2\ell+1}}{(2\ell+1)!!(2\ell-1)!!},
+ \qquad (-1)!!=1.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+$r>0$ 为到球心的距离，$a$ 为球壳半径，$E$ 为入射能量；$\delta(r-a)$ 为单位为 $\mathrm{m^{-1}}$ 的径向一维 Dirac 分布。$u=rR_0$ 为约化径向波函数，$\delta_0$ 按远区 $u\propto\sin(kr+\delta_0)$ 定义，$A,B$ 为两段的常数振幅。
+取粒子质量 $m>0$、波数 $k=\sqrt{2mE}/\hbar>0$，$\alpha$ 的单位为 $\mathrm{J\,m}$。
+
+设球壳势为 $V(r)=\alpha\delta(r-a)$，其中 $\alpha,a>0$。求 $s$ 波($\ell=0$)的精确分波相移 $\delta_0(k)$。取原点条件 $u(0)=0$。
+\begin{solution}
+取 $u_<=A\sin kr$、$u_>=B\sin(kr+\delta_0)$。
+令 $x=ka$、$\beta=2m\alpha a/\hbar^2$,将径向方程跨壳积分，得到 $u'(a^+)-u'(a^-)=2m\alpha u(a)/\hbar^2$；与 $u$ 的连续性一起给出
+\[
+ A\sin x=B\sin(x+\delta_0),\qquad
+ x[B\cos(x+\delta_0)-A\cos x]=\beta A\sin x.
+\]
+不除以 $\sin x$ 消元,可得
+\[
+ [x+\beta\sin x\cos x]\sin\delta_0
+ +\beta\sin^2x\cos\delta_0=0.
+\]
+因此精确的 $s$ 波相移满足
+\[
+ \boxed{\tan\delta_0=
+ -\frac{\beta\sin^2x}{x+\beta\sin x\cos x}},
+ \qquad x=ka,
+\]
+或者无分支地写为
+\[
+ \ee^{2\ii\delta_0}
+ =\frac{x+\beta\sin x\,\ee^{-\ii x}}{x+\beta\sin x\,\ee^{\ii x}}.
+\]
+对实 $x>0$、$\beta>0$,后一分式分母不为零且模为一。
+在 $x=n\pi$（$n$ 为正整数）时相移为 $0\pmod\pi$;
+在正切表达式分母为零而分子非零时,相移为 $\pi/2\pmod\pi$。
+选取 $k\to0$ 时趋于零的连续分支,有
+$\delta_0=-\beta ka/(1+\beta)+O((ka)^3)$,与低能结果相接。
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{r},\mathbf{r}'\in\mathbb{R}^3$ 为观察点、源点位置，$r=|\mathbf{r}|$，$z$ 为入射轴坐标；$\nabla$ 对 $\mathbf{r}$ 求梯度，$k>0$ 为波数。$\delta^3$ 是三维 Dirac 分布，积分为 $1$、单位为 $\mathrm{m^{-3}}$；$G$ 的量纲为逆长度。$\psi$ 表示入射平面波振幅取 $1$ 的散射解。
+利用 $\nabla^2(1/r)=-4\pi\delta^3(\mathbf{r})$，验证出射核
+\[G(\mathbf{r},\mathbf{r}')=-\frac{\ee^{\ii k|\mathbf{r}-\mathbf{r}'|}}{4\pi|\mathbf{r}-\mathbf{r}'|}\]
+满足 $(\nabla^2+k^2)G=\delta^3(\mathbf{r}-\mathbf{r}')$。质量为 $m>0$ 的粒子在短程势 $V(\mathbf{r})$ 中以能量 $E=\hbar^2k^2/(2m)>0$、入射波 $\ee^{\ii kz}$ 散射；由上述核构造积分方程，并验证它满足定态薛定谔方程及出射边界条件。
 
 \begin{solution}
-分段写出定态薛定谔方程:
-\begin{itemize}
-\item 区域 I($x<-a$):$V=0$,波函数为入射波和反射波的叠加
+令 $R=|\mathbf{r}-\mathbf{r}'|$、$g(R)=\ee^{\ii kR}/R$。
+对 $R>0$,
 \[
-\psi_I(x)=A\ee^{\ii kx}+B\ee^{-\ii kx},\qquad k={\sqrt{2mE}\over\hbar}.
+ R^2g'(R)=\ee^{\ii kR}(\ii kR-1),\qquad
+ \frac{\dd}{\dd R}[R^2g'(R)]=-k^2R\ee^{\ii kR},
 \]
-\item 区域 II($-a\le x\le 0$):$V=-V_0$,薛定谔方程为
+所以 $(\nabla^2+k^2)g=0$。
+以 $\dd\mathbf{S}$ 为小球面向外的面积矢量元，$\varepsilon>0$ 为球半径。在源点附近，$g=1/R+\ii k+O(R)$,且
 \[
--{\hbar^2\over2m}{\dd^2\psi_{II}\over\dd x^2}-V_0\psi_{II}=E\psi_{II}
-\;\Longrightarrow\;
-{\dd^2\psi_{II}\over\dd x^2}+q^2\psi_{II}=0,
+ \lim_{\varepsilon\to0}
+ \int_{R=\varepsilon}\nabla g\cdot\dd\mathbf{S}
+ =\lim_{\varepsilon\to0}4\pi\ee^{\ii k\varepsilon}
+ (\ii k\varepsilon-1)=-4\pi.
+\]
+$k^2g$ 在小球内的积分趋于零,故分布意义下
+\[
+ (\nabla^2+k^2)g=-4\pi\delta^3(\mathbf{r}-\mathbf{r}'),\qquad
+ \boxed{(\nabla^2+k^2)G=\delta^3(\mathbf{r}-\mathbf{r}')},
+ \quad G=-\frac{\ee^{\ii kR}}{4\pi R}.
+\]
+
+
+薛定谔方程等价于
+$(\nabla^2+k^2)\psi=(2m/\hbar^2)V\psi$。
+选取入射自由解 $\psi_0=\ee^{\ii kz}$,积分表示为
+\[
+ \boxed{\psi(\mathbf{r})=\ee^{\ii kz}
+ -\frac{m}{2\pi\hbar^2}\int
+ \frac{\ee^{\ii k|\mathbf{r}-\mathbf{r}'|}}{|\mathbf{r}-\mathbf{r}'|}V(\mathbf{r}')\psi(\mathbf{r}')\,\dd^3r'}.
+\]
+对右端作用 $\nabla^2+k^2$,平面波项给零,
+积分核给 $-4\pi\delta^3$,恰好得到 $(2m/\hbar^2)V\psi$;
+记 $\psi_{\mathrm{sc}}=\psi-\psi_0$，核的 $\ee^{+\ii kR}$ 使其满足出射条件 $r(\partial_r-\ii k)\psi_{\mathrm{sc}}\to0$；反向相位将对应入射球波。
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{r},\mathbf{r}'\in\mathbb{R}^3$ 是观察点与积分点，$r=|\mathbf{r}|$、$r'=|\mathbf{r}'|$，$m_e$ 为电子质量，$\epsilon_0$ 为真空介电常量。$a$ 为玻尔半径，$E$ 为能量；$\psi_{100}$ 的三个下标为主量子数、轨道角动量量子数、磁量子数。
+取 $m=m_e>0$，$e>0$ 为元电荷，采用固定质子核模型。
+
+对势 $V(r)=-e^2/(4\pi\epsilon_0r)$，设 $a=4\pi\epsilon_0\hbar^2/(me^2)$、$E=-\hbar^2/(2ma^2)$。证明氢原子基态满足衰减边界条件下的积分形式薛定谔方程。由于 $E<0$， $k=\ii\kappa$,其中 $\kappa=\sqrt{-2mE}/\hbar$。
+
+归一化的氢原子基态为
+\[\psi_{100}(r)=\frac{\ee^{-r/a}}{\sqrt{\pi a^3}}.\]
+
+\begin{solution}
+令 $\kappa=1/a$，则
+\[
+ E=-\frac{\hbar^2\kappa^2}{2m},\qquad
+ V(r)=-\frac{\hbar^2\kappa}{mr},\qquad
+ \psi(r)=N\ee^{-\kappa r},\qquad N=(\pi a^3)^{-1/2}.
+\]
+束缚态没有入射平面波。取衰减格林函数
+$G_\kappa=-\ee^{-\kappa|\mathbf{r}-\mathbf{r}'|}/(4\pi|\mathbf{r}-\mathbf{r}'|)$,
+所需积分方程为
+\[
+ \psi(\mathbf{r})=\frac{2m}{\hbar^2}\int
+ G_\kappa(\mathbf{r},\mathbf{r}')V(r')\psi(r')\,\dd^3r'
+ =\frac{\kappa N}{2\pi}\,I(r),
 \]
 其中
 \[
-q={\sqrt{2m(E+V_0)}\over\hbar}.
+ I(r)=\int
+ \frac{\ee^{-\kappa|\mathbf{r}-\mathbf{r}'|}}{|\mathbf{r}-\mathbf{r}'|}
+ \frac{\ee^{-\kappa r'}}{r'}\,\dd^3r'.
 \]
-\item 区域 III($x>0$):硬墙边界 $\psi_{III}(0)=0$,且波函数在 $x>0$ 应为零(无穷大势使粒子无法穿透)。
-\end{itemize}
-
-区域 II 的通解为 $C\sin(qx)+D\cos(qx)$。由边界条件 $\psi_{II}(0)=0$ 得 $D=0$,故
+以 $\mathbf{r}$ 为极轴，$\theta',\phi'$ 为积分点的球角，$\dd\Omega'=\sin\theta'\dd\theta'\dd\phi'$。令
+$R=\sqrt{r^2+r'^2-2rr'\cos\theta'}$,由
+$\dd(\cos\theta')=-R\,\dd R/(rr')$ 得
 \[
-\psi_{II}(x)=C\sin(qx).
+ \int\frac{\ee^{-\kappa R}}{R}\,\dd\Omega'
+ =\frac{2\pi}{\kappa rr'}
+ [\ee^{-\kappa|r-r'|}-\ee^{-\kappa(r+r')}].
 \]
-
-在 $x=-a$ 处,波函数连续:
+对 $r>0$,按 $r'=r$ 分开径向积分,
 \[
-\psi_I(-a)=\psi_{II}(-a)\;\Longrightarrow\;A\ee^{-\ii ka}+B\ee^{\ii ka}=C\sin(-qa)=-C\sin(qa).
+ I(r)=\frac{4\pi}{\kappa r}
+ \left[
+ \ee^{-\kappa r}\int_0^r\ee^{-\kappa s}\sinh(\kappa s)\,\dd s
+ +\sinh(\kappa r)\int_r^\infty\ee^{-2\kappa s}\,\dd s
+ \right].
 \]
-波函数一阶导数连续(势为有限值):
+两个积分分别为
 \[
-\psi_I'(-a)=\psi_{II}'(-a)\;\Longrightarrow\;
-\ii k(A\ee^{-\ii ka}-B\ee^{\ii ka})=Cq\cos(-qa)=Cq\cos(qa).
+ \frac{r}{2}-\frac{1-\ee^{-2\kappa r}}{4\kappa},
+ \qquad \frac{\ee^{-2\kappa r}}{2\kappa}.
 \]
-两式相除消去 $C$,得到对数导数匹配条件:
-\[
-{\ii k(A\ee^{-\ii ka}-B\ee^{\ii ka})\over A\ee^{-\ii ka}+B\ee^{\ii ka}}={q\cos(qa)\over-\sin(qa)}=-q\cot(qa).
-\]
-
-由此解出反射振幅 $B$。将上式记为
-\[
-\ii k(A\ee^{-\ii ka}-B\ee^{\ii ka})=-q\cot(qa)(A\ee^{-\ii ka}+B\ee^{\ii ka}).
-\]
-合并 $A$ 和 $B$ 的系数:
-\[
-A\ee^{-\ii ka}(\ii k+q\cot qa)=B\ee^{\ii ka}(\ii k-q\cot qa).
-\]
-因此
-\[
-\boxed{B=A\ee^{-2\ii ka}\,{\ii k+q\cot(qa)\over\ii k-q\cot(qa)}.}
-\]
-
-分子与分母互为复共轭(因为 $k$ 和 $q\cot(qa)$ 均为实数,$\ii k$ 与 $-\ii k$ 互为共轭),所以
-\[
-|B|^2=A^2\cdot\left|{\ii k+q\cot qa\over\ii k-q\cot qa}\right|^2=A^2.
-\]
-故 $|B|=|A|$,反射率为 $R=|B/A|^2=1$,与预期一致——硬墙导致完全反射。
-
-将反射系数写成 $B/A=-\ee^{2\ii\delta}$ 的形式以定义相移 $\delta$:
-\[
-{B\over A}=-\ee^{2\ii\delta}=\ee^{-2\ii ka}{\ii k+q\cot(qa)\over\ii k-q\cot(qa)}.
-\]
-取幅角:
-\[
-2\arccot\left({k\over q}\tan(qa)\right)=2\delta+2ka\pmod{2\pi}.
-\]
-深阱极限 $E\ll V_0$ 意味着 $k\ll q$。此时 $k/q\to0$,且 $qa\approx\sqrt{2mV_0}\,a/\hbar$ 为大数。近似有
-\[
-\cot(qa)\approx\cot\left(qa\right),
-\]
-分母中 $\ii k$ 可略去。则
-\[
-{B\over A}\approx \ee^{-2\ii ka}{\ii k+q\cot(qa)\over -q\cot(qa)}\approx \ee^{-2\ii ka}\left(1-{\ii k\over q\cot(qa)}\right)^{-1}.
-\]
-当 $\cot(qa)$ 接近 $0$(即 $qa\approx (n+1/2)\pi$)时,反射相移快速变化。在远离共振的一般情形,主项为
-\[
-\boxed{\delta\simeq -ka-{\pi\over2}+\arctan\left({k\over q}\tan(qa)\right)\pmod{\pi}.}
-\]
-特别地,若 $q\gg k$ 且 $qa$ 不接近 $(n+1/2)\pi$,则 $\delta\simeq -ka-qa+\pi/2$。
+代入后,不含 $r/2$ 的两项相消,所以
+$I(r)=(2\pi/\kappa)\ee^{-\kappa r}$。
+$r=0$ 处由连续极限得到同一结果。故积分方程右端为
+$N\ee^{-\kappa r}=\psi(r)$,氢原子基态严格满足该方程。
 \end{solution}
 \end{question}
 
 \begin{question}
-硬球散射(例题 10.3)的分波相移 $\delta_\ell$ 是多少?
-\begin{solution}
-硬球势定义为
-\[
-V(r)=\begin{cases}
-\infty,& r<a,\\
-0,& r>a.
-\end{cases}
-\]
-波函数在 $r=a$ 处必须为零:$\psi(a,\theta)=0$。
+$\mathbf{r}$ 为相对球心的位置，$r=|\mathbf{r}|$；$\mathbf{k},\mathbf{k}'$ 为入射、出射波矢，模均为 $k$，夹角为 $\theta$，$\mathbf{q}=\mathbf{k}'-\mathbf{k}$ 为波矢转移。散射振幅按 $\psi\sim\ee^{\ii\mathbf{k}\cdot\mathbf{r}}+f(\theta)\ee^{\ii kr}/r$ 定义。
+取粒子质量 $m>0$，实常数 $V_0$ 的单位为 $\mathrm{J}$，入射能量 $E=\hbar^2k^2/(2m)>0$；所求为一阶玻恩表达式及其适用的低能弱势极限。
 
-在外部区域($r>a$)无势场,径向薛定谔方程为
-\[
-{\dd^2R_\ell\over\dd r^2}+{2\over r}{\dd R_\ell\over\dd r}+\left[k^2-{\ell(\ell+1)\over r^2}\right]R_\ell=0,
-\]
-其两个线性无关解为球贝塞尔函数 $j_\ell(kr)$ 和球诺伊曼函数 $n_\ell(kr)$。在大 $r$ 处,它们的渐近行为分别为
-\[
-j_\ell(kr)\sim{\sin(kr-\ell\pi/2)\over kr},\qquad
-n_\ell(kr)\sim-{\cos(kr-\ell\pi/2)\over kr}.
-\]
-物理上出射波应包含两种成分的线性组合。对于有相互作用的散射问题,外部径向波函数可写为
-\[
-R_\ell(r)=A_\ell\bigl[\cos\delta_\ell\,j_\ell(kr)-\sin\delta_\ell\,n_\ell(kr)\bigr],
-\]
-其中 $\delta_\ell$ 就是分波相移。当 $r\to\infty$ 时,
-\[
-R_\ell(r)\sim{A_\ell\over kr}\bigl[\cos\delta_\ell\sin(kr-\ell\pi/2)+\sin\delta_\ell\cos(kr-\ell\pi/2)\bigr]
-={A_\ell\over kr}\sin(kr-\ell\pi/2+\delta_\ell).
-\]
-这正是相移 $\delta_\ell$ 引入的意义。
+设软球势为 $V(r)=V_0$（$r<a$），球外为零，$a>0$。在一阶玻恩近似下求任意能量的散射振幅，并证明其低能极限满足下式。
 
-硬球边界条件要求 $R_\ell(a)=0$:
-\[
-\cos\delta_\ell\,j_\ell(ka)-\sin\delta_\ell\,n_\ell(ka)=0.
-\]
-移项得
-\[
-\cos\delta_\ell\,j_\ell(ka)=\sin\delta_\ell\,n_\ell(ka)
-\;\Longrightarrow\;
-\boxed{\tan\delta_\ell={j_\ell(ka)\over n_\ell(ka)}.}
-\]
-
-低能极限 $ka\ll1$ 下,球贝塞尔函数和球诺伊曼函数的小宗量展开为
-\[
-j_\ell(ka)\sim{(ka)^\ell\over(2\ell+1)!!},\qquad
-n_\ell(ka)\sim-{(2\ell-1)!!\over(ka)^{\ell+1}}.
-\]
-代入相移公式:
-\[
-\tan\delta_\ell\sim{(ka)^\ell/(2\ell+1)!!\over-(2\ell-1)!!/(ka)^{\ell+1}}
-=-{(ka)^{2\ell+1}\over(2\ell+1)!!(2\ell-1)!!}.
-\]
-特别地,$s$ 波($\ell=0$):
-\[
-\tan\delta_0\simeq -ka,\qquad\boxed{\delta_0\simeq -ka.}
-\]
-而 $\ell\ge1$ 的分波相移正比于 $(ka)^{2\ell+1}$,在低能时可忽略。总截面 $\sigma\approx 4\pi a^2$,即硬球几何截面的 $4$ 倍。
-\end{solution}
-\end{question}
-
-\begin{question}
-求 $\delta$ 函数球壳散射中 $s$ 波($\ell=0$)的分波相移 $\delta_0(k)$(习题 10.4)。假设当 $r\to0$ 时径向波函数 $u(r)$ 趋于 0。
-\begin{solution}
-与习题 10.4 相同,考虑球对称 $\delta$ 壳势 $V(r)=\alpha\delta(r-a)$。$s$ 波径向方程归结为 $u=rR$ 满足
-\[
-{\dd^2u\over\dd r^2}+\left[k^2-{2m\alpha\over\hbar^2}\delta(r-a)\right]u=0.
-\]
-
-在 $r<a$ 区域(壳内),$V=0$,方程为自由粒子形式。边界条件 $u(0)=0$(波函数在原点有限)给出一支正弦解:
-\[
-u_{<}(r)=A\sin(kr).
-\]
-在 $r>a$ 区域(壳外),解可写作相移形式:
-\[
-u_{>}(r)=B\sin(kr+\delta_0).
-\]
-
-在 $r=a$ 处两个条件:
-\begin{enumerate}
-\item 波函数连续
-\[
-u_{<}(a)=u_{>}(a)\;\Longrightarrow\;A\sin(ka)=B\sin(ka+\delta_0).
-\]
-\item 一阶导数跃变(由 $\delta$ 势引起)。对径向方程在 $r=a$ 的邻域积分:
-\[
-\int_{a-\varepsilon}^{a+\varepsilon}u''(r)\,\dd r={2m\alpha\over\hbar^2}u(a)
-\;\Longrightarrow\;
-u_{>}'(a)-u_{<}'(a)={2m\alpha\over\hbar^2}u(a).
-\]
-代入具体函数:
-\[
-Bk\cos(ka+\delta_0)-Ak\cos(ka)={2m\alpha\over\hbar^2}A\sin(ka).
-\]
-\end{enumerate}
-
-利用连续性消去 $A$、$B$。由连续性得 $B=A\sin(ka)/\sin(ka+\delta_0)$,代入跃变条件:
-\[
-A{\sin(ka)\over\sin(ka+\delta_0)}k\cos(ka+\delta_0)-Ak\cos(ka)={2m\alpha\over\hbar^2}A\sin(ka).
-\]
-两边同除以 $Ak\sin(ka)$:
-\[
-{\cos(ka+\delta_0)\over\sin(ka+\delta_0)}-{\cos(ka)\over\sin(ka)}={2m\alpha\over\hbar^2k}.
-\]
-即
-\[
-\cot(ka+\delta_0)-\cot(ka)={2m\alpha\over\hbar^2k}.
-\]
-
-引入无量纲参数 $\beta=2m\alpha a/\hbar^2$,则
-\[
-\boxed{\cot(ka+\delta_0)=\cot(ka)+{\beta\over ka}.}
-\]
-这就是 $s$ 波相移的精确隐式表达式。
-
-低能展开验证:$ka\ll1$ 时,$\cot(ka)\simeq 1/(ka)$,设 $\delta_0\ll1$ 则 $\cot(ka+\delta_0)\simeq 1/(ka+\delta_0)$,代入得
-\[
-{1\over ka+\delta_0}-{1\over ka}={\beta\over ka},
-\]
-解得 $\delta_0=-ka\beta/(1+\beta)$,与习题 10.4 的散射长度 $a_s=\beta a/(1+\beta)$ 一致。
-\end{solution}
-\end{question}
-
-\begin{question}
-通过直接代入方法,验证式 (10.65) 满足式 (10.52)。提示:$\nabla^2(1/r)=-4\pi\delta^3(\mathbf r)$。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:}
-\begin{enumerate}[leftmargin=2.2em,itemsep=0.12em,topsep=0.12em,parsep=0pt]
-\item 式 (10.65):Helmholtz 方程格林函数:$G(\mathbf r,\mathbf r')=-\ee^{\ii k|\mathbf r-\mathbf r'|}/(4\pi|\mathbf r-\mathbf r'|)$,且 $(\nabla^2+k^2)G=\delta^3(\mathbf r-\mathbf r')$。
-\item 式 (10.52):Lippmann--Schwinger 积分形式:$\psi=\ee^{\ii kz}-\frac{m}{2\pi\hbar^2}\int \frac{\ee^{\ii k|\mathbf r-\mathbf r'|}}{|\mathbf r-\mathbf r'|}V(\mathbf r')\psi(\mathbf r')\dd^3r'$。
-\end{enumerate}
+所需比较的低能玻恩公式为
+\[f\simeq-\frac{2m}{\hbar^2}\int_0^\infty V(r)r^2\,\dd r.\]
 
 \begin{solution}
-验证格林函数 $G(\mathbf r)=-\ee^{\ii kr}/(4\pi r)$ 满足 $(\nabla^2+k^2)G(\mathbf r)=\delta^3(\mathbf r)$。注意这里格林函数定义相差常数因子(不同教材习惯不同),核心是证明其奇性部分给出 $\delta$ 函数。
-
-先考虑 $r\neq0$ 的区域。直接计算拉普拉斯算子:
+令
+$\mathbf{q}=\mathbf{k}'-\mathbf{k}$, $q=2k\sin(\theta/2)$。
+出射积分方程的远区核给 $f=-m(2\pi\hbar^2)^{-1}\int\ee^{-\ii\mathbf{k}'\cdot\mathbf{r}}V\psi\dd^3r$。一阶 Born 近似取 $\psi\simeq\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$。将积分极轴选在 $\mathbf{q}$ 方向，并以 $u$ 为积分极角的余弦，得到
 \[
-\nabla^2\left({\ee^{\ii kr}\over r}\right)
-={1\over r^2}{\partial\over\partial r}\left(r^2{\partial\over\partial r}{\ee^{\ii kr}\over r}\right)
-={1\over r^2}{\partial\over\partial r}\left(r^2\cdot{\ii kr \ee^{\ii kr}-\ee^{\ii kr}\over r^2}\right)
-={1\over r^2}{\partial\over\partial r}\left[(\ii kr-1)\ee^{\ii kr}\right].
+ \begin{aligned}
+ f_{\mathrm{B}}(\theta)
+ &=-\frac{mV_0}{2\pi\hbar^2}
+ \int_0^a r^2\,\dd r\,2\pi\int_{-1}^1\ee^{-\ii qru}\,\dd u\\
+ &=-\frac{2mV_0}{\hbar^2q}\int_0^a r\sin(qr)\,\dd r.
+ \end{aligned}
 \]
-继续求导:
+分部积分给出
 \[
-{1\over r^2}\left[\ii k \ee^{\ii kr}+(\ii kr-1)\ii k \ee^{\ii kr}\right]
-={1\over r^2}\left[\ii k \ee^{\ii kr}-\ii k \ee^{\ii kr}+k^2r \ee^{\ii kr}\right]
-={k^2\over r}\ee^{\ii kr}=k^2{\ee^{\ii kr}\over r}.
-\]
-因此对 $r\neq0$:
-\[
-\nabla^2\left({\ee^{\ii kr}\over r}\right)=-k^2{\ee^{\ii kr}\over r}.
-\]
-
-现在考虑原点附近的奇性。将 $\ee^{\ii kr}$ 在 $r=0$ 附近展开:
-\[
-\ee^{\ii kr}=1+\ii kr-{k^2r^2\over2}+\cdots,
-\]
-故
-\[
-{\ee^{\ii kr}\over r}={1\over r}+\ii k-{k^2r\over2}+O(r^2).
-\]
-拉普拉斯算子作用于 $1/r$ 给出
-\[
-\nabla^2\left({1\over r}\right)=-4\pi\delta^3(\mathbf r),
-\]
-而 $\ii k$ 和 $-k^2r/2$ 等项的二阶导数在原点是正则的(无奇性)。因此
-\[
-\nabla^2\left({\ee^{\ii kr}\over r}\right)=-4\pi\delta^3(\mathbf r)-k^2{\ee^{\ii kr}\over r}.
-\]
-
-组合 $(\nabla^2+k^2)$ 作用:
-\[
-(\nabla^2+k^2){\ee^{\ii kr}\over 4\pi r}
-={1\over4\pi}\bigl[-4\pi\delta^3(\mathbf r)-k^2{\ee^{\ii kr}\over r}+k^2{\ee^{\ii kr}\over r}\bigr]
-=-\delta^3(\mathbf r).
-\]
-因此定义 $G(\mathbf r)=-\ee^{\ii kr}/(4\pi r)$ 满足
-\[
-\boxed{(\nabla^2+k^2)G(\mathbf r)=\delta^3(\mathbf r).}
-\]
-
-这就验证了格林函数方程。将之代入 Lippmann--Schwinger 积分形式即得一致性:对 $\psi$ 作用 $(\nabla^2+k^2)$ 后,非齐次项来自 $\delta$ 函数,齐次解来自 $\ee^{\ii kz}$。
-\end{solution}
-\end{question}
-
-\begin{question}
-对于适当的 $V$ 和 $E$,证明氢原子基态(式 (4.80))满足积分形式的薛定谔方程。注意 $E$ 为负值,所以 $k=\ii\kappa$,其中 $\kappa=\sqrt{-2mE}/\hbar$。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (4.80):氢基态:$\psi_{100}(r)=\pi^{-1/2}a^{-3/2}\ee^{-r/a}$。}
-
-\begin{solution}
-氢原子基态波函数为
-\[
-\psi_{100}(\mathbf r)={1\over\sqrt{\pi a^{3}}}\,\ee^{-r/a},
-\]
-对应能量和势能分别为
-\[
-E=-{\hbar^2\over2ma^2},\qquad
-V(r)=-{e^2\over4\pi\varepsilon_0 r}\equiv-{\hbar^2\over m a}{1\over r},
-\]
-其中 $a=4\pi\varepsilon_0\hbar^2/(me^2)$ 为玻尔半径。
-
-对于负能量 $E<0$,定义 $\kappa=\sqrt{-2mE}/\hbar=1/a$,则自由格林函数为
-\[
-G(\mathbf r-\mathbf r')=-{\ee^{\ii k|\mathbf r-\mathbf r'|}\over4\pi|\mathbf r-\mathbf r'|}
-\;\xrightarrow{k=\ii\kappa}\;
--{\ee^{-\kappa|\mathbf r-\mathbf r'|}\over4\pi|\mathbf r-\mathbf r'|}.
-\]
-积分形式的薛定谔方程(Lippmann--Schwinger 方程)为
-\[
-\psi(\mathbf r)=-{m\over2\pi\hbar^2}\int G(\mathbf r-\mathbf r')V(r')\psi(\mathbf r')\,\dd^3r'.
-\]
-代入格林函数具体形式(忽略常数因子 $1/(4\pi)$ 的差异后):
-\[
-\psi(\mathbf r)\propto\int{\ee^{-\kappa|\mathbf r-\mathbf r'|}\over|\mathbf r-\mathbf r'|}\,{\ee^{-r'/a}\over r'}\,\dd^3r'.
-\]
-
-利用球对称性,被积函数只依赖于 $|\mathbf r-\mathbf r'|$ 和 $r'$。对 $\mathbf r'$ 的角向积分可使用如下公式(拉普拉斯展开的逆变换):
-\[
-\int {\ee^{-\kappa|\mathbf r-\mathbf r'|}\over|\mathbf r-\mathbf r'|}\,\dd\Omega_{\mathbf r'}
-=4\pi{\sinh(\kappa r_<)\over\kappa r_<}\,{\ee^{-\kappa r_>}\over r_>},
-\]
-其中 $r_<=\min(r,r')$,$r_>=\max(r,r')$。但由于 $\kappa=1/a$,具体计算可更直接。
-
-对径向积分,分别在 $r'<r$ 和 $r'>r$ 两个区域计算:
-\[
-\psi(r)\propto{1\over r}\int_0^\infty r'^2{\ee^{-r'/a}\over r'}\left[\int {\ee^{-|\mathbf r-\mathbf r'|/a}\over|\mathbf r-\mathbf r'|}\,\dd\Omega'\right]\dd r'.
-\]
-角积分给出 $4\pi a^2 \ee^{-r/a}\sinh(r'/a)/(rr')$ 形式(当 $r'<r$)或 $4\pi a^2 \ee^{-r'/a}\sinh(r/a)/(rr')$ 形式(当 $r'>r$)。完成径向积分后,右边化为常数乘以 $\ee^{-r/a}$。比较该常数与 $\psi$ 的形式,可知只有当
-\[
-a=4\pi\varepsilon_0\hbar^2/(me^2)
-\]
-时该常数条件才成立。因此
-\[
-\boxed{\psi_{100}(\mathbf r)=-{m\over2\pi\hbar^2}\int G(\mathbf r-\mathbf r')V(r')\psi_{100}(\mathbf r')\,\dd^3r'}
-\]
-确实被满足,氢原子基态是 Lippmann--Schwinger 方程的解(负能量束缚态情形)。
-\end{solution}
-\end{question}
-
-\begin{question}
-在玻恩近似下,求任意能量的软球散射的散射振幅,并证明所得结果在低能极限情况下变为式 (10.82)。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (10.82):Born 近似低能球对称势:$f\approx-(2m/\hbar^2)\int_0^\infty V(r)r^2\dd r$。}
-
-\begin{solution}
-软球势定义为在球内取常数,球外为零:
-\[
-V(r)=\begin{cases}
-V_0,& r<a,\\
-0,& r>a.
-\end{cases}
-\]
-
-一阶玻恩近似下,散射振幅是势能的傅里叶变换:
-\[
-f(\theta)=-{m\over2\pi\hbar^2}\int V(r)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r,
-\]
-其中动量转移 $\mathbf q=\mathbf k-\mathbf k'$,其大小 $q=2k\sin(\theta/2)$,$k=\sqrt{2mE}/\hbar$。
-
-由于势能球对称,选择极轴沿 $\mathbf q$ 方向进行角向积分。令 $\mathbf q\cdot\mathbf r=qr\cos\gamma$,则
-\[
-\int \ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r
-=\int_0^\infty r^2\dd r\int_0^{2\pi}\dd\phi\int_{-1}^{1}\ee^{-\ii qr\cos\gamma}\,\dd(\cos\gamma).
-\]
-角向积分:
-\[
-\int_{-1}^{1}\ee^{-\ii qr\cos\gamma}\,\dd(\cos\gamma)
-={\ee^{\ii qr}-\ee^{-\ii qr}\over\ii qr}={2\sin(qr)\over qr}.
-\]
-因此
-\[
-\int V(r)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r
-=4\pi V_0\int_0^a r^2{\sin(qr)\over qr}\,\dd r
-={4\pi V_0\over q}\int_0^a r\sin(qr)\,\dd r.
-\]
-
-计算径向积分:
-\[
-\int_0^a r\sin(qr)\,\dd r
-=\left[-{r\cos(qr)\over q}\right]_0^a+{1\over q}\int_0^a\cos(qr)\,\dd r
-=-{a\cos(qa)\over q}+{\sin(qa)\over q^2}.
+ \int_0^a r\sin(qr)\,\dd r
+ =-\frac{a\cos(qa)}{q}+\frac{\sin(qa)}{q^2},
 \]
 所以
 \[
-\int V(r)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r
-={4\pi V_0\over q}\left[{\sin(qa)\over q^2}-{a\cos(qa)\over q}\right]
-={4\pi V_0\over q^3}\bigl[\sin(qa)-qa\cos(qa)\bigr].
+ \boxed{f_{\mathrm{B}}(\theta)=
+ -\frac{2mV_0}{\hbar^2q^3}
+ [\sin(qa)-qa\cos(qa)]}.
 \]
-
-代入玻恩公式:
+在 $q=0$ 处取连续极限,不是真正的奇点。
+当 $ka\ll1$ 时,$qa\le2ka\ll1$,
 \[
-\boxed{f(\theta)=-{m\over2\pi\hbar^2}\cdot{4\pi V_0\over q^3}\bigl[\sin(qa)-qa\cos(qa)\bigr]
-=-{2mV_0\over\hbar^2q^3}\bigl[\sin(qa)-qa\cos(qa)\bigr].}
+ \sin(qa)-qa\cos(qa)=\frac{(qa)^3}{3}+O((qa)^5),
 \]
-
-现在考察低能极限 $ka\ll1$。此时 $q=2k\sin(\theta/2)\le2k$,故 $qa\ll1$ 也成立。展开 $\sin(qa)$ 和 $\cos(qa)$ 至 $O((qa)^3)$:
+从而
 \[
-\sin(qa)\simeq qa-{(qa)^3\over6},\qquad
-\cos(qa)\simeq1-{(qa)^2\over2}.
+ f_{\mathrm{B}}(\theta)
+ =-\frac{2mV_0a^3}{3\hbar^2}
+ +O\!\left(\frac{m|V_0|a^5q^2}{\hbar^2}\right)
+ \longrightarrow-\frac{2m}{\hbar^2}\int_0^a V_0r^2\,\dd r.
 \]
-代入:
-\[
-\sin(qa)-qa\cos(qa)
-\simeq\left(qa-{(qa)^3\over6}\right)-qa\left(1-{(qa)^2\over2}\right)
-=qa-{(qa)^3\over6}-qa+{(qa)^3\over2}
-={(qa)^3\over3}.
-\]
-因此
-\[
-f(\theta)\to-{2mV_0\over\hbar^2q^3}\cdot{(qa)^3\over3}
-=-{2mV_0a^3\over3\hbar^2}.
-\]
-
-这正是低能球对称势的玻恩近似式 (10.82):
-\[
-\boxed{f(\theta)\approx-{2m\over\hbar^2}\int_0^a V_0\,r^2\dd r
-=-{2m\over\hbar^2}V_0{a^3\over3}
-=-{2mV_0a^3\over3\hbar^2}.}
-\]
-低能极限下散射振幅各向同性(与 $\theta$ 无关),且与 $k$ 无关。
+上式是任意 $k$ 的一阶玻恩表达式;
+低能时还需弱势条件 $m|V_0|a^2/\hbar^2\ll1$,
+不能仅凭 $ka\ll1$ 保证玻恩近似准确。
 \end{solution}
 \end{question}
 
 \begin{question}
-计算式 (10.91) 中的积分,确定右边的表达式。
+$\mathbf{r}\in\mathbb{R}^3$ 是积分位置，$r=|\mathbf{r}|$；$\mu>0$ 为逆屏蔽长度，$I$ 的量纲为面积。
+取 $\mathbf{q}\in\mathbb{R}^3$、$q=|\mathbf{q}|$，$\mu$ 与 $q$ 的单位均为 $\mathrm{m^{-1}}$。
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (10.91):Yukawa 型积分:$\int \ee^{-\mu r}\ee^{-\ii\mathbf q\cdot\mathbf r}r^{-1}\dd^3r=4\pi/(q^2+\mu^2)$。}
+计算三维傅里叶积分
+\[I(\mathbf{q})=\int_{\mathbb{R}^3}\frac{\ee^{-\mu r}}{r}
+\ee^{-\ii\mathbf{q}\cdot\mathbf{r}}\,\dd^3r,\qquad \mu>0.\]
 
 \begin{solution}
-计算如下三维傅里叶变换积分:
+以 $\mathbf{q}$ 为极轴，$u$ 为积分极角的余弦，$\dd^3r=r^2\dd r\dd u\dd\phi$，$0\le\phi<2\pi$。对 $q>0$,
 \[
-I(\mathbf q)=\int {\ee^{-\mu r}\over r}\,\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r.
+ \begin{aligned}
+ I(\mathbf{q})
+ &=2\pi\int_0^\infty r\,\ee^{-\mu r}\,\dd r
+ \int_{-1}^1\ee^{-\ii qru}\,\dd u\\
+ &=\frac{4\pi}{q}\int_0^\infty
+ \ee^{-\mu r}\sin(qr)\,\dd r\\
+ &=\frac{4\pi}{q}\Im
+ \frac{1}{\mu-\ii q}.
+ \end{aligned}
 \]
-
-由于被积函数球对称,选择极轴沿 $\mathbf q$ 方向,$\mathbf q\cdot\mathbf r=qr\cos\gamma$。在球坐标中:
-\[
-\dd^3r=r^2\dd r\sin\gamma\,\dd\gamma\,\dd\phi,
-\]
-其中 $\gamma$ 是 $\mathbf r$ 与 $\mathbf q$ 的夹角,$\phi$ 为方位角。
-\[
-I(\mathbf q)=\int_0^\infty r^2\dd r\int_0^{2\pi}\dd\phi\int_0^\pi {\ee^{-\mu r}\over r}\ee^{-\ii qr\cos\gamma}\sin\gamma\,\dd\gamma.
-\]
-
-角向部分与 $r$ 无关,先完成:
-\[
-\int_0^{2\pi}\dd\phi=2\pi,
-\]
-\[
-\int_0^\pi \ee^{-\ii qr\cos\gamma}\sin\gamma\,\dd\gamma
-=-\int_1^{-1}\ee^{-\ii qr u}\,\dd u
-=\int_{-1}^{1}\ee^{-\ii qr u}\,\dd u
-={\ee^{\ii qr}-\ee^{-\ii qr}\over\ii qr}={2\sin(qr)\over qr}.
-\]
-
 因此
 \[
-I(\mathbf q)=2\pi\int_0^\infty \ee^{-\mu r}\,{2\sin(qr)\over qr}\,r^2\dd r
-={4\pi\over q}\int_0^\infty \ee^{-\mu r}\sin(qr)\,\dd r.
+ \boxed{\int\frac{\ee^{-\mu r}}{r}\,
+ \ee^{-\ii\mathbf{q}\cdot\mathbf{r}}\,\dd^3r
+ =\frac{4\pi}{q^2+\mu^2}}.
 \]
-
-计算径向积分。利用指数函数的积分公式:
-\[
-\int_0^\infty \ee^{-\mu r}\sin(qr)\,\dd r
-=\operatorname{Im}\int_0^\infty \ee^{-(\mu-\ii q)r}\,\dd r
-=\operatorname{Im}\left[{1\over\mu-\ii q}\right]
-=\operatorname{Im}\left[{\mu+\ii q\over\mu^2+q^2}\right]
-={q\over\mu^2+q^2}.
-\]
-
-最后得到
-\[
-I(\mathbf q)={4\pi\over q}\cdot{q\over\mu^2+q^2}
-={4\pi\over\mu^2+q^2}.
-\]
-
-因此
-\[
-\boxed{\int {\ee^{-\mu r}\over r}\,\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r={4\pi\over q^2+\mu^2}.}
-\]
-
-此结果即为所需。注意该积分在汤川势的玻恩近似计算中起关键作用:由于汤川势 $V(r)=\beta \ee^{-\mu r}/r$ 的傅里叶变换正比于 $1/(q^2+\mu^2)$。
+$q=0$ 时直接积分得到
+$4\pi\int_0^\infty r\ee^{-\mu r}\dd r=4\pi/\mu^2$,
+与连续极限一致。$\mu>0$ 保证无穷远处绝对收敛;
+若令 $\mu\to0^+$,应理解为对库仑傅里叶变换的正则化极限。
 \end{solution}
 \end{question}
 
 \begin{question}
-在玻恩近似下,计算汤川势散射的总截面,结果用能量 $E$ 的函数表示。
+$m$ 为入射粒子质量，$\mathbf{r}$ 为相对散射中心的位置，$r=|\mathbf{r}|$，$k=\sqrt{2mE}/\hbar$ 为波数，$\theta$ 为散射角。定义 $\psi\sim\ee^{\ii kz}+f(\theta)\ee^{\ii kr}/r$ 与 $\sigma=\int|f|^2\dd\Omega$，$\dd\Omega$ 为立体角元。
+取 $m>0$，$\beta$ 的单位为 $\mathrm{J\,m}$，$\mu$ 的单位为 $\mathrm{m^{-1}}$。
+
+设汤川势为 $V(r)=\beta\ee^{-\mu r}/r$，$\beta\in\mathbb{R}$、$\mu>0$。质量为 $m$ 的粒子以能量 $E>0$ 入射。在一阶玻恩近似下求总截面，结果写成 $E$ 的函数。
 \begin{solution}
-汤川势写作
+令 $q=2k\sin(\theta/2)$。角积分给 $4\pi\sin(qr)/(qr)$，径向积分 $\int_0^\infty\ee^{-\mu r}\sin(qr)\dd r=q/(\mu^2+q^2)$（由 $\int_0^\infty\ee^{-(\mu-\ii q)r}\dd r=(\mu-\ii q)^{-1}$ 取虚部）。因此在散射积分方程内取入射平面波时，
 \[
-V(r)=\beta\,{\ee^{-\mu r}\over r},
+ f_{\mathrm{B}}(\theta)
+ =-\frac{2m\beta}{\hbar^2[4k^2\sin^2(\theta/2)+\mu^2]}.
 \]
-其中 $\beta$ 为耦合常数,$\mu$ 为质量参数(对应力的作用程 $1/\mu$)。
-
-一阶玻恩近似下散射振幅为
+令 $u=\cos\theta$,总截面为
 \[
-f(\theta)=-{m\over2\pi\hbar^2}\int V(r)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r,
-\qquad q=|\mathbf k-\mathbf k'|=2k\sin{\theta\over2}.
+ \sigma_{\mathrm{B}}
+ =\frac{8\pi m^2\beta^2}{\hbar^4}
+ \int_{-1}^1
+ \frac{\dd u}{[\mu^2+2k^2(1-u)]^2}.
 \]
-利用习题 10.11 的结果:
+对 $k>0$,
 \[
-\int {\ee^{-\mu r}\over r}\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r={4\pi\over q^2+\mu^2},
+ \begin{aligned}
+ \int_{-1}^1\frac{\dd u}{[\mu^2+2k^2(1-u)]^2}
+ &=\frac{1}{2k^2}
+ \left[\frac{1}{\mu^2}-\frac{1}{\mu^2+4k^2}\right]\\
+ &=\frac{2}{\mu^2(\mu^2+4k^2)}.
+ \end{aligned}
 \]
-得到
+代入 $k^2=2mE/\hbar^2$ 得
 \[
-f(\theta)=-{m\over2\pi\hbar^2}\cdot{4\pi\beta\over q^2+\mu^2}
-=-\boxed{{2m\beta\over\hbar^2(q^2+\mu^2)}.}
+ \boxed{\sigma_{\mathrm{B}}(E)
+ =\frac{16\pi m^2\beta^2}{\hbar^4\mu^2(\mu^2+8mE/\hbar^2)}}.
 \]
-
-微分散射截面为
-\[
-D(\theta)=|f|^2={4m^2\beta^2\over\hbar^4}\,{1\over(q^2+\mu^2)^2}.
-\]
-
-总截面:
-\[
-\sigma=\int D(\theta)\,\dd\Omega
-={4m^2\beta^2\over\hbar^4}\int{1\over(4k^2\sin^2(\theta/2)+\mu^2)^2}\,\dd\Omega.
-\]
-
-令 $u=\cos\theta$,则 $\dd\Omega=2\pi\,\dd(\cos\theta)=2\pi\,\dd u$,且
-\[
-\sin^2{\theta\over2}={1-\cos\theta\over2}={1-u\over2}.
-\]
-因此
-\[
-q^2=4k^2{1-u\over2}=2k^2(1-u).
-\]
-代入得
-\[
-\sigma={4m^2\beta^2\over\hbar^4}\cdot2\pi\int_{-1}^{1}{\dd u\over[2k^2(1-u)+\mu^2]^2}.
-\]
-
-计算积分 $\displaystyle I=\int_{-1}^{1}{\dd u\over[2k^2(1-u)+\mu^2]^2}$。令 $t=1-u$,$\dd t=-\dd u$,当 $u=-1\to1$ 时 $t=2\to0$:
-\[
-I=\int_{0}^{2}{\dd t\over(2k^2t+\mu^2)^2}
-={1\over2k^2}\left[-{1\over2k^2t+\mu^2}\right]_{0}^{2}
-={1\over2k^2}\left({1\over\mu^2}-{1\over4k^2+\mu^2}\right).
-\]
-
-整理得
-\[
-I={1\over2k^2}\cdot{4k^2\over\mu^2(4k^2+\mu^2)}
-={2\over\mu^2(4k^2+\mu^2)}.
-\]
-
-因此总截面为
-\[
-\sigma={4m^2\beta^2\over\hbar^4}\cdot2\pi\cdot{2\over\mu^2(4k^2+\mu^2)}
-={16\pi m^2\beta^2\over\hbar^4\mu^2(4k^2+\mu^2)}.
-\]
-
-用入射能量 $E=\hbar^2k^2/(2m)$ 表示:
-\[
-\boxed{\sigma={16\pi m^2\beta^2\over\hbar^4\mu^2(4k^2+\mu^2)}
-={16\pi m^2\beta^2\over\hbar^4\mu^2\bigl[(8mE)/\hbar^2+\mu^2\bigr]}.}
-\]
-
-讨论:低能极限 $k\to0$ 时,$\sigma\to 16\pi m^2\beta^2/(\hbar^4\mu^4)$,为常数;高能极限 $k\to\infty$ 时,$\sigma\sim16\pi m^2\beta^2/(\hbar^4\mu^2\cdot4k^2)\propto 1/E$,随能量增大而衰减。
+该式在 $E=0$ 有有限连续极限;若 $\mu\to0^+$,
+屏蔽消失,总截面发散。
+该结果仍以一阶玻恩近似有效为前提。势程为 $\mu^{-1}$,
+一个在低能也足够的弱耦合条件是
+$2m|\beta|/(\hbar^2\mu)\ll1$;仅令 $E$ 很小并不能保证此近似。
 \end{solution}
 \end{question}
 
 \begin{question}
-对于习题 10.4 中的势,
+$r>0$ 为到球心的距离，$a$ 为球壳半径，$\delta(r-a)$ 为径向一维 Dirac 分布。$\theta$ 为散射角；用 $\psi\sim\ee^{\ii kz}+f(\theta)\ee^{\ii kr}/r$ 定义散射振幅，$D=|f|^2$、$\sigma=\int D\dd\Omega$，$\dd\Omega$ 为立体角元，$z$ 为入射轴坐标。
+取粒子质量 $m>0$、入射能量 $E=\hbar^2k^2/(2m)>0$，$\alpha$ 的单位为 $\mathrm{J\,m}$。
+
+对球壳势 $V(r)=\alpha\delta(r-a)$，其中 $\alpha,a>0$，
 \begin{enumerate}
 \item 在低能玻恩近似下,计算 $f(\theta)$、$D(\theta)$ 和 $\sigma$;
 \item 在玻恩近似下,计算任意能量情况下的 $f(\theta)$;
-\item 在适当的范围内,证明你的结果与习题 10.4 的答案一致。
+\item 在适当的范围内,证明结果与精确低能振幅 $f=-\beta a/(1+\beta)$ 一致，其中 $\beta=2m\alpha a/\hbar^2$。
 \end{enumerate}
 \begin{solution}
-势能是 $\delta$ 函数球壳:$V(r)=\alpha\delta(r-a)$。
-
-(a) 一阶玻恩近似下散射振幅为
+记 $\beta=2m\alpha a/\hbar^2>0$,且
+$q=2k\sin(\theta/2)$。
+\begin{enumerate}
+\item 出射积分方程在远区给出 $f=-m(2\pi\hbar^2)^{-1}\int\ee^{-\ii\mathbf{k}'\cdot\mathbf{r}}V\psi\dd^3r$；$\mathbf{k},\mathbf{k}'$ 为等模 $k$ 的入射、出射波矢。一阶 Born 近似取 $\psi\simeq\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$，在 $ka\ll1$ 时相位因子取主项 $1$，给出
 \[
-f(\theta)=-{m\over2\pi\hbar^2}\int V(r)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r
-=-{m\alpha\over2\pi\hbar^2}\int \delta(r-a)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r.
-\]
-
-在球坐标中计算,极轴沿 $\mathbf q$ 方向:
-\[
-\int \delta(r-a)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r
-=\int_0^\infty r^2\delta(r-a)\dd r\int_0^{2\pi}\dd\phi\int_{-1}^{1}\ee^{-\ii qr\cos\gamma}\,\dd(\cos\gamma).
-\]
-角向积分:
-\[
-\int_{-1}^{1}\ee^{-\ii qr\cos\gamma}\,\dd(\cos\gamma)={2\sin(qr)\over qr},
-\qquad\int_0^{2\pi}\dd\phi=2\pi.
-\]
-径向由 $\delta$ 函数直接给出 $r=a$ 的值:
-\[
-\int_0^\infty r^2\delta(r-a){2\sin(qr)\over qr}\,\dd r
-=a^2\cdot{2\sin(qa)\over qa}={2a\sin(qa)\over q}.
-\]
-
-因此
-\[
-f(\theta)=-{m\alpha\over2\pi\hbar^2}\cdot2\pi\cdot{2a\sin(qa)\over q}
-=-{2m\alpha a\over\hbar^2}{\sin(qa)\over q}.
-\]
-
-利用 $q=2k\sin(\theta/2)$,上式对任意 $k$ 均成立:
-\[
-\boxed{f(\theta)=-{2m\alpha a^2\over\hbar^2}{\sin(qa)\over qa}
-=-{2m\alpha a^2\over\hbar^2}{\sin(2ka\sin(\theta/2))\over 2ka\sin(\theta/2)}.}
-\]
-
-(b) 低能极限 $ka\ll1$,从而 $qa\ll1$。展开 $\sin(qa)\simeq qa-(qa)^3/6$,得
-\[
-f(\theta)\simeq-{2m\alpha a\over\hbar^2}{qa-(qa)^3/6\over q}
-=-{2m\alpha a\over\hbar^2}\left(a-{q^2a^3\over6}+\cdots\right).
-\]
-当 $ka\to0$ 时 $q\to0$,保留主项:
-\[
-f(\theta)\to-{2m\alpha a^2\over\hbar^2}=-\beta a,
-\qquad\beta={2m\alpha a\over\hbar^2}.
-\]
-因此低能下
-\[
-\boxed{f(\theta)\simeq -\beta a,\qquad
-D\simeq \beta^2a^2,\qquad
-\sigma\simeq 4\pi\beta^2a^2.}
-\]
-
-(c) 与习题 10.4 精确结果比较。精确低能 $s$ 波散射振幅为
-\[
-f_{\text{exact}}=-{\beta a\over1+\beta}.
-\]
-展开至 $\beta$ 的一阶:
-\[
--{\beta a\over1+\beta}\simeq-\beta a+\beta^2a+\cdots.
-\]
-玻恩近似只保留一阶项,故当 $\beta\ll1$ 时玻恩结果 $-\beta a$ 与精确结果一致。
-
-另一方面,任意能量下玻恩振幅 $f(\theta)=-2m\alpha a^2\sin(qa)/(\hbar^2qa)$ 可给出微分散射截面:
-\[
-\boxed{D(\theta)={4m^2\alpha^2a^4\over\hbar^4}{\sin^2(qa)\over(qa)^2},
-\qquad
-\sigma=\int D(\theta)\,\dd\Omega.}
-\]
-低能时 $\sigma\simeq 4\pi\beta^2a^2$,精确结果 $\sigma=4\pi\beta^2a^2/(1+\beta)^2$,二者在 $\beta\ll1$ 时一致。
-\end{solution}
-\end{question}
-
-\begin{question}
-在冲激近似下,计算卢瑟福散射角 $\theta$(作为碰撞参量的函数),并证明在适当的极限下所得结果与精确表达式(习题 10.1(a))一致。
-\begin{solution}
-冲激近似(impulse approximation)适用于小角度散射,其基本思想是:粒子在散射过程中近似沿直线运动(偏转很小),仅在与靶相互作用时获得一个横向动量增量。
-
-考虑库仑势 $V(r)=\kappa/r$,$\kappa=q_1q_2/(4\pi\epsilon_0)$。设入射粒子以速度 $v$ 沿 $x$ 轴运动,碰撞参数为 $b$(即粒子到靶的垂直距离)。取轨迹近似为直线:
-\[
-x=vt,\qquad y=b,
-\]
-则粒子到靶心的距离为
-\[
-r(t)=\sqrt{b^2+v^2t^2}.
-\]
-
-作用在粒子上的横向力($y$ 方向)为库仑力的 $y$ 分量:
-\[
-F_\perp=F\cdot{b\over r}
-={\kappa\over r^2}\cdot{b\over r}
-={\kappa b\over(b^2+v^2t^2)^{3/2}}.
-\]
-
-横向动量增量为力对时间的积分:
-\[
-\Delta p_\perp=\int_{-\infty}^{\infty}F_\perp\,\dd t
-=\kappa b\int_{-\infty}^{\infty}{\dd t\over(b^2+v^2t^2)^{3/2}}.
-\]
-令 $u=vt/b$,$\dd t=b\,\dd u/v$:
-\[
-\Delta p_\perp=\kappa b\int_{-\infty}^{\infty}{b\,\dd u/v\over b^3(1+u^2)^{3/2}}
-={\kappa\over bv}\int_{-\infty}^{\infty}{\dd u\over(1+u^2)^{3/2}}.
-\]
-标准积分:
-\[
-\int_{-\infty}^{\infty}{\dd u\over(1+u^2)^{3/2}}
-=\left[{u\over\sqrt{1+u^2}}\right]_{-\infty}^{\infty}=2.
+ f_{\mathrm{B}}\simeq-\frac{2m}{\hbar^2}
+ \int_0^\infty\alpha\delta(r-a)r^2\,\dd r.
 \]
 因此
 \[
-\Delta p_\perp={2\kappa\over bv}.
+ \boxed{f_{\mathrm{B}}\simeq-\beta a,\qquad
+ D_{\mathrm{B}}\simeq\beta^2a^2,\qquad
+ \sigma_{\mathrm{B}}\simeq4\pi\beta^2a^2}.
 \]
-
-小角度下散射角近似为
+\item 保留平面波因子,角向积分为
+$4\pi\sin(qr)/(qr)$,所以
 \[
-\theta\simeq{\Delta p_\perp\over p}={\Delta p_\perp\over mv},
+ f_{\mathrm{B}}(\theta)
+ =-\frac{2m\alpha}{\hbar^2}
+ \int_0^\infty r^2\delta(r-a)\frac{\sin(qr)}{qr}\,\dd r.
 \]
-其中 $p=mv$ 为入射动量。代入 $\Delta p_\perp$:
+故任意能量的一阶表达式为
 \[
-\theta\simeq{2\kappa\over bv\cdot mv}={2\kappa\over bmv^2}.
+ \boxed{f_{\mathrm{B}}(\theta)
+ =-\beta a\,\frac{\sin(qa)}{qa}},
+ \qquad \left.\frac{\sin(qa)}{qa}\right|_{q=0}=1.
 \]
-利用入射能量 $E=mv^2/2$,得
+\item 低能精确结果为
+$f=-\beta a/(1+\beta)+O(k a^2)$。
+在共同适用范围 $ka\ll1$、$\beta\ll1$ 内,
 \[
-\boxed{\theta\simeq{\kappa\over Eb}.}
+ f=-\beta a+\beta^2a+O(\beta^3a)+O(k a^2).
 \]
-
-现在与精确的经典卢瑟福公式比较。精确关系为
-\[
-b={|\kappa|\over2E}\cot{\theta\over2}.
-\]
-在小角度下 $\cot(\theta/2)\simeq 2/\theta$,代入得
-\[
-b\simeq{|\kappa|\over2E}\cdot{2\over\theta}={\kappa\over E\theta},
-\qquad\Longrightarrow\qquad\theta\simeq{\kappa\over Eb}.
-\]
-这与冲激近似的结果完全一致。因此冲激近似在小角度极限下可还原精确的卢瑟福散射关系。
+保留耦合的一阶项即得玻恩振幅;相应地,
+$D=\beta^2a^2[1+O(\beta)+O((ka)^2)]$、
+$\sigma=4\pi\beta^2a^2[1+O(\beta)+O((ka)^2)]$,
+也与第 (a) 问一致。仅有低能条件而 $\beta$ 不小时,
+玻恩 结果与精确低能结果并不相同。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-在二阶玻恩近似下,计算低能软球散射的散射振幅。
+$r$ 为两电荷间距，$\epsilon_0$ 为真空介电常量；以重靶为原点、入射方向为 $+x$、碰撞参量沿 $+y$，$t$ 为时间，$v$ 为入射速率，$\theta$ 为入射、出射速度的夹角。
+采用固定重靶、入射质量 $m>0$ 的非相对论模型，碰撞参量 $b>0$，$q_1,q_2$ 为实电荷，以库仑计。
+
+设 $V(r)=\kappa/r$，$\kappa=q_1q_2/(4\pi\epsilon_0)$，入射动能为 $E>0$。在冲激近似下，计算卢瑟福散射角 $\theta$(作为碰撞参量的函数),并证明在适当的极限下所得结果与精确表达式 $\theta=2\arctan(|\kappa|/(2Eb))$一致。
 \begin{solution}
-玻恩级数的二阶项为
+取近似直线轨迹
+$x=vt$、$y=b>0$,令 $F_y=-\partial_y V$ 为横向力、$\Delta p_y=\int F_y\dd t$ 为横向动量改变量，则
 \[
-f^{(2)}(\mathbf k',\mathbf k)=\left(-{m\over2\pi\hbar^2}\right)^2
-\int\!\!\int \ee^{-\ii\mathbf k'\cdot\mathbf r}
-V(\mathbf r)\,G_0^+(\mathbf r-\mathbf r')\,V(\mathbf r')\,\ee^{\ii\mathbf k\cdot\mathbf r'}\,\dd^3r\,\dd^3r',
+ F_y(t)=\frac{\kappa b}{(b^2+v^2t^2)^{3/2}},\qquad
+ \Delta p_y=\frac{\kappa}{bv}
+ \int_{-\infty}^\infty\frac{\dd u}{(1+u^2)^{3/2}},
+ \quad u=\frac{vt}{b}.
 \]
-其中出射格林函数为
+利用
+$\int(1+u^2)^{-3/2}\dd u=u/\sqrt{1+u^2}$,得到
+$\Delta p_y=2\kappa/(bv)$。在小偏转条件下,
 \[
-G_0^+(\mathbf r-\mathbf r')=-{\ee^{\ii k|\mathbf r-\mathbf r'|}\over4\pi|\mathbf r-\mathbf r'|}.
+ \Theta\simeq\frac{\Delta p_y}{mv}
+ =\frac{\kappa}{Eb},\qquad
+ \boxed{\theta=|\Theta|\simeq\frac{|\kappa|}{Eb}},
+ \quad \frac{|\kappa|}{Eb}\ll1.
 \]
-
-对低能软球散射:$V(r)=V_0$($r<a$),外部为零。低能极限 $k\to0$ 下,格林函数简化:
+其中 $E=mv^2/2$。精确结果为
 \[
-G_0^+(\mathbf r-\mathbf r')\xrightarrow{k\to0}-{1\over4\pi|\mathbf r-\mathbf r'|}.
+ \theta=2\arctan\frac{|\kappa|}{2Eb}
+ =\frac{|\kappa|}{Eb}
+ +O\!\left(\frac{|\kappa|^3}{E^3b^3}\right),
 \]
-且 $\ee^{\ii\mathbf k\cdot\mathbf r'}\to1$,$\ee^{-\ii\mathbf k'\cdot\mathbf r}\to1$。因此二阶项变为
-\[
-f^{(2)}(0)=\left(-{m\over2\pi\hbar^2}\right)^2\left(-{1\over4\pi}\right)
-\int_{r<a}\int_{r'<a}{V_0^2\over|\mathbf r-\mathbf r'|}\,\dd^3r\,\dd^3r'.
-\]
-
-计算重积分:
-\[
-I=\int_{r<a}\int_{r'<a}{\dd^3r\,\dd^3r'\over|\mathbf r-\mathbf r'|}.
-\]
-这是一个经典的均匀球自能积分。利用公式:
-\[
-{1\over|\mathbf r-\mathbf r'|}=
-\begin{cases}
-\displaystyle{1\over r}\sum_{\ell=0}^{\infty}\left({r'\over r}\right)^\ell P_\ell(\cos\gamma), & r>r',\\[8pt]
-\displaystyle{1\over r'}\sum_{\ell=0}^{\infty}\left({r\over r'}\right)^\ell P_\ell(\cos\gamma), & r<r',
-\end{cases}
-\]
-其中 $\gamma$ 是 $\mathbf r$ 和 $\mathbf r'$ 的夹角。由于角向积分中只有 $\ell=0$ 项贡献($\int P_\ell(\cos\gamma)\,\dd\Omega_{\mathbf r}\,\dd\Omega_{\mathbf r'}=0$ 对 $\ell>0$),
-\[
-I=\int_0^a\int_0^a r^2r'^2\dd r\dd r'\int\int{1\over r_>}\,\dd\Omega_{\mathbf r}\,\dd\Omega_{\mathbf r'}.
-\]
-角积分给出 $(4\pi)^2$,故
-\[
-I=(4\pi)^2\int_0^a\int_0^a{r^2r'^2\over r_>}\,\dd r\,\dd r'.
-\]
-
-交换积分区域:
-\[
-I=(4\pi)^2\left[\int_0^a r^2\dd r\int_0^r{r'^2\over r}\,\dd r'
-+\int_0^a r^2\dd r\int_r^a{r'^2\over r'}\,\dd r'\right].
-\]
-
-分别计算两个积分:
-\[
-\int_0^r r'^2\dd r'={r^3\over3},\qquad
-\int_r^a r'\,\dd r'={a^2-r^2\over2}.
-\]
-
-第一个区域贡献:
-\[
-\int_0^a r^2\cdot{1\over r}\cdot{r^3\over3}\,\dd r={1\over3}\int_0^a r^4\,\dd r={a^5\over15}.
-\]
-
-第二个区域贡献:
-\[
-\int_0^a r^2\left({a^2-r^2\over2}\right)\dd r
-={1\over2}\left[a^2{a^3\over3}-{a^5\over5}\right]
-={a^5\over2}\left({1\over3}-{1\over5}\right)={a^5\over15}.
-\]
-
-所以
-\[
-I=(4\pi)^2\cdot{2a^5\over15}={32\pi^2 a^5\over15}.
-\]
-
-代入 $f^{(2)}$:
-\[
-f^{(2)}(0)={m^2V_0^2\over(2\pi\hbar^2)^2}\cdot{1\over4\pi}\cdot{32\pi^2 a^5\over15}
-={m^2V_0^2\over4\pi^2\hbar^4}\cdot{1\over4\pi}\cdot{32\pi^2 a^5\over15}
-={8m^2V_0^2a^5\over15\hbar^4}.
-\]
-
-一阶玻恩项(见习题 10.10)为 $f^{(1)}=-2mV_0a^3/(3\hbar^2)$。因此软球低能散射振幅至二阶为
-\[
-\boxed{f(0)\simeq-{2mV_0a^3\over3\hbar^2}+{8m^2V_0^2a^5\over15\hbar^4}+O(V_0^3).}
-\]
-
-注意:格林函数中符号约定不同可能影响二阶项符号,但关键定性结论是二阶项正比于 $m^2V_0^2a^5/\hbar^4$,其相对大小由 $mV_0a^2/\hbar^2$ 控制。
+其主项与冲激近似一致;吸引势和排斥势的有向偏转相反。
 \end{solution}
 \end{question}
 
 \begin{question}
-求解一维薛定谔方程的格林函数,并利用它构造其积分形式(类似于方程 (10.66))。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (10.66):格林函数积分形式:若 $(\nabla^2+k^2)G(\mathbf r,\mathbf r')=\delta^3(\mathbf r-\mathbf r')$,则非齐次方程的解可写为 $\psi=\psi_0+\int G(\mathbf r,\mathbf r')Q(\mathbf r')\,\dd^3r'$;散射问题中 $Q=(2m/\hbar^2)V\psi$。}
-
+$\mathbf{r},\mathbf{r}'\in\mathbb{R}^3$ 为位置与积分位置，$r=|\mathbf{r}|$、$r'=|\mathbf{r}'|$；$\mathbf{k},\mathbf{k}'$ 为入射、出射波矢，模均为 $k$、夹角为 $\theta$。散射振幅按 $\psi\sim\ee^{\ii\mathbf{k}\cdot\mathbf{r}}+f(\theta)\ee^{\ii kr}/r$ 定义，入射振幅为 $1$。
+设粒子质量 $m>0$、$a>0$，$V(r)=V_0$（$r<a$），球外为零，实 $V_0$ 具有能量量纲。入射波数为 $k=\sqrt{2mE}/\hbar>0$。
+由散射积分方程迭代求低能振幅的二阶玻恩近似：先取 $ka\to0$ 的主项，
+再在 $|2mV_0a^2/\hbar^2|\ll1$ 下保留至 $V_0^2$ 阶。
 \begin{solution}
-一维定态薛定谔方程(自由部分)为
+令 $\mathcal{C}=m/(2\pi\hbar^2)$；$f^{(2)}$ 表示振幅中关于势的二阶项。
+将积分方程
 \[
--{\hbar^2\over2m}{\dd^2\psi\over\dd x^2}=E\psi
-\;\Longrightarrow\;
-\left({\dd^2\over\dd x^2}+k^2\right)\psi=0,
+ \psi(\mathbf{r})=\ee^{\ii\mathbf{k}\cdot\mathbf{r}}
+ -\mathcal{C}\int\frac{\ee^{\ii k|\mathbf{r}-\mathbf{r}'|}}{|\mathbf{r}-\mathbf{r}'|}V(\mathbf{r}')\psi(\mathbf{r}')\,\dd^3r'
 \]
-其中 $k^2=2mE/\hbar^2$。加入势能项后:
+迭代一次,再代入
+$f=-\mathcal{C}\int\ee^{-\ii\mathbf{k}'\cdot\mathbf{r}}V(\mathbf{r})\psi(\mathbf{r})\dd^3r$。
+二阶振幅项由两个负号相乘得到
 \[
-\left({\dd^2\over\dd x^2}+k^2\right)\psi={2m\over\hbar^2}V(x)\psi.
+ f^{(2)}=\mathcal{C}^2\iint
+ \ee^{-\ii\mathbf{k}'\cdot\mathbf{r}}V(\mathbf{r})
+ \frac{\ee^{\ii k|\mathbf{r}-\mathbf{r}'|}}{|\mathbf{r}-\mathbf{r}'|}
+ V(\mathbf{r}')\ee^{\ii\mathbf{k}\cdot\mathbf{r}'}\,\dd^3r\,\dd^3r'.
 \]
-
-定义一维格林函数 $G(x,x')$ 满足
+对 $V(r)=V_0$($r<a$),在 $ka\to0$ 时所有指数取主项 $1$,
+故 $f^{(2)}\to \mathcal{C}^2V_0^2 I$,其中
 \[
-\left({\dd^2\over\dd x^2}+k^2\right)G(x,x')=\delta(x-x').
+ \begin{aligned}
+ I&=\int_{r<a}\int_{r'<a}\frac{\dd^3r\,\dd^3r'}{|\mathbf{r}-\mathbf{r}'|}\\
+ &=(4\pi)^2\int_0^a\int_0^a
+ \frac{r^2r'^2}{\max(r,r')}\,\dd r\,\dd r'\\
+ &=2(4\pi)^2\int_0^a r\,\dd r\int_0^r r'^2\,\dd r'
+ =\frac{32\pi^2a^5}{15}.
+ \end{aligned}
 \]
-
-对于 $x\neq x'$,方程为齐次 $\dd^2G/\dd x^2+k^2G=0$,其通解为 $A\ee^{\ii kx}+B\ee^{-\ii kx}$。物理上我们取"出射波"边界条件:当 $x\to+\infty$ 时波向右传播,当 $x\to-\infty$ 时波向左传播。这意味着
+上式的角积分以 $\mathbf{r}$ 为极轴、$u=\cos\theta'$ 为变量：
 \[
-G(x,x')=\begin{cases}
-C \ee^{\ii k(x-x')}, & x>x',\\
-D \ee^{-\ii k(x-x')}, & x<x'.
-\end{cases}
+\int\frac{\dd\Omega'}{|\mathbf{r}-\mathbf{r}'|}
+=2\pi\int_{-1}^1\frac{\dd u}{\sqrt{r^2+r'^2-2rr'u}}
+=\frac{2\pi[(r+r')-|r-r'|]}{rr'}
+=\frac{4\pi}{\max(r,r')}.
 \]
-
-在 $x=x'$ 处,$G$ 连续:
+再对 $\mathbf{r}$ 的方向积分即给第二行的系数。
+加上一阶项,低能振幅至耦合二阶为
 \[
-C=D.
+ \boxed{f(\theta)\simeq
+ -\frac{2mV_0a^3}{3\hbar^2}
+ +\frac{8m^2V_0^2a^5}{15\hbar^4}}.
 \]
-导数跃变:对方程两边积分 $\int_{x'-\varepsilon}^{x'+\varepsilon}$ 得
-\[
-G'(x'^+)-G'(x'^-)=1.
-\]
-代入具体形式:
-\[
-\ii k C-(-\ii k C)=2\ii k C=1\;\Longrightarrow\;C={1\over2\ii k}.
-\]
-
-因此一维出射格林函数为
-\[
-\boxed{G(x,x')={1\over2\ii k}\ee^{\ii k|x-x'|}.}
-\]
-
-利用格林函数,非齐次方程的解可写为
-\[
-\psi(x)=\psi_0(x)+\int_{-\infty}^{\infty}G(x,x'){2m\over\hbar^2}V(x')\psi(x')\,\dd x',
-\]
-其中 $\psi_0$ 满足齐次方程,代表入射波。代入 $G$ 的具体形式:
-\[
-\boxed{\psi(x)=\psi_0(x)+{2m\over\hbar^2}\int_{-\infty}^{\infty}{1\over2\ii k}\ee^{\ii k|x-x'|}V(x')\psi(x')\,\dd x'.}
-\]
-
-这就是一维散射的 Lippmann--Schwinger 积分方程。
+此式为 $ka\to0$ 的主项,各向同性。
+以 $g=2mV_0a^2/\hbar^2$ 为展开参数时,省略项为 $O(ag^3)$;
+截断要求 $|g|\ll1$。
 \end{solution}
 \end{question}
 
 \begin{question}
-利用习题 10.16 的结果推导一维散射的玻恩近似(在区间 $-\infty<x<\infty$ 内,原点处无"砖墙")。也就是,选择 $\psi_0(x)=A\ee^{\ii kx}$,且假定 $\psi(x_0)\simeq\psi_0(x_0)$ 来计算积分。证明反射系数具有相应的积分形式。
+$x,x'\in\mathbb{R}$ 为观察点、源点坐标，$E$ 为入射能量，$V$ 为势能。$\delta(x-x')$ 为一维 Dirac 分布，单位为逆长度；$G$ 作为 $(\dd^2/\dd x^2+k^2)$ 的逆核，量纲为长度。
+粒子质量 $m>0$，实短程势在两端均趋于零；$k=\sqrt{2mE}/\hbar$。
+
+在 $E>0$ 时求一维薛定谔方程满足两端出射条件的格林函数，并用它构造短程势散射的积分方程。
+
 \begin{solution}
-一维玻恩近似:在积分方程中用自由解 $\psi_0$ 替代精确波函数 $\psi$(一阶迭代):
+要求
 \[
-\psi(x)\approx\psi_0(x)+{2m\over\hbar^2}\int_{-\infty}^{\infty}G(x,x')V(x')\psi_0(x')\,\dd x'.
+ \left(\frac{\dd^2}{\dd x^2}+k^2\right)G(x,x')
+ =\delta(x-x')
 \]
-
-取入射波为 $\psi_0(x)=A\ee^{\ii kx}$,格林函数 $G(x,x')=\ee^{\ii k|x-x'|}/(2\ii k)$。
-
-考虑 $x\to-\infty$ 时的反射波。当 $x\to-\infty$ 且 $x'$ 在有限范围时,$x<x'$,故
+并满足两端出射条件。在 $x>x'$ 时波向右传播,
+在 $x<x'$ 时波向左传播,故
+$G=C\ee^{\ii k|x-x'|}$。
+$G$ 必须连续,否则二阶导数会产生题目没有的 $\delta'$ 项。
+跨过源点积分给出
 \[
-|x-x'|=x'-x.
+ G'(x'^+)-G'(x'^-)=2\ii kC=1,
+ \qquad
+ \boxed{G(x,x')=\frac{\ee^{\ii k|x-x'|}}{2\ii k}}.
+\]
+势能存在时,
+$(\dd^2/\dd x^2+k^2)\psi=(2m/\hbar^2)V\psi$,
+从而
+\[
+ \boxed{\psi(x)=\psi_0(x)
+ +\frac{m}{\ii\hbar^2k}\int_{-\infty}^\infty
+ \ee^{\ii k|x-x'|}V(x')\psi(x')\,\dd x'}.
+\]
+其中 $\psi_0$ 为自由入射解；从左入射时取 $\psi_0=A\ee^{\ii kx}$。对短程势,积分项在两端恰为出射散射波。
+\end{solution}
+\end{question}
+
+\begin{question}
+$x$ 为位置，$x'$、$x_0$ 为积分哑变量，$E=\hbar^2k^2/(2m)$ 为入射能量。$\psi$ 为散射解，$A$ 为入射振幅；$r,t$ 为反射、透射振幅比，$R=|r|^2$、$T=|t|^2$ 为相应概率流比例，下标 B 表示一阶 Born 振幅及由其得到的最低非零阶概率。
+取质量 $m>0$、$k>0$，并假设 $m\int_{\mathbb{R}}|V(x)|\dd x/(\hbar^2k)\ll1$，以控制本题的弱散射展开。
+
+对定义在整条实轴上的实短程势 $V(x)$，从出射格林函数 $G(x,x')=\ee^{\ii k|x-x'|}/(2\ii k)$ 推导一维散射的一阶玻恩近似。也就是,选择 $\psi_0(x)=A\ee^{\ii kx}$,且假定 $\psi(x_0)\simeq\psi_0(x_0)$ 来计算积分。证明反射系数具有相应的积分形式。
+\begin{solution}
+将 $\psi(x')$ 以 $A\ee^{\ii kx'}$ 替换,得一阶迭代
+\[
+ \psi(x)\simeq A\ee^{\ii kx}
+ +\frac{Am}{\ii\hbar^2k}
+ \int_{-\infty}^\infty
+ \ee^{\ii k|x-x'|}V(x')\ee^{\ii kx'}\,\dd x'.
+\]
+当 $x\to-\infty$ 时，
+$|x-x'|=x'-x$ 在散射区成立,于是
+\[
+ \psi(x)\sim A[\ee^{\ii kx}+r_{\mathrm{B}}\ee^{-\ii kx}],
+ \qquad
+ r_{\mathrm{B}}=\frac{m}{\ii\hbar^2k}
+ \int_{-\infty}^\infty V(x')\ee^{2\ii kx'}\,\dd x'.
+\]
+两侧自由波速相同,所以反射系数的最低非零阶为
+\[
+ \boxed{R_{\mathrm{B}}=\frac{m^2}{\hbar^4k^2}
+ \left|\int_{-\infty}^\infty V(x)\ee^{2\ii kx}\,\dd x\right|^2}.
+\]
+弱散射时由精确流守恒取 $T\simeq1-R_{\mathrm{B}}$。
+若同样计算一阶透射振幅,
+$t_{\mathrm{B}}=1+m(\ii\hbar^2k)^{-1}\int V(x)\dd x$;
+不能将 $|t_{\mathrm{B}}|^2$ 当作完整的二阶透射率,
+因为该阶还包含二阶透射振幅与入射波的干涉。
+\end{solution}
+\end{question}
+
+\begin{question}
+$x$ 为位置，$k=\sqrt{2mE}/\hbar$ 为阱外波数；$\delta(x)$ 为一维 Dirac 分布。入射振幅取 $1$，$r,t$ 为反射、透射振幅，$R=|r|^2$、$T=|t|^2$；波函数满足连续性及相应导数匹配条件。
+质量为 $m>0$ 的粒子以 $E>0$ 从左入射。分别对 $V(x)=\alpha\delta(x)$（$\alpha\in\mathbb{R}$）和有限方阱 $V(x)=-V_0$（$|x|<a$，阱外为零，$V_0,a>0$），计算一维玻恩近似给出的透射率 $T=1-R$，并与精确解的弱耦合展开比较。$\alpha$ 的单位为 $\mathrm{J\,m}$；展开时固定质量、入射能量和阱宽，分别取 $|m\alpha/(\hbar^2k)|\ll1$ 与 $V_0/E\ll1$。
+\begin{solution}
+对 $\delta$ 势 $V(x)=\alpha\delta(x)$,
+令 $\gamma=m\alpha/(\hbar^2k)$。一维玻恩公式直接给出
+$r_{\mathrm{B}}=-\ii\gamma$,因此
+\[
+ \boxed{T_{\mathrm{B}}\simeq1-\gamma^2}.
+\]
+精确解由 $1+r=t$ 和
+$\ii k t-\ii k(1-r)=2m\alpha t/\hbar^2$ 得到
+$t=(1+\ii\gamma)^{-1}$,所以
+\[
+ T_{\mathrm{exact}}=\frac{1}{1+\gamma^2}
+ =1-\gamma^2+O(\gamma^4).
+\]
+两者在 $|\gamma|\ll1$ 时一致,对 $\alpha$ 的两个符号均成立。
+
+有限方阱的傅里叶积分为
+\[
+ \int V(x)\ee^{2\ii kx}\,\dd x
+ =-\frac{V_0}{k}\sin(2ka).
 \]
 因此
 \[
-G(x,x')={1\over2\ii k}\ee^{\ii k(x'-x)}.
+ \boxed{T_{\mathrm{B}}\simeq
+ 1-\frac{m^2V_0^2}{\hbar^4k^4}\sin^2(2ka)
+ =1-\frac{V_0^2}{4E^2}\sin^2(2ka)}.
 \]
-
-散射项:
+记 $q=\sqrt{2m(E+V_0)}/\hbar$。
+阱内的两分量 $\mathbf{v}=(\psi,\psi')^{\mathsf T}$ 满足传播关系
 \[
-\psi_{\text{sc}}(x)={2m\over\hbar^2}\int_{-\infty}^{\infty}{1\over2\ii k}\ee^{\ii k(x'-x)}\cdot V(x')\cdot A\ee^{\ii kx'}\,\dd x'
-={Am\over\ii\hbar^2k}\ee^{-\ii kx}\int_{-\infty}^{\infty}V(x')\ee^{2\ii kx'}\,\dd x'.
+\mathbf{v}(a)=
+\begin{pmatrix}\cos(2qa)&\sin(2qa)/q\\-q\sin(2qa)&\cos(2qa)\end{pmatrix}\mathbf{v}(-a).
 \]
-
-当 $x\to-\infty$ 时总波函数为入射波加反射波:
+代入左侧的 $\psi=\ee^{\ii kx}+r\ee^{-\ii kx}$ 和右侧的 $\psi=t\ee^{\ii kx}$，两行线性方程消去 $r$，得到
 \[
-\psi(x)\xrightarrow{x\to-\infty} A\ee^{\ii kx}+r\ee^{-\ii kx}.
+ t=\frac{\ee^{-2\ii ka}}{\cos(2qa)-\ii\frac{k^2+q^2}{2kq}\sin(2qa)},
+ \qquad
+ T_{\mathrm{exact}}
+ =\left[1+\frac{V_0^2}{4E(E+V_0)}
+ \sin^2(2qa)\right]^{-1}.
 \]
-比较得反射振幅
-\[
-\boxed{r={m\over\ii\hbar^2k}\int_{-\infty}^{\infty}V(x)\ee^{2\ii kx}\,\dd x.}
-\]
-
-反射系数为
-\[
-\boxed{R=|r|^2={m^2\over\hbar^4k^2}\left|\int_{-\infty}^{\infty}V(x)\ee^{2\ii kx}\,\dd x\right|^2.}
-\]
-
-这就是一维散射的玻恩近似公式。透射系数在弱势或高能下近似为 $T\approx 1-R$。注意反射振幅的表达式中出现了 $\ee^{2\ii kx}$ 因子,它来自入射波和反射波的动量差 $2k$,与三维玻恩公式中的动量转移 $q$ 对应。
+对固定 $k,a$ 以 $V_0/E$ 展开,有
+$q=k[1+V_0/(2E)+O(V_0^2/E^2)]$,
+精确式的二阶项即为上面的玻恩结果。
+若阱宽也随参数增大,还需控制相位变化
+$2a|q-k|$;仅有 $V_0/E\ll1$ 不能保证对任意宽阱的逐项展开均匀有效。
 \end{solution}
 \end{question}
 
 \begin{question}
-利用一维玻恩近似(习题 10.17),分别计算 $\delta$ 函数势和有限方势阱的透射系数 $T=1-R$,并将所得结果与精确解比较。
-\begin{solution}
-将习题 10.17 的一维玻恩近似公式应用于两种具体势。
+$\mathbf{r}=(x,y,z)$ 为位置，$r=|\mathbf{r}|$，$\theta$ 为相对入射 $+z$ 轴的极角。$\sigma=\int|f(\theta)|^2\dd\Omega$ 为总弹性截面，$\dd\Omega=\sin\theta\dd\theta\dd\phi$，$\phi$ 为方位角。$\ell=0,1,\ldots$ 为轨道角动量量子数，$\delta_\ell$ 为弹性相移，$P_\ell$ 为归一化 $P_\ell(1)=1$ 的勒让德多项式。
+取入射波数 $k>0$，散射振幅按 $\psi\sim\ee^{\ii kz}+f(\theta)\ee^{\ii kr}/r$ 定义。
 
-\paragraph{1. $\delta$ 函数势 $V(x)=\alpha\delta(x)$}
-
-反射振幅:
+对实短程中心势的纯弹性散射，证明光学定理：它将总截面和向前散射振幅的虚部联系起来,
 \[
-r={m\over\ii\hbar^2k}\int_{-\infty}^{\infty}\alpha\delta(x)\ee^{2\ii kx}\,\dd x
-={m\alpha\over\ii\hbar^2k}.
+\sigma=\frac{4\pi}{k}\Im f(0).
 \]
-反射系数:
-\[
-R=|r|^2={m^2\alpha^2\over\hbar^4k^2}.
-\]
-透射系数玻恩近似:
-\[
-T\simeq1-R=1-{m^2\alpha^2\over\hbar^4k^2}.
-\]
-
-精确解:$\delta$ 势阱的定态薛定谔方程可精确求解。在 $x=0$ 处波函数连续,导数跃变 $\psi'(0^+)-\psi'(0^-)=2m\alpha\psi(0)/\hbar^2$,解得透射系数为
-\[
-T_{\text{exact}}={1\over1+(m\alpha/\hbar^2k)^2}.
-\]
-弱势展开 $m\alpha/(\hbar^2k)\ll1$:
-\[
-T_{\text{exact}}\simeq 1-{m^2\alpha^2\over\hbar^4k^2}+\cdots,
-\]
-与玻恩近似一致。
-
-\paragraph{2. 有限方势阱 $V(x)=-V_0$($|x|<a$),外部为零}
-
-傅里叶积分:
-\[
-\int_{-\infty}^{\infty}V(x)\ee^{2\ii kx}\,\dd x
-=-V_0\int_{-a}^{a}\ee^{2\ii kx}\,\dd x
-=-V_0\left[{\ee^{2\ii kx}\over2\ii k}\right]_{-a}^{a}
-=-V_0{\ee^{2\ii ka}-\ee^{-2\ii ka}\over2\ii k}
-=-V_0{\sin(2ka)\over k}.
-\]
-
-因此反射振幅和反射系数分别为
-\[
-r={m\over\ii\hbar^2k}\left(-V_0{\sin(2ka)\over k}\right)
-={m V_0\ii\over\hbar^2k^2}\sin(2ka),
-\]
-\[
-R=|r|^2={m^2 V_0^2\over\hbar^4k^4}\sin^2(2ka).
-\]
-玻恩近似下:
-\[
-\boxed{T\simeq1-R=1-{m^2 V_0^2\over\hbar^4k^4}\sin^2(2ka).}
-\]
-
-精确方势阱解需通过匹配边界条件求解。在高能或弱势极限($|V_0|\ll E$),精确透射系数展开 $T_{\text{exact}}=1-[m^2V_0^2/(\hbar^4k^4)]\sin^2(2ka)+\cdots$,与玻恩结果一致。
-\end{solution}
-\end{question}
-
-\begin{question}
-证明光学定理(optical theorem):它将总截面和向前散射振幅的虚部联系起来,
-\[
-\sigma=\frac{4\pi}{k}\operatorname{Im} f(0).
-\]
-提示:利用式 (10.47) 和式 (10.48)。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (10.47--10.48):总截面与光学定理:}\[\begin{aligned}\sigma&=\int|f|^2\dd\Omega,\\\sigma_{\rm tot}&=(4\pi/k)\operatorname{Im}f(0).\end{aligned}\]
+用相移分波展开及勒让德正交关系推导。
 
 \begin{solution}
-散射振幅的分波展开式为
+实弹性相移的分波展开为
 \[
-f(\theta)={1\over k}\sum_{\ell=0}^{\infty}(2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell\,P_\ell(\cos\theta).
+ f(\theta)=\frac{1}{k}\sum_{\ell=0}^\infty
+ (2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell P_\ell(\cos\theta).
 \]
-
-向前散射振幅对应 $\theta=0$,此时 $P_\ell(1)=1$,所以
+由 $P_\ell(1)=1$,
 \[
-f(0)={1\over k}\sum_{\ell=0}^{\infty}(2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell.
+ \Im f(0)=\frac{1}{k}
+ \sum_{\ell=0}^\infty(2\ell+1)\sin^2\delta_\ell.
 \]
-
-取其虚部:
+\par\noindent\begin{minipage}[t]{\linewidth}
+另一方面，以 $\ell'$ 为第二个非负整数指标，利用 $\int_{-1}^1P_\ell(u)P_{\ell'}(u)\dd u=2\delta_{\ell\ell'}/(2\ell+1)$，其中 $\delta$ 为 Kronecker 符号，得到
 \[
-\operatorname{Im}f(0)={1\over k}\sum_{\ell=0}^{\infty}(2\ell+1)\operatorname{Im}\bigl[\ee^{\ii\delta_\ell}\sin\delta_\ell\bigr]
-={1\over k}\sum_{\ell=0}^{\infty}(2\ell+1)\sin^2\delta_\ell,
+ \begin{aligned}
+ \sigma
+ &=\frac{2\pi}{k^2}
+ \sum_{\ell,\ell'}(2\ell+1)(2\ell'+1)
+ \ee^{\ii(\delta_\ell-\delta_{\ell'})}
+ \sin\delta_\ell\sin\delta_{\ell'}
+ \int_{-1}^1P_\ell(u)P_{\ell'}(u)\,\dd u\\
+ &=\frac{4\pi}{k^2}
+ \sum_{\ell=0}^\infty(2\ell+1)\sin^2\delta_\ell.
+ \end{aligned}
 \]
-其中用到了 $\ee^{\ii\delta_\ell}\sin\delta_\ell=(\cos\delta_\ell+\ii\sin\delta_\ell)\sin\delta_\ell=\sin\delta_\ell\cos\delta_\ell+\ii\sin^2\delta_\ell$,虚部即为 $\sin^2\delta_\ell$。
-
-总截面由微分散射截面 $D(\theta)=|f(\theta)|^2$ 对整个立体角积分得到:
+\end{minipage}\par
+比较两式即得
 \[
-\sigma=\int|f(\theta)|^2\,\dd\Omega
-=\int_0^{2\pi}\dd\phi\int_{-1}^{1}|f(\theta)|^2\,\dd(\cos\theta).
+ \boxed{\sigma=\frac{4\pi}{k}\Im f(0)}.
 \]
-
-代入分波展开并利用勒让德多项式的正交性:
-\[
-\int_{-1}^{1}P_\ell(x)P_{\ell'}(x)\,\dd x={2\over2\ell+1}\delta_{\ell\ell'},
-\]
-以及
-\[
-|f|^2={1\over k^2}\sum_{\ell,\ell'}(2\ell+1)(2\ell'+1)\ee^{\ii(\delta_\ell-\delta_{\ell'})}\sin\delta_\ell\sin\delta_{\ell'}P_\ell(\cos\theta)P_{\ell'}(\cos\theta).
-\]
-对 $\cos\theta$ 积分后只有 $\ell=\ell'$ 项贡献:
-\[
-\sigma={1\over k^2}\sum_{\ell=0}^{\infty}(2\ell+1)^2\sin^2\delta_\ell\int_{-1}^{1}[P_\ell(x)]^2\,\dd x.
-\]
-利用 $\displaystyle\int_{-1}^{1}[P_\ell(x)]^2\,\dd x={2\over2\ell+1}$,得
-\[
-\sigma={1\over k^2}\sum_{\ell=0}^{\infty}(2\ell+1)^2\sin^2\delta_\ell\cdot{2\over2\ell+1}
-={4\pi\over k^2}\sum_{\ell=0}^{\infty}(2\ell+1)\sin^2\delta_\ell.
-\]
-
-比较 $\operatorname{Im}f(0)$ 和 $\sigma$ 的表达式:
-\[
-\sigma={4\pi\over k^2}\sum_{\ell}(2\ell+1)\sin^2\delta_\ell
-={4\pi\over k}\left[{1\over k}\sum_{\ell}(2\ell+1)\sin^2\delta_\ell\right]
-={4\pi\over k}\operatorname{Im}f(0).
-\]
-
-因此光学定理得证:
-\[
-\boxed{\sigma={4\pi\over k}\operatorname{Im}f(0).}
-\]
-
-物理意义:总截面的大小完全由向前散射振幅的虚部决定——这是概率流守恒的必然结果。
+这里总截面等于弹性散射截面。若存在吸收或非弹性通道,
+光学定理右端对应所有通道的总截面,不再仅等于 $\int|f|^2\dd\Omega$。
 \end{solution}
 \end{question}
 
 \begin{question}
+$\mathbf{r}$ 为到散射中心的位置，$r=|\mathbf{r}|$；$\mathbf{k},\mathbf{k}'$ 为入射、出射波矢，其模同为 $k$、夹角为 $\theta$。用 $\psi\sim\ee^{\ii\mathbf{k}\cdot\mathbf{r}}+f(\theta)\ee^{\ii kr}/r$ 定义振幅，微分截面 $D=|f|^2$，总截面 $\sigma=\int D\dd\Omega$，$\dd\Omega$ 为立体角元。
+取 $m>0$、$E>0$，$A$ 的单位为 $\mathrm{J}$，$\mu$ 的单位为 $\mathrm{m^{-2}}$。
+
 使用玻恩近似确定高斯势散射的总截面:
 \[
-V(r)=A\ee^{-\mu r^2}.
+V(r)=A\ee^{-\mu r^2},\qquad A\in\mathbb{R},\quad\mu>0.
 \]
 用常数 $A$、$\mu$、$m$(入射粒子质量)和 $k=\sqrt{2mE}/\hbar$ 表示结果,$E$ 是入射能量。
 \begin{solution}
-高斯势 $V(r)=A\ee^{-\mu r^2}$,其中 $A$ 为强度(可正可负),$\mu>0$ 控制势的作用范围(特征长度 $1/\sqrt{\mu}$)。
-
-一阶玻恩近似下散射振幅为势能的傅里叶变换:
+令
+$q=|\mathbf{k}'-\mathbf{k}|=2k\sin(\theta/2)$。
+一维高斯傅里叶积分
+$I(q)=\int_{-\infty}^\infty\ee^{-\mu x^2-\ii qx}\dd x$
+经分部积分满足 $I'(q)=-qI(q)/(2\mu)$,
+而 $I(0)=\sqrt{\pi/\mu}$。三个方向相乘便得
 \[
-f(\theta)=-{m\over2\pi\hbar^2}\int V(r)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r,
-\qquad q=2k\sin{\theta\over2}.
+ \int \ee^{-\mu r^2-\ii\mathbf{q}\cdot\mathbf{r}}\,\dd^3r
+ =\left(\frac{\pi}{\mu}\right)^{3/2}\ee^{-q^2/(4\mu)}.
 \]
-
-高斯函数的三维傅里叶变换是标准结果。在球坐标中,利用球对称性先做角积分:
+散射积分方程中以入射平面波代替总波函数，所得一阶振幅为 $f_{\mathrm{B}}=-m(2\pi\hbar^2)^{-1}\int V\ee^{-\ii\mathbf{q}\cdot\mathbf{r}}\dd^3r$。代入上述积分，振幅及微分截面为
 \[
-\int \ee^{-\mu r^2}\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r
-=\int_0^\infty r^2\ee^{-\mu r^2}\dd r\int_0^{2\pi}\dd\phi\int_{-1}^{1}\ee^{-\ii qr\cos\gamma}\,\dd(\cos\gamma).
+ f_{\mathrm{B}}(\theta)
+ =-\frac{mA\sqrt\pi}{2\hbar^2\mu^{3/2}}
+ \ee^{-q^2/(4\mu)},\qquad
+ D_{\mathrm{B}}(\theta)
+ =\frac{\pi m^2A^2}{4\hbar^4\mu^3}
+ \ee^{-k^2(1-\cos\theta)/\mu}.
 \]
-角积分给出 $2\cdot{2\pi}\cdot{\sin(qr)/(qr)}=4\pi\sin(qr)/(qr)$:
+令 $u=\cos\theta$,则
 \[
-=4\pi\int_0^\infty r^2\ee^{-\mu r^2}{\sin(qr)\over qr}\,\dd r
-={4\pi\over q}\int_0^\infty r \ee^{-\mu r^2}\sin(qr)\,\dd r.
+ \sigma_{\mathrm{B}}
+ =\frac{\pi^2m^2A^2}{2\hbar^4\mu^3}
+ \int_{-1}^1\ee^{-k^2(1-u)/\mu}\,\dd u.
 \]
-
-计算此积分。利用公式
+积分为 $\mu[1-\ee^{-2k^2/\mu}]/k^2$,所以
 \[
-\int_0^\infty r \ee^{-\mu r^2}\sin(qr)\,\dd r={q\over4}\sqrt{\pi\over\mu^3}\,\ee^{-q^2/(4\mu)}.
+ \boxed{\sigma_{\mathrm{B}}
+ =\frac{\pi^2m^2A^2}{2\hbar^4\mu^2k^2}
+ \left(1-\ee^{-2k^2/\mu}\right)}.
 \]
-因此
-\[
-\int \ee^{-\mu r^2}\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r
-={4\pi\over q}\cdot{q\over4}\sqrt{\pi\over\mu^3}\,\ee^{-q^2/(4\mu)}
-=\left({\pi\over\mu}\right)^{3/2}\ee^{-q^2/(4\mu)}.
-\]
-
-散射振幅:
-\[
-f(\theta)=-{mA\over2\pi\hbar^2}\left({\pi\over\mu}\right)^{3/2}\ee^{-q^2/(4\mu)}
-\equiv-C\ee^{-q^2/(4\mu)},
-\qquad C={mA\over2\pi\hbar^2}\left({\pi\over\mu}\right)^{3/2}.
-\]
-
-微分散射截面:
-\[
-D(\theta)=|f|^2=C^2\ee^{-q^2/(2\mu)}=C^2\exp\left[-{2k^2(1-\cos\theta)\over\mu}\right].
-\]
-
-总截面:
-\[
-\sigma=\int D(\theta)\,\dd\Omega
-=2\pi C^2\int_{0}^{\pi}\ee^{-k^2(1-\cos\theta)/\mu}\sin\theta\,\dd\theta.
-\]
-令 $u=\cos\theta$,$\dd u=-\sin\theta\,\dd\theta$:
-\[
-\sigma=2\pi C^2\int_{-1}^{1}\ee^{-k^2(1-u)/\mu}\,\dd u.
-\]
-
-计算积分 $\displaystyle I=\int_{-1}^{1}\ee^{-k^2(1-u)/\mu}\,\dd u$。令 $t=1-u$:
-\[
-I=\int_{0}^{2}\ee^{-k^2t/\mu}\,\dd t
-={\mu\over k^2}\left(1-\ee^{-2k^2/\mu}\right).
-\]
-
-代入:
-\[
-\sigma=2\pi C^2\cdot{\mu\over k^2}\left(1-\ee^{-2k^2/\mu}\right)
-={2\pi\mu\over k^2}\left[{mA\over2\pi\hbar^2}\left({\pi\over\mu}\right)^{3/2}\right]^2\left(1-\ee^{-2k^2/\mu}\right).
-\]
-
-整理系数:
-\[
-\sigma={2\pi\mu\over k^2}\cdot{m^2A^2\over4\pi^2\hbar^4}\cdot{\pi^3\over\mu^3}\left(1-\ee^{-2k^2/\mu}\right)
-={m^2A^2\over2\pi\hbar^4}\cdot{\pi^2\over\mu^2k^2}\left(1-\ee^{-2k^2/\mu}\right).
-\]
-
-因此
-\[
-\boxed{\sigma={\pi^2 m^2 A^2\over\hbar^4\mu^2k^2}\left(1-\ee^{-2k^2/\mu}\right).}
-\]
-
-低能极限 $k\to0$:展开 $\ee^{-2k^2/\mu}\simeq 1-2k^2/\mu+\cdots$,得
-\[
-\sigma\simeq{\pi^2 m^2 A^2\over\hbar^4\mu^2k^2}\cdot{2k^2\over\mu}
-={2\pi^2 m^2 A^2\over\hbar^4\mu^3}.
-\]
-高能极限 $k\to\infty$:$\ee^{-2k^2/\mu}\to0$,得
-\[
-\sigma\sim{\pi^2 m^2 A^2\over\hbar^4\mu^2k^2}\propto{1\over E}.
-\]
+$k=0$ 处取连续极限
+$\sigma_{\mathrm{B}}(0)=\pi^2m^2A^2/(\hbar^4\mu^3)$。
+势程为 $\mu^{-1/2}$,一个足够的弱势条件是
+$m|A|/(\hbar^2\mu)\ll1$;它与低能条件 $k/\sqrt\mu\ll1$ 是不同的限制。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{28\baselineskip}\fi
 \begin{question}
-中子衍射(Neutron diffraction)。考虑在晶体中散射的中子束。中子与晶体中原子核之间的相互作用是短程的,可以近似为
+$\mathbf{r}\in\mathbb{R}^3$ 为中子位置；$\mathbf{k},\mathbf{k}'$ 为入射、出射波矢，模均为 $k>0$、夹角为 $\theta$，波长 $\lambda=2\pi/k$。$\delta^3$ 为三维 Dirac 分布，单位为 $\mathrm{m^{-3}}$，指标 $i$ 遍历全部核；$D=\dd\sigma/\dd\Omega=|f|^2$，$f$ 是入射平面波振幅取 $1$ 时出射球波 $\ee^{\ii kr}/r$ 的系数。
+取中子质量 $m>0$、共同实散射长度 $b$（单位为米），所有核固定且只考虑相干弹性散射。三维点势仅用作一阶玻恩接触矩阵元；晶格间距 $a>0$，每边格点数 $N\ge1$ 为整数。
+
+考虑中子束被晶体相干衍射。中子与晶体中原子核之间的相互作用是短程的,可以近似为
 \[
-V(\mathbf r)=\frac{2\pi\hbar^2 b}{m}\sum_i\delta^3(\mathbf r-\mathbf r_i),
+V(\mathbf{r})=\frac{2\pi\hbar^2 b}{m}\sum_i\delta^3(\mathbf{r}-\mathbf{r}_i),
 \]
-其中 $\mathbf r_i$ 是原子核的位置,$b$ 为核散射长度。
+其中 $\mathbf{r}_i$ 为核位置。
 \begin{enumerate}
-\item 在一阶玻恩近似下,证明微分截面可写成关于 $\sum_i \ee^{-\ii\mathbf q\cdot\mathbf r_i}$ 的平方形式,其中 $\mathbf q=\mathbf k-\mathbf k'$。
-\item 考虑原子核排列在间距为 $a$ 的立方晶格上的情况,格点位置为 $\mathbf r_i=l a\hat{\mathbf \ii}+m a\hat{\mathbf j}+n a\hat{\mathbf k}$,其中 $l,m,n=0,1,\ldots,N-1$。证明微分截面出现相应的衍射峰。
+\item 在一阶玻恩近似下,证明微分截面可写成关于 $\sum_i \ee^{-\ii\mathbf{q}\cdot\mathbf{r}_i}$ 的平方形式,其中 $\mathbf{q}=\mathbf{k}-\mathbf{k}'$。
+\item 考虑原子核排列在间距为 $a$ 的立方晶格上的情况,格点位置为 $\mathbf{r}_i=l_xa\hat{\mathbf{x}}+l_ya\hat{\mathbf{y}}+l_za\hat{\mathbf{z}}$，其中 $\hat{\mathbf{x}},\hat{\mathbf{y}},\hat{\mathbf{z}}$ 为正交的晶轴单位矢量，$l_x,l_y,l_z=0,1,\ldots,N-1$。证明微分截面出现相应的衍射峰。
 \item 对几个确定的 $N$ 值(如 $N=1,5,10$),绘制相应的峰形函数。
-\item 对 $N$ 很大的极限,求出现峰值的散射角;若中子波长等于晶格间距 $a$,求三个最小的非零散射角。
+\item 对 $N$ 很大的极限，考虑随机取向微晶组成的粉末样品，求出现峰值的散射角；若中子波长等于晶格间距 $a$,求三个最小的非零散射角。
 \end{enumerate}
 \begin{solution}
-\paragraph{(a) 散射振幅与微分截面}
-
-势能为 $\delta$ 函数之和:$V(\mathbf r)=\dfrac{2\pi\hbar^2 b}{m}\sum_i\delta^3(\mathbf r-\mathbf r_i)$。一阶玻恩近似:
+\begin{enumerate}
+\item 按题目约定 $\mathbf{q}=\mathbf{k}-\mathbf{k}'$,玻恩 振幅为
 \[
-f(\theta)=-{m\over2\pi\hbar^2}\int V(\mathbf r)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r
-=-{m\over2\pi\hbar^2}\cdot{2\pi\hbar^2 b\over m}\sum_i\int\delta^3(\mathbf r-\mathbf r_i)\ee^{-\ii\mathbf q\cdot\mathbf r}\,\dd^3r
-=-b\sum_i \ee^{-\ii\mathbf q\cdot\mathbf r_i}.
+ f(\mathbf{k}',\mathbf{k})
+ =-\frac{m}{2\pi\hbar^2}\int
+ V(\mathbf{r})\ee^{\ii\mathbf{q}\cdot\mathbf{r}}\,\dd^3r
+ =-b\sum_i\ee^{\ii\mathbf{q}\cdot\mathbf{r}_i}.
+\]
+改变所有指数的符号只将结构因子变为其复共轭,故
+\[
+ \boxed{D(\mathbf{q})=|b|^2
+ \left|\sum_i\ee^{-\ii\mathbf{q}\cdot\mathbf{r}_i}\right|^2}.
+\]
+\item 对立方点阵,三个方向的求和分离。令
+$\xi_j=q_ja$,有
+\[
+ \sum_{l=0}^{N-1}\ee^{-\ii l\xi_j}
+ =\ee^{-\ii(N-1)\xi_j/2}
+ \frac{\sin(N\xi_j/2)}{\sin(\xi_j/2)}.
+\]
+于是
+\[
+ \boxed{D(\mathbf{q})=|b|^2
+ \prod_{j=x,y,z}\frac{\sin^2(Nq_ja/2)}{\sin^2(q_ja/2)}}.
+\]
+对任意整数 $h_j$，在 $q_ja=2\pi h_j$ 处，每个比值的极限为 $N^2$;
+三个条件同时满足时峰高为 $|b|^2N^6$。
+\item 单方向峰形函数为
+\[
+ F_N(\xi)=\frac{\sin^2(N\xi/2)}{\sin^2(\xi/2)},\qquad
+ F_N(2\pi h)=N^2.
+\]
+这里 $\xi$ 为任一方向的无量纲波矢分量，$h\in\mathbb{Z}$。下图画出一个周期内的 $N=1,5,10$。
+当 $N>1$ 时,主峰两侧最近零点位于
+$\xi=\pm2\pi/N$,零点间全宽为 $4\pi/N$。
+\pyfig[\linewidth]{homework/量子力学/griffiths/figures/第10章-散射-fig01.pdf}{有限立方点阵在一个方向上的干涉峰形。三个面板分别取 $N=1,5,10$，峰高为 $N^2$。}
+\item 以 $\mathbf{G}$ 表示倒格矢，$h_1,h_2,h_3\in\mathbb{Z}$、$G=|\mathbf{G}|$。大 $N$ 的峰值要求
+$\mathbf{q}=\mathbf{G}=(2\pi/a)(h_1,h_2,h_3)$。
+弹性散射还必须满足
+\[
+ |\mathbf{k}-\mathbf{G}|=k
+ \quad\Longleftrightarrow\quad
+ 2\mathbf{k}\cdot\mathbf{G}=G^2,
+ \qquad
+ 2k\sin\frac{\theta}{2}=G.
+\]
+若 $\lambda=a$,则 $k=2\pi/a$,所以允许的角度满足
+\[
+ \sin\frac{\theta}{2}
+ =\frac{\sqrt{h_1^2+h_2^2+h_3^2}}{2}.
+\]
+对粉末的取向平均，最小的三个非零平方和
+$1,2,3$ 给出
+\[
+ \boxed{\theta=60^\circ,\quad90^\circ,\quad120^\circ}.
 \]
 
-微分散射截面为
-\[
-\boxed{D(\theta)=|f|^2=b^2\left|\sum_i \ee^{-\ii\mathbf q\cdot\mathbf r_i}\right|^2.}
-\]
-这就是著名的散射振幅与结构因子的关系。
-
-\paragraph{(b) 立方晶格的衍射}
-
-格点位置 $\mathbf r_{lmn}=a(l\hat{\mathbf x}+m\hat{\mathbf y}+n\hat{\mathbf z})$,$l,m,n=0,1,\ldots,N-1$,共 $N^3$ 个格点。结构因子:
-\[
-S(\mathbf q)=\sum_{l=0}^{N-1}\sum_{m=0}^{N-1}\sum_{n=0}^{N-1}
-\exp\bigl[-\ii a(q_x l+q_y m+q_z n)\bigr].
-\]
-三个求和独立,可分解为
-\[
-S(\mathbf q)=\left(\sum_{l=0}^{N-1}\ee^{-\ii q_x a l}\right)
-\left(\sum_{m=0}^{N-1}\ee^{-\ii q_y a m}\right)
-\left(\sum_{n=0}^{N-1}\ee^{-\ii q_z a n}\right).
-\]
-
-每个求和是等比级数:
-\[
-\sum_{l=0}^{N-1}\ee^{-\ii q_x a l}
-={1-\ee^{-\ii q_x a N}\over1-\ee^{-\ii q_x a}}
-=\ee^{-\ii q_x a(N-1)/2}{\sin(N q_x a/2)\over\sin(q_x a/2)}.
-\]
-
-因此
-\[
-|S|^2=\prod_{j=x,y,z}\left[{\sin(N q_j a/2)\over\sin(q_j a/2)}\right]^2.
-\]
-微分散射截面为
-\[
-\boxed{D(\theta)=b^2\prod_{j=x,y,z}\left[{\sin(N q_j a/2)\over\sin(q_j a/2)}\right]^2.}
-\]
-
-\paragraph{(c) 峰形函数}
-
-单个方向的结构因子定义了峰形函数(Laue 函数):
-\[
-F_N(q a)={\sin^2(N q a/2)\over\sin^2(q a/2)}.
-\]
-对于 $N=1$,$F_1\equiv1$,无衍射结构。$N=5$ 和 $N=10$ 时,主峰位于 $qa=2\pi h$($h$ 为整数),峰高 $\propto N^2$,峰宽度 $\Delta q\sim 4\pi/(Na)$。$N$ 越大,主峰越窄越高,旁瓣越小。
-
-\paragraph{(d) 大 $N$ 极限的峰值条件和散射角}
-
-大 $N$ 时,函数 $\sin(Nx)/\sin x$ 在 $x=h\pi$($h$ 为整数)处取极大值 $N$,在其他位置快速振荡。因此峰值条件为
-\[
-{q_j a\over2}=h_j\pi,\quad h_j\in\mathbb Z\;\Longrightarrow\;q_j={2\pi h_j\over a}.
-\]
-即 $\mathbf q$ 必须等于倒格矢:
-\[
-\boxed{\mathbf q\cdot\mathbf a_j=2\pi h_j,\qquad j=x,y,z.}
-\]
-
-在弹性散射中 $|\mathbf k'|=|\mathbf k|=k$,且
-\[
-\mathbf q=\mathbf k-\mathbf k',\qquad q=2k\sin{\theta\over2}.
-\]
-晶格间距 $a$,中子波长 $\lambda=2\pi/k$,给定 $\lambda=a$ 时 $k=2\pi/a$。因此
-\[
-q=2k\sin{\theta\over2}={4\pi\over a}\sin{\theta\over2}.
-\]
-
-峰值条件 $q_j=2\pi h_j/a$ 给出 $q=2\pi\sqrt{h_x^2+h_y^2+h_z^2}/a$。联立得
-\[
-{4\pi\over a}\sin{\theta\over2}={2\pi\over a}\sqrt{h^2+k^2+l^2},
-\]
-其中 $(h,k,l)$ 是整数(Miller 指数)。因此
-\[
-\sin{\theta\over2}={1\over2}\sqrt{h^2+k^2+l^2}.
-\]
-
-三个最小的非零散射角对应最小的 $(h^2+k^2+l^2)$ 值:
-\begin{itemize}
-\item $(1,0,0)$: $h^2+k^2+l^2=1$,$\sin(\theta/2)=1/2$,$\theta=60^\circ$。
-\item $(1,1,0)$: $h^2+k^2+l^2=2$,$\sin(\theta/2)=1/\sqrt{2}$,$\theta=90^\circ$。
-\item $(1,1,1)$: $h^2+k^2+l^2=3$,$\sin(\theta/2)=\sqrt{3}/2$,$\theta=120^\circ$。
-\end{itemize}
-\[
-\boxed{\theta=60^\circ,\;90^\circ,\;120^\circ.}
-\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-二维散射理论。参照第 10.2 节,发展二维分波分析理论。
+$(r,\theta)$ 为以势心为原点的二维极坐标，$x=r\cos\theta$，$\theta\in[0,2\pi)$，入射方向为 $+x$。$\psi$ 为入射振幅取 $1$ 的散射波函数，$f$ 为 $\ee^{\ii kr}/\sqrt r$ 的系数，量纲是长度平方根；$D$ 为每单位散射角的有效宽度。下方三维比较式中 $\ell$ 是非负整数角动量指标，$P_\ell$ 为勒让德多项式，$f_\ell$ 为分波振幅。
+取粒子质量 $M>0$、能量 $E>0$、$k=\sqrt{2ME}/\hbar$；硬盘半径 $a>0$，仅考虑弹性散射。
+
+考虑实短程中心势 $V(r)$ 下的二维散射。
 \begin{enumerate}
 \item 在极坐标 $(r,\theta)$ 中,对具有方位角对称的势 $V(r)$,求定态薛定谔方程分离变量解,并写出径向方程。
-\item 通过求解 $r$ 很大时的径向方程,写出二维散射中入射波和出射波的渐近形式,并与习题 10.2 的结果比较。
-\item 构造类似式 (10.21) 的方程,写出分波展开中的二维散射振幅。
-\item 利用大 $z$ 时汉克尔函数的渐近式,证明 $D(\theta)=|f(\theta)|^2$,并给出二维"有效宽度"的表达式。
-\item 将第 10.1.2 节中的结论应用到二维散射。
-\item 考虑半径为 $a$ 的硬盘散射,通过 $r=a$ 处的边界条件确定二维散射的分波系数;将所得"有效宽度"作为 $ka$ 的函数作图。
+\item 通过求解 $r$ 很大时的径向方程,写出二维散射中入射波和出射波的渐近形式,并说明出射圆波的径向衰减律。
+\item 用二维角向本征函数展开，写出以分波相移表示的散射振幅。
+\item 利用大 $z$ 时汉克尔函数的渐近式,证明 $D(\theta)=|f(\theta)|^2$,并给出二维总有效宽度的表达式。
+\item 建立微分有效宽度、粒子散射率和入射粒子流的关系，并推导二维光学定理。
+\item 考虑半径为 $a$ 的硬盘散射,通过 $r=a$ 处的边界条件确定二维散射的分波系数;将所得总有效宽度作为 $ka$ 的函数作图。
 \end{enumerate}
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (10.21):分波展开:$f(\theta)=\sum_{\ell=0}^{\infty}(2\ell+1)f_\ell P_\ell(\cos\theta)$。}
+三维的对应展开为
+\[f(\theta)=\sum_{\ell=0}^{\infty}(2\ell+1)f_\ell P_\ell(\cos\theta).\]
 
 \begin{solution}
-\paragraph{(a) 分离变量与径向方程}
-
-二维极坐标中,Laplace 算符为
+以 $n\in\mathbb{Z}$ 为角量子数。
+\begin{enumerate}
+\item 角向方程为 $\Phi''+n^2\Phi=0$；单值周期条件 $\Phi(\theta+2\pi)=\Phi(\theta)$ 要求 $n\in\mathbb{Z}$，可选正交基 $\ee^{\ii n\theta}/\sqrt{2\pi}$。径向振幅可吸收这个常数。
+将 $\psi=R_n(r)\ee^{\ii n\theta}$ 代入极坐标薛定谔方程,得
 \[
-\nabla^2={\partial^2\over\partial r^2}+{1\over r}{\partial\over\partial r}+{1\over r^2}{\partial^2\over\partial\theta^2}.
+ \boxed{R_n''+\frac{1}{r}R_n'
+ +\left[k^2-\frac{2M}{\hbar^2}V(r)-\frac{n^2}{r^2}\right]R_n=0}.
 \]
-定态薛定谔方程
+对原点有限的普通势,选取原点正则径向解。
+\item 在势外，令 $z=kr$，径向方程成为 $z^2R''+zR'+(z^2-n^2)R=0$，其两个标准实解为第一、第二类 Bessel 函数 $J_n(z),Y_n(z)$。取 $H_n^{(1,2)}=J_n\pm\ii Y_n$ 为汉克尔函数。
+令 $\chi_n=kr-n\pi/2-\pi/4$,则
 \[
--{\hbar^2\over2m}\nabla^2\psi+V(r)\psi=E\psi
+ H_n^{(1,2)}(kr)\sim
+ \sqrt{\frac{2}{\pi kr}}\,\ee^{\pm\ii\chi_n}.
 \]
-对球对称势 $V(r)$,可分离变量 $\psi(r,\theta)=R_m(r)\ee^{\ii m\theta}$,$m\in\mathbb Z$。代入得径向方程:
+上、下符号分别为出射与入射圆波。将 $\ee^{\ii kr\cos\theta}$ 作 Fourier 展开，其第 $n$ 项系数是 $(2\pi)^{-1}\int_0^{2\pi}\ee^{\ii kr\cos\vartheta-\ii n\vartheta}\dd\vartheta=\ii^nJ_n(kr)$；这也给出 $J_n$ 的积分定义。因此沿 $x$ 方向入射时
 \[
-R_m''+{1\over r}R_m'+\left[k^2-{2m\over\hbar^2}V(r)-{m^2\over r^2}\right]R_m=0,
+ \ee^{\ii kx}=\sum_{n=-\infty}^\infty
+ \ii^nJ_n(kr)\ee^{\ii n\theta},\qquad
+ \boxed{\psi\sim\ee^{\ii kx}
+ +f(\theta)\frac{\ee^{\ii kr}}{\sqrt r}}.
 \]
-其中 $k=\sqrt{2m_0E}/\hbar$($m_0$ 为粒子质量,注意此处 $m$ 已用作角量子数,用不同符号区分)。
-
-\paragraph{(b) 渐近形式}
-
-$r\to\infty$ 时 $V=0$,径向方程为 Bessel 方程:
+出射圆波的波幅按 $r^{-1/2}$ 衰减。
+\item 以平面波固定各入射分波的系数，在 $V=0$ 的区域有下列精确展开；对仅在无穷远衰减的短程势，它表示远区渐近展开：
 \[
-R_m''+{1\over r}R_m'+\left(k^2-{m^2\over r^2}\right)R_m=0.
+ \psi=\sum_{n=-\infty}^\infty\frac{\ii^n}{2}
+ [H_n^{(2)}(kr)+S_nH_n^{(1)}(kr)]\ee^{\ii n\theta},
+ \qquad S_n=\ee^{2\ii\delta_n}.
 \]
-其解为 Bessel 函数 $J_m(kr)$ 和 Neumann 函数 $Y_m(kr)$,或 Hankel 函数 $H_m^{(1)}(kr)=J_m(kr)+\ii Y_m(kr)$。大 $r$ 渐近式:
+$\delta_n$ 为实弹性相移。实中心势的每个分波入射、出射流相等，故 $|S_n|=1$、$\delta_{-n}=\delta_n\pmod\pi$。
+由 $J_n=(H_n^{(1)}+H_n^{(2)})/2$,减去平面波并利用
+$\ii^n\ee^{-\ii n\pi/2}=1$,得到
 \[
-H_m^{(1)}(kr)\sim\sqrt{2\over\pi kr}\,\ee^{\ii(kr-m\pi/2-\pi/4)}.
+ \boxed{f(\theta)=\frac{\ee^{-\ii\pi/4}}{\sqrt{2\pi k}}
+ \sum_{n=-\infty}^\infty(S_n-1)\ee^{\ii n\theta}}.
 \]
-
-二维平面波可展开为
+其中 $\ee^{-\ii\pi/4}$ 与第 (b) 问选定的出射波约定相匹配。
+\item 由
+$\mathbf{j}=(\hbar/M)\Im(\psi^*\nabla\psi)$,
+入射流密度为 $\hbar k/M$。散射波的径向流为
 \[
-\ee^{\ii kx}=\ee^{\ii kr\cos\theta}=\sum_{m=-\infty}^{\infty}\ii^m J_m(kr)\ee^{\ii m\theta}.
+ j_{r,\mathrm{sc}}=\frac{\hbar k}{M r}|f(\theta)|^2+O(r^{-2}).
 \]
-
-散射态的渐近形式应为入射平面波加出射圆波:
+圆弧长度为 $r\,\dd\theta$,所以
+$\boxed{D(\theta)=|f(\theta)|^2}$。
+再用
+$\int_0^{2\pi}\ee^{\ii(n-n')\theta}\dd\theta=2\pi\delta_{nn'}$,
+总有效宽度为
 \[
-\psi(r,\theta)\;\xrightarrow{r\to\infty}\; \ee^{\ii kx}+f(\theta){\ee^{\ii kr}\over\sqrt r},
+ \boxed{w=\int_0^{2\pi}|f|^2\,\dd\theta
+ =\frac{1}{k}\sum_n|S_n-1|^2
+ =\frac{4}{k}\sum_{n=-\infty}^\infty\sin^2\delta_n}.
 \]
-与习题 10.2 的结果一致。注意二维出射波的振幅随 $1/\sqrt{r}$ 衰减以保持概率流守恒。
-
-\paragraph{(c) 分波展开与散射振幅}
-
-在势场中,第 $m$ 分波的径向解外部形式写为自由解与散射解的叠加,引入相移 $\delta_m$:
+\item 二维的入射粒子数流密度 $J_{\mathrm{in}}$
+按单位横向长度定义。散入角区间 $\mathcal{A}$ 的粒子数率为
+$J_{\mathrm{in}}\int_{\mathcal{A}}D(\theta)\dd\theta$,
+总散射率为 $J_{\mathrm{in}}w$;
+因此三维截面的面积在二维中相应变为宽度。
+流守恒给出的前向关系也随相位约定改变:
 \[
-R_m(r)\sim\cos\delta_m\,J_m(kr)-\sin\delta_m\,Y_m(kr)
-\;\xrightarrow{r\to\infty}\;
-\sqrt{2\over\pi kr}\cos\bigl(kr-m\pi/2-\pi/4+\delta_m\bigr).
+ \Re[\ee^{\ii\pi/4}f(0)]
+ =\frac{1}{\sqrt{2\pi k}}\sum_n(\cos2\delta_n-1)
+ =-\frac{2}{\sqrt{2\pi k}}\sum_n\sin^2\delta_n,
 \]
-
-将平面波展开和散射波展开合并,比较 $r\to\infty$ 的系数,可得散射振幅的分波展开:
+故在本题约定下
 \[
-\psi(r,\theta)\sim\sum_{m=-\infty}^{\infty}\ii^m\bigl[\cos\delta_m\,J_m(kr)-\sin\delta_m\,Y_m(kr)\bigr]\ee^{\ii m\theta}
-+\text{散射项}.
+ w=-\sqrt{\frac{8\pi}{k}}\,
+ \Re[\ee^{\ii\pi/4}f(0)].
 \]
-
-经过推导,二维散射振幅为
+\item 硬盘要求每个分波在 $r=a$ 消失,于是
 \[
-\boxed{f(\theta)={1\over\sqrt{2\pi k}}\sum_{m=-\infty}^{\infty}(\ee^{2\ii\delta_m}-1)\ee^{\ii m\theta}
-={1\over\sqrt{2\pi k}}\sum_{m=-\infty}^{\infty}2\ii \ee^{\ii\delta_m}\sin\delta_m\,\ee^{\ii m\theta}.}
+ \boxed{S_n=-\frac{H_n^{(2)}(ka)}{H_n^{(1)}(ka)},\qquad
+ \tan\delta_n=\frac{J_n(ka)}{Y_n(ka)}}.
 \]
-
-\paragraph{(d) 微分截面与有效宽度}
-
-由概率流计算,二维微分截面为 $D(\theta)=|f(\theta)|^2$。总"宽度"(类比三维总截面)为
+以 $C_n$ 为出射圆波系数，若写成 $J_n+C_nH_n^{(1)}$，则
+$C_n=-J_n(ka)/H_n^{(1)}(ka)$。由此
 \[
-w=\int_0^{2\pi}|f(\theta)|^2\,\dd\theta.
+ \boxed{\frac{w}{a}=\frac{4}{ka}
+ \left[
+ \frac{J_0^2(ka)}{J_0^2(ka)+Y_0^2(ka)}
+ +2\sum_{n=1}^\infty
+ \frac{J_n^2(ka)}{J_n^2(ka)+Y_n^2(ka)}
+ \right]}.
 \]
-利用 $\ee^{\ii m\theta}$ 的正交性 $\int_0^{2\pi}\ee^{\ii(m-m')\theta}\dd\theta=2\pi\delta_{mm'}$:
+下图按此级数计算,横纵轴均为对数刻度。
+\pyfig[0.80\linewidth]{homework/量子力学/griffiths/figures/第10章-散射-fig02.pdf}{二维硬盘的总有效宽度，由收敛的分波级数求得；虚线为高能极限 $w/a=4$。}
+在 $x=ka\ll1$ 时,用 $J_0(x)\simeq1$、
+$Y_0(x)\simeq(2/\pi)[\ln(x/2)+\gamma_{\mathrm{E}}]$，
+其中 $\gamma_{\mathrm{E}}=0.57721\ldots$ 为欧拉常数，得到
 \[
-w={1\over2\pi k}\sum_{m=-\infty}^{\infty}|\ee^{2\ii\delta_m}-1|^2\cdot2\pi
-={4\over k}\sum_{m=-\infty}^{\infty}\sin^2\delta_m.
+ w\simeq\frac{\pi^2}{k\{[\ln(ka/2)+\gamma_{\mathrm{E}}]^2+\pi^2/4\}},
 \]
-
-\paragraph{(e) 光学定理}
-
-由分波展开的 $f(0)$:
-\[
-f(0)={1\over\sqrt{2\pi k}}\sum_m(\ee^{2\ii\delta_m}-1).
-\]
-取虚部并与 $w$ 比较可得二维光学定理:
-\[
-\boxed{w=\sqrt{8\pi\over k}\,\operatorname{Im}f(0).}
-\]
-
-\paragraph{(f) 硬盘散射}
-
-硬盘边界条件 $R_m(a)=0$:
-\[
-\cos\delta_m\,J_m(ka)-\sin\delta_m\,Y_m(ka)=0
-\;\Longrightarrow\;
-\boxed{\tan\delta_m={J_m(ka)\over Y_m(ka)}.}
-\]
-
-代入有效宽度公式:
-\[
-w={4\over k}\sum_{m=-\infty}^{\infty}{\tan^2\delta_m\over1+\tan^2\delta_m}
-={4\over k}\sum_{m=-\infty}^{\infty}{J_m^2(ka)\over J_m^2(ka)+Y_m^2(ka)}.
-\]
-
-对 $ka$ 作图时,将 $w$ 作为纵轴、$ka$ 作为横轴。$ka\to0$ 时仅 $m=0$ 分波贡献,$w\sim4a$(低能极限 $w$ 趋于常数 $4a$,而非三维的 $4\pi a^2$)。$ka$ 增大时分波逐次打开,$w$ 呈现阶梯状增长并叠加共振结构。
+所以 $k\to0$ 时有效宽度发散。
+在 $x=ka\gg1$ 时，经典碰撞参量为 $|n|/k$，故主要贡献来自
+$|n|<x$。这些分波的振荡项 $\sin^2\delta_n$ 领先平均为 $1/2$，边缘转折区域所占通道比例趋于零。
+因此 $\sum_n\sin^2\delta_n\simeq x$，代入 $w=(4/k)\sum_n\sin^2\delta_n$，
+得到 $w\to4a$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{26\baselineskip}\fi
 \begin{question}
+$\mathbf{r}_i$ 为第 $i=1,2$ 个粒子的位置，$\mathbf{r}=\mathbf{r}_1-\mathbf{r}_2$、$r=|\mathbf{r}|$，$z$ 为入射轴坐标，$\theta$ 为相对动量的散射角。$f(\theta)$ 为同一势下可分辨粒子的振幅，$f_B,f_F$ 分别为玻色子、三重态费米子的振幅；$D_B=|f_B|^2,D_{\mathrm{F}}=|f_F|^2$ 为微分截面，$\ell$ 为轨道角动量量子数，$\delta_\ell$ 为分波相移。第 (f) 问 $\kappa$ 为单位是 $\mathrm{J\,m}$ 的库仑耦合。
+相互作用为与自旋无关的中心势，质心相对运动的约化质量 $\mu_r>0$、波数 $k>0$；第 (d)、(e) 问的费米子自旋为 $1/2$。
+
 全同粒子的散射。单粒子从固定靶上散射的结果也适用于质心系中两个粒子的散射。
 \begin{enumerate}
-\item 证明如果两个粒子是全同无自旋玻色子,则相对坐标波函数必须是 $\mathbf r$ 的偶函数。
+\item 证明如果两个粒子是全同无自旋玻色子,则相对坐标波函数必须是 $\mathbf{r}$ 的偶函数。
 \item 通过对称化散射波,证明玻色子的散射振幅为 $f_B(\theta)=f(\theta)+f(\pi-\theta)$。
 \item 证明对所有奇数 $\ell$,$f_B$ 的分波振幅为零。
 \item 如果粒子是全同费米子(处于三重态),上述结论有什么不同?
-\item 证明全同费米子的散射振幅在 $\pi/2$ 处为零。
-\item 画出卢瑟福散射中费米子和玻色子微分散射截面的对数图。
+\item 证明第 (d) 问中三重态费米子的散射振幅在 $\pi/2$ 处为零。
+\item 对 $V(r)=\kappa/r$，定义 $\eta=\mu_r\kappa/(\hbar^2k)$、$C=|\eta|/(2k)$。分别在 $\eta=1$ 和 $\eta\to0$ 的归一化极限下，画出 $D_B/C^2$ 与 $D_{\mathrm{F}}/C^2$ 关于 $\theta$ 的对数图；$\mu_r$ 为约化质量。
 \end{enumerate}
 \begin{solution}
-\paragraph{(a) 玻色子的对称性}
+\begin{enumerate}
+\item 交换两个粒子使 $\mathbf{r}\mapsto-\mathbf{r}$。
+无自旋玻色子的总波函数对称,故相对波函数满足
+$\boxed{\psi(-\mathbf{r})=\psi(\mathbf{r})}$。
+\item 将单粒子散射态与其交换态相加,远区形式为
+\[
+ \psi_B\sim\ee^{\ii kz}+\ee^{-\ii kz}
+ +[f(\theta)+f(\pi-\theta)]\frac{\ee^{\ii kr}}{r},
+\]
+其整体归一化不影响振幅比。因此
+\[
+ \boxed{f_B(\theta)=f(\theta)+f(\pi-\theta)}.
+\]
+微分截面为 $D_B=|f_B|^2$;积分统计散射事件时,用一个半球,
+或对全球积分后乘 $1/2$,以免将同一对末态计数两次。
+\item 由 $P_\ell(-x)=(-1)^\ell P_\ell(x)$，
+\[
+ f_B(\theta)=\frac{1}{k}\sum_{\ell=0}^\infty
+ (2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell
+ [1+(-1)^\ell]P_\ell(\cos\theta).
+\]
+故所有奇数 $\ell$ 的系数为零,偶数分波的系数加倍。
+\item 三重态的自旋部分对称，费米总态要求空间部分反对称。
+于是 $\psi_F(-\mathbf{r})=-\psi_F(\mathbf{r})$,且
+\[
+ \boxed{f_F(\theta)=f(\theta)-f(\pi-\theta)}.
+\]
+分波中出现因子 $1-(-1)^\ell$,所以仅奇数 $\ell$ 保留,
+其系数加倍。
+\item 令 $\theta=\pi/2$,两个振幅的自变量相同,所以
+$\boxed{f_F(\pi/2)=0}$。
+这一结论针对上一问的自旋三重态;自旋单态的空间部分对称,
+不能使用此相消式。
+\item 库仑势为长程势，必须保留散射振幅的角度相关相位。下面从其定态方程求出该相位。记
+$\eta=\mu_r\kappa/(\hbar^2k)$、$u=r-z$，取 $\psi=\ee^{\ii kz}F(u)$。
+由 $|\nabla u|^2=2u/r$、$\nabla^2u=2/r$、$\partial_zu=-u/r$，薛定谔方程化为
+\[
+ uF''+(1-\ii ku)F'-\eta kF=0.
+\]
+令 $\zeta=\ii ku$，则 $\zeta F_{\zeta\zeta}+(1-\zeta)F_\zeta+\ii\eta F=0$。
+原点正则解是合流超几何函数 $M(-\ii\eta,1,\zeta)$，其中 $M(A,1,\zeta)$ 定义为
+$\zeta M''+(1-\zeta)M'-AM=0$ 且 $M(A,1,0)=1$ 的正则解。
+对 $\zeta=\ii\rho$、$\rho=k(r-z)>0$，Kummer 函数的两项渐近式为
+\[
+ M(-\ii\eta,1,\zeta)\sim
+ \frac{\ee^{\pi\eta}\zeta^{\ii\eta}}{\Gamma(1+\ii\eta)}
+ +\frac{\ee^\zeta \zeta^{-1-\ii\eta}}{\Gamma(-\ii\eta)}.
+\]
+取相位支 $\arg \zeta=\pi/2$；该渐近展开不对前向极限 $\theta\to0$ 一致有效。
+乘归一化常数 $\ee^{-\pi\eta/2}\Gamma(1+\ii\eta)$ 后，第一项成为单位振幅的入射波
+$\ee^{\ii kz+\ii\eta\ln[k(r-z)]}$。
+第二项用 $\rho=2kr\sin^2(\theta/2)$ 及
+$\Gamma(1-\ii\eta)=-\ii\eta\Gamma(-\ii\eta)$ 化简，得到
+\[
+ \psi_{\mathrm{out}}\sim
+ \frac{\ee^{\ii kr-\ii\eta\ln(2kr)}}{r} f_C(\theta),
+ \qquad \sigma_0=\arg\Gamma(1+\ii\eta),
+\]
+其中
+\[
+ f_C(\theta)=
+ -\frac{\eta}{2k\sin^2(\theta/2)}
+ \exp\!\left[2\ii\sigma_0-\ii\eta\ln\sin^2\frac{\theta}{2}\right].
+\]
+其出射径向因子带有共同的库仑对数相位,
+在交换干涉中相消,上式中的角度相位则必须保留。
+令 $s=\sin(\theta/2)$、$c=\cos(\theta/2)$、
+$C=|\eta|/(2k)$,则
+\[
+ \boxed{\frac{D_{B,F}(\theta)}{C^2}
+ =\frac{1}{s^4}+\frac{1}{c^4}
+ \ \mathord{\pm}\ \frac{2\cos[\eta\ln(s^2/c^2)]}{s^2c^2}}.
+\]
+上号对应玻色子,下号对应三重态费米子。
+下图给出 $\eta\to0$ 的归一化极限和 $\eta=1$ 的曲线，
+实线为 $B$，虚线为 $F$；后者在 $90^\circ$ 处降到零，
+故其对数趋于 $-\infty$。
+\pyfig[\linewidth]{homework/量子力学/griffiths/figures/第10章-散射-fig03.pdf}{库仑散射的交换干涉。保留角度相关的库仑相位，三重态费米子在直角方向的振幅严格相消。}
+当 $\eta\to0$ 且角度固定在 $(0,\pi)$ 内时,
+上式化为 $D_{B,F}/C^2=(s^{-2}\pm c^{-2})^2$。
+此极限下归一化玻色子截面 $D_B/C^2$ 在 $90^\circ$ 处取最小值 $16$。
 
-两个全同无自旋玻色子的总波函数在粒子交换下必须完全对称。在质心系中,交换两个粒子等价于将相对坐标 $\mathbf r$ 变换为 $-\mathbf r$。因此相对运动波函数必须满足
-\[
-\psi(-\mathbf r)=\psi(\mathbf r),
-\]
-即 $\psi(\mathbf r)$ 是 $\mathbf r$ 的偶函数。
-
-\paragraph{(b) 玻色子散射振幅}
-
-在质心系中,散射波函数的渐近形式为
-\[
-\psi(\mathbf r)\sim \ee^{\ii kz}+f(\theta){\ee^{\ii kr}\over r}.
-\]
-对于全同粒子,检测到粒子出现在角度 $\theta$ 有两种不可区分的途径:一种是入射粒子偏转 $\theta$ 角,另一种是入射粒子偏转 $\pi-\theta$ 角(此时原本另一粒子出现在 $\theta$ 方向)。由于粒子全同,两种途径的振幅必须相加:
-\[
-\psi_{\text{sym}}(\mathbf r)\sim \ee^{\ii kz}+\ee^{-\ii kz}+[f(\theta)+f(\pi-\theta)]{\ee^{\ii kr}\over r}.
-\]
-因此对称化后的玻色子散射振幅为
-\[
-\boxed{f_B(\theta)=f(\theta)+f(\pi-\theta).}
-\]
-
-\paragraph{(c) 奇分波为零}
-
-将分波展开代入:
-\[
-f_B(\theta)={1\over k}\sum_{\ell=0}^{\infty}(2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell\bigl[P_\ell(\cos\theta)+P_\ell(-\cos\theta)\bigr].
-\]
-利用 $P_\ell(-x)=(-1)^\ell P_\ell(x)$,有
-\[
-P_\ell(\cos\theta)+P_\ell(-\cos\theta)=[1+(-1)^\ell]P_\ell(\cos\theta).
-\]
-当 $\ell$ 为奇数时 $1+(-1)^\ell=0$,相应分波在 $f_B$ 中消失。故玻色子散射只保留 $\ell$ 为偶数的分波。
-
-\paragraph{(d) 费米子三重态}
-
-全同费米子的总波函数在交换下必须反对称。对于自旋三重态(自旋 $S=1$),自旋部分对称,因此空间波函数必须反对称:
-\[
-\psi(-\mathbf r)=-\psi(\mathbf r).
-\]
-这导致散射振幅为
-\[
-\boxed{f_F(\theta)=f(\theta)-f(\pi-\theta).}
-\]
-分波展开中,只有 $\ell$ 为奇数的分波贡献($1-(-1)^\ell=2$ 当 $\ell$ 奇数,$0$ 当 $\ell$ 偶数)。
-
-\paragraph{(e) 费米子振幅在 $\pi/2$ 为零}
-
-在 $\theta=\pi/2$ 时,$\pi-\theta=\pi/2$,因此
-\[
-f_F(\pi/2)=f(\pi/2)-f(\pi/2)=0.
-\]
-这独立于势的具体形式,是全同费米子散射的普遍结论。
-
-\paragraph{(f) 卢瑟福散射的截面图}
-
-对于卢瑟福散射(库仑势),精确的散射振幅为
-\[
-f(\theta)\propto\csc^2{\theta\over2},
-\]
-代入对称化和反对称化公式:
-\[
-D_B=|f(\theta)+f(\pi-\theta)|^2\sim\left|\csc^2{\theta\over2}+\sec^2{\theta\over2}\right|^2,
-\]
-\[
-D_F=|f(\theta)-f(\pi-\theta)|^2\sim\left|\csc^2{\theta\over2}-\sec^2{\theta\over2}\right|^2.
-\]
-具体地:
-\[
-\boxed{D_B\propto\left({1\over\sin^2(\theta/2)}+{1\over\cos^2(\theta/2)}\right)^2,
-\qquad
-D_F\propto\left({1\over\sin^2(\theta/2)}-{1\over\cos^2(\theta/2)}\right)^2.}
-\]
-
-在半对数坐标中($\log D$ vs $\theta$),玻色子曲线在 $\theta=90^\circ$ 处有极大值(增强),费米子曲线在 $\theta=90^\circ$ 处为零。小角度和大角度时两者趋于一致,因为 $\csc^2(\theta/2)$ 和 $\sec^2(\theta/2)$ 中一个主导另一个。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{20\baselineskip}\fi
 \begin{question}
-重做习题 10.5,但这次用势阱代替势垒($V_0\to -V_0$)。在 (c) 部分的位置,取 $\sqrt{2mV_0}\,a/\hbar=10$,绘制作为 $ka$(从 0 到 20)的函数的相移图。
+$x$ 为位置；$A,B$ 为入射、反射波的复振幅，$\psi$ 为波函数，$R=|B/A|^2$ 为反射概率流比例。相移 $\delta$ 按题给振幅比定义，仅在模 $\pi$ 意义下有物理区别。
+质量为 $m>0$、能量为 $E>0$ 的粒子从左入射，势为
+\[
+V(x)=\begin{cases}0,&x<-a,\\-V_0,&-a\le x\le0,\\\infty,&x>0,\end{cases}
+\qquad V_0,a>0.
+\]
+\begin{enumerate}
+\item 设入射波为 $A\ee^{\ii kx}$，$k=\sqrt{2mE}/\hbar$，求反射波。
+\item 证明反射率等于 $1$。
+\item 定义 $B/A=-\ee^{2\ii\delta}$。取 $\sqrt{2mV_0}\,a/\hbar=10$，绘制 $0\le ka\le20$ 范围内相移的连续分支，并取 $\delta(0)=0$。
+\end{enumerate}
 \begin{solution}
-将习题 10.5 中的势垒改为势阱:
+\begin{enumerate}
+\item 记
+$k=\sqrt{2mE}/\hbar$、$q=\sqrt{2m(E+V_0)}/\hbar$。
+在 $x<-a$ 写 $\psi=A\ee^{\ii kx}+B\ee^{-\ii kx}$,
+以 $C_1$ 为阱内常数振幅，由硬墙条件 $\psi(0)=0$ 写为 $\psi=C_1\sin qx$。
+在 $x=-a$ 匹配得
 \[
-V(x)=\begin{cases}
-0,&x<-a,\\
--V_0,&-a\le x\le 0,\\
-\infty,&x>0.
-\end{cases}
+ \begin{aligned}
+ A\ee^{-\ii ka}+B\ee^{\ii ka}&=-C_1\sin qa,\\
+ \ii k(A\ee^{-\ii ka}-B\ee^{\ii ka})&=C_1q\cos qa.
+ \end{aligned}
+\]
+故反射波为
+\[
+ \boxed{\psi_{\mathrm{ref}}(x)=
+ -A\ee^{-2\ii ka}
+ \frac{q\cos qa+\ii k\sin qa}{q\cos qa-\ii k\sin qa}
+ \,\ee^{-\ii kx}}.
 \]
 
-阱内的波矢变为
+\item 分式分子、分母互为复共轭,故
+$|B|=|A|$,反射率 $\boxed{R=1}$。
+\item 令 $X=ka$、$Y=qa=\sqrt{X^2+100}$,有
 \[
-q={\sqrt{2m(E+V_0)}\over\hbar}.
+ \boxed{\ee^{2\ii\delta(X)}
+ =\ee^{-2\ii X}
+ \frac{Y\cos Y+\ii X\sin Y}{Y\cos Y-\ii X\sin Y}}.
 \]
-注意当 $E<V_0$ 时 $q$ 仍为实数(与势垒情形的区别在于此处 $V_0$ 前为负号)。当 $E=0$ 时 $q=\sqrt{2mV_0}/\hbar$ 为非零常数。
-
-由硬墙条件 $\psi_{II}(0)=0$,阱内波函数为
-\[
-\psi_{II}(x)=C\sin(qx).
-\]
-
-左侧区域 $(x<-a)$:
-\[
-\psi_I(x)=A\ee^{\ii kx}+B\ee^{-\ii kx},\quad k={\sqrt{2mE}\over\hbar}.
-\]
-
-在 $x=-a$ 处波函数及其导数连续:
-\[
-A\ee^{-\ii ka}+B\ee^{\ii ka}=C\sin(-qa)=-C\sin(qa),
-\]
-\[
-\ii k(A\ee^{-\ii ka}-B\ee^{\ii ka})=Cq\cos(qa).
-\]
-
-两式相除消去 $C$:
-\[
-{\ii k(A\ee^{-\ii ka}-B\ee^{\ii ka})\over A\ee^{-\ii ka}+B\ee^{\ii ka}}={q\cos(qa)\over-\sin(qa)}=-q\cot(qa).
-\]
-
-解得反射振幅:
-\[
-{B\over A}=\ee^{-2\ii ka}{\ii k+q\cot(qa)\over\ii k-q\cot(qa)}.
-\]
-
-相移 $\delta$ 由 $B/A=-\ee^{2\ii\delta}$ 定义,即
-\[
-\ee^{2\ii\delta}=-{B\over A}=-\ee^{-2\ii ka}{\ii k+q\cot(qa)\over\ii k-q\cot(qa)}.
-\]
-
-取 $\sqrt{2mV_0}a/\hbar=10$,则
-\[
-qa=\sqrt{(ka)^2+10^2}.
-\]
-注意此值与势垒情形的区别:势垒时 $qa=\sqrt{(ka)^2-10^2}$(当 $ka>10$ 时为实数,$ka<10$ 时为虚数需换为双曲函数);势阱时 $qa$ 始终为实数且 $\ge10$。
-
-相移 $\delta$ 作为 $ka$ 的函数由数值计算给出。主要特征:
-\begin{itemize}
-\item 当 $q a$ 接近 $(n+1/2)\pi$($n$ 整数)时,$\cot(qa)\to0$,反射振幅的相位快速变化 $\pi$,对应准束缚态共振。
-\item 对于 $\sqrt{2mV_0}a/\hbar=10$,共振发生在
-\[
-qa=\sqrt{(ka)^2+10^2}\approx {(2n+1)\pi\over2},\quad n=0,1,2,\ldots
-\]
-最低共振位于 $qa\approx\pi/2\approx1.57$,但 $qa\ge10$,所以第一个共振对应 $qa\approx 3\pi/2\approx4.71$,然而 $qa\ge10$,实际第一个共振发生在 $qa\approx 10.21\approx13\pi/4$,对应 $ka\approx\sqrt{(10.21)^2-10^2}\approx2.06$。之后的共振按 $qa\approx (2n+1)\pi/2$ 依次出现。
-\end{itemize}
-
-在作图时,以 $ka$ 为横轴(0 到 20),$\delta$ 为纵轴。$\delta$ 在共振能量处快速上升约 $\pi$,背景上呈缓慢下降趋势。具体数值计算可使用如下参数化:
-\[
-\delta(ka)={1\over2}\arg\left[-\ee^{-2\ii ka}{\ii k+q\cot(qa)\over\ii k-q\cot(qa)}\right],
-\]
-其中 $\arg$ 取主值以保证 $\delta$ 连续。
+作图时将右端的相角连续展开后除以 $2$,并以
+$\delta(0)=0$ 选择一个连续分支,得到下图。
+\pyfig[0.80\linewidth]{homework/量子力学/griffiths/figures/第10章-散射-fig04.pdf}{硬墙前方阱的连续相移分支，取 $\sqrt{2mV_0}\,a/\hbar=10$ 与 $\delta(0)=0$。}
+相移只在模 $\pi$ 意义下决定反射振幅,整条曲线加整数倍 $\pi$
+不改变物理结果。直接逐点取主值相角会造成虚假的跳跃。
+对满足 $(n+1/2)\pi>10$ 的整数 $n$，在 $Y=(n+\tfrac{1}{2})\pi$ 处，有
+$\delta+X=\pi/2\pmod\pi$,图线连续通过;
+第一个这样的点是 $Y=7\pi/2$,即 $X\simeq4.572$。
+\end{enumerate}
 \end{solution}
 \end{question}

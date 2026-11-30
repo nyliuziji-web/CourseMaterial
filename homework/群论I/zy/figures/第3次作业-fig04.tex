@@ -1,0 +1,37 @@
+\documentclass[border=5pt]{standalone}
+\def\CourseFigureStandalone{1}
+\input{../../../../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  \path[use as bounding box] (-.75,-3.45) rectangle (9.60,3.55);
+  \newcommand{\birdbody}{%
+    \draw[fill=black!8,draw=black!75,line width=.65pt]
+      (-.41,-.08) .. controls (-.19,.09) and (-.10,.09) .. (.12,.05)
+      .. controls (.31,.20) and (.49,.16) .. (.55,.06)
+      .. controls (.44,-.015) and (.35,-.04) .. (.23,-.06)
+      .. controls (.12,-.14) and (-.13,-.15) .. (-.36,-.18)
+      -- (-.61,-.38) -- (-.47,-.12) -- (-.68,.07) -- cycle;
+    \draw[black!70,line width=.55pt] (-.11,.04) .. controls (-.09,.45) and (.16,.32) .. (.22,-.015);
+    \fill (.40,.078) circle (.027);
+    \draw[black!70,line width=.60pt] (-.18,-.12)--(-.20,-.33);
+  }
+  % four staggered rows to display 2D periodicity
+  \foreach \j in {0,1,2,3} {
+    \begin{scope}[shift={(
+      \j*2.3,2.10)}] \birdbody \end{scope}
+    \begin{scope}[shift={(
+      \j*2.3+1.15,0.70)}] \begin{scope}[yscale=-1] \birdbody \end{scope}\end{scope}
+    \begin{scope}[shift={(
+      \j*2.3,-0.70)}] \birdbody \end{scope}
+    \begin{scope}[shift={(
+      \j*2.3+1.15,-2.10)}] \begin{scope}[yscale=-1] \birdbody \end{scope}\end{scope}
+  }
+  \draw[CourseBlue,dashed,line width=.85pt] (-.68,0)--(9.42,0);
+  \node[font=\FigureFont,fill=none,inner sep=1pt,anchor=south west] at (-.64,2.95)
+      {$g=\{m_y\mid \frac{a}{2}\hat{\mathbf{x}}\}$};
+  \draw[->,CourseBlue,line width=.95pt] (4.0,2.98)--(5.15,2.98)
+      node[midway,above=3pt,font=\FigureFont,fill=none,inner sep=.8pt] {$a/2$};
+  \draw[<->,black!55] (6.98,-2.72)--(9.28,-2.72)
+      node[midway,below=3pt,fill=none,font=\FigureFont,inner sep=1pt] {$a$};
+\end{tikzpicture}
+\end{document}

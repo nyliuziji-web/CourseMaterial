@@ -1,0 +1,462 @@
+\heading{电动力学-zsh-模拟题2-期末}
+
+\begin{question}
+$t$ 为实验室时间，$x(t)$ 为粒子位置，点表示时间导数；$\langle\cdot\rangle$ 表示周期平均。
+非相对论带电粒子质量 $m>0$、电荷 $q\ne0$，沿 $x$ 方向作光滑运动，速度远小于 $c$。
+在经典点电荷阿布拉罕—洛伦兹\emph{近似模型}下，自力和瞬时拉莫尔辐射功率分别写为
+\[
+F_{\mathrm{AL}}=m\tau\dddot x,\qquad
+P_{\mathrm{rad}}=m\tau\ddot x^2,\qquad
+\tau=\frac{q^2}{6\pi\epsilon_0mc^3}.
+\]
+\begin{enumerate}
+\item 证明辐射反作用瞬时做功率 $F_{\mathrm{AL}}\dot x$ 与 $-P_{\mathrm{rad}}$ 相差一个全时间导数，
+指出储存在近场中的肖特项。
+\item 若 $x(t)=A\cos\omega t$ 为外部维持的谐振动，$A,\omega>0$，计算 $\langle F_{\mathrm{AL}}\dot x\rangle$
+与 $\langle P_{\mathrm{rad}}\rangle$，说明能量平衡。
+\item 在无外力时考察 $m\ddot x=F_{\mathrm{AL}}$ 的非物理解，
+说明为何实际应用需要谨慎选择物理解及 $\omega\tau\ll1$ 的范围。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+由乘积求导，
+\[
+ \dddot x\dot x=\frac{\dd}{\dd t}(\ddot x\dot x)-\ddot x^2,
+\]
+所以
+\[
+ \boxed{F_{\mathrm{AL}}\dot x=-P_{\mathrm{rad}}
+   +\frac{\dd}{\dd t}(m\tau\ddot x\dot x)} .
+\]
+定义有限的近场肖特能量项
+\[
+ \boxed{E_S=-m\tau\ddot x\dot x} .
+\]
+将运动方程乘以 $\dot x$，得到
+$K=m\dot x^2/2$ 为动能，$F_{\mathrm{ext}}$ 为外力，则 $\dd(K+E_S)/\dd t=F_{\mathrm{ext}}\dot x-P_{\mathrm{rad}}$。
+$E_S$ 可正可负，表示近场与粒子之间可逆交换的能量项，
+不能将它理解为包含全部点电荷发散自能的正定储能。
+
+\item
+$x=A\cos\omega t$ 时，$\dot x=-A\omega\sin\omega t$、
+$\ddot x=-A\omega^2\cos\omega t$、$\dddot x=A\omega^3\sin\omega t$，故
+\[
+ \boxed{\langle F_{\mathrm{AL}}\dot x\rangle=-\frac{1}{2}m\tau A^2\omega^4,
+ \qquad\langle P_{\mathrm{rad}}\rangle=\frac{1}{2}m\tau A^2\omega^4
+ =\frac{q^2A^2\omega^4}{12\pi\epsilon_0c^3}} .
+\]
+周期运动中 $\langle\dot K\rangle=\langle\dot E_S\rangle=0$，
+外力的平均输入功率等于平均辐射功率。
+
+\item
+无外力时令 $a=\ddot x$，有 $\dot a=a/\tau$，故
+\[
+ a=C\ee^{t/\tau},\qquad
+ x=x_0+v_0t+C\tau^2(\ee^{t/\tau}-1-t/\tau),
+\]
+其中 $x_0=x(0)$、$v_0=\dot x(0)$、$C=\ddot x(0)$。$C\ne0$ 给出无外力却指数增长的自加速分支，
+最终也破坏非相对论条件；物理的自由运动支为 $C=0$。
+
+三阶近似方程引入了额外分支，不能任意指定加速度初值后都视为物理解。
+例如外力在未来消失时，运动方程给出
+\[
+\frac{\dd}{\dd t}\bigl(\ee^{-t/\tau}a(t)\bigr)
+=-\frac{\ee^{-t/\tau}}{m\tau}F_{\mathrm{ext}}(t).
+\]
+从 $t$ 积分到无穷远，并令未来无指数增长项，便得
+\[
+ a(t)=\frac{1}{m\tau}\int_t^\infty\ee^{-(s-t)/\tau}F_{\mathrm{ext}}(s)\dd s .
+\]
+它显示直接施加未来无自加速条件还可能引入预加速，因而不能仅靠这一条件
+就把点电荷模型当作任意尺度下完备的动力学。
+在外力缓慢变化时，将 $s=t+u$，用
+$F_{\mathrm{ext}}(t+u)=F_{\mathrm{ext}}(t)+u\dot F_{\mathrm{ext}}(t)+O(u^2)$，
+以及 $\int_0^\infty\ee^{-u/\tau}\dd u=\tau$、
+$\int_0^\infty u\ee^{-u/\tau}\dd u=\tau^2$，可降阶为
+$m\ddot x=F_{\mathrm{ext}}+\tau\,\dd F_{\mathrm{ext}}/\dd t+O(\tau^2)$，
+右端按零阶运动求值，只保留受控的微扰解。
+对谐运动，要求 $\omega\tau\ll1$ 且 $A\omega\ll c$；前者使每周期损耗相对于
+振动能量为小量。超出这一范围时，不能将阿布拉罕—洛伦兹近似的所有解继续作物理解。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取复表达式的实部；$\omega_p$ 为金属的等离子体角频率，$k_x$ 为实的界面波数。
+位于 $z=0$ 的平面分开两种非磁介质：上方 $z>0$ 是相对介电常数 $\varepsilon_d>0$ 的均匀无耗介质，
+下方是理想无耗德鲁德金属，相对介电函数 $\varepsilon_m(\omega)=1-\omega_p^2/\omega^2$
+（$\omega_p>0$、$\omega>0$）。寻求沿 $x$ 方向传播、远离界面在两侧指数衰减的 TM 表面本征波，
+时空因子取 $\ee^{\ii k_xx-\ii\omega t}$，波数 $k_0=\omega/c$。
+\begin{enumerate}
+\item 写出横向磁场在两侧的衰减形式及 $\kappa_{d,m}$，
+从无自由表面电流的边界条件推导 TM 表面模方程。
+\item 推出表面等离激元的 $k_x(\omega)$ 关系并给出存在束缚无耗模式的频率范围。
+\item 求大 $|k_x|$ 极限的界面本征频率，说明表面本征波与三维自由平面波的区别，并判断频率上界是否限制该线性模式的总能量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+省略公共因子 $\ee^{\ii k_xx-\ii\omega t}$，TM 模可写为
+\[
+ H_{y,d}=H_0\ee^{-\kappa_dz}\quad(z>0),\qquad
+ H_{y,m}=H_0\ee^{\kappa_mz}\quad(z<0),
+\]
+\[
+ \boxed{\kappa_j=\sqrt{k_x^2-\varepsilon_jk_0^2}>0\quad(j=d,m)} .
+\]
+无外加自由表面电流给出 $H_y$ 连续，故两侧在界面处幅度相同。
+由 $\nabla\times\mathbf{H}=-\ii\omega\epsilon_0\varepsilon_j\mathbf{E}$，
+\[
+ E_x=\frac{\partial_zH_y}{\ii\omega\epsilon_0\varepsilon_j} .
+\]
+切向电场连续于是给出未平方的模式方程
+\[
+ \boxed{\frac{\kappa_d}{\varepsilon_d}+\frac{\kappa_m}{\varepsilon_m}=0} .
+\]
+
+\item
+模式方程中 $\kappa_d,\kappa_m,\varepsilon_d$ 都为正，
+先可知 $\varepsilon_m<0$。由 $\varepsilon_m\kappa_d=-\varepsilon_d\kappa_m$ 平方并代入两衰减常数，得
+\[
+(\varepsilon_m^2-\varepsilon_d^2)k_x^2
+=\varepsilon_d\varepsilon_m(\varepsilon_m-\varepsilon_d)k_0^2.
+\]
+因 $\varepsilon_m<0<\varepsilon_d$，可约去 $\varepsilon_m-\varepsilon_d$，得到
+\[
+ \boxed{k_x^2=\frac{\omega^2}{c^2}
+  \frac{\varepsilon_d\varepsilon_m(\omega)}{\varepsilon_d+\varepsilon_m(\omega)}} .
+\]
+再代回衰减常数，
+\[
+ \kappa_d^2=-\frac{\varepsilon_d^2k_0^2}{\varepsilon_d+\varepsilon_m},\qquad
+ \kappa_m^2=-\frac{\varepsilon_m^2k_0^2}{\varepsilon_d+\varepsilon_m} .
+\]
+两者均须为正，所以 $\varepsilon_m< -\varepsilon_d$；
+在此范围内取正平方根确实满足未平方的模式方程，不包含伪根。
+代入德鲁德函数，
+\[
+ \boxed{0<\omega<\omega_{\mathrm{sp}},\qquad
+   \omega_{\mathrm{sp}}=\frac{\omega_p}{\sqrt{1+\varepsilon_d}}} .
+\]
+对应的 $k_x$ 可取正、负两支，表示沿界面的两个传播方向。
+
+\item
+当 $|k_x|\to\infty$，分母 $\varepsilon_d+\varepsilon_m\to0^-$，故
+\[
+ \boxed{\omega\to\omega_{\mathrm{sp}}^{-}},\qquad
+ \kappa_d,\kappa_m\sim|k_x| .
+\]
+场局域在厚度约为 $1/|k_x|$ 的界面邻域。
+它的频率、平行波数和法向衰减由界面边界条件共同约束，
+不是在三维均匀介质中具有实波矢的自由平面波；
+能流可沿界面传播，却不向两侧无穷远辐射。
+频率在此分支上受 $\omega_{\mathrm{sp}}$ 限制；在固定归一化面积下，模式能量与 $|H_0|^2$ 成正比，因此频率上界不限制线性模式的能量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\omega>0$ 为角频率，$\mathbf{k}$ 为波矢，$k=|\mathbf{k}|$；$\delta$ 是按频率积分归一化的狄拉克分布。
+非相对论电子以恒定速度 $v\ll c$ 穿越一均匀、各向同性、无耗的无限介质。在所讨论的频段，折射率为近似不随频率变化的正实数 $n$。粒子速度由外部维持，忽略轨迹的能量损失修正。
+\begin{enumerate}
+\item 用相位匹配 $\omega=\mathbf{k}\cdot\mathbf{v}$ 与介质色散推导切伦科夫角及阈值。
+\item 指出为何无限均匀真空中无此机制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+沿轨迹 $\mathbf{r}=\mathbf{v}t$ 的相位因子为
+$\ee^{\ii(\omega-\mathbf{k}\cdot\mathbf{v})t}$。
+无限匀速轨迹的时间傅里叶积分给出
+$2\pi\delta(\omega-\mathbf{k}\cdot\mathbf{v})$，所以相位匹配要求
+\[
+ \omega=kv\cos\theta_C .
+\]
+介质色散为 $k=n\omega/c$，对 $\omega>0$ 可约去频率，得到
+\[
+ \boxed{\cos\theta_C=\frac{c}{nv}} .
+\]
+$\theta_C$ 是波矢与粒子速度的夹角。有非零锥角的辐射要求
+\[
+ \boxed{v>c/n} .
+\]
+在等号处锥角为零，横向辐射耦合也趋零，故应使用严格不等式。
+题设又要求 $v\ll c$，要同时满足阈值，必须有足够大的折射率
+$n>c/v\gg1$。
+
+\item
+真空 $n=1$，而有质量电子总有 $v<c$，所以
+$\omega-\mathbf{k}\cdot\mathbf{v}=\omega[1-(v/c)\cos\theta]>0$
+对所有 $\omega>0$、所有方向都成立，不可能相位匹配。
+因此无限均匀真空中的匀速电子没有切伦科夫辐射。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\gamma=(1-v^2/c^2)^{-1/2}$。
+设沿 $x$ 方向传播的真空平面波
+$\mathbf{E}=E_0\cos(kx-\omega t)\hat{\mathbf{y}}$，$E_0\ne0$、$\omega=ck>0$，不存在另加的静态场。
+\begin{enumerate}
+\item 求磁场 $\mathbf{B}$ 与四维电磁不变量 $E^2-c^2B^2$、$\mathbf{E}\cdot\mathbf{B}$。
+\item 对沿 $x$ 以速度 $v\hat{\mathbf{x}}$（$|v|<c$）运动的惯性观察者，使用洛伦兹场变换求 $E'_y,B'_z$，并验证相位不变。
+\item 解释为何不存在有限速度参考系使整束平面波磁场消失。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+设 $B_z=B_0\cos(kx-\omega t)$。法拉第定律给出
+\[
+ \partial_xE_y=-kE_0\sin(kx-\omega t)
+   =-\partial_tB_z=-\omega B_0\sin(kx-\omega t),
+\]
+所以
+\[
+ \boxed{\mathbf{B}=\frac{E_0}{c}\cos(kx-\omega t)\hat{\mathbf{z}},\qquad
+ E^2-c^2B^2=0,\qquad \mathbf{E}\cdot\mathbf{B}=0} .
+\]
+
+\item
+$S'$ 相对 $S$ 以 $v\hat{\mathbf{x}}$ 运动时，
+\[
+ \boxed{E'_y=\gamma(E_y-vB_z)=\gamma(1-v/c)E_y,\qquad
+ B'_z=\gamma(B_z-vE_y/c^2)=\gamma(1-v/c)B_z} .
+\]
+用 $x=\gamma(x'+vt')$、$t=\gamma(t'+vx'/c^2)$ 代入相位，得到
+\[
+ kx-\omega t=k'x'-\omega't',\quad
+ k'=\gamma(k-v\omega/c^2),\quad \omega'=\gamma(\omega-vk) .
+\]
+因此
+\[
+ \omega'=\omega\sqrt{\frac{1-v/c}{1+v/c}},\qquad k'=\omega'/c,
+\]
+场振幅与频率具有相同的纵向多普勒因子，且仍有 $E'_y=cB'_z$。
+
+\item
+对 $|v|<c$，$\gamma(1-v/c)>0$，所以沿传播方向的有限洛伦兹推进不能消去非零波幅。
+更一般地，若任意惯性系有 $\mathbf{B}'=0$，不变量为零迫使 $\mathbf{E}'=0$；
+洛伦兹张量变换可逆，这又迫使原事件的场为零。
+因此对 $E_0\ne0$ 的整列平面波，不存在使磁场处处消失的惯性系。
+在波的节点处两场本来就同时为零，这不等于整列波被消去。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+复场取时间因子 $\ee^{-\ii\omega t}$ 的实部；$\alpha$ 的单位为 $\mathrm{C\,m^2/V}$，$r=|\mathbf{r}|$、$\mathbf{n}=\mathbf{r}/r$，$k=\omega/c$，$i,j$ 是求和的空间指标。
+真空中一对束缚电荷 $\pm q$ 的非相对论运动形成微小电偶极，源的典型尺寸为 $d>0$。
+一束角频率 $\omega>0$、非零振幅的单色平面电磁波驱动它振荡；真空波长 $\lambda=2\pi c/\omega$ 满足 $d\ll\lambda$，因此入射场在源尺度内可视为均匀。
+其线性响应由复标量极化率 $\alpha(\omega)$ 描述。
+\begin{enumerate}
+\item 以极化率 $\alpha(\omega)$ 表示感生偶极 $\mathbf{p}=\alpha\mathbf{E}$，推导总散射截面。
+\item 说明该式的瑞利频率标度来自哪里。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+以复振幅表示感生偶极，$\widetilde{\mathbf{p}}=\alpha(\omega)\widetilde{\mathbf{E}}_{\mathrm{inc}}$。
+在远场 $r\gg\lambda,d$，电偶极推迟势
+$\mathbf{A}=\mu_0\dot{\mathbf{p}}(t-r/c)/(4\pi r)$、
+$\Phi_{\mathrm{rad}}=\mathbf{n}\cdot\dot{\mathbf{p}}(t-r/c)/(4\pi\epsilon_0cr)$
+给出
+\[
+\widetilde{\mathbf{E}}_{\mathrm{rad}}
+=\frac{\omega^2\ee^{\ii kr}}{4\pi\epsilon_0c^2r}
+[\widetilde{\mathbf{p}}-\mathbf{n}(\mathbf{n}\cdot\widetilde{\mathbf{p}})],\qquad
+\widetilde{\mathbf{B}}_{\mathrm{rad}}=\frac{1}{c}\mathbf{n}\times\widetilde{\mathbf{E}}_{\mathrm{rad}}.
+\]
+对 $\langle S_r\rangle=\epsilon_0c|\widetilde{\mathbf{E}}_{\mathrm{rad}}|^2/2$ 积分，
+用 $\int n_in_j\dd\Omega=(4\pi/3)\delta_{ij}$，得角积分为 $8\pi|\widetilde{\mathbf{p}}|^2/3$。故周期平均辐射功率和入射强度为
+\[
+ \langle P_{\mathrm{sca}}\rangle
+  =\frac{\omega^4|\widetilde{\mathbf{p}}|^2}{12\pi\epsilon_0c^3},
+ \qquad I_{\mathrm{inc}}=\frac{1}{2}\epsilon_0c|\widetilde{\mathbf{E}}_{\mathrm{inc}}|^2 .
+\]
+相除得到
+\[
+ \boxed{\sigma_{\mathrm{sca}}=\frac{\omega^4|\alpha(\omega)|^2}{6\pi\epsilon_0^2c^4}
+   =\frac{k^4|\alpha(\omega)|^2}{6\pi\epsilon_0^2}} .
+\]
+若有吸收，该式仍只表示散射截面。
+
+\item
+偶极辐射功率正比于 $|\ddot{\mathbf{p}}|^2$，谐振动的两次求导给出
+$\omega^4|\widetilde{\mathbf{p}}|^2$。
+若所考察频带远离材料共振，且 $|\alpha(\omega)|$ 近似不变，便有
+\[
+ \boxed{\sigma_{\mathrm{sca}}\propto\omega^4\propto\lambda^{-4}} .
+\]
+靠近共振时 $\alpha$ 的频率依赖会改变该标度；$kd\ll1$ 不再成立时，还需计入高阶多极矩。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+全空间真空中的局域电荷、电流满足连续性方程，取相容的初始场和物理推迟边界条件，势在空间无穷远适当衰减。在库仑规范下 $\nabla\cdot\mathbf{A}=0$。
+\begin{enumerate}
+\item 从麦克斯韦方程推导标势和横向矢势的方程。
+\item 说明虽然 $\phi$ 的方程在同一时刻呈泊松形式，但可观测的电磁场为什么不违反因果性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+将 $\mathbf{E}=-\nabla\phi-\partial_t\mathbf{A}$、$\mathbf{B}=\nabla\times\mathbf{A}$
+代入高斯定律，并用 $\nabla\cdot\mathbf{A}=0$，得到
+\[
+ \boxed{\nabla^2\phi=-\rho/\epsilon_0} .
+\]
+在无穷远势为零的条件下，
+$\phi(\mathbf{r},t)=\int\rho(\mathbf{r}',t)/(4\pi\epsilon_0|\mathbf{r}-\mathbf{r}'|)\dd V'$。
+再将势直接代入安培—麦克斯韦方程，
+\[
+ -\nabla^2\mathbf{A}=\mu_0\mathbf{J}
+  -c^{-2}\nabla\partial_t\phi-c^{-2}\partial_t^2\mathbf{A} .
+\]
+因此
+\[
+ \boxed{(\nabla^2-c^{-2}\partial_t^2)\mathbf{A}=-\mu_0\mathbf{J}_T,
+ \qquad \mathbf{J}_T=\mathbf{J}-\epsilon_0\nabla\partial_t\phi} .
+\]
+由连续性方程可核验
+$\nabla\cdot\mathbf{J}_T=\nabla\cdot\mathbf{J}+\partial_t\rho=0$，
+所以它是电流的横向部分。该分解在空间上是非局域的，
+$\mathbf{J}_T$ 本身并非只由当地电流瞬时决定。
+
+\item
+势及其纵、横分解不能各自作为局域可观测信号。
+取满足物理推迟边界条件的洛伦茨规范势 $(\phi_L,\mathbf{A}_L)$，
+令 $\chi$ 解空间泊松方程 $\nabla^2\chi=-\nabla\cdot\mathbf{A}_L$，并取与无穷远条件相容的解。
+作变换
+\[
+ \mathbf{A}_C=\mathbf{A}_L+\nabla\chi,\qquad
+ \phi_C=\phi_L-\partial_t\chi .
+\]
+便有 $\nabla\cdot\mathbf{A}_C=0$。由洛伦茨条件 $\nabla\cdot\mathbf{A}_L=-c^{-2}\partial_t\phi_L$ 及
+$(\nabla^2-c^{-2}\partial_t^2)\phi_L=-\rho/\epsilon_0$，又有
+\[
+\nabla^2\phi_C=\nabla^2\phi_L+\partial_t\nabla\cdot\mathbf{A}_L
+=-\rho/\epsilon_0.
+\]
+同一无穷远条件下的泊松解唯一，故它确为第 (a) 问的瞬时标势。
+于是
+\[
+ -\nabla\phi_C-\partial_t\mathbf{A}_C
+   =-\nabla\phi_L-\partial_t\mathbf{A}_L,\qquad
+ \nabla\times\mathbf{A}_C=\nabla\times\mathbf{A}_L .
+\]
+$\chi$ 相关项精确抵消，物理电磁场仍等于由推迟源和自由初始场决定的场。
+因此在相容的初始条件下，源的改变仍只在光锥内产生影响。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+理想金属矩形波导为 $0<x<a,\ 0<y<b$，$a>b>0$，轴向为 $z$。
+中间段 $0<z<L$ 为真空，$L>0$；两端为相对介电常数 $\varepsilon_r>1$ 的无耗非磁介质，
+各界面无自由面电流。
+取 $\ee^{-\ii\omega t}$ 约定，实际场为复场的实部，考虑电场沿 $y$ 的 $\mathrm{TE}_{10}$ 模。
+定义截止波数 $k_c=\pi/a$、真空截止角频率 $\omega_c=ck_c$，
+频率满足 $\omega_c/\sqrt{\varepsilon_r}<\omega<\omega_c$。
+\begin{enumerate}
+\item 从麦克斯韦方程与金属壁条件导出电场
+$E_y=\sin(k_cx)u(z)$ 的方程及对应磁场分量，写出真空段和介质段的纵向波数。
+另求均匀真空波导在 $\omega>\omega_c$ 时的相速度、群速度。
+\item 设左方入射振幅为 $E_{\mathrm{in}}\ne0$，以
+$u/E_{\mathrm{in}}=\ee^{\ii\beta z}+r\ee^{-\ii\beta z}$ 表示左段，
+$u/E_{\mathrm{in}}=t\ee^{\ii\beta(z-L)}$ 表示右段。
+求振幅反射系数 $r$、透射系数 $t$ 及功率透射率 $\mathcal{T}$。
+\item 由坡印廷通量解释纯衰减解与有限截止段解的输能区别，
+核验反射率 $\mathcal{R}$ 与 $\mathcal{T}$ 之和为 $1$。
+\item 讨论 $L\to0$、$L\to\infty$ 极限。
+绘制 $\beta/\kappa=0.5,1,3$ 时 $\mathcal{T}$ 随 $\kappa L$ 的曲线；
+说明这一稳态透射结果为什么不意味着超光速传信。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\varepsilon$ 为所在段的介电常数。
+由 $\nabla\times\mathbf{E}=\ii\omega\mu_0\mathbf{H}$，
+\[
+ H_x=\frac{\ii}{\omega\mu_0}\sin(k_cx)u'(z),\qquad
+ H_z=-\frac{\ii k_c}{\omega\mu_0}\cos(k_cx)u(z),\qquad H_y=0 ,
+\]
+其中撇号为 $\dd/\dd z$。代入
+$\nabla\times\mathbf{H}=-\ii\omega\varepsilon\mathbf{E}$，得到
+\[
+ u''+(\omega^2\mu_0\varepsilon-k_c^2)u=0 .
+\]
+$x=0,a$ 的切向电场为零，$y=0,b$ 处电场为法向，全部金属壁条件满足。
+两端的正向传播常数及真空段的衰减常数为
+\[
+ \beta=\sqrt{\varepsilon_r\omega^2/c^2-k_c^2}>0,\qquad
+ \kappa=\sqrt{k_c^2-\omega^2/c^2}>0 .
+\]
+在均匀真空且 $\omega>\omega_c$ 时，记
+$\beta_v=\sqrt{\omega^2/c^2-k_c^2}$，
+对色散式微分得
+$v_{\mathrm{ph}}=\omega/\beta_v$、$v_g=\dd\omega/\dd\beta_v=c^2\beta_v/\omega$，
+所以 $v_{\mathrm{ph}}v_g=c^2$、$v_g<c<v_{\mathrm{ph}}$。
+
+\item 界面上 $E_y,H_x$ 连续，等价于 $u,u'$ 连续。
+将 $u''=\kappa^2u$ 的指数解在两端取值，得到
+\[
+ \begin{pmatrix}u(L)\\u'(L)\end{pmatrix}
+ =
+ \begin{pmatrix}
+ \cosh\kappa L&\sinh(\kappa L)/\kappa\\
+ \kappa\sinh\kappa L&\cosh\kappa L
+ \end{pmatrix}
+ \begin{pmatrix}u(0)\\u'(0)\end{pmatrix}.
+\]
+逆矩阵的非对角元反号。记 $C=\cosh\kappa L$、$S=\sinh\kappa L$，代入两侧振幅便有
+\[
+ 1+r=(C-\ii\beta S/\kappa)t,\qquad
+ 1-r=(C+\ii\kappa S/\beta)t .
+\]
+相加及相减分别给出
+\[
+ t=\left[C+\ii\frac{\kappa^2-\beta^2}{2\beta\kappa}S\right]^{-1},
+ \qquad
+ r=-\ii\frac{\kappa^2+\beta^2}{2\beta\kappa}S\,t .
+\]
+两端介质相同，所以功率比等于振幅模方比：
+\[
+ \mathcal{T}=|t|^2
+ =\left[1+\frac{(\beta^2+\kappa^2)^2}{4\beta^2\kappa^2}
+                  \sinh^2\kappa L\right]^{-1}.
+\]
+
+\item 截面对 $\sin^2(k_cx)$ 的积分为 $ab/2$，从
+$\langle\mathbf{S}\rangle=\Re(\mathbf{E}\times\mathbf{H}^*)/2$ 得到
+\[
+ \langle P_z\rangle=\frac{ab}{4\omega\mu_0}\Im(u^*u').
+\]
+因为 $u''$ 是 $u$ 的实倍数，
+$\dd\Im(u^*u')/\dd z=\Im(|u'|^2+u^*u'')=0$，每段平均功率守恒。
+纯衰减波 $u=A\ee^{-\kappa z}$ 给出零功率；
+有限段一般需要 $u=A\ee^{\kappa z}+B\ee^{-\kappa z}$，此时
+$\Im(u^*u')=2\kappa\Im(B^*A)$，交叉项可输运功率。
+由上式的 $r,t$，
+\[
+ \mathcal{R}=|r|^2
+ =\frac{(\beta^2+\kappa^2)^2}{4\beta^2\kappa^2}S^2\mathcal{T},
+ \qquad \mathcal{R}+\mathcal{T}=1 .
+\]
+截止不等于耗散；理想金属壁和无耗介质中没有平均焦耳热。
+
+\item 固定 $\beta,\kappa$，$L\to0$ 时 $\mathcal{T}\to1$；
+$L\to\infty$ 时
+\[
+ \mathcal{T}\sim
+ \frac{16\beta^2\kappa^2}{(\beta^2+\kappa^2)^2}\ee^{-2\kappa L}.
+\]
+令 $\chi=\kappa L$、$b_\kappa=\beta/\kappa$，二者均无量纲，代入所得曲线如下。
+\pyfig[0.86\linewidth]{figures/电动力学-zsh-模拟题2-期末-fig01.pdf}{有限截止段的功率透射率；图例标出 $b_\kappa=\beta/\kappa$，横轴 $\chi=\kappa L$。}
+这是持续单色入射建立后的稳态解，不能由透射相位或衰减常数直接读出信号前沿速度。
+均匀真空导波的相速度超过 $c$ 只描述等相位面；脉冲前沿须解有初始条件的麦克斯韦方程，
+其传播不超出光锥。题设的无色散介质描述只在所用频带内适用。
+\end{enumerate}
+\end{solution}
+\end{question}

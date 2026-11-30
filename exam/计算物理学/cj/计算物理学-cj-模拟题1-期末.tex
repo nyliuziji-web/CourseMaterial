@@ -1,0 +1,237 @@
+\heading{计算物理学-cj-模拟题1-期末}
+
+\begin{question}
+含 $N\ge3$ 个自旋 $s_i=\pm1$ 的一维周期链具有能量 $H=-J\sum_{i=1}^Ns_is_{i+1}$，其中 $s_{N+1}=s_1$、$J>0$ 为能量，温度 $T>0$，定义逆温度 $\beta=1/(\kB T)$ 及无量纲耦合 $K=\beta J$。
+\begin{enumerate}
+\item 构造二乘二转移矩阵并求配分函数。
+\item 求最近邻相关函数与平均能量。
+\item 由固定邻居的条件分布推导一次热浴更新。
+\item 由两点相关解释热力学极限中有限温度下不存在自发磁化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按自旋 $+1,-1$ 排列，转移矩阵为
+$V=\left(\begin{smallmatrix}\ee^K&\ee^{-K}\\\ee^{-K}&\ee^K\end{smallmatrix}\right)$。
+将周期构型的权重逐键相乘后求和，得到 $Z_N=\Tr V^N$。对称和反对称归一化向量的本征值为 $\lambda_+=2\cosh K$、$\lambda_-=2\sinh K$，故 $Z_N=\lambda_+^N+\lambda_-^N$。
+\item 求导时每条键给出 $s_is_{i+1}$，平移对称性给
+\[
+ \langle s_is_{i+1}\rangle=\frac{1}{N}\frac{\partial\ln Z_N}{\partial K}
+ =\frac{\lambda_+^N\tanh K+\lambda_-^N\coth K}{\lambda_+^N+\lambda_-^N}.
+\]
+平均能量为上述值乘 $-JN$。
+\item 保持邻居不动时，与 $s_i$ 有关的能量为 $-Js_i(s_{i-1}+s_{i+1})$。因此
+$P(s_i=+1\mid\text{其余})=[1+\ee^{-2K(s_{i-1}+s_{i+1})}]^{-1}$。
+按该条件概率重新赋值，而非必定翻转，可直接保持联合 Boltzmann 分布，因为更新前后对其余自旋的边缘分布不变。
+\item 自旋矩阵 $S=\diag(1,-1)$ 交换转移矩阵的两个本征方向，因此
+\[
+ \langle s_is_{i+r}\rangle=
+ \frac{\lambda_-^r\lambda_+^{N-r}+\lambda_+^r\lambda_-^{N-r}}{\lambda_+^N+\lambda_-^N}.
+\]
+先令 $N\to\infty$ 且固定 $r$，得到 $(\tanh K)^r$。任意有限温度下 $0<\tanh K<1$，再令 $r\to\infty$ 时相关趋零，因此无非零的长程磁化平方；相关长度为 $-1/\ln(\tanh K)$ 个晶格间距。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维粒子速度 $v(t)$ 随时间 $t$ 满足 $\dd v=-\gamma v\dd t+\sqrt{2\gamma \kB T/m}\dd W$，其中阻尼率 $\gamma>0$、质量 $m>0$、温度 $T>0$。$W(t)$ 为标准维纳过程，即不相交时间段的增量独立，长度 $s>0$ 的增量服从均值零、方差 $s$ 的高斯分布。离散时间步长为 $h>0$。
+\begin{enumerate}
+\item 写出 Euler--Maruyama 更新并求其平稳方差及存在条件。
+\item 使用积分因子推导时间步长为 $h$ 的精确随机更新。
+\item 求两种更新的平稳相关函数，并指出数值温度偏差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\theta=\kB T/m$，量纲为速度平方。独立标准 Gaussian 变量为 $\xi_n$，Euler 更新为
+$v_{n+1}=(1-\gamma h)v_n+\sqrt{2\gamma\theta h}\xi_n$。
+若平稳方差为 $S$，独立性给 $S=(1-\gamma h)^2S+2\gamma\theta h$，所以
+$S=\theta/(1-\gamma h/2)$，存在有限吸引平稳分布要求 $0<\gamma h<2$。
+\item 乘 $\ee^{\gamma t}$ 后积分得
+$v(t+h)=\ee^{-\gamma h}v(t)+\sqrt{2\gamma\theta}\int_t^{t+h}\ee^{-\gamma(t+h-s)}\dd W_s$。
+右端随机项为独立于旧速度的 Gaussian 变量，其方差为
+$2\gamma\theta\int_t^{t+h}\ee^{-2\gamma(t+h-s)}\dd s=\theta(1-\ee^{-2\gamma h})$。
+故精确更新为 $v_{n+1}=\ee^{-\gamma h}v_n+\sqrt{\theta(1-\ee^{-2\gamma h})}\xi_n$。
+\item 线性递推反复条件化给 $\langle v_{n+k}v_n\rangle=S a^k$，其中 $a$ 是递推系数。
+精确更新有 $S=\theta,a=\ee^{-\gamma h}$，复现连续相关 $\theta\ee^{-\gamma kh}$。
+Euler 的 $S>\theta$，对应动能温度 $T/(1-\gamma h/2)$；当 $1<\gamma h<2$ 时还出现非物理的交替相关。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维正方格点上有 $N=L^2$ 个 Ising 自旋 $s_i=\pm1$，周期边界，每条最近邻键只计一次。能量为 $H=-J\sum_{\langle ij\rangle}s_is_j-BM$，总磁矩 $M=\mu\sum_i s_i$；$J$ 为能量、$\mu>0$ 为单自旋磁矩，$B$ 为磁感应强度，$L\ge3$ 为每边格点数。体系处于温度 $T>0$ 的正则系综。
+\begin{enumerate}
+\item 推导单点翻转的能量差与 Metropolis 接受率，说明无须重算全能量。
+\item 从配分函数求定场热容和每自旋磁响应的涨落表达式。
+\item 构造由长链测量值估计这些量的流程，解释热化和相关时间的作用。
+\item 说明为何接近相变时独立误差公式失效，并给出可执行的分块误差估计。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 只改变四条相邻键及该点的场能，故
+$\Delta H=2s_i[J\sum_{j\sim i}s_j+\mu B]$。
+对称翻转提议取接受概率 $\min\{1,\ee^{-\beta\Delta H}\}$，$\beta=(\kB T)^{-1}$。拒绝时状态不变；接受时更新局部自旋、总能量 $H\gets H+\Delta H$ 和总磁矩 $M\gets M-2\mu s_i^{\mathrm{old}}$。
+\item 配分函数 $Z=\sum_{\{s\}}\ee^{-\beta H}$ 满足 $\langle H\rangle=-\partial_\beta\ln Z$，再求导得 $\partial_\beta\langle H\rangle=-\Var H$。
+因此定 $B$ 的总热容为 $C_B=\Var H/(\kB T^2)$。
+又因 $-\partial H/\partial B=M$，有 $\partial_B\langle M\rangle=\beta\Var M$，故每自旋响应
+$\chi_B=N^{-1}\partial_B\langle M\rangle=\Var M/(N\kB T)$，其单位为磁矩每 tesla。
+\item 先从不同初态热化并比较能量、磁矩分布，再记录 $H,M,H^2,M^2$ 的平稳序列。
+将样本矩代入上述涨落公式，但对相关序列不能把记录数等同于独立样本数。热化去除初态偏置；在测量段增加间隔或分块只能控制相关误差，不能代替热化。
+\item 设每块含 $b$ 次记录，共 $K$ 块，增大 $b$ 直到块间相关可忽略且误差出现稳定平台。
+对非线性涨落估计可使用删除一块的估计值 $\widehat C_{(-k)}$，并以
+\[
+ \widehat{\Var}(\widehat C)=\frac{K-1}{K}\sum_{k=1}^K
+ (\widehat C_{(-k)}-\overline C_{(-)})^2
+\]
+估计方差；$\chi_B$ 同理。若 $K$ 太少，需延长模拟，不能仅增大块长。临界慢化使有效独立样本量明显下降。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+观测向量 $\mathbf{y}\in\mathbb{R}^n$ 服从均值零、协方差 $C(\vartheta)=K(\vartheta)+\sigma^2I_n$ 的 Gaussian 分布。$C$ 正定且对超参数 $\vartheta$ 可微；$K_{ij}=A^2\exp[-(x_i-x_j)^2/(2\ell^2)]$，$A,\ell,\sigma>0$。
+\begin{enumerate}
+\item 从归一化密度写出对数边缘似然。
+\item 推导任意超参数的梯度，写明矩阵求导来源。
+\item 给出不显式求逆的求值流程，并说明用对数参数优化的作用。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\mathcal{L}$ 为对数密度，则
+\[
+ \mathcal{L}=-\tfrac{1}{2}\mathbf{y}^{\mathsf T}C^{-1}\mathbf{y}-\tfrac{1}{2}\ln\det C-\tfrac{n}{2}\ln(2\pi).
+\]
+\item 对 $CC^{-1}=I_n$ 求导，得 $\partial_\vartheta C^{-1}=-C^{-1}(\partial_\vartheta C)C^{-1}$。
+由行列式在单位阵附近的展开 $\det(I+\epsilon D)=1+\epsilon\Tr D+O(\epsilon^2)$，得 $\partial_\vartheta\ln\det C=\Tr(C^{-1}\partial_\vartheta C)$。
+记 $\boldsymbol{\alpha}=C^{-1}\mathbf{y}$，便有
+\[
+ \partial_\vartheta\mathcal{L}=\tfrac{1}{2}\Tr
+ [(\boldsymbol{\alpha}\boldsymbol{\alpha}^{\mathsf T}-C^{-1})\partial_\vartheta C].
+\]
+\item 作 Cholesky 分解 $C=RR^{\mathsf T}$，先解 $R\mathbf{z}=\mathbf{y}$，再解 $R^{\mathsf T}\boldsymbol{\alpha}=\mathbf{z}$；二次型为 $\|\mathbf{z}\|^2$，对数行列式为 $2\sum_i\ln R_{ii}$。
+梯度中的迹可通过求解 $CX=\partial_\vartheta C$ 后取 $\Tr X$，不构造逆矩阵。
+改用 $\ln A,\ln\ell,\ln\sigma$ 可保持正参数。相应导数矩阵分别为 $2K$、$K_{ij}(x_i-x_j)^2/\ell^2$、$2\sigma^2I_n$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{32\baselineskip}\fi
+\begin{question}
+一维周期热方程为 $\partial_tu=\kappa\partial_x^2u$，$\kappa>0$ 为扩散率。均匀节点间距为 $h$，节点数为偶数，采用连续分段线性有限元。质量矩阵为 $M$，不含 $\kappa$ 的刚度矩阵为 $K$。
+\begin{enumerate}
+\item 由单元积分构造整体矩阵及半离散方程。
+\item 对 Fourier 节点模求广义衰减率及最大值。
+\item 比较一致质量矩阵与行和集总质量矩阵的显式 Euler 稳定步长。
+\item 推导半离散能量衰减和平均值守恒。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单元形函数为 $1-x/h,x/h$。直接积分得
+$M_e=(h/6)\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$，
+$K_e=h^{-1}\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$。
+装配后 $M_{jj}=2h/3,M_{j,j\pm1}=h/6$，$K_{jj}=2/h,K_{j,j\pm1}=-1/h$；周期指标按节点数取模。上述相邻项按单元贡献累加，若只有两个周期节点，左右邻居重合，同一非对角矩阵元须累加两次。弱式为 $M\dot{\mathbf{u}}+\kappa K\mathbf{u}=0$。
+\item 对 $u_j=\ee^{\ii j\theta}$，质量和刚度的符号分别为 $h(2+\cos\theta)/3$、$4\sin^2(\theta/2)/h$。
+因此
+\[
+ \lambda(\theta)=\frac{12\kappa\sin^2(\theta/2)}{h^2(2+\cos\theta)},\qquad
+ \lambda_{\max}=12\kappa/h^2.
+\]
+最大值在偶数网格的 $\theta=\pi$ 模取得。
+\item Euler 对每个非负衰减率的放大因子为 $1-\lambda\Delta t$，模不超过一要求 $\Delta t\lambda_{\max}\le2$。
+一致质量矩阵因此要求 $\Delta t\le h^2/(6\kappa)$。
+行和集总后 $M_L=hI$，衰减率变为 $4\kappa\sin^2(\theta/2)/h^2$，允许 $\Delta t\le h^2/(2\kappa)$。
+\item 令离散二次能量 $E_h=\mathbf{u}^{\mathsf T}M\mathbf{u}/2$，则
+$\dd E_h/\dd t=-\kappa\mathbf{u}^{\mathsf T}K\mathbf{u}=-\kappa\sum_j(u_{j+1}-u_j)^2/h\le0$。
+因 $\mathbf{1}^{\mathsf T}K=0$，$\mathbf{1}^{\mathsf T}M\mathbf{u}=h\sum_ju_j$ 保持不变，对应空间积分守恒。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+归一化三维波函数 $\phi$ 的 Gross--Pitaevskii 能量泛函为
+\[
+ E[\phi]=\int_{\mathbb{R}^3}\left[\frac{\hbar^2}{2m}|\nabla\phi|^2+\frac{1}{2}m\omega^2r^2|\phi|^2+\frac{g}{2}|\phi|^4\right]\dd^3r,
+ \quad\int|\phi|^2\dd^3r=1.
+\]
+其中 $m>0$ 为粒子质量，$\omega>0$ 为球对称阱的角频率，$r=|\mathbf{r}|$，$g$ 为实耦合常数。取高斯试探态 $\phi_s=(\pi a^2s^2)^{-3/4}\exp[-r^2/(2a^2s^2)]$，$a=\sqrt{\hbar/(m\omega)}$、$s>0$。
+\begin{enumerate}
+\item 逐项计算能量，并定义无量纲耦合参数。
+\item 求吸引相互作用下存在局部极小值的范围及临界宽度。
+\item 区分局部极小值与全局基态，并给出变分态的化学势。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 归一化 Gaussian 的 $\langle r^2\rangle=3a^2s^2/2$，梯度为 $-\mathbf{r}\phi_s/(a^2s^2)$，且
+$\int|\phi_s|^4\dd^3r=[(2\pi)^{3/2}a^3s^3]^{-1}$。
+定义 $\beta=g/[(2\pi)^{3/2}\hbar\omega a^3]$，得到
+\[
+ \frac{E(s)}{\hbar\omega}=\frac{3}{4}(s^2+s^{-2})+\frac{\beta}{2s^3}.
+\]
+\item 驻点条件为 $s^5-s=\beta$。函数 $s^5-s$ 在 $s_c=5^{-1/4}$ 达最小值 $\beta_c=-4/5^{5/4}$。
+因此 $\beta_c<\beta<0$ 时有两个正驻点。在驻点代回二阶导数，得到
+$E''/(\hbar\omega)=(3/2)(5-s^{-4})$，故较大宽度为局部极小值，较小宽度为极大值；$\beta=\beta_c$ 两者合并，$\beta<\beta_c$ 无驻点。
+\item 任意 $\beta<0$ 都有 $E(s)\to-\infty$ 当 $s\to0$，因为负的 $s^{-3}$ 项压过正的 $s^{-2}$ 项。因此局部极小值仅是此接触模型中的亚稳态，不是全局能量下界。
+归一化约束的变分方程为 $[-\hbar^2\nabla^2/(2m)+m\omega^2r^2/2+g|\phi|^2]\phi=\mu\phi$；乘共轭态积分给
+$\mu=E+(g/2)\int|\phi|^4\dd^3r=E+\hbar\omega\beta/(2s^3)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{12\baselineskip}\fi
+\begin{question}
+受限玻尔兹曼机有两个可见变量 $v_1,v_2\in\{0,1\}$ 和一个隐藏变量 $h\in\{0,1\}$。无量纲能量为 $\mathcal{E}=-wh(v_1+v_2)$，联合概率为 $\ee^{-\mathcal{E}}/Z$，$w\in\mathbb{R}$。
+\begin{enumerate}
+\item 枚举隐藏变量求可见边缘分布和配分函数。
+\item 求可见变量的协方差并讨论独立条件。
+\item 求两类条件分布，说明一次分块 Gibbs 更新。
+\item 推导数据对数似然关于 $w$ 的梯度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $a=\ee^w>0$。给定可见构型的未归一化权重为 $1+a^{v_1+v_2}$，故
+$Z=2+2(1+a)+(1+a^2)=4+(1+a)^2$。
+可见边缘概率为 $P(v_1,v_2)=[1+a^{v_1+v_2}]/Z$。
+\item 枚举得 $\langle v_1\rangle=\langle v_2\rangle=(2+a+a^2)/Z$，
+$\langle v_1v_2\rangle=(1+a^2)/Z$。通分化简得到
+\[
+ \Cov(v_1,v_2)=\frac{(a-1)^2}{Z^2}.
+\]
+两个二值变量在此分布中协方差为零即独立，故只在 $w=0$ 时独立。给定 $h$ 时二者始终条件独立，边缘化可产生相关。
+\item $P(h=1\mid\mathbf{v})=[1+\ee^{-w(v_1+v_2)}]^{-1}$，
+$P(v_i=1\mid h)=[1+\ee^{-wh}]^{-1}$。先由当前可见层抽取 $h$，再在给定 $h$ 下独立抽取两个可见变量，构成保持目标联合分布的分块更新。
+\item 对单条数据 $\mathbf{v}$，
+$\partial_w\ln\sum_h\ee^{wh(v_1+v_2)}=(v_1+v_2)\E(h\mid\mathbf{v})$。
+而 $\partial_w\ln Z=\langle h(v_1+v_2)\rangle_{\mathrm{model}}$。
+所以经验平均对数似然的梯度是
+\[
+ \big\langle(v_1+v_2)\E(h\mid\mathbf{v})\big\rangle_{\mathrm{data}}
+ -\langle h(v_1+v_2)\rangle_{\mathrm{model}}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+周期盒 $0\le x<L$ 内质量为 $m>0$ 的粒子满足 $\ii\hbar\partial_t\psi=(T+V)\psi$，$T=-\hbar^2\partial_x^2/(2m)$，$T$ 为动能算符，实势能 $V(x)$ 与时间 $t$ 无关，$\psi(x,t)$ 为波函数。采用均匀网格、离散 Fourier 变换及与网格内积相容的归一化。
+\begin{enumerate}
+\item 写出势能半步、动能整步、势能半步的更新并标明 Fourier 波数。
+\item 证明离散范数保持。
+\item 展开到二阶证明局部误差为三阶，说明全局时间误差阶。
+\item 给出自由粒子情形与实际有势计算的可复现收敛检查。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 网格 $x_j=jL/N$，$j=0,\ldots,N-1$，整数波数按 Fourier 槽排列，$k_n=2\pi n/L$。
+先乘 $\ee^{-\ii V(x_j)\Delta t/(2\hbar)}$，变换到波数空间后乘
+$\ee^{-\ii\hbar k_n^2\Delta t/(2m)}$，逆变换后再乘同一势半步因子。
+即 $S(\Delta t)=\ee^{\Delta t A/2}\ee^{\Delta t B}\ee^{\Delta t A/2}$，其中 $A=-\ii V/\hbar$、$B=-\ii T/\hbar$。
+\item 实势的逐点因子和动能因子的模均为一。单位化 Fourier 矩阵 $F$ 满足 $F^\dagger F=I_N$，因此每个子步都是酉矩阵，其乘积仍酉。
+故网格范数 $h\sum_j|\psi_j|^2$ 保持，$h=L/N$；若使用非单位化 FFT，正逆变换的尺度必须配对，Parseval 恒等式给出相同结论。
+\item 逐个指数展开相乘，常数项为 $I$，一次项为 $\Delta t(A+B)$，二次项为
+$\Delta t^2(A^2+AB+BA+B^2)/2$，与 $\ee^{\Delta t(A+B)}$ 相同。
+有限网格上矩阵有界，故单步差为 $O(\Delta t^3)$，固定总时间累积为 $O(\Delta t^2)$。非对易的三次乘积控制误差；范数守恒并不使相位误差消失。
+\item 当 $V=0$ 时，每个保留 Fourier 模仅乘其精确相位，离散谱模型没有时间离散误差，可用单个模式或多个已知系数作逐点比较。
+有势时先固定足够细网格，比较 $\Delta t,\Delta t/2,\Delta t/4$ 在相同终时的相位一致态差，误差比应趋于四；再固定足够小步长提高 $N$ 检查空间谱截断。
+\end{enumerate}
+\end{solution}
+\end{question}
+

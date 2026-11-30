@@ -1,0 +1,243 @@
+\heading{统计力学-hhq-模拟题2-期中}
+
+\begin{question}
+固定粒子数的简单可压缩均匀系统处于光滑单相区域，温度 $T>0$、体积 $V>0$。压强、内能、熵、焓分别为 $p,U,S,H=U+pV$。定义 $C_V=(\partial U/\partial T)_V$、$C_p=(\partial H/\partial T)_p$，体胀系数 $\alpha=V^{-1}(\partial V/\partial T)_p$、等温压缩系数 $\kappa_T=-V^{-1}(\partial V/\partial p)_T$；取 $C_V,\kappa_T>0$ 且各量有限。
+\begin{enumerate}
+\item 从 $\dd(U-TS)=-S\dd T-p\dd V$ 导出熵的 $(T,V)$ 全微分。
+\item 由上一问推出 $C_p-C_V=TV\alpha^2/\kappa_T$。
+\item 定义 $\kappa_S=-V^{-1}(\partial V/\partial p)_S$，导出 $\kappa_S/\kappa_T=C_V/C_p$。
+\item 推导等焓节流系数 $\mu_J=(\partial T/\partial p)_H$，以 $\alpha$ 表示，并说明降压时的冷却条件。
+\item 若 $\alpha=0$，是否必有 $C_p=C_V$、$\mu_J=0$？
+\item 某条两相共存路径的 $T\dd S/\dd T$ 为负，是否与本题所得 $C_p>0$ 矛盾？说明两个导数的约束差别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 混合偏导相等给出 $S_V|_T=p_T|_V$，而 $S_T|_V=C_V/T$，故
+\[
+\dd S=\frac{C_V}{T}\dd T+\left(\frac{\partial p}{\partial T}\right)_V\dd V.
+\]
+\item 由 $\dd V=V\alpha\dd T-V\kappa_T\dd p$，固定 $V$ 得 $p_T|_V=\alpha/\kappa_T$。在固定 $p$ 的熵微分中，$C_p/T=C_V/T+(\alpha/\kappa_T)V\alpha$，于是 $C_p-C_V=TV\alpha^2/\kappa_T\ge0$。
+\item 等熵时 $T_V|_S=-T\alpha/(C_V\kappa_T)$。代入 $\dd p=p_T|_V\dd T+p_V|_T\dd V$，有
+\[
+\left(\frac{\partial p}{\partial V}\right)_S
+=-\frac{1}{V\kappa_T}-\frac{T\alpha^2}{C_V\kappa_T^2}
+=-\frac{C_p}{VC_V\kappa_T}.
+\]
+取倒数便得所求关系。
+\item 由 $\dd H=T\dd S+V\dd p$，以及 $\dd S=C_p\dd T/T-V\alpha\dd p$，
+\[
+\dd H=C_p\dd T+V(1-T\alpha)\dd p,\qquad
+\mu_J=\frac{V(T\alpha-1)}{C_p}.
+\]
+降压为 $\dd p<0$，冷却要求 $\mu_J>0$，即 $T\alpha>1$。
+\item $\alpha=0$ 时确有 $C_p=C_V$，但 $\mu_J=-V/C_p<0$，一般不为零。
+\item 不矛盾。本题 $C_p=T(\partial S/\partial T)_p$ 是均匀单相在固定压强下的导数；沿两相共存路径，压强及相比例均可变化，$T\dd S/\dd T$ 因而不是该热容，可以为负。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$M+1$ 个有固定编号、相同角频率 $\omega>0$ 的独立经典一维谐振子组成孤立系统，$M\ge2$，总能量为 $E>0$。每个振子的能量 $\epsilon_i\ge0$，相空间测度在积分掉相位角后为 $\dd\epsilon_i/(\hbar\omega)$。使用等能面微正则分布。
+\begin{enumerate}
+\item 计算 $M$ 个振子的能量壳态密度 $g_M(E)$，由此求第一个振子能量 $\epsilon$ 的归一化概率密度。
+\item 求 $\langle\epsilon\rangle$、$\Var\epsilon$，保留有限 $M$ 修正。
+\item 若体积熵定义为 $S=\kB \ln\Omega_{M+1}(E)$，求温度 $T$；取 $M\to\infty$、$T$ 固定，证明能量分布趋于正则指数分布，并给出 $\ln[P(\epsilon)/P(0)]$ 的首个二次修正。
+\item 求两个不同振子能量的协方差，并说明为什么不能在有限孤立系统中把它们视为独立正则样本。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 能量不超过 $E$ 的 $M$ 维正单纯形体积为 $E^M/M!$，可由递推 $\int_0^E(E-u)^{M-1}\dd u/(M-1)!=E^M/M!$ 得到。因此
+\[
+\Omega_M(E)=\frac{E^M}{M!(\hbar\omega)^M},\qquad
+ g_M(E)=\frac{E^{M-1}}{(M-1)!(\hbar\omega)^M}.
+\]
+剩余 $M$ 个振子能量为 $E-\epsilon$，所以
+\[
+P(\epsilon)=\frac{g_M(E-\epsilon)}{\hbar\omega\,g_{M+1}(E)}
+=\frac{M}{E}\left(1-\frac{\epsilon}{E}\right)^{M-1},\qquad 0\le\epsilon\le E,
+\]
+其余处为零。以 $u=\epsilon/E$ 换元，积分 $M\int_0^1(1-u)^{M-1}\dd u=1$。
+\item 分部积分两次可得 $\int_0^1u^r(1-u)^{M-1}\dd u=r!(M-1)!/(M+r)!$，$r=1,2$。于是
+\[
+\langle\epsilon\rangle=\frac{E}{M+1},\quad
+\langle\epsilon^2\rangle=\frac{2E^2}{(M+1)(M+2)},\quad
+\Var\epsilon=\frac{ME^2}{(M+1)^2(M+2)}.
+\]
+\item 体积熵的温度满足 $1/T=(M+1)\kB/E$，即 $E=(M+1)\kB T$。记 $x=\epsilon/(\kB T)$，固定有限 $x$ 时
+\[
+\begin{aligned}
+\ln\frac{P(\epsilon)}{P(0)}
+&=(M-1)\ln\left(1-\frac{x}{M+1}\right)\\
+&=-\frac{M-1}{M+1}x-\frac{M-1}{2(M+1)^2}x^2
++O\!\left(\frac{x^3}{M^2}\right).
+\end{aligned}
+\]
+又 $P(0)=M/[(M+1)\kB T]$，故极限为 $(\kB T)^{-1}\ee^{-x}$。有限浴的二次项为负，反映能量供应受总能量约束；展开要求 $x/(M+1)\ll1$。
+\item 对称性使不同振子的协方差相同，记为 $c$。由总能量无涨落，
+\[
+0=\Var\sum_{i=1}^{M+1}\epsilon_i
+=(M+1)\Var\epsilon+M(M+1)c,
+\]
+所以 $c=-E^2/[(M+1)^2(M+2)]$。一个振子吸收更多能量必使其他振子合计少得能量，因而存在负相关；只有 $M\to\infty$ 的有限子系统极限才恢复独立正则分布。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$N\gg1$ 个质量为 $m>0$ 的不可分辨经典粒子在 $z$ 方向长度为 $L$ 的周期盒内运动，横向 $(x,y)\in\mathbb{R}^2$，势能为 $m\omega_0^2(x^2+y^2)/2$，$\omega_0>0$。系统与温度 $T>0$、绕 $z$ 轴角速度 $\Omega$ 的环境交换能量和角动量，平衡权重为 $\exp[-\beta(H-\Omega J_z)]$，其中 $\beta=(\kB T)^{-1}$、$J_z=\sum_i(x_ip_{yi}-y_ip_{xi})$。忽略相互作用并保持经典稀薄条件。
+\begin{enumerate}
+\item 完成动量平方，求配分函数，并确定其收敛的角速度范围。
+\item 求单粒子平均横向半径平方与平均速度场。
+\item 求总角动量及物理内能 $U=\langle H\rangle$，区分它与 $\langle H-\Omega J_z\rangle$。
+\item 从配分函数推导角动量涨落与角速度响应的关系，计算方差并解释临界角速度附近的发散。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单粒子有效能量可写为
+\[
+\frac{(p_x+m\Omega y)^2+(p_y-m\Omega x)^2+p_z^2}{2m}
++\frac{m}{2}(\omega_0^2-\Omega^2)(x^2+y^2).
+\]
+动量平移的雅可比为一。令 $D=\omega_0^2-\Omega^2$、$\lambda_T=h/\sqrt{2\pi m \kB T}$，横向位置高斯积分为 $2\pi/(\beta mD)$，故
+\[
+q_1=\frac{L}{\lambda_T^3}\frac{2\pi}{\beta mD},\qquad
+Z_N=\frac{q_1^N}{N!},\qquad |\Omega|<\omega_0.
+\]
+$D=0$ 时横向空间体积无限，$D<0$ 时有效势无下界，均无归一化平衡分布。
+\item 两个横向坐标各有方差 $\kB T/(mD)$，所以 $\langle x^2+y^2\rangle=2\kB T/(mD)$。给定位置时，高斯动量的均值为 $\langle p_x\rangle=-m\Omega y$、$\langle p_y\rangle=m\Omega x$、$\langle p_z\rangle=0$，平均速度场为 $\Omega\hat{\mathbf{z}}\times\mathbf{r}$，其中 $\hat{\mathbf{z}}$ 为轴向单位矢量。
+\item 固定 $\beta$ 对 $\Omega$ 求导得
+\[
+\langle J_z\rangle=\frac{1}{\beta}\partial_\Omega\ln Z_N
+=\frac{2N\Omega \kB T}{D}.
+\]
+固定 $\Omega$ 时 $q_1\propto\beta^{-5/2}$，故 $\langle H-\Omega J_z\rangle=5N\kB T/2$。物理能量为
+\[
+U=N\kB T\left(\frac{5}{2}+\frac{2\Omega^2}{D}\right).
+\]
+\item 对归一化概率求导得 $\partial_\Omega P=\beta(J_z-\langle J_z\rangle)P$，因此
+\[
+\Var J_z=\kB T\left(\frac{\partial\langle J_z\rangle}{\partial\Omega}\right)_T
+=2N(\kB T)^2\frac{\omega_0^2+\Omega^2}{D^2}.
+\]
+当 $|\Omega|\uparrow\omega_0$，离心效应抵消横向束缚，半径和转动惯量增大；发散来自无界横向模型的失去束缚，不表示有限容器必有相同奇点。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$N$ 个互不作用的经典磁偶极子大小均为 $\mu>0$，单位为 $\mathrm{J\,T^{-1}}$，置于均匀磁感应强度 $B\ge0$ 中，温度 $T>0$。每个偶极子的方向用极角 $\theta$、方位角 $\varphi$ 描述，能量为 $-\mu B\cos\theta$；角测度取 $\sin\theta\dd\theta\dd\varphi/(4\pi)$，极角范围 $[0,\pi]$、方位角范围 $[0,2\pi)$。偶极子编号固定。
+\begin{enumerate}
+\item 积分求单粒子配分函数，求总磁矩 $\mathcal{M}$。
+\item 求固定 $B$ 的内能和总热容，并给出弱场极限的磁化率。
+\item 在只计磁性自由度的可逆绝热过程里，证明非零场下 $B/T$ 保持常数。
+\item 若还存在与磁场无关、热容为 $C_{\mathrm{lat}}=aT^3$ 的晶格，$a>0$ 的单位为 $\mathrm{J\,K^{-4}}$，求可逆绝热磁化系数 $(\partial T/\partial B)_S$，判断磁化是升温还是降温。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $x=\mu B/(\kB T)$。以 $u=\cos\theta$ 换元，
+\[
+q=\frac{1}{2}\int_{-1}^1\ee^{xu}\dd u=\frac{\sinh x}{x},\qquad q(0)=1.
+\]
+由 $F=-N\kB T\ln q$、$\mathcal{M}=-F_B|_T$，
+\[
+\mathcal{M}=N\mu\mathcal{L}(x),\qquad \mathcal{L}(x)=\coth x-\frac{1}{x},
+\]
+零场值取连续极限。
+\item $U=-B\mathcal{M}=-N\mu B\mathcal{L}(x)$。由于 $\mathcal{L}'(x)=x^{-2}-\operatorname{csch}^2x$，
+\[
+C_B=N\kB x^2\mathcal{L}'(x)
+=N\kB \left(1-\frac{x^2}{\sinh^2x}\right).
+\]
+由 $\sinh x=x+x^3/6+\cdots$、$\cosh x=1+x^2/2+\cdots$，$\mathcal{L}(x)=x/3+O(x^3)$，故 $\mathcal{M}\simeq N\mu^2B/(3\kB T)$，$\chi_B=(\partial\mathcal{M}/\partial B)_{B=0}=N\mu^2/(3\kB T)$。
+\item 磁性熵为 $S_{\mathrm{mag}}=N\kB [\ln q-x\mathcal{L}(x)]$，其导数为 $\dd S_{\mathrm{mag}}/\dd x=-N\kB x\mathcal{L}'(x)<0$（$x>0$）。因此固定熵唯一固定 $x$，即 $B/T$ 不变。零场处须使用连续极限，不能由一阶方程除以 $B$。
+\item 晶格熵贡献为 $aT^3/3$ 加常数。由 $\dd F=-S\dd T-\mathcal{M}\dd B$，$S_B|_T=\mathcal{M}_T|_B=-N\mu x\mathcal{L}'(x)/T$，所以
+\[
+\dd S=\frac{aT^3+C_B}{T}\dd T
+-\frac{N\mu x\mathcal{L}'(x)}{T}\dd B,
+\qquad
+\left(\frac{\partial T}{\partial B}\right)_S
+=\frac{N\mu x\mathcal{L}'(x)}{aT^3+N\kB x^2\mathcal{L}'(x)}\ge0.
+\]
+非零场下磁化升温，去磁降温；晶格热容减弱温度变化。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{15\baselineskip}
+\begin{question}
+单组分物质的凝聚相与蒸气共存。温度为 $T>0$，饱和压强为 $p(T)$；蒸气近似为理想气体，凝聚相摩尔体积可忽略。两相摩尔定压热容之差 $\Delta c_p=c_p^{v}-c_p^{c}$ 在所讨论区间为常数。参考共存态为 $(T_*,p_*)$，摩尔汽化潜热为 $L_*>0$。
+\begin{enumerate}
+\item 从两相摩尔吉布斯自由能相等导出克拉珀龙关系及本题近似形式。
+\item 从焓微分求潜热 $L(T)$，再积分求 $p(T)/p_*$。
+\item 求一摩尔饱和蒸气沿共存线可逆升温时的吸热率 $c_{\mathrm{sat}}=T\dd s_v/\dd T$，其中 $s_v$ 为蒸气摩尔熵。
+\item 说明 $L(T)>0$ 时饱和压强的单调性。若线性外推得到 $L(T)=0$，能否仅凭本模型宣称到达临界点？给出理由。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记两相摩尔体积为 $v_j$、熵为 $s_j$，$j=c,v$。沿共存线有 $-s_c\dd T+v_c\dd p=-s_v\dd T+v_v\dd p$。用 $L=T(s_v-s_c)$，得
+\[
+\frac{\dd p}{\dd T}=\frac{L}{T(v_v-v_c)}
+\simeq\frac{Lp}{RT^2},\qquad
+\frac{\dd\ln(p/p_*)}{\dd T}=\frac{L}{RT^2}.
+\]
+\item 单相焓微分为 $\dd h=c_p\dd T+[v-T(\partial v/\partial T)_p]\dd p$。理想蒸气的方括号为零，凝聚相体积及其温度导数均忽略，故 $\dd L/\dd T=\Delta c_p$，$L=L_*+\Delta c_p(T-T_*)$。积分 $1/T^2$ 与 $1/T$ 得
+\[
+\ln\frac{p}{p_*}
+=\frac{L_*}{R}\left(\frac{1}{T_*}-\frac{1}{T}\right)
++\frac{\Delta c_p}{R}\left[\ln\frac{T}{T_*}+\frac{T_*}{T}-1\right].
+\]
+\item 理想蒸气熵满足 $\dd s_v=c_p^v\dd T/T-R\dd p/p$。代入共存斜率，得
+\[
+c_{\mathrm{sat}}=c_p^v-RT\frac{\dd\ln p}{\dd T}=c_p^v-\frac{L}{T}.
+\]
+它可为负，因为同时增加的压强可使熵下降；它不等于固定压强的正热容。
+\item $L>0$ 时 $\dd p/\dd T=Lp/(RT^2)>0$。临界点还要求两相体积差和其他性质合并，而本模型始终把蒸气视为理想气体、凝聚相体积忽略，并假定热容差常数；这些近似不能控制临界区域。$L$ 的线性零点仅标明外推失去相应物理依据，不能单独确定临界点。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+体积 $V$ 内的经典稀薄气体可发生 $2A\rightleftharpoons D$。单体 $A$ 质量为 $m$、束缚能零点为零；二聚体 $D$ 质量为 $2m$、内部能为 $-E_b$，$E_b>0$。两种粒子的内部简并均为一，其他内部激发均冻结。温度为 $T>0$，总原子核数 $N_0=N_A+2N_D$ 固定，$n_0=N_0/V$。粒子之间除形成二聚体外无相互作用。令 $\lambda_j=h/\sqrt{2\pi m_j \kB T}$，$j=A,D$。
+\begin{enumerate}
+\item 从经典配分函数求两组元的化学势，导出质量作用关系 $n_D=K(T)n_A^2$。
+\item 精确求 $n_A,n_D$，并给出 $K n_0\ll1$ 与 $K n_0\gg1$ 时的主阶行为。
+\item 求压强与内能密度，解释强缔合时压强为什么下降。
+\item 令 $f=2n_D/n_0$ 为缔合原子核分数。在固定 $V,N_0$ 下求 $\dd f/\dd T$，证明反应给热容带来的附加项为正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定两粒子数时
+\[
+Z=\frac{(V/\lambda_A^3)^{N_A}}{N_A!}
+\frac{(V\ee^{\beta E_b}/\lambda_D^3)^{N_D}}{N_D!},\qquad \beta=(\kB T)^{-1}.
+\]
+在热力学极限对 $F=-\kB T\ln Z$ 求粒子数偏导，$\mu_A=\kB T\ln(n_A\lambda_A^3)$、$\mu_D=-E_b+\kB T\ln(n_D\lambda_D^3)$。一次反应使 $\delta N_A=-2\delta N_D$，平衡要求 $\mu_D=2\mu_A$，故
+\[
+K(T)=\frac{\lambda_A^6}{\lambda_D^3}\ee^{E_b/(\kB T)},\qquad n_D=Kn_A^2.
+\]
+$K$ 的单位为体积。
+\item 由 $2Kn_A^2+n_A-n_0=0$，选择正根并作稳定的有理化，
+\[
+n_A=\frac{2n_0}{1+\sqrt{1+8Kn_0}},\qquad n_D=\frac{n_0-n_A}{2}.
+\]
+弱缔合时 $n_A\simeq n_0-2Kn_0^2$、$n_D\simeq Kn_0^2$；强缔合时 $n_A\simeq\sqrt{n_0/(2K)}$、$n_D\simeq n_0/2$。这些极限仍须满足两组元的经典稀薄条件。
+\item 两种粒子各有三维平移动能，故
+\[
+p=\kB T(n_A+n_D)=n_0\kB T(1-f/2),\qquad
+\frac{U}{V}=\frac{3}{2}n_0\kB T(1-f/2)-\frac{n_0E_bf}{2}.
+\]
+强缔合把两个独立平动粒子合成一个，固定核数下压强趋于未缔合值的一半。
+\item 平衡关系为 $f/[2(1-f)^2]=Kn_0$。由于 $K\propto T^{-3/2}\exp[E_b/(\kB T)]$，取对数求导得
+\[
+\frac{1+f}{f(1-f)}\frac{\dd f}{\dd T}
+=-\frac{1}{T}\left(\frac{3}{2}+\frac{E_b}{\kB T}\right).
+\]
+故 $\dd f/\dd T<0$。内能求导给出
+\[
+\frac{C_V}{V}=\frac{3}{2}n_0\kB (1-f/2)
+-n_0\left(\frac{3}{4}\kB T+\frac{E_b}{2}\right)\frac{\dd f}{\dd T}.
+\]
+最后一项严格为正，来自升温解离所需的能量。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,143 +1,90 @@
-﻿\heading{理论物理基础（II）-wf-模拟题4-期中}
+\heading{理论物理基础（II）-wf-模拟题4-期中}
 
-
-\textbf{计算题（共 100 分）}
-
-\begin{question}[16分]
+\begin{question}
 有 $N$ 个彼此可区分、互不相互作用的粒子，每个粒子只能取三个单粒子能级
 \[
 \varepsilon_0=0,\qquad \varepsilon_1=\varepsilon,\qquad \varepsilon_2=2\varepsilon.
 \]
-设占据数分别为 $n_0,n_1,n_2$，总能量为 $U$。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+其中 $\varepsilon>0$，三个单粒子能级均无简并。设占据数分别为 $n_0,n_1,n_2$，总能量为 $U$。
+\begin{enumerate}
 \item 写出给定 $(n_0,n_1,n_2)$ 时的多重度 $\Omega$ 及约束条件；
 \item 在 $N\gg1$ 时，用最大多重度原理求最概然占据数 $n_r^\ast/N$；
 \item 特别地，若 $U=N\varepsilon$，求最概然的 $(n_0,n_1,n_2)$。
 \end{enumerate}
 \begin{solution}
-
-由于粒子可区分，给定占据数时的多重度为
+\begin{enumerate}
+\item 由于粒子可区分，
 \[
-\Omega=\frac{N!}{n_0!\,n_1!\,n_2!}.
+\boxed{\Omega=\frac{N!}{n_0!n_1!n_2!},\quad
+n_0+n_1+n_2=N,\quad n_1+2n_2=U/\varepsilon.}
 \]
-约束条件为
+各 $n_r$ 为非负整数，故 $0\le U\le2N\varepsilon$。
+\item 引入粒子数乘子 $\alpha$ 和能量乘子 $\beta$，用斯特林近似极大化
+$\ln\Omega-\alpha\sum_r n_r-\beta\sum_r\varepsilon_r n_r$，得到
+$-\ln n_r-1-\alpha-\beta\varepsilon_r=0$。
+令 $x=\ee^{-\beta\varepsilon}>0$、$u=U/(N\varepsilon)$，则
 \[
-n_0+n_1+n_2=N,\qquad
-n_1+2n_2=\frac{U}{\varepsilon}.
+\boxed{\frac{(n_0^*,n_1^*,n_2^*)}{N}
+=\frac{(1,x,x^2)}{1+x+x^2},\qquad
+\frac{x+2x^2}{1+x+x^2}=u.}
 \]
-
-在大数极限下，令
+对 $0<u<2$，
 \[
-S=k\ln\Omega
-\approx k\left(N\ln N-\sum_{r=0}^2 n_r\ln n_r\right).
+\frac{\dd}{\dd x}\frac{x+2x^2}{1+x+x^2}=\frac{1+4x+x^2}{(1+x+x^2)^2}>0,
 \]
-对
+且该比值在 $x\in(0,\infty)$ 上由 $0$ 增至 $2$，故唯一确定正根。
+$u=0,2$ 分别为全部占最低、最高能级；$u>1$ 对应 $\beta<0$。
+由 $S=\kB\ln\Omega$，$\beta=(\partial S/\partial U)_N/\kB=1/(\kB T)$。熵的海森矩阵为 $-\kB\diag(1/n_r)$，在约束切空间负定，故驻点为最大值。
+\item $u=1$ 给出 $x^2=1$，取正根 $x=1$。所以热力学极限下
 \[
-\Phi=\ln\Omega-\alpha(n_0+n_1+n_2-N)-\beta(\varepsilon n_1+2\varepsilon n_2-U)
+\boxed{n_0^*=n_1^*=n_2^*=N/3.}
 \]
-分别对 $n_0,n_1,n_2$ 求偏导并令零，可得
+有限 $N$ 时令 $n_0=n_2=j$、$n_1=N-2j$。相邻多重度之比为
 \[
-\ln n_r = \text{常数}-\beta \varepsilon_r.
+\frac{\Omega(j+1)}{\Omega(j)}=\frac{(N-2j)(N-2j-1)}{(j+1)^2}.
 \]
-因此
+比较其大于或小于 $1$ 的区间，唯一的整数众数组合为
 \[
-n_r^\ast = A \ee^{-\beta\varepsilon_r},
+ n_0^*=n_2^*=\left\lfloor\frac{N+1}{3}\right\rfloor,\qquad n_1^*=N-2n_0^*.
 \]
-由归一化条件得到
-\[
-\frac{n_r^\ast}{N}=
-\frac{\ee^{-\beta\varepsilon_r}}{1+\ee^{-\beta\varepsilon}+\ee^{-2\beta\varepsilon}}.
-\]
-即
-\ansmath{
-\frac{n_0^\ast}{N}=\frac{1}{1+\ee^{-\beta\varepsilon}+\ee^{-2\beta\varepsilon}},\quad
-\frac{n_1^\ast}{N}=\frac{\ee^{-\beta\varepsilon}}{1+\ee^{-\beta\varepsilon}+\ee^{-2\beta\varepsilon}},\quad
-\frac{n_2^\ast}{N}=\frac{\ee^{-2\beta\varepsilon}}{1+\ee^{-\beta\varepsilon}+\ee^{-2\beta\varepsilon}}.
-}
-
-若 $U=N\varepsilon$，则平均每粒子能量为 $\varepsilon$，即
-\[
-\frac{n_1^\ast+2n_2^\ast}{N}=1.
-\]
-设 $x=\ee^{-\beta\varepsilon}$，则
-\[
-\frac{x+2x^2}{1+x+x^2}=1
-\Longrightarrow x^2=1.
-\]
-取正根 $x=1$，所以 $\beta=0$，即最概然分布为三能级等占据：
-\ansmath{
-n_0^\ast=n_1^\ast=n_2^\ast=\frac{N}{3}.
-}
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[16分]
-四个粒子可占据如下单粒子能级：一个能量为 $0$ 的态、两个简并的能量为 $\varepsilon$ 的态、两个简并的能量为 $2\varepsilon$ 的态。求总能量恰为 $2\varepsilon$ 时，多体微观态数在以下三种情形下各是多少：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 四个粒子彼此可区分（Maxwell--Boltzmann 计数）；
+\begin{question}
+
+四个互不相互作用的粒子可占据如下单粒子能级，取 $\varepsilon>0$：一个能量为 $0$ 的态、两个简并的能量为 $\varepsilon$ 的态、两个简并的能量为 $2\varepsilon$ 的态。求总能量恰为 $2\varepsilon$ 时，多体微观态数在以下三种情形下各是多少：
+\begin{enumerate}
+\item 四个粒子彼此可区分（麦克斯韦—玻尔兹曼计数）；
 \item 四个无相互作用玻色子；
 \item 四个无自旋费米子。
 \end{enumerate}
 \begin{solution}
-
-总能量为 $2\varepsilon$ 时，可能的能量分配只有两类：
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.4em,itemsep=0.2em]
-\item 两个粒子处于能量 $\varepsilon$ 的态，其余两个处于能量 $0$ 的态；
-\item 一个粒子处于能量 $2\varepsilon$ 的态，其余三个处于能量 $0$ 的态。
+总能量 $2\varepsilon$ 只有两种能量分配：两个粒子各有能量 $\varepsilon$，
+或一个粒子有能量 $2\varepsilon$；其余粒子处于零能态。
+\begin{enumerate}
+\item 可区分粒子第一类有 $\binom42 2^2=24$ 种，第二类有 $4\cdot2=8$ 种，故
+\[\boxed{\Omega_{\mathrm{MB}}=32.}\]
+\item 玻色子第一类将两个粒子分入两个简并态，有 $\binom32=3$ 种，
+第二类有 $2$ 种，故
+\[\boxed{\Omega_{\mathrm{B}}=5.}\]
+\item 四个无自旋费米子必须占据不同单粒子态，最低能量已为
+$0+\varepsilon+\varepsilon+2\varepsilon=4\varepsilon$，故
+\[\boxed{\Omega_{\mathrm{F}}=0.}\]
 \end{enumerate}
-
-对 Maxwell--Boltzmann 计数：
-
-第一类中，先选出哪两个可区分粒子具有能量 $\varepsilon$，有
-\[
-\binom{4}{2}=6
-\]
-种；再给这两个粒子分别指定两个简并 $\varepsilon$ 态中的哪一个，共有 $2^2=4$ 种，所以第一类共有
-\[
-6\times4=24
-\]
-种。
-
-第二类中，先选出哪个粒子在 $2\varepsilon$ 能级，有 $4$ 种；再选其所在的简并态，有 $2$ 种，所以第二类共有
-\[
-4\times2=8
-\]
-种。
-
-故 Maxwell--Boltzmann 总微观态数为
-\ansmath{\Omega_{\mathrm{MB}}=24+8=32.}
-
-对玻色子计数：
-
-第一类中，能量为 $\varepsilon$ 的两个玻色子分配到两个简并 $\varepsilon$ 态的方法数为
-\[
-\binom{2+2-1}{2}=\binom32=3.
-\]
-第二类中，唯一的一个 $2\varepsilon$ 玻色子可以处于两个简并态中的任一个，因此有 $2$ 种。故
-\ansmath{\Omega_{\mathrm{B}}=3+2=5.}
-
-对无自旋费米子计数：
-
-系统共有 $1+2+2=5$ 个单粒子态，而有 $4$ 个费米子。由于泡利不相容原理，每态至多一个粒子。此时四个费米子的最低可能总能量已经是
-\[
-0+\varepsilon+\varepsilon+2\varepsilon=4\varepsilon.
-\]
-因此总能量 $2\varepsilon$ 根本不可能实现，所以
-\ansmath{\Omega_{\mathrm{F}}=0.}
 \end{solution}
 \end{question}
 
-\begin{question}[16分]
-设一个 Einstein 晶体由 $N$ 个相互独立、频率都为 $\omega$ 的量子谐振子组成。忽略零点能。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{question}
+设一个爱因斯坦振动模型由 $N$ 个定域、相互独立的一维量子谐振模组成，角频率均为 $\omega>0$。忽略零点能，系统与温度为 $T>0$ 的热库接触，计算热容时保持 $\omega$ 不变。
+\begin{enumerate}
 \item 求单振子配分函数 $z$ 及全系统配分函数 $Z_N$；
 \item 求平均能量 $U$；
-\item 求定体热容 $C_V$，并给出高温与低温极限。
+\item 求定体热容 $C_V$，并给出高温极限的首个非经典修正及低温极限的首两个指数项。
 \end{enumerate}
 \begin{solution}
-
-单振子的能级为
+\begin{enumerate}
+\item 令 $\beta=1/(\kB T)$。单振子的能级为
 \[
 0,\ \hbar\omega,\ 2\hbar\omega,\ \cdots
 \]
@@ -146,141 +93,74 @@ n_0^\ast=n_1^\ast=n_2^\ast=\frac{N}{3}.
 z=\sum_{n=0}^{\infty}\ee^{-n\beta\hbar\omega}
 =\frac{1}{1-\ee^{-\beta\hbar\omega}}.
 \]
-由于各振子独立，
+各振子定域且独立，无需再除以排列因子，故
 \ansmath{
 Z_N=z^N=\left(1-\ee^{-\beta\hbar\omega}\right)^{-N}.
 }
 
-平均能量
+\item 平均能量
 \[
 U=-\frac{\partial}{\partial\beta}\ln Z_N
 =-N\frac{\partial}{\partial\beta}\ln\left(1-\ee^{-\beta\hbar\omega}\right)^{-1}
 = N\frac{\hbar\omega}{\ee^{\beta\hbar\omega}-1}.
 \]
-因此
-\ansmath{
-U=N\frac{\hbar\omega}{\ee^{\hbar\omega/(kT)}-1}.
-}
 
-令
+\item 令 $x=\hbar\omega/(\kB T)$，则
+\ansmath{C_V=(\partial_TU)_{N,\omega}
+=N\kB\frac{x^2\ee^x}{(\ee^x-1)^2}.}
+高温 $x\ll1$ 时，对指数作幂级数展开并相除，
 \[
-x=\frac{\hbar\omega}{kT},
+\frac{C_V}{N\kB}=1-\frac{x^2}{12}+O(x^4).
 \]
-则
+低温 $x\gg1$ 时，令 $q=\ee^{-x}$，由 $q/(1-q)^2=q+2q^2+O(q^3)$ 得
 \[
-C_V=\left(\frac{\partial U}{\partial T}\right)_V
-=Nk\,\frac{x^2\ee^x}{(\ee^x-1)^2}.
+\frac{C_V}{N\kB}=x^2[\ee^{-x}+2\ee^{-2x}+O(\ee^{-3x})].
 \]
-故
-\ansmath{
-C_V=Nk\frac{\left(\hbar\omega/kT\right)^2\ee^{\hbar\omega/(kT)}}{\left(\ee^{\hbar\omega/(kT)}-1\right)^2}.
-}
-
-高温极限 $x\ll1$ 时，
-\[
-\ee^x-1\approx x,
-\]
-故
-\ansmath{C_V\approx Nk.}
-
-低温极限 $x\gg1$ 时，
-\[
-\ee^x-1\approx \ee^x,
-\]
-故
-\ansmath{
-C_V\approx Nk\,x^2\ee^{-x}
-=Nk\left(\frac{\hbar\omega}{kT}\right)^2\ee^{-\hbar\omega/(kT)}.
-}
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[16分]
-体积为 $V=V_1+V_2$ 的容器中有 $N$ 个彼此可区分但物理上完全相同的经典理想气体分子，体系处于平衡态。用组合计数方法求：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
+\begin{question}
+$\langle\cdot\rangle$ 为平衡平均，$\Var(n)=\langle n^2\rangle-\langle n\rangle^2$。
+体积为 $V=V_1+V_2$ 的容器中有 $N$ 个同种经典理想气体分子，以粒子标签辅助组合计数，取 $V_1,V_2>0$，不存在外势，子体积之间无阻挡粒子交换的隔板，体系处于均匀平衡态。用组合计数方法求：
+\begin{enumerate}
 \item 左侧子体积 $V_1$ 中恰有 $n$ 个粒子的概率 $P(n)$；
-\item $\langle n\rangle$ 与 $\mathrm{Var}(n)$；
+\item $\langle n\rangle$ 与 $\Var(n)$；
 \item 当 $V_1=V_2$ 时，最概然值与相对涨落的量级。
 \end{enumerate}
 \begin{solution}
-
-平衡时每个粒子独立地以概率
-\[
-p=\frac{V_1}{V}
-\]
-出现在左侧，以概率 $1-p$ 出现在右侧。因此左侧恰有 $n$ 个粒子的概率服从二项分布
-\[
-P(n)=\binom{N}{n}p^n(1-p)^{N-n}.
-\]
-于是
-\ansmath{
-P(n)=\binom{N}{n}\left(\frac{V_1}{V}\right)^n\left(\frac{V_2}{V}\right)^{N-n}.
-}
-
-由二项分布性质，
-\[
-\langle n\rangle=Np=N\frac{V_1}{V},
-\qquad
-\mathrm{Var}(n)=Np(1-p)=N\frac{V_1V_2}{V^2}.
-\]
-故
-\ansmath{
-\langle n\rangle=N\frac{V_1}{V},
-\qquad
-\mathrm{Var}(n)=N\frac{V_1V_2}{V^2}.
-}
-
-当 $V_1=V_2=V/2$ 时，
-\[
-p=\frac12,
-\qquad
-n_{\mathrm{mp}}\approx \frac{N}{2},
-\qquad
-\mathrm{Var}(n)=\frac{N}{4}.
-\]
-于是标准差
-\[
-\sigma_n=\frac{\sqrt N}{2},
-\]
-相对涨落为
-\[
-\frac{\sigma_n}{\langle n\rangle}=\frac{1}{\sqrt N}.
-\]
-因此
-\ansmath{
-n_{\mathrm{mp}}\approx \frac{N}{2},
-\qquad
-\frac{\sigma_n}{\langle n\rangle}\sim N^{-1/2}.
-}
+\begin{enumerate}
+\item 令 $p=V_1/V$。选出左侧的 $n$ 个粒子有 $\binom Nn$ 种方式，每种配置的概率为 $p^n(1-p)^{N-n}$，故
+\ansmath{P(n)=\binom Nn p^n(1-p)^{N-n},\qquad n=0,\ldots,N.}
+\item 概率生成函数为 $G(s)=\sum_nP(n)s^n=(1-p+ps)^N$。
+由 $G'(1)=Np$、$G''(1)=N(N-1)p^2$，
+\ansmath{\langle n\rangle=Np=N\frac{V_1}{V},\qquad
+\Var(n)=G''(1)+G'(1)-G'(1)^2=N\frac{V_1V_2}{V^2}.}
+\item 等体积时 $p=1/2$，相邻概率比为 $P(n+1)/P(n)=(N-n)/(n+1)$。
+因此偶数 $N$ 只有众数 $N/2$，奇数 $N$ 的两个众数为 $(N\pm1)/2$。
+又 $\langle n\rangle=N/2$、$\Var(n)=N/4$，故
+\ansmath{\frac{\sqrt{\Var(n)}}{\langle n\rangle}=N^{-1/2}.}
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[16分]
-经典理想气体的巨配分函数可以写成
-\[
-\Xi=\sum_{N=0}^{\infty} z^N Z_N,
-\qquad
-Z_N=\frac{1}{N!}\left(\frac{V}{\lambda^3}\right)^N,
-\]
-其中 $z=\ee^{\beta\mu}$，$\lambda$ 为热德布罗意波长。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{question}
+考虑体积 $V>0$、温度 $T>0$ 的三维经典理想气体，粒子不可分辨，质量为 $m>0$，忽略内部自由度。系统与化学势为 $\mu$ 的粒子库接触，逸度 $z=\ee^{\mu/(\kB T)}\ll1$。
+\begin{enumerate}
 \item 求 $\Xi$；
 \item 求粒子数分布 $P(N)$；
-\item 求 $\langle N\rangle$、$\mathrm{Var}(N)$，并说明这一结果与上一题的二项分布在稀薄极限下如何联系。
+\item 求 $\langle N\rangle$、$\Var(N)$，并与固定总粒子数的大容器中，小子体积的二项占据分布比较，说明热粒子库极限下两者的联系，并在固定小子体积平均粒子数及固定观测整数时给出有限库概率的首个修正。
 \end{enumerate}
 \begin{solution}
-
-由题给
+\begin{enumerate}
+\item 令热波长 $\lambda=h/\sqrt{2\pi m\kB T}$。正则配分函数为 $Z_N=(V/\lambda^3)^N/N!$，故巨配分函数为
 \[
 \Xi=\sum_{N=0}^{\infty}\frac{1}{N!}\left(z\frac{V}{\lambda^3}\right)^N
 =\exp\!\left(z\frac{V}{\lambda^3}\right).
 \]
-故
-\ansmath{
-\Xi=\exp\!\left(z\frac{V}{\lambda^3}\right).
-}
 
-粒子数分布为
+\item 粒子数分布为
 \[
 P(N)=\frac{z^N Z_N}{\Xi}
 =\frac{1}{N!}\left(z\frac{V}{\lambda^3}\right)^N
@@ -296,94 +176,93 @@ P(N)=\ee^{-\bar N}\frac{\bar N^N}{N!},
 }
 即泊松分布。
 
-泊松分布满足
-\[
-\langle N\rangle=\bar N,\qquad
-\mathrm{Var}(N)=\bar N.
-\]
-因此
+\item 由泊松分布的均值和方差，
 \ansmath{
-\langle N\rangle=\mathrm{Var}(N)=z\frac{V}{\lambda^3}.
+\langle N\rangle=\Var(N)=z\frac{V}{\lambda^3}.
 }
 
-上一题的二项分布在极限
+泊松分布由小子体积相对大粒子库的极限得到。设大容器总粒子数为 $N_{\mathrm{tot}}$，每个粒子进入所观察子体积的概率为 $p$。其二项分布在极限
 \[
-N\to\infty,\qquad p\to0,\qquad Np=\text{常数}
+N_{\mathrm{tot}}\to\infty,\qquad p\to0,\qquad N_{\mathrm{tot}}p=\text{常数}
 \]
-下趋于泊松分布，因此巨正则系综中“小子系统的粒子数涨落为泊松分布”正可看作固定总粒子数系统在稀薄极限下的局域结果。
+下趋于泊松分布。具体地，记 $N_{\mathrm{tot}}p=\nu$，对固定非负整数 $k$，
+\[
+\binom{N_{\mathrm{tot}}}k p^k(1-p)^{N_{\mathrm{tot}}-k}
+=\frac{\nu^k}{k!}
+ \prod_{j=0}^{k-1}\left(1-\frac{j}{N_{\mathrm{tot}}}\right)
+ \left(1-\frac{\nu}{N_{\mathrm{tot}}}\right)^{N_{\mathrm{tot}}-k}
+\longrightarrow\frac{\nu^k}{k!}\ee^{-\nu}.
+\]
+
+
+固定 $\nu$ 和非负整数 $k$，对上述概率比取对数，用
+$\ln(1-y)=-y-y^2/2+O(y^3)$，得到
+\[
+\frac{P_{\mathrm{bin}}(k)}{\ee^{-\nu}\nu^k/k!}
+=1+\frac{k\nu-\nu^2/2-k(k-1)/2}{N_{\mathrm{tot}}}
++O(N_{\mathrm{tot}}^{-2}).
+\]
+有限库的方差为 $\nu(1-\nu/N_{\mathrm{tot}})$，低于同均值泊松方差。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[20分]
-考虑二维面积为 $A$ 的理想费米气体，粒子自旋为 $1/2$，质量为 $m$，温度取 $T=0$。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{question}
+$\varepsilon\ge0$ 为动能；$g(\varepsilon)\dd\varepsilon$ 计数该能量区间的单粒子态。
+考虑二维面积为 $A>0$、粒子数为 $N>0$ 的非相对论理想费米气体，粒子自旋为 $1/2$，质量为 $m>0$，温度取 $T=0$。采用热力学极限，忽略边界修正和自旋能级分裂。
+\begin{enumerate}
 \item 求二维态密度 $g(\varepsilon)$；
-\item 求费米能 $\varepsilon_F$；
-\item 求基态总能量 $U$ 与二维“压强” $p$（即单位长度边界上的热力学压力对应的面密度表达）。
+\item 求费米能 $\varepsilon_{\mathrm{F}}$；
+\item 求基态总能量 $U$ 与二维压强 $p=-(\partial U/\partial A)_N$（单位边界长度所受的法向力）。
 \end{enumerate}
 \begin{solution}
-
-二维动量空间中，每个量子态占据面积
+\begin{enumerate}
+\item 二维波矢空间中，每个量子态占据面积
 \[
-(2\pi/L)^2=\frac{(2\pi)^2}{A},
+\frac{(2\pi)^2}{A},
 \]
 自旋简并度为 $2$。半径不超过 $k$ 的圆盘中态数为
 \[
 N(k)=2\cdot \frac{A}{(2\pi)^2}\cdot \pi k^2=\frac{Ak^2}{2\pi}.
 \]
-由
-\[
-\varepsilon=\frac{\hbar^2k^2}{2m}
-\]
-得
-\[
-k^2=\frac{2m\varepsilon}{\hbar^2},
-\]
-故
+代入 $k^2=2m\varepsilon/\hbar^2$，得
 \[
 N(\varepsilon)=\frac{Am\varepsilon}{\pi\hbar^2}.
 \]
 因此态密度是常数：
 \ansmath{
-g(\varepsilon)=\frac{dN}{d\varepsilon}=\frac{Am}{\pi\hbar^2}.
+g(\varepsilon)=\frac{\dd N}{\dd\varepsilon}=\frac{Am}{\pi\hbar^2}.
 }
 
-令面密度
+\item 令面密度
 \[
 n_s=\frac{N}{A},
 \]
 则在 $T=0$ 时，
 \[
-N=\int_0^{\varepsilon_F}g(\varepsilon)\,\dd{\varepsilon}
-=\frac{Am}{\pi\hbar^2}\varepsilon_F.
+N=\int_0^{\varepsilon_{\mathrm{F}}}g(\varepsilon)\,\dd{\varepsilon}
+=\frac{Am}{\pi\hbar^2}\varepsilon_{\mathrm{F}}.
 \]
 从而
 \ansmath{
-\varepsilon_F=\frac{\pi\hbar^2}{m}n_s.
+\varepsilon_{\mathrm{F}}=\frac{\pi\hbar^2}{m}n_s.
 }
 
-基态总能量
+\item 基态总能量
 \[
-U=\int_0^{\varepsilon_F}\varepsilon\,g(\varepsilon)\,\dd{\varepsilon}
-=\frac{Am}{\pi\hbar^2}\cdot \frac{\varepsilon_F^2}{2}.
+U=\int_0^{\varepsilon_{\mathrm{F}}}\varepsilon\,g(\varepsilon)\,\dd{\varepsilon}
+=\frac{Am}{\pi\hbar^2}\cdot \frac{\varepsilon_{\mathrm{F}}^2}{2}.
 \]
-利用上式消去 $\varepsilon_F$，得到
+利用上式消去 $\varepsilon_{\mathrm{F}}$，得到
 \ansmath{
-U=\frac12 N\varepsilon_F.
+U=\frac{1}{2} N\varepsilon_{\mathrm{F}}.
 }
 
-二维自由费米气体满足
-\[
-pA=U,
-\]
-故
-\[
-p=\frac{U}{A}=\frac12 n_s\varepsilon_F.
-\]
-代入 $\varepsilon_F$ 后
-\ansmath{
-p=\frac{\pi\hbar^2}{2m}n_s^2.
-}
+因 $U=\pi\hbar^2N^2/(2mA)$，
+\ansmath{p=-\left(\frac{\partial U}{\partial A}\right)_N
+=\frac{U}{A}=\frac{1}{2}n_s\varepsilon_{\mathrm{F}}=\frac{\pi\hbar^2}{2m}n_s^2.}
+
+\end{enumerate}
 \end{solution}
 \end{question}
 

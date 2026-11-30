@@ -1,0 +1,334 @@
+\heading{理论力学-slj-模拟题4-期末}
+
+\begin{question}
+一维哈密顿量为 $H(q,p)=p^2/(2m)+\lambda q^4/4$，$\lambda,m>0$。
+\begin{enumerate}
+\item 用能量 $E>0$ 写出作用变量 $J(E)=(2\pi)^{-1}\oint p\,\dd{q}$ 的积分形式，并通过缩放推得其精确能量依赖幂次。
+\item 由 $\omega=\dd{E}/\dd J$ 求角频率随振幅的比例规律。
+\item 解释为何此振子不能在整个能量范围内用一次线性正则变换化成固定频率谐振子。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 转折点为 $a=(4E/\lambda)^{1/4}$。令 $q=au$，则
+\[
+J=\frac{2}{\pi}\int_0^a\sqrt{2m(E-\lambda q^4/4)}\,\dd q
+=\frac{2\sqrt{2mE}}{\pi}\left(\frac{4E}{\lambda}\right)^{1/4}
+\int_0^1\sqrt{1-u^4}\,\dd u.
+\]
+再令 $v=u^4$，积分为 $\frac{1}{4}\int_0^1v^{-3/4}(1-v)^{1/2}\dd v=B(1/4,3/2)/4$，其中 $B(a,b)=\int_0^1v^{a-1}(1-v)^{b-1}\dd v$。因此
+\[
+J(E)=C\sqrt m\lambda^{-1/4}E^{3/4},\qquad
+C=\frac{B(1/4,3/2)}{\pi}.
+\]
+\item 对作用量求导并取倒数，
+\[
+\omega=\frac{4}{3C\sqrt m}\lambda^{1/4}E^{1/4}
+=\frac{4}{3C\sqrt2}\sqrt{\frac{\lambda}{m}}\,a.
+\]
+故频率与振幅严格成正比。
+\item 不依赖时间的线性正则变换保持轨道的物理周期。
+本题 $T=2\pi/\omega\propto E^{-1/4}$，而固定频率谐振子的周期与能量无关，因此不能由一次这样的变换互相化成。
+
+原点处 $V''(0)=0$，线性化频率为零，不能在原点附近得到具有非零固定频率的谐振子。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的振子满足下式，其中 $a,\omega_0>0$：
+
+\[
+\ddot x+\omega_0^2x=\varepsilon\left(1-\frac{x^2}{a^2}\right)\dot x,
+\qquad 0<\varepsilon\ll\omega_0.
+\]
+
+\begin{enumerate}
+\item 写出瞬时谐振子能量的变化率，说明小振幅时为何能量增长而大振幅时存在耗散。
+\item 取 $x\simeq R(t)\cos(\omega_0t+\varphi(t))$，用一周期平均法求振幅 $R$ 的一阶慢流方程。
+\item 求非零稳定周期振动的振幅并判断 $R=0$ 的稳定性，说明为何一阶近似不产生频率修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取谐振子机械能
+$E=m(\dot x^2+\omega_0^2x^2)/2$，沿运动求导得
+\[
+\dot E=m\dot x(\ddot x+\omega_0^2x)
+=m\varepsilon\left(1-\frac{x^2}{a^2}\right)\dot x^2.
+\]
+当 $|x|<a$ 时供能，$|x|>a$ 时耗能。
+因此小振幅运动持续增能，而大振幅运动在每个周期的部分区间存在耗散；净效应须取周期平均。
+\item 令 $\psi=\omega_0t+\varphi$，一阶近似下
+$x=R\cos\psi$、$\dot x=-\omega_0R\sin\psi$。
+利用 $\langle\sin^2\psi\rangle=1/2$、$\langle\sin^2\psi\cos^2\psi\rangle=1/8$，
+\[
+\langle\dot E\rangle=
+\frac{m\varepsilon\omega_0^2R^2}{2}
+\left(1-\frac{R^2}{4a^2}\right).
+\]
+又 $E\simeq m\omega_0^2R^2/2$，故一阶慢流为
+\[
+\dot R=\frac{\varepsilon}{2}R\left(1-\frac{R^2}{4a^2}\right).
+\]
+\item 非负振幅的平衡点为 $R=0$ 和 $R=2a$。
+零点附近 $\dot R\simeq\varepsilon R/2$，故不稳定；
+$R=2a+r$ 附近 $\dot r\simeq-\varepsilon r$，故非零周期振动的首阶振幅为 $2a$，且对振幅扰动稳定。
+精确零初态仍停在原点。
+
+对 $R>0$，采用瞬时参数化求相位： $x=R\cos\psi$、$\dot x=-\omega_0R\sin\psi$，
+其中 $\psi=\omega_0t+\varphi$。记扰动力除以质量为
+$f=\varepsilon(1-x^2/a^2)\dot x$。分别对两式求导并使用运动方程，得
+\[
+\dot R\cos\psi-R\dot\varphi\sin\psi=0,\qquad
+-\omega_0\dot R\sin\psi-\omega_0R\dot\varphi\cos\psi=f.
+\]
+消元给出 $\dot\varphi=-f\cos\psi/(\omega_0R)$。代入零阶振动，
+一阶相位平均为 $\varepsilon$ 乘以
+\[
+\left\langle\left(1-\frac{R^2}{a^2}\cos^2\psi\right)
+\sin\psi\cos\psi\right\rangle=0.
+\]
+所以 $\dot\varphi$ 无一阶修正，频率为
+$\omega_0+O(\varepsilon^2/\omega_0)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+体坐标取固连刚体的右手主轴基。
+无外力矩的对称刚体主惯量满足 $I_1=I_2=I_\perp>0$、$I_3>0$ 且 $I_\perp\ne I_3$。在体坐标取初始角速度 $\boldsymbol{\omega}(0)=(\omega_0,0,\Omega)$。
+\begin{enumerate}
+\item 写出欧拉方程并求 $\omega_1(t),\omega_2(t),\omega_3(t)$。
+\item 说明角速度矢量在体坐标系中的轨迹及频率。
+\item 分别辨别体坐标角动量与惯性系角动量的时间依赖，并核验动能守恒。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 欧拉方程为
+\[
+I_\perp\dot\omega_1=(I_\perp-I_3)\omega_2\omega_3,\qquad
+I_\perp\dot\omega_2=(I_3-I_\perp)\omega_3\omega_1,\qquad
+I_3\dot\omega_3=0.
+\]
+因此 $\omega_3=\Omega$。记 $\nu=(I_3-I_\perp)\Omega/I_\perp$，前两式化为
+$\dot\omega_1=-\nu\omega_2$、$\dot\omega_2=\nu\omega_1$，结合初态得
+\[
+\omega_1=\omega_0\cos\nu t,\qquad
+\omega_2=\omega_0\sin\nu t,\qquad \omega_3=\Omega.
+\]
+\item 角速度矢端位于平面 $\omega_3=\Omega$ 上半径 $|\omega_0|$ 的圆，角频率为 $|\nu|$，转向由 $\nu$ 符号决定。
+若 $\omega_0=0$，轨迹退化为一点；若 $\Omega=0$，则 $\nu=0$，角速度在体坐标中也保持不变。
+\item 体坐标角动量分量为
+\[
+\mathbf{L}_{\mathrm{body}}=(I_\perp\omega_0\cos\nu t,
+ I_\perp\omega_0\sin\nu t,I_3\Omega),
+\]
+一般随时间变化；其变化满足
+$\dot{\mathbf{L}}_{\mathrm{body}}+\boldsymbol{\omega}\times\mathbf{L}_{\mathrm{body}}=0$。
+因此换到惯性系后 $\mathbf{L}$ 的大小和方向均不变。
+动能直接为
+\[
+T=\frac{I_\perp}{2}(\omega_1^2+\omega_2^2)+\frac{I_3}{2}\omega_3^2
+=\frac{I_\perp}{2}\omega_0^2+\frac{I_3}{2}\Omega^2,
+\]
+与时间无关。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\theta$ 是周期 $2\pi$ 的角变量，$\{\theta,J\}=1$。
+考虑含角度依赖项的作用角哈密顿量 $H(J,\theta)=\omega_0 J+\epsilon J\cos2\theta$，其中 $J\ge0$、
+$0<|\epsilon|<\omega_0$。
+\begin{enumerate}
+\item 写出精确哈密顿方程，推导作用量的一个精确第一积分。
+\item 求一周角变量对应的周期，并由此求精确有效频率（不止一阶近似）。
+\item 在 $|\epsilon|/\omega_0\ll1$ 时，比较直接用未扰动运动平均扰动项与精确结论到 $\epsilon^2$ 阶的差别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 精确哈密顿方程为
+\[
+\dot\theta=\omega_0+\epsilon\cos2\theta,\qquad
+\dot J=2\epsilon J\sin2\theta.
+\]
+因哈密顿量不显含时间，第一积分为
+\[
+J(\theta)(\omega_0+\epsilon\cos2\theta)=H=E,
+\qquad J(\theta)=\frac{E}{\omega_0+\epsilon\cos2\theta}.
+\]
+题设 $|\epsilon|<\omega_0$ 保证分母为正且角变量单调。
+\item 一周周期为
+\[
+T=\int_0^{2\pi}\frac{\dd\theta}{\omega_0+\epsilon\cos2\theta}
+=4\int_0^\infty\frac{\dd u}{(\omega_0+\epsilon)+(\omega_0-\epsilon)u^2}
+=\frac{2\pi}{\sqrt{\omega_0^2-\epsilon^2}},
+\]
+其中在每个四分之一角区间使用 $u=\tan\theta$ 并利用对称性。
+因此 $\omega_{\mathrm{eff}}=2\pi/T=\sqrt{\omega_0^2-\epsilon^2}$。
+$J=0$ 对应原振子的静止点，作用角坐标在那里退化；上述周期指非零作用轨道。
+\item 将未扰动解 $\theta\simeq\omega_0t$ 直接代入扰动项做平均，得到
+$\langle\epsilon J\cos2\theta\rangle=0$，只能判定首阶频移为零。
+精确周期的展开为
+\[
+T=\frac{1}{\omega_0}\int_0^{2\pi}
+\left[1-\frac{\epsilon}{\omega_0}\cos2\theta+
+\frac{\epsilon^2}{\omega_0^2}\cos^22\theta+\cdots\right]\dd\theta
+=\frac{2\pi}{\omega_0}\left[1+\frac{\epsilon^2}{2\omega_0^2}
++O\left(\frac{\epsilon^4}{\omega_0^4}\right)\right].
+\]
+故
+\[
+\omega_{\mathrm{eff}}=\omega_0-\frac{\epsilon^2}{2\omega_0}
++O\left(\frac{\epsilon^4}{\omega_0^3}\right).
+\]
+相点在 $\epsilon\cos2\theta<0$ 的区间运动较慢，真实时间权重并非均匀角度权重；首阶平均遗漏了这一二阶效应。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{24\baselineskip}\fi
+\begin{question}
+一维质点质量为 $m>0$，势能为
+
+\[
+V(q)=\frac{\kappa q^4}{4}-\frac{\mu}{2}q^2-hq,\qquad\kappa,\mu>0,\quad h\in\mathbb{R}.
+\]
+
+\begin{enumerate}
+\item 由驻点三次方程判定何时有两个局部极小和一个局部极大，求正向外场下它们合并的临界值 $h_c>0$ 与合并位置 $q_c$。
+\item 取 $h=h_c-\delta$、$0<\delta\ll h_c$，在左侧亚稳阱附近求两驻点到 $q_c$ 的距离主项。
+\item 求亚稳阱的小振动频率和到势垒顶的高度随 $\delta$ 的主导标度，并解释两个指数为何不同。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 驻点方程为 $V'(q)=\kappa q^3-\mu q-h=0$，令 $a=\sqrt{\mu/(3\kappa)}$，则 $V'$ 的极值位于 $q=\pm a$，
+其值为 $V'(-a)=2\mu a/3-h$、$V'(a)=-2\mu a/3-h$。
+三次函数在两端分别趋于负、正无穷，只有这两个极值分居零线两侧时才有三个不同实根。因此当
+\[
+|h|<h_c=\frac{2\mu^{3/2}}{3\sqrt{3\kappa}}
+\]
+时有三个不同实根，外侧两根为局部极小，中间根为局部极大。
+当 $|h|=h_c$ 时有一个单根和一个二重根；单根仍为严格极小点，二重根满足 $V^{\prime\prime\prime}(q)=6\kappa q\ne0$，是水平拐点而非极值点。
+当 $|h|>h_c$ 时只剩一个局部极小，势能仍向两端趋于 $+\infty$。
+正外场的临界合并点为 $q_c=-a=-\sqrt{\mu/(3\kappa)}$，对应左侧阱与势垒合并。
+\item 令 $q=q_c+x$、$A_0=\sqrt{3\kappa\mu}$，在 $h=h_c-\delta$ 时精确有
+\[
+V'(q_c+x)=\delta-A_0x^2+\kappa x^3.
+\]
+平衡常数项与二次项，得到
+\[
+x_{\min}\sim-\sqrt{\frac{\delta}{A_0}},\qquad
+x_{\max}\sim+\sqrt{\frac{\delta}{A_0}}.
+\]
+由 $V''=-2A_0x+3\kappa x^2$ 可知负支为阱底，正支为势垒顶。
+\item 阱底曲率的主项为
+\[
+V''(q_{\min})\sim2\sqrt{A_0\delta},\qquad
+\omega_{\mathrm{well}}\sim\sqrt{\frac{2}{m}}A_0^{1/4}\delta^{1/4}.
+\]
+在同一给定 $h$ 下积分上问的势能导数，
+\[
+V(q_c+x)-V(q_c)=\delta x-\frac{A_0}{3}x^3+\frac{\kappa x^4}{4}.
+\]
+将两个驻点的主项 $x=\pm s$、$s=\sqrt{\delta/A_0}$ 代入并相减，得
+\[
+\Delta V\sim2\delta s-\frac{2A_0s^3}{3}
+=\frac{4}{3\sqrt{A_0}}\delta^{3/2}.
+\]
+驻点间距为 $O(\delta^{1/2})$，阱底曲率与此同阶，频率再取平方根，所以指数为 $1/4$；
+垒高则是 $O(\delta)$ 的势能导数在 $O(\delta^{1/2})$ 的区间上积分，故指数为 $3/2$。
+小振动周期随 $\delta^{-1/4}$ 增长；同时谐近似要求振幅远小于逐渐缩小的阱宽。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$、初始能量 $E_i>0$ 的一维谐振子的哈密顿量为 $H=p^2/(2m)+\tfrac{1}{2}m\omega(t)^2q^2$，其中 $\omega(t)$ 始终有正下界，只在远长于瞬时周期的时间尺度上缓慢变化，
+且 $|\dot\omega|\ll\omega^2$。
+\begin{enumerate}
+\item 在瞬时固定 $\omega$ 时求作用变量 $J$。
+\item 在绝热近似中推导能量随 $\omega$ 的变化规律，并指出一个不变量。
+\item 对突然改变 $\omega_i\to\omega_f$ 的情形，在 $q,p$ 连续的条件下说明为何不能再使用同一绝热结论。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定 $\omega$ 时，相空间等能椭圆的半轴为
+$\sqrt{2E/(m\omega^2)}$、$\sqrt{2mE}$，所以
+\[
+J=\frac{1}{2\pi}\oint p\,\dd q=\frac{E}{\omega}.
+\]
+\item 能量的精确变化率为
+$\dot E=\partial_tH=m\omega\dot\omega q^2$。
+缓变条件下，在一个周期内可把 $\omega$ 和 $E$ 视为近似常数，并用
+$\langle q^2\rangle=E/(m\omega^2)$，得到
+\[
+\langle\dot E\rangle\simeq\frac{\dot\omega}{\omega}E,
+\qquad \frac{E}{\omega}\simeq\text{常数},\qquad
+\frac{E_f}{E_i}\simeq\frac{\omega_f}{\omega_i}.
+\]
+上述不变量在缓变的领先阶周期平均意义下成立。
+\item 突变时 $q,p$ 连续，能量改变量为
+\[
+E_f-E_i=\frac{m}{2}(\omega_f^2-\omega_i^2)q^2.
+\]
+令 $A>0$ 为切换前振幅、$\varphi$ 为切换时相位。若以 $q=A\cos\varphi$、$p=-m\omega_iA\sin\varphi$ 描述突变时初态，则
+\[
+\frac{E_f}{E_i}=\sin^2\varphi+
+\frac{\omega_f^2}{\omega_i^2}\cos^2\varphi,
+\]
+它依赖确定的切换相位，一般不等于 $\omega_f/\omega_i$。
+例如在 $q=0$ 时能量不变，但 $E/\omega$ 发生改变。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\omega(t)^2$ 为给定连续实函数。
+考虑质量为 $m>0$、频率随时间变化的振子 $\ddot q+\omega(t)^2q=0$。令量纲为时间平方根的处处正辅助函数
+$\rho(t)$ 满足厄尔马科夫方程 $\ddot\rho+\omega(t)^2\rho=\rho^{-3}$。
+\begin{enumerate}
+\item 定义 $u=q/\rho$ 与 $v=\rho\dot q-\dot\rho q$，直接推导其一阶演化方程。
+\item 证明 $I=m(u^2+v^2)/2$ 严格守恒，无须假设 $\omega(t)$ 变化缓慢。
+\item 对常值频率 $\omega_0>0$ 选择常数 $\rho$，解释 $I$ 与通常振子能量的关系。
+\item 给定量纲为时间的常数 $\tau_*>0$，取线性振子两个解 $y_1,y_2$，初值为 $y_1(0)=\sqrt{\tau_*},\dot y_1(0)=0$，$y_2(0)=0,\dot y_2(0)=1/\sqrt{\tau_*}$。证明 $\rho=\sqrt{y_1^2+y_2^2}$ 是处处正的辅助解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 直接求导，
+\[
+\dot u=\frac{\rho\dot q-\dot\rho q}{\rho^2}=\frac{v}{\rho^2},
+\]
+\[
+\dot v=\rho\ddot q-\ddot\rho q
+=-\rho\omega^2q-(\rho^{-3}-\omega^2\rho)q
+=-\frac{u}{\rho^2}.
+\]
+\item 因而
+\[
+\dot I=m(u\dot u+v\dot v)
+=m\left(\frac{uv}{\rho^2}-\frac{vu}{\rho^2}\right)=0.
+\]
+
+在 $(u,v)$ 平面中轨迹为半径 $\sqrt{2I/m}$ 的圆，转动速率为 $\rho^{-2}(t)$，一般并非匀速。
+
+$\rho>0$ 保证变换非奇异。此精确不变量依赖所选辅助解 $\rho$；一般情况下不能把它直接等同于瞬时能量椭圆的作用变量 $E(t)/\omega(t)$。
+\item 若 $\omega=\omega_0>0$ 为常数，可选
+$\rho=\omega_0^{-1/2}$。于是
+\[
+u=\sqrt{\omega_0}q,\qquad v=\frac{\dot q}{\sqrt{\omega_0}},
+\qquad
+I=\frac{m(\dot q^2+\omega_0^2q^2)}{2\omega_0}=\frac{E}{\omega_0}.
+\]
+对这一常数辅助解，$I$ 正好等于普通谐振子的作用变量。
+\item 两解的朗斯基量为 $W=y_1\dot y_2-\dot y_1y_2$；因 $\ddot y_i=-\omega^2y_i$，有 $\dot W=0$，初值给出 $W=1$。两解不能在同一时刻同时为零，否则 $W$ 也为零，因此 $\rho>0$。
+令 $R=y_1^2+y_2^2=\rho^2$。直接求导并代入线性方程，得到
+\[
+\rho^3(\ddot\rho+\omega^2\rho)
+=(y_1^2+y_2^2)(\dot y_1^2+\dot y_2^2)
+-(y_1\dot y_1+y_2\dot y_2)^2=W^2=1.
+\]
+故这一构造满足厄尔马科夫方程，并为原不变量提供了不依赖缓变条件的正辅助函数。
+\end{enumerate}
+\end{solution}
+\end{question}

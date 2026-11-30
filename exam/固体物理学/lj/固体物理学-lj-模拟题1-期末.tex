@@ -1,0 +1,391 @@
+\heading{固体物理学-lj-模拟题1-期末}
+
+\begin{question}
+二维无自旋电子质量为 $m>0$、电荷 $-e$（$e>0$），在均匀磁场 $B\hat{\mathbf{z}}$（$B>0$）中运动。
+令 $\boldsymbol{\pi}=\mathbf{p}+e\mathbf{A}$ 为机械动量，$\nabla\times\mathbf{A}=B\hat{\mathbf{z}}$，哈密顿量为 $H=\boldsymbol{\pi}^2/(2m)$，忽略边界与无序。
+\begin{enumerate}
+\item 求 $[\pi_x,\pi_y]$，由此构造升降算符并得到 Landau 能级。
+\item 定义导引中心 $X=x-\pi_y/(eB)$、$Y=y+\pi_x/(eB)$，证明它们与哈密顿量对易，但 $X,Y$ 彼此不对易。
+\item 推出导引中心的测不准关系，解释“回旋运动”和“轨道中心运动”为什么不能被看成同一对经典坐标。
+\item 加入弱二维束缚势 $V=\kappa(x^2+y^2)/2$，$\kappa>0$，将它投影到第 $n$ 个 Landau 能级。求投影谱，保留回旋坐标贡献的常数；只讨论带间混合可忽略的低束缚态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对任意满足 $\nabla\times\mathbf{A}=B\hat{\mathbf{z}}$ 的规范，
+\[
+ [\pi_x,\pi_y]=e[p_x,A_y]+e[A_x,p_y]
+ =-\ii\hbar e(\partial_xA_y-\partial_yA_x)
+ =\boxed{-\ii\hbar eB}.
+\]
+定义
+\[
+ a=\frac{\pi_x-\ii\pi_y}{\sqrt{2\hbar eB}},\qquad
+ a^\dagger=\frac{\pi_x+\ii\pi_y}{\sqrt{2\hbar eB}}.
+\]
+则 $[a,a^\dagger]=2\ii[\pi_x,\pi_y]/(2\hbar eB)=1$，因而
+\[
+ H=\frac{\pi_x^2+\pi_y^2}{2m}
+ =\hbar\omega_c(a^\dagger a+\tfrac{1}{2}),\qquad
+ \boxed{E_n=\hbar\omega_c(n+\tfrac{1}{2})},\quad\omega_c=eB/m,\quad\ell_B=\sqrt{\hbar/(eB)}.
+\]
+\item 利用坐标与所有坐标函数对易，
+\begin{align*}
+ [X,\pi_x]&=\ii\hbar-\frac{\ii\hbar eB}{eB}=0,&
+ [X,\pi_y]&=0,\\
+ [Y,\pi_x]&=0,&[Y,\pi_y]&=\ii\hbar-\frac{\ii\hbar eB}{eB}=0.
+\end{align*}
+所以 $\boxed{[X,H]=[Y,H]=0}$。但
+\[
+ [X,Y]=\frac{[x,\pi_x]}{eB}
+       -\frac{[\pi_y,y]}{eB}
+       -\frac{[\pi_y,\pi_x]}{e^2B^2}
+ =\boxed{\frac{\ii\hbar}{eB}=\ii\ell_B^2}.
+\]
+\item 对归一化态令 $\delta X=X-\langle X\rangle$、$\delta Y=Y-\langle Y\rangle$。Cauchy--Schwarz 不等式和取虚部给出
+\[
+ \Delta X\Delta Y\ge|\langle\delta X\delta Y\rangle|
+ \ge|\Im\langle\delta X\delta Y\rangle|
+ =\tfrac{1}{2}|\langle[X,Y]\rangle|,
+\]
+因而
+\[
+ \boxed{\Delta X\,\Delta Y\ge\frac{\ell_B^2}{2}}.
+\]
+将实际坐标分解为 $\mathbf{r}=\mathbf{R}+\boldsymbol{\eta}$，其中
+\[
+ \mathbf{R}=(X,Y),\qquad
+ \boldsymbol{\eta}=\left(\frac{\pi_y}{eB},-\frac{\pi_x}{eB}\right),
+\]
+有 $[\eta_x,\eta_y]=-\ii\ell_B^2$、$[R_i,\eta_j]=0$。回旋自由度决定 Landau 能量，导引中心自由度在理想均匀磁场中是常量并标记简并。可以同时指定回旋量子数与一个导引中心量子数，却不能同时精确给定 $X,Y$。两套非对易自由度的对易子在 $[x,y]=[X,Y]+[\eta_x,\eta_y]=0$ 中抵消，不能把它们合并成同一对任意可精确指定的经典坐标。
+\item 由 $\mathbf{r}=\mathbf{R}+\boldsymbol{\eta}$，固定回旋态中 $\langle\boldsymbol{\eta}\rangle=0$、$\langle\eta^2\rangle=2\ell_B^2(n+1/2)$。导引中心满足 $[X,Y]=\ii\ell_B^2$，定义 $b=(X+\ii Y)/(\sqrt2\ell_B)$，则 $[b,b^\dagger]=1$、$X^2+Y^2=2\ell_B^2(b^\dagger b+1/2)$。因此投影谱为
+\[
+E_{n,j}=\hbar\omega_c(n+\tfrac{1}{2})+\kappa\ell_B^2(n+j+1),\qquad j=0,1,2,\ldots.
+\]
+束缚使导引中心简并劈裂。所列结果是固定 Landau 子空间的一阶投影；应有 $\kappa\ell_B^2\ll\hbar\omega_c$，且选取的低 $j$ 不使被忽略的带间矩阵元与能级间距相当。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的一维近自由电子在弱势 $V(x)=2U\cos Gx+2W\cos2Gx$ 中运动，其中 $a>0$、$G=2\pi/a$，$U,W$ 为实数，
+并满足 $|U|,|W|\ll E_G=\hbar^2G^2/(2m)$。在扩展区图像中考察自由电子的 $\ket{+G}$ 与 $\ket{-G}$ 简并交叉点。
+\begin{enumerate}
+\item 说明 $\pm G$ 态在一阶微扰中由哪个 Fourier 分量耦合；为什么 $U$ 的一阶作用不能直接开隙？
+\item 用消去中间平面波的二阶简并微扰计算有效非对角矩阵元到 $O(U^2/E_G)$；解释经过 $\ket{0}$ 的两步 Bragg 散射。
+\item 写出这个交叉点的主导能隙，分析选择 $W=-U^2/E_G$ 时的干涉抵消及高阶误差。讨论只保留 $U\cos Gx$ 与同时保留两个谐波有何不同。
+\item 在精确关系 $W=-U^2/E_G$ 下，第一隙是否也必须闭合？求其领先值，并从半周期平移的边界条件说明前述周期谱配对不能直接移用于第一隙。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $V_{\pm G}=U$、$V_{\pm2G}=W$，且平面波矩阵元为 $\mel{k'}{V}{k}=V_{k'-k}$，故
+\[
+ \mel{G}{V}{-G}=V_{2G}=W.
+\]
+$U$ 一次只能改变波矢 $\pm G$，不能直接连接相差 $2G$ 的两态。
+\item 令 $P=\ket{G}\bra{G}+\ket{-G}\bra{-G}$。对 $q\notin P$，投影定态方程在一阶给出
+$c_q=\sum_{p\in P}V_{qp}c_p/(E_G-E_q)$；把这些中间态系数代回 $P$ 子空间的方程，就得到二阶有效矩阵。其非对角元为
+\[
+ h_{G,-G}=W+\sum_{q\notin P}
+ \frac{\mel{G}{V}{q}\mel{q}{V}{-G}}{E_G-E_q}.
+\]
+只有 $q=0$ 同时与两端相连，分母为 $E_G$，因此
+\[
+ \boxed{h_{G,-G}=W+\frac{U^2}{E_G}
+ +O\!\left(\frac{(|U|+|W|)^3}{E_G^2}\right)}.
+\]
+路径 $G\to0\to-G$ 连续转移两次 $-G$，与一次转移 $-2G$ 的路径相干相加。反演对称保证两对角修正相同；例如二阶共同位移为 $2U^2/(3E_G)-W^2/(8E_G)$。
+\item 在一般弱势下主导能隙为
+\[
+ \boxed{\Delta_{2G}=2\left|W+\frac{U^2}{E_G}\right|
+ +O\!\left(\frac{(|U|+|W|)^3}{E_G^2}\right)}.
+\]
+取 $W=-U^2/E_G$ 时二阶能隙消失；该关系下的精确闭隙可由哈密顿量的算符分解证明。
+
+令 $\theta=Gx$、$u=U/E_G$、$\mathcal{H}=H/E_G$，则
+\[
+ \mathcal{H}=-\partial_\theta^2+2u\cos\theta-2u^2\cos2\theta.
+\]
+在 $2\pi$ 周期函数空间（包含 $\ket{\pm G}$）定义
+\[
+ A=\partial_\theta+2u\sin\theta,\quad
+ T\psi(\theta)=\psi(\theta+\pi),\quad Q=AT.
+\]
+周期边界下 $\partial_\theta^\dagger=-\partial_\theta$，所以
+$A^\dagger=-\partial_\theta+2u\sin\theta$。直接展开
+\[
+ AA^\dagger=-\partial_\theta^2+2u\cos\theta+4u^2\sin^2\theta
+            =\mathcal{H}+2u^2.
+\]
+又 $T^2=1=T^\dagger T$，平移 $\pi$ 使 $\sin\theta$ 变号，故
+$TAT^{-1}=\partial_\theta-2u\sin\theta=-A^\dagger$。因此
+$Q^2=ATAT=-AA^\dagger$，而 $Q^\dagger=TA^\dagger=-AT=-Q$；由 $\mathcal{H}=-Q^2-2u^2$ 立即有 $[Q,\mathcal{H}]=0$。
+$A^\dagger\psi_0=0$ 的解为 $\psi_0\propto\ee^{-2u\cos\theta}$，无量纲能量为 $\mathcal{E}_0=-2u^2$，即物理能量 $-2U^2/E_G$。对任何满足 $\mathcal{H}\psi=\mathcal{E}\psi$、$\mathcal{E}>-2u^2$ 的实周期本征函数 $\psi$，$Q\psi$ 仍为实周期函数且能量相同。其范数满足
+\[
+ \|Q\psi\|^2=\mel{\psi}{Q^\dagger Q}{\psi}
+            =(\mathcal{E}+2u^2)\|\psi\|^2>0,
+\]
+所以配对态非零。$\langle\psi,Q\psi\rangle$ 因函数和算符皆实而为实数，又因 $Q^\dagger=-Q$ 而为纯虚数，只能为零。故这些周期能级成对简并，连续来自 $\ket{\pm G}$ 的一对也不劈裂。此时高阶项相互抵消；若只近似调到该关系或加入其他 Fourier 分量，才一般会留下小隙。
+
+只保留题中第一谐波 $2U\cos Gx$，即 $W=0$，则第二隙为 $2U^2/E_G+O(U^4/E_G^3)$。
+\item 第一隙来自 $k=\pm G/2$ 的反周期态，一阶非对角元为 $U$，因此弱势下 $\Delta_G=2|U|+O(|U|^3/E_G^2)$。对这些函数，$T^2\psi(\theta)=\psi(\theta+2\pi)=-\psi(\theta)$，所以不再满足周期子空间的 $T^2=1$。同样代数改给 $Q^2=+AA^\dagger$、$Q^\dagger=Q$，无法用实反厄米算符构造正交同能伙伴。第二隙的精确配对不要求第一隙关闭。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+蜂窝晶格每胞有 A、B 两个等价的正交局域轨道，$\sigma_{x,y,z}$ 为有序基 $(A,B)$ 中的 $2\times2$ Pauli 矩阵，$N$ 为周期样品的原胞数，最近邻跃迁 $-t$（$t>0$），共同在位能取零，最近邻键长为 $a>0$，不考虑自旋轨道耦合。
+\begin{enumerate}
+\item 由 Bloch 基构造 $2\times2$ 哈密顿量。
+\item 解释 Dirac 点由什么条件出现。
+\item 若加子晶格交错能 $\pm\Delta$，求带隙。
+\item 将竖直键 $\boldsymbol{\delta}_1$ 的跃迁改为 $-t_1$，另外两键仍为 $-t$，$t_1>0$，先取 $\Delta=0$。求 Dirac 点存在范围，讨论合并点的主导色散以及合并后的带隙。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取最近邻键矢量
+\[
+ \boldsymbol{\delta}_1=a(0,1),\quad
+ \boldsymbol{\delta}_2=a(\sqrt3/2,-1/2),\quad
+ \boldsymbol{\delta}_3=a(-\sqrt3/2,-1/2),
+\]
+令 A 原子位于 $\mathbf{R}$、B 原子位于 $\mathbf{R}+\boldsymbol{\tau}_B$，其中 $\boldsymbol{\tau}_A=0$、$\boldsymbol{\tau}_B=\boldsymbol{\delta}_1$；$\mathbf{R}$ 遍历由 $\boldsymbol{\delta}_2-\boldsymbol{\delta}_1$、$\boldsymbol{\delta}_3-\boldsymbol{\delta}_1$ 生成的三角平移格子。取包括基元位置相位的正交 Bloch 基
+\[
+ \ket{\alpha,\mathbf{k}}=\frac{1}{\sqrt N}\sum_{\mathbf{R}}
+ \ee^{\ii\mathbf{k}\cdot(\mathbf{R}+\boldsymbol{\tau}_\alpha)}
+ \ket{\mathbf{R}+\boldsymbol{\tau}_\alpha},\qquad \alpha=A,B.
+\]
+从 A 到每个 B 近邻的矩阵元贡献 $-t\ee^{\ii\mathbf{k}\cdot\boldsymbol{\delta}_j}$，故在此基底中
+\[
+ H_0(\mathbf{k})=\begin{pmatrix}0&-tf(\mathbf{k})\\-tf^*(\mathbf{k})&0\end{pmatrix},\quad
+ f=\sum_j\ee^{\ii\mathbf{k}\cdot\boldsymbol{\delta}_j}
+  =\ee^{\ii k_ya}+2\ee^{-\ii k_ya/2}\cos\frac{\sqrt3k_xa}{2}.
+\]
+\item 能量为 $E_\pm=\pm t|f|$，两带接触要求 $f=0$，即三个单位相位相量闭合。在第一 BZ 中有两类不等价解 $K,K'$；例如取
+\[
+ K=(4\pi/(3\sqrt3a),0),\qquad K'=-K.
+\]
+在 $K$ 附近，$\partial_{k_x}f=-3a/2$、$\partial_{k_y}f=3\ii a/2$，所以
+\[
+ f(K+\mathbf{q})=-\frac{3a}{2}(q_x-\ii q_y)+O(a^2q^2),\qquad
+ E_\pm\simeq\pm\hbar v_{\mathrm{F}}|\mathbf{q}|,\quad v_{\mathrm{F}}=\frac{3ta}{2\hbar}.
+\]
+非退化的两个实线性方向给出 Dirac 锥；仅有 $f=0$ 而无线性展开还不足以保证锥形接触。
+\item 加交错在位能后 $H=H_0+\Delta\sigma_z$，久期方程为
+\[
+ E^2-\Delta^2-t^2|f|^2=0.
+\]
+因此
+\[
+ \boxed{E_\pm=\pm\sqrt{\Delta^2+t^2|f|^2}},\qquad
+ \boxed{E_g=2|\Delta|}.
+\]
+最小带间差在 $f=0$ 的两个谷达到，是直接隙；$\Delta=0$ 时闭合。
+\item 非对角因子变为 $g=t_1\ee^{\ii k_ya}+2t\ee^{-\ii k_ya/2}\cos(\sqrt3k_xa/2)$。在代表线 $k_y=0$，零点要求 $\cos(\sqrt3k_xa/2)=-t_1/(2t)$，故 $0<t_1<2t$ 时有两个不等价点。其两主速度为 $v_x=\sqrt3a\sqrt{4t^2-t_1^2}/(2\hbar)$、$v_y=3at_1/(2\hbar)$。当 $t_1=2t$，两点在 $k_x=2\pi/(\sqrt3a)$ 等价区边合并；令偏移为 $(q_x,q_y)$，展开得到
+\[
+g\simeq\frac{3ta^2}{4}q_x^2+3\ii taq_y,\qquad
+E_\pm\simeq\pm\sqrt{(3ta^2q_x^2/4)^2+(3taq_y)^2}.
+\]
+一方向二次、一方向线性，已非普通 Dirac 锥。$t_1>2t$ 时三相量无法闭合，$\min|g|=t_1-2t$，带隙为 $2(t_1-2t)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+以谷中心为波矢原点，石墨烯单谷附近的低能哈密顿量为 $H=\hbar v_{\mathrm{F}}(\sigma_xk_x+\sigma_yk_y)$，$v_{\mathrm{F}}>0$ 为速度参数，$\sigma_i$（$i=x,y,z$）为作用于 A、B 子晶格赝自旋的 $2\times2$ Pauli 矩阵。
+\begin{enumerate}
+\item 求色散与归一化本征旋量，计算逆时针绕 Dirac 点一周的 Berry 相位（模 $2\pi$）。
+\item 由态计数求单谷单自旋的态密度 $D(E)$（单位面积）。
+\item 若加质量项 $\Delta\sigma_z$，求新色散、带隙以及 Berry 曲率的形式；解释哪一极限恢复无质量模型。
+\item 对 $\Delta\ne0$、零温化学势 $\mu>|\Delta|$，求新增导带电子面密度，并计算其占据圆盘内的 Berry 曲率通量除以 $2\pi$。解释为何这一部分通量不必为整数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $k_x+\ii k_y=k\ee^{\ii\phi}$，在 $k>0$ 可取
+\[
+ E_\pm=\pm\hbar v_{\mathrm{F}}k,\qquad
+ u_\pm=\frac{1}{\sqrt2}\binom{1}{\pm\ee^{\ii\phi}}.
+\]
+这两个旋量归一化且正交。两带均有 $\ii\braket{u_\pm}{\partial_\phi u_\pm}=-1/2$，故逆时针绕原点一周的 Berry 相位为
+\[
+ \boxed{\gamma_\pm=-\pi\equiv\pi\pmod{2\pi}}.
+\]
+$k=0$ 是简并点，不能在那里为单条能带定义上述光滑本征规范。
+\item 对 $E>0$，单谷单自旋的单位面积累计态数为
+\[
+ n(E)=\frac{\pi k^2}{(2\pi)^2}
+ =\frac{E^2}{4\pi(\hbar v_{\mathrm{F}})^2}.
+\]
+求导并用价带对称性，得到
+\[
+ \boxed{D(E)=\frac{|E|}{2\pi(\hbar v_{\mathrm{F}})^2}}.
+\]
+\item 记 $\alpha=\hbar v_{\mathrm{F}}$，$\mathbf{d}=(\alpha k_x,\alpha k_y,\Delta)$。因 $H^2=|\mathbf{d}|^2I$，
+\[
+ \boxed{E_\pm=\pm\sqrt{\alpha^2k^2+\Delta^2}},\qquad
+ \boxed{E_g=2|\Delta|}.
+\]
+采用 $\boldsymbol{\mathcal{A}}=\ii\braket{u}{\nabla_{\mathbf{k}}u}$ 的约定，令 $\cos\vartheta=\Delta/\sqrt{\alpha^2k^2+\Delta^2}$。正带可取 $u_+=(\cos(\vartheta/2),\ee^{\ii\phi}\sin(\vartheta/2))^{\mathsf T}$，其角联络为 $\mathcal{A}_\phi=\ii\braket{u_+}{\partial_\phi u_+}=-\tfrac{1}{2}(1-\cos\vartheta)$。这里是联络一形式的角系数，矢量的方位分量为 $\mathcal{A}_\phi/k$，所以曲率为
+\[
+ \Omega_+=\frac{1}{k}\partial_k\mathcal{A}_\phi
+ =-\frac{\Delta \alpha^2}{2(\alpha^2k^2+\Delta^2)^{3/2}},\qquad
+ \boxed{\Omega_\pm=\mp\frac{\Delta \alpha^2}{2(\alpha^2k^2+\Delta^2)^{3/2}}}.
+\]
+负带可取正交旋量
+$u_-=(-\ee^{-\ii\phi}\sin(\vartheta/2),\cos(\vartheta/2))^{\mathsf T}$，直接求导得其角联络为 $+\tfrac{1}{2}(1-\cos\vartheta)$，所以两带曲率符号相反，并随质量项符号翻转。固定非零 $k$ 后令 $\Delta\to0$，色散恢复无质量形式、曲率趋零；原点极限非一致，有限半径回路的相位
+$\gamma_+=-\pi[1-\Delta/\sqrt{\alpha^2k^2+\Delta^2}]$ 趋于 $-\pi$。
+\item 费米半径满足 $\alpha^2k_{\mathrm{F}}^2=\mu^2-\Delta^2$，单谷单自旋计数给 $n=(\mu^2-\Delta^2)/(4\pi\alpha^2)$。导带曲率积分为
+\[
+\frac{1}{2\pi}\int_{k<k_{\mathrm{F}}}\Omega_+\dd^2k
+=-\frac{\Delta\alpha^2}{2}\int_0^{k_{\mathrm{F}}}\frac{k\dd k}{(\alpha^2k^2+\Delta^2)^{3/2}}
+=-\frac{1}{2}\left(\sgn\Delta-\frac{\Delta}{\mu}\right).
+\]
+积分区域是部分占据圆盘而不是完整闭合布里渊区，此量无需量子化；单谷连续近似也不能单独规定完整晶格的整数 Chern 数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+电子在一维紧束缚能带 $E(k)=\varepsilon_0-2t\cos ka-2t'\cos2ka$ 中运动，$t>0$、$t'>0$，$a>0$ 为晶格常数。
+\begin{enumerate}
+\item 给出群速度与有效质量。
+\item 判断 $k=0$ 是否为局部极小，以及在什么参数条件下 $k=\pi/a$ 从极大变为极小。
+\item 给出全部极值能量并求完整带宽，分别讨论 $t'\le t/4$ 和 $t'>t/4$。
+\item 在临界值 $t'=t/4$，计入两重自旋，求每长度态密度在带顶 $E_\pi$ 下方的奇异首项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $x=ka$、$\dd/\dd k=a\,\dd/\dd x$，
+\[
+ \boxed{v(k)=\frac{a}{\hbar}(2t\sin ka+4t'\sin2ka)},\qquad
+ \boxed{\frac{1}{m^*(k)}=\frac{a^2}{\hbar^2}(2t\cos ka+8t'\cos2ka)}.
+\]
+曲率为零处只能说逆有效质量为零；有限二次质量描述在该点失效。
+\item $k=0$ 处 $E''=2a^2(t+4t')>0$，始终为局部极小。区界 $k=\pi/a$ 处 $E''=2a^2(4t'-t)$，所以 $t'<t/4$ 为极大，$t'>t/4$ 为极小。
+
+在临界值 $t'=t/4$，令 $ka=\pi+q$ 展开：
+\[
+ E-E_\pi=(-t+4t')q^2+\left(\frac{t}{12}-\frac{4t'}{3}\right)q^4+O(q^6)
+ =-\frac{t}{4}q^4+O(q^6).
+\]
+故临界点仍是四次平顶的局部极大，尚未转为极小。
+
+当 $t'>t/4$ 时，驻点条件还给出 $\cos ka=-t/(4t')$，第一 BZ 内有\textbf{两个}新驻点。代入曲率得 $a^2[t^2/(2t')-8t']<0$，它们是区界两侧的两个极大，与区界转为极小相容。
+\item 全局带底始终在零点，$E_0=\varepsilon_0-2t-2t'$；区边能量为 $E_\pi=\varepsilon_0+2t-2t'$。若 $t'\le t/4$，区边为全局带顶，带宽 $4t$。若 $t'>t/4$，在 $\cos ka=-t/(4t')$ 的两极大处有 $E_{\max}=\varepsilon_0+2t'+t^2/(4t')$，带宽为 $2t+4t'+t^2/(4t')$。两分支在临界值连续，区边新局部极小始终高于全局带底 $4t$。
+\item 令 $\delta=E_\pi-E>0$，区边两侧偏移满足 $\delta=(t/4)q^4$，$q$ 为无量纲 $ka$ 偏移。一个布里渊区环面上的区边是同一驻点，但附近有正、负两根。计双自旋后
+\[
+\frac{D(E)}{L}=\frac{2}{2\pi a}\sum_{q=\pm(4\delta/t)^{1/4}}\left|\frac{\dd E}{\dd q}\right|^{-1}
+\simeq\frac{\delta^{-3/4}}{2\pi a(t/4)^{1/4}}.
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半经典方程为 $\hbar\dot{\mathbf{k}}=-e(\mathbf{E}+\mathbf{v}\times\mathbf{B})$、$\mathbf{v}=\hbar^{-1}\nabla_kE_n$，忽略 Berry 曲率及带间跃迁，电子电荷为 $-e$（$e>0$）。
+\begin{enumerate}
+\item 推导满带在均匀弱电场下总电流为零。
+\item 据此解释为什么空穴描述是有效的。
+\item 对任意带内分布，证明均匀电磁场下单粒子能量变化为 $\dot E_n=-e\mathbf{E}\cdot\mathbf{v}$，再求总电子能量密度的场做功率。
+\item 考虑 $N\ge3$ 个格点的无自旋紧束缚环，能级为 $E_m=-2t\cos[(2\pi m-\varphi)/N]$，$m=0,\ldots,N-1$，$\varphi=2\pi\Phi/(h/e)$。证明满带的总持续电流严格为零，并给出只缺少第 $m_0$ 个电子时的电流。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 忽略 Berry 曲率且无带间跃迁时，每条独立能带（简并分量逐一计数）的电流密度可写为，下式中 $d$ 为空间维数：
+\[
+ \mathbf{j}=-\frac{e}{\hbar(2\pi)^d}\int_{\mathrm{BZ}}\nabla_{\mathbf{k}}E_n(\mathbf{k})\,\dd^dk.
+\]
+积分化为边界项 $\int_{\partial\mathrm{BZ}}E_n\hat{\mathbf{n}}\,\dd S$。BZ 对面的点相差倒格矢，能量相同、外法线相反，各边界项抵消，因此 $\boxed{\mathbf{j}=0}$。均匀弱电场使整个占据分布在 $k$ 空间平移，满带仍为满带，结论保持。
+\item 在体积 $V$ 中，以空态 $\mathbf{k}_e$ 表示缺失电子，则
+\[
+ \mathbf{j}=-\frac{e}{V}\sum_{\mathrm{occ}}\mathbf{v}_e
+        =\frac{e}{V}\sum_{\mathrm{empty}}\mathbf{v}_e.
+\]
+定义空穴波矢及能量为
+\[
+ \mathbf{k}_h=-\mathbf{k}_e,\qquad
+ E_h(\mathbf{k}_h)=E_v^{\max}-E_v(-\mathbf{k}_h).
+\]
+于是 $\mathbf{v}_h=\hbar^{-1}\nabla_{\mathbf{k}_h}E_h=\mathbf{v}_e(\mathbf{k}_e)$，并且
+\[
+ \hbar\dot{\mathbf{k}}_h=-\hbar\dot{\mathbf{k}}_e
+       =e(\mathbf{E}+\mathbf{v}_h\times\mathbf{B}).
+\]
+因此缺失电子等效为带 $+e$ 的空穴。带顶抛物近似中 $m_h^*=-m_e^*>0$。
+\item 沿半经典轨迹有 $\dot E_n=\nabla_kE_n\cdot\dot{\mathbf{k}}=\hbar\mathbf{v}\cdot\dot{\mathbf{k}}=-e\mathbf{v}\cdot\mathbf{E}$，因为 $\mathbf{v}\cdot(\mathbf{v}\times\mathbf{B})=0$。对占据态求和并除体积，得场对电子的功率密度 $\dot u_{\mathrm{field}}=\mathbf{j}\cdot\mathbf{E}$。
+\item 有限几何级数 $\sum_{m=0}^{N-1}\ee^{2\pi\ii m/N}=0$ 给满带总能量 $\sum_mE_m=0$，与磁通无关。因此其总电流 $I=-\partial_\Phi\sum_mE_m=0$，不需连续极限。若仅缺少 $m_0$，总能量为 $-E_{m_0}$，电流为该缺失电子电流的相反数，即 $I=-4\pi t\sin[(2\pi m_0-\varphi)/N]/[N(h/e)]$，是空穴重写的有限系统实例。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半无限 SSH 链的原胞为 $(A_n,B_n)$，$n=1,2,\ldots$；胞内跃迁 $t_1$，$B_n$ 到 $A_{n+1}$ 的胞间跃迁 $t_2$，均为实正数，
+链左端以 $A_1$ 开始。所有在位能取零，实际跃迁矩阵元为 $-t_1,-t_2$，胞长为 $a>0$。
+\begin{enumerate}
+\item 在零能条件下求一个只在 $A$ 子格有振幅的边界态。
+\item 求归一化系数及局域长度，给出边界态存在的参数条件。
+\item 若链长度有限且两端分别有近零边界态，解释其能量为何一般不是精确零。
+\item 给 A、B 子格分别加入在位能 $+\Delta,-\Delta$，$\Delta\in\mathbb{R}$。求半无限左边界态能量及波函数，写出有限链两端态的有效矩阵和劈裂。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 开边界令 $\psi_{B,0}=0$。紧束缚方程为
+\[
+ E\psi_{A,n}=-t_1\psi_{B,n}-t_2\psi_{B,n-1},\qquad
+ E\psi_{B,n}=-t_1\psi_{A,n}-t_2\psi_{A,n+1}.
+\]
+令 $E=0$、$\psi_{B,n}=0$，第一式及左边界自动满足，第二式给出
+\[
+ \boxed{\psi_{A,n}=C(-t_1/t_2)^{n-1}}.
+\]
+\item 记 $r=t_1/t_2>0$，归一化要求
+\[
+ 1=|C|^2\sum_{n=1}^{\infty}r^{2(n-1)}
+   =\frac{|C|^2}{1-r^2}.
+\]
+所以存在条件为 $\boxed{t_1<t_2}$，可取
+\[
+ \boxed{C=\sqrt{1-r^2}},\qquad
+ \boxed{\xi=\frac{a}{\ln(t_2/t_1)}}.
+\]
+$t_1\to t_2^-$ 时 $\xi\to\infty$，不再局域。固定题给终止方式，$t_1>t_2$ 时\textbf{没有}改由 B 子格承载的左零模：左端方程先强制 $B_1=0$，再逐点强制所有 B 振幅为零，而 A 解向右发散。
+\item 对有 $N$ 个完整原胞且 $N\gg\xi/a$ 的链，左近零态在 A 子格、右近零态在 B 子格，因此二者\textbf{内积为零}，但哈密顿量会耦合它们。将截断指数尾归一化后，$C_N^2=(1-r^2)/(1-r^{2N})$，右端近零态取 $\psi^R_{B,n}=C_N(-r)^{N-n}$，左端近零态取 $\psi^L_{A,n}=C_N(-r)^{n-1}$。对 $n\ge2$，
+$-t_1\psi^R_{B,n}-t_2\psi^R_{B,n-1}=0$；仅最左端缺少 $B_0$，故
+$(H\psi^R)_{A,1}=-t_1C_N(-r)^{N-1}$。与左态内积得到
+$\delta=\mel{L}{H}{R}=-t_1C_N^2(-r)^{N-1}$，其绝对值满足
+\[
+ |\delta|=t_1 C_N^2r^{N-1}
+          =t_2\frac{1-r^2}{1-r^{2N}}r^N.
+\]
+故低能有效矩阵及其主导本征值为
+\[
+ H_{\mathrm{edge}}=\begin{pmatrix}0&\delta\\\delta^*&0\end{pmatrix},\qquad
+ E_\pm\simeq\pm|\delta|.
+\]
+手征对称只要求能量成 $\pm E$ 对，允许两端态杂化后对称劈裂；有限链一般不精确为零，劈裂随 $N$ 指数衰减。无限长或端点严格解耦时才恢复这一对精确零模。
+\item 令 B 振幅仍为零，A 方程给 $E=\Delta$，B 方程仍要求 $\psi_{A,n+1}=-(t_1/t_2)\psi_{A,n}$，故原归一化波函数保持。它位于两带 $E_\pm(k)=\pm\sqrt{\Delta^2+|t_1+t_2\ee^{\ii ka}|^2}$ 之间的隙内。有限链端态矩阵为 $\begin{pmatrix}\Delta&\delta\\\delta^*&-\Delta\end{pmatrix}$，主导能量为 $\pm\sqrt{\Delta^2+|\delta|^2}$。交错在位能破坏手征对称，边界态已不固定在零能。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{26\baselineskip}\else\Needspace{14\baselineskip}\fi
+\begin{question}
+体积 $V$ 内有 $N$ 个质量为 $m>0$ 的三维理想电子，含两重自旋，采用周期边界与热力学极限。能量零点取自由带底，零温费米能记为 $E_{\mathrm{F}}>0$。温度满足 $\kB T\ll E_{\mathrm{F}}$，忽略相互作用。
+\begin{enumerate}
+\item 从态计数求总态密度，并以固定 $N$ 推导化学势的 $T^2$ 修正；推导所用低温积分展开。
+\item 求内能及定容热容的领先温度项，解释为何只占少数的热激发仍决定热容。
+\item 由动量通量证明 $P=2U/(3V)$，求固定 $N,V$ 时压强温度修正，并用热力学关系求熵。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 含自旋的球内态数为 $\mathcal{N}(E)=V(2mE/\hbar^2)^{3/2}/(3\pi^2)$，故 $D(E)=C\sqrt E$，其中 $C=V(2m/\hbar^2)^{3/2}/(2\pi^2)$。记 $f(E)=[\ee^{(E-\mu)/(\kB T)}+1]^{-1}$。将 Fermi 积分减去零温阶跃积分，把能量平移为 $x=(E-\mu)/(\kB T)$，奇对称核使常数项抵消。一次 Taylor 项给 $2\int_0^\infty x/(\ee^x+1)\dd x=\pi^2/6$；其值由展开 $1/(\ee^x+1)=\sum_{r\ge1}(-1)^{r-1}\ee^{-rx}$ 后积分求和得到。因此
+\[
+\int_0^\infty F(E)f(E)\dd E=\int_0^\mu F(E)\dd E+\frac{\pi^2}{6}(\kB T)^2F'(\mu)+O(T^4)
+\]
+对费米面附近光滑的 $F$ 成立。取 $F=C\sqrt E$，令结果等于 $N=(2C/3)E_{\mathrm{F}}^{3/2}$，得 $\mu=E_{\mathrm{F}}[1-\pi^2(\kB T/E_{\mathrm{F}})^2/12+O((\kB T/E_{\mathrm{F}})^4)]$。
+\item 再取 $F(E)=CE^{3/2}$，并代入固定粒子数的化学势修正，得到
+\[
+U=\frac{3}{5}NE_{\mathrm{F}}+\frac{\pi^2}{4}N\frac{(\kB T)^2}{E_{\mathrm{F}}}+O\left(NE_{\mathrm{F}}(\kB T/E_{\mathrm{F}})^4\right),\qquad
+C_V=\frac{\pi^2}{2}N\kB \frac{\kB T}{E_{\mathrm{F}}}+O\left(N\kB (\kB T/E_{\mathrm{F}})^3\right).
+\]
+热激发比例约为 $\kB T/E_{\mathrm{F}}$，每个激发携带能量约 $\kB T$，故总热能为 $T^2$ 而热容为 $T$。
+\item 各向同性动量通量给 $P=V^{-1}\sum_{\mathbf{k},s}f\,p_xv_x=(3mV)^{-1}\sum f p^2=2U/(3V)$。所以 $P=2NE_{\mathrm{F}}/(5V)+\pi^2N(\kB T)^2/(6VE_{\mathrm{F}})+O(T^4)$。固定体积下 $\dd S=C_V\dd T/T$，取零温熵密度为零，则 $S=(\pi^2/2)N\kB (\kB T/E_{\mathrm{F}})+O(T^3)$。
+\end{enumerate}\end{solution}\end{question}

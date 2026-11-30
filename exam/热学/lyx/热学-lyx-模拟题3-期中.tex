@@ -1,0 +1,230 @@
+\heading{热学-lyx-模拟题3-期中}
+
+\begin{question}
+对以下四个独立问题给出理由。
+\begin{enumerate}
+\item 温度相同的两种理想气体，分子平均平动能相同，平均速率是否必然相同？定义有关分子质量并写出关系。
+\item 容器内平衡气体的速度平均值为零，为什么撞击某一侧器壁的分子仍有非零入射动量通量和能量通量？
+\item 对一摩尔理想气体，以 $C_p,C_V$ 分别表示定压与定容摩尔热容，证明 $C_p-C_V=R$，并说明该关系是否要求 $C_V$ 为常数。
+\item 一股气体缓慢通过有温差的细管，什么时候可用连续介质导热模型，什么时候须考虑分子流边界条件？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设两种分子质量为 $m_1,m_2$，共同温度为 $T$。平动能均值均为 $3\kB T/2$，而平均速率 $\bar v_i=\sqrt{8\kB T/(\pi m_i)}$，所以只有质量相同时平均速率才相同。
+\item 全体分子的有向速度平均因对称性相消；撞击指定器壁的事件只取向着器壁的半空间，且以法向速度加权。对静止镜面反射壁，单位面积净动量传递率为 $n\int_{v_x>0}v_x(2mv_x)f(\mathbf{v})\dd^3v>0$，因此给出正压强。$x$ 取向器壁的法向，$m$ 为分子质量、$n$ 为数密度，$f$ 是积分为一的速度概率密度。入射能量通量同样为正，等于 $n\int_{v_x>0}v_x(mv^2/2)f(\mathbf{v})\dd^3v=2\kB T\Gamma$，其中 $\Gamma=n\sqrt{\kB T/(2\pi m)}$。这不等于壁面净吸热率；静止完全弹性反射时，出射带走同样能量，净能量传递为零。
+\item 理想气体内能仅依赖温度，摩尔焓为 $h=u+pv=u+RT$。对温度求导即 $C_p=C_V+R$；$C_V(T)$ 可以随温度变化，只要气体仍符合该理想气体热力学模型。
+\item 定义平均自由程 $\ell$，管径或温度变化尺度为 $L$。当 $\ell/L\ll1$ 且分子碰撞能建立局部平衡时可用连续介质关系；当 $\ell/L\gg1$ 时分子与管壁的碰撞主导，必须给出壁温、反射或热适应条件。过渡区不能只把连续介质公式中的密度换小。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维经典气体在实验室中保持数密度 $n$、温度 $T$ 和零平均速度，分子质量为 $m$。无限平面壁沿法向 $+x$ 以恒速 $u$ 运动，气体只在壁的左侧；壁对分子作镜面弹性反射。入射分布由远处热化的大储气体维持，忽略反射分子再次入射的影响。定义 $s=\sqrt{\kB T/m}$，法向概率密度为 $f(v_x)=\ee^{-v_x^2/(2s^2)}/(\sqrt{2\pi}s)$。
+\begin{enumerate}
+\item 确定撞壁的速度条件，求单位时间、单位壁面积的碰撞数 $\Gamma(u)$。
+\item 根据单次碰撞的动量变化求壁所受压强 $P(u)$，保留任意实数 $u$。
+\item 求 $|u|\ll s$ 时的压强线性展开，判断壁向气体运动和远离气体运动时的变化。
+\item 由碰撞前后分子动能核对壁获得的机械功率密度，并讨论静止壁的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 分子必须在实验室中比壁运动更快，即 $v_x>u$；扫过壁的相对速度为 $v_x-u$。令 $z=u/s$，并定义
+$H(z)=\int_z^\infty\ee^{-w^2/2}\dd w/\sqrt{2\pi}=\tfrac{1}{2}\erfc(z/\sqrt2)$、
+$\phi(z)=\ee^{-z^2/2}/\sqrt{2\pi}$。换元 $w=v_x/s$，用
+$\int_z^\infty w\phi(w)\dd w=\phi(z)$，得
+\[
+\Gamma(u)=n\int_u^\infty(v_x-u)f(v_x)\dd v_x
+=n[s\phi(z)-uH(z)].
+\]
+\item \begin{minipage}[t]{\linewidth}在壁静止系反射后法向速度变号，故实验室中出射速度为 $v_x'=2u-v_x$。壁每次获得动量 ${2m(v_x-u)}$，所以
+\[
+P(u)=2mn\int_u^\infty(v_x-u)^2 f(v_x)\dd v_x .
+\]
+\end{minipage}
+分部积分给出 $\int_z^\infty w^2\phi(w)\dd w=z\phi(z)+H(z)$，因此
+\[
+P(u)=2mn[(s^2+u^2)H(z)-us\phi(z)].
+\]
+该积分对任意有限 $u$ 非负，且 $P(0)=mns^2=n\kB T$。
+\item 用 $H(0)=1/2$、$H'(0)=-1/\sqrt{2\pi}$、$\phi'(0)=0$，
+\[
+P(u)=n\kB T-\sqrt{\frac{8}{\pi}}\,nm s\,u+O(nm u^2).
+\]
+$u>0$ 时壁离开气体，碰撞率和相对冲量减少；$u<0$ 时壁向气体压入，压强增加。
+\item 单次碰撞的分子动能变化为
+\[
+\Delta E=\frac{m}{2}[(2u-v_x)^2-v_x^2]
+=-2mu(v_x-u).
+\]
+乘碰撞事件通量并积分，得到气体能量流失率 $P(u)u$，恰为壁所受力乘壁速度。因此壁获得机械功率密度 $j_W=P(u)u$；壁静止时压强仍为 $n\kB T$，但机械功率为零。储气体维持入射分布所需的热量不属于这项壁机械功。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+球形复合保温层的内、中、外半径分别为 $0<r_1<r_2<r_3$，内层导热系数为 $\kappa_1>0$，外层为 $\kappa_2>0$。内、外表面温度固定为 $T_h>T_c>0$，界面存在总接触热阻 $\mathcal{R}_c>0$，单位为 $\mathrm{K\,W^{-1}}$；界面两侧温差等于稳态热流率乘 $\mathcal{R}_c$。无体热源、忽略辐射，各层参数为常数。
+\begin{enumerate}
+\item 求稳态热流率 $\dot Q$，以及两层内的径向温度分布。
+\item 分别计算两层体内与接触界面的熵产生率，验证总量仅取决于 $\dot Q,T_h,T_c$。
+\item 取 $r_1=0.0100\,\mathrm{m}$、$r_2=0.0200\,\mathrm{m}$、$r_3=0.0400\,\mathrm{m}$，$\kappa_1=0.500\,\mathrm{W\,m^{-1}K^{-1}}$、$\kappa_2=1.00\,\mathrm{W\,m^{-1}K^{-1}}$、$\mathcal{R}_c=2.00\,\mathrm{K\,W^{-1}}$、$T_h=400\,\mathrm{K}$、$T_c=300\,\mathrm{K}$，求热流率及界面两侧温度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按径向向外定义正热流。稳态守恒使 $\dot Q=-4\pi r^2\kappa\,\dd T/\dd r$ 为常数，故定义两层热阻
+\[
+\mathcal{R}_1=\frac{1/r_1-1/r_2}{4\pi\kappa_1},\qquad
+\mathcal{R}_2=\frac{1/r_2-1/r_3}{4\pi\kappa_2}.
+\]
+三处温降相加给出
+$\dot Q=(T_h-T_c)/(\mathcal{R}_1+\mathcal{R}_c+\mathcal{R}_2)$。
+内、外层分别为
+\[
+T_1(r)=T_h-\frac{\dot Q}{4\pi\kappa_1}\left(\frac{1}{r_1}-\frac{1}{r}\right),
+\quad
+T_2(r)=T_c+\frac{\dot Q}{4\pi\kappa_2}\left(\frac{1}{r}-\frac{1}{r_3}\right).
+\]
+\item 记界面内侧温度为 $T_-=T_h-\dot Q\mathcal{R}_1$，外侧为
+$T_+=T_c+\dot Q\mathcal{R}_2$，满足 $T_->T_+$。
+每层的积分熵产生可用
+$\int\kappa(\nabla T)^2/T^2\,\dd V$ 计算。代入恒定热流等价地得到
+\[
+\dot S_1=\dot Q\left(\frac{1}{T_-}-\frac{1}{T_h}\right),\quad
+\dot S_c=\dot Q\left(\frac{1}{T_+}-\frac{1}{T_-}\right),\quad
+\dot S_2=\dot Q\left(\frac{1}{T_c}-\frac{1}{T_+}\right).
+\]
+三者均非负，相加为 $\dot S_{\mathrm{tot}}=\dot Q(1/T_c-1/T_h)$。
+\item 数值为
+$\mathcal{R}_1=7.95775\,\mathrm{K\,W^{-1}}$、
+$\mathcal{R}_2=1.98944\,\mathrm{K\,W^{-1}}$。因此
+\[
+\dot Q=8.37\,\mathrm{W},\qquad
+T_-=333\,\mathrm{K},\qquad T_+=317\,\mathrm{K}.
+\]
+未舍入时温差约 $16.7\,\mathrm{K}$，与 $\dot Q\mathcal{R}_c$ 一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\clearpage\fi
+\begin{question}
+摩尔气体常数取 $R=8.31446\,\mathrm{J\,mol^{-1}K^{-1}}$。 总容积 $V$ 的刚性绝热容器由可移动、可导热且不透粒子的轻隔板分成两室。左室有 $\nu_1$ 摩尔单原子理想气体，定容摩尔热容 $C_1=3R/2$；右室有 $\nu_2$ 摩尔双原子气体，转动充分激发、振动冻结，$C_2=5R/2$。初态为温度 $T_1,T_2>0$ 和体积 $V_1,V_2>0$，$V_1+V_2=V$。松开隔板后，微弱耗散使系统最终静止，耗散热留在容器内；忽略隔板热容。
+\begin{enumerate}
+\item 由能量和最终热力学平衡求终温、两室最终体积和共同压强。
+\item 写出总熵变并证明它非负，说明气体仍被隔开的条件如何影响熵表达式。
+\item 取 $\nu_1=1.00\,\mathrm{mol}$、$\nu_2=2.00\,\mathrm{mol}$、$T_1=450\,\mathrm{K}$、$T_2=300\,\mathrm{K}$、$V_1=0.0100\,\mathrm{m^3}$、$V_2=0.0300\,\mathrm{m^3}$，计算终态和熵变。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 无对外热量与功，故
+\[
+T_f=\frac{\nu_1C_1T_1+\nu_2C_2T_2}{\nu_1C_1+\nu_2C_2}.
+\]
+最终温度与压强均相同，状态方程给出
+\[
+V_{if}=\frac{\nu_i}{\nu_1+\nu_2}V,\qquad
+p_f=\frac{(\nu_1+\nu_2)RT_f}{V},\quad i=1,2.
+\]
+
+\item 两种气体仍各自在隔板一侧，熵变分别按自身最终体积计算：
+\[
+\Delta S=\sum_{i=1}^2\nu_i
+\left[C_i\ln\frac{T_f}{T_i}+R\ln\frac{V_{if}}{V_i}\right].
+\]
+温度项以权重 $\nu_iC_i/\sum_j\nu_jC_j$ 使用对数凹性，故非负。
+体积项令 $w_i=\nu_i/(\nu_1+\nu_2)$、$z_i=V_i/V$，则为
+$(\nu_1+\nu_2)R\sum_iw_i\ln(w_i/z_i)\ge0$；
+由 $\ln x\le x-1$ 对 $x=z_i/w_i$ 求和即可证明。
+没有穿透隔板的混合，因此不能把每一组分的最终体积都写成总容积 $V$。
+\item 由加权能量平均，
+\[
+T_f=334.615\ldots\,\mathrm{K},\quad
+V_{1f}=0.0133\,\mathrm{m^3},\quad
+V_{2f}=0.0267\,\mathrm{m^3},\quad
+p_f=2.09\times10^5\,\mathrm{Pa}.
+\]
+熵变保留未舍入状态量代入上式，得
+$\Delta S\simeq1.28\,\mathrm{J\,K^{-1}}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一摩尔理想气体的压强、摩尔体积和温度分别为 $p,v,T$，满足 $pv=RT$。定容摩尔热容为 $C_V(T)=C_0+\alpha T$，其中 $C_0>0$ 的单位为 $\mathrm{J\,mol^{-1}K^{-1}}$；$\alpha\ge0$ 的单位为 $\mathrm{J\,mol^{-1}K^{-2}}$。气体从 $(T_i,v_i)$ 可逆绝热压缩到 $v_f=v_i/r$，$T_i>0$、$r>1$；所给热容模型在整个温区适用。
+\begin{enumerate}
+\item 求内能差、熵差，并建立最终温度 $T_f$ 的方程；证明正温度解唯一。
+\item 求外界对气体的压缩功，讨论 $\alpha=0$ 的极限。
+\item 在 $\alpha T_f/C_0\ll1$ 时求 $T_f$ 的一阶修正，并解释使用固定比热比近似的偏差方向。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 $u,s$ 表示摩尔内能与摩尔熵。积分 $\dd u=C_V(T)\dd T$ 与
+$\dd s=C_V(T)\dd T/T+R\dd v/v$，得到
+\[
+u_f-u_i=C_0(T_f-T_i)+\frac{\alpha}{2}(T_f^2-T_i^2),
+\quad
+s_f-s_i=C_0\ln\frac{T_f}{T_i}+\alpha(T_f-T_i)-R\ln r=0.
+\]
+后一式左侧对 $T_f$ 的导数为 $C_0/T_f+\alpha>0$，在 $T_f=T_i$ 时为负，在 $T_f\to\infty$ 时为正，故唯一解满足 $T_f>T_i$。
+\item 绝热时外界输入功等于内能增加：
+\[
+W_{\mathrm{in}}=C_0(T_f-T_i)+\frac{\alpha}{2}(T_f^2-T_i^2)>0.
+\]
+当 $\alpha=0$，有
+$T_f=T_i r^{R/C_0}$、$W_{\mathrm{in}}=C_0T_i(r^{R/C_0}-1)$，
+对应常比热比 $\gamma=1+R/C_0$。
+\item 定义零阶温度 $\bar T=T_i r^{R/C_0}$，令 $T_f=\bar T+\delta T$，其中 $\delta T=O(\alpha)$。将绝热方程展开：
+\[
+C_0\frac{\delta T}{\bar T}+\alpha(\bar T-T_i)+O(\alpha^2)=0.
+\]
+所以
+\[
+T_f=\bar T-\frac{\alpha}{C_0}\bar T(\bar T-T_i)+O(\alpha^2).
+\]
+控制参数是 $\alpha\bar T/C_0\ll1$。热容随温度增大后，同样压缩造成的温升较小；用低温值 $C_0$ 固定计算会高估终温。严格的局地比热比为 $1+R/(C_0+\alpha T)$，并非常数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+大储气室保持温度 $T_0>0$、压强 $p_0>0$，储气室内流速可忽略。理想气体经光滑收缩喷嘴稳态流出，出口为最窄截面；气体摩尔质量为 $M$、常比热比为 $\gamma>1$。喷嘴内部可视为一维、绝热、无黏，局部平衡成立；忽略重力。定义单位质量气体常数 $R_s=R/M$，当地温度、压强、密度和速度分别为 $T,p,\rho,v$，质量通量为 $j=\rho v$。
+取摩尔气体常数 $R=8.31446\,\mathrm{J\,mol^{-1}K^{-1}}$。
+\begin{enumerate}
+\item 从稳流能量方程和等熵状态关系求 $v$、$\rho$ 关于 $p/p_0$ 的表达式。
+\item 求质量通量的最大值及其对应压强比；证明此时出口速度等于当地声速。
+\item 取 $\gamma=1.40$、$M=0.0290\,\mathrm{kg\,mol^{-1}}$、$T_0=300\,\mathrm{K}$、$p_0=2.00\times10^5\,\mathrm{Pa}$，求临界压强和最大质量通量；说明背压再降低时收缩喷嘴内部的分支。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单位质量定压热容为 $c_p=\gamma R_s/(\gamma-1)$。稳流能量守恒
+$c_pT+v^2/2=c_pT_0$，而熵守恒给出
+$T/T_0=(p/p_0)^{(\gamma-1)/\gamma}$。
+令 $y=p/p_0$，则
+\[
+v=\sqrt{\frac{2\gamma R_sT_0}{\gamma-1}
+(1-y^{(\gamma-1)/\gamma})},\qquad
+\rho=\frac{p_0}{R_sT_0}y^{1/\gamma}.
+\]
+\item 质量通量平方正比于
+$y^{2/\gamma}[1-y^{(\gamma-1)/\gamma}]$。对 $0<y<1$ 求导，唯一极大点满足
+\[
+y_*=\left(\frac{2}{\gamma+1}\right)^{\gamma/(\gamma-1)},
+\quad
+T_*=\frac{2}{\gamma+1}T_0.
+\]
+由能量式 $v_*^2=\gamma R_sT_*$，等于等熵声速平方。因此
+\[
+j_{\max}
+=p_0\sqrt{\frac{\gamma}{R_sT_0}}
+\left(\frac{2}{\gamma+1}\right)^{(\gamma+1)/[2(\gamma-1)]}.
+\]
+两端 $y\to0,1$ 时形式质量通量趋零，所以该驻点为全局最大值。
+\item 数值 $R_s=286.706\ldots\,\mathrm{J\,kg^{-1}K^{-1}}$，得到
+\[
+p_*=1.06\times10^5\,\mathrm{Pa},\qquad
+j_{\max}=4.67\times10^2\,\mathrm{kg\,m^{-2}s^{-1}}.
+\]
+背压高于临界值时出口为亚声速，出口压强可与背压相等；达到临界值后出口马赫数为 $1$。继续降低背压，给定储气室状态和出口面积下的质量流率保持临界值，后续膨胀发生在喷嘴外；不能把公式中的较低背压直接代入并声称纯收缩喷嘴内部进入任意超声速支。
+\end{enumerate}
+\end{solution}
+\end{question}
+

@@ -1,0 +1,327 @@
+\heading{第3次作业}
+
+\begin{question}\label{prob:entropy-second-differential-UV}
+$\delta U,\delta V$ 为平衡点附近的一阶独立变化量。
+固定组成的简单可压缩系统以总内能 $U$ 和总体积 $V$ 为独立变量，取 $T,V>0$、$p\ne0$、$C_V\ne0$、$0<|\kappa_T|<\infty$，并假设状态函数在所讨论区域具有连续二阶偏导。定义 $\delta^2S$ 为熵的海森二次型（泰勒展开中的二阶项为 $\delta^2S/2$）。证明
+\begin{align*}
+\delta^2S={}&-\frac{1}{C_VT^2}(\delta U)^2
++\frac{2p}{C_VT}\left(\beta-\frac{1}{T}\right)\delta U\,\delta V
+\\
+&+\left(
+\frac{2p^2\beta}{C_VT}
+-\frac{p^2}{C_VT^2}
+-\frac{p^2\beta^2}{C_V}
+-\frac{1}{TV\kappa_T}
+\right)(\delta V)^2,
+\end{align*}
+其中
+\begin{equation*}
+  \beta=\frac{1}{p}\left(\frac{\partial p}{\partial T}\right)_V
+\end{equation*}
+是压强系数，$\kappa_T=-V^{-1}(\partial V/\partial p)_T$ 是等温压缩系数。
+\begin{solution}
+记 $p_T=(\partial p/\partial T)_V$、$p_V=(\partial p/\partial V)_T$。由
+\[
+\dd S=\frac{\dd U}{T}+\frac{p}{T}\dd V,\qquad
+\delta U=C_V\delta T+(Tp_T-p)\delta V,
+\]
+熵的海森二次型为
+\[
+\begin{aligned}
+\delta^2S&=\delta(1/T)\delta U+\delta(p/T)\delta V\\
+&=-\frac{C_V}{T^2}(\delta T)^2+\frac{p_V}{T}(\delta V)^2.
+\end{aligned}
+\]
+交叉项因 $-(Tp_T-p)/T^2+p_T/T-p/T^2=0$ 抵消。再用
+\[
+\delta T=\frac{\delta U-p(T\beta-1)\delta V}{C_V},\qquad
+p_V=-\frac{1}{V\kappa_T},
+\]
+得到
+\[
+\boxed{\delta^2S=-\frac{[\delta U-p(T\beta-1)\delta V]^2}{C_VT^2}
+-\frac{(\delta V)^2}{TV\kappa_T}}.
+\]
+展开平方，其交叉系数为 $2p(\beta-1/T)/(C_VT)$，体积平方系数为 $2p^2\beta/(C_VT)-p^2/(C_VT^2)-p^2\beta^2/C_V-1/(TV\kappa_T)$，即所求。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:stability-Cp-and-adiabatic-compressibility}
+$C_V,C_p$ 为总热容。
+对固定组成、$T>0$ 的简单可压缩均匀系统，试由
+\begin{equation*}
+  C_V>0,
+  \qquad
+  \left(\frac{\partial p}{\partial V}\right)_T<0
+\end{equation*}
+证明
+\begin{equation*}
+  C_p>0,
+  \qquad
+  \left(\frac{\partial p}{\partial V}\right)_S<0.
+\end{equation*}
+\begin{solution}
+记 $p_T=(\partial p/\partial T)_V$、$p_V=(\partial p/\partial V)_T<0$。由 Maxwell 关系，
+\[
+\dd S=\frac{C_V}{T}\dd T+p_T\dd V.
+\]
+等压时 $V_T|_p=-p_T/p_V$，故
+\[
+C_p=C_V-T\frac{p_T^2}{p_V}\ge C_V>0.
+\]
+等熵时 $T_V|_S=-Tp_T/C_V$，于是
+\[
+\boxed{\left(\frac{\partial p}{\partial V}\right)_S
+=p_V-\frac{Tp_T^2}{C_V}
+=\frac{C_p}{C_V}p_V<0}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:chemical-potential-maxwell-relations}
+设 $n$ 为物质的量，$\mu$ 为摩尔化学势，单组分系统只有体积功且各状态函数二阶可微。求证：
+\begin{enumerate}
+  \item
+  \begin{equation*}
+    \left(\frac{\partial\mu}{\partial T}\right)_{V,n}
+    =-\left(\frac{\partial S}{\partial n}\right)_{T,V};
+  \end{equation*}
+  \item
+  \begin{equation*}
+    \left(\frac{\partial\mu}{\partial p}\right)_{T,n}
+    =\left(\frac{\partial V}{\partial n}\right)_{T,p}.
+  \end{equation*}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 从 $\dd F=-S\dd T-p\dd V+\mu\dd n$，在固定 $V$ 下交换 $T,n$ 的混合偏导，
+\[
+\left(\frac{\partial\mu}{\partial T}\right)_{V,n}
+=\partial_T\partial_nF=\partial_n\partial_TF
+=-\left(\frac{\partial S}{\partial n}\right)_{T,V}.
+\]
+\item 从 $\dd G=-S\dd T+V\dd p+\mu\dd n$，在固定 $T$ 下交换 $p,n$ 的混合偏导，
+\[
+\left(\frac{\partial\mu}{\partial p}\right)_{T,n}
+=\partial_p\partial_nG=\partial_n\partial_pG
+=\left(\frac{\partial V}{\partial n}\right)_{T,p}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:partial-molar-internal-energy-mu}
+假设状态函数的二阶偏导连续。
+对只有体积功的单组分系统，设 $n$ 为物质的量、$\mu$ 为摩尔化学势。求证：
+\begin{equation*}
+  \left(\frac{\partial U}{\partial n}\right)_{T,V}-\mu
+  =-T\left(\frac{\partial\mu}{\partial T}\right)_{V,n}.
+\end{equation*}
+\begin{solution}
+由 $U=F+TS$，对 $n$ 在 $T,V$ 不变时求偏导：
+\[
+\left(\frac{\partial U}{\partial n}\right)_{T,V}
+=\mu+T\left(\frac{\partial S}{\partial n}\right)_{T,V}.
+\]
+由 $\dd F=-S\dd T-p\dd V+\mu\dd n$ 交换 $T,n$ 混合偏导，得 $S_n|_{T,V}=-\mu_T|_{V,n}$，因此
+\[
+\left(\frac{\partial U}{\partial n}\right)_{T,V}
+=\mu-T\left(\frac{\partial\mu}{\partial T}\right)_{V,n}.
+\]
+\end{solution}
+\end{question}
+
+\Needspace{18\baselineskip}
+\begin{question}\label{prob:two-phase-equilibrium-molar-heat-capacity}
+对每相 $j=\alpha,\beta$，$V_m^j,S_m^j,g_m^j$ 为摩尔体积、熵和吉布斯自由能。
+以 $c^{\beta}_{\alpha}$ 表示在维持 $\beta$ 相与 $\alpha$ 相两相平衡的条件下，$\beta$ 相中固定物质的量的物质沿共存线可逆升温时，每摩尔、每单位温升吸收的微分热量，称为 $\beta$ 相的两相平衡摩尔热容。讨论正温度下光滑且两相摩尔体积差非零的共存线。证明：
+\begin{equation*}
+  c^{\beta}_{\alpha}
+  =c^{\beta}_{p}
+  -\frac{L}{V^{\beta}_{m}-V^{\alpha}_{m}}
+  \left(\frac{\partial V^{\beta}_{m}}{\partial T}\right)_{p}.
+\end{equation*}
+其中 $L$ 是由 $\alpha$ 相转变为 $\beta$ 相的摩尔潜热。如果 $\beta$ 相为理想蒸气，且凝聚相 $\alpha$ 的摩尔体积相对蒸气可忽略，上式近似简化为
+\begin{equation*}
+  c^{\beta}_{\alpha}\simeq c^{\beta}_{p}-\frac{L}{T},
+\end{equation*}
+并说明为什么饱和蒸气的热容有可能是负的。
+\begin{solution}
+对固定一摩尔的 $\beta$ 相，由 Maxwell 关系，
+\[
+\dd S_m^\beta=\frac{c_p^\beta}{T}\dd T-
+\left(\frac{\partial V_m^\beta}{\partial T}\right)_p\dd p.
+\]
+沿共存线吸热 $\delta Q_{\mathrm{rev}}=T\dd S_m^\beta$，故
+\[
+c_\alpha^\beta=c_p^\beta-T\left(\frac{\partial V_m^\beta}{\partial T}\right)_p\frac{\dd p}{\dd T}.
+\]
+由 $g_m^\alpha=g_m^\beta$ 沿线求微分，并用 $L=T(S_m^\beta-S_m^\alpha)$，得 $\dd p/\dd T=L/[T(V_m^\beta-V_m^\alpha)]$。因此
+\[
+\boxed{c_\alpha^\beta=c_p^\beta-\frac{L}{V_m^\beta-V_m^\alpha}
+\left(\frac{\partial V_m^\beta}{\partial T}\right)_p}.
+\]
+理想蒸气满足 $(V_m^\beta)_T|_p=V_m^\beta/T$，忽略凝聚相体积后，
+\[
+\boxed{c_\alpha^\beta\simeq c_p^\beta-\frac{L}{T}}.
+\]
+当 $L/T>c_p^\beta$ 时，该摩尔蒸气沿饱和线升温却熵减，必须放热，路径热容因而为负；它与稳定性要求为正的定容、定压热容不同，也不要求这份蒸气发生凝结。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:latent-heat-temperature-derivative}
+$h_m^j,V_m^j,S_m^j,g_m^j$ 分别为相 $j=\alpha,\beta$ 的摩尔焓、体积、熵和吉布斯自由能。以下 $\Delta X=X^\beta-X^\alpha$。
+单组分系统沿两相共存线由 $\alpha$ 相转变为 $\beta$ 相，摩尔潜热为 $L=h_m^\beta-h_m^\alpha$，摩尔体积差非零，各相摩尔定压热容为 $c_p^\alpha,c_p^\beta$。证明 $L$ 沿共存线随温度的变化率为
+\begin{align*}
+\frac{\dd{L}}{\dd{T}}
+={}&c_p^{\beta}-c_p^{\alpha}+\frac{L}{T}
+-\left[
+\left(\frac{\partial V_m^{\beta}}{\partial T}\right)_p
+-\left(\frac{\partial V_m^{\alpha}}{\partial T}\right)_p
+\right]
+\frac{L}{V_m^{\beta}-V_m^{\alpha}}.
+\end{align*}
+若 $\beta$ 相是理想蒸气，$\alpha$ 相是凝聚相，且凝聚相体积及其温度导数可忽略，证明上式近似简化为
+\begin{equation*}
+  \frac{\dd{L}}{\dd{T}}\simeq c_p^{\beta}-c_p^{\alpha}.
+\end{equation*}
+\begin{solution}
+由 $L=h_m^\beta-h_m^\alpha$ 沿共存线求导：
+\[
+\frac{\dd{L}}{\dd{T}}=c_p^\beta-c_p^\alpha+
+\left[\Delta V_m-T\Delta\left(\frac{\partial V_m}{\partial T}\right)_p\right]\frac{\dd{p}}{\dd{T}}.
+\]
+由共存条件 $g_m^\alpha=g_m^\beta$ 及 $\dd g_m=-S_m\dd T+V_m\dd p$，有 $\Delta V_m\dd p=\Delta S_m\dd T$；用 $L=T\Delta S_m$，代入 $\dd p/\dd T=L/(T\Delta V_m)$，即得题中公式。若 $\beta$ 为理想气体、$\alpha$ 为凝聚相，则 $\Delta V_m\simeq V_m^\beta$ 且 $(\partial V_m^\beta/\partial T)_p=V_m^\beta/T$，并忽略凝聚相的体积及热膨胀项，后两项近似抵消，故
+\[
+\frac{\dd{L}}{\dd{T}}\simeq c_p^\beta-c_p^\alpha.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:vapor-pressure-integrated-form}
+$p(T)>0$ 为共存蒸气压，$T>0$ 为温度；$p_*,T_*>0$ 为固定参考压强和温度。$\Delta c_p=c_p^{\mathrm{vap}}-c_p^{\mathrm{cond}}$ 是蒸气与凝聚相的摩尔定压热容之差。待求常数 $A,C$ 无量纲，$B$ 的单位为 $\mathrm{K}$。
+在理想蒸气和凝聚相体积可忽略的近似下，已知 $\dd\ln(p/p_*)/\dd T=L(T)/(RT^2)$。利用 $\dd L/\dd T=\Delta c_p$，设潜热 $L$ 随温度变化，但假设温度的变化范围不大、定压热容可以看作常量，证明蒸气压力方程可以表为
+\begin{equation*}
+  \ln(p/p_*)=A-\frac{B}{T}+C\ln(T/T_*).
+\end{equation*}
+\begin{solution}
+常量 $\Delta c_p$ 给出 $L(T)=L_0+\Delta c_pT$，其中 $L_0$ 为积分常数。代入题给微分方程并积分，
+\[
+\ln\frac{p}{p_*}=A-\frac{L_0}{RT}+\frac{\Delta c_p}{R}\ln\frac{T}{T_*}.
+\]
+故 $\boxed{B=L_0/R,\quad C=\Delta c_p/R}$，而 $A$ 由一组共存状态确定。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:ehrenfest-relations}
+$\alpha=v^{-1}(\partial v/\partial T)_p$、$\kappa_T=-v^{-1}(\partial v/\partial p)_T$；上标 $(1),(2)$ 表示相变线两侧的极限值，$\Delta X=X^{(2)}-X^{(1)}$。
+在一阶导数连续、响应函数具有有限跳跃的相变线上，以 $v$ 表示共同的摩尔体积、$c_p$ 表示摩尔定压热容。对分母非零的情形，证明爱伦费斯特公式：
+\begin{align*}
+  \frac{\dd{p}}{\dd{T}}
+  &=\frac{\alpha^{(2)}-\alpha^{(1)}}{\kappa_T^{(2)}-\kappa_T^{(1)}},
+  \\
+  \frac{\dd{p}}{\dd{T}}
+  &=\frac{c_p^{(2)}-c_p^{(1)}}{Tv\left(\alpha^{(2)}-\alpha^{(1)}\right)}.
+\end{align*}
+\begin{solution}
+令 $s$ 为摩尔熵。由两相共有的 $T,p,v$ 及 $\Delta v=\Delta s=0$，沿相界微分：
+\[
+v\Delta\alpha\,\dd T-v\Delta\kappa_T\,\dd p=0,\qquad
+\frac{\Delta c_p}{T}\dd T-v\Delta\alpha\,\dd p=0.
+\]
+这里用了 $\dd v=v\alpha\dd T-v\kappa_T\dd p$ 和 Maxwell 关系给出的 $\dd s=(c_p/T)\dd T-v\alpha\dd p$。在题设分母非零时，
+\[
+\boxed{\frac{\dd p}{\dd T}=\frac{\Delta\alpha}{\Delta\kappa_T}
+=\frac{\Delta c_p}{Tv\Delta\alpha}}.
+\]
+\end{solution}
+\end{question}
+
+
+\begin{question}\label{prob:ideal-gas-mixing-entropy}
+$S$ 为总熵。
+刚性绝热容器由隔板分为两部分，两边理想气体的物质的量分别为 $n_1,n_2$（单位为 $\mathrm{mol}$），温度同为 $T$，压强分别为 $p_1,p_2$，以上各量均为正。不同气体之间不发生化学反应，混合物仍可视为理想气体。今将隔板抽去：
+\begin{enumerate}
+  \item 求气体混合后的压强；
+  \item 如果两种气体是不同的，计算混合后的熵增；
+  \item 如果两种气体是相同的，计算混合后的熵增。
+\end{enumerate}
+
+\begin{solution}
+初始体积为 $V_i=n_iRT/p_i$，总体积 $V=V_1+V_2$。刚性绝热容器内总内能守恒，理想气体初温相同，故末温仍为 $T$。
+\begin{enumerate}
+\item
+\[
+\boxed{p_f=\frac{(n_1+n_2)RT}{V}
+=\frac{n_1+n_2}{n_1/p_1+n_2/p_2}}.
+\]
+\item 不同组分各自等温扩展到全部体积，
+\[
+\boxed{\Delta S=R\left[n_1\ln\frac{V}{V_1}+n_2\ln\frac{V}{V_2}\right]}.
+\]
+即使初压相同，可区分组分仍有混合熵。
+\item 同种气体应按总物质的量计终态。用 $S=nR\ln[V/(nv_*)]+ns_0(T)$，其中 $v_*>0$ 为参考摩尔体积，温度项在熵差中抵消，得
+\[
+\boxed{\Delta S=R\left[n_1\ln\frac{p_1}{p_f}+n_2\ln\frac{p_2}{p_f}\right]}.
+\]
+令 $x_i=n_i/(n_1+n_2)$，则 $p_f\sum_i x_i/p_i=1$。对数凹性给 $\sum_i x_i\ln(p_f/p_i)\le\ln(\sum_i x_ip_f/p_i)=0$，故 $\Delta S\ge0$，仅在 $p_1=p_2$ 时为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:third-law-surface-tension}
+$A$ 为界面面积，$F_s$ 为界面亥姆霍兹自由能，$\sigma$ 为表面张力，单位为 $\mathrm{J\,m^{-2}}$。
+假设平衡界面的表面自由能为 $F_s(T,A)=\sigma(T)A$，无曲率效应，并且第三定律的能斯特表述对不同表面积的平衡态成立。证明，在 $T\to0$ 时，表面张力系数与温度无关，即
+\begin{equation*}
+  \frac{\dd\sigma}{\dd{T}}\to0.
+\end{equation*}
+这里讨论的是同一平衡相支的零温极限。
+\begin{solution}
+在固定面积下，表面熵由自由能得到：
+\[
+S_s(T,A)=-\left(\frac{\partial F_s}{\partial T}\right)_A
+=-A\frac{\dd\sigma}{\dd T}.
+\]
+选取同一温度、同一平衡相支上两个不同面积 $A_1,A_2$ 的状态，其他体相参数保持相同。其可逆等温面积变化的熵差为
+\[
+\Delta S_s=-(A_2-A_1)\frac{\dd\sigma}{\dd T}.
+\]
+题设的能斯特条件要求该熵差在 $T\to0$ 时趋于零。因为所选面积差固定且非零，所以
+\[
+\boxed{\frac{\dd\sigma}{\dd T}\longrightarrow0}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:third-law-metastable-white-tin}
+锡可以形成白锡（正方晶系）和灰锡（立方晶系）两种不同的结晶状态。给定一组量热数据，其常压相变温度为 $T_0=292\ \mathrm{K}$。$T_0$ 以上白锡是稳定的，$T_0$ 以下灰锡是稳定的。如果在 $T_0$ 以上将白锡迅速冷却到 $T_0$ 以下，样品将被冻结在亚稳态。记灰锡、白锡的摩尔熵分别为 $S_g,S_w$，摩尔定压热容分别为 $C_{p,g},C_{p,w}$。已知灰锡转变为白锡的摩尔潜热
+$L=2242\ \mathrm{J\,mol^{-1}}$；由热容的测量数据知，对于灰锡
+\begin{equation*}
+  \int_0^{T_0}\frac{C_{p,g}(T)}{T}\,\dd{T}
+  =44.12\ \mathrm{J\,mol^{-1}\,K^{-1}},
+\end{equation*}
+对于白锡
+\begin{equation*}
+  \int_0^{T_0}\frac{C_{p,w}(T)}{T}\,\dd{T}
+  =51.54\ \mathrm{J\,mol^{-1}\,K^{-1}}.
+\end{equation*}
+把给定数值视为精确值，计算由它们推出的白锡与灰锡零温摩尔熵之差，并判断这些数值是否严格验证二者具有相同的零温熵。
+\begin{solution}
+在两相共存温度，摩尔焓变与熵变满足
+$S_w(T_0)-S_g(T_0)=L/T_0$。分别沿各晶态支积分热容，
+\[
+S_j(T_0)-S_j(0)=\int_0^{T_0}\frac{C_{p,j}(T)}{T}\dd T,
+\qquad j=w,g.
+\]
+两式相减后消去有限温熵差，得到
+\[
+\begin{aligned}
+S_w(0)-S_g(0)
+&=\frac{L}{T_0}-\int_0^{T_0}\frac{C_{p,w}-C_{p,g}}{T}\dd T\\
+&=\frac{2242}{292}-(51.54-44.12)\\
+&\simeq\boxed{0.25808\,\mathrm{J\,mol^{-1}\,K^{-1}}.}
+\end{aligned}
+\]
+零温熵差非零，故这组精确数值不支持两晶态零温熵相同。
+\end{solution}
+\end{question}

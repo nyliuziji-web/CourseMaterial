@@ -1,0 +1,235 @@
+\heading{群论I-zy-模拟题1-期中}
+
+\begin{question}
+设 $G$ 是所有形如 $x\mapsto ax+b$ 的映射构成的群，其中
+$a\in\mathbb{F}_5^\times$, $b\in\mathbb{F}_5$； $\mathbb{F}_5=\mathbb{Z}/5\mathbb{Z}$ 为五元域、$\mathbb{F}_5^\times$ 为其非零元素乘法群；变量 $x$ 也属于 $\mathbb{F}_5$，群运算为映射复合。
+\begin{enumerate}
+\item 写出群乘法和逆，证明 $G\cong C_5\rtimes C_4$，指出作用同态。
+\item 利用共轭公式求 $G$ 的中心、交换子群，并证明其正规子群
+$N=\{(1,b)\}$ 是极小非平凡正规子群。
+\item 求所有共轭类的代表和大小；据此推断不可约复表示的个数和维数可能性。
+\item 由非平凡平移特征标诱导构造剩余四维不可约表示，求其在各类上的特征标。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 \((a,b)\) 表示 \(x\mapsto ax+b\)。将 \(x\) 依次代入两个映射，得
+\[
+(a,b)(c,d)=(ac,ad+b),\qquad (a,b)^{-1}=(a^{-1},-a^{-1}b).
+\]
+投影 \((a,b)\mapsto a\) 是群同态，其核为平移群 \(N=\{(1,b)\}\cong C_5\)。乘法群 \(\mathbb{F}_5^\times=\langle2\rangle\) 的阶为4，故 \(H=\{(a,0)\}\cong C_4\)。每个元素唯一写成 \((1,b)(a,0)\)，且
+\[
+(a,0)(1,u)(a,0)^{-1}=(1,au).
+\]
+因此 \(G=N\rtimes H\cong C_5\rtimes C_4\)，作用同态是
+\(H\to\operatorname{Aut}(N),\ a\mapsto[u\mapsto au]\)。
+\item 直接相乘得一般共轭公式
+\[
+(a,b)(c,d)(a,b)^{-1}=(c,ad+(1-c)b).
+\]
+若 \((a,b)\) 与所有 \((1,u)\) 交换，则 \(au=u\) 对所有 \(u\) 成立，故 \(a=1\)；再与 \((2,0)\) 交换，得 \(2b=b\)，故 \(Z(G)=\{(1,0)\}\)。取交换子约定 \([g,h]=ghg^{-1}h^{-1}\)，有
+\[
+[(a,0),(1,u)]=(1,(a-1)u).
+\]
+取 \(a=2\) 即遍历 \(N\)，所以 \(N\subseteq[G,G]\)；另一方面 \(G/N\cong C_4\) 交换，所有交换子均落在 \(N\)。故 \([G,G]=N\)。\(N\) 的阶为素数5，除自身和单位子群外没有子群，因而是极小非平凡正规子群。
+\item 共轭不改变第一分量 \(c\)。当 \(c=1,d=0\) 时只有单位元；当 \(c=1,d\ne0\) 时，\(a\) 的乘法作用遍历四个非零 \(d\)；当 \(c\ne1\) 时，\(1-c\ne0\)，改变 \(b\) 可使第二分量遍历 \(\mathbb{F}_5\)。故
+\[
+\begin{array}{c|ccccc}
+\text{代表}&(1,0)&(1,1)&(2,0)&(3,0)&(4,0)\\\hline
+\text{类大小}&1&4&5&5&5
+\end{array}.
+\]
+共轭类数等于不可约复表示数，故共有五种。
+任意一维表示消去交换子群，故恰由 \(G/N\cong C_4\) 给出：写 \(a=2^t\)，四个一维表示为
+\[
+\chi_j(a,b)=\ee^{2\pi\ii jt/4},\qquad j=0,1,2,3.
+\]
+不可约维数满足 \(\sum_\lambda d_\lambda^2=|G|=20\)，故剩余维数满足 \(4+d^2=20\)，得到 \(1,1,1,1,4\)。
+\item 取 \(\lambda((1,u))=\zeta^u\)、\(\zeta=\ee^{2\pi\ii/5}\)。在诱导空间中用关系
+\(gn\otimes z=g\otimes\lambda(n)z\) 识别向量；左陪集代表 \(t_c=(c,0)\) 给出基 \(e_c=t_c\otimes1\)，\(c=1,2,3,4\)。左乘作用满足
+\[
+(a,b)t_c=t_{ac}(1,(ac)^{-1}b),\qquad
+D(a,b)e_c=\zeta^{(ac)^{-1}b}e_{ac}.
+\]
+这里倒数及指数按 \(\mathbb{F}_5\) 计算。对两个群元逐次作用，
+\[
+D(a,b)D(d,e)e_c
+=\zeta^{e/(dc)+b/(adc)}e_{adc}
+=\zeta^{(ae+b)/(adc)}e_{adc}
+=D(ad,ae+b)e_c.
+\]
+若 \(a\ne1\)，置换 \(c\mapsto ac\) 无不动点，故迹为零；在平移上，
+\[
+\chi((1,u))=\sum_{c=1}^4\zeta^{c^{-1}u}
+=\begin{cases}4,&u=0,\\-1,&u\ne0.\end{cases}
+\]
+后一等式使用 \(1+\zeta^u+\cdots+\zeta^{4u}=0\)。故按上述类序，特征标为 \((4,-1,0,0,0)\)。
+
+矩阵 \(D(1,1)\) 在 \(e_c\) 上有四个相异本征值 \(\zeta^{c^{-1}}\)。记这些本征值为 $\lambda_c=\zeta^{c^{-1}}$。多项式
+\[
+P_c=\prod_{d\ne c}\frac{D(1,1)-\lambda_d I}{\lambda_c-\lambda_d}
+\]
+在 $e_c$ 上为1、其余 $e_d$ 上为0，故恰投影到 $\mathbb{C}e_c$。任何不变子空间同时被这些多项式保持，因而是若干条 \(\mathbb{C}e_c\) 的直和；而 \(D(a,0)e_c=e_{ac}\) 在这四条直线上传递置换。非零不变子空间遂必须包含全部四条直线，故该表示不可约。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $G=\langle a,b\mid a^6=e,\ b^2=e,\ bab=a^{-1}\rangle$。
+\begin{enumerate}
+\item 证明每个元素唯一写成 $a^i b^j$（$0\leq i<6$, $j=0,1$）。
+\item 求中心、交换子群和 Abel 化 $G/[G,G]$，并判断 $\langle a^2\rangle$
+是否正规。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 关系 \(ba=a^{-1}b\) 可将任意字中的 \(b\) 移到右侧，再由 \(a^6=b^2=e\) 化为 \(a^ib^j\)，至多12种。在 \(\mathbb{Z}/6\) 上取 \(a:x\mapsto x+1\)、\(b:x\mapsto-x\)，满足全部关系。所得12个映射 \(x\mapsto x+i\)、\(x\mapsto i-x\) 互异：代入 \(x=0\) 区分 \(i\)，代入 \(x=1\) 区分两种符号。因此原群恰有12元，标准形唯一。
+\item \(a^i\) 与 \(b\) 交换当且仅当 \(2i=0\pmod6\)，而 \(a^iba=a^{i-1}b\)、\(aa^ib=a^{i+1}b\) 不相等，所以 \(Z(G)=\{e,a^3\}\)。子群 \(N=\langle a^2\rangle\) 被 \(a,b\) 的共轭保持，故正规。由 \([a,b]=a^2\) 得 \(N\subseteq[G,G]\)；商群 \(G/N\) 由两个交换的二阶元生成且阶为4，因此
+\[
+[G,G]=\langle a^2\rangle\cong C_3,\qquad G/[G,G]\cong C_2\times C_2.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $\sigma=(1\,3\,5\,2)(4\,6)$、$\tau=(1\,4\,2)(3\,5)$ 为 $S_6$ 中的置换，
+约定从右向左复合。
+\begin{enumerate}
+\item 求 $\sigma$ 的奇偶性及阶数。
+\item 不依赖枚举证明 $\sigma\tau\sigma^{-1}$ 与 $\tau$ 有相同轮换型。
+\item 求 $C_{S_6}(\sigma)$ 的阶数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 不交4轮换与2轮换的符号相乘为 \((-1)^3(-1)=1\)，故 \(\sigma\) 为偶置换，阶为 \(\operatorname{lcm}(4,2)=4\)。
+\item 对任意轮换，\(\sigma(i_1\cdots i_k)\sigma^{-1}=(\sigma(i_1)\cdots\sigma(i_k))\)：跟踪 \(\sigma(i_j)\) 的像即得此式。双射保持各支撑集不交及轮换长度，故共轭保持轮换型。本题 \(\sigma\tau\sigma^{-1}=(3\,6\,1)(5\,2)(4)\)，与 \(\tau\) 同为 \((3,2,1)\) 型。
+\item 与 \(\sigma\) 对易的置换必须保持其唯一4点轨道和唯一2点轨道，在每条轨道上选定一个点的像后，对易关系迫使其余各点的像按相同轮换顺序排列，因此分别只能是相应轮换的幂。于是
+\[
+C_{S_6}(\sigma)=\langle(1\,3\,5\,2)\rangle\times\langle(4\,6)\rangle,
+\qquad |C_{S_6}(\sigma)|=4\cdot2=8.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对正 $n$ 边形（整数 $n\ge3$）的对称群 $D_n=\langle r,s\mid r^n=s^2=e,\ srs=r^{-1}\rangle$，
+考虑它对顶点集 $X=\mathbb{Z}/n\mathbb{Z}$ 的作用 $r\cdot x=x+1$、$s\cdot x=-x$（模 $n$）。
+\begin{enumerate}
+\item 分别在奇数 $n$ 与偶数 $n$ 情形分类共轭类，并求中心。
+\item 用 Burnside 引理计算顶点的无序二元子集在 $D_n$ 作用下的轨道数，
+解释与边形弦长的对应。
+\item 计算该复置换表示的特征标 $\chi(g)=\#\mathrm{Fix}_X(g)$，证明平凡表示重数为 $1$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由群关系逐次共轭，得
+\[
+sr^ks^{-1}=r^{-k},\qquad
+r^j(r^ks)r^{-j}=r^{k+2j}s.
+\]
+奇数 \(n\) 时乘2在 \(\mathbb{Z}/n\mathbb{Z}\) 上可逆，故所有反射互相共轭；转动只能与其逆共轭。各类为 \(\{e\}\)、\(\{r^k,r^{-k}\}\)（\(1\le k\le(n-1)/2\)）及全部 \(n\) 个反射，中心为 \(\{e\}\)。
+
+偶数 \(n\) 时 \(r^{n/2}=r^{-n/2}\) 单独成类，其余转动类取 \(1\le k<n/2\)。加上 \(2j\) 保持 \(k\) 的奇偶，且遍历相应的 \(n/2\) 个数，故反射分成两个大小 \(n/2\) 的类。中心恰为两个单元素类 \(\{e,r^{n/2}\}\)。
+\item 设 \(g\) 在顶点上的不动点和二循环数分别为 \(f_1,f_2\)。一个不变无序顶点对，要么由两个不动点组成，要么恰为一个二循环，故其数目为 \(\binom{f_1}{2}+f_2\)。由 Burnside 引理，轨道数为各群元不动顶点对数的平均。
+
+非单位转动若固定一对顶点，只能交换它们，故 \(2k=0\pmod n\)；只有偶数 \(n\) 的半周转动有贡献，为 \(n/2\)。反射 \(r^ks\) 的不动点方程是 \(2x=k\pmod n\)。奇数 \(n\) 时 \(f_1=1,f_2=(n-1)/2\)，因而轨道数为
+\[
+\frac{1}{2n}\left[\binom n2+n\frac{n-1}{2}\right]=\frac{n-1}{2}.
+\]
+偶数 \(n\) 时两类反射分别有 \((f_1,f_2)=(2,(n-2)/2)\) 和 \((0,n/2)\)，两者均固定 \(n/2\) 个顶点对，故
+\[
+\frac{1}{2n}\left[\binom n2+\frac{n}{2}+n\frac{n}{2}\right]=\frac{n}{2}.
+\]
+总数为 \(\lfloor n/2\rfloor\)，对应最短循环距离 \(d=1,\ldots,\lfloor n/2\rfloor\)，也就是不同弦长。
+\item 在基 \(\{e_x:x\in X\}\) 上置换表示定义为 \(U(g)e_x=e_{g\cdot x}\)。矩阵对角元仅在 \(g\cdot x=x\) 时为1，故其迹为不动点数：\(\chi(e)=n\)，非单位转动为0；反射在奇数 \(n\) 时为1，偶数 \(n\) 时分别为2、0。
+
+群平均 \(\Pi=(2n)^{-1}\sum_gU(g)\) 满足 \(U(h)\Pi=\Pi\)，且在不变向量上等于恒等算符，因此是平凡表示子空间的投影。其秩等于迹，故平凡表示重数为
+\[
+\Tr\Pi=\frac{1}{2n}\sum_g\chi(g)=
+\begin{cases}(n+n)/(2n)=1,&n\text{奇},\\[2pt]
+[n+(n/2)2]/(2n)=1,&n\text{偶}.
+\end{cases}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $D_4=\langle r,s\mid r^4=s^2=e,\ srs=r^{-1}\rangle$。
+\begin{enumerate}
+\item 从共轭类和 Abel 化出发，求所有不可约复表示的维数。
+\item 构造二维不可约表示并写出其在五个共轭类上的特征标。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 从 \(sr^ks=r^{-k}\) 和 \(r(r^ks)r^{-1}=r^{k+2}s\) 得五个共轭类
+\[
+\{e\},\quad\{r^2\},\quad\{r,r^3\},\quad
+\{s,r^2s\},\quad\{rs,r^3s\}.
+\]
+由 \([r,s]=r^2\)，且商掉 \(\langle r^2\rangle\) 后生成元交换，得 \(D_4'=\langle r^2\rangle\)、\(D_4/D_4'\cong C_2\times C_2\)。一维表示中的两个生成元分别可取 \(r\mapsto\epsilon\)、\(s\mapsto\eta\)，\(\epsilon,\eta=\pm1\)，故恰有四种一维表示。五个共轭类对应五种不可约复表示，维数平方和为8，故剩余维数由 \(4+d^2=8\) 得2。
+\item 在平面正交基 \((e_x,e_y)\) 上取
+\[
+R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+S=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+D(r^ks^l)=R^kS^l.
+\]
+由 \(R^4=S^2=I\)、\(SRS=R^{-1}\)，此定义保持群乘法。\(R\) 的两条复本征直线由 \((1,\ii)^{\mathsf T}\)、\((1,-\ii)^{\mathsf T}\) 张成，\(S\) 将它们交换。因此没有同时被 \(R,S\) 保持的复直线，表示不可约。
+
+单位元和 \(r^2\) 的矩阵分别为 \(I,-I\)，\(R,R^{-1}\) 的迹为0；\(R^kS\) 是平面反射，两个本征值为 \(1,-1\)，迹也为0。故按上列类序，特征标为 \((2,-2,0,0,0)\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $C_{3h}=\langle r,h\mid r^3=h^2=e,\ rh=hr\rangle$，其中 $r$ 是绕 $z$ 轴旋转
+$2\pi/3$，$h$ 是对 $xy$ 平面的反射。
+\begin{enumerate}
+\item 求全部复不可约表示，说明实表示和复表示在此问题中的区别。
+\item 对坐标函数采用 $[U(g)f](\mathbf{r})=f(g^{-1}\mathbf{r})$，分解作用于 $\mathrm{span}_{\mathbb{R}}\{x,y,z\}$ 的实表示。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 群关系给出 \(C_{3h}=C_3\times C_2\)。$D(r)$、$D(h)$ 分别满足无重根多项式 $x^3-1$、$x^2-1$，且彼此对易，故可同时对角化；共同本征线不变，所以复不可约表示均为一维。令 \(\omega=\ee^{2\pi\ii/3}\)，则生成元必须满足 \(D(r)^3=D(h)^2=1\)，全部解为
+\[
+\chi_{k,\eta}(r^jh^l)=\omega^{kj}\eta^l,
+\qquad k=0,1,2,\quad\eta=\pm1.
+\]
+六种取值互不相同，给出全部复不可约表示。
+
+\(k=0\) 的两个表示取实值，可在实一维空间实现；\(k=1,2\) 是共轭的一对。在实基中它们合成
+\[
+D_\eta(r)=\begin{pmatrix}-1/2&-\sqrt3/2\\\sqrt3/2&-1/2\end{pmatrix},
+\qquad D_\eta(h)=\eta I_2.
+\]
+旋转矩阵没有实本征向量，故没有不变实直线，给出二维实不可约表示。其 \(h\) 为纯量 \(\eta I_2\)，并非平面内的镜面反射。
+\item 由题设函数作用，\(U(r)x=-x/2+\sqrt3y/2\)、\(U(r)y=-\sqrt3x/2-y/2\)，而 \(U(h)x=x\)、\(U(h)y=y\)。故 \(\Span_{\mathbb{R}}(x,y)\) 承载上述 \(\eta=+1\) 的二维实不可约表示，记为 \(E'\)。同时 \(U(r)z=z\)、\(U(h)z=-z\)，故 \(z\) 张成一维表示 \(A''\)。因此
+\[
+\mathbb{R}^3\cong E'\oplus A''.
+\]
+复化后，\(x-\ii y\)、\(x+\ii y\) 在 \(r\) 下的本征值分别为 \(\omega,\omega^{-1}\)，且 \(h\) 均作用为1，从而
+\[
+\mathbb{C}^3\cong\chi_{1,+}\oplus\chi_{2,+}\oplus\chi_{0,-}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\clearpage\fi
+\begin{question}
+设一个正六边形的顶点按 $0,1,\ldots,5$ 编号，每个顶点涂黑或白，恰有三个黑点。
+令基本旋转为 $r:j\mapsto j+1\pmod6$。只把旋转视为等价，反射不视为等价。
+\begin{enumerate}
+\item 用 Burnside 引理求旋转等价类数，并逐一计算 $r^j$ 对三黑点涂法的不动点数。
+\item 若将反射也视为等价，重新计算轨道数，说明各类反射为何有不同的不动点数。
+\item 给出两种在旋转下不等价、在反射下等价的具体黑点集合。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 不变涂法必须在每个轮换上同色。\(r^0\) 固定 \(\binom63=20\) 种；\(r,r^5\) 各是6轮换，固定0种；\(r^2,r^4\) 各含两个3轮换，选其中一个染黑，固定2种；\(r^3\) 含三个二循环，无法得到奇数个黑点，固定0种。因此旋转轨道数为 \((20+0+2+0+2+0)/6=4\)。
+\item 三个过对顶点的反射各有两个不动点和两个二循环，不变的三黑点涂法须选一个不动点及一个二循环，共 \(2\cdot2=4\) 种。三个过对边中点的反射只有二循环，固定0种。因此加入反射后轨道数为 \((24+3\cdot4)/12=3\)。
+\item 取 \(A=\{0,1,3\}\)、\(B=\{0,3,5\}\)，反射 \(x\mapsto-x\pmod6\) 把 \(A\) 变为 \(B\)。沿同一方向读黑点间隔，\(A\) 为 \((1,2,3)\)，\(B\) 为 \((3,2,1)\)，两者不互为循环移位，所以不旋转等价。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,470 @@
+\heading{第1次作业}
+
+\begin{question}
+设 $\mathbf{a}_i$ 为三维原始基矢，$\boldsymbol{\alpha}_i\cdot\mathbf{a}_j=2\pi\delta_{ij}$，整数指标 $(h_1,h_2,h_3)\ne(0,0,0)$ 相对于这组原始基矢定义。证明倒格矢
+\[
+\mathbf{G}=h_1\boldsymbol{\alpha}_1+h_2\boldsymbol{\alpha}_2+h_3\boldsymbol{\alpha}_3
+\]
+垂直于晶面 $(h_1\ h_2\ h_3)$。
+
+\begin{solution}
+写 $\mathbf{r}=\sum_i u_i\mathbf{a}_i$，则 $(h_1h_2h_3)$ 晶面方程为 $\sum_i h_i u_i=N$，其中 $N$ 为常数。由倒格基矢定义，
+\[
+\mathbf{G}\cdot\mathbf{r}=\sum_{ij}h_i u_j\boldsymbol{\alpha}_i\cdot\mathbf{a}_j
+=2\pi\sum_i h_i u_i=2\pi N.
+\]
+故晶面内任意位移 $\Delta\mathbf{r}$ 都满足 $\mathbf{G}\cdot\Delta\mathbf{r}=0$，即 $\mathbf{G}\perp(h_1h_2h_3)$。
+\end{solution}
+\end{question}
+
+\begin{question}
+闪锌矿 ZnS 由两个面心立方子晶格组成：Zn 占据平移格点 \(L_F\)，S 占据 \(L_F+\boldsymbol{\tau}\)，其中惯用立方晶胞边长为 \(a>0\)，\(\boldsymbol{\tau}=\tfrac{a}{4}(1,1,1)\)。画出其所属晶系和布拉伐格子。实际晶体的空间群与将所有平移格点视为相同点时的格子空间群相同吗？
+
+\begin{solution}
+闪锌矿 ZnS 属于立方晶系，其平移格子是面心立方（FCC）布拉伐格子。其晶系、平移格子及沿 $[001]$ 的结构投影如下：
+
+\begin{center}
+\begin{tikzpicture}[scale=0.90,line cap=round,line join=round]
+\begin{scope}[xshift=-5.3cm]
+\coordinate (O) at (0,0);
+\coordinate (A) at (1.8,0);
+\coordinate (B) at (0.74,0.64);
+\coordinate (C) at (0,1.80);
+\coordinate (AB) at ($(A)+(B)$);
+\coordinate (AC) at ($(A)+(C)$);
+\coordinate (BC) at ($(B)+(C)$);
+\coordinate (ABC) at ($(A)+(B)+(C)$);
+\draw (O)--(A)--(AB)--(B)--cycle;
+\draw (C)--(AC)--(ABC)--(BC)--cycle;
+\draw (O)--(C) (A)--(AC) (B)--(BC) (AB)--(ABC);
+\node at (1.27,-0.55) {Cubic system};
+\end{scope}
+
+\begin{scope}[xshift=0cm]
+\coordinate (O) at (0,0);
+\coordinate (A) at (1.8,0);
+\coordinate (B) at (0.74,0.64);
+\coordinate (C) at (0,1.80);
+\coordinate (AB) at ($(A)+(B)$);
+\coordinate (AC) at ($(A)+(C)$);
+\coordinate (BC) at ($(B)+(C)$);
+\coordinate (ABC) at ($(A)+(B)+(C)$);
+\draw (O)--(A)--(AB)--(B)--cycle;
+\draw (C)--(AC)--(ABC)--(BC)--cycle;
+\draw (O)--(C) (A)--(AC) (B)--(BC) (AB)--(ABC);
+\foreach \p in {O,A,B,AB,C,AC,BC,ABC} \fill (\p) circle (1.6pt);
+% 六个面心（面心立方：顶角 + 面心）
+\foreach \u/\v in {O/AB, C/ABC, O/AC, O/BC, A/ABC, B/ABC}
+  \fill ($(\u)!0.5!(\v)$) circle (1.6pt);
+\node at (1.27,-0.55) {FCC Bravais lattice};
+\end{scope}
+
+\begin{scope}[xshift=5.2cm]
+\draw[rounded corners=1pt] (0,0) rectangle (2.15,2.15);
+\foreach \x/\y in {0/0,2.15/0,0/2.15,2.15/2.15,1.075/0,0/1.075,2.15/1.075,1.075/2.15,1.075/1.075} {
+  \fill[black] (\x,\y) circle (1.6pt);
+}
+\foreach \x/\y in {0.54/0.54,1.61/0.54,0.54/1.61,1.61/1.61} {
+  \fill[white,draw=black,line width=0.35pt] (\x,\y) circle (1.9pt);
+}
+\node[anchor=west] at (2.65,1.70) {Zn: $\bullet$};
+\node[anchor=west] at (2.65,1.05) {S: $\circ$};
+\node at (1.08,-0.55) {Zincblende projection};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+可将面心立方平移格子写成
+\[
+L_F=\left\{\frac{a}{2}(n_1,n_2,n_3):n_i\in\mathbb{Z},\ n_1+n_2+n_3\text{ 为偶数}\right\}.
+\]
+Zn 与 S 必须分别映回本种原子，故平移不能取 \(\boldsymbol{\tau}\)，平移群仍为 \(L_F\)。以 Zn 格点为原点，格子的点对称是任意带符号的坐标置换，共 \(2^3\cdot3!=48\) 个，组成 \(O_h\)。若其中 \(R\) 翻转 \(m\) 个坐标符号，保持 S 子晶格还须 \(R\boldsymbol{\tau}-\boldsymbol{\tau}\in L_F\)；该差矢量有 \(m\) 个分量为 \(-a/2\)，故要求 \(m\) 为偶数。这只留下 \(4\cdot3!=24\) 个操作，组成 \(T_d\)。例如反演把 \(\boldsymbol{\tau}\) 变成 \(-\boldsymbol{\tau}\)，差 \(-2\boldsymbol{\tau}\notin L_F\)，所以不是晶体对称。
+
+因此布拉伐格子的空间群为 \(Fm\bar3m\)，闪锌矿实际空间群为 \(F\bar43m\)，二者不同。
+
+\end{solution}
+\end{question}
+
+\begin{question}
+设惯用立方晶胞边长为 \(a>0\)，构造并画出面心立方布拉伐格子的维格纳--塞茨原胞。
+
+\begin{solution}
+维格纳--塞茨原胞由比其他格点更靠近原点的点组成。FCC 的十二个最近邻矢量是 \(\tfrac{a}{2}(\pm1,\pm1,0)\) 及其坐标循环置换。条件 \(|\mathbf{r}|\leq|\mathbf{r}-\mathbf{R}|\) 等价于 \(\mathbf{r}\cdot\mathbf{R}\leq R^2/2\)，故这十二个半空间为
+\[
+|x\pm y|\leq a/2,\qquad |y\pm z|\leq a/2,\qquad |z\pm x|\leq a/2.
+\]
+交出的多面体有六个顶点 \((\pm a/2,0,0)\) 及其置换，另有八个顶点 \((\pm a/4,\pm a/4,\pm a/4)\)。例如面 \(x+y=a/2\) 的四个顶点为
+\[
+(a/2,0,0),\quad(a/4,a/4,a/4),\quad(0,a/2,0),\quad(a/4,a/4,-a/4),
+\]
+组成一个菱形；其余面由立方对称得到，故为菱形十二面体。
+
+还需排除更远格点对该区域的切割。写任意 FCC 格点为 \(\mathbf{R}=\tfrac{a}{2}\mathbf{n}\)，其中 \(n_1+n_2+n_3\) 为偶数。线性函数 \(\mathbf{r}\cdot\mathbf{R}\) 在多面体顶点取得最大值，因此
+\[
+\max\mathbf{r}\cdot\mathbf{R}
+=\frac{a^2}{8}\max\left(2\max_i|n_i|,\ \sum_i|n_i|\right)
+\leq\frac{a^2}{8}\sum_i n_i^2=\frac{R^2}{2}.
+\]
+这里整数满足 \(|n_i|\leq n_i^2\)；若 \(\max|n_i|\geq2\)，其平方已不小于其两倍，若最大值为 \(1\)，偶数和条件保证至少两个分量非零。所有远邻不等式因而自动满足。示意图如下：
+
+\begin{center}
+\begin{tikzpicture}[scale=1.00,line join=round,line cap=round]
+% 菱形十二面体的 14 个顶点：
+%   6 个度为 4 的顶点 = +-e_x, +-e_y, +-e_z（下标 p/m 表示正负）
+%   8 个度为 3 的顶点 = (+-1/2,+-1/2,+-1/2)，记作 A，三个字母依次为 x,y,z 的符号
+% 沿 w ∝ (0.35,0.65,1) 平行投影的屏幕坐标
+\coordinate (Xp) at ( -2.250, -0.975);
+\coordinate (Xm) at (  2.250,  0.975);
+\coordinate (Yp) at (  1.212, -1.810);
+\coordinate (Ym) at ( -1.212,  1.810);
+\coordinate (Zp) at (  0.000,  1.518);
+\coordinate (Zm) at (  0.000, -1.518);
+\coordinate (Appp) at ( -0.519, -0.634);
+\coordinate (Appm) at ( -0.519, -2.151);
+\coordinate (Apmp) at ( -1.731,  1.177);
+\coordinate (Apmm) at ( -1.731, -0.341);
+\coordinate (Ampp) at (  1.731,  0.341);
+\coordinate (Ampm) at (  1.731, -1.177);
+\coordinate (Ammp) at (  0.519,  2.151);
+\coordinate (Ammm) at (  0.519,  0.634);
+% 24 条棱：每条连接一个度为 4 的顶点和一个度为 3 的顶点
+\foreach \a/\b in {Xp/Appp, Xp/Appm, Xp/Apmp, Xm/Ampp, Xm/Ampm, Xm/Ammp,
+                  Yp/Appp, Yp/Appm, Yp/Ampp, Yp/Ampm, Ym/Apmp, Ym/Ammp,
+                  Zp/Appp, Zp/Apmp, Zp/Ampp, Zp/Ammp}
+  \draw (\a)--(\b);
+% 被遮挡的 8 条棱
+\foreach \a/\b in {Xp/Apmm, Xm/Ammm, Ym/Apmm, Ym/Ammm,
+                  Zm/Appm, Zm/Apmm, Zm/Ampm, Zm/Ammm}
+  \draw[dashed] (\a)--(\b);
+\foreach \p in {Xp,Xm,Yp,Ym,Zp,Zm,Appp,Appm,Apmp,Apmm,Ampp,Ampm,Ammp,Ammm}
+  \fill (\p) circle (1.0pt);
+\node at (0,-2.72) {FCC W--S cell: rhombic dodecahedron};
+\end{tikzpicture}
+\end{center}
+\end{solution}
+\end{question}
+
+\begin{question}
+设惯用立方晶胞边长为 $a>0$，求面心立方晶格的倒格子。
+
+\begin{solution}
+取 FCC 的一组原始基矢为
+\[
+\mathbf{a}_1=\frac{a}{2}(0,1,1),\qquad
+\mathbf{a}_2=\frac{a}{2}(1,0,1),\qquad
+\mathbf{a}_3=\frac{a}{2}(1,1,0).
+\]
+原胞体积为
+\[
+\Omega=\mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3)=\frac{a^3}{4}.
+\]
+倒格基矢定义为
+\[
+\mathbf{b}_1=2\pi\frac{\mathbf{a}_2\times\mathbf{a}_3}{\Omega},\qquad
+\mathbf{b}_2=2\pi\frac{\mathbf{a}_3\times\mathbf{a}_1}{\Omega},\qquad
+\mathbf{b}_3=2\pi\frac{\mathbf{a}_1\times\mathbf{a}_2}{\Omega}.
+\]
+逐项计算得
+\[
+\mathbf{b}_1=\frac{2\pi}{a}(-1,1,1),\qquad
+\mathbf{b}_2=\frac{2\pi}{a}(1,-1,1),\qquad
+\mathbf{b}_3=\frac{2\pi}{a}(1,1,-1).
+\]
+任意倒格点为 $\mathbf{G}=n_1\mathbf{b}_1+n_2\mathbf{b}_2+n_3\mathbf{b}_3$，故以 $2\pi/a$ 为单位的三个坐标为
+\[
+(H,K,L)=(-n_1+n_2+n_3,\ n_1-n_2+n_3,\ n_1+n_2-n_3).
+\]
+它们两两之差均为偶数，所以 $H,K,L$ 全偶或全奇；反过来，任意全偶或全奇的三元组都使
+\[
+n_1=(K+L)/2,\qquad n_2=(L+H)/2,\qquad n_3=(H+K)/2
+\]
+为整数。全偶点构成边长 $4\pi/a$ 的简单立方格子，全奇点恰在其体心，因而倒格子确为 BCC，其惯用晶格常数满足
+\[
+\boxed{a^*=\frac{4\pi}{a}}.
+\]
+
+\end{solution}
+\end{question}
+
+\begin{question}
+设面心立方晶格的惯用立方晶胞边长为 \(a>0\)。画出其 $(100)$ 面和 $(111)$ 面平面图。分别求出这两个方向上相邻两层原子的层间距，在等强、仅计最近邻键且忽略表面重构的模型中，用单位面积断键能比较两种解离面的难易；每条断键耗能为 $\varepsilon_b>0$。
+
+\begin{solution}
+FCC 的 $(100)$ 面内形成正方二维点阵，$(111)$ 面内形成密排三角二维点阵。平面图及法向层状示意图如下。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86,line cap=round]
+\begin{scope}[xshift=-4.7cm,yshift=0cm]
+\draw[->] (-0.3,0)--(3.0,0) node[right] {$[010]$};
+\draw[->] (0,-0.3)--(0,3.0) node[above] {$[001]$};
+\foreach \i in {0,1,2,3} \foreach \j in {0,1,2,3} \fill (\i,\j) circle (1.55pt);
+\foreach \i in {0,1,2} \foreach \j in {0,1,2} \fill (\i+0.5,\j+0.5) circle (1.55pt);
+\node at (1.35,-0.62) {FCC $(100)$ plane};
+\end{scope}
+
+\begin{scope}[xshift=2.3cm,yshift=0cm]
+% (111) 面内是密排三角点阵；u_1, u_2 取为该二维点阵的初基矢量（等长、夹角 60 度）
+\coordinate (O) at (0,0);
+\coordinate (U1) at (1,0);
+\coordinate (U2) at (0.5,0.866);
+\fill[black!7] (O)--(U1)--($(U1)+(U2)$)--(U2)--cycle;
+\draw[black!30] (O)--(U1)--($(U1)+(U2)$)--(U2)--cycle;
+\foreach \j in {0,1,2,3} {
+  \foreach \i in {0,1,2,3} {
+    \pgfmathsetmacro{\xx}{\i+0.5*\j}
+    \pgfmathsetmacro{\yy}{0.866*\j}
+    \fill (\xx,\yy) circle (1.55pt);
+  }
+}
+\draw[->,thick] (O)--(U1);
+\draw[->,thick] (O)--(U2);
+\node[below=4pt] at (.70,0) {$\mathbf{u}_1$};
+\node at (-0.20,0.52) {$\mathbf{u}_2$};
+\node at (2.25,-1.15) {FCC $(111)$ plane};
+\end{scope}
+
+\begin{scope}[xshift=-4.5cm,yshift=-4.2cm]
+\draw[-] (-0.15,0)--(3.15,0) node[right] {$[100]$};
+\foreach \x in {0,1.5,3.0} {
+  \draw[thick] (\x,-0.92)--(\x,0.92);
+}
+\foreach \y in {-0.66,-0.22,0.22,0.66} {
+  \fill (0,\y) circle (1.3pt);
+  \fill (1.5,\y) circle (1.3pt);
+  \fill (3.0,\y) circle (1.3pt);
+}
+\draw[<->] (0.12,1.08)--(1.38,1.08);
+\node at (0.75,1.33) {$a/2$};
+\node at (1.5,-1.28) {Layer spacing along $[100]$};
+\end{scope}
+
+\begin{scope}[xshift=2.0cm,yshift=-4.2cm]
+\draw[-] (-0.15,0)--(3.55,0) node[right] {$[111]$};
+\foreach \x in {0,1.73,3.46} {
+  \draw[thick] (\x,-0.92)--(\x,0.92);
+}
+\foreach \y in {-0.56,0,0.56} \fill (0,\y) circle (1.3pt);
+\foreach \y in {-0.70,-0.23,0.23,0.70} \fill (1.73,\y) circle (1.3pt);
+\foreach \y in {-0.56,0,0.56} \fill (3.46,\y) circle (1.3pt);
+\draw[<->] (0.13,1.08)--(1.60,1.08);
+\node at (0.87,1.33) {$a/\sqrt3$};
+\node at (1.73,-1.28) {Layer spacing along $[111]$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+图中 $\mathbf{u}_1,\mathbf{u}_2$ 是 $(111)$ 面内二维点阵的初基矢量，可取
+\[
+\mathbf{u}_1=\frac{a}{2}[1\bar10],\qquad \mathbf{u}_2=\frac{a}{2}[10\bar1].
+\]
+二者都落在 $(111)$ 面内，长度均为 $|\mathbf{u}_1|=|\mathbf{u}_2|=a/\sqrt2$，夹角为 $60^\circ$，即 $(111)$ 面内是最近邻距离 $a/\sqrt2$ 的密排三角点阵。
+
+沿 $[100]$，$x=na$ 和 $x=(n+1/2)a$ 均有原子层，故相邻层距为 $a/2$；沿 $[111]$，相邻原子层满足 $x+y+z=na$，层距为 $a/\sqrt3$。因此
+\[
+\boxed{\Delta_{[100]}=\frac{a}{2},\qquad \Delta_{[111]}=\frac{a}{\sqrt3}}.
+\]
+这里 $\Delta_{[100]}$ 不等于惯用立方指标的几何面距 $d_{100}=a$。
+面密度与断键数须同时计入。\((100)\) 面边长 \(a\) 的正方形内有四角合计一个格点与一个面心格点，故面密度为 \(2/a^2\)；\((111)\) 面原胞面积为 \(|\mathbf{u}_1\times\mathbf{u}_2|=\sqrt3a^2/4\)，每胞一个格点，故面密度为 \(4/(\sqrt3a^2)\)。十二个最近邻矢量为 \(\tfrac{a}{2}(\pm1,\pm1,0)\) 及其坐标置换。沿 \([100]\) 数正法向分量得四条跨面键，沿 \([111]\) 数正的三个坐标之和则得三条；其余分别落在本层或另一侧。因此每个表面原子的断键数分别是 \(4\) 与 \(3\)。若每条断键耗能为 $\varepsilon_b$，单位面积解离功为
+\[
+W_{100}=\frac{8\varepsilon_b}{a^2},\qquad
+W_{111}=\frac{4\sqrt3\varepsilon_b}{a^2}<W_{100}.
+\]
+因此在此模型下较易沿 $(111)$ 面解离；层间距本身不足以决定实际晶体的解离能。
+\end{solution}
+\end{question}
+
+\begin{question}
+从对称性角度说明为什么三斜晶系只有一种布拉伐格子。
+
+\begin{solution}
+三斜晶体的点群为 \(1\) 或 \(\bar1\)；布拉伐格子本身总有反演，其三斜型最高点群为 \(\bar1\)。这两种晶体点群均不要求基矢等长或夹角取特殊值。各中心化晶胞可按如下方式改取原始基矢。
+
+以体心为例，设原基矢为 \(\mathbf{a},\mathbf{b},\mathbf{c}\)，体心位于
+\[
+\mathbf{t}=\frac{1}{2}(\mathbf{a}+\mathbf{b}+\mathbf{c}).
+\]
+取新基矢
+\[
+\mathbf{a}'=\mathbf{a},\qquad \mathbf{b}'=\mathbf{b},\qquad \mathbf{c}'=\mathbf{t},
+\]
+则
+\[
+\mathbf{c}=2\mathbf{c}'-\mathbf{a}'-\mathbf{b}'.
+\]
+所以原体心晶胞中的所有格点都可由 \(\mathbf{a}',\mathbf{b}',\mathbf{c}'\) 整数组合生成，故体心三斜等价于简单三斜。
+
+面心情形同理。取
+\[
+\mathbf{a}'=\frac{\mathbf{b}+\mathbf{c}}{2},\qquad
+\mathbf{b}'=\frac{\mathbf{c}+\mathbf{a}}{2},\qquad
+\mathbf{c}'=\frac{\mathbf{a}+\mathbf{b}}{2},
+\]
+则有
+\[
+\mathbf{a}=\mathbf{b}'+\mathbf{c}'-\mathbf{a}',\qquad
+\mathbf{b}=\mathbf{c}'+\mathbf{a}'-\mathbf{b}',\qquad
+\mathbf{c}=\mathbf{a}'+\mathbf{b}'-\mathbf{c}'.
+\]
+因此面心三斜也只是同一晶格的另一种非原始描述。底心三斜同样可通过选取新基矢化为简单三斜，例如 \(C\) 底心时取
+\[
+\mathbf{a}'=\mathbf{a},\qquad
+\mathbf{b}'=\frac{\mathbf{a}+\mathbf{b}}{2},\qquad
+\mathbf{c}'=\mathbf{c},
+\]
+则
+\[
+\mathbf{b}=2\mathbf{b}'-\mathbf{a}'.
+\]
+所有原格点仍可由 \(\mathbf{a}',\mathbf{b}',\mathbf{c}'\) 整数组合表示。
+
+三种换基均无须满足额外度量条件，故三斜布拉伐格子只有简单三斜型，记为 \(aP\)。
+\end{solution}
+\end{question}
+
+\begin{question}
+分别画出下列点群的一个几何或分子模型，标注代表性的三重轴、二重轴和镜面，并说明由对称性生成的其余等价轴和镜面。
+\begin{enumerate}
+\item $D_3$。
+\item $D_{3h}$。
+\item $D_{3d}$。
+\end{enumerate}
+
+\begin{solution}
+图中虚线表示旋转轴，浅灰虚线多边形表示镜面，实线表示几何边或化学键。每幅图只画一条代表性的二重轴；绕主轴转过 $2\pi/3$ 和 $4\pi/3$，便得到其余两条。
+\begin{enumerate}
+\item 将上下两个正三角形绕共同的中心轴扭转一般角度，例如 $\pi/6$，并连接对应顶点。该扭转三棱柱有一条 $C_3$ 轴和三条垂直于它的 $C_2$ 轴，没有镜面，点群为 $D_3$。
+\item 取气相三角双锥形 PCl$_5$ 分子。两轴向 Cl 原子的连线是 $C_3$ 轴；三条 $C_2'$ 轴都经过中心 P 原子，分别沿三条赤道 P--Cl 键。赤道面是 $\sigma_h$，另外三个镜面分别含 $C_3$ 轴和一条赤道 P--Cl 键，因此点群为 $D_{3h}$。三个竖直镜面也由绕主轴的 $C_3$ 转动相互联系。
+\item 取交错式乙烷分子。C--C 键是 $C_3$ 轴；三条 $C_2$ 轴都经过 C--C 键中点，并与主轴垂直。图示 $\sigma_d$ 含主轴，其余两个等价镜面由绕主轴转过 $2\pi/3$、$4\pi/3$ 得到。该构型没有 $\sigma_h$，C--C 键中点却是反演中心，所以其点群为 $D_{3d}$。
+\end{enumerate}
+\begin{center}
+\begin{minipage}[t]{.32\linewidth}\centering
+\begin{tikzpicture}[scale=1.15,line cap=round,line join=round]
+\tikzset{
+  bond/.style={line width=0.55pt},
+  atom/.style={circle,fill=black,inner sep=1.5pt},
+  axisone/.style={dash pattern=on 4pt off 2pt,line width=0.5pt,->},
+  axistwo/.style={dash pattern=on 4pt off 2pt,line width=0.5pt,<->}
+}
+% D3：一般扭转角的三方棱柱。
+% 上下两个正三角形的顶点分别在 z=+-h/2、方位角 90 度 + 120i（下三角形再转 phi=30 度），
+% 再沿 w ∝ (0.6,0.85,0.4) 作平行投影；被棱柱挡住的 3 条棱画成虚线。
+\coordinate (T1) at (  0.750,  0.317);
+\coordinate (T2) at (  0.545,  1.121);
+\coordinate (T3) at ( -1.295,  0.655);
+\coordinate (B1) at (  1.180, -0.893);
+\coordinate (B2) at ( -0.118, -0.233);
+\coordinate (B3) at ( -1.062, -0.967);
+\foreach \a/\b in {T1/T2, T2/T3, T3/T1, B3/B1, T1/B1, T3/B3}
+  \draw[bond] (\a)--(\b);
+\foreach \a/\b in {B1/B2, B2/B3, T2/B2}
+  \draw[bond,dashed] (\a)--(\b);
+\draw[axisone] (0.000,-1.638)--(0.000,1.881);
+\node[inner sep=1pt,anchor=west] at (0.100,1.831) {$C_3$};
+% C2 轴过上下两条相对侧棱的中点
+\draw[axistwo] (-1.449,0.433)--(1.449,-0.433);
+\node[inner sep=1pt,anchor=west] at (1.60,-0.57) {$C_2$};
+\foreach \q in {T1,T2,T3,B1,B2,B3} \node[atom] at (\q) {};
+\node at (0,-2.02) {$D_3$: twisted trigonal prism};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}\centering
+\begin{tikzpicture}[scale=1.03,line cap=round,line join=round]
+\tikzset{
+  bond/.style={line width=0.55pt},
+  smallatom/.style={circle,fill=black,inner sep=1.45pt},
+  centeratom/.style={circle,draw=black,fill=white,line width=0.5pt,inner sep=2.0pt},
+  axisone/.style={dash pattern=on 4pt off 2pt,line width=0.5pt,->},
+  axistwo/.style={dash pattern=on 4pt off 2pt,line width=0.5pt,<->},
+  mirror/.style={draw,dashed,line width=0.45pt,fill=black!4}
+}
+% PCl5: D3h。轴向原子在 z=+-1.05，三个赤道原子在 z=0、半径 1、方位角 0/120/240，
+% 投影方向 w ∝ (0.6,0.85,0.4)；赤道面 z=0 即 sigma_h，C2' 沿 x 轴（过一个赤道原子）。
+% 原子按深度从远到近绘制。
+\coordinate (P) at (  0.000,  0.000);
+\coordinate (Aup) at (  0.000,  1.127);
+\coordinate (Adn) at (  0.000, -1.127);
+\coordinate (E1) at ( -0.940, -0.238);
+\coordinate (E2) at (  1.044, -0.173);
+\coordinate (E3) at ( -0.105,  0.411);
+\path[mirror] (-0.345,-0.719) -- (2.003,-0.124) -- (0.345,0.719) -- (-2.003,0.124) -- cycle;
+\draw[axisone] (0.000,-1.664)--(0.000,1.632);
+\draw[axistwo] (1.362,0.345)--(-1.362,-0.345);
+\draw[bond] (P)--(Aup);
+\draw[bond] (P)--(Adn);
+\draw[bond] (P)--(E1);
+\draw[bond] (P)--(E2);
+\draw[bond] (P)--(E3);
+\node[smallatom] at (E3) {};
+\node[smallatom] at (Adn) {};
+\node[centeratom] at (P) {};
+\node[smallatom] at (Aup) {};
+\node[smallatom] at (E2) {};
+\node[smallatom] at (E1) {};
+\node[inner sep=1pt,anchor=west] at (0.100,1.552) {$C_3$};
+\node[inner sep=1pt,anchor=west] at (-2.20,-0.55) {$C_2'$};
+\node[inner sep=1pt,anchor=west] at (1.25,-1.10) {$\sigma_h$};
+\draw[CourseGray] (1.24,-.94)--(.40,-.55);\node at (0,-2.10) {$D_{3h}$: PCl$_5$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.32\linewidth}\centering
+\begin{tikzpicture}[scale=1.03,line cap=round,line join=round]
+\tikzset{
+  bond/.style={line width=0.55pt},
+  smallatom/.style={circle,fill=black,inner sep=1.4pt},
+  centeratom/.style={circle,draw=black,fill=white,line width=0.5pt,inner sep=2.0pt},
+  axisone/.style={dash pattern=on 4pt off 2pt,line width=0.5pt,->},
+  axistwo/.style={dash pattern=on 4pt off 2pt,line width=0.5pt,<->},
+  mirror/.style={draw,dashed,line width=0.45pt,fill=black!4}
+}
+% 交错式乙烷: D3d。C 在 z=+-0.5，H 取正四面体方向（径向 0.943、z=+-0.833），
+% 上下两套 H 方位角相差 60 度。sigma_d 是含 C3 轴、方位角 90 度的平面（x=0），
+% 它同时穿过上下各一个 H；C2 轴垂直于该平面。原子按深度从远到近绘制。
+\coordinate (Cu) at (  0.000,  0.537);
+\coordinate (Cd) at (  0.000, -0.537);
+\coordinate (H1) at (  0.625,  0.576);
+\coordinate (H2) at (  0.455,  1.247);
+\coordinate (H3) at ( -1.080,  0.859);
+\coordinate (H4) at (  1.080, -0.859);
+\coordinate (H5) at ( -0.625, -0.576);
+\coordinate (H6) at ( -0.455, -1.247);
+\path[mirror] (0.862,1.086) -- (0.862,-1.963) -- (-0.862,-1.086) -- (-0.862,1.963) -- cycle;
+\draw[axisone] (0.000,-1.664)--(0.000,1.664);
+\draw[axistwo] (1.503,0.381)--(-1.503,-0.381);
+\draw[bond] (Cu)--(Cd);
+\draw[bond] (Cu)--(H1);
+\draw[bond] (Cd)--(H4);
+\draw[bond] (Cu)--(H2);
+\draw[bond] (Cd)--(H5);
+\draw[bond] (Cu)--(H3);
+\draw[bond] (Cd)--(H6);
+\node[smallatom] at (H5) {};
+\node[smallatom] at (H2) {};
+\node[smallatom] at (H4) {};
+\node[centeratom] at (Cd) {};
+\node[centeratom] at (Cu) {};
+\node[smallatom] at (H3) {};
+\node[smallatom] at (H6) {};
+\node[smallatom] at (H1) {};
+\node[inner sep=1pt,anchor=west] at (0.25,2.12) {$C_3$};
+\node[inner sep=1pt,anchor=west] at (-2.25,-0.54) {$C_2$};
+\node[inner sep=1pt,anchor=west] at (-2.10,1.35) {$\sigma_d$};
+\draw[CourseGray] (-1.45,1.25)--(-.87,1.06);\node at (0,-2.35) {$D_{3d}$: staggered ethane};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\end{solution}
+\end{question}
+
+\begin{question}
+波长为 $\lambda$ 的 X 射线与一组等间隔平行原子层成 $30^\circ$ 掠射角，发生弹性 Bragg 反射。忽略基元导致的消光，衍射阶数尚未确定，求层间距的全部几何可能值。
+
+\begin{solution}
+题设掠射角是入射线与晶面的夹角，$\theta=30^\circ$。由 Bragg 条件
+\[
+2d\sin\theta=n\lambda
+\quad\Longrightarrow\quad
+\boxed{d=n\lambda,\qquad n=1,2,3,\ldots.}
+\]
+
+\end{solution}
+\end{question}

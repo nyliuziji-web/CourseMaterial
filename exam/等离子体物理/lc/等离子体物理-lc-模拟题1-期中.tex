@@ -1,0 +1,163 @@
+\heading{等离子体物理-lc-模拟题1-期中}
+
+\begin{question}
+无界非磁化等离子体含电子与单价正离子，未扰动数密度均为 $n_0>0$，分别与温度 $T_e,T_i>0$ 的热库达到静态平衡。原点放入固定点电荷 $Q$，忽略其附近线性化失效的小核区，要求 $\phi(r)\to0$ 当 $r\to\infty$；$r=|\mathbf{r}|$，$\phi$ 为静电势。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 从等温力平衡推导两种密度对电势的一阶响应。
+\item 求屏蔽长度及外部电势，利用小球积分确定归一化。
+\item 求诱导电荷密度，并核对其空间总电荷。
+\item 写出线性化和连续介质近似的独立适用条件，说明零温离子极限为何不能机械套用。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对组分 $s$，$\kB T_s\nabla n_s=-q_sn_s\nabla\phi$，以无穷远 $n_s=n_0$ 为边界积分，$n_s=n_0\exp[-q_s\phi/(\kB T_s)]$。因此 $n_e\simeq n_0[1+e\phi/(\kB T_e)]$、$n_i\simeq n_0[1-e\phi/(\kB T_i)]$。
+\item 诱导密度 $\rho_{\mathrm{ind}}=e(n_i-n_e)=-\epsilon_0\phi/\lambda_{\mathrm{D}}^2$，其中
+\[
+\lambda_{\mathrm{D}}^{-2}=\frac{n_0e^2}{\epsilon_0\kB}\left(\frac{1}{T_e}+\frac{1}{T_i}\right).
+\]
+以 $\delta^{(3)}$ 表示单位积分的三维狄拉克点源，泊松方程为 $(\nabla^2-\lambda_{\mathrm{D}}^{-2})\phi=-Q\delta^{(3)}(\mathbf{r})/\epsilon_0$。球对称衰减解为 $C\ee^{-r/\lambda_{\mathrm{D}}}/r$。小球的导数通量趋于 $-4\pi C=-Q/\epsilon_0$，故 $\phi=Q\ee^{-r/\lambda_{\mathrm{D}}}/(4\pi\epsilon_0r)$。
+\item $\rho_{\mathrm{ind}}=-Q\ee^{-r/\lambda_{\mathrm{D}}}/(4\pi\lambda_{\mathrm{D}}^2r)$。用球坐标体积元积分，
+\[
+\int\rho_{\mathrm{ind}}\dd^3r=-\frac{Q}{\lambda_{\mathrm{D}}^2}\int_0^\infty r\ee^{-r/\lambda_{\mathrm{D}}}\dd r=-Q.
+\]
+此全屏蔽结果属于线性连续模型；真实小核区须另行匹配。
+\item 要求考察位置上 $|e\phi|\ll \kB T_e,\kB T_i$，同时屏蔽体积内粒子数 $N_D=(4\pi/3)n_0\lambda_{\mathrm{D}}^3\gg1$，并有足够时间建立等温平衡。$T_i\to0$ 会使小电势线性区缩小、$\lambda_{\mathrm{D}}$ 及 $N_D$ 变小，未必保持弱耦合和连续条件，不能据形式上的 $\lambda_{\mathrm{D}}\to0$ 声称所有距离都完美屏蔽。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+均匀电子气的正离子背景固定，电子数密度为 $n_0$。动量损失频率 $\nu>0$ 为常数，忽略压强、磁场和空间变化。电子平均速度满足 $m_e\dot{\mathbf{u}}=-e\mathbf{E}-m_e\nu\mathbf{u}$，电流密度 $\mathbf{J}=-en_0\mathbf{u}$。
+$e>0$ 为元电荷。电场的复振幅按 $\exp(-\ii\omega t)$ 定义，物理场取实部。
+\begin{enumerate}
+\item 对角频率 $\omega>0$ 的电场求复电导率与相对介电函数。
+\item 证明周期平均耗散功率为正，并与碰撞阻力做功相符。
+\item 若 $t=0$ 突然接通恒场 $E_0\hat{\mathbf{x}}$ 且初始无漂移，求电流建立过程。
+\item 写出无碰撞与低频两极限，区分反应电流和耗散电流。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $(\nu-\ii\omega)\mathbf{u}_\omega=-e\mathbf{E}_\omega/m_e$，
+\[
+\sigma(\omega)=\frac{n_0e^2}{m_e(\nu-\ii\omega)},\qquad
+\epsilon_r(\omega)=1+\frac{\ii\sigma}{\epsilon_0\omega}
+=1-\frac{\omega_{pe}^2}{\omega(\omega+\ii\nu)},
+\]
+其中 $\omega_{pe}^2=n_0e^2/(\epsilon_0m_e)$。极化强度 $\mathbf{P}$ 满足 $\mathbf{J}=\partial_t\mathbf{P}=-\ii\omega\mathbf{P}$，由此得到介电关系。
+\item 物理场取复幅实部，故 $\overline P=\tfrac{1}{2}\Re\sigma\,|\mathbf{E}_\omega|^2=n_0e^2\nu|\mathbf{E}_\omega|^2/[2m_e(\nu^2+\omega^2)]\geq0$。碰撞损失为 $m_en_0\nu\langle u^2\rangle=m_en_0\nu|\mathbf{u}_\omega|^2/2$，代入速度得同一结果；电场振幅非零时耗散严格为正。
+\item 积分因子 $\ee^{\nu t}$ 给出 $u_x=-eE_0(1-\ee^{-\nu t})/(m_e\nu)$，因此 $J_x=\sigma_0E_0(1-\ee^{-\nu t})$，$\sigma_0=n_0e^2/(m_e\nu)$，其它分量为零。建立时间为 $1/\nu$。
+\item 固定非零 $\omega$ 而 $\nu\to0$ 时 $\sigma\to\ii\epsilon_0\omega_{pe}^2/\omega$，电流与电场相差四分之一周期，平均不耗散；$\omega\ll\nu$ 时 $\sigma\simeq\sigma_0$，近似欧姆响应。若在恒场瞬态中先取 $\nu\to0$，电流随 $t$ 线性增大而无稳态，两个极限不能任意交换。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+粒子质量 $m>0$、电荷 $q\ne0$，处于均匀场 $\mathbf{B}=B_0\hat{\mathbf{z}}$、$\mathbf{E}=E_0\hat{\mathbf{x}}$，$B_0>0$，$E_0$ 为常数。$t=0$ 时位置为原点、速度为零。采用非相对论洛伦兹力方程，定义有符号回旋频率 $\Omega=qB_0/m$。
+\begin{enumerate}
+\item 求恒定电漂移速度，平移速度变量后求完整轨道。
+\item 证明总速度由回旋与导心漂移组成，并求一个回旋周期内的净位移。
+\item 核对粒子动能变化与电场做功，解释磁力不做功而速度仍变化。
+\item 若 $E_0$ 改为慢变 $E(t)$，$|\dot E|\ll|\Omega E|$，推导最低阶极化漂移方向和速度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 平衡横向电场力要求 $\mathbf{v}_E=\mathbf{E}\times\mathbf{B}/B_0^2=-(E_0/B_0)\hat{\mathbf{y}}$。令 $u_x=v_x,u_y=v_y+E_0/B_0$，则 $\dot u_x=\Omega u_y,\dot u_y=-\Omega u_x$，初值为 $(0,E_0/B_0)$。所以
+\[
+v_x=\frac{E_0}{B_0}\sin\Omega t,\quad
+v_y=\frac{E_0}{B_0}(\cos\Omega t-1),
+\quad x=\frac{E_0}{B_0\Omega}(1-\cos\Omega t),\quad
+ y=\frac{E_0}{B_0}\left(\frac{\sin\Omega t}{\Omega}-t\right),\quad z=0.
+\]
+\item 平移后的速度模恒定为 $|E_0|/B_0$，表示导心系圆周运动。周期 $T_c=2\pi/|\Omega|$ 后回旋项回到初值，净位移为 $\Delta\mathbf{r}=\mathbf{v}_ET_c$，与电荷正负无关；回旋旋向则随 $q$ 改变。
+\item $v^2=2(E_0/B_0)^2(1-\cos\Omega t)$，故 $K=m(E_0/B_0)^2(1-\cos\Omega t)$。电场做功 $qE_0x=qE_0^2(1-\cos\Omega t)/(B_0\Omega)$，由 $q/\Omega=m/B_0$ 恰等于 $K$。磁力仅转动速度，电场在回旋的不同阶段做正、负功。
+\item 慢变导心需加速 $\mathbf{v}_E=-E(t)\hat{\mathbf{y}}/B_0$。最低阶修正满足 $q\mathbf{v}_{\mathrm{pol}}\times\mathbf{B}=m\dot{\mathbf{v}}_E$，所以
+\[
+\mathbf{v}_{\mathrm{pol}}=\frac{m}{qB_0^2}\dot{\mathbf{E}}_\perp
+=\frac{\dot E}{\Omega B_0}\hat{\mathbf{x}}.
+\]
+它随电荷反号，与瞬时电漂移不同；当调制不慢于回旋时必须回到完整受迫轨道。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无磁均匀等离子体中离子固定，电子平衡数密度为 $n_0$、温度为 $T_e>0$。考虑一维扰动 $\exp[\ii(kx-\omega t)]$，$k>0$。闭合取 $p_1=3\kB T_en_1$，线性电子速度为 $u_1$，电场为 $E_1\hat{\mathbf{x}}$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 写连续、动量、泊松方程，推导流体色散关系。
+\item 求密度、速度、电势三种振幅的相对相位与比例。
+\item 求相速度、群速度及长波极限，明确所用热速度定义。
+\item 给出流体模型未包含的阻尼机制，并说明系数三适用的物理条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 三式为 $-\ii\omega n_1+\ii kn_0u_1=0$、$-\ii\omega m_eu_1=-eE_1-3\ii k\kB T_en_1/n_0$、$\ii kE_1=-en_1/\epsilon_0$。消元得
+\[
+\omega^2=\omega_{pe}^2+3k^2v_T^2,\quad
+\omega_{pe}^2=\frac{n_0e^2}{\epsilon_0m_e},\quad v_T^2=\frac{\kB T_e}{m_e}.
+\]
+\item 设电势振幅为 $\phi_1$，则 $E_1=-\ii k\phi_1$。泊松方程给 $n_1=-\epsilon_0k^2\phi_1/e$，连续方程给 $u_1=\omega n_1/(kn_0)$。对实正频根，密度与电势反相，速度与密度同相，电场与电势相差 $-\pi/2$。
+\item 正频分支的相速度为 $v_{\mathrm{ph}}=\sqrt{\omega_{pe}^2/k^2+3v_T^2}$，群速度为 $v_g=3kv_T^2/\sqrt{\omega_{pe}^2+3k^2v_T^2}$。$k\to0$ 时频率趋于 $\omega_{pe}$、群速度趋于零；相速度增大不代表信息以该速度传递。
+\item 该闭合没有粒子与波相速度共振所引起的朗道阻尼，也没有碰撞耗散。系数三对应一维快速绝热压缩的纵向压强响应，或麦克斯韦分布在 $kv_T/\omega\ll1$ 时的动理学高相速展开；任意低相速扰动不能继续采用该系数并认为流体式精确。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+边长为 $L$ 的三维周期域 $\mathcal{V}=[0,L]^3$ 内，不可压缩理想磁流体满足
+\[
+\begin{aligned}
+\rho_0(\partial_t+\mathbf{u}\cdot\nabla)\mathbf{u}&=-\nabla p+
+\frac{(\nabla\times\mathbf{B})\times\mathbf{B}}{\mu_0},\\
+\partial_t\mathbf{B}&=\nabla\times(\mathbf{u}\times\mathbf{B}),\qquad
+\nabla\cdot\mathbf{u}=\nabla\cdot\mathbf{B}=0.
+\end{aligned}
+\]
+$\rho_0>0$ 为常质量密度，$\mathbf{u},\mathbf{B},p$ 分别为速度、磁场和压力；压力作为不可压缩约束的乘子，不再附加热力学闭合。磁场空间平均为零，因此可取周期矢势 $\mathbf{A}$ 满足 $\nabla\times\mathbf{A}=\mathbf{B}$。
+
+\begin{enumerate}
+\item 证明总动能加磁能 $E=\int_{\mathcal{V}}(\rho_0u^2/2+B^2/2\mu_0)\dd^3x$ 与磁螺旋度 $H=\int_{\mathcal{V}}\mathbf{A}\cdot\mathbf{B}\dd^3x$ 守恒。
+\item 证明交叉螺旋度 $C=\int_{\mathcal{V}}\mathbf{u}\cdot\mathbf{B}\dd^3x$ 守恒，并说明周期边界怎样使通量抵消。
+\item 用傅里叶分解证明磁能 $E_B\geq k_{\min}|H|/(2\mu_0)$，$k_{\min}=2\pi/L$，并给出取等条件。每个非零波矢 $\mathbf{k}$ 可取横向正交单位基 $\mathbf{e}_1,\mathbf{e}_2$，使 $(\mathbf{e}_1,\mathbf{e}_2,\hat{\mathbf{k}})$ 右手定向；$k=|\mathbf{k}|$、$\hat{\mathbf{k}}=\mathbf{k}/k$。
+\item 取 $\mathbf{B}=B_1(\cos k_{\min}z,\sin k_{\min}z,0)$、$\mathbf{u}=\alpha\mathbf{B}$，$B_1>0$，$\alpha$ 为单位 $\mathrm{m\,s^{-1}T^{-1}}$ 的实常数。计算 $E,H,C$，验证它是定常解且达到(c)的磁能下界。固定 $H,C$ 时求该族的总能量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 $\mathbf{u}$ 点乘动量方程。不可压缩条件把平流与压力功写成散度，空间积分只余 $\int\mathbf{u}\cdot(\mathbf{J}\times\mathbf{B})\dd^3x$，其中 $\mathbf{J}=\nabla\times\mathbf{B}/\mu_0$。以 $\mathbf{B}/\mu_0$ 点乘感应方程并分部积分，周期边界消去表面项，磁能导数为其相反数，所以 $\dot E=0$。
+理想电场 $\mathbf{E}_{\mathrm{el}}=-\mathbf{u}\times\mathbf{B}$ 满足 $\partial_t\mathbf{A}=-\mathbf{E}_{\mathrm{el}}-\nabla\Phi$，$\Phi$ 为周期规范标势。两次乘积求导给
+\[
+\partial_t(\mathbf{A}\cdot\mathbf{B})=-2\mathbf{E}_{\mathrm{el}}\cdot\mathbf{B}
+-\nabla\cdot(\Phi\mathbf{B}+\mathbf{E}_{\mathrm{el}}\times\mathbf{A}).
+\]
+第一项为零，散度的周期积分为零，故 $\dot H=0$。对任意周期标量 $\chi$ 的规范变换 $\mathbf{A}\mapsto\mathbf{A}+\nabla\chi$，$H$ 的改变量同样是零表面通量。
+\item 记 $D_t=\partial_t+\mathbf{u}\cdot\nabla$。感应式在两场无散条件下为 $D_t\mathbf{B}=(\mathbf{B}\cdot\nabla)\mathbf{u}$。与速度点乘，再将动量方程与 $\mathbf{B}/\rho_0$ 点乘相加，洛伦兹力的投影为零，得到
+\begin{align*}
+D_t(\mathbf{u}\cdot\mathbf{B})&=\mathbf{B}\cdot\nabla\left(\frac{u^2}{2}-\frac{p}{\rho_0}\right),\\
+\partial_t(\mathbf{u}\cdot\mathbf{B})+\nabla\cdot\left[
+\mathbf{u}(\mathbf{u}\cdot\mathbf{B})+\mathbf{B}\left(\frac{p}{\rho_0}-\frac{u^2}{2}\right)\right]&=0.
+\end{align*}
+立方体每对相对面上场值相同、外法向相反，表面通量成对抵消，故 $\dot C=0$。
+\item 设 $\mathbf{B}=\sum_{\mathbf{k}\ne0}\mathbf{B}_{\mathbf{k}}\ee^{\ii\mathbf{k}\cdot\mathbf{x}}$，$\mathbf{k}=(2\pi/L)(n_x,n_y,n_z)$，$n_j$ 为整数，实场要求 $\mathbf{B}_{-\mathbf{k}}=\mathbf{B}_{\mathbf{k}}^*$。取 $\mathbf{e}_\pm=(\mathbf{e}_1\pm\ii\mathbf{e}_2)/\sqrt2$，由右手叉乘直接得 $\ii\mathbf{k}\times\mathbf{e}_\pm=\pm k\mathbf{e}_\pm$。写 $\mathbf{B}_{\mathbf{k}}=b_+\mathbf{e}_++b_-\mathbf{e}_-$，横向势的系数为 $\mathbf{A}_{\mathbf{k}}=b_+\mathbf{e}_+/k-b_-\mathbf{e}_-/k$。
+傅里叶正交积分 $\int_{\mathcal{V}}\ee^{\ii(\mathbf{k}-\mathbf{k}')\cdot\mathbf{x}}\dd^3x=L^3\delta_{\mathbf{k}\mathbf{k}'}$（$\delta$ 为克罗内克符号）给出
+\[
+\begin{aligned}
+E_B&=\frac{L^3}{2\mu_0}\sum_{\mathbf{k}}(|b_+|^2+|b_-|^2),\\
+H&=L^3\sum_{\mathbf{k}}\frac{|b_+|^2-|b_-|^2}{k}.
+\end{aligned}
+\]
+逐项用三角不等式及 $k\geq k_{\min}$，得 $|H|\leq2\mu_0E_B/k_{\min}$。非零场取等须全部占据最小波数壳层且所有模具有同一螺旋度符号；不要求只占据一个传播方向。
+\item 本场有 $\nabla\times\mathbf{B}=-k_{\min}\mathbf{B}$，因此 $\mathbf{J}\times\mathbf{B}=0$；$\mathbf{u}\times\mathbf{B}=0$，且 $\mathbf{u}\cdot\nabla\mathbf{u}=0$，常压力即可满足定常方程。令 $V=L^3$、$S=B_1^2V$，取 $\mathbf{A}=-\mathbf{B}/k_{\min}$，得到
+\[
+H=-\frac{S}{k_{\min}},\quad C=\alpha S,\quad
+E=\frac{S}{2\mu_0}+\frac{\rho_0\alpha^2S}{2}.
+\]
+$E_B=k_{\min}|H|/(2\mu_0)$ 恰取下界。固定本族允许的 $H<0$ 与任意实 $C$，有 $S=k_{\min}|H|$、$\alpha=C/S$，所以
+\[
+E=\frac{k_{\min}|H|}{2\mu_0}+
+\frac{\rho_0C^2}{2k_{\min}|H|}.
+\]
+这是指定定常族的总能量；磁能下界并不保证它是固定 $H,C$ 下的全局总能量最小值。
+\end{enumerate}
+\end{solution}
+\end{question}

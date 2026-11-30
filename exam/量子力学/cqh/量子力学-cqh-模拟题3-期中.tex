@@ -1,0 +1,176 @@
+\heading{量子力学-cqh-模拟题3-期中}
+
+\begin{question}
+在 $L^2(0,\infty)$ 中定义动量算符 $p=-\ii\hbar\dd/\dd x$，其定义域为
+$D(p)=\{\psi\in H^1(0,\infty):\psi(0)=0\}$；$H^1$ 表示函数及一阶弱导数均平方可积。
+\begin{enumerate}
+\item 由边界型求伴随算符的定义域，判断 $p$ 是否自伴。
+\item 取任意长度 $\ell>0$，求亏空间 $\ker(p^*\mp\ii\hbar/\ell)$ 的维数；说明能否通过零点边界条件得到自伴动量。
+\item 定义右移 $[T(a)\psi](x)=0$（$0<x<a$）及 $[T(a)\psi](x)=\psi(x-a)$（$x\ge a$），$a>0$。证明它保持范数却不是幺正算符，并说明这与半轴上自由哈密顿算符存在自伴实现并不矛盾。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $f\in D(p)$ 与局部绝对连续的 $g$，
+\[
+ \langle f,pg\rangle-\langle pf,g\rangle=-\ii\hbar[f^*g]_0^\infty.
+\]
+无穷远项由 $H^1$ 可积性消失，零点因 $f(0)=0$ 而消失，无须限制 $g(0)$。
+因此 $D(p^*)=H^1(0,\infty)$，其上仍为同一微分表达式。$D(p)$ 严格小于 $D(p^*)$，所以仅对称而非自伴。
+\item 方程 $(p^*-\ii\hbar/\ell)f=0$ 给出 $f'= -f/\ell$，其解 $C\ee^{-x/\ell}$ 平方可积；另一符号给出 $C\ee^{x/\ell}$，除零解外不可积。故亏指标为 $(1,0)$。两亏空间维数不等，由自伴扩张判据可知该算符没有自伴扩张。
+\item 变量代换 $y=x-a$ 给出
+$\|T(a)\psi\|^2=\int_a^\infty|\psi(x-a)|^2\dd x=\|\psi\|^2$。
+但其像在 $(0,a)$ 上恒为零，不能覆盖整个空间，因此 $T(a)T(a)^*\ne I$。半轴右移只形成单向半群。
+质量为 $m>0$ 的粒子的自由能量 $H=-\hbar^2\dd^2/(2m\dd x^2)$ 在 $\psi(0)=0$ 的二阶定义域上则有自伴实现；二阶边界型含 $\psi,\psi'$，与一阶动量的边界型不同。尤其此自伴 $H$ 不能被解释为某个半轴自伴动量的平方。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+全实轴上的粒子质量为 $m>0$，势能为
+$V(x)=-g_1\delta(x)-g_2\delta(x-a)$，其中 $a,g_1,g_2>0$；$g_j$ 的单位为能量乘长度，$\delta$ 为满足 $\int\delta(x)\dd x=1$ 的狄拉克分布。
+\begin{enumerate}
+\item 对负能量 $E=-\hbar^2\kappa^2/(2m)$，从自由衰减 Green 核推导束缚态方程，保留全部非零正根。
+\item 求第二个束缚态出现的阈值，证明总束缚态数只能是一或二。
+\item 写出两系数的本征矢及归一化条件，说明 $a\to0$ 和 $a\to\infty$ 的谱极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\beta_j=2mg_j/\hbar^2$。因
+$(-\partial_x^2+\kappa^2)\ee^{-\kappa|x-y|}=2\kappa\delta(x-y)$，
+束缚态必须满足
+\[
+ \psi(x)=\frac{\beta_1u_1}{2\kappa}\ee^{-\kappa|x|}
+        +\frac{\beta_2u_2}{2\kappa}\ee^{-\kappa|x-a|},\quad
+ u_1=\psi(0),\quad u_2=\psi(a).
+\]
+在两个中心取值并求行列式，得
+\[
+ (2\kappa-\beta_1)(2\kappa-\beta_2)
+ -\beta_1\beta_2\ee^{-2\kappa a}=0,\qquad\kappa>0.
+\]
+$\kappa=0$ 恒使未约去的行列式为零，但它本身不是可归一化的负能态。
+\item 把未知量改为 $v_j=\sqrt{\beta_j}u_j$，本征条件为 $K_\kappa v=v$，其中
+\[
+ K_\kappa=\frac{1}{2\kappa}
+ \begin{pmatrix}\beta_1&\sqrt{\beta_1\beta_2}\ee^{-\kappa a}\\
+ \sqrt{\beta_1\beta_2}\ee^{-\kappa a}&\beta_2\end{pmatrix}.
+\]
+这是自由正算符 $(-\partial_x^2+\kappa^2)^{-1}$ 在两个点源上的二次型，随 $\kappa$ 严格下降：其导数二次型为负的自由预解算符平方。因此两个特征值各至多穿越 $1$ 一次。
+$\kappa\to0^+$ 时大特征值发散，小特征值趋于
+$a\beta_1\beta_2/(\beta_1+\beta_2)$；两者在无穷远都趋零。
+所以总有一个束缚态，且第二个出现当且仅当
+\[
+ a>\frac{1}{\beta_1}+\frac{1}{\beta_2}.
+\]
+等号是零能阈值，远区波函数不能衰减，仍只有一个真正束缚态。
+\item 可取系数比
+$u_2/u_1=(2\kappa-\beta_1)\ee^{\kappa a}/\beta_2$。
+令波函数写作 $A\ee^{-\kappa|x|}+B\ee^{-\kappa|x-a|}$，则
+\[
+ 1=\frac{|A|^2+|B|^2}{\kappa}
+   +2\Re(A^*B)\ee^{-\kappa a}\left(a+\frac{1}{\kappa}\right),
+\]
+其中交叉积分通过 $x<0,0<x<a,x>a$ 三段直接相加得到。
+$a\to0$ 时两点合并，唯一有限负能趋于 $-m(g_1+g_2)^2/(2\hbar^2)$；
+$a\to\infty$ 时两能级分别趋于 $-mg_j^2/(2\hbar^2)$。若 $g_1=g_2$，有限间距的奇偶劈裂在大间距极限消失。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维谐振子质量为 $m>0$，在 $t<0$ 的角频率为 $\omega_0>0$，初态为其基态。
+在 $t=0$ 瞬间将频率改成 $\omega_1>0$，此后固定不变，坐标与波函数在猝变瞬间连续。
+\begin{enumerate}
+\item 用前后两组升降算符的关系求初态在新数态 $\ket{n}_1$ 中的全部概率。
+\item 求猝变后平均能量、平均激发量子数及其方差。
+\item 求任意 $t\ge0$ 的位置方差和位置—动量协方差，说明何时重新成为最小乘积不确定度态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $a_j=\sqrt{m\omega_j/(2\hbar)}x+\ii p/\sqrt{2m\hbar\omega_j}$，$j=0,1$。
+令 $r=\tfrac{1}{2}\ln(\omega_1/\omega_0)$，逐项比较 $x,p$ 系数得
+$a_0=\cosh r\,a_1-\sinh r\,a_1^\dagger$。
+写 $\ket{0}_0=\sum_{n\ge0}c_n\ket{n}_1$，条件 $a_0\ket{0}_0=0$ 给出
+\[
+ \sqrt{n+1}\,c_{n+1}=\tanh r\sqrt n\,c_{n-1}.
+\]
+因此奇数系数为零，$c_{2n}=c_0\sqrt{(2n)!}\tanh^nr/(2^nn!)$。
+利用二项级数 $\sum_{n\ge0}\binom{2n}{n}z^n/4^n=(1-z)^{-1/2}$ 归一化，得
+\[
+ P_{2n}=\frac{(2n)!\tanh^{2n}r}{2^{2n}(n!)^2\cosh r},\qquad P_{2n+1}=0.
+\]
+\item 概率母函数为
+$G(z)=\sum_nP_nz^n=[\cosh r\sqrt{1-z^2\tanh^2r}]^{-1}$。
+求 $G'(1)$ 和 $G''(1)+G'(1)-G'(1)^2$，得到
+\[
+ \bar n=\sinh^2r=\frac{(\omega_1-\omega_0)^2}{4\omega_1\omega_0},\quad
+ \Var(n)=2\bar n(\bar n+1),\quad
+ \langle H_1\rangle=\frac{\hbar}{4}\left(\omega_0+\frac{\omega_1^2}{\omega_0}\right).
+\]
+\item 海森堡解为 $x(t)=x\cos\omega_1t+p\sin\omega_1t/(m\omega_1)$。
+初态满足 $\langle x^2\rangle=\hbar/(2m\omega_0)$、$\langle p^2\rangle=m\hbar\omega_0/2$、$C_{xp}=0$，故
+\begin{align*}
+ (\Delta x_t)^2&=\frac{\hbar}{2m\omega_0}
+ \left(\cos^2\omega_1t+\frac{\omega_0^2}{\omega_1^2}\sin^2\omega_1t\right),\\
+ C_{xp}(t)&=\frac{\hbar}{4}\left(\frac{\omega_0}{\omega_1}-\frac{\omega_1}{\omega_0}\right)\sin2\omega_1t.
+\end{align*}
+保持纯高斯演化使 $(\Delta x)^2(\Delta p)^2-C_{xp}^2=\hbar^2/4$。
+若两频率不同，乘积 $\Delta x\Delta p=\hbar/2$ 当且仅当 $t=k\pi/(2\omega_1)$，$k$ 为非负整数；未猝变时所有时刻均成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{15\baselineskip}
+\begin{question}
+自旋 $1$ 的三个正交态记作 $\ket{1},\ket{0},\ket{-1}$，满足 $S_z\ket{m}=\hbar m\ket{m}$。
+取升降算符
+\[
+ S_\pm\ket{m}=\hbar\sqrt{2-m(m\pm1)}\ket{m\pm1},\qquad
+ S_x=\frac{S_++S_-}{2},\qquad S_y=\frac{S_+-S_-}{2\ii}.
+\]
+考虑
+\[
+ H(\phi)=\frac{D}{\hbar^2}S_z^2-\frac{B}{\hbar} S_z+
+ \frac{E}{\hbar^2}\bigl[\cos\phi(S_x^2-S_y^2)+\sin\phi\{S_x,S_y\}\bigr],
+\]
+其中 $D,B$ 是实能量，$E>0$，$\phi$ 是可控角度。
+\begin{enumerate}
+\item 求矩阵、完整本征值及归一化本征态。
+\item 求基态分支与简并条件。令 $\phi(t)=\omega t$，$\omega>0$，在唯一基态情况下推导绝热条件。
+\item 对一周 $0\le\phi\le2\pi$ 计算基态 Berry 相位，给出所选周期规范，并说明 $\ket{0}$ 分支的结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $S_+^2\ket{-1}=2\hbar^2\ket{1}$ 得
+\[
+ H=\begin{pmatrix}D-B&0&E\ee^{-\ii\phi}\\0&0&0\\E\ee^{\ii\phi}&0&D+B\end{pmatrix}.
+\]
+令 $R=\sqrt{B^2+E^2}$、$\cos\vartheta=-B/R$、$\sin\vartheta=E/R$。
+除 $\ket{0}$ 的能量为零外，两个能量为 $D\pm R$，相应周期规范取
+\[
+ \ket{+}=\cos(\vartheta/2)\ket{1}+\ee^{\ii\phi}\sin(\vartheta/2)\ket{-1},\quad
+ \ket{-}=-\ee^{-\ii\phi}\sin(\vartheta/2)\ket{1}+\cos(\vartheta/2)\ket{-1}.
+\]
+\item $D<R$ 时基态为 $\ket{-}$，$D>R$ 时为 $\ket{0}$，$D=R$ 时两者简并。
+角度变化只连接 $\ket{+}$ 与 $\ket{-}$，其导数矩阵元的模为 $\omega\sin\vartheta/2=\omega E/(2R)$。以能隙 $2R$ 比较所得局部绝热参数为 $\hbar\omega E/(4R^2)$。
+还可精确控制累计跃迁：在 $\ket{1},\ket{-1}$ 子空间用 $U=\exp(-\ii\phi\sigma_z/2)$ 转到旋转系，得到
+\[
+ H_{\mathrm{rot}}=D I_2+E\sigma_x-(B+\hbar\omega/2)\sigma_z,
+ \qquad R_{\mathrm{rot}}=\sqrt{E^2+(B+\hbar\omega/2)^2}.
+\]
+从 $\ket{-}(0)$ 出发，投影到瞬时 $\ket{+}(t)$ 的概率为
+\[
+ P_{-\to+}(t)=\left(\frac{\hbar\omega E}{2R R_{\mathrm{rot}}}\right)^2
+ \sin^2\frac{R_{\mathrm{rot}}t}{\hbar}.
+\]
+因此 $\hbar\omega E/(2R R_{\mathrm{rot}})\ll1$ 给出全过程的充分条件；通常的慢驱动条件 $\hbar\omega\ll2R$ 保证它成立，并恢复上述局部参数的量级。当 $E/R$ 很小而 $B+\hbar\omega/2$ 接近零时，仅检查局部参数不能排除长时间共振跃迁。$\ket{0}$ 与该二维块始终严格解耦；若它是唯一基态，则任意驱动速度都保持该态。
+\item 对 $\ket{-}$，
+$\ii\mel{-}{\partial_\phi}{-}=\sin^2(\vartheta/2)$，故
+\[
+ \gamma_-=\int_0^{2\pi}\ii\mel{-}{\partial_\phi}{-}\dd\phi
+ =\pi(1+B/R)\pmod{2\pi}.
+\]
+所选态首末相同。$D>R$ 时基态为固定向量 $\ket{0}$，故 $\gamma_0=0$。
+\end{enumerate}
+\end{solution}
+\end{question}

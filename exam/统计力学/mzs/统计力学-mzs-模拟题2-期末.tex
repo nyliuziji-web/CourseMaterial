@@ -1,0 +1,203 @@
+\heading{统计力学-mzs-模拟题2-期末}
+
+\begin{question}
+以下温度为 $T>0$，$\beta=(\kB T)^{-1}$。
+\begin{enumerate}
+\item 能量相差常数 $\Delta$ 的两类粒子可以相互转化。它们平衡时的化学势是否也相差 $\Delta$？说明能量基准的作用。
+\item 若三维色散为 $\epsilon(\mathbf{p})=\mathbf{p}^{\mathsf T}\mathsf M^{-1}\mathbf{p}/2$，$\mathsf M$ 为正定质量矩阵，写将等能面化为球面的变量替换及雅可比。
+\item 一维有限状态、短程模型的转移矩阵所有元素严格正。最大本征值不简并意味着什么？说明结论所需的有限温度与有限矩阵条件。
+\item 对迈耶函数 $f(r)=\ee^{-\beta u(r)}-1$，第二维里系数是否总是正？分别说明纯排斥与含吸引势的情况。
+\item 固定总数的玻色系统若将所有单粒子能级平移同一常数，凝聚温度是否改变？说明需同时如何变换化学势。
+\item 自由能密度 $f(m)$ 有两极小值时，如何区分全局稳定、亚稳与失稳边界？
+\item 定义 $\xi$ 为关联函数 $C(r)\sim A\ee^{-r/\xi}$ 的相关长度。若 $C(r)$ 还交替变号，$\xi$ 是否因此应取负？
+\item 对角动量守恒的热库，为什么 $\Omega$ 与 $L_z$ 的乘积必须具有能量量纲？给出从库熵得到权重的微分关系。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 在共同能量基准下，反应平衡要求两化学势相等。若分别减去不同带底，减去后的数值才会相差带底差；占据指数中的 $\epsilon-\mu$ 必须保持不变。
+\item 取 $\mathbf{p}=\mathsf M^{1/2}\mathbf{q}$，正定平方根由正交对角化构造。则 $\epsilon=|\mathbf{q}|^2/2$，$\dd^3p=\sqrt{\det\mathsf M}\dd^3q$。
+\item 严格正的有限矩阵有唯一占优的正本征值，其他本征值模更小。若矩阵元对参数解析，简单本征值局部解析，故热力学极限每格自由能在有限正温无相变奇点；零温或无穷状态空间需另行分析。
+\item $B_2=-\tfrac{1}{2}\int f\dd^3r$。纯排斥 $u\ge0$ 给 $f\le0$，故 $B_2\ge0$；吸引区给正 $f$，可使 $B_2$ 为负，符号由积分竞争决定。
+\item 全部能级平移 $\epsilon\mapsto\epsilon+C$ 时同时取 $\mu\mapsto\mu+C$，占据与激发容量不变，凝聚温度不变。
+\item 全局最低自由能为稳定态，较高的局部极小为亚稳态；共存要求两个全局极小等深。失稳边界是局部极小与极大合并、相应曲率降至零，通常不同于共存线。
+\item $\xi>0$ 描述包络衰减，交替符号应另写为 $(-1)^n$ 或振荡因子；不能用负相关长度代替。
+\item 库的熵微分为 $\dd S_b=(\dd U_b-\Omega\dd L_{z,b})/T$。系统从库取得能量与角动量后，库权重改变为 $\exp[-\beta(H-\Omega L_z)]$；$\Omega$ 为 $\mathrm{s^{-1}}$，$L_z$ 为角动量，乘积为能量。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+无内态理想玻色粒子质量为 $m>0$，在水平面积 $A$ 的周期盒、竖直半空间 $z\ge0$ 内运动。底壁为反射硬壁，外势 $F_gz$，$F_g>0$ 为恒定向下力的大小，粒子数 $N$ 固定。先采用半经典相空间计数 $A\int_0^\infty\dd z\int\dd^3p/h^3$，能量 $E=p^2/(2m)+F_gz$，取 $T>0$。最低态另计。定义 $\beta=1/(\kB T)$，$\mu$ 为所用能量零点下的化学势，逸度为 $z_f=\ee^{\beta\mu}$。使用玻色函数
+$G_s(z_f)=\sum_{\ell=1}^{\infty}z_f^\ell/\ell^s$（$s>0$，$0<z_f<1$），$\ell$ 为正整数求和指标；$\zeta(s)=G_s(1)$ 在 $s>1$ 时有限。
+伽马函数定义为 $\Gamma(s)=\int_0^\infty t^{s-1}\ee^{-t}\dd t$（$s>0$）。
+\begin{enumerate}
+\item 由单粒子拉普拉斯积分求连续态密度及半经典凝聚温度。
+\item 在该连续谱极限求凝聚分数与临界点两侧的定外势热容，判断是否有热容跃变。
+\item 讨论这一结论的热力学极限：若只令 $A,N\to\infty$ 而 $N/A,F_g$ 固定，竖直精确量子基带是否破坏凝聚？再考虑无量纲尺度 $L\to\infty$、$A=A_*L^2,F_g=F_*/L,N=N_*L^3$，$A_*,F_*,N_*>0$ 固定，说明两者为何不同。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 对动量作三维高斯积分、对高度积分，得
+\[
+q_1(\beta)=\frac{A}{\beta F_g}\left(\frac{m}{2\pi\beta\hbar^2}\right)^{3/2}=C\beta^{-5/2},
+\quad C=\frac{A}{F_g}\left(\frac{m}{2\pi\hbar^2}\right)^{3/2}.
+\]
+用 $q_1=\int_0^\infty D(E)\ee^{-\beta E}\dd E$ 与伽马积分比较，得到 $D(E)=CE^{3/2}/\Gamma(5/2)$。展开玻色分布后 $N_{\mathrm{ex}}=C(\kB T)^{5/2}G_{5/2}(z_f)$，$z_f\le1$，因此
+\[
+\kB T_c=\left[\frac{N}{C\zeta(5/2)}\right]^{2/5}.
+\]
+\item 凝聚区 $z_f=1$，故 $N_0/N=1-(T/T_c)^{5/2}$。积分能量给 $U=\tfrac{5}{2}C(\kB T)^{7/2}G_{7/2}(z_f)$。对粒子数方程求导，利用 $z_fG_s'(z_f)=G_{s-1}(z_f)$，得到
+\[
+\frac{C_{A,F_g}}{N\kB}=
+\begin{cases}
+\dfrac{35}{4}\dfrac{\zeta(7/2)}{\zeta(5/2)}(T/T_c)^{5/2},&T<T_c,\\[4pt]
+\dfrac{35}{4}\dfrac{G_{7/2}(z_f)}{G_{5/2}(z_f)}-\dfrac{25}{4}\dfrac{G_{5/2}(z_f)}{G_{3/2}(z_f)},&T>T_c.
+\end{cases}
+\]
+因此 $C(T_c^-)-C(T_c^+)=(25/4)N\kB \zeta(5/2)/\zeta(3/2)>0$。
+\item 固定 $F_g$ 时竖直精确谱具有离散基态，与第一竖直激发之间有有限能隙；该基带的横向激发仍为 $p_\parallel^2/(2m)$。以精确基态能为零，在阈值处它给
+\[
+\frac{N_{\mathrm{base}}}{A}\supset\frac{m}{2\pi\hbar^2}\int_{0}\frac{\dd\epsilon}{\ee^{\beta\epsilon}-1},
+\]
+低端对数发散。因此固定 $N/A,F_g$ 的极限没有有限温的通常单态凝聚，不能直接用三维连续态密度覆盖最底基带。
+在题给共同缩放中 $A/F_g\propto L^3$ 与 $N$ 同阶，半经典 $T_c$ 保持有限。竖直能级尺度由 $\hbar^2/(m\ell^2)\sim F_g\ell$ 给出 $E_z\sim(\hbar^2F_g^2/m)^{1/3}\propto L^{-2/3}$，趋零。单个低竖直基带的横向非凝聚贡献至多为 $O(A\ln L)$，除以 $N\propto L^3$ 后为 $O(\ln L/L)$，不再改变广延激发容量；其余竖直带趋于连续积分。因此在该缩放下上述半经典凝聚结论成立，两个极限的低能态计数不同。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+三维周期盒内有数密度 $n=N/V$ 的无相互作用费米粒子，内部简并度为整数 $g\ge1$。单粒子色散为 $\epsilon(\mathbf{p})=\mathbf{p}^{\mathsf T}\mathsf M^{-1}\mathbf{p}/2$，$\mathsf M$ 为实对称正定 $3\times3$ 矩阵，各本征值为质量。温度为 $T\ge0$，取热力学极限。
+\begin{enumerate}
+\item 对角化质量矩阵，从相空间积分求态密度、零温费米能及内能。
+\item 定义速度 $v_j=\partial\epsilon/\partial p_j$、机械动量通量 $\Pi_{ij}=g\int p_iv_j f(\epsilon)\dd^3p/(2\pi\hbar)^3$。求零温压力张量，并解释它与椭球费米面的关系。
+\item 在 $\kB T\ll\epsilon_{\mathrm{F}}$、固定 $n$ 时推导化学势至 $T^2$ 阶及热容首项，保留质量矩阵的影响。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 存在正交矩阵 $\mathsf R$ 使 $\mathsf M=\mathsf R\diag(m_1,m_2,m_3)\mathsf R^{\mathsf T}$，$m_i>0$。令 $\mathbf{p}=\mathsf M^{1/2}\mathbf{q}$，$\dd^3p=\sqrt{\det\mathsf M}\dd^3q$。球体计数及求导给
+\[
+\frac{\mathcal{N}(E)}{V}=\frac{g\sqrt{\det\mathsf M}(2E)^{3/2}}{6\pi^2\hbar^3},\qquad
+\frac{D(E)}{V}=\frac{g\sqrt{\det\mathsf M}\sqrt{2E}}{2\pi^2\hbar^3}.
+\]
+所以
+\[
+\epsilon_{\mathrm{F}}=\frac{\hbar^2}{2(\det\mathsf M)^{1/3}}\left(\frac{6\pi^2n}{g}\right)^{2/3},\qquad U_0=\frac{3}{5}N\epsilon_{\mathrm{F}}.
+\]
+\item $\mathbf{v}=\mathsf M^{-1/2}\mathbf{q}$。在 $\mathbf{q}$ 球内角平均 $q_aq_b=\delta_{ab}|\mathbf{q}|^2/3$，矩阵乘法中 $\mathsf M^{1/2}\mathsf M^{-1/2}=\mathsf I$，故
+\[
+\Pi_{ij}=\delta_{ij}\frac{2U_0}{3V}=\delta_{ij}\frac{2}{5}n\epsilon_{\mathrm{F}}.
+\]
+费米面在动量空间是椭球，但动量与速度的逆质量因子正好抵消。
+\item 写 $D(E)=C\sqrt E$，令 $\tau=\kB T$。索末菲展开分别给出
+\[
+N=C\left(\frac{2}{3}\mu^{3/2}+\frac{\pi^2\tau^2}{12\sqrt\mu}\right)+O(C\tau^4\epsilon_{\mathrm{F}}^{-5/2}),
+\qquad
+U=C\left(\frac{2}{5}\mu^{5/2}+\frac{\pi^2\tau^2\sqrt\mu}{4}\right)+O(C\tau^4\epsilon_{\mathrm{F}}^{-3/2}).
+\]
+将第一式与 $N=2C\epsilon_{\mathrm{F}}^{3/2}/3$ 比较，再代入第二式，得
+\[
+\mu=\epsilon_{\mathrm{F}}\left[1-\frac{\pi^2}{12}\left(\frac{\tau}{\epsilon_{\mathrm{F}}}\right)^2+O\!\left((\tau/\epsilon_{\mathrm{F}})^4\right)\right],
+\]
+\[
+U=\frac{3}{5}N\epsilon_{\mathrm{F}}+\frac{\pi^2N\tau^2}{4\epsilon_{\mathrm{F}}}+O\!\left(N\epsilon_{\mathrm{F}}(\tau/\epsilon_{\mathrm{F}})^4\right),\qquad
+C_V\sim\frac{\pi^2}{2}N\kB \frac{\kB T}{\epsilon_{\mathrm{F}}}.
+\]
+质量矩阵通过 $\epsilon_{\mathrm{F}}\propto(\det\mathsf M)^{-1/3}$ 进入系数。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一维周期链含偶数 $N\ge4$ 个主自旋 $\sigma_i=\pm1$，每条键有装饰变量 $s_i=0,\pm1$，$\sigma_{N+1}=\sigma_1$。哈密顿量为
+\[
+H=-J_0\sum_i\sigma_i\sigma_{i+1}-J\sum_i s_i(\sigma_i+\sigma_{i+1})+D\sum_i s_i^2,
+\]
+$J>0,D>0,J_0\in\mathbb{R}$ 均为能量，无外场。主格点间距为 $a>0$，温度 $T>0$；$\beta=1/(\kB T)$。
+\begin{enumerate}
+\item 先逐键求和消去装饰变量，构造 $2\times2$ 转移矩阵，求有限 $N$ 配分函数。
+\item 求主自旋关联函数、热力学极限相关长度，以及关联由同号变为交替符号的条件；证明有限正温不存在相变。
+\item 求零温全部基态区域，分别处理 $D<2J,D>2J,D=2J$，说明相界的广延简并。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 固定相邻主自旋后，三种 $s$ 的和为 $1+2\ee^{-\beta D}\cosh[\beta J(\sigma+\sigma')]$。所以
+\[
+\mathsf T=\begin{pmatrix}w_p&w_a\\w_a&w_p\end{pmatrix},\quad
+w_p=\ee^{\beta J_0}[1+2\ee^{-\beta D}\cosh(2\beta J)],\quad
+w_a=\ee^{-\beta J_0}[1+2\ee^{-\beta D}].
+\]
+对称、反对称归一化本征矢为 $(1,\pm1)^{\mathsf T}/\sqrt2$，本征值 $\lambda_\pm=w_p\pm w_a$。周期迹给 $Z_N=\lambda_+^N+\lambda_-^N$。
+\item 记 $t=\lambda_-/\lambda_+$，$|t|<1$。主自旋矩阵在上述本征基中交换两支，因此
+\[
+\langle\sigma_i\sigma_{i+r}\rangle=\frac{t^r+t^{N-r}}{1+t^N},\quad0\le r\le N.
+\]
+热力学极限为 $t^r$，包络长度 $\xi=-a/\ln|t|$；$t=0$ 时所有非零间距关联为零，取 $\xi=0$。符号翻转线是
+\[
+2\beta J_0+\ln\frac{1+2\ee^{-\beta D}\cosh(2\beta J)}{1+2\ee^{-\beta D}}=0.
+\]
+两侧分别由 $w_p>w_a$ 和 $w_p<w_a$ 判定。该线只使次本征值过零，$\lambda_+=w_p+w_a>0$ 始终解析，故 $-\kB T\ln\lambda_+$ 无有限正温奇点。
+\item 平行键和反平行键的最低能量分别为 $e_p=-J_0+\min(0,D-2J)$、$e_a=J_0$。偶数周期链可使所有键同时反平行。若 $0<D<2J$，$J_0>(D-2J)/2$ 时主自旋铁磁、每平行键装饰自旋同向；小于阈值时主自旋反铁磁、$s_i=0$。等号时任意主自旋构型均可，每键装饰态唯一，基态数为 $2^N$。
+若 $D>2J$，所有装饰态为零，$J_0>0$ 为铁磁、$J_0<0$ 为反铁磁；$J_0=0$ 时主自旋任意，仍为 $2^N$ 重。
+若 $D=2J$，平行键的装饰态可为零或同向，两者等能。$J_0>0$ 时全部主自旋同向，基态数 $2^{N+1}$；$J_0<0$ 时反铁磁且装饰态为零，只有两个基态。在 $J_0=0$，每条平行键权重为 $2$、反平行键为 $1$，总基态数为 $\Tr\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)^N=3^N+1$。相应残余熵每格分别为 $\kB \ln2$、$0$、$\kB \ln3$；普通非简并区域的整体二重简并不贡献熵密度。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+三维经典稀薄气体含 $N$ 个质量 $m>0$ 的相同粒子，体积 $V$，数密度 $n=N/V$，温度 $T>0$。成对势为 $u(r)=\epsilon\ee^{-r^2/a^2}$，$\epsilon,a>0$ 分别为能量和长度；$r$ 为粒子间距离。令 $q=\epsilon/(\kB T)$，热波长 $\lambda=h/\sqrt{2\pi m\kB T}$，取 $n\lambda^3\ll1$。
+\begin{enumerate}
+\item 推导第二维里系数的径向积分和对任意有限 $q>0$ 收敛的级数。
+\item 在 $q\ll1$ 下求相互作用自由能、内能和热容的首个非平凡项，区别自由能的温度依赖与内能的温度依赖。
+\item 求 $q\to\infty$ 时 $B_2$ 的主项，并给出保证二阶密度截断仍可用的联合低密度条件。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 迈耶积分给
+\[
+B_2=2\pi\int_0^\infty r^2[1-\ee^{-q\ee^{-r^2/a^2}}]\dd r.
+\]
+展开外层指数，每项高斯积分 $\int_0^\infty r^2\ee^{-jr^2/a^2}\dd r=\sqrt\pi a^3/(4j^{3/2})$，故
+\[
+B_2=C\sum_{j=1}^\infty\frac{(-1)^{j+1}q^j}{j!j^{3/2}},\qquad C=\frac{\pi^{3/2}a^3}{2}.
+\]
+绝对值级数由 $\sum q^j/j!$ 控制，所以对任意有限 $q$ 可交换求和与积分。
+\item 低密度 $F_{\mathrm{ex}}/N=n\kB TB_2+O(\kB T(nB_2)^2)$。展开得到
+\[
+B_2=C\left[q-\frac{q^2}{2^{5/2}}+\frac{q^3}{6\,3^{3/2}}+O(q^4)\right].
+\]
+固定 $n$ 用 $U_{\mathrm{ex}}=F_{\mathrm{ex}}-T\partial_TF_{\mathrm{ex}}$，保留密度一阶，得
+\[
+\frac{U_{\mathrm{ex}}}{N}=n\epsilon C\left[1-\frac{q}{2^{3/2}}+\frac{q^2}{2\,3^{3/2}}+O(q^3)\right],
+\quad
+\frac{C_{V,\mathrm{ex}}}{N}=n\kB C\left[\frac{q^2}{2^{3/2}}+O(q^3)\right].
+\]
+首项 $n\epsilon C$ 是无关联均匀对分布的平均势能，与温度无关，热容从下一项开始。
+\item 令 $r=a\sqrt{\ln q}\,t$。方括号变为 $1-\exp[-q^{1-t^2}]$，当 $q\to\infty$ 时在 $t<1$ 趋一、$t>1$ 趋零。把积分分成 $t<1-\delta$、过渡层、$t>1+\delta$，分别用有界性和指数尾控制，再令 $\delta\downarrow0$，得到
+\[
+B_2\sim\frac{2\pi a^3}{3}(\ln q)^{3/2}.
+\]
+有效排斥半径随低温增长为 $a\sqrt{\ln q}$。除非同时保持 $na^3(\ln q)^{3/2}\ll1$，更高团簇项不能忽略；仅有固定的 $na^3\ll1$ 不足以保证任意低温的密度展开。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+三维介质以无量纲实序参量 $m(\mathbf{x})$ 描述，粗粒自由能为
+\[
+F[m]=\int_{\mathbb{R}^3}\left[\frac{\kappa}{2}|\nabla m|^2+\frac{r}{2}m^2+\frac{u}{4}m^4-hm\right]\dd^3x,
+\]
+$r<0,u>0,h$ 为能量密度，$\kappa>0$ 的单位为 $\mathrm{J/m}$。忽略热涨落，界面厚度远大于微观长度。先取 $h=0$，考虑只沿 $x$ 变化、满足 $m(-\infty)=-m_0,m(+\infty)=m_0$ 的平面畴壁，$m_0=\sqrt{-r/u}$。
+\begin{enumerate}
+\item 从变分得到边界方程，积分求畴壁剖面及宽度；必须保留固定边界条件所确定的积分常数。
+\item 求单位面积界面自由能，说明壁中心平移为什么对应二次涨落算符的零模。
+\item 改取小正 $h$，负序相亚稳。用薄壁球形液滴近似求临界半径和成核势垒，给出该近似要求，并区分临界液滴与自由能极小态。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 对紧支变分积分分部，表面项为零，得到 $\kappa m''=rm+um^3$。乘 $m'$ 积分，并在无穷远用 $m'=0,m=\pm m_0$ 固定常数，得
+\[
+\frac{\kappa}{2}(m')^2=\frac{u}{4}(m^2-m_0^2)^2.
+\]
+取单调增加支，分离变量后为
+\[
+m(x)=m_0\tanh\frac{x-x_0}{\delta},\qquad \delta=\sqrt{\frac{2\kappa}{|r|}},
+\]
+$x_0$ 为任意壁中心。
+\item 减去体相自由能，势能增量恰等于梯度项，故
+\[
+\sigma=\int_{-\infty}^\infty\kappa(m')^2\dd x
+=\frac{\kappa m_0^2}{\delta}\int_{-\infty}^\infty\sech^4t\dd t
+=\frac{2\sqrt{2\kappa}|r|^{3/2}}{3u}.
+\]
+积分令 $y=\tanh t$ 后为 $\int_{-1}^1(1-y^2)\dd y=4/3$。二次算符 $\mathcal{L}=-\kappa\partial_x^2+r+3um(x)^2$；对畴壁方程再求 $x$ 导数，得 $\mathcal{L}m'=0$。$m'$ 可积且平方可积，对应中心移动 $\delta m=-m'\delta x_0$，不是负能不稳定模。
+\item 弱场两体相的自由能密度差主项为 $\Delta f=f_{-}-f_{+}\simeq2hm_0>0$。半径 $R$ 的正序液滴增量为 $\Delta F(R)=4\pi\sigma R^2-(4\pi/3)\Delta f R^3$，所以
+\[
+R_c=\frac{2\sigma}{\Delta f},\qquad
+\Delta F_c=\frac{16\pi\sigma^3}{3\Delta f^2}.
+\]
+$R_c$ 处二阶导数为 $-8\pi\sigma<0$，为成核鞍点；小滴收缩，大滴增长。须有 $R_c\gg\delta$、$h\ll|r|^{3/2}/\sqrt u$ 以保持薄壁和弱场近似，还要远离亚稳支消失的 $h_{\mathrm{sp}}=2|r|^{3/2}/(3\sqrt{3u})$。
+\end{enumerate}\end{solution}\end{question}

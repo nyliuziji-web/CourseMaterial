@@ -1,0 +1,184 @@
+\heading{量子力学-wf-模拟题2-期末}
+
+\begin{question}
+无限一维自旋 $1/2$ 链间距为 $a>0$，
+$H=-J\sum_{n\in\mathbb{Z}}(\mathbf{S}_n\cdot\mathbf{S}_{n+1}/\hbar^2-1/4)$，$J>0$ 为能量。全向下态能量为零。研究两个翻转自旋，坐标为整数 $x<y$，写
+$\Psi(x,y)=\ee^{\ii Ka(x+y)/2}f(y-x)$，$K\in[-\pi/a,\pi/a]$ 为总波数。
+\begin{enumerate}
+\item 对相邻和不相邻两种配置分别数出交换键的作用，推导相对坐标的差分方程。
+\item 求归一化的相对束缚态和色散，给出精确存在条件，并与同总波数散射连续谱的下边界比较。
+\item 求小 $K$ 时束缚对的有效质量和相对定位长度，解释 $K=0$ 极限是否仍是无限链上的归一化相对束缚态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 每条一上一下的键贡献对角 $J/2$ 与移动翻转的矩阵元 $-J/2$。
+不相邻时有四条这样的键，对角能量 $2J$；相邻时只有两条，对角为 $J$。
+两个粒子移动导致中心相位分别乘 $\ee^{\pm\ii Ka/2}$，相加后令 $c=\cos(Ka/2)\ge0$，得
+\[
+ Ef(r)=2Jf(r)-Jc[f(r+1)+f(r-1)]\quad(r\ge2),
+ \qquad Ef(1)=Jf(1)-Jcf(2).
+\]
+$r=0$ 不允许，因为同一个自旋不能再翻转一次。
+\item 取 $f(r)=Az^{r-1}$，$|z|<1$。体方程给 $E=2J-Jc(z+z^{-1})$，边界给 $E=J-Jcz$，相减得 $z=c$。
+所以对 $0<|K|\le\pi/a$，
+\[
+ f(r)=\sqrt{1-c^2}\,c^{r-1},\qquad E_b=J(1-c^2)=\frac{J}{2}(1-\cos Ka).
+\]
+在 $c=0$ 时按极限理解为 $f(1)=1$、其余零。
+散射解相对波数 $q$ 给 $E_{\mathrm{sc}}=2J-2Jc\cos q$，下边界 $2J(1-c)$，与束缚能的间隔为 $J(1-c)^2>0$。
+归一化只针对相对坐标；中心平面波仍按总波数作广义归一化。
+\item $E_b\sim Ja^2K^2/4=\hbar^2K^2/(2M_*)$，故 $M_*=2\hbar^2/(Ja^2)$。
+相对振幅的长度为 $\xi=-a/\ln c\sim8/(K^2a)$，在 $K\to0$ 时发散。
+$K=0$ 给 $c=1$，相对几何级数不能归一化，束缚支并入散射阈值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四个厄米 Majorana 算符满足 $\{\gamma_i,\gamma_j\}=2\delta_{ij}$，定义
+$f_1=(\gamma_1+\ii\gamma_2)/2$、$f_2=(\gamma_3+\ii\gamma_4)/2$。
+取 $H=\ii(t_1\gamma_1\gamma_2+t_2\gamma_2\gamma_3+t_3\gamma_3\gamma_4)/2$，实 $t_i$ 为能量。
+\begin{enumerate}
+\item 在有序费米基中按宇称求全部四个能量，并给出基态宇称条件。
+\item 当 $t_1=0$、$t_2^2+t_3^2>0$ 时构造两个归一化零模算符，组成一个复费米零模，证明它产生相反宇称的等能伙伴。
+\item 对 $|t_1|\ll\sqrt{t_2^2+t_3^2}$ 求零模劈裂的最低阶，并讨论 $t_3=0$ 的特殊情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 可采用保持反对易的四维表示
+$\gamma_1=\sigma_x\otimes I_2,\gamma_2=\sigma_y\otimes I_2,
+\gamma_3=\sigma_z\otimes\sigma_x,\gamma_4=\sigma_z\otimes\sigma_y$。
+于是 $H=-(t_1\sigma_{1z}+t_2\sigma_{1x}\sigma_{2x}+t_3\sigma_{2z})/2$，宇称为 $P=\sigma_{1z}\sigma_{2z}$。
+在偶、奇基 $(00,11)$ 与 $(01,10)$ 中分别有
+\[
+ H_e=-\frac{1}{2}\begin{pmatrix}t_1+t_3&t_2\\t_2&-t_1-t_3\end{pmatrix},\quad
+ H_o=-\frac{1}{2}\begin{pmatrix}t_1-t_3&t_2\\t_2&-t_1+t_3\end{pmatrix}.
+\]
+能量为 $\pm R_+/2,\pm R_-/2$，$R_\pm=\sqrt{(t_1\pm t_3)^2+t_2^2}$。
+$t_1t_3>0$ 时偶基态最低，$t_1t_3<0$ 时奇基态最低；乘积为零时两宇称最低态等能，若所有 $t_i=0$ 则四态全简并。
+\item 一个零模为 $\Gamma_A=\gamma_1$；另一个取
+$\Gamma_B=(t_3\gamma_2+t_2\gamma_4)/\sqrt{t_2^2+t_3^2}$。
+利用 $[\gamma_i\gamma_j,\gamma_k]=2(\delta_{jk}\gamma_i-\delta_{ik}\gamma_j)$，直接得到 $[H,\Gamma_A]=[H,\Gamma_B]=0$，且各平方为一、两者反对易。
+所以 $d=(\Gamma_A+\ii\Gamma_B)/2$ 满足 $\{d,d^\dagger\}=1$，并与 $H$ 对易。
+$d,d^\dagger$ 改变费米宇称，切换零模占据而不改变能量，从而形成等能伙伴。
+\item 低能偶奇间距为 $|R_+-R_-|/2$。在 $t_1=0$ 附近展开，得
+\[
+ \Delta E_{\mathrm{parity}}=\frac{|t_1t_3|}{\sqrt{t_2^2+t_3^2}}+O(t_1^3/(t_2^2+t_3^2)).
+\]
+若 $t_3=0$，$R_+=R_-$ 对所有 $t_1$ 都成立，右端 $\gamma_4$ 仍是严格零模，另一个严格零模为 $(t_2\gamma_1+t_1\gamma_3)/\sqrt{t_1^2+t_2^2}$，故偶奇等能并非仅一阶成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个质量相同的自旋 $1/2$ 费米子在周长 $L>0$ 的环上运动，质量 $m>0$，
+$H=-(\hbar^2/(2m))(\partial_{x_1}^2+\partial_{x_2}^2)+g\delta_L(x_1-x_2)$，
+$g>0$、$[g]=\mathrm{J\,m}$，$\delta_L(x)=\sum_{j\in\mathbb{Z}}\delta(x-jL)$。每个粒子坐标分别周期。
+\begin{enumerate}
+\item 分离中心与相对坐标，推导固定总动量下的相对边界条件，解释其与总动量奇偶的关系。
+\item 在总动量为零的自旋单态中求最低能量方程及归一化相对波函数；求弱、强排斥两端的能量展开。
+\item 求最低三重态能量和总动量，比较弱耦合与强耦合极限，说明为什么不能把相对坐标总是当作普通周期函数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $X=(x_1+x_2)/2,r=x_1-x_2$，取
+$\Psi=L^{-1/2}\ee^{\ii PX/\hbar}\phi(r)$，$P=2\pi\hbar M/L$、$M\in\mathbb{Z}$。
+动能为 $P^2/(4m)-\hbar^2\partial_r^2/m$。
+将任一粒子平移 $L$，中心平移 $L/2$，得到
+$\phi(r+L)=(-1)^M\phi(r)$。自旋单态要求 $\phi$ 偶，三重态要求奇；接触跃变为
+$\phi'(0^+)-\phi'(0^-)=mg\phi(0)/\hbar^2$。
+\item $M=0$、偶宇称时在 $0\le r\le L/2$ 取
+$\phi=C\cos[k(r-L/2)]$，并偶延拓。跃变给
+\[
+ k\tan(kL/2)=\frac{mg}{2\hbar^2},\quad0<k<\frac{\pi}{L},
+ \qquad E=\frac{\hbar^2k^2}{m},\qquad
+ C^{-2}=\frac{L}{2}+\frac{\sin kL}{2k}.
+\]
+定义 $\gamma=mgL/\hbar^2$。
+$\gamma\ll1$ 时展开正切得
+$E=g/L-mg^2/(12\hbar^2)+O(\hbar^2\gamma^3/(mL^2))$；
+$\gamma\gg1$ 时令 $kL=\pi-\epsilon$，得到
+$E=\pi^2\hbar^2[mL^2]^{-1}[1-8/\gamma+O(\gamma^{-2})]$。
+\item 奇相对波函数在接触点为零，故三重态不受 $g$ 影响。
+若 $M$ 偶，最低非零相对波数为 $2\pi/L$；若 $M$ 奇，相对反周期使最低波数为 $\pi/L$。
+选择 $M=\pm1$ 最低，总能量为
+$P^2/(4m)+\hbar^2(\pi/L)^2/m=2\pi^2\hbar^2/(mL^2)$。
+单态能量从零升到 $\pi^2\hbar^2/(mL^2)$，一直低于该最低三重态。
+相对边界的因子 $(-1)^M$ 由两个原坐标的独立周期性固定。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+谐振子质量 $m>0$、角频率 $\omega>0$，初态为温度 $T>0$ 的热平衡态。突然把势阱中心从零移到 $d\ne0$，频率不变：
+$H_i=p^2/(2m)+m\omega^2x^2/2$、$H_f=p^2/(2m)+m\omega^2(x-d)^2/2$。
+功 $W$ 由操作前后两次能量投影测量的差定义，$\beta=(\kB T)^{-1}$。
+\begin{enumerate}
+\item 从跃迁概率写出功的特征函数 $G(u)=\langle\ee^{\ii uW}\rangle$，$u$ 为能量倒数，并化为位移算符的热平均。
+\item 推导显式 $G(u)$，求平均功、方差及 $\langle\ee^{-\beta W}\rangle$。
+\item 讨论零温功分布与有限温度下负功事件，解释二次测量定义为何需要保留初始热态的数态概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\alpha=\sqrt{m\omega/(2\hbar)}d$、$D(\alpha)=\ee^{\alpha a^\dagger-\alpha a}$。
+最终本征态为 $D(\alpha)\ket{n}$，能量仍为 $\hbar\omega(n+1/2)$。
+若 $p_n=(1-q)q^n,q=\ee^{-\beta\hbar\omega}$，则
+\[
+ G(u)=\sum_{n,r}p_n|\mel{r}{D(-\alpha)}{n}|^2
+ \ee^{\ii u\hbar\omega(r-n)}
+ =\Tr[\rho_i D(\alpha)\ee^{\ii uH_i}D(-\alpha)\ee^{-\ii uH_i}].
+\]
+\item \begin{minipage}[t]{\linewidth}令 $z=u\hbar\omega$。共轭使 $D(-\alpha)\to D(-\alpha\ee^{\ii z})$，位移相乘给
+$G=\ee^{\ii\alpha^2\sin z}\langle D[\alpha(1-\ee^{\ii z})]\rangle_\beta$。
+正规排序后，热数态分布给
+$\langle a^{\dagger r}a^r\rangle=r!\bar n^r$，$\bar n=q/(1-q)$，求和得
+$\langle D(\xi)\rangle=\ee^{-(\bar n+1/2)|\xi|^2}$。
+因此
+\[
+ G(u)=\exp\{\alpha^2[(\bar n+1)(\ee^{\ii z}-1)+\bar n(\ee^{-\ii z}-1)]\}.
+\]
+\end{minipage}
+对 $\ln G$ 求导，$\langle W\rangle=\hbar\omega\alpha^2=m\omega^2d^2/2$，
+$\Var W=(\hbar\omega)^2\alpha^2(2\bar n+1)$。
+取 $u=\ii\beta$，利用 $(\bar n+1)q=\bar n$，得到 $G(\ii\beta)=1$；两势阱谱相同，平衡自由能差也为零。
+\item 零温 $\bar n=0$，$G=\ee^{-\alpha^2}\sum_{r\ge0}\alpha^{2r}\ee^{\ii zr}/r!$，故
+$P(W=r\hbar\omega)=\ee^{-\alpha^2}\alpha^{2r}/r!$，无负功。
+有限温度可先测得激发态，末次测量落到更低能级，因而存在负功事件。必须保留初次测量的权重 $p_n$；仅用平均能量差不能确定功分布。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个可分辨自旋 $1$ 具有
+$H=J\mathbf{S}_1\cdot\mathbf{S}_2/\hbar^2+D(S_{1z}^2+S_{2z}^2)/\hbar^2$，$J>0$、$D\in\mathbb{R}$ 为能量。用单粒子 $S_z/\hbar=m_i=1,0,-1$ 的直积基。
+\begin{enumerate}
+\item 利用总磁量和交换对称性分块，求全部九个能级及其简并度。
+\item 证明任意实 $D$ 的基态唯一，写出归一化基态并计算纵向两体关联。
+\item 求单粒子约化密度矩阵的谱与纠缠熵，找出最大纠缠点，并讨论 $D/J\to\pm\infty$ 两个极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $M=\pm2$ 各给 $J+2D$；$M=\pm1$ 中矩阵为
+$\left(\begin{smallmatrix}D&J\\J&D\end{smallmatrix}\right)$，能量 $D\pm J$ 各二重。
+$M=0$ 的反对称态 $(\ket{1,-1}-\ket{-1,1})/\sqrt2$ 能量为 $A=2D-J$。
+在 $\ket{e}=(\ket{1,-1}+\ket{-1,1})/\sqrt2$、$\ket{z}=\ket{0,0}$ 中，
+\[
+ H=\begin{pmatrix}A&\sqrt2J\\\sqrt2J&0\end{pmatrix},\qquad
+ E_\pm=\frac{A\pm R}{2},\quad R=\sqrt{A^2+8J^2}.
+\]
+总计 $2+2+2+1+1+1=9$ 态。
+\item $E_-<\min(A,0)$，所以低于反对称态和 $J+2D=A+2J$。
+与 $D-J$ 比较，$E_--(D-J)=(J-R)/2<0$，故也低于全部 $|M|=1$ 态，基态始终唯一。
+令 $p=(1-A/R)/2\in(0,1)$，可取
+$\ket{G}=\sqrt p\ket{e}-\sqrt{1-p}\ket{z}$。
+因此 $\langle S_{1z}S_{2z}\rangle=-p\hbar^2$，且
+$\partial_DE_-=1-A/R=2p$，与 $\langle(S_{1z}^2+S_{2z}^2)/\hbar^2\rangle$ 一致。
+\item 单粒子谱为 $(p/2,1-p,p/2)$，无量纲纠缠熵
+\[
+ S_{\mathrm{ent}}=-p\ln(p/2)-(1-p)\ln(1-p).
+\]
+对 $p$ 求导，最大值在 $p=2/3$，即 $A=-J$、$D=0$，为 $\ln3$；此时正是总自旋单态。
+$D\to+\infty$ 时 $p\to0$，基态趋 $\ket{0,0}$、熵趋零；$D\to-\infty$ 时 $p\to1$，基态趋 $\ket{e}$、熵趋 $\ln2$。
+\end{enumerate}
+\end{solution}
+\end{question}

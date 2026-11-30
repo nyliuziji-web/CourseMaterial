@@ -1,0 +1,259 @@
+\heading{计算物理学-lq-25秋-期末}
+
+\begin{question}
+对初值问题 $y'=f(t,y)$、$y(t_0)=y_0$，考虑两级显式龙格--库塔公式
+\[
+ k_1=f(t_n,y_n),\quad k_2=f(t_n+ah,y_n+bhk_1),\quad
+ y_{n+1}=y_n+h(c_1k_1+c_2k_2).
+\]
+假定所需偏导连续。
+\begin{enumerate}
+\item 推导该公式对一般 $f(t,y)$ 达到二阶的全部条件。
+\item 取 $a=b=2/3$、$c_1=1/4$、$c_2=3/4$。证明当右端与 $y$ 无关时，该公式具有三阶全局精度；说明为什么一般非线性方程不能据此获得三阶精度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 所有函数与偏导先在 $(t_n,y_n)$ 取值。由 $y''=f_t+f_yf$，精确一步为
+\[
+ y(t_n+h)=y_n+hf+\frac{h^2}{2}(f_t+f_yf)+O(h^3).
+\]
+第二级斜率展开为 $k_2=f+ahf_t+bhf_yf+O(h^2)$，故数值一步为
+\[
+ y_{n+1}=y_n+h(c_1+c_2)f+h^2c_2(af_t+bf_yf)+O(h^3).
+\]
+$f$、$f_t$、$f_yf$ 对一般方程可独立改变，逐项比较得到
+\[
+ c_1+c_2=1,\qquad c_2a=\frac{1}{2},\qquad c_2b=\frac{1}{2}.
+\]
+因此 $a=b\ne0$、$c_2=1/(2a)$、$c_1=1-1/(2a)$。在通常的有限时间区间及局部 Lipschitz 条件下，每步局部误差 $O(h^3)$ 累积为全局 $O(h^2)$。
+\item 当 $f=f(t)$ 时，这一步只是求积：
+\[
+ y_{n+1}-y_n=h\left[\frac{1}{4}f(t_n)+\frac{3}{4}f(t_n+2h/3)\right].
+\]
+将第二项展开到三阶，得
+\[
+ y_{n+1}-y_n=hf+\frac{h^2}{2}f'+\frac{h^3}{6}f''+\frac{h^4}{27}f'''+O(h^5).
+\]
+精确积分的对应系数为 $1,1/2,1/6,1/24$，所以局部误差
+$y(t_n+h)-y_{n+1}=h^4f'''/216+O(h^5)$，在固定总时间内累积为 $O(h^3)$。它等价于对常数、一次、二次时间多项式精确的两点求积。
+
+如果取 $y'=y$，两级公式却只给出
+$y_{n+1}=(1+h+h^2/2)y_n$，精确值还含 $h^3y_n/6$。由 $y$ 的变化产生的这些三阶项不能由仅考察 $f(t)$ 的求积条件控制，故一般情况下仍是二阶法。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在 $[-1,1]$ 上取权函数 $w(x)=1$。
+\begin{enumerate}
+\item 求首项系数为 1 的二次、三次正交多项式 $p_2,p_3$。
+\item 说明如何利用正交多项式构造高斯求积节点和权重，并证明 $n$ 点公式对次数不超过 $2n-1$ 的多项式精确。
+\item 分别用二点、三点高斯公式计算
+$\int_{-1}^1(x^4+2x^3-x^2+3x+1)\dd x$，与精确值比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 内积定义为 $\langle f,g\rangle=\int_{-1}^1fg\dd x$。写
+$p_2=x^2+ax+b$，与 $1,x$ 正交分别要求 $2/3+2b=0$、$2a/3=0$，故 $p_2=x^2-1/3$。
+写 $p_3=x^3+ax^2+bx+c$，与 $1,x,x^2$ 正交分别给出
+$2a/3+2c=0$、$2/5+2b/3=0$、$2a/5+2c/3=0$，所以
+\[
+ p_2=x^2-\frac{1}{3},\qquad p_3=x^3-\frac{3}{5}x.
+\]
+\item 取 $p_n$ 的 $n$ 个互异实根 $x_i$ 作节点。构造拉格朗日基函数
+$\ell_i(x)=\prod_{j\ne i}(x-x_j)/(x_i-x_j)$，再取
+$w_i=\int_{-1}^1\ell_i(x)\dd x$，即可对所有低于 $n$ 次的插值多项式精确求积。
+
+对任意 $\deg f\le2n-1$，多项式除法给出 $f=q p_n+r$，其中 $\deg q,\deg r\le n-1$。
+正交性使 $\int q p_n=0$，而节点上 $p_n(x_i)=0$；因此积分与求积都只剩下 $r$，两者相等。
+\item 二点节点为 $\pm1/\sqrt3$，由常数积分和对称性知两权重都是 1。三点节点为 $0,\pm\sqrt{3/5}$；令外侧权重为 $w$、中央为 $w_0$，由
+$2w+w_0=2$、$2w(3/5)=2/3$，得 $w=5/9$、$w_0=8/9$。
+奇次项均由对称性消去，故
+\[
+ I_2=2\left(\frac{1}{9}-\frac{1}{3}+1\right)=\frac{14}{9},\qquad
+ I_3=\frac{26}{15}.
+\]
+直接积分给出 $I=2/5-2/3+2=26/15$。二点公式只保证到三次精确，其误差为 $I-I_2=8/45$；三点公式保证到五次精确，所以本题没有求积误差。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对矩阵
+\[
+ A=\begin{pmatrix}1&1&1&1\\1&0&0&0\\0&1&0&0\end{pmatrix}
+\]
+作 $A=LQ$ 分解，其中 $Q$ 是 $4\times4$ 正交矩阵，$L$ 为 $3\times4$ 下梯形矩阵，前三个对角元取正。写出完整的 $L,Q$ 并验证。
+\begin{solution}
+对各行做正交化等价于对 $A^{\mathsf T}$ 做 QR 分解。设原三行依次为 $a_1,a_2,a_3$。第一行的长度为 2，故
+\[
+ q_1=\frac{1}{2}(1,1,1,1),\qquad L_{11}=2.
+\]
+第二行在 $q_1$ 上的投影为 $1/2$，去掉投影后为 $(3,-1,-1,-1)/4$，长度 $\sqrt3/2$，所以
+\[
+ L_{21}=\frac{1}{2},\quad L_{22}=\frac{\sqrt3}{2},\quad
+ q_2=\frac{1}{2\sqrt3}(3,-1,-1,-1).
+\]
+第三行的两个投影为 $a_3\cdot q_1=1/2$、$a_3\cdot q_2=-1/(2\sqrt3)$。减去投影得到 $(0,2,-1,-1)/3$，故
+\[
+ L_{31}=\frac{1}{2},\quad L_{32}=-\frac{1}{2\sqrt3},\quad
+ L_{33}=\sqrt{\frac{2}{3}},\quad q_3=\frac{1}{\sqrt6}(0,2,-1,-1).
+\]
+取 $q_4=(0,0,1,-1)/\sqrt2$ 完成正交基。于是
+\[
+ Q=\begin{pmatrix}
+ 1/2&1/2&1/2&1/2\\
+ 3/(2\sqrt3)&-1/(2\sqrt3)&-1/(2\sqrt3)&-1/(2\sqrt3)\\
+ 0&2/\sqrt6&-1/\sqrt6&-1/\sqrt6\\
+ 0&0&1/\sqrt2&-1/\sqrt2
+ \end{pmatrix},\qquad
+ L=\begin{pmatrix}2&0&0&0\\1/2&\sqrt3/2&0&0\\1/2&-1/(2\sqrt3)&\sqrt{2/3}&0\end{pmatrix}.
+\]
+逐行点积得 $QQ^{\mathsf T}=I_4$；再依次用 $L$ 的各行对 $q_i$ 作线性组合，恰好恢复 $a_1,a_2,a_3$。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{32\baselineskip}\fi
+\begin{question}
+在周期区间 $0\le x<L$ 上求解一维对流方程
+\[
+ u_t+a u_x=0,\qquad a>0,\qquad u(x,0)=u_0(x),\qquad u(x+L,t)=u(x,t),
+\]
+其中 $u_0$ 足够光滑。令 $x_j=j\Delta x$、$t_n=n\Delta t$、$\nu=a\Delta t/\Delta x$。
+\begin{enumerate}
+\item 写出前向时间、迎风空间差分格式，并用傅里叶模判断其稳定条件。再比较前向时间、中心空间格式。
+\item 对中心空间离散使用克兰克--尼科尔森时间格式，推导放大因子并讨论精度、稳定性及大时间步的局限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 信息向 $+x$ 方向传播，迎风点为左邻点：
+\[
+ u_j^{n+1}=u_j^n-\nu(u_j^n-u_{j-1}^n).
+\]
+代入单个模 $u_j^n=G^n\ee^{\ii j\theta}$，得到
+\[
+ G=1-\nu+\nu\ee^{-\ii\theta},\qquad
+ |G|^2=1-4\nu(1-\nu)\sin^2(\theta/2).
+\]
+所有模都不增长当且仅当 $0\le\nu\le1$。这时更新也是两个旧值的非负加权平均。格式的时间、空间截断误差均为一阶；除 $\nu=1$ 恰好逐格平移外，短波通常受到数值耗散。
+
+前向时间、中心空间格式为
+\[
+ u_j^{n+1}=u_j^n-\frac{\nu}{2}(u_{j+1}^n-u_{j-1}^n),\qquad
+ G=1-\ii\nu\sin\theta.
+\]
+因 $|G|^2=1+\nu^2\sin^2\theta>1$ 对一般模成立，只要 $\nu\ne0$ 就不能在固定网格比下稳定推进。
+\item 时间两端取平均，得到
+\[
+ \frac{u_j^{n+1}-u_j^n}{\Delta t}
+ +\frac{a}{4\Delta x}
+ (u_{j+1}^{n+1}-u_{j-1}^{n+1}+u_{j+1}^n-u_{j-1}^n)=0.
+\]
+每步要解周期三对角线性方程。代入傅里叶模后，
+\[
+ G-1=-\frac{\ii\nu\sin\theta}{2}(G+1),\qquad
+ G=\frac{1-\ii\nu\sin\theta/2}{1+\ii\nu\sin\theta/2}.
+\]
+分子、分母互为共轭，故任意实 $\nu$ 都有 $|G|=1$；离散傅里叶变换保持二范数，所以该周期问题在离散 $L^2$ 范数下无条件稳定。时间和空间的对称展开均从二阶误差开始，整体精度为 $O(\Delta t^2+\Delta x^2)$。
+
+一步数值相位为
+$-2\arctan(\nu\sin\theta/2)$，精确相位为 $-\nu\theta$；大时间步或接近网格尺度的模会出现明显相位误差。该方法没有迎风格式的单调性，遇到不光滑数据也可出现振荡。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $f\in C^4[-1,2]$。考虑含一个导数值的求积公式
+\[
+ \int_{-1}^2f(x)\dd x\approx A f(-1)+B f(2)+C f(1)+D f'(1).
+\]
+求使代数精度最高的系数，确定其代数精度，并给出积分减求积的余项。
+\begin{solution}
+依次令 $f=1,x,x^2,x^3$，得到四个矩条件
+\[
+ \begin{aligned}
+ A+B+C&=3,\\
+ -A+2B+C+D&=3/2,\\
+ A+4B+C+2D&=3,\\
+ -A+8B+C+3D&=15/4.
+ \end{aligned}
+\]
+第一式消去 $C$ 后，后三式变为
+$-2A+B+D=-3/2$、$3B+2D=0$、$-2A+7B+3D=3/4$。
+用第二个关系 $D=-3B/2$ 代入其余两式，相减得 $3B=9/4$，继而
+\[
+ A=\frac{9}{16},\quad B=\frac{3}{4},\quad C=\frac{27}{16},\quad D=-\frac{9}{8}.
+\]
+设 $H_3$ 为满足 $H_3(-1)=f(-1)$、$H_3(2)=f(2)$、$H_3(1)=f(1)$、$H_3'(1)=f'(1)$ 的三次厄米插值多项式。上述公式对 $H_3$ 精确，故误差来自 $f-H_3$。
+
+对非节点 $x$，从 $f(t)-H_3(t)$ 中减去适当倍数的
+$w(t)=(t+1)(t-2)(t-1)^2$，使所得函数在 $t=x$ 也为零。原有节点包括 $t=1$ 的二重零点，总共五个零点（计重数）。连续应用罗尔定理四次，得
+\[
+ f(x)-H_3(x)=\frac{f^{(4)}(\xi_x)}{4!}(x+1)(x-2)(x-1)^2.
+\]
+在积分区间内 $w(x)\le0$，所以积分中值定理可将连续的四阶导数取在某个 $\xi\in(-1,2)$：
+\[
+ E=\frac{f^{(4)}(\xi)}{24}\int_{-1}^2w(x)\dd x
+ =-\frac{21}{160}f^{(4)}(\xi).
+\]
+这里 $w=x^4-3x^3+x^2+3x-2$，其积分为 $-63/20$。对 $f=x^4$ 有 $E=-63/20\ne0$，故最高代数精度恰为 3；四个低阶矩已唯一确定系数，不存在另一组同时达到四次精确的系数。
+\end{solution}
+\end{question}
+
+\begin{question}
+设互异节点 $x_0<x_1<\cdots<x_n$，$n>2$。
+\begin{enumerate}
+\item 证明
+\[
+ \sum_{k=0}^n\frac{x_k^n}{\prod_{j\ne k}(x_k-x_j)}=1.
+\]
+\item 差商递归定义为 $f[x_k]=f(x_k)$、
+$f[x_0,\ldots,x_m]=(f[x_1,\ldots,x_m]-f[x_0,\ldots,x_{m-1}])/(x_m-x_0)$。
+对 $f(x)=cx^n+x$ 求 $f[x_0,\ldots,x_n]$，并从插值多项式的最高次项解释结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 拉格朗日插值对次数不超过 $n$ 的多项式恒等精确。因此
+\[
+ x^n=\sum_{k=0}^n x_k^n\frac{\prod_{j\ne k}(x-x_j)}{\prod_{j\ne k}(x_k-x_j)}.
+\]
+每个分子都是首项系数为 1 的 $n$ 次多项式；比较两边 $x^n$ 的系数，立即得到所求恒等式。互异节点保证所有分母非零。
+\item 递归差商正是牛顿插值形式的系数。逐次增加节点时，新增项必须在前面的所有节点消失，因而含因子
+$(x-x_0)\cdots(x-x_{m-1})$；在新节点代值就得到题设递归系数。于是
+\[
+ p_n(x)=f[x_0]+\sum_{m=1}^n f[x_0,\ldots,x_m]\prod_{j=0}^{m-1}(x-x_j).
+\]
+只有最后一项含 $x^n$，所以 $n$ 阶差商就是插值多项式的最高次系数。题给 $f$ 本身的次数不超过 $n$，插值多项式就是 $f$，因此
+\[
+ f[x_0,\ldots,x_n]=c.
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+\begin{enumerate}
+\item 用三维球坐标 $(1,\theta,\phi)$ 构造单位上半球球面上按面积均匀的随机点，其中 $0\le\theta\le\pi/2$、$0\le\phi<2\pi$。证明其 $z$ 坐标均匀。
+\item 给定 $n\ge2$ 个相互独立的标准高斯变量 $X_i$，构造 $\mathbb{R}^n$ 中单位球面 $S^{n-1}$ 上均匀的随机点，并证明所得分布均匀。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 球面面积元为 $\dd A=\sin\theta\dd\theta\dd\phi$，上半球总面积为 $2\pi$，所以联合密度为 $\sin\theta/(2\pi)$。极角的累积分布是
+$F_\theta(t)=\int_0^t\sin\theta\dd\theta=1-\cos t$。
+取独立均匀随机数 $U,V\in(0,1)$，可令
+\[
+ z=U,\quad \phi=2\pi V,\quad
+ x=\sqrt{1-U^2}\cos\phi,\quad y=\sqrt{1-U^2}\sin\phi.
+\]
+因为 $z=\cos\theta$、$|\dd z|=\sin\theta\dd\theta$，概率元成为 $\dd z\dd\phi/(2\pi)$，故 $z$ 在 $(0,1)$ 上均匀，与方位角独立。
+\item 令 $R=(\sum_iX_i^2)^{1/2}$、$\mathbf{U}=\mathbf{X}/R$。高斯联合密度为
+$(2\pi)^{-n/2}\ee^{-R^2/2}$，只依赖半径。写成球坐标体积元，
+\[
+ p(\mathbf{X})\dd^nX=(2\pi)^{-n/2}\ee^{-R^2/2}R^{n-1}\dd R\,\dd\Omega.
+\]
+半径因子与角因子完全分离，积分掉 $R$ 后角密度为常数，归一化常数是球面积的倒数。故 $\mathbf{U}$ 按球面面积均匀，并与 $R$ 独立。连续高斯分布取到 $R=0$ 的概率为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+

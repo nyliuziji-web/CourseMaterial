@@ -1,64 +1,57 @@
-﻿\heading{理论物理基础（II）-wf-模拟题1-期末}
+\heading{理论物理基础（II）-wf-模拟题1-期末}
 
 \begin{question}
-考虑半径为 $R$ 的圆环上的非相对论粒子，其角坐标记为 $\phi\in[0,2\pi)$，满足周期性边界条件 $\psi(\phi+2\pi)=\psi(\phi)$。哈密顿量为
+考虑半径为 $R>0$ 的圆环上质量为 $m>0$ 的非相对论粒子，其角坐标记为 $\phi\in[0,2\pi)$，满足周期性边界条件 $\psi(\phi+2\pi)=\psi(\phi)$、$\psi'(\phi+2\pi)=\psi'(\phi)$，归一化测度为 $\dd\phi$。哈密顿量为
 \[
-\hat H=-\frac{\hbar^2}{2mR^2}\frac{d^2}{d\phi^2}.
+\hat H=-\frac{\hbar^2}{2mR^2}\frac{\dd^2}{\dd\phi^2}.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求 $\hat H$ 的全部本征值与归一化本征态；
   \item 给定初态
   \[
   \psi(\phi)=A(1+\cos\phi),
   \]
-  求归一化常数 $A$，并将其展开到能量本征态基底；
+  取整体相位使 $A>0$，求归一化常数 $A$，并将其展开到能量本征态基底；
   \item 在该初态下测量能量，求所有可能的测量结果与概率；
   \item 设系统按 $\hat H$ 演化，是否存在 $t>0$ 使得 $\psi(\phi,t)=\psi(\phi,0)$？若有，求出所有这样的时刻；是否存在 $t>0$ 使得 $\psi(\phi,t)=-\psi(\phi,0)$？
 \end{enumerate}
 
 \begin{solution}
-在圆环上，定态方程解为平面波 $\ee^{in\phi}$。周期性条件要求 $n\in\mathbb Z$。因此
-\ansmath{\psi_n(\phi)=\frac{1}{\sqrt{2\pi}}\ee^{in\phi},
+\begin{enumerate}
+\item 在圆环上，定态方程解为平面波 $\ee^{\ii n\phi}$。周期性条件要求 $n\in\mathbb{Z}$。因此
+\ansmath{\psi_n(\phi)=\frac{1}{\sqrt{2\pi}}\ee^{\ii n\phi},
 \qquad
 E_n=\frac{\hbar^2 n^2}{2mR^2},
-\qquad n\in\mathbb Z.}
+\qquad n\in\mathbb{Z}.}
 
-对初态，归一化条件给出
+\item 对初态，归一化条件给出
 \[
-1=A^2\int_0^{2\pi}(1+\cos\phi)^2d\phi=A^2(2\pi+\pi)=3\pi A^2,
-\]
-故
-\[
-A=\frac{1}{\sqrt{3\pi}}.
+1=A^2\int_0^{2\pi}(1+\cos\phi)^2\dd{\phi}=A^2(2\pi+\pi)=3\pi A^2,
 \]
 又因
 \[
 1+\cos\phi=1+\frac{\ee^{\ii\phi}+\ee^{-\ii\phi}}{2},
 \]
-所以
-\[
-\psi(\phi)=\sqrt{\frac{2}{3}}\,\psi_0(\phi)+\frac{1}{\sqrt6}\,\psi_1(\phi)+\frac{1}{\sqrt6}\,\psi_{-1}(\phi).
-\]
 即
 \ansmath{A=\frac{1}{\sqrt{3\pi}},
 \qquad
-\psi=\sqrt{\frac23}\,\psi_0+\frac{1}{\sqrt6}\,\psi_1+\frac{1}{\sqrt6}\,\psi_{-1}.}
+\psi=\sqrt{\frac{2}{3}}\,\psi_0+\frac{1}{\sqrt6}\,\psi_1+\frac{1}{\sqrt6}\,\psi_{-1}.}
 
-因此测量能量时，可能结果只有
+\item 因此测量能量时，可能结果只有
 \[
 E_0=0,
 \qquad
 E_{\pm1}=\frac{\hbar^2}{2mR^2}.
 \]
-注意 $n=\pm1$ 对应同一个能量。概率为
-\ansmath{P(E=0)=\frac23,
+其中 $n=\pm1$ 对应同一个能量。概率为
+\ansmath{P(E=0)=\frac{2}{3},
 \qquad
-P\!\left(E=\frac{\hbar^2}{2mR^2}\right)=\frac13.}
+P\!\left(E=\frac{\hbar^2}{2mR^2}\right)=\frac{1}{3}.}
 
-随时间演化后
+\item 随时间演化后
 \[
-\psi(\phi,t)=\sqrt{\frac23}\,\psi_0(\phi)+\ee^{-\ii E_1t/\hbar}\left[\frac{1}{\sqrt6}\,\psi_1(\phi)+\frac{1}{\sqrt6}\,\psi_{-1}(\phi)\right],
+\psi(\phi,t)=\sqrt{\frac{2}{3}}\,\psi_0(\phi)+\ee^{-\ii E_1t/\hbar}\left[\frac{1}{\sqrt6}\,\psi_1(\phi)+\frac{1}{\sqrt6}\,\psi_{-1}(\phi)\right],
 \qquad E_1=\frac{\hbar^2}{2mR^2}.
 \]
 要使其回到初态，只需满足
@@ -68,36 +61,28 @@ P\!\left(E=\frac{\hbar^2}{2mR^2}\right)=\frac13.}
 故
 \ansmath{t=\ell\,\frac{4\pi mR^2}{\hbar},\qquad \ell=1,2,3,\dots.}
 
-而若要满足 $\psi(\phi,t)=-\psi(\phi,0)$，则 $n=0$ 分量也必须变号，但它始终不随时间改变，因此这是不可能的。故
-\anstext{不存在 $t>0$ 使得 $\psi(\phi,t)=-\psi(\phi,0)$。}
+由于非零的 $n=0$ 分量始终不变，不存在 $t>0$ 使 $\psi(\phi,t)=-\psi(\phi,0)$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑一个自旋为 $1$ 的粒子。取 $\hat S_z$ 的本征态 $\{|1\rangle,|0\rangle,|-1\rangle\}$ 为基。定义哈密顿量为
+考虑一个自旋为 $1$ 的粒子。取 $\hat S_z$ 的本征态 $\{\ket{1},\ket{0},\ket{-1}\}$ 为基。定义哈密顿量为
 \[
 \hat H=D\hat S_y,
 \]
-其中 $D$ 为实常数。
+取升算符相邻基矢的非零矩阵元为正实数。其中 $D$ 为具有角频率量纲的实常数，$\ket{m_z}$ 表示 $\hat S_z$ 本征值为 $m_z\hbar$ 的态。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
-  \item 求算符 $\hat S_y$ 在 $\{|1\rangle,|0\rangle,|-1\rangle\}$ 基下的矩阵表示；
+\begin{enumerate}
+  \item 求算符 $\hat S_y$ 在 $\{\ket{1},\ket{0},\ket{-1}\}$ 基下的矩阵表示；
   \item 求 $\hat S_y$ 的本征值与一组归一化本征态；
-  \item 若初态为 $|1\rangle$，求时刻 $t$ 的量子态 $|\psi(t)\rangle$；
-  \item 在态 $|\psi(t)\rangle$ 下先测量 $\hat S_z$，再测量 $\hat S_y$，求所有可能测量结果的组合及其概率。
+  \item 若初态为 $\ket{1}$，求时刻 $t$ 的量子态 $\ket{\psi(t)}$；
+  \item 在态 $\ket{\psi(t)}$ 下先测量 $\hat S_z$，随后立即测量 $\hat S_y$；两次均为理想投影测量且间隔内忽略演化。求所有可能测量结果的组合及其概率。
 \end{enumerate}
 
 \begin{solution}
-自旋 $1$ 的角动量算符满足
-\[
-\hat S_y=\frac{1}{\sqrt2}
-\begin{pmatrix}
-0&-\ii\hbar&0\\
-\ii\hbar&0&-\ii\hbar\\
-0&\ii\hbar&0
-\end{pmatrix}
-\]
-（基的顺序为 $|1\rangle,|0\rangle,|-1\rangle$）。因此
+\begin{enumerate}
+\item 由 $S_y=(S_+-S_-)/(2\ii)$ 和 $S_+\ket{m}=\hbar\sqrt{2-m(m+1)}\ket{m+1}$，得
 \ansmath{\hat S_y\ \longleftrightarrow\ \frac{\hbar}{\sqrt2}
 \begin{pmatrix}
 0&-\ii&0\\
@@ -105,156 +90,143 @@ P\!\left(E=\frac{\hbar^2}{2mR^2}\right)=\frac13.}
 0&\ii&0
 \end{pmatrix}.}
 
-$\hat S_y$ 的本征值为 $+\hbar,0,-\hbar$。可取归一化本征态为
+\item 特征方程为 $\det(s\mathbf{1}-\hat S_y)=s(s^2-\hbar^2)=0$，故本征值为 $+\hbar,0,-\hbar$。分别解 $(\hat S_y-s\mathbf{1})\mathbf{v}=0$ 并归一化，可取
 \[
-|+\rangle_y=\frac{1}{2}
+\ket{+}_y=\frac{1}{2}
 \begin{pmatrix}-1\\-\ii\sqrt2\\1\end{pmatrix},
 \qquad
-|0\rangle_y=\frac{1}{\sqrt2}
+\ket{0}_y=\frac{1}{\sqrt2}
 \begin{pmatrix}1\\0\\1\end{pmatrix},
 \qquad
-|-\rangle_y=\frac{1}{2}
+\ket{-}_y=\frac{1}{2}
 \begin{pmatrix}-1\\\ii\sqrt2\\1\end{pmatrix}.
 \]
-也就是
-\ansmath{\hat S_y|\pm\rangle_y=\pm\hbar|\pm\rangle_y,
-\qquad
-\hat S_y|0\rangle_y=0.}
 
-将初态 $|1\rangle$ 按 $\hat S_y$ 本征态展开后再演化，或直接利用旋转矩阵，都可得
+\item 由上一问的列向量，
 \[
-|\psi(t)\rangle=\ee^{-\ii Dt\hat S_y/\hbar}|1\rangle
-=\cos^2\frac{Dt}{2}\,|1\rangle+\frac{\sin Dt}{\sqrt2}|0\rangle+\sin^2\frac{Dt}{2}\,|-1\rangle.
+\ket{1}=-\frac{1}{2}\ket{+}_y+\frac{1}{\sqrt2}\ket{0}_y-\frac{1}{2}\ket{-}_y.
 \]
-因此
-\ansmath{|\psi(t)\rangle=
-\cos^2\frac{Dt}{2}\,|1\rangle+\frac{\sin Dt}{\sqrt2}|0\rangle+\sin^2\frac{Dt}{2}\,|-1\rangle.}
-
-第一次测量 $\hat S_z$ 时，可能结果与概率分别为
+三个分量分别乘以 $\ee^{-\ii Dt},1,\ee^{\ii Dt}$，再转回 $S_z$ 基，得到
 \[
-S_z=+\hbar,\\ P=\cos^4\frac{Dt}{2};
-\qquad
-S_z=0,\\ P=\frac12\sin^2 Dt;
-\qquad
-S_z=-\hbar,\\ P=\sin^4\frac{Dt}{2}.
+\ket{\psi(t)}=\ee^{-\ii Dt\hat S_y/\hbar}\ket{1}
+=\cos^2\frac{Dt}{2}\,\ket{1}+\frac{\sin Dt}{\sqrt2}\ket{0}+\sin^2\frac{Dt}{2}\,\ket{-1}.
 \]
-坍缩后分别为 $|1\rangle,|0\rangle,|-1\rangle$。再测量 $\hat S_y$ 时：
+\item 第一次测量 $\hat S_z$ 时，可能结果与概率分别为
 \[
-|1\rangle \to (+\hbar,0,-\hbar)\ \text{的概率分别为}\ \frac14,\frac12,\frac14;
+\begin{array}{c|ccc}
+S_z&+\hbar&0&-\hbar\\ \hline
+P&\cos^4(Dt/2)&\tfrac{1}{2}\sin^2 Dt&\sin^4(Dt/2)
+\end{array}
 \]
-\[
-|0\rangle \to (+\hbar,0,-\hbar)\ \text{的概率分别为}\ \frac12,0,\frac12;
-\]
-\[
-|-1\rangle \to (+\hbar,0,-\hbar)\ \text{的概率分别为}\ \frac14,\frac12,\frac14.
-\]
-故全部可能的结果组合及其概率为
+坍缩后的态为相应 $S_z$ 本征态。由第（b）问的本征向量取投影模方，再乘第一次测量的概率，得到
 \ansmath{\begin{aligned}
-&(S_z=+\hbar,\ S_y=+\hbar), &&P=\frac14\cos^4\frac{Dt}{2},\\
-&(S_z=+\hbar,\ S_y=0), &&P=\frac12\cos^4\frac{Dt}{2},\\
-&(S_z=+\hbar,\ S_y=-\hbar), &&P=\frac14\cos^4\frac{Dt}{2},\\
-&(S_z=0,\ S_y=+\hbar), &&P=\frac14\sin^2 Dt,\\
-&(S_z=0,\ S_y=-\hbar), &&P=\frac14\sin^2 Dt,\\
-&(S_z=-\hbar,\ S_y=+\hbar), &&P=\frac14\sin^4\frac{Dt}{2},\\
-&(S_z=-\hbar,\ S_y=0), &&P=\frac12\sin^4\frac{Dt}{2},\\
-&(S_z=-\hbar,\ S_y=-\hbar), &&P=\frac14\sin^4\frac{Dt}{2}.
+&(S_z=+\hbar,\ S_y=+\hbar), &&P=\frac{1}{4}\cos^4\frac{Dt}{2},\\
+&(S_z=+\hbar,\ S_y=0), &&P=\frac{1}{2}\cos^4\frac{Dt}{2},\\
+&(S_z=+\hbar,\ S_y=-\hbar), &&P=\frac{1}{4}\cos^4\frac{Dt}{2},\\
+&(S_z=0,\ S_y=+\hbar), &&P=\frac{1}{4}\sin^2 Dt,\\
+&(S_z=0,\ S_y=-\hbar), &&P=\frac{1}{4}\sin^2 Dt,\\
+&(S_z=-\hbar,\ S_y=+\hbar), &&P=\frac{1}{4}\sin^4\frac{Dt}{2},\\
+&(S_z=-\hbar,\ S_y=0), &&P=\frac{1}{2}\sin^4\frac{Dt}{2},\\
+&(S_z=-\hbar,\ S_y=-\hbar), &&P=\frac{1}{4}\sin^4\frac{Dt}{2}.
 \end{aligned}}
 其中 $(S_z=0,S_y=0)$ 的概率为 $0$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{28\baselineskip}\fi
 \begin{question}
-考虑圆环上的两个无相互作用、无自旋全同粒子。单粒子哈密顿量为
+各粒子角坐标 $\phi_j\in[0,2\pi)$（$j=1,2$），波函数及其对 $\phi_j$ 的导数均周期。
+考虑半径为 $R>0$ 的圆环上两个质量均为 $m>0$、无相互作用的全同粒子，两粒子处于相同且固定的内部态，仅研究空间自由度；费米情形的自旋完全极化。单粒子哈密顿量为
 \[
-\hat h=-\frac{\hbar^2}{2mR^2}\frac{d^2}{d\phi^2},
+\hat h=-\frac{\hbar^2}{2mR^2}\frac{\dd^2}{\dd\phi^2},
 \]
 单粒子归一化本征态为
 \[
-\varphi_n(\phi)=\frac{1}{\sqrt{2\pi}}\ee^{in\phi},
+\varphi_n(\phi)=\frac{1}{\sqrt{2\pi}}\ee^{\ii n\phi},
 \qquad
 \varepsilon_n=\frac{\hbar^2 n^2}{2mR^2},
-\qquad n\in\mathbb Z.
+\qquad n\in\mathbb{Z}.
 \]
 总哈密顿量为
 \[
 \hat H=\hat h_1+\hat h_2.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 对两个全同玻色子，写出全部能级与归一化本征态；
   \item 对两个全同费米子，写出全部能级与归一化本征态；
   \item 求玻色子基态的期望值 $\langle \cos(\phi_1-\phi_2)\rangle$；
   \item 取一个费米子基态
   \[
-  \Psi_{0,1}^{(F)}(\phi_1,\phi_2)=\frac{\varphi_0(\phi_1)\varphi_1(\phi_2)-\varphi_1(\phi_1)\varphi_0(\phi_2)}{\sqrt2},
+  \Psi_{0,1}^{(\mathrm{F})}(\phi_1,\phi_2)=\frac{\varphi_0(\phi_1)\varphi_1(\phi_2)-\varphi_1(\phi_1)\varphi_0(\phi_2)}{\sqrt2},
   \]
   求该态中的 $\langle \cos(\phi_1-\phi_2)\rangle$。
 \end{enumerate}
 
 \begin{solution}
-两个玻色子的总波函数必须对称，因此当 $n_1=n_2$ 时
+\begin{enumerate}
+\item 两个玻色子的总波函数必须对称，因此当 $n_1=n_2$ 时
 \[
-\Psi_{n,n}^{(B)}(\phi_1,\phi_2)=\varphi_n(\phi_1)\varphi_n(\phi_2),
+\Psi_{n,n}^{(\mathrm{B})}(\phi_1,\phi_2)=\varphi_n(\phi_1)\varphi_n(\phi_2),
 \qquad
 E_{n,n}=2\varepsilon_n.
 \]
 当 $n_1<n_2$ 时
-\ansmath{\Psi_{n_1,n_2}^{(B)}=\frac{\varphi_{n_1}(\phi_1)\varphi_{n_2}(\phi_2)+\varphi_{n_2}(\phi_1)\varphi_{n_1}(\phi_2)}{\sqrt2},
-\qquad
-E_{n_1,n_2}=\varepsilon_{n_1}+\varepsilon_{n_2}.}
-这给出了全部玻色子能级和归一化本征态。
-
-两个费米子的总波函数必须反对称，因此只能有 $n_1<n_2$：
-\ansmath{\Psi_{n_1,n_2}^{(F)}=\frac{\varphi_{n_1}(\phi_1)\varphi_{n_2}(\phi_2)-\varphi_{n_2}(\phi_1)\varphi_{n_1}(\phi_2)}{\sqrt2},
+\ansmath{\Psi_{n_1,n_2}^{(\mathrm{B})}=\frac{\varphi_{n_1}(\phi_1)\varphi_{n_2}(\phi_2)+\varphi_{n_2}(\phi_1)\varphi_{n_1}(\phi_2)}{\sqrt2},
 \qquad
 E_{n_1,n_2}=\varepsilon_{n_1}+\varepsilon_{n_2}.}
 
-玻色子基态为两粒子都占据 $n=0$：
+\item 两个费米子的总波函数必须反对称，因此只能有 $n_1<n_2$：
+\ansmath{\Psi_{n_1,n_2}^{(\mathrm{F})}=\frac{\varphi_{n_1}(\phi_1)\varphi_{n_2}(\phi_2)-\varphi_{n_2}(\phi_1)\varphi_{n_1}(\phi_2)}{\sqrt2},
+\qquad
+E_{n_1,n_2}=\varepsilon_{n_1}+\varepsilon_{n_2}.}
+
+\item 玻色子基态为两粒子都占据 $n=0$：
 \[
-\Psi_{0,0}^{(B)}=\frac{1}{2\pi}.
+\Psi_{0,0}^{(\mathrm{B})}=\frac{1}{2\pi}.
 \]
 于是
 \[
 \langle \cos(\phi_1-\phi_2)\rangle
-=\frac{1}{4\pi^2}\int_0^{2\pi}d\phi_1\int_0^{2\pi}d\phi_2\,\cos(\phi_1-\phi_2)=0.
+=\frac{1}{4\pi^2}\int_0^{2\pi}\dd{\phi_1}\int_0^{2\pi}\dd{\phi_2}\,\cos(\phi_1-\phi_2)=0.
 \]
-故
-\ansmath{\langle \cos(\phi_1-\phi_2)\rangle_{\Psi_{0,0}^{(B)}}=0.}
 
-对费米子态 $\Psi_{0,1}^{(F)}$，其概率密度为
+\item 对费米子态 $\Psi_{0,1}^{(\mathrm{F})}$，其概率密度为
 \[
-|\Psi_{0,1}^{(F)}|^2=\frac{1}{4\pi^2}\bigl(1-\cos(\phi_1-\phi_2)\bigr).
+|\Psi_{0,1}^{(\mathrm{F})}|^2=\frac{1}{4\pi^2}\bigl(1-\cos(\phi_1-\phi_2)\bigr).
 \]
 因此
 \[
 \langle \cos(\phi_1-\phi_2)\rangle
-=\frac{1}{4\pi^2}\int d\phi_1d\phi_2\,\cos(\phi_1-\phi_2)\bigl(1-\cos(\phi_1-\phi_2)\bigr).
+=\frac{1}{4\pi^2}\int \dd{\phi_1}\dd{\phi_2}\,\cos(\phi_1-\phi_2)\bigl(1-\cos(\phi_1-\phi_2)\bigr).
 \]
 第一项积分为零，第二项给出 $-1/2$，故
-\ansmath{\langle \cos(\phi_1-\phi_2)\rangle_{\Psi_{0,1}^{(F)}}=-\frac12.}
+\ansmath{\langle \cos(\phi_1-\phi_2)\rangle_{\Psi_{0,1}^{(\mathrm{F})}}=-\frac{1}{2}.}
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑一维对称有限深势阱
+质量为 $m>0$ 的粒子处于一维对称有限深势阱
 \[
 V(x)=
 \begin{cases}
 -V_0,& |x|<a,\\
 0,& |x|>a,
 \end{cases}
-\qquad V_0>0.
+\qquad V_0>0,\quad a>0.
 \]
 考虑束缚态 $-V_0<E<0$。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 写出偶宇称与奇宇称束缚态的波函数形式，并导出它们各自满足的本征值方程；
   \item 证明该势阱总至少存在一个偶宇称束缚态；
   \item 证明存在奇宇称束缚态的条件为
   \[
   a\sqrt{\frac{2mV_0}{\hbar^2}}>\frac{\pi}{2};
   \]
-  \item 在深阱极限下，写出前几个束缚能级的近似表达式。
+  \item 在深阱极限下，写出固定低能级的近似表达式，并给出阱壁穿透造成的首个相对修正。
 \end{enumerate}
 
 \begin{solution}
@@ -267,7 +239,8 @@ k=\frac{\sqrt{2m(E+V_0)}}{\hbar},
 k^2+\kappa^2=\frac{2mV_0}{\hbar^2}.
 \]
 
-偶宇称束缚态可写为
+\begin{enumerate}
+\item 偶宇称束缚态可写为
 \[
 \psi(x)=
 \begin{cases}
@@ -275,7 +248,7 @@ A\cos(kx),& |x|<a,\\
 B \ee^{-\kappa |x|},& |x|>a.
 \end{cases}
 \]
-在 $x=a$ 处连续并令导数连续，得
+在 $x=a$ 处，连续性给出 $B\ee^{-\kappa a}=A\cos(ka)$，导数连续给出 $-\kappa B\ee^{-\kappa a}=-Ak\sin(ka)$。相除得
 \ansmath{k\tan(ka)=\kappa.}
 
 奇宇称束缚态可写为
@@ -283,25 +256,42 @@ B \ee^{-\kappa |x|},& |x|>a.
 \psi(x)=
 \begin{cases}
 A\sin(kx),& |x|<a,\\
-B\,\mathrm{sgn}(x)\ee^{-\kappa |x|},& |x|>a.
+B\,\sgn(x)\ee^{-\kappa |x|},& |x|>a.
 \end{cases}
 \]
-同样由边界匹配得到
+奇态的连接条件为 $B\ee^{-\kappa a}=A\sin(ka)$ 和 $-\kappa B\ee^{-\kappa a}=Ak\cos(ka)$，故
 \ansmath{-k\cot(ka)=\kappa.}
 
-对偶宇称方程，函数 $y=k\tan(ka)$ 在区间 $0<ka<\pi/2$ 上从 $0$ 连续增至 $+\infty$；而 $\kappa=\sqrt{2mV_0/\hbar^2-k^2}$ 在该区间上是正的连续函数。因此两条曲线必有交点，所以总至少存在一个偶宇称束缚态。
+\item 令 $z=ka$、$z_0=a\sqrt{2mV_0}/\hbar$。
+在 $0<z<\min(z_0,\pi/2)$ 上考察
+$f(z)=z\tan z-\sqrt{z_0^2-z^2}$。
+有 $f(0)=-z_0<0$；若 $z_0<\pi/2$，则 $f(z_0)>0$；
+若 $z_0\ge\pi/2$，则 $f(z)\to+\infty$ 当 $z\to(\pi/2)^-$。
+由连续性，区间内必有一个根，对应严格负能量的偶束缚态。
 
-对奇宇称方程，要有解必须使得 $ka$ 能进入区间 $(\pi/2,\pi)$。由于 $ka$ 的最大可能值为
+\item 奇态要求 $-z\cot z>0$，第一允许区间为 $(\pi/2,\pi)$。
+若 $z_0\le\pi/2$，无交点；等号时的零能解不能归一化。
+若 $z_0>\pi/2$，在 $(\pi/2,\min(z_0,\pi))$ 内，
+$-z\cot z-\sqrt{z_0^2-z^2}$ 从负值变为正值或趋于正无穷，必有交点。
+所以
 \[
-ka\le a\sqrt{\frac{2mV_0}{\hbar^2}},
+\boxed{z_0=a\sqrt{2mV_0}/\hbar>\pi/2.}
 \]
-所以存在奇宇称束缚态的必要且充分条件是
-\ansmath{a\sqrt{\frac{2mV_0}{\hbar^2}}>\frac{\pi}{2}.}
 
-在深阱极限下，$\kappa a\gg 1$，阱壁近似为无限高，故宽度为 $2a$ 的无限深势阱近似成立。于是能级近似为
-\ansmath{E_n\approx -V_0+\frac{\hbar^2\pi^2 n^2}{8ma^2},
-\qquad n=1,2,3,\dots.}
-其中 $n=1,3,5,\dots$ 对应偶宇称，$n=2,4,6,\dots$ 对应奇宇称。
+\item 将奇偶连接方程统一写成
+\[
+ka+\arctan(k/\kappa)=n\pi/2,\qquad n=1,2,\ldots,
+\]
+其中奇数 $n$ 对应偶宇称，偶数 $n$ 对应奇宇称。
+固定 $n$、$z_0\to\infty$ 时，$\kappa a=z_0+O(z_0^{-1})$，故
+\[
+k=\frac{n\pi}{2(a+1/\kappa)}[1+O(z_0^{-3})].
+\]
+由此得到无限深阱近似及首个相对修正：
+\ansmath{E_n=-V_0+\frac{\hbar^2\pi^2n^2}{8ma^2}
+\left[1-\frac{2}{z_0}+O(z_0^{-2})\right].}
+该展开适用于固定低能级 $n\ll2z_0/\pi$。穿透使有效半宽由 $a$ 增至 $a+1/\kappa$，故相对阱底的能量降低。
+\end{enumerate}
 \end{solution}
 \end{question}
 

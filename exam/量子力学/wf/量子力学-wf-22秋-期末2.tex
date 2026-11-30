@@ -1,0 +1,195 @@
+\heading{量子力学-wf-22秋-期末2}
+
+\begin{question}
+质量为 $m>0$ 的粒子在周长 $L>0$ 的圆环上运动，波函数及其一阶导数满足周期边界条件。加入微扰 $V(x)=V_0\cos(2\pi x/L)$，其中 $V_0$ 为实能量参数。能量微扰展开取 $|V_0|\ll2\pi^2\hbar^2/(mL^2)$；变分计算保留任意实 $V_0$。
+\begin{enumerate}
+  \item 写出自由粒子能级和本征态。
+  \item 求基态能量修正至 $V_0^2$。
+  \item 求所有激发态能量的二阶修正。
+  \item 对变分态 $\psi_A(x)=1+A\cos(2\pi x/L)$（$A\in\mathbb{R}$） 计算并最小化能量期望。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 自由粒子
+\[
+  E_n^{(0)}={\frac{\hbar^2}{2m}}\left({\frac{2\pi n}{L}}\right)^2,\qquad
+  \psi_n={\frac{1}{\sqrt L}}\ee^{\ii2\pi nx/L},\qquad n\in\mathbb{Z}.
+\]
+也可用 $\psi_{n,e}=\sqrt{2/L}\cos(2\pi nx/L)$ 与 $\psi_{n,o}=\sqrt{2/L}\sin(2\pi nx/L)$。
+\item 令 $\epsilon=E_1^{(0)}$。$V_{mn}=(V_0/2)(\delta_{m,n+1}+\delta_{m,n-1})$，基态只耦合到 $\psi_{1,e}$，故
+\[
+  E_0=-{\frac{V_0^2mL^2}{4\pi^2\hbar^2}}+O(V_0^4/\epsilon^3).
+\]
+\item 在 $n=1$ 简并子空间，偶态到 $n=0$ 的矩阵元为 $V_0/\sqrt2$，到 $n=2$ 偶态为 $V_0/2$；
+奇态只耦合到 $n=2$ 奇态，矩阵元为 $V_0/2$。所以二阶项分别为
+$V_0^2/(2\epsilon)-V_0^2/(12\epsilon)$ 和 $-V_0^2/(12\epsilon)$，即
+\[
+   E_{1,e}=E_1^{(0)}+{\frac{5V_0^2mL^2}{24\pi^2\hbar^2}}+O(V_0^4/\epsilon^3),
+\]
+奇态 $n=1$ 为
+\[
+  E_{1,o}=E_1^{(0)}-{\frac{V_0^2mL^2}{24\pi^2\hbar^2}}+O(V_0^4/\epsilon^3).
+\]
+对 $n>1$，偶、奇态均只耦合到 $n\pm1$，二阶修正
+\[
+  \Delta E_n^{(2)}={\frac{V_0^2mL^2}{4\pi^2\hbar^2}}{\frac{1}{4n^2-1}}.
+\]
+\item 有 $\|\psi_A\|^2=L(1+A^2/2)$，动能分子为 $L\epsilon A^2/2$，势能分子为 $LV_0A$。
+归一化后能量为
+\[
+  E(A)={\frac{E_1^{(0)}A^2+2V_0A}{2+A^2}},
+\]
+求导得 $V_0A^2-2\epsilon A-2V_0=0$。极小点为
+\[
+ A_*=-\frac{2V_0}{\epsilon+\sqrt{\epsilon^2+2V_0^2}},
+\]
+包含 $V_0=0$ 时 $A_*=0$。代回所得极小值为
+\[
+  E_{\min}={\frac{1}{2}}\left(E_1^{(0)}-\sqrt{(E_1^{(0)})^2+2V_0^2}\right)
+.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$、角频率为 $\omega>0$ 的一维谐振子
+$H_0=p^2/(2m)+m\omega^2x^2/2$ 在 $t=0$ 处于基态。
+从 $t=0$ 起加入含时微扰
+\[
+ V(t)=-f_1\sin\Omega t\,x-f_2\sin2\Omega t\,x^2,
+ \qquad \Omega>0.
+\]
+实参数 $f_1$ 为力，$f_2$ 的量纲为能量除以长度平方。
+\begin{enumerate}
+ \item 求到 $\ket{1}$、$\ket{2}$ 的最低非零阶跃迁概率及共振条件。
+ \item 分别说明 $f_1=0$ 和 $f_2=0$ 时的结论。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由
+\[
+  x=\sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger),\qquad
+  x^2={\frac{\hbar}{2m\omega}}(a^2+a^{\dagger2}+2a^\dagger a+1)
+\]
+可知 $x$ 只在一阶耦合 $\ket{0}\to\ket{1}$，$x^2$ 只在一阶耦合 $\ket{0}\to\ket{2}$ 及对角项。故
+\[
+  c_1^{(1)}(t)={\frac{\ii f_1}{\hbar}}\sqrt{\frac{\hbar}{2m\omega}}
+  \int_0^t \ee^{\ii\omega t'}\sin\Omega t'\,\dd t',
+\]
+\[
+  c_2^{(1)}(t)={\frac{\ii f_2}{\hbar}}{\frac{\hbar}{2m\omega}}\sqrt2
+  \int_0^t \ee^{2\ii\omega t'}\sin2\Omega t'\,\dd t' .
+\]
+若记
+\[
+  I_\nu(\Omega,t)=\int_0^t \ee^{\ii\nu t'}\sin\Omega t'\,\dd t'
+  ={\frac{1}{2}}\left[
+  {\frac{1-\ee^{\ii(\nu+\Omega)t}}{\nu+\Omega}}
+  -{\frac{1-\ee^{\ii(\nu-\Omega)t}}{\nu-\Omega}}\right],
+\]
+则最低非零阶概率为
+\[
+  P_{0\to1}={\frac{f_1^2}{2m\hbar\omega}}|I_\omega(\Omega,t)|^2,\qquad
+  P_{0\to2}={\frac{f_2^2}{2m^2\omega^2}}|I_{2\omega}(2\Omega,t)|^2 .
+\]
+当分母趋于零时取相应极限；两个一阶通道的共振条件均为
+$\Omega=\omega$，且上述概率须远小于 $1$。
+\item 若 $f_1=0$，宇称严格守恒，$P_{0\to1}=0$；若 $f_2=0$，到 $\ket{2}$ 的一阶振幅消失，但线性驱动仍可通过两次激发给出
+\[
+ P_{0\to2}^{\mathrm{leading}}=\frac{1}{2}\left[\frac{f_1^2}{2m\hbar\omega}|I_\omega(\Omega,t)|^2\right]^2.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个质量均为 $m>0$ 的全同粒子在周长为 $L>0$、每个粒子坐标分别满足周期边界条件的一维圆环上运动，哈密顿量
+\[
+  H_0={\frac{p_1^2+p_2^2}{2m}}.
+\]
+\begin{enumerate}
+  \item 写出无自旋玻色子、费米子的基态和第一激发态。
+  \item 对自旋 $1/2$ 的玻色模型与费米子重复上述问题。
+  \item 加入
+  \[
+  H_1=\lambda[1-\cos(2\pi(x_1-x_2)/L)]S_{1z}S_{2z}
+  \]
+  其中 $\lambda$ 为实参数，量纲为能量除以角动量平方，$|\lambda|\hbar^2\ll2\pi^2\hbar^2/(mL^2)$。求自旋 $1/2$ 费米子基态和第一激发态的一阶能量修正。
+\end{enumerate}
+\begin{solution}
+记 $\epsilon=2\pi^2\hbar^2/(mL^2)$、$\varphi_n=L^{-1/2}\ee^{2\pi\ii nx/L}$，并定义归一化组合
+\[
+ \Phi_{nm}^{\pm}=\frac{\varphi_n(1)\varphi_m(2)\pm\varphi_m(1)\varphi_n(2)}{\sqrt2}
+ \quad(n\ne m),\qquad \Phi_{nn}^{+}=\varphi_n(1)\varphi_n(2).
+\]
+\begin{enumerate}
+\item 无自旋玻色子的基态为 $\Phi_{00}^+$，$E=0$；第一激发态为 $\Phi_{0,\pm1}^+$，$E=\epsilon$，二重简并。
+无自旋费米子的基态为 $\Phi_{0,\pm1}^-$，$E=\epsilon$，二重简并；第一激发态为 $\Phi_{-1,1}^-$，$E=2\epsilon$，非简并。
+\item 自旋态具体为
+\[
+ \chi_{00}=\frac{\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}}{\sqrt2},
+ \quad\chi_{10}=\frac{\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}}{\sqrt2},
+ \quad\chi_{11}=\ket{\uparrow\uparrow},\quad\chi_{1,-1}=\ket{\downarrow\downarrow}.
+\]
+自旋 $1/2$ 玻色子的基态为
+$\Phi_{00}^+\chi_{1M}$（三重）；第一激发态为
+$\Phi_{0,\pm1}^+\chi_{1M}$ 和 $\Phi_{0,\pm1}^-\chi_{00}$（共八态）。
+费米子的基态为 $\Phi_{00}^+\chi_{00}$（非简并）；第一激发态为
+$\Phi_{0,\pm1}^+\chi_{00}$ 和 $\Phi_{0,\pm1}^-\chi_{1M}$（共八态）。能量分别为 $0,\epsilon$。
+\item 基态空间平均 $\langle\cos[2\pi(x_1-x_2)/L]\rangle=0$，自旋平均为 $-\hbar^2/4$，所以
+\[
+ \boxed{\Delta E_0^{(1)}=-\lambda\hbar^2/4.}
+\]
+在第一激发空间态中，余弦算符只将 $\varphi_0(1)\varphi_{\pm1}(2)$ 与交换态连接，矩阵元为 $1/2$，
+因此 $\langle1-\cos\rangle_{\Phi^+}=1/2$、$\langle1-\cos\rangle_{\Phi^-}=3/2$。
+总动量和交换宇称守恒，所列基下微扰矩阵已对角，故
+\[
+ \boxed{\begin{array}{c|c|c}
+ \text{第一激发态}&\Delta E^{(1)}&\text{简并度}\\\hline
+ \Phi_{0,\pm1}^+\chi_{00}&-\lambda\hbar^2/8&2\\
+ \Phi_{0,\pm1}^-\chi_{10}&-3\lambda\hbar^2/8&2\\
+ \Phi_{0,\pm1}^-\chi_{1,\pm1}&3\lambda\hbar^2/8&4
+ \end{array}}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维谐振子
+\[
+  H_0={\frac{p_x^2+p_y^2}{2m}}+{\frac{m\omega^2}{2}}(x^2+y^2)
+\]
+设 $m>0$ 为质量、$\omega>0$ 为角频率，系统在 $t=0$ 为 $\ket{0,0}$，从该时刻起受含时微扰
+\[
+  V(t)=-f[x\cos\Omega t+y\sin\Omega t],\qquad f\in\mathbb{R},\quad [f]=\mathrm{N},\quad\Omega\ge0.
+\]
+\begin{enumerate}
+  \item 写出基态、第一激发态和第二激发态。
+  \item 求从基态到第二激发能级各态的最低非零阶跃迁概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 本征态 $\ket{n_x,n_y}$，能量 $E_{n_xn_y}=\hbar\omega(n_x+n_y+1)$。基态为 $\ket{0,0}$；第一激发态为 $\ket{1,0},\ket{0,1}$；第二激发态为 $\ket{2,0},\ket{1,1},\ket{0,2}$。
+
+\item 记
+\[
+  A_\pm={\frac{\ee^{\ii(\omega\pm\Omega)t}-1}{\omega\pm\Omega}}.
+\]
+一阶单量子振幅为
+\[
+ \alpha_x=\frac{f}{2\sqrt{2m\hbar\omega}}(A_++A_-),\qquad
+ \alpha_y=\frac{f}{2\ii\sqrt{2m\hbar\omega}}(A_+-A_-).
+\]
+两个方向独立；同一方向的两次有序积分等于全积分平方的一半，再乘升算符因子 $\sqrt2$，
+故二阶振幅分别为 $\alpha_x^2/\sqrt2,\alpha_x\alpha_y,\alpha_y^2/\sqrt2$。平方得
+\begin{align*}
+  P_{00\to20}&={\frac{f^4}{128m^2\hbar^2\omega^2}}|A_++A_-|^4,\\
+  P_{00\to02}&={\frac{f^4}{128m^2\hbar^2\omega^2}}|A_+-A_-|^4,\\
+  P_{00\to11}&={\frac{f^4}{64m^2\hbar^2\omega^2}}|A_+-A_-|^2|A_++A_-|^2.
+\end{align*}
+总跃迁概率为三者之和。这些首项要求 $|\alpha_x|^2+|\alpha_y|^2\ll1$。共振分母为零时以 $(\ee^{\ii\delta t}-1)/\delta\to\ii t$ 取极限。
+\end{enumerate}
+\end{solution}
+\end{question}

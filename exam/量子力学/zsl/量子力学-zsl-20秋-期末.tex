@@ -1,0 +1,200 @@
+\heading{量子力学-zsl-20秋-期末}
+
+\begin{question}
+记 $R_{n\ell}(r)$ 和 $Y_{\ell m}(\theta,\phi)$ 为归一化的氢原子径向函数和球谐函数，
+$n$ 为主量子数，$\ell,m$ 为轨道角动量量子数；$\ket{\uparrow},\ket{\downarrow}$ 是
+$S_z$ 本征值 $\pm\hbar/2$ 的归一化自旋态。氢原子处于归一化态
+\[
+  \braket{\mathbf{r}}{\psi}={\frac{1}{2}}R_{21}(r)Y_{11}(\theta,\phi)\ket{\uparrow}
+  -{\frac{\sqrt3}{2}}R_{32}(r)Y_{21}(\theta,\phi)\ket{\downarrow}.
+\]
+设氢原子基态能量为 $E_0$，忽略精细结构与自旋相关相互作用。直接写出 $\hat H$、$\hat L^2$、$\hat L_z$、$\hat s_z$ 的平均值。
+\begin{solution}
+两项正交，概率权重为 $1/4,3/4$。由各态的本征值，得
+\[
+ \begin{aligned}
+ \langle H\rangle&=\frac{1}{4}\frac{E_0}{4}+\frac{3}{4}\frac{E_0}{9}=\frac{7E_0}{48},\\
+ \langle L^2\rangle&=\frac{1}{4}(2\hbar^2)+\frac{3}{4}(6\hbar^2)=5\hbar^2,\\
+ \langle L_z\rangle&=\hbar,\qquad
+ \langle s_z\rangle=\frac{1}{4}\frac{\hbar}{2}-\frac{3}{4}\frac{\hbar}{2}=-\frac{\hbar}{4}.
+ \end{aligned}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$、角频率为 $\omega>0$ 的一维谐振子满足 $H_0=p^2/(2m)+m\omega^2x^2/2$。体系在 $t=0^-$ 处于基态，随后受到瞬时脉冲 $H'(t)=\mathcal{P} x\delta(t)$，其中实常数 $\mathcal{P}$ 的量纲为动量。求脉冲后测得各数态的概率及总激发概率。
+\begin{solution}
+脉冲极限中自由演化可忽略，且各时刻的脉冲项对易，故
+\[
+ \ket{\psi(0^+)}=\ee^{-\ii\mathcal{P} x/\hbar}\ket{0}.
+\]
+由 $x=\sqrt{\hbar/(2m\omega)}(a+a^\dagger)$，可写
+\[
+ \ee^{-\ii\mathcal{P} x/\hbar}=D(\alpha),\qquad
+ \alpha=-\frac{\ii\mathcal{P}}{\sqrt{2m\hbar\omega}},\qquad
+ D(\alpha)=\ee^{\alpha a^\dagger-\alpha^*a}.
+\]
+由正规排序 $D(\alpha)=\ee^{-|\alpha|^2/2}\ee^{\alpha a^\dagger}\ee^{-\alpha^*a}$ 及 $(a^\dagger)^n\ket{0}=\sqrt{n!}\ket{n}$，
+\[
+ D(\alpha)\ket{0}=\ee^{-|\alpha|^2/2}\sum_{n=0}^\infty
+ \frac{\alpha^n}{\sqrt{n!}}\ket{n}.
+\]
+定义 $\nu=\mathcal{P}^2/(2m\hbar\omega)$，于是
+\[
+ P_n=\ee^{-\nu}\frac{\nu^n}{n!},\qquad
+ P_{\mathrm{exc}}=\sum_{n=1}^\infty P_n=1-\ee^{-\nu}.
+\]
+此结果对脉冲强度精确；脉冲后的自由演化仅改变各数态相位，不改变上述概率。
+\end{solution}
+\end{question}
+
+\Needspace{12\baselineskip}
+\begin{question}
+设 $a\ne0,b$ 为实能量参数，$\omega>0$ 为驱动角频率。以 $\sigma_i$ 表示泡利矩阵，
+$\sigma_\pm=(\sigma_x\pm\ii\sigma_y)/2$。二能级体系的含时哈密顿量为
+\[
+  H(t)=a\sigma_z+b\left(\ee^{-\ii\omega t}\sigma_+ + \ee^{\ii\omega t}\sigma_-\right),
+  \qquad |b|\ll |a|,
+  \qquad \hbar\omega\ll |a|.
+\]
+\begin{enumerate}
+  \item 求瞬时本征态和本征能量；
+  \item 求绝热相位，精确至 $b^2$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $R=\sqrt{a^2+b^2}$，取 $\cos\vartheta=a/R$、$\sin\vartheta=b/R$。
+对角化 $2\times2$ 矩阵，得
+\[
+ E_\pm=\pm R,\qquad
+ \begin{aligned}
+ \ket{+;t}&=\cos\frac{\vartheta}{2}\ket{\uparrow}
+ +\ee^{\ii\omega t}\sin\frac{\vartheta}{2}\ket{\downarrow},\\
+ \ket{-;t}&=-\ee^{-\ii\omega t}\sin\frac{\vartheta}{2}\ket{\uparrow}
+ +\cos\frac{\vartheta}{2}\ket{\downarrow}.
+ \end{aligned}
+\]
+半角取连续分支使 $\sin\vartheta=b/R$；$b=0$ 时按相同分支取连续极限。
+\item 绝热演化为 $\ket{\psi_\pm(t)}=\ee^{\ii\delta_\pm(t)+\ii\gamma_\pm(t)}\ket{\pm;t}$。
+对所选的连续本征态直接求导，有
+$\mel{+;t}{\partial_t}{+;t}=\ii\omega\sin^2(\vartheta/2)$、
+$\mel{-;t}{\partial_t}{-;t}=-\ii\omega\sin^2(\vartheta/2)$。
+动力学相位及几何相位分别为
+\[
+ \delta_\pm(t)=\mp Rt/\hbar,
+ \qquad \gamma_\pm(t)=\ii\int_0^t\mel{\pm;t'}{\partial_{t'}}{\pm;t'}\dd{t'}
+ =\mp\frac{\omega t}{2}\left(1-\frac{a}{R}\right).
+\]
+令 $s=\sgn a$，则精确至 $b^2$，
+\[
+ \begin{aligned}
+ \delta_\pm(t)&=\mp\frac{t}{\hbar}\left(|a|+\frac{b^2}{2|a|}\right)
+ +O\!\left(\frac{t b^4}{\hbar|a|^3}\right),\\
+ \gamma_\pm(t)&=\mp\frac{\omega t}{2}\left(1-s+\frac{s b^2}{2a^2}\right)
+ +O\!\left(\frac{\omega t b^4}{a^4}\right).
+ \end{aligned}
+\]
+能隙为 $2R$，非对角绝热耦合的模为
+$|\mel{-;t}{\partial_t}{+;t}|=\omega|b|/(2R)$，
+故所用绝热近似的无量纲条件为 $\hbar\omega|b|/(4R^2)\ll1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑波函数定义在 $S^2$ 上的角动量模型，$L_i$ 为轨道角动量算符，$I_x,I_y,I_z>0$。哈密顿量为
+\[
+  H={\frac{L_z^2}{2I_z}}+{\frac{L_x^2}{2I_x}}+{\frac{L_y^2}{2I_y}},
+  \qquad I_z\ne I_x,
+  \qquad I_x=I_y.
+\]
+\begin{enumerate}
+  \item 求 $H$ 本征值、本征态和简并度。
+  \item 非对称陀螺取 $I_x=I+a/2,I_y=I-a/2,\ |a|\ll I$，令 $I_z$ 固定且 $|a|/I^2\ll|1/I-1/I_z|$，对 $Y_{20}$ 做能量修正至 $a^2$。
+  \item 对简并态 $Y_{1,1}$ 和 $Y_{1,-1}$ 做一阶简并微扰，求能量和波函数修正至 $a$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 量子刚性转子的哈密顿量可写成
+  \[
+    H={\frac{L^2}{2I_x}}+\left({\frac{1}{2I_z}}-{\frac{1}{2I_x}}\right)L_z^2.
+  \]
+  因此本征态为 $Y_{\ell m}$，
+  \[
+    E_{\ell m}={\frac{\hbar^2\ell(\ell+1)}{2I_x}}+\hbar^2\left({\frac{1}{2I_z}}-{\frac{1}{2I_x}}\right)m^2.
+  \]
+  固定 $\ell$ 内，$m=0$ 非简并，$m\ne0$ 时 $\pm m$ 二重简并；不同 $(\ell,|m|)$ 如因惯量取值而能量相同，还须合并偶然简并。
+  \item 记 $\eta=a/I$。在固定 $\ell$ 的有限维子空间中，
+  将 $I_x=I+a/2,I_y=I-a/2$ 展开到二阶：
+  \[
+    H={\frac{L^2}{2I}}+\left({\frac{1}{2I_z}}-{\frac{1}{2I}}\right)L_z^2
+    +{\frac{a}{4I^2}}(L_y^2-L_x^2)+{\frac{a^2}{8I^3}}(L_x^2+L_y^2)
+    +O(\hbar^2\eta^3/I).
+  \]
+  对 $Y_{20}$，一阶修正为零，且
+  \[
+    \mel{20}{L_x^2+L_y^2}{20}=\hbar^2[\ell(\ell+1)-m^2]=6\hbar^2.
+  \]
+  由 $L_y^2-L_x^2=-(L_+^2+L_-^2)/2$ 和
+  $L_\pm^2\ket{2,0}=2\sqrt6\,\hbar^2\ket{2,\pm2}$，
+  线性微扰只把 $m=0$ 耦合到 $m=\pm2$，矩阵元为
+  \[
+    \mel*{2,\pm2}{ {\frac{a}{4I^2}}(L_y^2-L_x^2)}{2,0}=-{\frac{a\sqrt6\hbar^2}{4I^2}}.
+  \]
+  因
+  \[
+    E_{20}^{(0)}-E_{2,\pm2}^{(0)}=2\hbar^2\left({\frac{1}{I}}-{\frac{1}{I_z}}\right),
+  \]
+  故
+  \[
+    \Delta E_{20}={\frac{3a^2\hbar^2}{4I^3}}
+    +{\frac{3a^2\hbar^2}{8I^4\left(1/I-1/I_z\right)}}
+    +O(\hbar^2\eta^3/I).
+  \]
+  \item 在 $\ell=1$ 的 $m=\pm1$ 子空间中，$L_\pm^2$ 给出非对角耦合。
+  在 $\{Y_{1,1},Y_{1,-1}\}$ 子空间中
+  \[
+    V^{(1)}=-{\frac{a\hbar^2}{4I^2}}
+    \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+  \]
+  因而一阶能量修正为
+  \[
+    \Delta E=-{\frac{a\hbar^2}{4I^2}},\quad {\frac{a\hbar^2}{4I^2}},
+  \]
+  总能量为 $\hbar^2/(2I)+\hbar^2/(2I_z)+\Delta E+O(\hbar^2\eta^2/I)$，对应归一化本征态分别为
+  \[
+    {\frac{Y_{1,1}+Y_{1,-1}}{\sqrt2}},
+    \qquad {\frac{Y_{1,1}-Y_{1,-1}}{\sqrt2}}.
+  \]
+\end{enumerate}
+
+$L_\pm^2$ 不连接其他 $\ell$，且在 $\ell=1$ 子空间不连接 $m=0$，所以所列两态没有一阶的子空间外波函数修正。
+\end{solution}
+\end{question}
+
+\begin{question}
+记 $\alpha=\ket{\uparrow}$、$\beta=\ket{\downarrow}$。两个可区分的自旋 $1/2$ 粒子处于自旋单态
+\[
+  \psi={\frac{1}{\sqrt2}}\left[\alpha(1)\beta(2)-\alpha(2)\beta(1)\right].
+\]
+\begin{enumerate}
+  \item 求 $\hat s_{1x}+\hat s_{1y}$ 测量可能值及概率；
+  \item 求 $\hat s_{1x}+\hat s_{2y}$ 测量可能值及概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item $\hat s_{1x}+\hat s_{1y}=\hbar(\sigma_x+\sigma_y)/2$ 作用在粒子 1 上，本征值为
+  \[
+    \lambda=\pm {\frac{\hbar}{\sqrt2}}.
+  \]
+  单态中任一单粒子约化密度矩阵为 $I/2$，故两种结果概率均为 $1/2$。
+  \item 两个算符作用在不同粒子上，可同时测量。每个分量的结果为 $\pm\hbar/2$。单态中单粒子均值为零，且 $\langle \sigma_{1x}\sigma_{2y}\rangle=0$。对 $\epsilon_1,\epsilon_2=\pm1$，联合概率为
+  \[
+   P(\epsilon_1,\epsilon_2)=\left\langle\frac{I+\epsilon_1\sigma_{1x}}{2}
+   \frac{I+\epsilon_2\sigma_{2y}}{2}\right\rangle=\frac{1}{4}.
+  \]
+  故 $s_{1x}+s_{2y}=\hbar,0,-\hbar$ 的概率分别为 $1/4,1/2,1/4$。
+\end{enumerate}
+\end{solution}
+\end{question}

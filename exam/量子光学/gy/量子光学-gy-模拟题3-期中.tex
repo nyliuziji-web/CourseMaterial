@@ -1,0 +1,167 @@
+\heading{量子光学-gy-模拟题3-期中}
+
+\begin{question}
+单模场 $[a,a^\dagger]=1$ 的热态为 $\rho_T$，平均光子数为 $\nu\geq0$。位移算符 $D(\alpha)=\exp(\alpha a^\dagger-\alpha^*a)$，$\alpha\in\mathbb{C}$；考察 $\rho=D(\alpha)\rho_TD^\dagger(\alpha)$。
+\begin{enumerate}
+\item 用交换子展开证明 $D^\dagger aD=a+\alpha$，求平均场和平均光子数。
+\item 求光子数方差，展示热态中消失的奇数算符项。
+\item 求 $g^{(2)}(0)$，讨论纯热、纯相干和强位移的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $K=\alpha a^\dagger-\alpha^*a$。因为 $[a,K]=\alpha$ 为常数，更高嵌套交换子为零，$\ee^{-K}a\ee^K=a+\alpha$。热态对角，$\langle a\rangle_T=0$，所以 $\langle a\rangle=\alpha$、$\langle n\rangle=\nu+|\alpha|^2$。
+\item 在热态中计算变换后的数算符 $n'=n+\alpha a^\dagger+\alpha^*a+|\alpha|^2$。所有净改变光子数的矩阵元平均为零，故 $\langle n(\alpha a^\dagger+\alpha^*a)\rangle_T=0$。线性项平方的平均为 $|\alpha|^2\langle a^\dagger a+aa^\dagger\rangle_T=|\alpha|^2(2\nu+1)$。加上热数方差，得到
+\[
+\Var n=\nu(\nu+1)+|\alpha|^2(2\nu+1).
+\]
+\item 用 $\langle n(n-1)\rangle=\Var n+\langle n\rangle^2-\langle n\rangle$，
+\[
+g^{(2)}=1+\frac{\nu^2+2\nu|\alpha|^2}{(\nu+|\alpha|^2)^2}.
+\]
+纯热且 $\nu>0$ 时为二，纯相干且 $|\alpha|>0$ 时为一；固定 $\nu$ 而增大位移时趋近一。均值同时为零时是严格真空，比值未定义。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个归一化单粒子模函数 $f(x),g(x)$ 的内积为 $s=\int f(x)^*g(x)\dd x$，积分包括所有位置及内部自由度。玻色产生算符满足 $[a_f,a_g^\dagger]=s$、$[a_f,a_f^\dagger]=[a_g,a_g^\dagger]=1$。归一化共同真空为 $\ket{0}$。
+\begin{enumerate}
+\item 求 $a_f^\dagger a_g^\dagger\ket{0}$ 的范数，写归一化态。
+\item 写对应的对称坐标波函数，并通过积分直接核对归一化。
+\item 对满足相同单粒子内积的费米算符重做归一化，讨论 $s=0$ 与 $|s|=1$ 的两个极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 连续交换湮灭与产生算符得
+\[
+\mel{0}{a_ga_fa_f^\dagger a_g^\dagger}{0}
+=\mel{0}{a_g(1+a_f^\dagger a_f)a_g^\dagger}{0}
+=1+|s|^2.
+\]
+因此玻色态为 $a_f^\dagger a_g^\dagger\ket{0}/\sqrt{1+|s|^2}$；非正交模式的两个“占据数”不能当作独立数态标签。
+\item 坐标波函数为
+\[
+\Psi_B(x_1,x_2)=\frac{f(x_1)g(x_2)+g(x_1)f(x_2)}{\sqrt{2(1+|s|^2)}}.
+\]
+模平方积分的两项对角贡献各为一，两个交叉贡献各为 $|s|^2$，总和除以 $2(1+|s|^2)$ 后等于一。
+\item 反对易关系使交叉项变号，范数平方为 $1-|s|^2$。当 $|s|<1$，
+\[
+\Psi_{\mathrm{F}}=\frac{f(x_1)g(x_2)-g(x_1)f(x_2)}{\sqrt{2(1-|s|^2)}}.
+\]
+$s=0$ 时是两个正交模式的标准对称或反对称组合。$|s|=1$ 时由柯西等号条件 $g=\ee^{\ii\theta}f$；玻色态成为同模双占据态，费米分子恒为零，不能归一化。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个玻色模式 $a,b$ 满足 $[a,a^\dagger]=[b,b^\dagger]=1$，不同模式对易。共振相互作用为 $H_I=\hbar g(a^\dagger b+b^\dagger a)$，$g>0$ 为角频率，忽略损耗。
+约化熵取 $S=-\Tr(\rho\ln\rho)$，约定 $0\ln0=0$。
+\begin{enumerate}
+\item 由海森堡方程求 $a(t),b(t)$ 并证明总数守恒。
+\item 对输入 $\ket{\alpha}_a\ket{0}_b$ 求输出态，判断两模是否纠缠。
+\item 对输入 $\ket{2}_a\ket{0}_b$，在 $gt=\pi/4$ 时求输出态、两模约化熵和符合概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\dot a=(\ii/\hbar)[H_I,a]=-\ii gb$、$\dot b=-\ii ga$，再求一次导数得到 $\ddot a=-g^2a$。由初值，
+\[
+a(t)=a\cos gt-\ii b\sin gt,\qquad b(t)=b\cos gt-\ii a\sin gt.
+\]
+代入 $a^\dagger(t)a(t)+b^\dagger(t)b(t)$，交叉项相消，等于初始总数。
+\item 由 $aU=U(a\cos gt-\ii b\sin gt)$ 及 $a,b$ 互换式，输出态是 $a,b$ 的共同本征态，本征值分别为 $\alpha\cos gt,-\ii\alpha\sin gt$。归一化共同本征态唯一为
+$\ket{\alpha\cos gt}_a\ket{-\ii\alpha\sin gt}_b$，是直积态。
+\item 薛定谔演化使输入产生算符变成 $a^\dagger\cos gt-\ii b^\dagger\sin gt$。所以在 $gt=\pi/4$，
+\[
+\ket{\psi}=\frac{1}{2}\ket{2,0}-\frac{\ii}{\sqrt2}\ket{1,1}-\frac{1}{2}\ket{0,2}.
+\]
+约化态的三个本征概率为 $1/4,1/2,1/4$，熵为 $3\ln2/2$，符合概率为 $1/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单模归一化数态 $\ket{1}$ 满足 $[a,a^\dagger]=1$。正规序特征函数定义为 $\chi_N(\lambda)=\mel{1}{\ee^{\lambda a^\dagger}\ee^{-\lambda^*a}}{1}$，$\lambda=u+\ii v$；令 $\alpha=x+\ii y$。分布 $P$ 与维格纳函数 $W$ 定义为
+\[
+\begin{aligned}
+P(\alpha)&=\pi^{-2}\int_{\mathbb{R}^2}\chi_N(\lambda)
+ \ee^{\lambda^*\alpha-\lambda\alpha^*}\dd u\dd v,\\
+W(\alpha)&=\pi^{-2}\int_{\mathbb{R}^2}\ee^{-|\lambda|^2/2}\chi_N(\lambda)
+ \ee^{\lambda^*\alpha-\lambda\alpha^*}\dd u\dd v.
+\end{aligned}
+\]
+所有复振幅无量纲。
+\begin{enumerate}
+\item 展开算符指数求 $\chi_N$。
+\item 用 $\partial_\alpha=(\partial_x-\ii\partial_y)/2$ 求 $P$ 的分布表达式；解释其为何不能是非负普通概率密度。
+\item 完成二维高斯积分得到 $W$，核对归一化及原点符号。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $a^2\ket{1}=0$，指数右因子仅保留 $1-\lambda^*a$。左边取 $\bra{1}$ 后，只有恒等项与一对产生湮灭算符贡献，故 $\chi_N=1-|\lambda|^2$。
+\item 傅里叶核满足 $\partial_\alpha\partial_{\alpha^*}\ee^{\lambda^*\alpha-\lambda\alpha^*}=-|\lambda|^2\ee^{\lambda^*\alpha-\lambda\alpha^*}$，于是
+\[
+P=\delta^{(2)}(\alpha)+\partial_\alpha\partial_{\alpha^*}\delta^{(2)}(\alpha),\qquad
+\delta^{(2)}(\alpha)=\delta(x)\delta(y).
+\]
+若 $P\geq0$ 是普通分布，则 $\langle n(n-1)\rangle=\int P|\alpha|^4\dd x\dd y=0$ 将迫使全部权重在原点，从而 $\langle n\rangle=\int P|\alpha|^2=0$，与数态均值一矛盾。
+\item 指数核的相位为 $2\ii(uy-vx)$。分别配方得到
+\[
+F(\alpha)=\pi^{-2}\int\ee^{-(u^2+v^2)/2+2\ii(uy-vx)}\dd u\dd v
+=\frac{2}{\pi}\ee^{-2|\alpha|^2}.
+\]
+因此 $W=(1+\partial_\alpha\partial_{\alpha^*})F=(2/\pi)(4|\alpha|^2-1)\ee^{-2|\alpha|^2}$。以极坐标积分，$\int W\dd^2\alpha=4\int_0^\infty(4r^2-1)\ee^{-2r^2}r\dd r=1$；原点 $W(0)=-2/\pi<0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{23\baselineskip}\fi
+\begin{question}
+三个正交原子态 $\ket{g_1},\ket{g_2},\ket{e}$ 构成理想共振 $\Lambda$ 系统。旋转系中
+\[
+H(t)=\frac{\hbar}{2}\bigl[\Omega_1(t)\ket{e}\bra{g_1}+
+\Omega_2(t)\ket{e}\bra{g_2}+\text{厄米共轭}\bigr],
+\]
+实耦合角频率 $\Omega_1,\Omega_2\geq0$，$\Omega=\sqrt{\Omega_1^2+\Omega_2^2}>0$；忽略衰减。
+\begin{enumerate}
+\item 对固定耦合求全部本征值与归一化本征态。
+\item 令 $\tan\theta=\Omega_1/\Omega_2$，求零能态随时间变化时与两个非零能态的耦合，给出充分的缓变条件。
+\item 初态为 $\ket{g_1}$，设计 $\theta$ 的端点变化使态转移至 $\ket{g_2}$；解释脉冲先后和激发态占据的最低阶大小。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $\ket{D}=\cos\theta\ket{g_1}-\sin\theta\ket{g_2}$、$\ket{B}=\sin\theta\ket{g_1}+\cos\theta\ket{g_2}$。相乘可见 $H\ket{D}=0$、$H\ket{B}=\hbar\Omega\ket{e}/2$、$H\ket{e}=\hbar\Omega\ket{B}/2$。所以本征态为 $\ket{D}$ 和 $\ket{\pm}=(\ket{B}\pm\ket{e})/\sqrt2$，能量为 $0,\pm\hbar\Omega/2$。
+\item $\partial_t\ket{D}=-\dot\theta\ket{B}$，因此 $\braket{\pm}{\partial_tD}=-\dot\theta/\sqrt2$。瞬时本征基中的额外矩阵元是 $-\ii\hbar\braket{\pm}{\partial_tD}$，与能隙相比要求 $\sqrt2|\dot\theta|/\Omega\ll1$。为给出对整个过程充分的缓变条件，可取 $\theta(t)=\Theta(t/T)$、$\Omega(t)=\Omega_*F(t/T)$，其中 $0\leq t/T\leq1$，$\Theta,F$ 是固定的二阶连续可微函数，$F\geq f_{\min}>0$，再令 $T\Omega_*\to\infty$。在此族中非绝热跃迁振幅为 $O((T\Omega_*)^{-1})$。
+\item 令起点 $\theta=0$、终点 $\theta=\pi/2$，暗态由 $\ket{g_1}$ 变为 $-\ket{g_2}$。起点必须先有 $\Omega_2$，终点保留 $\Omega_1$，即先接通连接空置末态的光。理想暗态在任意时刻没有 $\ket{e}$ 分量。上述缓变族的激发态占据为 $O((T\Omega_*)^{-2})$。在随动的暗、明态基中，明态方程为
+\[
+\ii\dot c_B=\frac{\Omega}{2}c_e+\ii\dot\theta c_D.
+\]
+若只取局部准静态修正，$c_D\simeq1$、$\dot c_B\simeq0$，得到 $c_e\simeq-2\ii\dot\theta/\Omega$，相应占据约为 $4\dot\theta^2/\Omega^2$，另可叠加由初始条件产生的非绝热振荡。应先停止改变 $\theta$，再共同关闭两耦合，避免在零能隙处旋转暗态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在窄带包络模型中，频率失谐 $\nu\in\mathbb{R}$ 的单光子模振幅为
+$f(\nu)=(2\tau^2/\pi)^{1/4}\ee^{-\tau^2\nu^2}$，$\tau>0$；载频 $\omega_c$ 满足 $\omega_c\tau\gg1$。连续模式满足 $[a(\nu),a^\dagger(\nu')]=\delta(\nu-\nu')$，态为 $\ket{1_f}=\int f(\nu)a^\dagger(\nu)\ket{0}\dd\nu$。定义时间包络 $\psi(t)=(2\pi)^{-1/2}\int f(\nu)\ee^{-\ii\nu t}\dd\nu$。
+真空 $\ket{0}$ 归一化。
+\begin{enumerate}
+\item 核对状态归一化并求 $\psi(t)$，说明将失谐积分延伸至全实轴的近似。
+\item 求时间与失谐的概率方差和乘积。
+\item 两个这样的光子从平衡分束器两端输入，其中一个延迟 $d\in\mathbb{R}$。求模式重叠及不分辨到达时间的符合概率，讨论 $d=0$ 与 $|d|\gg\tau$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\int\ee^{-2\tau^2\nu^2}\dd\nu=\sqrt\pi/(\sqrt2\tau)$，所以 $\int|f|^2\dd\nu=1$，对易关系再给出态范数一。配方积分得到
+\[
+\psi(t)=(2\pi\tau^2)^{-1/4}\ee^{-t^2/(4\tau^2)},\qquad\int|\psi|^2\dd t=1.
+\]
+$\nu$ 是相对载频的包络变量；真实绝对频率为 $\omega_c+\nu>0$。所忽略的负绝对频率高斯尾部随 $\omega_c\tau$ 指数减小。
+\item 两个概率密度均为偶函数，均值为零。由高斯二阶矩，$\Var t=\tau^2$、$\Var\nu=1/(4\tau^2)$，所以标准差乘积为 $1/2$。
+\item 延迟态包络为 $\psi(t-d)$，内积
+\[
+s(d)=\int\psi(t)^*\psi(t-d)\dd t=\ee^{-d^2/(8\tau^2)}.
+\]
+把延迟模分解为 $s f+\sqrt{1-|s|^2}f_\perp$，同模部分的符合振幅相消，正交部分的符合概率为 $1/2$。故 $P_{11}=(1-|s|^2)/2=[1-\ee^{-d^2/(4\tau^2)}]/2$。零延迟完全抑制符合，大延迟趋近可区分的 $1/2$。
+\end{enumerate}
+\end{solution}
+\end{question}

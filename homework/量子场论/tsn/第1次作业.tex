@@ -1,0 +1,283 @@
+\heading{第1次作业}
+
+\begin{question}
+设 $x^\mu=(t,\mathbf{x})$ 为四维时空坐标，$\partial_\mu=\partial/\partial x^\mu$，重复指标 $\mu=0,1,2,3$ 求和。质量为 $m>0$ 的自由实标量场 $\phi(x)$ 的拉格朗日密度为
+\[
+\mathcal{L}=\frac{1}{2}\partial_\mu\phi\partial^\mu\phi-\frac{1}{2}m^2\phi^2,
+\qquad m>0,
+\]
+以 $\mathbf{k}$ 表示三动量，$a(\mathbf{k})$、$a^\dagger(\mathbf{k})$ 分别为湮灭、产生算符，模式展开为
+\[
+\phi(x)=\int\frac{\dd^3\mathbf{k}}{(2\pi)^3 2\omega_{\mathbf{k}}}
+\left[a(\mathbf{k})\ee^{-\ii k\cdot x}+a^\dagger(\mathbf{k})\ee^{\ii k\cdot x}\right],
+\quad k^0=\omega_{\mathbf{k}}=\sqrt{\mathbf{k}^2+m^2}.
+\]
+以 $\ket{0}$ 表示归一化真空，$\mathbf{q}$ 为另一三动量变量，$\delta^3$ 为积分归一的三维狄拉克分布。令 $[a(\mathbf{k}),a^\dagger(\mathbf{q})]=(2\pi)^3 2\omega_{\mathbf{k}}\delta^3(\mathbf{k}-\mathbf{q})$，其余对易子为零，$a(\mathbf{k})\ket{0}=0$。
+\begin{enumerate}
+\item 求正规序哈密顿量与总动量，并计算它们同产生、湮灭算符的对易子。
+\item 求单粒子态 $\ket{\mathbf{q}}=a^\dagger(\mathbf{q})\ket{0}$ 的能量和动量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 
+记 $\dd\widetilde k=\dd^3\mathbf{k}/[(2\pi)^3 2\omega_{\mathbf{k}}]$。
+由拉氏量得到共轭动量密度 $\pi=\dot\phi$，故
+$H=\frac{1}{2}\int\dd^3x[\pi^2+(\nabla\phi)^2+m^2\phi^2]$、
+$\mathbf{P}=-\int\dd^3x\,\pi\nabla\phi$。
+代入模式展开，空间积分令 $aa$ 项的两动量互为相反数，其能量系数
+$-\omega_k^2+\mathbf{k}^2+m^2=0$；混合产生、湮灭项的两动量相同，其系数为 $2\omega_k^2$。
+在动量中，成对产生与成对湮灭项正比于
+$\int\dd\widetilde k\,\mathbf{k}\,a(\mathbf{k})a(-\mathbf{k})$ 及其共轭，
+它们在 $\mathbf{k}\mapsto-\mathbf{k}$ 下变号，积分为零。
+因此正规序以前统一得到
+\[
+P^\mu=\frac{1}{2}\int\dd\widetilde k\,k^\mu
+[a^\dagger(\mathbf{k})a(\mathbf{k})+a(\mathbf{k})a^\dagger(\mathbf{k})],
+\qquad P^0=H.
+\]
+将产生算符移到左边并减去真空常数，得到
+\[
+H=\int \dd\widetilde k\,\omega_{\mathbf{k}}a^\dagger(\mathbf{k})a(\mathbf{k}),\qquad
+\mathbf{P}=\int \dd\widetilde k\,\mathbf{k}\,a^\dagger(\mathbf{k})a(\mathbf{k}).
+\]
+
+由题设对易关系，对任意实函数 $f$，
+\[
+\begin{aligned}
+\left[\int \dd\widetilde k\,f(\mathbf{k})a^\dagger_{\mathbf{k}}a_{\mathbf{k}},a_{\mathbf{q}}\right]
+&=-\int \dd\widetilde k\,f(\mathbf{k})(2\pi)^3 2\omega_{\mathbf{k}}\delta^3(\mathbf{k}-\mathbf{q})a_{\mathbf{k}}\\
+&=-f(\mathbf{q})a_{\mathbf{q}}.
+\end{aligned}
+\]
+取厄米共轭后再利用对易子的反对称性，即有产生算符的对应公式。分别令 $f=\omega_{\mathbf{k}}$ 和 $f=k^i$，得到
+\[
+\boxed{\begin{gathered}
+[H,a_{\mathbf{q}}]=-\omega_{\mathbf{q}}a_{\mathbf{q}},\qquad
+[H,a^\dagger_{\mathbf{q}}]=\omega_{\mathbf{q}}a^\dagger_{\mathbf{q}},\\
+[P^i,a_{\mathbf{q}}]=-q^i a_{\mathbf{q}},\qquad
+[P^i,a^\dagger_{\mathbf{q}}]=q^i a^\dagger_{\mathbf{q}}.
+\end{gathered}}
+\]
+\item 由 $H\ket{0}=0$、$\mathbf{P}\ket{0}=0$，单粒子态 $\ket{\mathbf{q}}=a^\dagger_{\mathbf{q}}\ket{0}$ 满足
+\[
+\boxed{H\ket{\mathbf{q}}=\omega_{\mathbf{q}}\ket{\mathbf{q}},\qquad
+\mathbf{P}\ket{\mathbf{q}}=\mathbf{q}\ket{\mathbf{q}}.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在四矢量基 $e_0,e_1,e_2,e_3$ 上定义矩阵单位
+$(E_{\mu\nu})^\rho{}_{\sigma}=\delta^\rho_\mu\delta_{\nu\sigma}$。
+绕 $z$ 轴的主动转动及沿 $+z$ 方向的主动推动，其实生成元分别为
+\[
+J_z=E_{21}-E_{12},\qquad K_z=E_{03}+E_{30}.
+\]
+\begin{enumerate}
+\item 将 $J_z$ 指数化，求转角为 $\theta$ 的有限转动。
+\item 将 $K_z$ 指数化，求快度为 $\zeta$ 的有限推动，并说明快度与静止物体变换后速度的关系。
+\item 验证两矩阵均保持四矢量内积。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $J_z$ 只作用于 $(1,2)$ 平面，满足
+\[
+J_z^2=-(E_{11}+E_{22}),\qquad J_z^3=-J_z.
+\]
+在指数级数中分别合并奇次幂与非零偶次幂，得到
+\[
+\boxed{\ee^{\theta J_z}=I+(\sin\theta)J_z+(1-\cos\theta)J_z^2
+=\begin{pmatrix}
+1&0&0&0\\
+0&\cos\theta&-\sin\theta&0\\
+0&\sin\theta&\cos\theta&0\\
+0&0&0&1
+\end{pmatrix}}.
+\]
+\item $K_z$ 只作用于 $(0,3)$ 平面，满足
+\[
+K_z^2=E_{00}+E_{33},\qquad K_z^3=K_z.
+\]
+因此指数的奇偶次幂分别生成双曲正弦和双曲余弦：
+\[
+\boxed{\ee^{\zeta K_z}=I+(\sinh\zeta)K_z+(\cosh\zeta-1)K_z^2
+=\begin{pmatrix}
+\cosh\zeta&0&0&\sinh\zeta\\
+0&1&0&0\\
+0&0&1&0\\
+\sinh\zeta&0&0&\cosh\zeta
+\end{pmatrix}}.
+\]
+静止四动量 $(m,0,0,0)$ 变为 $(m\cosh\zeta,0,0,m\sinh\zeta)$，故
+$v_z=p^3/p^0=\tanh\zeta$。
+\item 矩阵单位相乘给出
+\[
+\begin{aligned}
+\eta J_z&=-J_z,&J_z^{\mathsf T}\eta&=J_z,\\
+\eta K_z&=E_{03}-E_{30},&K_z^{\mathsf T}\eta&=-E_{03}+E_{30}.
+\end{aligned}
+\]
+所以 $J_z^{\mathsf T}\eta+\eta J_z=0$、
+$K_z^{\mathsf T}\eta+\eta K_z=0$。对其中任一生成元 $X$，
+\[
+\frac{\dd}{\dd u}\left(\ee^{uX^{\mathsf T}}\eta\ee^{uX}\right)
+=\ee^{uX^{\mathsf T}}(X^{\mathsf T}\eta+\eta X)\ee^{uX}=0.
+\]
+初值为 $\eta$，所以 $\Lambda^{\mathsf T}\eta\Lambda=\eta$，两有限变换均保持内积。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的自由玻色场中，$H$ 为哈密顿算符，$a^\dagger(\mathbf{k})$ 为三动量 $\mathbf{k}$ 的产生算符，单粒子能量记为 $\omega_{\mathbf{k}}$，满足
+\[
+[H,a^\dagger(\mathbf{k})]=\omega_{\mathbf{k}}a^\dagger(\mathbf{k}),
+\qquad \omega_{\mathbf{k}}=\sqrt{\mathbf{k}^2+m^2}.
+\]
+真空满足 $H\ket{0}=E_0\ket{0}$。设 $n$ 为非负整数，证明 $\prod_{j=1}^n a^\dagger(\mathbf{k}_j)\ket{0}$ 是广义能量本征态，并求其本征值。
+\begin{solution}
+由 $[A,BC]=[A,B]C+B[A,C]$ 及题给交换子归纳得到
+\[
+\left[H,\prod_{j=1}^n a^\dagger(\mathbf{k}_j)\right]
+=\sum_{r=1}^n\left(\prod_{j<r}a^\dagger(\mathbf{k}_j)\right)
+\omega_{\mathbf{k}_r}a^\dagger(\mathbf{k}_r)
+\left(\prod_{j>r}a^\dagger(\mathbf{k}_j)\right).
+\]
+每项中的频率是数，故上式等于 $\left(\sum_j\omega_{\mathbf{k}_j}\right)\prod_j a^\dagger(\mathbf{k}_j)$。于是
+\[
+H\prod_{j=1}^n a^\dagger(\mathbf{k}_j)\ket{0}
+=\left(E_0+\sum_{j=1}^n\omega_{\mathbf{k}_j}\right)
+\prod_{j=1}^n a^\dagger(\mathbf{k}_j)\ket{0}.
+\]
+当 $n=0$ 时乘积是单位算符，求和是零，结果还原为真空能量 $E_0$。
+\end{solution}
+\end{question}
+
+\begin{question}
+以 $x=(x^0,\mathbf{x})$ 表示四维时空坐标，$P^\mu$ 表示总四动量算符，$a$ 标记场分量。一般量子场具有平移协变性 $\phi_a(x)=\ee^{\ii P\cdot x}\phi_a(0)\ee^{-\ii P\cdot x}$，其中 $P^0=H$ 为哈密顿量，$k\in\mathbb{R}^4$ 为 Fourier 变换变量。若 $\ket{\Psi}$ 为能量、动量本征态，求 $\widetilde\phi_a(k)\ket{\Psi}$ 非零时的广义能量与动量本征值，其中 $\widetilde\phi_a(k)=\int \dd^4x\,\ee^{+\ii{}k\cdot x}\phi_a(x)$。
+\begin{solution}
+由 $\partial_0\phi_a=\ii[H,\phi_a]$、$\partial_i\phi_a=-\ii[P^i,\phi_a]$，在时空积分中分部积分（作为算符值分布的 Fourier 变换），得到
+\begin{align*}
+[H,\widetilde\phi_a(k)]&=\int \dd^4x\,\ee^{+\ii{}kx}(-\ii\partial_0\phi_a)
+=\ii\int \dd^4x\,(\partial_0\ee^{+\ii{}kx})\phi_a=-k^0\widetilde\phi_a(k),\\
+[P^i,\widetilde\phi_a(k)]&=\int \dd^4x\,\ee^{+\ii{}kx}(\ii\partial_i\phi_a)
+=-\ii\int \dd^4x\,(\partial_i\ee^{+\ii{}kx})\phi_a=-k^i\widetilde\phi_a(k).
+\end{align*}
+其中 $kx=k^0x^0-\mathbf{k}\cdot\mathbf{x}$，故 $\partial_0\ee^{+\ii{}kx}=\ii k^0\ee^{+\ii{}kx}$、$\partial_i\ee^{+\ii{}kx}=-\ii k^i\ee^{+\ii{}kx}$。若 $H\ket{\Psi}=E\ket{\Psi}$、$\mathbf{P}\ket{\Psi}=\mathbf{p}\ket{\Psi}$，则
+\[
+H\widetilde\phi_a(k)\ket{\Psi}=(E-k^0)\widetilde\phi_a(k)\ket{\Psi},\quad
+\mathbf{P}\widetilde\phi_a(k)\ket{\Psi}=(\mathbf{p}-\mathbf{k})\widetilde\phi_a(k)\ket{\Psi}.
+\]
+所得态非零时，其广义能量、动量本征值即为 $E-k^0$、$\mathbf{p}-\mathbf{k}$。
+\end{solution}
+\end{question}
+
+\begin{question}
+四维自由实 Klein--Gordon 场 $\phi(x)$ 的质量为 $m>0$；$x,y$ 为时空点，点号表示时间导数，$\delta^3$ 为积分归一的三维狄拉克分布。场满足
+$[\phi(t,\mathbf{x}),\dot\phi(t,\mathbf{y})]=\ii\delta^3(\mathbf{x}-\mathbf{y})$。
+定义对易函数 $C(x-y)=[\phi(x),\phi(y)]$，省略乘在右端的单位算符。记
+$z=x-y$、$t=z^0$、$r=|\mathbf{z}|$、$\sigma=t^2-r^2$。
+\begin{enumerate}
+\item 从场的模式展开求 $C(t,r)$ 的积分式与分布闭式，并核对等时初值。
+\item 证明空间样分离时 $C=0$。
+\item 在时间样区令 $\tau=\sqrt\sigma$，求 $m\tau\ll1$ 与 $m\tau\gg1$ 的渐近式。
+\item 写出未来光锥上的奇性，确定其中 $t^\alpha\delta(r-t)$ 的指数 $\alpha$，并解释其球面波几何因子。
+\item 确定场的质量量纲。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\omega_p=\sqrt{\mathbf{p}^2+m^2}$。正则归一化的模式展开与对易关系给出
+\[
+C(z)=\int\frac{\dd^3\mathbf{p}}{(2\pi)^3 2\omega_p}
+\left(\ee^{-\ii\omega_pt+\ii\mathbf{p}\cdot\mathbf{z}}
+-\ee^{\ii\omega_pt-\ii\mathbf{p}\cdot\mathbf{z}}\right).
+\]
+第二项作 $\mathbf{p}\mapsto-\mathbf{p}$，再作角积分，得到
+\[
+C(t,r)=-\frac{\ii}{2\pi^2r}
+\int_0^\infty\frac{p\,\dd p}{\sqrt{p^2+m^2}}
+\sin(pr)\sin\!\left(t\sqrt{p^2+m^2}\right).
+\]
+积分以分布理解，例如先插入 $\ee^{-\epsilon\omega_p}$ 再取 $\epsilon\downarrow0$。
+它满足 $(\square+m^2)C=0$，并直接给出
+\[
+C(0,\mathbf{z})=0,\qquad
+\partial_tC(0,\mathbf{z})=-\ii\delta^3(\mathbf{z}).
+\]
+这两个初值唯一确定相应的 Klein--Gordon 解。
+
+为求分布闭式，定义 $G_{\mathrm{ret}}(z)=\ii\theta(t)C(z)$，则
+$(\square+m^2)G_{\mathrm{ret}}=\delta^4(z)$。
+先在 $m=0$ 时利用分布恒等式
+\[
+\int_0^\infty\sin(pr)\sin(pt)\dd p
+=\frac{\pi}{2}[\delta(r-t)-\delta(r+t)],
+\]
+它由 $2\sin(pr)\sin(pt)=\cos p(r-t)-\cos p(r+t)$ 的 Fourier 积分得到。
+在 $t>0,r\ge0$ 上，因而有
+\[
+G_0(z)=\frac{\delta(t-r)}{4\pi r}
+=\frac{\theta(t)}{2\pi}\delta(\sigma).
+\]
+将有质量解写成
+\[
+G_{\mathrm{ret}}=G_0+\theta(t)\theta(\sigma)V(\sigma).
+\]
+对只依赖 $\sigma$ 的函数，$\square V=4\sigma V''+8V'$。
+利用 $\sigma\delta'(\sigma)=-\delta(\sigma)$，光锥内部及光锥上的系数分别要求
+\[
+4\sigma V''+8V'+m^2V=0,\qquad
+4V(0)+\frac{m^2}{2\pi}=0.
+\]
+改用 $\tau=\sqrt\sigma$，常微分方程成为
+$V_{\tau\tau}+3V_\tau/\tau+m^2V=0$。
+令 $V=F(\tau)/\tau$，则方程化为
+$F''+F'/\tau+(m^2-1/\tau^2)F=0$。
+取 $w=m\tau$ 后，这是 $w^2F_{ww}+wF_w+(w^2-1)F=0$，即一阶 Bessel 方程。
+两个独立解为 $J_1(w)$、$Y_1(w)$；后者在 $w=0$ 按 $w^{-1}$ 发散，不能使 $V$ 有限。
+由 $J_1(w)=w/2+O(w^3)$ 及 $V(0)=-m^2/(8\pi)$，确定
+\[
+V(\sigma)=-\frac{m}{4\pi\sqrt\sigma}J_1(m\sqrt\sigma).
+\]
+因 $C(-t,r)=-C(t,r)$，最终得到
+\[
+\boxed{C(z)=\ii\sgn(t)
+\left[\frac{m\,\theta(\sigma)}{4\pi\sqrt\sigma}J_1(m\sqrt\sigma)
+-\frac{\delta(\sigma)}{2\pi}\right]}.
+\]
+
+\item 当 $\sigma<0$ 时，上式的两个分布均无支撑，故 $\boxed{C(z)=0}$。
+
+\item 严格时间样区内没有光锥的 $\delta$ 项。
+由 $J_1(w)=w/2-w^3/16+O(w^5)$，短固有时有
+\[
+\boxed{C(z)=\ii\sgn(t)
+\left[\frac{m^2}{8\pi}-\frac{m^4\tau^2}{64\pi}
++O(m^6\tau^4)\right]},\qquad 0<m\tau\ll1.
+\]
+长固有时利用 $J_1$ 的渐近式
+$J_1(w)=\sqrt{2/(\pi w)}[\cos(w-3\pi/4)+O(w^{-1})]$，得到
+\[
+\boxed{C(z)=\frac{\ii\sgn(t)}{4\pi}
+\sqrt{\frac{2m}{\pi\tau^3}}
+\left[\cos(m\tau-3\pi/4)+O((m\tau)^{-1})\right]},\qquad m\tau\gg1.
+\]
+锥内尾部振荡，并按 $\tau^{-3/2}$ 衰减。
+
+\item 对 $t>0$，$\delta(t^2-r^2)=\delta(r-t)/(2t)$，所以奇异部分为
+\[
+\boxed{C_{\mathrm{sing}}(t,r)=-\frac{\ii}{4\pi t}\delta(r-t)},\qquad
+\boxed{\alpha=-1}.
+\]
+在光锥支撑上可将 $t$ 换成 $r$；这一 $1/r$ 因子与三维无质量波动算符的推迟基本解
+$G_0=\delta(t-r)/(4\pi r)$ 相同，反映球面波向外传播时的几何扩展。
+
+\item 质量壳测度 $\dd^3p/(2\omega_p)$ 的质量量纲为 $2$，指数无量纲，故
+$[C]=2$。因为 $C$ 由两个相同场的对易子组成，
+\[
+\boxed{[\phi]=1}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

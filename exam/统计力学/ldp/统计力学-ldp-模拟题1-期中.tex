@@ -1,0 +1,230 @@
+\heading{统计力学-ldp-模拟题1-期中}
+
+\begin{question}
+一个固定体积、粒子数的离散系统具有与温度无关的能级 $E_i$，$i$ 遍历微观状态，温度 $T>0$。定义 $\beta=1/(\kB T)$、$Z=\sum_i\ee^{-\beta E_i}<\infty$、正则概率 $q_i=\ee^{-\beta E_i}/Z$。假定所用能量矩有限，求和与温度求导可交换。
+\begin{enumerate}
+\item 设 $p_i\ge0$、$\sum_i p_i=1$。用 $\ln x\le x-1$ 证明 $D(p\Vert q)=\sum_i p_i\ln(p_i/q_i)\ge0$，写出等号条件。
+\item 定义 $U[p]=\sum_i p_iE_i$、$S[p]=-\kB \sum_i p_i\ln p_i$。证明 $U[p]-TS[p]$ 在 $p=q$ 时取得全局最小。
+\item 从概率的温度导数求能量方差与热容 $C_V$ 的关系，说明适用的固定量。
+\item 若所有能级增加同一个与温度无关的常数 $E_*$，分别求 $Z$、概率、内能、熵及热容的变化。
+\item 一个具有有限状态数的孤立系统只允许 $\Omega$ 个等能状态。证明这些状态等概率时熵最大，说明这个优化结论为何不自动证明实际动力学一定遍历全部状态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $p_i>0$ 用 $-\ln(q_i/p_i)\ge1-q_i/p_i$，乘 $p_i$ 后求和，得到
+\[
+D(p\Vert q)\ge\sum_{p_i>0}(p_i-q_i)\ge0.
+\]
+若有 $p_i=0$，其项按连续极限记零。等号要求无遗漏的正 $q_i$，且所有 $p_i=q_i$。
+\item 因 $\ln q_i=-\beta E_i-\ln Z$，
+\[
+\kB TD(p\Vert q)=U[p]-TS[p]+\kB T\ln Z.
+\]
+故最小值为 $-\kB T\ln Z$，唯一最小概率为正则分布。
+\item 直接对归一化权重求导，$\partial_\beta q_i=-(E_i-U)q_i$。于是
+\[
+\partial_\beta U=-\sum_iq_i(E_i-U)^2,
+\qquad C_V=\frac{\Var E}{\kB T^2}\ge0.
+\]
+这里体积、粒子数及哈密顿量的外参数均固定；能级若显含温度，须保留其额外导数。
+\item $Z'=\ee^{-\beta E_*}Z$，故 $q_i'=q_i$、$U'=U+E_*$。熵只依概率，所以 $S'=S$；$E_*$ 不随温度变化，故 $C_V'=C_V$。
+\item 取均匀概率 $q_i=1/\Omega$，同一不等式给出 $S[p]\le \kB \ln\Omega$，等号要求 $p_i=1/\Omega$。这是给定可达集合后的概率优化；若动力学还保有额外积分量或相空间互不连通，实际轨迹未必访问全部等能状态，必须另行讨论可达性。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+面积为 $A>0$ 的二维周期盒内有 $N\ge3$ 个质量为 $m>0$、不可分辨且无内部简并的经典理想粒子。系统孤立，总动能为 $E>0$。以相空间体积
+\[
+\Phi_N(E)=\frac{1}{N!h^{2N}}\int_{\sum_{i=1}^N|\mathbf{p}_i|^2/(2m)\le E}
+\prod_{i=1}^N\dd^2p_i\,\dd^2r_i
+\]
+定义熵 $S=\kB \ln\Phi_N$；位置 $\mathbf{r}_i$ 遍历盒内。单粒子动量分布则在等能面上取均匀微正则测度。
+\begin{enumerate}
+\item 计算 $\Phi_N$，说明两个不同来源的阶乘，求此熵定义下的温度及二维压强 $P$。
+\item 求单粒子动量的精确概率密度 $f(\mathbf{p})$，显式验证归一化，求其动能均值和方差。
+\item 令 $N,E\to\infty$ 而 $E/N=\kB T$ 固定，求 $f$ 的极限；比较有限 $N$ 动能方差与正则值，解释差异来源。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $2N$ 维半径 $R$ 的球体积为 $\pi^N R^{2N}/N!$。取 $R=\sqrt{2mE}$，得到
+\[
+\Phi_N(E)=\frac{A^N(2\pi mE)^N}{(N!)^2h^{2N}}.
+\]
+外面的 $N!$ 消去相同粒子的排列重复；球体积的 $N!$ 来自动量空间几何。由 $T^{-1}=(\partial_E S)_{A,N}$、$P/T=(\partial_A S)_{E,N}$，
+\[
+E=N\kB T,\qquad PA=N\kB T.
+\]
+$P$ 的单位为力每长度，因为其共轭变量是面积。
+\item 剩余 $N-1$ 粒子的等能面态密度正比于 $(E-\epsilon)^{N-2}$，其中 $\epsilon=|\mathbf{p}|^2/(2m)$。用 $\dd^2p=2\pi m\dd\epsilon$ 固定常数，得
+\[
+f(\mathbf{p})=\frac{N-1}{2\pi mE}
+\left(1-\frac{|\mathbf{p}|^2}{2mE}\right)^{N-2}
+\mathbf{1}_{\{|\mathbf{p}|^2\le2mE\}}.
+\]
+这里指示函数在指定区域为 $1$，其余为 $0$。令 $u=\epsilon/E$，归一化为 $(N-1)\int_0^1(1-u)^{N-2}\dd u=1$。分部积分给出
+\[
+\langle\epsilon\rangle=\frac{E}{N},\qquad
+\langle\epsilon^2\rangle=\frac{2E^2}{N(N+1)},\qquad
+\Var\epsilon=\frac{E^2(N-1)}{N^2(N+1)}.
+\]
+\item 固定有限 $\epsilon$，$(N-2)\ln(1-\epsilon/E)\to-\epsilon/(\kB T)$，且前因子趋于 $(2\pi m\kB T)^{-1}$。所以
+\[
+f(\mathbf{p})\longrightarrow\frac{\ee^{-|\mathbf{p}|^2/(2m\kB T)}}{2\pi m\kB T}.
+\]
+正则动能服从均值为 $\kB T$ 的指数分布，其方差为 $(\kB T)^2$；有限孤立系统的方差为这个值乘 $(N-1)/(N+1)$。总能量固定使单个粒子不能独立地取任意高能量，限制随热库变大而消失。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个质量为 $m>0$ 的一维经典振子与温度 $T>0$ 的热库平衡，坐标和动量为 $(q_1,q_2,p_1,p_2)\in\mathbb{R}^4$。哈密顿量为
+\[
+H=\frac{p_1^2+p_2^2}{2m}+\frac{\kappa}{2}(q_1^2+q_2^2)+c q_1q_2,
+\]
+其中 $\kappa>0$、$c$ 的单位均为 $\mathrm{N/m}$。每个正则自由度的相空间单元为 $h$。
+\begin{enumerate}
+\item 构造正则的对称、反对称坐标，给出雅可比与归一化存在的全部参数范围，求配分函数。
+\item 求内能、热容以及 $\langle q_1^2\rangle$、$\langle q_1q_2\rangle$；解释 $c\uparrow\kappa$ 时的发散。
+\item 若改为严格约束 $q_1+q_2=0$，并同时消去对应的共轭动量，求约束系统的配分函数与内能。比较它与保持 $\kappa-c$ 固定、令 $\kappa+c\to\infty$ 的无约束经典模型，说明量子冻结所需的能标条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $q_\pm=(q_1\pm q_2)/\sqrt2$、$p_\pm=(p_1\pm p_2)/\sqrt2$。两个正交变换的绝对行列式均为 $1$，且 $\sum_i p_i\dd q_i=p_+\dd q_++p_-\dd q_-$，所以变换正则、相空间雅可比为 $1$。哈密顿量成为两独立模式，刚度为 $\kappa\pm c$。高斯位置积分收敛当且仅当 $|c|<\kappa$，其角频率为 $\omega_\pm=\sqrt{(\kappa\pm c)/m}$。因此
+\[
+Z=\prod_{s=\pm}\frac{1}{h}\int_{\mathbb{R}^2}
+\ee^{-\beta[p_s^2/(2m)+m\omega_s^2q_s^2/2]}\dd p_s\dd q_s
+=\frac{(\kB T)^2}{\hbar^2\omega_+\omega_-},
+\quad\beta=(\kB T)^{-1}.
+\]
+若某刚度为零，相应位置积分无穷；若为负，能量无下界。
+\item $Z\propto T^2$，故 $U=2\kB T$、$C=2\kB$。高斯积分的二阶矩为 $\langle q_\pm^2\rangle=\kB T/(\kappa\pm c)$，两个模式的交叉矩为零。逆变换给出
+\[
+\langle q_1^2\rangle=\frac{\kappa \kB T}{\kappa^2-c^2},
+\qquad \langle q_1q_2\rangle=-\frac{c \kB T}{\kappa^2-c^2}.
+\]
+当 $c\uparrow\kappa$，反对称模式失去回复力；发散的是其位移涨落，不是有限温度下的平均能量。
+\item 约束相空间只保留 $(q_-,p_-)$，其归一化条件为 $\kappa-c>0$；若 $\kappa-c=0$，位置积分发散，若 $\kappa-c<0$，保留模式的能量无下界。已消去的对称模式不再要求 $\kappa+c>0$。在收敛区域内，$Z_{\mathrm{con}}=\kB T/(\hbar\omega_-)$、$U_{\mathrm{con}}=\kB T$。无约束经典模型中，对称模式不论多硬仍有 $\kB T$ 的平均能量，故其极限不等于删除该自由度。真实量子振子在 $\kB T\ll\hbar\omega_+$ 时热激发冻结；若同时有 $\hbar\omega_-\ll \kB T$，去掉固定零点能后，才得到一个经典活动模式的热能。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+温度为 $T>0$ 的圆柱盒长 $L$、截面积 $\mathcal{A}$。一个位于 $0<x\le L$ 的无质量半透膜允许组分 A 通过，将 $N_B>0$ 个组分 B 粒子限制在左侧；A 的总数为 $N_A$。两种组分均为经典理想气体，质量为 $m_A,m_B>0$。膜与弹簧相连，势能为 $K(x-x_0)^2/2$，$K>0$、$0<x_0<L$。壁面限制膜不能越过 $x=L$，忽略膜的平动配分因子。定义 $\lambda_j=h/\sqrt{2\pi m_j\kB T}$，$j=A,B$。
+\begin{enumerate}
+\item 固定膜位置，求气体与弹簧的配分函数，推出膜两侧 A 的密度关系及净渗透压。
+\item 求膜的平衡位置并讨论内部平衡、接触右壁两个分支；用自由能二阶导数判断内部平衡稳定性。
+\item 在膜离两壁足够远且涨落较小时，求其位置方差。取无量纲参数
+\[
+x_0/L=0.4,\qquad N_B\kB T/(KL^2)=0.1,
+\]
+求平衡位置比值，并给出高斯涨落近似的定量条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item A 可遍历整个盒，B 只能遍历左侧，故
+\[
+Z(x)=\frac{(\mathcal{A}L/\lambda_A^3)^{N_A}}{N_A!}
+\frac{(\mathcal{A}x/\lambda_B^3)^{N_B}}{N_B!}
+\ee^{-K(x-x_0)^2/(2\kB T)}.
+\]
+A 的单粒子位置均匀，所以两侧的 A 密度都为 $N_A/(\mathcal{A}L)$。其压强相消，净压差为 $\Delta P=N_B\kB T/(\mathcal{A}x)$。
+\item 与 $x$ 有关的自由能为 $F(x)=K(x-x_0)^2/2-N_B\kB T\ln(x/L)+F_0$，其中 $F_0$ 与 $x$ 无关。因此
+\[
+F'(x)=K(x-x_0)-\frac{N_B\kB T}{x},\qquad
+F''(x)=K+\frac{N_B\kB T}{x^2}>0.
+\]
+唯一正驻点为 $x_*=[x_0+\sqrt{x_0^2+4N_B\kB T/K}]/2$。
+若 $N_B\kB T<KL(L-x_0)$，平衡为内部的 $x_*$；达到或超过该值时，允许区间上的最小值在 $x=L$，右壁承担剩余向右力。负根不在定义域。
+\item 以 $x_*$ 展开 $F=F(x_*)+F''(x_*)(x-x_*)^2/2+\cdots$，归一化高斯积分给出
+\[
+\Var x=\frac{\kB T}{K+N_B\kB T/x_*^2}.
+\]
+给定参数使 $x_*/L=(0.4+\sqrt{0.56})/2=0.574$。若 $\sigma_x$ 为方差平方根，须有 $\sigma_x\ll\min(x_*,L-x_*)$；再要求 $|F'''(x_*)|\sigma_x/F''(x_*)\ll1$，其中 $F'''=-2N_B\kB T/x^3$。这些条件排除了靠壁截断和显著非高斯涨落。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$N$ 个固定编号、彼此独立的异核线性刚性转子与温度 $T>0$ 的热库平衡。每个转子的转动惯量为 $I>0$，能级 $\epsilon_\ell=B\ell(\ell+1)$，$B=\hbar^2/(2I)$，简并度 $2\ell+1$，$\ell=0,1,2,\ldots$。忽略振动和电子激发，令 $x=B/(\kB T)$。
+\begin{enumerate}
+\item 给出配分函数及内能、热容的收敛求和表达式，显式体现热容非负。
+\item 在 $x\gg1$ 保留最低热激发，求内能和热容的首项，说明为什么不能用经典均分值。
+\item 在 $x\ll1$ 推导单转子配分函数 $q=x^{-1}+1/3+x/15+O(x^2)$，再求热容的首个量子修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $a_\ell=\ell(\ell+1)$，$w_\ell=(2\ell+1)\ee^{-xa_\ell}/q$，则
+\[
+q=\sum_{\ell=0}^\infty(2\ell+1)\ee^{-xa_\ell},\quad
+Z=q^N,\quad U=NB\sum_\ell w_\ell a_\ell,
+\quad C=N\kB x^2(\langle a^2\rangle-\langle a\rangle^2)\ge0.
+\]
+每个 $x>0$ 时高能项按高斯量级衰减，故这些求和及温度导数收敛。
+\item $\ell=0,1$ 的能量分别为 $0,2B$，简并度为 $1,3$。因此 $q=1+3\ee^{-2x}+O(\ee^{-6x})$，且
+\[
+U=6NB\ee^{-2x}[1+O(\ee^{-2x})],\qquad
+C=12N\kB x^2\ee^{-2x}[1+O(\ee^{-2x})].
+\]
+温度远低于能隙 $2B/\kB$ 时，热激发概率指数小；连续角动量积分所需的密集占据条件不成立。
+\item 取 $g(t)=(2t+1)\ee^{-xt(t+1)}$。令 $u=t(t+1)$，得到 $\int_0^\infty g(t)\dd t=1/x$。直接求导给出
+\[
+g(0)=1,\quad g'(0)=2-x,\quad g'''(0)=-12x+12x^2-x^3.
+\]
+更高奇导数从 $x^2$ 起。代入欧拉–麦克劳林展开 $q=\int_0^\infty g(t)\dd t+g(0)/2-g'(0)/12+g'''(0)/720+\cdots$，得
+\[
+q=\frac{1}{x}+\frac{1}{2}-\frac{2-x}{12}-\frac{x}{60}+O(x^2)
+=\frac{1}{x}+\frac{1}{3}+\frac{x}{15}+O(x^2).
+\]
+于是 $\ln q=-\ln x+x/3+x^2/90+O(x^3)$。用 $U=-NB\partial_x\ln q$，
+\[
+U=N\kB T\left[1-\frac{x}{3}-\frac{x^2}{45}+O(x^3)\right],
+\qquad C=N\kB \left[1+\frac{x^2}{45}+O(x^3)\right].
+\]
+经典极限每个转子有两个二次型角动量自由度，热容趋于 $N\kB$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个固定体积的热体 A、B 的热容分别为 $C_A(T)=\alpha T$、$C_B(T)=\gamma T^3$，其中 $\alpha>0$、$\gamma>0$ 的单位分别为 $\mathrm{J\,K^{-2}}$、$\mathrm{J\,K^{-4}}$。初温为 $T_A>T_B>0$；模型在所有涉及的正温区有效，能量参考分别取 $U_A=\alpha T^2/2$、$U_B=\gamma T^4/4$。
+\begin{enumerate}
+\item 两热体直接接触并对外绝热，求最终共同温度和总熵变，并证明熵增的符号。
+\item 若改用可逆循环热机在两热体之间工作，直至温差消失，给出最终温度的唯一确定方程和最大输出功；比较它与直接接触末温的大小。
+\item 在直接接触平衡附近，设由 B 向 A 转移小能量 $\delta E$，总能量严格固定。展开总熵至二阶，求平衡能量交换的高斯方差及两体能量的协方差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记初始总能量 $E_0=\alpha T_A^2/2+\gamma T_B^4/4$。若末温为 $T_f$，令 $y=T_f^2>0$，能量守恒给出 $\gamma y^2+2\alpha y-4E_0=0$。唯一正根为
+\[
+T_f=\left[\frac{\sqrt{\alpha^2+4\gamma E_0}-\alpha}{\gamma}\right]^{1/2}.
+\]
+熵差由 $\dd S=C(T)\dd T/T$ 积分得
+\[
+\Delta S=\alpha(T_f-T_A)+\frac{\gamma}{3}(T_f^3-T_B^3).
+\]
+在实际热交换中，一小份热量 $\delta Q>0$ 从高温体流向低温体，总熵变为 $\delta Q(1/T_{\mathrm{cold}}-1/T_{\mathrm{hot}})>0$，直到同温。积分证明给定初温不同时 $\Delta S>0$。
+\item 可逆热机的循环熵变为零，故末温 $T_r$ 唯一满足
+\[
+\alpha T_r+\frac{\gamma}{3}T_r^3=\alpha T_A+\frac{\gamma}{3}T_B^3.
+\]
+左侧导数为 $\alpha+\gamma T_r^2>0$，且 $T_B<T_r<T_A$。最大输出功为
+\[
+W_{\max}=E_0-\frac{\alpha}{2}T_r^2-\frac{\gamma}{4}T_r^4.
+\]
+任何不可逆过程的末态总熵不小于初态；共同温度下熵、内能都随温度严格增加，所以可逆过程使末能量最小，输出功最大。直接接触的熵严格增加，因此 $T_f>T_r$，并有 $W_{\max}>0$。
+\item 在 $T_f$ 处 $\partial_E S=1/T_f$、$\partial_E^2S=-1/(T_f^2C)$。两体的一次项相消，故
+\[
+S_{\mathrm{tot}}(\delta E)-S_{\mathrm{tot}}(0)
+=-\frac{(\delta E)^2}{2T_f^2}\left(\frac{1}{C_A(T_f)}+\frac{1}{C_B(T_f)}\right)+\cdots.
+\]
+概率正比于 $\exp(S_{\mathrm{tot}}/\kB)$，于是
+\[
+\langle(\delta E)^2\rangle
+=\kB T_f^2\frac{C_A(T_f)C_B(T_f)}{C_A(T_f)+C_B(T_f)},
+\quad\Cov(E_A,E_B)=-\langle(\delta E)^2\rangle.
+\]
+该局部高斯近似要求典型能量涨落远小于改变热容或温度所需的能量尺度。
+\end{enumerate}
+\end{solution}
+\end{question}

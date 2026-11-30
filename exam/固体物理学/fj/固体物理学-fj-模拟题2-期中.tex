@@ -1,0 +1,92 @@
+\heading{固体物理学-fj-模拟题2-期中}
+
+\begin{question}
+二维单谷电子由 $H=\hbar(v_xk_x\sigma_x+v_yk_y\sigma_y)$ 描述，$v_x,v_y>0$。总简并度为整数 $g$，零温化学势 $\mu>0$，导带载流子面密度为 $n$。
+其中 $\sigma_x,\sigma_y$ 为作用于两分量轨道基的 $2\times2$ Pauli 矩阵；这一轨道指标不计入真实自旋简并。
+\begin{enumerate}
+\item 求每面积态密度、$n(\mu)$ 与费米椭圆面积。
+\item 在常数弛豫时间 $\tau>0$ 下，由 $\sigma_{ij}=ge^2\tau\int\dd^2k\,v_i^{\mathrm{gr}}v_j^{\mathrm{gr}}\delta(\varepsilon_k-\mu)/(2\pi)^2$ 求电导张量；$v_i^{\mathrm{gr}}=\hbar^{-1}\partial_{k_i}\varepsilon_k$。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 令 $p_x=v_xk_x,p_y=v_yk_y$，Jacobian 为 $1/(v_xv_y)$。半径 $p=\mu/\hbar$ 内的态数给
+\[
+n=\frac{g\mu^2}{4\pi\hbar^2v_xv_y},\quad
+D(\mu)=\frac{g\mu}{2\pi\hbar^2v_xv_y},\quad
+A_{\mathrm{F}}=\frac{\pi\mu^2}{\hbar^2v_xv_y}.
+\]
+\item 以 $p_x=p\cos\phi,p_y=p\sin\phi$ 参数化，群速度为 $(v_x\cos\phi,v_y\sin\phi)$。径向积分 $\int_0^\infty p\delta(\hbar p-\mu)\dd p=\mu/\hbar^2$，角积分分别为 $\pi,\pi,0$，因此
+\[
+\sigma_{xx}=\frac{ge^2\tau\mu}{4\pi\hbar^2}\frac{v_x}{v_y},\quad
+\sigma_{yy}=\frac{ge^2\tau\mu}{4\pi\hbar^2}\frac{v_y}{v_x},\quad \sigma_{xy}=0.
+\]
+
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+二维两带能量为 $E_\pm(k)=\pm\sqrt{\Delta^2+\hbar^2v^2k^2}$，$\Delta>0$、$v>0$。零温化学势位于带隙内，价带满、导带空。扰动波矢为 $\mathbf{q}=q\hat{\mathbf{x}}$，频率为角频率 $\omega>0$，扰动在轨道空间正比于单位阵；哈密顿量为 $\hbar v(k_x\sigma_x+k_y\sigma_y)+\Delta\sigma_z$。
+其中 $\sigma_x,\sigma_y,\sigma_z$ 为作用于两分量轨道基的 $2\times2$ Pauli 矩阵；这一轨道指标不计入真实自旋简并。
+\begin{enumerate}
+\item 求带间连续谱的阈值 $\omega_{\mathrm{th}}(q)$，用凸性或极值条件证明最小值位置。
+\item 求阈值处初末旋量重叠的模方，解释 $q\to0$ 时连续谱位置与密度谱权重为何须区分。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 能量转移为 $R(\mathbf{k})+R(\mathbf{k}+\mathbf{q})$，其中 $R=\sqrt{\Delta^2+\hbar^2v^2k^2}$。其 Hessian 的径向、切向本征值为 $\hbar^2v^2\Delta^2/R^3$ 与 $\hbar^2v^2/R$，均正，所以函数严格凸。关于 $\mathbf{k}=-\mathbf{q}/2$ 对称，唯一最小值在该点，故
+\[
+\hbar\omega_{\mathrm{th}}(q)=2\sqrt{\Delta^2+\hbar^2v^2q^2/4}.
+\]
+阈值以上可通过增大动量连续达到任意更高能量，连续区闭包为 $\omega\ge\omega_{\mathrm{th}}$。
+\item 对两能级投影 $P_s=(I+s\hat{\mathbf{d}}\cdot\boldsymbol{\sigma})/2$，其中 $\mathbf{d}=(\hbar vk_x,\hbar vk_y,\Delta)$，有
+$|\braket{u_+(\mathbf{p})}{u_-(\mathbf{k})}|^2=\Tr(P_+(\mathbf{p})P_-(\mathbf{k}))=[1-\hat{\mathbf{d}}_{p}\cdot\hat{\mathbf{d}}_{k}]/2$。阈值处 $\mathbf{p}=-\mathbf{k}=\mathbf{q}/2$，因此
+\[
+|\braket{u_+}{u_-}|^2
+=\frac{\hbar^2v^2q^2/4}{\Delta^2+\hbar^2v^2q^2/4}.
+\]
+$q\to0$ 时阈值趋于 $2\Delta/\hbar$，矩阵元却按 $q^2$ 消失。严格 $q=0$ 的密度算符是总粒子数，不能激发带间跃迁，所以不能把非零阈值误读成该点存在有限吸收。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+二维无序金属的片电导修正规定为
+\[
+\delta\sigma=-A\int_\tau^{\tau_\phi}\frac{\dd t}{t}
+\left(\frac{3}{2}\ee^{-t/\tau_{\mathrm{so}}}-\frac{1}{2}\right),\qquad
+A=\frac{e^2}{2\pi^2\hbar}>0.
+\]
+这里 $\tau$ 为弹性时间，$\tau_{\mathrm{so}}>0$ 为自旋--轨道散射时间，$D>0$ 为扩散系数，$L>\sqrt{D\tau}$ 为相干样品尺寸，相干时间取 $\tau_\phi=L^2/D$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 求 $\partial\sigma/\partial\ln L$，确定由局域化趋向反局域化的交叉长度及其可见条件。
+\item 若 $\tau\ll\tau_{\mathrm{so}}\ll\tau_\phi$，提取全部随 $L$ 增长的项，并说明零斜率尺度是否自动给出金属--绝缘体临界点。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 仅上限随 $L$ 变，$\dd\ln\tau_\phi/\dd\ln L=2$，故
+\[
+\frac{\partial\sigma}{\partial\ln L}=-2A\left(\frac{3}{2}\ee^{-L^2/(D\tau_{\mathrm{so}})}-\frac{1}{2}\right).
+\]
+零点满足 $\ee^{-L_*^2/(D\tau_{\mathrm{so}})}=1/3$，即 $L_*=\sqrt{D\tau_{\mathrm{so}}\ln3}$。它必须大于扩散下截止，要求 $\tau_{\mathrm{so}}\ln3>\tau$；若不满足，扩散区内已处在正斜率侧。小于 $L_*$ 时斜率负，大于时正。
+\item 指数项积分在 $\tau_\phi/\tau_{\mathrm{so}}\to\infty$ 时趋于与 $L$ 无关的常数，故
+\[
+\delta\sigma=A\ln\frac{L}{\sqrt{D\tau}}+\text{常数}+o(1).
+\]
+全部增长项就是所示对数项。零斜率仅表示一个固定样品的干涉通道交叉；此一阶表达式显含 $L/\sqrt{D\tau_{\mathrm{so}}}$，不构成仅依赖电导的完整标度函数，不能据此宣布金属--绝缘体临界电导。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一维二聚化链每胞有两个正交轨道 A、B，在位能为零，胞内跃迁 $-t_1$、从 B$_n$ 到 A$_{n+1}$ 的跃迁 $-t_2$，$t_1,t_2>0$。先考虑无限周期体，再考虑从 A$_1$ 开始的半无限链。
+\begin{enumerate}
+\item 求周期体能谱及带隙，给出隙闭合条件。
+\item 在半无限链中直接求零能的可归一化左边界态，给出存在条件、归一化常数和局域长度；胞长为 $a$。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 胞相位 Bloch 矩阵为
+\[
+H(k)=-\begin{pmatrix}0&t_1+t_2\ee^{-\ii ka}\\t_1+t_2\ee^{\ii ka}&0\end{pmatrix},\quad
+E_\pm=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos ka}.
+\]
+直接隙为 $2|t_1-t_2|$，在 $k=\pi/a$ 取得；仅 $t_1=t_2$ 时闭合。
+\item 零能方程为 $t_1B_n+t_2B_{n-1}=0$、$t_1A_n+t_2A_{n+1}=0$，且左端 $B_0=0$。第一式递推给所有 $B_n=0$，第二式给 $A_n=A_1(-t_1/t_2)^{n-1}$。平方和收敛当且仅当 $t_1<t_2$，此时
+\[
+A_1=\sqrt{1-(t_1/t_2)^2},\qquad
+\xi=\frac{a}{\ln(t_2/t_1)}.
+\]
+$t_1=t_2$ 时包络不衰减、不能归一化；$t_1>t_2$ 时递推增长。
+\end{enumerate}\end{solution}\end{question}

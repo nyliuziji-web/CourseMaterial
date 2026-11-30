@@ -1,0 +1,252 @@
+\heading{数据结构与算法A-common-模拟题1-期中}
+
+\begin{question}
+动态数组初始为空、容量为 $4$。追加元素时，若容量已满，先申请两倍容量的数组并复制原有元素，再写入新元素。一次元素复制或写入各计一次操作；容量申请本身计常数代价。
+\begin{enumerate}
+\item 连续追加 $9$ 个元素，列出各次扩容，并求元素复制与写入的总次数。
+\item 设共追加 $n\ge1$ 个元素，证明总成本为 $O(n)$，并区别单次最坏成本与平均每次成本。
+\item 若改为每次只增加 $4$ 个槽，推导追加 $n$ 个元素的最坏总成本量级。
+\item 加入末尾删除：删除后元素数降至容量的四分之一时，把容量减半，最小容量为 $4$。证明追加与删除交错时每次操作仍有常数均摊成本。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 第 $5$ 次追加前把容量从 $4$ 增至 $8$，复制 $4$ 个元素；第 $9$ 次追加前从 $8$ 增至 $16$，复制 $8$ 个元素。复制共 $12$ 次，写入共 $9$ 次，合计 $21$ 次。
+\item 若最终容量为 $C>4$，复制次数为 $4+8+\cdots+C/2=C-4$；最近一次扩容发生时元素数超过 $C/2$，故 $C<2n$。总次数 $n+C-4<3n$；$n\le4$ 时只需 $n$ 次写入。某次扩容要复制当前全部元素，单次最坏成本为 $\Theta(n)$，但 $n$ 次追加的总成本为 $\Theta(n)$，平均每次为 $\Theta(1)$。
+\item 令 $k=\lceil n/4\rceil-1$ 为扩容次数。复制量为 $4+8+\cdots+4k=2k(k+1)$，另有 $n$ 次写入。由于 $k=\Theta(n)$，总成本为 $\Theta(n^2)$。
+\item 记当前元素数为 $s$、容量为 $C$，定义非负势函数
+\[
+\Phi(s,C)=\begin{cases}2s-C,&s\ge C/2,\\C/2-s,&s<C/2.\end{cases}
+\]
+把某次实际成本 $c$ 与势的变化相加，定义均摊成本 $\widehat c=c+\Phi_{\mathrm{after}}-\Phi_{\mathrm{before}}$。不扩缩容时，$s$ 只变 $1$，势的增量至多 $2$，故 $\widehat c\le3$。
+扩容前 $s=C$，势为 $C$；扩容并追加后状态为 $(C+1,2C)$，势为 $2$，所以 $\widehat c=(C+1)+2-C=3$。
+缩容前元素数为 $C/4+1$，势为 $C/4-1$；删除并缩容后为 $(C/4,C/2)$，势为零，复制加删除成本为 $C/4+1$，故 $\widehat c=2$。容量已为 $4$ 时不再缩容，仍归入第一种情形。
+这里的 $c$ 只计元素复制、写入或删除。对 $m$ 次合法操作求和，势的中间项抵消，这部分总成本不超过 $3m+\Phi(0,4)=3m+2$。每次操作至多另作一次常数成本的容量申请，加入这部分后总成本仍为 $O(m)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+用两个栈 $I,O$ 实现先进先出队列。栈以 Python 列表表示，列表末端为栈顶；仅允许末端压栈、弹栈和判空。队列初始为空。
+\begin{enumerate}
+\item 依次执行入队 $a$、入队 $b$、出队、入队 $c$、入队 $d$、出队，写出输出及两栈的最终状态。
+\item 给出入队、出队的完整 Python 实现，空队列出队须抛出异常。
+\item 说明何时可以把 $I$ 中元素逐个弹出并压入 $O$，并证明算法保持队列次序。
+\item 用总成本或势函数证明任意 $m$ 次操作的总时间为 $O(m)$，并给出辅助空间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 首次出队时把 $I=[a,b]$ 倒入 $O=[b,a]$，弹出 $a$；后一次从 $O$ 弹出 $b$。最终输出为 $a,b$，$I=[c,d]$、$O=[]$，均按从栈底到栈顶书写。
+\Needspace{16\baselineskip}
+\item \begin{pycode}[samepage=true]
+class TwoStackQueue:
+    def __init__(self):
+        self.I, self.O = [], []
+
+    def enqueue(self, value):
+        self.I.append(value)
+
+    def dequeue(self):
+        if not self.O:
+            while self.I:
+                self.O.append(self.I.pop())
+        if not self.O:
+            raise IndexError("empty queue")
+        return self.O.pop()
+\end{pycode}
+\item 只有 $O$ 为空时才倒栈。不变量是：$O$ 从顶到底存放较早入队但未出队的元素，$I$ 从底到顶存放其后的元素。入队只增加最后一项；$O$ 非空时弹出的正是最早一项；$O$ 为空时倒置 $I$ 恰好把最早一项放到 $O$ 顶部。若向非空 $O$ 继续倒入新元素，新元素会遮住原来的队首，破坏不变量。
+\item 每个元素最多经历一次压入 $I$、一次弹出 $I$、一次压入 $O$ 和一次弹出 $O$，所以全部栈操作不超过 $4m$。按栈末端操作均摊 $O(1)$ 计，总时间为 $O(m)$。空间为 $O(n)$，其中 $n$ 是操作过程中队列的最大长度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单链表有限且无环，结点类为 \texttt{Node}，属性 \texttt{key} 存放可比较关键字、\texttt{next} 指向后继或 \texttt{None}。给定阈值 $c$，要求原地分成关键字小于 $c$ 与不小于 $c$ 两段，两段内部都保持原有相对次序；不得交换结点数据。
+\begin{enumerate}
+\item 对带标识的链表 $5_a,2_b,5_c,1_d,4_e$ 及阈值 $c=4$，写出结果。
+\item 给出返回新头指针的完整算法，只能使用常数个辅助指针。
+\item 给出循环不变量，证明结点不丢失、不重复且两段稳定。
+\item 说明为什么必须保存原后继并断开当前结点，讨论空链表及某一段为空时的结果和复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 结果为 $2_b,1_d,5_a,5_c,4_e$。
+\item \begin{pycode}[samepage=true]
+def stable_partition(head, c):
+    lh = lt = rh = rt = None
+    p = head
+    while p is not None:
+        nxt = p.next
+        p.next = None
+        if p.key < c:
+            if lt is None:
+                lh = p
+            else:
+                lt.next = p
+            lt = p
+        else:
+            if rt is None:
+                rh = p
+            else:
+                rt.next = p
+            rt = p
+        p = nxt
+    if lt is None:
+        return rh
+    lt.next = rh
+    return lh
+\end{pycode}
+\item 每轮开始时，已扫描结点恰分布在两个互不相交的链中，各自按原次序连接；$p$ 是未处理部分的首结点。当前结点只按一次比较归入一段的尾部，不改变段内次序，且其原后继已保存。循环终止时所有结点均恰出现一次；连接两段即满足要求。
+\item 若先覆盖 \texttt{p.next} 再读取原后继，将丢失尚未处理的链；若不把新尾的后继断开，尾部可能仍指向另一段并在最终拼接时形成环。空输入使两头均为空，返回 \texttt{None}；左段为空时直接返回右头，右段为空时左尾接空。含 $n$ 个结点时扫描一次，时间 $\Theta(n)$，额外指针数固定，空间 $O(1)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对字符串 $P$，定义前缀函数 $\pi[i]$ 为子串 $P[0:i+1]$ 的最长真前缀与后缀相同的长度。模式为 $P=\texttt{ababaca}$，主串为 $T=\texttt{abababacababaca}$。匹配位置从 $0$ 开始，允许匹配重叠。
+\begin{enumerate}
+\item 求 $P$ 的前缀函数数组。
+\item 列出主串中所有匹配起点，并说明完整匹配后应回退到哪一个模式位置。
+\item 给出前缀函数及输出全部匹配起点的 Python 实现；空模式须匹配主串的全部 $n+1$ 个边界，其中 $n=|T|$。
+\item 证明失配回退不漏解，并证明时间为 $O(n+|P|)$；辅助空间另计输出。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\pi=[0,0,1,2,3,0,1]$。例如处理末尾的 $a$ 时，只能保留长度 $1$ 的共同前后缀；处理 $c$ 时，候选长度依次由 $3$ 退到 $1$、$0$，均不匹配。
+\item 匹配起点为 $2,8$。完整匹配后令已匹配长度 $j=\pi[6]=1$，保留末尾的 $a$，再读下一个主串字符；不能直接跳过整段而漏掉重叠匹配。
+\item \begin{pycode}[samepage=true]
+def prefix_function(P):
+    pi = [0] * len(P)
+    for i in range(1, len(P)):
+        j = pi[i - 1]
+        while j and P[i] != P[j]:
+            j = pi[j - 1]
+        if P[i] == P[j]:
+            j += 1
+        pi[i] = j
+    return pi
+
+def all_matches(T, P):
+    if not P:
+        return list(range(len(T) + 1))
+    pi = prefix_function(P)
+    ans, j = [], 0
+    for i, ch in enumerate(T):
+        while j and ch != P[j]:
+            j = pi[j - 1]
+        if ch == P[j]:
+            j += 1
+        if j == len(P):
+            ans.append(i - len(P) + 1)
+            j = pi[j - 1]
+    return ans
+\end{pycode}
+\item 失配前主串的末尾 $j$ 个字符等于 $P$ 的前 $j$ 个字符。任何较短可用匹配必须同时是这段的前缀和后缀，其最大长度正是 $\pi[j-1]$；递归沿这些前后缀回退便列尽所有候选。每次回退严格减小 $j$，每读一个新字符至多使 $j$ 增加 $1$。故总回退次数不超过总增加次数，主串扫描为 $O(n)$；构造 $\pi$ 的同样论证给出 $O(|P|)$。除输出数组外，空间为 $O(|P|)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+某二叉树结点标识互异，先序序列为 $A,B,D,E,C,F,G$，中序序列为 $D,B,E,A,F,C,G$。高度按根到最深叶子的边数计，空树高度为 $-1$。
+\begin{enumerate}
+\item 用“结点：左孩子，右孩子”的表给出树，并写出后序及高度。
+\item 给出由先序与中序重建树的递归算法，说明每次分割区间的依据。
+\item 证明在结点标识互异且输入合法时重建结果唯一，并给出时间、空间复杂度。
+\item 若只给先序和后序，是否仍能唯一重建？给出最小反例；若每个内部结点恰有两个孩子，证明可以唯一重建。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 非叶结点表为 $A:(B,C)$、$B:(D,E)$、$C:(F,G)$；$D,E,F,G$ 的两个孩子均为空。后序为 $D,E,B,F,G,C,A$，高度为 $2$。
+\item 先建立中序位置字典 \texttt{pos}。下面返回三元组 \texttt{(root,left,right)}，空树用 \texttt{None} 表示。半开区间 $[l,r)$ 对应当前中序子段。
+\begin{pycode}[samepage=true]
+def rebuild(pre, ino):
+    if len(pre) != len(ino) or len(set(ino)) != len(ino):
+        raise ValueError("invalid traversal")
+    if set(pre) != set(ino) or len(set(pre)) != len(pre):
+        raise ValueError("invalid traversal")
+    pos = {x: i for i, x in enumerate(ino)}
+    cursor = 0
+
+    def build(l, r):
+        nonlocal cursor
+        if l == r:
+            return None
+        if cursor == len(pre):
+            raise ValueError("invalid traversal")
+        x = pre[cursor]
+        cursor += 1
+        k = pos[x]
+        if not l <= k < r:
+            raise ValueError("invalid traversal")
+        left = build(l, k)
+        right = build(k + 1, r)
+        return x, left, right
+
+    return build(0, len(ino))
+\end{pycode}
+\item 先序首项唯一确定根；中序中根的唯一位置把左右子树结点集与大小同时确定。两段先序因而也被确定。对结点数归纳，左右子树各自唯一，整树唯一。每个结点访问一次，采用字典常数期望查找时时间为 $O(n)$；位置表和返回树各占 $O(n)$，递归栈为 $O(h+1)$，其中 $n$ 为结点数、$h$ 为树高。
+\item 先序 $A,B$、后序 $B,A$ 既可来自仅有左孩子 $B$ 的根 $A$，也可来自仅有右孩子的根。若内部结点恰有两个孩子，非叶根的先序第二项必为左子树根，它在后序中的位置唯一确定左子树的全部结点数；左右子段随之确定，再递归即可。单结点树为归纳起点。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+六个字符 $a,b,c,d,e,f$ 的正整数频数依次为 $5,7,10,15,20,43$。二进制前缀码中，没有一个字符码字是另一码字的前缀；根深度为 $0$，带权路径长度 $W$ 定义为各频数乘码长之和。
+\begin{enumerate}
+\item 构造 Huffman 树，列出每次合并的两个权值及新权值。
+\item 给出一套完整码表，计算 $W$ 与平均码长。
+\item 用交换论证与合并归纳，证明每次选择两个最小权值合并可以得到最小的 $W$。
+\item 证明至少两个正权字符的最优树没有只有一个孩子的内部结点；再举例说明此条件本身不能保证最优。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 合并依次为 $5+7=12$、$10+12=22$、$15+20=35$、$22+35=57$、$43+57=100$。每次两项都是当前集合中的最小权值。
+\item 取左支 $0$、右支 $1$，可用 $f:0,c:100,a:1010,b:1011,d:110,e:111$。因此 $W=43+30+20+28+45+60=226$ 比特，频数总和为 $100$，平均码长为 $2.26$ 比特/字符。
+\item 先在某棵最优的无单孩子树中选一对深度最大的兄弟叶。若较小权值位于较浅深度、较大权值位于较深深度，互换后 $W$ 的变化为 $(w_{\mathrm{small}}-w_{\mathrm{large}})(d_{\mathrm{deep}}-d_{\mathrm{shallow}})\le0$。因此可把两个最小权值移到所选兄弟叶而不增成本。把它们缩成权值为两者之和的一个叶，原成本恰为缩后成本加这两个权值之和。缩后树必须对缩后的权值集合最优，否则以更优树展开可降低原成本。对叶数归纳，即得逐次合并最小两权值的算法。
+\item 若内部结点仅有一个孩子，删去该结点，把孩子接到其父位置（若该结点是根，则以孩子为新根），使其全部后代码长减少 $1$；后代正权总和非零，故 $W$ 严格减小。反例取权值 $1,1,100$：把 $100$ 放在深度 $1$、另两叶放在深度 $2$，成本为 $104$；把 $1$ 放在深度 $1$、另两叶放在深度 $2$，成本为 $203$。两树都没有单孩子结点，但只有前者最优。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+元素集合为 $\{0,\ldots,7\}$，并查集初始为单元素集合。根的父指针指向自身。每次合并前对两个端点完整压缩路径，再按集合大小合并；等大时取编号较小的根。依次处理以下等价对：
+\[(0,1),(2,3),(4,5),(6,7),(0,2),(4,6),(0,4).\]
+\begin{enumerate}
+\item 写出全部合并结束时的父指针数组，再单独执行一次 \texttt{find(7)}，写出所得数组。
+\item 给出完整 \texttt{find} 和 \texttt{union} 程序，返回值须区分是否真的发生合并。
+\item 不使用路径压缩，仅按集合大小合并，证明含 $n$ 个元素的任一树高度至多为 $\lfloor\log_2 n\rfloor$。压缩是否会使这个上界失效？
+\item 把已给等价对视为无向边，再加入 $(3,5)$。说明怎样用并查集判环，并写出本例新形成的一条环。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 合并后数组为 $[0,0,0,2,0,4,4,6]$。查找 $7$ 经过 $7\to6\to4\to0$，压缩后为 $[0,0,0,2,0,4,0,0]$；结点 $3,5$ 的路径未被访问，不额外改变。
+\item \begin{pycode}[samepage=true]
+class DSU:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.size = [1] * n
+
+    def find(self, x):
+        root = x
+        while self.parent[root] != root:
+            root = self.parent[root]
+        while self.parent[x] != x:
+            nxt = self.parent[x]
+            self.parent[x] = root
+            x = nxt
+        return root
+
+    def union(self, x, y):
+        a, b = self.find(x), self.find(y)
+        if a == b:
+            return False
+        if (self.size[a], -a) < (self.size[b], -b):
+            a, b = b, a
+        self.parent[b] = a
+        self.size[a] += self.size[b]
+        return True
+\end{pycode}
+\item 某元素的深度每增加 $1$，必是其所在树被接到至少同样大的树下，合并后的集合大小至少翻倍。深度增加 $h$ 次后，所在集合至少含 $2^h$ 个元素；由于不超过 $n$，有 $h\le\lfloor\log_2 n\rfloor$。路径压缩只把祖先链缩短，不改变集合或根的大小，所以上界仍成立。由此已可保证一次 \texttt{find} 或 \texttt{union} 最坏 $O(\log(n+1))$ 时间；初始化为 $O(n)$ 时间，并查集数组占 $O(n)$ 空间，每次迭代操作另用 $O(1)$ 辅助空间。
+\item 对每条边 $(u,v)$，若两个端点根不同则合并；若根相同，处理前已有连接两端的路径，该边闭合成环。本例全部七条原边组成一棵树，新边 $(3,5)$ 的两端都属于根 $0$，故判出环 $3,2,0,4,5,3$。并查集给出是否有环，但若还要输出具体环，须另外保存图的边并搜索已有路径。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,38 +1,59 @@
-﻿\heading{数学物理方法（下）-第6次作业}
+\heading{第6次作业}
 
 
 \begin{question}
+
 试根据 Legendre 方程在 \(x=-1\) 邻域内的级数解求解本征值问题
 \[
 \begin{cases}
-\dfrac d{dx}\left[(1-x^2)y'(x)\right]+\lambda y(x)=0,\qquad -1<x<1,\\
+\dfrac{\dd}{\dd x}\left[(1-x^2)y'(x)\right]+\lambda y(x)=0,\qquad -1<x<1,\\
 y(\pm1)\text{ 有界}.
 \end{cases}
 \]
 \begin{solution}
-该方程即 Legendre 方程。把它展开为
+令 $s=x+1$，方程变为
 \[
-(1-x^2)y''-2xy'+\lambda y=0.
+s(2-s)y''+2(1-s)y'+\lambda y=0.
 \]
-在 \(x=-1\) 附近令 \(s=x+1\)，按 Frobenius 方法设
+把 $y=s^\alpha$ 的最低次项代入，得到 Frobenius 指标方程 $2\alpha^2=0$。
+在 $s=0$ 有一个非零的解析解 $y_1=\sum_{n\ge0}a_ns^n$，其中 $a_0\ne0$。
+为检查另一解能否有界，令 $y_2=y_1v$，代入原来的自伴形式并减去 $v$ 倍的 $y_1$ 方程，得到
 \[
-y=s^\alpha\sum_{n=0}^{\infty}a_ns^n,\qquad a_0\ne0.
+\frac{\dd}{\dd x}\bigl[(1-x^2)y_1^2v'\bigr]=0,
+\qquad
+y_2=y_1\int^x\frac{\dd t}{(1-t^2)y_1(t)^2}.
 \]
-最低次项给出指标方程 \(\alpha^2=0\)，故一个解有界，另一个解含 \(\ln s\) 型奇性。若只要求在 \(x=-1\) 有界，可以保留第一个级数解；但同一个解延拓到 \(x=1\) 时，一般会混入在 \(x=1\) 发散的第二类 Legendre 函数。要使两端同时有界，级数必须截断为多项式。
-
-由 Legendre 方程的幂级数递推关系可知，截断发生当且仅当
+在 $x=-1$ 附近，被积函数的主项为 $[2a_0^2(x+1)]^{-1}$，因而 $y_2$ 含非零对数项。
+所以一切有界解都正比于 $y_1$，只须研究这个解析级数。
+代入并比较 $s^n$ 系数，得
 \[
-\lambda=l(l+1),\qquad l=0,1,2,\ldots
+2(n+1)^2a_{n+1}+[\lambda-n(n+1)]a_n=0,
+\qquad
+\boxed{a_{n+1}=\frac{n(n+1)-\lambda}{2(n+1)^2}a_n}.
 \]
-此时有界解就是 Legendre 多项式。本征函数为
+若级数不截断，令 $b_n=2^na_n$，则
+$b_{n+1}/b_n=1-1/(n+1)-\lambda/(n+1)^2$，
+对 $n\ge1$ 令 $c_n=nb_n$，则
 \[
-y_l(x)=P_l(x).
+\frac{c_{n+1}}{c_n}=1-\frac{\lambda}{n(n+1)}.
 \]
+若没有因子为零，这个乘积收敛到非零常数 $C$，因为其尾部各因子与 $1$ 的差绝对可求和。
+更具体地，取对数后尾和为 $O(1/n)$，所以 $b_n=C/n+O(n^{-2})$。
+于是 $y=\sum b_n(s/2)^n$ 中的主部为
+$C\sum_{n\ge1}(s/2)^n/n=-C\ln(1-s/2)$，余项在 $s=2$ 仍绝对收敛。
+当 $s\to2^-$ 时必然发散，不能在 $x=1$ 有界。
+因此必须在某个 $n=l$ 截断，即
+\[
+\boxed{\lambda_l=l(l+1),\qquad y_l(x)=C_lP_l(x)},\qquad
+l=0,1,2,\ldots,\quad C_l\ne0.
+\]
+这些多项式在两端均有界，故已列出全部本征对。
 \end{solution}
 \end{question}
 
 \begin{question}
-证明
+
+设 $k,l$ 为不同的非负整数，$-1\le x\le1$；$P_j$ 为满足 $P_j(1)=1$ 的 Legendre 多项式。证明
 \[
 \int_x^1P_k(t)P_l(t)\,\dd{t}
 =(1-x^2)\frac{P'_k(x)P_l(x)-P'_l(x)P_k(x)}{k(k+1)-l(l+1)},\qquad k\ne l.
@@ -55,25 +76,26 @@ Legendre 方程给出
 \end{question}
 
 \begin{question}
-求解本征值问题
+
+在区间 $0<x<1$ 上求解本征值问题
 \[
 \begin{cases}
-\dfrac d{dx}\left[(1-x^2)y'\right]+\lambda y=0,\\
+\dfrac{\dd}{\dd x}\left[(1-x^2)y'\right]+\lambda y=0,\\
 y(0)=0,\qquad y(1)\text{ 有界}.
 \end{cases}
 \]
 \begin{solution}
-在 \(x=1\) 有界的解为 \(P_l(x)\)，本征值仍为
+将解从 $[0,1)$ 奇延拓到 $(-1,1)$。由于 $y(0)=0$，
+而方程在 $0$ 处给出 $y''(0)=0$，延拓函数仍为经典解；
+它在两端有界，因而属于整区间的 Legendre 本征函数。
+在 $x=-1$ 展开 $y=\sum a_n(x+1)^n$，代入方程给出
+$a_{n+1}=[n(n+1)-\lambda]a_n/[2(n+1)^2]$。
+不截断时 $2^na_n\sim C/n$，在 $x=1$ 产生对数发散；因此有界解必须截断，
+即 $\lambda=l(l+1)$、$y=CP_l$。由 $P_l(-x)=(-1)^lP_l(x)$，
+奇延拓只允许奇数 $l$，于是
 \[
-\lambda=l(l+1).
-\]
-边界 \(y(0)=0\) 要求 \(P_l(0)=0\)。Legendre 多项式奇偶性为
-\[
-P_l(-x)=(-1)^lP_l(x),
-\]
-故只有奇数 \(l=2m+1\) 满足条件。本征值与本征函数为
-\[
-\lambda_m=(2m+1)(2m+2),\qquad y_m(x)=P_{2m+1}(x).
+\boxed{\lambda_m=(2m+1)(2m+2),\qquad y_m(x)=C_mP_{2m+1}(x)},
+\quad m=0,1,2,\ldots,\quad C_m\ne0.
 \]
 \end{solution}
 \end{question}

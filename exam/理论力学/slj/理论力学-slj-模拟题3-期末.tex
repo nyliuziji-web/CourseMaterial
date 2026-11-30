@@ -1,0 +1,309 @@
+\heading{理论力学-slj-模拟题3-期末}
+
+\begin{question}
+一维粒子受弱非谐势 $V(x)=\frac{1}{2}m\omega_0^2x^2+\frac{\lambda}{4}x^4$，$m,\omega_0,\lambda>0$，转折振幅 $A>0$，且 $\lambda A^2/(m\omega_0^2)\ll1$。
+\begin{enumerate}
+\item 用能量积分给出周期的精确积分表达式。
+\item 通过展开至 $O(\lambda A^2/(m\omega_0^2))$ 求频率修正。
+\item 用作用变量 $J=(2\pi)^{-1}\oint p\dd x$ 解释为何频率依赖振幅，但能量仍守恒。
+\item 使用作用角平均，独立求杜芬振子的首阶频率修正，并和直接试探 $x=A\cos\omega t$ 的谐波平衡相比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 转折点能量为 $E=m\omega_0^2A^2/2+\lambda A^4/4$。
+由 $m\dot x^2/2=E-V(x)$，精确周期为
+\[
+T=4\sqrt{\frac{m}{2}}\int_0^A\frac{\dd x}{\sqrt{E-V(x)}}.
+\]
+端点处根式为 $\sqrt{V'(A)(A-x)}$，奇性可积。
+\item 令 $\varepsilon=\lambda A^2/(m\omega_0^2)\ll1$。因
+\[
+E-V(x)=\frac{m\omega_0^2}{2}(A^2-x^2)
+\left[1+\frac{\lambda(A^2+x^2)}{2m\omega_0^2}\right],
+\]
+取 $x=A\sin\psi$ 后展开根式，得
+\[
+T=\frac{4}{\omega_0}\int_0^{\pi/2}
+\left[1-\frac{\varepsilon}{4}(1+\sin^2\psi)+O(\varepsilon^2)\right]\dd\psi
+=\frac{2\pi}{\omega_0}\left[1-\frac{3\varepsilon}{8}+O(\varepsilon^2)\right].
+\]
+因此
+\[
+\omega=\omega_0\left[1+\frac{3\lambda A^2}{8m\omega_0^2}+O(\varepsilon^2)\right].
+\]
+\item 作用变量满足
+\[
+J(E)=\frac{1}{\pi}\int_{-A}^A\sqrt{2m(E-V)}\,\dd x,
+\qquad \frac{\dd J}{\dd E}=\frac{T(E)}{2\pi}.
+\]
+利用上问 $A^2=2E/(m\omega_0^2)+O(\lambda)$，并取 $J(0)=0$，积分得到
+\[
+J(E)=\frac{E}{\omega_0}-\frac{3\lambda E^2}{8m^2\omega_0^5}+O(\lambda^2).
+\]
+因此 $H(J)$ 不再线性，$\omega=\dd H/\dd J$ 随振幅变化；$H$ 不显含时间，故每条轨道上的能量仍然守恒。
+\item 本小问以 $J,\theta$ 表示未扰动振子的作用角变量（区别于上一问的精确作用），$I$ 为变换后的作用。取
+\[
+x=\sqrt{\frac{2J}{m\omega_0}}\sin\theta,
+\qquad p=\sqrt{2m\omega_0J}\cos\theta.
+\]
+在这些变量中，$H=\omega_0J+\lambda J^2\sin^4\theta/(m^2\omega_0^2)$。
+为去掉首阶的周期项，取第二类生成函数
+$F_2(\theta,I)=\theta I+\lambda S_1(\theta,I)$，并令
+\[
+\partial_\theta S_1=\frac{I^2}{m^2\omega_0^3}
+\left(\frac{3}{8}-\sin^4\theta\right).
+\]
+由 $\sin^4\theta=(3-4\cos2\theta+\cos4\theta)/8$，可直接取周期函数
+\[
+S_1=\frac{I^2}{m^2\omega_0^3}
+\left(\frac{1}{4}\sin2\theta-\frac{1}{32}\sin4\theta\right).
+\]
+把 $J=I+\lambda\partial_\theta S_1$ 代入原哈密顿量，保留首阶得
+\[
+K=\omega_0I+\lambda\left[\omega_0\partial_\theta S_1
++\frac{I^2}{m^2\omega_0^2}\sin^4\theta\right]+O(\lambda^2).
+\]
+新角与 $\theta$ 只差 $O(\lambda)$，在已有 $\lambda$ 因子的项中可用任一角变量。
+上述选择使首阶角度项相消，得到
+\[
+\bar H=\omega_0I+\frac{3\lambda I^2}{8m^2\omega_0^2}+O(\lambda^2),
+\qquad \partial_I\bar H=\omega_0+\frac{3\lambda I}{4m^2\omega_0^2}+O(\lambda^2).
+\]
+代入零阶关系 $I=m\omega_0A^2/2$，得到第 (b) 问的频率修正。
+另一方面，将 $x=A\cos\omega t$ 代入
+$\ddot x+\omega_0^2x+(\lambda/m)x^3=0$，只保留
+$\cos^3\omega t$ 中的基频项 $3\cos\omega t/4$，得
+\[
+\omega^2=\omega_0^2+\frac{3\lambda A^2}{4m}.
+\]
+开方至首阶即与作用角平均一致；三倍频分量影响波形，不能据单一余弦试探得到完整的高阶解。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取正则极坐标 $(r,\phi,p_r,p_\phi)$，采用哈密顿向量场约定 $X_Gf=\{f,G\}$。
+设 $m>0$、$V(r)$ 光滑。在平面的 $r>0$ 正则极坐标图内，旋转对称系统的哈密顿量为 $H=p_r^2/(2m)+p_\phi^2/(2mr^2)+V(r)$。从泊松括号证明 $p_\phi$ 守恒，
+并分别计算以 $p_\phi$ 和局部角坐标 $\phi$ 为生成元的哈密顿流；说明将其与能量一起视为两个独立对易积分需排除哪些特殊点。
+\begin{solution}
+采用 $\{f,g\}=\sum_i(f_{q^i}g_{p_i}-f_{p_i}g_{q^i})$，有
+\[
+\dot p_\phi=\{p_\phi,H\}=-\partial_\phi H=0,
+\qquad \dot\phi=\{\phi,H\}=\frac{p_\phi}{mr^2}.
+\]
+以守恒量 $p_\phi$ 为生成元的哈密顿流是
+\[
+X_{p_\phi}=\partial_\phi,
+\qquad(r,\phi,p_r,p_\phi)\mapsto(r,\phi+s,p_r,p_\phi),
+\]
+其中 $s$ 为无量纲旋转参数，即空间旋转。以局部角坐标 $\phi$ 为生成元时，
+$X_\phi=-\partial_{p_\phi}$，其流参数应具有角动量量纲，它平移 $p_\phi$，与上述旋转流不同。
+
+两个积分的函数独立性要求 $\dd H\wedge\dd p_\phi\ne0$。在 $r>0$ 的正则坐标图中，
+\[
+\dd H\wedge\dd p_\phi
+=\frac{p_r}{m}\dd p_r\wedge\dd p_\phi
++\left(V'(r)-\frac{p_\phi^2}{mr^3}\right)\dd r\wedge\dd p_\phi.
+\]
+故失去独立性的条件恰为
+\[
+p_r=0,\qquad V'(r)=\frac{p_\phi^2}{mr^3},
+\]
+包括圆轨道上的相点和零角动量的静止平衡点。$r=0$ 须换用非奇异坐标另行分析；
+单独 $p_\phi=0$ 并不使旋转流退化，也不必使这两个积分相关。
+\end{solution}
+\end{question}
+
+\begin{question}
+在受约束质点的变分问题中，设 $\mathcal{S}=\int_{t_0}^{t_1}L(q,\dot q,t)\dd{t}$，初始时空端点固定，而终止时间 $t_1$ 可变化，
+末态限定在给定的光滑时空终端超曲面 $F(q,t)=0$，且其时空梯度在末端不为零；$q=(q^1,\ldots,q^n)$ 是已消去其他完整约束后的独立坐标。推导一般端点变分项与横截条件。
+\begin{solution}
+区分固定时刻的路径变分 $\delta_0q^i$ 与端点的实际位移
+$\Delta q^i=\delta_0q^i+\dot q^i\Delta t$。
+对积分限和被积函数同时变分，并分部积分，得到
+\[
+\delta\mathcal{S}=
+\int_{t_0}^{t_1}\left(L_{q^i}-\frac{\dd}{\dd t}L_{\dot q^i}\right)\delta_0q^i\,\dd t
++\left[p_i\Delta q^i-H\Delta t\right]_{t_0}^{t_1}.
+\]
+取初始时空端点固定，内部任意变分给出欧拉--拉格朗日方程。
+末端位于 $F(q,t)=0$，所以允许位移满足
+\[
+F_{,i}\Delta q^i+F_{,t}\Delta t=0.
+\]
+若该超曲面正则，要求末端边界项对所有允许位移为零，等价于
+\[
+(p_i,-H)=\lambda(F_{,i},F_{,t}),
+\]
+即
+\[
+p_i=\lambda F_{,i},\qquad H=-\lambda F_{,t}.
+\]
+若 $F$ 不显含时间，且终止时间确实自由，则还必须有 $H(t_1)=0$；这是该变分问题自身的必要条件，可能使给定端点条件下不存在非平凡驻值轨道。
+若终止时间另行固定，则 $\Delta t=0$，只需动量垂直构型超曲面，不再要求 $H=0$。
+\end{solution}
+\end{question}
+
+\begin{question}
+$x,y$ 为惯性系正交坐标，$\delta$ 为有符号频率差的一半。
+二维各向异性谐振子质量 $m>0$，频率分别为 $\omega_x=\omega+\delta$ 与 $\omega_y=\omega-\delta$，其中 $0<|\delta|\ll\omega$。
+初态为 $x(0)=y(0)=A>0$、$\dot x(0)=\dot y(0)=0$。
+\begin{enumerate}
+\item 写出 $x(t),y(t)$ 并用乘积和差公式求沿对角坐标 $u=(x+y)/\sqrt2$ 与 $v=(x-y)/\sqrt2$ 的运动。
+\item 解释两个方向的慢拍周期与快振动频率，为何 $\delta\to0$ 时拍频消失。
+\item 对一般不等幅初态，说明闭合轨道的充分必要频率条件是什么（排除某一振幅为零的退化情形）。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由初态得
+\[
+x=A\cos[(\omega+\delta)t],\qquad y=A\cos[(\omega-\delta)t].
+\]
+用和差化积公式，
+\[
+u=\sqrt2A\cos\omega t\cos\delta t,
+\qquad v=-\sqrt2A\sin\omega t\sin\delta t.
+\]
+\item 快振荡角频率为 $\omega$，慢包络分别为
+$\sqrt2A|\cos\delta t|$ 和 $\sqrt2A|\sin\delta t|$。
+相邻包络峰之间的拍周期为
+\[
+T_{\mathrm{beat}}=\frac{\pi}{|\delta|};
+\]
+若保留包络的符号，则其周期为 $2\pi/|\delta|$。
+当 $\delta\to0$ 时，两支振动不再积累相对相位差，$u=\sqrt2A\cos\omega t$、$v=0$，运动沿直线 $x=y$，拍频消失。
+\item 两振幅都非零时，完整状态周期性复原要求存在 $T>0$ 和正整数 $p,q$，使
+\[
+\omega_xT=2\pi p,\qquad \omega_yT=2\pi q.
+\]
+因此轨道闭合的充分必要条件为 $\omega_x/\omega_y=p/q\in\mathbb{Q}$。
+某一振幅为零时则退化为单频一维运动。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{24\baselineskip}\fi
+\begin{question}
+作用变量取沿实际运动方向积分的正值 $J=(2\pi)^{-1}\oint p\,\dd q$。
+以无量纲角度 $q$ 为坐标、转动惯量为 $I>0$ 的摆在周期势 $V(q)=V_0(1-\cos q)$（$V_0>0$）中的运动满足 $H=p^2/(2I)+V(q)$。给出旋转轨道与振动轨道的能量界限；在分界线附近说明作用角变量构造为什么出现非解析性，
+并写出周期积分说明其对数发散；分别计算从振动与旋转两侧逼近分界线时 $J$ 的极限。
+\begin{solution}
+$E=0$ 为势阱底部的静止解；$0<E<2V_0$ 为阱内振动，
+$E>2V_0$ 为持续正向或反向旋转，$E=2V_0$ 包含势垒顶的不稳定静止解，以及在无限时间内趋近该点的分界线轨道。
+
+能量关系给出 $\dot q=\pm\sqrt{2(E-V)/I}$。对于振动轨道，设正转折点为 $q_m$，则
+\[
+T_{\mathrm{lib}}=4\sqrt{\frac{I}{2}}\int_0^{q_m}
+\frac{\dd q}{\sqrt{E-V_0(1-\cos q)}}
+=4\sqrt{\frac{I}{V_0}}K\left(\sqrt{\frac{E}{2V_0}}\right).
+\]
+对于旋转轨道，完成一整圈的时间为
+\[
+T_{\mathrm{rot}}=\sqrt{\frac{I}{2}}\int_0^{2\pi}
+\frac{\dd q}{\sqrt{E-V_0(1-\cos q)}}
+=4\sqrt{\frac{I}{2E}}K\left(\sqrt{\frac{2V_0}{E}}\right).
+\]
+这里 $K(k)=\int_0^{\pi/2}(1-k^2\sin^2u)^{-1/2}\dd u$。
+令 $k'=\sqrt{1-k^2}$、$v=\pi/2-u$。在 $k'\ll d\ll1$ 时分段积分：
+\[
+K(k)\sim
+\int_0^d\frac{\dd v}{\sqrt{k'^2+v^2}}
++\int_d^{\pi/2}\frac{\dd v}{\sin v}
+\sim\ln\frac{2d}{k'}+\ln\frac{2}{d}=\ln\frac{4}{k'}.
+\]
+
+令 $\Delta=|E-2V_0|$，两侧的主要发散项分别为
+\[
+T_{\mathrm{lib}}\sim2\sqrt{\frac{I}{V_0}}\ln\frac{32V_0}{\Delta},
+\qquad
+T_{\mathrm{rot}}\sim\sqrt{\frac{I}{V_0}}\ln\frac{32V_0}{\Delta}.
+\]
+二者系数不同，因为一次振动周期与一次旋转周期经过势垒顶附近的次数不同。
+
+在各自的轨道族上，$\dd J/\dd E=T/(2\pi)$，所以作用变量保持有限，但在分界线附近出现
+$(E-2V_0)\ln\left|\frac{E-2V_0}{V_0}\right|$ 型非解析项。
+在分界线能量 $E=2V_0$ 处，$-\pi<q<\pi$ 上的正动量支为 $p=2\sqrt{IV_0}\cos(q/2)$。振动的闭路由正、负两支构成，而单向旋转只走一支，于是
+\[
+J_{\mathrm{lib}}\longrightarrow\frac{1}{\pi}\int_{-\pi}^{\pi}2\sqrt{IV_0}\cos\frac{q}{2}\dd q
+=\frac{8\sqrt{IV_0}}{\pi},
+\]
+\[
+J_{\mathrm{rot}}\longrightarrow\frac{1}{2\pi}\int_{-\pi}^{\pi}2\sqrt{IV_0}\cos\frac{q}{2}\dd q
+=\frac{4\sqrt{IV_0}}{\pi}.
+\]
+反向旋转沿负动量、负 $\dd q$ 的方向积分，也得到同一正作用量。两侧极限之差来自所取闭合轨道的不同绕行方式，不能把一个正则作用角图跨过分界线延拓。
+相应频率 $\dd E/\dd J$ 趋于零，分界线轨道本身没有有限周期，不能作为正则作用角坐标中的周期环面。
+\end{solution}
+\end{question}
+
+\begin{question}
+重复时空指标在 $0,1,2,3$ 上求和，$\partial^\mu=\eta^{\mu\nu}\partial_\nu$；$\epsilon$ 为无穷小常参数，$\Delta\phi$ 与 $K^\mu$ 为给定的变分生成函数和边界流。
+采用度规 $\eta^{\mu\nu}=\diag(1,-1,-1,-1)$。实标量场的拉氏密度只含场及其一阶导数。固定时空坐标时，连续对称变换为 $\delta\phi=\epsilon\Delta\phi$ 且 $\delta\mathcal{L}=\epsilon\partial_\mu K^\mu$。
+推导诺特流的形式；用 $\mathcal{L}=\tfrac{1}{2}\hbar c\,\partial_\mu\phi\partial^\mu\phi$
+（$x^0=ct$，$\phi$ 的量纲为长度的倒数）的常数平移对称 $\phi\to\phi+\epsilon$ 求流。
+\begin{solution}
+记 $\Pi^\mu=\partial\mathcal{L}/\partial(\partial_\mu\phi)$。变分为
+\[
+\frac{\delta\mathcal{L}}{\epsilon}
+=\mathcal{L}_\phi\Delta\phi+\Pi^\mu\partial_\mu\Delta\phi
+=(\mathcal{L}_\phi-\partial_\mu\Pi^\mu)\Delta\phi
++\partial_\mu(\Pi^\mu\Delta\phi).
+\]
+在满足场方程 $\mathcal{L}_\phi-\partial_\mu\Pi^\mu=0$ 时，与题给全导数比较得
+\[
+j^\mu=\Pi^\mu\Delta\phi-K^\mu,\qquad \partial_\mu j^\mu=0.
+\]
+对于自由实标量场 $\mathcal{L}=\hbar c\,\partial_\mu\phi\partial^\mu\phi/2$，常数平移满足
+$\Delta\phi=1$、$K^\mu=0$，所以
+\[
+j^\mu=\hbar c\,\partial^\mu\phi.
+\]
+其散度为 $\hbar c\Box\phi$，其中 $\Box=c^{-2}\partial_t^2-\nabla^2$，恰由自由场方程保证为零。
+\end{solution}
+\end{question}
+
+\begin{question}
+以 $r>0$ 表示力心距，$\omega_r,\omega_\varphi$ 分别为径向与方位角频率。
+平面中心势 $V(r)=\kappa r^s$，其中 $s\ne0$，并选择参数使 $\kappa s>0$，质量 $m>0$、角动量 $J>0$；$\kappa$ 的量纲为能量除以长度的 $s$ 次方。
+\begin{enumerate}
+\item 求非零圆轨道存在和线性稳定的条件。
+\item 推导近圆轨道的径向频率与角频率之比，仅用幂指数 $s$ 表示。
+\item 说明当频率比为无理数时为什么近圆运动的线性化解不会在有限圈数后闭合；解释为什么不能仅从线性化的有理频率比推出所有束缚轨道闭合。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 有效势为
+\[
+V_{\mathrm{eff}}=\frac{J^2}{2mr^2}+\kappa r^s,
+\qquad V_{\mathrm{eff}}'=-\frac{J^2}{mr^3}+\kappa sr^{s-1}.
+\]
+圆轨道须满足 $J^2=m\kappa s r_0^{s+2}$。
+因题给 $\kappa s>0$，当 $s\ne-2$ 时有唯一正半径
+\[
+r_0=\left(\frac{J^2}{m\kappa s}\right)^{1/(s+2)}.
+\]
+在此半径处
+\[
+V_{\mathrm{eff}}''(r_0)=\kappa s(s+2)r_0^{s-2}.
+\]
+故 $s>-2$ 时径向线性稳定，$s<-2$ 时不稳定。
+当 $s=-2$ 时，仅在 $J^2=-2m\kappa$ 下才有圆轨道，此时有效势恒为零，任意正半径均可；径向扰动满足 $\delta\ddot r=0$，存在漂移零模，故指定圆轨道对一般微小径向初速度扰动不稳定。
+\item 对稳定的孤立圆轨道，
+\[
+\omega_r^2=\frac{\kappa s(s+2)}{m} r_0^{s-2},\qquad
+\omega_\varphi^2=\frac{J^2}{m^2r_0^4}
+=\frac{\kappa s}{m} r_0^{s-2},
+\]
+因此 $\omega_r/\omega_\varphi=\sqrt{s+2}$。
+\item 令径向扰动为 $a\cos(\omega_rt+\beta)$。由角动量守恒，方位角同时有一阶周期修正：
+\[
+\dot\varphi=\omega_\varphi\left[1-\frac{2a}{r_0}
+\cos(\omega_rt+\beta)\right]+O(a^2).
+\]
+该修正在一个径向周期后复原，所以相邻近心点的角距在此阶为
+$\Delta\varphi=2\pi/\sqrt{s+2}$。
+当 $\sqrt{s+2}$ 为无理数且径向振幅非零时，不存在有限整数个径向周期使方位角也复原，故线性化解不闭合。
+当此比为有理数时，只能推出这一近圆线性近似的周期性；有限振幅的非线性项会修正径向周期和每周期方位角，是否仍可公度须由完整轨道方程判断，不能据此断言所有束缚轨道均闭合。
+\end{enumerate}
+\end{solution}
+\end{question}

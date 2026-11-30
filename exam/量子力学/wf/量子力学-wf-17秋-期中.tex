@@ -1,0 +1,165 @@
+\heading{量子力学-wf-17秋-期中}
+
+\begin{question}
+二维希尔伯特空间中取一组非正交基 $\ket{1},\ket{2}$，其内积满足 $\braket{1}{1}=\braket{2}{2}=1$、$\braket{1}{2}=-2/3$。线性算符 $A$ 在这组基上的作用为
+\[
+  A\ket{1}=3\ket{1}+\ket{2},
+  \qquad A\ket{2}=\ket{1}+3\ket{2}.
+\]
+\begin{enumerate}
+  \item 判断 $A$ 是否为厄米算符，是否为幺正算符；
+  \item 求 $A$ 的本征值，并写出相应的归一化本征态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在该非正交基下，矩阵
+\[
+  A=\begin{pmatrix}3&1\\1&3\end{pmatrix},
+  \qquad G=\begin{pmatrix}1&-2/3\\-2/3&1\end{pmatrix}.
+\]
+若两态的展开系数列为 $u,v$，则内积为 $u^\dagger Gv$，而 $\braket{u}{Av}=u^\dagger GAv$、$\braket{Au}{v}=u^\dagger A^\dagger Gv$。因此厄米条件为 $A^\dagger G=GA$。此处两矩阵相乘均为 $\begin{pmatrix}7/3&-1\\-1&7/3\end{pmatrix}$，故 $A$ 是厄米算符。幺正条件为 $A^\dagger GA=G$，不成立，例如 $\left\lVert A\ket{1}\right\rVert^2=6\ne1$。
+
+\item 本征向量为 $\ket{1}+\ket{2}$ 与 $\ket{1}-\ket{2}$，本征值分别为 $4,2$。归一化时
+\[
+  \left\lVert \ket{1}+\ket{2}\right\rVert^2={\frac{2}{3}},
+  \qquad \left\lVert \ket{1}-\ket{2}\right\rVert^2={\frac{10}{3}}.
+\]
+故
+\[
+  \lambda_+=4,\quad \ket{+}=\sqrt{\frac{3}{2}}(\ket{1}+\ket{2}),
+\qquad
+  \lambda_-=2,\quad \ket{-}=\sqrt{\frac{3}{10}}(\ket{1}-\ket{2}).
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\clearpage\fi
+\begin{question}
+一维谐振子的未扰动哈密顿量为 $H_0=p^2/(2m)+m\omega^2x^2/2$。其中 $m>0$ 为质量、$\omega>0$ 为角频率、$f$ 为实恒力。在外力项 $-fx$ 作用下，系统哈密顿量变为 $H'=H_0-fx$。
+\begin{enumerate}
+  \item 用平移算符把 $H_0$ 与 $H'$ 联系起来；
+  \item 求 $H'$ 基态的 $\langle x\rangle,\langle p\rangle$；
+  \item 令该基态在 $H_0$ 下演化，求 $\langle x(t)\rangle,\langle p(t)\rangle$；
+  \item 求 $\langle x^2(t)\rangle,\langle p^2(t)\rangle$ 并检查不确定关系；
+  \item 对 $O_1=m^2\omega^2x^2-p^2$、$O_2=m\omega(xp+px)$ 在 $H_0$ 下写出海森堡方程并求解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $x_0=f/(m\omega^2)$、$U=\ee^{-\ii x_0p/\hbar}$。由 $UxU^\dagger=x-x_0$、$UpU^\dagger=p$，
+\[
+ UH_0U^\dagger=\frac{p^2}{2m}+\frac{1}{2}m\omega^2(x-x_0)^2
+ =H'+\frac{f^2}{2m\omega^2}.
+\]
+\item $H'$ 基态为 $U\ket{0}$，因此 $\langle x\rangle=x_0,\ \langle p\rangle=0$。
+\item 在 $H_0$ 下，$\dot x=p/m$、$\dot p=-m\omega^2x$，从而
+\[
+ x(t)=x(0)\cos\omega t+\frac{p(0)}{m\omega}\sin\omega t,
+ \quad p(t)=p(0)\cos\omega t-m\omega x(0)\sin\omega t.
+\]
+取初态期望值得
+\[
+ \boxed{\langle x(t)\rangle=x_0\cos\omega t,\qquad
+ \langle p(t)\rangle=-m\omega x_0\sin\omega t.}
+\]
+\Needspace{11\baselineskip}
+\item 初态有 $\langle(x-x_0)^2\rangle=\hbar/(2m\omega)$、
+$\langle p^2\rangle=m\hbar\omega/2$、$\langle(x-x_0)p+p(x-x_0)\rangle=0$。
+将上问算符解平方并取期望值，得
+\[
+ \boxed{\begin{aligned}
+ \langle x^2(t)\rangle&=x_0^2\cos^2\omega t+\frac{\hbar}{2m\omega},\\
+ \langle p^2(t)\rangle&=m^2\omega^2x_0^2\sin^2\omega t+\frac{m\hbar\omega}{2}.
+ \end{aligned}}
+\]
+减去均值平方可得 $\Delta x\,\Delta p=\hbar/2$，始终达到不确定关系下界。
+\item 由 $\frac{\dd}{\dd t}x^2=(xp+px)/m$、
+$\frac{\dd}{\dd t}p^2=-m\omega^2(xp+px)$，得
+\[
+ \dot O_1=2\omega O_2,\qquad \dot O_2=-2\omega O_1.
+\]
+因此
+\[
+ \boxed{\begin{aligned}
+ O_1(t)&=O_1(0)\cos2\omega t+O_2(0)\sin2\omega t,\\
+ O_2(t)&=O_2(0)\cos2\omega t-O_1(0)\sin2\omega t.
+ \end{aligned}}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+两模费米福克空间中，产生湮灭算符满足 $\{f_i,f_j^\dagger\}=\delta_{ij}$、$\{f_i,f_j\}=\{f_i^\dagger,f_j^\dagger\}=0$。定义四个马约拉纳算符
+\[
+  \eta_1=f_1+f_1^\dagger,\quad \eta_2=-\ii(f_1-f_1^\dagger),
+  \quad \eta_3=f_2+f_2^\dagger,\quad \eta_4=-\ii(f_2-f_2^\dagger).
+\]
+\begin{enumerate}
+  \item 写出福克空间正交基；
+  \item 验证 $\{\eta_i,\eta_j\}=2\delta_{ij}$；
+  \item 写出 $\eta_i$ 的矩阵表示；
+  \item 定义无量纲双线性算符 $L_x=\ii\eta_3\eta_4,L_y=\ii\eta_4\eta_2,L_z=\ii\eta_2\eta_3$，求对易关系和平方；
+  \item 求 $L_x,L_z$ 本征值和本征态；取实无量纲角参数 $\theta$ 及任意无量纲复数 $c_1,c_2,c_3$，求 $\ee^{\ii\theta L_z}(c_1L_x+c_2L_y+c_3L_z)\ee^{-\ii\theta L_z}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取满足 $f_i\ket{\mathrm{vac}}=0$、$\braket{\mathrm{vac}}{\mathrm{vac}}=1$ 的真空，并固定产生算符次序，得到正交归一基
+\[
+  \ket{00}=\ket{\mathrm{vac}},
+  \quad \ket{10}=f_1^\dagger\ket{\mathrm{vac}},
+  \quad \ket{01}=f_2^\dagger\ket{\mathrm{vac}},
+  \quad \ket{11}=f_1^\dagger f_2^\dagger\ket{\mathrm{vac}}.
+\]
+\item 展开反对易子得
+\[
+ \{\eta_{2i-1},\eta_{2j-1}\}=2\delta_{ij},\quad
+ \{\eta_{2i},\eta_{2j}\}=2\delta_{ij},\quad
+ \{\eta_{2i-1},\eta_{2j}\}=0.
+\]
+\item 令 $I_d$ 为 $d$ 维单位矩阵，并定义二维矩阵
+$\sigma_x=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$、
+$\sigma_y=\left(\begin{smallmatrix}0&-\ii\\\ii&0\end{smallmatrix}\right)$、
+$\sigma_z=\diag(1,-1)$。按上述基底顺序，各矩阵为
+\[
+  \eta_1=I_2\otimes\sigma_x,
+  \quad \eta_2=I_2\otimes\sigma_y,
+  \quad \eta_3=\sigma_x\otimes\sigma_z,
+  \quad \eta_4=\sigma_y\otimes\sigma_z.
+\]
+\item 于是
+\[
+  L_x=-\sigma_z\otimes I_2,
+  \quad L_y=\sigma_y\otimes\sigma_x,
+  \quad L_z=-\sigma_x\otimes\sigma_x .
+\]
+它们满足
+\[
+  [L_x,L_y]=-2\ii L_z,
+  \quad [L_y,L_z]=-2\ii L_x,
+  \quad [L_z,L_x]=-2\ii L_y,
+  \qquad L_a^2=I_4.
+\]
+\item 故本征值均为 $\pm1$。其中 $L_x=2f_2^\dagger f_2-1$，所以 $\ket{01},\ket{11}$ 的本征值为 $+1$，$\ket{00},\ket{10}$ 的本征值为 $-1$。
+$L_z$ 可在两组二维子空间中对角化，例如
+\[
+  {\frac{\ket{00}-\ket{11}}{\sqrt2}},\quad {\frac{\ket{10}-\ket{01}}{\sqrt2}}
+\]
+对应本征值 $+1$，把减号换成加号则对应本征值 $-1$。
+
+由 $L_z^2=I_4$ 展开 $\ee^{\ii\theta L_z}=I_4\cos\theta+\ii L_z\sin\theta$，再用上面的对易关系，得
+\[
+\begin{aligned}
+ \ee^{\ii\theta L_z}L_x\ee^{-\ii\theta L_z}&=L_x\cos2\theta+L_y\sin2\theta,\\
+ \ee^{\ii\theta L_z}L_y\ee^{-\ii\theta L_z}&=L_y\cos2\theta-L_x\sin2\theta.
+\end{aligned}
+\]
+$L_z$ 不变，故所求结果为
+\[
+ \boxed{(c_1\cos2\theta-c_2\sin2\theta)L_x
+ +(c_1\sin2\theta+c_2\cos2\theta)L_y+c_3L_z.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,280 @@
+\heading{固体物理学-szy-模拟题1-期中}
+
+\begin{question}
+单原子体心立方晶体采用边长为 $a>0$ 的立方惯用晶胞，胞内两格点的位置分别为 $\mathbf{r}_1=(0,0,0)$、$\mathbf{r}_2=(a/2,a/2,a/2)$。
+
+两点散射因子相同为 $f\ne0$。
+\begin{enumerate}
+\item 计算结构因子 $S_{hkl}$。
+\item 给出系统消光规则。
+\item 指出为什么不能把惯用胞内的两个点当作不同化学元素。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以立方惯用胞的整数指标标记候选散射矢量
+$\mathbf{Q}=(2\pi/a)(h,k,l)$，两位置的相位差为
+$\mathbf{Q}\cdot(a/2,a/2,a/2)=\pi(h+k+l)$，故
+\[
+\boxed{S_{hkl}=f[1+\ee^{\ii\pi(h+k+l)}]
+=f[1+(-1)^{h+k+l}]}.
+\]
+\item 因而
+\[
+S_{hkl}=\begin{cases}2f,&h+k+l\text{ 为偶数},\\0,&h+k+l\text{ 为奇数}.
+\end{cases}
+\]
+结构因子的模方在允许反射处为 $4|f|^2$，奇数和反射系统消光。
+
+体心平移 $\mathbf{t}=(a/2,a/2,a/2)$ 要求真正倒格矢满足
+$\ee^{\ii\mathbf{G}\cdot\mathbf{t}}=1$，正好给出 $h+k+l$ 为偶数。采用 BCC 原胞时，奇数和候选点根本不是倒格点；采用立方惯用胞时，同一事实表现为胞内两项相消。
+\item 两点由 BCC 的格矢 $\mathbf{t}$ 联系，是同一布拉伐格子的等价位置，并非因为处于惯用胞的不同坐标就代表不同元素。
+
+若两点换成不同元素，体心平移不再是对称操作，结构将改为简单立方格子加两原子基元。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维吸附原子链相对于周期性衬底的无量纲相位位移场为 $\phi(x)$，$x$ 为实际长度坐标。在慢变近似下，其静态能量
+（已减去均匀基态的能量）为
+\[
+E[\phi]=\int_{-\infty}^{\infty}\left[\frac{\kappa}{2}(\partial_x\phi)^2+U(1-\cos\phi)\right]\dd{x},
+\qquad\kappa,U>0.
+\]
+$\kappa$ 的单位为 $\mathrm{J\,m}$，$U$ 的单位为 $\mathrm{J\,m^{-1}}$。取连接相邻两个衬底势阱的边界条件 $\phi(-\infty)=0,\ \phi(+\infty)=2\pi$。
+\begin{enumerate}
+\item 由能量变分求静态场方程，并作一次积分求有限能量解的第一积分。
+\item 求一个单调扭结解、宽度 $\ell$ 与总能量。
+\item 解释相位拓扑数 $Q=[\phi(+\infty)-\phi(-\infty)]/(2\pi)$
+为什么不能通过有限能量的连续局域扰动改变。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对在无穷远消失的局域变分作分部积分：
+\[
+\delta E=\left[\kappa\phi'\delta\phi\right]_{-\infty}^{\infty}
++\int(-\kappa\phi''+U\sin\phi)\delta\phi\,\dd x.
+\]
+故静态方程为
+\[
+\boxed{\kappa\phi''=U\sin\phi}.
+\]
+乘以 $\phi'$ 后积分，得
+\[
+\frac{\kappa}{2}\phi'^2-U(1-\cos\phi)=C.
+\]
+有限能量静态解在两端趋于所给势阱底，且 $\phi'\to0$，因此 $C=0$，即
+\[
+\boxed{\frac{\kappa}{2}\phi'^2=U(1-\cos\phi)}.
+\]
+这是静态方程的第一积分，表达梯度能密度与衬底能密度相等。
+
+\item 在 $0<\phi<2\pi$ 取单调增加分支，
+\[
+\frac{\kappa}{2}\phi'^2=2U\sin^2\frac{\phi}{2},
+\qquad\phi'=2\sqrt{\frac{U}{\kappa}}\sin\frac{\phi}{2}.
+\]
+设 $\ell=\sqrt{\kappa/U}$，分离变量给出
+\[
+\int_\pi^\phi\frac{\dd\varphi}{2\sin(\varphi/2)}
+=\log\tan\frac{\phi}{4}=\frac{x-x_0}{\ell},
+\]
+因此
+\[
+\boxed{\phi(x)=4\arctan\ee^{(x-x_0)/\ell}},\qquad
+\boxed{\ell=\sqrt{\kappa/U}}.
+\]
+该解满足两个边界条件，并有 $\phi'=2\sech[(x-x_0)/\ell]/\ell$。使用第一积分，
+\begin{align*}
+E&=\int\kappa\phi'^2\dd x
+=\frac{4\kappa}{\ell}\int_{-\infty}^{\infty}\sech^2y\,\dd y\\
+&=\boxed{8\sqrt{\kappa U}}.
+\end{align*}
+连续能量泛函对平移不变，故中心 $x_0$ 任意。
+
+\item 在具有给定无穷远极限的有限能量构型中，两端须落在势阱底：
+$\phi(\pm\infty)=2\pi n_\pm$，故 $Q=n_+-n_-\in\mathbb{Z}$，本题 $Q=1$。
+局域扰动在充分远处消失，不改变这两个端点值，因此不能改变 $Q$。若试图连续改变无穷远端点，中间必须让一个半无限区域停留在非极小相位，产生无限势能；不能把这一过程视为有限能量的局域变化。
+
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+边长为 $a>0$ 的二维三角 Bravais 晶格每个格点放一个 Ising 自旋 $\sigma_i=\pm1$，
+最近邻反铁磁交换 $J>0$，能量为 $H=J\sum_{\langle ij\rangle}\sigma_i\sigma_j$，不加外场。
+考虑无限晶格，或沿下文 $\mathbf{a}_2$ 方向含偶数原胞的有限周期晶格。
+\begin{enumerate}
+\item 对单个基本三角形，证明三条键不可能同时取到能量 $-J$，列出最低能量和局部简并度。
+\item 将所有基本三角形相加，求总能量下界（$N$ 个格点），并构造实现下界的条纹自旋构型。
+\item 说明为什么这是几何受挫而非交换常数的数值巧合；讨论只靠局部三角形分析能否确定全部基态的简并数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 三条键的自旋乘积满足
+\[
+(\sigma_1\sigma_2)(\sigma_2\sigma_3)(\sigma_3\sigma_1)
+=\sigma_1^2\sigma_2^2\sigma_3^2=1.
+\]
+若每条键都反平行，左端却应为 $(-1)^3=-1$，故不可能。全部同向的两个构型能量为 $3J$；其余构型为两个自旋同向、一个反向，三条键中两条满足、一条不满足，因而
+\[
+\boxed{E_{\triangle,\min}=-J},\qquad
+\boxed{\mathcal{D}_{\triangle}=3\times2=6}.
+\]
+三种选择对应反向自旋的位置，两种选择对应整体翻转。
+
+\item 周期三角晶格有 $3N$ 条键、$2N$ 个基本三角形，每条键被两个三角形共享，因此
+\[
+2H=\sum_{\triangle} E_{\triangle}\ge(2N)(-J),
+\qquad\boxed{H\ge-NJ}.
+\]
+取原始基矢 $\mathbf{a}_1,\mathbf{a}_2$，夹角为 $60^\circ$，格点为
+$\mathbf{R}_{mn}=m\mathbf{a}_1+n\mathbf{a}_2$。构造
+\[
+\sigma_{mn}=(-1)^n.
+\]
+沿 $\mathbf{a}_1$ 的一类近邻键平行，沿 $\mathbf{a}_2$ 与 $\mathbf{a}_2-\mathbf{a}_1$ 的两类键反平行，每类各 $N$ 条，故
+\[
+H=JN-2JN=-NJ.
+\]
+该条纹构型实现下界。
+
+\item 对任意闭合回路，把所有“反平行”条件相乘，左端因每个自旋出现两次而等于 1，右端为 $(-1)^L$。奇环 $L$ 为奇数时矛盾，故受挫来自晶格存在三角奇环，任何 $J>0$ 都不能消除；$J$ 仅决定能量尺度。
+
+总基态必须使每个基本三角形恰有一条不满足键，但相邻三角形共享自旋和键，各自的六种局部选择并不独立。条纹态只给出可达下界的构造，不能由局部六重简并直接相乘得到全部基态数。完整计数需要解决所有共享约束及周期边界的相容性，单个三角形分析不足以给出答案。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维晶格有正整数 $N$ 个等间距格点 $x_j=ja$，$a>0$。每个位置以概率 $p\in[0,1]$ 被同种散射原子独立占据，
+未被占据的位置散射振幅为零。令占位随机变量 $X_j\in\{0,1\}$，总振幅为
+$F(q)=f\sum_{j=0}^{N-1}X_j\ee^{\ii qja}$，其中 $f$ 是实常数。
+\begin{enumerate}
+\item 求平均散射强度 $\langle|F(q)|^2\rangle$。
+\item 将它分为平均周期结构的 Bragg 相干项和占位涨落的漫散射项。
+\item 讨论 $p=0,1$ 和 $q=2\pi m/a$ 的特殊情况。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 独立 Bernoulli 占位满足 $\langle X_jX_l\rangle=p^2+p(1-p)\delta_{jl}$，故
+\begin{align*}
+\langle|F(q)|^2\rangle
+&=f^2\sum_{j,l}\langle X_jX_l\rangle\ee^{\ii qa(j-l)}\\
+&=\boxed{f^2\left[p^2|S_N(q)|^2+Np(1-p)\right]},
+\end{align*}
+其中
+\[
+S_N(q)=\sum_{j=0}^{N-1}\ee^{\ii qja}
+=\ee^{\ii(N-1)qa/2}\frac{\sin(Nqa/2)}{\sin(qa/2)}
+\]
+在分母非零时成立，倒格点处取连续极限 $S_N=N$。
+
+\item 平均振幅为 $\langle F\rangle=fpS_N$，因此
+\[
+I_{\mathrm{coh}}=|\langle F\rangle|^2=f^2p^2|S_N|^2,
+\qquad I_{\mathrm{diff}}=\langle|F-\langle F\rangle|^2\rangle=f^2Np(1-p).
+\]
+当 $N\gg1$ 时，相干项在倒格点附近形成峰高 $f^2p^2N^2$、宽度数量级 $1/(Na)$ 的 Bragg 峰；占位独立且 $f$ 为常数，使涨落项成为平坦背景。
+
+\item $p=0$ 时总强度为零；$p=1$ 时涨落背景消失，恢复 $f^2|S_N(q)|^2$。在 $q=2\pi m/a$，$S_N=N$，故
+\[
+\boxed{\langle|F|^2\rangle=f^2[N^2p^2+Np(1-p)]
+=f^2Np[1+(N-1)p]}.
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item 给出 Bravais 格子的数学定义，并说明“每点环境相同”的含义。
+\item 基元与平移原胞有何区别？
+\item 同一晶格的两组原始基矢可由什么样的整数矩阵联系？
+\item 为什么把原始基矢任意同乘二会改变原胞性质？
+\item 说明 Wigner--Seitz 胞的构造及它为何是一个原胞。
+\item 布里渊区与倒格子原胞是否完全同义？
+\item 证明正格与倒格原胞体积的乘积为 $(2\pi)^3$。
+\item 指出对晶格起作用的点群操作与平移操作的区别。
+\item 布拉伐格子是否具有反演中心？带基元的晶体是否必然如此？
+\item 解释为什么晶面指标须连同所用基矢一起给出。
+\item $(h,k,l)$ 同乘整数后，几何取向与面间距分别如何变化？
+\item 写出弹性散射的波矢与能量守恒条件。
+\item Bragg 条件满足，是否保证出现非零衍射峰？
+\item 结构因子中为什么必须保留原子种类的散射因子？
+\item 实散射因子、无吸收的运动学模型中，比较 $I(\mathbf{G})$ 与 $I(-\mathbf{G})$。
+\item 同一个 Bragg 峰的峰高和积分强度对有限晶体长度为何有不同标度？
+\item 不考虑结构因子时，射线波长给出的最大可达倒格矢模长是多少？
+\item 在二维格子中如何定义一族平行晶格线的间距？
+\item 观察不到某峰，能否仅据此区分结构消光、实验几何不可达和散射因子过小？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 给定线性无关的基矢 $\mathbf{a}_i$，格点集合为 $\{\sum_i n_i\mathbf{a}_i:n_i\in\mathbb{Z}\}$。任意两点相差格矢，平移这一格矢将整套格点及其相对环境映射到自身。
+\item 平移原胞是用格矢平移可无重叠铺满空间的一块区域；基元是附着在每个 Bravais 格点上的原子种类及相对位置数据。基元含几个原子不由绘图中边界如何截取决定。
+\item 若列向量矩阵为 $A$ 与 $A^{\prime}=AU$，两组生成同一格点集合的充要条件是 $U$ 为整数矩阵且 $\det U=\pm1$。这保证 $U^{-1}$ 也为整数，不改变原胞体积。
+\item 新基只生成原格子的一部分平移，三维体积增为八倍，其胞为超胞而非原始胞。保留内部八个原格点作基元时，物理晶体不变。
+\item 对原点与每个非零格点的连线作垂直平分面，取靠原点的半空间交集。其平移把空间按最近格点划分；除零测度边界外每点归属唯一，因此每胞恰对应一个格点。
+\item 第一布里渊区特指倒格子的 Wigner--Seitz 原胞。其他倒格原胞具有相同体积并同样可计数波矢，但边界形状与 Bragg 面不必相同。
+\item 由 $A^{\mathsf T}B=2\pi I_3$ 取行列式，得 $\det A\det B=(2\pi)^3$；对体积取绝对值即得所求。$I_3$ 为三阶单位矩阵。
+\item 点群操作固定某一点，改变方向而保持整个晶体；平移一般没有固定点。
+\item 对 Bravais 格子，$\mathbf{R}\mapsto-\mathbf{R}$ 仍为格点，故有格点反演中心。带基元时反演还须保持每种原子的完整位置集合；非中心对称基元可破坏这一对称。
+\item Miller 指标定义相对于选定的原始或惯用基矢，不是独立于坐标的物理向量。真实法向为 $\mathbf{G}=h\mathbf{b}_1+k\mathbf{b}_2+l\mathbf{b}_3$，换基时整数指标也相应变换。
+\item 法向方向不变，但倒格矢模长乘以该整数的绝对值，形式上的面间距 $2\pi/|\mathbf{G}|$ 相应缩小。是否每一层都含实际格点及是否允许反射还须检查原胞与消光。
+\item 入、出射波矢满足 $\mathbf{k}^{\prime}-\mathbf{k}=\mathbf{G}$，并在同一均匀外介质中有 $|\mathbf{k}^{\prime}|=|\mathbf{k}|$。于是 $2\mathbf{k}\cdot\mathbf{G}+G^2=0$，与 Ewald 构图等价。
+\item 还需基元结构因子 $S(\mathbf{G})=\sum_\alpha f_\alpha\ee^{\ii\mathbf{G}\cdot\mathbf{d}_\alpha}$ 非零。不同位置相位相消可造成系统消光。
+\item 不同原子对给定探针的散射振幅可能不同，结构因子是带复振幅权重的相干和。只按原子个数求和会错误地产生或消去反射。
+\item 实 $f_\alpha$ 给 $S(-\mathbf{G})=S(\mathbf{G})^*$，所以两强度相等。这个结论来自复共轭，不要求基元本身有反演中心；若散射因子含异常复相位则需重新检查。
+\item 以一维长度方向有 $N$ 个等距离散射中心为例，峰上振幅相加使峰高正比于 $N^2$，峰宽正比于 $1/N$，故一个倒格周期内的积分强度正比于 $N$。
+\item 两波矢长度都是 $2\pi/\lambda$，其差的最大值为 $4\pi/\lambda$。所以必须 $|\mathbf{G}|\le4\pi/\lambda$，等号对应完全反向散射。
+\item 若非零倒格矢 $\mathbf{G}$ 的整数系数互素，则直线族为 $\mathbf{G}\cdot\mathbf{r}=2\pi n$，相邻线的垂距是 $2\pi/|\mathbf{G}|$。这里的间距是实空间长度。
+\item 不能。零强度或未观测强度有多种原因。须联合波长与取向可达性、结构因子相位、探针散射对比及实验检测范围判断，不能将单峰缺失唯一归因为格子类型。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+二维晶体基矢为 $\mathbf{a}_1=(a,0)$、$\mathbf{a}_2=(s,b)$，$a,b>0$、$s\in\mathbb{R}$。每胞有原子 $A,B$，位置为 $0$ 与 $\mathbf{d}=(\mathbf{a}_1+\mathbf{a}_2)/2$，实散射因子为 $f_A,f_B>0$。含 $N_1N_2$ 个胞的矩形编号样品采用单次散射近似。
+\begin{enumerate}
+\item 求原胞面积，并解释 $s$ 改变是否必然改变面积。
+\item 由 $\mathbf{a}_i\cdot\mathbf{b}_j=2\pi\delta_{ij}$ 求倒格基矢。
+\item 对整数指标 $(h,k)\ne(0,0)$ 求 $|\mathbf{G}_{hk}|$ 与线间距。
+\item 求结构因子及 $f_A=f_B$ 时的消光规则，说明此时真实平移对称可能增加。
+\item 在 $f_A=f_B=f$ 时仅将 $B$ 原子位移 $\mathbf{u}$，$|\mathbf{G}\cdot\mathbf{u}|\ll1$。求原消光反射强度的首个非零项。
+\item 把全晶体作均匀变形 $F=\begin{pmatrix}1&\gamma\\0&1\end{pmatrix}$，$|\gamma|\ll1$。求倒格矢变化及任意一族线间距的一阶相对变化。
+\item 对任意散射波矢转移 $\mathbf{Q}$ 写有限样品的完整振幅，并给出两方向主峰宽度的标度。
+\item 若实验给出带方向的 $\mathbf{G}_{10}=(g_x,g_y)$ 和 $\mathbf{G}_{01}=(0,h_y)$，$g_x,h_y>0$，重建 $a,b,s$。说明只给模长时还存在什么信息缺口。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 基矢行列式为 $ab$，所以面积 $A_c=ab$。改变 $s$ 是沿 $x$ 的剪切，在 $a,b$ 固定时不改面积，但会改变夹角和晶格线间距。
+\item 逐项联立得到
+\[
+\mathbf{b}_1=\left(\frac{2\pi}{a},-\frac{2\pi s}{ab}\right),\qquad
+\mathbf{b}_2=\left(0,\frac{2\pi}{b}\right).
+\]
+
+\item $\mathbf{G}_{hk}=h\mathbf{b}_1+k\mathbf{b}_2$，所以
+\[
+|\mathbf{G}_{hk}|=2\pi\sqrt{\frac{h^2}{a^2}+\left(\frac{k}{b}-\frac{hs}{ab}\right)^2},\qquad
+ d_{hk}=\frac{2\pi}{|\mathbf{G}_{hk}|}.
+\]
+若要求最近的实际格点线族，应先将指标约为互素；非互素指标也可表示更高级次的散射法向。
+\item 由 $\mathbf{G}_{hk}\cdot\mathbf{d}=\pi(h+k)$，有 $S_{hk}=f_A+(-1)^{h+k}f_B$。当 $f_A=f_B=f$，奇数和反射消光，偶数和振幅为 $2f$。若两个位置的全部物理属性都相同，$\mathbf{d}$ 也可能成为更小的平移格矢；仅散射因子恰相等则不能证明这种真实等价。
+\item 对奇数 $h+k$，新振幅为 $S=f(1-\ee^{\ii\mathbf{G}\cdot\mathbf{u}})$。因此
+\[
+|S|^2=4f^2\sin^2\frac{\mathbf{G}\cdot\mathbf{u}}{2}
+=f^2(\mathbf{G}\cdot\mathbf{u})^2+O[(\mathbf{G}\cdot\mathbf{u})^4].
+\]
+被禁止峰的强度从位移二阶开始，只对位移在该倒格法向的投影敏感。
+\item 变形后 $A'=FA$，正交定义要求 $B'=F^{-\mathsf T}B$，故 $\mathbf{G}'=(G_x,G_y-\gamma G_x)$。
+$G'^2=G^2-2\gamma G_xG_y+O(\gamma^2)$，从而
+\[
+\frac{d'-d}{d}=\gamma\frac{G_xG_y}{G^2}+O(\gamma^2).
+\]
+
+\item 令 $x_i=\mathbf{Q}\cdot\mathbf{a}_i$，从各胞相位相乘可得
+\[
+F_N(\mathbf{Q})=[f_A+f_B\ee^{\ii\mathbf{Q}\cdot\mathbf{d}}]
+\prod_{i=1}^2\left[\ee^{\ii(N_i-1)x_i/2}
+\frac{\sin(N_ix_i/2)}{\sin(x_i/2)}\right].
+\]
+分母为零时按有限和取极限。当 $N_i\ge2$ 时，该方向主极大满足 $x_i=2\pi l_i$，最近零点在 $x_i-2\pi l_i=\pm2\pi/N_i$，所以相位方向峰宽按 $N_i^{-1}$；$N_i=1$ 时该方向晶格因子恒为一，没有多胞干涉零点。
+\item 由倒格分量逐项解出 $a=2\pi/g_x$、$b=2\pi/h_y$、$s=-ag_y/h_y$。有向分量固定了剪切符号。仅给两模长时缺少二者夹角及其相对取向，不能唯一确定 $s$ 与晶胞形状；还需角度或更多非共线反射。
+\end{enumerate}\end{solution}\end{question}

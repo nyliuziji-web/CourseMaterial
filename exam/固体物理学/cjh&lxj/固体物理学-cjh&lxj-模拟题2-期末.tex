@@ -1,0 +1,241 @@
+\heading{固体物理学-cjh\&lxj-模拟题2-期末}
+
+\begin{question}
+三维均匀样品中有电子（电荷 $-e$，密度 $n$，迁移率 $\mu_e>0$）和空穴
+（电荷 $+e$，密度 $p$，迁移率 $\mu_h>0$）。取 $n,p\ge0$、$n+p>0$、$e>0$。两类载流子独立服从各向同性 Drude 模型，
+弱磁场 $\mathbf{B}=B\hat{\mathbf{z}}$ 满足 $\mu_e|B|,\mu_h|B|\ll1$。
+电流沿 $x$，开路条件 $j_y=0$。
+\begin{enumerate}
+\item 求纵向电导率与 Hall 系数 $R_H=E_y/(j_xB)$ 的一阶结果。
+\item 判断 $p=n$ 是否一定意味着 $R_H=0$。
+
+\item 保持其余 Drude 假设，放宽弱磁场限制。分别求两类载流子的完整 $2\times2$ 电导矩阵，并写出开路 Hall 系数 $R_H(B)$。
+\item 对严格补偿 $p=n>0$，求纵向磁阻 $\rho_{xx}(B)$。比较此结果与仅有一种载流子的情况。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对电荷 $se$（$s=\pm1$）、数密度 $n_s$ 的载流子，稳态方程为
+\[
+\mathbf{v}=s\mu(\mathbf{E}+\mathbf{v}\times\mathbf{B}).
+\]
+按 $B$ 展开，
+\[
+v_x=s\mu E_x+\mu^2BE_y+O(B^2),\qquad
+v_y=s\mu E_y-\mu^2BE_x+O(B^2).
+\]
+用 $\mathbf{j}_s=n_sse\mathbf{v}$ 并对两类相加，定义
+$A=n\mu_e+p\mu_h$、$D=p\mu_h^2-n\mu_e^2$，则
+\[
+j_x=eAE_x+eDBE_y+O(B^2),\qquad
+j_y=eAE_y-eDBE_x+O(B^2).
+\]
+开路给出 $E_y=(D/A)BE_x+O(B^3)$，所以纵向电流的修正从 $B^2$ 阶开始：
+\[
+\boxed{\sigma_{xx}=e(n\mu_e+p\mu_h)+O(B^2),\qquad
+R_H=\frac{p\mu_h^2-n\mu_e^2}{e(n\mu_e+p\mu_h)^2}+O(B^2).}
+\]
+\item 当 $p=n>0$ 时，
+\[
+\boxed{R_H=\frac{\mu_h-\mu_e}{en(\mu_h+\mu_e)}}
+\]
+到本题保留的阶数成立。因此等密度并不足以使 Hall 系数为零，还须 $\mu_h=\mu_e$。
+
+\item 对符号 $s=\pm1$ 的载流子，联立 $v_x=s\mu(E_x+Bv_y)$、$v_y=s\mu(E_y-Bv_x)$ 得
+\[
+\boldsymbol{\sigma}_s=\frac{n_se\mu}{1+\mu^2B^2}
+\begin{pmatrix}1&s\mu B\\-s\mu B&1\end{pmatrix}.
+\]
+两种相加后的矩阵及其逆为
+\[
+\boldsymbol{\sigma}=\begin{pmatrix}a&b\\-b&a\end{pmatrix},\qquad
+\boldsymbol{\rho}=\frac{1}{a^2+b^2}\begin{pmatrix}a&-b\\b&a\end{pmatrix},
+\]
+其中
+\[
+\begin{aligned}
+a&=e\left[\frac{n\mu_e}{1+\mu_e^2B^2}+\frac{p\mu_h}{1+\mu_h^2B^2}\right],\\
+b&=eB\left[\frac{p\mu_h^2}{1+\mu_h^2B^2}-\frac{n\mu_e^2}{1+\mu_e^2B^2}\right].
+\end{aligned}
+\]
+因此
+\[
+R_H(B)=\frac{b}{B(a^2+b^2)}
+=\frac{p\mu_h^2-n\mu_e^2+(p-n)\mu_e^2\mu_h^2B^2}{e[(n\mu_e+p\mu_h)^2+(p-n)^2\mu_e^2\mu_h^2B^2]}.
+\]
+$B=0$ 处取连续极限。
+\item 将 $p=n>0$ 代入 $\rho_{xx}=a/(a^2+b^2)$，得
+\[
+\boxed{\rho_{xx}(B)=\frac{1+\mu_e\mu_hB^2}{en(\mu_e+\mu_h)}.}
+\]
+磁阻为正且随 $B^2$ 增长。单一载流子时，求逆中的磁场因子相消，
+$\rho_{xx}=1/(en_s\mu)$，没有纵向磁阻。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑三维各向同性单电子带，定义
+$\Sigma(\varepsilon)=D(\varepsilon)v^2(\varepsilon)\tau(\varepsilon)/3$，
+其中 $D$ 是包含自旋简并的单位体积态密度。散射近似弹性、无磁场、化学势空间均匀，电热输运使用同一弛豫时间。令
+\[
+L_j=\int_{-\infty}^{\infty}\Sigma(\varepsilon)(\varepsilon-\mu)^j
+\left(-\frac{\partial f_0}{\partial\varepsilon}\right)\dd{\varepsilon},\quad j=0,1,2,
+\]
+其中 $f_0$ 为费米分布、$\mu=E_{\mathrm{F}}+O(T^2)$，并在 $E_{\mathrm{F}}$ 附近有
+$\Sigma(\varepsilon)=C\varepsilon^s$（$C>0$、$E_{\mathrm{F}}>0$）。
+已知电流约定 $\mathbf{j}=e^2L_0\mathbf{E}+(eL_1/T)\nabla T$，$e>0$。
+\begin{enumerate}
+\item 求开路热电势系数 $S=E_x/(\partial_xT)$。
+\item 求电导率 $\sigma$。
+\item 求低温 Lorenz 比 $\kappa/(\sigma T)$ 的首项。
+
+\item 进一步取三维抛物能带底为零，弛豫时间 $\tau(\varepsilon)=\tau_0(\varepsilon/E_*)^r$，其中 $\tau_0,E_*>0$、$r$ 为实数，仅在费米面附近使用该式。推导输运幂指数 $s$，求首阶 Seebeck 系数的符号反转条件。
+\end{enumerate}
+\begin{solution}
+在 $\kB T\ll E_{\mathrm{F}}$ 下，将费米面附近的光滑输运函数展开。令
+$u=(\varepsilon-\mu)/(\kB T)$，则
+\[
+(-f_0')\dd\varepsilon=\frac{\dd u}{4\cosh^2(u/2)},\qquad
+\int\frac{u\dd u}{4\cosh^2(u/2)}=0,\quad
+\int\frac{u^2\dd u}{4\cosh^2(u/2)}=\frac{\pi^2}{3},
+\]
+积分限均为实轴。第一矩因奇函数而为零；第二矩可在正半轴用 \(1/[4\cosh^2(u/2)]=\sum_{r\ge1}(-1)^{r-1}r\ee^{-ru}\) 积分，得 \(4\sum_{r\ge1}(-1)^{r-1}/r^2=\pi^2/3\)。将 $\Sigma(\mu+\kB Tu)$ 展开，结合 $\mu=E_{\mathrm{F}}+O(T^2)$，有
+\[
+L_0=\Sigma(E_{\mathrm{F}})+O(T^2),\quad
+L_1=\frac{\pi^2}{3}(\kB T)^2\Sigma'(E_{\mathrm{F}})+O(T^4),\quad
+L_2=\frac{\pi^2}{3}(\kB T)^2\Sigma(E_{\mathrm{F}})+O(T^4).
+\]
+\begin{enumerate}
+\item 由开路 $j_x=0$，
+\[
+S=-\frac{L_1}{eTL_0}
+=\boxed{-\frac{\pi^2\kB^2T}{3e}\frac{s}{E_{\mathrm{F}}}+O(T^3)}.
+\]
+$s=0$ 时线性温度项为零。
+\item 由电流中电场的系数，
+\[\boxed{\sigma=e^2L_0=e^2CE_{\mathrm{F}}^s+O(T^2).}\]
+\item 热流为 \(\mathbf{j}_Q=\int (\varepsilon-\mu)\mathbf{v}\,\delta f\,\dd^3k/(2\pi)^3\)（含自旋求和）。线性化稳态 Boltzmann 方程给出
+\[
+\delta f=-\tau\mathbf{v}\cdot\left[e\mathbf{E}+\frac{\varepsilon-\mu}{T}\nabla T\right]
+\left(-\frac{\partial f_0}{\partial\varepsilon}\right).
+\]
+代入热流并用各向同性角平均 $\langle v_iv_j\rangle=v^2\delta_{ij}/3$，得到
+\[
+\mathbf{j}_Q=-eL_1\mathbf{E}-\frac{L_2}{T}\nabla T.
+\]
+代入开路电场 $\mathbf{E}=-L_1\nabla T/(eTL_0)$ 并用
+$\mathbf{j}_Q=-\kappa\nabla T$，得到
+\[
+\kappa=\frac{1}{T}\left(L_2-\frac{L_1^2}{L_0}\right)
+=\frac{\pi^2}{3}\kB^2T\Sigma(E_{\mathrm{F}})+O(T^3).
+\]
+因此
+\[
+\boxed{\frac{\kappa}{\sigma T}
+=\frac{\pi^2}{3}\left(\frac{\kB}{e}\right)^2+O(T^2).}
+\]
+
+
+\item 对三维抛物带 $\varepsilon=\hbar^2k^2/(2m^*)$，态密度 $D\propto\sqrt\varepsilon$，速度平方 $v^2=2\varepsilon/m^*$，所以
+$\Sigma=Dv^2\tau/3\propto\varepsilon^{r+3/2}$，即 $s=r+3/2$。
+\[
+S=-\frac{\pi^2\kB^2T}{3eE_{\mathrm{F}}}\left(r+\frac{3}{2}\right)+O(T^3).
+\]
+当 $r>-3/2$ 时首项为负，$r<-3/2$ 时首项为正，$r=-3/2$ 时线性项消失。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维绝缘晶体有三条各向同性、速度均为 $v$ 的线性声学支。
+低温声子平均自由程由晶体宽度限制为常数 $\ell$，且 $\ell$ 远大于晶格尺度。
+采用弛豫时间近似 $\kappa_{\mathrm{ph}}=c_Vv\ell/3$，其中 $c_V$ 是单位体积热容。
+\begin{enumerate}
+\item 求 $\kappa_{\mathrm{ph}}(T)$ 的低温首项。
+\item 说明如果 $\ell(T)$ 不再恒定，能否仅从 Debye 定律推出 $\kappa\propto T^3$。
+
+\item 从声子 Boltzmann 方程的稳态弛豫时间近似，推导题给 $\kappa_{\mathrm{ph}}=c_Vv\ell/3$ 中的 $1/3$ 因子。
+\item 另有各向同性、频率无关的阻性散射率 $\tau_R^{-1}=AT^4$，$A>0$ 的单位为 $\mathrm{s^{-1}K^{-4}}$。采用散射率相加，求 Debye 低温范围内的 $\kappa(T)$ 及其极大值温度。说明极大值存在于本近似中的额外条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 三条声学支的单位体积态密度为 $D(\omega)=3\omega^2/(2\pi^2v^3)$。低温可将热积分上限延至无穷：
+\[
+u=\frac{3(\kB T)^4}{2\pi^2\hbar^3v^3}
+\int_0^\infty\frac{x^3\dd x}{\ee^x-1}
+=\frac{\pi^2\kB^4T^4}{10\hbar^3v^3},
+\quad x=\frac{\hbar\omega}{\kB T}.
+\]
+上述无量纲积分由 \((\ee^x-1)^{-1}=\sum_{r\ge1}\ee^{-rx}\) 得 \(\sum_{r\ge1}3!/r^4=\pi^4/15\)。因此 $c_V=2\pi^2\kB^4T^3/(5\hbar^3v^3)$，代入题给输运式，得
+\[
+\boxed{\kappa_{\mathrm{ph}}(T)\simeq
+\frac{2\pi^2\kB^4\ell}{15\hbar^3v^2}T^3.}
+\]
+\item 不能。Debye 定律只给 $c_V\propto T^3$；沿用题设输运近似，
+$\kappa_{\mathrm{ph}}\propto T^3\ell(T)$，还须知道自由程的温度依赖。
+
+\item 令局域平衡占据为 $n_B(\omega,T(\mathbf{r}))$，非平衡修正满足
+$\mathbf{v}_g\cdot\nabla T\,\partial_Tn_B=-\delta n/\tau$。
+热流为 $\mathbf{j}_Q=\sum_\lambda\int\hbar\omega\mathbf{v}_g\delta n\,\dd^3k/(2\pi)^3$。
+各向同性角积分给出 $\langle v_{g,i}v_{g,j}\rangle=v^2\delta_{ij}/3$，而其余积分恰为 $c_V$，于是
+$\mathbf{j}_Q=-(v^2\tau/3)c_V\nabla T$，即 $\kappa=c_Vv\ell/3$，其中 $\ell=v\tau$。
+\item 总散射率为 $v/\ell+AT^4$。令 $b=v/\ell$，$\beta=2\pi^2\kB^4/(5\hbar^3v^3)$，则
+\[
+\kappa(T)=\frac{\beta v^2}{3}\frac{T^3}{b+AT^4},\qquad
+\frac{\dd\kappa}{\dd T}=\frac{\beta v^2}{3}
+\frac{T^2(3b-AT^4)}{(b+AT^4)^2}.
+\]
+唯一正驻点为 $T_{\max}=(3v/A\ell)^{1/4}$，导数由正变负，故为极大值。
+该极大值须满足 $T_{\max}\ll\Theta_{\mathrm{D}}$，且散射率模型和局域输运近似仍适用。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$N$ 个 Ising 自旋 $\sigma_i=\pm1$ 排列在配位数为 $z$ 的规则晶格上，
+$H=-J\sum_{\langle ij\rangle}\sigma_i\sigma_j-h\sum_i\sigma_i$，$J>0$，
+$h$ 的量纲为能量，最近邻键各计一次。采用均匀平均场近似，并在热力学极限中由无穷小外场选定自发磁化分支。
+\begin{enumerate}
+\item 求自洽方程。
+\item 求临界温度 $T_c$。
+\item 求高温相零场磁化响应 $\chi_h=(\partial m/\partial h)_{h=0}$（$m=\langle\sigma\rangle$）。
+\item 求 $T\nearrow T_c$ 时自发磁化的首阶临界标度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 \(\beta=1/(\kB T)\)。丢去二阶涨落后，
+$\sigma_i\sigma_j\simeq m(\sigma_i+\sigma_j)-m^2$。晶格共有 $Nz/2$ 条键，每个格点出现于 $z$ 条键，故
+\[
+H_{\mathrm{MF}}=\frac{NzJ}{2}m^2-(zJm+h)\sum_i\sigma_i,
+\qquad z_1=2\cosh[\beta(zJm+h)].
+\]
+由单自旋的概率平均，得到
+\[\boxed{m=\tanh[\beta(zJm+h)].}\]
+\item 零场下令 $m$ 很小，有
+\[
+m=\beta zJm-\frac{(\beta zJ)^3m^3}{3}+O(m^5).
+\]
+当 $\beta zJ\le1$ 时，对 $m>0$ 有 $\tanh(\beta zJm)<m$，没有非零解；超过 $1$ 后原点斜率大于 $1$，出现一对非零解。因此
+\[\boxed{\kB T_c=zJ.}\]
+\item 对自洽式关于 $h$ 求导，
+\[
+\chi_h=\beta(1-m^2)(zJ\chi_h+1).
+\]
+高温零场支 $m=0$，所以
+\[
+\boxed{\chi_h=\frac{\beta}{1-\beta zJ}
+=\frac{1}{\kB (T-T_c)},\qquad T>T_c.}
+\]
+\item 对 $T<T_c$ 的非零解约去 $m$，令 $t_r=(T_c-T)/T_c$，有
+\[
+m^2=\frac{3(\beta zJ-1)}{(\beta zJ)^3}+O(m^4)
+=3t_r+O(t_r^2).
+\]
+故自发磁化为
+\[
+\boxed{m=\pm\sqrt{3}\left(\frac{T_c-T}{T_c}\right)^{1/2}
+[1+O((T_c-T)/T_c)].}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

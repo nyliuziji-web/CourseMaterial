@@ -111,44 +111,88 @@ def generate_tex(courses, selected, src_type, show_solutions, toc):
     return "\n".join(lines) + "\n"
 
 
+TEMP_PATTERNS = ("__compile_temp.*", "*.log", "*.aux", "*.out", "*.toc")
+
+# xelatex 偶发的 I/O/编码类失败（多为残留 .aux/.toc 或进程被强杀导致），
+# 与源码无关，重试一次即可；源码错误不会命中这些特征。
+TRANSIENT_ERROR = ("invalid character", "File ended while scanning")
+
+
+def _clean_temp():
+    for pattern in TEMP_PATTERNS:
+        for p in list(BUILD_DIR.glob(pattern)):
+            try:
+                p.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+
+def _read_errors(log):
+    """Return the list of LaTeX error lines from a .log file."""
+    if not log.exists():
+        return []
+    return [l.rstrip() for l in
+            log.read_text(encoding="utf-8", errors="replace").splitlines()
+            if l.startswith("! ")]
+
+
+def _report_errors(errors, limit=15):
+    seen = []
+    for e in errors:
+        if e not in seen:
+            seen.append(e)
+    print("\n*** LaTeX errors ***", file=sys.stderr)
+    for e in seen[:limit]:
+        print("  " + e, file=sys.stderr)
+    if len(seen) > limit:
+        print("  ... and %d more distinct errors" % (len(seen) - limit), file=sys.stderr)
+
+
 def compile_pdf(tex_content, output_pdf):
+    """Compile tex_content into output_pdf.
+
+    Returns True only when a PDF was produced *and* the log is free of
+    LaTeX errors. xelatex runs in scrollmode, so it happily emits a
+    (incomplete) PDF after errors — silently accepting that is what made
+    broken sources look like a successful build.
+    """
     temp_tex = ROOT_DIR / "__compile_temp.tex"
-    temp_tex.write_text(tex_content, encoding="utf-8")
-    for pattern in ("__compile_temp.*", "*.log", "*.aux", "*.out", "*.toc"):
-        for p in list(BUILD_DIR.glob(pattern)):
-            try:
-                p.unlink(missing_ok=True)
-            except OSError:
-                pass
-    for _ in range(2):
-        subprocess.run(
-          [XELATEX, "-interaction=scrollmode",
-            "-output-directory", str(BUILD_DIR), "__compile_temp.tex"],
-            cwd=ROOT_DIR,
-          capture_output=True,
-        )
     pdf = BUILD_DIR / "__compile_temp.pdf"
-    log = BUILD_DIR / "__compile_temp.log"
-    if not pdf.exists():
-        errors = []
-        if log.exists():
-            errors = [l for l in log.read_text(encoding="utf-8", errors="replace").splitlines()
-                      if l.startswith("!")]
-        print("\n*** LaTeX errors ***", file=sys.stderr)
-        for e in errors[:20]:
-            print(e, file=sys.stderr)
-        if len(errors) > 20:
-            print("  ... and %d more" % (len(errors) - 20), file=sys.stderr)
+
+    for attempt in (1, 2):
+        if attempt > 1:
+            # 上一次的 .aux/.toc 可能来自别的文档或残缺（进程被强杀时最典型），
+            # 重试前把它们清掉，避免把残渣误判成源码错误。
+            for ext in (".aux", ".toc", ".out", ".log", ".pdf"):
+                try:
+                    (BUILD_DIR / ("__compile_temp" + ext)).unlink(missing_ok=True)
+                except OSError:
+                    pass
+        temp_tex.write_text(tex_content, encoding="utf-8")
+        for _ in range(2):  # twice: toc / lastpage need a second pass
+            subprocess.run(
+                [XELATEX, "-interaction=scrollmode",
+                 "-output-directory", str(BUILD_DIR), "__compile_temp.tex"],
+                cwd=ROOT_DIR,
+                capture_output=True,
+            )
+        errors = _read_errors(BUILD_DIR / "__compile_temp.log")
+        produced = pdf.exists()
+        if produced and not errors:
+            pdf.replace(output_pdf)
+            return True
+        if attempt == 1 and any(t in e for e in errors for t in TRANSIENT_ERROR):
+            print("retrying with a clean aux/toc...", file=sys.stderr)
+            continue
+        break
+
+    if not produced:
+        _report_errors(errors)
         print("PDF not generated.", file=sys.stderr)
-        sys.exit(1)
-    pdf.replace(output_pdf)
-    for pattern in ("__compile_temp.*", "*.log", "*.aux", "*.out", "*.toc"):
-        for p in list(BUILD_DIR.glob(pattern)):
-            try:
-                p.unlink(missing_ok=True)
-            except OSError:
-                pass
-    return True
+        return False
+    _report_errors(errors)
+    print("Kept the previous PDF, build failed: %s" % output_pdf, file=sys.stderr)
+    return False
 
 
 def read_input(prompt, default=""):
@@ -185,25 +229,6 @@ def wait_exit():
         except (InterruptedError, ValueError):
             pass
 
-def _check_log(pdf_exists):
-    """Print first 10 LaTeX errors from log file."""
-    log = BUILD_DIR / "__compile_temp.log"
-    if log.exists():
-        errors = [l for l in log.read_text(encoding="utf-8", errors="replace").splitlines()
-                  if l.startswith("!")]
-        if errors:
-            if pdf_exists:
-                print("\n*** LaTeX errors (PDF may be incomplete) ***", file=sys.stderr)
-            else:
-                print("\n*** LaTeX errors ***", file=sys.stderr)
-            for e in errors[:10]:
-                print(e, file=sys.stderr)
-            if len(errors) > 10:
-                print("  ... and %d more" % (len(errors) - 10), file=sys.stderr)
-            return False
-    return True
-
-
 def main():
     global XELATEX
     XELATEX = find_xelatex()
@@ -219,8 +244,10 @@ def main():
     parser.add_argument("-f", "--file", type=str, nargs="*", help="File selector per course, e.g. -f 1.2 1.3")
     parser.add_argument("-a", "--answer", choices=["q", "s", "b"], default="b",
                         help="q=questions only, s=solutions only, b=both (default)")
-    parser.add_argument("--toc", action="store_true", help="Include table of contents")
+    parser.add_argument("--toc", action=argparse.BooleanOptionalAction, default=None,
+                        help="Include table of contents (default: on; use --no-toc to disable)")
     parser.add_argument("-o", "--output", default="compiled", help="Output filename (without .pdf)")
+    parser.add_argument("--no-open", action="store_true", help="Do not open the PDF after compiling")
     args = parser.parse_args()
 
     if args.mode:
@@ -228,7 +255,7 @@ def main():
     else:
         mode = read_input("Mode [E/H, Enter=E]: ", "E").lower()
         mode = "homework" if mode == "h" else "exam"
-    src_type = "homework" if mode == "h" else "exam"
+    src_type = "homework" if mode in ("h", "homework") else "exam"
     src_dir = ROOT_DIR / src_type
 
     if not src_dir.is_dir():
@@ -304,14 +331,17 @@ def main():
                 break
             print("Invalid input, try again.")
 
-    if args.mode:
+    if args.toc is None:
+        if args.mode:
+            toc = True                      # 默认加目录
+        else:
+            toc = read_input("Table of contents [Y/n, Enter=y]: ", "y").lower() not in ("n", "no")
+    else:
         toc = args.toc
+
+    if args.mode:
         out_name = args.output
     else:
-        if args.toc:
-            toc = True
-        else:
-            toc = read_input("Table of contents [y/n, Enter=n]: ", "n").lower().startswith("y")
         out_name = read_input("Output filename [Enter=compiled]: ", "compiled")
     if out_name.endswith(".pdf"):
         out_name = out_name[:-4]
@@ -322,7 +352,9 @@ def main():
         jobs = [(show_sol, "solutions" if show_sol else "questions", "")]
 
     outputs = []
+    failed = []
     main_tex = None
+    _clean_temp()          # 清理上一轮遗留的辅助文件（每次运行只做首尾两次）
 
     for sol, label, suffix in jobs:
         print("Compiling %s..." % label, end=" ", flush=True)
@@ -333,27 +365,31 @@ def main():
             outputs.append(pdf)
         else:
             print("FAILED")
+            failed.append(pdf)
         if main_tex is None:
             main_tex = tex
 
     if main_tex is not None:
         (ROOT_DIR / "main.tex").write_text(main_tex, encoding="utf-8")
 
+    _clean_temp()
     temp_tex = ROOT_DIR / "__compile_temp.tex"
     if temp_tex.exists():
         temp_tex.unlink()
 
     if outputs:
         print()
-        print("Compilation successful!")
+        print("Compilation finished.")
         for f in outputs:
             print("  %s" % f)
-        open_file(outputs[0])
+        if not args.no_open:
+            open_file(outputs[0])
     else:
         print("Compilation failed.", file=sys.stderr)
-        _check_log(False)
 
     wait_exit()
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

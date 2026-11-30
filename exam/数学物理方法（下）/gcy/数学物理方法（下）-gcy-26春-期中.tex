@@ -1,17 +1,13 @@
-﻿\heading{数学物理方法（下）-gcy-26春-期中}
+\heading{数学物理方法（下）-gcy-26春-期中}
 
-\begin{question}[一维杆热传导方程]
-
-一根一维杆上存在温度分布 $u(x,t)$，设单位体积杆内发热的功率为 $\alpha u(\beta-u)$，
-单位表面积散热为 $q(x,t)$，写出该杆的热传导方程。
+\begin{question}
+一根均匀细杆的截面积为 $S$、截面周长为 $l$、热导率为 $\kappa$、体密度为 $\rho$、比热为 $c$。其温度为 $u(x,t)$，单位体积内发热功率为 $\alpha u(\beta-u)$，
+单位表面积向外散热功率为 $q(x,t)$。其中 $S,l,\kappa,\rho,c>0$，
+$u,\beta$ 的单位为 $\mathrm{K}$，$\alpha$ 的单位为 $\mathrm{W/(m^3K^2)}$，
+$q$ 的单位为 $\mathrm{W/m^2}$。写出该杆的热传导方程。
 
 \begin{solution}
-
-
-设杆的横截面积为 $S$，截面周长为 $l$，热导率为 $\kappa$，密度为 $\rho$，比热为 $c$。
-对 $[x,\,x+\dd x]$ 微段作能量平衡：热传导净流入 $\kappa\,u_{xx}\,S\,\dd x$，
-内部发热 $\alpha\,u(\beta-u)\,S\,\dd x$，表面散热 $-q(x,t)\,l\,\dd x$，
-内能增加率 $\rho c\,u_t\,S\,\dd x$。由能量守恒消去 $S\,\dd x$，得
+对长度 $\dd x$ 的杆元作能量平衡，
 \[
 \rho c\,\frac{\partial u}{\partial t}\,S\,\dd x
 = \kappa\,\frac{\partial^{2} u}{\partial x^{2}}\,S\,\dd x
@@ -23,97 +19,52 @@
 
 \ansmath{
 \frac{\partial u}{\partial t}
-= a^{2}\,\frac{\partial^{2} u}{\partial x^{2}}
+= \frac{\kappa}{\rho c}\,\frac{\partial^{2} u}{\partial x^{2}}
 + \frac{\alpha}{\rho c}\,u(\beta-u)
-- \frac{l}{\rho c\,S}\,q(x,t),
-\qquad a^{2} = \frac{\kappa}{\rho c}.
+- \frac{l}{\rho c\,S}\,q(x,t).
 }
-
-通常可引入散热系数 $\gamma = l/(\rho c S)$，将方程简写为
-\[
-u_{t} = a^{2} u_{xx} + \tilde\alpha\,u(\beta-u) - \gamma\,q(x,t).
-\]
-
 \end{solution}
 \end{question}
 
-\begin{question}[双电子 Hooke 势分离变量]
-
-两个电子在 Hooke 势连接下的哈密顿量可以写成
+\begin{question}
+两个电子的位置分别为 $\mathbf{r}_j=(x_j,y_j,z_j)$（$j=1,2$），空间哈密顿量为
 \[
-\hat H = -\frac{\hbar^{2}}{2m}\Bigl(
-\frac{\partial^{2}}{\partial x_{1}^{2}} + \frac{\partial^{2}}{\partial x_{2}^{2}}
-+ \frac{\partial^{2}}{\partial y_{1}^{2}} + \frac{\partial^{2}}{\partial y_{2}^{2}}
-+ \frac{\partial^{2}}{\partial z_{1}^{2}} + \frac{\partial^{2}}{\partial z_{2}^{2}}
-\Bigr)
-+ \frac{1}{2}m\omega^{2}(x_{1}^{2}+x_{2}^{2}+y_{1}^{2}+y_{2}^{2}+z_{1}^{2}+z_{2}^{2})
-- \frac{g}{4}m\omega^{2}\bigl[(x_{1}-x_{2})^{2} + (y_{1}-y_{2})^{2} + (z_{1}-z_{2})^{2}\bigr].
+\hat H=\sum_{j=1}^2\left[-\frac{\hbar^2}{2m}\nabla_j^2
++\frac{m\omega^2}{2}|\mathbf{r}_j|^2\right]
+-\frac{g m\omega^2}{4}|\mathbf{r}_1-\mathbf{r}_2|^2.
 \]
-双电子的波函数满足方程 $\ii\hbar\,\partial\psi/\partial t = \hat H\psi$。
+其中 $m>0$ 为电子质量，$\omega>0$ 为角频率，$g\in\mathbb{R}$ 为无量纲耦合常数。
+双电子空间波函数 $\psi$ 满足 $\ii\hbar\,\partial\psi/\partial t=\hat H\psi$。
 选取合适的坐标变换，对微分方程进行分离变量。
 
 \begin{solution}
-
-引入质心坐标 $\bm R$ 与相对坐标 $\bm r$：
+令 $\mathbf{R}=(\mathbf{r}_1+\mathbf{r}_2)/2$、$\mathbf{r}=\mathbf{r}_1-\mathbf{r}_2$。链式法则给出
 \[
-\bm R = \frac{\bm r_{1} + \bm r_{2}}{2},\qquad
-\bm r = \bm r_{1} - \bm r_{2},
+\nabla_1=\tfrac{1}{2}\nabla_R+\nabla_r,\qquad
+\nabla_2=\tfrac{1}{2}\nabla_R-\nabla_r,\qquad
+\nabla_1^2+\nabla_2^2=\tfrac{1}{2}\nabla_R^2+2\nabla_r^2.
 \]
-即 $x_{1}=X+x/2$，$x_{2}=X-x/2$（$y,z$ 分量同理）。
-
-\textbf{动能部分：}
+又 $r_1^2+r_2^2=2R^2+r^2/2$，故
 \[
-\frac{\partial^{2}}{\partial x_{1}^{2}} + \frac{\partial^{2}}{\partial x_{2}^{2}}
-= \frac{1}{2}\frac{\partial^{2}}{\partial X^{2}} + 2\frac{\partial^{2}}{\partial x^{2}}.
+\boxed{H=H_R+H_r},\qquad
+H_R=-\frac{\hbar^2}{4m}\nabla_R^2+m\omega^2R^2,\qquad
+H_r=-\frac{\hbar^2}{m}\nabla_r^2+\frac{m\omega^2(1-g)}{4}r^2.
 \]
-对三个分量求和，得
+取 $\psi=\ee^{-\ii(E_R+E_r)t/\hbar}\Phi(\mathbf{R})\chi(\mathbf{r})$，得到
+$H_R\Phi=E_R\Phi$、$H_r\chi=E_r\chi$。
+每个空间因子再按三个直角坐标作乘积，可分为六个一维方程。分别为
 \[
-\nabla_{1}^{2} + \nabla_{2}^{2}
-= \frac{1}{2}\nabla_{\!R}^{2} + 2\nabla_{r}^{2}.
+-\frac{\hbar^2}{4m}F''(Q)+m\omega^2Q^2F=\epsilon F,\qquad
+-\frac{\hbar^2}{m}f''(q)+\frac{m\omega^2(1-g)}{4}q^2f=\varepsilon f.
 \]
-
-\textbf{势能部分：} 对 $x$ 分量，
-\[
-x_{1}^{2}+x_{2}^{2} = 2X^{2} + \frac{x^{2}}{2},\qquad
-(x_{1}-x_{2})^{2} = x^{2},
-\]
-三个分量求和后总势能为
-\[
-V = \frac{1}{2}m\omega^{2}\Bigl(2R^{2} + \frac{r^{2}}{2}\Bigr)
-- \frac{g}{4}m\omega^{2}\,r^{2}
-= m\omega^{2}R^{2} + \frac{1}{4}m\omega^{2}(1-g)\,r^{2}.
-\]
-
-\textbf{分离后的哈密顿量：}
-\[
-\hat H = \underbrace{\Bigl[-\frac{\hbar^{2}}{4m}\nabla_{\!R}^{2} + m\omega^{2}R^{2}\Bigr]}_{\hat H_{\mathrm{cm}}}
-+ \underbrace{\Bigl[-\frac{\hbar^{2}}{m}\nabla_{\!r}^{2} + \frac{1}{4}m\omega^{2}(1-g)\,r^{2}\Bigr]}_{\hat H_{\mathrm{rel}}}.
-\]
-
-其中 $\hat H_{\mathrm{cm}}$ 描述总质量为 $M=2m$、频率仍为 $\omega$ 的质心三维谐振子；
-$\hat H_{\mathrm{rel}}$ 描述约化质量为 $\mu=m/2$、频率为
-$\omega_{\mathrm{rel}} = \omega\sqrt{1-g}$ 的相对运动三维谐振子。
-
-\ansmath{
-\begin{aligned}
-\hat H_{\mathrm{cm}} &= -\frac{\hbar^{2}}{2M}\nabla_{\!R}^{2} + \frac{1}{2}M\omega^{2}R^{2},\\[2pt]
-\hat H_{\mathrm{rel}} &= -\frac{\hbar^{2}}{2\mu}\nabla_{\!r}^{2} + \frac{1}{2}\mu\,\omega^{2}(1-g)\,r^{2}.
-\end{aligned}}
-
-设 $\psi(\bm r_{1},\bm r_{2},t) = \Psi(\bm R,t)\,\phi(\bm r,t)$，则时间相关 Schr\"odinger 方程分离为
-\[
-\ii\hbar\,\frac{\partial\Psi}{\partial t} = \hat H_{\mathrm{cm}}\Psi,\qquad
-\ii\hbar\,\frac{\partial\phi}{\partial t} = \hat H_{\mathrm{rel}}\,\phi.
-\]
-
-二者可在各自坐标系下进一步分离为三个独立的一维谐振子问题。
-
+其中 $Q$、$q$ 分别为 $\mathbf{R}$、$\mathbf{r}$ 的任一分量，$E_R=\sum_{j=1}^3\epsilon_j$、$E_r=\sum_{j=1}^3\varepsilon_j$。
+$g<1$ 时相对运动为角频率 $\omega\sqrt{1-g}$ 的谐振子；$g=1$ 时为自由运动，
+$g>1$ 时为倒置谐振子。分离变量对这三种情况都成立，束缚振子解释仅适用于 $g<1$。
 \end{solution}
 \end{question}
 
-\begin{question}[矩形域本征值问题]
-
-计算如下本征值问题：
+\begin{question}
+设 $a,b>0$，求下列问题的全部本征值及对应本征函数：
 \[
 \begin{cases}
 \nabla^{2} u + \lambda u = 0, & -a \le x \le a,\; -b \le y \le b,\\[4pt]
@@ -124,339 +75,127 @@ u|_{x=-a} = u|_{x=a} = 0,\\[4pt]
 \]
 
 \begin{solution}
-
-设 $u(x,y) = X(x)\,Y(y)$，代入方程得
+分离 $u=XY$ 得 $X''+\lambda_xX=0$、$Y''+\lambda_yY=0$，$\lambda=\lambda_x+\lambda_y$。
+左、右端 Dirichlet 条件和上、下端 Neumann 条件分别给出
 \[
-\frac{X''}{X} + \frac{Y''}{Y} = -\lambda
-\quad\Longrightarrow\quad
-X'' + \lambda_{x}X = 0,\quad
-Y'' + \lambda_{y}Y = 0,\quad
-\lambda = \lambda_{x} + \lambda_{y}.
+X_n(x)=\sin\frac{n\pi(x+a)}{2a},\quad n\ge1,\qquad
+Y_m(y)=\cos\frac{m\pi(y+b)}{2b},\quad m\ge0.
 \]
-
-\textbf{$x$ 方向（Dirichlet 边界）：}
-$X'' + \lambda_{x}X = 0$，$X(-a)=X(a)=0$。
-通解 $X = A\cos(\sqrt{\lambda_{x}}x) + B\sin(\sqrt{\lambda_{x}}x)$。由边界条件：
-\begin{align*}
-X(-a) &= A\cos(\sqrt{\lambda_{x}}a) - B\sin(\sqrt{\lambda_{x}}a) = 0,\\
-X(a)  &= A\cos(\sqrt{\lambda_{x}}a) + B\sin(\sqrt{\lambda_{x}}a) = 0.
-\end{align*}
-相加得 $2A\cos(\sqrt{\lambda_{x}}a)=0$，相减得 $2B\sin(\sqrt{\lambda_{x}}a)=0$。非平凡解：
-\begin{itemize}
-  \item 余弦族：$\cos(\sqrt{\lambda_{x}}a)=0$，即 $\sqrt{\lambda_{x}}\,a = \dfrac{2n-1}{2}\pi$；
-  \item 正弦族：$\sin(\sqrt{\lambda_{x}}a)=0$，即 $\sqrt{\lambda_{x}}\,a = n\pi$。
-\end{itemize}
-合并为 $\sqrt{\lambda_{x}}\,a = n\pi/2$，$n=1,2,3,\dots$，对应
-\begin{align*}
-\lambda_{x}^{(n)} &= \Bigl(\frac{n\pi}{2a}\Bigr)^{\!2},\\[2pt]
-X_{n}(x) &=
-\begin{cases}
-\cos\!\Bigl(\dfrac{n\pi x}{2a}\Bigr), & n\text{ 为奇数},\\[6pt]
-\sin\!\Bigl(\dfrac{n\pi x}{2a}\Bigr), & n\text{ 为偶数}.
-\end{cases}
-\end{align*}
-
-\textbf{$y$ 方向（Neumann 边界）：}
-$Y'' + \lambda_{y}Y = 0$，$Y'(-b)=Y'(b)=0$。
-由 $Y'(-b)=Y'(b)=0$ 同理可得
+积分恒等式 $\lambda_x\int X^2=\int(X')^2$、
+$\lambda_y\int Y^2=\int(Y')^2$ 排除负谱；$X$ 无零模，$Y_0=1$ 是零模。
+因此全部本征对为
 \[
-\lambda_{y}^{(m)} = \Bigl(\frac{m\pi}{2b}\Bigr)^{\!2},\qquad m=0,1,2,\dots,
+\boxed{\lambda_{nm}=\left(\frac{n\pi}{2a}\right)^2+\left(\frac{m\pi}{2b}\right)^2,
+\quad u_{nm}=X_nY_m},\qquad n\ge1,\ m\ge0.
 \]
-对应
-\[
-Y_{m}(y) =
-\begin{cases}
-\cos\!\Bigl(\dfrac{m\pi y}{2b}\Bigr), & m\text{ 为偶数},\\[6pt]
-\sin\!\Bigl(\dfrac{m\pi y}{2b}\Bigr), & m\text{ 为奇数}.
-\end{cases}
-\]
-（$m=0$ 时 $Y_{0}(y)=1$ 为常数解。）
-
-\textbf{完整本征解：}
-\ansmath{
-\lambda_{n,m} = \Bigl(\frac{n\pi}{2a}\Bigr)^{\!2} + \Bigl(\frac{m\pi}{2b}\Bigr)^{\!2},
-\qquad n=1,2,3,\dots,\; m=0,1,2,\dots,
-}
-\ansmath{
-
-u_{n,m}(x,y) = X_{n}(x)\,Y_{m}(y).
-}
-
+同一本征值有多组 $(n,m)$ 时，其本征空间由相应乘积的任意线性组合构成。
 \end{solution}
 \end{question}
 
-\begin{question}[三维球对称波动方程]
-
-求解如下偏微分方程：
+\begin{question}
+设波速 $a>0$，位置 $\mathbf{r}=(x,y,z)$，径向坐标 $r=|\mathbf{r}|$。
+给定径向初值 $\psi(r)$、$\phi(r)$ 分别为二阶和一阶连续可微函数，求 $\mathbb{R}^3$ 上在原点有界的解；初值在原点不满足三维经典解的正则性条件时，按局部能量解理解：
 \[
-\begin{cases}
-\displaystyle\frac{\partial^{2} u}{\partial t^{2}} - a^{2}\nabla^{2} u = 0,\\[8pt]
-u|_{t=0} = \psi\!\bigl(\sqrt{x^{2}+y^{2}+z^{2}}\bigr),\\[4pt]
-\displaystyle\frac{\partial u}{\partial t}\Big|_{t=0}
-= \phi\!\bigl(\sqrt{x^{2}+y^{2}+z^{2}}\bigr).
-\end{cases}
+u_{tt}-a^2\nabla^2u=0\quad(t>0),\qquad
+u(\mathbf{r},0)=\psi(r),\quad u_t(\mathbf{r},0)=\phi(r).
 \]
 
 \begin{solution}
-
-问题具有球对称性，在球坐标 $(r,\theta,\varphi)$ 下 $u=u(r,t)$。三维 Laplace 算符的径向部分：
+球对称时 $\nabla^2u=r^{-1}(ru)_{rr}$。令 $v=ru$，则
+$v_{tt}=a^2v_{rr}$，原点有界性要求 $v(0,t)=0$。
+将 $v(r,0)=r\psi(r)$、$v_t(r,0)=r\phi(r)$ 奇延拓为
+$F(s)=s\psi(|s|)$、$G(s)=s\phi(|s|)$。取特征变量 $\xi=r+at$、$\eta=r-at$，方程变为 $v_{\xi\eta}=0$，
+所以 $v=A(\xi)+B(\eta)$。初值要求 $A+B=F$、$a(A'-B')=G$；
+积分这两式并相加，得到
 \[
-\nabla^{2} u = \frac{1}{r^{2}}\frac{\partial}{\partial r}\!\Bigl(r^{2}\frac{\partial u}{\partial r}\Bigr)
-= \frac{1}{r}\frac{\partial^{2}}{\partial r^{2}}(r u).
+\boxed{u(r,t)=\frac{F(r+at)+F(r-at)}{2r}
++\frac{1}{2ar}\int_{r-at}^{r+at}G(s)\,\dd{s}},\qquad r>0.
 \]
-
-令 $v(r,t) = r\,u(r,t)$，则波动方程化为
-\[
-\frac{\partial^{2} v}{\partial t^{2}} - a^{2}\frac{\partial^{2} v}{\partial r^{2}} = 0,
-\qquad r>0,\; t>0.
-\]
-
-定解条件：
-\begin{itemize}
-  \item 在 $r=0$ 处，$u$ 有界 $\Longrightarrow$ $v(0,t)=0$；
-  \item $v(r,0) = r\,\psi(r)$；
-  \item $v_{t}(r,0) = r\,\phi(r)$。
-\end{itemize}
-
-这是半无界弦上的波动方程。将初始条件延拓到 $r<0$ 为奇函数：
-\[
-\tilde\psi(r) = \begin{cases} r\psi(r), & r\ge 0,\\ -(-r)\psi(-r), & r<0, \end{cases}\qquad
-\tilde\phi(r) = \begin{cases} r\phi(r), & r\ge 0,\\ -(-r)\phi(-r), & r<0. \end{cases}
-\]
-
-由 d'Alembert 公式：
-\[
-v(r,t) = \frac{1}{2}\bigl[\tilde\psi(r+at) + \tilde\psi(r-at)\bigr]
-+ \frac{1}{2a}\int_{r-at}^{r+at} \tilde\phi(s)\,\dd s.
-\]
-
-回到 $u = v/r$：
-
-\ansmath{
-u(r,t) = \frac{1}{2r}\bigl[(r+at)\,\psi(r+at) + (r-at)\,\psi(r-at)\bigr]
-+ \frac{1}{2ar}\int_{r-at}^{r+at} s\,\phi(s)\,\dd s,
-\qquad r > at,
-}
-\ansmath{
-u(r,t) = \frac{1}{2r}\bigl[(r+at)\,\psi(r+at) - (at-r)\,\psi(at-r)\bigr]
-+ \frac{1}{2ar}\int_{at-r}^{r+at} s\,\phi(s)\,\dd s,
-\qquad r < at,
-}
-其中利用了 $\tilde\psi(r-at) = -(at-r)\,\psi(at-r)$（当 $r<at$）的奇延拓性质。
-
-该解即三维波动方程球对称情形的 Poisson 公式。
-
+对 $t>0$，在原点取极限得
+$u(0,t)=\psi(at)+at\psi'(at)+t\phi(at)$。
+径向初值在三维原点分别属于 $C^2$、$C^1$ 还需 $\psi'(0)=\phi'(0)=0$。
+题设正则性下，上式给出局部能量解；仅这两个端点条件不能保证波聚焦到原点后仍有连续二阶导数。
+若再有 $\psi\in C^3$、$\phi\in C^2$，并满足上述端点条件，则奇延拓的 $F\in C^3$、$G\in C^2$，原点极限及空间二阶导数连续，得到经典解。
 \end{solution}
 \end{question}
 
-\begin{question}[阻尼弦的受迫振动]
-
-考察一根浸在阻尼液体中的长度为 $l$ 的弦线，弦线在阻尼液体中受到的阻力
-正比于速度，阻尼系数为 $\beta$。现在将弦线左端固定，
-右端因外力周期性振动。弦线一开始处于平衡位置，并且静止。
-求解弦线的振动方程。
+\begin{question}
+一根长为 $l>0$、线密度为 $\rho>0$、张力为 $T>0$ 的弦浸在阻尼液体中，单位长度所受阻力为 $-\beta u_t$，其中 $\beta\ge0$。左端固定，右端位移为已知的二阶连续可微周期函数 $h(t)$，且 $h(0)=h'(0)=0$。弦在 $t=0$ 处于平衡位置并静止。求位移 $u(x,t)$。
 
 \begin{solution}
-
-设弦位移 $u(x,t)$，波速 $c^2=T/\rho$，运动方程为
+令 $\gamma=\beta/\rho$、$c^2=T/\rho$，控制方程为
 \[
-u_{tt}+2\beta u_t = c^2 u_{xx},\qquad 0<x<l,\;t>0,
+u_{tt}+\gamma u_t=c^2u_{xx},\qquad
+u(0,t)=0,\quad u(l,t)=h(t),\quad u(x,0)=u_t(x,0)=0.
 \]
+令 $u=xh(t)/l+v$，展开 $v=\sum_{n\ge1}v_n\sin(n\pi x/l)$，记
+$\omega_n=n\pi c/l$、$b_n=2(-1)^{n+1}/(n\pi)$。由 $x/l=\sum b_n\sin(n\pi x/l)$，得
 \[
-u(0,t)=0,\quad u(l,t)=h(t),\qquad
-u(x,0)=0,\quad u_t(x,0)=0.
+v_n''+\gamma v_n'+\omega_n^2v_n=-b_n(h''+\gamma h'),\qquad
+v_n(0)=v_n'(0)=0.
 \]
-
-令 $u=v+\dfrac{x}{l}h(t)$ 吸收非齐次边界，得
+令 $K_n(0)=0$、$K_n'(0)=1$，齐次方程的特征根为 $-\gamma/2\pm\sqrt{\gamma^2/4-\omega_n^2}$。由这两个根和所给初值，得到
 \[
-v_{tt}+2\beta v_t = c^2 v_{xx}-\dfrac{x}{l}(h''+2\beta h'),\quad
-v(0,t)=v(l,t)=0,
+K_n(t)=\ee^{-\gamma t/2}
+\begin{cases}
+\sin(\Omega_nt)/\Omega_n,&\omega_n>\gamma/2,\quad\Omega_n=\sqrt{\omega_n^2-\gamma^2/4},\\
+t,&\omega_n=\gamma/2,\\
+\sinh(\sigma_nt)/\sigma_n,&\omega_n<\gamma/2,\quad\sigma_n=\sqrt{\gamma^2/4-\omega_n^2}.
+\end{cases}
 \]
+由 $K_n(0)=0$、$K_n'(0)=1$，零初值受迫响应为与 $K_n$ 的卷积，故
 \[
-v(x,0)=-\dfrac{x}{l}h(0),\quad v_t(x,0)=-\dfrac{x}{l}h'(0).
+\boxed{u(x,t)=\frac{x}{l}h(t)-\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{l}
+\int_0^tK_n(t-s)[h''(s)+\gamma h'(s)]\dd s}.
 \]
-
-将 $v$ 按本征函数 $\sin\dfrac{n\pi x}{l}$ 展开，令 $\omega_n=n\pi c/l$，
-模态方程为
-\[
-v_n''+2\beta v_n'+\omega_n^2 v_n = g_n(t),\qquad
-g_n(t)=-\frac{2(-1)^{n+1}}{n\pi}\bigl(h''+2\beta h'\bigr).
-\]
-齐次解（欠阻尼 $\beta<\omega_n$）：
-\[
-v_n^{(h)}(t)=\ee^{-\beta t}\bigl(A_n\cos\tilde\omega_n t+B_n\sin\tilde\omega_n t\bigr),\quad
-\tilde\omega_n=\sqrt{\omega_n^2-\beta^2},
-\]
-系数由初值 $v_n(0),v_n'(0)$ 确定。
-
-\noindent\textbf{周期性驱动：} 若 $h(t)=A\sin\Omega t$，则
-$g_n(t)=D_n(\Omega^2\sin\Omega t-2\beta\Omega\cos\Omega t)$，
-其中 $D_n=2A(-1)^{n+1}/(n\pi)$。
-设 $v_n^{(p)}=\operatorname{Re}[V_n\ee^{\ii\Omega t}]$，代入得
-\[
-V_n(\omega_n^2-\Omega^2+2\ii\beta\Omega)
-= -D_n\Omega(2\beta+\ii\Omega)
-\;\Longrightarrow\;
-V_n = -\frac{D_n\Omega(2\beta+\ii\Omega)}
-{\omega_n^2-\Omega^2+2\ii\beta\Omega}.
-\]
-稳态解为
-\ansmath{
-v_n^{(p)}(t)= -D_n\Omega\,
-\operatorname{Re}\!\left[
-\frac{(2\beta+\ii\Omega)\,\ee^{\ii\Omega t}}
-{\omega_n^2-\Omega^2+2\ii\beta\Omega}
-\right],
-}
-其显式形式为
-\[
-v_n^{(p)}(t)=\frac{D_n}{\Delta_n}\Bigl[
-\Omega^2(\omega_n^2-\Omega^2-4\beta^2)\sin\Omega t
--2\beta\Omega\omega_n^2\cos\Omega t
-\Bigr],
-\]
-其中 $\Delta_n=(\omega_n^2-\Omega^2)^2+(2\beta\Omega)^2$。
-
-\ansmath{
-u(x,t)=\frac{x}{l}h(t)+\sum_{n=1}^\infty
-\bigl[v_n^{(h)}(t)+v_n^{(p)}(t)\bigr]\sin\frac{n\pi x}{l}.
-}
-
 \end{solution}
 \end{question}
 
-\begin{question}[圆域 Poisson 方程]
-
-求解如下圆形区域内的偏微分方程：
+\begin{question}
+设 $a>0$，$x,y,a$ 为长度，$u$ 为无量纲标量。给定常数 $A,B$ 的量纲分别为长度的
+$-3$ 次方和 $-2$ 次方。求解圆盘 $x^2+y^2<a^2$ 内的定解问题：
 \[
 \begin{cases}
-\nabla^{2} u = x,\\[4pt]
-u|_{x^{2}+y^{2}=a^{2}} = y^{2}.
+\nabla^{2} u = A x,\\[4pt]
+u|_{x^{2}+y^{2}=a^{2}} = B y^{2}.
 \end{cases}
 \]
 
 \begin{solution}
-
-引入极坐标 $(r,\theta)$，$x=r\cos\theta$，$y=r\sin\theta$。
+记 $r^2=x^2+y^2$。直接求导得 $\nabla^2(r^2x)=8x$，而 $\nabla^2x=0$，
+故 $u_p=Ax(r^2-a^2)/8$ 的 Laplacian 为 $Ax$，且在圆周为零。
+再取 $u_h=B(a^2-x^2+y^2)/2$，其 Laplacian 为 $B(-2+2)/2=0$；
+在圆周用 $a^2=x^2+y^2$ 即得 $u_h=By^2$。两者相加，
 \[
-\nabla^{2} u = \frac{1}{r}\frac{\partial}{\partial r}\!\Bigl(r\frac{\partial u}{\partial r}\Bigr)
-+ \frac{1}{r^{2}}\frac{\partial^{2} u}{\partial\theta^{2}} = r\cos\theta.
+\boxed{u(x,y)=\frac{B}{2}(a^2-x^2+y^2)+\frac{A}{8}x(x^2+y^2-a^2)}.
 \]
-边界条件：$u(a,\theta) = a^{2}\sin^{2}\theta = \dfrac{a^{2}}{2}(1-\cos 2\theta)$。
-
-由于右端仅含 $\cos\theta$ 和常数/$\cos2\theta$ 分量，尝试解的形式
-\[
-u(r,\theta) = u_{0}(r) + u_{1}(r)\cos\theta + u_{2}(r)\cos 2\theta.
-\]
-
-代入 Laplace 算符得各分量的 ODE：
-\begin{align*}
-&\text{$m=0$:}\quad \frac{1}{r}(r u_{0}')' = 0
-\;\Longrightarrow\; u_{0}(r) = C_{0}\quad(\text{原点有界，舍去 }\ln r\text{ 项}),\\[4pt]
-&\text{$m=1$:}\quad u_{1}'' + \frac{1}{r}u_{1}' - \frac{1}{r^{2}}u_{1} = r
-\;\Longrightarrow\; u_{1}(r) = C_{1}r + \frac{r^{3}}{8},\\[4pt]
-&\text{$m=2$:}\quad u_{2}'' + \frac{1}{r}u_{2}' - \frac{4}{r^{2}}u_{2} = 0
-\;\Longrightarrow\; u_{2}(r) = C_{2}r^{2}\quad(\text{舍去 }r^{-2}\text{ 项}).
-\end{align*}
-
-其中特解 $r^{3}/8$ 的验证：对 $r^{3}$，$(r^{3})''+(r^{3})'/r-r^{3}/r^{2}=6r+3r-r=8r$，故乘以 $1/8$ 即得 $r$。
-
-代入边界条件 $r=a$：
-\[
-C_{0} + \Bigl(C_{1}a + \frac{a^{3}}{8}\Bigr)\cos\theta + C_{2}a^{2}\cos 2\theta
-= \frac{a^{2}}{2} - \frac{a^{2}}{2}\cos 2\theta.
-\]
-
-比较各角向分量的系数：
-\[
-C_{0} = \frac{a^{2}}{2},\qquad
-C_{1}a + \frac{a^{3}}{8} = 0\;\Longrightarrow\; C_{1} = -\frac{a^{2}}{8},\qquad
-C_{2}a^{2} = -\frac{a^{2}}{2}\;\Longrightarrow\; C_{2} = -\frac{1}{2}.
-\]
-
-因此
-\[
-u(r,\theta) = \frac{a^{2}}{2}
-+ \Bigl(-\frac{a^{2}}{8}r + \frac{r^{3}}{8}\Bigr)\cos\theta
-- \frac{r^{2}}{2}\cos 2\theta.
-\]
-
-回到直角坐标（$r\cos\theta=x$，$r^{2}\cos2\theta=x^{2}-y^{2}$）：
-
-\ansmath{
-u(x,y) = \frac{a^{2}}{2}
-- \frac{x}{8}\,(a^{2} - x^{2} - y^{2})
-- \frac{x^{2} - y^{2}}{2}.
-}
-
-可以验证解满足方程与边界条件。
+若有两解，差 $w$ 调和且圆周为零，分部积分给出
+$\int|\nabla w|^2=-\int w\Delta w=0$；所以 $w$ 为常数，再由边界知 $w=0$，解唯一。
 \end{solution}
 \end{question}
 
-\begin{question}[导热半球的温度分布]
-
-考察一个半径为 $a$ 的导热半球。其上表面受到竖直的、单位面积功率为 $M$ 的
-热辐射加热。同时半球满足牛顿冷却定律对外散热。周围的环境始终保持在 $0$
-的温度，同时导热半球的底面也保持在 $0$ 度。求解半球内的温度分布。
+\begin{question}
+均匀导热半球占据 $z\ge0$、$r\le a$（$a>0$），热导率为 $k>0$。平行热辐射沿 $-z$ 方向照射，其垂直截面上的功率密度为 $M\ge0$，单位为 $\mathrm{W/m^2}$，球面完全吸收辐射；球面同时按换热系数 $h\ge0$ 向恒温环境散热。底面保持环境温度。求稳态时半球内部相对于环境温度的温差 $u(x,y,z)$。
 
 \begin{solution}
-
-建立球坐标系 $(r,\theta,\varphi)$，取底面为 $z=0$（即 $\theta=\pi/2$）。
-半球区域：$0<r<a$，$0\le\theta<\pi/2$（$0\le\varphi<2\pi$）。
-
-稳态温度满足 Laplace 方程 $\nabla^{2}u=0$。问题具有绕 $z$ 轴的旋转对称性，
-$u=u(r,\theta)$。
-
-\textbf{边界条件：}
-\begin{itemize}
-  \item 底面 $\theta=\pi/2$：$u(r,\pi/2)=0$；
-  \item 球面 $r=a$，$0\le\theta<\pi/2$：
-  竖直辐射功率在球面上的投影为 $M\cos\theta$（单位：功率/面积），
-  牛顿冷却散热为 $h u$（$h$ 为散热系数，环境温度 $0$）。
-  设热导率为 $\kappa$，则由热流平衡 $-k\,\partial u/\partial r = M\cos\theta - h u$，
-  即
-  \[
-  -k\,\frac{\partial u}{\partial r}\Big|_{r=a} + h\,u(a,\theta) = M\cos\theta,\qquad 0\le\theta<\frac{\pi}{2}.
-  \]
-  \item $r=0$ 处：解有界。
-\end{itemize}
-
-\textbf{分离变量：} 设 $u(r,\theta)=R(r)\,\Theta(\theta)$，Laplace 方程给出
+取 $z=r\cos\theta$，球面单位面积吸收的辐射功率为 $M\cos\theta$。
+稳态方程为 $\nabla^2u=0$，底面 $u=0$，球面的向外热通量满足
 \[
-r^{2}R'' + 2rR' - l(l+1)R = 0,\qquad
-\frac{1}{\sin\theta}\frac{\dd}{\dd\theta}\!\Bigl(\sin\theta\frac{\dd\Theta}{\dd\theta}\Bigr) + l(l+1)\Theta = 0.
+-ku_r=hu-M\cos\theta,\qquad\text{即}\qquad ku_r+hu=M\cos\theta.
 \]
-
-径向解：$R_{l}(r)=A_{l}r^{l}$（$r=0$ 有界舍去 $r^{-l-1}$ 项）。
-角向解：$\Theta_{l}(\theta)=P_{l}(\cos\theta)$（Legendre 多项式）。
-
-底面条件 $u(r,\pi/2)=0$ 要求 $P_{l}(0)=0$，仅奇次 $l=1,3,5,\dots$ 符合。
-
-\textbf{非零模式的确定：} 球面边界条件中的源项 $M\cos\theta = M\,P_{1}(\cos\theta)$
-仅激发 $l=1$。对所有 $l\ge 3$ 的齐次 Robin 条件，只有零解。
-
-取 $l=1$：$u(r,\theta) = A\,r\cos\theta = A\,z$。
-
-代入球面 Robin 条件（$r=a$，$\theta$ 任意）：
+\par\noindent\begin{minipage}{\linewidth}
+函数 $z=r\cos\theta$ 在底面为零且满足 Laplace 方程。
+取原点正则解 $u=Cr\cos\theta$，代入边界得 $(k+ha)C=M$。故
 \[
-u = A\,a\cos\theta,\qquad \frac{\partial u}{\partial r} = A\cos\theta,
+\boxed{u(r,\theta)=\frac{M}{k+ha}r\cos\theta=\frac{M}{k+ha}z}.
 \]
+\end{minipage}\par
+令两解之差为 $w$。对半球积分并使用底面 $w=0$、
+球面 $k\partial_nw+hw=0$，有
 \[
--kA\cos\theta + hA\,a\cos\theta = M\cos\theta
-\;\Longrightarrow\; A\,(h a - k) = M.
+\int_\Omega|\nabla w|^2\dd V+
+\frac{h}{k}\int_{\text{球面}}w^2\dd S=0.
 \]
-
-\ansmath{
-u(r,\theta) = \frac{M}{h a - k}\,r\cos\theta
-= \frac{M}{h a - k}\,z,
-\qquad 0\le z\le\sqrt{a^{2}-x^{2}-y^{2}}.
-}
-
-即温度沿竖直方向线性分布，在顶点 $z=a$ 处达最大值 $Ma/(h a - k)$。
-\textbf{适用条件：} $h a \neq k$。若 $h a = k$，Robin 条件退化为仅齐次部分，
-此时无非平凡稳态解（需考虑非稳态情形）。
-
+两项均非负，故 $w$ 为常数；底面零值再令该常数为零。
 \end{solution}
 \end{question}
-
-\clearpage

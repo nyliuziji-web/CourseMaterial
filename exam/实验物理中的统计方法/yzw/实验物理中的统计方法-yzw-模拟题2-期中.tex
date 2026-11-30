@@ -1,37 +1,28 @@
-﻿\heading{实验物理中的统计方法-yzw-模拟题2-期中}
+\heading{实验物理中的统计方法-yzw-模拟题2-期中}
 
 \begin{question}
-$X\sim N(0,1)$，$Y\sim N(0,1)$，并且
+$X\sim \N(0,1)$，$Y\sim \N(0,1)$，并且
 \[
-\operatorname{Var}(2X-Y)=1.
+\Var(2X-Y)=1.
 \]
 求 $(X,Y)$ 的协方差矩阵。
 \begin{solution}
-由
+由方差展开，
 \[
-\operatorname{Var}(2X-Y)=4\operatorname{Var}(X)+\operatorname{Var}(Y)-4\operatorname{Cov}(X,Y),
+1=4\Var(X)+\Var(Y)-4\Cov(X,Y)
+=5-4\Cov(X,Y),
 \]
-代入 $\operatorname{Var}(X)=\operatorname{Var}(Y)=1$ 得
+故 $\Cov(X,Y)=1$，协方差矩阵为
 \[
-1=4+1-4\operatorname{Cov}(X,Y).
+\boxed{\Sigma=\begin{pmatrix}1&1\\1&1\end{pmatrix}.}
 \]
-故
-\[
-\operatorname{Cov}(X,Y)=1.
-\]
-因此
-\ansmath{\Sigma=
-\begin{pmatrix}
-1&1\\
-1&1
-\end{pmatrix}}
 \end{solution}
 \end{question}
 
 \begin{question}
-一个显示屏每次等概率显示 $1$ 到 $N$ 中的一个整数。某人连续看了 $n$ 次，记录下看到的最大值 $K$。求 $K$ 的概率分布，并写出 $\operatorname{E}[K]$ 的求法。
+设 $N,n\ge1$ 均为整数。一个显示屏各次相互独立，每次等概率显示 $1$ 到 $N$ 中的一个整数。某人连续看了 $n$ 次，记录下看到的最大值 $K$。求 $K$ 的概率分布，及其期望 $\E[K]$。
 \begin{solution}
-先有
+由各次显示独立，
 \[
 P(K\le k)=\left(\frac{k}{N}\right)^n,\qquad k=1,2,\cdots,N.
 \]
@@ -42,60 +33,47 @@ P(K=k)=P(K\le k)-P(K\le k-1)
 \]
 期望可由尾和公式写成
 \[
-\operatorname{E}[K]=\sum_{k=1}^{N}P(K\ge k)
-=\sum_{k=1}^{N}\left[1-\left(\frac{k-1}{N}\right)^n\right].
+\E[K]=\sum_{k=1}^{N}P(K\ge k)
+=\sum_{k=1}^{N}\left[1-\left(\frac{k-1}{N}\right)^n\right]
+=\boxed{N-\frac{1}{N^n}\sum_{j=0}^{N-1}j^n}.
 \]
-也可写作
-\ansmath{\operatorname{E}[K]=N-\frac{1}{N^n}\sum_{j=0}^{N-1}j^n}
 \end{solution}
 \end{question}
 
 \begin{question}
-一种原子的半衰期为 $8$ 年。现有 $5$ 个原子，经过 $24$ 年后恰好有 $2$ 个尚未衰变的概率是多少？
+一种原子的半衰期为 $T_{1/2}=2.524608\times10^8\,\mathrm{s}$。现有 $5$ 个独立衰变的原子，经过时间 $t=7.573824\times10^8\,\mathrm{s}$ 后恰好有 $2$ 个尚未衰变的概率是多少？
 \begin{solution}
-单个原子经过 $24$ 年仍未衰变的概率为
+单个原子经过三个半衰期仍未衰变的概率为
 \[
-p=\left(\frac12\right)^3=\frac18.
+p=\left(\frac{1}{2}\right)^3=\frac{1}{8}.
 \]
-故尚未衰变的原子数服从参数为 $(5,\frac18)$ 的二项分布。于是
-\[
-P=\binom52\left(\frac18\right)^2\left(\frac78\right)^3.
-\]
-即
-\ansmath{P=\binom52\left(\frac18\right)^2\left(\frac78\right)^3=\frac{1715}{16384}}
+故尚未衰变的原子数服从参数为 $(5,\frac{1}{8})$ 的二项分布。于是
+
+\ansmath{P=\binom52\left(\frac{1}{8}\right)^2\left(\frac{7}{8}\right)^3=\frac{1715}{16384}}
 \end{solution}
 \end{question}
 
 \begin{question}
 设 $U\sim U(0,1)$，定义
 \[
-Y=\tan\!\left(\pi\left(U-\frac12\right)\right).
+Y=\tan\!\left(\pi\left(U-\frac{1}{2}\right)\right).
 \]
-求 $Y$ 的概率密度函数，并说明 $\operatorname{E}[Y]$ 是否存在。
+求 $Y$ 的概率密度函数，并说明 $\E[Y]$ 是否存在。
 \begin{solution}
-令
+反变换为 $u=1/2+\arctan y/\pi$，故
 \[
-V=\pi\left(U-\frac12\right),
+\boxed{f_Y(y)=\left|\frac{\dd u}{\dd y}\right|=\frac{1}{\pi(1+y^2)},\qquad y\in\mathbb{R}.}
 \]
-则
+正半轴的一阶矩满足
 \[
-V\sim U\!\left(-\frac{\pi}{2},\frac{\pi}{2}\right),\qquad Y=\tan V.
+\int_0^A y f_Y(y)\dd y=\frac{\ln(1+A^2)}{2\pi}\longrightarrow\infty.
 \]
-由变量变换，
-\[
-f_Y(y)=\frac{1}{\pi}\cdot \frac{1}{1+y^2},\qquad y\in \mathbb R.
-\]
-这就是标准 Cauchy 分布。由于
-\[
-\int_{-\infty}^{\infty}|y|f_Y(y)\,dy
-\]
-发散，因此
-\anstext{$\operatorname{E}[Y]$ 不存在。}
+由对称性，负部的绝对一阶矩也发散，因此 $\E[Y]$ 不存在。
 \end{solution}
 \end{question}
 
 \begin{question}
-一个矩形的边长分别为 $a$ 和 $b$。在矩形边界上独立、均匀地任取两点，求这两点距离平方的期望值。
+一个矩形的边长分别为 $a>0$ 和 $b>0$。在矩形边界上按弧长独立、均匀地任取两点，求这两点距离平方的期望值。
 \begin{solution}
 设边界上随机点坐标为 $(X,Y)$，则两点距离平方为
 \[
@@ -103,45 +81,36 @@ D^2=(X_1-X_2)^2+(Y_1-Y_2)^2.
 \]
 故
 \[
-\operatorname{E}[D^2]=2\operatorname{Var}(X)+2\operatorname{Var}(Y).
+\E[D^2]=2\Var(X)+2\Var(Y).
 \]
-对边界均匀分布，直接计算可得
+对边界均匀分布，以周长 $2(a+b)$ 归一化各边上的线积分，得
 \[
-\operatorname{E}[X]=\frac a2,\qquad \operatorname{E}[Y]=\frac b2,
+\E[X]=\frac{a}{2},\qquad \E[Y]=\frac{b}{2},
 \]
 \[
-\operatorname{E}[X^2]=\frac{a^2(2a+3b)}{6(a+b)},\qquad
-\operatorname{E}[Y^2]=\frac{b^2(3a+b)}{6(a+b)}.
+\E[X^2]=\frac{2\int_0^a x^2\dd{x}+ba^2}{2(a+b)}=\frac{a^2(2a+3b)}{6(a+b)},\qquad
+\E[Y^2]=\frac{b^2(3a+2b)}{6(a+b)}.
 \]
-代回化简得
-\[
-\operatorname{E}[D^2]=\frac{(a+b)^2}{6}.
-\]
-因此
-\ansmath{\operatorname{E}[D^2]=\frac{(a+b)^2}{6}}
+代回得
+\ansmath{\E[D^2]=\frac{(a+b)^2}{6}}
 \end{solution}
 \end{question}
 
 \begin{question}
-某仪器在时间窗口 $[0,T]$ 内会随机出现噪声。已知在该时间窗口内恰好出现两个噪声；若这两个噪声的时间间隔小于 $t$（其中 $0<t<T$），就会被误判成一个信号。求误判概率。
+某仪器的噪声到达构成速率 $\lambda>0$ 的齐次泊松过程，观察窗口为 $[0,T]$，其中 $T>0$。已知在该时间窗口内恰好出现两个噪声；若这两个噪声的时间间隔小于 $t$（其中 $0<t<T$），就会被误判成一个信号。求误判概率。
 \begin{solution}
-条件于“恰好两个噪声”后，两个到达时刻可视为两个独立均匀点
+条件于恰好两个噪声，按时间排序的到达时刻满足
 \[
-U,V\sim U(0,T).
+f_{T_1,T_2\mid N(T)=2}(u,v)
+=\frac{\lambda^2\ee^{-\lambda T}}{\ee^{-\lambda T}(\lambda T)^2/2}
+=\frac{2}{T^2},\quad 0<u<v<T.
 \]
-所求即
+这等于两个独立 $U(0,T)$ 点排序后的密度。间隔与排序无关；在未排序点的正方形样本空间中，排除两个直角边长为 $T-t$ 的三角形，得
 \[
-P(|U-V|<t).
+\boxed{P(|U-V|<t)=1-\frac{(T-t)^2}{T^2}
+=\frac{2t}{T}-\left(\frac{t}{T}\right)^2.}
 \]
-在边长为 $T$ 的正方形区域中，满足 $|u-v|<t$ 的面积占比为
-\[
-1-\frac{(T-t)^2}{T^2}.
-\]
-所以
-\[
-P(|U-V|<t)=1-\frac{(T-t)^2}{T^2}
-=\frac{2t}{T}-\left(\frac{t}{T}\right)^2.
-\]
+
 \end{solution}
 \end{question}
 
@@ -153,25 +122,27 @@ cx,&0<y<x<1,\\
 0,&\text{其他}.
 \end{cases}
 \]
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item 求常数 $c$；
 \item 求 $P\!\left(Y<\dfrac{X}{2}\right)$。
 \end{enumerate}
 \begin{solution}
-由归一化条件，
+\begin{enumerate}
+\item 由归一化条件，
 \[
 1=c\int_0^1\int_0^x x\dd{y}\dd{x}
-=c\int_0^1 x^2\,dx
+=c\int_0^1 x^2\,\dd x
 =\frac{c}{3}.
 \]
 故
 \ansmath{c=3}
-再算
+\item 计算
 \[
-P\!\left(Y<\frac X2\right)=\int_0^1\int_0^{x/2}3x\dd{y}\dd{x}
-=\int_0^1 \frac{3x^2}{2}\,dx
-=\frac12.
+P\!\left(Y<\frac{X}{2}\right)=\int_0^1\int_0^{x/2}3x\dd{y}\dd{x}
+=\int_0^1 \frac{3x^2}{2}\,\dd x
+=\frac{1}{2}.
 \]
+\end{enumerate}
 \end{solution}
 \end{question}
 
@@ -183,42 +154,42 @@ P(0\mid e)=0.005,\qquad P(1\mid e)=0.015,\qquad P(2\mid e)=0.98,
 \[
 P(0\mid \gamma)=0.99898,\qquad P(1\mid \gamma)=0.001,\qquad P(2\mid \gamma)=2\times10^{-5}.
 \]
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item 若只看到 1 个信号，该粒子为电子的概率是多少？
 \item 若看到 2 个信号，该粒子为电子的概率是多少？
 \end{enumerate}
 \begin{solution}
-记先验
+由贝叶斯公式，
+\begin{enumerate}
+\item
 \[
-P(e)=10^{-5},\qquad P(\gamma)=1-10^{-5}.
+P(e\mid1)=\frac{0.015\times10^{-5}}{0.015\times10^{-5}+0.001(1-10^{-5})}
+\approx 0.000149979.
 \]
-由 Bayes 公式，
+\item
 \[
-P(e\mid 1)=\frac{P(1\mid e)P(e)}{P(1\mid e)P(e)+P(1\mid \gamma)P(\gamma)},
+P(e\mid2)=\frac{0.98\times10^{-5}}{0.98\times10^{-5}+2\times10^{-5}(1-10^{-5})}
+\approx 0.328861.
 \]
-\[
-P(e\mid 2)=\frac{P(2\mid e)P(e)}{P(2\mid e)P(e)+P(2\mid \gamma)P(\gamma)}.
-\]
-代入数据得
-\ansmath{P(e\mid 1)\approx 1.50\times 10^{-4},\qquad P(e\mid 2)\approx 0.3289}
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-蒲丰投针实验中，若针长为 $l$，平行线间距为 $a$（且 $l<a$），则
+蒲丰投针实验中，若针长为 $l$，平行线间距为 $a$（且 $0<l<a$），则
 \[
 \hat\pi=\frac{2lN}{an},
 \]
-其中 $N$ 为总投掷次数，$n$ 为针与线相交次数。某次实验中
+其中 $N$ 为总投掷次数，$n$ 为针与线相交次数。各次投针相互独立，针中心相对直线的位置和方向均匀分布。某次实验中
 \[
-l=2.5\text{ cm},\qquad a=3\text{ cm},\qquad N=4000,\qquad n=2122.
+l=0.025\,\mathrm{m},\qquad a=0.030\,\mathrm{m},\qquad N=4000,\qquad n=2122.
 \]
-忽略 $l,a$ 的误差，求 $\pi$ 的估计值及其不确定度。
+忽略 $l,a$ 的误差，求 $\pi$ 的估计值，并用一阶误差传播估计其标准不确定度。
 \begin{solution}
 先有
 \[
 \hat\pi=\frac{2lN}{an}
-=\frac{2\times 2.5\times 4000}{3\times 2122}
+=\frac{2\times 0.025\times 4000}{0.030\times 2122}
 \approx 3.14169.
 \]
 把 $n$ 视为二项分布，取
@@ -235,18 +206,18 @@ p\approx \frac{n}{N},
 \]
 代入可得
 \[
-\sigma_\pi\approx 0.0467.
+\sigma_\pi\approx 0.0467314.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X\sim \mathrm{Poisson}(\nu_1)$，$Y\sim \mathrm{Poisson}(\nu_2)$，且 $X,Y$ 相互独立。求条件分布
+设 $X\sim \Pois(\nu_1)$，$Y\sim \Pois(\nu_2)$，且 $X,Y$ 相互独立，其中 $\nu_1,\nu_2\ge0$。设 $n\ge0$ 为整数，对概率非零的条件事件，求条件分布
 \[
 X\mid (X+Y=n).
 \]
 \begin{solution}
-对 $k=0,1,\cdots,n$，
+当 $\nu_1+\nu_2>0$ 时，对 $k=0,1,\cdots,n$，
 \[
 P(X=k\mid X+Y=n)
 =\frac{P(X=k,Y=n-k)}{P(X+Y=n)}.
@@ -258,13 +229,14 @@ P(X=k\mid X+Y=n)
 =\binom{n}{k}\left(\frac{\nu_1}{\nu_1+\nu_2}\right)^k
 \left(\frac{\nu_2}{\nu_1+\nu_2}\right)^{n-k}.
 \]
+因此条件分布为 $\Bin(n,\nu_1/(\nu_1+\nu_2))$。若两均值均为零，仅 \(n=0\) 的条件事件可能发生，此时 \(X=0\)。
 \end{solution}
 \end{question}
 
 \begin{question}
-设单个元件的寿命分布函数为 $F(t)$。现有两个相互独立的元件并联，只要有一个元件仍正常，系统就正常工作。求系统寿命 $T$ 的分布函数。
+设单个元件的寿命非负，其分布函数为 $F(t)$。现有两个寿命服从该分布且相互独立的元件并联，失效后均不修复，只要有一个元件仍正常，系统就正常工作。求系统寿命 $T$ 的分布函数。
 \begin{solution}
-并联系统失效，等价于两个元件都已失效，因此
+记两元件寿命为 $T_1,T_2$。并联系统失效，等价于两个元件都已失效，因此
 \[
 P(T\le t)=P(T_1\le t,T_2\le t)=F(t)^2.
 \]
@@ -272,7 +244,7 @@ P(T\le t)=P(T_1\le t,T_2\le t)=F(t)^2.
 \end{question}
 
 \begin{question}
-设 $X_1,\cdots,X_n$ 独立同分布于 $U(0,\theta)$，记
+设 $X_1,\cdots,X_n$ 独立同分布于 $U(0,\theta)$，其中 $\theta>0$、$n\ge1$，记
 \[
 Y=\max(X_1,\cdots,X_n).
 \]
@@ -284,23 +256,111 @@ P(Y\le y)=\prod_{i=1}^n P(X_i\le y)=\left(\frac{y}{\theta}\right)^n.
 \]
 故
 \[
-f_Y(y)=\frac{d}{dy}\left(\frac{y}{\theta}\right)^n
+f_Y(y)=\frac{\dd}{\dd y}\left(\frac{y}{\theta}\right)^n
 =\frac{n y^{n-1}}{\theta^n},\qquad 0<y<\theta.
 \]
-进一步有
+区间外密度为零。进一步有
 \[
-\operatorname{E}[Y]=\int_0^\theta y\frac{n y^{n-1}}{\theta^n}\dd{y}
+\E[Y]=\int_0^\theta y\frac{n y^{n-1}}{\theta^n}\dd{y}
 =\frac{n}{n+1}\theta,
 \]
 \[
-\operatorname{E}[Y^2]=\int_0^\theta y^2\frac{n y^{n-1}}{\theta^n}\dd{y}
+\E[Y^2]=\int_0^\theta y^2\frac{n y^{n-1}}{\theta^n}\dd{y}
 =\frac{n}{n+2}\theta^2.
 \]
 所以
 \[
-\operatorname{Var}(Y)=\operatorname{E}[Y^2]-\operatorname{E}[Y]^2
+\Var(Y)=\E[Y^2]-\E[Y]^2
 =\frac{n\theta^2}{(n+1)^2(n+2)}.
 \]
 \end{solution}
 \end{question}
 
+\begin{question}
+某束流的瞬时率在一次实验内恒定，但不同实验间的率 $\Lambda$ 随机变化。给定 $\Lambda=\lambda$ 时，长度为 $T>0$ 的时间窗内计数 $N$ 服从 $\Pois(\lambda T)$。先验率密度为
+\[
+ p(\lambda)=\frac{b^a}{\Gamma(a)}\lambda^{a-1}\ee^{-b\lambda},\quad\lambda>0,
+ \qquad \Gamma(a)=\int_0^\infty t^{a-1}\ee^{-t}\dd t,
+\]
+其中 $a>0$ 无量纲，$b>0$ 以秒计，$\Lambda$ 的单位为 $\mathrm{s^{-1}}$。
+\begin{enumerate}
+\item 积分消去 $\Lambda$，求 $N$ 的概率分布、均值和方差。
+\item 同一次实验中的两个不重叠时间窗长为 $T_1,T_2>0$，给定同一 $\Lambda$ 后计数独立。求两计数的协方差，并与每个窗口独立重新抽取率的情形比较。
+\item 观测第一窗 $N_1=n$ 后，求率的后验密度及第二窗计数的预测均值和方差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将泊松概率与率密度相乘并积分，令 $u=(b+T)\lambda$，$\dd\lambda=\dd u/(b+T)$，得到
+\[
+ P(N=k)=\frac{b^aT^k}{\Gamma(a)k!}\int_0^\infty\lambda^{a+k-1}\ee^{-(b+T)\lambda}\dd\lambda
+ =\frac{\Gamma(a+k)}{\Gamma(a)k!}
+ \left(\frac{b}{b+T}\right)^a\left(\frac{T}{b+T}\right)^k,
+ \quad k=0,1,\ldots.
+\]
+伽马积分和 $\Gamma(a+1)=a\Gamma(a)$ 给出
+$\E\Lambda=a/b$、$\Var\Lambda=a/b^2$。
+按条件均值和条件方差展开，
+\[
+ \E N=\frac{aT}{b},\qquad
+ \Var N=\E[\Lambda T]+\Var(\Lambda T)
+ =\frac{aT}{b}+\frac{aT^2}{b^2}.
+\]
+\item 给定率后协方差为零，但条件均值为 $\Lambda T_1,\Lambda T_2$，所以
+\[
+ \Cov(N_1,N_2)=T_1T_2\Var\Lambda
+ =\frac{aT_1T_2}{b^2}>0.
+\]
+若两个窗口分别使用独立率，则联合率密度也分解，积分后两计数独立，协方差为零。
+\item 乘以第一窗的似然 $\lambda^n\ee^{-\lambda T_1}$ 并归一化，得
+\[
+ p(\lambda\mid n)=\frac{(b+T_1)^{a+n}}{\Gamma(a+n)}
+ \lambda^{a+n-1}\ee^{-(b+T_1)\lambda}.
+\]
+用第 (a) 问的条件矩计算，预测均值为 $(a+n)T_2/(b+T_1)$，预测方差为
+\[
+ \frac{(a+n)T_2}{b+T_1}+\frac{(a+n)T_2^2}{(b+T_1)^2}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+计算无量纲积分 $I=\int_0^1\ee^x\dd x$。令 $U_1,\ldots,U_M$ 独立服从 $U(0,1)$，$M\ge1$，考虑控制变量估计
+\[
+ \widehat I_c=\frac{1}{M}\sum_{j=1}^M[\ee^{U_j}-c(U_j-1/2)],\qquad c\in\mathbb{R}.
+\]
+\begin{enumerate}
+\item 证明任意固定 $c$ 下估计无偏，并计算其精确方差。
+\item 求使方差最小的 $c$，并给出最小方差。
+\item 若用同一批样本选择随机 $\hat c$，无偏性是否自动保持？给出一个反例，并说明独立预备样本的作用。
+\item 另用 $M$ 个独立均匀数构造对偶估计 $M^{-1}\sum_j(\ee^{U_j}+\ee^{1-U_j})/2$，求其方差，并与使用 $2M$ 次独立函数计算的普通平均比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $A=\Var(\ee^U)$。直接积分得
+\[
+ I=\ee-1,\quad A=\frac{\ee^2-1}{2}-(\ee-1)^2,\quad
+ \Var U=\frac{1}{12},\quad
+ \Cov(\ee^U,U)=\int_0^1u\ee^u\dd u-\frac{\ee-1}{2}
+ =\frac{3-\ee}{2}.
+\]
+控制项均值为零，故无偏；独立性给出
+$\Var\widehat I_c=[A+c^2/12-c(3-\ee)]/M$。
+\item 上式是严格凸二次式，求导为零得 $c_*=6(3-\ee)$，从而
+\[
+ \Var\widehat I_{c_*}
+ =\frac{A-3(3-\ee)^2}{M}.
+\]
+\item 在有关期望存在时，若 $\hat c$ 与样本均值 $\bar U=M^{-1}\sum_jU_j$ 相关，偏差为
+$-\E[\hat c(\bar U-1/2)]=-\Cov(\hat c,\bar U)$。
+例如取 $\hat c=\bar U$，偏差为 $-1/(12M)$。若用独立预备样本确定 $\hat c$，且 $\E|\hat c|<\infty$，则估计量可积；给定它后正式样本仍独立均匀，每个条件期望均为 $I$，再取期望即保留无偏性。
+\item 令 $G=(\ee^U+\ee^{1-U})/2$。由乘积 $\ee^U\ee^{1-U}=\ee$，
+\[
+ \E[G^2]=\frac{\ee^2-1}{4}+\frac{\ee}{2},\qquad
+ \Var G=\frac{\ee^2-1}{4}+\frac{\ee}{2}-(\ee-1)^2.
+\]
+对偶平均的方差为 $\Var G/M$；$2M$ 次独立计算的普通平均方差为 $A/(2M)$。两者之差等于
+$[\ee-(\ee-1)^2]/(2M)<0$，所以在相同的函数计算次数下，对偶配对更精确。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,219 @@
+\heading{非线性光学-czj-模拟题2-期末}
+
+\begin{question}
+一组耦合光波采用慢变包络和弱非线性模型，代表波数为 $k>0$，传播尺度为 $L_A$，脉宽为 $\tau$，载频为 $\omega_0$。晶长为 $L$，线性折射率为 $n_0$、强度折射系数为 $n_2$、峰值强度为 $I_0$。
+\begin{enumerate}
+\item 从 $\partial_z^2(A\ee^{\ii kz})$ 展开写出舍弃二阶包络导数的尺度条件。
+\item 写出时间包络窄带条件，并解释其与小场强不等价。
+\item 弱折射率变化对应哪一个无量纲条件？
+\item 若两个脉冲群延迟差为 $\delta$（单位 $\mathrm{s\,m^{-1}}$），何时可以在长度 $L$ 内忽略走离？
+\item 对于束腰 $w$ 的高斯光，忽略晶体内部衍射需要什么条件？能否仅凭满足这一条就忽略自聚焦？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\partial_z^2(A\ee^{\ii kz})=\ee^{\ii kz}(A''+2\ii kA'-k^2A)$。要求 $|A''|\ll2k|A'|$，以 $A'\sim A/L_A$ 估计为 $kL_A\gg1$。
+\item 需要 $\omega_0\tau\gg1$，或包络频宽远小于载频。它约束时间尺度，即使峰值电场很小的单周期脉冲也可能不满足。
+\item $|n_2I_0|/n_0\ll1$。长传播可积累大相位 $k_0n_2I_0L$，所以弱局部折射率变化不意味着总非线性相位必须小。
+\item 要求 $|\delta|L\ll\tau$，
+\item $L\ll z_R=kw^2/2$。还要限制非线性引起的横向重排，例如 $L^2\ll z_RL_{\mathrm{NL}}$，$L_{\mathrm{NL}}=1/(|k_0n_2I_0|)$、$k_0=\omega_0/c$；线性衍射缓慢不自动保证非线性聚焦缓慢。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+薄双光子吸收样品的瞬时局域热源为 $Q(t)=\beta I(t)^2$，$\beta>0$，强度统计在测量期间平稳且非负。忽略传播耗尽和材料记忆效应。比较固定强度 $I=I_0$ 与指数随机强度分布 $p(I)=I_0^{-1}\ee^{-I/I_0}$，$I\geq0$，$I_0>0$。
+\begin{enumerate}
+\item 核对指数分布的归一化与均值。
+\item 求两种输入的平均热源及其比值。
+\item 以均值和方差表示任意平稳输入的平均双光子热源。
+\item 若热响应时间远大于强度关联时间，慢温度探测器读到的是 $\beta\langle I\rangle^2$ 还是 $\beta\langle I^2\rangle$？
+\item 若介质的二光子响应本身对快速起伏有有限带宽，是否仍能无条件使用上述增强因子？说明所需额外信息。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $u=I/I_0$，$\dd I=I_0\dd u$。归一化为 $\int_0^\infty\ee^{-u}\dd u=1$，均值为 $I_0\int_0^\infty u\ee^{-u}\dd u=I_0$。
+\item 指数分布二阶矩为 $I_0^2\int_0^\infty u^2\ee^{-u}\dd u=2I_0^2$。固定输入平均热源为 $\beta I_0^2$，随机输入为 $2\beta I_0^2$，比值二。
+\item $\langle Q\rangle=\beta\langle I^2\rangle=\beta(\langle I\rangle^2+\Var I)$，涨落总会增加此瞬时凸响应的平均值。
+\item 先发生的瞬时吸收产生 $\beta I(t)^2$，慢测温只将热源作时间平均，读到 $\beta\langle I^2\rangle$。
+\item 不能。若吸收本身是非瞬时的，平均响应涉及强度或场的两时关联与材料响应核的卷积，必须给出关联时间、谱宽和响应核；仅知道单时强度分布不足以确定增强因子。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无损非简并参量放大器的强泵浦不耗尽。信号 $a_s$ 与闲频共轭 $a_i^*$ 满足 $a_s'=g a_i^*\ee^{\ii\Delta z}$、$(a_i^*)'=g a_s\ee^{-\ii\Delta z}$，$g>0$、$\Delta\in\mathbb{R}$ 的单位均为 $\mathrm{m^{-1}}$；它们是以同一参考光子通量归一化的无量纲振幅。初值为 $a_s(0)=a_0$、$a_i(0)=0$。
+\begin{enumerate}
+\item 消去显含 $z$ 的相位，写出常系数矩阵。
+\item 通过矩阵平方求传输解，覆盖实增益、振荡和重根三类分支。
+\item 求信号功率增益与生成闲频数，证明二者的光子通量差守恒。
+\item 求产生指数放大的失配区间，并解释区间外信号仍可能大于输入。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $u=a_s\ee^{-\ii\Delta z/2}$、$v=a_i^*\ee^{\ii\Delta z/2}$。微分得到
+\[
+\begin{pmatrix}u\\v\end{pmatrix}'=
+M\begin{pmatrix}u\\v\end{pmatrix},\qquad
+M=\begin{pmatrix}-\ii\Delta/2&g\\g&\ii\Delta/2\end{pmatrix}.
+\]
+
+\item $M^2=h^2I_2$，$h^2=g^2-\Delta^2/4$。因此
+\[
+u(z)=a_0[\cosh hz-\ii\Delta\sinh(hz)/(2h)],\quad
+v(z)=a_0g\sinh(hz)/h.
+\]
+若 $h^2<0$，取 $b=\sqrt{-h^2}$ 并以 $\cos bz,\sin(bz)/b$ 替代；若 $h=0$，使用 $\sinh(hz)/h\to z$，不出现真实奇点。
+\item 对 $a_0\ne0$，在 $h^2>0$ 时 $|a_s|^2/|a_0|^2=1+(g^2/h^2)\sinh^2hz$，$|a_i|^2/|a_0|^2=(g^2/h^2)\sinh^2hz$。振荡分支用相应正弦替代，重根为 $1+g^2z^2$ 与 $g^2z^2$。各情形都有 $|a_s|^2-|a_i|^2=|a_0|^2$。若 $a_0=0$，两场始终为零；上述增益定义为非零种子的传输系数。
+\item 指数放大要求 $|\Delta|<2g$。在 $|\Delta|>2g$ 时，信号增益仍可大于一，但随 $z$ 有界振荡；边界 $|\Delta|=2g$ 上则按 $1+g^2z^2$ 增长。所有分支的长距离高增益仍受泵浦耗尽约束。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+啁啾准相位匹配晶体中的小信号生成振幅为
+\[
+B(L)=\ii C\int_0^L\exp[-\ii(\Delta_0z+bz^2/2)]\dd z,
+\]
+$B$ 是单位为 $\mathrm{V\,m^{-1}}$ 的复电场，$C$ 为单位 $\mathrm{V\,m^{-2}}$ 的恒定复源，$\Delta_0$ 的单位为 $\mathrm{m^{-1}}$，$b\ne0$ 为实啁啾率、单位 $\mathrm{m^{-2}}$。生成波的折射率为 $n_B>0$。此式已选取周期极化中参与匹配的一阶空间谐波。
+$B$ 为正频场振幅，实场取其与复共轭之和；$I_B=2n_B\epsilon_0c|B|^2$。
+\begin{enumerate}
+\item 完成平方和变量替换，用明确定义的菲涅耳积分写精确结果。
+\item 给出 $b\to0$ 的连续极限，说明为何不宜直接对中间大相位数值相减。
+\item 若局部匹配点 $z_*=-\Delta_0/b$ 位于样品内部且离两端远于 $|b|^{-1/2}$，求驻相近似输出强度。
+\item 求此近似对应的失配接受区间，并解释宽带与峰值之间的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 配方 $\Delta_0z+bz^2/2=b(z+\Delta_0/b)^2/2-\Delta_0^2/(2b)$。令 $u=\sqrt{|b|/\pi}(z+\Delta_0/b)$，从而 $\dd z=\sqrt{\pi/|b|}\dd u$。定义 $F_\sigma(u)=\int_0^u\exp(-\ii\sigma\pi t^2/2)\dd t$，$\sigma=\sgn b$，则
+\[
+B=\ii C\ee^{\ii\Delta_0^2/(2b)}\sqrt{\pi/|b|}
+[F_\sigma(u_L)-F_\sigma(u_0)].
+\]
+\item 在原积分中取极限最直接：$B\to\ii CL\ee^{-\ii\Delta_0L/2}\sinc(\Delta_0L/2)$。菲涅耳表达式的两个自变量及外部相位在小 $b$ 时可能都很大，数值上相消严重；应切换至原积分或小啁啾展开。
+\item 在 $z_*$ 附近相位为常数加 $b(z-z_*)^2/2$，将边界延伸到全实轴，高斯振荡积分为 $\sqrt{2\pi/|b|}\ee^{-\ii\sgn(b)\pi/4}$。所以 $|B|^2\simeq2\pi|C|^2/|b|$，不随额外远离匹配点的长度继续平方增长。由题设电场约定，输出光强为
+\[
+I_B=2n_B\epsilon_0c|B|^2
+\simeq\frac{4\pi n_B\epsilon_0c|C|^2}{|b|}.
+\]
+\item 要求 $0<-\Delta_0/b<L$。若 $b>0$，则 $-bL<\Delta_0<0$；若 $b<0$，则 $0<\Delta_0<-bL$，并需避开宽约 $\sqrt{|b|}$ 的端点区。接受区间宽约 $|b|L$，加大啁啾扩大区间但使每个频率的相干作用长度约为 $|b|^{-1/2}$，峰值因此下降。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+退化四波混频相位共轭器中，两泵浦恒定，正向信号 $A(z)$ 与反向共轭波 $C(z)$ 满足
+$A'=\ii gC^*$、$(C^*)'=\ii g^*A$，$0\leq z\leq L$，$g$ 为单位 $\mathrm{m^{-1}}$ 的复耦合常数。边界为 $A(0)=A_0\ne0$、$C(L)=0$；$|A|^2,|C|^2$ 分别为两束光的强度，单位为 $\mathrm{W\,m^{-2}}$。
+\begin{enumerate}
+\item 求传输矩阵，并解释为何此处是两端边值问题。
+\item 求反射共轭振幅 $C(0)$ 和透射信号 $A(L)$。
+\item 证明守恒量并求反射率、透射增益。
+\item 分析第一个奇点及模型的物理适用范围；说明不能把它解释成有限泵浦的无限能量输出。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $q=|g|$，矩阵 $M=\begin{pmatrix}0&\ii g\\\ii g^*&0\end{pmatrix}$ 满足 $M^2=-q^2I_2$，故
+\[
+\begin{pmatrix}A(L)\\C^*(L)\end{pmatrix}
+=\begin{pmatrix}\cos qL&\ii(g/q)\sin qL\\\ii(g^*/q)\sin qL&\cos qL\end{pmatrix}
+\begin{pmatrix}A_0\\C^*(0)\end{pmatrix}.
+\]
+反向波的入射面在 $L$ 端，所以已知的是 $C(L)$ 而非 $C(0)$。$g=0$ 时用 $\sin(qL)/q\to L$ 连续延拓矩阵，得到 $A(z)=A_0$、$C(z)=0$，即 $T=1,R=0$；下列含 $g/q$ 的振幅写法针对 $q>0$。
+\item 当 $\cos qL\ne0$，第二行给出 $C^*(0)=-\ii(g^*/q)\tan(qL)A_0$，因此 $C(0)=\ii(g/q)\tan(qL)A_0^*$。代回第一行得 $A(L)=A_0/\cos(qL)$，
+\item 从原方程得 $(|A|^2)'=2\Re(\ii gA^*C^*)$，$(|C|^2)'=2\Re(\ii g^*AC)$，两者符号相反。因此 $(|A|^2+|C|^2)'=0$。在边界上 $|A(L)|^2=|A_0|^2+|C(0)|^2$，故反射率 $R=\tan^2(qL)$、透射增益 $T=\sec^2(qL)=1+R$。增益由泵浦供能。
+\item 首次奇点为 $qL=\pi/2$；在理想线性边值模型中，对非零入射无法同时满足有限输出与边界条件。它标志强反馈接近参量振荡阈值，泵浦耗尽、损耗与饱和会限制实际场强。在远低于阈值且生成能流远小于两泵浦能流时才能用本式。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+光折变双波耦合在弱调制度、恒定背景下可约化为
+$I_1'=\Gamma I_1I_2/(I_1+I_2)$、$I_2'=-\Gamma I_1I_2/(I_1+I_2)$，$\Gamma$ 为实有符号增益系数、单位 $\mathrm{m^{-1}}$。两束同频同向光的初值 $I_{10},I_{20}>0$，没有净吸收；$z\in[0,L]$。
+\begin{enumerate}
+\item 证明总强度恒定，求两束强度的精确表达式。
+\item 求强度比的沿程变化，说明 $\Gamma$ 的符号如何决定能量流向。
+\item 若初始第一束占总强度的比例为 $f_0\in(0,1/2)$，求使两束等强的最短正长度及存在条件。
+\item 把复光栅写为 $n_K=\eta A_1A_2^*$，耦合方程 $A_1'=\ii C n_KA_2$、$A_2'=\ii Cn_K^*A_1$，$C>0$。证明能量交换需要光栅相位与干涉条纹错开。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $I_\Sigma=I_1+I_2$ 的导数为零。令 $f=I_1/I_\Sigma$，得 $f'=\Gamma f(1-f)$。积分为
+\[
+f(z)=\frac{1}{1+[(1-f_0)/f_0]\ee^{-\Gamma z}},\quad
+I_1=I_\Sigma f,\quad I_2=I_\Sigma(1-f).
+\]
+\item 直接取对数导数，$\partial_z\ln(I_1/I_2)=\Gamma$，故 $I_1/I_2=(I_{10}/I_{20})\ee^{\Gamma z}$。$\Gamma>0$ 时能量转向第一束，$\Gamma<0$ 时反向，零时仅保持初始分配。
+\item 等强要求 $f=1/2$，所以 $L_{\mathrm{eq}}=\Gamma^{-1}\ln[(1-f_0)/f_0]$。因为 $f_0<1/2$，对数正；存在正长度的条件为 $\Gamma>0$。若 $\Gamma\leq0$，第一束不可能从较弱变为等强。
+\item 若按 $I_j\propto|A_j|^2$ 取相同系数，则 $\partial_z|A_1|^2=2\Re(\ii C\eta)|A_1|^2|A_2|^2=-2C\Im\eta\,|A_1|^2|A_2|^2$，第二束相反。$\eta$ 实数时只有相位改变，没有净强度转移；非零虚部表明折射率光栅相对于强度条纹移相。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+具有延迟热频移的单模腔满足
+\[
+\dot a=-[\kappa/2+\ii(\Delta-\theta)]a+E,\qquad
+\tau\dot\theta=-\theta+\beta|a|^2,
+\]
+$|a|^2$ 为腔光子数，$\kappa>0$ 为能量衰减率，$\tau>0$ 为热时间，$\Delta,\theta$ 为角频率，$\beta>0$ 为每光子的静态频移，$E$ 是单位 $\mathrm{s^{-1}}$ 的恒定复驱动。稳态为 $a_0,\theta_0$，记 $n=|a_0|^2,D=\Delta-\beta n$。
+\begin{enumerate}
+\item 求稳态输入关系，并通过整体相位选择令 $a_0=\sqrt n$ 为实数。
+\item 写 $a=a_0+x+\ii y$、$\theta=\theta_0+z$，推导实三阶扰动矩阵。
+\item 求特征多项式的三个系数，并以劳斯判据给出严格稳定条件。
+\item 讨论 $D>0$ 和 $D<0$ 时最先可能出现的静态与振荡失稳；在霍普夫边界给出振荡频率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 稳态 $\theta_0=\beta n$、$a_0=E/(\kappa/2+\ii D)$，因此 $|E|^2=n[(\kappa/2)^2+D^2]$。同时旋转 $a,E$ 的整体相位不改变这些方程，故可将 $a_0$ 取为非负实数，驱动相位则相应调整；零驱动时 $a_0=0$。
+\item 保留一阶项，
+\[
+\partial_t\begin{pmatrix}x\\y\\z\end{pmatrix}=
+\begin{pmatrix}-\kappa/2&D&0\\-D&-\kappa/2&\sqrt n\\
+2\beta\sqrt n/\tau&0&-1/\tau\end{pmatrix}
+\begin{pmatrix}x\\y\\z\end{pmatrix}.
+\]
+
+\item 行列式给出
+\[
+P(\lambda)=(\lambda+1/\tau)[(\lambda+\kappa/2)^2+D^2]-2\beta nD/\tau.
+\]
+写 $P=\lambda^3+a_1\lambda^2+a_2\lambda+a_3$，则
+\[
+a_1=\kappa+1/\tau,\quad a_2=\kappa^2/4+D^2+\kappa/\tau,\quad
+a_3=(\kappa^2/4+D^2-2\beta nD)/\tau.
+\]
+三阶劳斯表首列为 $1,a_1,(a_1a_2-a_3)/a_1,a_3$，全正等价于全部根实部负。本题前两系数已正，只需 $a_3>0$、$a_1a_2>a_3$。
+\item 若 $D>0$，$a_1a_2-a_3=\kappa(\kappa^2/4+D^2)+\kappa^2/\tau+\kappa/\tau^2+2\beta nD/\tau>0$，只能由 $a_3=0$ 出现零频失稳。若 $D<0$，$a_3>0$，但可能达到 $a_1a_2=a_3$，条件为
+\[
+2\beta n|D|=\kappa\tau(\kappa^2/4+D^2)+\kappa^2+\kappa/\tau.
+\]
+此时 $P=(\lambda+a_1)(\lambda^2+a_2)$，临界频率为 $\sqrt{a_2}$。真正的非线性分岔类型仍需高阶项；线性式仅确定失稳边界。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{27\baselineskip}\fi
+\begin{question}
+共振增强二次谐波腔中，基频振幅满足
+$\dot a=-[\kappa_e+\kappa_i+\Gamma|a|^2]a/2+\sqrt{\kappa_e}s_{\mathrm{in}}$。
+$|a|^2=n$ 为基频光子数，$\kappa_e>0$ 为输入端耦合率，$\kappa_i\geq0$ 为其它线性损耗率，$\Gamma>0$ 为每光子的转换损耗率；$|s_{\mathrm{in}}|^2=P_{\mathrm{in}}/(\hbar\omega)$。所有非线性损失均转成输出谐波，功率为 $P_2=\hbar\omega\Gamma n^2$。
+\begin{enumerate}
+\item 求稳态输入功率与 $n$ 的关系，证明 $n$ 对输入单值。
+\item 求外部谐波能量转换率，并在固定 $\kappa_e,\kappa_i$ 下优化驱动。
+\item 求反射振幅 $s_{\mathrm{out}}=s_{\mathrm{in}}-\sqrt{\kappa_e}a$，给出零反射条件。
+\item 写出输入功率在反射、线性损耗和谐波之间的完整分配，解释两种优化条件的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 稳态 $a=2\sqrt{\kappa_e}s_{\mathrm{in}}/(\kappa_e+\kappa_i+\Gamma n)$，故
+\[
+P_{\mathrm{in}}=\frac{\hbar\omega}{4\kappa_e}n(\kappa_e+\kappa_i+\Gamma n)^2.
+\]
+对 $n\geq0$ 的导数正比于 $(\kappa_e+\kappa_i+\Gamma n)(\kappa_e+\kappa_i+3\Gamma n)>0$，故稳态光子数单值。
+\item 令 $x=\Gamma n\geq0$，转换率为 $\eta_2=4\kappa_ex/(\kappa_e+\kappa_i+x)^2$。导数符号由 $\kappa_e+\kappa_i-x$ 决定，故最优为 $x=\kappa_e+\kappa_i$，最大值 $\eta_{2,\max}=\kappa_e/(\kappa_e+\kappa_i)$。
+\item 反射振幅比为 $(\kappa_i+\Gamma n-\kappa_e)/(\kappa_e+\kappa_i+\Gamma n)$。非零输入下零反射要求 $\kappa_e=\kappa_i+\Gamma n$，必须有 $\kappa_e>\kappa_i$；$\kappa_e=\kappa_i$ 仅在驱动趋于零时使反射振幅比趋于零。
+\item 线性损耗功率为 $P_i=\hbar\omega\kappa_i n$。代入稳态关系可直接验证
+$P_{\mathrm{in}}-\hbar\omega|s_{\mathrm{out}}|^2=\hbar\omega(\kappa_i+\Gamma n)n=P_i+P_2$。
+固定耦合率时，最大谐波比例还须在反射与内部线性损耗之间权衡，所以其驱动条件 $\Gamma n=\kappa_e+\kappa_i$ 一般不同于零反射条件 $\Gamma n=\kappa_e-\kappa_i$；只有 $\kappa_i=0$ 时二者重合。
+\end{enumerate}
+\end{solution}
+\end{question}

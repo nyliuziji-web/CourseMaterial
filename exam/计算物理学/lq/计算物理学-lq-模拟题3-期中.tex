@@ -1,0 +1,171 @@
+\heading{计算物理学-lq-模拟题3-期中}
+
+\begin{question}
+三个插值节点为 $x_0=0,x_1=1,x_2=3$，数据为 $y_0=1,y_1=2,y_2=0$。全部变量无量纲。
+\begin{enumerate}
+\item 求二次插值多项式及重心权重，写出重心插值式。
+\item 解释重心式在节点处的可去奇点，以及公共缩放权重为何不改变结果。
+\item 若每个数据独立受到绝对值至多 $\varepsilon$ 的确定性扰动，求 $x=2$ 处最坏误差界，并给达到该界的扰动。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 从差商 $f[0,1]=1,f[1,3]=-1,f[0,1,3]=-2/3$ 得
+\[
+ p(x)=1+x-\frac{2}{3}x(x-1)=1+\frac{5}{3}x-\frac{2}{3}x^2.
+\]
+定义 $w_i=\prod_{j\ne i}(x_i-x_j)^{-1}$，故 $(w_0,w_1,w_2)=(1/3,-1/2,1/6)$。对非节点 $x$，重心式为
+\[
+ p(x)=\frac{\sum_i w_i y_i/(x-x_i)}{\sum_i w_i/(x-x_i)}.
+\]
+将分子分母同乘 $\prod_i(x-x_i)$，分母成为常数 $1$，分子正是三个 Lagrange 基多项式的线性组合。
+\item 将分子、分母同乘 $x-x_j$ 后，$x\to x_j$ 时二者分别趋于 $w_jy_j$ 和 $w_j\ne0$，故比值趋于 $y_j$；程序应直接返回节点数据，避免无穷除无穷。所有权重同乘非零常数在比值中约去，可据此调节数值尺度。
+\item 在 $x=2$，三个 Lagrange 基的值为 $(-1/3,1,1/3)$，所以 $p(2)=5/3$。扰动满足
+\[
+ |\delta p(2)|\le\varepsilon\sum_i|\ell_i(2)|=\frac{5}{3}\varepsilon.
+\]
+取 $(\delta y_0,\delta y_1,\delta y_2)=(-\varepsilon,\varepsilon,\varepsilon)$ 即达到正向上界。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+实对称矩阵
+\[
+ A=\begin{pmatrix}3&1&0\\1&3&0\\0&0&1\end{pmatrix},\qquad
+ \mathbf{q}_1=(1,0,1)^{\mathsf T}/\sqrt2
+\]
+用于 Lanczos 过程。每步以正数 $\beta_j$ 归一化新的非零残差。
+\begin{enumerate}
+\item 构造三个正交基向量和全部三对角系数。
+\item 求二步投影的两个 Ritz 值，并为较大的 Ritz 值求残差范数。
+\item 证明该残差给出的本征值距离上界，并比较二步结果与三步精确谱。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 首步 $\alpha_1=\mathbf{q}_1^{\mathsf T}A\mathbf{q}_1=2$。残差为 $(1,1,-1)^{\mathsf T}/\sqrt2$，故
+\[
+ \beta_1=\sqrt{3/2},\quad \mathbf{q}_2=(1,1,-1)^{\mathsf T}/\sqrt3,
+ \quad\alpha_2=3.
+\]
+计算 $A\mathbf{q}_2-\beta_1\mathbf{q}_1-3\mathbf{q}_2$，得
+$\beta_2=1/\sqrt2$、$\mathbf{q}_3=(-1,2,1)^{\mathsf T}/\sqrt6$。最后 $\alpha_3=2,\beta_3=0$，所以
+\[
+ T_3=\begin{pmatrix}2&\sqrt{3/2}&0\\\sqrt{3/2}&3&1/\sqrt2\\0&1/\sqrt2&2\end{pmatrix}.
+\]
+三个向量的内积直接为 $\delta_{ij}$，张成整个空间。
+\item $T_2$ 的特征方程为 $(2-\theta)(3-\theta)-3/2=0$，故
+$\theta_\pm=(5\pm\sqrt7)/2$。若 $\mathbf{y}_+=(y_1,y_2)^{\mathsf T}$ 是较大值的单位特征向量，则
+$|y_2|^2=(1+1/\sqrt7)/2$，可由两行比值和归一化得到。
+令 $\mathbf{v}=(\mathbf{q}_1,\mathbf{q}_2)\mathbf{y}_+$。Lanczos 关系给
+\[
+ A\mathbf{v}-\theta_+\mathbf{v}=\beta_2y_2\mathbf{q}_3,\qquad
+ \|A\mathbf{v}-\theta_+\mathbf{v}\|_2=\frac{1}{2}\sqrt{1+\frac{1}{\sqrt7}}.
+\]
+\item 在 $A$ 的正交本征基展开单位向量 $\mathbf{v}=\sum_jc_j\mathbf{u}_j$，有
+\[
+ \|A\mathbf{v}-\theta\mathbf{v}\|^2=\sum_j|c_j|^2(\lambda_j-\theta)^2
+ \ge\min_j|\lambda_j-\theta|^2.
+\]
+因此至少一个真本征值距 $\theta$ 不超过残差范数，但此式本身不能指定是哪一个。
+原矩阵的谱为 $1,2,4$；二步得到约 $1.177124$ 与 $3.822876$，三步因为基底完整而精确给出 $1,2,4$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+复化梯形公式定义为
+\[
+ T_N(f)=h\left[\frac{f(0)+f(1)}{2}+\sum_{j=1}^{N-1}f(jh)\right],\qquad h=1/N.
+\]
+先取 $f(x)=1/(1+x)$，再取 $f(x)=\sqrt x$。
+\begin{enumerate}
+\item 对第一个函数计算 $T_1,T_2$ 及 Richardson 组合 $R=(4T_2-T_1)/3$，与精确积分比较。
+\item 从局部梯形误差说明光滑函数时该组合为何消去二阶误差。
+\item 证明对 $\sqrt x$，梯形误差的主阶为 $h^{3/2}$，说明同一组合不能提升到四阶。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 精确积分为 $\ln2$。直接代值得
+\[
+ T_1=\frac{3}{4},\quad T_2=\frac{17}{24},\quad R=\frac{25}{36}\simeq0.694444.
+\]
+而 $\ln2\simeq0.693147$，组合误差仍约 $1.29726\times10^{-3}$，但小于两梯形误差。
+\item 单区间中点展开给 $T-I=h^3f''(\xi)/12$。若函数有足够连续导数，求和并对端点校正可得
+$T_N=I+h^2[f'(1)-f'(0)]/12+O(h^4)$。
+将 $h$ 与 $h/2$ 的展开作 $4T_{2N}-T_N$，二阶项相消，除以 $3$ 后留下 $O(h^4)$。
+\item 将第 $j$ 个区间缩放为 $x=ht$，定义
+\[
+ d_j=\frac{2}{3}[(j+1)^{3/2}-j^{3/2}]-\frac{\sqrt j+\sqrt{j+1}}{2}>0.
+\]
+凹性给正号，且 $d_0=1/6$；对 $j\ge1$，Taylor 余项给 $d_j=1/(48j^{3/2})+O(j^{-5/2})$。因此 $C=\sum_{j=0}^\infty d_j$ 存在且为正，而
+\[
+ I-T_N=h^{3/2}\sum_{j=0}^{N-1}d_j=C h^{3/2}+O(h^2).
+\]
+组合后的主误差为 $C(\sqrt2-1)h^{3/2}/3$，不为零。端点导数发散使前一问所需的光滑展开失效。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$、角频率 $\omega>0$ 的谐振子满足 $\dot q=p/m$、$\dot p=-m\omega^2q$。定义 $\mathbf{z}=(q,p/(m\omega))^{\mathsf T}$，取时间步长 $h>0$。
+\begin{enumerate}
+\item 推导隐式中点法的一步矩阵，并证明精确保留物理能量。
+\item 求每步相角和有限总时间内的相位误差主项。
+\item 对经典四级四阶显式 Runge--Kutta 法求一步模长变化和稳定区间，比较相位准确与能量保持的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$、$\zeta=\omega h$。中点法为
+$(I_2-\zeta J/2)\mathbf{z}_{n+1}=(I_2+\zeta J/2)\mathbf{z}_n$。
+由 $J^2=-I_2$，得到
+\[
+ M=\frac{(1-\zeta^2/4)I_2+\zeta J}{1+\zeta^2/4},\qquad M^{\mathsf T}M=I_2.
+\]
+物理能量为 $m\omega^2\|\mathbf{z}\|^2/2$，故任意步长都严格保持。
+\item 把矩阵与 $I_2\cos\theta+J\sin\theta$ 比较，得 $\theta=2\arctan(\zeta/2)$。
+展开为 $\theta=\zeta-\zeta^3/12+O(\zeta^5)$。固定总时间 $T=Nh$ 时，累计相位差为
+$N\theta-\omega T=-\omega^3Th^2/12+O(h^4)$。
+\item 该显式法在 $\dot y=\lambda y$ 上的稳定多项式为 $1+w+w^2/2+w^3/6+w^4/24$，$w=h\lambda$。取 $\lambda=\ii\omega$，模平方为
+\[
+ |R(\ii\zeta)|^2=(1-\zeta^2/2+\zeta^4/24)^2+(\zeta-\zeta^3/6)^2
+ =1-\frac{\zeta^6}{72}+\frac{\zeta^8}{576}.
+\]
+所以线性稳定要求 $0\le\zeta\le2\sqrt2$。区间内部能量每步按此因子衰减，虽然有限时间的轨迹精度为四阶；中点法为二阶，却精确保留该二次能量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+平面摆的角位移为 $\theta$，共轭角动量为 $p$，转动惯量 $I>0$，小振动频率 $\omega>0$。哈密顿量为
+$H=p^2/(2I)+I\omega^2(1-\cos\theta)$。
+\begin{enumerate}
+\item 从两个可精确求解的子流构造对称的速度 Verlet 一步公式。
+\item 写出三个子步的 Jacobian，证明映射保持相面积且时间可逆。
+\item 分别在线性化的下垂与倒立平衡附近求一步特征值及稳定性，并讨论临界步长。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 动能子流使角动量不变、角度匀速变化；势能子流使角度不变、角动量匀速变化。半步势、整步动、半步势依次给
+\[
+ p_{n+1/2}=p_n-\frac{h}{2}I\omega^2\sin\theta_n,
+ \quad\theta_{n+1}=\theta_n+\frac{h}{I} p_{n+1/2},
+ \quad p_{n+1}=p_{n+1/2}-\frac{h}{2}I\omega^2\sin\theta_{n+1}.
+\]
+\item 两个类型的 Jacobian 为
+\[
+ K(\theta)=\begin{pmatrix}1&0\\-hI\omega^2\cos\theta/2&1\end{pmatrix},\qquad
+ D=\begin{pmatrix}1&h/I\\0&1\end{pmatrix}.
+\]
+完整 Jacobian 为 $K(\theta_{n+1})DK(\theta_n)$，三者行列式都为 $1$。在二维这也等价于保持标准辛形式。将 $h$ 变为 $-h$ 后，三个子流按相反顺序抵消；由于排列关于中点对称，$\Phi_{-h}=\Phi_h^{-1}$。
+\item 在 $\theta=0$，令 $\zeta=h\omega$，迹为 $2-\zeta^2$、行列式为 $1$，所以
+\[
+ \lambda_\pm=1-\frac{\zeta^2}{2}\pm\sqrt{(1-\zeta^2/2)^2-1}.
+\]
+$0<\zeta<2$ 时为不同的单位模共轭根，线性稳定；$\zeta>2$ 时为一增一减实根。
+$\zeta=2$ 时两根为 $-1$，映射在 $(\theta,p)$ 坐标中为 $\left(\begin{smallmatrix}-1&h/I\\0&-1\end{smallmatrix}\right)$，是非平凡 Jordan 块；一般初态的迭代会线性增长，不能仅由模为一判为有界。
+在 $\theta=\pi$ 附近势能曲率反号，迹为 $2+\zeta^2$，特征值为
+$1+\zeta^2/2\pm\sqrt{\zeta^2+\zeta^4/4}$；任意 $h>0$ 均有一根大于 $1$，保留倒立态的物理不稳定性。
+\end{enumerate}
+\end{solution}
+\end{question}
+

@@ -1,0 +1,158 @@
+\heading{量子力学-zsl-模拟题5-期末}
+
+\begin{question}
+三维归一化轨道态为 $\psi(\mathbf{r})=R(r)Y_{10}(\theta,\phi)$，$R(r)=Nr\ee^{-r/a}$，$a>0$、$N>0$；球谐函数采用标准相位。对其施加算符 $xz$ 后归一化，得到 $\Psi=xz\psi/\|xz\psi\|$。
+\begin{enumerate}
+\item 从宇称、$L_z$ 对易关系和角多项式的秩，推导一般 $xz$ 矩阵元的必要角动量选择定则，说明必要条件不保证径向积分非零。
+\item 显式把 $xzY_{10}$ 分解为球谐函数。
+\item 求 $N,\|xz\psi\|$ 及 $\Psi$ 中全部 $L^2,L_z$ 联合测量概率和 $\langle L^2\rangle$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $xz$ 为宇称偶、对称无迹二阶张量的一分量；其方位角含 $\ee^{\pm\ii\phi}$，故 $m'=m\pm1$，且 $l+l'$ 必为偶数。
+二次角多项式可由两次向量坐标相乘构成，去掉标量迹后只保留秩二，故三角范围为
+$|l-l'|\le2\le l+l'$。结合宇称得到 $l'=l,l\pm2$ 中满足非负与三角范围者。
+即使这些条件成立，具体角系数仍可能为零；径向矩阵元 $\int r^4R_{n'l'}^*R_{nl}\dd r$ 也可能消失。
+\item 令 $\mathbf{n}=\mathbf{r}/r$。用
+$n_xn_z^2=[n_x+n_x(5n_z^2-1)]/5$，并代入标准的 $Y_{1,\pm1},Y_{3,\pm1}$，可得
+\[
+ xzY_{10}=r^2\left[
+ \frac{Y_{1,-1}-Y_{11}}{5\sqrt2}
+ +\frac{2(Y_{3,-1}-Y_{31})}{5\sqrt7}\right].
+\]
+这里 $Y_{3,\pm1}=\mp\sqrt{21/(64\pi)}\sin\theta(5\cos^2\theta-1)\ee^{\pm\ii\phi}$。
+\item 径向归一化给 $N^2\int r^4\ee^{-2r/a}\dd r=1$，故
+$N=2/(\sqrt3a^{5/2})$。同一积分族给 $\langle r^4\rangle=105a^4$。
+角系数模平方之和为 $2/50+8/175=3/35$，所以 $\|xz\psi\|=3a^2$。
+归一化后 $(l,m)=(1,\pm1)$ 各有 $7/30$，$(3,\pm1)$ 各有 $4/15$，其余为零。
+因此
+\[
+ \langle L^2\rangle=\hbar^2\left[2\frac{7}{15}+12\frac{8}{15}\right]
+ =\frac{22}{3}\hbar^2.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二能级体系的基为 $\sigma_z$ 本征态 $\ket{\uparrow},\ket{\downarrow}$，$\sigma_x,\sigma_z$ 为二维 Pauli 矩阵。在旋转表象中，每个驱动脉冲持续 $\tau>0$，哈密顿量为
+$H_p=\hbar(\Omega\sigma_x+\delta\sigma_z)/2$，$\Omega>0$、$\delta\in\mathbb{R}$ 为角频率。
+两个相同脉冲之间自由等待 $T\ge0$，此时 $H_f=\hbar\delta\sigma_z/2$；初态为 $\ket{\uparrow}$。
+\begin{enumerate}
+\item 求单脉冲传播矩阵及完整两脉冲传播算符，不假定小失谐。
+\item 求末态向下概率，写成条纹幅度与相位偏移的形式。
+\item 对固定共振脉冲时长 $\tau=\pi/(2\Omega)$，求小失谐下相位偏移的最低阶及条纹峰值损失的最低阶。若已知失谐，可否通过调整 $\tau$ 恢复单位峰值？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $R=\sqrt{\Omega^2+\delta^2}$、$c=\cos(R\tau/2)$、
+$s=(\Omega/R)\sin(R\tau/2)$、$d=(\delta/R)\sin(R\tau/2)$。
+由于 $(\Omega\sigma_x+\delta\sigma_z)^2=R^2I_2$，
+\[
+ U_p=\begin{pmatrix}c-\ii d&-\ii s\\-\ii s&c+\ii d\end{pmatrix},\qquad
+ U=U_p\diag(\ee^{-\ii\delta T/2},\ee^{\ii\delta T/2})U_p,
+ \quad c^2+s^2+d^2=1.
+\]
+\item 直接乘第一列，向下振幅为
+$-2\ii s[c\cos(\delta T/2)-d\sin(\delta T/2)]$。
+若 $c^2+d^2>0$，定义 $\eta=\operatorname{atan2}(d,c)$，则
+\[
+ P_\downarrow=4s^2(1-s^2)\cos^2(\delta T/2+\eta).
+\]
+若 $c=d=0$，两次完整翻转使末态回向上，概率恒零；此时无需定义 $\eta$。
+\item 记 $r=\delta/\Omega$。固定题给时长时
+$s^2=1/2+(\pi/8-1/2)r^2+O(r^4)$，而 $\eta=r+O(r^3)$。
+条纹峰值为
+\[
+ P_{\max}=1-\frac{(\pi-4)^2}{16}r^4+O(r^6).
+\]
+单位峰值要求 $s^2=1/2$，即
+$\sin^2(R\tau/2)=(1+r^2)/2$；仅当 $|\delta|\le\Omega$ 才有实脉冲时长实现，且还需选择等待相位落在条纹峰处。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的粒子在三维球壳势 $V(r)=-C\delta(r-a)$ 中运动，$a,C>0$，$[C]=\mathrm{J\,m}$。在固定轨道角动量 $l=0,1,2,\ldots$ 中令 $\psi=u_l(r)Y_{lm}(\Omega)/r$，$Y_{lm}$ 归一，原点取正则解。
+\begin{enumerate}
+\item 从径向方程推导每个 $l$ 通道的束缚阈值，明确临界耦合是否有平方可积态，并将其与孤立的离散本征值区分。
+\item 对 $l\ge1$ 构造临界耦合下的归一化零能态及磁简并度。
+\item 求耦合刚超过阈值时结合能的最低阶：分别处理 $l=0$ 与 $l\ge1$，解释两类标度不同的原因。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 约化方程含离心项 $\hbar^2l(l+1)/(2mr^2)$，壳处要求
+$u'(a^+)-u'(a^-)=-2mCu(a)/\hbar^2$。
+在 $E=0$，原点正则支为 $r^{l+1}$，无穷远不增长支为 $r^{-l}$，对数导数跃变为 $-(2l+1)/a$，故
+\[
+ C_l=\frac{\hbar^2(2l+1)}{2ma}.
+\]
+记 $H_l^{(0)}$ 为无壳势的正则径向哈密顿量，$G_l(E_{\mathrm{B}};r,r')$ 为 $(H_l^{(0)}+E_{\mathrm{B}})^{-1}$ 的核，$E_{\mathrm{B}}>0$。
+点壳方程等价于 $1=CG_l(E_{\mathrm{B}};a,a)$。由微分逆算符恒等式，
+$\partial_{E_{\mathrm{B}}}G_l(E_{\mathrm{B}};a,a)=-\int_0^\infty|G_l(E_{\mathrm{B}};a,r)|^2\dd r<0$。
+零能的两支 $r^{l+1},r^{-l}$ 的 Wronskian 为 $-(2l+1)$，给
+$G_l(0;a,a)=2ma/[\hbar^2(2l+1)]$；$E_{\mathrm{B}}\to\infty$ 时该核趋零。
+所以连续严格单调的方程在 $C>C_l$ 时恰有一个正 $E_{\mathrm{B}}$ 根，在 $C<C_l$ 时没有。
+阈值外侧 $u\propto r^{-l}$ 的平方积分在 $l\ge1$ 收敛，在 $l=0$ 发散；所以临界点仅对 $l\ge1$ 包含平方可积零能态。
+临界零能本征值位于连续谱底端；孤立负能本征值要求 $C>C_l$。
+\item 取
+\[
+ u_l(r)=A_l\begin{cases}(r/a)^{l+1},&0<r<a,\\(a/r)^l,&r>a,\end{cases}\qquad
+ A_l^2=\frac{(2l-1)(2l+3)}{a(4l+2)}.
+\]
+内外积分分别为 $A_l^2a/(2l+3)$ 与 $A_l^2a/(2l-1)$，其和为一。
+每个 $m=-l,\ldots,l$ 都给一个态，磁简并度为 $2l+1$。
+\item 对 $l=0$，负能 $E=-\hbar^2\kappa^2/(2m)$ 的匹配方程为
+$2mCa/\hbar^2=2\kappa a/(1-\ee^{-2\kappa a})=1+\kappa a+O(\kappa^2a^2)$。
+因此
+\[
+ E=-\frac{2m}{\hbar^2}(C-C_0)^2+o((C-C_0)^2).
+\]
+对 $l\ge1$，阈值态已可归一，Hellmann--Feynman 关系在从负能一侧取极限时给
+$\partial E/\partial C=-|u_l(a)|^2=-A_l^2$，所以
+$E=-A_l^2(C-C_l)+o(C-C_l)$。
+$s$ 波在阈值时归一化振幅趋零，能量斜率随之趋零；高角动量的阈值尾已平方可积，斜率保持有限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个可分辨自旋 $1/2$ 处于反铁磁交换
+$H=J\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2/4$ 的热平衡态，$J>0$ 为能量，$\boldsymbol{\sigma}_i$ 为 Pauli 矩阵。
+令 $\beta=(\kB T)^{-1}$、$T>0$，密度矩阵为 $\rho=\ee^{-\beta H}/Z$。
+\begin{enumerate}
+\item 求配分函数，并写成 $\rho=(1-w)I_4/4+w\ket{s}\bra{s}$ 的形式，其中
+$\ket{s}=(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$。
+\item 对第二个自旋作部分转置，求其谱；证明本态纠缠的准确温度范围。
+\item 对沿单位向量 $\mathbf{a},\mathbf{b}$ 的二值自旋测量，求关联和 CHSH 组合最大值，给出违反经典界 $2$ 的温度范围，并与纠缠阈值比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单态能量 $-3J/4$，三重态能量 $J/4$，所以
+$Z=\ee^{3\beta J/4}+3\ee^{-\beta J/4}$。
+单态权重为 $\ee^{\beta J}/(\ee^{\beta J}+3)$，比较 $\rho$ 在单态、三重态的本征值，得
+\[
+ w=\frac{\ee^{\beta J}-1}{\ee^{\beta J}+3},\qquad0<w<1.
+\]
+\item 在乘积基中，单态的两个非对角元在部分转置下移至
+$\ket{\uparrow\uparrow}\bra{\downarrow\downarrow}$ 及其伴随位置。
+所得本征值为 $(1+w)/4$（三重）、$(1-3w)/4$（一重）。若 $w>1/3$，有负本征值；任何可分离态的部分转置都是正矩阵的凸和，故该态必纠缠。
+反向在 $w=1/3$ 可构造
+\[
+ \int\frac{\dd\Omega_{\mathbf{n}}}{4\pi}
+ \frac{I_2+\mathbf{n}\cdot\boldsymbol{\sigma}_1}{2}\otimes
+ \frac{I_2-\mathbf{n}\cdot\boldsymbol{\sigma}_2}{2}
+ =\frac{1}{4}\left(I_4-\frac{1}{3}\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2\right),
+\]
+用了球面平均 $\langle n_in_j\rangle=\delta_{ij}/3$。这正是 $w=1/3$ 的态；与 $I_4/4$ 混合覆盖 $0\le w\le1/3$，所以此区间确实可分离。
+纠缠等价于 $\ee^{\beta J}>3$，即 $T<J/(\kB\ln3)$。
+\item 单态关联为 $-\mathbf{a}\cdot\mathbf{b}$，恒等态无关联，故
+$E(\mathbf{a},\mathbf{b})=-w\mathbf{a}\cdot\mathbf{b}$。
+CHSH 组合按 $\mathbf{b}+\mathbf{b}'$、$\mathbf{b}-\mathbf{b}'$ 选取 $\mathbf{a},\mathbf{a}'$ 后，绝对值最大为
+$2w(\cos(\theta/2)+\sin(\theta/2))$，$\theta$ 为 $\mathbf{b},\mathbf{b}'$ 的夹角，进一步最大化得 $2\sqrt2w$。
+因此违反条件为 $\ee^{\beta J}>5+4\sqrt2$，即
+$T<J/[\kB\ln(5+4\sqrt2)]$。
+因此 $J/[\kB\ln(5+4\sqrt2)]\le T<J/(\kB\ln3)$ 时，态纠缠但不违反此 CHSH 界。
+\end{enumerate}
+\end{solution}
+\end{question}

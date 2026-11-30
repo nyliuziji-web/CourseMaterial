@@ -1,0 +1,373 @@
+\heading{量子场论-zhx-模拟题4-期末}
+
+
+\begin{question}
+四维实 $\phi^4$ 模型
+$\mathcal{L}=\frac{1}{2}(\partial\phi)^2-\frac{1}{2}m^2\phi^2-\frac{\lambda}{4!}\phi^4$，
+取粒子质量 $m>0$、无量纲耦合常数 $\lambda\in\mathbb{R}$、重整化尺度 $\mu>0$，采用维数正规化 $d=4-2\epsilon$ 与 $\overline{\mathrm{MS}}$ 方案。
+\begin{enumerate}
+\item 使用 Feynman 参数计算欧氏泡图
+\[
+ I(p^2)=\mu^{2\epsilon}\int\frac{\dd^d\ell}{(2\pi)^d}
+ \frac{1}{(\ell^2+m^2)((\ell+p)^2+m^2)}
+\]
+的紫外极点，其中 $p$ 为欧氏外动量。
+\item 考虑 $s,t,u$ 三通道及每图对称因子，求 $\lambda$ 的一圈重整化常数极点与 $\beta$ 函数最低非平凡项。
+\item 解一圈重整化群方程，指出正 $\lambda$ 时形式 Landau 极点及其物理局限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $1/(AB)=\int_0^1\dd x\,[xA+(1-x)B]^{-2}$ 合并分母，
+再令 $k=\ell+(1-x)p$，得到 $\Delta=m^2+x(1-x)p^2>0$。
+在 $0<\Re d<4$ 内，角积分和径向换元 $u=k^2/\Delta$ 给
+\[
+\int\frac{\dd^dk}{(2\pi)^d}(k^2+\Delta)^{-2}
+=\frac{\Delta^{d/2-2}}{(4\pi)^{d/2}\Gamma(d/2)}
+\int_0^\infty\frac{u^{d/2-1}\dd u}{(1+u)^2}.
+\]
+再以 $t=u/(1+u)$ 把末项化为
+$\int_0^1t^{d/2-1}(1-t)^{1-d/2}\dd t
+=\Gamma(d/2)\Gamma(2-d/2)$，从而
+\[
+I=\mu^{2\epsilon}\int_0^1\dd x\int\frac{\dd^dk}{(2\pi)^d}(k^2+\Delta)^{-2}
+=\frac{\mu^{2\epsilon}\Gamma(\epsilon)}{(4\pi)^{2-\epsilon}}
+\int_0^1\dd x\,\Delta^{-\epsilon}.
+\]
+展开 $\Gamma(\epsilon)=1/\epsilon-\gamma_{\mathrm{E}}+O(\epsilon)$ 及
+$(4\pi\mu^2/\Delta)^\epsilon=1+\epsilon\ln(4\pi\mu^2/\Delta)+O(\epsilon^2)$。令
+$1/\bar\epsilon=1/\epsilon-\gamma_{\mathrm{E}}+\ln4\pi$，则
+\[
+I=\frac{1}{16\pi^2}\left[\frac{1}{\bar\epsilon}
+-\int_0^1\dd x\ln\frac{m^2+x(1-x)p^2}{\mu^2}\right]+O(\epsilon),
+\qquad I_{\mathrm{UV}}=\frac{1}{16\pi^2\epsilon}.
+\]
+\item 固定一个外线通道，两个顶点的外线接法共 $12^2$，内线互配 $2!$，交换两个顶点再给 $2$，
+与 Dyson 系数相乘为 $2\cdot12^2\cdot2/[2!(4!)^2]=1/2$。
+一个通道含 $(-\ii\lambda)^2$ 和两条传播子的 $\ii^2$，二者相乘为 $\lambda^2$；
+能量积分转到欧氏轴再给 $\ii I$，故该通道为 $\ii\lambda^2 I/2$。
+三个道各有此系数，所以四点圈图的极点为
+\[
+\ii \mathcal{M}_{\mathrm{loop,UV}}=\frac{3\ii \lambda^2}{32\pi^2\epsilon}.
+\]
+写 $\lambda_B=\mu^{2\epsilon}(\lambda+\delta\lambda)$，在 $\overline{\mathrm{MS}}$ 中
+\[
+\delta\lambda=\frac{3\lambda^2}{32\pi^2\bar\epsilon}+O(\lambda^3),\qquad
+Z_\lambda=1+\frac{3\lambda}{32\pi^2\bar\epsilon}+O(\lambda^2).
+\]
+一圈自能只有与外动量无关的蝌蚪图，因此该阶波函数反项为零。
+对裸耦合求 $\mu$ 导数，设极点系数 $a=3/(32\pi^2)$，
+\[
+0=2\epsilon\left(\lambda+\frac{a\lambda^2}{\epsilon}\right)
++\beta_d\left(1+\frac{2a\lambda}{\epsilon}\right)+O(\lambda^3),
+\]
+故 $\beta_d=-2\epsilon\lambda+2a\lambda^2+\cdots$。四维极限为
+\[
+\boxed{\beta(\lambda)=\frac{3\lambda^2}{16\pi^2}+O(\lambda^3)}.
+\]
+\item 以 $\lambda(\mu_0)=\lambda_0>0$ 为初值，
+\[
+\lambda(\mu)=\frac{\lambda_0}{1-\frac{3\lambda_0}{16\pi^2}\ln(\mu/\mu_0)},\qquad
+\mu_L=\mu_0\ee^{16\pi^2/(3\lambda_0)}.
+\]
+到达形式极点以前，运行耦合已变大，一圈截断不能继续受控。
+$\mu_L$ 是截断重整化群方程解的尺度，不是可观测粒子极点；不能单凭此式证明完整非微扰理论不存在。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑 QED 中两个质量相同、质量 $m>0$ 的在壳电子态之间的电流矩阵元
+$j^\mu(p',p)=\bar u(p')\gamma^\mu u(p)$，其中 $\bar u=u^\dagger\gamma^0$、$\slashed{p}=\gamma^\mu p_\mu$。
+$\gamma^\mu$ 为四阶 Dirac 矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$，其中 $I_4$ 为四阶单位矩阵。
+\begin{enumerate}
+\item 在同质量、在壳条件下由 Dirac 方程证明 $q_\mu j^\mu=0$，$q=p'-p$。
+\item 对含完整顶点函数 $\Gamma^\mu(p',p)$ 与逆传播子 $S^{-1}(p)$ 的情形，写出
+Ward--Takahashi 恒等式的结构并解释外腿在壳极限。
+\item 说明为什么单图的纵向收缩一般不为零，以及保持规范不变性对截断近似的约束。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 同质量在壳方程为 $(\slashed{p}-m)u(p)=0$、$\bar u(p')(\slashed{p}'-m)=0$，故
+\[
+q_\mu j^\mu=\bar u(p')(\slashed{p}'-\slashed{p})u(p)
+=m\bar u(p')u(p)-m\bar u(p')u(p)=0.
+\]
+这不要求交换光子的 $q^2=0$。
+\item 将电荷因子提出，令 $S(p)$ 表示不含公共 $\ii$ 因子的完整费米传播函数，
+$\Gamma^\mu$ 表示截去两条费米外传播子后的电流顶点，树级为 $\gamma^\mu$。
+Ward--Takahashi 恒等式为
+\[
+\boxed{q_\mu\Gamma^\mu(p',p)=S^{-1}(p')-S^{-1}(p)},\qquad q=p'-p.
+\]
+树级 $\Gamma^\mu=\gamma^\mu$、$S^{-1}=\slashed{p}-m$。完整外腿在物理极点满足
+$S^{-1}(p)u(p)=0$、$\bar u(p')S^{-1}(p')=0$，因此夹在这些外态之间的纵向收缩为零，
+正确的 LSZ 留数因子不会改变这一零值。
+以 $S^{-1}=\slashed{p}-m-\Sigma$、$\Gamma=\gamma+\Lambda$ 展开，则
+$q_\mu\Lambda^\mu=-\Sigma(p')+\Sigma(p)$。
+比较顶点反项与逆传播子反项中的 $\slashed{q}$ 系数，得到 $Z_1=Z_2$；
+这里 $Z_1,Z_2$ 分别为电流顶点和费米动能的乘法重整化常数。
+\item 顶点函数的纵向收缩一般等于逆传播子之差，离壳时并不等于零。
+圈内保持矩阵次序的基本恒等式为
+\[
+S_0(r+q)\slashed{q} S_0(r)
+=S_0(r+q)[S_0^{-1}(r+q)-S_0^{-1}(r)]S_0(r)
+=S_0(r)-S_0(r+q).
+\]
+它把纵向顶点修正化为两端对应的自能之差，推导中保留了所示的矩阵次序。
+物理散射中还须一致包含同阶顶点、传播子、外腿和反项等相关贡献。
+若近似保留某种自能却仍任意选择裸顶点，通常破坏恒等式；
+可通过同阶微扰截断，或构造与所选传播子满足恒等式的顶点，保持规范约束。
+单个图有时可独立横向，但不能把这一性质预先施加到每张图。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $m>0$，考虑四维阿贝尔矢量场 $A_\mu$ 与实标量 $\pi$ 的 Stueckelberg 模型
+\[
+\mathcal{L}=-\tfrac{1}{4}F_{\mu\nu}F^{\mu\nu}
++\tfrac{1}{2}m^2\left(A_\mu-\frac{1}{m}\partial_\mu\pi\right)^2,
+\qquad F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu.
+\]
+规范固定参数取 $\xi>0$；零参数规范可在末尾取 $\xi\to0^+$ 的极限。
+\begin{enumerate}
+\item 验证 $A_\mu\to A_\mu+\partial_\mu\alpha$、$\pi\to\pi+m\alpha$ 的局域规范不变性。
+\item 把二次拉氏量展开，构造消去 $A$--$\pi$ 混合的 $R_\xi$ 规范固定项，求 $\pi$ 的规范依赖质量。
+\item 说明有质量矢量的物理自由度为何仍为三个，以及与无规范对称性的 Proca 表达有什么关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $B_\mu=A_\mu-m^{-1}\partial_\mu\pi$，在给定变换下
+$B'_\mu=B_\mu$；又 $F'_{\mu\nu}=F_{\mu\nu}$，因为 $\partial_\mu\partial_\nu\alpha$
+的反对称部分为零。因此拉氏量局域规范不变。
+\item 展开得
+\[
+\mathcal{L}=-\frac{1}{4}F^2+\frac{1}{2}m^2A^2-mA^\mu\partial_\mu\pi
++\frac{1}{2}(\partial\pi)^2.
+\]
+混合项分部积分后为 $+m\pi\,\partial\cdot A$，故取
+\[
+\mathcal{L}_{\mathrm{gf}}=-\frac{1}{2\xi}(\partial\cdot A+\xi m\pi)^2.
+\]
+其交叉项恰好抵消混合，剩下
+\[
+\mathcal{L}+\mathcal{L}_{\mathrm{gf}}
+=-\frac{1}{4}F^2+\frac{1}{2}m^2A^2-\frac{1}{2\xi}(\partial\cdot A)^2
++\frac{1}{2}(\partial\pi)^2-\frac{1}{2}\xi m^2\pi^2.
+\]
+所以 $m_\pi^2=\xi m^2$，这是规范依赖的非物理质量参数。
+\item 对 $m>0$，可用 $\alpha=-\pi/m$ 选 $\pi'=0$，使 $A'=B$，作用量化为 Proca 形式。
+其方程为 $\partial_\mu F^{\mu\nu}(B)+m^2B^\nu=0$，取散度得 $\partial\cdot B=0$，
+四个分量中只剩三个物理极化。
+Stueckelberg 表述以一个标量和一个规范冗余改写同一内容，没有增加物理自由度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑两个不同实标量 $\phi,\chi$ 的相互作用
+$\mathcal{L}_I=-\tfrac{g}{4}\phi^2\chi^2$，其质量分别为 $m_\phi,m_\chi>0$，$g$ 为实耦合常数。
+入射动量为 $p_1,p_2$，$s=(p_1+p_2)^2$；外腿取在壳态。
+\begin{enumerate}
+\item 用 Wick 收缩说明 $\phi\phi\to\chi\chi$ 的树级顶点因子，并写出 $\mathcal{M}$。
+\item 推导质心系微分截面，清楚处理末态相同的两个 $\chi$ 粒子的 $1/2!$ 因子。
+\item 给出阈值 $s=4m_\chi^2$ 附近的相空间行为，比较 $m_\phi=m_\chi$ 的弹性极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两条 $\phi$ 外腿的收缩数为 $2!$，两条 $\chi$ 为 $2!$，抵消 $1/4$，
+所以 $\ii \mathcal{M}=-\ii g$、$\mathcal{M}=-g$。
+\item 令 $p_i=\sqrt{s/4-m_\phi^2}$、$p_f=\sqrt{s/4-m_\chi^2}$。
+质心系入射相对速度为 $v_{\mathrm{rel}}=p_i/E_1+p_i/E_2$，
+故通量 $4E_1E_2v_{\mathrm{rel}}=4p_i\sqrt s$。
+用空间动量守恒的 $\delta$ 函数消去一条末态动量，剩余相空间径向积分给
+\[
+\frac{\dd\Phi_2}{\dd\Omega}
+=\frac{1}{16\pi^2}\int\frac{p^2\dd p}{E_p^2}\delta(\sqrt s-2E_p)
+=\frac{p_f}{16\pi^2\sqrt s}.
+\]
+完整立体角积分对两粒相同 $\chi$ 重复计数，故
+\[
+\boxed{\frac{\dd\sigma}{\dd\Omega}
+=\frac{g^2}{128\pi^2s}\frac{p_f}{p_i}
+=\frac{g^2}{128\pi^2s}\sqrt{\frac{s-4m_\chi^2}{s-4m_\phi^2}}},
+\qquad \sigma=\frac{g^2}{32\pi s}\frac{p_f}{p_i}.
+\]
+实际入射散射要求 $s>4m_\phi^2$ 且末态可达 $s\ge4m_\chi^2$。
+\item 若 $m_\chi>m_\phi$，末态阈值 $s\downarrow4m_\chi^2$ 时 $p_i$ 仍非零，
+所以 $\sigma\propto\sqrt{s-4m_\chi^2}$，是常数 $s$ 波矩阵元的两体相空间抑制。
+若 $m_\chi=m_\phi=m$，则 $p_f/p_i=1$，通量与相空间的零点相消：
+\[
+\lim_{s\downarrow4m^2}\frac{\dd\sigma}{\dd\Omega}=\frac{g^2}{512\pi^2m^2},\qquad
+\lim_{s\downarrow4m^2}\sigma=\frac{g^2}{128\pi m^2}.
+\]
+这是等质量的弹性运动学极限；两场仍是不同物种，不能仅因质量相等就将其识别。
+若 $m_\chi<m_\phi$，则 $s=4m_\chi^2$ 不在物理入射区，不能从该点讨论可实现的阈值散射；
+在实际入射阈值 $s\downarrow4m_\phi^2$，$p_f$ 非零而截面可按 $1/p_i$ 增长，速率 $\sigma v_{\mathrm{rel}}$ 保持有限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\newpage\fi
+\begin{question}
+设规范群 $SU(N)$、$N\ge2$，厄米生成元满足
+$\Tr(T^aT^b)=\delta^{ab}/2$、$[T^a,T^b]=\ii f^{abc}T^c$。
+取实耦合 $g\ne0$、$D_\mu=\partial_\mu-\ii gA_\mu$，
+$A_\mu=A_\mu^aT^a$，场强由 $[D_\mu,D_\nu]=-\ii gF_{\mu\nu}$ 定义。
+\begin{enumerate}
+\item 对伴随表示场 $X=X^aT^a$，从 $\mathcal{D}_\mu X=\partial_\mu X-\ii g[A_\mu,X]$ 推出分量形式，
+并说明 $X\to UXU^{-1}$ 时其协变性。
+\item 用三个协变导数的 Jacobi 恒等式证明 Bianchi 恒等式 $\mathcal{D}_{[\lambda}F_{\mu\nu]}=0$。
+\item 对 $SU(2)$ 取时空中常数的 $A_x^1=A_y^2=\mathcal{A}\ne0$（其他分量为零），解释为何 $F_{xy}\ne0$
+但所有普通偏导 $\partial_\mu A_\nu$ 均为零。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $[A_\mu,X]=\ii f^{bca}A_\mu^bX^cT^a$，
+\[
+(\mathcal{D}_\mu X)^a=\partial_\mu X^a+gf^{abc}A_\mu^bX^c.
+\]
+取 $X'=UXU^{-1}$、$A'_\mu=UA_\mu U^{-1}+(\ii g)^{-1}(\partial_\mu U)U^{-1}$。
+$\partial_\mu X'$ 中对 $U,U^{-1}$ 求导的两项与 $-\ii g[A'_\mu,X']$ 的非齐次项抵消，故
+\[
+\mathcal{D}'_\mu X'=U(\mathcal{D}_\mu X)U^{-1}.
+\]
+\item 使用题给的基本表示算符 $D_\mu$，其 Jacobi 恒等式为
+\[
+[D_\lambda,[D_\mu,D_\nu]]+[D_\mu,[D_\nu,D_\lambda]]+[D_\nu,[D_\lambda,D_\mu]]=0.
+\]
+把 $F$ 看作矩阵乘法算符，则
+$[D_\lambda,F_{\mu\nu}]=\partial_\lambda F_{\mu\nu}-\ii g[A_\lambda,F_{\mu\nu}]
+=\mathcal{D}_\lambda F_{\mu\nu}$。
+代入 $[D_\mu,D_\nu]=-\ii gF_{\mu\nu}$ 并提出 $-\ii g$，得到
+\[
+\boxed{\mathcal{D}_\lambda F_{\mu\nu}+\mathcal{D}_\mu F_{\nu\lambda}
++\mathcal{D}_\nu F_{\lambda\mu}=0}.
+\]
+\item 对 $SU(2)$，$[T^1,T^2]=\ii T^3$，故常数联络给
+\[
+F_{xy}=-\ii g[A_x,A_y]=-\ii g\mathcal{A}^2[T^1,T^2]=g\mathcal{A}^2T^3\ne0.
+\]
+其非零曲率完全来自两个不同方向的矩阵联络不对易，与普通偏导数为零相容。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在四维实标量 $\phi$ 与 Dirac 场 $\psi$ 的模型中，采用正则动能和质量项
+\[
+ \mathcal{L}_0=\tfrac{1}{2}(\partial\phi)^2-\tfrac{1}{2}m_\phi^2\phi^2
+ +\bar\psi(\ii\slashed{\partial}-m_\psi)\psi,
+\]
+其中 $m_\phi,m_\psi\ge0$。相互作用项只有 $-g\phi\bar\psi\psi$ 与
+$-\lambda\phi^4/4!$，不计导数耦合。
+这里 $\psi$ 为四分量旋量，$\bar\psi=\psi^\dagger\gamma^0$，$\slashed{a}=\gamma^\mu a_\mu$；$\gamma^\mu$ 为四阶 Dirac 矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$，其中 $I_4$ 为四阶单位矩阵。
+\begin{enumerate}
+\item 通过拓扑关系和每圈动量次数计算连通一粒子不可约费曼图的表观发散次数 $D$ 与外标量线数
+$E_\phi$、外费米线数 $E_\psi$ 的关系。
+\item 列出满足 $D\ge0$ 的非真空外腿类型，并说明为何这与可重整化反项的算符维度相对应。
+\item 指出 $D\ge0$ 是否保证实际发散，以及对称性如何进一步约束可允许反项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 标量传播子按 $k^{-2}$、费米传播子按 $k^{-1}$ 衰减，故
+$D=4L-2I_\phi-I_\psi$，其中 $L$ 是独立圈动量数，$I_\phi,I_\psi$ 是两种内线数。
+若 Yukawa 与四标量顶点数为 $V_Y,V_4$，连接全部顶点的树需要 $V_Y+V_4-1$ 条线，
+每多一条内线就增加一个独立圈动量。
+另外，每条内线占两个场端点、外线占一个端点，分别数两种场得到
+\[
+L=I_\phi+I_\psi-V_Y-V_4+1,\quad
+2I_\phi+E_\phi=V_Y+4V_4,\quad
+2I_\psi+E_\psi=2V_Y.
+\]
+代入消去内线、顶点数，得到
+\[
+\boxed{D=4-E_\phi-\frac{3}{2}E_\psi}.
+\]
+\item $E_\psi$ 为偶数，非真空的 $D\ge0$ 类型为
+\[
+\begin{array}{c|c|l}
+(E_\phi,E_\psi)&D&\text{候选局域反项}\\\hline
+(1,0)&3&\phi\\
+(2,0)&2&\phi^2,\ (\partial\phi)^2\\
+(3,0)&1&\phi^3\\
+(4,0)&0&\phi^4\\
+(0,2)&1&\bar\psi\psi,\ \bar\psi \ii \slashed{\partial}\psi\\
+(1,2)&0&\phi\bar\psi\psi
+\end{array}
+\]
+每项的外场本身维度为 $E_\phi+3E_\psi/2$，至多再带 $D$ 个导数，且须符合 Lorentz 与内部对称性，
+所以反项总维度不超过四。幂次可重整性要求把所有允许且实际生成的此类项纳入，
+不能只因原式未写 $\phi$ 或 $\phi^3$ 就断言它们绝不出现。
+\item $D$ 是整体紫外发散的上界，实际结果可由对称性、迹或动量结构降低；
+子图的发散还须单独减除，$D<0$ 不保证未经重整化的整个积分有限。
+题设没有给出禁止奇次标量项的对称性。若费米子有质量，闭圈分子中含质量项，
+例如单个 Yukawa 插入的费米圈分子满足
+$\Tr(\slashed{\ell}+m_\psi)=4m_\psi$，未必为零；
+三个插入时分子的 $m_\psi^3I$ 项也有迹 $4m_\psi^3$。
+因此奇次标量函数一般可被生成，不能用“奇数个 $\gamma$ 的迹为零”排除整个分子。
+若另规定 $m_\psi=0$ 并保持离散变换
+\[
+\phi\mapsto-\phi,\qquad \psi\mapsto\gamma^5\psi,\qquad
+\bar\psi\mapsto-\bar\psi\gamma^5,
+\]
+则动能、Yukawa 与四次项均不变，$\phi,\phi^3,\bar\psi\psi$ 等破坏该对称性的反项才被禁止。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在四维时空中，Dirac 场 $\psi$ 与一个实重标量 $\chi$ 耦合：
+\[
+\mathcal{L}=\bar\psi(\ii \slashed{\partial}-m)\psi
++\frac{1}{2}(\partial_\mu\chi)^2-\frac{1}{2}M^2\chi^2
+-g\chi J,\qquad J=\bar\psi\psi,\quad M>0.
+\]
+取 $g$ 为实耦合、$0\le m\ll M$。考虑外部费米子特征动量远低于 $M$ 的树级低能过程，不需计算费米子圈图。
+这里 $\psi$ 为四分量旋量，$\bar\psi=\psi^\dagger\gamma^0$，$\slashed{a}=\gamma^\mu a_\mu$；$\gamma^\mu$ 为四阶 Dirac 矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$，其中 $I_4$ 为四阶单位矩阵。
+\begin{enumerate}
+\item 写出 $\chi$ 的经典运动方程，形式求解并代回作用量，得到只含 $J$ 的非局域有效相互作用。
+\item 在 $|\Box|\ll M^2$ 的导数展开中保留 $M^{-4}$ 阶，写出最低阶局域四费米算符并核查其质量维度与符号。
+\item 以重标量交换的动量依赖 $1/(M^2-q^2)$ 作交叉检查，说明局域展开的适用范围，并估计截断到所求阶次后的误差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 重场方程为 $(\Box+M^2)\chi=-gJ$。记 $K=\Box+M^2$，采用与散射相容的 Feynman 逆算符，
+则 $\chi_{\mathrm{cl}}=-gK^{-1}J$。标量作用量分部积分并配方为
+\[
+-\frac{1}{2}\chi K\chi-g\chi J
+=-\frac{1}{2}(\chi+gK^{-1}J)K(\chi+gK^{-1}J)
++\frac{g^2}{2}JK^{-1}J.
+\]
+代入经典解或完成高斯积分，得到非局域作用量
+\[
+S_{\mathrm{eff}}=S_\psi+\frac{g^2}{2}\int\dd^4x\dd^4y\,
+J(x)K^{-1}(x,y)J(y).
+\]
+\item 对源所携带的动量满足 $|q^2|\ll M^2$ 时，
+\[
+K^{-1}=\frac{1}{M^2}-\frac{\Box}{M^4}+O\!\left(\frac{\Box^2}{M^6}\right).
+\]
+因此模全导数有
+\[
+\boxed{\mathcal{L}_{\mathrm{eff}}=\mathcal{L}_\psi
++\frac{g^2}{2M^2}(\bar\psi\psi)^2
++\frac{g^2}{2M^4}\partial_\mu(\bar\psi\psi)\partial^\mu(\bar\psi\psi)
++O(M^{-6}\partial^4J^2)}.
+\]
+$[J]=3$，两个算符分别为六维、八维，系数分别为 $-2,-4$ 维，均使拉氏量维度为四。
+导数项的正号由 $-J\Box J$ 分部积分为 $(\partial J)^2$ 得到。
+\item 动量空间的交换核为
+\[
+\frac{g^2}{M^2-q^2-\ii 0}
+=\frac{g^2}{M^2}\left(1+\frac{q^2}{M^2}+\cdots\right),
+\]
+与两项局域系数一致。固定一种费米外腿配对时，两个 $J$ 的互换抵消作用量中的 $1/2$；
+其他配对仍须按费米统计另行反对称化。
+当 $|q^2|/M^2$ 不小时，有限导数截断失去精度；特别是可达的 $s\simeq M^2$ 单重标量共振，
+不能用有限个局域四费米项描述。
+保留至 $M^{-4}$ 后，交换核相对误差从 $O(q^4/M^4)$ 开始。
+这一误差估计由源携带的动量与重质量之比控制，要求所讨论过程的全部相关交换动量均满足该条件。
+\end{enumerate}
+\end{solution}
+\end{question}

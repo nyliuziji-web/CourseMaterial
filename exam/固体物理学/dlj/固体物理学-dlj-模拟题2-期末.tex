@@ -1,0 +1,105 @@
+\heading{固体物理学-dlj-模拟题2-期末}
+
+\begin{question}
+二维蜂窝晶格的三角平移基矢为 $\mathbf{a}_1=a(1,0)$、$\mathbf{a}_2=a(1/2,\sqrt3/2)$。基元取 A 在 $0$，B 在 $(\mathbf{a}_1+\mathbf{a}_2)/3$。每点一个正交轨道、共同在位能为零，最近邻跃迁矩阵元 $-t$，$t>0$，忽略自旋--轨道耦合。
+\begin{enumerate}
+\item 采用只含原胞位置相位的 A、B Bloch 基，求两带哈密顿量和色散。
+\item 找出一对不等价零能点，并在其附近展开到波矢一阶，求 Dirac 速度。
+\item 在两谷、两自旋均计入时，求接近零能的每面积态密度，以及正掺杂面密度 $n$ 与费米能的关系。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item A 胞的三个 B 近邻分别在相同胞、$-\mathbf{a}_1$ 胞、$-\mathbf{a}_2$ 胞。故
+\[
+H(\mathbf{k})=-t\begin{pmatrix}0&f(\mathbf{k})\\f^*(\mathbf{k})&0\end{pmatrix},\quad
+f=1+\ee^{-\ii\mathbf{k}\cdot\mathbf{a}_1}+\ee^{-\ii\mathbf{k}\cdot\mathbf{a}_2},\quad E_\pm=\pm t|f|.
+\]
+
+\item 可取 $\mathbf{K}_\pm=(\pm4\pi/(3a),0)$。在 $\mathbf{K}_+$，两个相位为 $\ee^{2\pi\ii/3}$、$\ee^{-2\pi\ii/3}$，三项和为零。对 $\mathbf{k}=\mathbf{K}_++\mathbf{q}$，
+\[
+f=-\ii\bigl[\ee^{2\pi\ii/3}\mathbf{a}_1+\ee^{-2\pi\ii/3}\mathbf{a}_2\bigr]\cdot\mathbf{q}+O(q^2),
+\quad |f|^2=\frac{3a^2}{4}(q_x^2+q_y^2)+O(q^3).
+\]
+所以 $E_\pm=\pm\hbar v|\mathbf{q}|+O(q^2)$，$v=\sqrt3ta/(2\hbar)$；另一谷由复共轭得到相反手性、相同速度。
+\item 总简并为四。导带半径 $q$ 内态数每面积为 $4\pi q^2/(2\pi)^2=q^2/\pi$，因此
+\[
+D(E)=\frac{2|E|}{\pi\hbar^2v^2},\qquad
+n=\int_0^{E_{\mathrm{F}}}D(E)\dd E=\frac{E_{\mathrm{F}}^2}{\pi\hbar^2v^2},\quad
+E_{\mathrm{F}}=\hbar v\sqrt{\pi n}.
+\]
+线性近似要求 $q_{\mathrm{F}}a\ll1$，即 $E_{\mathrm{F}}\ll t$ 的量级。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一维周期晶体有 $N$ 个原胞，胞长 $a$。孤立能带的 Bloch 态 $\ket{\psi_k}$ 在整个晶体正交归一，$k=2\pi j/(Na)$ 遍历一个半开布里渊区。定义
+$\ket{W_R}=N^{-1/2}\sum_k\ee^{-\ii kR}\ket{\psi_k}$，$R=na$。
+\begin{enumerate}
+\item 证明 Wannier 态的正交归一与完备性，完备性限定在这条能带的子空间。
+\item 若 $\ket{\psi'_k}=\ee^{-\ii ka}\ket{\psi_k}$，求新 Wannier 态相对旧态的变化。
+\item 设带能 $E(k)=\varepsilon_0-2t\cos ka$，求 Wannier 基中的哈密顿量矩阵，说明为何 Bloch、Wannier 描述给出相同能谱。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 周期 Fourier 正交和为 $N^{-1}\sum_k\ee^{\ii k(R-R')}=\delta_{RR'}$。于是
+\[
+\braket{W_R}{W_{R'}}=\frac{1}{N}\sum_k\ee^{\ii k(R-R')}=\delta_{RR'},
+\]
+且
+\[
+\sum_R\ket{W_R}\bra{W_R}
+=\frac{1}{N}\sum_{R,k,k'}\ee^{-\ii(k-k')R}\ket{\psi_k}\bra{\psi_{k'}}
+=\sum_k\ket{\psi_k}\bra{\psi_k}.
+\]
+右侧是该能带的投影算符。
+\item 相位相乘给 $\ket{W'_R}=\ket{W_{R+a}}$。这是同一正交基的格点重标；Wannier 中心可平移一个晶格常数，单个中心的位置取决于 Bloch 相位规范。
+\item 利用 $H\ket{\psi_k}=E(k)\ket{\psi_k}$，
+\[
+H_{RR'}=\frac{1}{N}\sum_kE(k)\ee^{\ii k(R-R')}
+=\varepsilon_0\delta_{RR'}-t(\delta_{R',R+a}+\delta_{R',R-a}).
+\]
+此式给出在位项与最近邻跳跃。上述离散 Fourier 变换是幺正变换，保持特征多项式及本征值。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+非磁性、无耗散、各向同性晶体中，每原胞体积为 $\Omega$，一个红外活性相对位移 $u$ 的约化质量为 $\mu$、有效电荷为 $Q\ne0$。短程恢复频率为 $\omega_T>0$，高频相对介电常数为 $\epsilon_\infty>0$。晶体占据 $z>0$，真空占据 $z<0$。
+\begin{enumerate}
+\item 从振子方程与极化 $P=Qu/\Omega$ 求相对介电函数和纵光学频率 $\omega_L$。
+\item 求静态与高频介电常数之比，说明所需近似条件。
+\item 对从真空正入射的横电磁波，求振幅反射系数，并证明 $\omega_T<\omega<\omega_L$ 中能量全反射。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 采用 $\ee^{-\ii\omega t}$，振子满足 $\mu(\omega_T^2-\omega^2)u=QE$，所以
+\[
+\epsilon(\omega)=\epsilon_\infty+\frac{Q^2}{\epsilon_0\mu\Omega(\omega_T^2-\omega^2)}
+=\epsilon_\infty\frac{\omega_L^2-\omega^2}{\omega_T^2-\omega^2},\qquad
+\omega_L^2=\omega_T^2+\frac{Q^2}{\epsilon_0\epsilon_\infty\mu\Omega}.
+\]
+无自由电荷的纵向模式满足 $D=0$，故其非零电场要求 $\epsilon(\omega_L)=0$。
+\item 令 $\omega=0$，得到 $\epsilon(0)/\epsilon_\infty=\omega_L^2/\omega_T^2$。该关系使用一个红外活性振子、局域响应和无耗散。
+\item 设入射、反射、透射电场振幅为 $1,r,t_E$。切向电场和磁场连续给 $1+r=t_E$、$1-r=n_rt_E$，其中 $n_r=\sqrt{\epsilon}$ 取被动介质分支。因此
+\[
+r=\frac{1-n_r}{1+n_r}.
+\]
+在所给频段 $\epsilon<0$，令 $n_r=\ii\kappa$，$\kappa>0$，透射场向晶体内部指数衰减。此时 $|r|^2=|(1-\ii\kappa)/(1+\ii\kappa)|^2=1$；无耗散的倏逝场没有平均法向能流。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+电子能量为 $E(\mathbf{k})=\hbar^2(k_x^2/m_x+k_y^2/m_y+k_z^2/m_z)/2$，三个质量均正。体系体积 $V$，有两重自旋简并，零温电子数密度为 $n>0$。定义 $m_D=(m_xm_ym_z)^{1/3}$，弛豫时间为常数 $\tau>0$。
+\begin{enumerate}
+\item 用保体积变量替换求态密度与费米能。
+\item 求费米面的三个半轴和基态能量密度。
+\item 从稳态动量方程求电导张量，并判断保持密度不变只增大 $m_z$ 时各分量如何变化。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 令 $p_i=k_i\sqrt{m_D/m_i}$，则 $E=\hbar^2p^2/(2m_D)$，Jacobian 为 $\prod_i\sqrt{m_i/m_D}=1$。两自旋态计数给
+\[
+\frac{\mathcal{N}(E)}{V}=\frac{1}{3\pi^2}\left(\frac{2m_DE}{\hbar^2}\right)^{3/2},\quad
+D(E)=\frac{1}{2\pi^2}\left(\frac{2m_D}{\hbar^2}\right)^{3/2}\sqrt E,
+\quad E_{\mathrm{F}}=\frac{\hbar^2(3\pi^2n)^{2/3}}{2m_D}.
+\]
+这里 $D$ 是每体积每能量的态密度。
+\item 三个半轴为 $k_{Fi}=\sqrt{2m_iE_{\mathrm{F}}}/\hbar$，其乘积 $k_{Fx}k_{Fy}k_{Fz}=3\pi^2n$。积分得 $u=\int_0^{E_{\mathrm{F}}}E D(E)\dd E=3nE_{\mathrm{F}}/5$。
+\item 以 $e>0$ 表示元电荷，电子电荷为 $-e$，稳态为 $0=-eE_i-m_iv_i/\tau$，电流密度 $j_i=-nev_i$，所以
+\[
+\sigma_{ij}=\frac{ne^2\tau}{m_i}\delta_{ij}.
+\]
+固定 $n,m_x,m_y,\tau$ 时，增大 $m_z$ 使 $E_{\mathrm{F}}$ 下降，$\sigma_{zz}$ 降低，而 $\sigma_{xx},\sigma_{yy}$ 不变。
+\end{enumerate}\end{solution}\end{question}

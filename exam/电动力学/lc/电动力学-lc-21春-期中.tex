@@ -1,129 +1,69 @@
-
 \heading{电动力学-lc-21春-期中}
 
-\begin{question}[带缺口均匀带电球壳的静电势]
-真空中有一半径为 $R$ 的非导体球壳。除靠近北极、张角为 $\alpha$ 的圆锥区域不带电外，其余球面均匀带有面电荷密度
+\begin{question}
+真空中有一半径为 $R>0$、圆心在原点的非导体薄球壳。除靠近北极、张角为 $0\le\alpha\le\pi$ 的圆锥区域不带电外，其余球面均匀带有面电荷密度
 \[
   \sigma_0=\frac{Q}{4\pi R^2} .
 \]
-空间其他地方没有电荷分布。求球内与球外的静电势。可用 $x=\cos\theta$ 与 Legendre 多项式展开。
+$Q$ 是以库仑计的给定电荷参数，$r$ 为到球心的距离。极角 $\theta$ 从 $+z$ 轴量起，缺口为 $0\le\theta<\alpha$；空间其他地方没有电荷分布，取无穷远电势为零。
 \begin{enumerate}
-  \item 先给出球面所带的总电荷量。
+  \item 求球面总电荷。
   \item 分别写出 $r<R$ 与 $r>R$ 区域中满足物理边界条件的通解。
   \item 写出 $r=R$ 处的连接条件，并求出展开系数。
   \item 得到全空间静电势。
 \end{enumerate}
 \begin{solution}
-记
-\[
-  c_\alpha=\cos\alpha,
-  \qquad x=\cos\theta .
-\]
-北极缺口对应 $0\leq\theta<\alpha$，即 $c_\alpha<x\leq1$。带电区域为 $-1\leq x\leq c_\alpha$。
+记 $c_\alpha=\cos\alpha$，$P_l$ 为满足 $P_l(1)=1$ 的 $l$ 阶勒让德多项式。
 \begin{enumerate}
-  \item 带电面积为
-  \[
-    S=4\pi R^2-2\pi R^2(1-c_\alpha)=2\pi R^2(1+c_\alpha) .
-  \]
-  因而球面总电荷为
-  \[
-    \boxed{Q_{\rm tot}=\sigma_0S=\frac{Q}{2}(1+c_\alpha)} .
-  \]
-
-  \item 轴对称问题中电势只依赖 $r,\theta$。无电荷区域满足 Laplace 方程，因此
-  \[
-    \Phi_<(r,\theta)=\sum_{l=0}^{\infty}a_lr^lP_l(\cos\theta),
-    \qquad r<R,
-  \]
-  其中舍去 $r^{-l-1}$ 项以保证原点有限；球外解为
-  \[
-    \Phi_>(r,\theta)=\sum_{l=0}^{\infty}b_lr^{-l-1}P_l(\cos\theta),
-    \qquad r>R,
-  \]
-  其中舍去 $r^l$ 项以保证无穷远处电势为零。
-
-  \item 将面电荷密度展开为
-  \[
-    \sigma(\theta)=\sum_{l=0}^{\infty}\sigma_lP_l(\cos\theta),
-  \]
-  其中
-  \[
-    \sigma_l=\frac{2l+1}{2}\sigma_0\int_{-1}^{c_\alpha}P_l(x)\dd{x} .
-  \]
-  对 $l=0$，
-  \[
-    \sigma_0^{(0)}=\frac{\sigma_0}{2}(1+c_\alpha) .
-  \]
-  为避免与原始常数 $\sigma_0$ 混淆，下文仍用 $\sigma_l$ 表示第 $l$ 阶系数。对 $l\geq1$，由
-  \[
-    P'_{l+1}(x)-P'_{l-1}(x)=(2l+1)P_l(x)
-  \]
-  可得
-  \[
-  \begin{aligned}
-    \int_{-1}^{c_\alpha}P_l(x)\dd{x}
-    &=\frac{P_{l+1}(c_\alpha)-P_{l-1}(c_\alpha)}{2l+1},
-  \end{aligned}
-  \]
-  因为 $P_{l+1}(-1)-P_{l-1}(-1)=0$。于是
-  \[
-    \boxed{
-    \sigma_l=\begin{cases}
-      \dfrac{\sigma_0}{2}(1+c_\alpha), & l=0,\\[6pt]
-      \dfrac{\sigma_0}{2}\bigl(P_{l+1}(c_\alpha)-P_{l-1}(c_\alpha)\bigr), & l\geq1 .
-    \end{cases}}
-  \]
-  在 $r=R$ 处电势连续：
-  \[
-    a_lR^l=b_lR^{-l-1} .
-  \]
-  法向电场跃变满足
-  \[
-    E_r^+-E_r^- =\frac{\sigma(\theta)}{\varepsilon_0},
-  \]
-  即
-  \[
-    -\left.\frac{\partial\Phi_>}{\partial r}\right|_{R}
-    +\left.\frac{\partial\Phi_<}{\partial r}\right|_{R}
-    =\frac{\sigma(\theta)}{\varepsilon_0} .
-  \]
-  代入逐阶比较，得
-  \[
-    (2l+1)a_lR^{l-1}=\frac{\sigma_l}{\varepsilon_0},
-    \qquad
-    b_l=a_lR^{2l+1} .
-  \]
-  因此
-  \[
-    a_l=\frac{\sigma_l}{\varepsilon_0(2l+1)R^{l-1}},
-    \qquad
-    b_l=\frac{\sigma_lR^{l+2}}{\varepsilon_0(2l+1)} .
-  \]
-
-  \item 最终电势为
-  \[
-    \boxed{
-    \Phi_<(r,\theta)=\sum_{l=0}^{\infty}
-    \frac{\sigma_lR}{\varepsilon_0(2l+1)}
-    \left(\frac{r}{R}\right)^lP_l(\cos\theta)} ,
-  \]
-  \[
-    \boxed{
-    \Phi_>(r,\theta)=\sum_{l=0}^{\infty}
-    \frac{\sigma_lR}{\varepsilon_0(2l+1)}
-    \left(\frac{R}{r}\right)^{l+1}P_l(\cos\theta)} .
-  \]
-  其中 $\sigma_l$ 由上一问给出。$l=0$ 项给出远场
-  \[
-    \Phi_>(r)\sim \frac{Q_{\rm tot}}{4\pi\varepsilon_0r},
-  \]
-  与总电荷结果一致。
+\item 实际带电区域为 $\alpha\le\theta\le\pi$，其面积为 $2\pi R^2(1+c_\alpha)$，因此
+\[
+\boxed{Q_{\mathrm{tot}}=\frac{Q}{2}(1+c_\alpha)}.
+\]
+\item 两个无电荷区域都满足拉普拉斯方程。展开为 $\Phi=\sum_l f_l(r)P_l(\cos\theta)$，由勒让德方程得到
+\[
+\frac{\dd}{\dd r}\left(r^2\frac{\dd f_l}{\dd r}\right)-l(l+1)f_l=0.
+\]
+令 $f_l=r^s$，得 $s(s+1)=l(l+1)$，故径向两支为 $r^l,r^{-l-1}$。轴对称、原点有限和无穷远趋零分别给出
+\[
+\Phi_<=\sum_{l=0}^\infty a_lr^lP_l(\cos\theta),\qquad
+\Phi_>=\sum_{l=0}^\infty b_lr^{-l-1}P_l(\cos\theta).
+\]
+\item 将面电荷的勒让德系数记作 $s_l$。由正交关系 $\int_{-1}^1P_lP_j\dd x=2\delta_{lj}/(2l+1)$，有
+\[
+\sigma(\theta)=\sum_{l=0}^\infty s_lP_l(\cos\theta),\qquad
+s_l=\frac{2l+1}{2}\sigma_0\int_{-1}^{c_\alpha}P_l(x)\dd x.
+\]
+利用 $(2l+1)P_l=P'_{l+1}-P'_{l-1}$ 和 $P_n(-1)=(-1)^n$，得
+\[
+\boxed{s_l=\begin{cases}
+\sigma_0(1+c_\alpha)/2,&l=0,\\[2pt]
+\sigma_0[P_{l+1}(c_\alpha)-P_{l-1}(c_\alpha)]/2,&l\ge1.
+\end{cases}}
+\]
+在 $r=R$ 上，电势连续，法向电场满足 $E_r^>-E_r^<=\sigma/\epsilon_0$，所以
+\[
+a_lR^l=b_lR^{-l-1},\qquad
+(l+1)b_lR^{-l-2}+la_lR^{l-1}=\frac{s_l}{\epsilon_0}.
+\]
+解得
+\[
+\boxed{a_l=\frac{s_lR^{1-l}}{\epsilon_0(2l+1)},\qquad
+b_l=\frac{s_lR^{l+2}}{\epsilon_0(2l+1)}}.
+\]
+\item 全空间电势为
+\[
+\boxed{\Phi(r,\theta)=\frac{R}{\epsilon_0}\sum_{l=0}^\infty
+\frac{s_l}{2l+1}P_l(\cos\theta)
+\begin{cases}(r/R)^l,&r\le R,\\(R/r)^{l+1},&r\ge R.\end{cases}}
+\]
+两支在球面给出相同电势。面电荷的阶跃在缺口边缘以相应级数极限理解，
+电势仍连续，法向导数条件在分布意义下成立。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[均匀带电旋转球壳的稳恒磁场]
-半径为 $R_0$ 的导体球壳表面均匀带电，总电荷量为 $Q$。球壳绕 $z$ 轴以角速度 $\boldsymbol\omega=\omega\hat{\mathbf z}$ 匀速转动。忽略相对论效应。
+\begin{question}
+真空中半径为 $R_0>0$ 的导体薄球壳表面均匀带电，总电荷量为 $Q$。球壳绕 $z$ 轴以角速度 $\boldsymbol{\omega}=\omega\hat{\mathbf{z}}$ 匀速转动。电荷随球壳整体转动，$|\omega|R_0\ll c$，只保留转速的一阶磁场，忽略相对论效应及转动引起的高阶电荷重分布，无外加磁场。$(r,\theta,\phi)$ 为球坐标，极轴取 $+z$。
 \begin{enumerate}
   \item 求球面电荷运动产生的面电流密度。
   \item 写出矢势积分表达式，并用球谐展开计算矢势。
@@ -131,156 +71,108 @@
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 面电荷密度为
-  \[
-    \sigma=\frac{Q}{4\pi R_0^2} .
-  \]
-  球面上一点的速度为
-  \[
-    \mathbf v=\boldsymbol\omega\times\mathbf r
-    =\omega R_0\sin\theta\,\hat{\boldsymbol\phi} .
-  \]
-  因而面电流密度为
-  \[
-    \boxed{\mathbf K=\sigma\mathbf v
-    =\frac{Q\omega}{4\pi R_0}\sin\theta\,\hat{\boldsymbol\phi}} .
-  \]
-
-  \item 稳恒电流的矢势为
-  \[
-    \mathbf A(\mathbf r)=\frac{\mu_0}{4\pi}\int
-    \frac{\mathbf K(\mathbf r')}{|\mathbf r-\mathbf r'|}\dd{a'} .
-  \]
-  由于电流分布轴对称且沿 $\hat{\boldsymbol\phi}$ 方向，矢势只能有 $\phi$ 分量。该分布等价于磁偶极矩
-  \[
-  \begin{aligned}
-    \mathbf m&=\frac12\int \mathbf r'\times\mathbf K(\mathbf r')\dd{a'} \\
-    &=\frac12\int R_0\hat{\mathbf r}\times
-      \left(\frac{Q\omega}{4\pi R_0}\sin\theta\,\hat{\boldsymbol\phi}\right)
-      R_0^2\sin\theta\dd{\theta}\dd{\phi} \\
-    &=\frac{Q\omega R_0^2}{3}\hat{\mathbf z} .
-  \end{aligned}
-  \]
-  球外矢势就是磁偶极子的矢势：
-  \[
-    \boxed{A_\phi^{>}=\frac{\mu_0m\sin\theta}{4\pi r^2}
-    =\frac{\mu_0Q\omega R_0^2}{12\pi}\frac{\sin\theta}{r^2}} .
-  \]
-  球内满足无电流的 Laplace 型方程且在原点有限，形式为 $A_\phi^{<}=Cr\sin\theta$。由球面切向 $A_\phi$ 连续，
-  \[
-    CR_0\sin\theta=\frac{\mu_0Q\omega R_0^2}{12\pi}\frac{\sin\theta}{R_0^2},
-  \]
-  得
-  \[
-    \boxed{A_\phi^{<}=\frac{\mu_0Q\omega}{12\pi R_0}r\sin\theta} .
-  \]
-
-  \item 用球坐标中
-  \[
-    B_r=\frac{1}{r\sin\theta}\frac{\partial}{\partial\theta}(\sin\theta A_\phi),
-    \qquad
-    B_\theta=-\frac1r\frac{\partial}{\partial r}(rA_\phi)
-  \]
-  计算。球内
-  \[
-    \boxed{\mathbf B_< = \frac{\mu_0Q\omega}{6\pi R_0}\hat{\mathbf z}}
-  \]
-  是匀强磁场。球外
-  \[
-    \boxed{\mathbf B_>
-    =\frac{\mu_0}{4\pi r^3}\left(3(\mathbf m\cdot\hat{\mathbf r})\hat{\mathbf r}-\mathbf m\right),
-    \qquad
-    \mathbf m=\frac{Q\omega R_0^2}{3}\hat{\mathbf z}} .
-  \]
-  在 $r=R_0$ 处，磁场切向分量的跃变满足 $\hat{\mathbf r}\times(\mathbf B_>-\mathbf B_<)=\mu_0\mathbf K$，与面电流结果一致。
+\item $\sigma=Q/(4\pi R_0^2)$，面电荷随球壳以 $\mathbf{v}=\boldsymbol{\omega}\times\mathbf{r}$ 运动，故
+\[
+\boxed{\mathbf{K}=\sigma\omega R_0\sin\theta\,\hat{\boldsymbol{\phi}}
+=\frac{Q\omega}{4\pi R_0}\sin\theta\,\hat{\boldsymbol{\phi}}}.
+\]
+\item 取满足 $\nabla\cdot\mathbf{A}=0$ 且无穷远衰减的库仑规范矢势，
+\[
+\mathbf{A}(\mathbf{r})=\frac{\mu_0}{4\pi}\int_{r'=R_0}
+\frac{\mathbf{K}(\mathbf{r}')}{|\mathbf{r}-\mathbf{r}'|}\dd a'.
+\]
+记 $r_<=\min(r,R_0)$、$r_>=\max(r,R_0)$，$P_l$ 为归一化 $P_l(1)=1$ 的 $l$ 阶勒让德多项式，$l$ 遍历非负整数。将 $\mathbf{K}=\sigma\omega R_0\hat{\mathbf{z}}\times\hat{\mathbf{r}}'$ 和
+$|\mathbf{r}-\mathbf{r}'|^{-1}=\sum_l r_<^lP_l(\hat{\mathbf{r}}\cdot\hat{\mathbf{r}}')/r_>^{l+1}$ 代入。
+沿 $\hat{\mathbf{r}}$ 取极轴：横向分量的方位角积分为零，纵向积分为 $2\pi\int_{-1}^1uP_l(u)\dd u$。这里 $u$ 是源点方向与观察方向夹角的余弦。由 $u=P_1(u)$ 和勒让德正交性（$\delta_{l1}$ 为克罗内克符号，$\dd\Omega^\prime$ 为源立体角元），
+\[
+\int\hat{\mathbf{r}}'P_l(\hat{\mathbf{r}}\cdot\hat{\mathbf{r}}')\dd\Omega'
+=\frac{4\pi}{3}\delta_{l1}\hat{\mathbf{r}}.
+\]
+因此仅余 $l=1$ 项，
+\[
+\mathbf{A}=\frac{\mu_0\sigma\omega R_0^3}{3}
+\frac{r_<}{r_>^2}\sin\theta\,\hat{\boldsymbol{\phi}},
+\]
+即
+\[
+\boxed{A_\phi^<=\frac{\mu_0Q\omega}{12\pi R_0}r\sin\theta,
+\qquad
+A_\phi^>=\frac{\mu_0Q\omega R_0^2}{12\pi r^2}\sin\theta}.
+\]
+\item 对轴对称的纯方位矢势，
+\[
+B_r=\frac{1}{r\sin\theta}\partial_\theta(\sin\theta A_\phi),\qquad
+B_\theta=-\frac{1}{r}\partial_r(rA_\phi).
+\]
+于是
+\[
+\boxed{\mathbf{B}_<=\frac{\mu_0Q\omega}{6\pi R_0}\hat{\mathbf{z}}},
+\]
+\[
+\boxed{\mathbf{B}_>=\frac{\mu_0}{4\pi r^3}
+[3(\mathbf{m}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}}-\mathbf{m}]},
+\qquad \mathbf{m}=\frac{Q\omega R_0^2}{3}\hat{\mathbf{z}}.
+\]
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[电离层中电磁波的传播与 Faraday 旋转]
-地球电离层可视为完全电离的电子和离子体系。自由电子数密度为 $n$，电荷为 $-e$，质量为 $m$。存在恒定磁场 $\mathbf B_0=B_0\hat{\mathbf z}$。考虑沿 $\mathbf B_0$ 方向传播的电磁波，电场为
+\begin{question}
+地球电离层可视为完全电离的电子和离子体系。自由电子数密度为 $n>0$，电荷为 $-e$（$e>0$），质量为 $m>0$。存在恒定磁场 $\mathbf{B}_0=B_0\hat{\mathbf{z}}$，初取 $B_0>0$。采用无碰撞冷电子模型，离子只提供静止中性背景，研究线性响应。考虑沿 $\mathbf{B}_0$ 方向传播的电磁波，电场为
 \[
-    \mathbf E(\mathbf r,t)=\mathbf E\,\ee^{\ii(kz-\omega t)},
+    \mathbf{E}(\mathbf{r},t)=\mathbf{E}\,\ee^{\ii(kz-\omega t)},
 \]
-且 $\mathbf E$ 只含 $x,y$ 分量。
+其中 $\omega>0$ 为角频率，$k$ 为沿轴波数，真空常数满足 $c^{-2}=\epsilon_0\mu_0$。物理电场取复表达式的实部，$\mathbf{E}$ 只含 $x,y$ 分量。
 \begin{enumerate}
   \item 写出自由电子在电磁波电场和恒定磁场中的运动方程。
   \item 用左、右旋圆偏振基求稳态位移响应。
-  \item 求两种圆偏振的介电常数 $\varepsilon_\pm(\omega)$。
-  \item 说明线偏振波在传播中发生偏振面旋转，并给出旋转角随传播距离的表达式。
+  \item 求两种圆偏振的相对介电常数 $\varepsilon_\pm(\omega)$。
+  \item 在两模均透明且远离回旋共振的频段，说明线偏振波在传播中发生偏振面旋转，并给出旋转角随传播距离的表达式。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 忽略离子的响应与电子之间相互作用。电子位移记为 $\mathbf x(t)$，速度为 $\dot{\mathbf x}$。线性近似下
-  \[
-    m\ddot{\mathbf x}=-e\bigl(\mathbf E+\dot{\mathbf x}\times\mathbf B_0\bigr) .
-  \]
-  只保留一阶量，因此不需要考虑电磁波磁场对电子的二阶 Lorentz 力。
-
-  \item 取圆偏振基
-  \[
-    \hat{\mathbf e}_+=\frac{\hat{\mathbf x}+\ii\hat{\mathbf y}}{\sqrt2},
-    \qquad
-    \hat{\mathbf e}_-=\frac{\hat{\mathbf x}-\ii\hat{\mathbf y}}{\sqrt2} .
-  \]
-  它们满足
-  \[
-    \hat{\mathbf e}_+\times\hat{\mathbf z}=\ii\hat{\mathbf e}_+,
-    \qquad
-    \hat{\mathbf e}_-\times\hat{\mathbf z}=-\ii\hat{\mathbf e}_- .
-  \]
-  设
-  \[
-    \mathbf x_\pm=x_\pm\hat{\mathbf e}_\pm\ee^{-\ii\omega t},
-    \qquad
-    \mathbf E_\pm=E_\pm\hat{\mathbf e}_\pm\ee^{-\ii\omega t} .
-  \]
-  代入运动方程。对 $+$ 分量，$\dot{\mathbf x}_+\times\mathbf B_0=\omega B_0x_+\hat{\mathbf e}_+\ee^{-\ii\omega t}$；对 $-$ 分量，$\dot{\mathbf x}_-\times\mathbf B_0=-\omega B_0x_-\hat{\mathbf e}_-\ee^{-\ii\omega t}$。因此
-  \[
-    x_\pm=\frac{eE_\pm}{m\omega(\omega\mp\omega_c)},
-    \qquad
-    \omega_c=\frac{eB_0}{m} .
-  \]
-
-  \item 介质极化强度为
-  \[
-    \mathbf P_\pm=n(-e)\mathbf x_\pm .
-  \]
-  于是
-  \[
-    \mathbf D_\pm=\varepsilon_0\mathbf E_\pm+\mathbf P_\pm
-    =\varepsilon_0\varepsilon_\pm(\omega)\mathbf E_\pm .
-  \]
-  得到
-  \[
-    \boxed{\varepsilon_\pm(\omega)
-    =1-\frac{\omega_p^2}{\omega(\omega\mp\omega_c)}} ,
-    \qquad
-    \omega_p^2=\frac{ne^2}{m\varepsilon_0} .
-  \]
-  相应波数为
-  \[
-    k_\pm=\frac{\omega}{c}\sqrt{\varepsilon_\pm(\omega)} .
-  \]
-
-  \item 线偏振可以分解为两个等振幅的圆偏振分量。传播距离 $L$ 后二者相位差为
-  \[
-    \Delta\phi=(k_+-k_-)L .
-  \]
-  线偏振方向的旋转角是相位差的一半，因此
-  \[
-    \boxed{\Theta(L)=\frac12(k_+-k_-)L} .
-  \]
-  在 $\omega\gg\omega_c$ 且 $\omega\gg\omega_p$ 时，展开得
-  \[
-    k_+-k_-\simeq \frac{\omega}{2c}\bigl(\varepsilon_+-\varepsilon_-\bigr)
-    \simeq -\frac{\omega_p^2\omega_c}{c\omega^2},
-  \]
-  所以
-  \[
-    \Theta(L)\simeq -\frac{\omega_p^2\omega_c}{2c\omega^2}L .
-  \]
-  左、右旋圆偏振折射率不同，正是 Faraday 旋转的原因。
+\item 在线性响应中，波磁场与诱导速度的乘积为二阶小量。以 $\boldsymbol{\xi}(t)$ 表示电子相对未扰动位置的微小位移。以该位置处的电场为驱动，
+\[
+\boxed{m\ddot{\boldsymbol{\xi}}=-e[\mathbf{E}\ee^{-\ii\omega t}
++\dot{\boldsymbol{\xi}}\times B_0\hat{\mathbf{z}}]}.
+\]
+分量为 $m\ddot\xi_x=-eE_x-eB_0\dot\xi_y$、
+$m\ddot\xi_y=-eE_y+eB_0\dot\xi_x$，各复振幅均采用 $\ee^{-\ii\omega t}$ 约定。
+\item 明确定义圆偏振基
+\[
+\hat{\mathbf{e}}_\pm=\frac{\hat{\mathbf{x}}\pm\ii\hat{\mathbf{y}}}{\sqrt2},
+\qquad\hat{\mathbf{e}}_\pm\times\hat{\mathbf{z}}=\pm\ii\hat{\mathbf{e}}_\pm.
+\]
+以 $E_\pm,\xi_\pm$ 表示电场、位移在此基底下的复系数。将 $\boldsymbol{\xi}=\xi_+\hat{\mathbf{e}}_++\xi_-\hat{\mathbf{e}}_-$ 代入运动方程，得到
+\[
+[m\omega^2\mp eB_0\omega]\xi_\pm=eE_\pm,
+\qquad
+\boxed{\xi_\pm=\frac{eE_\pm}{m\omega(\omega\mp\omega_c)}},
+\quad\omega_c=\frac{eB_0}{m}.
+\]
+这是非共振稳态响应。无阻尼模型在 $\omega=\omega_c$ 的相应模式上没有有限稳态振幅；
+\item 极化强度的两个基底系数为 $P_\pm=-ne\xi_\pm$，由 $\mathbf{D}=\epsilon_0\mathbf{E}+\mathbf{P}$，相对介电常数为
+\[
+\boxed{\varepsilon_\pm(\omega)=1-\frac{\omega_p^2}{\omega(\omega\mp\omega_c)}},
+\qquad\omega_p^2=\frac{ne^2}{m\epsilon_0}.
+\]
+横波麦克斯韦方程 $\mathbf{k}\times\mathbf{E}=\omega\mathbf{B}$、
+$\mathbf{k}\times\mathbf{B}=-\mu_0\omega\mathbf{D}$ 合并为
+$k_\pm^2E_\pm=\mu_0\omega^2\epsilon_0\varepsilon_\pm E_\pm$。
+故在相应透明频段，向 $+z$ 传播的波数为 $k_\pm=(\omega/c)\sqrt{\varepsilon_\pm}$，取正实根。
+\item 假设两模均有实波数，且在 $z=0$ 处的叠加为 $E_0\hat{\mathbf{x}}$。令 $E_0$ 为入口电场振幅，传播距离为 $L>0$。传播到 $L$ 后
+\[
+\mathbf{E}(L)=\frac{E_0}{\sqrt2}
+(\hat{\mathbf{e}}_+\ee^{\ii k_+L}+\hat{\mathbf{e}}_-\ee^{\ii k_-L})
+=E_0\ee^{\ii\bar kL}
+[\hat{\mathbf{x}}\cos(\Delta kL/2)-\hat{\mathbf{y}}\sin(\Delta kL/2)],
+\]
+其中 $\bar k=(k_++k_-)/2$、$\Delta k=k_+-k_-$。
+故按从 $+x$ 向 $+y$ 为正的方位角约定，
+\[
+\boxed{\Theta(L)=\frac{k_--k_+}{2}L}.
+\]
+旋转方向随磁场反向而反转。
 \end{enumerate}
 \end{solution}
 \end{question}

@@ -1,0 +1,132 @@
+\documentclass[12pt,border=5pt]{standalone}
+\def\CourseFigureStandalone{1}
+\input{../../../../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,line cap=round,line join=round,
+  prop/.style={draw=black,line width=.85pt},
+  arr/.style={draw=black,line width=.85pt,-{Stealth[length=2.5mm,width=1.85mm]}},
+  vtx/.style={circle,fill=black,inner sep=2.1pt},
+  ct/.style={circle,draw=black,line width=.85pt,fill=white,minimum size=5.5mm,inner sep=0pt,font=\normalsize},
+  mom/.style={inner sep=2pt},
+  caption/.style={align=center,text width=7.2cm},
+]
+\path[use as bounding box] (-8.15,-7.70) rectangle (8.15,7.05);
+
+% (a) one-loop tadpole: closed ellipse attached to one quartic vertex
+\begin{scope}[shift={(-4.0,5.00)}]
+  \draw[prop] (-2.70,0)--(0,0)--(2.70,0);
+  \draw[arr] (-1.60,0)--(-1.25,0);
+  \draw[arr] (1.25,0)--(1.60,0);
+  \draw[prop] (0,0) arc[start angle=270,end angle=-90,x radius=.95,y radius=.72];
+  % Arrow centered at the top midpoint of the loop; tangent is horizontal.
+  \draw[arr] (-.325,1.397) arc[start angle=110,end angle=70,x radius=.95,y radius=.72];
+  \node[vtx] at (0,0) {};
+  \node[mom] at (-1.75,.23) {$p$};
+  \node[mom] at (1.75,.23) {$p$};
+  \node[mom] at (-1.40,1.02) {$k$};
+  \node[caption] at (0,-2.38) {(a) Tadpole; $S=2$\\$\mathcal O(\bar\lambda)$};
+\end{scope}
+
+% (b) sunset: three propagators between two quartic vertices
+\begin{scope}[shift={(4.0,5.00)}]
+  \coordinate (A) at (-1.06,0); \coordinate (B) at (1.06,0);
+  \draw[prop] (-3.05,0)--(A);
+  \draw[prop] (B)--(3.05,0);
+  \draw[arr] (-2.23,0)--(-1.88,0);
+  \draw[arr] (1.88,0)--(2.23,0);
+  % Upper and lower half-ellipses, both centered at (0,0).
+  \draw[prop] (A) arc[start angle=180,end angle=0,x radius=1.06,y radius=1.28];
+  \draw[prop] (A) arc[start angle=180,end angle=360,x radius=1.06,y radius=1.28];
+  \draw[prop] (A)--(B);
+  % Each curved arrow is a short symmetric subarc about its arc midpoint.
+  \draw[arr] (-.362,1.203) arc[start angle=110,end angle=70,x radius=1.06,y radius=1.28];
+  \draw[arr] (-.362,-1.203) arc[start angle=250,end angle=290,x radius=1.06,y radius=1.28];
+  \draw[arr] (-.18,0)--(.18,0);
+  \node[vtx] at (A) {}; \node[vtx] at (B) {};
+  \node[mom] at (-2.28,.23) {$p$};
+  \node[mom] at (2.28,.23) {$p$};
+  \node[mom] at (-.30,1.72) {$k$};
+  \node[mom] at (0,.39) {$p-k-\ell$};
+  \node[mom] at (-.28,-1.72) {$\ell$};
+  \node[caption] at (0,-2.38) {(b) Sunset; $S=6$\\$\mathcal O(\bar\lambda^2)$};
+\end{scope}
+
+% (c) double-scoop: bubble subgraph plus a tadpole at the second vertex
+\begin{scope}[shift={(-4.0,0)}]
+  \coordinate (A) at (-.94,0); \coordinate (B) at (.94,0);
+  % External legs meet at A.
+  \draw[prop] (-2.95,.82)--(A);
+  \draw[prop] (A)--(-2.95,-.82);
+  \draw[arr] (-2.10,.47)--(-1.78,.34);
+  \draw[arr] (-1.78,-.34)--(-2.10,-.47);
+  % Two propagators between A and B form the bubble.
+  \draw[prop] (A) arc[start angle=180,end angle=0,x radius=.94,y radius=.98];
+  \draw[prop] (B) arc[start angle=0,end angle=-180,x radius=.94,y radius=.98];
+  \draw[arr] (-.321,.921) arc[start angle=110,end angle=70,x radius=.94,y radius=.98];
+  \draw[arr] (.321,-.921) arc[start angle=-70,end angle=-110,x radius=.94,y radius=.98];
+  % Tadpole attached to B; full loop has its own centered tangent arrow.
+  \draw[prop] (B) arc[start angle=180,end angle=-180,x radius=.68,y radius=.98];
+  \draw[arr] (2.259,.335) arc[start angle=20,end angle=-20,x radius=.68,y radius=.98];
+  \node[vtx] at (A) {}; \node[vtx] at (B) {};
+  \node[mom] at (-2.16,.76) {$p$};
+  \node[mom] at (-2.16,-.76) {$p$};
+  \node[mom] at (-.20,1.38) {$k$};
+  \node[mom] at (-.20,-1.38) {$k$};
+  \node[mom] at (1.85,1.38) {$\ell$};
+  \node[caption] at (0,-2.38) {(c) Nested tadpole; $S=4$\\$\mathcal O(\bar\lambda^2)$};
+\end{scope}
+
+% (d) one-loop tadpole with a quartic counterterm
+\begin{scope}[shift={(4.0,0)}]
+  \draw[prop] (-2.70,0)--(0,0)--(2.70,0);
+  \draw[arr] (-1.60,0)--(-1.25,0);
+  \draw[arr] (1.25,0)--(1.60,0);
+  \draw[prop] (0,0) arc[start angle=270,end angle=-90,x radius=1.12,y radius=.75];
+  \draw[arr] (-.383,1.455) arc[start angle=110,end angle=70,x radius=1.12,y radius=.75];
+  \node[ct] at (0,0) {$\times$};
+  \node[mom] at (-1.75,.23) {$p$};
+  \node[mom] at (1.75,.23) {$p$};
+  \node[mom] at (-1.58,1.06) {$k$};
+  \node[caption] at (0,-2.38) {(d) Quartic counterterm; $S=2$\\$\mathcal O(\bar\lambda^2)$};
+\end{scope}
+
+% (e) tadpole with a mass-counterterm insertion on its internal line
+\begin{scope}[shift={(-4.0,-5.00)}]
+  \coordinate (V) at (0,0);   % quartic vertex
+  \coordinate (T) at (0,1.42); % two-point mass counterterm
+  \draw[prop] (-2.70,0)--(V)--(2.70,0);
+  \draw[arr] (-1.60,0)--(-1.25,0);
+  \draw[arr] (1.25,0)--(1.60,0);
+  % The loop is an ellipse centered at (0,.71). Its left and right halves
+  % are distinct propagator segments joining V and T.
+  \draw[prop] (V) arc[start angle=270,end angle=90,x radius=.78,y radius=.71];
+  \draw[prop] (T) arc[start angle=90,end angle=-90,x radius=.78,y radius=.71];
+  % Arrow centers coincide with the leftmost and rightmost points of the arcs.
+  % Their directions follow the local tangents: upward on the left, downward on the right.
+  \draw[arr] (-.733,.467) arc[start angle=200,end angle=160,x radius=.78,y radius=.71];
+  \draw[arr] (.767,.953) arc[start angle=20,end angle=-20,x radius=.78,y radius=.71];
+  \node[vtx] at (V) {};
+  \node[ct] at (T) {$\times$};
+  \node[mom] at (-1.75,.23) {$p$};
+  \node[mom] at (1.75,.23) {$p$};
+  \node[mom] at (-1.10,.73) {$k$};
+  \node[mom,align=left,anchor=west] at (1.02,1.52) {$-\mathrm{i}\bar m^2\delta\bar Z_m^{(1)}$};
+  \node[caption] at (0,-2.38) {(e) Mass insertion; $S=2$\\$\mathcal O(\bar\lambda^2)$};
+\end{scope}
+
+% (f) local two-point counterterm
+\begin{scope}[shift={(4.0,-5.00)}]
+  \draw[prop] (-2.70,0)--(-.18,0);
+  \draw[prop] (.18,0)--(2.70,0);
+  \draw[arr] (-1.60,0)--(-1.25,0);
+  \draw[arr] (1.25,0)--(1.60,0);
+  \node[ct,minimum size=6.4mm] at (0,0) {$\times$};
+  \node[mom] at (-1.75,.22) {$p$};
+  \node[mom] at (1.75,.22) {$p$};
+  \node[mom,align=center] at (0,.86)
+    {$\mathrm{i}\bigl(\delta\bar Z_\phi p^2-\delta\bar Z_m\bar m^2\bigr)$};
+  \node[caption] at (0,-2.38) {(f) Local two-point counterterm; $S=1$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

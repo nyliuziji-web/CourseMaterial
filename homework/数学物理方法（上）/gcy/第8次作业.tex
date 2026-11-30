@@ -1,105 +1,75 @@
-\heading{数学物理方法（上）-第8次作业}
+\heading{第8次作业}
 
 \begin{question}
 将下列函数在指定点展开为Taylor级数，并给出其收敛半径：
 \begin{enumerate}
   \item \(\arctan z\) 的主值，在 \(z=0\) 处展开；
 
-  \item \(\ln \frac{1+z}{1-z}\) 在 \(z=\infty\) 处展开，规定 \(\bigl. \ln \frac{1+z}{1-z} \bigr|_{z=\infty}=(2k+1) \pi \ii\)。
+  \item \(\ln \frac{1+z}{1-z}\) 在 \(z=\infty\) 处展开，规定 \(\bigl. \ln \frac{1+z}{1-z} \bigr|_{z=\infty}=(2k+1) \pi \ii\)，其中 $k\in\mathbb{Z}$ 固定；无穷远展开使用局部坐标 $t=1/z$。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 有 \(\arctan z = \frac{1}{2\ii} \ln \frac{1+\ii z}{1-\ii z}\)，在 \(z=0\) 处展开，则有
+\item 主值在 $0$ 取 $0$，由
 \[
-\arctan z = \frac{1}{2\ii} \ln\!\left(1+\frac{2\ii z}{1-\ii z}\right)
-= \frac{1}{2\ii} \sum_{n=1}^\infty \frac{-1}{n} \left(\frac{-2\ii z}{1-\ii z}\right)^n
-= \frac{1}{2\ii} \sum_{n=1}^\infty \frac{-1}{n} (-2\ii z)^n \sum_{m=0}^\infty \binom{-n}{m} (-\ii z)^m
+(\arctan z)'=\frac{1}{1+z^2}=\sum_{n=0}^\infty(-1)^nz^{2n}\quad(|z|<1),
 \]
+从 $0$ 到 $z$ 逐项积分，得
 \[
-= \frac{-1}{2\ii} \sum_{n=1}^\infty \sum_{m=0}^\infty \frac{2^n}{n} \binom{-n}{m} (-\ii z)^{m+n}
+\arctan z=\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}z^{2n+1}.
 \]
-令 \(k = m+n\)，则有 \(n = k-m\)，代入有
+最近的分支点为 $\pm\ii$，故 $R=1$。
+\item 令 $t=1/z$，在 $t=0$ 取指定分支，则
 \[
-\arctan z = \frac{-1}{2\ii} \sum_{k=1}^\infty \sum_{m=0}^{k-1} \frac{2^{k-m}}{k-m} \binom{m-k}{m} (-\ii z)^k
-= \sum_{k=1}^\infty \frac{-1}{2\ii} \left[\sum_{m=0}^{k-1} \frac{2^{k-m}}{k-m} \binom{m-k}{m} \ii^{-k}\right] z^k
+\log\frac{t+1}{t-1}=(2k+1)\pi\ii+\log(1+t)-\log(1-t).
 \]
-
-设 \(S_k = \sum_{m=0}^{k-1} \frac{2^{k-m}}{k-m} \binom{m-k}{m}\)，有
+故
 \[
-\binom{m-k}{m}=(-1)^{k-m} \binom{k-m +m-1}{m}=(-1)^{k-m} \binom{k-1}{m}
+\log\frac{1+z}{1-z}=(2k+1)\pi\ii+2\sum_{n=0}^\infty\frac{z^{-2n-1}}{2n+1},\qquad |z|>1.
 \]
-
-因此可以得到，
-\[
-S_k = \sum_{m=0}^{k-1} \frac{(-2)^{k-m}}{k-m} \binom{k-1}{m}
-= \sum_{m=1}^k \frac{(-2)^m}{m} \binom{k-1}{k-m}
-= \sum_{m=1}^k \frac{(-2)^m}{m} \binom{k-1}{m-1}
-\]
-
-注意到，
-\[
-\dv{}{x} \sum_{j=1}^n \frac{x^j}{j} \binom{n-1}{j-1}
-= \sum_{j=1}^n x^{j-1} \binom{n-1}{j-1} = (1+x)^{n-1}
-\]
-
-因此有，
-\[
-\sum_{j=1}^n \frac{x^j}{j} \binom{n-1}{j-1} = \frac{(1+x)^n-1}{n}
-\]
-
-所以可以得到，
-\[
-S_k = \frac{(-1)^k-1}{k} = \begin{cases}
-0, & k \text{ 为 偶 数},\\
--\frac{2}{k}, & k \text{ 为 奇 数}
-\end{cases}
-\]
-
-\[
-\arctan z = \sum_{k=1}^\infty \frac{-\ii^{-k}}{2\ii} S_k z^k
-= \sum_{k=1}^\infty \frac{(-1)^{k-1} z^{2k-1}}{2k-1}
-\]
-
-其收敛半径为 1。(因为 \(\arctan z\) 在 \(z=\pm \ii\) 处为奇点。)
-
-\item 代入 \(z=1/t\)，有 \(\ln \frac{1+z}{1-z} = \ln \frac{t+1}{t-1}\)，由题 \(\ln (-1+z)=(2k+1) \pi \ii + \ln(1-z)=(2k+1)\pi \ii - \sum_{k=1}^\infty \frac{z^k}{k}\)。因此可以得到
-\[
-\ln \frac{t+1}{t-1} = (2k+1)\pi \ii + \ln\!\left(\frac{1+t}{1-t}\right)
-= (2k+1)\pi \ii + \operatorname{v.p.}\{\ln(1+t) - \ln(1-t)\}
-\]
-\[
-= (2k+1) \pi \ii + \sum_{k=1}^\infty \frac{t^k-(-t)^k}{k}
-= (2k+1)\pi \ii + \sum_{k=1}^\infty \frac{2t^{2k-1}}{2k-1}
-\]
-
-因此可以得到
-\[
-\ln \frac{1+z}{1-z} = (2k+1)\pi \ii + \sum_{k=1}^\infty \frac{2}{2k-1} \left(\frac{1}{z}\right)^{2k-1}
-\]
-
-函数 \(\ln \frac{1+z}{1-z}\) 的奇点在 \(z=\pm 1\)，因此上述表达式收敛域为 \(\{z:|z|>1\}\)。
+这是关于 $t=1/z$ 的 Taylor 级数，半径为 $1$。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求下列无穷级数之和，注意给出相应的收敛区域：
+考虑级数
 \[
 \sum_{n=0}^\infty \sum_{m=0}^\infty \sum_{k=0}^\infty \frac{(n+m+k)!}{n!\,m!\,k!} \left(\frac{z}{3}\right)^{m+n+k}
 \]
+\begin{enumerate}
+\item 求绝对收敛域，并在该域求和。
+\item 严格按先 $k$、再 $m$、最后 $n$ 的次序作累次求和，求该累次级数的精确收敛域与和。
+\end{enumerate}
 \begin{solution}
-利用多项式展开，有
+\begin{enumerate}
+\item 
+令 $w=z/3$，按 $s=n+m+k$ 分组，绝对值级数为
 \[
-(a+b+c)^s = \sum_{m+n+k=s} \frac{s!}{m!\,n!\,k!} a^m b^n c^k
+\sum_{s=0}^\infty\sum_{n+m+k=s}\frac{s!}{n!m!k!}|w|^s
+=\sum_{s=0}^\infty(3|w|)^s.
 \]
-
-因此上述求和可以表示为
+故绝对收敛域为 $|z|<1$；在此域内可任意交换、分组，得到
 \[
-S = \sum_{s=0}^\infty \left(\frac{z}{3}+\frac{z}{3}+\frac{z}{3}\right)^s
-= \sum_{s=0}^\infty z^s = \frac{1}{1-z}
+S(z)=\sum_{s=0}^\infty(3w)^s=\frac{1}{1-z}.
 \]
-
-收敛区域为 \(\{z:|z|<1\}\)。
+\item 按指定次序依次用二项式级数得
+\[
+\sum_{k=0}^\infty\frac{(n+m+k)!}{n!m!k!}w^{n+m+k}
+=\binom{n+m}{n}\frac{w^{n+m}}{(1-w)^{n+m+1}},
+\]
+\[
+\sum_{m=0}^\infty\binom{n+m}{n}\frac{w^{n+m}}{(1-w)^{n+m+1}}
+=\frac{w^n}{(1-2w)^{n+1}}.
+\]
+三次求和依次要求
+\[
+|w|<1,\qquad \left|\frac{w}{1-w}\right|<1,\qquad
+\left|\frac{w}{1-2w}\right|<1.
+\]
+所以累次求和的精确收敛域为
+$|z|<3$、$\Re z<3/2$、$|z|<|3-2z|$ 的交集，其和仍为 $1/(1-z)$。
+边界上相应级数的通项不趋于零。
+\end{enumerate}
 \end{solution}
 \end{question}
 
@@ -111,38 +81,21 @@ S = \sum_{s=0}^\infty \left(\frac{z}{3}+\frac{z}{3}+\frac{z}{3}\right)^s
   \item \(\ln(1+z^2) \arctan z\)。
 \end{enumerate}
 \begin{solution}
+两组幂级数在 $|z|<1$ 内均绝对收敛，可用 Cauchy 乘积。
 \begin{enumerate}
-  \item
+\item 由 $-\log(1-z)=\sum_{k\ge1}z^k/k$ 与
+$\log(1+z)=\sum_{l\ge1}(-1)^{l+1}z^l/l$，且乘积为偶函数，
 \[
--\ln(1-z) \ln(1+z) = \sum_{k=1}^\infty \frac{z^k}{k} \sum_{l=1}^\infty -\frac{(-z)^l}{l}
+-\log(1-z)\log(1+z)
+=\sum_{n=1}^\infty\left[\sum_{k=1}^{2n-1}\frac{(-1)^{k+1}}{k(2n-k)}\right]z^{2n}.
 \]
-
-令 \(n = k+l\)，则有
+其中内和也等于 $n^{-1}\sum_{k=1}^{2n-1}(-1)^{k+1}/k$。
+\item 由 $\log(1+z^2)=\sum_{k\ge1}(-1)^{k+1}z^{2k}/k$ 和反正切展开，配对 $k+l=n-1$ 得
 \[
--\ln(1-z) \ln(1+z) = \sum_{n=2}^\infty \left[\sum_{k=1}^{n-1} \frac{(-1)^{n-k+1}}{k(n-k)}\right] z^n
-\]
-
-由对称性分析可知，当 \(n\) 为奇数时，\(k=\frac{n}{2} \pm (\frac12 + q)\) 时，\((-1)^{n-k_++1}=(-1)^{n/2+1/2-q}\)，\((-1)^{n-k_-+1}=(-1)^{n/2-1/2+q}\)，两者次数相差 \(2q-1\)，因此
-\[
-(-1)^{n-k_++1} \frac{1}{k_+(n-k_+)} + (-1)^{n-k_-+1} \frac{1}{k_-(n-k_-)} = 0
-\]
-
-因此有
-\[
--\ln(1-z) \ln(1+z) = \sum_{n=1}^\infty \left[\sum_{k=1}^{2n-1} \frac{(-1)^{k+1}}{k(2n-k)}\right] z^{2n}
-\]
-
-  \item
-\[
-\ln(1+z^2) \arctan z
-= \sum_{k=1}^\infty -\frac{(-z^2)^k}{k} \sum_{l=1}^\infty \frac{(-1)^{l-1} z^{2l-1}}{2l-1}
-\]
-
-令 \(n = k+l\)，可以得到
-\[
-\ln(1+z^2) \arctan z
-= \sum_{n=2}^\infty \left[\sum_{k=1}^{n-1} \frac{(-1)^n}{k\,(2(n-k)-1)}\right] z^{2n-1}
+\log(1+z^2)\arctan z
+=\sum_{n=2}^\infty(-1)^n\left[\sum_{k=1}^{n-1}\frac{1}{k[2(n-k)-1]}\right]z^{2n-1}.
 \]
 \end{enumerate}
+以上展开均在 $|z|<1$ 成立，最近奇点的模为 $1$。
 \end{solution}
 \end{question}

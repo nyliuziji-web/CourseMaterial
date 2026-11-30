@@ -1,107 +1,97 @@
-﻿\heading{理论物理基础（II）-wf-模拟题2-期末}
+\heading{理论物理基础（II）-wf-模拟题2-期末}
 
 \begin{question}
-考虑一维谐振子
+考虑质量为 $m>0$、角频率为 $\omega>0$ 的一维谐振子
 \[
-\hat H=\frac{\hat p^2}{2m}+\frac12 m\omega^2 x^2.
+\hat H=\frac{\hat p^2}{2m}+\frac{1}{2} m\omega^2 x^2.
 \]
 给定波函数
 \[
 \psi(x)=A\left(1+\sqrt{\frac{2m\omega}{\hbar}}\,x\right)\ee^{-m\omega x^2/(2\hbar)}.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
-  \item 求归一化常数 $A$，并将 $\psi(x)$ 展开到谐振子能量本征态基底；
+\begin{enumerate}
+  \item 求归一化常数 $A>0$，并将 $\psi(x)$ 展开到谐振子能量本征态基底；
   \item 在该态下测量能量，求所有可能结果及其概率，并求平均能量 $\langle H\rangle$；
   \item 写出随时间演化后的波函数 $\psi(x,t)$；
-  \item 求 $\langle x\rangle_t$，并求所有使得概率密度 $|\psi(x,t)|^2$ 恢复到初始形式的时刻。
+  \item 求 $\langle x\rangle_t$，并求使概率密度 $|\psi(x,t)|^2$ 恢复到初始形式的全部正时刻。
 \end{enumerate}
 
 \begin{solution}
-设
+\begin{enumerate}
+\item 记 $\alpha=m\omega/\hbar$。由高斯积分及其对 $\alpha$ 的导数，前两个归一化轨道为
 \[
-\alpha=\frac{m\omega}{\hbar}.
+\psi_0=(\alpha/\pi)^{1/4}\ee^{-\alpha x^2/2},\qquad
+\psi_1=\sqrt{2\alpha}\,x\psi_0.
 \]
-谐振子前两个归一化本征态为
+它们宇称相反，故正交。题设波函数正比于 $\psi_0+\psi_1$，从而
 \[
-\psi_0(x)=\left(\frac{\alpha}{\pi}\right)^{1/4}\ee^{-\alpha x^2/2},
-\qquad
-\psi_1(x)=\left(\frac{\alpha}{\pi}\right)^{1/4}\sqrt{2\alpha}\,x\,\ee^{-\alpha x^2/2}.
+A=\frac{1}{\sqrt2}(m\omega/(\pi\hbar))^{1/4},\qquad
+\psi=\frac{\psi_0+\psi_1}{\sqrt2}.
 \]
-因此题设波函数正比于 $\psi_0+\psi_1$。归一化后
-\ansmath{A=\frac{1}{\sqrt2}\left(\frac{m\omega}{\pi\hbar}\right)^{1/4},
-\qquad
-\psi(x)=\frac{1}{\sqrt2}\bigl(\psi_0(x)+\psi_1(x)\bigr).}
-
-因此测量能量时只有两种可能结果：
+\item 将两轨道代入薛定谔方程，能量分别为 $E_0=\hbar\omega/2$、$E_1=3\hbar\omega/2$。展开系数的模平方给出
 \[
-E_0=\frac12\hbar\omega,
-\qquad
-E_1=\frac32\hbar\omega,
+P(E_0)=P(E_1)=\frac{1}{2},\qquad
+\langle H\rangle=\frac{E_0+E_1}{2}=\hbar\omega.
 \]
-且概率均为 $1/2$。于是
-\ansmath{P(E_0)=P(E_1)=\frac12,
-\qquad
-\langle H\rangle=\frac12 E_0+\frac12 E_1=\hbar\omega.}
-
-时间演化为
-\ansmath{\psi(x,t)=\frac{1}{\sqrt2}\left(\ee^{-\ii\omega t/2}\psi_0(x)+\ee^{-\ii 3\omega t/2}\psi_1(x)\right).}
-
-位置算符只连接相邻能级，因此
+\item 各能量本征态获得相位 $\ee^{-\ii E_nt/\hbar}$，因此
 \[
-\langle x\rangle_t=\frac12\left(\ee^{-\ii\omega t}\langle 0|x|1\rangle+\ee^{\ii\omega t}\langle 1|x|0\rangle\right)
-=\sqrt{\frac{\hbar}{2m\omega}}\cos(\omega t).
+\psi(x,t)=\frac{\ee^{-\ii\omega t/2}\psi_0(x)+\ee^{-3\ii\omega t/2}\psi_1(x)}{\sqrt2}.
 \]
-故
-\ansmath{\langle x\rangle_t=\sqrt{\frac{\hbar}{2m\omega}}\cos(\omega t).}
-
-概率密度中只出现相对相位 $\ee^{-\ii\omega t}$，因此当
-\[
-\ee^{-\ii\omega t}=1
-\]
-时恢复到初始形式，即
-\ansmath{t=\ell\frac{2\pi}{\omega},\qquad \ell=1,2,3,\dots.}
-若只要求概率密度恢复，而不要求波函数本身严格相同，则同样的条件已经足够且必要。
+\item 宇称给出两个对角位置矩阵元为零；用 $\psi_1=\sqrt{2\alpha}x\psi_0$ 及 $\int x^2|\psi_0|^2\dd x=1/(2\alpha)$，得到
+$\mel{0}{x}{1}=1/\sqrt{2\alpha}$。于是
+\begin{align*}
+\langle x\rangle_t&=\tfrac{1}{2}(\ee^{-\ii\omega t}+\ee^{\ii\omega t})\mel{0}{x}{1}
+=\sqrt{\frac{\hbar}{2m\omega}}\cos\omega t,\\
+|\psi(x,t)|^2&=\tfrac{1}{2}(\psi_0^2+\psi_1^2)+\psi_0\psi_1\cos\omega t.
+\end{align*}
+两轨道为实函数，且乘积不恒为零，故密度恢复当且仅当 $\cos\omega t=1$，全部正时刻为
+$t=2\ell\pi/\omega$，$\ell=1,2,\ldots$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑二维各向同性谐振子
+取 $0<D<\omega$，使总能谱有下界。
+考虑质量为 $m>0$、角频率为 $\omega>0$ 的二维各向同性谐振子
 \[
-\hat H_0=-\frac{\hbar^2}{2m}(\partial_x^2+\partial_y^2)+\frac12 m\omega^2(x^2+y^2).
+\hat H_0=-\frac{\hbar^2}{2m}(\partial_x^2+\partial_y^2)+\frac{1}{2} m\omega^2(x^2+y^2).
 \]
-其第一激发态的两组归一化波函数可取为
+其第一激发能级的一组正交归一基可取为
 \[
 \psi_x(x,y)=C\,x\,\ee^{-m\omega(x^2+y^2)/(2\hbar)},
 \qquad
 \psi_y(x,y)=C\,y\,\ee^{-m\omega(x^2+y^2)/(2\hbar)}.
 \]
-现引入微扰哈密顿量 $D\hat L_z$，总哈密顿量为
+现引入角动量耦合项 $D\hat L_z$，总哈密顿量为
 \[
 \hat H=\hat H_0+D\hat L_z,
 \qquad D>0.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
-  \item 求归一化常数 $C$；
+$D$ 具有角频率量纲。
+
+\begin{enumerate}
+  \item 取 $C>0$，求归一化常数 $C$；
   \item 在基 $\{\psi_x,\psi_y\}$ 下求 $\hat L_z$ 的矩阵表示，并求其本征态与本征值；
   \item 若初态为 $\psi_x$，求任意时刻的量子态 $\psi(t)$；
-  \item 求时刻 $t$ 处于态 $\psi_x$ 与 $\psi_y$ 的概率，并求所有使得 $\psi(t)$ 与 $\psi_y$ 仅差一个整体相位的时刻。
+  \item 求时刻 $t$ 处于态 $\psi_x$ 与 $\psi_y$ 的概率，并求所有使得 $\psi(t)$ 与 $\psi_y$ 仅差一个整体相位的正时刻。
 \end{enumerate}
 
 \begin{solution}
-设 $\alpha=m\omega/\hbar$。利用
+\begin{enumerate}
+\item 设 $\alpha=m\omega/\hbar$。利用
 \[
-1=C^2\int x^2 \ee^{-\alpha(x^2+y^2)}dxdy=C^2\cdot \frac{\pi}{2\alpha^2},
+1=C^2\int x^2 \ee^{-\alpha(x^2+y^2)}\dd{x}\dd{y}=C^2\cdot \frac{\pi}{2\alpha^2},
 \]
 得
 \ansmath{C=\sqrt{\frac{2}{\pi}}\,\frac{m\omega}{\hbar}.}
-这两态都属于第一激发能级，能量为
+两态共有能量为
 \[
 E_1=2\hbar\omega.
 \]
 
-直接作用可得
+\item 由 $\hat L_z=-\ii\hbar(x\partial_y-y\partial_x)$，直接作用可得
 \[
 \hat L_z\psi_x=\ii\hbar\psi_y,
 \qquad
@@ -121,7 +111,7 @@ E_1=2\hbar\omega.
 \]
 对应本征值分别为 $+\hbar$ 与 $-\hbar$。
 
-初态可写作
+\item 初态可写作
 \[
 \psi_x=\frac{\psi_++\psi_-}{\sqrt2}.
 \]
@@ -132,32 +122,31 @@ E_1=2\hbar\omega.
 化回 $\{\psi_x,\psi_y\}$ 基，得
 \ansmath{\psi(t)=\ee^{-\ii E_1 t/\hbar}\left[\cos(Dt)\,\psi_x+\sin(Dt)\,\psi_y\right].}
 
-因此
+\item 因此
 \ansmath{P_x(t)=\cos^2(Dt),
 \qquad
 P_y(t)=\sin^2(Dt).}
-当
-\[
-\cos(Dt)=0,
-\qquad \sin(Dt)=\pm 1
-\]
-时，$\psi(t)$ 与 $\psi_y$ 只差一个整体相位。故全部这样的时刻为
+当且仅当 $\cos(Dt)=0$ 时，$\psi(t)$ 与 $\psi_y$ 只差整体相位。故全部正时刻为
 \ansmath{t=\frac{\pi/2+\ell\pi}{D},\qquad \ell=0,1,2,\dots.}
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{28\baselineskip}\fi
 \begin{question}
-考虑一维谐振势中的两个无相互作用全同费米子，每个粒子自旋为 $1/2$。单粒子哈密顿量为
+$\uparrow,\downarrow$ 是 $\hat S_z$ 本征值为 $\pm\hbar/2$ 的归一化自旋态，$s_j$ 标记第 $j$ 个粒子的自旋。
+考虑一维谐振势中的两个无相互作用全同费米子，每个粒子质量为 $m>0$、自旋为 $1/2$，谐振角频率为 $\omega>0$。单粒子哈密顿量为
 \[
-\hat h=\frac{\hat p^2}{2m}+\frac12 m\omega^2 x^2,
+\hat h=\frac{\hat p^2}{2m}+\frac{1}{2} m\omega^2 x^2,
 \]
 单粒子能级为
 \[
-\varepsilon_n=\hbar\omega\left(n+\frac12\right),
+\varepsilon_n=\hbar\omega\left(n+\frac{1}{2}\right),
 \qquad n=0,1,2,\dots.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 写出体系基态的总能量与归一化总波函数；
   \item 求第一激发能级及其简并度，并给出一组归一化本征态；
   \item 对基态计算 $\langle (x_1-x_2)^2\rangle$；
@@ -165,13 +154,15 @@ P_y(t)=\sin^2(Dt).}
 \end{enumerate}
 
 \begin{solution}
-基态时，两粒子都占据单粒子 $n=0$ 轨道，但自旋必须组成反对称单态。因此总能量为
-\ansmath{E_{\mathrm{gs}}=2\cdot \frac12\hbar\omega=\hbar\omega.}
+记 $a=\sqrt{\hbar/(m\omega)}$，所用归一化轨道为 $\psi_0(x)=(\pi a^2)^{-1/4}\ee^{-x^2/(2a^2)}$、$\psi_1(x)=\sqrt2(x/a)\psi_0(x)$。由高斯积分得 $\langle x\rangle_0=\langle x\rangle_1=0$、$\langle x^2\rangle_n=(n+1/2)a^2$（$n=0,1$）及 $\mel{0}{x}{1}=a/\sqrt2$。
+\begin{enumerate}
+\item 基态时，两粒子都占据单粒子 $n=0$ 轨道，但自旋必须组成反对称单态。因此总能量为
+\ansmath{E_{\mathrm{gs}}=2\cdot \frac{1}{2}\hbar\omega=\hbar\omega.}
 归一化总波函数可写为
 \ansmath{\Psi_{\mathrm{gs}}(x_1,s_1;x_2,s_2)=\psi_0(x_1)\psi_0(x_2)\cdot \frac{1}{\sqrt2}\bigl(\uparrow\downarrow-\downarrow\uparrow\bigr).}
 
-第一激发时，一个粒子占据 $n=0$，另一个占据 $n=1$，总能量为
-\ansmath{E_1=\left(\frac12+\frac32\right)\hbar\omega=2\hbar\omega.}
+\item 第一激发时，一个粒子占据 $n=0$，另一个占据 $n=1$，总能量为
+\ansmath{E_1=\left(\frac{1}{2}+\frac{3}{2}\right)\hbar\omega=2\hbar\omega.}
 空间部分既可以取对称组合，也可以取反对称组合：
 \[
 \Psi_{\pm}^{\text{space}}=\frac{\psi_0(x_1)\psi_1(x_2)\pm \psi_1(x_1)\psi_0(x_2)}{\sqrt2}.
@@ -191,29 +182,21 @@ P_y(t)=\sin^2(Dt).}
 \Psi_-^{\text{space}}\otimes \downarrow\downarrow.
 \]
 
-在基态中，空间波函数就是 $\psi_0(x_1)\psi_0(x_2)$，故
+\item 在基态中，空间波函数就是 $\psi_0(x_1)\psi_0(x_2)$，故
 \[
 \langle (x_1-x_2)^2\rangle=\langle x_1^2\rangle+\langle x_2^2\rangle-2\langle x_1\rangle\langle x_2\rangle=2\langle x^2\rangle_0.
-\]
-而
-\[
-\langle x^2\rangle_0=\frac{\hbar}{2m\omega},
 \]
 故
 \ansmath{\langle (x_1-x_2)^2\rangle_{\mathrm{gs}}=\frac{\hbar}{m\omega}.}
 
-对最低三重态之一，其空间部分正是
+\item 最低三重态的空间部分为 $\Psi_-^{\text{space}}$，因此
 \[
-\Psi_-^{\text{space}}=\frac{\psi_0(x_1)\psi_1(x_2)-\psi_1(x_1)\psi_0(x_2)}{\sqrt2}.
-\]
-这与无自旋两费米子的一维谐振子基态相同。由反对称态的结构，
-\[
-\langle x_1^2\rangle=\langle x_2^2\rangle=\frac12\bigl(\langle x^2\rangle_0+\langle x^2\rangle_1\bigr)=\frac{\hbar}{m\omega},
+\langle x_1^2\rangle=\langle x_2^2\rangle=\frac{1}{2}\bigl(\langle x^2\rangle_0+\langle x^2\rangle_1\bigr)=\frac{\hbar}{m\omega},
 \]
 \[
-\langle x_1 x_2\rangle=-|\langle 0|x|1\rangle|^2=-\frac{\hbar}{2m\omega},
+\langle x_1 x_2\rangle=-|\mel{0}{x}{1}|^2=-\frac{\hbar}{2m\omega},
 \]
-其中 $\langle 0|x|1\rangle=\sqrt{\hbar/(2m\omega)}$。因此
+因此
 \[
 \langle (x_1-x_2)^2\rangle
 =\langle x_1^2\rangle+\langle x_2^2\rangle-2\langle x_1 x_2\rangle
@@ -221,6 +204,8 @@ P_y(t)=\sin^2(Dt).}
 \]
 故
 \ansmath{\langle (x_1-x_2)^2\rangle_{\mathrm{triplet}}=\frac{3\hbar}{m\omega}.}
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
@@ -234,16 +219,18 @@ V_0,& x>0,
 \end{cases}
 \qquad V_0>0.
 \]
-有一束能量为 $E$ 的粒子自左向右入射。
+有一束质量为 $m>0$、能量为 $E>0$ 的粒子自左向右入射，右侧无入射波。反射率和透射率按概率流之比定义。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 当 $E>V_0$ 时，写出定态波函数并求反射系数 $R$ 与透射系数 $T$；
   \item 验证 $R+T=1$；
-  \item 当 $0<E<V_0$ 时，写出定态波函数并求反射系数。
+  \item 当 $0<E\le V_0$ 时，写出定态波函数并求反射系数，分别讨论低于势阶和恰在阈值的情形。
+\item 对 $0<E<V_0$，定义以界面为参考面的反射相位延迟 $\tau(E)=\hbar\,\dd\arg r(E)/\dd E$。求 $\tau$，并说明以它描述窄能宽波包所需的条件。
 \end{enumerate}
 
 \begin{solution}
-当 $E>V_0$ 时，设
+\begin{enumerate}
+\item 当 $E>V_0$ 时，设
 \[
 k=\frac{\sqrt{2mE}}{\hbar},
 \qquad
@@ -253,8 +240,8 @@ q=\frac{\sqrt{2m(E-V_0)}}{\hbar}.
 \[
 \psi(x)=
 \begin{cases}
-\ee^{ikx}+r \ee^{-ikx},& x<0,\\
-t \ee^{iqx},& x>0.
+\ee^{\ii kx}+r \ee^{-\ii kx},& x<0,\\
+t \ee^{\ii qx},& x>0.
 \end{cases}
 \]
 在 $x=0$ 处连续并令导数连续，得
@@ -269,19 +256,19 @@ r=\frac{k-q}{k+q},
 \qquad
 t=\frac{2k}{k+q}.
 \]
-因此
+由概率流 $j=(\hbar/m)\Im(\psi^*\partial_x\psi)$，
+入射、反射、透射流分别为 $\hbar k/m$、$-\hbar k|r|^2/m$ 和 $\hbar q|t|^2/m$。因此
 \ansmath{R=|r|^2=\left(\frac{k-q}{k+q}\right)^2,
 \qquad
 T=\frac{q}{k}|t|^2=\frac{4kq}{(k+q)^2}.}
 
-直接相加即得
+\item 直接相加即得
 \[
 R+T=\frac{(k-q)^2+4kq}{(k+q)^2}=1.
 \]
-故
-\ansmath{R+T=1.}
 
-当 $0<E<V_0$ 时，设
+
+\item 当 $0<E<V_0$ 时，设
 \[
 \kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}.
 \]
@@ -289,7 +276,7 @@ R+T=\frac{(k-q)^2+4kq}{(k+q)^2}=1.
 \[
 \psi(x)=
 \begin{cases}
-\ee^{ikx}+r \ee^{-ikx},& x<0,\\
+\ee^{\ii kx}+r \ee^{-\ii kx},& x<0,\\
 t \ee^{-\kappa x},& x>0.
 \end{cases}
 \]
@@ -301,11 +288,24 @@ t \ee^{-\kappa x},& x>0.
 \]
 解得
 \[
-r=\frac{k-\ii\kappa}{k+\ii\kappa}.
+r=\frac{k-\ii\kappa}{k+\ii\kappa},\qquad
+ t=\frac{2k}{k+\ii\kappa}.
 \]
 于是
 \ansmath{R=|r|^2=1.}
-这说明当粒子能量低于势阶高度时，不存在透射流，但右侧仍有指数衰减的穿透尾巴。
+这说明当粒子能量低于势阶高度时，不存在透射流，但右侧仍有指数衰减的穿透尾巴。阈值 $E=V_0$ 时，右侧有界解为常数，匹配得到 $r=1,t=2$，故仍有 $R=1,T=0$。
+
+\item 
+取连续反射相位 $\arg r=-2\arctan(\kappa/k)$。
+因 $\arctan\sqrt{(V_0-E)/E}=\arccos\sqrt{E/V_0}$，求导得
+\[
+\tau(E)=\frac{\hbar}{\sqrt{E(V_0-E)}}=\frac{2m}{\hbar k\kappa}>0.
+\]
+若波包能量宽度为 $\Delta E$，把反射相位近似为中心能量处的线性函数，至少要求
+$\Delta E\ll\min(E,V_0-E)$，并使该宽度内二阶及更高阶相位项可忽略。
+靠近 $0$ 或 $V_0$ 时上式发散，固定宽度波包不再满足这项线性近似，不能直接用单一延迟描述形变后的波包。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 

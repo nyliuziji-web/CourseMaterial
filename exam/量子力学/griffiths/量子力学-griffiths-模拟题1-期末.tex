@@ -1,0 +1,201 @@
+\heading{量子力学-griffiths-模拟题1-期末}
+
+\begin{question}
+氢原子的核视为固定，令 $A=e^2/(4\pi\epsilon_0)$、$a=\hbar^2/(mA)$，其中 $m$ 为电子质量、$-e$ 为电子电荷，$e>0$。
+以 $r$ 为电子到核的距离，$\theta,\phi$ 为球坐标的极角和方位角。主量子数为 $n$，轨道角量子数为 $\ell$，磁量子数记为 $m_\ell$；$R_{n\ell}$ 与 $Y_{\ell m_\ell}$ 分别为径向函数和球谐函数。在 $n=2$ 子空间使用
+$R_{20}=(2-r/a)\ee^{-r/(2a)}/(2\sqrt2a^{3/2})$、
+$R_{21}=r\ee^{-r/(2a)}/(2\sqrt6a^{5/2})$，
+$Y_{00}=1/\sqrt{4\pi}$、$Y_{10}=\sqrt{3/(4\pi)}\cos\theta$、
+$Y_{1,\pm1}=\mp\sqrt{3/(8\pi)}\sin\theta\ee^{\pm\ii\phi}$。
+\begin{enumerate}
+\item 对 $2p,m_\ell=0$ 态求 $\langle r\rangle$ 和 $\langle1/r\rangle$。
+\item 加入弱静电场 $\mathcal{E}\mathbf{e}_z$，扰动为 $e\mathcal{E} z$；在完整的四维 $n=2$ 空间求一阶矩阵及全部能移。
+\item 求获得正、负线性能移的归一化态与电偶极矩，说明为什么不可以分别对原 $2s$、$2p$ 态作非简并微扰。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 角积分为一。由 $|R_{21}|^2=r^2\ee^{-r/a}/(24a^5)$ 和
+$\int_0^\infty r^n\ee^{-r/a}\dd r=n!a^{n+1}$，得到
+$\langle r\rangle=5a$、$\langle1/r\rangle=1/(4a)$。
+\item 奇宇称 $z=r\cos\theta$ 使同宇称矩阵元为零，方位角积分只保留 $m_\ell=0$。
+唯一非零独立矩阵元为
+\[
+ \mel{2s}{z}{2p,0}=
+ \frac{1}{\sqrt3}\int_0^\infty r^3R_{20}R_{21}\dd r=-3a.
+\]
+在有序基 $(2s,2p_0,2p_1,2p_{-1})$ 中，
+\[
+ W=-3ea\mathcal{E}\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},
+ \qquad E^{(1)}=\pm3ea\mathcal{E},0,0.
+\]
+\item 对 $\mathcal{E}>0$，正能移态为 $(\ket{2s}-\ket{2p_0})/\sqrt2$，负能移态为加号组合。
+电子偶极为 $d_z=-ez$，故对应平均偶极分别为 $-3ea,+3ea$。
+原四态严格简并，扰动在其中有非零非对角元；若仅取原态对角平均值，会误把全部一阶分裂都判为零。
+弱场要求 $ea|\mathcal{E}|$ 小于与其他主量子数能级的间隔。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子在 $V(r)=A\ee^{-\mu r}/r$ 中散射，$\mu>0$ 为逆长度、$A$ 为实能量乘长度，入射波数为 $k>0$。
+散射振幅按 $\psi\sim\ee^{\ii kz}+f(\theta)\ee^{\ii kr}/r$ 定义。
+\begin{enumerate}
+\item 从一阶 Born 积分求 $f(\theta)$，保留 Fourier 归一化因子。
+\item 求微分截面与总截面，计算 $k\to0$ 极限的散射长度。
+\item 讨论 $\mu\to0$ 的固定非零散射角极限和总截面极限；给出低能 Born 近似的一个充分弱耦合条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 自由外向 Green 核给出
+$f_{\mathrm{B}}=-(m/(2\pi\hbar^2))\int\ee^{-\ii\mathbf{q}\cdot\mathbf{r}}V(r)\dd^3r$，
+其中动量转移波矢大小 $q=2k\sin(\theta/2)$。
+沿 $\mathbf{q}$ 作极轴，角积分为 $4\pi\sin(qr)/(qr)$，径向积分
+$\int_0^\infty\ee^{-\mu r}\sin(qr)\dd r=q/(\mu^2+q^2)$，所以
+$f_{\mathrm{B}}=-2mA/[\hbar^2(\mu^2+4k^2\sin^2(\theta/2))]$。
+\item $\dd\sigma/\dd\Omega=|f_{\mathrm{B}}|^2$。以 $u=\sin^2(\theta/2)$，$\dd\Omega=4\pi\dd u$，得
+\[
+ \sigma_{\mathrm{B}}=\frac{16\pi m^2A^2}{\hbar^4\mu^2(\mu^2+4k^2)},\qquad
+ a_{\mathrm{B}}=-\lim_{k\to0}f_{\mathrm{B}}=\frac{2mA}{\hbar^2\mu^2}.
+\]
+因此 $\sigma_{\mathrm{B}}(0)=4\pi a_{\mathrm{B}}^2$。
+\item 对固定 $\theta\ne0$，微分截面趋于
+$A^2/[16E^2\sin^4(\theta/2)]$，其中 $E=\hbar^2k^2/(2m)$。
+总截面却随 $\mu^{-2}$ 发散，原因是前向长程散射，不能交换角积分与屏蔽消失的极限。
+比较势的典型能量 $|A|\mu$ 与尺度 $1/\mu$ 的动能 $\hbar^2\mu^2/(2m)$，
+$2m|A|/(\hbar^2\mu)\ll1$ 是低能弱散射的充分条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{12\baselineskip}
+\begin{question}
+类氦离子有核电荷 $Ze$，其中 $Z>0$，$e>0$ 为元电荷（单位为 $\mathrm{C}$），两个电子质量均为 $m>0$。忽略核运动，记
+$A=e^2/(4\pi\epsilon_0)$、$a=\hbar^2/(mA)$、$E_H=mA^2/\hbar^2$。
+取空间试探态为两个相同轨道
+$u_\zeta(r)=(\zeta^3/(\pi a^3))^{1/2}\ee^{-\zeta r/a}$ 的乘积，$\zeta>0$。
+\begin{enumerate}
+\item 写出相容的归一化自旋态，求动能及核吸引能。
+\item 用球对称电荷密度的径向积分求电子排斥能并优化 $\zeta$。
+\item 对 $Z=2$ 给出总能量的变分上界和第一电离能的相应下界；说明该试探族对 $Z=1$ 未证明束缚并不意味着负氢离子不存在。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 空间态对称，故配自旋单态 $(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$。
+单电子有 $\langle1/r\rangle=\zeta/a$、$\langle p^2/(2m)\rangle=\zeta^2E_H/2$，
+两电子的动能与核吸引能之和为 $(\zeta^2-2Z\zeta)E_H$。
+\item 令 $b=\zeta/a$。第二个归一化球对称密度在距离 $r$ 处产生的 $1/r$ 核积分为
+\[
+ U(r)=\frac{1}{r}\int_0^r4b^3s^2\ee^{-2bs}\dd s
+       +\int_r^\infty4b^3s\ee^{-2bs}\dd s
+ =\frac{1-(1+br)\ee^{-2br}}{r}.
+\]
+再积分第一个密度得到
+$\langle1/r_{12}\rangle=\int_0^\infty4b^3r^2\ee^{-2br}U(r)\dd r=5b/8$。
+故 $E_{\mathrm{v}}/E_H=\zeta^2-(2Z-5/8)\zeta$，当 $Z>5/16$ 时最小值在
+$\zeta_*=Z-5/16$，为 $-(Z-5/16)^2E_H$。
+当 $0<Z\le5/16$ 时，下确界 $0$ 仅在 $\zeta\to0^+$ 时逼近，不在该试探族中取得。
+\item $Z=2$ 时 $E_0\le-729E_H/256$；单电子离子能量精确为 $-2E_H$，所以
+$I=-2E_H-E_0\ge217E_H/256$。
+$Z=1$ 时此试探能量为 $-121E_H/256$，高于分离阈值 $-E_H/2$，因而该族没有给出束缚的证据。
+试探能量只是上界，高于分离阈值不能排除真实基态位于阈值以下。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\clearpage\fi
+\begin{question}
+两个无自旋全同费米子在无限深阱 $0<x<L$ 中，质量为 $m>0$。
+单粒子基为 $u_n(x)=\sqrt{2/L}\sin(n\pi x/L)$。
+\begin{enumerate}
+\item 写出基态、能量和一体粒子数密度，核对密度的归一化。
+\item 求 $\langle(x_1-x_2)^2\rangle$，并与一个可分辨粒子占 $u_1$、另一个占 $u_2$ 的乘积态比较。
+\item 对 $0<\eta\ll L$，求 $P(|x_1-x_2|<\eta)$ 的领先阶系数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 基态为 $\Psi=[u_1(x_1)u_2(x_2)-u_2(x_1)u_1(x_2)]/\sqrt2$，
+能量 $5\pi^2\hbar^2/(2mL^2)$。积分掉一个粒子并乘二得
+$\rho(x)=|u_1|^2+|u_2|^2$，因此 $\int_0^L\rho\dd x=2$。
+\item 正弦积分给出 $\langle x\rangle_n=L/2$、
+$\langle x^2\rangle_n=L^2[1/3-1/(2n^2\pi^2)]$、
+$\mel{u_1}{x}{u_2}=-16L/(9\pi^2)$。
+展开行列式后 $\langle x_1x_2\rangle=L^2/4-|\mel{1}{x}{2}|^2$，所以
+\[
+ \langle(x_1-x_2)^2\rangle_{\mathrm{F}}=L^2\left(\frac{1}{6}-\frac{5}{8\pi^2}+\frac{512}{81\pi^4}\right).
+\]
+可分辨乘积态缺少最后一项，费米反对称性增大平均平方距离。
+\item 令 $x_2=x+s$。小 $s$ 时
+$\Psi(x,x+s)=s[u_1u_2'-u_2u_1']/\sqrt2+O(s^2)$，
+括号为 $-4\pi\sin^3(\pi x/L)/L^2$。
+因此
+\[
+ P=\frac{\eta^3}{3}\int_0^L(u_1u_2'-u_2u_1')^2\dd x+o(\eta^3)
+ =\frac{5\pi^2}{3}\left(\frac{\eta}{L}\right)^3+o((\eta/L)^3),
+\]
+其中用到 $\int_0^L\sin^6(\pi x/L)\dd x=5L/16$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{12\baselineskip}\fi
+\begin{question}
+一个二能级系统在 $0<t<T$ 具有
+\[
+ H(t)=\frac{\hbar\omega_0}{2}\sigma_z+
+ \frac{\hbar\Omega}{2}(\sigma_x\cos\nu t+\sigma_y\sin\nu t),
+\]
+其中 $\omega_0,\Omega,\nu>0$，$\sigma_a$ 为二维泡利矩阵；初态是 $\sigma_z=-1$ 态。脉冲之后仅保留第一项。
+\begin{enumerate}
+\item 用绕 $z$ 轴的旋转变换严格化为定常二能级问题。
+\item 求激发概率，给出完全反转的全部条件。
+\item 展开到驱动强度 $\Omega$ 的最低非零阶，与相互作用绘景的一阶振幅积分比较，说明其失效条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $U_r=\exp(-\ii\nu t\sigma_z/2)$、$\ket{\psi}=U_r\ket{\chi}$。
+直接计算 $U_r^\dagger HU_r-\ii\hbar U_r^\dagger\dot U_r$，得到
+$H_r=\hbar[(\omega_0-\nu)\sigma_z+\Omega\sigma_x]/2$。
+\item 令 $\delta=\omega_0-\nu$、$\Omega_R=\sqrt{\delta^2+\Omega^2}$。
+因 $(\delta\sigma_z+\Omega\sigma_x)^2=\Omega_R^2I_2$，指数求和得到
+$P_\uparrow(T)=\Omega^2\sin^2(\Omega_RT/2)/\Omega_R^2$。
+完全反转要求 $\delta=0$ 且 $\Omega T=(2n+1)\pi$，$n$ 为非负整数。
+\item 一阶相互作用振幅为
+$c_\uparrow^{(1)}=-\ii\Omega\int_0^T\ee^{\ii\delta t}\dd t/2$，
+故 $P^{(2)}=\Omega^2\sin^2(\delta T/2)/\delta^2$。
+$\delta=0$ 时取极限为 $\Omega^2T^2/4$，与精确式展开相同。
+共振时要求 $\Omega T\ll1$，不适用于完整反转脉冲。
+在 $|\delta|\gg\Omega$ 时，振幅展开的小参数为 $\Omega/|\delta|$；又因
+$\Omega_R=|\delta|+\Omega^2/(2|\delta|)+O(\Omega^4/|\delta|^3)$，
+若要在整个脉冲内忽略频率修正，还需 $\Omega^2T/|\delta|\ll1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+角动量 $\mathbf{J}$ 的量子数为 $j$，$J_z\ket{j,m}=\hbar m\ket{j,m}$，$m=-j,\ldots,j$。
+系统哈密顿算符为 $H=-\omega_B\mathbf{n}\cdot\mathbf{J}$，$\omega_B>0$，单位矢量
+$\mathbf{n}=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$ 的极角 $0<\theta<\pi$ 固定，$\phi$ 从 $0$ 缓慢增加到 $2\pi$。
+\begin{enumerate}
+\item 构造瞬时本征态及能量，给出沿闭合路径周期的规范。
+\item 直接积分联络求第 $m$ 支的 Berry 相位，并与立体角联系。
+\item 若 $\phi=\omega t$，由相邻磁量子数的导数耦合写出定量绝热条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 旋转算符 $R=\ee^{-\ii\phi J_z/\hbar}\ee^{-\ii\theta J_y/\hbar}$ 满足
+$RJ_zR^\dagger=\mathbf{n}\cdot\mathbf{J}$，所以能量为 $E_m=-\hbar\omega_Bm$。
+取 $\ket{u_m}=\ee^{\ii m\phi}R\ket{j,m}$；因 $\ee^{-2\pi\ii J_z/\hbar}=(-1)^{2j}I$ 且 $m-j$ 为整数，该态在 $\phi=2\pi$ 返回同一向量。
+\item 由 $\mel{j,m}{R^\dagger J_zR}{j,m}=\hbar m\cos\theta$，
+$\ii\braket{u_m}{\partial_\phi u_m}=-m+m\cos\theta$，故
+$\gamma_m=-m\Omega\pmod{2\pi}$，其中 $\Omega=2\pi(1-\cos\theta)$ 为该定向路径围成的立体角。
+\item 旋转后的 $J_z$ 含横向分量 $-J_x\sin\theta$，而
+$\mel{j,m\pm1}{J_x}{j,m}=\hbar\sqrt{j(j+1)-m(m\pm1)}/2$。
+相邻能隙为 $\hbar\omega_B$，所以应满足
+\[
+ \frac{\omega\sin\theta}{2\omega_B}
+ \sqrt{j(j+1)-m(m\pm1)}\ll1
+\]
+对所有存在的相邻支都成立。极端 $m$ 只需保留一个非零邻接矩阵元。
+\end{enumerate}
+\end{solution}
+\end{question}

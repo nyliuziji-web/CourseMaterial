@@ -1,0 +1,180 @@
+\heading{等离子体物理-lc-模拟题3-期末}
+
+\begin{question}
+平面无碰撞静电鞘层中，电子等温 $T_e>0$，密度 $n_e=n_0\ee^{e\phi/(\kB T_e)}$；冷单价离子从准中性区以速度 $u_0>0$ 流向负电势壁面，入口 $\phi=0$、密度 $n_0$。忽略离子碰撞与压强，令 $\psi=-e\phi/(\kB T_e)\geq0$、$c_s=\sqrt{\kB T_e/m_i}$、$M=u_0/c_s$、$\lambda_{\mathrm{D}}^2=\epsilon_0\kB T_e/(n_0e^2)$。
+$e>0$ 为元电荷，$m_i$ 为离子质量。
+\begin{enumerate}
+\item 由离子能量与连续性求 $u_i(\psi),n_i(\psi)$。
+\item 将泊松方程积分一次，取准中性端 $\psi,\psi'\to0$，得到电势的一阶积分。
+\item 从小 $\psi$ 展开推导玻姆入口条件，单独讨论等号与严格超声速两种情况。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 能量守恒 $m_iu_i^2/2+e\phi=m_iu_0^2/2$，故 $u_i=u_0\sqrt{1+2\psi/M^2}$，取朝壁正流速分支。连续性 $n_iu_i=n_0u_0$ 给 $n_i/n_0=(1+2\psi/M^2)^{-1/2}$，电子则为 $n_e/n_0=\ee^{-\psi}$。
+\item 由 $\phi''=-e(n_i-n_e)/\epsilon_0$，得到 $\lambda_{\mathrm{D}}^2\psi''=(1+2\psi/M^2)^{-1/2}-\ee^{-\psi}$。乘 $\psi'$ 并从零势端积分，
+\[
+\frac{\lambda_{\mathrm{D}}^2}{2}(\psi')^2
+=M^2\left(\sqrt{1+2\psi/M^2}-1\right)+\ee^{-\psi}-1.
+\]
+积分常数由零势、零电场条件确定；右端须非负才能有实电场。
+\item 展开右端为
+\[
+\frac{1}{2}(1-M^{-2})\psi^2+\frac{1}{6}(3M^{-4}-1)\psi^3+O(\psi^4).
+\]
+若 $M<1$，充分小的正 $\psi$ 使右端为负，不能连续进入电子排斥鞘层，因此 $u_0\geq c_s$。取 $x$ 朝壁增大，单调分支为 $\psi'>0$。当 $M>1$ 时，
+\[
+\frac{\psi'}{\psi}\sim\frac{\sqrt{1-M^{-2}}}{\lambda_{\mathrm{D}}},\qquad
+\psi\sim C\exp\!\left(\frac{x\sqrt{1-M^{-2}}}{\lambda_{\mathrm{D}}}\right)
+\quad(x\to-\infty),
+\]
+其中 $C>0$ 由接合位置确定。$M=1$ 时二次项消失，一阶积分给出
+\[
+\psi'\sim\frac{\sqrt{2/3}}{\lambda_{\mathrm{D}}}\psi^{3/2},\qquad
+\psi^{-1/2}\sim\frac{x_*-x}{\sqrt6\lambda_{\mathrm{D}}},\qquad
+\psi\sim\frac{6\lambda_{\mathrm{D}}^2}{(x_*-x)^2}.
+\]
+这里 $x_*$ 是渐近式的平移常数；小势端仍为 $x\to-\infty$，但改为代数衰减，不能套用有限的指数尺度。若在有限位置同时严格指定 $\psi=\psi'=0$，泊松方程的唯一解为零势；非平凡鞘层的零场入口应理解为上游渐近条件。玻姆条件是该模型的必要入口条件，完整解还须匹配壁电势与预鞘。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无磁冷等离子体的电子密度随 $x$ 缓慢变化，在电磁截止附近取 $n_e(x)=n_c(1+x/L)$，$L>0$，$n_c=\epsilon_0m_e\omega^2/e^2$，驱动角频率 $\omega>0$ 固定。取 $\omega L/c\gg1$，密度的线性近似用于 $|x|\ll L$。忽略碰撞，横向场 $E_y(x)\ee^{-\ii\omega t}$ 满足
+$E_y''+[\omega^2-\omega_p(x)^2]E_y/c^2=0$。
+从 $x<0$ 入射，$x>0$ 要求衰减。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 求截止层尺度并把方程化为无量纲艾里方程，定义所选解。
+\item 给出截止两侧的远离转向点渐近式，指出缓变波数近似（WKB）的振幅在哪失效。
+\item 分解传播侧的入射、反射波，求反射率和相对于所定义积分相位的反射相移。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\omega_p^2=\omega^2(1+x/L)$，方程为 $E_y''-xE_y/\ell^3=0$，$\ell=(c^2L/\omega^2)^{1/3}$。令 $s=x/\ell$，得到 $\dd^2E_y/\dd s^2-sE_y=0$。取在正实轴衰减的解，按振荡积分
+\[
+\Ai(s)=\frac{1}{\pi}\int_0^\infty\cos(t^3/3+st)\dd t
+\]
+归一化，则 $E_y=C\Ai(x/\ell)$，$C$ 由入射幅值决定。
+\item 对 $s\gg1$，在 $\Ai(s)$ 的复鞍点 $t=\ii\sqrt{s}$ 作陡降展开，在 $\Ai(-s)$ 的实驻点 $t=\sqrt{s}$ 作驻相展开，得到
+\[
+\Ai(s)\sim\frac{\ee^{-2s^{3/2}/3}}{2\sqrt\pi s^{1/4}},\qquad
+\Ai(-s)\sim\frac{\sin(2s^{3/2}/3+\pi/4)}{\sqrt\pi s^{1/4}}.
+\]
+由 $\ell/L=(c/\omega L)^{2/3}\ll1$，存在 $\ell\ll|x|\ll L$ 的匹配区间。$x>0$ 一侧指数衰减；$x<0$ 令 $s=-x/\ell>0$，波数 $k(x)=\sqrt{-x/\ell^3}$，积分相位 $\Theta(x)=\int_x^0k(x')\dd x'=2s^{3/2}/3$。渐近场为 $C\sin[\Theta+\pi/4]/(\sqrt\pi s^{1/4})$。通常 WKB 幅值正比于 $k^{-1/2}$，在 $x\to0^-$ 发散，而艾里解在转向点 $x=0$ 有限；转向层应使用该统一解。
+\item 由于 $\Theta'=-k$，$\ee^{-\ii\Theta}$ 是朝 $+x$ 入射，$\ee^{\ii\Theta}$ 为反射。展开正弦，反射系数与入射系数之比为
+\[
+r=\frac{\ee^{\ii\pi/4}/(2\ii)}{-\ee^{-\ii\pi/4}/(2\ii)}=-\ii.
+\]
+所以反射率 $|r|^2=1$，相对于该积分相位的反射相移为 $-\pi/2$。无碰撞且右侧无传播能流，能量全部返回；衰减场存在不等于有平均透射功率。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维稳态磁重联层半长为 $L$、半厚为 $\delta\ll L$。上游反向磁场大小 $B_0$、密度 $\rho_0$，入流速度 $v_{\mathrm{in}}$，沿层出流速度 $v_{\mathrm{out}}$。电阻率 $\eta>0$ 常数，$D_m=\eta/\mu_0$，忽略压缩、黏性和导向场；出流压力差不阻止磁张力加速。只要求尺度关系，不固定数量级为一的几何系数。
+
+\begin{enumerate}
+\item 由质量连续、欧姆定律和磁张力能量尺度求 $\delta/L$ 与 $v_{\mathrm{in}}/v_A$，$v_A=B_0/\sqrt{\mu_0\rho_0}$。
+\item 定义伦德奎斯特数，给出模型的长薄层条件和重联时间尺度。
+\item 写出磁能、动能、内能间的局域交换方式，解释为何不能把全部进入的坡印廷流既计为焦耳热又另计为出流动能。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 不可压缩连续性给 $v_{\mathrm{in}}L\sim v_{\mathrm{out}}\delta$。稳态切向电场在理想上游与电阻层一致，$E\sim v_{\mathrm{in}}B_0\sim\eta J$，而 $J\sim B_0/(\mu_0\delta)$，所以 $v_{\mathrm{in}}\sim D_m/\delta$。磁张力释放的单位质量能量为 $B_0^2/(\mu_0\rho_0)$ 量级，故 $v_{\mathrm{out}}\sim v_A$。联立得 $\delta^2\sim D_mL/v_A$，$v_{\mathrm{in}}\sim\sqrt{D_mv_A/L}$。
+\item 定义 $S=Lv_A/D_m=\mu_0Lv_A/\eta$，则 $\delta/L\sim S^{-1/2}$、$v_{\mathrm{in}}/v_A\sim S^{-1/2}$。长薄层要求 $S\gg1$，跨尺度 $L$ 的重联时间 $\tau_{\mathrm{rec}}\sim L/v_{\mathrm{in}}\sim(L/v_A)\sqrt S$。它比阿尔芬时间慢，但比纯扩散时间 $L^2/D_m=(L/v_A)S$ 快。
+\item 令 $u_B=B^2/(2\mu_0)$、$K=\rho_0v^2/2$、$u$ 分别为磁能、动能和内能密度，$p$ 为流体压强。在磁流体近似下忽略电场能，坡印廷流为 $\mathbf{S}=\mathbf{E}\times\mathbf{B}/\mu_0$。由 $\mathbf{E}+\mathbf{v}\times\mathbf{B}=\eta\mathbf{J}$，
+\[
+\mathbf{J}\cdot\mathbf{E}=\eta J^2+\mathbf{v}\cdot(\mathbf{J}\times\mathbf{B}).
+\]
+忽略热传导，三个局域收支式为
+\begin{align*}
+\partial_tu_B+\nabla\cdot\mathbf{S}
+ &=-\eta J^2-\mathbf{v}\cdot(\mathbf{J}\times\mathbf{B}),\\
+\partial_tK+\nabla\cdot[(K+p)\mathbf{v}]
+ &=\mathbf{v}\cdot(\mathbf{J}\times\mathbf{B})+p\nabla\cdot\mathbf{v},\\
+\partial_tu+\nabla\cdot(u\mathbf{v})
+ &=\eta J^2-p\nabla\cdot\mathbf{v}.
+\end{align*}
+本题 $\nabla\cdot\mathbf{v}=0$，压强仍可通过边界通量传递机械能。相加后内部交换项相消，得到
+\[
+\partial_t(u_B+K+u)+\nabla\cdot\bigl[\mathbf{S}+(K+u+p)\mathbf{v}\bigr]=0.
+\]
+因此焦耳热和洛伦兹力功分别是磁能流失的两个去向；稳态入流磁能须与出流的磁能、动能和焓通量合并核算，尺度估算本身不确定各部分的精确比例。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一束稀薄冷电子沿 $x$ 方向以速度 $V_b>0$ 注入冷背景电子等离子体。背景密度为 $n_0$，束密度 $n_b=\alpha n_0$，$0<\alpha\ll1$；固定离子保持电中性，平衡束电流由外部回路补偿。只考虑纵向静电扰动。记 $\omega_p^2=n_0e^2/(\epsilon_0m_e)$。
+$e>0$ 为元电荷。扰动取 $\exp[\ii(kx-\omega t)]$，物理场取实部。
+\begin{enumerate}
+\item 由两电子流的响应求色散关系，并指出三种平衡组分各承担何种作用。
+\item 取共振波数 $kV_b=\omega_p$，在 $\omega_p$ 附近写 $\omega=\omega_p+\delta\omega$，求 $\alpha$ 最低非零阶的三个近共振根和增长率。
+\item 给出冷束近似的速度展宽限制，并解释不稳定性的自由能来源与线性解停止适用的原因。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 $j=0,b$ 标记背景流和束流，$V_0=0$、$V_b>0$，平衡密度分别为 $n_{j0}=n_0,n_b$。令扰动为 $\delta n_j,\delta u_j,E_1\propto\ee^{\ii(kx-\omega t)}$，线性连续性与动量方程为
+\[
+-\ii(\omega-kV_j)\delta n_j+\ii k n_{j0}\delta u_j=0,
+\qquad
+-\ii m_e(\omega-kV_j)\delta u_j=-eE_1.
+\]
+于是
+\[
+\delta u_j=-\frac{\ii eE_1}{m_e(\omega-kV_j)},\qquad
+\delta n_j=-\frac{\ii k n_{j0}eE_1}{m_e(\omega-kV_j)^2}.
+\]
+代入泊松方程 $\ii kE_1=-e(\delta n_0+\delta n_b)/\epsilon_0$，约去非零扰动幅值，得到
+\[
+1-\frac{\omega_p^2}{\omega^2}-\frac{\alpha\omega_p^2}{(\omega-kV_b)^2}=0.
+\]
+背景电子提供朗缪尔恢复力，束电子提供共振响应；离子固定，补偿平衡电流的外部回路不参与纵向扰动。
+\item 共振处分母 $\omega-kV_b=\delta\omega$。用 $1-\omega_p^2/(\omega_p+\delta\omega)^2\simeq2\delta\omega/\omega_p$，得到 $(\delta\omega)^3=\alpha\omega_p^3/2$。令 $d=\omega_p(\alpha/2)^{1/3}$，三个根为
+\[
+\delta\omega=d,\qquad\delta\omega=-\frac{d}{2}\pm\ii\frac{\sqrt3d}{2}.
+\]
+正虚部根增长，$\gamma=(\sqrt3/2)\omega_p(\alpha/2)^{1/3}$。因 $\alpha\ll1$，$|\delta\omega|\ll\omega_p$ 与所用展开自洽；其它远离共振根未被此局部展开描述。
+\item 束速度展宽 $\Delta v_b$ 引起的频率展宽为 $k\Delta v_b$，冷束共振增长要求它远小于 $\gamma$；背景热速度也需远小于相速度 $\omega_p/k\simeq V_b$，以减弱背景朗道阻尼。自由能来自有方向的束流动能，增长最终改变分布、陷获共振粒子或耗尽束能；这些效应与外部补给决定饱和，线性指数解不能无限外推。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+垂直传播的静电电子流体中，离子固定，电子动量损失频率为 $\nu>0$，有符号增长率 $s$ 的特征式为
+$s[(s+\nu)^2+\Omega_e^2]+A(s+\nu)=0$，
+$A=\omega_{pe}^2+k^2c_e^2>0$，$\Omega_e=eB_0/m_e\geq0$，$c_e$ 为给定压强闭合的速度参数，$k>0$。定义 $\omega_0=\sqrt{A+\Omega_e^2}$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 以 $\lambda=s/\omega_0$、$h=\nu/\omega_0$、$b=\Omega_e^2/\omega_0^2$ 无量纲化，并证明对 $h>0,0\leq b<1$ 全部根稳定。
+\item 求弱碰撞的三条根至一阶，以及固定 $0<b<1$、强碰撞时的一个慢根和两个快根的主阶行为。
+\item 对 $b=0.04$ 计算 $0.01\leq h\leq8$ 的全部根并作图；用 $b=0$ 的精确因式分解验证程序，说明为何不能把最弱阻尼的一条根默认为振荡波。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 除以 $\omega_0^3$，得到
+\[
+P(\lambda)=\lambda^3+2h\lambda^2+(1+h^2)\lambda+h(1-b)=0.
+\]
+三次劳斯条件的首列为 $1,2h,[2h(1+h^2)-h(1-b)]/(2h),h(1-b)$，全部正，因为中间分子为 $h(1+b+2h^2)>0$。因此没有右半平面或虚轴根，三模态均衰减。
+\item $h=0$ 的根为 $0,\pm\ii$。设 $\lambda=\lambda_0+ah+O(h^2)$，由 $P(\lambda,h)=0$ 得
+\[
+a=-\left.\frac{\partial_hP}{\partial_\lambda P}\right|_{(\lambda_0,0)}
+  =-\frac{2\lambda_0^2+1-b}{3\lambda_0^2+1}.
+\]
+分别代入三个无碰撞根，得到
+\[
+\lambda_{\mathrm{slow}}=-(1-b)h+O(h^2),\qquad
+\lambda_\pm=\pm\ii-\frac{1+b}{2}h+O(h^2).
+\]
+强碰撞时在因式分解式 $\lambda[(\lambda+h)^2+b]+(1-b)(\lambda+h)=0$ 中求平衡：慢根 $\lambda\simeq-(1-b)/h$，快根令 $\lambda=-h+\delta$，主阶要求 $\delta^2+b=0$，所以 $\lambda\simeq-h\pm\ii\sqrt b$。强碰撞并不必然使全部快根成为实数。
+\item 配套程序求多项式全部根，并以独立三阶动力学矩阵的本征值核对。$b=0$ 时
+\[
+P=(\lambda+h)(\lambda^2+h\lambda+1),
+\]
+所以一根 $-h$，另两根 $(-h\pm\sqrt{h^2-4})/2$，为计算的精确参照。$b=0.04$ 的全部实部、虚部见图；三根全实的区间约为 $1.92<h<2.61$；区间外有一实根及一对共轭根，边界为重根。
+\pyfig[0.98\linewidth]{exam/等离子体物理/lc/figures/等离子体物理-lc-模拟题3-期末-fig01.pdf}{碰撞静电流体三根的实部和虚部。$h=\nu/\omega_0$、$\lambda=s/\omega_0$、$b=0.04$。}
+慢根在强碰撞区的衰减率最小，但虚部为零，代表密度弛豫而非传播波；应同时检查频率与特征向量。
+\end{enumerate}
+\end{solution}
+\end{question}

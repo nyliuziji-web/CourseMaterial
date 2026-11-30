@@ -1,320 +1,166 @@
-﻿\heading{实验物理中的统计方法-第10章 特征函数}
-
+\heading{第10章-特征函数}
 
 \begin{question}
-证明高斯分布
-
+设 $X\sim\N(\mu,\sigma^2)$，$\sigma>0$。证明其特征函数为
 \[
-f(x;\mu,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left[-\frac{(x-\mu)^2}{2\sigma^2}\right]
-\]
-
-的特征函数为
-
-\[
-\phi(k)=\exp\left(i\mu k-\frac12\sigma^2k^2\right).
+\phi(k)=\exp\left(\ii\mu k-\frac12\sigma^2k^2\right).
 \]
 \begin{solution}
-设
-
+记 \(\psi(k)=\E[\ee^{\ii k(X-\mu)}]\)。对高斯密度有
+\(f'(x)=-(x-\mu)f(x)/\sigma^2\)，因此分部积分给出
 \[
-f(x;\mu,\sigma^2)=\frac{1}{\sqrt{2\pi}\sigma}\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right].
+\psi'(k)=\ii\int(x-\mu)\ee^{\ii k(x-\mu)}f(x)\dd x
+=-\ii\sigma^2\int \ee^{\ii k(x-\mu)}f^{\prime}(x)\dd{x}
+=-\sigma^2k\psi(k).
 \]
-
-则
-
+边界项因高斯衰减为零。由 \(\psi(0)=1\)，得
 \[
-\phi(k)=\int_{-\infty}^{\infty} \ee^{\ii kx} f(x;\mu,\sigma^2)\,\dd{x}.
-\]
-
-把指数配方：
-
-\[
-\ii kx-\frac{(x-\mu)^2}{2\sigma^2}
-=
--\frac{(x-\mu-\ii\sigma^2 k)^2}{2\sigma^2}+\ii k\mu-\frac12\sigma^2k^2.
-\]
-
-因此高斯积分部分仍为 1，得到
-
-\[
-\phi(k)=\exp\!\left(\ii k\mu-\frac12\sigma^2k^2\right).
+\phi(k)=\ee^{\ii\mu k}\psi(k)=\exp(\ii\mu k-\sigma^2k^2/2).
 \]
 \end{solution}
 \end{question}
 
 
 \begin{question}
-证明指数分布
-
+设 $X$ 服从均值为 $\xi>0$ 的指数分布。证明其特征函数为
 \[
-f(x;\xi)=\frac1\xi \ee^{-x/\xi}
-\]
-
-的特征函数为
-
-\[
-\phi(k)=\frac{1}{1-ik\xi}.
+\phi(k)=\frac{1}{1-\ii k\xi}.
 \]
 \begin{solution}
-设
-
+因 $\xi>0$，$\Re(1/\xi-\ii k)=1/\xi>0$，故
 \[
-f(x;\xi)=\frac1{\xi}\ee^{-x/\xi},\qquad x\ge 0.
-\]
-
-则
-
-\[
-\phi(k)=\int_0^\infty \ee^{\ii kx}\frac1{\xi}\ee^{-x/\xi}\,\dd{x}
-=\frac1{\xi}\int_0^\infty \ee^{-x(1/\xi-\ii k)}\,\dd{x}.
-\]
-
-只要 \(\Re(1/\xi-\ii k)=1/\xi>0\)，积分收敛，故
-
-\[
-\phi(k)=\frac1{\xi}\cdot \frac1{1/\xi-\ii k}
-=\frac1{1-\ii k\xi}.
+\phi(k)=\frac{1}{\xi}\int_0^\infty\ee^{-(1/\xi-\ii k)x}\dd x
+=\frac{1/\xi}{1/\xi-\ii k}
+=\frac{1}{1-\ii k\xi}.
 \]
 \end{solution}
 \end{question}
 
 
 \begin{question}
-证明自由度为 \(n\) 的 \(\chi^2\) 分布
-
+设 $Z\sim\chi_n^2$，$n>0$。证明其特征函数为
 \[
-f(z;n)=\frac{1}{2^{n/2}\Gamma(n/2)}z^{n/2-1}\ee^{-z/2}
-\]
-
-的特征函数为
-
-\[
-\phi(k)=(1-2ik)^{-n/2}.
-\]
-
-提示：证明中需要用到伽马函数，定义为
-
-\[
-\Gamma(x)=\int_0^\infty \ee^{-t}t^{x-1}\,dt.
+\phi(k)=(1-2\ii k)^{-n/2}.
 \]
 \begin{solution}
-若 \(Z\sim \chi^2_n\)，其密度为
-
+令 $a=n/2>0$，并记
 \[
-f(z;n)=\frac{1}{2^{n/2}\Gamma(n/2)}z^{n/2-1}\ee^{-z/2},\qquad z>0.
+I(k)=\int_0^\infty z^{a-1}\ee^{-(1/2-\ii k)z}\dd z,
+\qquad \phi(k)=\frac{I(k)}{2^a\Gamma(a)}.
 \]
-
-则
-
+实数 $k$ 下，指数的绝对值为 $\ee^{-z/2}$，故可对 $k$ 求导。
+对 $z^a\ee^{-(1/2-\ii k)z}$ 作分部积分，两个端点都为零，得到
 \[
-\phi(k)=\frac{1}{2^{n/2}\Gamma(n/2)}
-\int_0^\infty z^{n/2-1}\ee^{-z(1/2-\ii k)}\,\dd{z}.
+0=aI(k)-(1/2-\ii k)\int_0^\infty z^a\ee^{-(1/2-\ii k)z}\dd z.
 \]
-
-利用伽马积分 \[
-\int_0^\infty z^{a-1}\ee^{-bz}\,\dd{z}=\frac{\Gamma(a)}{b^a},
-\] 得
-
+于是
 \[
-\phi(k)=\frac{1}{2^{n/2}}\frac{1}{(1/2-\ii k)^{n/2}}
-=(1-2\ii k)^{-n/2}.
+\phi'(k)=\frac{\ii a}{1/2-\ii k}\phi(k)
+=\frac{2\ii a}{1-2\ii k}\phi(k).
 \]
-
-故
-
+由伽马函数定义和实变量换元 $z=2t$，$\phi(0)=1$。
+解这个一阶微分方程，得到
 \[
-\phi_{\chi^2_n}(k)=(1-2\ii k)^{-n/2}.
+\phi(k)=\exp[-a\log(1-2\ii k)]=(1-2\ii k)^{-n/2}.
 \]
+复对数沿 $\Re(1-2\ii k)=1>0$ 连续选取，并在 $k=0$ 取零，因而分支唯一确定。
 \end{solution}
 \end{question}
 
 
 \begin{question}
-假定随机变量 \(x_1,\ldots,x_n\) 相互独立，且都服从均值为 \(\mu\)、方差为
-\(\sigma^2\) 的高斯分布。第 5 章和第 6 章给出，可以用样本均值
-
-\[
-\bar x=\frac1n\sum_{i=1}^{n}x_i
-\]
-
-作为均值 \(\mu\) 的估计量。
-
+设 $X_1,\ldots,X_n$ 独立且均服从 $\N(\mu,\sigma^2)$，$n\ge1$、$\sigma>0$，记 $\bar X=n^{-1}\sum_iX_i$。
 \begin{enumerate}
-\item 求样本均值的特征函数。
-
-\item 利用特征函数证明 \(\bar x\) 服从高斯分布，并求其均值和方差。
+\item 求 $\bar X$ 的特征函数。
+\item 利用特征函数证明 $\bar X$ 服从正态分布，并求其均值和方差。
 \end{enumerate}
 \begin{solution}
-设 \(x_1,\dots,x_n\) 独立同分布，且
-
+\begin{enumerate}
+\item 记 $\phi_Z(k)=\E[\ee^{\ii kZ}]$ 为任一实随机变量 $Z$ 的特征函数。对 $X_j$ 的高斯积分给出 $\phi_{X_j}(k)=\exp(\ii\mu k-\sigma^2k^2/2)$；由独立性及缩放关系，
 \[
-x_i\sim N(\mu,\sigma^2),\qquad \bar x=\frac1n\sum_{i=1}^n x_i.
+\phi_{\bar X}(k)=\prod_{j=1}^n\phi_{X_j}(k/n)
+=\left[\exp\!\left(\ii\mu k/n-\frac{\sigma^2k^2}{2n^2}\right)\right]^n
+=\exp\!\left(\ii\mu k-\frac{\sigma^2k^2}{2n}\right).
 \]
-
-由独立性，
-
-\[
-\phi_{\bar x}(k)
-=\operatorname{E}\!\left[\exp\!\left(\ii k\frac1n\sum_i x_i\right)\right]
-=\prod_{i=1}^n \phi_{x_i}(k/n).
-\]
-
-代入 10.1 的结果：
-
-\[
-\phi_{\bar x}(k)
-=\left[\exp\!\left(\ii\mu\frac{k}{n}-\frac12\sigma^2\frac{k^2}{n^2}\right)\right]^n
-=\exp\!\left(\ii k\mu-\frac12\frac{\sigma^2}{n}k^2\right).
-\]
-
-这正是高斯分布 \(N(\mu,\sigma^2/n)\) 的特征函数，所以
-
-\[
-\bar x\sim N\!\left(\mu,\frac{\sigma^2}{n}\right).
-\]
+\item 上式是 \(\N(\mu,\sigma^2/n)\) 的特征函数。由特征函数唯一性，
+\(\bar X\sim \N(\mu,\sigma^2/n)\)，故均值为 \(\mu\)、方差为 \(\sigma^2/n\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 
 \begin{question}
-利用特征函数证明高斯分布的前 4 阶代数矩为
+设 $X\sim \N(\mu,\sigma^2)$、$\sigma^2>0$。利用特征函数证明其前 4 阶代数矩为
 
 \[
 \begin{split}
-\operatorname{E}[x]&=\mu,\\
-\operatorname{E}[x^2]&=\mu^2+\sigma^2,\\
-\operatorname{E}[x^3]&=\mu^3+3\mu\sigma^2,\\
-\operatorname{E}[x^4]&=3(\mu^2+\sigma^2)^2-2\mu^4.
+\E[X]&=\mu,\\
+\E[X^2]&=\mu^2+\sigma^2,\\
+\E[X^3]&=\mu^3+3\mu\sigma^2,\\
+\E[X^4]&=3(\mu^2+\sigma^2)^2-2\mu^4.
 \end{split}
 \]
 \begin{solution}
-由
-
+定义 $\phi(k)=\E[\ee^{\ii kX}]$，$k$ 为实共轭变量，令 \(u=\ii k\)，将特征函数展开为
 \[
-\phi(k)=\exp\!\left(\ii k\mu-\frac12\sigma^2k^2\right)
+\begin{aligned}
+\phi(k)&=\exp(\mu u+\sigma^2u^2/2)\\
+&=1+\mu u+\frac{\mu^2+\sigma^2}{2!}u^2
++\frac{\mu^3+3\mu\sigma^2}{3!}u^3
++\frac{\mu^4+6\mu^2\sigma^2+3\sigma^4}{4!}u^4+O(u^5).
+\end{aligned}
 \]
-
-在 \(k=0\) 展开，或者直接使用 \[
-\operatorname{E}[X^m]=\left.\frac{1}{\ii^m}\frac{d^m\phi}{dk^m}\right|_{k=0},
-\] 可得
-
+与 $\phi(k)=\sum_m\E[X^m]u^m/m!$ 比较系数，即得前三阶矩及
 \[
-\operatorname{E}[X]=\mu,
-\] \[
-\operatorname{E}[X^2]=\mu^2+\sigma^2,
-\] \[
-\operatorname{E}[X^3]=\mu^3+3\mu\sigma^2,
-\] \[
-\operatorname{E}[X^4]=\mu^4+6\mu^2\sigma^2+3\sigma^4
+\E[X^4]=\mu^4+6\mu^2\sigma^2+3\sigma^4
 =3(\mu^2+\sigma^2)^2-2\mu^4.
 \]
-
-故书上给出的结果成立。
 \end{solution}
 \end{question}
 
 
 \begin{question}
+设自由度 $n>0$。
 \begin{enumerate}
 \item 利用特征函数证明自由度为 \(n\) 的 \(\chi^2\) 分布的均值和方差分别为
 \(n\) 和 \(2n\)。
 
-\item 假设 \(z\) 服从自由度为 \(n\) 的 \(\chi^2\) 分布。证明：在大 \(n\)
-极限下，\(\chi^2\) 分布变为均值为 \(\mu=n\)、方差为 \(\sigma^2=2n\)
-的高斯分布。提示：证明中需要定义变量
-
-\[
-y=\frac{z-n}{\sqrt{2n}},
-\]
-
-\(y\) 的均值为零，标准差为 1。证明 \(y\) 的特征函数为
-
-\[
-\phi_y(k)=\ee^{-ik\sqrt{n/2}}\phi_z\left(\frac{k}{\sqrt{2n}}\right).
-\]
-
-将 \(\phi_y(k)\) 的对数展开，并只保留大 \(n\)
-极限下不消失的项，然后再变换回变量 \(z\) 得到要证明的结果。
+\item 设 $Z\sim\chi_n^2$。用特征函数证明 $(Z-n)/\sqrt{2n}$ 在 $n\to\infty$ 时依分布收敛于标准正态分布，并给出 $Z$ 的大自由度近似分布。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item 均值与方差
-
-由
-
+\item 设 $Z\sim\chi^2_n$，其特征函数为 $\phi(k)=\E[\ee^{\ii kZ}]$。将密度积分或分部积分所得的一阶微分方程求解，得 $\phi(k)=(1-2\ii k)^{-n/2}$。对其求导，
 \[
-\phi(k)=(1-2\ii k)^{-n/2}
+\phi'(0)=\ii n,\qquad \phi''(0)=-n(n+2).
 \]
-
-取对数： \[
-\log \phi(k)=-\frac n2 \log(1-2\ii k).
-\]
-
-也可直接求矩母函数 \(M(t)=(1-2t)^{-n/2}\)。于是
-
+因此 \(\E[Z]=\phi'(0)/\ii=n\)，
+\(\Var(Z)=-\phi''(0)-n^2=2n\)。
+\item 令 \(Y=(Z-n)/\sqrt{2n}\)，则
 \[
-\operatorname{E}[Z]=M'(0)=n,\qquad \mathrm{Var}(Z)=M''(0)-M'(0)^2=2n.
+\phi_Y(k)=\ee^{-\ii k\sqrt{n/2}}
+\left(1-\frac{\sqrt2\ii k}{\sqrt n}\right)^{-n/2}.
 \]
-
-故
-
+对固定 \(k\)，用 \(\log(1-u)=-u-u^2/2+O(u^3)\)，得到
 \[
-\operatorname{E}[Z]=n,\qquad \mathrm{Var}(Z)=2n.
+\log\phi_Y(k)=-\ii k\sqrt{n/2}
++\frac{n}{2}\left(\frac{\sqrt2\ii k}{\sqrt n}-\frac{k^2}{n}
++O(n^{-3/2})\right)
+=-\frac{k^2}{2}+O(n^{-1/2}).
 \]
-
-\item 渐近高斯性
-
-定义标准化变量
-
-\[
-Y=\frac{Z-n}{\sqrt{2n}}.
-\]
-
-则其特征函数为
-
-\[
-\phi_Y(k)=\ee^{-\ii k\sqrt{n/2}}\phi_Z\!\left(\frac{k}{\sqrt{2n}}\right)
-=\ee^{-\ii k\sqrt{n/2}}\left(1-\frac{2\ii k}{\sqrt{2n}}\right)^{-n/2}.
-\]
-
-取对数并在 \(n\to\infty\) 下展开：
-
-\[
-\log\phi_Y(k)
-=
--\ii k\sqrt{\frac n2}
--\frac n2 \log\!\left(1-\frac{\sqrt{2}\ii k}{\sqrt n}\right)
-\to -\frac12 k^2.
-\]
-
-故 \[
-\phi_Y(k)\to \ee^{-k^2/2},
-\] 这就是标准正态分布的特征函数，因此
-
-\[
-\frac{Z-n}{\sqrt{2n}}\xrightarrow[n\to\infty]{d}N(0,1).
-\]
+故 $\phi_Y(k)\to\ee^{-k^2/2}$，极限是标准正态分布的特征函数且在零点连续。
+由特征函数连续性定理，$Y\xrightarrow d\N(0,1)$，故大 $n$ 时 $Z$ 可近似为 $\N(n,2n)$。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 
 \begin{question}
-假设 \(n\) 个相互独立的随机变量 \(x_1,\ldots,x_n\)
-都服从标准高斯分布，即对所有 \(i=1,\ldots,n\)，
-
+设 $n\ge1$，$X_1,\ldots,X_n$ 独立且均服从标准正态分布。令
 \[
-\phi(x_i)=\frac{1}{\sqrt{2\pi}}\ee^{-x_i^2/2}.
+y=\left(\sum_{i=1}^{n}X_i^2\right)^{1/2}.
 \]
-
-考虑下面这个变量的性质：
-
-\[
-y=\left(\sum_{i=1}^{n}x_i^2\right)^{1/2}.
-\]
-
 \begin{enumerate}
-\item 首先只考虑某一个 \(x_i\)。通过变量变换，证明 \(u=x_i^2\)
+\item 首先只考虑某一个 \(X_i\)。通过变量变换，证明 \(u=X_i^2\)
 的概率密度函数为
 
 \[
@@ -326,52 +172,60 @@ f(u)=\frac{1}{\sqrt{2\pi u}}\ee^{-u/2}.
 \item 证明 \(u\) 的特征函数为
 
 \[
-\phi_u(k)=\frac{1}{\sqrt{1-2ik}}.
+\phi_u(k)=\frac{1}{\sqrt{1-2\ii k}}.
 \]
 
 \item 利用相加定理，求下面变量的特征函数
 
 \[
-v=\sum_{i=1}^{n}x_i^2.
+v=\sum_{i=1}^{n}X_i^2.
 \]
 
-\item 利用变量变换，证明 \(y=\left(\sum_{i=1}^{n}x_i^2\right)^{1/2}\)
+\item 利用变量变换，证明 \(y=\left(\sum_{i=1}^{n}X_i^2\right)^{1/2}\)
 的概率密度函数为
 
 \[
 h(y)=\frac{1}{2^{n/2-1}\Gamma(n/2)}y^{n-1}\ee^{-y^2/2}.
 \]
 
-\item 写出 \(n=3\) 时的概率密度函数。这是 Maxwell-Boltzmann
+\item 写出 \(n=3\) 时的概率密度函数。这是麦克斯韦—玻尔兹曼
 分布。假设气体中分子的速度分量 \(v_x\)，\(v_y\) 和 \(v_z\)
-都服从均值为零、标准差为 \(\sigma\) 的高斯分布。写出分子速度
+相互独立，且都服从均值为零、标准差为 $\sigma>0$（单位 $\mathrm{m\,s^{-1}}$） 的高斯分布。写出分子速度
 \(v=(v_x^2+v_y^2+v_z^2)^{1/2}\) 的概率密度函数。
 
 \item 写出 \(n=1\) 时的概率密度函数。即，如果 \(x\) 服从标准高斯分布，则
 \(y=|x|\) 的概率密度函数是什么？
 \end{enumerate}
 \begin{solution}
-设 \(x_i\sim N(0,1)\) 相互独立。
+
 
 \begin{enumerate}
-\item 令 \(u=x_i^2\)。由两个反函数分支 \(x_i=\pm\sqrt u\) 得
+\item 令 \(u=X_i^2\)。由两个反函数分支 \(X_i=\pm\sqrt u\) 得
 \[
 f_U(u)=\frac{1}{\sqrt{2\pi u}}\ee^{-u/2},\qquad u>0,
 \]
 这就是自由度为 1 的 \(\chi^2\) 分布。
 
-\item 因此
+\item 由密度积分，
 \[
-\phi_u(k)=\operatorname{E}(\ee^{\ii ku})=(1-2\ii k)^{-1/2}.
+\phi_u(k)=\frac{1}{\sqrt{2\pi}}\int_0^\infty
+ u^{-1/2}\ee^{-(1/2-\ii k)u}\dd u.
 \]
+对 $u^{1/2}\ee^{-(1/2-\ii k)u}$ 分部积分，端点项为零，得到
+\[
+\int_0^\infty u^{1/2}\ee^{-(1/2-\ii k)u}\dd u
+=\frac{1}{1-2\ii k}\int_0^\infty u^{-1/2}\ee^{-(1/2-\ii k)u}\dd u.
+\]
+因此 $\phi'_u(k)=\ii\phi_u(k)/(1-2\ii k)$。结合 $\phi_u(0)=1$，解得
+$\phi_u(k)=(1-2\ii k)^{-1/2}$，平方根分支连续延续自 $k=0$ 处的值 $1$。
 
-\item 令 \(v=\sum_{i=1}^n x_i^2\)。由独立性，
+\item 令 \(v=\sum_{i=1}^n X_i^2\)。由独立性，
 \[
 \phi_v(k)=\prod_{i=1}^n\phi_u(k)=(1-2\ii k)^{-n/2},
 \]
 所以 \(v\sim\chi_n^2\)。
 
-\item 因 \(y=\sqrt v\)，即 \(v=y^2\)，有 \(dv/dy=2y\)。于是
+\item 因 \(y=\sqrt v\)，即 \(v=y^2\)，有 \(\dd v/\dd y=2y\)。于是
 \[
 h(y)=f_v(y^2)\,2y
 =\frac{1}{2^{n/2-1}\Gamma(n/2)}y^{n-1}\ee^{-y^2/2},
@@ -382,127 +236,74 @@ h(y)=f_v(y^2)\,2y
 \[
 h(y)=\sqrt{\frac{2}{\pi}}\,y^2\ee^{-y^2/2},\qquad y>0.
 \]
-若速度分量 \(v_x,v_y,v_z\sim N(0,\sigma^2)\)，则速率 \(r\) 的密度为
+若速度分量相互独立且 \(v_x,v_y,v_z\sim \N(0,\sigma^2)\)，则速率 \(v\) 的密度为
 \[
-f(r)=\sqrt{\frac{2}{\pi}}\frac{r^2}{\sigma^3}\ee^{-r^2/(2\sigma^2)},\qquad r>0.
+f(v)=\sqrt{\frac{2}{\pi}}\frac{v^2}{\sigma^3}\ee^{-v^2/(2\sigma^2)},\qquad v>0.
 \]
 
 \item 当 \(n=1\) 时，
 \[
 h(y)=\sqrt{\frac{2}{\pi}}\ee^{-y^2/2},\qquad y>0.
 \]
-一般地，若 \(x\sim N(0,\sigma^2)\) 且 \(y=|x|\)，则
+\end{enumerate}
+以上各密度在其正半轴支持之外均为零。
+\end{solution}
+\end{question}
+
+
+\Needspace{16\baselineskip}
+\begin{question}
+设 $X$ 的密度为 $f(x)=1/[\pi(1+x^2)]$，$x\in\mathbb R$。
+\begin{enumerate}
+\item 证明其特征函数为 $\phi(k)=\ee^{-|k|}$。
+\item 设 $X_1,\ldots,X_n$ 为独立同分布样本，$n\ge1$。用特征函数证明样本均值 $\bar X=n^{-1}\sum_iX_i$ 仍服从同一标准柯西分布。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 计算 \(\phi(k)=\pi^{-1}\int_{\mathbb{R}}\ee^{\ii kx}\dd x/(1+x^2)\)。当 $k>0$ 时在上半平面逆时针闭合。半径 $R>1$ 的圆弧上
+$|\ee^{\ii kz}|\le1$、$|1+z^2|\ge R^2-1$，所以圆弧积分的绝对值至多为
+$\pi R/(R^2-1)\to0$。因此
 \[
-h(y)=\sqrt{\frac{2}{\pi}}\frac1{\sigma}\ee^{-y^2/(2\sigma^2)},\qquad y>0.
+\phi(k)=\frac{2\pi\ii}{\pi}\Res_{z=\ii}
+\frac{\ee^{\ii kz}}{1+z^2}
+=2\ii\frac{\ee^{-k}}{2\ii}=\ee^{-k}.
 \]
+当 $k<0$ 时在下半平面顺时针闭合，圆弧积分由同样的估计趋零，
+\[
+\phi(k)=-2\ii\Res_{z=-\ii}
+\frac{\ee^{\ii kz}}{1+z^2}
+=-2\ii\frac{\ee^k}{-2\ii}=\ee^k.
+\]
+结合 \(\phi(0)=1\)，得到 \(\phi(k)=\ee^{-|k|}\)。
+\item 对独立同分布样本，
+\[
+\phi_{\bar X}(k)=\prod_{j=1}^n\phi_X(k/n)
+=(\ee^{-|k|/n})^n=\ee^{-|k|}.
+\]
+由唯一性，\(\bar X\) 与单个样本同服从标准柯西分布。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 
 \begin{question}
-考虑服从柯西分布的随机变量 \(x\)，
-
-\[
-f(x)=\frac{1}{\pi}\frac{1}{1+x^2}.
-\]
-
-\begin{enumerate}
-\item 证明其特征函数为
-
-\[
-\phi(k)=\ee^{-|k|}.
-\]
-
-（利用留数定理，\(k>0\) 时选取上半平面的路径，\(k<0\)
-时选取下半平面的路径。）
-
-\item 考虑柯西随机变量 \(x\) 的某个样本，样本容量为
-\(n\)。利用（a）中得到的特征函数并应用相加定理，证明样本均值
-\(\bar x=\frac1n\sum_{i=1}^{n}x_i\) 也服从柯西分布。这是一个特例，即
-\(\bar x\)
-的概率密度函数不随样本容量的增加而改变，这与柯西分布的各阶矩不存在有关。
-\end{enumerate}
+设 $P(X=\mu)=1$。求 $X$ 的特征函数，并据此给出狄拉克分布 $\delta(x-\mu)$ 的傅里叶积分表示，说明等式的意义。
 \begin{solution}
-设
-
+由集中在 \(\mu\) 的点质量，特征函数为
 \[
-f(x)=\frac{1}{\pi(1+x^2)}.
+\phi(k)=\int_{\mathbb{R}}\ee^{\ii kx}\delta(x-\mu)\dd x=\ee^{\ii k\mu}.
 \]
-
-\begin{enumerate}
-\item 特征函数
-
-计算
-
+反演得到
 \[
-\phi(k)=\int_{-\infty}^{\infty}\frac{\ee^{\ii kx}}{\pi(1+x^2)}\,\dd{x}.
+\delta(x-\mu)=\frac{1}{2\pi}\int_{\mathbb{R}}\ee^{-\ii k(x-\mu)}\dd k.
 \]
-
-利用留数定理：当 \(k>0\) 时取上半平面闭路，包围极点 \(x=\ii\)；当 \(k<0\)
-时取下半平面闭路，包围极点 \(x=-\ii\)。两种情形都得到
-
+该等式按分布意义理解，并非普通收敛的反常积分；例如在被积式中加入 $\ee^{-\varepsilon k^2}$（$\varepsilon>0$，量纲为 $x^2$）后，结果为
+\((4\pi\varepsilon)^{-1/2}\exp[-(x-\mu)^2/(4\varepsilon)]\)，对任意检验函数 $g\in C_c^\infty(\mathbb R)$，其积分经换元 $x=\mu+2\sqrt\varepsilon\,t$ 化为
 \[
-\phi(k)=\ee^{-|k|}.
+\frac{1}{\sqrt\pi}\int_{\mathbb{R}}g(\mu+2\sqrt\varepsilon\,t)\ee^{-t^2}\dd t
+\longrightarrow g(\mu).
 \]
-
-\item 样本均值仍服从柯西分布
-
-若 \(x_1,\dots,x_n\) 独立同分布为柯西，则
-
-\[
-\phi_{\bar x}(k)
-=\prod_{i=1}^n \phi_x(k/n)
-=\left(\ee^{-|k|/n}\right)^n
-=\ee^{-|k|}.
-\]
-
-因此 \(\bar x\)
-与原变量同分布，仍是柯西分布。这解释了为什么柯西分布没有通常意义上的大数定律行为。
-\end{enumerate}
-\end{solution}
-\end{question}
-
-
-\begin{question}
-狄拉克 \(\delta\) 函数
-
-\[
-f(x;\mu)=\delta(x-\mu)
-\]
-
-定义为
-
-\[
-\delta(x-\mu)=0,\quad x\ne\mu,
-\]
-
-\[
-\int_{-\infty}^{\infty}\delta(x-\mu)\,\dd{x}=1.
-\]
-
-即，\(\delta(x-\mu)\) 在 \(x=\mu\)
-处为无限尖锐的峰，但在其它地方都等于零。求 \(\delta(x-\mu)\)
-的特征函数，并据此得到 \(\delta\) 函数的积分表示。
-\begin{solution}
-\[
-f(x;\mu)=\delta(x-\mu).
-\]
-
-其特征函数直接为
-
-\[
-\phi(k)=\int_{-\infty}^{\infty} \ee^{\ii kx}\delta(x-\mu)\,\dd{x}=\ee^{\ii k\mu}.
-\]
-
-反过来，由傅里叶反演公式，
-
-\[
-\delta(x-\mu)=\frac{1}{2\pi}\int_{-\infty}^{\infty} \ee^{-\ii k\mu}\ee^{\ii kx}\,\dd{k}
-=\frac1{2\pi}\int_{-\infty}^{\infty} \ee^{\ii k(x-\mu)}\,\dd{k} .
-\]
-
-这就是 \(\delta\) 函数的积分表示。
+极限由 $g$ 有界及高斯可积得到，说明 $\varepsilon\downarrow0$ 时确实弱收敛到点质量。
 \end{solution}
 \end{question}
 

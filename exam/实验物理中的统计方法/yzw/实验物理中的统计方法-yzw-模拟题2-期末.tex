@@ -1,266 +1,274 @@
-﻿\heading{实验物理中的统计方法-yzw-模拟题2-期末}
+\heading{实验物理中的统计方法-yzw-模拟题2-期末}
 
 \begin{question}
-假设检验中，若原假设为真却被拒绝，叫做什么错误？若原假设为假却没有被拒绝，叫做什么错误？怎样才能更有希望同时减小这两种错误的概率？
+假设检验中，若原假设为真却被拒绝，叫做什么错误？若原假设为假却没有被拒绝，叫做什么错误？在两种假设可区分的前提下，可采取什么措施来同时降低两类错误的概率？
 \begin{solution}
-前者叫第一类错误，后者叫第二类错误。在检验方式不变且样本量固定时，两者通常此消彼长；若希望更有希望同时减小二者，通常需要增加样本量，或引入更强的信息、构造更有力的检验。
-\anstext{原假设为真却被拒绝：第一类错误；原假设为假却没被拒绝：第二类错误；若希望更有希望同时减小两类错误，通常要增加样本量。}
+原假设为真却被拒绝，称第一类错误；原假设为假却未被拒绝，称第二类错误。对可区分的假设，增加独立样本量或提高测量分辨率，通常可同时降低两种错误概率。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\cdots,X_n$ 独立同分布，且
+设 $n\ge1$，$X_1,\cdots,X_n$ 独立同分布，且
 \[
-f(x;\lambda)=\lambda e^{-\lambda x},\qquad x>0,\ \lambda>0.
+f(x;\lambda)=\lambda \ee^{-\lambda x},\qquad x>0,\ \lambda>0.
 \]
 \begin{enumerate}
 \item 求 $\lambda$ 的极大似然估计；
-\item 求 $\lambda$ 的 Fisher 信息；
-\item 利用精确分布给出 $\lambda$ 的 $95\%$ 置信区间。若 $n=10$，$\sum X_i=18.5$，并给出
+\item 求 $\lambda$ 的费舍尔信息；
+\item 利用精确分布给出 $\lambda$ 的 $95\%$ 置信区间。若 $n=10$，$\sum X_i=18.5$，下侧分位数给定为
 \[
-\chi^2_{20}(0.025)=8.907,\qquad \chi^2_{20}(0.975)=34.170,
+\chi^2_{20,0.025}=8.907,\qquad \chi^2_{20,0.975}=34.170,
 \]
 求数值结果。
 \end{enumerate}
 \begin{solution}
-对数似然为
+\begin{enumerate}
+\item 记 \(S=\sum_iX_i>0\)，取与 $X_i$ 同单位的固定正参考值 $x_0$。略去参数无关常数，\(\ell(\lambda)=n\ln(\lambda x_0)-\lambda S\)。由 \(\ell'=n/\lambda-S=0\)、\(\ell''=-n/\lambda^2<0\)，得 \(\hat\lambda=n/S\)。
+\item 单次观测的费舍尔信息为 \(I_1(\lambda)=1/\lambda^2\)，独立样本总信息为 \(I_n(\lambda)=-\E[\ell'']=n/\lambda^2\)。
+\item 每个 $2\lambda X_i$ 的密度为 $\tfrac{1}{2}\ee^{-y/2}$（$y>0$），即 $\chi^2_2$ 密度；独立相加得到 $2\lambda S\sim\chi^2_{2n}$。
+由 $P[\chi^2_{2n,0.025}\le2\lambda S\le\chi^2_{2n,0.975}]=0.95$，精确95\%置信区间为
 \[
-\ell(\lambda)=n\ln\lambda-\lambda\sum_{i=1}^n X_i.
+\left[\frac{\chi^2_{2n,0.025}}{2S},\frac{\chi^2_{2n,0.975}}{2S}\right].
 \]
-令导数为零，得
-\[
-\hat\lambda=\frac{n}{\sum X_i}.
-\]
-单个样本的 Fisher 信息为
-\[
-I_1(\lambda)=\operatorname{E}\left[\left(\frac{\partial \ell_1}{\partial\lambda}\right)^2\right]=\frac{1}{\lambda^2},
-\]
-又因为
-\[
-2\lambda\sum_{i=1}^n X_i\sim \chi^2(2n),
-\]
-所以 $95\%$ 置信区间为
-\[
-\lambda\in \left[\frac{\chi^2_{2n}(0.025)}{2\sum X_i},\ \frac{\chi^2_{2n}(0.975)}{2\sum X_i}\right].
-\]
-当 $n=10$、$\sum X_i=18.5$ 时，
-\[
-2\sum X_i=37,
-\]
-故
-\[
-\lambda\in \left[\frac{8.907}{37},\ \frac{34.170}{37}\right]
-\approx (0.2407,\ 0.9235).
-\]
-因此
-\ansmath{\lambda\in (0.241,\ 0.924)\qquad (95\%\ \text{CI})}
+代入得 \([8.907/37,34.170/37]\approx[0.2407,0.9235]\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-某探测效率记为 $\varepsilon$。先验取为 $(0,1)$ 上的均匀分布。现用 $12$ 个标准事例做刻度，其中有 $9$ 个被探测到。
+某探测效率记为 $\varepsilon$。先验取为 $(0,1)$ 上的均匀分布。给定 $\varepsilon$ 时，各标准事例独立地以概率 $\varepsilon$ 被探测。现用 $12$ 个标准事例做刻度，其中有 $9$ 个被探测到。
 \begin{enumerate}
 \item 求 $\varepsilon$ 的后验分布；
 \item 求后验均值；
 \item 求下一次标准事例被探测到的后验预测概率。
 \end{enumerate}
 \begin{solution}
-均匀先验即
+\begin{enumerate}
+\item 似然正比于 \(\varepsilon^9(1-\varepsilon)^3\)，且
 \[
-\varepsilon\sim \mathrm{Beta}(1,1).
+\int_0^1\varepsilon^9(1-\varepsilon)^3\dd\varepsilon
+=\frac{1}{10}-\frac{3}{11}+\frac{3}{12}-\frac{1}{13}=\frac{1}{2860}.
 \]
-观测到 $9$ 次成功、$3$ 次失败后，
+记 $D$ 为题给十二次刻度的观测数据。均匀先验给出 \(\varepsilon\mid D\sim\operatorname{Beta}(10,4)\)，即 \(p(\varepsilon\mid D)=2860\varepsilon^9(1-\varepsilon)^3\)，\(0<\varepsilon<1\)。
+\item 后验均值为
 \[
-\varepsilon\mid D\sim \mathrm{Beta}(10,4).
+\E[\varepsilon\mid D]
+=2860\left(\frac{1}{11}-\frac{3}{12}+\frac{3}{13}-\frac{1}{14}\right)=\frac{5}{7}.
 \]
-后验均值为
-\[
-\operatorname{E}[\varepsilon\mid D]=\frac{10}{14}=\frac57.
-\]
-下一次标准事例被探测到的后验预测概率就是后验均值，因此
-\ansmath{P(\text{next success}\mid D)=\frac57}
+\item 预测概率为 \(\int_0^1\varepsilon p(\varepsilon\mid D)\dd\varepsilon=5/7\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-某物理量有两次测量：
+某无量纲物理量有两次无偏测量：
 \[
-A_1=5.02\pm0.10_{\rm stat}\pm0.05_{\rm sys},
+A_1=5.02\pm0.10_{\mathrm{stat}}\pm0.05_{\mathrm{sys}},
 \qquad
-A_2=4.86\pm0.15_{\rm stat}\pm0.05_{\rm sys}.
+A_2=4.86\pm0.15_{\mathrm{stat}}\pm0.05_{\mathrm{sys}}.
 \]
-其中统计误差彼此独立，系统误差完全相关。求合并测量结果。
+其中统计误差彼此独立，系统误差由同一外部输入引起，且完全正相关；统计误差与系统误差不相关。求方差最小的线性无偏合并结果。
 \begin{solution}
-先只按统计误差做加权平均。权重为
+两次测量的共同系统误差相同，和为一的权重保留系统方差 $0.05^2$。因此只须最小化
 \[
-w_1=\frac{1/0.10^2}{1/0.10^2+1/0.15^2}
-=\frac{100}{100+44.44\cdots}\approx 0.6923,
+V_{\mathrm{stat}}(w)=w^2(0.10)^2+(1-w)^2(0.15)^2.
 \]
+由 $V'_{\mathrm{stat}}(w)=2w(0.10)^2-2(1-w)(0.15)^2=0$，得
 \[
-w_2=1-w_1\approx 0.3077.
+w_1=\frac{0.15^2}{0.10^2+0.15^2}=\frac{9}{13},\qquad w_2=\frac{4}{13}.
 \]
-因此合并值
+故合并值及不确定度为
 \[
-\bar A=w_1A_1+w_2A_2
-\approx 0.6923\times 5.02+0.3077\times 4.86
-\approx 4.9708.
-\]
-统计不确定度为
-\[
-\sigma_{\rm stat}
-=\left(\frac1{0.10^2}+\frac1{0.15^2}\right)^{-1/2}
-\approx 0.0832.
-\]
-由于系统误差完全相关，合并后系统不确定度仍为
-\[
-\sigma_{\rm sys}=0.05.
-\]
-所以
-\ansmath{\bar A=4.971\pm 0.083_{\rm stat}\pm 0.050_{\rm sys}}
-若合成为单个不确定度，则
-\[
-\sigma_{\rm tot}=\sqrt{0.0832^2+0.05^2}\approx 0.0971.
+\begin{aligned}
+\widehat A&=\frac{9(5.02)+4(4.86)}{13}=4.97077,\\
+\sigma_{\mathrm{stat}}&=(0.10^{-2}+0.15^{-2})^{-1/2}=0.0832050,\qquad
+\sigma_{\mathrm{sys}}=0.05,\\
+\sigma_{\mathrm{tot}}&=\sqrt{\sigma_{\mathrm{stat}}^2+\sigma_{\mathrm{sys}}^2}=0.0970725.
+\end{aligned}
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-对泊松分布作简单假设检验：
+对一次泊松计数 $N\sim\Pois(\lambda)$ 作简单假设检验：
 \[
 H_0:\lambda=2,\qquad H_1:\lambda=5.
 \]
-要求显著性水平不超过 $\alpha=0.1$。试用 Neyman--Pearson 原理给出最强检验的拒绝域，并求该检验在 $H_1$ 下的功效。
+要求显著性水平不超过 $\alpha=0.1$。允许在临界计数处随机化，试用奈曼—皮尔逊原理给出最强检验的拒绝规则，并求该检验在 $H_1$ 下的功效。
 \begin{solution}
-泊松分布关于观测值 $n$ 具有单调似然比，因此最强检验应取“大计数拒绝 $H_0$”。找最小整数 $k$ 使
+似然比为 \(L_1(n)/L_0(n)=\ee^{-3}(5/2)^n\)，随 \(n\) 增大，故按计数从大到小拒绝。由
 \[
-P_{\lambda=2}(N\ge k)\le 0.1.
+P_2(N\ge5)=0.0526530,\qquad P_2(N\ge4)=0.142877,
 \]
-计算得
+精确用满 \(\alpha=0.1\) 的奈曼—皮尔逊检验为：\(N\ge5\) 时拒绝，\(N\le3\) 时不拒绝；\(N=4\) 时以概率
 \[
-P_{2}(N\ge 4)\approx 0.143,\qquad P_{2}(N\ge 5)\approx 0.053.
+r=\frac{0.1-P_2(N\ge5)}{P_2(N=4)}=0.524774
 \]
-所以拒绝域为
-\ansmath{N\ge 5}
-该检验在 $H_1:\lambda=5$ 下的功效为
+拒绝。由奈曼—皮尔逊原理，此规则最强，功效为
 \[
-P_{\lambda=5}(N\ge 5)=1-P_{\lambda=5}(N\le 4).
+P_5(N\ge5)+rP_5(N=4)=0.651587.
 \]
-计算得
-\[
-P_{\lambda=5}(N\le 4)\approx 0.440,
-\]
-故
-\ansmath{\text{power}\approx 0.560}
 \end{solution}
 \end{question}
 
 \begin{question}
-一次稀有信号搜索中观测到 $n=0$ 个事例，已知本底均值为 $b=0.2$，信号均值记为 $s$。若采用平坦先验
+一次稀有信号搜索的计数服从均值为 $s+b$ 的泊松分布。现观测到 $n=0$ 个事例，已知本底均值为 $b=0.2$，信号均值记为 $s$。若采用平坦先验
 \[
 \pi(s)\propto 1,\qquad s\ge 0,
 \]
 求 $s$ 的后验分布，并给出 $90\%$ 的后验上限。
 \begin{solution}
-似然函数为
+似然与先验的乘积正比于 \(\ee^{-(s+0.2)}\mathbf{1}_{s\ge0}\)，归一化得
 \[
-L(s)\propto \ee^{-(s+b)}\frac{(s+b)^0}{0!}=\ee^{-(s+b)}.
+p(s\mid n=0)=\ee^{-s}\mathbf{1}_{s\ge0}.
 \]
-乘以平坦先验后，
-\[
-p(s\mid n=0)\propto \ee^{-s},\qquad s\ge 0.
-\]
-归一化后得
-\[
-p(s\mid n=0)=\ee^{-s},\qquad s\ge 0,
-\]
-即
-\ansmath{s\mid n=0\sim \mathrm{Exp}(1)}
-求 $90\%$ 上限 $s_{90}$：
-\[
-P(s\le s_{90}\mid n=0)=1-\ee^{-s_{90}}=0.9.
-\]
-故
-\[
-\ee^{-s_{90}}=0.1,\qquad s_{90}=-\ln 0.1=\ln 10.
-\]
-因此
-\ansmath{s_{90}=\ln 10\approx 2.303}
+90\%后验上限满足 \(1-\ee^{-s_{90}}=0.9\)，故 \(s_{90}=\ln10=2.30259\)。
 \end{solution}
 \end{question}
 
 \begin{question}
-某模型预言 4 个箱中的期望计数都为 $25$。现观测到的四个箱计数分别为
+将固定总数 $100$ 个独立事件分入 4 个箱，模型预言各事件落入每个箱的概率都为 $1/4$，因此各箱期望计数均为 $25$。现观测到的四个箱计数分别为
 \[
 18,\ 27,\ 25,\ 30.
 \]
 试作 $\chi^2$ 拟合优度检验，并判断是否需要拒绝该模型。可取自由度为 $3$ 时 $5\%$ 显著性水平的临界值为
 \[
-\chi^2_{0.95}(3)=7.815.
+\chi^2_{3,0.95}=7.815.
 \]
 \begin{solution}
-统计量为
+四箱计数服从等概率多项分布，固定总数给出一个约束，未估计其他参数，故渐近卡方自由度为 $4-1=3$。皮尔逊统计量为
 \[
-\chi^2=\sum_{i=1}^4 \frac{(O_i-E_i)^2}{E_i}
-=\frac{(18-25)^2}{25}+\frac{(27-25)^2}{25}
-+\frac{(25-25)^2}{25}+\frac{(30-25)^2}{25}.
+Q=\frac{(18-25)^2+(27-25)^2+(25-25)^2+(30-25)^2}{25}=3.12.
 \]
-计算得
-\[
-\chi^2=\frac{49+4+0+25}{25}=3.12.
-\]
-因此
-\[
-\chi^2=3.12<7.815.
-\]
-故
-\anstext{在 $5\%$ 显著性水平下，不拒绝该模型。}
+因 \(Q<7.815\)，在5\%水平下不拒绝模型。
 \end{solution}
 \end{question}
 
 \begin{question}
-做线性刻度实验，模型为
-\[
-y=a+bx,
-\]
-已知四个测量点的 $x$ 值和 $y$ 值分别为
+无量纲线性刻度模型 $y=a+bx$ 的未知参数为截距 $a$ 和斜率 $b$。四个测量点 $(x,y)$ 为
 \[
 (0,1.1),\ (1,2.9),\ (2,5.2),\ (3,7.0),
 \]
-并认为各点的 $y$ 测量标准差都为 $0.2$，彼此独立。用最小二乘法求 $a,b$，并给出 $\chi^2_{\min}$。
+$x$ 无误差，各点 $y$ 的测量误差均值为零，已知标准差均为 $0.2$，彼此独立。用最小二乘法求 $a,b$，并给出 $\chi^2_{\min}$。
 \begin{solution}
-由于各点误差相同，普通最小二乘即可。先算均值：
+最小化 \(Q=\sum_i(y_i-a-bx_i)^2/0.2^2\)，对 $a,b$ 求偏导为零，得到
 \[
-\bar x=\frac{0+1+2+3}{4}=1.5,\qquad
-\bar y=\frac{1.1+2.9+5.2+7.0}{4}=4.05.
+4a+b\sum_i x_i=\sum_i y_i,\qquad
+a\sum_i x_i+b\sum_i x_i^2=\sum_i x_i y_i.
 \]
-斜率为
+第一式给出 $a=\bar y-b\bar x$，代入第二式后有
 \[
-\hat b=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2}=2.
+\hat b=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2}=\frac{10}{5}=2,
+\qquad \hat a=\bar y-\hat b\bar x=4.05-2(1.5)=1.05.
 \]
-截距为
-\[
-\hat a=\bar y-\hat b\,\bar x=4.05-2\times 1.5=1.05.
-\]
-再算残差：
-\[
-1.1-(1.05+2\times 0)=0.05,
-\]
-\[
-2.9-(1.05+2\times 1)=-0.15,
-\]
-\[
-5.2-(1.05+2\times 2)=0.15,
-\]
-\[
-7.0-(1.05+2\times 3)=-0.05.
-\]
-因此
-\[
-\chi^2_{\min}
-=\sum_{i=1}^4\frac{r_i^2}{0.2^2}
-=\frac{0.05^2+0.15^2+0.15^2+0.05^2}{0.04}
-=1.25.
-\]
+残差向量为 \((0.05,-0.15,0.15,-0.05)\)，故
+\(Q_{\min}=(0.05^2+0.15^2+0.15^2+0.05^2)/0.2^2=1.25\)。
 \end{solution}
 \end{question}
 
+\begin{question}
+两组独立正态观测分别有样本量 $n_1,n_2\ge2$、未知均值 $\mu_1,\mu_2$ 和正方差 $\sigma_1^2,\sigma_2^2$。记样本均值为 $\bar X,\bar Y$，无偏样本方差为
+\[
+ S_1^2=\frac{\sum_{j=1}^{n_1}(X_j-\bar X)^2}{n_1-1},\qquad
+ S_2^2=\frac{\sum_{j=1}^{n_2}(Y_j-\bar Y)^2}{n_2-1}.
+\]
+待估参数为方差比 $\theta=\sigma_1^2/\sigma_2^2$，两组变量以相同单位测量。
+\begin{enumerate}
+\item 从正态样本的正交变换说明 $U=(n_1-1)S_1^2/\sigma_1^2$、$V=(n_2-1)S_2^2/\sigma_2^2$ 的分布及独立性。
+\item 令 $R=U/(U+V)$、$W=U+V$，写出反变换、雅可比行列式及二者的联合密度，求 $R$ 的密度。
+\item 定义 $F=(U/(n_1-1))/(V/(n_2-1))$，推导其密度，并写出 $\theta$ 的名义 $1-\alpha$ 等尾精确置信区间，$0<\alpha<1$。
+\item 给出检验 $\sigma_1^2=\sigma_2^2$ 的双侧规则，并解释为什么不能把两个样本方差的高斯误差传播作为此精确结果的推导。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对每组标准化正态向量，首个正交轴取全一向量的单位化方向。首分量给出样本均值，其余分量独立且标准正态，平方和就是标准化残差平方和。因此 $U\sim\chi^2_{\nu_1}$、$V\sim\chi^2_{\nu_2}$，其中 $\nu_i=n_i-1$；两组原数据独立，所以 $U,V$ 也独立。
+\item 记 $a=\nu_1/2$、$b=\nu_2/2$，$\Gamma(q)=\int_0^\infty t^{q-1}\ee^{-t}\dd t$（$q>0$）。联合密度为
+\[
+ f_{U,V}(u,v)=\frac{u^{a-1}v^{b-1}\ee^{-(u+v)/2}}{2^{a+b}\Gamma(a)\Gamma(b)},\quad u,v>0.
+\]
+反变换为 $u=rw,v=(1-r)w$，且
+\[
+\left|\frac{\partial(u,v)}{\partial(r,w)}\right|
+=\begin{vmatrix}w&r\\-w&1-r\end{vmatrix}=w.
+\]
+故
+\[
+ f_{R,W}(r,w)=\frac{r^{a-1}(1-r)^{b-1}}{B(a,b)}
+ \frac{w^{a+b-1}\ee^{-w/2}}{2^{a+b}\Gamma(a+b)},
+\]
+其中 $0<r<1,w>0$、$B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$。
+第二因子积分为一，故 $R$ 服从上述 Beta 密度，并与 $W$ 独立。
+\item 由 $r=\nu_1f/(\nu_2+\nu_1f)$ 及
+$\dd r/\dd f=\nu_1\nu_2/(\nu_2+\nu_1f)^2$，得
+\[
+ f_F(f)=\frac{(\nu_1/\nu_2)^a}{B(a,b)}
+ f^{a-1}\left(1+\frac{\nu_1f}{\nu_2}\right)^{-a-b},\quad f>0.
+\]
+记其下侧 $q$ 分位数为 $F_{\nu_1,\nu_2;q}$。因
+$F=(S_1^2/S_2^2)/\theta$，反演接受域得
+\[
+ \theta\in\left[
+ \frac{S_1^2/S_2^2}{F_{\nu_1,\nu_2;1-\alpha/2}},
+ \frac{S_1^2/S_2^2}{F_{\nu_1,\nu_2;\alpha/2}}\right].
+\]
+正方差正态模型下两样本方差几乎必然为正。
+\item 在 $\theta=1$ 下，若观测比值落在上述两个 $F$ 分位数之间则不拒绝，落在两侧尾部则拒绝，第一类错误概率恰为 $\alpha$。有限自由度的残差平方和为偏斜的卡方变量，二者比值有上述非对称密度；把它们近似为高斯量仅给出大样本局部近似，不能保留精确尾概率。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{15\baselineskip}
+\begin{question}
+信号产生的期望数为 $\mu\ge0$，探测效率 $\varepsilon\in[0,1]$ 未知。信号计数与独立刻度计数满足
+\[
+ N\sim\Pois(\varepsilon\mu),\qquad
+ K\sim\Bin(M,\varepsilon),
+\]
+其中 $M\ge1$ 已知，观测为非负整数 $n$ 和 $k\in\{0,\ldots,M\}$。无本底、无重复计数。
+\begin{enumerate}
+\item 求联合最大似然估计，完整讨论 $k=0$、$k=M$ 和 $n=0$。
+\item 在 $n>0,0<k<M$ 时，对每个固定 $\mu>0$ 求效率的剖面极大值，给出数值稳定的表达式。
+\item 在真值 $\mu>0,0<\varepsilon<1$ 时求费舍尔信息矩阵及 $\hat\mu$ 的渐近方差，分别指出计数与刻度的贡献。
+\item 取 $M=100,k=80,n=40$，计算两个估计值及 $\hat\mu$ 的估计标准差，并与把效率当作已知的结果比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 $\nu=\varepsilon\mu$ 表示被探测信号的均值。若 $k>0$，对 $\nu$ 和 $\varepsilon$ 分别极大化泊松及二项因子，得
+\[
+ \hat\varepsilon=k/M,\qquad \hat\mu=nM/k.
+\]
+这包括 $k=M$ 时的效率边界 $1$，以及 $n=0$ 时 $\hat\mu=0$。
+若 $k=0,n>0$，可沿 $\varepsilon\downarrow0,\mu=n/\varepsilon\to\infty$ 使泊松因子取其最大值、刻度因子趋于一，但 $\varepsilon=0$ 不能产生正计数，因此没有有限最大似然点。
+若 $k=0,n=0$，最大值在 $\varepsilon=0$，任意 $\mu\ge0$ 都给出同一最大似然，信号强度不可辨识。
+\item 略去常数的对数似然为
+\[
+ \ell=n\ln\mu+(n+k)\ln\varepsilon-\mu\varepsilon
+ +(M-k)\ln(1-\varepsilon).
+\]
+效率方向严格凹，令导数为零得
+$\mu\varepsilon^2-(\mu+M+n)\varepsilon+(n+k)=0$。
+两端导数分别趋于正、负无穷，故唯一内部根为
+\[
+ \hat\varepsilon(\mu)=
+ \frac{2(n+k)}{\mu+M+n+\sqrt{(\mu+M+n)^2-4\mu(n+k)}}.
+\]
+有理化形式避免小根的相消；$\mu=0,n>0$ 时似然为零。
+\item 取二阶导数的负期望，得到
+\[
+ I(\mu,\varepsilon)=
+ \begin{pmatrix}
+ \varepsilon/\mu&1\\
+ 1&\mu/\varepsilon+M/[\varepsilon(1-\varepsilon)]
+ \end{pmatrix}.
+\]
+其行列式为 $M/[\mu(1-\varepsilon)]>0$，所以
+\[
+ (I^{-1})_{\mu\mu}=\frac{\mu}{\varepsilon}+
+ \frac{\mu^2(1-\varepsilon)}{M\varepsilon}.
+\]
+第一项是效率已知时的计数方差，第二项来自有限刻度样本。信息倒数给出内部、大样本的局部方差，不能用于第 (a) 问的不可辨识边界。
+\item $\hat\varepsilon=0.8$、$\hat\mu=50$。代入方差得
+$50/0.8+50^2(0.2)/(100\times0.8)=68.75$，故标准差为 $8.29156$。若把效率当作已知，只保留方差 $62.5$，标准差为 $7.90569$，会遗漏刻度不确定度。
+\end{enumerate}
+\end{solution}
+\end{question}

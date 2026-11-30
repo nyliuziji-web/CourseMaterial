@@ -1,0 +1,211 @@
+\heading{固体物理学-cjh\&lxj-模拟题4-期中}
+
+\begin{question}
+$N$ 个相同质点质量为 $M>0$，以相同劲度系数 $K>0$ 的弹簧连接成格距为 $a$ 的一维链，
+左右两端固定，故位移边界为 $u_0(t)=u_{N+1}(t)=0$。
+\begin{enumerate}
+\item 求全部简正振动频率。
+\item 求正规化的模矢及最低频率在 $N\gg1$ 时的渐近式。
+\item 验证模式数恰为 $N$。
+
+\item 在第 $j$ 个质点施加静力 $F$，其余无外力，$j\in\{1,\ldots,N\}$。由所得简正模展开静态位移，并证明其与分段线性平衡解一致。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 内部格点满足
+\[
+M\ddot u_n=K(u_{n+1}+u_{n-1}-2u_n).
+\]
+取 $u_n=A\sin(qna)\ee^{-\ii\omega t}$，有
+$\omega^2=4K\sin^2(qa/2)/M$。固定端给出
+$q_j=j\pi/[(N+1)a]$；$j=0,N+1$ 都产生零向量，其余重复标号只改变整体符号，故
+\[
+\boxed{\omega_j=2\sqrt{K/M}\sin\frac{j\pi}{2(N+1)},\qquad j=1,\ldots,N.}
+\]
+\item 对 $1\le j\le N$，由完整单位根和为零，
+\[
+\sum_{n=1}^N\cos\frac{2\pi jn}{N+1}=-1,
+\quad
+\sum_{n=1}^N\sin^2\frac{j\pi n}{N+1}=\frac{N+1}{2}.
+\]
+因此欧氏归一的模矢为
+\[
+\boxed{e_n^{(j)}=\sqrt{\frac{2}{N+1}}\sin\frac{j\pi n}{N+1}.}
+\]
+动力学矩阵为实对称矩阵，且上述 $N$ 个频率互异，所以不同模矢相互正交。
+最低频率为
+\[
+\boxed{\omega_1=\frac{\pi}{N+1}\sqrt{\frac{K}{M}}
+\left[1-\frac{\pi^2}{24(N+1)^2}+O((N+1)^{-4})\right].}
+\]
+\item $j=1,\ldots,N$ 给出 $N$ 个非零正交模矢，已张成 $N$ 维位移空间，因此模式数恰为 $N$。固定端不允许整体平移，有限链没有零频模。
+
+\item
+静态方程是 $K(2u_n-u_{n-1}-u_{n+1})=F\delta_{nj}$。展开 $u_n=\sum_lQ_le_n^{(l)}$，利用模正交性得
+\[
+Q_l=\frac{F e_j^{(l)}}{M\omega_l^2},\qquad
+u_n=F\sum_{l=1}^N\frac{e_n^{(l)}e_j^{(l)}}{M\omega_l^2}.
+\]
+离开外力点，离散二阶差分为零，故分别为线性函数。满足两端固定及 $n=j$ 处差分跳跃的唯一解为
+\[
+u_n=\frac{F}{K}\frac{\min(n,j)[N+1-\max(n,j)]}{N+1}.
+\]
+两解都满足同一正定刚度矩阵方程，故必相等。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+沿 $x$ 轴有 $N\geq2$ 个完全相同的弹性散射中心，位置为 $x_n=na$
+（$n=0,\ldots,N-1$），$a>0$，单原子散射振幅为非零实常数 $f$。
+在一维散射波矢转移 $q$ 下，采用单次散射近似
+$S_N(q)=\sum_{n=0}^{N-1} f\exp(\ii qx_n)$。
+\begin{enumerate}
+\item 求振幅的闭式。
+\item 求主极大值位置及强度，以及相邻主峰附近第一零点的位置。
+\item 讨论大 $N$ 时主峰宽度的标度。
+
+\item 对完整倒空间周期计算 $\int_{-\pi/a}^{\pi/a}|S_N(q)|^2\dd q$，说明峰高按 $N^2$ 增长为何不意味着总积分强度按 $N^2$ 增长。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\ee^{\ii qa}\ne1$ 作有限等比求和，
+\[
+\boxed{S_N(q)=f\frac{1-\ee^{\ii Nqa}}{1-\ee^{\ii qa}}
+=f\ee^{\ii(N-1)qa/2}\frac{\sin(Nqa/2)}{\sin(qa/2)}.}
+\]
+在 $q=2\pi m/a$ 时直接求和得 $S_N=Nf$，闭式在这些点按连续极限取值。
+\item 对 $f\ne0$，三角不等式给 $|S_N|\le N|f|$，所有相位相同时取等，因此
+\[
+\boxed{q_m=\frac{2\pi m}{a},\qquad I_{\max}=N^2f^2.}
+\]
+一般强度为 $I_N=f^2\sin^2(Nqa/2)/\sin^2(qa/2)$。每个主峰两侧第一零点的分子为零而分母非零，位置为
+\[\boxed{q_{m,\pm}=q_m\pm\frac{2\pi}{Na}.}\]
+\item 零点间的主瓣全宽为
+\[\boxed{\Delta q=\frac{4\pi}{Na}\propto N^{-1}.}\]
+更具体地，令 $u=Na(q-q_m)/2$，大 $N$ 的主峰局部形状为
+$I_N\simeq N^2f^2(\sin u/u)^2$，因此任何固定相对高度定义的主峰宽度也按 $1/(Na)$ 缩小。
+
+\item 展开强度而不先使用正弦商，
+\[
+\int_{-\pi/a}^{\pi/a}|S_N(q)|^2\dd q
+=f^2\sum_{n,m=0}^{N-1}\int_{-\pi/a}^{\pi/a}\ee^{\ii qa(n-m)}\dd q
+=\frac{2\pi f^2}{a}\sum_{n,m}\delta_{nm}
+=\frac{2\pi Nf^2}{a}.
+\]
+峰高 $N^2f^2$ 配合 $1/(Na)$ 量级的峰宽，总积分仅随散射中心数 $N$ 成正比。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+格点间距为 $a>0$ 的无限一维紧束缚链，站点基轨道记为 $\ket{n}$，
+哈密顿量为
+$H=-t\sum_n(\ket{n+1}\bra{n}+\ket{n}\bra{n+1})+U\ket{0}\bra{0}$，
+$t>0$，$U\ne0$。
+\begin{enumerate}
+\item 证明带外恰有一个局域态。
+\item 求其能量与波函数的衰减长度。
+\item 验证 $U\to0$ 时束缚态并入能带。
+
+\item 将局域态写为 $\psi_n=A r^{|n|}$、$r\in\mathbb{R}$、$|r|<1$。求归一化常数、缺陷位置占据概率，以及 $|U|\gg t$ 时该概率的首项修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $n\ne0$ 的区域，
+\[
+E\psi_n=-t(\psi_{n-1}+\psi_{n+1}),\qquad
+E=-t(\lambda+\lambda^{-1}).
+\]
+带外 $|E|>2t$ 时两特征根互为倒数，平方可和的尾部只保留 $|\lambda|<1$ 的根。$n=\pm1$ 的方程又将两侧尾部振幅都固定为 $\psi_0$，故任何非零局域解必为 $\psi_n=C\lambda^{|n|}$，没有额外的奇宇称局域态。
+
+写 $\lambda=s\ee^{-\kappa}$，其中 $s=\pm1,\kappa>0$。原点方程为
+$E=U-2t\lambda$，与体方程联立得到
+\[
+U=-2st\sinh\kappa.
+\]
+因此 $s=-\sgn U$ 且 $\sinh\kappa=|U|/(2t)$。由于后者在 $\kappa>0$ 严格单调，每个 $U\ne0$ 恰有一个局域态。
+\item 由 $E=-2st\cosh\kappa$，
+\[
+\boxed{E=\sgn(U)\sqrt{U^2+4t^2},\qquad
+\xi=\frac{a}{\kappa}=\frac{a}{\arsinh(|U|/(2t))}.}
+\]
+\item 当 $U\to0^\pm$，
+\[
+E=\sgn U\left(2t+\frac{U^2}{4t}+O(U^4/t^3)\right),\qquad
+\xi\sim\frac{2ta}{|U|}\to\infty.
+\]
+态能趋于对应带边、局域长度发散；严格 $U=0$ 时不存在可归一化局域态。
+
+\item 归一化级数为
+\[
+1=|A|^2\left(1+2\sum_{n=1}^\infty r^{2n}\right)
+=|A|^2\frac{1+r^2}{1-r^2},\qquad
+|A|^2=\frac{1-r^2}{1+r^2}.
+\]
+由体内方程 $E=-t(r+r^{-1})$ 与缺陷方程 $E=U-2tr$，有 $U=t(r-r^{-1})$。
+因此 $|\psi_0|^2=|U|/\sqrt{U^2+4t^2}$，并可取 $A$ 为该概率平方根。
+强缺陷时 $|\psi_0|^2=1-2t^2/U^2+O(t^4/U^4)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单位体积内有 $n_s$ 个独立的量子两能级中心，未加场时 $\ket{g}$ 的能量为 $0$，
+$\ket{e}$ 的能量为 $\Delta>0$。磁矩算符在此两态空间仅有实的非对角矩阵元
+$\mel{g}{M_z}{e}=\mu>0$，对角矩阵元均为零。在静磁场 $B\hat{\mathbf{z}}$ 下，
+单中心哈密顿量为
+\[H(B)=\begin{pmatrix}0&-\mu B\\-\mu B&\Delta\end{pmatrix}.\]
+\begin{enumerate}
+\item 求两个本征能量，并在弱磁场下展开基态能量到 $B^2$ 阶。
+\item 在 $T=0$ 下由 $M=-n_s\partial E_-/\partial B$ 求线性磁化率
+$\chi=\mu_0\partial M/\partial B$。
+\item 用热配分函数推广到 $T>0$ 的弱场磁化率，比较高温与低温的极限，
+并解释为何低温不服从独立永久磁矩的 Curie 发散。
+
+\item 不再作弱场展开，求 $T=0$ 时的完整磁化曲线及微分磁化率。说明高场极限是否饱和，并与 $B=0$ 附近的虚跃迁响应相联系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 行列式条件为 $E^2-\Delta E-\mu^2B^2=0$，故
+\[
+\boxed{E_\pm=\frac{\Delta}{2}\pm\sqrt{\frac{\Delta^2}{4}+\mu^2B^2}.}
+\]
+当 $|\mu B|\ll\Delta$，
+\[
+\boxed{E_-=-\frac{\mu^2B^2}{\Delta}+O(\mu^4B^4/\Delta^3).}
+\]
+\item 零温只占据基态，
+\[
+M=-n_s\frac{\partial E_-}{\partial B}
+=\frac{2n_s\mu^2}{\Delta}B+O(B^3),\qquad
+\boxed{\chi(0)=\frac{2\mu_0n_s\mu^2}{\Delta}.}
+\]
+\item 记 \(\beta=1/(\kB T)\)、$R=\sqrt{\Delta^2/4+\mu^2B^2}$，单中心配分函数为
+\[
+Z=2\ee^{-\beta\Delta/2}\cosh(\beta R).
+\]
+由 $\partial_BR=\mu^2B/R$，
+\[
+M=n_s\kB T\partial_B\ln Z
+=\frac{n_s\mu^2B}{R}\tanh(\beta R).
+\]
+令 $B\to0$ 后求线性系数，得到
+\[
+\boxed{\chi(T)=\frac{2\mu_0n_s\mu^2}{\Delta}
+\tanh\frac{\Delta}{2\kB T}.}
+\]
+低温 $\kB T\ll\Delta$ 时趋于 (b) 的有限常数；高温 $\kB T\gg\Delta$ 时
+$\chi\simeq\mu_0n_s\mu^2/(\kB T)$。非简并基态没有永久对角磁矩，低温磁化来自场诱导的虚跃迁，其分母由能隙 $\Delta$ 控制；没有简并取向的热竞争，故不发生 Curie 型 $1/T$ 发散。
+
+\item 对精确 $E_-$ 求导，得
+\[
+M(B)=\frac{2n_s\mu^2B}{\sqrt{\Delta^2+4\mu^2B^2}},\qquad
+\mu_0\frac{\dd M}{\dd B}=
+\frac{2\mu_0n_s\mu^2\Delta^2}{(\Delta^2+4\mu^2B^2)^{3/2}}.
+\]
+当 $|\mu B|\gg\Delta$，$M\to n_s\mu\sgn B$，达到磁矩算符本征值所允许的饱和值。
+弱场时 $M\simeq(2n_s\mu^2/\Delta)B$，由非简并基态与激发态的场致混合产生有限响应；高场的混合不再能用二阶微扰描述。
+\end{enumerate}
+\end{solution}
+\end{question}

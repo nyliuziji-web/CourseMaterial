@@ -1,0 +1,163 @@
+\heading{量子光学-gy-模拟题2-期末}
+
+\begin{question}
+光学损耗通道由无损分束器表示：$b=\sqrt\eta\,a+\sqrt{1-\eta}\,v$，$0<\eta\leq1$。输入模式 $a$ 与环境模式 $v$ 独立，均满足玻色对易关系，环境处于真空；$\eta$ 为强度透过率。
+输入态的二阶光子数矩有限。
+\begin{enumerate}
+\item 核对 $b$ 的对易关系，说明为什么不能仅令 $b=\sqrt\eta a$。
+\item 对任意输入，求输出正交分量 $X_b=(b+b^\dagger)/\sqrt2$ 的均值、方差。
+\item 定义数算符 $n_j=j^\dagger j$（$j=a,b$），输入平均数 $\mu=\langle n_a\rangle>0$、法诺因子 $F=\Var n_a/\mu$；$g_j^{(2)}=\langle n_j(n_j-1)\rangle/\langle n_j\rangle^2$。从正规序二阶矩求输出数方差及 $g^{(2)}$，说明损耗对两种非经典判据的作用。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 独立模式的交叉交换子为零，故 $[b,b^\dagger]=\eta+(1-\eta)=1$。只保留衰减输入时交换子变为 $\eta$，不再是归一化玻色模式；环境真空虽无平均能量流入，仍提供保持对易关系所需的涨落。
+\item 令 $X_a=(a+a^\dagger)/\sqrt2$、$X_v=(v+v^\dagger)/\sqrt2$。由独立性，$\langle X_v\rangle=0$、$\Var X_v=1/2$ 且协方差为零，所以 $\langle X_b\rangle=\sqrt\eta\langle X_a\rangle$、$V_b=\eta V_a+(1-\eta)/2$，其中 $V_j=\Var X_j$。
+\item 真空中的正规序环境矩为零，故 $\langle b^\dagger b\rangle=\eta\mu$、$\langle b^{\dagger2}b^2\rangle=\eta^2\langle a^{\dagger2}a^2\rangle$。因此 $\Var n_b=\eta^2\mu F+\eta(1-\eta)\mu$，$F_b=1-\eta+\eta F$，$g_b^{(2)}=g_a^{(2)}$。$V_a<1/2$ 与 $F<1$ 在任意非零效率下仍保持相同不等号，但差值收缩。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个模式 $a,b$ 的联合态为
+\[
+\ket{\Psi_r}=\sqrt{1-\lambda^2}\sum_{n=0}^{\infty}\lambda^n\ket{n,n},
+\quad\lambda=\tanh r,\quad r>0.
+\]
+不同模式对易，各自满足玻色对易关系。定义 $X_j=(j+j^\dagger)/\sqrt2$、$Y_j=(j-j^\dagger)/(\ii\sqrt2)$，$j=a,b$。
+两模数态 $\ket{n,n}$ 正交归一。
+\begin{enumerate}
+\item 求约化密度矩阵、各模平均数 $\nu$ 和各自 $g^{(2)}$。
+\item 由级数直接求 $\langle ab\rangle$，计算 $\Var(X_a-X_b)$ 和 $\Var(Y_a+Y_b)$。
+\item 求交叉比值 $g_{ab}^{(2)}=\langle n_an_b\rangle/(\langle n_a\rangle\langle n_b\rangle)$，证明它违反非负经典强度的柯西约束。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对一个模式取迹消去不同数态间的交叉项，$\rho_a=(1-\lambda^2)\sum_n\lambda^{2n}\ket{n}\bra{n}$，$\rho_b$ 相同。几何级数给出 $\nu=\lambda^2/(1-\lambda^2)=\sinh^2r$、$\langle n(n-1)\rangle=2\nu^2$，各模 $g^{(2)}=2$。
+\item $ab\ket{n,n}=n\ket{n-1,n-1}$，所以
+\[
+\langle ab\rangle=(1-\lambda^2)\sum_{n=1}^{\infty}n\lambda^{2n-1}
+=\frac{\lambda}{1-\lambda^2}=\sqrt{\nu(\nu+1)}.
+\]
+其余跨模的 $\langle ab^\dagger\rangle$ 为零。于是 $\Var X_j=\Var Y_j=\nu+1/2$，$\langle X_aX_b\rangle=\sqrt{\nu(\nu+1)}$、$\langle Y_aY_b\rangle=-\sqrt{\nu(\nu+1)}$。两组合方差均为 $2\nu+1-2\sqrt{\nu(\nu+1)}=\ee^{-2r}$。两个组合相互对易，可同时变小。
+\item 每项都有 $n_a=n_b=n$，$\langle n_an_b\rangle=\langle n^2\rangle=2\nu^2+\nu$，故 $g_{ab}^{(2)}=2+1/\nu$。若以非负普通随机强度 $I_a,I_b$ 描述，$\langle I_aI_b\rangle^2\leq\langle I_a^2\rangle\langle I_b^2\rangle$，归一化后要求 $(g_{ab}^{(2)})^2\leq g_{aa}^{(2)}g_{bb}^{(2)}=4$。本态对任意有限 $\nu>0$ 违反该式。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个相同二能级原子处于共同零温辐射环境。只保留集体衰减，$\dot\rho=\mathcal{D}[L]\rho$，$L=\sqrt\gamma(\sigma_{1-}+\sigma_{2-})$，$\gamma>0$ 为单原子衰减率；$\sigma_{j-}=\ket{g}_j\bra{e}$，$\mathcal{D}[L]\rho=L\rho L^\dagger-\{L^\dagger L,\rho\}/2$。初态为 $\ket{eg}$，不存在其他哈密顿相移或损耗。
+\begin{enumerate}
+\item 构造单激发空间的明、暗正交态，求 $L$ 和 $L^\dagger L$ 对它们的作用。
+\item 求任意时刻完整密度矩阵以及未发射概率。
+\item 求第二个原子的激发概率和长期残留激发，说明独立衰减模型会给出怎样不同的结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $\ket{B}=(\ket{eg}+\ket{ge})/\sqrt2$、$\ket{D}=(\ket{eg}-\ket{ge})/\sqrt2$，以及 $\ket{G}=\ket{gg}$。有 $L\ket{B}=\sqrt{2\gamma}\ket{G}$、$L\ket{D}=0$，所以 $L^\dagger L$ 在明、暗子空间的本征值为 $2\gamma,0$。
+\item 初态为 $(\ket{B}+\ket{D})/\sqrt2$。矩阵元方程给出 $\rho_{BB}=\ee^{-2\gamma t}/2$、$\rho_{DD}=1/2$、$\rho_{BD}=\ee^{-\gamma t}/2$，发射项填充基态 $\rho_{GG}=(1-\ee^{-2\gamma t})/2$。因此
+\[
+\rho(t)=\ket{\widetilde\psi(t)}\bra{\widetilde\psi(t)}
++\frac{1-\ee^{-2\gamma t}}{2}\ket{G}\bra{G},
+\quad \ket{\widetilde\psi(t)}=\frac{\ee^{-\gamma t}\ket{B}+\ket{D}}{\sqrt2}.
+\]
+未发射概率为该未归一化向量范数平方 $[1+\ee^{-2\gamma t}]/2$。
+\item $\braket{ge}{\widetilde\psi}=(\ee^{-\gamma t}-1)/2$，故 $P_{e,2}=(1-\ee^{-\gamma t})^2/4$，长期趋于 $1/4$；总激发长期为 $1/2$，保存在暗态分量。若使用两条独立跳跃算符 $\sqrt\gamma\sigma_{j-}$，它们分别作用时不会保持暗态，初始第一原子的激发全部衰减，第二原子一直无激发。这一区别来自共同辐射振幅的交叉项。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+共振驱动的二能级原子满足
+\[
+\dot\rho=-\frac{\ii}{\hbar}[\hbar\Omega\sigma_x/2,\rho]+\gamma\mathcal{D}[\sigma_-]\rho,
+\quad\Omega>0,\ \gamma>0,
+\]
+$\sigma_x=\sigma_++\sigma_-$，$\sigma_y=-\ii(\sigma_+-\sigma_-)$，$\sigma_z=\ket{e}\bra{e}-\ket{g}\bra{g}$，$\sigma_+=\ket{e}\bra{g}$；$\mathcal{D}[L]\rho=L\rho L^\dagger-\{L^\dagger L,\rho\}/2$。定义布洛赫分量 $u,v,w=\langle\sigma_x,\sigma_y,\sigma_z\rangle$。
+\begin{enumerate}
+\item 推导三个分量的运动方程并求稳态激发概率。
+\item 一次稳态发射后原子回到基态。求条件 $w(\tau)$ 的特征增长率并构造其解，包含临界重根。
+\item 求共振荧光 $g^{(2)}(\tau)$，区分振荡与非振荡情况，核对零延迟和长延迟。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 泡利对易关系及耗散项分别给出
+\[
+\dot u=-\gamma u/2,\quad\dot v=-\gamma v/2-\Omega w,\quad
+\dot w=\Omega v-\gamma(w+1).
+\]
+稳态 $u_s=0$、$v_s=-2\Omega w_s/\gamma$，代回第三式，$w_s=-\gamma^2/(\gamma^2+2\Omega^2)$，$p_{e,s}=(1+w_s)/2=\Omega^2/(\gamma^2+2\Omega^2)$。
+\item 对偏差 $(\delta v,\delta w)$，矩阵为 $\begin{pmatrix}-\gamma/2&-\Omega\\\Omega&-\gamma\end{pmatrix}$。特征方程 $\lambda^2+3\gamma\lambda/2+\gamma^2/2+\Omega^2=0$，所以 $\lambda_\pm=-3\gamma/4\pm\ii\omega_R$，$\omega_R=\sqrt{\Omega^2-\gamma^2/16}$。条件初值为 $w(0)=-1,v(0)=0$，且 $\dot w(0)=0$。因此
+\[
+w(\tau)=w_s-(1+w_s)\ee^{-3\gamma\tau/4}
+\left[\cos(\omega_R\tau)+\frac{3\gamma}{4\omega_R}\sin(\omega_R\tau)\right].
+\]
+$\omega_R=0$ 时方括号按极限为 $1+3\gamma\tau/4$。
+\item 发射率正比于激发概率，故 $g^{(2)}(\tau)=[1+w(|\tau|)]/(1+w_s)$，即
+\[
+g^{(2)}(\tau)=1-\ee^{-3\gamma|\tau|/4}
+\left[\cos(\omega_R|\tau|)+\frac{3\gamma}{4\omega_R}\sin(\omega_R|\tau|)\right].
+\]
+$\Omega>\gamma/4$ 时为衰减振荡；$0<\Omega<\gamma/4$ 时令 $\zeta=\sqrt{\gamma^2/16-\Omega^2}$，以 $\cosh(\zeta|\tau|)$、$\sinh(\zeta|\tau|)/\zeta$ 替代相应三角项，两个指数率均负。所有情况下 $g^{(2)}(0)=0$、$g^{(2)}(\infty)=1$；重根处使用上一问的连续极限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{23\baselineskip}\fi
+\begin{question}
+二能级原子与腔模由 $H=H_0+V$ 描述，
+\[
+H_0=\hbar\omega_c a^\dagger a+\frac{\hbar\omega_0}{2}\sigma_z,
+\quad V=\hbar g(a\sigma_++a^\dagger\sigma_-),\quad\Delta=\omega_0-\omega_c\ne0.
+\]
+$[a,a^\dagger]=1$，$\sigma_+=\ket{e}\bra{g}$、$\sigma_z=\ket{e}\bra{e}-\ket{g}\bra{g}$，$g>0$；对所占据的光子数要求 $g\sqrt{n+1}\ll|\Delta|$。
+\begin{enumerate}
+\item 取 $S=(g/\Delta)(a\sigma_+-a^\dagger\sigma_-)$，展开 $\ee^S H\ee^{-S}$ 至二阶，逐项计算有关交换子。
+\item 求原子跃迁频率和两种原子状态下的腔频率，说明真空项和近似条件。
+\item 去除自由演化，采用有效耦合 $\hbar\chi a^\dagger a\sigma_z$，$\chi=g^2/\Delta$。初态为 $(\ket{e}+\ket{g})\ket{\alpha}/\sqrt2$，求时间 $t$ 后的原子干涉可见度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $A=a\sigma_+$、$B=a^\dagger\sigma_-$。由 $[A,H_0]=-\hbar\Delta A$、$[B,H_0]=\hbar\Delta B$ 得 $[S,H_0]=-V$。展开后一阶抵消，二阶为 $[S,V]/2$。而
+\[
+[A,B]=(n+1)\ket{e}\bra{e}-n\ket{g}\bra{g}
+=(n+1/2)\sigma_z+1/2.
+\]
+故
+\[
+H_{\mathrm{eff}}=H_0+\hbar\chi[(n+1/2)\sigma_z+1/2]+O\!\left(\frac{\hbar g^3(n_{\max}+1)^{3/2}}{\Delta^2}\right)
+\]
+表示限制到 $n\le n_{\max}$ 的算符展开。
+\item 同一 $n$ 下原子能隙为 $\hbar[\omega_0+\chi(2n+1)]$，腔光子能隙为 $\hbar(\omega_c+\chi\sigma_z)$。$n=0$ 仍有 $\chi$ 的原子频移，来自真空允许的虚中间态。失谐符号决定频移方向。应选取尾概率可忽略的 $n_{\max}$，要求 $g\sqrt{n_{\max}+1}\ll|\Delta|$；若用该模型近似原系统的相干演化，还须控制高阶能移的相位积累，例如 $g^4(n_{\max}+1)^2|t|/|\Delta|^3\ll1$。
+\item 由于 $\ee^{-\ii\theta n}\ket{\alpha}=\ket{\alpha\ee^{-\ii\theta}}$，联合态为
+\[
+\frac{\ket{e}\ket{\alpha\ee^{-\ii\chi t}}+\ket{g}\ket{\alpha\ee^{\ii\chi t}}}{\sqrt2}.
+\]
+原子相干项乘上两个场态内积。由相干态级数 $\braket{\beta}{\alpha}=\exp[-(|\alpha|^2+|\beta|^2)/2+\beta^*\alpha]$，得到可见度
+$\mathcal{V}(t)=\exp[-2|\alpha|^2\sin^2(\chi t)]$。每次两场态重合时可见度恢复，理想有效模型中这不是不可逆衰减。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+平稳光源的平均光子计数率为 $\mathcal{R}>0$，归一化二阶关联为 $g^{(2)}(\tau)=1+\ee^{-2\kappa|\tau|}$，$\kappa>0$。理想探测器在 $[0,T]$ 计数，登记数为 $M_T$；极小且不重叠的时间格中双事件概率由 $\mathcal{R}^2g^{(2)}(t-t')\dd t\dd t'$ 给出。
+\begin{enumerate}
+\item 由时间格计数展开推导 $\Var M_T$ 与 $g^{(2)}-1$ 的二重积分，保留同格的离散计数项。
+\item 计算积分，得到精确法诺因子。
+\item 求 $\kappa T\ll1$ 和 $\kappa T\gg1$ 的极限，并解释长门宽下相对涨落与法诺因子的不同趋势。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将门宽分成小格，$M_T=\sum_jm_j$；对足够小的格，$m_j^2=m_j$ 到一阶。故对角项贡献 $\langle M_T\rangle=\mathcal{R}T$，不同格贡献正规序双计数。减去均值平方后
+\[
+\Var M_T=\mathcal{R}T+\mathcal{R}^2\int_0^T\!\int_0^T
+[g^{(2)}(t-t')-1]\dd t\dd t'.
+\]
+\item 按差值 $\tau=|t-t'|$ 分层，二重积分变成 $2\int_0^T(T-\tau)\ee^{-2\kappa\tau}\dd\tau$。分部积分得到 $T/\kappa-(1-\ee^{-2\kappa T})/(2\kappa^2)$，所以
+\[
+F_T=1+\frac{\mathcal{R}}{\kappa}
+-\frac{\mathcal{R}(1-\ee^{-2\kappa T})}{2\kappa^2T}.
+\]
+\item 短门宽展开指数，$F_T=1+\mathcal{R}T+O(\mathcal{R}\kappa T^2)$，同一相干时间内表现热聚束。长门宽 $F_T\to1+\mathcal{R}/\kappa$，而相对方差 $\Var M_T/\langle M_T\rangle^2=F_T/(\mathcal{R}T)$ 趋于零。大量时间片平均使相对噪声减小，并不把方差与均值的比值强制变成一。
+\end{enumerate}
+\end{solution}
+\end{question}

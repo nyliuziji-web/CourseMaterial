@@ -1,0 +1,363 @@
+\heading{量子场论-zhx-模拟题1-期中}
+
+
+\begin{question}
+考虑实标量场
+$\mathcal{L}=\frac{1}{2}\partial_\mu\phi\partial^\mu\phi-\frac{1}{2}m^2\phi^2$，其中 $m>0$ 为粒子质量，$\Box=\partial_\mu\partial^\mu$；场及其变分在空间无穷远充分衰减。
+\begin{enumerate}
+\item 从作用量变分推导 Klein--Gordon 方程、正则动量、哈密顿密度。
+\item 用等时正则交换关系推导模展开中 $[a_\mathbf{p},a^\dagger_\mathbf{q}]$ 的归一化。
+\item 写出正常序哈密顿量与动量算符，说明为什么真空能与粒子能谱的处理不同。
+\item 利用 Pauli--Jordan 函数解释自由实标量场的微观因果性，说明为什么场的时空对易子不能直接等于
+Feynman 传播子。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取边界上的 $\delta\phi=0$，分部积分得
+\[
+ \delta S=\int\dd^4x\,[\partial^\mu\phi\partial_\mu\delta\phi-m^2\phi\delta\phi]
+ =-\int\dd^4x\,(\Box\phi+m^2\phi)\delta\phi.
+\]
+因体内变分任意，$\boxed{(\Box+m^2)\phi=0}$。又
+\[
+ \boxed{\pi=\dot\phi,\qquad\mathcal{H}=\pi\dot\phi-\mathcal{L}
+ =\tfrac{1}{2}[\pi^2+(\nabla\phi)^2+m^2\phi^2].}
+\]
+\item 取协变归一化展开
+\[
+ \phi(x)=\int\frac{\dd^3p}{(2\pi)^3\,2E_p}
+ (a_{\mathbf{p}}\ee^{-\ii px}+a_{\mathbf{p}}^\dagger\ee^{\ii px}),\quad E_p=\sqrt{\mathbf{p}^2+m^2},\quad px=E_pt-\mathbf{p}\cdot\mathbf{x}.
+\]
+设 $[a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]=(2\pi)^3C(\mathbf{p})\delta^3(\mathbf{p}-\mathbf{q})$，同类对易子为零。
+求导得 $\pi=\int\dd^3p[( -\ii E_p)a_p\ee^{-\ii px}+\ii E_pa_p^\dagger\ee^{\ii px}]/[(2\pi)^3\,2E_p]$，所以
+\[
+ [\phi(t,\mathbf{x}),\pi(t,\mathbf{y})]
+ =\ii\int\frac{\dd^3p}{(2\pi)^3}\frac{C(\mathbf{p})}{4E_p}
+ [\ee^{\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}+\ee^{-\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}].
+\]
+同时由 $[\phi(t,\mathbf{x}),\phi(t,\mathbf{y})]=0$ 得 $C(\mathbf{p})=C(-\mathbf{p})$。再与 $\ii\delta^3(\mathbf{x}-\mathbf{y})$ 比较，得到
+\[
+ \boxed{[a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]=(2\pi)^3\,2E_p\delta^3(\mathbf{p}-\mathbf{q}).}
+\]
+\item 空间积分使 $aa$ 项取 $\mathbf{q}=-\mathbf{p}$；其系数为
+$-E_pE_q-\mathbf{p}\cdot\mathbf{q}+m^2=-E_p^2+\mathbf{p}^2+m^2=0$，$a^\dagger a^\dagger$ 同样相消。
+数目项给出
+\[
+ H=\frac{1}{2}\int\frac{\dd^3p}{(2\pi)^3\,2E_p}E_p
+ (a_p^\dagger a_p+a_pa_p^\dagger).
+\]
+空间平移的动量为 $\mathbf{P}=-\int\dd^3x\,\pi\nabla\phi$。将同一展开代入，
+$aa$ 与 $a^\dagger a^\dagger$ 项在 $\mathbf{p}\mapsto-\mathbf{p}$ 下为奇函数；其余项为
+\[
+\mathbf{P}=\frac{1}{2}\int\frac{\dd^3p}{(2\pi)^3\,2E_p}\,
+\mathbf{p}\,(a_p^\dagger a_p+a_pa_p^\dagger).
+\]
+正常序将所有产生算符移到湮灭算符左边，因此
+\[
+ \boxed{{:}H{:}=\int\frac{\dd^3p}{(2\pi)^3\,2E_p}E_pa_p^\dagger a_p,
+ \qquad{:}\mathbf{P}{:}=\int\frac{\dd^3p}{(2\pi)^3\,2E_p}\mathbf{p}\,a_p^\dagger a_p.}
+\]
+以体积 $V$ 的周期盒作空间正规化，则 $(2\pi)^3\delta^3(\mathbf{0})=V$，
+$H-{:}H{:}=V\int\dd^3p\,E_p/[2(2\pi)^3]$ 是整体常数，在此无引力自由理论中可选为零。
+粒子激发能由 $[H,a_p^\dagger]=E_pa_p^\dagger$ 决定，减去常数并不改变它。
+\item 定义
+\[
+ \ii\Delta(x-y)=[\phi(x),\phi(y)]
+ =\int\frac{\dd^3p}{(2\pi)^3\,2E_p}[\ee^{-\ii p(x-y)}-\ee^{\ii p(x-y)}].
+\]
+它是洛伦兹不变的分布。类空间隔可变换到等时，在该系积分对 $\mathbf{p}\to-\mathbf{p}$ 相消，故类空时对易子为零。
+这里正频二点函数是
+\[
+D^+(z):=\mel{0}{\phi(z)\phi(0)}{0}
+=\int\frac{\dd^3p}{(2\pi)^3\,2E_p}\ee^{-\ii pz}.
+\]
+Feynman 传播子是
+\[
+ D_{\mathrm{F}}(z)=\mel{0}{T\phi(x)\phi(y)}{0}
+ =\theta(z^0)D^+(z)+\theta(-z^0)D^+(-z)
+ =\int\frac{\dd^4p}{(2\pi)^4}\frac{\ii\ee^{-\ii pz}}{p^2-m^2+\ii0},
+\]
+而 $\ii\Delta(z)=D^+(z)-D^+(-z)$。$D_{\mathrm{F}}(z)=D_{\mathrm{F}}(-z)$，它通常在类空处非零；
+它的对称编时组合与反对称的对易子不同，因此不能将两者等同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑 $1+1$ 维半直线 $x\geq0$ 上的实 Klein--Gordon 场，质量 $m>0$。作用量包括实参数
+$\lambda$ 的边界项：
+\[
+S=\frac{1}{2}\int\!\dd{t}\int_0^\infty\!\dd{x}\,
+\left[(\partial_t\phi)^2-(\partial_x\phi)^2-m^2\phi^2\right]
+-\frac{\lambda}{2}\int\!\dd{t}\,\phi^2(t,0).
+\]
+\begin{enumerate}
+\item 在无穷远场消失或具有适当散射边界行为的假设下，变分推导体内场方程和 $x=0$ 处的 Robin
+边界条件，核对能量泛函中的边界项。
+\item 对自右向左入射的连续谱模 $\ee^{-\ii \omega t}(\ee^{-\ii kx}+r(k)\ee^{\ii kx})$（$k>0$），求
+$\omega(k)$ 和 $r(k)$，用 $|r|=1$ 解释为什么实 $\lambda$ 的边界不吸收能流。
+\item 判定何时存在正规化的局域边界模 $\ee^{-\ii \omega_b t-\kappa x}$，并区分稳定、临界零频及指数增长的不稳定参数区间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令时间端点变分为零。空间项分部积分给
+\[
+ -\int_0^\infty\phi'\delta\phi'\dd x
+ =\int_0^\infty\phi''\delta\phi\dd x-[\phi'\delta\phi]_0^\infty.
+\]
+所以
+\[
+ \delta S=\int\dd t\int_0^\infty\dd x\,(-\ddot\phi+\phi''-m^2\phi)\delta\phi
+ +\int\dd t\,[\phi'(0)-\lambda\phi(0)]\delta\phi(0).
+\]
+独立变分得到
+\[
+ \boxed{(\partial_t^2-\partial_x^2+m^2)\phi=0,\qquad\phi'(t,0)=\lambda\phi(t,0).}
+\]
+能量为
+\[
+ \boxed{H=\tfrac{1}{2}\int_0^\infty[\dot\phi^2+\phi'^2+m^2\phi^2]\dd x
+ +\tfrac{\lambda}{2}\phi(0)^2.}
+\]
+用场方程计算 $\dot H=-\dot\phi(0)\phi'(0)+\lambda\phi(0)\dot\phi(0)=0$，
+边界项符号与作用量中的相反。
+\item 代入体内方程及边界条件，
+\[
+ \omega^2=k^2+m^2,\qquad\ii k(r-1)=\lambda(1+r),
+\]
+故
+\[
+ \boxed{\omega(k)=\sqrt{k^2+m^2},\qquad r(k)=\frac{\ii k+\lambda}{\ii k-\lambda},\qquad |r(k)|=1.}
+\]
+入射、反射的时间平均能流相等，边界的周期平均吸收为零。
+\item 局域解要求 $\kappa>0$，边界给 $-\kappa=\lambda$，体内方程给 $\omega_b^2=m^2-\kappa^2$。
+归一化空间模为
+\[
+ \boxed{u_b(x)=\sqrt{-2\lambda}\,\ee^{\lambda x},\qquad
+ \omega_b^2=m^2-\lambda^2\quad(\lambda<0).}
+\]
+$\lambda\ge0$ 时不存在可归一化边界模；$-m<\lambda<0$ 时该模稳定；
+$\lambda=-m$ 时为零频模，时间依赖为 $A+Bt$；$\lambda<-m$ 时包含增长解
+$\ee^{\sqrt{\lambda^2-m^2}\,t}$。
+将 $\phi=q(t)u_b$ 代入能量得
+$H_b=[\dot q^2+(m^2-\lambda^2)q^2]/2$：$\lambda<-m$ 时无下界，$\lambda=-m$ 时半正定。
+对一般的有限能量场，$\lambda<0$ 时还可配方为
+\[
+H=\frac{1}{2}\int_0^\infty
+\left[\dot\phi^2+(\phi'-\lambda\phi)^2+(m^2-\lambda^2)\phi^2\right]\dd x,
+\]
+因为交叉项积分为
+$-\lambda\int_0^\infty\phi'\phi\,\dd x=\lambda\phi(0)^2/2$。
+因此 $-m\le\lambda<0$ 时完整能量也非负；$\lambda\ge0$ 时原能量式的每项非负。
+这与连续谱 $\omega^2=k^2+m^2>0$ 一起排除了其他不稳定模。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设整数 $d\ge2$，$\gamma^\mu$ 为 $2^{\lfloor d/2\rfloor}$ 阶复矩阵，$I$ 为同阶单位矩阵。由 Clifford 代数 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$，分别化简以下 $d$ 维缩并，并在每问中给出 $d=4$ 的结果：
+\begin{enumerate}
+\item $\gamma^\mu\gamma_\mu$；
+\item $\gamma^\mu\gamma^\alpha\gamma_\mu$；
+\item $\gamma^\mu\gamma^\alpha\gamma^\beta\gamma_\mu$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 缩并 Clifford 关系，
+\[
+\gamma^\mu\gamma_\mu=\tfrac{1}{2}\eta_{\mu\nu}\{\gamma^\mu,\gamma^\nu\}=\boxed{dI},
+\]
+四维时为 $4I$。
+\item 将最左矩阵移过 $\gamma^\alpha$，
+\[
+\gamma^\mu\gamma^\alpha\gamma_\mu
+=2\gamma^\alpha-\gamma^\alpha\gamma^\mu\gamma_\mu
+=\boxed{(2-d)\gamma^\alpha},
+\]
+四维时为 $-2\gamma^\alpha$。
+\item 再用上一问的结果，
+\[
+\begin{aligned}
+\gamma^\mu\gamma^\alpha\gamma^\beta\gamma_\mu
+&=2\gamma^\beta\gamma^\alpha-(2-d)\gamma^\alpha\gamma^\beta\\
+&=\boxed{4\eta^{\alpha\beta}I+(d-4)\gamma^\alpha\gamma^\beta},
+\end{aligned}
+\]
+四维时第二项消失，只余 $4\eta^{\alpha\beta}I$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维复标量场 $\Phi$ 的质量 $m>0$，场在空间无穷远充分衰减。它服从 $\mathcal{L}=\partial_\mu\Phi^*\partial^\mu\Phi-m^2\Phi^*\Phi$，且具有整体 $U(1)$ 对称性
+$\Phi\mapsto \ee^{-\ii \alpha}\Phi$。
+\begin{enumerate}
+\item 推导 Noether 流 $j^\mu$ 并证明在壳守恒。
+\item 将场展开成粒子算符 $a$、反粒子算符 $b$，计算正常序电荷 $Q$。
+\item 解释为什么单个复场对应粒子和反粒子两个独立扇区，而实场没有相同的守恒荷。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 整体变换的两个相位在拉氏量各项中抵消。除去常参数后，
+\[
+ \boxed{j^\mu=\frac{\partial\mathcal{L}}{\partial(\partial_\mu\Phi)}(-\ii\Phi)
+ +\frac{\partial\mathcal{L}}{\partial(\partial_\mu\Phi^*)}(\ii\Phi^*)
+ =\ii(\Phi^*\partial^\mu\Phi-\Phi\partial^\mu\Phi^*).}
+\]
+用 $\Box\Phi=-m^2\Phi$ 及共轭方程，
+$\partial_\mu j^\mu=\ii(\Phi^*\Box\Phi-\Phi\Box\Phi^*)=0$。
+\item 记 $E_p=\sqrt{\mathbf{p}^2+m^2}$、$px=E_pt-\mathbf{p}\cdot\mathbf{x}$，取模展开
+\[
+ \Phi=\int\frac{\dd^3p}{(2\pi)^3\sqrt{2E_p}}
+ (a_p\ee^{-\ii px}+b_p^\dagger\ee^{\ii px}),\qquad
+ [a_p,a_q^\dagger]=[b_p,b_q^\dagger]=(2\pi)^3\delta^3(\mathbf{p}-\mathbf{q}).
+\]
+$\Phi^\dagger$ 为其厄米共轭。对 $j^0$ 作空间积分，数目项带 $\delta^3(\mathbf{p}-\mathbf{q})$
+及系数 $(E_p+E_q)/(2\sqrt{E_pE_q})=1$；配对项带 $\delta^3(\mathbf{p}+\mathbf{q})$
+及系数 $E_p-E_q=0$。正常序后
+\[
+ \boxed{Q=\int\frac{\dd^3p}{(2\pi)^3}(a_p^\dagger a_p-b_p^\dagger b_p).}
+\]
+\item $a^\dagger,b^\dagger$ 分别产生 $Q=+1,-1$ 的独立激发，
+且 $[Q,a^\dagger]=a^\dagger$、$[Q,b^\dagger]=-b^\dagger$。
+单个实场的正负频系数由厄米性关联，只需一套算符；连续相位旋转不保持实条件，
+因此没有此类内部 $U(1)$ 对称性及非零净荷。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\newpage\fi
+\begin{question}
+四维时空的 Poincaré 代数生成元为 $P^\mu,M^{\rho\sigma}$。定义
+\[
+W^\mu=\tfrac{1}{2}\epsilon^{\mu\nu\rho\sigma}P_\nu M_{\rho\sigma},\qquad \epsilon^{0123}=+1.
+\]
+考虑质量为 $m>0$、自旋为 $s\in\{0,\frac{1}{2},1,\frac{3}{2},\ldots\}$ 的单粒子不可约表示；$P^\mu$ 是平移生成元，$M^{\rho\sigma}=-M^{\sigma\rho}$ 是 Lorentz 变换生成元。
+\begin{enumerate}
+\item 证明 $P_\mu W^\mu=0$，并说明为什么 $W^2$ 是洛伦兹标量。
+\item 在粒子静止系把 $W^\mu$ 写成自旋生成元的形式，求自旋 $s$ 表示的 $W^2$ 本征值。
+\item 对 $s=1/2$ 算出 $W^2$，解释为什么在质量为零时不能继续使用静止系论证。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $[P_\mu,P_\nu]=0$，故
+\[
+ \boxed{P_\mu W^\mu=\tfrac{1}{2}\epsilon^{\mu\nu\rho\sigma}P_\mu P_\nu M_{\rho\sigma}=0,}
+\]
+因为对称的 $P_\mu P_\nu$ 与反对称张量缩并为零。
+$P$、$M$ 分别按矢量、二阶张量变换，$\epsilon$ 在固有 Lorentz 群下不变，
+所以 $W^\mu$ 为轴四矢量，$W_\mu W^\mu$ 为 Lorentz 标量。
+\item 在静止系 $P^\mu=(m,\mathbf{0})$，定义 $J^i=\tfrac{1}{2}\epsilon^{ijk}M_{jk}$，则
+\[
+ W^0=0,\qquad W^i=\frac{m}{2}\epsilon^{i0jk}M_{jk}=-mJ^i.
+\]
+静止系的转动生成元在自旋 $s$ 表示中满足 $\mathbf{J}^2=s(s+1)I$，其中 $I$ 为该表示的单位算符，故
+\[
+ \boxed{W^2=-m^2\mathbf{J}^2=-m^2s(s+1)I.}
+\]
+\item 自旋 $1/2$ 时，记三枚二阶 Pauli 矩阵为 $\sigma_i$，$\mathbf{J}=\boldsymbol{\sigma}/2$、$\sum_i\sigma_i^2=3I$，故
+$\boxed{W^2=-3m^2I/4}$。
+无质量粒子的非零四动量为类光，任何有限 Lorentz 变换都不能把它变成 $(E,\mathbf{0})$，
+因此无质量时既不存在这里采用的静止系，也不能把 $m\to0$ 的代入当作无质量自旋分类的证明。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取二阶单位矩阵 $I$ 与三枚二阶 Pauli 矩阵 $\boldsymbol{\sigma}=(\sigma_1,\sigma_2,\sigma_3)$，令 $\sigma^\mu=(I,\boldsymbol{\sigma})$，将实四矢量 $x^\mu=(x^0,\mathbf{x})$ 写成
+$X=x^0I+\mathbf{x}\cdot\boldsymbol{\sigma}$。
+\begin{enumerate}
+\item 证明 $\det X=x_\mu x^\mu$。
+\item 用 $X\mapsto MXM^\dagger$ 证明 $SL(2,\mathbb{C})$ 是固有正时 Lorentz 群的二重覆盖。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 显式写出
+\[
+ X=\begin{pmatrix}x^0+x^3&x^1-\ii x^2\\x^1+\ii x^2&x^0-x^3\end{pmatrix},
+ \qquad\boxed{\det X=(x^0)^2-(x^1)^2-(x^2)^2-(x^3)^2=x_\mu x^\mu.}
+\]
+\item 对 $M\in SL(2,\mathbb{C})$ 定义 $X'=MXM^\dagger$。厄米矩阵空间为实四维，
+此作用为实线性且保持 $\det X$，所以诱导 Lorentz 变换。
+把 $M$ 作极分解 $M=UH$，其中
+$H=(M^\dagger M)^{1/2}$ 是正定厄米矩阵，$U=MH^{-1}$ 是幺正矩阵，二者行列式均为 $1$。
+于是可写成
+\[
+U=\cos\frac{\theta}{2} I-\ii\sin\frac{\theta}{2}\,\mathbf{n}\cdot\boldsymbol{\sigma},
+\qquad
+H=\cosh\frac{\eta}{2} I+\sinh\frac{\eta}{2}\,\mathbf{m}\cdot\boldsymbol{\sigma},
+\]
+其中 $\mathbf{n},\mathbf{m}$ 是单位向量。连续把 $\theta,\eta$ 减至零，便得到从 $M$ 到单位元的路径，
+所以诱导变换在固有分支。又 $X=I$ 时 $x'^0=\Tr(MM^\dagger)/2>0$，故保持时间方向。
+
+由 $(\mathbf{a}\cdot\boldsymbol{\sigma})(\mathbf{b}\cdot\boldsymbol{\sigma})
+=(\mathbf{a}\cdot\mathbf{b})I+\ii(\mathbf{a}\times\mathbf{b})\cdot\boldsymbol{\sigma}$，分别相乘得
+\[
+UXU^\dagger=x^0I+
+\bigl[\mathbf{x}\cos\theta+(\mathbf{n}\times\mathbf{x})\sin\theta
++\mathbf{n}(\mathbf{n}\cdot\mathbf{x})(1-\cos\theta)\bigr]\cdot\boldsymbol{\sigma}.
+\]
+这正是绕 $\mathbf{n}$ 的旋转。对 $HXH$，记 $x_\parallel=\mathbf{m}\cdot\mathbf{x}$，则
+\[
+x'^0=x^0\cosh\eta+x_\parallel\sinh\eta,\qquad
+x'_\parallel=x_\parallel\cosh\eta+x^0\sinh\eta,\qquad
+\mathbf{x}'_\perp=\mathbf{x}_\perp.
+\]
+这给出任意方向的推动。现在任取固有正时变换 $\Lambda$，其对 $(1,\mathbf{0})$ 的像可写成
+$(\cosh\eta,\mathbf{m}\sinh\eta)$。选择上述推动 $B$ 具有相同的像，
+则 $B^{-1}\Lambda$ 固定 $(1,\mathbf{0})$；保持内积迫使它的时间、空间分量不混合，
+空间部分是行列式为 $1$ 的三维正交矩阵，即旋转。因此每个 $\Lambda$ 都有 $M$ 作为原像。
+若 $MXM^\dagger=X$ 对所有厄米 $X$ 成立，先取 $X=I$ 得 $M^\dagger=M^{-1}$；
+再取 $X=\sigma^i$ 得 $M$ 与所有 Pauli 矩阵对易。
+写成 $M=cI+\mathbf{b}\cdot\boldsymbol{\sigma}$，则
+$[M,\sigma^i]=2\ii(\mathbf{b}\times\mathbf{e}_i)\cdot\boldsymbol{\sigma}=0$ 对三个指标 $i=1,2,3$ 同时成立，
+迫使 $\mathbf{b}=0$，故 $M=cI$。
+$\det M=1$ 给 $c=\pm1$，所以
+\[
+ \boxed{SL(2,\mathbb{C})/\{I,-I\}\simeq SO^+(1,3).}
+\]
+这就是二对一覆盖；$M$ 与 $-M$ 诱导同一个四矢量变换。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{10\baselineskip}
+\begin{question}
+考虑长为 $L$ 的空间圆周上的无质量实标量场，时间连续，$L>0$，周期边界为 $\phi(x+L,t)=\phi(x,t)$。只讨论非零动量振子模，并用真空能的体积无穷大部分作减法。
+\begin{enumerate}
+\item 求允许的动量、模频率与形式上的零点能之和。
+\item 用 $\zeta(-1)=-1/12$ 的解析延拓计算重整化后的有限尺寸零点能。
+\item 求对圆周长度 $L$ 的广义 Casimir 力，并解释为何不能把解析延拓当作普通收敛级数恒等式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 周期边界给出 $k_n=2\pi n/L$，$\omega_n=|k_n|$。
+每个 $n>0$ 有余弦和正弦两个独立实振子，故
+\[
+ \boxed{E_0=\tfrac{1}{2}\sum_{n\ne0}\omega_n
+ =\frac{2\pi}{L}\sum_{n=1}^\infty n.}
+\]
+零模按题意排除，右式尚未正规化。
+\item 扣除体积发散的解析延拓结果为
+\[
+ \boxed{E_{\mathrm{Cas}}(L)=\frac{2\pi}{L}\zeta(-1)=-\frac{\pi}{6L}.}
+\]
+为对应题设的减法，可用同一个物理频率截断参数 $a>0$：
+\[
+ E_a=\frac{2\pi}{L}\sum_{n\ge1}n\ee^{-2\pi an/L}
+ =\frac{L}{2\pi a^2}-\frac{\pi}{6L}+O(a^2/L^3).
+\]
+这里用了收敛级数
+$\sum_{n\ge1}n\ee^{-un}=\ee^{-u}/(1-\ee^{-u})^2=u^{-2}-1/12+O(u^2)$。
+无限直线的同一截断能量按长度计为
+$\tfrac{1}{2}[L/(2\pi)]\int_{-\infty}^{\infty}|k|\ee^{-a|k|}\dd k=L/(2\pi a^2)$。
+减去此项再令 $a\to0$，得到同一有限值。
+\item 因此
+\[
+ \boxed{F_L=-\frac{\dd E_{\mathrm{Cas}}}{\dd L}=-\frac{\pi}{6L^2}.}
+\]
+负号表示广义力趋向缩短圆周。普通部分和 $\sum_{n=1}^Nn=N(N+1)/2$ 发散，
+$\zeta(-1)$ 表示解析延拓与指定体积减法得到的有限部分，不能当成普通收敛求和恒等式。
+\end{enumerate}
+\end{solution}
+\end{question}

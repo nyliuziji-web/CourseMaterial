@@ -1,0 +1,180 @@
+\heading{量子力学-zsl-模拟题2-期中}
+
+\begin{question}
+在三维希尔伯特空间的正交基 $\{\ket{1},\ket{2},\ket{3}\}$ 中定义无量纲可观测量
+\[
+ A=\diag(1,1,-1),\qquad
+ B=\begin{pmatrix}0&1&0\\1&0&0\\0&0&2\end{pmatrix},\qquad
+ \ket{\psi}=\frac{\ket{1}+\ii\ket{2}+\ket{3}}{\sqrt3}.
+\]
+测量均为理想投影测量；只读出 $A$ 的本征值时，简并子空间中的相干性保留。
+\begin{enumerate}
+\item 求共同本征基，以及所有同时与 $A,B$ 对易的厄米矩阵。
+\item 不读取 $A$ 的结果时求测后密度矩阵，再测投影 $Q=\ket{\psi}\bra{\psi}$ 得 $1$ 的概率。
+\item 若先测 $A$，再分别读取 $\ket{1},\ket{2}$ 在 $A=1$ 子空间中的占据，求最后测 $Q$ 的概率；解释两个流程为何不同。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $A$ 在前两维为单位矩阵，故 $[A,B]=0$。共同本征态为
+$\ket{\pm}=(\ket{1}\pm\ket{2})/\sqrt2$、$\ket{3}$，本征值对为 $(1,1),(1,-1),(-1,2)$。
+与 $A$ 对易的厄米矩阵必须为前二阶块与末一维块的直和；令前块为
+$\left(\begin{smallmatrix}a&z\\z^*&b\end{smallmatrix}\right)$，再与 $\sigma_x$ 对易给出 $a=b,z=z^*$。所以全部解为
+\[
+ K=\begin{pmatrix}a&c&0\\c&a&0\\0&0&d\end{pmatrix},\qquad a,c,d\in\mathbb{R}.
+\]
+\item 投影为 $P_+=\ket{1}\bra{1}+\ket{2}\bra{2}$、$P_-=\ket{3}\bra{3}$。未读取结果时
+\[
+ \rho_A=\sum_{s=\pm}P_s\ket{\psi}\bra{\psi} P_s
+ =\frac{1}{3}\begin{pmatrix}1&-\ii&0\\\ii&1&0\\0&0&1\end{pmatrix}.
+\]
+因此 $\Tr(Q\rho_A)=\sum_s\mel{\psi}{P_s}{\psi}^2
+=(2/3)^2+(1/3)^2=5/9$。
+\item 细分测量的三个投影是 $\ket{j}\bra{j}$，$j=1,2,3$。忽略读数后的密度矩阵为 $\rho_{\mathrm{fine}}=I_3/3$，故测得 $Q=1$ 的概率为 $1/3$。
+粗测量保留 $\ket{1}$ 与 $\ket{2}$ 的相干，细测量将其消除，故末次投影概率不同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+自旋 $1/2$ 的状态空间为 $\mathbb{C}^2$，$S_i=\hbar\sigma_i/2$，$\sigma_i$ 为 Pauli 矩阵。先绕 $x$ 轴主动旋转角 $\alpha$，再绕 $y$ 轴主动旋转角 $\beta$，角度均为实数，定义
+\[
+ U=\exp(-\ii\beta\sigma_y/2)\exp(-\ii\alpha\sigma_x/2).
+\]
+\begin{enumerate}
+\item 把 $U$ 写成 $cI_2-\ii\mathbf{v}\cdot\boldsymbol{\sigma}$，求 $c,\mathbf{v}$，验证幺正性。
+\item 求合成转动的轴和角，并在 $\mathbf{v}=0$ 时完整讨论；说明为什么只给出三维空间的转动矩阵不够确定 $U$。
+\item 初态为 $S_z$ 向上态，求末态的三个自旋期望和向下测量概率；比较交换操作顺序的结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\sigma_i^2=I_2$ 将指数偶、奇次幂求和，得到
+$\exp(-\ii\alpha\sigma_i/2)=\cos(\alpha/2)I_2-\ii\sin(\alpha/2)\sigma_i$。
+记 $c_a=\cos(\alpha/2),s_a=\sin(\alpha/2)$，$c_b,s_b$ 类似。利用 $\sigma_y\sigma_x=-\ii\sigma_z$，
+\[
+ c=c_ac_b,\qquad \mathbf{v}=(s_ac_b,c_as_b,-s_as_b).
+\]
+$c^2+|\mathbf{v}|^2=1$ 且 $(\mathbf{v}\cdot\boldsymbol{\sigma})^2=|\mathbf{v}|^2I_2$，故 $U^\dagger U=I_2$。
+\item 若 $|\mathbf{v}|>0$，取 $\mathbf{n}=\mathbf{v}/|\mathbf{v}|$ 和
+$\Theta=2\operatorname{atan2}(|\mathbf{v}|,c)\in(0,2\pi)$，则
+$U=\exp(-\ii\Theta\mathbf{n}\cdot\boldsymbol{\sigma}/2)$。
+若 $\mathbf{v}=0$，则 $U=I_2$ 或 $-I_2$，轴任意，分别可取 $\Theta=0$ 或 $2\pi$。
+$U$ 与 $-U$ 对 $U\boldsymbol{\sigma} U^\dagger$ 的作用相同，但在与另一相干分支比较时可有相差 $\pi$ 的相位，故从三维转动不能唯一选出二者之一。
+\item 初始 Bloch 向量为 $(0,0,1)$。一次 $x$ 转动后为 $(0,-\sin\alpha,\cos\alpha)$，再乘 $y$ 旋转矩阵得到
+\[
+ \langle\mathbf{S}\rangle=\frac{\hbar}{2}
+ (\sin\beta\cos\alpha,-\sin\alpha,\cos\beta\cos\alpha),\qquad
+ P_\downarrow=\frac{1-\cos\alpha\cos\beta}{2}.
+\]
+交换次序得到 $\hbar(\sin\beta,-\sin\alpha\cos\beta,\cos\alpha\cos\beta)/2$。
+两种次序的 $S_z$ 概率相同，横向自旋通常不同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$、角频率 $\omega>0$ 的谐振子处于温度 $T>0$ 的平衡态
+$\rho=Z^{-1}\exp[-\beta H]$，$\beta=(\kB T)^{-1}$，$\kB$ 为玻尔兹曼常量，
+$H=\hbar\omega(a^\dagger a+1/2)$、$[a,a^\dagger]=1$，$x=\sqrt{\hbar/(2m\omega)}(a+a^\dagger)$。
+\begin{enumerate}
+\item 由数态求 $Z$、平均占据数和 $\langle x^2\rangle$，写出低温和高温极限。
+\item 由海森堡方程求非对称相关函数 $C(t)=\Tr[\rho x(t)x(0)]$；求 $\langle[x(t),x(0)]\rangle$。
+\item 取频谱 $S(\nu)=\int_{-\infty}^\infty\ee^{\ii\nu t}C(t)\dd t$，给出正、负频峰及权重比。解释零温下仍有位置涨落但不能从振子基态提取能量的含义。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $q=\ee^{-\beta\hbar\omega}\in(0,1)$，几何级数给出
+$Z=q^{1/2}/(1-q)$。以 $q\dd/\dd q$ 作用于 $\sum q^n$，得到
+\[
+ \bar n=\frac{q}{1-q},\qquad
+ \langle x^2\rangle=\frac{\hbar}{2m\omega}(2\bar n+1).
+\]
+此处 $\langle a^2\rangle=\langle a^{\dagger2}\rangle=0$，因为其对角数态矩阵元为零。
+$\beta\hbar\omega\gg1$ 时 $Z\sim\ee^{-\beta\hbar\omega/2}$、$\bar n\sim\ee^{-\beta\hbar\omega}$、$\langle x^2\rangle\to\hbar/(2m\omega)$；
+$\beta\hbar\omega\ll1$ 时 $Z\sim1/(\beta\hbar\omega)$、$\bar n=1/(\beta\hbar\omega)-1/2+O(\beta\hbar\omega)$、$\langle x^2\rangle\sim \kB T/(m\omega^2)$。
+\item $\dot a=[a,H]/(\ii\hbar)=-\ii\omega a$，因此
+\[
+ C(t)=\frac{\hbar}{2m\omega}
+ [(\bar n+1)\ee^{-\ii\omega t}+\bar n\ee^{\ii\omega t}],\qquad
+ \langle[x(t),x(0)]\rangle=-\frac{\ii\hbar}{m\omega}\sin\omega t.
+\]
+\item 由 $\int\ee^{\ii at}\dd t=2\pi\delta(a)$，
+\[
+ S(\nu)=\frac{\pi\hbar}{m\omega}
+ [(\bar n+1)\delta(\nu-\omega)+\bar n\delta(\nu+\omega)].
+\]
+负、正频权重比为 $\bar n/(\bar n+1)=\ee^{-\beta\hbar\omega}$。
+谱表示
+$C(t)=\sum_{n,r}p_n|x_{rn}|^2\ee^{-\ii(E_r-E_n)t/\hbar}$ 表明正频对应振子吸收能量、负频对应放出能量。零温仅剩吸收峰，因而零点涨落不提供基态以下的发射通道。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的自旋 $1/2$ 粒子沿 $x$ 轴从左入射。$x<0$ 的势能为零，$x>0$ 的势能为 $V_0I_2+\Delta\sigma_z$，其中 $V_0>\Delta>0$ 均为能量；界面没有点势。入射能量为 $E>0$，自旋为 $\ket{+x}=(\ket{\uparrow}+\ket{\downarrow})/\sqrt2$。
+\begin{enumerate}
+\item 给出所有能量区间中的自旋通道波数、反射和透射振幅，包含阈值。
+\item 求各通道的绝对反射、透射概率，证明通量守恒；当只有一个传播通道时，求远离界面的透射自旋。
+\item 当两通道都传播时，求位置 $x>0$ 处按局部密度归一的 $\langle\sigma_x\rangle_x,\langle\sigma_y\rangle_x,\langle\sigma_z\rangle_x$，给出进动长度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $s=\pm1$ 标记 $\sigma_z$，$V_s=V_0+s\Delta$、$k=\sqrt{2mE}/\hbar$。
+取 $k_s=\sqrt{2m(E-V_s)}/\hbar$：$E>V_s$ 时取正实根，$E<V_s$ 时取 $\ii\kappa_s$，$\kappa_s>0$，以排除无穷远增长解。
+连续性给出 $1+r_s=t_s$、$k(1-r_s)=k_st_s$，因此
+\[
+ r_s=\frac{k-k_s}{k+k_s},\qquad t_s=\frac{2k}{k+k_s}.
+\]
+完整波函数的每个通道另有入射系数 $1/\sqrt2$。
+$E=V_s$ 时有 $r_s=1,t_s=2$，右侧解为常数，通量为零。两个阈值依次为 $V_0-\Delta,V_0+\Delta$。
+\item 单通道入射的流比为 $|r_s|^2$ 和 $(\Re k_s/k)|t_s|^2$；本题绝对概率各乘 $1/2$。实 $k_s$ 时直接相加等于 $1/2$，纯虚 $k_s$ 时 $|r_s|=1$ 而透射流为零，合计总流比为一。
+在 $V_0-\Delta<E<V_0+\Delta$，只有 $s=-1$ 传播；$s=+1$ 的倏逝项随 $x$ 衰减，远场透射束成为纯 $\ket{\downarrow}$，但其总透射概率一般小于一。
+\item 此时 $t_\pm$ 为正实数，令 $\delta k=k_--k_+$、$N=t_+^2+t_-^2$。局部自旋量为
+\[
+ \langle\sigma_x\rangle_x=\frac{2t_+t_-}{N}\cos(\delta kx),\quad
+ \langle\sigma_y\rangle_x=\frac{2t_+t_-}{N}\sin(\delta kx),\quad
+ \langle\sigma_z\rangle_x=\frac{t_+^2-t_-^2}{N}.
+\]
+这里使用归一化自旋量 $(t_+\ee^{\ii k_+x},t_-\ee^{\ii k_-x})^{\mathsf T}/\sqrt N$。
+进动长度为 $2\pi/|\delta k|$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维各向同性谐振子质量 $m>0$、角频率 $\omega>0$，定义 $\ell=\sqrt{\hbar/(m\omega)}$和归一化真空
+$\psi_0(\mathbf{r})=\pi^{-3/4}\ell^{-3/2}\ee^{-r^2/(2\ell^2)}$，$r=|\mathbf{r}|$。
+笛卡尔数态 $\ket{n_xn_yn_z}$ 由三个独立产生算符构造。只考虑总激发数 $N=n_x+n_y+n_z=2$ 的六维空间。
+\begin{enumerate}
+\item 构造归一化的轨道角动量 $l=0$ 态及 $l=2,m_l=0$ 态，写出位置波函数；$m_l$ 表示 $L_z/\hbar$ 的本征值。
+\item 加弱扰动 $H'=\lambda xy$，$\lambda$ 的单位为 $\mathrm{J/m^2}$，$|\lambda|\ll m\omega^2$。在六维简并空间中求一阶全部能移和简并度。
+\item 用正交坐标变换求完整精确能谱，并由它复核一阶结果及稳定性范围。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\ket{200},\ket{020},\ket{002}$ 的多项式分别为
+$(2x^2/\ell^2-1)/\sqrt2$ 等乘 $\psi_0$。标量和轴对称无迹组合分别为
+\[
+ \ket{s}=\frac{\ket{200}+\ket{020}+\ket{002}}{\sqrt3},\quad
+ \psi_s=\frac{2r^2/\ell^2-3}{\sqrt6}\psi_0,
+\]
+\[
+ \ket{d_0}=\frac{2\ket{002}-\ket{200}-\ket{020}}{\sqrt6},\quad
+ \psi_{d_0}=\frac{2z^2-x^2-y^2}{\sqrt3\ell^2}\psi_0.
+\]
+第一式只依赖 $r$，故 $l=0$；第二式的二次多项式是调和齐次多项式，球面拉普拉斯给本征值 $-2(2+1)$，且无方位角依赖，故 $l=2,m_l=0$。归一化由数态正交性直接得到。
+\item 写 $x=\ell(a_x+a_x^\dagger)/\sqrt2$、$y=\ell(a_y+a_y^\dagger)/\sqrt2$。保持 $N$ 的项为
+$PH'P=(\lambda\ell^2/2)(a_x^\dagger a_y+a_y^\dagger a_x)$，$P$ 为此六维子空间投影。
+取 $b_\pm=(a_x\pm a_y)/\sqrt2$，则
+$PH'P=(\lambda\ell^2/2)(n_+-n_-)$。在 $n_++n_-+n_z=2$ 下，$n_+-n_-=2,1,0,0,-1,-2$，故能移为
+$\lambda\ell^2,\lambda\ell^2/2,0,0,-\lambda\ell^2/2,-\lambda\ell^2$。$\lambda\ne0$ 时零能移二重，其余单重；$\lambda=0$ 时六重。
+\item 取 $u=(x+y)/\sqrt2,v=(x-y)/\sqrt2$，Jacobian 绝对值为一，动能不变。势能变为
+$m(\omega_+^2u^2+\omega_-^2v^2+\omega^2z^2)/2$，其中
+$\omega_\pm=\sqrt{\omega^2\pm\lambda/m}$。故
+\[
+ E=\hbar\omega_+(n_++1/2)+\hbar\omega_-(n_-+1/2)+\hbar\omega(n_z+1/2).
+\]
+$|\lambda|<m\omega^2$ 时各方向受限；等号时一个方向自由，无归一化基态；超出时势能无下界。
+展开 $\omega_\pm=\omega\pm\lambda/(2m\omega)+O(\lambda^2)$ 恰得上一问全部能移。
+\end{enumerate}
+\end{solution}
+\end{question}

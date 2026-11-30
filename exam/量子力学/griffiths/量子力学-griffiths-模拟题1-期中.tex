@@ -1,0 +1,170 @@
+\heading{量子力学-griffiths-模拟题1-期中}
+
+\begin{question}
+质量为 $m>0$ 的粒子位于无限深势阱 $0<x<L$，$L>0$，初态为
+$\psi(x)=A x(L-x)$，阱外为零，$A>0$。端点满足狄利克雷边界条件。动量分布由阱外零延拓波函数的全轴 Fourier 变换
+$\widetilde\psi(p)=(2\pi\hbar)^{-1/2}\int_{\mathbb{R}}\ee^{-\ii px/\hbar}\psi(x)\dd x$ 定义。
+\begin{enumerate}
+\item 归一化并求 $\langle x\rangle,\Delta x,\langle p\rangle,\Delta p$。
+\item 在 $u_n(x)=\sqrt{2/L}\sin(n\pi x/L)$、$n=1,2,\ldots$ 中展开初态，求各能量的概率。
+\item 直接用微分算符求平均能量和能量方差，并判断三阶能量矩是否有限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\int_0^Lx^2(L-x)^2\dd x=L^5/30$，故 $A=\sqrt{30/L^5}$。
+密度关于 $L/2$ 对称；以 $y=x/L$ 作积分得到
+$\langle x\rangle=L/2$、$\langle x^2\rangle=2L^2/7$，所以 $\Delta x=L/\sqrt{28}$。
+零延拓属于 $H^1(\mathbb{R})$。由 Fourier 变换的 Plancherel 等式，
+\[
+ \langle p\rangle=-\ii\hbar\int_0^L\psi\psi'\dd x=0,\qquad
+ \langle p^2\rangle=\hbar^2\int_0^L|\psi'|^2\dd x=\frac{10\hbar^2}{L^2},
+ \qquad \Delta p=\frac{\sqrt{10}\hbar}{L}.
+\]
+\item 两次分部积分得到
+\[
+ c_n=\braket{u_n}{\psi}=
+ \begin{cases}8\sqrt{15}/(n^3\pi^3),&n\text{ 奇},\\0,&n\text{ 偶}.
+ \end{cases}
+\]
+能量为 $E_n=n^2\pi^2\hbar^2/(2mL^2)$，概率为 $|c_n|^2$。
+\item $H\psi=-\hbar^2\psi''/(2m)=\hbar^2A/m$，故
+\[
+ \langle H\rangle=\frac{5\hbar^2}{mL^2},\quad
+ \langle H^2\rangle=\|H\psi\|^2=\frac{30\hbar^4}{m^2L^4},\quad
+ \Var(H)=\frac{5\hbar^4}{m^2L^4}.
+\]
+谱中 $E_n^3|c_n|^2$ 沿奇数列趋于非零常数，故三阶能量矩发散。
+二阶矩应按 $\|H\psi\|^2$ 计算，不能忽略定义域而在阱内直接把四阶导数置零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+定义全轴上的归一化高斯 $g(x)=(2\pi\sigma^2)^{-1/4}\exp[-x^2/(4\sigma^2)]$，$\sigma>0$ 为长度。
+粒子处于 $\psi(x)=N[g(x-d)+\ee^{\ii\phi}g(x+d)]$，其中 $d>0$、$\phi$ 为实相位、$N>0$。
+动量变换采用 $\widetilde\psi(p)=(2\pi\hbar)^{-1/2}\int\ee^{-\ii px/\hbar}\psi(x)\dd x$。
+\begin{enumerate}
+\item 求 $N$ 和动量概率密度，写出包络及干涉条纹间距。
+\item 求 $\langle p\rangle$，解释相对相位为什么可以导致非零平均动量。
+\item 将纯态改为两平移高斯各占一半的非相干混合，求其动量密度，并比较二者在 $d/\sigma\gg1$ 时的位置、动量分布。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 配方得重叠 $S=\int g(x-d)g(x+d)\dd x=\ee^{-d^2/(2\sigma^2)}$，所以
+$N=[2(1+S\cos\phi)]^{-1/2}$。
+对高斯作 Fourier 积分，
+$|\widetilde g(p)|^2=\sqrt{2\sigma^2/(\pi\hbar^2)}\exp[-2\sigma^2p^2/\hbar^2]$。
+平移分别给出相位 $\ee^{\mp\ii pd/\hbar}$，故
+\[
+ |\widetilde\psi(p)|^2=|\widetilde g(p)|^2
+ \frac{1+\cos(2pd/\hbar+\phi)}{1+S\cos\phi}.
+\]
+包络为该高斯乘常数，条纹间距为 $\pi\hbar/d$。
+\item 利用高斯特征函数
+$\int|\widetilde g|^2\ee^{\ii ap}\dd p=\exp[-a^2\hbar^2/(8\sigma^2)]$，对 $a$ 求导，在 $a=2d/\hbar$ 处得
+\[
+ \langle p\rangle=-\frac{\hbar dS\sin\phi}{2\sigma^2(1+S\cos\phi)}.
+\]
+相位使重叠区出现位置依赖的复相位梯度；对动量的贡献来自交叉项，单独的两个实高斯均无平均动量。
+\item 混合态 $\rho=[\ket{g_d}\bra{g_d}+\ket{g_{-d}}\bra{g_{-d}}]/2$ 没有交叉项，动量密度正好为 $|\widetilde g|^2$。
+大间距时两种位置密度都近似为两个不相交峰的一半之和；动量空间的纯态仍有相干条纹，而混合态没有。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子从左入射宽度为 $a>0$、高度为 $V_0>0$ 的矩形势垒：$V=V_0$（$0<x<a$），其余区域为零，入射能量为 $E>0$。
+\begin{enumerate}
+\item 用连续的波函数和导数求 $0<E<V_0$ 的透射率。
+\item 推广到 $E>V_0$，给出完全透射条件及 $E=V_0$ 的连续极限。
+\item 在 $a\to0,V_0\to\infty,V_0a=g>0$ 固定的极限，求透射振幅和透射率，并核对点势导数跳跃条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $k=\sqrt{2mE}/\hbar$、$\kappa=\sqrt{2m(V_0-E)}/\hbar$。
+势垒内 $(\psi,\psi')^{\mathsf T}$ 的传播矩阵为
+\[
+ P=\begin{pmatrix}\cosh\kappa a&\sinh\kappa a/\kappa\\
+ \kappa\sinh\kappa a&\cosh\kappa a\end{pmatrix}.
+\]
+把左端 $(1+r,\ii k(1-r))$ 与右端 $t\ee^{\ii ka}(1,\ii k)$ 连接并消去 $r$，得到
+\[
+ t=\frac{\ee^{-\ii ka}}{\cosh\kappa a+
+ \ii(\kappa^2-k^2)\sinh\kappa a/(2k\kappa)},\quad
+ T=\left[1+\frac{V_0^2\sinh^2\kappa a}{4E(V_0-E)}\right]^{-1}.
+\]
+两侧速度相同，故 $T=|t|^2$。
+\item 令 $q=\sqrt{2m(E-V_0)}/\hbar$，以 $\kappa=\ii q$ 延拓，
+$T=[1+V_0^2\sin^2qa/(4E(E-V_0))]^{-1}$。
+完全透射发生在 $qa=n\pi$，$n=1,2,\ldots$。
+令 $E\to V_0$ 并用 $\sin qa\sim qa$，得
+$T=[1+mV_0a^2/(2\hbar^2)]^{-1}$。
+\item 此时 $\kappa a\to0$、$\kappa^2a\to2mg/\hbar^2$，故
+$t\to[1+\ii mg/(\hbar^2k)]^{-1}$、
+$T\to[1+m^2g^2/(\hbar^4k^2)]^{-1}$。
+势垒传播矩阵趋于 $\left(\begin{smallmatrix}1&0\\2mg/\hbar^2&1\end{smallmatrix}\right)$，即 $\psi$ 连续、$\psi'(0^+)-\psi'(0^-)=2mg\psi(0)/\hbar^2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$、角频率为 $\omega>0$ 的一维谐振子处于初态
+$\ket{\psi(0)}=(\ket{0}+\sqrt2\ket{1}+\ket{2})/2$。
+$\ket{n}$ 是 $H=\hbar\omega(a^\dagger a+1/2)$ 的归一化数态，$[a,a^\dagger]=1$。
+\begin{enumerate}
+\item 写出时间演化态，求平均能量与能量方差。
+\item 由升降矩阵元求 $\langle x(t)\rangle,\langle p(t)\rangle,\langle x^2(t)\rangle$。
+\item 求偶宇称的概率和态的最短完全复现时间；区分概率密度的可能复现与量子态的复现。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 时间演化态为
+\[
+ \ket{\psi(t)}=\frac{\ee^{-\ii\omega t/2}}{2}
+ \left(\ket{0}+\sqrt2\ee^{-\ii\omega t}\ket{1}+\ee^{-2\ii\omega t}\ket{2}\right).
+\]
+数分布为 $(1/4,1/2,1/4)$，所以 $\langle n\rangle=1$、$\langle n^2\rangle=3/2$，得到
+$\langle H\rangle=3\hbar\omega/2$、$\Var(H)=(\hbar\omega)^2/2$。
+\item 记 $A=(2+\sqrt2)/4$。由 $a\ket{n}=\sqrt n\ket{n-1}$，有
+$\langle a(t)\rangle=A\ee^{-\ii\omega t}$、$\langle a^2(t)\rangle=(\sqrt2/4)\ee^{-2\ii\omega t}$。
+代入 $x=\sqrt{\hbar/(2m\omega)}(a+a^\dagger)$、
+$p=-\ii\sqrt{m\hbar\omega/2}(a-a^\dagger)$，得
+\[
+ \langle x\rangle=\sqrt{\frac{2\hbar}{m\omega}}A\cos\omega t,\quad
+ \langle p\rangle=-\sqrt{2m\hbar\omega}A\sin\omega t,\quad
+ \langle x^2\rangle=\frac{\hbar}{2m\omega}\left(3+\frac{\sqrt2}{2}\cos2\omega t\right).
+\]
+\item 偶宇称投影保留 $n=0,2$，概率为 $1/2$，不随时间改变。
+完全复现要求全部非零系数的相对相位恢复，特别是相邻能级要求 $\omega t=2\pi r$，故最短时间为 $2\pi/\omega$。
+$t=\pi/\omega$ 时奇数分量变号，等价于空间反射；因 $\langle x\rangle$ 变号且初始不为零，连位置密度也没有恢复。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个自旋 $1$ 初态为 $\ket{m_z=0}$。先绕 $y$ 轴旋转角 $\theta$，再测量 $S_z$ 并丢弃结果，最后反向旋转同一角度。
+$S_z\ket{m}=\hbar m\ket{m}$，$m=1,0,-1$；$S_y=(S_+-S_-)/(2\ii)$，$S_\pm\ket{m}=\hbar\sqrt{2-m(m\pm1)}\ket{m\pm1}$。
+\begin{enumerate}
+\item 求第一次旋转后的态及 $S_z$ 各结果的概率。
+\item 用密度矩阵表示丢弃测量结果后的态，求其纯度。
+\item 求最后再次测到 $m_z=0$ 的概率，与完全不做中间测量比较，并确定差异最大的角度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 升降矩阵给出 $S_y^3=\hbar^2S_y$，故指数化为 $I-\ii\sin\theta S_y/\hbar+(\cos\theta-1)S_y^2/\hbar^2$。作用于 $\ket{0}$ 得
+\[
+ \ee^{-\ii\theta S_y/\hbar}\ket{0}
+ =-\frac{\sin\theta}{\sqrt2}\ket{1}+\cos\theta\ket{0}+
+ \frac{\sin\theta}{\sqrt2}\ket{-1}.
+\]
+概率为 $p_{\pm1}=\sin^2\theta/2$、$p_0=\cos^2\theta$。
+\item 非选择测量去掉该基中的非对角元，
+$\rho=\sum_m p_m\ket{m}\bra{m}$，故纯度为
+$\Tr\rho^2=\cos^4\theta+\sin^4\theta/2$。
+\item 反向旋转的返回振幅模平方仍为 $p_m$，因此
+$P_0=\sum_m p_m^2=\cos^4\theta+\sin^4\theta/2$。
+没有中间测量时两个旋转严格抵消，返回概率为一。
+令 $u=\cos^2\theta$，有 $P_0=u^2+(1-u)^2/2$，极小值在 $u=1/3$，为 $1/3$，最大差异为 $2/3$。
+\end{enumerate}
+\end{solution}
+\end{question}

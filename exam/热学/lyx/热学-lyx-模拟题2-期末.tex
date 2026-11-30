@@ -1,59 +1,127 @@
-﻿\heading{热学-lyx-模拟题2-期末}
+\heading{热学-lyx-模拟题2-期末}
 
+\Needspace{7\baselineskip}
 
-\textbf{一、简答题}
 \begin{question}
-写出单组分体系 Gibbs 自由能的微分形式。
+\begin{enumerate}
+\item 写出只作体积功、粒子数为 $N$ 的单组分简单体系吉布斯自由能的微分形式。
+\item 两种理想气体在相同温度 $T>0$ 和压强 $p>0$ 下混合，粒子数为 $N_1,N_2$。以 $x_i=N_i/(N_1+N_2)$ 为摩尔分数，推导混合熵及组分化学势相对纯气体的改变量。
+\end{enumerate}
 \begin{solution}
-
-\ansmath{dG=-S\,dT+V\,dp+\mu\,dN.}
+\begin{enumerate}
+\item 由基本关系 $\dd U=T\dd S-p\dd V+\mu\dd N$ 和 $G=U-TS+pV$，逐项微分：
+\[
+\dd G=\dd U-T\dd S-S\dd T+p\dd V+V\dd p.
+\]
+消去 $T\dd S$ 和 $p\dd V$ 后得
+\ansmath{\dd G=-S\,\dd T+V\,\dd p+\mu\,\dd N.}
+这里 $N$ 是粒子数，$\mu$ 是每粒子的化学势。
+\item 记 $\kB$ 为玻尔兹曼常数。组分 $i$ 从体积 $V_i=N_i\kB T/p$ 自由占据总体积 $V=(N_1+N_2)\kB T/p$，熵变为 $N_i\kB\ln(V/V_i)$，故
+\[
+\Delta S_{\mathrm{mix}}=-\kB\sum_{i=1}^2N_i\ln x_i.
+\]
+理想混合无混合焓，$\Delta G_{\mathrm{mix}}=\kB T\sum_iN_i\ln x_i$。固定 $T,p,N_{j\ne i}$ 求导时，$\partial_{N_i}\sum_jN_j\ln x_j=\ln x_i$，所以 $\mu_i-\mu_i^{\mathrm{pure}}=\kB T\ln x_i$。组分不同且 $0<x_i<1$ 时混合熵为正。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-写出热力学稳定性的一个机械判据。
+\begin{enumerate}
+\item 对均匀、可加的简单流体，取固定温度 $T>0$ 和粒子数 $N$，以 $p$ 表示内部压强。写出严格稳定单相的一个机械判据。
+\item 系统与恒温恒压环境接触，在平衡体积 $V_0$ 附近展开有效自由能，并用高斯近似求体积涨落方差。定义 $\kappa_T=-V^{-1}(\partial V/\partial p)_T$。
+\end{enumerate}
 \begin{solution}
-
-在定温下应有
-\ansmath{\left(\frac{\partial p}{\partial V}\right)_T<0.}
+\begin{enumerate}
+\item 设系统与温度、外压恒定的环境接触。机械平衡要求 $p=p_{\mathrm{ext}}$；固定粒子数下，二阶严格稳定要求 $F(T,V)+p_{\mathrm{ext}}V$ 对体积的二阶变化为正；二阶项为零时须检查高阶项。由于
+\[
+\left(\frac{\partial F}{\partial V}\right)_{T,N}=-p,
+\qquad
+\left(\frac{\partial^2F}{\partial V^2}\right)_{T,N}
+=-\left(\frac{\partial p}{\partial V}\right)_{T,N},
+\]
+机械稳定判据为
+\ansmath{\left(\frac{\partial p}{\partial V}\right)_{T,N}<0.}
+等价地，$\kappa_T>0$。
+\item 设 $p_{\mathrm{ext}}$ 为外压，有效势为 $\Psi(V)=F(T,V,N)+p_{\mathrm{ext}}V$。在 $p(V_0)=p_{\mathrm{ext}}$ 的平衡点，一阶项消失，
+\[
+\Psi(V)-\Psi(V_0)=\frac{(V-V_0)^2}{2V_0\kappa_T}+O((V-V_0)^3).
+\]
+概率正比于 $\ee^{-[\Psi(V)-\Psi(V_0)]/(\kB T)}$，所以
+$\langle(V-V_0)^2\rangle=\kB TV_0\kappa_T$。这要求 $\kappa_T>0$，且涨落足够小，可忽略高阶项及 $V=0$ 边界；临界附近此高斯近似未必成立。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-写出 Joule--Thomson 系数的定义。
+\begin{enumerate}
+\item 固定物质的量，设定压热容 $C_p>0$。写出焦耳--汤姆孙系数的定义。
+\item 由焓的微分推导理想气体的节流温变为零，并与绝热自由膨胀的判据区别。
+\end{enumerate}
 \begin{solution}
-
+\begin{enumerate}
+\item 焦耳--汤姆孙系数表示固定物质的量的流体在等焓条件下，温度对压强的变化率：
 \ansmath{\mu_{JT}=\left(\frac{\partial T}{\partial p}\right)_H.}
+其单位为 $\mathrm{K\,Pa^{-1}}$。节流降压时 $\dd p<0$，所以 $\mu_{JT}>0$ 对应降温，$\mu_{JT}<0$ 对应升温。
+\item 由 $H=U+pV$ 和基本关系，
+\[
+\dd H=C_p\dd T+\left[V-T\left(\frac{\partial V}{\partial T}\right)_p\right]\dd p.
+\]
+理想气体 $V=\nu RT/p$（$\nu$ 为物质的量，$R$ 为摩尔气体常数），故方括号为零，等焓时 $\dd T=0$。绝热自由膨胀则是 $\Delta U=0$；理想气体的 $U=U(T)$ 且 $C_V>0$ 同样给出温度不变，但实际气体中恒焓与恒内能是不同约束，温变不可混用。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-写出一个常用的 Maxwell 关系式。
+\begin{enumerate}
+\item 对固定粒子数的简单系统，写出一个常用的麦克斯韦关系式。
+\item 一个平面界面的自由能微分为 $\dd F_s=-S_s\dd T+\sigma\dd A$，其中 $A$ 为面积、$\sigma(T)$ 为表面张力。推导表面麦克斯韦关系；若体相熵不直接依赖面积、整个系统在固定其他坐标下热容为 $C_A>0$，求可逆绝热拉伸时的 $\dd T/\dd A$。
+\end{enumerate}
 \begin{solution}
-
-例如由 $dG=-S\,dT+V\,dp$ 得
+\begin{enumerate}
+\item 例如由 $\dd G=-S\,\dd T+V\,\dd p$，可读出 $S=-(\partial G/\partial T)_p$ 与 $V=(\partial G/\partial p)_T$。在二阶偏导连续的单相区域内交换混合偏导的次序，得到
 \ansmath{\left(\frac{\partial S}{\partial p}\right)_T=-\left(\frac{\partial V}{\partial T}\right)_p.}
+\item 由 $S_s=-\partial_TF_s$、$\sigma=\partial_AF_s$ 及混合偏导可交换，
+\[
+\left(\frac{\partial S_s}{\partial A}\right)_T
+=-\frac{\dd\sigma}{\dd T}.
+\]
+总熵微分为 $\dd S=(C_A/T)\dd T-(\dd\sigma/\dd T)\dd A$。可逆绝热条件给出
+\[
+\left(\frac{\dd T}{\dd A}\right)_S
+=\frac{T}{C_A}\frac{\dd\sigma}{\dd T}.
+\]
+通常 $\dd\sigma/\dd T<0$ 时，绝热增大面积会降温。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-两相平衡时单组分物质满足哪三个量相等？
+\begin{enumerate}
+\item 单组分物质的两相以平面界面接触，忽略界面能与外场差异。两相平衡时哪三个量相等？
+\item 对单组分体系从独立强度变量与平衡约束的计数推导两相、三相共存的自由度，并说明为什么三相点各相质量仍可改变。
+\end{enumerate}
 \begin{solution}
+\begin{enumerate}
+\item $T_i,p_i,\mu_i$ 分别为相 $i=1,2$ 的温度、压强和每粒子化学势。
 
 \ansmath{T_1=T_2,\qquad p_1=p_2,\qquad \mu_1=\mu_2.}
+\item 对 $P$ 个相，各相温度、压强相等后只剩两个共同强度变量 $T,p$。化学势相等提供 $P-1$ 个独立条件，故强度自由度为 $f=2-(P-1)=3-P$。两相共存有一个自由度，三相共存无强度自由度。相的质量或体积分数是广延量分配，不计入该强度自由度；它们仍可随总能量、总容积等约束变化，只需保持总物质量守恒及各相非负。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\textbf{二、解答题}
+\par\Needspace{7\baselineskip}
+
 \begin{question}
-两个有限热源的热容分别为 $C_h,C_c$（常数），初始温度分别为 $T_h>T_c$。若允许它们之间通过可逆热机交换能量，直到达到共同终温。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+$C_h,C_c$ 的单位为 $\mathrm{J\,K^{-1}}$，热机每周期回到原态；输出功取正。
+两个固定体积、与外界绝热的有限热源，其定容热容分别为 $C_h,C_c>0$（常数），初始温度分别为 $T_h>T_c>0$。若允许它们之间通过可逆热机交换能量，直到达到共同终温。
+\begin{enumerate}
 \item 求终温 $T_*$；
 \item 求可输出的最大功。
 \end{enumerate}
 \begin{solution}
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item 可逆过程总熵不变，故
 \[
 C_h\ln\frac{T_*}{T_h}+C_c\ln\frac{T_*}{T_c}=0.
@@ -61,32 +129,40 @@ C_h\ln\frac{T_*}{T_h}+C_c\ln\frac{T_*}{T_c}=0.
 解得
 \ansmath{T_*=T_h^{\,C_h/(C_h+C_c)}T_c^{\,C_c/(C_h+C_c)}.}
 
-\item 最大输出功等于初始总内能减去末态总内能：
+\item 对任何不与外界换热的取功过程，最终共同温度 $T_f$ 必须满足
 \[
-W_{\max}=C_h(T_h-T_*)-C_c(T_*-T_c).
+C_h\ln\frac{T_f}{T_h}+C_c\ln\frac{T_f}{T_c}\ge0,
 \]
-故
+所以 $T_f\ge T_*$。末态总内能随 $T_f$ 以斜率 $C_h+C_c>0$ 增加，因而可逆过程使剩余内能最少、输出功最多。最大输出功等于总内能的下降：
 \ansmath{W_{\max}=C_hT_h+C_cT_c-(C_h+C_c)T_*.}
 \end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{16\baselineskip}\fi
 \begin{question}
-低压近似下 van der Waals 气体满足
+$a,b$ 的单位分别为 $\mathrm{Pa\,m^6\,mol^{-2}}$ 和 $\mathrm{m^3\,mol^{-1}}$，$H_m,S_m$ 为摩尔焓和摩尔熵。
+范德瓦耳斯气体的状态方程为
 \[
 \left(p+\frac{a}{V_m^2}\right)(V_m-b)=RT.
 \]
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 推导 Joule--Thomson 系数近似公式；
-\item 求反转温度 $T_{\rm inv}$。
+其中 $V_m$ 为摩尔体积，$a,b>0$；考察满足 $b/V_m\ll1$、$a/(RTV_m)\ll1$ 的低压气相支，摩尔定压热容 $C_{p,m}>0$。
+\begin{enumerate}
+\item 推导焦耳--汤姆孙系数近似公式；
+\item 求这一低压极限下的上反转温度 $T_{\mathrm{inv}}$。
 \end{enumerate}
 \begin{solution}
-
-Joule--Thomson 系数的一般公式为
+\begin{enumerate}
+\item 由 $\dd H_m=T\dd S_m+V_m\dd p$ 及麦克斯韦关系，有
 \[
-\mu_{JT}=\frac{1}{C_p}\left[T\left(\frac{\partial V_m}{\partial T}\right)_p-V_m\right].
+\dd H_m=C_{p,m}\dd T+
+\left[V_m-T\left(\frac{\partial V_m}{\partial T}\right)_p\right]\dd p.
 \]
-低压时由 van der Waals 方程可解得。将方程展开：
+令 $\dd H_m=0$，得到焦耳--汤姆孙系数
+\[
+\mu_{JT}=\frac{1}{C_{p,m}}\left[T\left(\frac{\partial V_m}{\partial T}\right)_p-V_m\right].
+\]
+将范德瓦耳斯方程展开：
 \[
 p(V_m-b)+\frac{a}{V_m}-\frac{ab}{V_m^2}=RT
 \quad\Longrightarrow\quad
@@ -96,22 +172,12 @@ V_m=\frac{RT}{p}+b-\frac{a}{pV_m}+\frac{ab}{pV_m^2}.
 \[
 V_m\approx \frac{RT}{p}+b-\frac{a}{RT}.
 \]
-因此
-\[
-T\left(\frac{\partial V_m}{\partial T}\right)_p
-=T\left(\frac{R}{p}+\frac{a}{RT^2}\right)
-=\frac{RT}{p}+\frac{a}{RT}.
-\]
-故
-\[
-T\left(\frac{\partial V_m}{\partial T}\right)_p-V_m
-=\frac{RT}{p}+\frac{a}{RT}-\left(\frac{RT}{p}+b-\frac{a}{RT}\right)
-=\frac{2a}{RT}-b.
-\]
-于是
-\ansmath{\mu_{JT}\approx \frac{1}{C_p}\left(\frac{2a}{RT}-b\right).}
-反转温度由 $\mu_{JT}=0$ 给出：
-\ansmath{T_{\rm inv}=\frac{2a}{Rb}.}
+于是 $T(\partial V_m/\partial T)_p-V_m\approx2a/(RT)-b$，得到
+\ansmath{\mu_{JT}\approx \frac{1}{C_{p,m}}\left(\frac{2a}{RT}-b\right).}
+\item 低压气相支的反转温度由 $\mu_{JT}=0$ 给出：
+\ansmath{T_{\mathrm{inv}}=\frac{2a}{Rb}.}
+这是零压极限的上反转温度；有限压力下须用未展开的状态方程求反转曲线，不能将此常数用于整个密度区间。
+\end{enumerate}
 \end{solution}
 \end{question}
 
@@ -120,43 +186,49 @@ T\left(\frac{\partial V_m}{\partial T}\right)_p-V_m
 \[
 \Delta G(r)=4\pi r^2\sigma-\frac{4\pi}{3}r^3\Delta p,
 \]
-其中 $\sigma$ 为表面张力，$\Delta p>0$ 为相变驱动力。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 求临界半径 $r_c$；
+其中表面张力 $\sigma>0$ 和相变驱动力 $\Delta p>0$ 均取常量，$r\ge0$。
+\begin{enumerate}
+\item 求临界半径 $r_c$，并判断两侧液滴半径沿降低自由能方向如何演化；
 \item 求成核势垒 $\Delta G_c$。
 \end{enumerate}
 \begin{solution}
-
-对 $r$ 求导：
+\begin{enumerate}
+\item 对 $r$ 求导：
 \[
-\frac{d\Delta G}{dr}=8\pi r\sigma-4\pi r^2\Delta p.
+\frac{\dd \Delta G}{\dd r}=8\pi r\sigma-4\pi r^2\Delta p.
 \]
-令其为零，得
+除边界驻点 $r=0$ 外，令其为零，并用 $\Delta G^{\prime\prime}(r_c)=-8\pi\sigma<0$ 确认势垒极大，得
 \ansmath{r_c=\frac{2\sigma}{\Delta p}.}
-代回 $\Delta G(r)$：
+$0<r<r_c$ 时自由能随 $r$ 增大而增加，缩小液滴降低自由能；$r>r_c$ 时增大液滴降低自由能。$r_c$ 是不稳定的成核阈值。
+\item 代回 $\Delta G(r)$：
 \[
 \Delta G_c=4\pi r_c^2\sigma-\frac{4\pi}{3}r_c^3\Delta p.
 \]
 代入 $r_c=2\sigma/\Delta p$ 化简得
 \ansmath{\Delta G_c=\frac{16\pi\sigma^3}{3\Delta p^2}.}
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-把黑体辐射视为光子气体。设一个立方腔体边长由 $L$ 缓慢增大到 $2L$，过程中绝热且始终保持平衡。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+把黑体辐射视为光子气体。设一个立方腔体边长由 $L$ 缓慢增大到 $2L$，过程中可逆绝热且始终保持热平衡。
+\begin{enumerate}
 \item 求温度如何变化；
 \item 求总能量如何变化；
-\item 求峰值波长如何变化。
+\item 以单位波长区间的能量谱定义峰值，求峰值波长如何变化。
 \end{enumerate}
 \begin{solution}
-
-光子气体满足
+\begin{enumerate}
+\item 以 $a>0$ 为单位为 $\mathrm{J\,m^{-3}K^{-4}}$ 的辐射常量，光子气体满足
 \[
-U=aVT^4,
-\qquad S\propto VT^3.
+U=aVT^4,\qquad p=\frac{U}{3V}.
 \]
-绝热可逆过程 $S$ 不变，因此
+将其代入 $\dd S=(\dd U+p\dd V)/T$，得
+\[
+\dd S=4aVT^2\dd T+\frac{4}{3}aT^3\dd V
+=\dd\!\left(\frac{4}{3}aVT^3\right).
+\]
+绝热可逆过程 $\dd S=0$，因此
 \[
 VT^3=\text{常数}
 \quad\Longrightarrow\quad
@@ -164,56 +236,47 @@ T\propto V^{-1/3}.
 \]
 立方腔边长加倍时，体积变为原来的 $8$ 倍，所以
 \ansmath{T_f=T_i/2.}
-总能量变化为
+\item 总能量变化为
 \[
-\frac{U_f}{U_i}=\frac{V_fT_f^4}{V_iT_i^4}=8\cdot\left(\frac12\right)^4=\frac12.
+\frac{U_f}{U_i}=\frac{V_fT_f^4}{V_iT_i^4}=8\cdot\left(\frac{1}{2}\right)^4=\frac{1}{2}.
 \]
-故
-\ansmath{U_f=U_i/2.}
-由 Wien 位移定律 $\lambda_{\max}T=\text{常数}$，得
+\item 单位波长区间的普朗克能量谱为
+\[
+u_\lambda=\frac{8\pi hc}{\lambda^5}
+\frac{1}{\exp[hc/(\lambda \kB T)]-1}.
+\]
+令 $x=hc/(\lambda \kB T)$，固定 $T$ 时其峰值等价于 $x^5/(\ee^x-1)$ 的最大值。求导得到非零峰值根满足 $5(1-\ee^{-x})=x$；此方程与温度无关，所以 $\lambda_{\max}T=hc/(\kB x_{\max})$ 为常数。由此得
 \ansmath{\lambda_{\max,f}=2\lambda_{\max,i}.}
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设半径为 $r$ 的液滴与其蒸气平衡。假定液体摩尔体积为常量 $V_m$，蒸气为理想气体，平面液面对应的饱和蒸气压为 $p_\infty(T)$。推导 Kelvin 公式
+$T>0$ 为共同温度，$p(r)$ 为曲面上方蒸气压，$\mu_l,\mu_v$ 为液相、蒸气摩尔化学势。
+设半径为 $r$ 的液滴与其蒸气平衡。假定液体摩尔体积为常量 $V_m$，蒸气为理想气体，平面液面对应的饱和蒸气压为 $p_\infty(T)$，表面张力 $\sigma>0$ 取常量，且蒸气足够稀薄，满足 $V_mp/(RT)\ll1$。推导开尔文公式
 \[
 \ln\frac{p(r)}{p_\infty}=\frac{2\sigma V_m}{rRT}.
 \]
 \begin{solution}
-
-平衡条件为曲面液滴与蒸气的化学势相等：
+固定温度下 $\dd\mu=V_m\dd p$。平面界面满足
+$\mu_l(p_\infty,T)=\mu_v(p_\infty,T)$，球形液滴满足
+$\mu_l(p_l,T)=\mu_v(p,T)$。液体不可压缩、蒸气理想时
 \[
-\mu_l(p_l,T)=\mu_v(p_v,T).
+V_m(p_l-p_\infty)=RT\ln\frac{p}{p_\infty},\qquad
+p_l=p+\frac{2\sigma}{r}.
 \]
-相对于平面液面平衡态 $(p_\infty,T)$ 作比较，有
+故在这两项假设下，较精确的隐式关系为
 \[
-\mu_l(p_l,T)-\mu_l(p_\infty,T)=\mu_v(p_v,T)-\mu_v(p_\infty,T).
+RT\ln\frac{p}{p_\infty}
+=V_m\left(p-p_\infty+\frac{2\sigma}{r}\right).
 \]
-液体近似不可压缩，故
+进一步忽略蒸气压变化对液体化学势的贡献，即
+$|p-p_\infty|\ll2\sigma/r$，得到
 \[
-\mu_l(p_l,T)-\mu_l(p_\infty,T)=V_m(p_l-p_\infty).
+\boxed{\ln\frac{p(r)}{p_\infty}=\frac{2\sigma V_m}{rRT}}.
 \]
-蒸气视为理想气体，故
-\[
-\mu_v(p_v,T)-\mu_v(p_\infty,T)=RT\ln\frac{p_v}{p_\infty}.
-\]
-曲面液滴内外压差满足 Laplace 公式
-\[
-p_l-p_v=\frac{2\sigma}{r}.
-\]
-而平面界面时 $p_l=p_v=p_\infty$，忽略蒸气侧微小压差差别，可取
-\[
-p_l-p_\infty\approx \frac{2\sigma}{r}.
-\]
-于是
-\[
-RT\ln\frac{p(r)}{p_\infty}=V_m\frac{2\sigma}{r}.
-\]
-故得
-\[
-\ln\frac{p(r)}{p_\infty}=\frac{2\sigma V_m}{rRT}.
-\]
+由对数中值定理，忽略项与左端之比为
+$V_m(p-p_\infty)/[RT\ln(p/p_\infty)]=V_mp_*/(RT)$，其中 $p_*$ 介于 $p,p_\infty$ 之间。因此题设稀薄条件控制了这一近似；曲率为正时 $p>p_\infty$。
 \end{solution}
 \end{question}
 

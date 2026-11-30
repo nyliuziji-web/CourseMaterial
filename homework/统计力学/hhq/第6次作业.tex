@@ -1,0 +1,198 @@
+\heading{第6次作业}
+
+\begin{question}
+$N$ 为粒子数，$T>0$ 为温度；稳定性常数 $C$ 具有能量量纲。
+质量为 $m$ 的分子被吸附在液体表面，形成二维经典气体。相互作用为成对中心势 $\phi(r)$，其迈耶函数绝对可积，且总势能有 $-CN$ 形式的下界，$C$ 为与 $N$ 无关的正常数。二维压强 $p$ 为单位边界长度所受的力。试由正则分布证明，在热力学极限并保留第二维里项时，物态方程可以表示为
+\[
+pS=N\kB T\left(1+\frac{N}{N_{\mathrm{A}}}\frac{B}{S}\right),\qquad
+B=-\frac{N_{\mathrm{A}}}{2}\int_0^\infty
+\left(\ee^{-\phi(r)/(\kB T)}-1\right)2\pi r\,\dd r.
+\]
+其中 $N_{\mathrm{A}}$ 为阿伏伽德罗常数，$B$ 的单位为 $\mathrm{m^2/mol}$；取 $N|B|/(N_{\mathrm{A}}S)\ll1$，并假设更高阶项可忽略。$S$ 为液面面积，$\phi$ 为两分子的相互作用势。
+\begin{solution}
+令 $\beta=(\kB T)^{-1}$、$\lambda_T=h/\sqrt{2\pi m\kB T}$、$n=N/S$。正则配分函数为
+\[
+Z_N=\frac{Q_N}{N!\lambda_T^{2N}},\qquad
+Q_N=\int_{S^N}\prod_i\dd^2r_i\prod_{i<j}(1+f_{ij}),\qquad
+f_{ij}=\ee^{-\beta\phi(|\mathbf{r}_i-\mathbf{r}_j|)}-1.
+\]
+记 $I=\int_{\mathbb{R}^2}f(r)\dd^2r$、$A_f=\int_{\mathbb{R}^2}|f(r)|\dd^2r$。不相交集团的因子化贡献在取对数时抵消；最低阶连通图只有一条键，其积分为 $I/S$，共有 $\binom N2$ 个。在受控低密度展开中，
+\[
+\ln\frac{Q_N}{S^N}=\frac{N(N-1)}{2S}I+O\!\left(N(nA_f)^2\right).
+\]
+固定 $N,T$ 求面积导数并取热力学极限，
+\[
+p=\kB T\partial_S\ln Z_N
+=n\kB T\left[1-\frac{n}{2}I+O((nA_f)^2)\right].
+\]
+二维径向积分给出
+\[
+B=-\frac{N_{\mathrm{A}}}{2}I
+=-\frac{N_{\mathrm{A}}}{2}\int_0^\infty[\ee^{-\beta\phi(r)}-1]2\pi r\dd r.
+\]
+故
+\[
+\boxed{pS=N\kB T\left[1+\frac{N B}{N_{\mathrm{A}}S}+O((nA_f)^2)\right]}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+$N$ 为粒子数，$T>0$ 为温度，$n=N/V$ 为数密度。$r,a,b$ 具有长度量纲，$\varepsilon$ 具有能量量纲；$B_j$ 为第 $j\ge2$ 维里系数，量纲为长度的 $d(j-1)$ 次方。
+设 $d$ 为正整数。球面面积中采用 $\Gamma(s)=\int_0^\infty x^{s-1}\ee^{-x}\dd x$（$s>0$）。$d$ 维经典气体的粒子间有成对中心势
+\[
+\mathcal{V}(r)=\begin{cases}
++\infty,&0\le r<a,\\
+-\varepsilon,&a\le r<b,\\
+0,&r\ge b,
+\end{cases}
+\]
+其中 $b\ge a>0$、$\varepsilon>0$，$V$ 表示 $d$ 维体积，$P$ 为与 $V$ 共轭的广义压强。讨论维里展开有效的低密度区域。
+\begin{enumerate}
+\item 计算第二维里系数 $B_2(T)$，并讨论高低温行为。
+\item 计算等温压缩系数 $\kappa_T=-V^{-1}(\partial V/\partial P)_{T,N}$ 的首阶密度修正。
+\item 在高温极限，将状态方程的前两阶密度项与范德瓦耳斯方程比较，确定其参数。
+\item 当 $b=a$、$d=1$ 时，计算硬杆气体的第三维里系数 $B_3(T)$。
+\end{enumerate}
+\begin{solution}
+记 $\beta=(\kB T)^{-1}$，粒子数密度 $n=N/V$。维里展开取为
+\[
+\frac{P}{\kB T}=n+B_2(T)n^2+B_3(T)n^3+\cdots.
+\]
+\begin{enumerate}
+\item 二体迈耶函数为
+\[
+f(r)=\ee^{-\beta\mathcal{V}(r)}-1
+=\begin{cases}
+-1,&0<r<a,\\
+\ee^{\beta\varepsilon}-1,&a<r<b,\\
+0,&r>b.
+\end{cases}
+\]
+设 $\Omega_d=2\pi^{d/2}/\Gamma(d/2)$ 为 $d$ 维单位球面积，$v_d=\Omega_d/d=\pi^{d/2}/\Gamma(1+d/2)$ 为单位球体积，则
+\[
+\begin{aligned}
+B_2(T)&=-\frac{1}{2}\int_{\mathbb{R}^d}f(r)\,\dd^dr
+=-\frac{\Omega_d}{2}\int_0^\infty f(r)r^{d-1}\,\dd r\\
+&=\frac{v_d}{2}\left[a^d-(b^d-a^d)
+(\ee^{\beta\varepsilon}-1)\right].
+\end{aligned}
+\]
+令无量纲温度参数 $x=\varepsilon/(\kB T)$、密度参数 $\rho=nb^d$。高温 $x\ll1$ 时，
+\[
+B_2(T)=\frac{v_d a^d}{2}
+-\frac{v_d(b^d-a^d)\varepsilon}{2\kB T}
++O(b^d x^2).
+\]
+低温 $\kB T\ll\varepsilon$ 且 $b>a$ 时，
+\[
+B_2(T)\sim-\frac{v_d}{2}(b^d-a^d)
+\ee^{\varepsilon/(\kB T)}.
+\]
+若 $b=a$，吸引壳消失，$B_2=v_da^d/2$ 与温度无关。$b>a$ 时的低温发散说明在固定非零密度下不能继续截断维里级数；以下压强与压缩率展开须同时满足 $|B_2(T)|n\ll1$，并使更高阶项也足够小。
+
+\item 由 $P=n\kB T(1+B_2n+O(\rho^2))$，其中温度固定时各余项的系数有限。固定 $T$ 有
+\[
+\left(\frac{\partial P}{\partial n}\right)_T
+=\kB T(1+2B_2n+O(\rho^2)).
+\]
+又 $V=N/n$，故
+\[
+\kappa_T=-\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_{T,N}
+=\frac{1}{n}\left(\frac{\partial n}{\partial P}\right)_T
+=\frac{1}{n\kB T}
+\left[1-2B_2(T)n+O(\rho^2)\right].
+\]
+\item 范德瓦耳斯方程 $(P+A_{\mathrm{vdW}}n^2)(1/n-b_{\mathrm{vdW}})=\kB T$ 的前两阶为
+\[
+P=n\kB T+(\kB Tb_{\mathrm{vdW}}-A_{\mathrm{vdW}})n^2+O(n^3).
+\]
+与高温 $B_2$ 比较，得
+\[
+\boxed{b_{\mathrm{vdW}}=\frac{v_da^d}{2},\qquad
+A_{\mathrm{vdW}}=\frac{\varepsilon v_d(b^d-a^d)}{2}}.
+\]
+\item 对 $d=1,b=a$，将有序中心坐标作变换 $y_i=x_i-(i-1)a$，可用长度为 $L-(N-1)a$。有序位形积分为 $[L-(N-1)a]^N/N!$，故
+\[
+P=\frac{N\kB T}{L-(N-1)a}
+\longrightarrow\frac{n\kB T}{1-na}
+=n\kB T(1+an+a^2n^2+\cdots).
+\]
+因此 $\boxed{B_3=a^2}$，与温度无关。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+下标 $c$ 表示临界点。取固定参考压强 $P_*>0$，以下对数均使用无量纲比值 $P/P_*$。
+气体满足迪特里奇状态方程
+\[
+P(v-b)=\kB T\exp\left(-\frac{a}{\kB Tv}\right),\qquad v=V/N,
+\]
+其中 $a>0$ 的单位为 $\mathrm{J\,m^3}$，$b>0$ 的单位为 $\mathrm{m^3}$，$T>0$、$v>b$。
+\begin{enumerate}
+\item 求临界点的压缩因子 $P_cv_c/(\kB T_c)$。
+\item 求 $v=v_c$ 时等温压缩系数对 $T-T_c$ 的依赖，指出稳定侧的临界发散。
+\item 在临界等温线上，将 $P-P_c$ 按 $v-v_c$ 展开到最低非零阶。
+\end{enumerate}
+\begin{solution}
+状态方程写作
+\[
+P(v,T)=\frac{\kB T}{v-b}\ee^{-a/(\kB Tv)},
+\qquad
+\frac{\partial \ln(P/P_*)}{\partial v}=-\frac{1}{v-b}+\frac{a}{\kB Tv^2}.
+\]
+\begin{enumerate}
+\item 临界点满足 $(\partial P/\partial v)_T=(\partial^2P/\partial v^2)_T=0$。由于 $P>0$，等价于 $\partial_v\ln(P/P_*)=\partial_v^2\ln(P/P_*)=0$，即
+\[
+\frac{a}{\kB T_cv_c^2}=\frac{1}{v_c-b},
+\qquad
+-\frac{2a}{\kB T_cv_c^3}+\frac{1}{(v_c-b)^2}=0.
+\]
+联立得 $v_c=2b$，进而 $\kB T_c=a/(4b)$，$P_c=\kB T_c\ee^{-2}/b$，所以
+\[
+\frac{P_cv_c}{\kB T_c}=\frac{2}{\ee^2}.
+\]
+
+\item 根据状态方程
+\[
+\left(\frac{\partial P}{\partial v}\right)_T
+=P\left[-\frac{1}{v-b}+\frac{a}{\kB Tv^2}\right].
+\]
+因此
+\[
+\begin{aligned}
+\kappa_T\big|_{v=2b}
+&=-\frac{1}{2b}\left.\left(\frac{\partial P}{\partial v}\right)_T^{-1}\right|_{v=2b}\\
+&=\frac{T}{2P(2b,T)(T-T_c)}
+=\frac{b}{2\kB (T-T_c)}\ee^{2T_c/T}.
+\end{aligned}
+\]
+在 $v=v_c$ 上，这个均匀态仅在 $T>T_c$ 时满足机械稳定性 $\kappa_T>0$；$T<T_c$ 的负值属于不稳定延拓。因而从稳定侧 $T\to T_c^+$ 时，
+\[
+\kappa_T\sim\frac{b\ee^2}{2\kB}(T-T_c)^{-1}.
+\]
+
+\item 令 $x=(v-v_c)/b$。在 $T=T_c$ 时，$v=b(2+x)$、$a/(\kB T_c)=4b$，故
+\[
+\frac{P(v,T_c)}{P_c}
+=\frac{\ee^2}{1+x}\exp\!\left(-\frac{4}{2+x}\right).
+\]
+对其取对数并逐项展开：
+\[
+\begin{aligned}
+\ln\frac{P(v,T_c)}{P_c}
+&=-\ln(1+x)-\frac{4}{2+x}+2\\
+&=\left(-x+\frac{x^2}{2}-\frac{x^3}{3}\right)
++\left(x-\frac{x^2}{2}+\frac{x^3}{4}\right)+O(x^4)\\
+&=-\frac{x^3}{12}+O(x^4).
+\end{aligned}
+\]
+指数展开的最低非零项仍为三次项，因此
+\[
+P(v,T_c)=P_c\left[1-\frac{(v-v_c)^3}{12b^3}
++O\!\left((v-v_c)^4/b^4\right)\right].
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

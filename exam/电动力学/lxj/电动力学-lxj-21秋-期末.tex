@@ -1,320 +1,252 @@
-
 \heading{电动力学-lxj-21秋-期末}
 
-\begin{question}[场张量与 Maxwell 方程]
+\begin{question}
+标势、矢势分别为 $\phi,\mathbf{A}$，电荷与电流密度分别为 $\rho,\mathbf{J}$；时空指标遍历 $0,1,2,3$，空间指标遍历 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，$\eta_{\mu\nu}$ 为时空度规，$\delta$ 为相应克罗内克符号。三维完全反对称符号取 $\epsilon_{123}=1$。
+令 $x^\mu=(ct,\mathbf{x})$、$A^\mu=(\phi/c,\mathbf{A})$、$j^\mu=(c\rho,\mathbf{J})$。
 \begin{enumerate}
-  \item 用电磁场 $\mathbf E,\mathbf B$ 表示电磁场张量 $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$。
-  \item 写出 $F^{\mu\nu}$，并写出用 $F^{\mu\nu}$ 表示的 Maxwell 方程。
+  \item 用电磁场 $\mathbf{E},\mathbf{B}$ 表示电磁场张量 $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$。
+  \item 写出 $F^{\mu\nu}$，并写出用 $F^{\mu\nu}$ 表示的麦克斯韦方程。
   \item 由 $F^{\mu\nu}$ 的方程推出电荷守恒定律。
-  \item 将运动电荷电场的辐射项分别按 Gaussian 制和 SI 制写出。
+  \item 对沿光滑亚光速轨迹运动、带符号电荷为 $e$ 的点电荷，写出电场的辐射项及对应磁场，并明确各源量的取值时刻。
 \end{enumerate}
 \begin{solution}
-采用度规 $g_{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)$ 与 $x^0=t$ 的 Gaussian 制记号。
 \begin{enumerate}
-  \item 取 $A^\mu=(\varphi,\mathbf A)$，则
-  \[
-    F^{\mu\nu}=\begin{pmatrix}
-    0&-E_x&-E_y&-E_z\\
-    E_x&0&-B_z&B_y\\
-    E_y&B_z&0&-B_x\\
-    E_z&-B_y&B_x&0
-    \end{pmatrix} .
-  \]
-  降指标后空间分量符号不变，含一个时间指标的分量按度规改变符号。
-
-  \item 用场张量表示的非齐次 Maxwell 方程为
-  \[
-    \partial_\mu F^{\mu\nu}=4\pi j^\nu,
-  \]
-  齐次 Maxwell 方程为
-  \[
-    \partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}=0,
-  \]
-  或等价地
-  \[
-    \partial_\mu \tilde F^{\mu\nu}=0,
-    \qquad
-    \tilde F^{\mu\nu}=\frac12\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma} .
-  \]
-  展开后就是
-  \[
-  \begin{gathered}
-    \nabla\cdot\mathbf E=4\pi\rho,
-    \qquad
-    \nabla\times\mathbf B-\frac{\partial\mathbf E}{\partial t}=4\pi\mathbf j,\\
-    \nabla\cdot\mathbf B=0,
-    \qquad
-    \nabla\times\mathbf E+\frac{\partial\mathbf B}{\partial t}=0 .
-  \end{gathered}
-  \]
-
-  \item 对非齐次方程再取 $\partial_\nu$：
-  \[
-    \partial_\nu\partial_\mu F^{\mu\nu}=4\pi\partial_\nu j^\nu .
-  \]
-  左边为零，因为 $\partial_\nu\partial_\mu$ 关于 $\mu,\nu$ 对称，而 $F^{\mu\nu}$ 反对称。因此
-  \[
-    \boxed{\partial_\nu j^\nu=0} .
-  \]
-  三维形式为
-  \[
-    \boxed{\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf j=0} .
-  \]
-
-  \item 对运动电荷，Liénard--Wiechert 场中的辐射项在 Gaussian 制、$c=1$ 记号下为
-  \[
-    \boxed{\mathbf E_{\rm rad}
-    =\frac{e}{R}\frac{\mathbf n\times\bigl[(\mathbf n-\mathbf v)\times\mathbf a\bigr]}{(1-\mathbf n\cdot\mathbf v)^3}},
-    \qquad
-    \boxed{\mathbf B_{\rm rad}=\mathbf n\times\mathbf E_{\rm rad}} .
-  \]
-  SI 制中写成
-  \[
-    \boxed{\mathbf E_{\rm rad}^{\rm SI}
-    =\frac{e}{4\pi\varepsilon_0c^2}
-    \frac{\mathbf n\times\bigl[(\mathbf n-\boldsymbol\beta)\times\mathbf a\bigr]}{R(1-\mathbf n\cdot\boldsymbol\beta)^3}},
-    \qquad
-    \boxed{\mathbf B_{\rm rad}^{\rm SI}=\frac1c\mathbf n\times\mathbf E_{\rm rad}^{\rm SI}} .
-  \]
-  其中 $\boldsymbol\beta=\mathbf v/c$，所有量均取推迟时刻。
+\item 由 $A_\mu=(\phi/c,-\mathbf{A})$ 可得 $F_{0i}=E_i/c$、$F_{ij}=-\epsilon_{ijk}B_k$，即
+\[
+\boxed{F_{\mu\nu}=\begin{pmatrix}
+0&E_x/c&E_y/c&E_z/c\\-E_x/c&0&-B_z&B_y\\-E_y/c&B_z&0&-B_x\\-E_z/c&-B_y&B_x&0
+\end{pmatrix}}.
+\]
+\item 升指标使 $F^{0i}=-E_i/c$，空间分量不变，所以
+\[
+\boxed{F^{\mu\nu}=\begin{pmatrix}
+0&-E_x/c&-E_y/c&-E_z/c\\E_x/c&0&-B_z&B_y\\E_y/c&B_z&0&-B_x\\E_z/c&-B_y&B_x&0
+\end{pmatrix}}.
+\]
+麦克斯韦方程为
+\[
+\boxed{\partial_\mu F^{\mu\nu}=\mu_0j^\nu},\qquad
+\boxed{\partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}
++\partial_\nu F_{\lambda\mu}=0}.
+\]
+\item 对非齐次方程取 $\partial_\nu$，反对称张量与对称二阶导数收缩为零，
+\[
+\partial_\nu\partial_\mu F^{\mu\nu}
+=\frac{1}{2}\partial_\nu\partial_\mu(F^{\mu\nu}+F^{\nu\mu})=0.
+\]
+因此
+\[
+\boxed{\partial_\mu j^\mu=\partial_t\rho+\nabla\cdot\mathbf{J}=0}.
+\]
+\item 以 $\mathbf{r}$ 为观察位置，$\mathbf{r}_q(t)$ 为电荷轨迹，$\mathbf{v}=\dd\mathbf{r}_q/\dd t$、$\mathbf{a}=\dd\mathbf{v}/\dd t$。令 $\mathbf{R}=\mathbf{r}-\mathbf{r}_q(t_r)$、$R=|\mathbf{R}|$、$\mathbf{n}=\mathbf{R}/R$，
+$t_r=t-R/c$，$\boldsymbol{\beta}=\mathbf{v}(t_r)/c$、$\mathbf{a}=\dot{\mathbf{v}}(t_r)$。
+则 $1/R$ 辐射场为
+\[
+\boxed{\mathbf{E}_{\mathrm{rad}}
+=\frac{e}{4\pi\epsilon_0c^2R}
+\frac{\mathbf{n}\times[(\mathbf{n}-\boldsymbol{\beta})\times\mathbf{a}]}{(1-\mathbf{n}\cdot\boldsymbol{\beta})^3}},\qquad
+\mathbf{B}_{\mathrm{rad}}=\frac{1}{c}\mathbf{n}\times\mathbf{E}_{\mathrm{rad}}.
+\]
+$e$ 为带符号电荷，所有源量均在同一推迟时刻取值。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[矩形波导管的 TE 模式]
-矩形波导管截面为 $0<x<a$，$0<y<b$。TE 模式满足 $\psi=B_z(x,y)$，边界条件为
+\begin{question}
+$\nabla_\perp=(\partial_x,\partial_y)$，$S$ 为截面边界，$\partial_n$ 为其外法向导数；$\omega>0$ 为角频率，$k$ 为轴向波数，$\kappa$ 为横向波数。
+真空矩形理想导体波导的截面为 $0<x<a$、$0<y<b$，$a,b>0$；波导沿 $z$ 轴无限延伸。TE 模式满足
 \[
-  \left.\frac{\partial\psi}{\partial n}\right|_S=0,
+ B_z(\mathbf{r},t)=\Re\!\left[\psi(x,y)\ee^{\ii(kz-\omega t)}\right],
+ \qquad (\nabla_\perp^2+\kappa^2)\psi=0,
+ \qquad \partial_n\psi\big|_S=0.
 \]
-以及 Helmholtz 方程
+横向场的复振幅为
 \[
-  \frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}+\Omega^2\psi=0,
-  \qquad
-  B_z(\mathbf r,t)=B_z(x,y)\ee^{\ii(kz-\omega t)} .
-\]
-题中给出
-\[
-  \mathbf B_\perp=\frac{\ii k}{\Omega^2}\nabla_\perp B_z,
-  \qquad
-  \mathbf E_\perp=-\frac{\omega}{k}\hat{\mathbf z}\times\mathbf B_\perp .
+ \mathbf{B}_\perp=\frac{\ii k}{\kappa^2}\nabla_\perp\psi,
+ \qquad \mathbf{E}_\perp=-\frac{\ii\omega}{\kappa^2}
+                  \hat{\mathbf{z}}\times\nabla_\perp\psi.
 \]
 \begin{enumerate}
-  \item 求本征解与色散关系。
-  \item 设 $a>b$，求 $k_{\min}=0$ 时的最低非平凡频率与该频率下的场。
-  \item 将带电量 $q$、质量 $m$ 的粒子放入上一问的场中，初始位置为 $(a/2,b/2,0)$，求初始加速度和初始时刻辐射功率。
+\item 求本征模式与色散关系。
+\item 设 $a>b$，求截止点 $k=0$ 的最低非平凡频率及完整实场。纵向磁场的时间相位取为
+\[
+ B_z=-B_0\cos(\pi x/a)\sin\omega t,\qquad B_0>0.
+\]
+\item 电荷为 $q$、静质量为 $m>0$ 的测试粒子在 $t=0$ 静止于 $(a/2,b/2,0)$。求初始加速度，并用自由空间拉莫尔公式估算初始辐射功率；该估算忽略导体壁对粒子自场的改变。
 \end{enumerate}
 \begin{solution}
-以下采用题目中的 $c=1$ 单位制。
 \begin{enumerate}
-  \item 由边界条件 $\partial_x\psi=0$ 于 $x=0,a$，$\partial_y\psi=0$ 于 $y=0,b$，得到
-  \[
-    \psi_{mn}(x,y)=B_0\cos\frac{m\pi x}{a}\cos\frac{n\pi y}{b},
-    \qquad m,n=0,1,2,\cdots .
-  \]
-  不能取 $m=n=0$，否则对应平凡横向场。代入 Helmholtz 方程得
-  \[
-    \Omega_{mn}^2=\left(\frac{m\pi}{a}\right)^2+
-    \left(\frac{n\pi}{b}\right)^2 .
-  \]
-  又 $\Omega^2=\omega^2-k^2$，故
-  \[
-    \boxed{\omega_{mn}^2=k^2+\left(\frac{m\pi}{a}\right)^2+
-    \left(\frac{n\pi}{b}\right)^2} .
-  \]
-
-  \item 当 $a>b$ 时，最低非平凡横向本征值来自 $m=1,n=0$，且 $k_{\min}=0$，于是
-  \[
-    \boxed{\omega_{\min}=\frac{\pi}{a}} .
-  \]
-  该模式可取
-  \[
-    B_z=B_0\cos\frac{\pi x}{a}\,\ee^{-\ii\omega t} .
-  \]
-  因为 $k=0$ 时 $\mathbf B_\perp=0$，所以
-  \[
-    \mathbf B=B_0\cos\frac{\pi x}{a}\,\ee^{-\ii\omega t}\hat{\mathbf z} .
-  \]
-  用 Maxwell 方程 $\nabla\times\mathbf B=\partial_t\mathbf E$ 求电场。设时间因子为 $\ee^{-\ii\omega t}$，则
-  \[
-    \nabla\times\mathbf B=\frac{\pi B_0}{a}\sin\frac{\pi x}{a}\,\ee^{-\ii\omega t}\hat{\mathbf y}
-    =-\ii\omega\mathbf E .
-  \]
-  由于 $\omega=\pi/a$，
-  \[
-    \boxed{\mathbf E=\ii B_0\sin\frac{\pi x}{a}\,\ee^{-\ii\omega t}\hat{\mathbf y}} .
-  \]
-  物理场取实部；相位因子只表示 $\mathbf E$ 与 $\mathbf B$ 相差 $\pi/2$。
-
-  \item 在 $(a/2,b/2,0)$ 处，$B_z=0$，而 $|E_y|=B_0$。若粒子初速度取零，则初始磁力为零，初始加速度为
-  \[
-    \boxed{\mathbf a_0=\frac{q}{m}\mathbf E_0
-    =\frac{qB_0}{m}\hat{\mathbf y}}
-  \]
-  这里写的是场振幅对应的加速度。非相对论 Larmor 公式在 Gaussian 制、$c=1$ 下为
-  \[
-    P=\frac23q^2a^2 .
-  \]
-  因此初始辐射功率振幅为
-  \[
-    \boxed{P_0=\frac{2q^4B_0^2}{3m^2}} .
-  \]
+\item 令 $\psi=X(x)Y(y)$，分离变量给出
+$X''+k_x^2X=0$、$Y''+k_y^2Y=0$。
+两端诺伊曼条件分别要求 $k_x=r\pi/a$、$k_y=s\pi/b$，故
+\[
+ \psi_{rs}=C\cos\frac{r\pi x}{a}\cos\frac{s\pi y}{b},\qquad
+ \kappa_{rs}^2=\left(\frac{r\pi}{a}\right)^2+
+              \left(\frac{s\pi}{b}\right)^2.
+\]
+由三维波动方程，
+\[
+ \boxed{\omega^2=c^2(k^2+\kappa_{rs}^2),\qquad
+ r,s=0,1,2,\ldots,\quad(r,s)\ne(0,0).}
+\]
+常数纵向磁场不能构成非零频率的 TE 模式：其横向电场须满足导体边界，
+而对整个截面积分法拉第定律给出
+$\partial_t\int B_z\dd S=-\oint\mathbf{E}\cdot\dd\mathbf{l}=0$。
+\item 最低模式为 $\mathrm{TE}_{10}$，因此
+\[
+ \boxed{\omega_{\min}=\frac{\pi c}{a}.}
+\]
+在截止点 $\mathbf{B}_\perp=0$。代入题给相位，完整场为
+\[
+ \boxed{\mathbf{B}=-B_0\cos\frac{\pi x}{a}\sin\omega t\,\hat{\mathbf{z}},
+ \qquad
+ \mathbf{E}=cB_0\sin\frac{\pi x}{a}\cos\omega t\,\hat{\mathbf{y}}.}
+\]
+\item 以 $\mathbf{a}_0$ 表示初始加速度。初始点处 $\mathbf{B}=0$、$\mathbf{E}=cB_0\hat{\mathbf{y}}$，且初速度为零，故
+\[
+ \boxed{\mathbf{a}_0=\frac{qcB_0}{m}\hat{\mathbf{y}}.}
+\]
+用自由空间拉莫尔公式，
+\[
+ \boxed{P_0=\frac{q^2a_0^2}{6\pi\epsilon_0c^3}
+            =\frac{q^4B_0^2}{6\pi\epsilon_0m^2c}.}
+\]
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[Poynting 矢量与辐射功率的 Lorentz 变换]
-设 $S'$ 系相对 $S$ 系以速度 $\mathbf u=u\hat{\mathbf z}$ 运动，且 $\hat{\mathbf z}$ 与 $S$ 系中的 $\mathbf E\times\mathbf B$ 同向。给定电磁场 Lorentz 变换式。
+\begin{question}
+$\mathbf{S}=\mathbf{E}\times\mathbf{B}/\mu_0$；辐射粒子的电荷为 $q$、速度为 $\mathbf{v}$、加速度为 $\mathbf{a}=\dd\mathbf{v}/\dd t$，$\gamma=(1-v^2/c^2)^{-1/2}$。
+设 $\mathbf{E}\times\mathbf{B}\ne0$。惯性系 $S'$ 相对 $S$ 以速度
+$\mathbf{u}=u\hat{\mathbf{z}}$ 运动，$\hat{\mathbf{z}}$ 与 $S$ 系中的 $\mathbf{E}\times\mathbf{B}$ 同向。
 \begin{enumerate}
-  \item 求 $S'$ 系中的 Poynting 矢量，并判断是否存在有限的 $0<u<1$ 使得 $\mathbf S'=\mathbf S$。
-  \item 已知相对论性粒子辐射公式
-  \[
-    P=\frac23e^2\gamma^6\bigl[a^2-(\mathbf v\times\mathbf a)^2\bigr]
-  \]
-  证明辐射功率在 Lorentz 变换下不变。
+\item 利用电磁场变换求 $S'$ 系的坡印廷矢量，并判断是否存在 $0<u<c$ 使 $\mathbf{S}'=\mathbf{S}$。
+\item 用四加速度证明总发射功率的洛伦兹不变性；功率指同一发射事件处、对方向积分并按源坐标时间计量的辐射能率。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 令 $\mathbf E=E\hat{\mathbf x}$，$\mathbf B=B\hat{\mathbf y}$，则 $\mathbf E\times\mathbf B$ 沿 $+z$ 方向。对沿 $z$ 的 boost，
-  \[
-    \mathbf E'=\gamma_u(\mathbf E+\mathbf u\times\mathbf B),
-    \qquad
-    \mathbf B'=\gamma_u(\mathbf B-\mathbf u\times\mathbf E) .
-  \]
-  由 $\hat{\mathbf z}\times\hat{\mathbf y}=-\hat{\mathbf x}$ 与 $\hat{\mathbf z}\times\hat{\mathbf x}=\hat{\mathbf y}$，得
-  \[
-    \mathbf E'=\gamma_u(E-uB)\hat{\mathbf x},
-    \qquad
-    \mathbf B'=\gamma_u(B-uE)\hat{\mathbf y} .
-  \]
-  因此
-  \[
-    \boxed{\mathbf S'=\mathbf E'\times\mathbf B'
-    =\gamma_u^2(E-uB)(B-uE)\hat{\mathbf z}} .
-  \]
-  若要求 $\mathbf S'=\mathbf S=EB\hat{\mathbf z}$，则
-  \[
-    \frac{EB-u(E^2+B^2)+u^2EB}{1-u^2}=EB .
-  \]
-  化简为
-  \[
-    u\bigl(2EBu-(E^2+B^2)\bigr)=0 .
-  \]
-  非零解为
-  \[
-    u=\frac{E^2+B^2}{2EB}\geq1,
-  \]
-  等号只在 $E=B$ 时取得，仍不是有限亚光速 boost。因此不存在 $0<u<1$ 使得 $\mathbf S'=\mathbf S$。
-
-  \item 最短的证明是使用四加速度 $a^\mu=\dd{U^\mu}/\dd{\tau}$。它的模
-  \[
-    a^\mu a_\mu
-  \]
-  是 Lorentz 标量。对三维速度和加速度可算得
-  \[
-    -a^\mu a_\mu=\gamma^6\bigl[a^2-(\mathbf v\times\mathbf a)^2\bigr]
-  \]
-  其中采用 $c=1$。于是
-  \[
-    P=\frac23e^2\gamma^6\bigl[a^2-(\mathbf v\times\mathbf a)^2\bigr]
-    =-\frac23e^2a^\mu a_\mu .
-  \]
-  右边是 Lorentz 标量，所以 $P'=P$。这也解释了直接用速度、加速度变换式计算时许多因子最终必然抵消。
+\item 记 $s=|\mathbf{E}\times\mathbf{B}|$、$\beta=u/c$、$\gamma_u=(1-\beta^2)^{-1/2}$。
+两场均垂直于 $\mathbf{u}$，故
+\[
+ \mathbf{E}'=\gamma_u(\mathbf{E}+\mathbf{u}\times\mathbf{B}),\qquad
+ \mathbf{B}'=\gamma_u\left(\mathbf{B}-\frac{\mathbf{u}\times\mathbf{E}}{c^2}\right).
+\]
+展开叉积，并用
+$\mathbf{E}\times(\mathbf{u}\times\mathbf{E})=uE^2\hat{\mathbf{z}}$、
+$(\mathbf{u}\times\mathbf{B})\times\mathbf{B}=-uB^2\hat{\mathbf{z}}$，得
+\[
+ \boxed{\mathbf{S}'=\frac{\gamma_u^2}{\mu_0}
+ \left[(1+\beta^2)s-u\left(B^2+\frac{E^2}{c^2}\right)\right]\hat{\mathbf{z}}.}
+\]
+令其等于 $\mathbf{S}=s\hat{\mathbf{z}}/\mu_0$，得到
+\[
+ u\left[\frac{2su}{c^2}-\left(B^2+\frac{E^2}{c^2}\right)\right]=0.
+\]
+非零解要求 $u=(E^2+c^2B^2)/(2s)$，而
+$E^2+c^2B^2\ge2cEB\ge2cs$，故该值不小于 $c$。
+因此不存在满足要求的 $0<u<c$。
+\item 以 $\tau$ 为粒子固有时间，$\dd\tau=\dd t/\gamma$。四速度为 $U^\mu=\gamma(c,\mathbf{v})$。利用
+$\dot\gamma=\gamma^3\mathbf{v}\cdot\mathbf{a}/c^2$，四加速度为
+\[
+ \mathfrak a^\mu=\frac{\dd U^\mu}{\dd\tau}
+ =\left(\frac{\gamma^4}{c}\mathbf{v}\cdot\mathbf{a},
+ \gamma^2\mathbf{a}+\frac{\gamma^4}{c^2}(\mathbf{v}\cdot\mathbf{a})\mathbf{v}\right).
+\]
+令 $d=\mathbf{v}\cdot\mathbf{a}$，收缩指标时分别保留空间平方、交叉项和时间平方，得到
+\[
+-\mathfrak a_\mu\mathfrak a^\mu
+=\gamma^4a^2+\frac{2\gamma^6d^2}{c^2}
++\frac{\gamma^8v^2d^2}{c^4}-\frac{\gamma^8d^2}{c^2}.
+\]
+后两项之和为 $-\gamma^6d^2/c^2$，所以
+\begin{align*}
+ -\mathfrak a_\mu\mathfrak a^\mu
+ &=\gamma^4a^2+\frac{\gamma^6}{c^2}(\mathbf{v}\cdot\mathbf{a})^2\\
+ &=\gamma^6\left[a^2-\frac{v^2a^2-(\mathbf{v}\cdot\mathbf{a})^2}{c^2}\right].
+\end{align*}
+李纳功率为 $P=q^2\gamma^6[a^2-|\mathbf{v}\times\mathbf{a}|^2/c^2]/(6\pi\epsilon_0c^3)$，因此
+\[
+ \boxed{P=-\frac{q^2}{6\pi\epsilon_0c^3}
+                  \mathfrak a_\mu\mathfrak a^\mu}
+\]
+为洛伦兹标量，证毕。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[Proca 场]
-考虑 Lagrangian 密度
+\Needspace{18\baselineskip}
+\begin{question}
+$\phi,\mathbf{A}$ 为标势与矢势，$\rho,\mathbf{J}$ 为外源电荷与电流密度。时空指标遍历 $0,1,2,3$，空间指标遍历 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，$\eta_{\mu\nu}$ 为时空度规，$\delta$ 为相应克罗内克符号。
+令 $x^\mu=(ct,\mathbf{x})$、$A^\mu=(\phi/c,\mathbf{A})$、$J^\mu=(c\rho,\mathbf{J})$，
+$\kappa=mc/\hbar>0$，$m$ 为质量参数，$\Box=c^{-2}\partial_t^2-\nabla^2$。普罗卡场的拉格朗日密度为
 \[
-  \mathcal L=-\frac{1}{16\pi}F^{\mu\nu}F_{\mu\nu}
-  -\frac{m^2}{8\pi}A^\mu A_\mu+J^\mu A_\mu,
-  \qquad
-  F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu .
+ \mathcal{L}=-\frac{1}{4\mu_0}F^{\mu\nu}F_{\mu\nu}
+ +\frac{\kappa^2}{2\mu_0}A^\mu A_\mu-J^\mu A_\mu,
+ \qquad F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu.
 \]
 \begin{enumerate}
-  \item 以 $A_\mu$ 为基本场，由变分原理推出运动方程；并在 Lorenz 条件下写成 Klein--Gordon 型方程。
-  \item 证明静态解
-  \[
-    A^\mu(\mathbf r)=\int\frac{J^\mu(\mathbf r')\ee^{-m|\mathbf r-\mathbf r'|}}{|\mathbf r-\mathbf r'|}\,\dd[3]{r'}
-  \]
-  是方程的解。
-  \item 若电荷分布在 $z$ 轴上，$\rho(\mathbf r)=\lambda_0|z|\delta(x)\delta(y)$，求 $z=0$ 平面上的电势 $\phi(\rho)$。
-  \item 求 $z=0$ 平面上的电场，并与 $m=0$ 的结果比较。
+\item 以 $A_\mu$ 为基本变量，由作用量变分求场方程，并写出源守恒时的克莱因—戈登型方程。
+\item 对静态守恒源，假定下列卷积及所需导数收敛，且对源坐标分部积分的无穷远边界项为零。证明汤川积分
+\[
+ A^\mu(\mathbf{r})=\frac{\mu_0}{4\pi}\int
+ \frac{J^\mu(\mathbf{r}')\ee^{-\kappa|\mathbf{r}-\mathbf{r}'|}}{|\mathbf{r}-\mathbf{r}'|}\,\dd^3r'
+\]
+给出场方程的一个解。
+\item 静止电荷分布为 $\rho(\mathbf{r})=\lambda_0|z|\delta(x)\delta(y)$，$\lambda_0$ 是给定实常数，单位为 $\mathrm{C\,m^{-2}}$；电流为零，并取上问的积分解，不叠加齐次解。
+求 $z=0$ 平面、柱坐标半径 $\varrho>0$ 处的电势。
+\item 求该平面的电场，并讨论 $m\to0^+$ 时场与势的极限。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item Euler--Lagrange 方程为
-  \[
-    \partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu A_\nu)}-
-    \frac{\partial\mathcal L}{\partial A_\nu}=0 .
-  \]
-  有
-  \[
-    \frac{\partial\mathcal L}{\partial(\partial_\mu A_\nu)}=-\frac{1}{4\pi}F^{\mu\nu},
-    \qquad
-    \frac{\partial\mathcal L}{\partial A_\nu}=-\frac{m^2}{4\pi}A^\nu+J^\nu .
-  \]
-  因而
-  \[
-    \boxed{\partial_\mu F^{\mu\nu}-m^2A^\nu=-4\pi J^\nu} .
-  \]
-  对该式取 $\partial_\nu$，第一项因 $F^{\mu\nu}$ 反对称而为零，得
-  \[
-    -m^2\partial_\nu A^\nu=-4\pi\partial_\nu J^\nu .
-  \]
-  若电流守恒 $\partial_\nu J^\nu=0$ 且 $m\neq0$，则自动有 Lorenz 条件
-  \[
-    \partial_\nu A^\nu=0 .
-  \]
-  再用
-  \[
-    \partial_\mu F^{\mu\nu}=\partial_\mu\partial^\mu A^\nu-
-    \partial^\nu(\partial_\mu A^\mu)
-  \]
-  得
-  \[
-    \boxed{(\Box-m^2)A^\nu=-4\pi J^\nu} .
-  \]
-
-  \item 静态时 $\Box\to\nabla^2$，方程为
-  \[
-    (\nabla^2-m^2)A^\mu=-4\pi J^\mu .
-  \]
-  Yukawa Green 函数满足
-  \[
-    (\nabla^2-m^2)\frac{\ee^{-m|\mathbf r-\mathbf r'|}}{|\mathbf r-\mathbf r'|}
-    =-4\pi\delta^3(\mathbf r-\mathbf r') .
-  \]
-  将题给 $A^\mu$ 代入，算符作用到 Green 函数上，立即得到 $-4\pi J^\mu$，故它是解。
-
-  \item 在 $z=0$ 平面，令柱坐标半径为 $\rho=\sqrt{x^2+y^2}$。电势为
-  \[
-  \begin{aligned}
-    \phi(\rho)&=\int_{-\infty}^{\infty}
-    \frac{\lambda_0|z'|\ee^{-m\sqrt{\rho^2+z'^2}}}{\sqrt{\rho^2+z'^2}}\,\dd{z'} \\
-    &=2\lambda_0\int_0^\infty
-    \frac{z'\ee^{-m\sqrt{\rho^2+z'^2}}}{\sqrt{\rho^2+z'^2}}\,\dd{z'} .
-  \end{aligned}
-  \]
-  令 $u=\sqrt{\rho^2+z'^2}$，则 $z'\dd{z'}/u=\dd{u}$，下限 $u=\rho$，上限 $u=\infty$。因此
-  \[
-    \boxed{\phi(\rho)=\frac{2\lambda_0}{m}\ee^{-m\rho}} .
-  \]
-
-  \item 电场为
-  \[
-    \mathbf E=-\nabla\phi=-\frac{\dd{\phi}}{\dd{\rho}}\hat{\boldsymbol\rho}
-    =\boxed{2\lambda_0\ee^{-m\rho}\hat{\boldsymbol\rho}} .
-  \]
-  当 $m\to0$ 时，电势
-  \[
-    \phi(\rho)=\frac{2\lambda_0}{m}-2\lambda_0\rho+O(m)
-  \]
-  含有一个与 $\rho$ 无关的发散常数；该常数不影响电场。电场极限为
-  \[
-    \mathbf E\to2\lambda_0\hat{\boldsymbol\rho} .
-  \]
-  这与直接对 Coulomb 场积分得到的 $m=0$ 结果一致。
+\item 对作用量 $S=c^{-1}\int\mathcal{L}\dd^4x$ 变分，令边界上的变分为零，分部积分给出
+\begin{align*}
+ \delta\mathcal{L}&=-\frac{1}{\mu_0}F^{\mu\nu}\partial_\mu\delta A_\nu
+ +\left(\frac{\kappa^2}{\mu_0}A^\nu-J^\nu\right)\delta A_\nu,\\
+ \delta S&=\frac{1}{c\mu_0}\int
+ [\partial_\mu F^{\mu\nu}+\kappa^2A^\nu-\mu_0J^\nu]
+ \delta A_\nu\,\dd^4x.
+\end{align*}
+内部变分任意，故 $\partial_\mu F^{\mu\nu}+\kappa^2A^\nu=\mu_0J^\nu$。
+再取散度，利用场张量的反对称性和源守恒，得到
+$\kappa^2\partial_\nu A^\nu=\mu_0\partial_\nu J^\nu=0$。
+于是 $\partial_\nu A^\nu=0$ 是场方程的约束，代回即有
+$(\Box+\kappa^2)A^\nu=\mu_0J^\nu$。
+\item 静态方程为 $(\nabla^2-\kappa^2)A^\mu=-\mu_0J^\mu$。
+令 $R=|\mathbf{r}-\mathbf{r}'|$，核 $G(R)=\ee^{-\kappa R}/R$ 在 $R>0$ 满足
+$R^{-2}(R^2G')'=\kappa^2G$；原点通量为
+$\lim_{a\to0}4\pi a^2G'(a)=-4\pi$。
+因此 $(\nabla^2-\kappa^2)G=-4\pi\delta^{(3)}$，其中 $\delta^{(3)}$ 为积分为 $1$ 的三维狄拉克分布。
+将算符移入题给积分，即得 $-\mu_0J^\mu(\mathbf{r})$。
+再用 $\nabla G(\mathbf{r}-\mathbf{r}')=-\nabla'G(\mathbf{r}-\mathbf{r}')$ 对源坐标分部积分，
+\[
+\nabla\cdot\mathbf{A}=\frac{\mu_0}{4\pi}\int
+G(\mathbf{r}-\mathbf{r}')\nabla'\cdot\mathbf{J}(\mathbf{r}')\dd^3r'=0.
+\]
+边界项按题给条件消失，最后用到静态连续性方程，故约束也成立。
+\item 由 $\phi=cA^0$ 和 $\mu_0c^2=1/\epsilon_0$，先积掉横向狄拉克分布，再用被积函数关于 $z'$ 的偶性，得
+\[
+ \phi(\varrho,0)=\frac{\lambda_0}{2\pi\epsilon_0}
+ \int_0^\infty\frac{z'\ee^{-\kappa\sqrt{\varrho^2+z'^2}}}{\sqrt{\varrho^2+z'^2}}\,\dd z'.
+\]
+令 $u=\sqrt{\varrho^2+z'^2}$，则 $z'\dd z'/u=\dd u$，上下限为 $\varrho,\infty$，故
+\[
+ \phi(\varrho,0)=\frac{\lambda_0}{2\pi\epsilon_0}
+ \int_\varrho^\infty\ee^{-\kappa u}\dd u
+ =\frac{\lambda_0}{2\pi\epsilon_0\kappa}\ee^{-\kappa\varrho}.
+\]
+\item 由关于 $z$ 的反射对称性，$E_z=0$；方位对称性给出 $E_\varphi=0$。
+径向求导，并在固定 $\varrho>0$ 下展开电势，得到
+\begin{align*}
+ \mathbf{E}(\varrho,0)&=\frac{\lambda_0}{2\pi\epsilon_0}
+                 \ee^{-\kappa\varrho}\hat{\boldsymbol{\varrho}}
+ \ \longrightarrow\ \frac{\lambda_0}{2\pi\epsilon_0}\hat{\boldsymbol{\varrho}},\\
+ \phi(\varrho,0)&=\frac{\lambda_0}{2\pi\epsilon_0}
+ \left(\frac{1}{\kappa}-\varrho+O(\kappa\varrho^2)\right).
+\end{align*}
+当 $\lambda_0\ne0$ 时，线源密度随 $|z|$ 增长，无屏蔽电势积分发散；电势没有有限极限，
+但任意两有限半径间的势差趋于
+$-\lambda_0(\varrho_2-\varrho_1)/(2\pi\epsilon_0)$。
+若 $\lambda_0=0$，所选积分解的场与势均为零。
 \end{enumerate}
 \end{solution}
 \end{question}

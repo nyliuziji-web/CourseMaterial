@@ -1,0 +1,346 @@
+\heading{电动力学-slj-模拟题1-期末}
+
+\begin{question}
+折射率为 $n>1$ 的均匀、各向同性、无耗非磁介质占 $z<0$，$z>0$ 为真空，界面无自由面源。一列角频率 $\omega>0$ 的单色平面波从介质侧入射，取 TE（$s$）偏振，入射角 $0\le\theta_i<\pi/2$，真空波数为 $k_0=\omega/c$。
+入射面为 $xz$ 平面，$s$ 偏振的电场沿 $y$；取时间因子 $\ee^{-\ii\omega t}$。
+\begin{enumerate}
+\item 用切向 $E,H$ 边界条件推导菲涅耳振幅反射系数。
+\item 说明全反射后透射侧是否完全没有电磁场。
+\item 在非全反射区求功率反射率与透射率，证明能量守恒，并给出临界角。
+\item 在严格全反射区，求真空侧每单位界面面积的时间平均储能，以及局域平行能流与能量密度之比；讨论临界角极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item TE 电场均沿 $y$，入射、反射、透射振幅分别记为 $E_0,r_sE_0,t_sE_0$。相位匹配给出
+\[
+ k_x=nk_0\sin\theta_i=k_0\sin\theta_t,\quad
+ k_{z1}=nk_0\cos\theta_i,\quad k_{z2}=k_0\cos\theta_t.
+\]
+由 $\mathbf{H}=\mathbf{k}\times\mathbf{E}/(\mu_0\omega)$，切向磁场为
+$H_x=-k_zE_y/(\mu_0\omega)$。反射波法向波矢为 $-k_{z1}$，故两条边界条件为
+\[
+ 1+r_s=t_s,\qquad k_{z1}(1-r_s)=k_{z2}t_s.
+\]
+解得
+\[
+ \boxed{r_s=\frac{k_{z1}-k_{z2}}{k_{z1}+k_{z2}}
+ =\frac{n\cos\theta_i-\cos\theta_t}{n\cos\theta_i+\cos\theta_t},\qquad
+ t_s=\frac{2k_{z1}}{k_{z1}+k_{z2}}}.
+\]
+
+\item 当 $n\sin\theta_i>1$ 时，取沿真空法向衰减的分支
+\[
+ k_{z2}=\ii\kappa,\qquad \kappa=k_0\sqrt{n^2\sin^2\theta_i-1}>0.
+\]
+此时 $r_s=(k_{z1}-\ii\kappa)/(k_{z1}+\ii\kappa)$，所以 $R=|r_s|^2=1$，但 $t_s$ 一般非零。真空中有
+\[
+ \mathbf{E}_t=t_sE_0\ee^{\ii(k_xx-\omega t)}\ee^{-\kappa z}\hat{\mathbf{y}},
+ \qquad
+ \mathbf{H}_t=\frac{E_{ty}}{\mu_0\omega}
+ (-\ii\kappa\hat{\mathbf{x}}+k_x\hat{\mathbf{z}}).
+\]
+由 $\hat{\mathbf{y}}\times\hat{\mathbf{x}}=-\hat{\mathbf{z}}$，
+\[
+ \boxed{\langle S_z\rangle=-\frac{1}{2}\Re(E_{ty}H_{tx}^*)=0,
+ \qquad
+ \langle S_x\rangle=\frac{k_x|E_{ty}|^2}{2\mu_0\omega}}.
+\]
+真空侧有倏逝场和平行能流，法向平均功率为零。恰在临界角 $n\sin\theta_i=1$ 时，$\kappa=0$、$r_s=1$、$t_s=2$；透射场沿界面传播且不再沿法线指数衰减，法向平均能流仍为零。
+\item 当 $0\le\theta_i<\theta_c=\arcsin(1/n)$，$k_{z1},k_{z2}$ 均为正实数。以入射法向平均能流为分母，
+\[
+ R=\frac{(k_{z1}-k_{z2})^2}{(k_{z1}+k_{z2})^2},\qquad
+ T=\frac{k_{z2}}{k_{z1}}|t_s|^2
+ =\frac{4k_{z1}k_{z2}}{(k_{z1}+k_{z2})^2},\qquad R+T=1.
+\]
+法向能流为 $k_z|E_y|^2/(2\mu_0\omega)$，故透射率须包含因子 $k_{z2}/k_{z1}$。当 $\theta_i\uparrow\theta_c$，$k_{z2}\downarrow0$，$R\to1$、$T\to0$。
+\item 令 $u(z)$ 为真空中的周期平均能量密度，$E_{ty}(z)$ 为复振幅。由第 (b) 问的两磁场分量，
+\[
+ u=\frac{1}{4}\left(\epsilon_0|E_{ty}|^2+\mu_0|\mathbf{H}_t|^2\right)
+ =\frac{\epsilon_0k_x^2}{2k_0^2}|t_sE_0|^2\ee^{-2\kappa z},
+\]
+其中用了 $k_x^2-\kappa^2=k_0^2$。因此单位界面面积储能与平行能量输运速率分别为
+\[
+ U_A=\int_0^\infty u\dd z
+ =\frac{\epsilon_0k_x^2|t_sE_0|^2}{4\kappa k_0^2},\qquad
+ \frac{\langle S_x\rangle}{u}=\frac{\omega}{k_x}<c.
+\]
+当 $\kappa\downarrow0$，理想单色无限平面波的法向穿透范围无界，故 $U_A$ 发散。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+能量为 $E>0$ 的光子在实验室中与一个初始静止的自由电子（静质量 $m>0$）发生康普顿散射。散射角 $0\le\theta\le\pi$ 是实验室中入射与出射光子传播方向的夹角。
+
+\begin{enumerate}
+\item 由四动量守恒，推导散射角 $\theta$ 下光子能量 $E'$。
+\item 检查前向、后向散射极限。
+\item 入射光子沿 $+x$，出射光子在 $xy$ 平面且 $y$ 分量非负。求反冲电子的动量分量及其与 $+x$ 的夹角 $\psi$，处理前向散射的退化情况。
+\item 求电子最大反冲动能 $T_{\max}$。若测得此能谱端点，反求入射光子能量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记初始电子四动量为 $p=(mc,\mathbf{0})$，初末光子四动量为 $K,K'$，末态电子为 $p'$。由
+\[
+ p+K=p'+K',\qquad p^2=p'^2=m^2c^2,\qquad K^2=K'^2=0,
+\]
+将 $p'=p+K-K'$ 平方即得
+\[
+ p\cdot(K-K')=K\cdot K'.
+\]
+左端为 $m(E-E')$，右端为 $EE'(1-\cos\theta)/c^2$，因此
+\[
+ \frac{1}{E'}-\frac{1}{E}=\frac{1-\cos\theta}{mc^2},\qquad
+ \boxed{E'=\frac{E}{1+\dfrac{E}{mc^2}(1-\cos\theta)}}.
+\]
+
+\item 前向散射 $\theta=0$ 给出 $E'=E$，电子的能量、动量转移均为零。
+后向散射 $\theta=\pi$ 时，光子能量达到最小值，
+\[
+ \boxed{E'_{\mathrm{back}}=\frac{E}{1+2E/(mc^2)}}.
+\]
+\item 三动量守恒逐分量给
+\[
+ p_{ex}=\frac{E-E'\cos\theta}{c},\qquad
+ p_{ey}=-\frac{E'\sin\theta}{c},\qquad p_{ez}=0.
+\]
+对 $0<\theta\le\pi$，电子动量非零，定义 $0\le\psi<\pi/2$ 为其与正 $x$ 轴的夹角，则
+\[
+ \tan\psi=\frac{E'\sin\theta}{E-E'\cos\theta}
+ =\frac{\cot(\theta/2)}{1+E/(mc^2)}.
+\]
+电子位于散射平面的负 $y$ 侧。$\theta=\pi$ 时 $\psi=0$；$\theta\downarrow0$ 时方向极限为 $\pi/2$，但恰在 $\theta=0$ 动量为零，方向不定义。
+\item 电子动能 $T=E-E'$ 在后向散射达到最大值，故
+\[
+ T_{\max}=\frac{2E^2}{mc^2+2E}.
+\]
+给定正端点 $T_{\max}$，解二次方程 $2E^2-2T_{\max}E-mc^2T_{\max}=0$ 并取正根，得到
+\[
+ E=\frac{1}{2}\left(T_{\max}+\sqrt{T_{\max}^2+2mc^2T_{\max}}\right).
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+理想导体平板组成的一维无耗传输线，单位长度电感、电容分别为正常数 $L',C'$，二者在讨论频段不随频率变化。
+$V(x,t)$ 为两导体间电压，$I(x,t)$ 为沿 $+x$ 的电流；$L',C'$ 的单位分别为 $\mathrm{H/m}$、$\mathrm{F/m}$。
+\begin{enumerate}
+\item 从电报方程推导波速与特征阻抗。
+\item 若末端接线性被动负载，其单频稳态阻抗为 $Z_L$（$\Re Z_L\ge0$，开路按极限理解），计算负载端电压反射系数及无反射匹配条件；电流正方向取流向负载。
+\item 令线长为 $\ell>0$、输入端在 $x=0$、负载端在 $x=\ell$，取时间因子 $\ee^{-\ii\omega t}$。求输入阻抗，讨论开路、短路和四分之一波长。
+\item 在实内阻 $Z_S>0$ 的源与实负载 $Z_L>0$ 之间接入长度为其工作波长四分之一的无耗线段，求实现匹配所需的特征阻抗。用平均功率说明被动负载的 $|\Gamma|\le1$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 无耗电报方程为
+\[
+ \partial_xV=-L'\partial_tI,\qquad
+ \partial_xI=-C'\partial_tV.
+\]
+对第一式再求 $x$ 导数并消去电流，得到
+\[
+ \partial_x^2V=L'C'\partial_t^2V,
+ \qquad \boxed{v=\frac{1}{\sqrt{L'C'}}}.
+\]
+电流满足同一波动方程。对前行波 $\ee^{\ii(kx-\omega t)}$，第一式给出
+$kV=\omega L'I$，所以
+\[
+ \boxed{Z_0=\frac{V_+}{I_+}=\sqrt{\frac{L'}{C'}}}.
+\]
+反行波的 $k$ 反号，因此其有符号电流为 $I_-=-V_-/Z_0$。
+
+\item 在负载端定义 $\Gamma=V_-/V_+$，总电压和总电流为
+\[
+ V=V_++V_-=V_+(1+\Gamma),\qquad
+ I=I_++I_-=\frac{V_+}{Z_0}(1-\Gamma).
+\]
+代入负载关系 $V=Z_LI$，
+\[
+ Z_0(1+\Gamma)=Z_L(1-\Gamma)
+ \quad\Longrightarrow\quad
+ \boxed{\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}}.
+\]
+无反射条件为 $Z_L=Z_0$。
+\item 记正、反行电压复振幅在输入端的值为 $V_+,V_-$，$k=\omega\sqrt{L'C'}$。则
+\[
+ V(x)=V_+\ee^{\ii kx}+V_-\ee^{-\ii kx},\qquad
+ I(x)=\frac{V_+\ee^{\ii kx}-V_-\ee^{-\ii kx}}{Z_0}.
+\]
+由 $V(\ell)=Z_LI(\ell)$ 得 $V_-/V_+=\Gamma\ee^{2\ii k\ell}$，所以
+\[
+ Z_{\mathrm{in}}=Z_0\frac{1+\Gamma\ee^{2\ii k\ell}}{1-\Gamma\ee^{2\ii k\ell}}
+ =Z_0\frac{Z_L-\ii Z_0\tan k\ell}{Z_0-\ii Z_L\tan k\ell}.
+\]
+式中分母为零时按阻抗极点理解。开路给 $Z_{\mathrm{in}}=\ii Z_0\cot k\ell$，短路给 $Z_{\mathrm{in}}=-\ii Z_0\tan k\ell$。四分之一波长 $k\ell=\pi/2$ 时，有限非零负载变为 $Z_{\mathrm{in}}=Z_0^2/Z_L$。
+\item 令插入线的特征阻抗为 $Z_t$，其输入匹配要求 $Z_t^2/Z_L=Z_S$，故 $Z_t=\sqrt{Z_SZ_L}$。
+无耗线中两行波的平均交叉功率相消，净功率为
+\[
+ \langle P\rangle=\frac{|V_+|^2-|V_-|^2}{2Z_0}.
+\]
+负载端又有 $\langle P\rangle=\Re Z_L\,|I|^2/2\ge0$，因此 $|\Gamma|\le1$。纯电抗负载取等号；严格正实部负载吸收净功率。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+真空理想导体矩形波导沿 $z$ 无限延伸，横截面为 $0<x<a$、$0<y<b$，$a>b>0$。考虑横电模 $E_z=0$，采用复因子 $\ee^{\ii(\beta z-\omega t)}$，$\omega>0$，物理场取实部。给定纵向磁感应强度振幅为 $B_z(x)=B_0\cos(\pi x/a)$，$B_0\ne0$ 为复常数。
+\begin{enumerate}
+\item 从麦克斯韦方程求全部横向场分量，逐面检查理想导体边界条件。
+\item 求传播常数 $\beta$、截止角频率、相速度及群速度。
+\item 对传播支计算周期平均传输功率和单位长度平均场能，证明能量速度等于群速度。
+\item 若同一截面波导只占 $z>0$，由 $z=0$ 驱动，且 $0<\omega<\omega_c$，求向远处衰减的分支并计算法向平均功率。说明此衰减是否表示耗散。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $k_c=\pi/a$，省略公共复因子。散度方程和横向旋度方程给
+\[
+ B_x=\frac{\ii\beta}{k_c^2}\partial_xB_z
+ =-\frac{\ii\beta B_0}{k_c}\sin k_cx,\qquad B_y=0,
+\]
+\[
+ E_y=-\frac{\ii\omega}{k_c^2}\partial_xB_z
+ =\frac{\ii\omega B_0}{k_c}\sin k_cx,\qquad E_x=E_z=0.
+\]
+例如 $\partial_xB_x+\ii\beta B_z=0$；再代入
+$\partial_zB_x-\partial_xB_z=-\ii\omega E_y/c^2$，得到下问的色散关系。
+在 $x=0,a$ 上 $E_y=B_x=0$；在 $y=0,b$ 上切向 $E_x,E_z$ 与法向 $B_y$ 均为零，四壁条件全部成立。
+\item 非零场要求
+\[
+ \beta^2+k_c^2=\omega^2/c^2,
+ \qquad \omega_c=ck_c=\frac{\pi c}{a}.
+\]
+当 $\omega>\omega_c$，沿 $+z$ 传播取正根，
+\[
+ \beta=\frac{\sqrt{\omega^2-\omega_c^2}}{c},\qquad
+ v_{\mathrm{ph}}=\frac{\omega}{\beta},\qquad
+ v_g=\frac{\dd\omega}{\dd\beta}=\frac{c^2\beta}{\omega}.
+\]
+相速度大于 $c$，群速度小于 $c$，二者乘积为 $c^2$。恰在 $\omega=\omega_c$，$\beta=0$，场不沿 $z$ 改变，净轴向平均功率为零；群速度的传播支极限为零，相速度不再是有限量。
+\item 复振幅下平均能流为 $\langle\mathbf{S}\rangle=\Re(\mathbf{E}\times\mathbf{B}^*)/(2\mu_0)$。利用 $\int_0^a\sin^2k_cx\dd x=a/2$，
+\[
+ \langle P\rangle=-\frac{1}{2\mu_0}\int E_yB_x^*\dd x\dd y
+ =\frac{ab\omega\beta|B_0|^2}{4\mu_0k_c^2}.
+\]
+平均能量每单位长度为
+\[
+ \langle U'\rangle=\frac{1}{4}\int
+ \left(\epsilon_0|\mathbf{E}|^2+\frac{|\mathbf{B}|^2}{\mu_0}\right)\dd x\dd y
+ =\frac{ab\omega^2|B_0|^2}{4\mu_0c^2k_c^2}.
+\]
+这里电能与磁能的横截面积分相等，等式使用 $\beta^2+k_c^2=\omega^2/c^2$。于是
+$\langle P\rangle/\langle U'\rangle=c^2\beta/\omega=v_g$。
+\item 远处有界条件选取 $\beta=\ii\kappa$，其中
+$\kappa=\sqrt{\omega_c^2-\omega^2}/c>0$，公共因子沿 $z$ 为 $\ee^{-\kappa z}$。
+此时 $B_x$ 与 $B_z$ 同相，$E_y$ 与它们相差 $\pi/2$，因此
+$\Re(E_yB_x^*)=0$、$\langle P\rangle=0$。
+理想导体和真空均无焦耳耗散；单支衰减场不向 $z=\infty$ 输送平均能量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{18\baselineskip}
+\begin{question}
+惯性系 $S'$ 中，一条沿 $z'$ 轴的无限长均匀线电荷静止，固有线密度为 $\lambda_0\ne0$（单位 $\mathrm{C/m}$），无电流。在实验室系 $S$ 中它以速度 $v\hat{\mathbf{z}}$ 运动，$|v|<c$。两系轴平行，$\gamma=(1-v^2/c^2)^{-1/2}$，$r>0$ 为到轴线的横向距离。
+\begin{enumerate}
+\item 由电荷不变性和同时性说明实验室线密度 $\lambda$、电流 $I$。
+\item 求两系的电磁场，并逐式核对横向洛伦兹场变换。
+\item 一个试探电荷 $q$ 在 $S$ 中瞬时以 $u\hat{\mathbf{z}}$ 运动，$|u|<c$。求径向力；当 $u=v$ 时与试探电荷静止系的横向力比较。
+\item 求实验室场的不变量 $E^2-c^2B^2$、$\mathbf{E}\cdot\mathbf{B}$，以及局域平均能流与场能密度之比。解释这个比值是否等于线电荷速度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 同一段电荷在 $S'$ 的静止长度为 $\ell_0$，$S$ 中同时测量的长度为 $\ell=\ell_0/\gamma$；总电荷 $\lambda_0\ell_0$ 不变。故
+\[
+ \lambda=\gamma\lambda_0,\qquad I=\lambda v=\gamma\lambda_0v.
+\]
+\item 静止系高斯定律给
+$\mathbf{E}'=\lambda_0\hat{\mathbf{r}}/(2\pi\epsilon_0r)$、$\mathbf{B}'=0$。
+实验室分别用高斯与安培定律，得到
+\[
+ \mathbf{E}=\frac{\gamma\lambda_0}{2\pi\epsilon_0r}\hat{\mathbf{r}},\qquad
+ \mathbf{B}=\frac{\mu_0\gamma\lambda_0v}{2\pi r}\hat{\boldsymbol{\phi}}.
+\]
+因 $r$ 不受轴向洛伦兹变换改变，以上恰满足
+$\mathbf{E}_\perp=\gamma\mathbf{E}'_\perp$、
+$\mathbf{B}_\perp=\gamma\mathbf{v}\times\mathbf{E}'/c^2$，且平行分量皆为零。
+\item $\hat{\mathbf{z}}\times\hat{\boldsymbol{\phi}}=-\hat{\mathbf{r}}$，所以
+\[
+ \mathbf{F}=q(\mathbf{E}+u\hat{\mathbf{z}}\times\mathbf{B})
+ =\frac{q\gamma\lambda_0}{2\pi\epsilon_0r}
+ \left(1-\frac{uv}{c^2}\right)\hat{\mathbf{r}}.
+\]
+同速时 $\mathbf{F}=\mathbf{F}'/\gamma$，其中
+$\mathbf{F}'=q\lambda_0\hat{\mathbf{r}}/(2\pi\epsilon_0r)$。这也可由横向动量不变、共动粒子的 $\dd t=\gamma\dd t'$ 推出。
+\item 用 $B=vE/c^2$，得到
+\[
+ E^2-c^2B^2=E^2(1-v^2/c^2)=E'^2,\qquad \mathbf{E}\cdot\mathbf{B}=0.
+\]
+场均稳恒，不需另作周期平均。能流为 $\mathbf{S}=\mathbf{E}\times\mathbf{B}/\mu_0=\epsilon_0vE^2\hat{\mathbf{z}}$，场能密度为
+$w=\epsilon_0E^2(1+v^2/c^2)/2$。因此
+\[
+ \frac{\mathbf{S}}{w}=\frac{2v}{1+v^2/c^2}\hat{\mathbf{z}}.
+\]
+除 $v=0$ 外，该比值不等于 $v$，但其大小不超过 $c$。延展电磁场还携带应力，不能把其局域能量看作仅随线电荷以速度 $v$ 搬运的无压力物质。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{22\baselineskip}
+\begin{question}
+真空中的局域源尺度为 $a>0$，给定电偶极矩
+\[
+ \mathbf{p}(t)=p_0\exp[-t^2/(2\tau^2)]\hat{\mathbf{z}}.
+\]
+其中 $p_0>0$ 的单位为 $\mathrm{C\,m}$、$\tau>0$ 为时间尺度，$a\ll c\tau$。忽略更高多极矩，源由外部驱动维持。观测距离 $r\gg\max(a,c\tau)$，观测方向为单位矢量 $\mathbf{n}$，极角 $\theta$ 从 $+z$ 轴量起，推迟时间为 $t_r=t-r/c$。定义傅里叶变换
+$\widetilde{\mathbf{p}}(\omega)=\int_{-\infty}^{\infty}\mathbf{p}(t)\ee^{\ii\omega t}\dd t$，逆变换含因子 $1/(2\pi)$。
+\begin{enumerate}
+\item 从迟滞偶极势求远区电场、磁场及瞬时辐射功率角分布。
+\item 求全脉冲每单位立体角的辐射能量和总辐射能量。
+\item 求 $\widetilde{\mathbf{p}}$ 与正频率辐射能谱 $\dd W/\dd\omega$，并求谱峰频率；用频域积分核对总能量。
+\item 求全脉冲辐射净动量，说明长波近似的主要频率条件，以及为何 $\mathbf{p}(\pm\infty)=0$ 不意味着辐射能量为零。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记对源时刻的二阶导数为 $\ddot{\mathbf{p}}$。偶极迟滞势的辐射部分为
+$\mathbf{A}=\mu_0\dot{\mathbf{p}}(t_r)/(4\pi r)$、
+$\Phi=\mathbf{n}\cdot\dot{\mathbf{p}}(t_r)/(4\pi\epsilon_0cr)$。
+在 $-\nabla\Phi-\partial_t\mathbf{A}$ 中保留对 $t_r$ 求导产生的 $1/r$ 项，得到
+\[
+ \mathbf{E}_{\mathrm{rad}}=\frac{\mathbf{n}\times(\mathbf{n}\times\ddot{\mathbf{p}}(t_r))}{4\pi\epsilon_0c^2r},
+ \qquad \mathbf{B}_{\mathrm{rad}}=\frac{\mathbf{n}\times\mathbf{E}_{\mathrm{rad}}}{c}.
+\]
+令 $s=t_r/\tau$，则 $\ddot p_z=p_0(s^2-1)\ee^{-s^2/2}/\tau^2$。以 $\dd\Omega=\sin\theta\dd\theta\dd\phi$ 为立体角元，
+\[
+ \frac{\dd P}{\dd\Omega}=r^2\epsilon_0cE_{\mathrm{rad}}^2
+ =\frac{(\ddot p_z)^2}{16\pi^2\epsilon_0c^3}\sin^2\theta.
+\]
+\item 时间积分中 $\dd t_r=\tau\dd s$。对高斯积分逐次分部积分可得
+$\int\ee^{-s^2}\dd s=\sqrt\pi$、
+$\int s^2\ee^{-s^2}\dd s=\sqrt\pi/2$、
+$\int s^4\ee^{-s^2}\dd s=3\sqrt\pi/4$，积分界限均为整条实轴。因此
+\[
+ \int(\ddot p_z)^2\dd t_r=\frac{3\sqrt\pi\,p_0^2}{4\tau^3},\qquad
+ \frac{\dd W}{\dd\Omega}=\frac{3p_0^2}{64\pi^{3/2}\epsilon_0c^3\tau^3}\sin^2\theta.
+\]
+用 $\int\sin^2\theta\dd\Omega=8\pi/3$，得
+$W=p_0^2/(8\sqrt\pi\epsilon_0c^3\tau^3)$。
+\item 令 $F(\omega)=\int\ee^{-t^2/(2\tau^2)}\ee^{\ii\omega t}\dd t$。分部积分给 $F'=-\tau^2\omega F$，而 $F(0)=\sqrt{2\pi}\tau$，故
+\[
+ \widetilde{\mathbf{p}}=\sqrt{2\pi}\tau p_0\ee^{-\omega^2\tau^2/2}\hat{\mathbf{z}}.
+\]
+逆变换正交性给帕塞瓦尔等式
+$\int|\ddot{\mathbf{p}}|^2\dd t=(2\pi)^{-1}\int\omega^4|\widetilde{\mathbf{p}}|^2\dd\omega$。把负、正频率合并，
+\[
+ \frac{\dd W}{\dd\omega}=\frac{\omega^4|\widetilde{\mathbf{p}}(\omega)|^2}{6\pi^2\epsilon_0c^3}
+ =\frac{p_0^2\tau^2\omega^4}{3\pi\epsilon_0c^3}\ee^{-\omega^2\tau^2},\qquad \omega>0.
+\]
+对数导数 $4/\omega-2\omega\tau^2=0$ 给 $\omega_{\mathrm{peak}}=\sqrt2/\tau$。由
+$\int_0^\infty x^4\ee^{-x^2}\dd x=3\sqrt\pi/8$，频谱积分给同一 $W$。
+\item 每方向的动量为 $\mathbf{n}\dd W/c$。角分布在 $\mathbf{n}\mapsto-\mathbf{n}$ 下不变，因此
+$\mathbf{P}_{\mathrm{rad}}=c^{-1}\int\mathbf{n}(\dd W/\dd\Omega)\dd\Omega=0$。
+主要频率 $\omega\tau=O(1)$ 满足 $\omega a/c\ll1$；更高频谱由高斯因子抑制。辐射能量取决于 $\int|\ddot{\mathbf{p}}|^2\dd t$，而非偶极矩端点之差，故脉冲前后偶极均为零仍可辐射正能量。
+\end{enumerate}
+\end{solution}
+\end{question}

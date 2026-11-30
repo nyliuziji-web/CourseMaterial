@@ -1,0 +1,318 @@
+\heading{量子场论-zhx-模拟题4-期中}
+
+
+\begin{question}
+在自由 Klein--Gordon 场中选取一个角频率为 $\omega=\sqrt{\mathbf{k}^2+m^2}>0$ 的独立实正则模坐标，其中 $m\ge0$ 为粒子质量，$\mathbf{k}\in\mathbb{R}^3$ 为该模的空间动量；
+写作一个量子谐振子
+\[
+q(t)=\frac{a\,\ee^{-\ii \omega t}+a^\dagger \ee^{\ii \omega t}}{\sqrt{2\omega}},
+\qquad [a,a^\dagger]=1,\quad H=\omega(a^\dagger a+\tfrac{1}{2}).
+\]
+温度为 $T>0$，逆温度为 $\beta=(\kB T)^{-1}$，平衡态 $\rho=\ee^{-\beta H}/Z$，其中 $\kB$ 为 Boltzmann 常量，$Z=\Tr\ee^{-\beta H}$ 为配分函数，$\langle O\rangle_\beta=\Tr(\rho O)$ 表示算符 $O$ 的热平均。
+\begin{enumerate}
+\item 从热迹计算 $\langle a^\dagger a\rangle_\beta$，求两个 Wightman 函数
+$G^>(t)=\langle q(t)q(0)\rangle_\beta$ 与 $G^<(t)=\langle q(0)q(t)\rangle_\beta$。
+\item 利用 Bose 分布的恒等式验证时间域 KMS 条件 $G^>(t)=G^<(t+\ii \beta)$，说明复时间位移的意义。
+\item 求 $\langle[q(t),q(0)]\rangle_\beta$ 和因果响应核
+$\chi_R(t)=\ii \theta(t)\langle[q(t),q(0)]\rangle_\beta$，解释为何热涨落依赖温度、而自由场的对易函数不依赖温度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在数态基中，
+\[
+Z=\sum_{n=0}^\infty \ee^{-\beta\omega(n+1/2)}
+=\frac{\ee^{-\beta\omega/2}}{1-\ee^{-\beta\omega}},\qquad
+\langle a^\dagger a\rangle_\beta
+=\frac{\sum_n n \ee^{-\beta\omega n}}{\sum_n \ee^{-\beta\omega n}}
+=\frac{1}{\ee^{\beta\omega}-1}\equiv n_B.
+\]
+热态中 $\langle aa\rangle=\langle a^\dagger a^\dagger\rangle=0$，
+$\langle aa^\dagger\rangle=n_B+1$，所以
+\[
+G^>(t)=\frac{(n_B+1)\ee^{-\ii \omega t}+n_B \ee^{\ii \omega t}}{2\omega},\qquad
+G^<(t)=\frac{n_B \ee^{-\ii \omega t}+(n_B+1)\ee^{\ii \omega t}}{2\omega}.
+\]
+\item 由 $n_B\ee^{\beta\omega}=n_B+1$、$(n_B+1)\ee^{-\beta\omega}=n_B$，
+\[
+G^<(t+\ii \beta)=\frac{n_B\ee^{\beta\omega}\ee^{-\ii \omega t}
++(n_B+1)\ee^{-\beta\omega}\ee^{\ii \omega t}}{2\omega}=G^>(t).
+\]
+复时间位移对应 Gibbs 因子：
+$q(t+\ii \beta)=\ee^{-\beta H}q(t)\ee^{\beta H}$，配合热迹的循环性恰好交换两个算符的次序。
+这是关联函数的解析延拓关系；相应 欧氏时间有序玻色关联函数具有虚时周期 $\beta$。
+\item 两个 Wightman 函数相减，温度项抵消，
+\[
+\langle[q(t),q(0)]\rangle_\beta=-\frac{\ii \sin\omega t}{\omega},\qquad
+\boxed{\chi_R(t)=\theta(t)\frac{\sin\omega t}{\omega}}.
+\]
+对称涨落则为
+\[
+\frac{1}{2}\langle\{q(t),q(0)\}\rangle_\beta
+=\frac{2n_B+1}{2\omega}\cos\omega t.
+\]
+自由振子的对易子由 $[a,a^\dagger]=1$ 和线性演化确定，是与状态无关的 $c$ 数；
+对称关联依赖热占据数，所以随温度变化。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+定义 $J_i$ 为旋转生成元、$K_i$ 为推动生成元，满足 $[J_i,J_j]=\ii \epsilon_{ijk}J_k$、
+$[J_i,K_j]=\ii \epsilon_{ijk}K_k$、$[K_i,K_j]=-\ii \epsilon_{ijk}J_k$。
+\begin{enumerate}
+\item 定义 $A_i=(J_i+\ii K_i)/2$、$B_i=(J_i-\ii K_i)/2$，证明两套对易代数彼此对易且均为
+$\mathfrak{su}(2)_{\mathbb{C}}$ 型。
+\item 解释有限维复不可约表示由 $(j_L,j_R)$ 标记、维数为 $(2j_L+1)(2j_R+1)$，并辨别标量、左右
+Weyl 旋量与四矢量表示。
+\item 说明奇偶变换对 $j_L,j_R$ 的作用以及为何单个 $(1/2,0)$ Weyl 表示不能独立承载普通的线性宇称对称。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 先用 $[K_i,J_j]=\ii \epsilon_{ijk}K_k$，再展开得
+\begin{align*}
+[A_i,A_j]&=\tfrac{1}{4}([J_i,J_j]+\ii [J_i,K_j]+\ii [K_i,J_j]-[K_i,K_j])
+=\ii \epsilon_{ijk}A_k,\\
+[B_i,B_j]&=\tfrac{1}{4}([J_i,J_j]-\ii [J_i,K_j]-\ii [K_i,J_j]-[K_i,K_j])
+=\ii \epsilon_{ijk}B_k,\\
+[A_i,B_j]&=\tfrac{1}{4}([J_i,J_j]-\ii [J_i,K_j]+\ii [K_i,J_j]+[K_i,K_j])=0.
+\end{align*}
+故 $\mathfrak{so}(1,3)_{\mathbb{C}}\simeq\mathfrak{sl}(2,\mathbb{C})\oplus\mathfrak{sl}(2,\mathbb{C})$，
+两因子各具有复化的角动量代数。
+\item 两个对易的复角动量代数分别具有自旋 $j_L,j_R=0,\tfrac{1}{2},1,\ldots$ 的有限维不可约表示。
+其张量积以 $\ket{m_L,m_R}$ 为基，两个权值独立取
+$-j_L,\ldots,j_L$ 与 $-j_R,\ldots,j_R$，故维数为
+$(2j_L+1)(2j_R+1)$。相应表示为
+\[
+\begin{array}{c|c|c}
+\text{场}&(j_L,j_R)&\text{维数}\\\hline
+\text{标量}&(0,0)&1\\
+\text{左手 Weyl}&(\tfrac{1}{2},0)&2\\
+\text{右手 Weyl}&(0,\tfrac{1}{2})&2\\
+\text{四矢量}&(\tfrac{1}{2},\tfrac{1}{2})&4
+\end{array}
+\]
+令 $I$ 为二阶单位矩阵，$\boldsymbol{\sigma}$ 为二阶 Pauli 矩阵三元组。四矢量是张量积表示，可用厄米矩阵 $X=x^0I+\mathbf{x}\cdot\boldsymbol{\sigma}$
+及 $X\mapsto MXM^\dagger$ 实现，$\det X=x_\mu x^\mu$ 保持不变。
+\item 宇称满足 $P J_iP^{-1}=J_i$、$P K_iP^{-1}=-K_i$，因而交换 $A_i,B_i$，
+将 $(j_L,j_R)$ 送到 $(j_R,j_L)$。
+在单个 $(\tfrac{1}{2},0)$ 中 $J_i=\sigma_i/2$、$K_i=-\ii J_i$。
+若普通线性宇称在这二维空间内实现，它须与所有 $J_i$ 对易。任意二阶复矩阵都可写成 $P=cI+\mathbf{b}\cdot\boldsymbol{\sigma}$；
+由 $[P,\sigma_i]=0$ 得 $\mathbf{b}=0$，所以只能是常数矩阵，不可能同时把非零 $K_i$ 变号。故单个 Weyl 表示不封闭于普通线性宇称。
+左右手表示的直和则对宇称封闭，可由交换两支的块矩阵实现。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+自由 Dirac 场满足 $(\ii \gamma^\mu\partial_\mu-m)\psi=0$，其中 $m\ge0$ 为常数，$\gamma^\mu$ 为四阶矩阵，$I$ 为四阶单位矩阵，且
+$\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$、
+$(\gamma^0)^\dagger=\gamma^0$、$(\gamma^i)^\dagger=-\gamma^i$。定义 $\bar\psi=\psi^\dagger\gamma^0$、
+$\slashed{D}=\gamma^\mu D_\mu$；外场电荷 $q$ 为实数。
+\begin{enumerate}
+\item 证明 $\overline\psi\gamma^\mu\psi$ 为守恒流，并区分单粒子波函数概率密度与量子场正常序荷密度的正性。
+\item 在外电磁场下 $D_\mu=\partial_\mu+\ii qA_\mu$，计算 $(\ii \slashed{D})^2$ 并写出 Dirac 方程平方后的二阶形式
+（规定 $[D_\mu,D_\nu]=\ii qF_{\mu\nu}$）。
+\item 解释为何二阶 Klein--Gordon 型方程的每个解未必都是原 Dirac 方程解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 原方程与伴随方程给
+$\gamma^\mu\partial_\mu\psi=-\ii m\psi$、
+$(\partial_\mu\bar\psi)\gamma^\mu=\ii m\bar\psi$，所以
+\[
+\partial_\mu j^\mu
+=(\partial_\mu\bar\psi)\gamma^\mu\psi+\bar\psi\gamma^\mu\partial_\mu\psi=0.
+\]
+对单粒子 Dirac 波函数，$j^0=\psi^\dagger\psi=\sum_\alpha|\psi_\alpha|^2\ge0$，是概率密度。
+对量子场应区分此波函数解释与正常序荷密度；后者含粒子与反粒子相反的荷贡献，不是处处非负的总粒子密度。
+\item 定义 $\sigma^{\mu\nu}=\tfrac{\ii}{2}[\gamma^\mu,\gamma^\nu]$，则
+$\gamma^\mu\gamma^\nu=\eta^{\mu\nu}-\ii \sigma^{\mu\nu}$。因此
+\[
+(\ii \slashed{D})^2=-D^2+\frac{\ii}{2}\sigma^{\mu\nu}[D_\mu,D_\nu]
+=-D^2-\frac{q}{2}\sigma^{\mu\nu}F_{\mu\nu}.
+\]
+左乘 $\ii \slashed{D}+m$ 后，二阶方程为
+\[
+\boxed{\left(D^2+m^2+\frac{q}{2}\sigma^{\mu\nu}F_{\mu\nu}\right)\psi=0}.
+\]
+自旋场强耦合来自协变导数不对易，故这并非四个完全独立的无自旋 Klein--Gordon 方程。
+\item 左乘一个算符只保证必要条件，乘积算符的核可大于原算符的核。
+例如自由且 $m>0$ 时，取 $p=(m,\mathbf{0})$ 和 $\gamma^0w=-w$ 的非零旋量，
+$\psi=\ee^{-\ii mt}w$ 满足 $(\Box+m^2)\psi=0$，但
+$(\ii \slashed{\partial}-m)\psi=-2m\psi\ne0$。
+从初始数据看，一阶 Dirac 方程使 $\dot\psi$ 由 $\psi$ 确定，二阶方程则允许独立指定二者；
+求出二阶解后仍须施加原一阶约束。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维时空中的自由实标量场具有拉氏量
+\[
+\mathcal{L}_0(\phi)=\tfrac{1}{2}(\partial_\mu\phi)^2-\tfrac{1}{2}m^2\phi^2,\quad m>0.
+\]
+做可逆的微扰性局域场重定义 $\phi=\chi+(a/\Lambda^2)\chi^3$，其中 $m>0$ 为粒子质量，$\Lambda>0$ 为能标，$a$ 为实无量纲常数，在 $\chi=0$ 附近按 $a\chi^2/\Lambda^2$ 作形式展开，
+保留到 $\Lambda^{-2}$ 阶。
+\begin{enumerate}
+\item 展开新拉氏量，明确出现的导数四点作用与非导数四点作用的系数。
+\item 分部积分证明两项可组合为一个与自由场运动方程成正比的算符（模全导数）。
+\item 解释为什么由此写出的接触顶点不能被当作非零的物理 $2\to2$ 在壳树级散射振幅，并说明结论在何种阶数和意义下成立。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\varepsilon=a/\Lambda^2$，则
+$\partial_\mu\phi=(1+3\varepsilon\chi^2)\partial_\mu\chi$、
+$\phi^2=\chi^2+2\varepsilon\chi^4+O(\varepsilon^2)$，所以
+\[
+\mathcal{L}=\mathcal{L}_0(\chi)+\frac{a}{\Lambda^2}
+[3\chi^2(\partial\chi)^2-m^2\chi^4]+O(\Lambda^{-4}).
+\]
+导数四点项系数为 $3a/\Lambda^2$（质量维度 $-2$），非导数四点项系数为 $-am^2/\Lambda^2$（无量纲）。
+\item 由
+$\partial_\mu(\chi^3\partial^\mu\chi)=3\chi^2(\partial\chi)^2+\chi^3\Box\chi$，
+模全导数有
+\[
+\delta\mathcal{L}=-\frac{a}{\Lambda^2}\chi^3(\Box+m^2)\chi.
+\]
+这正是局域重定义增量乘自由作用量的泛函导数。
+\item 四动量全部流入，固定 $(\Box+m^2)$ 作用于第 $j$ 条腿后，另外三条腿有 $3!$ 种接法。
+因此接触顶点为
+\[
+\ii \mathcal{M}=\frac{6\ii a}{\Lambda^2}\sum_{j=1}^4(p_j^2-m^2).
+\]
+在壳 $p_j^2=m^2$ 时树级 $2\to2$ 振幅在 $\Lambda^{-2}$ 阶为零。
+两项系数由同一场重定义确定，其在壳贡献相消。此计算只验证 $\Lambda^{-2}$ 阶的树级四点幅；
+离壳关联函数可以改变，更高阶还须保留重定义生成的相应项及外腿、测度和反项贡献。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\newpage\fi
+\begin{question}
+实标量场存在三次相互作用 $\mathcal{L}_I=-g\phi^3/3!$，质量为 $m>0$、$g$ 为实常数。
+在 $\phi=0$ 附近作树级微扰，研究 $\phi(p_1)\phi(p_2)\to\phi(p_3)\phi(p_4)$；
+取 $s=(p_1+p_2)^2$、$t=(p_1-p_3)^2$、$u=(p_1-p_4)^2$，外腿均在壳。
+\begin{enumerate}
+\item 由 Dyson 展开与 Wick 收缩列出 $2\to2$ 树级连通散射的图拓扑以及 $s,t,u$ 三个通道的动量组合。
+\item 给出树级不变振幅 $\mathcal{M}(s,t,u)$，明确传播子 $\ii/(q^2-m^2+\ii 0)$ 的约定。
+\item 在物理弹性散射区域检验 $s+t+u=4m^2$；说明全同外粒子对通道数与相空间因子的影响。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 二阶 Dyson 项含两个三点顶点。四条外腿在两个顶点间分为两个无序对，
+共有 $\binom42/2=3$ 种，分别为 $s,t,u$ 道，内部只有一条传播线：
+\[
+q_s=p_1+p_2,\qquad q_t=p_1-p_3,\qquad q_u=p_1-p_4.
+\]
+固定一组配对的收缩数为 $2(3\cdot2)^2=72$，与 Dyson 的 $2!(3!)^2=72$ 抵消，
+故每图对称因子为一。这里外腿带标记，三个道是同一树拓扑的三种外线连接。
+\item 顶点 $-\ii g$、内部传播子 $\ii/(q^2-m^2+\ii 0)$ 给
+\[
+\ii \mathcal{M}_X=(-\ii g)^2\frac{\ii }{X-m^2+\ii 0},\qquad
+\boxed{\mathcal{M}=-g^2\left(\frac{1}{s-m^2+\ii 0}+\frac{1}{t-m^2+\ii 0}+\frac{1}{u-m^2+\ii 0}\right)}.
+\]
+\item 由动量守恒 $p_1+p_2=p_3+p_4$，
+\[
+s+t+u=3p_1^2+p_2^2+p_3^2+p_4^2+2p_1\cdot(p_2-p_3-p_4)=4m^2.
+\]
+质心系 $s=4(m^2+p^2)$、$t=-2p^2(1-\cos\theta)$、$u=-2p^2(1+\cos\theta)$，
+所以物理弹性区中 $s-m^2\ge3m^2$，$t-m^2,u-m^2\le-m^2$，三个树分母均不为零。
+全同末态要求先相干相加三个道；在完整立体角上积分截面时另乘 $1/2!$：
+\[
+\frac{\dd\sigma}{\dd\Omega}
+=\frac{1}{2!}\frac{1}{4p_i\sqrt s}\frac{p_f}{16\pi^2\sqrt s}|\mathcal{M}|^2
+=\frac{|\mathcal{M}|^2}{128\pi^2s}
+\]
+这里取非零入射动量，弹性散射的 $p_f/p_i=1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维实标量场作用量为
+\[
+S=\int\dd^{4}{x}\left[\tfrac{1}{2}(\partial\phi)^2-\tfrac{1}{2}m^2\phi^2
+-\frac{\lambda}{4!}\phi^4\right].
+\]
+采用形式路径积分 $\langle\mathcal{O}\rangle=Z^{-1}\int\mathcal{D}\phi\,\mathcal{O}\,\ee^{\ii S}$，
+其中 $Z=\int\mathcal{D}\phi\,\ee^{\ii S}$，$m\ge0$ 为粒子质量，$\lambda$ 为实无量纲耦合常数；假设场空间边界项可忽略。
+记 $G_2(x,y)=\langle T\phi(x)\phi(y)\rangle$。
+\begin{enumerate}
+\item 对 $\delta[\phi(y)\ee^{\ii S}]/\delta\phi(x)$ 进行分部积分，得到含接触项的二点函数方程。
+\item 在 $\lambda=0$ 时验证自由传播子满足的 Green 方程。
+\item 解释为什么相互作用理论的二点函数方程一般不封闭，不能把 $\langle\phi^3(x)\phi(y)\rangle$ 随意因式分解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 泛函分部积分给
+\[
+0=\int\mathcal{D}\phi\left[\delta^4(x-y)
++\ii\phi(y)\frac{\delta S}{\delta\phi(x)}\right]\ee^{\ii S},
+\qquad
+\frac{\delta S}{\delta\phi(x)}=-(\Box+m^2)\phi(x)-\frac{\lambda}{3!}\phi^3(x).
+\]
+除以 $Z$ 并以时间有序函数表示，得到
+\[
+\boxed{(\Box_x+m^2)G_2(x,y)+\frac{\lambda}{3!}\langle T\phi^3(x)\phi(y)\rangle
+=-\ii \delta^4(x-y)}.
+\]
+接触项来自对插入的 $\phi(y)$ 求导。
+\item 自由传播子为
+$D_{\mathrm{F}}(x-y)=\int\dd^4p/(2\pi)^4\,\ii\ee^{-\ii p(x-y)}/(p^2-m^2+\ii 0)$，故
+\[
+(\Box_x+m^2)D_{\mathrm{F}}(x-y)
+=-\ii\int\frac{\dd^4p}{(2\pi)^4}\ee^{-\ii p(x-y)}=-\ii \delta^4(x-y).
+\]
+这里使用分布恒等式 $u/(u+\ii0)=1$，取 $u=p^2-m^2$。
+\item 右侧含四场关联 $\langle T\phi(x)^3\phi(y)\rangle$。
+在满足 $\langle\phi\rangle=0$ 的对称真空中，连通关联函数的精确分解为
+\[
+\langle T\phi(x)^3\phi(y)\rangle
+=3G_2(x,x)G_2(x,y)+G_{4,c}(x,x,x,y).
+\]
+$G_{4,c}$ 在相互作用理论中通常非零，其方程又涉及更高关联函数，因此二点方程不封闭。
+把它置零属于高斯或其他指定的近似，需要独立控制条件；它不是相互作用场的 Wick 恒等式。
+同点的 $\phi^3$ 与 $G_2(x,x)$ 还需一致的正规化和复合算符重整化。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $\psi$ 为四分量自由 Dirac 场，$\bar\psi=\psi^\dagger\gamma^0$，$\gamma^0$ 为四阶时间方向 Dirac 矩阵，满足 $(\gamma^0)^2=I_4$；$I_4$ 是四阶单位矩阵。考虑时间有序四点函数
+$G=\mel{0}{T\{\psi(x_1)\bar\psi(x_2)\psi(x_3)\bar\psi(x_4)\}}{0}$，
+四个外场的自旋指标分别记为 $\alpha,\beta,\gamma,\delta$，并始终作为自由指标保留。
+\begin{enumerate}
+\item 用费米场 Wick 定理写出 $G$ 的两种非零收缩及相对符号。
+\item 解释将 $\bar\psi$ 看成普通复共轭标量为何会得到错误符号。
+\item 在 $x_1=x_3$ 的形式极限下，说明求值时还需处理什么局域算符问题。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 显式保留四个自旋指标，令
+$S_{\alpha\beta}(x-y)=\mel{0}{T\psi_\alpha(x)\bar\psi_\beta(y)}{0}$，则
+\[
+\boxed{G_{\alpha\beta\gamma\delta}
+=S_{\alpha\beta}(x_1-x_2)S_{\gamma\delta}(x_3-x_4)
+-S_{\alpha\delta}(x_1-x_4)S_{\gamma\beta}(x_3-x_2)}.
+\]
+第二配对从原序排成 $(\psi_1\bar\psi_4)(\psi_3\bar\psi_2)$，可用三次相邻交换实现：
+\[
+(1,2,3,4)\longrightarrow(1,2,4,3)\longrightarrow(1,4,2,3)
+\longrightarrow(1,4,3,2).
+\]
+每次交换两个费米场给一个负号，故相对符号为 $(-1)^3=-1$。
+\item $\bar\psi=\psi^\dagger\gamma^0$ 仍是费米算符，在路径积分中与 $\psi$ 为独立 Grassmann 变量。
+将其当作对易复标量会把两配对错误地同号相加，破坏对两条 $\psi$ 外线交换的反对称性。
+该相对负号来自统计性，与是否写出 $\gamma^0$ 无关。
+\item $x_1\to x_3=x$ 合并的是两个 $\psi$，形成带电的双费米局域乘积
+$\psi_\alpha(x)\psi_\gamma(x)$，并非 $\bar\psi\psi$。
+自由 Dirac 场没有 $\psi\psi$ 收缩，因此第 (a) 问中没有 $S_{\mathrm{F}}(x_1-x_3)$ 的奇异因子。
+当 $x_2,x_4$ 与 $x$ 保持非重合且避开传播子的奇异支撑时，上式有相应的有限极限；
+同自旋指标 $\alpha=\gamma$ 时两项相消，体现局域乘积的反对称性。
+严格定义局域算符仍需采用点分裂后的 Wick 乘积等分布定义；
+在自由理论中此双 $\psi$ 乘积没有内部收缩需要减去。
+若进一步使 $\bar\psi$ 插入点也重合，或研究相互作用中的复合算符，则需处理新增短距奇异、接触项及允许的算符混合。
+\end{enumerate}
+\end{solution}
+\end{question}

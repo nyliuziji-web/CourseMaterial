@@ -1,0 +1,182 @@
+\heading{非线性光学-czj-模拟题3-期中}
+
+\begin{question}
+一般二阶电偶极极化写作 $P_i(\omega_3)=\epsilon_0\sum_{j,k}\chi_{ijk}^{(2)}(\omega_3;\omega_1,\omega_2)E_j(\omega_1)E_k(\omega_2)$，$\omega_3=\omega_1+\omega_2$；$i,j,k$ 为笛卡尔指标，$E_j(\omega)$ 是实场的正频系数。考察不同类型的对称与极限。
+\begin{enumerate}
+\item 说明交换两个输入“指标与频率对”的内禀置换关系。
+\item 是否可在任意吸收共振附近交换输出与输入指标而不改变极化率？
+\item 实电场与实极化要求正、负频率系数满足何种共轭关系？
+\item 静态内建电场是否必然使原本反演对称的材料出现有效二阶响应？写出最低阶张量来源。
+\item 表面极化层的二阶系数与体二阶系数量纲有何区别？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两个输入的乘积可交换，因此可选 $\chi_{ijk}^{(2)}(\omega_3;\omega_1,\omega_2)=\chi_{ikj}^{(2)}(\omega_3;\omega_2,\omega_1)$；只交换指标却不交换不同频率，一般不是同一陈述。
+\item 不能。输出频率与输入频率在因果响应中承担不同位置；只有远离共振、色散和吸收可忽略的附加条件下，才可能使用更强的指标置换近似。
+\item $\chi_{ijk}^{(2)}(-\omega_3;-\omega_1,-\omega_2)=\chi_{ijk}^{(2)}(\omega_3;\omega_1,\omega_2)^*$，使负频极化为正频极化的复共轭。
+\item 给定非零静电场破坏反演不变的工作状态，但是否有某一特定分量仍取决于张量和方向。最低来源为 $P_i(2\omega)\supset3\epsilon_0\chi_{ijkl}^{(3)}E_j(\omega)E_k(\omega)E_l(0)$（在相应三个输入可等价排列时），所以有效二阶系数线性依赖静电场。
+\item 体极化 $P$ 的单位为 $\mathrm{C\,m^{-2}}$，故体 $\chi^{(2)}$ 为 $\mathrm{m\,V^{-1}}$。表面偶极层 $P_s=\int P\dd z$ 的单位为 $\mathrm{C\,m^{-1}}$，表面 $\chi_s^{(2)}$ 为 $\mathrm{m^2\,V^{-1}}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+高斯脉冲强度为 $I(x,y,t)=I_0\exp[-2x^2/w_x^2-2y^2/w_y^2-t^2/\tau^2]$，$w_x,w_y,\tau>0$，$I_0$ 为轴上峰值强度。薄样品线性吸收系数为 $\alpha\geq0$，长度为 $L$；忽略非线性耗尽。
+\begin{enumerate}
+\item 求峰值功率。
+\item 求单脉冲能量。
+\item 给出强度时间半高全宽，区别于参数 $\tau$。
+\item 求传播中轴上峰值强度的路径积分，定义有效长度。
+\item 若重复频率为 $f_{\mathrm{rep}}$、平均功率为 $P_{\mathrm{av}}$，求 $I_0$；说明将平均功率直接代入瞬时非线性公式的误差来源。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $P_{\mathrm{pk}}=\int I(x,y,0)\dd x\dd y=I_0\pi w_xw_y/2$。
+\item $U=\int P(t)\dd t=P_{\mathrm{pk}}\sqrt\pi\tau=I_0\pi^{3/2}w_xw_y\tau/2$。
+\item 由 $\ee^{-t^2/\tau^2}=1/2$ 得 $t=\pm\tau\sqrt{\ln2}$，故强度半高全宽为 $2\tau\sqrt{\ln2}$。
+\item $I_0(z)=I_0\ee^{-\alpha z}$，所以路径积分为 $I_0L_{\mathrm{eff}}$，$L_{\mathrm{eff}}=(1-\ee^{-\alpha L})/\alpha$；$\alpha=0$ 时按连续极限为 $L$。
+\item $P_{\mathrm{av}}=f_{\mathrm{rep}}U$，故 $I_0=2P_{\mathrm{av}}/(f_{\mathrm{rep}}\pi^{3/2}w_xw_y\tau)$。瞬时非线性由峰值和脉冲内变化决定，平均功率把低占空比因子混入场强，会低估峰值响应。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无量纲基频、二次谐波振幅 $u(z),v(z)$ 满足
+$u'=-2\ii\kappa u^*v\ee^{-\ii\Delta z}$、$v'=-\ii\kappa u^2\ee^{\ii\Delta z}$，$\kappa>0$ 和非零失配 $\Delta$ 的单位均为 $\mathrm{m^{-1}}$。振幅模平方按同一参考光子通量归一化，$u(0)=u_0$、$v(0)=0$。取 $\kappa|u_0|/|\Delta|\ll1$。
+\begin{enumerate}
+\item 证明光子能量对应的不变量 $|u|^2+2|v|^2$。
+\item 固定 $u\simeq u_0$，求二次谐波最低阶振幅，保留边界瞬态。
+\item 将此解代回 $u'$，在 $|\Delta|z\gg1$ 下平均快速振荡，求有效自相位系数及符号。
+\item 说明有效克尔近似的长度与强度条件，并解释二次谐波很弱时仍可积累显著相位。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $Z=u^{*2}v\ee^{-\ii\Delta z}$。乘方程及其共轭，得 $(|u|^2)'=4\kappa\Im Z$、$(|v|^2)'=-2\kappa\Im Z$，相加即零。因谐波每个光子能量为基频的二倍，权重二是必需的。
+\item 积分 $v'=-\ii\kappa u_0^2\ee^{\ii\Delta z}$ 得 $v(z)=\kappa u_0^2(1-\ee^{\ii\Delta z})/\Delta$。边界处恰为零，最大生成幅值不超过 $2\kappa|u_0|^2/|\Delta|$。
+\item 代回后
+\[
+u'\simeq\frac{2\ii\kappa^2}{\Delta}|u|^2u(1-\ee^{-\ii\Delta z}).
+\]
+快速项在长于 $1/|\Delta|$ 的尺度上平均为零，故 $u\simeq u_0\exp[2\ii\kappa^2|u_0|^2z/\Delta]$。等效相位系数为 $2\kappa^2/\Delta$，随失配符号改变。
+\item 需 $\kappa|u_0|/|\Delta|\ll1$ 以使谐波占据小，且慢相位变化率 $2\kappa^2|u_0|^2/|\Delta|\ll|\Delta|$，与前一条件同阶；还需 $|\Delta|z\gg1$。若要求上述最低阶相位保持准确，需限制高阶相位误差 $\kappa^4|u_0|^4z/|\Delta|^3\ll1$。相位是沿程累积量，可在 $z\sim|\Delta|/(\kappa^2|u_0|^2)$ 达到一，而谐波转换比例仍为 $O(\kappa^2|u_0|^2/\Delta^2)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+以 $A,B$ 表示单位为 $\mathrm{V\,m^{-1}}$ 的基频、谐波复电场。基频脉冲 $A(T)=A_0\ee^{-T^2/(2\tau^2)}$ 不耗尽，$T=t-z/v_1$ 是基频群速 $v_1>0$ 的随动时间。二次谐波包络满足
+$(\partial_z+\delta\partial_T)B=\ii\kappa A(T)^2$，$B(0,T)=0$，$\delta=1/v_2-1/v_1$，$v_2>0$；$\kappa$ 为单位 $\mathrm{V^{-1}}$ 的实耦合常数，完全相位匹配，无吸收和群速色散。
+$A,B$ 均为正频电场振幅，实场取正频场与其复共轭之和。
+\begin{enumerate}
+\item 沿特征线求 $B(L,T)$ 的积分表达式。
+\item 对 $\delta\ne0$ 写成误差函数，并求 $\delta\to0$ 极限。
+\item 从双重积分求 $\int|B|^2\dd T$，明确高斯积分的系数。
+\item 定义走离长度，说明短晶体与长晶体的能量增长规律。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 从终点 $(L,T)$ 逆向追溯到位置 $z$，特征时间为 $T-\delta(L-z)$。因此
+\[
+B(L,T)=\ii\kappa A_0^2\int_0^L\exp[-(T-\delta s)^2/\tau^2]\dd s,
+\]
+其中 $s=L-z$。
+\item 定义 $\erf x=(2/\sqrt\pi)\int_0^x\ee^{-u^2}\dd u$。令 $u=(T-\delta s)/\tau$，$\dd s=-(\tau/\delta)\dd u$，得
+\[
+B=\frac{\ii\kappa A_0^2\sqrt\pi\tau}{2\delta}
+\left[\erf(T/\tau)-\erf((T-\delta L)/\tau)\right].
+\]
+两误差函数之差一阶展开给出 $B\to\ii\kappa A_0^2L\ee^{-T^2/\tau^2}$。
+\item 把模平方写为 $s,s'$ 的二重积分。配方
+$(T-\delta s)^2+(T-\delta s')^2=2[T-\delta(s+s')/2]^2+\delta^2(s-s')^2/2$，所以
+\[
+\int|B|^2\dd T=\kappa^2|A_0|^4\tau\sqrt{\pi/2}
+\int_0^L\!\int_0^L\ee^{-\delta^2(s-s')^2/(2\tau^2)}\dd s\dd s'.
+\]
+\item 定义 $L_w=\tau/|\delta|$。当 $L\ll L_w$，指数近似一，积分为 $L^2$。当 $L\gg L_w$，将差值积分延伸至实轴，二重积分主项为 $L\sqrt{2\pi}L_w$，故总量主项为 $\pi\kappa^2|A_0|^4\tau^2L/|\delta|$，仅随 $L$ 线性增长。不同位置生成的脉冲因群速差逐渐错开，强度仍须满足未耗尽条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+某理想非中心对称晶体的二阶极化仅有
+$P_x=2\epsilon_0dE_yE_z$、$P_y=2\epsilon_0dE_zE_x$、$P_z=2\epsilon_0dE_xE_y$，$d$ 为实有效系数，$E_x,E_y,E_z$ 是实场的正频振幅。忽略双折射以突出源极化的几何投影，入射和谐波波矢共线。
+\begin{enumerate}
+\item 波沿 $z$ 传播、入射偏振在 $xy$ 面时，求非线性极化以及可辐射的横向部分。
+\item 改取传播方向 $\hat{\mathbf{n}}=(1,1,0)/\sqrt2$，定义横向基 $\hat{\mathbf{u}}=(1,-1,0)/\sqrt2$、$\hat{\mathbf{v}}=(0,0,1)$。入射 $\mathbf{E}=E_0(\cos\theta\hat{\mathbf{u}}+\sin\theta\hat{\mathbf{v}})$，求三个方向的极化分量。
+\item 不分辨输出偏振，求横向极化模平方的角分布及最大角。
+\item 若只接收 $\hat{\mathbf{u}}$ 偏振，求最优输入角，并比较与总信号最优角的不同。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $E_z=0$，所以 $P_x=P_y=0$、$P_z=2\epsilon_0dE_xE_y$。横向投影 $\mathbf{P}_\perp=\mathbf{P}-\hat{\mathbf{z}}(\hat{\mathbf{z}}\cdot\mathbf{P})$ 为零。
+\item 代入 $E_x=E_0\cos\theta/\sqrt2$、$E_y=-E_0\cos\theta/\sqrt2$、$E_z=E_0\sin\theta$，得到
+\[
+P_u=-2\epsilon_0dE_0^2\sin\theta\cos\theta,
+\quad P_v=-\epsilon_0dE_0^2\cos^2\theta,\quad P_n=0.
+\]
+
+\item 以 $x=\cos^2\theta\in[0,1]$，模平方除以 $\epsilon_0^2d^2|E_0|^4$ 为 $4x(1-x)+x^2=4x-3x^2$。顶点 $x=2/3$ 给最大值 $4/3$，所以 $\cos^2\theta=2/3$。
+\item 只接收 $u$ 时信号正比于 $4x(1-x)$，最大在 $x=1/2$，即 $\theta=\pi/4$ 模 $\pi/2$。总信号还包含 $v$ 分量，故最佳偏振不同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+某缓慢折射率响应满足 $\tau_R\partial_t\delta n+\delta n=n_2I(t)$，$\tau_R>0$ 为弛豫时间，$n_2\ne0$ 为实静态强度折射系数，无空间扩散。对有限时刻开始的输入，取此前响应为零；对持续周期驱动，取稳态响应。$I$ 的单位为 $\mathrm{W\,m^{-2}}$。
+\begin{enumerate}
+\item 由积分因子求任意因果输入的卷积响应。
+\item 对阶跃 $I(t)=I_s\Theta(t)$（$I_s>0$） 求响应及达到静态值一半的时间。
+\item 对小调制 $I(t)=I_s+\Re(I_m\ee^{-\ii\Omega t})$ 求复响应及滞后相位。
+\item 脉冲宽度远短于 $\tau_R$ 时，若能流密度 $\mathcal{F}=\int I(t)\dd t$ 固定，估算脉冲后最大折射率变化幅度，并比较把 $n_2I(t)$ 当瞬时响应的误差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 乘 $\ee^{t/\tau_R}$ 并从负无穷积分，
+\[
+\delta n(t)=\frac{n_2}{\tau_R}\int_{-\infty}^{t}
+\ee^{-(t-t')/\tau_R}I(t')\dd t'.
+\]
+
+\item $t>0$ 时 $\delta n=n_2I_s(1-\ee^{-t/\tau_R})$，此前为零。半值时间为 $t_{1/2}=\tau_R\ln2$，与输入振幅无关。
+\item 稳态平均为 $n_2I_s$，调制复振幅为 $n_2I_m/(1-\ii\Omega\tau_R)$。幅值低通因子为 $[1+(\Omega\tau_R)^2]^{-1/2}$；在 $\ee^{-\ii\Omega t}$ 约定下复增益的正辐角 $\arctan(\Omega\tau_R)$ 对应实余弦的时间滞后。
+\item 短脉冲内指数核近似一，结束时 $\delta n\simeq n_2\mathcal{F}/\tau_R$，变化幅度约为 $|n_2|\mathcal{F}/\tau_R$，随后指数衰减。瞬时模型给出的幅度为 $|n_2|I_{\mathrm{pk}}\sim |n_2|\mathcal{F}/\tau_p$，当 $\tau_p\ll\tau_R$ 时高估约 $\tau_R/\tau_p$，并漏掉长尾。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+椭圆高斯连续光通过薄克尔样品，入口强度 $I(x,y)=I_0\ee^{-2x^2/w_x^2-2y^2/w_y^2}$，$w_x,w_y>0$。样品长 $L$、$n=n_0+n_2I$、$|n_2I_0|\ll n_0$，无吸收。端面平行，光出射至空气；$k_0=2\pi/\lambda_0$，$\lambda_0$ 为真空波长。
+\begin{enumerate}
+\item 求出射非线性相位，并保留到横向坐标四阶。
+\item 由二次相位定义空气中的两个主方向焦距 $f_x,f_y$，给出 $n_2$ 正负的区别。
+\item 以输入功率 $P$ 表示两焦距，讨论圆束极限。
+\item 给出薄相位元件近似的条件，并用四阶项量化近轴视场的限制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\phi=k_0n_2LI_0\ee^{-2s}$，$s=x^2/w_x^2+y^2/w_y^2$。令 $B=k_0n_2LI_0$，泰勒展开为 $\phi=B[1-2s+2s^2+O(s^3)]$，四阶包含 $x^4,y^4$ 和 $2x^2y^2$ 的交叉像差。
+\item 空气中薄透镜相位为 $-k_0x^2/(2f_x)-k_0y^2/(2f_y)$。匹配二次项得 $1/f_x=4n_2LI_0/w_x^2$、$1/f_y=4n_2LI_0/w_y^2$。正 $n_2$ 会聚，负 $n_2$ 发散，$n_2=0$ 时焦距无穷；两半径不同使焦点分裂。
+\item $P=\pi w_xw_yI_0/2$，故 $f_x=\pi w_x^3w_y/(8n_2LP)$、$f_y=\pi w_xw_y^3/(8n_2LP)$。当 $w_x=w_y=w$，两式同为 $\pi w^4/(8n_2LP)$，恢复轴对称薄透镜。
+\item 除弱折射率变化外，要求传播中光束未显著重排：$L\ll z_{Rj}=n_0k_0w_j^2/2$ 且 $L^2\ll z_{Rj}L_{\mathrm{NL}}$，$L_{\mathrm{NL}}=1/(|k_0n_2I_0|)$。近轴拟合区域需 $s\ll1$，四阶相位相对于二阶的量级为 $s$；若要求绝对波前误差也小，应有 $2|B|s^2\ll1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+某单轴晶体在非临界匹配角 $\theta_0$ 附近的失配为
+$\Delta k=A(\theta-\theta_0)^2+B(T-T_0)$，$A>0$ 的单位为 $\mathrm{m^{-1}}$，$B\ne0$ 的单位为 $\mathrm{m^{-1}K^{-1}}$；$T$ 为绝对温度。小信号输出 $I_2=I_{max}\sinc^2(\Delta kL/2)$，晶长 $L>0$。此局部展开只适用于小角、小温差。
+\begin{enumerate}
+\item 在 $T=T_0$ 求角度主瓣第一零点间宽度，与线性角失配作比较。
+\item 取半高根 $x_{1/2}=1.39156$，求角度半高全宽。
+\item 温度偏离后求存在精确匹配角的条件和全部角度分支。
+\item 在分裂出的任一匹配角求局部线性角灵敏度；解释两分支合并时为何不能继续使用线性接受角公式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 第一次零点满足 $A(\theta-\theta_0)^2L/2=\pi$，所以零点间宽度 $2\sqrt{2\pi/(AL)}$，随 $L^{-1/2}$ 缩小。线性失配的宽度随 $L^{-1}$ 缩小，二者来自匹配点的一阶角导数是否为零。
+\item 半高位置为 $|\theta-\theta_0|=\sqrt{2x_{1/2}/(AL)}$，故全宽为 $2\sqrt{2x_{1/2}/(AL)}$（要求局部展开覆盖主瓣）。
+\item 方程 $A(\theta-\theta_0)^2=-B(T-T_0)$ 有实根当且仅当 $B(T-T_0)\leq0$。严格小于零时两根为 $\theta_\pm=\theta_0\pm\sqrt{-B(T-T_0)/A}$；等号时两根合并；大于零时在此局部模型中没有精确匹配角。
+\item 局部导数 $D_\pm=2A(\theta_\pm-\theta_0)=\pm2\sqrt{-AB(T-T_0)}$。只有峰宽远小于两峰间距时才可用线性 $\sinc^2(D_\pm L\delta\theta/2)$。当 $T\to T_0$，$D_\pm\to0$，线性公式形式发散，实际二次项给出有限的上一问宽度，必须恢复二次展开。
+\end{enumerate}
+\end{solution}
+\end{question}

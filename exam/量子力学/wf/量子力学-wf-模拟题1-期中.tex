@@ -1,0 +1,168 @@
+\heading{量子力学-wf-模拟题1-期中}
+
+\begin{question}
+质量 $m>0$ 的自旋 $1/2$ 粒子在长度 $L>0$ 的环上运动，区间内部 $H=-\hbar^2\partial_x^2I_2/(2m)$。自旋波函数满足
+\[
+ \psi(L)=U\psi(0),\qquad\psi'(L)=U\psi'(0),\qquad
+ U=\ee^{\ii\chi}\exp(\ii\theta\mathbf{n}\cdot\boldsymbol{\sigma}),
+\]
+$\chi,\theta\in\mathbb{R}$，$\mathbf{n}$ 为固定单位向量，$\boldsymbol{\sigma}$ 为二维 Pauli 矩阵。
+\begin{enumerate}
+\item 用边界型证明此哈密顿量自伴，并说明两端概率流的关系。
+\item 构造全部归一化能量本征态及谱，完整处理 $U$ 的重合本征相位。
+\item 求各本征态的概率流；当 $\chi=0$ 时，构造时间反演伙伴并讨论其简并和流向。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义域取满足题给边界条件的 $H^2([0,L];\mathbb{C}^2)$ 函数。边界型为
+$-\hbar^2[f^\dagger g'-f'^\dagger g]_0^L/(2m)$。
+$U^\dagger U=I_2$ 使 $L$ 端与零端完全相消。反之，允许独立选择 $f(0),f'(0)$，要求伴随域 $g$ 与所有此类 $f$ 边界型为零，就得到同样两个边界条件，故为自伴。
+$j=(\hbar/m)\Im(\psi^\dagger\psi')$ 满足 $j(L)=j(0)$，并不要求各自为零。
+\item 取 $\mathbf{n}\cdot\boldsymbol{\sigma}\ket{s}=s\ket{s}$，$s=\pm1$。对应 $U$ 的相位为 $\chi+s\theta$，因此
+\[
+ \psi_{n,s}=L^{-1/2}\ee^{\ii k_{n,s}x}\ket{s},
+ \quad k_{n,s}=\frac{2\pi n+\chi+s\theta}{L},\quad
+ E_{n,s}=\frac{\hbar^2k_{n,s}^2}{2m},\quad n\in\mathbb{Z}.
+\]
+每个自旋通道为带相位的 Fourier 基，故两者合起来完备。
+若 $\theta\in\pi\mathbb{Z}$，重标记 $n$ 后两通道具有同一相位 $\beta=\chi+\theta\pmod{2\pi}$，每个动量有自旋二重简并；当且仅当 $\beta=0$ 或 $\pi$ 时，同一通道还含 $-k$。因此非零 $k$ 此时为四重简并，$k=0$ 仍为二重。非重合相位的全部简并由 $k_{n,s}=\pm k_{n^\prime,s^\prime}$ 判定。
+\item $j_{n,s}=\hbar k_{n,s}/(mL)$。
+对 $\chi=0$，时间反演 $\Theta=\ii\sigma_yK$ 使 $k\to-k$、$s\to-s$，并把 $\psi_{n,s}$ 送入 $\psi_{-n,-s}$ 的相位倍。
+因为 $\Theta U\Theta^{-1}=U$ 且 $\Theta^2=-I_2$，两个伙伴满足同一域、等能而正交，流方向相反。即使 $k=0$，流都为零，仍有自旋二重简并。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维对称双阱位于硬墙 $x=\pm a$ 之间，$0<b<a$。势能在 $|x|<b$ 为 $V_0>0$，在 $b<|x|<a$ 为零，墙上取 $\psi(\pm a)=0$。粒子质量为 $m>0$。只研究 $0<E<V_0$ 的最低偶、奇态，记 $d=a-b$。
+\begin{enumerate}
+\item 由分段解与连续匹配推导两种宇称的能量方程，并写出可归一化的波函数形式。
+\item 当中间势垒宽厚、$\kappa b\gg1$ 时，用同一孤立阱根 $E_*$ 展开，求最低偶、奇态的劈裂，明确导数和符号。
+\item 将归一化偶、奇态组合成左右局域态，求左态出发的隧穿概率及完整转移时间，说明二态近似的适用条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $k=\sqrt{2mE}/\hbar$、$\kappa=\sqrt{2m(V_0-E)}/\hbar$。
+在右阱取 $\psi=C\sin[k(a-x)]$，在中心偶态取 $A\cosh\kappa x$，奇态取 $A\sinh\kappa x$；左半轴由宇称延拓。
+$x=b$ 的函数及导数连续，得到
+\[
+ k\cot(kd)=-\kappa\tanh(\kappa b)\quad(\text{偶}),\qquad
+ k\cot(kd)=-\kappa\coth(\kappa b)\quad(\text{奇}).
+\]
+$A/C=\sin(kd)/\cosh(\kappa b)$（偶）或 $\sin(kd)/\sinh(\kappa b)$（奇）；再令 $2\int_0^a|\psi|^2\dd x=1$ 定归一化常数。
+\item 定义 $F(E)=k\cot(kd)+\kappa$，令 $F(E_*)=0$ 为最低孤立阱根，且此根远离相邻根。
+用 $\tanh z=1-2\ee^{-2z}+\cdots$、$\coth z=1+2\ee^{-2z}+\cdots$，
+$F'(E_*)\delta E_e=2\kappa_*\ee^{-2\kappa_*b}$、
+$F'(E_*)\delta E_o=-2\kappa_*\ee^{-2\kappa_*b}$。
+在根处直接求导可得
+\[
+ F'(E_*)=-\frac{m}{\hbar^2}\frac{k_*^2+\kappa_*^2}{k_*^2}
+ \left(d+\frac{1}{\kappa_*}\right)<0,
+\]
+所以
+\[
+ \Delta E=E_o-E_e\simeq
+ \frac{4\hbar^2\kappa_*k_*^2}{m(k_*^2+\kappa_*^2)(d+1/\kappa_*)}
+ \ee^{-2\kappa_*b}>0.
+\]
+\item 选奇态相位使 $\ket{L}=(\ket{e}+\ket{o})/\sqrt2$ 在左侧集中，$\ket{R}=(\ket{e}-\ket{o})/\sqrt2$。
+演化给
+$P_{L\to R}(t)=|[\ee^{-\ii E_et/\hbar}-\ee^{-\ii E_ot/\hbar}]/2|^2
+=\sin^2(\Delta Et/(2\hbar))$。
+完整转移的首次时刻为 $\pi\hbar/\Delta E$。要求制备态基本只占这两态、劈裂远小于与更高双重态的间隔；实际左半空间概率与二态投影概率还有指数小的局域化修正。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个正交单粒子模式的玻色算符为 $a,b$，满足 $[a,a^\dagger]=[b,b^\dagger]=1$，交叉对易子为零。耦合为
+$H=\hbar\Omega(a^\dagger b+b^\dagger a)$，$\Omega>0$。初态为 $\ket{1,1}=a^\dagger b^\dagger\ket{0}$。
+\begin{enumerate}
+\item 从海森堡方程求模式变换，进而求任意时刻的两粒子态。
+\item 求两个输出模式各一个粒子的概率及两粒子同模式的概率，特别给出 $\Omega t=\pi/4$。
+\item 分别改为两个无自旋全同费米子、两个可分辨粒子，计算同一时间的符合概率；明确差异来自何处。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\dot a=-\ii\Omega b,\dot b=-\ii\Omega a$，所以 $a(t)=a\cos\Omega t-\ii b\sin\Omega t$，$b(t)$ 交换 $a,b$ 得到。
+用 $Ua^\dagger U^\dagger=ca^\dagger-\ii sb^\dagger$ 及 $a,b$ 互换式构造演化态。记 $c=\cos\Omega t,s=\sin\Omega t$，展开并用玻色对易关系，
+\[
+ \ket{\psi(t)}=(c^2-s^2)\ket{1,1}-\ii\sqrt2cs(\ket{2,0}+\ket{0,2})
+ =\cos(2\Omega t)\ket{1,1}
+ -\frac{\ii}{\sqrt2}\sin(2\Omega t)(\ket{2,0}+\ket{0,2}).
+\]
+\item 符合概率 $P_{11}=\cos^2(2\Omega t)$，每种同模式事件概率为 $\sin^2(2\Omega t)/2$。
+$\Omega t=\pi/4$ 时 $P_{11}=0$，两个同模式事件各 $1/2$。
+\item 无自旋费米子满足反对易关系，$(a^\dagger)^2=(b^\dagger)^2=0$；两个模式都占据时跳跃项作用为零，故状态仅保持，符合概率恒为一。
+对可分辨的两个粒子，分别以概率 $c^2$ 留在原模式、$s^2$ 转到另一模式；符合有两条可区分事件，概率相加为 $c^4+s^4$。
+在所给时刻为 $1/2$。差异来自交换对称性与两条路径是否可区分。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维归一化态为 $\psi(\mathbf{r})=(\pi a^3)^{-1/2}\ee^{-r/a}$，$a>0$。质量为 $m>0$，动量表象采用
+\[
+\widetilde\psi(\mathbf{p})=(2\pi\hbar)^{-3/2}\int\ee^{-\ii\mathbf{p}\cdot\mathbf{r}/\hbar}\psi(\mathbf{r})\dd^3r.
+\]
+\begin{enumerate}
+\item 完成 Fourier 积分，求动量密度及动量模长的最概然值。
+\item 求 $\langle p^2\rangle,\langle p^4\rangle$，并判断六阶矩是否存在。
+\item 当 $a=\hbar^2/(mg)$、$V=-g/r$、$g>0$ 时，此态是 Coulomb 基态。计算动能、势能的方差与对称协方差，说明总能量方差为何为零。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $\mathbf{p}$ 为极轴，角积分为 $4\pi\sin(pr/\hbar)/(pr/\hbar)$。
+对 $\int_0^\infty\ee^{-r/a}\sin(pr/\hbar)\dd r$ 对 $1/a$ 求导，得到所需多一因子 $r$ 的积分，最终
+\[
+ \widetilde\psi(\mathbf{p})=\frac{2\sqrt2}{\pi}\left(\frac{a}{\hbar}\right)^{3/2}
+ \frac{1}{[1+(ap/\hbar)^2]^2}.
+\]
+矢量动量密度在 $p=0$ 最大，但模长密度为 $4\pi p^2|\widetilde\psi|^2$。
+令 $u=ap/\hbar$，对 $u^2/(1+u^2)^4$ 求导，得到最概然模长 $p=\hbar/(\sqrt3a)$。
+\item 径向矩为
+$\langle p^{2s}\rangle=(32/\pi)(\hbar/a)^{2s}\int_0^\infty u^{2s+2}(1+u^2)^{-4}\dd u$。
+令 $z=u^2$，积分为 $B(s+3/2,5/2-s)/2$，其中
+$B(x,y)=\Gamma(x)\Gamma(y)/\Gamma(x+y)$。
+故 $\langle p^2\rangle=\hbar^2/a^2$、$\langle p^4\rangle=5\hbar^4/a^4$；六阶矩的大 $u$ 被积函数趋于常数，发散。
+\item $\langle T\rangle=\hbar^2/(2ma^2)$，
+$\Var T=\hbar^4/(m^2a^4)$。
+位置积分给 $\langle1/r\rangle=1/a,\langle1/r^2\rangle=2/a^2$，所以
+$\langle V\rangle=-g/a$、$\Var V=g^2/a^2=\Var T$。
+由 $(T+V)\psi=E\psi$，有 $(T-\langle T\rangle)\psi=-(V-\langle V\rangle)\psi$，故按二次型定义的对称协方差 $\Cov(T,V)=\Re\langle(T-\langle T\rangle)\psi,(V-\langle V\rangle)\psi\rangle$ 为 $-\Var T$。此二次型只要求 $T\psi,V\psi\in L^2$，无需定义 $TV\psi,VT\psi$。
+因此 $\Var(T+V)=\Var T+\Var V+2\Cov(T,V)=0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+自旋 $1$ 的有序基为 $\ket{1},\ket{0},\ket{-1}$，$J_z\ket{m}=\hbar m\ket{m}$，且
+$J_\pm\ket{m}=\hbar\sqrt{2-m(m\pm1)}\ket{m\pm1}$。定义无量纲算符
+$A=J_x^2/\hbar^2,B=J_y^2/\hbar^2,C=J_z^2/\hbar^2$。
+\begin{enumerate}
+\item 求三个矩阵，证明它们相互对易并构造全部共同本征态与本征值三元组。
+\item 求 $H=uA+vB+wC$ 的能谱和简并条件，$u,v,w$ 为任意实能量。
+\item 初态取 $J_x$ 的零本征态。先对 $J_z^2$ 作只区分其本征值的理想测量，再测 $J_x^2$；与先完整测 $J_z$ 后忽略结果的流程比较，求最后得到零的概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由升降矩阵相乘得到
+\[
+ A=\frac{1}{2}\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix},\quad
+ B=\frac{1}{2}\begin{pmatrix}1&0&-1\\0&2&0\\-1&0&1\end{pmatrix},\quad
+ C=\begin{pmatrix}1&0&0\\0&0&0\\0&0&1\end{pmatrix}.
+\]
+三者乘法直接可交换且 $A+B+C=2I_3$。
+共同本征态可取
+$\ket{x0}=(\ket{1}-\ket{-1})/\sqrt2$、
+$\ket{y0}=(\ket{1}+\ket{-1})/\sqrt2$、$\ket{z0}=\ket{0}$，本征值三元组分别为 $(0,1,1),(1,0,1),(1,1,0)$。
+\item 能量依次为 $v+w,u+w,u+v$。
+任意两参数相等时，相应两个能量相等；三参数全等时 $H=2uI_3$ 三重简并，否则一般非简并。
+\item 初态 $x0$ 完全位于 $J_z^2=\hbar^2$ 的二维子空间。
+粗测量投影 $P=\ket{1}\bra{1}+\ket{-1}\bra{-1}$ 不改变该态，所以最后测得 $J_x^2=0$ 的概率为一。
+若完整读取 $J_z$ 后忽略结果，态变为
+$\rho=(\ket{1}\bra{1}+\ket{-1}\bra{-1})/2$，其与 $x0$ 投影的迹为 $1/2$。
+后一流程消除了 $m_z=\pm1$ 间的相干。
+\end{enumerate}
+\end{solution}
+\end{question}

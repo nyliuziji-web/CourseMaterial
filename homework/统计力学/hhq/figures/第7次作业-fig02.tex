@@ -1,0 +1,45 @@
+\documentclass[border=8pt]{standalone}
+\def\CourseFigureStandalone{1}
+\input{../../../../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+    edge/.style={draw=black!72,line width=.9pt,line cap=round},
+    site/.style={circle,draw=black!70,fill=white,inner sep=0pt,minimum size=6.5mm,font=\FigureFont},
+    external/.style={circle,fill=black,inner sep=1.8pt},
+    label/.style={font=\FigureFont}]
+% Bounds follow the actual large labels.
+% R2: the same pair of particles connected by two interaction factors
+\begin{scope}[shift={(.30,0)}]
+ \coordinate (A) at (-.56,0); \coordinate (B) at (.56,0);
+ \draw[edge] (A) .. controls (-.20,.68) and (.20,.68) .. (B);
+ \draw[edge] (A) .. controls (-.20,-.68) and (.20,-.68) .. (B);
+ \node[site] at (A) {$1$}; \node[site] at (B) {$2$};
+ \node[label] at (0,-1.23) {$R_2$};
+\end{scope}
+% R3: triangle with three bonds
+\begin{scope}[shift={(4.00,0)}]
+ \coordinate (A) at (-.72,-.43);\coordinate (B) at (0,.72);\coordinate (C) at (.72,-.43);
+ \draw[edge] (A)--(B)--(C)--cycle;
+ \node[site] at (A) {$1$};\node[site] at (B) {$2$};\node[site] at (C) {$3$};
+ \node[label] at (0,-1.23) {$R_3$};
+\end{scope}
+% R4: four-body ring
+\begin{scope}[shift={(.30,-3.8)}]
+ \coordinate (A) at (-.71,-.53);\coordinate (B) at (-.71,.53);
+ \coordinate (C) at (.71,.53);\coordinate (D) at (.71,-.53);
+ \draw[edge] (A)--(B)--(C)--(D)--cycle;
+ \node[site] at (A) {$1$};\node[site] at (B) {$2$};\node[site] at (C) {$3$};\node[site] at (D) {$4$};
+ \node[label] at (0,-1.23) {$R_4$};
+\end{scope}
+% open chain: exactly two intermediate particles and three bonds
+\begin{scope}[shift={(4.00,-3.8)}]
+ \coordinate (Q) at (-1.20,0); \coordinate (A) at (-.40,0);
+ \coordinate (B) at (.40,0); \coordinate (R) at (1.20,0);
+ \draw[edge] (Q)--(A)--(B)--(R);
+ \node[external] at (Q) {};\node[site] at (A) {$1$};\node[site] at (B) {$2$};\node[external] at (R) {};
+ \node[above=3.5pt,font=\FigureFont] at (Q) {$\mathbf q$};
+ \node[above=3.5pt,font=\FigureFont] at (R) {$\mathbf q'$};
+ \node[label] at (0,-1.23) {Open chain};
+\end{scope}
+\end{tikzpicture}
+\end{document}

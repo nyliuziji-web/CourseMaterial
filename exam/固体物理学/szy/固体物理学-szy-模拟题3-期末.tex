@@ -1,0 +1,288 @@
+\heading{固体物理学-szy-模拟题3-期末}
+
+\begin{question}
+无限一维链每个长度 $a>0$ 的原胞含质量 $M_1,M_2>0$ 的两个原子，位置分别为 $na$ 与 $na+a/2$，
+相邻原子之间均由弹簧常数 $K>0$ 耦合。仅考虑沿链纵向振动，原胞位移为 $u_n,v_n$。
+\begin{enumerate}
+\item 建立耦合运动方程与动力学矩阵。
+\item 求两条色散 $\omega_\pm(k)$ 及 $k=0$ 极限。
+\item 求长波声速，说明光学支为何不能在 $k=0$ 作同相整体平移。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 运动方程为
+\[
+M_1\ddot u_n=K(v_n+v_{n-1}-2u_n),\qquad
+M_2\ddot v_n=K(u_n+u_{n+1}-2v_n).
+\]
+取 $u_n=U\ee^{\ii(kna-\omega t)}$、$v_n=V\ee^{\ii(kna-\omega t)}$，得到广义本征方程
+\[
+\begin{pmatrix}2K&-K(1+\ee^{-\ii ka})\\-K(1+\ee^{\ii ka})&2K\end{pmatrix}
+\binom UV=\omega^2\begin{pmatrix}M_1&0\\0&M_2\end{pmatrix}\binom UV.
+\]
+对质量加权位移 $(\sqrt{M_1}U,\sqrt{M_2}V)$，动力学矩阵为
+\[
+\boxed{D(k)=\begin{pmatrix}
+2K/M_1&-K(1+\ee^{-\ii ka})/\sqrt{M_1M_2}\\
+-K(1+\ee^{\ii ka})/\sqrt{M_1M_2}&2K/M_2
+\end{pmatrix}}.
+\]
+它是厄米矩阵，且由非负弹性势产生，故频率平方非负。
+
+\item 行列式方程为
+\[
+M_1M_2\omega^4-2K(M_1+M_2)\omega^2
++4K^2\sin^2(ka/2)=0.
+\]
+解得
+\[
+\boxed{\omega_\pm^2=K\left(\frac{1}{M_1}+\frac{1}{M_2}\right)
+\pm K\sqrt{\left(\frac{1}{M_1}+\frac{1}{M_2}\right)^2
+-\frac{4\sin^2(ka/2)}{M_1M_2}}}.
+\]
+区心为
+\[
+\boxed{\omega_-(0)=0,\qquad
+\omega_+^2(0)=2K(1/M_1+1/M_2)}.
+\]
+
+
+\item 下支长波展开为
+\[
+\omega_-^2=\frac{Ka^2k^2}{2(M_1+M_2)}+O(k^4),
+\qquad\boxed{c=a\sqrt{\frac{K}{2(M_1+M_2)}}}.
+\]
+在 $k=0$，声学零模为 $U=V$，所有原子一起平移、弹簧无伸长。光学支方程则给
+\[
+M_1U+M_2V=0,
+\]
+即质心不动、两原子反相运动，弹簧被伸缩而有有限恢复力。因此它不能是同相整体平移。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维链的胞距为 $a>0$，每胞在 $na$ 与 $na+a/2$ 分别有正交局域轨道 $A_n,B_n$。忽略电子间相互作用，单电子在轨道上的能量为 $+\Delta/2,-\Delta/2$，$\Delta$ 为实能量参数，
+$A_n$ 与 $B_n,B_{n-1}$ 之间跃迁为 $-t$（$t>0$），仅考虑最近邻；每个自旋独立。
+\begin{enumerate}
+\item 建立 Bloch 哈密顿量及两条能带。
+\item 求直接带隙与带边位置。
+\item 每胞恰有两个电子（计自旋二重简并）时，讨论 $\Delta=0$ 与 $\Delta\ne0$ 的基态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 采用胞内相位相同的 Bloch 基，$A_n$ 与 $B_n,B_{n-1}$ 相连，故
+\[
+\boxed{H(k)=\begin{pmatrix}
+\Delta/2&-t(1+\ee^{-\ii ka})\\
+-t(1+\ee^{\ii ka})&-\Delta/2
+\end{pmatrix}}.
+\]
+利用 $|1+\ee^{\ii ka}|^2=4\cos^2(ka/2)$，特征方程给出
+\[
+\boxed{E_\pm(k)=\pm\sqrt{(\Delta/2)^2+4t^2\cos^2(ka/2)}}.
+\]
+
+\item 两支间距为
+\[
+E_+(k)-E_-(k)=2\sqrt{(\Delta/2)^2+4t^2\cos^2(ka/2)}.
+\]
+其最小值在等价区边界 $k=\pm\pi/a$，所以
+\[
+\boxed{E_g=|\Delta|},\qquad
+E_{c,\min}=|\Delta|/2,\quad E_{v,\max}=-|\Delta|/2.
+\]
+导带底与价带顶在同一波矢，故为直接隙。$\Delta=0$ 时两带在那里接触。
+
+\item 每条能带每原胞可容纳两个电子（含自旋），题设填充将下带填满、上带留空。
+$\Delta\ne0$ 时有非零带隙，零温基态为离子性带绝缘体。
+
+$\Delta=0$ 时，本模型的所有位点具有相同轨道能和相邻跃迁，可改用格距 $a/2$ 的单原子链描述。其真实第一 BZ 为 $|k|\le2\pi/a$，比加倍原胞的 BZ 宽两倍；能带 $E=-2t\cos(ka/2)$ 在一个电子每位点的填充下半满，费米点为 $\pm\pi/a$，故在题设非相互作用模型中为无隙金属。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维本征半导体的带底、带顶分别为 $E_c>E_v$，带隙 $E_g=E_c-E_v$；
+导带电子与价带空穴具有抛物能谱、有效质量 $m_e,m_h>0$。两带各有相同自旋二重简并，
+无其他简并。在 $T>0$ 时取 $E_c-\mu\gg \kB T$、$\mu-E_v\gg \kB T$ 同时成立的非简并极限，忽略杂质。
+\begin{enumerate}
+\item 从态密度积分导出 $n=N_c \ee^{-(E_c-\mu)/\kB T}$ 与 $p=N_v \ee^{-(\mu-E_v)/\kB T}$
+的 $N_c,N_v$。
+\item 用电中性求 $\mu(T)$、本征载流子浓度 $n_i$。
+\item 讨论 $m_h\ne m_e$ 时 $\mu$ 为何不严格位于禁带中央。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 导带每体积态密度（计自旋二重简并）为
+\[
+D_c(E)=\frac{1}{2\pi^2}\left(\frac{2m_e}{\hbar^2}\right)^{3/2}
+\sqrt{E-E_c}\quad(E\ge E_c).
+\]
+记 $\beta=1/(\kB T)$，非简并极限的占据分布为 $f(E)\simeq\ee^{-\beta(E-\mu)}$。置 $\epsilon=E-E_c$，利用 Gaussian 积分得
+\[
+ \int_0^\infty\epsilon^{1/2}\ee^{-\beta\epsilon}\dd\epsilon
+ =\frac{\sqrt\pi}{2}(\kB T)^{3/2}.
+\]
+得到
+\[
+\boxed{n=N_c\ee^{-(E_c-\mu)/(\kB T)}},\qquad
+\boxed{N_c=2\left(\frac{m_e\kB T}{2\pi\hbar^2}\right)^{3/2}}.
+\]
+价带空穴以 $\epsilon=E_v-E$ 计数，并用 $1-f(E)\simeq\ee^{\beta(E-\mu)}$，同理
+\[
+\boxed{p=N_v\ee^{-(\mu-E_v)/(\kB T)}},\qquad
+\boxed{N_v=2\left(\frac{m_h\kB T}{2\pi\hbar^2}\right)^{3/2}}.
+\]
+\item 本征电中性要求 $n=p$，对两式取对数相减，
+\[
+2\mu=E_c+E_v+\kB T\log(N_v/N_c),
+\]
+因此
+\[
+\boxed{\mu(T)=\frac{E_c+E_v}{2}
++\frac{3\kB T}{4}\log\frac{m_h}{m_e}}.
+\]
+两浓度相乘得到 $np=N_cN_v\ee^{-E_g/(\kB T)}$，故
+\[
+\boxed{n_i=p_i=\sqrt{N_cN_v}\,\ee^{-E_g/(2\kB T)}
+=2\left(\frac{\kB T}{2\pi\hbar^2}\right)^{3/2}(m_em_h)^{3/4}
+\ee^{-E_g/(2\kB T)}}.
+\]
+
+
+\item 若 $m_h>m_e$，价带的有效态密度较大；在中间能量处会有更多空穴，电中性要求提高 $\mu$ 以减少空穴、增加电子。因此 $\mu$ 向导带一侧偏移。若 $m_h<m_e$ 则反向，质量相等时位于中央。
+
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+温度 $T>0$ 的晶体有单位体积 $n_s>0$ 个互不相互作用、各向同性的自旋 $1/2$ 局域磁矩。
+在给定外磁感应强度 $B\hat{\mathbf{z}}$ 下，两个 Zeeman 能级为 $-\mu B$、$+\mu B$，$\mu>0$，
+忽略退磁场。
+\begin{enumerate}
+\item 求单个磁矩配分函数、平均磁矩和体磁化强度。
+\item 求弱场线性磁化率 $\chi=\partial M/\partial H$（真空近似 $B=\mu_0H$）。
+\item 检验 $T\to\infty$ 与 $B\to\infty$ 极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $x=\mu B/(\kB T)$，单个磁矩的配分函数为
+\[
+\boxed{Z_1=\ee^x+\ee^{-x}=2\cosh x}.
+\]
+对两个取向加权平均，
+\[
+\boxed{\langle\mu_z\rangle=\mu\frac{\ee^x-\ee^{-x}}{\ee^x+\ee^{-x}}
+=\mu\tanh x},\qquad
+\boxed{M=n_s\mu\tanh x}.
+\]
+\item 在题设 $B=\mu_0H$ 近似下求导，再取弱场 $|x|\ll1$，得
+\[
+\frac{\partial M}{\partial H}
+=\frac{\mu_0n_s\mu^2}{\kB T}\sech^2x
+\quad\Longrightarrow\quad
+\boxed{\chi=\frac{\mu_0n_s\mu^2}{\kB T}},
+\]
+即 Curie 定律，$\chi$ 为无量纲体磁化率。
+
+\item 固定有限 $B$、$T\to\infty$ 时，$M\sim n_s\mu^2B/(\kB T)\to0$、$\chi\to0$。固定 $T>0$、$B\to+\infty$ 时，
+\[
+M=n_s\mu[1-2\ee^{-2\mu B/(\kB T)}+\cdots]\to n_s\mu.
+\]
+
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 导带底能量与电子亲和能分别相对于什么基准定义？
+\item 本征半导体中电中性是否要求化学势严格位于带隙正中央？
+\item 简并与非简并半导体的判据是什么？
+\item 有效态密度 $N_c$ 是实际电子密度还是带参数？
+\item 施主处于中性和电离状态时各含什么局域电子占据？
+\item 补偿掺杂中的施主总数减受主总数是否在任意温度都等于自由电子数？
+\item 为何局域杂质的简并因子会影响电离公式？
+\item 怎样写包含电子、空穴、施主和受主的电中性方程？
+\item 质量作用关系 $np=n_i^2$ 的适用条件是什么？
+\item 为什么杂质电离的 Arrhenius 斜率未必等于束缚能？
+\item 热平衡 PN 结为什么允许电场存在而没有净直流电流？
+\item 在耗尽近似中哪些电荷被保留、哪些被忽略？
+\item 为什么不能把电势 $\phi$ 的升降直接称作电子势能的同向升降？
+\item 耗尽区电势和电场的边界条件来自什么方程？
+\item 介电常数的相对量与绝对量在 Coulomb 势中如何区分？
+\item 有效质量氢样施主模型的主要空间尺度要求是什么？
+\item 不同温度下作激活能拟合，为什么应先除去已知的幂次前因子？
+\item 补偿比趋近一时，固定非零温度下为何不能无条件忽略本征空穴？
+\item 一种近似给出负自由电子密度时，能否把结果截为零作为完整解？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 导带底是所选能量零点下的带边，电子亲和能是真空能级减去导带底。改变统一能量零点不改亲和能；不同材料对接时仍须明确界面电势与参考真空。
+\item 不要求。电中性给电子、空穴密度相等，而有效态密度不同可使化学势偏离中点。只有对称的导、价带态密度条件下中点结论才成立。
+\item 导带非简并要求化学势显著低于导带底，即 $\exp[(\mu-E_c)/(\kB T)]\ll1$；价带空穴相应要求 $\exp[(E_v-\mu)/(\kB T)]\ll1$。
+\item 它是把带边态密度与 Boltzmann 因子积分后得到的温度相关系数，三维抛物带给 $N_c\propto T^{3/2}$。实际电子密度还含 $\exp[(\mu-E_c)/(\kB T)]$。
+\item 单电子施主的中性态保留一束缚电子，电离施主失去这一个电子而带 $+e$。它对电中性方程的贡献应使用电离施主密度，而不是总施主密度。
+\item 只有双方按指定电荷态完全电离且空穴可忽略时才等于。冻结区中施主仍有部分电子束缚，必须同时解占据统计和电中性。
+\item 中性和电离微观态的简并度进入两种占据状态的统计权重比。若题目采用非简并二态模型，应明确设简并比为一，不能直接混入真实自旋简并的数值。
+\item 若 $n,p,N_D^+,N_A^-$ 分别为自由电子、空穴、电离施主和电离受主的体密度，则电荷密度为 $e(p+N_D^+-n-N_A^-)$。体内中性要求 $n+N_A^-=p+N_D^+$。
+\item 热平衡、同一化学势以及导带电子和价带空穴均可用非简并统计时成立。不同准 Fermi 能级的光照稳态或强简并情形不能直接套用。
+\item 自由电子数还受电中性决定的化学势变化影响。未补偿冻结区中电子与电离施主同时生成，常出现束缚能一半的指数；强补偿冻结区可恢复完整束缚能指数。
+\item 空间载流子梯度产生扩散，内建场产生反向漂移。共同化学势恒定的平衡条件使两种电流逐点抵消，而不是要求电场本身为零。
+\item 耗尽区保留固定电离施主和受主的空间电荷，忽略相对稀少的自由载流子。区外常近似电中性；近似在强注入或耗尽宽度接近微观尺度时需要修正。
+\item 电子势能为 $-e\phi$，两者变化方向相反。局域导带和价带边缘在刚性能带静电模型中也按 $-e\phi$ 同向移动，带隙保持不变。
+\item 静电场为 $\mathbf{E}=-\nabla\phi$，Poisson 方程为 $\nabla\cdot(\epsilon\nabla\phi)=-\rho$，$\epsilon$ 是绝对介电率。无界面偶极层时电势连续；法向位移场跳变由自由面电荷决定。
+\item 若 $\epsilon_r$ 无量纲，绝对介电率为 $\epsilon=\epsilon_0\epsilon_r$，两电荷势能为 $q_1q_2/(4\pi\epsilon r)$。
+\item 有效 Bohr 半径应远大于晶格常数，使包络在单胞上缓变；杂质之间距离应远大于该半径，使束缚态近似独立。同时束缚能须小于破坏带边抛物近似的能量尺度。
+\item 若 $n=C T^\alpha\ee^{-E_a/(\kB T)}$，直接拟合 $\ln n$ 对 $1/T$ 的斜率包含 $\alpha\ln T$ 的变化。拟合 $\ln(n/T^\alpha)$ 才在该模型范围内给固定斜率 $-E_a/\kB$。
+\item 净施主余量趋小会降低自由电子密度，质量作用关系使空穴相对贡献增加。必须比较 $n$ 与本征密度；净杂质少并不自动保证仍为单一电子导电。
+\item 不能。负值说明所选统计分支、近似或参数范围不自洽。应回到电中性与非负占据方程，保留物理解并重新检查空穴、简并及电离假设。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+三维半导体的导带为 $E(\mathbf{k})=E_c+\hbar^2k^2/(2m^*)$，$m^*>0$，含两重自旋。施主体密度 $N_D$ 与受主体密度 $N_A$ 满足 $N_D>N_A\ge0$；受主在研究温区内已全部电离，空穴暂忽略。每个独立施主仅有空、满两种非简并状态，简并比规定为一，束缚能 $\Delta=E_c-E_D>0$。电离比例为 $[1+\exp((\mu-E_D)/(\kB T))]^{-1}$。导带电子采用非简并统计，$T>0$。
+\begin{enumerate}
+\item 从波矢积分推导有效态密度 $N_c(T)$ 及自由电子密度 $n$。
+\item 把电中性条件写成关于 $n$ 的二次方程，定义各系数。
+\item 选出非负物理解，并给出避免两近似相等数相减的形式。
+\item 在完全电离区求领先结果与适用条件。
+\item 取 $N_A=0$，推导冻结区的密度与化学势，说明激活能。
+\item 取 $N_A>0$，推导充分低温的补偿冻结区密度与化学势，给出保证忽略次项的条件。
+\item 解释从半束缚能激活到全束缚能激活的交叉尺度，并求低温电离施主与中性施主的比例。
+\item 列出电子非简并、空穴可忽略、独立浅杂质三个自洽要求；说明为什么不能把所得低温公式外推到任意浓度。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 令 $\alpha=\hbar^2/(2m^*\kB T)$。电子在三维波矢空间的计数为
+\[
+n=2\ee^{(\mu-E_c)/(\kB T)}\int\frac{\dd^3k}{(2\pi)^3}\ee^{-\alpha k^2}
+=2\left(\frac{m^*\kB T}{2\pi\hbar^2}\right)^{3/2}\ee^{(\mu-E_c)/(\kB T)}.
+\]
+三方向 Gaussian 积分各为 $\sqrt{\pi/\alpha}$。定义 $N_c=2[m^*\kB T/(2\pi\hbar^2)]^{3/2}$，单位为体密度。
+\item 定义 $A=\ee^{\Delta/(\kB T)}/N_c$，单位为体积。由 $\exp[(\mu-E_D)/(\kB T)]=An$，电中性变为 $n+N_A=N_D/(1+An)$，即
+\[
+An^2+(1+AN_A)n-(N_D-N_A)=0.
+\]
+\item 常数项严格负，两根异号，物理解为正根。对根式有理化后得到数值稳定形式
+\[
+n=\frac{2(N_D-N_A)}{1+AN_A+\sqrt{(1+AN_A)^2+4A(N_D-N_A)}}.
+\]
+分母恒正，故电子密度无负支；该式还连续包含 $N_A=0$。
+\item 若 $AN_D\ll1$，则 $An\ll1$，施主电离分数趋一，$n\simeq N_D-N_A$。由二次式再迭代给 $n=(N_D-N_A)[1-AN_D+O((AN_D)^2)]$。此处还需 $n\ll N_c$，否则导带 Boltzmann 近似先失效。
+\item 无补偿且 $AN_D\gg1$ 时，二次项主导 $An^2\simeq N_D$，于是
+\[
+n\simeq\sqrt{N_DN_c}\,\ee^{-\Delta/(2\kB T)},\qquad
+\mu\simeq\frac{E_c+E_D}{2}+\frac{\kB T}{2}\ln\frac{N_D}{N_c}.
+\]
+密度的指数激活能为 $\Delta/2$，其前因子另有 $T^{3/4}$，源于每个自由电子同时对应一个电离施主。
+\item 当 $AN_A\gg1$ 且 $AN_A^2\gg N_D-N_A$，线性项 $AN_An$ 主导常数项，且 $n\ll N_A$。因此
+\[
+n\simeq N_c\frac{N_D-N_A}{N_A}\ee^{-\Delta/(\kB T)},\qquad
+\mu\simeq E_D+\kB T\ln\frac{N_D-N_A}{N_A}.
+\]
+激活能变为完整的 $\Delta$。第二个条件确保 $An^2$ 相对 $AN_An$ 可忽略，第一个确保其中的 $1$ 可忽略。
+\item 对弱补偿，先有近似未补偿的冻结区；当该区估计的 $n\sim\sqrt{(N_D-N_A)/A}$ 降到 $N_A$，即 $AN_A^2\sim N_D-N_A$，进入补偿主导。充分低温时 $N_D^+=n+N_A\to N_A$，中性施主密度趋 $N_D-N_A$，两者之比趋 $N_A/(N_D-N_A)$。受主固定捕获的电子使施主占据在零温仍保持这个补偿比例。
+\item 必须检查 $n/N_c\ll1$；若引入价带有效态密度 $N_v$、价带顶 $E_v$，本征密度满足 $n_i^2=N_cN_v\ee^{-(E_c-E_v)/(\kB T)}$，空穴可忽略要求 $n_i^2/n\ll n$。独立浅杂质还要求有效半径 $a^*$ 远大于晶格常数且 $N_D(a^*)^3\ll1$。高浓度会造成简并、杂质带和相互作用，强补偿或升温也可能使空穴恢复重要，均超出已求模型。
+\end{enumerate}\end{solution}\end{question}

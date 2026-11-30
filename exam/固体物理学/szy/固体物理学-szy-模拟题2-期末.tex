@@ -1,0 +1,307 @@
+\heading{固体物理学-szy-模拟题2-期末}
+
+\begin{question}
+质量为 $m>0$ 的一维电子在弱周期势 $V(x)=2V_1\cos(Gx)$ 中运动，$G=2\pi/a$、$a>0$，$V_1$ 为实数且
+$0<|V_1|\ll\hbar^2G^2/(2m)$。考虑 $k=G/2+\kappa$ 附近的两条近简并自由态 $\ket{k},\ket{k-G}$；$\sigma_{x,y,z}$ 为该有序二态基中的 Pauli 矩阵。
+\begin{enumerate}
+\item 写出截断的 $2\times2$ 哈密顿矩阵及本征能量。
+\item 求区边界能隙并解释为何不能采用非简并一阶微扰。
+\item 展开两条能带到 $\kappa^2$ 阶，讨论能带边缘有效质量的符号。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 势的 Fourier 分量为 $V_{\pm G}=V_1$、$V_0=0$。在题设两态基底中
+\[
+H=\begin{pmatrix}
+\hbar^2(G/2+\kappa)^2/(2m)&V_1\\
+V_1&\hbar^2(-G/2+\kappa)^2/(2m)
+\end{pmatrix}.
+\]
+记 $E_0=\hbar^2G^2/(8m)$、$b=\hbar^2G/(2m)$，则
+$H=(E_0+\hbar^2\kappa^2/2m)I+b\kappa\sigma_z+V_1\sigma_x$，故
+\[
+\boxed{E_\pm(\kappa)=E_0+\frac{\hbar^2\kappa^2}{2m}
+\pm\sqrt{V_1^2+b^2\kappa^2}}.
+\]
+这是两态截断模型的精确本征值，忽略了较远自由态造成的高阶修正。
+
+\item 在 $\kappa=0$，
+\[
+\boxed{E_g=2|V_1|}.
+\]
+
+
+非简并一阶公式只给出对角矩阵元 $\mel{k}{V}{k}=0$，无法处理简并子空间中的混合；通常二阶公式又含零分母 $E_k^0-E_{k-G}^0$。必须先对角化近简并块，题设弱势条件保证其他自由态只产生较小修正。
+
+\item 对 $V_1\ne0$ 且 $|b\kappa|\ll|V_1|$，
+\[
+E_\pm=E_0\pm|V_1|
++\frac{1}{2}\left(\frac{\hbar^2}{m}\pm\frac{b^2}{|V_1|}\right)\kappa^2
++O(b^4\kappa^4/|V_1|^3).
+\]
+因此
+\[
+\boxed{\frac{1}{m_\pm^*}=\frac{1}{m}\pm\frac{\hbar^2G^2}{4m^2|V_1|}}.
+\]
+上支在边界为极小，$m_+^*>0$；题设弱势条件下 $|V_1|<\hbar^2G^2/(4m)$，所以下支为极大，$m_-^*<0$。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{14\baselineskip}
+\begin{question}
+一块面积为 $A>0$ 的无张力自由薄膜有一条长波面外弯曲声子支 $\omega(q)=\alpha q^2$，$\alpha>0$
+（单位 $\mathrm{m}^2/\mathrm{s}$），且相关低温内只需保留这一支。
+采用二维周期边界条件与 Bose 分布，热波矢远小于布里渊区尺度，且最低非零模式能量远低于 $\kB T$。忽略非谐耦合和零点能对热容的影响。
+\begin{enumerate}
+\item 求单位面积的频率态密度 $g(\omega)/A$；说明其与二维线性色散声学支的差异。
+\item 严格计算热激发能密度和热容面密度的低温主项，指出温度幂次及系数。
+\item 若面张力使极低波数区域改为 $\omega\sim cq$，解释为何 $T\to0$ 的最终幂律可能再次变化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 二维每支模式的计数为
+\[
+\frac{\dd N}{A}=\frac{2\pi q\dd q}{(2\pi)^2}.
+\]
+由 $\omega=\alpha q^2$，$q\dd q=\dd\omega/(2\alpha)$，得到
+\[
+\boxed{\frac{g(\omega)}{A}=\frac{1}{4\pi\alpha}},\qquad
+\frac{N(\omega)}{A}=\frac{\omega}{4\pi\alpha}.
+\]
+弯曲支的累计态数正比 $\omega$。二维线性支 $\omega=cq$ 则有
+$g(\omega)/A=\omega/(2\pi c^2)$、$N(\omega)/A=\omega^2/(4\pi c^2)$。
+
+\item 低温热能密度为
+\begin{align*}
+\frac{U-U_0}{A}
+&\simeq\frac{1}{4\pi\alpha}\int_0^\infty
+\frac{\hbar\omega}{\ee^{\hbar\omega/(\kB T)}-1}\dd\omega\\
+&=\frac{(\kB T)^2}{4\pi\hbar\alpha}
+\int_0^\infty\frac{x}{\ee^x-1}\dd x
+=\boxed{\frac{\pi \kB^2}{24\hbar\alpha}T^2}.
+\end{align*}
+这里把 $1/(\ee^x-1)$ 展开为 $\sum_{r\ge1}\ee^{-rx}$，各项积分
+$\int_0^\infty x\ee^{-rx}\dd x=1/r^2$，相加得 $\pi^2/6$。因此
+\[
+\boxed{\frac{C_A}{A}\simeq\frac{\pi \kB^2}{12\hbar\alpha}T}.
+\]
+
+
+\item 若固定非零张力使 $q<q_*$ 时 $\omega\simeq cq$，则当
+\[
+T\ll T_*\sim\frac{\hbar cq_*}{\kB}
+\]
+时热激发主要位于线性区。记 $\zeta(3)=\sum_{r=1}^\infty r^{-3}$，该支的最终连续极限热容变为
+\[
+\frac{C_A}{A}\sim\frac{3\zeta(3)\kB^3}{\pi\hbar^2c^2}T^2.
+\]
+原来的 $T$ 律只出现在二次色散控制的温区。固定有限尺寸继续降温时，还会进入离散低频模式受抑制的区间。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维体积 $V>0$ 内有 $N>0$ 个非相互作用、非相对论电子，计入两重自旋简并，
+质量 $m>0$，能谱 $\epsilon=\hbar^2k^2/(2m)$，粒子数固定。假定 $\kB T\ll E_{\mathrm{F}}$。
+\begin{enumerate}
+\item 从 $k$ 空间态数求 $E_{\mathrm{F}}$ 和总态密度 $D(E_{\mathrm{F}})$。
+\item 用 Sommerfeld 展开导出最低非零阶的电子热容。
+\item 解释为何其温度幂次不同于晶格声子的三维 Debye 热容。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 计入两重自旋简并，
+\[
+N=2\frac{V}{(2\pi)^3}\frac{4\pi k_{\mathrm{F}}^3}{3}
+=\frac{Vk_{\mathrm{F}}^3}{3\pi^2},
+\]
+所以
+\[
+\boxed{E_{\mathrm{F}}=\frac{\hbar^2}{2m}\left(\frac{3\pi^2N}{V}\right)^{2/3}}.
+\]
+总态密度（非单位体积）为
+\[
+D(E)=\frac{V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt E,
+\qquad\boxed{D(E_{\mathrm{F}})=\frac{3N}{2E_{\mathrm{F}}}}.
+\]
+\item 令 $f(E)=[\ee^{(E-\mu)/(\kB T)}+1]^{-1}$。对在化学势附近光滑的 $F(E)$，Sommerfeld 展开为
+\[
+\int_0^\infty F(E)f(E)\dd E
+=\int_0^\mu F(E)\dd E
++\frac{\pi^2}{6}(\kB T)^2F'(\mu)+\cdots.
+\]
+首先令 $F=D$ 并固定 $N$，记 $\delta\mu=\mu-E_{\mathrm{F}}$：
+\[
+0=D(E_{\mathrm{F}})\delta\mu+\frac{\pi^2}{6}(\kB T)^2D'(E_{\mathrm{F}})+\cdots,
+\]
+由 $D'/D=1/(2E_{\mathrm{F}})$ 得
+\[
+\mu=E_{\mathrm{F}}-\frac{\pi^2}{12}\frac{(\kB T)^2}{E_{\mathrm{F}}}
++O((\kB T)^4/E_{\mathrm{F}}^3).
+\]
+再令 $F(E)=ED(E)$。积分上限变化贡献的是 $E_{\mathrm{F}}D(E_{\mathrm{F}})\delta\mu$，因此
+\begin{align*}
+U(T)-U(0)
+&=E_{\mathrm{F}}D(E_{\mathrm{F}})\delta\mu
++\frac{\pi^2}{6}(\kB T)^2[D(E_{\mathrm{F}})+E_{\mathrm{F}}D'(E_{\mathrm{F}})]+\cdots\\
+&=\frac{\pi^2}{6}D(E_{\mathrm{F}})(\kB T)^2
++O(N(\kB T)^4/E_{\mathrm{F}}^3).
+\end{align*}
+这里由固定粒子数产生的化学势修正恰好抵消 $E_{\mathrm{F}}D'$ 项。故
+\[
+\boxed{C_{V,e}=\frac{\pi^2}{3}D(E_{\mathrm{F}})\kB^2T
+=\frac{\pi^2}{2}N\kB \frac{\kB T}{E_{\mathrm{F}}}
++O\!\left(N\kB (\kB T/E_{\mathrm{F}})^3\right)}.
+\]
+\item 费米统计只允许费米面附近宽度约 $\kB T$ 的电子发生热激发，活跃态数约 $D(E_{\mathrm{F}})\kB T$，每个激发的能量量级为 $\kB T$，所以热能增量正比 $T^2$、热容正比 $T$。
+
+普通三维晶格的低频声子态密度正比 $\omega^2$，可激发模式数正比 $T^3$，每模能量量级为 $\kB T$，故晶格热能正比 $T^4$、Debye 热容正比 $T^3$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+均匀金属的导电电子密度为 $n>0$、质量为 $m>0$、电荷为 $-e$（$e>0$），在弛豫时间近似满足
+$m\dot{\mathbf{v}}+m\mathbf{v}/\tau=-e\mathbf{E}(t)$，$\tau>0$。
+取 $\mathbf{E}(t)=\Re[\mathbf{E}_0\ee^{-\ii\omega t}]$。
+\begin{enumerate}
+\item 求复电导率 $\sigma(\omega)$。
+\item 在 $\omega\tau\ll1$ 与 $\omega\tau\gg1$ 给出极限。
+\item 写出由介电电流关系定义的绝对介电率 $\varepsilon(\omega)$。以无量纲 $\varepsilon_\infty$ 表示高频背景相对介电率，并核对量纲。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取稳态速度 $\mathbf{v}(t)=\Re[\mathbf{v}_0\ee^{-\ii\omega t}]$，则
+\[
+m(1/\tau-\ii\omega)\mathbf{v}_0=-e\mathbf{E}_0.
+\]
+使用 $\mathbf{j}_0=-ne\mathbf{v}_0$ 得
+\[
+\boxed{\sigma(\omega)=\frac{ne^2}{m(1/\tau-\ii\omega)}
+=\frac{\sigma_0}{1-\ii\omega\tau}},\qquad\sigma_0=\frac{ne^2\tau}{m}.
+\]
+\item 实部与虚部分别为
+\[
+\sigma_1=\frac{\sigma_0}{1+\omega^2\tau^2},\qquad
+\sigma_2=\frac{\sigma_0\omega\tau}{1+\omega^2\tau^2}.
+\]
+低频 $|\omega\tau|\ll1$ 时，$\sigma\simeq\sigma_0(1+\ii\omega\tau)$，趋于直流电导。
+高频 $|\omega\tau|\gg1$ 时，
+\[
+\sigma\simeq\frac{\ii ne^2}{m\omega}
++\frac{ne^2}{m\omega^2\tau}+\cdots.
+\]
+领先项为惯性响应，耗散实部低一阶。
+
+\item 把导电电流并入极化，$\mathbf{j}=-\ii\omega\mathbf{P}_{\mathrm{cond}}$，因此
+\[
+\boxed{\varepsilon(\omega)=\epsilon_0\varepsilon_\infty
++\frac{\ii\sigma(\omega)}{\omega}
+=\epsilon_0\left[\varepsilon_\infty-
+\frac{\omega_p^2}{\omega(\omega+\ii/\tau)}\right]},
+\qquad\omega_p^2=\frac{ne^2}{m\epsilon_0}.
+\]
+这里 $\varepsilon$ 是绝对介电率，$\varepsilon_\infty$ 是无量纲背景相对介电率；相对介电率为 $\varepsilon_r=\varepsilon/\epsilon_0$。
+$\sigma/\omega$ 的单位为 $\mathrm{S\,s\,m^{-1}}=\mathrm{F\,m^{-1}}$，$\omega_p^2$ 的单位为 $\mathrm{s^{-2}}$，故各项量纲一致。
+此并入极化的表达式针对 $\omega\ne0$；有直流导电时 $\Im\varepsilon\sim\sigma_0/\omega$，
+不存在由该公式取出的有限“静态介电常数”，而直流电导率本身仍为有限的 $\sigma_0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item 电流密度为什么必须包含载流子电荷的符号？
+\item 晶体中的弛豫时间是否总等于单粒子谱线寿命？
+\item 用定义区分迁移率、扩散系数和电导率，并给出 SI 单位。
+\item 电导率张量的耗散约束作用于哪一部分？
+\item Hall 系数的符号必须连同哪些方向约定给出？
+\item 多能谷体系的电导和电阻应分别如何合成？
+\item 为什么满带在无磁场的平衡态不贡献净输运电流？
+\item 零温弱电场为何主要改变费米面附近的占据？
+\item 电子数的两重自旋简并与两重能谷简并能否只写一个没有定义的因子二？
+\item 二维抛物带的每面积态密度为何与能量无关？
+\item 态密度质量与某方向输运质量为何可以不同？
+\item 经典 Hall 公式 $R_H=-1/(ne)$ 的常见适用条件是什么？
+\item 弱场展开中的小参数是什么？
+\item 零温 Drude 计算是否要求所有电子都具有同一个速度？
+\item 怎样从稳态线性 Boltzmann 方程得到弛豫时间形式的分布修正？
+\item 弹性散射是否意味着电子动量严格守恒？
+\item 费米面面积随应变改变时，化学势是否必须固定？
+\item 线性响应中电导的对称关系如何体现磁场反号？
+\item 电荷数密度与面密度的维数为何必须区分？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 对数密度为 $n$、平均漂移速度为 $\mathbf{v}_d$、电荷为 $q$ 的载流子，$\mathbf{j}=nq\mathbf{v}_d$。电子漂移方向与电流相反。
+\item 不是。输运寿命还按动量方向的改变加权，例如各向同性弹性散射含 $1-\cos\theta$，其中 $\theta$ 为散射角。小角散射能明显展宽谱线，却较弱地松弛电流。
+\item 迁移率是弱电场漂移速度与场强之比，单位为 $\mathrm{m^2/(V\,s)}$；扩散系数联系数流与密度梯度，单位为 $\mathrm{m^2/s}$；电导率联系电流密度与电场，单位为 $\mathrm{S/m}$。二维面电导的单位则为 $\mathrm{S}$。
+\item 功率密度为 $\mathbf{E}^{\mathsf T}\sigma\mathbf{E}$，反对称部分在此二次型中消失。因此热力学要求对称部分半正定；Hall 反对称项本身不耗散。
+\item 须指定电流方向、磁场方向和横向电场方向。例如取 $j_x>0$、$B_z=B$，定义 $R_H=E_y/(j_xB)$，且开路条件为 $j_y=0$。交换横向坐标会改变书写的符号。
+\item 各谷处于同一电场，其电流相加，所以先把各谷电导张量相加，再对总张量求逆得到电阻。一般不能直接把各谷电阻或 Hall 系数相加。
+\item 对满带，电流与整个布里渊区的 $\nabla_kE$ 积分成正比。能量在区边界按倒格矢周期相接，相对边界项抵消，故该积分为零。
+\item 线性化分布含 $-\partial f_0/\partial E$，零温时它趋于 $\delta(E-E_{\mathrm{F}})$。已满的深能级只能发生相互抵消的占据位移，净电流由费米面上的速度与散射权重决定。
+\item 不能。两者对应不同独立态标签；若都存在，总简并为四。自旋分裂或谷分裂后应逐支计数。
+\item 等能区域是面积正比于能量的椭圆。每波矢态占 $(2\pi)^2/A$ 的面积，其中 $A$ 是实空间面积；累计态数关于能量求导后即为常数。
+\item 前者由等能面的体积或面积决定，例如二维椭圆给 $\sqrt{m_xm_y}$；后者由该方向曲率与速度响应决定，为 $m_x$ 或 $m_y$。各向异性中不能互换。
+\item 单一电子抛物带、简单弛豫近似及一致的弱场方向约定下成立。多谷不同取向、多种载流子或能量依赖散射可引入 Hall 因子，负号本身不能确定粒子数。
+\item 应要求典型回旋频率与弛豫时间之积 $\omega_c\tau\ll1$，而不是只说磁场数值小。各向异性抛物带中 $\omega_c=|qB|/\sqrt{m_xm_y}$。
+\item 不要求。平衡速度遍布费米海且净和为零，外场只产生微小非平衡位移。对抛物带和常数弛豫时间，该分布积分恰可写成 $ne^2\tau/m$。
+\item 均匀无磁场时 $q\mathbf{E}\cdot\nabla_kf_0/\hbar=-\delta f/\tau$，而 $\nabla_kf_0=\hbar\mathbf{v}\,\partial f_0/\partial E$。故 $\delta f=-q\tau\mathbf{E}\cdot\mathbf{v}\,\partial f_0/\partial E$。
+\item 不意味着。弹性只要求初末电子能量相同，杂质或晶格可以吸收动量；因此弹性散射仍能松弛电流并产生有限电阻。
+\item 取决于实验约束。孤立固定粒子数样品应同时调整化学势以维持总数；连接理想粒子库时才可固定化学势。两种导数给出的响应一般不同。
+\item 在满足微观可逆性且其他时间反演破缺参数也反号时，$\sigma_{ij}(\mathbf{B})=\sigma_{ji}(-\mathbf{B})$。由此纵向项通常为磁场偶函数，普通 Hall 项为奇函数。
+\item 三维数密度为 $\mathrm{m^{-3}}$，二维面密度为 $\mathrm{m^{-2}}$。相应 $\mathbf{j}$ 分别为 $\mathrm{A/m^2}$ 和 $\mathrm{A/m}$，即使 Drude 公式外形相同，也不能混用体电阻率与方块电阻。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+二维非相互作用电子有两个能谷，波矢 $\mathbf{k}=(k_x,k_y)$ 均从各自谷底量起，色散为
+\[
+E_1=\frac{\hbar^2k_x^2}{2m_l}+\frac{\hbar^2k_y^2}{2m_t},\qquad
+E_2=\Delta+\frac{\hbar^2k_x^2}{2m_t}+\frac{\hbar^2k_y^2}{2m_l}.
+\]
+$m_l,m_t>0$、谷分裂 $\Delta\ge0$，每谷具有两重自旋简并。零温总面密度 $n>0$ 固定，两谷具有同一常数弛豫时间 $\tau>0$，忽略谷间相干。电子电荷为 $-e$。电导均指面电导。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 由椭圆波矢面积推导每谷的态密度，定义态密度质量。
+\item 求化学势与两个谷的面密度，完整区分一个谷和两个谷占据的分支。
+\item 由速度响应求零磁场电导张量。
+\item 证明 $\Delta=0$ 时总电导各向同性，求它与态密度质量近似给出的结果之比。
+\item 在固定 $n$ 下求两谷均占据时 $\partial\sigma_{xx}/\partial\Delta$ 与电导各向异性；说明越过单谷阈值后的行为。
+\item 施加 $\mathbf{B}=B\hat{\mathbf{z}}$，在 $e|B|\tau/\sqrt{m_lm_t}\ll1$ 下由稳态 Lorentz 方程求总电导的一阶非对角项。
+\item 定义 $R_H=E_y/(j_xB)$、$j_y=0$，求 Hall 系数并分别化简到等谷占据与单谷占据。
+\item 对 $m_l=4m_t$、$\Delta=0$，比较按 $n_H=-1/(eR_H)$ 推断的面密度与真实 $n$，解释符号判断与密度判断的差别。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 距某谷底能量为 $\epsilon>0$ 的等能椭圆半轴为 $\sqrt{2m_l\epsilon}/\hbar$ 与 $\sqrt{2m_t\epsilon}/\hbar$。计入自旋，其累计面密度为 $2\pi(2\epsilon\sqrt{m_lm_t}/\hbar^2)/(2\pi)^2$。定义 $m_D=\sqrt{m_lm_t}$，每谷态密度为常数 $D=m_D/(\pi\hbar^2)$。
+\item 若 $n\le D\Delta$，第二谷为空，$\mu=n/D$、$n_1=n$、$n_2=0$。若 $n>D\Delta$，则 $n=D\mu+D(\mu-\Delta)$，因此
+\[
+\mu=\frac{1}{2}\left(\frac{n}{D}+\Delta\right),\qquad
+n_1=\frac{n+D\Delta}{2},\qquad n_2=\frac{n-D\Delta}{2}.
+\]
+阈值处两式连续，第二谷的零测度底点不增加粒子数。
+\item 对质量为 $m_x$ 的某谷，稳态 $m_xv_x/\tau=-eE_x$，其电流为 $-en_iv_x=n_ie^2\tau E_x/m_x$。两个谷电流相加，给
+\[
+\sigma_{xx}=e^2\tau\left(\frac{n_1}{m_l}+\frac{n_2}{m_t}\right),\quad
+\sigma_{yy}=e^2\tau\left(\frac{n_1}{m_t}+\frac{n_2}{m_l}\right),\quad
+\sigma_{xy}=\sigma_{yx}=0.
+\]
+\item 等谷占据 $n_1=n_2=n/2$ 给 $\sigma_{xx}=\sigma_{yy}=ne^2\tau(m_l+m_t)/(2m_lm_t)$。若误用 $m_D$ 写 $\sigma_D=ne^2\tau/m_D$，两者之比为 $(m_l+m_t)/(2\sqrt{m_lm_t})\ge1$；只有各向同性质量时相等。
+\item 在 $0\le\Delta<n/D$ 内，$\partial_\Delta n_1=D/2$、$\partial_\Delta n_2=-D/2$，于是
+\[
+\frac{\partial\sigma_{xx}}{\partial\Delta}=\frac{e^2\tau D}{2}\left(\frac{1}{m_l}-\frac{1}{m_t}\right),\qquad
+\sigma_{xx}-\sigma_{yy}=e^2\tau D\Delta\left(\frac{1}{m_l}-\frac{1}{m_t}\right).
+\]
+$\sigma_{yy}$ 导数相反。$\Delta\ge n/D$ 后所有电子在第一谷，固定 $n$ 下两纵向电导不再随 $\Delta$ 变化。
+\item 单谷的稳态方程为 $m_xv_x/\tau=-e(E_x+Bv_y)$、$m_yv_y/\tau=-e(E_y-Bv_x)$。先取零阶速度，再代入磁力得到
+\[
+v_x=-\frac{e\tau}{m_x}E_x+\frac{e^2\tau^2B}{m_xm_y}E_y+O(B^2),\quad
+v_y=-\frac{e\tau}{m_y}E_y-\frac{e^2\tau^2B}{m_xm_y}E_x+O(B^2).
+\]
+每谷的质量乘积相同，因此 $\sigma_{xy}=-ne^3\tau^2B/(m_lm_t)$，$\sigma_{yx}=-\sigma_{xy}$。
+\item 记 $A=n_1/m_l+n_2/m_t$、$C=n_1/m_t+n_2/m_l$。由 $0=\sigma_{yx}E_x+\sigma_{yy}E_y$，并用 $j_x=\sigma_{xx}E_x+O(B^2)$，得到
+\[
+R_H=-\frac{n}{e\,m_lm_tAC}.
+\]
+等谷占据时 $R_H=-4m_lm_t/[ne(m_l+m_t)^2]$。单谷时 $A=n/m_l,C=n/m_t$，恢复 $R_H=-1/(ne)$。
+\item 取 $m_l=4m_t$，等谷公式给 $R_H=-16/(25ne)$，所以 $n_H=25n/16$，比真实密度大 $56.3\%$。负 Hall 符号仍正确反映此模型只有电子，但把单谷公式用于不同取向的多谷电导，会产生密度系统偏差。
+\end{enumerate}\end{solution}\end{question}

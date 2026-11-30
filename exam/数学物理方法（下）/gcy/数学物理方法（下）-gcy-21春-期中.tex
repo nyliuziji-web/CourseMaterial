@@ -1,17 +1,15 @@
-﻿\heading{数学物理方法（下）-gcy-21春-期中}
+\heading{数学物理方法（下）-gcy-21春-期中}
 
-\begin{question}[回答以下问题]
-
-第一问包含 3 个小问：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.6em,itemsep=0.25em,topsep=0.2em]
-\item 一根有质量的杆固定在电梯顶部的内侧。电梯和杆处于自由落体状态，现令电梯突然停止，写出杆上点的位移满足的方程与定解条件。
+\begin{question}
+\begin{enumerate}
+\item 一根长为 $l>0$、体密度为 $\rho>0$、杨氏模量为 $E_Y>0$ 的均匀细杆，上端固定在电梯顶部，下端自由。电梯和杆先一起自由下落，杆无初始应变；电梯在向下速度为 $v_0>0$ 时骤停。以停止时刻为 $t=0$，写出杆的纵向位移方程和定解条件，瞬时冲击按弱解处理。
 \item 将方程
 \[
- i\hbar\frac{\partial\psi}{\partial t}
+ \ii\hbar\frac{\partial\psi}{\partial t}
  =-\frac{\hbar^2}{2m}\nabla^2\psi+\frac{e^2A^2}{4m}\cos^2(kz)\,\psi
 \]
-分别在直角坐标、柱坐标、球坐标下讨论分离变量。
-\item 考虑圆心角为 $\pi$、内外半径分别为 $a,b$ 的扇形区域
+分别在直角坐标、柱坐标、球坐标下讨论分离变量。其中 $\psi$ 为复波函数，$\hbar$ 为约化 Planck 常数，$m>0$ 为粒子质量，$e$ 为电荷量的绝对值，$A$ 为矢势振幅，$k$ 为波数。
+\item 考虑圆心角为 $\pi$、内外半径满足 $0<a<b$ 的扇形区域
 \[
  a^2<x^2+y^2<b^2,\qquad y>0,
 \]
@@ -24,30 +22,28 @@
  u|_{y=0}=f(x).
 \end{cases}
 \]
-试分离变量，求本征值问题，并说明正交性与模方。
+其中 $n$ 表示边界外法向，$f$ 是给定的实边值函数，在 $(-b,-a)\cup(a,b)$ 上平方可积；角点处以边界迹解释条件。试分离变量，求本征值问题，并说明正交性与模方。
 \end{enumerate}
 
 \begin{solution}
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.6em,itemsep=0.25em,topsep=0.2em]
-\item 按标准的纵振动模型，取 $x\in[0,l]$ 为从上端向下的坐标，杆位移记为 $u(x,t)$。电梯骤停后，杆满足一维波动方程
+\begin{enumerate}
+\item 取 $x\in[0,l]$ 为从上端向下的坐标，相对自由落体时无应变构型的位移记为 $u(x,t)$。电梯骤停后，杆满足一维波动方程（$g>0$ 为当地重力加速度）
 \[
- u_{tt}=c^2u_{xx},
+ u_{tt}=c^2u_{xx}+g,\qquad c=\sqrt{E_Y/\rho},
 \]
 上端固定、下端自由，故边界条件为
 \[
  u(0,t)=0,\qquad u_x(l,t)=0.
 \]
-若以骤停时刻为 $t=0$，则可取
+若以骤停时刻为 $t=0$，则杆内部有
 \[
  u(x,0)=0,
 \qquad u_t(x,0)=v_0
 \]
-（即各点具有共同的初速度 $v_0$，方向与电梯原先运动方向一致）。
+上述初速取于杆内部 $0<x<l$；固定端骤停使角点初速不相容，解按题设弱意义理解。
 
-\item 该势函数只依赖于 $z$，因此：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.6em,itemsep=0.25em,topsep=0.2em]
-\item 在直角坐标中可分离。令 $\psi=X(x)Y(y)Z(z)T(t)$，得到
+\item 先令 $T(t)=\ee^{-\ii Et/\hbar}$。该势函数只依赖于 $z$，因此：
+在直角坐标中可分离。令 $\psi=X(x)Y(y)Z(z)T(t)$，得到
 \[
 X''+\lambda_x X=0,
 \qquad Y''+\lambda_y Y=0,
@@ -55,27 +51,35 @@ X''+\lambda_x X=0,
 \[
 Z''+\Bigl(\frac{2mE}{\hbar^2}-\lambda_x-\lambda_y-\frac{e^2A^2}{2\hbar^2}\cos^2(kz)\Bigr)Z=0.
 \]
-\item 在柱坐标中也可分离，因为势仍只与 $z$ 有关。令 $\psi=R(\rho)\Theta(\varphi)Z(z)T(t)$，则角向为 $\Theta''+m^2\Theta=0$，径向为 Bessel 型方程，$z$ 向仍是带有 $\cos^2(kz)$ 势项的一维方程。
-\item 在球坐标中一般\emph{不能}分离变量，因为 $\cos^2(kz)=\cos^2(kr\cos\theta)$ 同时耦合了 $r$ 与 $\theta$，不再是中心势。
-\end{enumerate}
+在柱坐标中也可分离，因为势仍只与 $z$ 有关。令
+$\psi=R(\rho)\Theta(\varphi)Z(z)T(t)$，则角向为 $\Theta''+s^2\Theta=0$，$s\in\mathbb{Z}$，
+径向和纵向方程分别为
+\[
+R''+\rho^{-1}R'+(\lambda_\perp-s^2/\rho^2)R=0,\qquad
+Z''+\left[\frac{2mE}{\hbar^2}-\lambda_\perp-
+\frac{e^2A^2}{2\hbar^2}\cos^2(kz)\right]Z=0.
+\]
+在球坐标中一般\emph{不能}将径向和极角分离，因为 $r^2\cos^2(kr\cos\theta)$ 不能写成仅依赖 $r$ 的函数与仅依赖 $\theta$ 的函数之和；方位角仍可分离。若 $eA=0$ 或 $k=0$，势为常数，三种坐标均可分离；当 $eAk\ne0$ 时，上述径向与极角的耦合不能消去。
 
 \item 在极坐标中，区域为 $a<r<b,\ 0<\theta<\pi$。设 $u(r,\theta)=R(r)\Theta(\theta)$，则
 \[
-\frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=\lambda.
+\frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=-\lambda.
 \]
 于是径向本征值问题可写成
 \[
 (rR')'+\frac{\lambda}{r}R=0,
 \qquad R'(a)=0,\quad R(b)=0.
 \]
-令 $s=\ln r$，则方程化为
+令 $s=\ln(r/a)$，则方程化为
 \[
-\frac{d^2Y}{ds^2}+\lambda Y=0,
-\qquad Y'(\ln a)=0,\quad Y(\ln b)=0.
+\frac{\dd^2Y}{\dd s^2}+\lambda Y=0,
+\qquad Y'(0)=0,\quad Y(\ln(b/a))=0.
 \]
-故
+乘以 $\overline Y$ 并积分，边界项为零，得
+$\lambda\int_0^{\ln(b/a)}|Y|^2\dd s=\int_0^{\ln(b/a)}|Y'|^2\dd s$。
+非零解不可能为常数，因为右端为零的边界条件会迫使该常数也为零，故本征值严格为正。取 $\lambda=\mu^2$，左端 Neumann 条件留下 $Y=C\cos\mu s$，右端要求 $\cos[\mu\ln(b/a)]=0$，因此
 \[
-\mu_n=\frac{(n+\tfrac12)\pi}{\ln(b/a)},
+\mu_n=\frac{(n+\tfrac{1}{2})\pi}{\ln(b/a)},
 \qquad \lambda_n=\mu_n^2,
 \qquad R_n(r)=\cos\Bigl(\mu_n\ln\frac{r}{a}\Bigr),
 \quad n=0,1,2,\dots
@@ -90,18 +94,14 @@ Z''+\Bigl(\frac{2mE}{\hbar^2}-\lambda_x-\lambda_y-\frac{e^2A^2}{2\hbar^2}\cos^2(
 \]
 模方为
 \[
-\int_a^b \frac{1}{r}R_n(r)^2\dd{r}=\frac12\ln\frac{b}{a}.
+\int_a^b \frac{1}{r}R_n(r)^2\dd{r}=\frac{1}{2}\ln\frac{b}{a}.
 \]
 \end{enumerate}
-
-\ansmath{\int_a^b \frac{1}{r}R_m(r)R_n(r)\dd{r}=0\qquad (m\ne n),\quad \int_a^b \frac{1}{r}R_n(r)^2\dd{r}=\frac12\ln\frac{b}{a}}
-
 \end{solution}
 \end{question}
 
-\begin{question}[定解问题（三）]
-
-求解
+\begin{question}
+设 $a>0$。求解下列问题，初始条件取均方极限，并判断初始角点能否满足经典解的相容条件：
 \[
 \begin{cases}
 \dfrac{\partial^2u}{\partial t^2}-a^2\dfrac{\partial^2u}{\partial x^2}=0,
@@ -115,82 +115,157 @@ u|_{t=0}=\sin x,
 \]
 
 \begin{solution}
-
-Neumann 边界对应本征函数为 $\cos nx$。把初值 $\sin x$ 展开成余弦级数：
+分离变量 $u(x,t)=X(x)T(t)$，代入方程得
+\[
+\frac{T''}{a^2T}=\frac{X''}{X}=-\lambda .
+\]
+Neumann 边界给出空间本征值问题
+\[
+X''+\lambda X=0,\qquad X'(0)=X'(\pi)=0,
+\]
+其解为 $\lambda_n=n^2$、$X_n(x)=\cos nx$，$n=0,1,2,\dots$，正交归一性为
+\[
+\int_0^{\pi}X_mX_n\dd{x}=\frac{\pi}{2}\delta_{mn}\ (m,n\ge1),
+\qquad
+\int_0^{\pi}X_0^2\dd{x}=\pi .
+\]
+由 $T_n''+a^2n^2T_n=0$ 及 $T_n'(0)=0$ 得 $T_n(t)=\cos(ant)$。把初值展开成余弦级数，
 \[
 \sin x=\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos nx,
 \qquad
  a_n=\frac{2}{\pi}\int_0^{\pi}\sin x\cos nx\dd{x}.
 \]
-计算得
+$n=0$ 时 $a_0=\frac{2}{\pi}\int_0^{\pi}\sin x\dd{x}=\frac{4}{\pi}$。$n\ge1$ 时用积化和差，
 \[
- a_0=\frac{4}{\pi},
- \qquad a_{2m}=\frac{4}{\pi(1-4m^2)},
- \qquad a_{2m-1}=0\ (m\ge1).
+ a_n=\frac{1}{\pi}\int_0^{\pi}\bigl[\sin(1+n)x+\sin(1-n)x\bigr]\dd{x}.
 \]
-因此解为
+$n$ 为奇数时 $1\pm n$ 均为偶数，而
 \[
- u(x,t)=\frac{2}{\pi}+
- \sum_{m=1}^{\infty}\frac{4}{\pi(1-4m^2)}
- \cos(2mx)\cos(2ma t).
+\int_0^{\pi}\sin kx\dd{x}=\frac{1-\cos k\pi}{k}=0\quad(k\ne0),
 \]
+$k=0$ 时被积函数恒为零，故奇数 $n$ 均有 $a_n=0$；$n=2m$ 时
+\[
+ a_{2m}=\frac{2}{\pi}\Bigl[\frac{1}{1+2m}+\frac{1}{1-2m}\Bigr]
+ =\frac{4}{\pi(1-4m^2)}.
+\]
+把 $a_n$ 与 $T_n(t)=\cos(ant)$ 相乘后按 $n$ 求和，得
 
 \ansmath{u(x,t)=\frac{2}{\pi}+
  \sum_{m=1}^{\infty}\frac{4}{\pi(1-4m^2)}
  \cos(2mx)\cos(2ma t)}
 
+系数绝对可和，故级数一致收敛并在 $t=0$ 取到 $\sin x$。初始位移的端点导数分别为 $1,-1$，与 Neumann 条件不相容，角点处不存在满足这些数据的经典解；上式按能量解理解。
 \end{solution}
 \end{question}
 
-\begin{question}[原卷第四题（25分）]
+\begin{question}
 
 求解定解问题
 \[
 \begin{cases}
-\nabla^2 u = z^2,\qquad x^2+y^2+z^2<a^2,\\
-\left.u\right|_{x^2+y^2+z^2=a^2}=\ln(a-z).
+\nabla^2 u = C z^2,\qquad x^2+y^2+z^2<a^2,\\
+\left.u\right|_{x^2+y^2+z^2=a^2}=\ln\frac{a-z}{\ell_0}.
 \end{cases}
 \]
+其中 $a,\ell_0>0$ 是长度，$u$ 为无量纲标量，$C\in\mathbb{R}$ 的量纲为长度的 $-4$ 次方。求具有该边界迹且满足 $\int_{r<a}|\nabla u|^2\dd V<\infty$ 的解。
 
 \begin{solution}
 
-可先取特解
+因 $z^4$ 只依赖 $z$，
 \[
- u_p=\frac{z^4}{12},\qquad \nabla^2 u_p=z^2.
+\nabla^2z^4=12z^2,\qquad u_p=\frac{Cz^4}{12}.
 \]
-再令 $u=u_p+v$，则 $v$ 满足球内 Laplace 方程，边界条件为
+令 $u=u_p+v$，则 $\nabla^2v=0$；在 $r=a$ 上 $z=a\cos\theta$，边界数据为
 \[
- v\big|_{r=a}=\ln(a-z)-\frac{z^4}{12}\Big|_{r=a}.
+v\big|_{r=a}=\ln\frac{a(1-\cos\theta)}{\ell_0}-\frac{Ca^4\cos^4\theta}{12}\equiv f(\cos\theta).
 \]
-随后把边界数据按球谐函数展开，即可写出唯一解。这里先把正确题面补入源码，详细展开暂缺。
+球内正则解按 Legendre 多项式展开，
+\[
+v=\sum_{n=0}^{\infty}A_n\Bigl(\frac{r}{a}\Bigr)^{n}P_n(\cos\theta),\qquad
+A_n=\frac{2n+1}{2}\int_{-1}^{1}f(x)P_n(x)\dd{x}.
+\]
+对 $n\ge1$，由 $[(1-x^2)P_n']'=-n(n+1)P_n$ 分部积分，
+\[
+\begin{aligned}
+ n(n+1)\int_{-1}^1\ln(1-x)P_n(x)\dd{x}
+ &=-\int_{-1}^1(1+x)P_n'(x)\dd{x}\\
+ &=-[(1+x)P_n(x)]_{-1}^1+\int_{-1}^1P_n(x)\dd{x}=-2.
+\end{aligned}
+\]
+这里 $(1-x^2)\ln(1-x)$ 在端点趋零，$P_n$ 与常数正交。零阶积分由 $y=1-x$ 得 $\int_{-1}^1\ln(1-x)\dd x=2\ln2-2$。
+按 $\gamma_n=\frac{2n+1}{2}\int_{-1}^{1}x^4P_n\dd{x}$ 投影得
+\[
+x^4=\frac{1}{5}P_0+\frac{4}{7}P_2+\frac{8}{35}P_4.
+\]
+再用 $\ln[a(1-x)/\ell_0]=\ln(a/\ell_0)+\ln(1-x)$ 代入投影式，
+\[
+A_0=\ln(2a/\ell_0)-1-\frac{Ca^4}{60},\qquad
+A_n=-\frac{2n+1}{n(n+1)}-\frac{Ca^4}{12}\gamma_n,
+\]
+其中 $\gamma_{0,2,4}=\frac{1}{5},\frac{4}{7},\frac{8}{35}$，其余 $\gamma_n=0$。
 
-\ansmath{v\big|_{r=a}=\ln(a-z)-\frac{z^4}{12}\Big|_{r=a}}
+\[
+\boxed{\begin{aligned}
+ u={}&\frac{Cz^4}{12}+\ln\frac{2a}{\ell_0}-1-\frac{Ca^4}{60}\\
+ &-\sum_{n=1}^{\infty}\left[\frac{2n+1}{n(n+1)}+\frac{Ca^4}{12}\gamma_n\right]
+ \left(\frac{r}{a}\right)^nP_n(\cos\theta).
+\end{aligned}}
+\]
+
+$A_n\sim-2/n$ 使级数在 $r<a$ 内绝对收敛；球面非极点处绝对收敛，南极处条件收敛，北极呈给定的对数奇性。对有限项调和展开，Green 公式把能量化成球面项；由
+$v|_{r=a}=\sum_nA_nP_n$、$\partial_rv|_{r=a}=\sum_n(n/a)A_nP_n$ 及
+$\int_{S^2}P_mP_n\dd\Omega=4\pi\delta_{mn}/(2n+1)$，有
+\[
+ \begin{aligned}
+ \int_{r<a}|\nabla v|^2\dd V
+ &=a^2\int_{S^2}v\,\partial_rv\dd\Omega\\
+ &=4\pi a\sum_{n=1}^{\infty}\frac{n|A_n|^2}{2n+1}<\infty.
+ \end{aligned}
+\]
+因 $A_n=O(1/n)$，右边按 $1/n^2$ 收敛，有限项展开在能量范数中也是 Cauchy 序列，故上述有限项恒等式可取极限。
+若有另一有限能量解，两解之差具有零边界迹，且
+$\int|\nabla(u_1-u_2)|^2\dd{V}=0$，故两解相同。
 
 \end{solution}
 \end{question}
 
-\begin{question}[原卷第五题（20分）]
-
-一根长为 $l$ 的杆子左端保持温度为 $0$，右端有恒定热流流入，初始状态有
-\[
-\frac{x(l-x)}{2}
-\]
-的温度分布，求解任意时刻的杆上的温度。
+\ifShowSolutions\Needspace{32\baselineskip}\fi
+\begin{question}
+一根长为 $l>0$、导热系数为 $k>0$、体密度为 $\rho>0$、比热为 $c>0$ 的均匀细杆，侧面绝热。左端保持恒定参考温度，右端有面热流密度 $q>0$ 流入。初始温差为 $u(x,0)=U_0x(l-x)/l^2$，其中 $U_0$ 为温度常数。求 $t>0$ 的温差分布，初值在 $L^2(0,l)$ 意义下取到。
 
 \begin{solution}
-
-这是带混合边界条件的热传导问题。标准做法是先补成完整定解问题
+记 $\kappa=k/(\rho c)$，右端入射热流 $q>0$ 给出 $k u_x(l,t)=q$，故
 \[
- u_t=\kappa u_{xx},\qquad 0<x<l,\ t>0,
+ u_t=\kappa u_{xx},\qquad u(0,t)=0,\qquad u_x(l,t)=\frac{q}{k}.
 \]
-配合左端 Dirichlet 条件、右端常通量 Neumann 条件以及初值
+取 $u_s=Ax$（$A=q/k$）消去通量条件，令 $u=u_s+v$ 后边界齐次：
 \[
- u(x,0)=\frac{x(l-x)}{2}.
+ v_t=\kappa v_{xx},\qquad v(0,t)=v_x(l,t)=0,
+\qquad v(x,0)=\frac{U_0x(l-x)}{l^2}-Ax .
 \]
-再减去稳态项使边界齐次化，并按相应本征函数展开。这里先把题面补入源码，详细答案暂缺。
+分离变量得 $X''+\mu^2X=0$、$X(0)=X'(l)=0$，故
+\[
+ \mu_n=\frac{(2n-1)\pi}{2l},\qquad X_n=\sin\mu_nx,
+\qquad \int_0^lX_mX_n\dd{x}=\frac{l}{2}\delta_{mn},
+\]
+且 $v=\sum_n b_n\ee^{-\kappa\mu_n^2t}\sin\mu_nx$，其中
+\[
+ b_n=\frac{2}{l}\int_0^l\Bigl[\frac{U_0x(l-x)}{l^2}-Ax\Bigr]\sin\mu_nx\dd{x}.
+\]
+由 $\cos\mu_nl=0$、$\sin\mu_nl=(-1)^{n+1}$ 分部积分得
+\[
+ \int_0^lx^2\sin\mu_nx\dd{x}=\frac{2l(-1)^{n+1}}{\mu_n^2}-\frac{2}{\mu_n^3},
+\]
+与 $\int_0^lx\sin\mu_nx\dd{x}=(-1)^{n+1}/\mu_n^2$ 合并，代入 $b_n$。
 
-\ansmath{u(x,0)=\frac{x(l-x)}{2}}
-
+\[
+\boxed{\begin{aligned}
+ u(x,t)&=\frac{q}{k} x+\sum_{n=1}^{\infty}b_n
+ \ee^{-\kappa\mu_n^2t}\sin\frac{(2n-1)\pi x}{2l},\\
+ b_n&=\frac{4U_0}{l^3\mu_n^3}
+ -\left(\frac{2U_0}{l^2}+\frac{2q}{kl}\right)\frac{(-1)^{n+1}}{\mu_n^2}.
+\end{aligned}}
+\]
 \end{solution}
 \end{question}
 

@@ -1,73 +1,48 @@
 \heading{实验物理中的统计方法-yzw-模拟题6-期末}
 
-\begin{question}[判断题]
-$p$ 值是在零假设成立时，得到“不小于观测结果同等极端程度”的概率；它不是零假设为真的后验概率。
+\begin{question}
+$p$ 值是在零假设成立时，得到至少与当前观测同样极端的检验统计量的概率；它不是零假设为真的后验概率。
+判断上述陈述是否正确，并说明理由。
 \begin{solution}
-$p$ 值的定义是条件概率 $P(\text{更极端数据}\mid H_0)$，并不是 $P(H_0\mid\text{数据})$。后者需要先验概率和贝叶斯公式。
-\anstext{正确}
+正确。$p$ 值在指定零假设下计算；零假设为真的后验概率还依赖先验和备择模型。
 \end{solution}
 \end{question}
 
-\begin{question}[判断题]
+\begin{question}
 置信水平 $95\%$ 的含义是：在重复实验中，按同一方法构造的区间有约 $95\%$ 会覆盖真参数。对已经观测到的一条具体区间，在频率学派解释下真参数要么在区间内，要么不在区间内。
+判断上述陈述是否正确，并说明理由。
 \begin{solution}
-这是置信区间的频率学派覆盖率解释。具体观测区间一旦给定，参数被视为固定未知常数，不再随机。
-\anstext{正确}
+正确。置信水平描述区间构造规则的重复抽样覆盖率：精确连续构造可达到95\%，离散保守构造通常至少为95\%，近似构造可能偏离名义值。观测后区间与固定真参数的包含关系已确定，不能把95\%解释为该参数落入此区间的后验概率。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\ldots,X_n\sim N(\mu,\sigma^2)$，其中 $\sigma^2$ 已知。证明 $\bar X$ 是 $\mu$ 的有效估计量。
+设 $n\ge1$，$X_1,\ldots,X_n$ 独立同分布于 $\N(\mu,\sigma^2)$，其中 $\sigma^2>0$ 已知。记 $\bar X=n^{-1}\sum_{i=1}^nX_i$。证明 $\bar X$ 是 $\mu$ 的有效估计量。
 \begin{solution}
-单个观测的对数似然为
+单个观测对数似然中依赖 $\mu$ 的部分为 $-(X-\mu)^2/(2\sigma^2)$，故
 \[
-\ell(\mu)=-\frac12\ln(2\pi\sigma^2)-\frac{(X-\mu)^2}{2\sigma^2}.
+\partial_\mu\ell=\frac{X-\mu}{\sigma^2},\qquad
+I_n(\mu)=n\E[(\partial_\mu\ell)^2]=\frac{n}{\sigma^2}.
 \]
-因此
+由独立性，$\E\bar X=\mu$，且
 \[
-\frac{\partial\ell}{\partial\mu}=\frac{X-\mu}{\sigma^2},
-\qquad
-I_1(\mu)=\E\left[\left(\frac{X-\mu}{\sigma^2}\right)^2\right]=\frac1{\sigma^2}.
+\Var(\bar X)=\frac{\sigma^2}{n}=\frac{1}{I_n(\mu)}.
 \]
-所以 $I_n(\mu)=n/\sigma^2$，任意无偏估计量的 CRLB 为
-\[
-\Var(\hat\mu)\ge \frac1{I_n(\mu)}=\frac{\sigma^2}{n}.
-\]
-而
-\[
-\E(\bar X)=\mu,
-\qquad
-\Var(\bar X)=\frac{\sigma^2}{n}.
-\]
-故 $\bar X$ 达到 CRLB，是有效估计量。
-\ansmath{\bar X\text{ 无偏且 }\Var(\bar X)=1/I_n(\mu)=\sigma^2/n}
+因此 $\bar X$ 无偏并达到克拉默—拉奥下界，是有效估计量。
 \end{solution}
 \end{question}
 
 \begin{question}
-某实验统计 $N=50$ 次独立试验中发现 $k=7$ 次成功，模型为 $K\sim\Bin(N,p)$。求 $p$ 的 MLE，并用正态近似写出 $95\%$ Wald 置信区间。
+某实验统计 $N=50$ 次独立试验中发现 $k=7$ 次成功，模型为 $K\sim\Bin(N,p)$。求 $p$ 的极大似然估计，并用正态近似写出 $95\%$ 瓦尔德置信区间。
 \begin{solution}
-二项似然为
+由二项对数似然的驻点条件 $k/p-(N-k)/(1-p)=0$，得 $\hat p=7/50=0.14$。
+取标准正态下侧分位数 $z_{0.975}=1.959964$，瓦尔德区间为
 \[
-L(p)\propto p^k(1-p)^{N-k}.
+\hat p\pm z_{0.975}\sqrt{\frac{\hat p(1-\hat p)}{N}}
+=0.14\pm1.959964\sqrt{\frac{0.14(0.86)}{50}}
+\approx[0.0438219,0.236178].
 \]
-MLE 为
-\[
-\hat p=\frac kN=\frac7{50}=0.14.
-\]
-Wald 区间为
-\[
-\hat p\pm z_{0.975}\sqrt{\frac{\hat p(1-\hat p)}{N}}.
-\]
-代入数值，标准误差约为
-\[
-\sqrt{\frac{0.14\times0.86}{50}}\approx0.0491.
-\]
-因此
-\[
-0.14\pm1.96\times0.0491\approx[0.0438,0.2362].
-\]
-\ansmath{\hat p=0.14,\qquad p\in[0.0438,0.2362]\ \text{(Wald, 约)}}
+该正态近似的有限样本覆盖率不保证恰为95\%。
 \end{solution}
 \end{question}
 
@@ -84,330 +59,304 @@ H_1:N\sim\Pois(6).
 \[
 \alpha=P(N\ge7\mid\lambda=3)
 =1-\sum_{n=0}^{6}\frac{3^n\ee^{-3}}{n!}
-\approx0.0335.
+\approx0.0335085.
 \]
 第二类错误为 $H_1$ 真时未拒绝 $H_0$ 的概率：
 \[
 \beta=P(N\le6\mid\lambda=6)
 =\sum_{n=0}^{6}\frac{6^n\ee^{-6}}{n!}
-\approx0.6063.
+\approx0.606303.
 \]
-\ansmath{\alpha\approx0.0335,
-\qquad \beta\approx0.6063}
 \end{solution}
 \end{question}
 
 \begin{question}
-某信号区观测到 $n=12$ 个事件，本底期望为 $b=5.5$ 且无不确定度。用发现检验的近似公式
-\[
-Z\approx\sqrt{2\left[n\ln\frac n b-(n-b)\right]}
-\]
-计算显著性，并与直接右尾 $p=P(N\ge12\mid b=5.5)$ 的定义作比较。
+某信号区观测到 $n=12$ 个事件，仅有本底时计数服从均值为 $b=5.5$ 的泊松分布，且本底均值无不确定度。用发现检验的渐近似然比方法计算显著性，并与直接泊松右尾给出的结果比较。
 \begin{solution}
-代入公式：
+令信号期望为 $s\ge0$，对数似然中依赖参数的部分为
+$\ell(s)=n\ln(s+b)-(s+b)$。因 $n>b$，极大值位于 $\hat s=n-b$，故
 \[
-Z\approx\sqrt{2\left[12\ln\frac{12}{5.5}-6.5\right]}
-\approx2.39.
+q_0=2[\ell(\hat s)-\ell(0)]
+=2\left[n\ln\frac{n}{b}-(n-b)\right].
 \]
-直接右尾 $p$ 值定义为
+单参数非负信号的渐近发现检验取 $Z\simeq\sqrt{q_0}$，代入得
 \[
-p=P(N\ge12\mid b=5.5)=1-\sum_{n=0}^{11}\frac{5.5^n\ee^{-5.5}}{n!}.
+Z_{\mathrm{asym}}=\sqrt{2[12\ln(12/5.5)-6.5]}=2.39245.
 \]
-两者都描述“只有本底时观测到如此大或更大涨落”的不相容程度，但一个是基于渐近似然比的 $Z$ 近似，另一个是泊松分布的精确离散尾概率。
-\ansmath{Z\approx2.39,\qquad p=1-\sum_{n=0}^{11}\frac{5.5^n\ee^{-5.5}}{n!}}
+记 $\Phi$ 为标准正态累积分布函数。直接泊松右尾为 \(p=1-\ee^{-5.5}\sum_{n=0}^{11}5.5^n/n!=0.0109881\)，等效单边高斯显著性为 \(\Phi^{-1}(1-p)=2.29078\)。前者使用渐近似然比换算；后者直接计算有限计数模型的离散尾概率。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $Y_i\sim N(\alpha+\beta x_i,\sigma^2)$ 独立，$x_i$ 给定，且 $\alpha,\beta,\sigma^2$ 均未知。求 $\alpha,\beta,\sigma^2$ 的最大似然估计量。
+设 $n\ge1$、$i=1,\ldots,n$，$Y_i\sim \N(\alpha+\beta x_i,\sigma^2)$ 独立，$x_i$ 给定，且 $\alpha,\beta,\sigma^2$ 均未知，参数域取 $\sigma^2>0$。求 $\alpha,\beta,\sigma^2$ 的最大似然估计量。
 \begin{solution}
-最大化似然等价于最小化残差平方和
+取与 $Y_i$ 同单位的固定正参考值 $y_0$，对数似然为
+\[
+ \ell(\alpha,\beta,\sigma^2)
+ =-\frac{n}{2}\ln(2\pi\sigma^2/y_0^2)-\frac{\mathrm{RSS}(\alpha,\beta)}{2\sigma^2}.
+\]
+对每个给定的 $\sigma^2>0$，最大化似然等价于最小化残差平方和
 \[
 \mathrm{RSS}(\alpha,\beta)=\sum_i(y_i-\alpha-\beta x_i)^2.
 \]
 设
 \[
-\bar x=\frac1n\sum_ix_i,
+\bar x=\frac{1}{n}\sum_ix_i,
 \qquad
-\bar y=\frac1n\sum_iy_i.
+\bar y=\frac{1}{n}\sum_iy_i.
 \]
-则
+由 $\partial_\alpha\mathrm{RSS}=0$ 得 $\alpha=\bar y-\beta\bar x$；
+代入 $\partial_\beta\mathrm{RSS}=0$，得到
+$\beta\sum_i(x_i-\bar x)^2=\sum_i(x_i-\bar x)(y_i-\bar y)$。若 $\sum_i(x_i-\bar x)^2>0$，则
 \[
 \hat\beta=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2},
 \qquad
 \hat\alpha=\bar y-\hat\beta\bar x.
 \]
-对 $\sigma^2$，正态 MLE 使用分母 $n$，即
+记最小残差平方和为 $R$。对 $v=\sigma^2$ 求导，
 \[
-\hat\sigma^2_{\rm MLE}=\frac1n\sum_i(y_i-\hat\alpha-\hat\beta x_i)^2.
+ \frac{\partial\ell}{\partial v}=-\frac{n}{2v}+\frac{R}{2v^2}=0,
 \]
-注意无偏残差方差估计使用分母 $n-2$，不是 MLE。
-\ansmath{\hat\beta=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2},\quad
-\hat\alpha=\bar y-\hat\beta\bar x,
-\quad
-\hat\sigma^2_{\rm MLE}=\frac{\mathrm{RSS}(\hat\alpha,\hat\beta)}n}
+当 $R>0$ 时导数在 $v=R/n$ 两侧由正变负，故
+\[
+\hat\sigma^2_{\mathrm{MLE}}=\frac{1}{n}\sum_i(y_i-\hat\alpha-\hat\beta x_i)^2.
+\]
+若所有 \(x_i=x_0\)，只能估计组合 \(\alpha+\beta x_0=\bar y\)；若最小残差平方和为零，则似然在 \(\sigma^2\downarrow0\) 时无界，在 \(\sigma^2>0\) 内没有有限极大值。
 \end{solution}
 \end{question}
 
 \begin{question}
-三个实验测量同一物理量 $x$，统计误差相互独立，标准差分别为 $s_1,s_2,s_3$；此外三者有同一个完全相关的加性系统误差，标准差为 $c$。因此
+三个实验无偏地测量同一物理量 $x$，统计误差相互独立，标准差分别为 $s_1,s_2,s_3\ge0$；此外三者有同一个完全相关的加性系统误差，标准差为 $c\ge0$，并且与统计误差不相关。记 $V\in\mathbb{R}^{3\times3}$ 为三次测量的协方差矩阵、$\mathbf{1}=(1,1,1)^{\mathsf T}$，则
 \[
-V=D+c^2\mathbf1\mathbf1^T,
+V=D+c^2\mathbf{1}\mathbf{1}^{\mathsf T},
 \qquad
 D=\diag(s_1^2,s_2^2,s_3^2).
 \]
 求最佳线性无偏平均值的权重，并说明完全共同的加性系统误差是否改变中心值权重。
 \begin{solution}
-最佳权重为
+记三次观测为 $x_i$，组合估计为 $\hat x=\sum_iw_ix_i$。对满足 \(\sum_iw_i=1\) 的权重，组合方差为
 \[
-\boldsymbol w=\frac{V^{-1}\mathbf1}{\mathbf1^TV^{-1}\mathbf1}.
+\mathbf{w}^{\mathsf T}V\mathbf{w}=\sum_i s_i^2w_i^2+c^2.
 \]
-由 Sherman--Morrison 公式，
+共同系统项与权重无关，只须最小化第一项。当各 $s_i>0$ 时，拉格朗日条件 $2s_i^2w_i=\lambda$ 给出
 \[
-V^{-1}=D^{-1}-\frac{c^2D^{-1}\mathbf1\mathbf1^TD^{-1}}{1+c^2\mathbf1^TD^{-1}\mathbf1}.
+w_i=\frac{s_i^{-2}}{\sum_{j=1}^3s_j^{-2}},\qquad
+\Var(\hat x)=\frac{1}{\sum_j s_j^{-2}}+c^2.
 \]
-因此
-\[
-V^{-1}\mathbf1
-=D^{-1}\mathbf1\left(1-\frac{c^2\mathbf1^TD^{-1}\mathbf1}{1+c^2\mathbf1^TD^{-1}\mathbf1}\right)
-=\frac{D^{-1}\mathbf1}{1+c^2\mathbf1^TD^{-1}\mathbf1}.
-\]
-归一化后共同因子抵消，故
-\[
-w_i=\frac{s_i^{-2}}{\sum_{j=1}^3s_j^{-2}}.
-\]
-完全共同的加性系统误差不改变中心值权重，但会增加最终方差：
-\[
-\Var(\hat x)=\frac1{\sum_js_j^{-2}}+c^2.
-\]
-\ansmath{w_i=\frac{s_i^{-2}}{\sum_js_j^{-2}},\qquad \Var(\hat x)=\frac1{\sum_js_j^{-2}}+c^2}
+因此共同加性系统误差不改变中心值权重。若某些 \(s_i=0\)，可将全部权重分配给这些测量，使方差达到 \(c^2\)。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $\hat\theta_1,\hat\theta_2$ 是 $\theta$ 的无偏估计量，方差分别为 $\sigma_1^2,\sigma_2^2$，相关系数为 $\rho$。若要求组合估计量
+设 $\hat\theta_1,\hat\theta_2$ 是 $\theta$ 的无偏估计量，方差分别为 $\sigma_1^2,\sigma_2^2$，相关系数为 $\rho$，其中 $\sigma_1,\sigma_2>0$、$-1\le\rho\le1$。若要求组合估计量
 \[
 \tilde\theta=w\hat\theta_1+(1-w)\hat\theta_2
 \]
 无偏，且额外要求 $0\le w\le1$。写出最优 $w$，并说明何时最优解落在边界。
 \begin{solution}
-无约束最优解为
-\[
-w_0=\frac{\sigma_2^2-\rho\sigma_1\sigma_2}
-{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}.
-\]
-加入 $0\le w\le1$ 后，最优解是投影：
+记 \(c=\rho\sigma_1\sigma_2\)、\(D=\sigma_1^2+\sigma_2^2-2c=\Var(\hat\theta_1-\hat\theta_2)\ge0\)。组合方差为
+$V(w)=\sigma_1^2w^2+\sigma_2^2(1-w)^2+2cw(1-w)$，
+且 $V'(w)=2[Dw-(\sigma_2^2-c)]$。
+若 $D>0$，它是严格凸二次式，其驻点为 \(w_0=(\sigma_2^2-c)/D\)，所以
 \[
 w^*=\min\{1,\max\{0,w_0\}\}.
 \]
-若 $w_0<0$，最优解为 $w^*=0$，只取第二个估计量；若 $w_0>1$，最优解为 $w^*=1$，只取第一个估计量。这通常发生在相关性很强且某个估计量方差较大时，无约束 BLUE 会给出负权重。
-\ansmath{w^*=\min\{1,\max\{0,w_0\}\},\quad
-w_0=\frac{\sigma_2^2-\rho\sigma_1\sigma_2}{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}}
+当 \(c\ge\sigma_2^2\) 时取边界 \(w^*=0\)；当 \(c\ge\sigma_1^2\) 时取 \(w^*=1\)，等号包含驻点恰在边界的情形。若 \(D=0\)，两个无偏估计量几乎处处相同，任意 \(w\in[0,1]\) 都最优。
 \end{solution}
 \end{question}
 
 \begin{question}
-设探测效率 $\varepsilon$ 已知，真实信号产生数为 $S\sim\Pois(\mu)$，每个信号以概率 $\varepsilon$ 被探测到。证明观测到的信号数 $N$ 服从 $\Pois(\varepsilon\mu)$。若观测到 $0$ 个事件且无本底，求 $\mu$ 的 $90\%$ CL 上限。
+设探测效率 $0\le\varepsilon\le1$ 已知，真实信号产生数为 $S\sim\Pois(\mu)$，$\mu\ge0$，各信号相互独立地以概率 $\varepsilon$ 被探测到。证明观测到的信号数 $N$ 服从 $\Pois(\varepsilon\mu)$。若观测到 $0$ 个事件且无本底，采用泊松下尾概率反演，求 $\mu$ 的 $90\%$ 单侧置信上限。
 \begin{solution}
-泊松抽稀性质给出
+独立探测给出 \(N\mid S=s\sim\Bin(s,\varepsilon)\)。全概率公式得
 \[
-N\sim\Pois(\varepsilon\mu).
-\]
-也可由全概率公式证明：
-\[
-P(N=n)=\sum_{s=n}^{\infty}P(N=n\mid S=s)P(S=s)
-=\sum_{s=n}^{\infty}\binom{s}{n}\varepsilon^n(1-\varepsilon)^{s-n}
-\frac{\mu^s\ee^{-\mu}}{s!}
+\begin{aligned}
+P(N=n)&=\sum_{s=n}^\infty\binom sn\varepsilon^n(1-\varepsilon)^{s-n}\frac{\mu^s\ee^{-\mu}}{s!}\\
+&=\frac{(\varepsilon\mu)^n\ee^{-\mu}}{n!}\sum_{j=0}^\infty\frac{[(1-\varepsilon)\mu]^j}{j!}
 =\frac{(\varepsilon\mu)^n\ee^{-\varepsilon\mu}}{n!}.
+\end{aligned}
 \]
-若 $n_{\rm obs}=0$，$90\%$ 上限满足
-\[
-P(N=0\mid\mu_{\rm up})=0.10.
-\]
-即
-\[
-\ee^{-\varepsilon\mu_{\rm up}}=0.10,
-\qquad
-\mu_{\rm up}=\frac{-\ln0.10}{\varepsilon}.
-\]
-\ansmath{N\sim\Pois(\varepsilon\mu),\qquad \mu_{\rm up}=\frac{2.3026}{\varepsilon}}
+因此 \(N\sim\Pois(\varepsilon\mu)\)。若 \(\varepsilon>0\) 且观测零事例，90\%上限满足 \(\ee^{-\varepsilon\mu_{\mathrm{up}}}=0.1\)，得 \(\mu_{\mathrm{up}}=\ln10/\varepsilon\)。若 \(\varepsilon=0\)，观测恒为零，不能给出有限上限。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\ldots,X_n$ 的密度为
+设 $n\ge1$，$X_1,\ldots,X_n$ 独立同分布，其密度为
 \[
-f(x;\theta)=\frac1\theta,\qquad 0<x<\theta,
+f(x;\theta)=\frac{1}{\theta},\qquad 0<x\le\theta,
 \]
-其中 $\theta>0$。求 $\theta$ 的最大似然估计量，并判断它是否无偏；若有偏，给出一个无偏修正。
+其中 $\theta>0$，区间外密度为零。求 $\theta$ 的最大似然估计量，并判断它是否无偏；若有偏，给出一个无偏修正。
 \begin{solution}
 似然为
 \[
-L(\theta)=\theta^{-n}\mathbf1\{\theta\ge X_{(n)}\},
+L(\theta)=\theta^{-n}\mathbf{1}\{\theta\ge X_{(n)}\},
 \qquad X_{(n)}=\max_iX_i.
 \]
 在允许范围内 $\theta^{-n}$ 随 $\theta$ 增大而减小，所以
 \[
-\hat\theta_{\rm MLE}=X_{(n)}.
+\hat\theta_{\mathrm{MLE}}=X_{(n)}.
 \]
 最大次序统计量的分布函数为
 \[
-P(X_{(n)}\le x)=\left(\frac x\theta\right)^n,
-\qquad 0<x<\theta,
+P(X_{(n)}\le x)=\left(\frac{x}{\theta}\right)^n,
+\qquad 0<x\le\theta,
 \]
 密度为 $nx^{n-1}/\theta^n$，故
 \[
-\E[X_{(n)}]=\frac n{n+1}\theta.
+\E[X_{(n)}]=\int_0^\theta\frac{nx^n}{\theta^n}\dd x=\frac{n}{n+1}\theta.
 \]
-因此 MLE 有偏，无偏修正为
+因此极大似然估计有偏，无偏修正为
 \[
 \tilde\theta=\frac{n+1}{n}X_{(n)}.
 \]
-\ansmath{\hat\theta_{\rm MLE}=X_{(n)},\qquad \tilde\theta=\frac{n+1}{n}X_{(n)}\text{ 无偏}}
 \end{solution}
 \end{question}
 
 \begin{question}
-正态模型 $X_i\sim N(\mu,\sigma^2)$ 中，$\mu$ 未知，$\sigma^2$ 未知。试说明为什么
+独立正态样本模型 $X_i\sim \N(\mu,\sigma^2)$ 中，$\mu$ 未知，$\sigma^2>0$ 未知，且 $n\ge2$、$i=1,\ldots,n$。记 $\bar X=n^{-1}\sum_iX_i$。试说明为什么
 \[
-\bar X\quad\text{和}\quad S^2=\frac1{n-1}\sum_i(X_i-\bar X)^2
+\bar X\quad\text{和}\quad S^2=\frac{1}{n-1}\sum_i(X_i-\bar X)^2
 \]
 相互独立这一事实对构造 $t$ 置信区间是关键的。
 \begin{solution}
-有
+正态样本下，
 \[
-\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1),
-\qquad
-\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}.
+Z=\frac{\sqrt n(\bar X-\mu)}{\sigma},\qquad
+U=\frac{(n-1)S^2}{\sigma^2}
 \]
-要得到
+相互独立，分别服从 $\N(0,1)$ 与 $\chi^2_{n-1}$。因此
 \[
-T=\frac{\bar X-\mu}{S/\sqrt n}
-=\frac{Z}{\sqrt{U/(n-1)}}\sim t_{n-1},
+ T=\frac{\bar X-\mu}{S/\sqrt n}
+ =\frac{Z}{\sqrt{U/(n-1)}}\sim t_{n-1}.
 \]
-必须要求 $Z$ 与 $U$ 独立。正态样本中 $\bar X$ 与 $S^2$ 独立正是保证该比值服从 $t$ 分布的关键条件。
-\ansmath{T=\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}\text{ 依赖于 }\bar X\perp S^2}
+这个独立比值才是 $t$ 分布的定义。仅有两个边缘分布并不能确定比值的分布，也就不能保证用 $t$ 分位数构造的区间具有所称的覆盖率。
 \end{solution}
 \end{question}
 
 \begin{question}
-某模型有两个嵌套版本：$H_0$ 固定参数 $\theta=\theta_0$，$H_1$ 允许 $\theta$ 自由变化。在正则条件下，观测到 $-2\ln\lambda=5.99$。用 Wilks 定理给出近似 $p$ 值，并解释该数值与常见的 $95\%$ 双侧检验阈值的关系。
+某模型有两个嵌套版本：$H_0$ 固定参数 $\theta=\theta_0$，$H_1$ 允许 $\theta$ 自由变化。设 $\theta$ 为一个实参数，$\theta_0$ 是正则参数域的内部点，$\lambda=\sup_{H_0}L/\sup_{H_0\cup H_1}L$。大样本下观测到 $-2\ln\lambda=5.99$。用威尔克斯定理给出近似 $p$ 值，并解释该数值与常见的 $95\%$ 双侧检验阈值的关系。
 \begin{solution}
-两模型相差一个自由参数，因此 Wilks 定理给出
+两模型相差一个自由参数，故威尔克斯定理给出 $-2\ln\lambda\xrightarrow d\chi^2_1$。记 $\Phi$ 为标准正态累积分布函数，则
 \[
--2\ln\lambda\overset{a}{\sim}\chi^2_1.
+p=P(\chi^2_1\ge5.99)=2[1-\Phi(\sqrt{5.99})]\approx0.0143872.
 \]
-于是
-\[
-p=P(\chi^2_1\ge5.99).
-\]
-由于 $\chi^2_{0.95,1}\approx3.84$，$\chi^2_{0.95,2}\approx5.99$。所以若只相差一个参数，$5.99$ 已比 $95\%$ 阈值 $3.84$ 更极端；$5.99$ 是两个自由度情形常见的 $95\%$ 阈值。
-\ansmath{p=P(\chi^2_1\ge5.99),\qquad 5.99\text{ 对 }1\text{ 个自由度比 }95\%\text{ 阈值更强}}
+一个自由度的95\%临界值为 $3.84$，故在5\%水平下拒绝零假设；$5.99$ 约为两个自由度的95\%临界值。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\ldots,X_n\sim\Pois(\lambda)$，考虑估计 $g(\lambda)=\ee^{-\lambda}$，即零计数概率。用 Delta 方法给出 $g(\hat\lambda)$ 的渐近方差，其中 $\hat\lambda=\bar X$。
+设 $n\ge1$，$X_1,\ldots,X_n$ 独立同分布于 $\Pois(\lambda)$，$\lambda\ge0$，考虑估计 $g(\lambda)=\ee^{-\lambda}$，即零计数概率。用德尔塔方法给出 $g(\hat\lambda)$ 的渐近方差，其中 $\hat\lambda=\bar X$。
 \begin{solution}
-对泊松分布，
+对 $\lambda>0$，中心极限定理给出 $\sqrt n(\bar X-\lambda)\xrightarrow d\N(0,\lambda)$。因 $g'(\lambda)=-\ee^{-\lambda}$，德尔塔方法给出
 \[
-\sqrt n(\bar X-\lambda)\xrightarrow{d}N(0,\lambda).
+\sqrt n(\ee^{-\bar X}-\ee^{-\lambda})\xrightarrow d\N(0,\lambda\ee^{-2\lambda}),\qquad
+\Var(\ee^{-\bar X})\simeq\frac{\lambda\ee^{-2\lambda}}{n}.
 \]
-令 $g(\lambda)=\ee^{-\lambda}$，则
-\[
-g'(\lambda)=-\ee^{-\lambda}.
-\]
-Delta 方法给出
-\[
-\sqrt n\{\ee^{-\bar X}-\ee^{-\lambda}\}
-\xrightarrow{d}N(0,\lambda\ee^{-2\lambda}).
-\]
-因此
-\[
-\Var(\ee^{-\bar X})\approx\frac{\lambda\ee^{-2\lambda}}n,
-\]
-实际可用 plug-in 估计为 $\bar X\ee^{-2\bar X}/n$。
-\ansmath{\Var(\ee^{-\bar X})\approx\frac{\lambda\ee^{-2\lambda}}n}
+可用 $\bar X\ee^{-2\bar X}/n$ 估计该方差。若 $\lambda=0$，计数恒为零，估计量恒为1、方差为零，极限退化。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $m$ 个独立观测道的计数为 $n_i\sim\Pois(\nu_i(\theta))$。写出总对数似然，并推导 Pearson 卡方量在大样本下的形式
+设 $m\ge1$ 个独立观测道的计数为 $n_i\sim\Pois(\nu_i(\theta))$，其中均值函数 $\nu_i(\theta)\ge0$ 已知，参数 $\theta$ 待估计。写出总对数似然，并推导皮尔逊卡方量在大样本下的形式
 \[
-\chi_P^2=\sum_i\frac{(n_i-\nu_i(\hat\theta))^2}{\nu_i(\hat\theta)}.
+\chi_{\mathrm{P}}^2=\sum_i\frac{(n_i-\nu_i(\hat\theta))^2}{\nu_i(\hat\theta)}.
 \]
 说明其常用于拟合优度而不是直接作为精确似然。
 \begin{solution}
-泊松总似然为
+独立泊松模型的对数似然为
 \[
-L(\theta)=\prod_{i=1}^m\frac{\nu_i(\theta)^{n_i}\ee^{-\nu_i(\theta)}}{n_i!},
+\ell(\theta)=\sum_i[n_i\ln\nu_i(\theta)-\nu_i(\theta)-\ln(n_i!)].
 \]
-对数似然为
+以饱和模型 \(\nu_i=n_i\) 为参照，精确似然比偏差量为
 \[
-\ell(\theta)=\sum_i\{n_i\ln\nu_i(\theta)-\nu_i(\theta)-\ln(n_i!)\}.
+D=2\sum_i\left[n_i\ln\frac{n_i}{\nu_i}-(n_i-\nu_i)\right],
 \]
-当每个道的期望较大时，泊松分布可由正态近似
+对各 \(\nu_i>0\)，取 \(0\ln0=0\)。若 \(\nu_i=0=n_i\)，该道是确定性零计数，可移去；若 \(\nu_i=0<n_i\)，模型对数据给零概率，偏差量为无穷大，不能使用皮尔逊量的零分母。写 \(n_i=\nu_i+\delta_i\)，在 \(|\delta_i|/\nu_i\ll1\) 下展开，
 \[
-n_i\approx N(\nu_i,\nu_i)
+2\left[(\nu_i+\delta_i)\ln(1+\delta_i/\nu_i)-\delta_i\right]
+=\frac{\delta_i^2}{\nu_i}+O\left(\frac{|\delta_i|^3}{\nu_i^2}\right).
 \]
-替代。于是负二倍近似对数似然差具有加权平方残差形式
-\[
-\sum_i\frac{(n_i-\nu_i)^2}{\nu_i},
-\]
-在参数由数据拟合后得到 Pearson 卡方量。它是大样本近似的拟合优度统计量；精确推断通常应从原始泊松似然或似然比出发。
-\ansmath{\ell(\theta)=\sum_i\{n_i\ln\nu_i(\theta)-\nu_i(\theta)-\ln(n_i!)\},\quad
-\chi_P^2=\sum_i\frac{(n_i-\nu_i(\hat\theta))^2}{\nu_i(\hat\theta)}}
+因此在拟合值处 \(D\simeq\chi_{\mathrm{P}}^2=\sum_i[n_i-\nu_i(\hat\theta)]^2/\nu_i(\hat\theta)\)。皮尔逊量是大计数、相对残差较小时的拟合优度近似，精确似然仍为原泊松乘积。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X,Y$ 是两个独立测量量，$\hat z=X+Y$ 用来估计 $z=x+y$。后来发现两者有共同校准误差，导致 $\cov(X,Y)=c>0$，但边际方差 $\Var(X)=\sigma_X^2$、$\Var(Y)=\sigma_Y^2$ 不变。原来按独立性给出的不确定度偏大还是偏小？正确方差是多少？
+设 $X,Y$ 分别是 $x,y$ 的无偏测量，最初把两者的误差视为独立，$\hat z=X+Y$ 用来估计 $z=x+y$。后来发现两者有共同校准误差，导致 $\Cov(X,Y)=c>0$，但边际方差 $\Var(X)=\sigma_X^2$、$\Var(Y)=\sigma_Y^2$ 不变。原来按独立性给出的不确定度偏大还是偏小？正确方差是多少？
 \begin{solution}
-独立时会给出
-\[
-\Var(X+Y)=\sigma_X^2+\sigma_Y^2.
-\]
-若存在正协方差 $c>0$，正确方差为
-\[
-\Var(X+Y)=\sigma_X^2+\sigma_Y^2+2c.
-\]
-因此原来忽略正相关会低估不确定度。
-\ansmath{\Var(X+Y)=\sigma_X^2+\sigma_Y^2+2c,\qquad \text{忽略正相关会偏小}}
+正确方差为 \(\Var(X+Y)=\sigma_X^2+\sigma_Y^2+2c\)。因 \(c>0\)，原来按独立性计算会低估方差和标准不确定度。
 \end{solution}
 \end{question}
 
 \begin{question}
-一个测量结果写为
+某无量纲量的测量结果写为
 \[
-x=100.0\pm3.0_{\rm stat}\pm4.0_{\rm syst}.
+x=100.0\pm3.0_{\mathrm{stat}}\pm4.0_{\mathrm{sys}}.
 \]
-若统计和系统不确定度相互独立，求总不确定度。若另一个实验使用相同外部输入导致系统误差与该结果完全相关，合并两个实验时是否可以简单把每个实验的总误差当作独立误差使用？
+以上不确定度均为标准差。若统计和系统误差相互独立，求总不确定度。若另一个实验使用相同外部输入导致系统误差与该结果完全正相关，合并两个实验时是否可以简单把每个实验的总误差当作独立误差使用？
 \begin{solution}
-单个结果中统计和系统误差独立时，总方差相加：
-\[
-\sigma_{\rm tot}=\sqrt{3.0^2+4.0^2}=5.0.
-\]
-但若两个实验的系统误差由相同外部输入造成，则实验间系统误差相关。合并时不能简单把每个实验的总误差当作独立误差；应构造含协方差项的协方差矩阵，并用广义最小二乘合并。
-\ansmath{\sigma_{\rm tot}=5.0,\qquad \text{合并时不能把总误差简单视为相互独立}}
+单次结果的总标准不确定度为 \(\sqrt{3^2+4^2}=5.0\)。合并实验时须保留共同外部输入引起的协方差；系统误差完全正相关时，协方差项为两实验系统标准差之积。应由完整协方差矩阵求平均，不能把两个总误差视为独立。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\ldots,X_n$ 来自均匀分布 $U(0,\theta)$。矩估计给出 $\hat\theta_{\rm MOM}=2\bar X$，MLE 给出 $\hat\theta_{\rm MLE}=X_{(n)}$。比较二者是否无偏，并给出二者的大样本一致性。
+设 $n\ge1$，$X_1,\ldots,X_n$ 独立同分布于均匀分布 $U(0,\theta)$，其中 $\theta>0$，密度在 $0<x\le\theta$ 上取 $1/\theta$。矩估计给出 $\hat\theta_{\mathrm{MOM}}=2\bar X$，极大似然估计给出 $\hat\theta_{\mathrm{MLE}}=X_{(n)}$。比较二者是否无偏，并给出二者的大样本一致性。
 \begin{solution}
 因为 $\E(X_i)=\theta/2$，故
 \[
 \E(2\bar X)=\theta,
 \]
-矩估计无偏。MLE 满足
+矩估计无偏。最大值在 $0<u<\theta$ 上满足 $P(X_{(n)}\le u)=(u/\theta)^n$，对其求导后积分得
 \[
-\E(X_{(n)})=\frac n{n+1}\theta,
+\E[X_{(n)}]=\int_0^\theta u\frac{nu^{n-1}}{\theta^n}\dd u=\frac{n}{n+1}\theta.
 \]
-所以有限样本下有偏。二者都一致：由大数定律，$2\bar X\to\theta$；又
+因此极大似然估计在有限样本下有偏。二者都一致：由大数定律，$2\bar X\to\theta$；又
 \[
-P(X_{(n)}\le\theta-\varepsilon)=\left(1-\frac\varepsilon\theta\right)^n\to0,
+P(X_{(n)}\le\theta-\varepsilon)=\left(1-\frac{\varepsilon}{\theta}\right)^n\to0,
 \]
-故 $X_{(n)}\to\theta$ 依概率成立。
-\ansmath{2\bar X\text{ 无偏且一致};\quad X_{(n)}\text{ 有偏但一致}}
+故 $X_{(n)}\to\theta$ 依概率成立。上述尾概率式针对 \(0<\varepsilon<\theta\)；\(\varepsilon\ge\theta\) 时该概率为零。
+\end{solution}
+\end{question}
+
+\begin{question}
+两批独立实验各取得固定数目 $N_1,N_2$ 的事例，每个事例恰落入三个互斥道之一。第 $i$ 批、第 $j$ 道的计数为 $n_{ij}$，其中 $i=1,2$、$j=1,2,3$、$\sum_jn_{ij}=N_i$。检验两批实验的道概率是否相同：零假设为共有概率 $p_j\ge0$、$\sum_jp_j=1$，备择为两批各有自己的道概率。观测表为
+\[
+ (n_{ij})=\begin{pmatrix}12&18&30\\25&15&20\end{pmatrix},
+ \qquad N_1=N_2=60.
+\]
+\begin{enumerate}
+\item 求零假设和备择下的最大似然估计，并推导似然比偏差量。
+\item 说明大样本卡方近似的条件和自由度，计算本表的近似 $p$ 值，判断是否在 $5\%$ 水平下拒绝零假设。
+\item 条件于三个道的总数，推导不含未知 $p_j$ 的精确条件分布。以不小于观测偏差量为尾部，写出精确 $p$ 值的有限求和；实际枚举计算，并与第 (b) 问比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $m_j=n_{1j}+n_{2j}$、$N=N_1+N_2$。零假设似然中含参数的部分为 $\prod_jp_j^{m_j}$；乘子方程 $m_j/p_j=\lambda$ 及概率和约束给出 $\hat p_j=m_j/N$。观测总数为零的道取 $\hat p_j=0$。
+备择下逐行得到 $\hat p_{ij}=n_{ij}/N_i$。于是
+\[
+ G=2\sum_{i=1}^2\sum_{j=1}^3
+ n_{ij}\ln\frac{n_{ij}}{N_i m_j/N},
+\]
+其中 $0\ln0=0$，整列为零时该列不贡献任何项。本表的零假设每行期望为 $(18.5,16.5,25)$。
+\item 若真 $p_j>0$、两批样本量均增大且 $N_i/N$ 不趋于零，各行标准化计数在概率和为一的二维切空间内渐近正态。两行合计有四个独立正态方向；拟合共同的两个概率参数投影掉其中两个方向。对数似然的二阶展开是剩余两个标准正态分量的平方和，故 $G$ 渐近服从 $\chi^2_2$。观测值为
+\[
+ G=6.953172,
+ \qquad p_{\mathrm{asym}}=P(\chi^2_2\ge G)
+ =\ee^{-G/2}=0.0309128.
+\]
+该近似在 $5\%$ 水平下拒绝两批概率相同的假设。稀疏或边界概率下不能直接沿用此近似及固定自由度。
+\item 给定列总数 $m=(37,33,50)$ 后，第一行计数 $h=(h_1,h_2,h_3)$ 满足 $0\le h_j\le m_j$、$\sum_jh_j=N_1=60$。把原联合多项概率除以列总数的多项概率，公共因子 $\prod_jp_j^{m_j}$ 消去，得到
+\[
+ P(h\mid m)=\frac{\prod_{j=1}^3\binom{m_j}{h_j}}{\binom{N}{N_1}}.
+\]
+令 $G(h)$ 为两行取 $h$ 与 $m-h$ 时的偏差量，$G_{\mathrm{obs}}$ 为观测表的未舍入值，则
+\[
+ p_{\mathrm{exact}}=
+ \sum_{\substack{0\le h_j\le m_j,\ \sum_jh_j=60\\
+ G(h)\ge G_{\mathrm{obs}}}}
+ \frac{\binom{37}{h_1}\binom{33}{h_2}\binom{50}{h_3}}{\binom{120}{60}}.
+\]
+逐一取 $h_1=0,\ldots,37$、$h_2=0,\ldots,33$，只保留 $h_3=60-h_1-h_2\in[0,50]$，共有 $1182$ 张可行表。用组合数计算权重，并以整数乘积 $\prod_jh_j^{h_j}(m_j-h_j)^{m_j-h_j}$ 比较尾部（约定 $0^0=1$），可避免临界相等时的舍入误差。全部表的概率和为一，尾部1062张表的概率和为
+$p_{\mathrm{exact}}=0.0345415$，仍在 $5\%$ 水平下拒绝零假设。精确条件检验不依赖道概率，但因样本空间离散，其可实现的显著性水平通常是离散的。
+\end{enumerate}
 \end{solution}
 \end{question}

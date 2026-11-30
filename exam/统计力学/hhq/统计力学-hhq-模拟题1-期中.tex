@@ -1,0 +1,226 @@
+\heading{统计力学-hhq-模拟题1-期中}
+
+\begin{question}
+\begin{enumerate}
+\item 简单可压缩系统满足 $\dd S=T^{-1}\dd U+(p/T)\dd V$。写出它为状态函数全微分的局部相容条件，并说明条件适用的光滑性与区域要求。
+\item 两个物体只有热交换，总内能固定，平衡温度为 $T>0$，总热容分别为 $C_1,C_2>0$。直接展开总熵至二阶，判断平衡的局部稳定性。
+\item $N$ 个经典理想气体粒子在隔热刚性容器内由体积 $V_1$ 向真空自由膨胀到 $V_2>V_1$。求内能、温度和熵的变化，并解释为何可用可逆路径计算熵差。
+\item 正则系综中把所有能级 $E_i$ 同时改为 $E_i+E_*$，其中 $E_*$ 为与温度、体积无关的常数。求配分函数、态概率、内能、熵和热容的变化。
+\item 单组分均匀相的 $G(T,p,N)$ 对 $N$ 为一次齐次函数。由化学势 $\mu=(\partial G/\partial N)_{T,p}$ 推出 $G=\mu N$。
+\item 同温同压两相之间可交换粒子，总粒子数固定。以吉布斯自由能极小为条件，导出两相化学势相等。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $S$ 二阶连续可微的区域，混合偏导相等要求
+\[
+\left.\frac{\partial(1/T)}{\partial V}\right|_U
+=\left.\frac{\partial(p/T)}{\partial U}\right|_V.
+\]
+对给定的一次微分形式，系数连续可微且此式成立时可局部积分；在单连通区域还可推出任意两条同端点路径积分相同。
+\item 令第一物体内能增加 $\delta U$，第二物体减少同样的量。由 $\partial_U S=1/T$、$\partial_U^2S=-1/(T^2C)$，
+\[
+\Delta S_{\mathrm{tot}}
+=-\frac{(\delta U)^2}{2T^2}\left(\frac{1}{C_1}+\frac{1}{C_2}\right)+O((\delta U)^3).
+\]
+一次项因同温抵消，二次项严格为负，故小热量扰动降低总熵。
+\item 对整个刚性绝热容器，热量与外功均为零，故 $\Delta U=0$。理想气体内能只依赖温度且热容为正，所以 $T_2=T_1$。取连接相同初末平衡态的等温可逆膨胀，$\delta Q_{\mathrm{rev}}=N\kB T\dd V/V$，于是
+\[
+\Delta S=N\kB \ln(V_2/V_1)>0.
+\]
+熵是状态函数，计算用的可逆路径不要求是实际过程。
+\item 令 $\beta=(\kB T)^{-1}$、$Z=\sum_i\ee^{-\beta E_i}$。新配分函数 $Z'=\ee^{-\beta E_*}Z$，新概率 $\ee^{-\beta(E_i+E_*)}/Z'$ 等于原概率。因此 $U'=U+E_*$、$F'=F+E_*$，而 $S'=(U'-F')/T=S$、$C_V'=C_V$。
+\item 齐次性为 $G(T,p,\lambda N)=\lambda G(T,p,N)$。对 $\lambda$ 求导并令 $\lambda=1$，得到 $N\partial_NG=G$，即 $G=\mu N$。
+\item 令 $\delta N$ 从相一转移到相二，$\delta G=(\mu_2-\mu_1)\delta N$。转移可沿任一方向，平衡的一阶变化必须为零，所以 $\mu_1=\mu_2$；二阶变化非负才是稳定平衡。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{14\baselineskip}
+\begin{question}
+一根弹性丝的长度为 $L>0$、温度为 $T>0$，张力为
+\[
+\tau=bT\left(\frac{L}{L_0}-\frac{L_0^2}{L^2}\right),
+\]
+其中 $L_0>0$ 为不随温度变化的参考长度，$b>0$ 的单位为 $\mathrm{N\,K^{-1}}$。基本关系为 $\dd U=T\dd S+\tau\dd L$，固定长度的总热容为常数 $C_L=C>0$。参考态 $(T_0,L_0)$ 的内能和熵为 $U_0,S_0$。
+\begin{enumerate}
+\item 从自由能的混合偏导导出 $(\partial U/\partial L)_T$，求 $U(T,L)$。
+\item 求 $S(T,L)$，积分中不得留下未求出的长度函数。
+\item 从参考态可逆绝热拉伸到 $L_1>L_0$，求末温及外界所作的功。
+\item 求等温切线刚度 $K_T=(\partial\tau/\partial L)_T$ 和绝热切线刚度 $K_S=(\partial\tau/\partial L)_S$，比较它们并判断局部稳定性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $F=U-TS$，则 $\dd F=-S\dd T+\tau\dd L$，故 $S_L|_T=-\tau_T|_L$。代入内能微分给出
+\[
+\left(\frac{\partial U}{\partial L}\right)_T
+=\tau-T\left(\frac{\partial\tau}{\partial T}\right)_L=0.
+\]
+再由 $U_T|_L=C$，得到 $U=U_0+C(T-T_0)$。
+\item 定义长度函数
+\[
+\Phi(L)=\frac{L^2}{2L_0}+\frac{L_0^2}{L}-\frac{3L_0}{2},
+\qquad \Phi'(L)=\frac{L}{L_0}-\frac{L_0^2}{L^2}.
+\]
+其中 $\Phi(L_0)=0$。于是 $\dd S=C\dd T/T-b\Phi'(L)\dd L$，积分得
+\[
+S=S_0+C\ln(T/T_0)-b\Phi(L).
+\]
+\item 熵不变给出 $T_1=T_0\exp[b\Phi(L_1)/C]$。由于 $L_1>L_0$ 时 $\Phi'>0$，末温上升。无热交换时外功等于内能增加，故
+\[
+W_{\mathrm{on}}=C(T_1-T_0)=CT_0\{\exp[b\Phi(L_1)/C]-1\}.
+\]
+\item 等温刚度为 $K_T=bT[L_0^{-1}+2L_0^2/L^3]>0$。由等熵微分，$T_L|_S=bT\Phi'(L)/C$，所以
+\[
+K_S=K_T+\tau_T|_L\,T_L|_S
+=K_T+\frac{b^2T}{C}[\Phi'(L)]^2\ge K_T>0.
+\]
+定长热稳定性由 $C>0$ 保证，两种机械约束下的微小伸长均有正回复刚度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个有限热体的总热容为 $C(T)=\alpha T^2$，$\alpha>0$ 的单位为 $\mathrm{J\,K^{-3}}$。它从初温 $T_h$ 冷却到温度为 $T_c$ 的无限大热库，$0<T_c<T_h$。体积固定，没有体积功；可使用循环热机向外输出轴功。
+\begin{enumerate}
+\item 求热体的内能和熵的变化。
+\item 从总熵不减少推出最大可输出功，说明实现等号的过程。
+\item 若直接热接触而不使用热机，求总熵产生，证明它严格为正。
+\item 取 $T_h=2T_c$，求最大功与热体放热量之比；再求 $T_h=T_c+\Delta T$、$0<\Delta T\ll T_c$ 时最大功的首个非零项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记热体放出的正热量为 $Q_h=-\Delta U$，由 $\dd U=C\dd T$、$\dd S=C\dd T/T$ 得
+\[
+Q_h=\frac{\alpha}{3}(T_h^3-T_c^3),\qquad
+\Delta S=-\frac{\alpha}{2}(T_h^2-T_c^2).
+\]
+\item 记热库吸收热量为 $Q_c$。热机循环后没有净状态变化，能量守恒给出 $W=Q_h-Q_c$，总熵不等式给出 $Q_c/T_c+\Delta S\ge0$。因此
+\[
+W\le W_{\max}=\frac{\alpha}{3}(T_h^3-T_c^3)
+-\frac{\alpha T_c}{2}(T_h^2-T_c^2).
+\]
+使热机在每一瞬间都可逆地运行于热体当前温度 $T$ 与 $T_c$ 之间，微小输出功为 $\alpha T^2(1-T_c/T)(-\dd T)$，积分即达上界。
+\item 直接接触时 $Q_c=Q_h$，所以
+\[
+S_{\mathrm{gen}}=\frac{Q_h}{T_c}+\Delta S
+=\frac{\alpha T_c^2}{6}(r-1)^2(2r+1)>0,
+\qquad r=T_h/T_c>1.
+\]
+
+\item 当 $r=2$ 时 $Q_h=7\alpha T_c^3/3$，$W_{\max}=5\alpha T_c^3/6$，比值为 $5/14=0.357$。令 $\delta=\Delta T/T_c$，同一精确式给出
+\[
+W_{\max}=\alpha T_c^3\left(\frac{\delta^2}{2}+\frac{\delta^3}{3}\right)
+=\frac{\alpha T_c}{2}(\Delta T)^2+O\!\left(\alpha(\Delta T)^3\right).
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的 $N\gg1$ 个不可分辨经典理想粒子处于截面积 $A$、高度 $L$ 的竖直柱内。底面为 $z=0$、顶面为 $z=L$，各壁反射粒子；重力势为 $mgz$，$g>0$，温度为 $T>0$。设全柱均处于经典稀薄区域。定义 $\beta=1/(\kB T)$、$\lambda_T=h/\sqrt{2\pi m \kB T}$。
+\begin{enumerate}
+\item 从相空间积分求单粒子和 $N$ 粒子正则配分函数。
+\item 求数密度 $n(z)$、上下底面压强，并验证竖直方向的力平衡。
+\item 求内能 $U$、平均高度 $\langle z\rangle$ 及定容热容 $C_V$，其中定容指 $A,L$ 固定。
+\item 分别讨论 $y=mgL/(\kB T)\ll1$、$y\gg1$ 的热容与平均高度，解释势能自由度的变化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\mathbf{p}$ 为动量。每个高斯动量积分为 $\sqrt{2\pi m/\beta}$，故
+\[
+q_1=\frac{A}{h^3}\int_{\mathbb{R}^3}\ee^{-\beta p^2/(2m)}\dd^3p
+\int_0^L\ee^{-\beta mgz}\dd z
+=\frac{A}{\lambda_T^3}\frac{1-\ee^{-\beta mgL}}{\beta mg},\qquad
+Z_N=\frac{q_1^N}{N!}.
+\]
+\item 归一化条件 $A\int_0^L n(z)\dd z=N$ 给出
+\[
+n(z)=\frac{N\beta mg}{A(1-\ee^{-y})}\ee^{-\beta mgz},\qquad
+p(0)=\frac{Nmg}{A(1-\ee^{-y})},\quad p(L)=p(0)\ee^{-y}.
+\]
+局部理想气体关系为 $p(z)=n(z)\kB T$，所以 $\dd p/\dd z=-mgn(z)$，且 $A[p(0)-p(L)]=Nmg$。
+\item 对 $\ln Z_N$ 求 $-\partial_\beta$，或分别平均动能与势能，得
+\[
+\langle z\rangle=\frac{1}{\beta mg}-\frac{L}{\ee^y-1},\qquad
+U=N\kB T\left(\frac{5}{2}-\frac{y}{\ee^y-1}\right).
+\]
+固定 $L$ 时 $\partial_Ty=-y/T$，故
+\[
+C_V=N\kB \left[\frac{5}{2}-\frac{y^2\ee^y}{(\ee^y-1)^2}\right].
+\]
+\item 当 $y\ll1$，$1/(\ee^y-1)=y^{-1}-1/2+y/12+O(y^3)$，所以 $\langle z\rangle=L/2-yL/12+O(Ly^3)$、$C_V\to3N\kB/2$。均匀分布的平均重力势能在主阶为 $NmgL/2$，不随温度变化。当 $y\gg1$，上壁影响指数小，$\langle z\rangle\simeq \kB T/(mg)$，平均势能为 $N\kB T$，故 $C_V\to5N\kB/2$。两个极限均须同时维持局部经典稀薄条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+总粒子数为 $N\gg1$ 的质量为 $m>0$ 的经典单原子理想气体位于两个可自由交换粒子的等体积小室中，每室体积为 $V/2$。两室温度同为 $T>0$；左室单粒子势能为零，右室为可调常数 $\Delta\ge0$，室内动能均为 $p^2/(2m)$。粒子不可分辨，忽略室间连接通道的体积。令 $N_R$ 为右室粒子数、$\beta=1/(\kB T)$、$\lambda_T=h/\sqrt{2\pi m \kB T}$。
+\begin{enumerate}
+\item 从对 $N_R$ 的求和建立正则配分函数。
+\item 求 $N_R$ 的完整概率分布、均值与方差。
+\item 在 $\Delta$ 固定时求总内能和热容，解释附加热容的来源。
+\item 从 $\Delta=0$ 开始，等温可逆地提高右室势能到 $\Delta_f$，求外界所作的功，讨论 $\Delta_f\to\infty$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两室单粒子配分函数分别为 $q_L=V/(2\lambda_T^3)$、$q_R=q_L\ee^{-\beta\Delta}$。固定 $N_R=j$ 的权重为 $q_L^{N-j}q_R^j/[(N-j)!j!]$，故
+\[
+Z_N=\sum_{j=0}^N\frac{q_L^{N-j}q_R^j}{(N-j)!j!}
+=\frac{(q_L+q_R)^N}{N!}.
+\]
+\item 令 $w=q_R/(q_L+q_R)=1/(1+\ee^{\beta\Delta})$，则
+\[
+\Pr(N_R=j)=\binom Nj w^j(1-w)^{N-j}.
+\]
+概率母函数为 $\langle t^{N_R}\rangle=(1-w+wt)^N$。在 $t=1$ 求一、二阶导数，得 $\langle N_R\rangle=Nw$、$\Var N_R=Nw(1-w)$。
+\item 每粒子平均动能为 $3\kB T/2$，故 $U=3N\kB T/2+N\Delta w$。记 $x=\beta\Delta$，$\partial_Tw=xw(1-w)/T$，因此
+\[
+C_V=N\kB \left[\frac{3}{2}+x^2w(1-w)\right].
+\]
+附加项来自升温时向右室转移所增加的势能，等于 $\Delta^2\Var N_R/(\kB T^2)$。
+\item 提高势能的广义力为 $\langle N_R\rangle$，于是
+\[
+W_{\mathrm{on}}=N\int_0^{\Delta_f}\frac{\dd\Delta}{1+\ee^{\beta\Delta}}
+=N\kB T\ln\frac{2}{1+\ee^{-\beta\Delta_f}}.
+\]
+当 $\Delta_f\to\infty$ 时全部粒子排到左半室，功趋于 $N\kB T\ln2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{36\baselineskip}\fi
+\begin{question}
+三维经典稀薄气体的粒子数、体积、温度分别为 $N,V,T$，数密度 $n=N/V$。成对势为 $u(r)=\epsilon\ee^{-r^2/a^2}$，$\epsilon>0$ 为能量尺度，$a>0$ 为长度，$r$ 为粒子间距。令 $x=\epsilon/(\kB T)\ll1$，并要求 $na^3\ll1$；保留第二维里项及 $x^2$ 项。
+\begin{enumerate}
+\item 从迈耶函数 $f(r)=\ee^{-u(r)/(\kB T)}-1$ 求第二维里系数 $B_2=-\tfrac{1}{2}\int f(r)\dd^3r$。
+\item 由压强求相互作用自由能 $F_{\mathrm{ex}}$，取 $n\to0$ 时每粒子修正趋零，再求内能修正。
+\item 求等温压缩系数 $\kappa_T=-V^{-1}(\partial V/\partial p)_{T,N}$ 的首阶密度修正和热容修正。
+\item 求最低密度阶的径向对关联函数 $g_2(r)$；比较 $r=0$ 和 $r\to\infty$，并说明本题的维里与高温两个截断条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 展开 $f=-x\ee^{-r^2/a^2}+x^2\ee^{-2r^2/a^2}/2+O(x^3\ee^{-3r^2/a^2})$。令 $\mathbf{s}=\sqrt j\mathbf{r}/a$，雅可比为 $a^3/j^{3/2}$，三个高斯积分给出
+\[
+\int_{\mathbb{R}^3}\ee^{-jr^2/a^2}\dd^3r=\frac{\pi^{3/2}a^3}{j^{3/2}}.
+\]
+因此，记 $B_*=\pi^{3/2}a^3$，有
+\[
+B_2=B_*\left(\frac{x}{2}-\frac{x^2}{2^{7/2}}+O(x^3)\right).
+\]
+\item 由 $p=n\kB T(1+nB_2+\cdots)$ 和 $p=-F_V|_{T,N}$，积分得第二维里精度的 $F_{\mathrm{ex}}=N\kB TnB_2$。因而
+\[
+U_{\mathrm{ex}}=-N\kB nT^2\frac{\dd B_2}{\dd T}
+=NB_*n\left(\frac{\epsilon}{2}-\frac{\epsilon^2}{2^{5/2}\kB T}\right)
++O(N\kB Tna^3x^3).
+\]
+\item 固定 $T$ 时 $\partial_np=\kB T(1+2nB_2)$，所以
+\[
+\kappa_T=\frac{1}{n\kB T}[1-2nB_2+O((na^3)^2)],\qquad
+C_{V,\mathrm{ex}}=N\kB B_*n\frac{x^2}{2^{5/2}}+O(N\kB na^3x^3).
+\]
+在保留精度内排斥作用使压缩率下降、热容增加。
+\item 对两个固定位置的粒子，最低密度阶没有第三粒子的条件作用，故 $g_2(r)=\exp[-x\ee^{-r^2/a^2}]+O(na^3)$。于是 $g_2(0)\simeq\ee^{-x}<1$、$g_2(\infty)=1$。$na^3\ll1$ 控制多粒子集团的截断，$x\ll1$ 控制势的高温展开；两者不可相互替代。
+\end{enumerate}
+\end{solution}
+\end{question}

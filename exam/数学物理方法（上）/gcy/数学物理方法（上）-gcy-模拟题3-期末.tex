@@ -1,0 +1,129 @@
+\heading{数学物理方法（上）-gcy-模拟题3-期末}
+
+\begin{question}
+定义参数积分 $J(s)=\int_0^\infty x^{s-1}(1+x^2)^{-1}\dd x$，实参数 $s$ 满足 $0<s<2$。
+\begin{enumerate}
+\item 用 $t=x^2$ 和钥匙孔围道推导 $J(s)$，说明参数范围来自哪两个端点。
+\item 计算 $\int_0^\infty\ln x/(1+x^2)\dd x$ 与 $\int_0^\infty(\ln x)^2/(1+x^2)\dd x$。
+\item 证明 $J(s)=J(2-s)$，并由该对称性判断 $J$ 在 $(0,2)$ 的极小点；说明严格性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 原点要求 $s>0$，无穷远要求 $s<2$。令 $t=x^2$，$\dd x=\dd t/(2\sqrt t)$，得 $J(s)=\tfrac{1}{2}\int_0^\infty t^{s/2-1}(1+t)^{-1}\dd t$。取 $0<\arg z<2\pi$，钥匙孔围道两岸相差因子 $\ee^{\pi\ii s}$，圆弧分别按 $\epsilon^{s/2}$、$R^{s/2-1}$ 消失；极点 $-1$ 的留数为 $\ee^{\ii\pi(s/2-1)}$。解得
+\[J(s)=\frac{\pi}{2}\csc\frac{\pi s}{2}.\]
+\item 任意紧子区间内，乘一阶或二阶 $\ln x$ 后仍可由端点可积幂函数控制，故允许两次求导。在 $s=1$，所求积分分别为
+\[J'(1)=0,\qquad J''(1)=\frac{\pi^3}{8}.\]
+\item 倒数替换 $x=1/t$ 给出 $J(s)=J(2-s)$。此外
+\[J''(s)=\int_0^\infty\frac{x^{s-1}(\ln x)^2}{1+x^2}\dd x>0,\]
+因为被积函数除 $x=1$ 外严格为正。故 $J$ 严格凸，对称中心 $s=1$ 是唯一极小点，极小值为 $\pi/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对 $R>0$ 定义 $K_R(x)=[1-\cos(Rx)]/(\pi R x^2)$（$x\ne0$），在原点以连续极限补值。Fourier 约定为 $\widehat K(k)=\int K(x)\ee^{-\ii kx}\dd x$。
+\begin{enumerate}
+\item 求原点补值，并由两个有限区间积分的乘积推出 $K_R$ 的 Fourier 变换。
+\item 证明 $K_R\ge0$、$\int K_R=1$，并估计任意固定 $\delta>0$ 之外的尾积分。
+\item 对任意有界连续函数 $\varphi$，证明 $\int K_R(x)\varphi(x)\dd x\to\varphi(0)$（$R\to\infty$），解释它表示的分布极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $1-\cos(Rx)=R^2x^2/2+O(x^4)$，故 $K_R(0)=R/(2\pi)$。注意
+\[K_R(x)=\frac{1}{2\pi R}\left|\int_{-R/2}^{R/2}\ee^{\ii ux}\dd u\right|^2
+=\frac{1}{2\pi}\int_{-R}^{R}\left(1-\frac{|k|}{R}\right)\ee^{\ii kx}\dd k.\]
+最后一步将双重积分按差 $k=u-v$ 合并，交集区间长度为 $R-|k|$。因此 $\widehat K_R(k)=(1-|k|/R)$ 在 $|k|<R$，其余为零。
+\item 非负性由 $1-\cos(Rx)\ge0$ 立即给出。上一问的变换在零点取值为 $1$，故积分归一化为 $1$。尾部用 $1-\cos\le2$ 得
+\[\int_{|x|\ge\delta}K_R(x)\dd x\le\frac{2}{\pi R}\int_{|x|\ge\delta}\frac{\dd x}{x^2}=\frac{4}{\pi R\delta}.\]
+\item 给定 $\epsilon>0$，由原点连续性选 $\delta>0$ 使 $|\varphi(x)-\varphi(0)|<\epsilon$ 对 $|x|<\delta$ 成立。令 $M=\sup|\varphi|$，则
+\[\left|\int K_R\varphi-\varphi(0)\right|\le\epsilon+2M\frac{4}{\pi R\delta}.\]
+先令 $R\to\infty$，再令 $\epsilon\to0$，得所求结论；尤其对任意光滑紧支集测试函数成立，所以 $K_R\to\delta$ 为分布收敛，而不是原点处的逐点有限极限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对无量纲时间 $t\ge0$，求连续函数 $f(t)$ 满足
+\[f(t)+\omega^2\int_0^t(t-\tau)f(\tau)\dd\tau=\ee^{-at},\qquad a\ge0,\quad\omega\ge0.\]
+\begin{enumerate}
+\item 将方程化为初值问题，写出从积分方程继承的两个初始条件。
+\item 用单边 Laplace 变换求 $f$，分别处理 $a=\omega=0$ 与其余参数。
+\item 给出 $a=0$、$\omega=0$ 的退化结果，并证明所得解的唯一性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在连续函数假设下，积分项可求导两次，依次为 $\int_0^tf(\tau)\dd\tau$ 和 $f(t)$。因此
+\[f''+\omega^2f=a^2\ee^{-at},\qquad f(0)=1,\quad f'(0)=-a.\]
+反过来将此微分方程积分两次并使用两个初值即可恢复原积分方程，故二者等价。
+\item 记 $F(p)=\int_0^\infty f(t)\ee^{-pt}\dd t$，取实部足够大的 $p$。卷积核 $t$ 的变换为 $p^{-2}$，故
+\[F(p)=\frac{p^2}{(p^2+\omega^2)(p+a)}.
+\]
+当 $a^2+\omega^2>0$ 时，部分分式为
+\[F=\frac{a^2}{a^2+\omega^2}\frac{1}{p+a}
++\frac{\omega^2p-a\omega^2}{(a^2+\omega^2)(p^2+\omega^2)}.\]
+因此
+\[f(t)=\frac{a^2\ee^{-at}+\omega^2\cos\omega t-a\omega\sin\omega t}{a^2+\omega^2}.\]
+若 $a=\omega=0$，原积分方程给出 $f=1$。
+\item $a=0,\omega>0$ 时 $f=\cos\omega t$；$\omega=0,a>0$ 时 $f=\ee^{-at}$，均与原方程相符。任意两解之差满足 $h''+\omega^2h=0$、$h(0)=h'(0)=0$，其正弦余弦系数均为零；$\omega=0$ 时仿射解的两系数也为零。因此全部参数下解唯一。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+线密度 $u(x,t)$ 在整条实线上满足
+\[
+u_t+v u_x=D u_{xx}-\kappa u,\qquad x\in\mathbb{R},\quad t>0,
+\]
+初值为
+\[
+u(x,0)=\frac{M}{\sqrt{2\pi}\sigma}\exp\!\left[-\frac{x^2}{2\sigma^2}\right],
+\]
+且两端衰减。$M>0$ 为初始总粒子数，$\sigma>0$ 为初始宽度；$v$ 为常速度，$D\ge0$ 为扩散系数，$\kappa\ge0$ 为损失率。
+\begin{enumerate}
+\item 对 $x$ 作 Fourier 变换 $\widehat u(k,t)=\int u(x,t)\ee^{-\ii kx}\dd x$，求其时间演化。
+\item 完成逆变换，给出密度的显式表达式，并定义所有随时间变化的宽度参数。
+\item 计算总粒子数、归一化后的位置均值和方差，讨论 $D=0$ 与 $\kappa=0$ 的情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 边界衰减使分部积分的边界项为零，于是 $u_x$、$u_{xx}$ 分别变为 $\ii k\widehat u$、$-k^2\widehat u$。初始高斯变换为 $M\ee^{-\sigma^2k^2/2}$，因此
+\[\partial_t\widehat u=-(Dk^2+\ii vk+\kappa)\widehat u,\qquad
+\widehat u=M\ee^{-\kappa t}\ee^{-(\sigma^2/2+Dt)k^2-\ii kvt}.\]
+\item 定义方差尺度 $s^2(t)=\sigma^2+2Dt>0$。配方得
+\[
+-\frac{s^2k^2}{2}+\ii k(x-vt)
+=-\frac{s^2}{2}\left(k-\frac{\ii(x-vt)}{s^2}\right)^2-\frac{(x-vt)^2}{2s^2}.
+\]
+被积函数为整函数，高斯衰减使平移矩形两侧积分消失，故可平移积分线并用实高斯积分，得到
+\[u(x,t)=\frac{M\ee^{-\kappa t}}{2\pi}\int_{\mathbb{R}}\exp[-s^2k^2/2+\ii k(x-vt)]\dd k
+=\frac{M\ee^{-\kappa t}}{\sqrt{2\pi}\,s(t)}\exp\!\left[-\frac{(x-vt)^2}{2s^2(t)}\right].\]
+\item 令 $N(t)=\int u\dd x$，则 $N=M\ee^{-\kappa t}$。由 $\xi=(x-vt)/s(t)$、$\dd x=s(t)\dd\xi$，归一化密度 $u/N$ 的均值为 $vt$，方差为 $s^2(t)=\sigma^2+2Dt$。$D=0$ 时初始宽度保持不变，仅发生平移及可能的损失；$\kappa=0$ 时总粒子数守恒，而扩散仍可使方差增长。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+给定 $a,b>0$，在整条实线上求两端衰减的 Green 函数 $G(x)$，满足
+\[\left(-\frac{\dd^2}{\dd x^2}+a^2\right)\left(-\frac{\dd^2}{\dd x^2}+b^2\right)G(x)=\delta(x).
+\]
+采用 $\widehat G(k)=\int G(x)\ee^{-\ii kx}\dd x$。若 $x$ 有长度量纲，则 $a,b$ 均为逆长度。
+\begin{enumerate}
+\item 对 $a\ne b$ 用部分分式和留数法完成逆变换。
+\item 取 $b\to a$ 的极限，给出二重极点情形的结果，不能直接把 $b=a$ 代入零分母式。
+\item 写出在原点处函数及前三阶导数的连接条件，并求 $G$ 的量纲及全轴积分。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item Fourier 变换给出 $\widehat G=[(k^2+a^2)(k^2+b^2)]^{-1}$，且
+\[\widehat G=\frac{1}{b^2-a^2}\left(\frac{1}{k^2+a^2}-\frac{1}{k^2+b^2}\right).\]
+对于 $x>0$ 在上半平面闭合，$\ee^{\ii kx}/(k^2+a^2)$ 在 $k=\ii a$ 的留数给出逆变换 $\ee^{-ax}/(2a)$；$x<0$ 下半平面同理得到 $\ee^{-a|x|}/(2a)$。因此
+\[G(x)=\frac{\ee^{-a|x|}/(2a)-\ee^{-b|x|}/(2b)}{b^2-a^2}.\]
+\item 记 $r=|x|$，分子分母对 $b$ 求导后在 $b=a$ 取值，得到
+\[G(x)=\frac{(1+ar)\ee^{-ar}}{4a^3}\qquad(b=a).\]
+\item 若 $G$、$G'$ 或 $G''$ 有跳变，四阶导数将分别产生 $\delta^{(3)}$、$\delta''$ 或 $\delta'$，右侧均没有这些项。因此 $G,G',G''$ 必须连续。将方程跨原点积分，连续条件消除低阶跃变，剩下 $G^{(3)}(0^+)-G^{(3)}(0^-)=1$。四阶算符有 $L^{-4}$ 量纲，$\delta(x)$ 有 $L^{-1}$ 量纲，故 $G$ 有 $L^3$ 量纲。全轴积分由 $\widehat G(0)$ 得
+\[\int_{\mathbb{R}}G(x)\dd x=\frac{1}{a^2b^2},\]
+在 $a=b$ 时为 $a^{-4}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+

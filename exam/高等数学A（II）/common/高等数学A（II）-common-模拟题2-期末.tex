@@ -1,15 +1,15 @@
-﻿\heading{高等数学A（II）-common-模拟题2-期末}
-
+\heading{高等数学A（II）-common-模拟题2-期末}
 
 \begin{question}
 求解下列初值问题：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item $xy'+2y=x^3\ln x,\quad x>0,\ y(1)=0$；
 \item $x^2y''-3xy'+4y=x^2,\quad x>0,\ y(1)=0,\ y'(1)=1$.
+\item 把第 (a) 问的初值改为 $y(1)=b$，$b\in\mathbb{R}$。何时解在 $x\to0^+$ 有有限极限？
+\item 对第 (b) 问，若只要求 $y(x)\to0$（$x\to0^+$）而不指定 $x=1$ 的两个初值，解是否唯一？给出全部满足这一端点条件的解。
 \end{enumerate}
 \begin{solution}
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item 方程为一阶线性方程：
 \[
 y'+\frac{2}{x}y=x^2\ln x.
@@ -20,13 +20,16 @@ y'+\frac{2}{x}y=x^2\ln x.
 \]
 积分得
 \[
-x^2y=\int x^4\ln x\,dx=
+x^2y=\int x^4\ln x\,\dd{x}=
 \frac{x^5}{5}\ln x-\frac{x^5}{25}+C.
 \]
 由 $y(1)=0$ 得 $C=1/25$，故
 \ansmath{y(x)=\frac{x^3}{5}\ln x-\frac{x^3}{25}+\frac{1}{25x^2}.}
 
-\item 这是 Euler 方程。令 $x=\ee^{t}$，并设 $y(x)=x^2v(t)$，则可化为
+\item 这是 Euler 方程。令 $x=\ee^{t}$，并设 $y(x)=x^2v(t)$。记 $D=x\,\dd/\dd{x}=\dd/\dd{t}$，则
+$D^2y=x^2y''+xy'$，所以
+$x^2y''-3xy'+4y=(D^2-4D+4)y=(D-2)^2y$。
+又 $(D-2)(x^2v)=x^2v'$，再作用一次得到 $x^2v''$，故
 \[
 v''(t)=1.
 \]
@@ -39,12 +42,10 @@ v(t)=\frac{t^2}{2}+C_1t+C_2,
 \[
 y(x)=x^2\left(\frac{(\ln x)^2}{2}+C_1\ln x+C_2\right).
 \]
-由 $y(1)=0$ 得 $C_2=0$。又
-\[
-y'(x)=2x\left(\frac{(\ln x)^2}{2}+C_1\ln x\right)+x(\ln x+C_1),
-\]
-故 $y'(1)=C_1=1$。于是
+初值给出 $C_2=0$、$y'(1)=2C_2+C_1=1$，故 $C_1=1$，于是
 \ansmath{y(x)=x^2\left(\frac{(\ln x)^2}{2}+\ln x\right).}
+\item 积分因子计算给出 $y=x^3\ln x/5-x^3/25+(b+1/25)x^{-2}$。前两项在原点右侧都趋零，故有限极限存在当且仅当 $b=-1/25$；此时极限为零。其余初值都产生二阶发散项。
+\item 通解为 $y=x^2[(\ln x)^2/2+C_1\ln x+C_2]$，其中 $C_1,C_2\in\mathbb{R}$。因为任意固定次对数乘 $x^2$ 都趋零，全部这些解均满足端点条件，所以它不能确定两个积分常数。
 \end{enumerate}
 \end{solution}
 \end{question}
@@ -56,39 +57,34 @@ y'(x)=2x\left(\frac{(\ln x)^2}{2}+C_1\ln x\right)+x(\ln x+C_1),
 \qquad 0\le x\le 1,
 \]
 在下列区间上的一致收敛性：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item $[0,a]$，其中 $0<a<1$；
 \item $[0,1]$.
+\item 判断级数在半开区间 $[0,1)$ 上是否一致收敛，须给出一致 Cauchy 准则的证据。
+\item 求和函数在 $0<x<1$ 的表达式及 $\lim_{x\to1^-}(1-x)S(x)$，其中 $S$ 为原级数的和。
 \end{enumerate}
 \begin{solution}
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 当 $0\le x\le a<1$ 时，
-\[
-0\le \frac{x^n}{n+1}\le a^n.
-\]
-而 $\sum a^n$ 收敛，故由 Weierstrass 判别法，原级数在 $[0,a]$ 上一致收敛。
-
-\item 在 $x=1$ 处，级数化为
-\[
-\sum_{n=1}^{\infty}\frac1{n+1},
-\]
-发散。因此原级数在 $[0,1]$ 上甚至不逐点收敛，更不可能一致收敛。
+\begin{enumerate}
+\item 当 $0\le x\le a<1$ 时，$0\le x^n/(n+1)\le a^n$，而几何级数 $\sum a^n$ 收敛。由 Weierstrass 判别法，原级数在 $[0,a]$ 上一致收敛。
+\item 在 $x=1$ 处，原级数化为发散级数 $\sum_{n=1}^\infty1/(n+1)$，故在 $[0,1]$ 上不一致收敛。
+\item 固定 $N$ 后令 $x\to1^-$，尾段和 $\sum_{n=N}^{2N}x^n/(n+1)$ 趋于 $\sum_{n=N}^{2N}1/(n+1)$，后者趋于 $\ln2$。因此尾段和对区间的上确界不趋零，违反一致 Cauchy 准则，故不一致收敛。
+\item 在 $|x|<1$ 对几何级数积分得 $\sum_{n=0}^\infty x^{n+1}/(n+1)=-\ln(1-x)$。除以 $x$ 并扣去首项，得到 $S(x)=[-\ln(1-x)-x]/x$。由于 $t\ln t\to0$，所求极限为零，虽然 $S(x)$ 本身在该端点发散。
 \end{enumerate}
-故结论为
-\ansmath{\text{在 }[0,a]\ (0<a<1)\text{ 上一致收敛，在 }[0,1]\text{ 上不一致收敛。}}
 \end{solution}
 \end{question}
 
 \begin{question}
-求函数
+\begin{enumerate}
+\item 求函数
 \[
 f(x)=\frac{\ln(1+x)}{1-x}
 \]
 在 $x=0$ 附近的幂级数展开，并给出收敛半径。
+\item 判断该幂级数在两个实端点的收敛性，并求原函数在 $x\to1^-$ 与 $x\to-1^+$ 的主导行为。
+\end{enumerate}
 \begin{solution}
-
-在 $|x|<1$ 内，
+\begin{enumerate}
+\item 在 $|x|<1$ 内，
 \[
 \ln(1+x)=\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}x^k,
 \qquad
@@ -98,103 +94,124 @@ f(x)=\frac{\ln(1+x)}{1-x}
 \[
 f(x)=\sum_{n=1}^{\infty}\left(\sum_{k=1}^{n}\frac{(-1)^{k-1}}{k}\right)x^n.
 \]
-前几项为
-\[
-f(x)=x+\frac{x^2}{2}+\frac{5x^3}{6}+\frac{7x^4}{12}+\cdots.
-\]
-因此
-\ansmath{\frac{\ln(1+x)}{1-x}=
-\sum_{n=1}^{\infty}\left(\sum_{k=1}^{n}\frac{(-1)^{k-1}}{k}\right)x^n,
-\quad |x|<1.}
-离原点最近的奇点为 $x=1$ 与 $x=-1$，故收敛半径
+系数 $a_n=\sum_{k=1}^n(-1)^{k-1}/k\to\ln2>0$，故 $\limsup|a_n|^{1/n}=1$，由 Cauchy--Hadamard 公式得收敛半径
 \ansmath{R=1.}
+\item 系数 $a_n\to\ln2\ne0$，所以在 $x=1$ 或 $-1$ 时通项都不趋零，两个端点都发散。原函数满足
+\[f(x)\sim\frac{\ln2}{1-x}\quad(x\to1^-),\qquad
+f(x)\sim\frac{1}{2}\ln(1+x)\quad(x\to-1^+).\]
+前者来自分母简单零点，后者来自分子的对数奇点；两种发散机制不同。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求函数 $f(x)=|\sin x|$ 在区间 $[-\pi,\pi]$ 上的 Fourier 级数，并由此求和
+设 $f(x)=|\sin x|$。
+\begin{enumerate}\item 求其在 $[-\pi,\pi]$ 上的 Fourier 级数。\item 由此求和
 \[
 \sum_{n=1}^{\infty}\frac{1}{4n^2-1}.
 \]
+\item 用 Parseval 等式计算 $\sum_{n=1}^\infty(4n^2-1)^{-2}$。
+\end{enumerate}
 \begin{solution}
+\begin{enumerate}\item
 
 $f$ 为偶函数，只含余弦项。常数项
 \[
-a_0=\frac{2}{\pi}\int_0^{\pi}|\sin x|\,dx=\frac{4}{\pi}.
+a_0=\frac{2}{\pi}\int_0^{\pi}|\sin x|\,\dd{x}=\frac{4}{\pi}.
 \]
 又对 $n\ge1$，利用 $|\sin x|=\sin x\ (0<x<\pi)$，得
 \[
-a_n=\frac{2}{\pi}\int_0^{\pi}\sin x\cos nx\,dx.
+a_n=\frac{2}{\pi}\int_0^{\pi}\sin x\cos nx\,\dd{x}.
 \]
-由积化和差可知奇数 $n$ 时 $a_n=0$；令 $n=2m$，则
+由
+\[
+\sin x\cos nx=\frac{1}{2}\bigl[\sin((n+1)x)-\sin((n-1)x)\bigr]
+\]
+可逐项积分。奇数 $n>1$ 时两项都是偶频正弦，在 $[0,\pi]$ 上积分为零；$n=1$ 时第二项恒为零，第一项积分也为零。
+令 $n=2m$，两项的积分分别为 $2/(2m+1)$、$2/(2m-1)$，所以
 \[
 a_{2m}=-\frac{4}{\pi(4m^2-1)}.
 \]
 故 Fourier 级数为
 \ansmath{|\sin x|=\frac{2}{\pi}-\frac{4}{\pi}\sum_{m=1}^{\infty}\frac{\cos(2mx)}{4m^2-1}.}
-令 $x=0$，由 $f(0)=0$ 得
+该函数连续且分段光滑，故 Fourier 级数处处收敛到函数本身。
+\item 令 $x=0$，由 $f(0)=0$ 得
 \[
 0=\frac{2}{\pi}-\frac{4}{\pi}\sum_{m=1}^{\infty}\frac{1}{4m^2-1}.
 \]
 从而
-\ansmath{\sum_{m=1}^{\infty}\frac{1}{4m^2-1}=\frac12.}
+\ansmath{\sum_{m=1}^{\infty}\frac{1}{4m^2-1}=\frac{1}{2}.}
+\item $\pi^{-1}\int_{-\pi}^\pi|\sin x|^2\dd x=1$，代入常数项及偶数余弦系数得
+\[1=\frac{8}{\pi^2}+\frac{16}{\pi^2}\sum_{n=1}^\infty\frac{1}{(4n^2-1)^2}.\]
+因此所求和为 $(\pi^2-8)/16$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设参数积分
+\begin{enumerate}
+\item 设参数积分
 \[
-F(a)=\int_0^1 \frac{x^a-1}{\ln x}\,dx,
+F(a)=\int_0^1 \frac{x^a-1}{\ln x}\,\dd{x},
 \qquad a>-1.
 \]
-求 $F(a)$。
+积分在 $x=0$ 按反常积分理解，在 $x=1$ 处按连续极限补值。求 $F(a)$。
+\item 把参数扩展到任意实数，判断 $a\le-1$ 时原积分的存在性与发散方向。
+\end{enumerate}
 \begin{solution}
-
-对参数求导：
+\begin{enumerate}
+\item 对 $0<x<1$，有
 \[
-F'(a)=\int_0^1 x^a\,dx=\frac{1}{a+1}.
+\frac{x^a-1}{\ln x}=\int_0^a x^s\,\dd{s}.
 \]
-因此
+任取紧参数区间 $[A,B]\subset(-1,\infty)$，并置 $A_0=\min(A,0)>-1$。
+当 $a\in[A,B]$ 时，被积函数绝对值不超过
+$\max(|A|,|B|)x^{A_0}$，其参数导数 $x^a$ 也不超过 $x^{A_0}$；这个控制函数在 $(0,1)$ 可积。
+因此原积分收敛，且可在积分号下求导：
 \[
-F(a)=\ln(a+1)+C.
+F'(a)=\int_0^1x^a\,\dd{x}=\frac{1}{a+1}.
 \]
-由 $F(0)=0$ 得 $C=0$，故
-\ansmath{F(a)=\ln(a+1),\qquad a>-1.}
+积分得 $F(a)=\ln(a+1)+C$，由 $F(0)=0$ 得
+\[
+F(a)=\ln(a+1),\qquad a>-1.
+\]
+\item 当 $a\le-1$，在足够小的 $x$ 上 $x^a-1\ge x^a/2\ge1/(2x)$，而 $\ln x<0$。被积函数不大于 $-1/[2x|\ln x|]$。后者在零端的积分为负无穷，故原积分也向负无穷发散，不是有限广义积分。这说明 $a>-1$ 正是有限值的完整参数范围。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-计算广义积分
+\begin{enumerate}
+\item 计算广义积分
 \[
-I=\int_0^{\infty}\frac{\arctan x}{x(1+x^2)}\,dx.
+I=\int_0^{\infty}\frac{\arctan x}{x(1+x^2)}\,\dd{x}.
 \]
+\item 对 $\beta\ge0$ 定义 $J(\beta)=\int_0^\infty\arctan(\beta x)/[x(1+x^2)]\dd x$。求 $J(\beta)$，由此恢复原积分。
+\end{enumerate}
 \begin{solution}
-
-令 $x=\tan t$，则 $t\in(0,\pi/2)$，并且
+\begin{enumerate}
+\item 被积函数当 $x\to0^+$ 时趋于 $1$，当 $x\to+\infty$ 时与 $\dfrac{\pi}{2x^3}$ 同阶，故积分收敛。
+令 $x=\tan t$，再分部积分：
 \[
-dx=\sec^2 t\,dt,
-\qquad x(1+x^2)=\tan t\sec^2 t.
+I=\int_0^{\pi/2}t\cot t\,\dd t
+=\Bigl[t\ln\sin t\Bigr]_0^{\pi/2}-\int_0^{\pi/2}\ln\sin t\,\dd{t}.
 \]
-故
+上端为 $\frac{\pi}{2}\ln1=0$，下端由 $t\ln\sin t\sim t\ln t\to0$ 为零，故 $I=-K$，
+其中 $K=\int_0^{\pi/2}\ln\sin t\,\dd{t}$。用 $t\to\frac{\pi}{2}-t$ 得
 \[
-I=\int_0^{\pi/2} t\cot t\,dt.
+K=\int_0^{\pi/2}\ln\cos t\,\dd{t},
 \]
-分部积分，取
+两式相加，再用 $u=2t$ 与对称性 $\int_0^{\pi}\ln\sin u\,\dd{u}=2K$：
 \[
-u=t,
-\qquad dw=\cot t\,dt,
-\qquad w=\ln(\sin t).
+2K=\int_0^{\pi/2}\ln\sin2t\,\dd{t}-\frac{\pi}{2}\ln2
+=\frac{1}{2}\cdot2K-\frac{\pi}{2}\ln2 .
 \]
-于是
-\[
-I=\bigl[t\ln(\sin t)\bigr]_0^{\pi/2}-\int_0^{\pi/2}\ln(\sin t)\,dt.
-\]
-边界项为 $0$，再用经典积分
-\[
-\int_0^{\pi/2}\ln(\sin t)\,dt=-\frac{\pi}{2}\ln 2,
-\]
-故
+故 $K=-\frac{\pi}{2}\ln2$，于是
 \ansmath{I=\frac{\pi}{2}\ln 2.}
+\item 参数导数被积函数为 $[(1+x^2)(1+\beta^2x^2)]^{-1}$，由 $(1+x^2)^{-1}$ 可积控制，允许在 $\beta\ge0$ 的任意紧区间内求导。对 $\beta\ne1$，部分分式给出
+\[J'(\beta)=\frac{1}{1-\beta^2}\int_0^\infty\left[\frac{1}{1+x^2}-\frac{\beta^2}{1+\beta^2x^2}\right]\dd x=\frac{\pi}{2(1+\beta)}.\]
+在 $\beta=0,1$ 处由连续极限得到相同公式。用 $J(0)=0$ 积分，得 $J(\beta)=\frac{\pi}{2}\ln(1+\beta)$；$\beta=1$ 恢复所求 $\frac{\pi}{2}\ln2$。
+\end{enumerate}
 \end{solution}
 \end{question}
 

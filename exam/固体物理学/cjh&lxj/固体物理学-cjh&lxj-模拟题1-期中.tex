@@ -1,0 +1,219 @@
+\heading{固体物理学-cjh\&lxj-模拟题1-期中}
+
+\begin{question}
+三维各向同性晶体中，声学支满足 $\omega=v_s|\mathbf{k}|$（$v_s>0$），
+每单位体积允许波矢态密度为 $(2\pi)^{-3}$。
+\begin{enumerate}
+\item 推导单位体积的单极化态密度 $g(\omega)$。
+\item 进而求该支对低温热容的 $T^3$ 贡献（可使用
+$\int_0^\infty x^3/(\ee^{x}-1)\dd{x}=\pi^4/15$）。
+
+\item 设该支在 $0\le\omega\le\omega_{\mathrm{D}}$ 内恰含 $N$ 个模，样品体积为 $V$。由模数确定 $\omega_{\mathrm{D}}$，求零点能密度。
+\item 在 $\kB T\gg\hbar\omega_{\mathrm{D}}$ 时，求该支热容密度相对经典极限的首项修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单极化球壳中的模式数为
+\[
+\dd\mathcal{N}=\frac{V}{(2\pi)^3}4\pi k^2\dd k.
+\]
+由 $k=\omega/v_s$、$\dd k=\dd\omega/v_s$，单位体积态密度为
+\[\boxed{g(\omega)=\frac{1}{V}\frac{\dd\mathcal{N}}{\dd\omega}
+=\frac{\omega^2}{2\pi^2v_s^3}.}\]
+\item 当 $\kB T$ 远小于该支线性色散的截止能量，热激发能量密度为
+\begin{align*}
+u(T)&\simeq\frac{\hbar}{2\pi^2v_s^3}
+\int_0^\infty\frac{\omega^3\dd\omega}{\ee^{\hbar\omega/(\kB T)}-1}\\
+&=\frac{(\kB T)^4}{2\pi^2\hbar^3v_s^3}
+\int_0^\infty\frac{x^3\dd x}{\ee^x-1}
+=\frac{\pi^2\kB^4T^4}{30\hbar^3v_s^3},
+\end{align*}
+其中 $x=\hbar\omega/(\kB T)$。故
+\[\boxed{c_V=\frac{C_V}{V}=\frac{2\pi^2\kB^4}{15\hbar^3v_s^3}T^3.}\]
+
+
+\item 由模数计数，$N/V=\int_0^{\omega_{\mathrm{D}}}g(\omega)\dd\omega=\omega_{\mathrm{D}}^3/(6\pi^2v_s^3)$，故
+\[
+\omega_{\mathrm{D}}=v_s(6\pi^2N/V)^{1/3},\qquad
+u_{\mathrm{zp}}=\int_0^{\omega_{\mathrm{D}}}\frac{\hbar\omega}{2}g(\omega)\dd\omega
+=\frac{\hbar\omega_{\mathrm{D}}^4}{16\pi^2v_s^3}=\frac{3N\hbar\omega_{\mathrm{D}}}{8V}.
+\]
+
+\item 对单个谐振模式，令 $x=\hbar\omega/(\kB T)$，则
+$c_\omega=\kB [x/(2\sinh(x/2))]^2=\kB [1-x^2/12+O(x^4)]$。
+积分时 $\int g(\omega)\omega^2\dd\omega=(3N/5V)\omega_{\mathrm{D}}^2$，所以
+\[
+c_V=\frac{N\kB}{V}\left[1-\frac{1}{20}
+\left(\frac{\hbar\omega_{\mathrm{D}}}{\kB T}\right)^2+O((\hbar\omega_{\mathrm{D}}/(\kB T))^4)\right].
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{14\baselineskip}
+\begin{question}
+在无磁场的单带弛豫时间近似中，忽略 Berry 曲率的反常速度。电子数密度为 $n>0$，有效质量张量对角为 $m_x,m_y,m_z>0$
+（电子型抛物能带底），弛豫时间为常数 $\tau>0$。
+\begin{enumerate}
+\item 求弱电场线性响应的电导率张量。
+\item 说明为何晶格各向异性不意味着 Hall 电导率必然存在。
+
+\item 将 $x,y$ 主轴绕 $z$ 轴旋转角 $\theta$，以 $\hat{\mathbf{x}}'=\hat{\mathbf{x}}\cos\theta+\hat{\mathbf{y}}\sin\theta$、$\hat{\mathbf{y}}'=-\hat{\mathbf{x}}\sin\theta+\hat{\mathbf{y}}\cos\theta$ 定义新坐标。求 $xy$ 平面电导张量的分量，并判断非对角元的互易性。
+\item 对指定电流密度 $\mathbf{j}$，求电阻率张量和单位体积焦耳热功率。证明任意非零电流均产生正耗散。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在有效质量主轴系中，电子电荷为 $-e$，稳态动量方程为
+\[
+0=-eE_i-\frac{m_iv_i}{\tau},\qquad
+v_i=-\frac{e\tau}{m_i}E_i.
+\]
+于是 $j_i=-nev_i$，所以
+\[
+\boxed{\boldsymbol{\sigma}=ne^2\tau\,
+\diag(m_x^{-1},m_y^{-1},m_z^{-1}).}
+\]
+\item Hall 电导对应电导张量的反对称部分。本模型中 $\boldsymbol{\sigma}$ 实对称；各向异性及坐标旋转均保持 $\sigma_{ij}=\sigma_{ji}$，故不能产生 Hall 电导。
+
+\item 记 $\sigma_x=ne^2\tau/m_x$、$\sigma_y=ne^2\tau/m_y$，按 $\sigma'_{ij}=\hat e'_i\cdot\boldsymbol{\sigma}\hat e'_j$ 逐项相乘得
+\[
+\boldsymbol{\sigma}'_{xy}=
+\begin{pmatrix}
+\sigma_x\cos^2\theta+\sigma_y\sin^2\theta&
+(\sigma_y-\sigma_x)\sin\theta\cos\theta\\
+(\sigma_y-\sigma_x)\sin\theta\cos\theta&
+\sigma_x\sin^2\theta+\sigma_y\cos^2\theta
+\end{pmatrix}.
+\]
+非对角元满足 $\sigma'_{x'y'}=\sigma'_{y'x'}$，具有互易性。
+\item 对 $n>0$，主轴系中 $\boldsymbol{\rho}=\boldsymbol{\sigma}^{-1}=\diag(m_x,m_y,m_z)/(ne^2\tau)$。
+焦耳热功率密度为
+\[
+\dot q=\mathbf{j}\cdot\mathbf{E}=\mathbf{j}^{\mathsf T}\boldsymbol{\rho}\mathbf{j}
+=\frac{m_xj_x^2+m_yj_y^2+m_zj_z^2}{ne^2\tau}>0\quad(\mathbf{j}\ne0).
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取周期边界的一维链格距为 $a$，$\mathbf{S}_n$ 表示实际自旋角动量除以 $\hbar$ 后的算符，其自旋量子数为 $S$。考察零温全极化基态附近的低密度自旋激发，铁磁 Heisenberg 最近邻模型为 $H=-J\sum_n\mathbf{S}_n\cdot\mathbf{S}_{n+1}$，$J>0$。
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\foreach \x in {0,.9,1.8,2.7,3.6}{\fill (\x,0) circle(.07);\draw[->,thick] (\x,.04)--(\x,.67);}
+\draw (0,0)--(3.6,0);
+\node at (1.8,-.35) {$J>0$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item 在线性自旋波近似中导出磁振子色散。
+\item 判断小波矢的色散是线性还是平方。
+
+\item 求磁振子的群速度及其最大绝对值。用周期边界解释为什么只需在第一布里渊区取 $N$ 个波矢。
+\item 另加沿极化方向的均匀磁场 $B>0$，Zeeman 项为 $H_B=-g\mu_{\mathrm{B}}B\sum_nS_n^z$，其中 $g>0$ 为无量纲因子、$\mu_{\mathrm{B}}=e\hbar/(2m_e)$。求磁振子能隙，并说明此时 $k=0$ 模的物理意义。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将局域自旋态 \(\ket{S,m_z=S-n}\) 标为玻色占据态 \(\ket{n}\)。角动量升降关系给出
+\[
+S^+\ket{n}=\sqrt{n(2S-n+1)}\ket{n-1},\qquad S^z\ket{n}=(S-n)\ket{n}.
+\]
+因此可写 \(S^+=\sqrt{2S-a^\dagger a}\,a\)、\(S^-=a^\dagger\sqrt{2S-a^\dagger a}\)。在低密度 \(n\ll2S\) 下展开平方根，得到
+\[
+S_n^z=S-a_n^\dagger a_n,\qquad
+S_n^+\simeq\sqrt{2S}\,a_n,\qquad
+S_n^-\simeq\sqrt{2S}\,a_n^\dagger.
+\]
+由 \(\mathbf{S}_n\cdot\mathbf{S}_{n+1}=S_n^zS_{n+1}^z+(S_n^+S_{n+1}^-+S_n^-S_{n+1}^+)/2\)，每条键保留到二次阶为
+\[
+S^2-S(a_n^\dagger a_n+a_{n+1}^\dagger a_{n+1})
++S(a_n^\dagger a_{n+1}+a_{n+1}^\dagger a_n).
+\]
+每个格点出现在两条邻键中，所以
+\[
+H=-NJS^2+JS\sum_n
+[2a_n^\dagger a_n-a_n^\dagger a_{n+1}-a_{n+1}^\dagger a_n].
+\]
+令 $a_n=N^{-1/2}\sum_k a_k\ee^{\ii kna}$，由
+$\sum_n\ee^{\ii(k'-k)na}=N\delta_{kk'}$，
+\[
+\sum_n a_n^\dagger a_{n+1}=\sum_k\ee^{\ii ka}a_k^\dagger a_k.
+\]
+因此
+\[
+H=E_0+\sum_k2JS(1-\cos ka)a_k^\dagger a_k,
+\quad E_0=-NJS^2,
+\]
+\[\boxed{\hbar\omega(k)=2JS(1-\cos ka).}\]
+\item 由 $1-\cos ka=(ka)^2/2+O((ka)^4)$，
+\[\boxed{\hbar\omega(k)=JSa^2k^2+O(JSa^4k^4).}\]
+所以长波色散为平方型；$k=0$ 的整体自旋转动不改变交换能，对应零频模。
+
+\item 由群速度定义 $v_g=\dd\omega/\dd k$，
+\[
+v_g(k)=\frac{2JSa}{\hbar}\sin(ka),\qquad |v_g|_{\max}=\frac{2JSa}{\hbar}.
+\]
+周期边界 $a_{n+N}=a_n$ 要求 $k=2\pi l/(Na)$，整数 $l$ 相差 $N$ 时相位在每个格点相同，故模 $2\pi/a$ 只剩 $N$ 个不同波矢。每个波矢对应一条磁振子支。
+\item 将 $S_n^z=S-a_n^\dagger a_n$ 代入，
+\[
+H_B=-Ng\mu_{\mathrm{B}}BS+g\mu_{\mathrm{B}}B\sum_k a_k^\dagger a_k.
+\]
+因此 $\hbar\omega_B(k)=g\mu_{\mathrm{B}}B+2JS[1-\cos(ka)]$，能隙为 $g\mu_{\mathrm{B}}B$。
+$k=0$ 表示自旋整体绕外场进动，频率为 $g\mu_{\mathrm{B}}B/\hbar$；外场已使偏离极化方向的均匀转动需要能量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无限二维矩形晶格的每个格点 $(na,mb)$ 上有质量为 $M>0$ 的粒子，$a,b>0$ 为格距，$u_{nm}$ 表示粒子的标量面外位移。
+沿 $x$、$y$ 方向相邻格点之间的弹性势能分别为
+$K_x(u_{n+1,m}-u_{nm})^2/2$ 和 $K_y(u_{n,m+1}-u_{nm})^2/2$。
+假设 $K_x,K_y>0$ 且只计最近邻弹簧。
+\begin{enumerate}
+\item 求色散 $\omega(\mathbf{k})$。
+\item 给出沿与 $x$ 轴夹角为 $\theta$ 的长波传播方向上的相速度。
+
+\item 令 $c_x=a\sqrt{K_x/M}$、$c_y=b\sqrt{K_y/M}$。求长波群速度方向，并讨论何时与波矢平行。
+\item 在热激发波矢均处于长波区时，求这一条面外声学支每单位面积的态密度及低温热容。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 位移 $u_{nm}$ 出现在四条邻键中，对总势能求导得
+\[
+M\ddot u_{nm}=K_x(u_{n+1,m}+u_{n-1,m}-2u_{nm})
++K_y(u_{n,m+1}+u_{n,m-1}-2u_{nm}).
+\]
+代入 $u_{nm}=u_0\ee^{\ii(k_xna+k_ymb-\omega t)}$，利用
+$\ee^{\ii q}+\ee^{-\ii q}-2=-4\sin^2(q/2)$，有
+\begin{align*}
+-M\omega^2&=-4K_x\sin^2(k_xa/2)-4K_y\sin^2(k_yb/2),\\
+\omega(\mathbf{k})&=\boxed{\frac{2}{\sqrt M}
+\sqrt{K_x\sin^2\frac{k_xa}{2}+K_y\sin^2\frac{k_yb}{2}}}.
+\end{align*}
+\item 取非负频率支，令 $(k_x,k_y)=k(\cos\theta,\sin\theta)$，长波展开给出
+\begin{align*}
+\omega^2&=\frac{k^2}{M}
+(K_xa^2\cos^2\theta+K_yb^2\sin^2\theta)+O(k^4),\\
+v_{\mathrm{ph}}(\theta)&=\lim_{k\to0^+}\frac{\omega}{k}
+=\boxed{\sqrt{\frac{K_xa^2\cos^2\theta+K_yb^2\sin^2\theta}{M}}}.
+\end{align*}
+
+\item 长波色散为 $\omega=\sqrt{c_x^2k_x^2+c_y^2k_y^2}$，所以
+\[
+\mathbf{v}_g=\nabla_k\omega=\frac{(c_x^2k_x,c_y^2k_y)}{\omega}.
+\]
+若波矢与 $x$ 轴夹角为 $\theta$、群速度夹角为 $\varphi$，则在分母非零时 $\tan\varphi=(c_y^2/c_x^2)\tan\theta$。两者平行当传播沿主轴或 $c_x=c_y$。
+\item 记样品面积为 $A$。变换 $p_x=c_xk_x,p_y=c_yk_y$ 的 Jacobian 为 $\dd k_x\dd k_y=\dd p_x\dd p_y/(c_xc_y)$。
+频率小于 $\omega$ 的模数密度为 $\pi\omega^2/[(2\pi)^2c_xc_y]$，故
+\[
+g_{2}(\omega)=\frac{\omega}{2\pi c_xc_y},\qquad
+\frac{U_{\mathrm{th}}}{A}=\frac{\hbar}{2\pi c_xc_y}\int_0^\infty
+\frac{\omega^2\dd\omega}{\ee^{\hbar\omega/(\kB T)}-1}
+=\frac{\zeta(3)(\kB T)^3}{\pi\hbar^2c_xc_y}.
+\]
+展开 $(\ee^x-1)^{-1}=\sum_{r\ge1}\ee^{-rx}$ 并逐项积分，得 $\int_0^\infty x^2/(\ee^x-1)\dd x=2\sum_{r\ge1}r^{-3}=2\zeta(3)$。因此 $C_V/A=3\zeta(3)\kB^3T^2/(\pi\hbar^2c_xc_y)$。
+\end{enumerate}
+\end{solution}
+\end{question}

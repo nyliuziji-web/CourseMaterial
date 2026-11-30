@@ -1,5 +1,4 @@
-﻿\heading{数学物理方法（下）-gcy-模拟题2-期中}
-
+\heading{数学物理方法（下）-gcy-模拟题2-期中}
 
 \begin{question}
 考虑弦振动问题
@@ -10,93 +9,107 @@
  u(x,0)=f(x),\qquad u_t(x,0)=0.
 \end{cases}
 \]
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+其中 $h\in\mathbb{R}$ 的量纲为长度的倒数，$c,l>0$，$c$ 为波速；$f\in L^2(0,l)$ 为已知初位移，初始条件按均方极限理解。
+\begin{enumerate}
 \item 用分离变量导出空间本征值问题；
 \item 写出本征值方程与本征函数；
 \item 写出形式解及展开系数。
+
+\item 设初值足够光滑，定义边界能量并证明它守恒；确定该能量正定、半正定和不定的参数区间，说明与零模、增长模的对应。
 \end{enumerate}
 \begin{solution}
+\begin{enumerate}
+\item 分离 $u=XT$，得到
+\[
+-X''=\lambda X,\qquad X'(0)=hX(0),\quad X(l)=0,\qquad T''+c^2\lambda T=0.
+\]
 
-设 $u(x,t)=X(x)T(t)$，代入得
+\item 对 $\lambda=\mu^2>0$，取 $X_\mu=\sin\mu(l-x)$，正根满足
 \[
-\frac{T''}{c^2T}=\frac{X''}{X}=-\mu^2.
+\boxed{\mu\cos\mu l+h\sin\mu l=0},\qquad\mu>0.
 \]
-于是空间方程为
+零本征值存在当且仅当 $h=-1/l$，此时 $X_0=l-x$。
+对负本征值 $\lambda=-s^2$，有 $X_s=\sinh s(l-x)$，特征方程为
+$s\coth(sl)=-h$。其导数为
 \[
-X''+\mu^2X=0,
-\qquad X'(0)-hX(0)=0,
-\qquad X(l)=0.
+ \frac{\dd}{\dd s}[s\coth(sl)]
+ =\frac{\sinh(sl)\cosh(sl)-sl}{\sinh^2(sl)}>0,
 \]
-由 $X(l)=0$，可取
+因为 $\sinh(2sl)>2sl$。该函数从 $1/l$ 单调增至无穷，故恰在 $h<-1/l$ 时有唯一负本征值。
+\item 对任一本征函数，系数为 $a_j=\int_0^lfX_j\dd{x}/N_j$，其中
 \[
-X(x)=A\sin\mu(l-x).
+\begin{aligned}
+N_\mu&=l/2-\sin(2\mu l)/(4\mu),\\
+N_0&=l^3/3,\qquad N_s=\sinh(2sl)/(4s)-l/2.
+\end{aligned}
 \]
-再代入 $X'(0)-hX(0)=0$，得到本征值方程
+故
 \[
--\mu\cos(\mu l)-h\sin(\mu l)=0,
-\qquad\text{即}\qquad
-\boxed{\mu\cos(\mu l)+h\sin(\mu l)=0.}
+\boxed{u=\sum_{\mu>0}a_\mu\cos(c\mu t)X_\mu
++\mathbf{1}_{h=-1/l}a_0X_0
++\mathbf{1}_{h<-1/l}a_s\cosh(cst)X_s}.
 \]
-对应本征函数可取
-\ansmath{X_n(x)=\sin\mu_n(l-x).}
-时间部分满足
+求和遍历特征方程的全部正根。
+
+\item 定义单位线密度的能量
 \[
-T_n''+c^2\mu_n^2T_n=0,
+\mathcal{E}(t)=\frac{1}{2}\int_0^l(u_t^2+c^2u_x^2)\dd x+\frac{c^2h}{2}u(0,t)^2.
 \]
-因初速度为零，故形式解为
-\ansmath{u(x,t)=\sum_{n=1}^{\infty}a_n\cos(c\mu_n t)X_n(x).}
-展开系数由正交性得
-\ansmath{a_n=\frac{\int_0^l f(x)X_n(x)\dd{x}}{\int_0^l X_n(x)^2\dd{x}}.}
-其中
+由方程分部积分，端点 $x=l$ 处 $u_t=0$，在 $x=0$ 处 $u_x=hu$，故
 \[
-\int_0^l X_n(x)^2\dd{x}
-=\frac l2-\frac{\sin(2\mu_n l)}{4\mu_n}.
+\frac{\dd\mathcal{E}}{\dd t}=c^2[u_tu_x]_0^l+c^2hu(0,t)u_t(0,t)=0.
 \]
+势能二次型的定义域为 $\{v\in H^1(0,l):v(l)=0\}$；
+$v'(0)=hv(0)$ 是该二次型对应算符的自然边界条件，不是试探函数须额外满足的限制。
+又 $u(0)=-\int_0^lu_x\dd x$，Cauchy--Schwarz 不等式给出
+$u(0)^2\le l\int_0^lu_x^2\dd x$。因而 $h>-1/l$ 时势能严格正定；
+$h=-1/l$ 时半正定，等号恰由 $u\propto l-x$ 取得；$h<-1/l$ 时取此线性函数即得负势能，而取 $u(0)=0$ 的非零函数仍得正势能，故二次型不定。这分别对应全正谱、一个零模以及一个负模；负模的时间因子为 $\cosh(cst)$，因此能量守恒并不保证稳定。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-在半无限长条形区域
-\[
-0<x<a,\qquad y>0
-\]
-内求解 Laplace 方程
-\[
-\nabla^2u=0,
-\]
-满足边界条件
+\begin{enumerate}
+\item 设 $a>0$，$f\in C^2([0,a];\mathbb{R})$ 且 $f(0)=f(a)=0$。在半无限长条 $0<x<a$、$y>0$ 内求解 Laplace 方程 $\nabla^2u=0$，满足边界条件
 \[
 u(0,y)=u(a,y)=0,\qquad u(x,0)=f(x),\qquad u(x,y)\to0\ (y\to\infty).
 \]
+\item 记 $b_n$ 为上问的正弦系数，计算 Dirichlet 积分
+$\mathcal{D}=\int_0^\infty\int_0^a(u_x^2+u_y^2)\dd x\dd y$，并把它写成底边的边界积分。
+\end{enumerate}
 \begin{solution}
-
-设 $u(x,y)=X(x)Y(y)$，则
+\begin{enumerate}
+\item 分离 $u=XY$ 得 $X''/X=-Y''/Y=-\lambda$。
+两侧零边界给 $X_n=\sin(k_nx)$、$k_n=n\pi/a$；上方衰减条件选 $Y_n=\ee^{-k_ny}$。
+由 $\int_0^a\sin(k_mx)\sin(k_nx)\dd x=(a/2)\delta_{mn}$，得
 \[
-\frac{X''}{X}=-\frac{Y''}{Y}=-\lambda.
+u(x,y)=\sum_{n=1}^{\infty}b_n\ee^{-k_ny}\sin(k_nx),\qquad
+b_n=\frac{2}{a}\int_0^af(\xi)\sin(k_n\xi)\dd\xi.
 \]
-由边界 $u(0,y)=u(a,y)=0$ 得
+\item 正弦、余弦正交性及 $\int_0^\infty\ee^{-2k_ny}\dd y=1/(2k_n)$ 给出
+前 $N$ 项的能量
 \[
-X_n(x)=\sin\frac{n\pi x}{a},
-\qquad \lambda_n=\left(\frac{n\pi}{a}\right)^2,
-\qquad n=1,2,\dots
+\mathcal{D}_N=\sum_{n=1}^N\int_0^\infty ak_n^2b_n^2\ee^{-2k_ny}\dd y
+=\frac{a}{2}\sum_{n=1}^Nk_nb_n^2.
 \]
-而 $y\to\infty$ 时衰减要求
+由 $f\in C^2$ 且端点为零，两次分部积分得 $b_n=O(n^{-2})$，故可在能量范数中取极限，
 \[
-Y_n(y)=\ee^{-n\pi y/a}.
+\boxed{\mathcal{D}=\frac{a}{2}\sum_{n=1}^{\infty}k_nb_n^2}.
 \]
-故解为
+Green 公式中，两侧 $u=0$、上方指数衰减，只有底边贡献。
+底边外法向为 $-\mathbf{e}_y$，所以
 \[
-u(x,y)=\sum_{n=1}^{\infty}b_n \ee^{-n\pi y/a}\sin\frac{n\pi x}{a}.
+\boxed{\mathcal{D}=-\int_0^af(x)u_y(x,0)\dd x}.
 \]
-由底边条件 $u(x,0)=f(x)$，得
-\ansmath{b_n=\frac{2}{a}\int_0^a f(\xi)\sin\frac{n\pi \xi}{a}\dd{\xi}.}
-因此
-\ansmath{u(x,y)=\sum_{n=1}^{\infty}\left(\frac{2}{a}\int_0^a f(\xi)\sin\frac{n\pi \xi}{a}\dd{\xi}\right)\ee^{-n\pi y/a}\sin\frac{n\pi x}{a}.}
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求解周期热传导问题
+\begin{enumerate}
+\item 在半径为 $R>0$ 的均匀圆环上，取角坐标 $x=s/R$，其中 $s$ 为弧长。
+设 $u=(T-T_{\mathrm{ref}})/T_*$，$T_*>0$ 为固定温差尺度，
+$\kappa=\chi/R^2>0$，$\chi$ 为热扩散率。求解周期热传导问题
 \[
 \begin{cases}
  u_t=\kappa u_{xx}, & -\pi<x<\pi,\ t>0,\\
@@ -104,44 +117,58 @@ u(x,y)=\sum_{n=1}^{\infty}b_n \ee^{-n\pi y/a}\sin\frac{n\pi x}{a}.
  u(x,0)=x^2.
 \end{cases}
 \]
+\item 设圆周平均为 $\bar u=(2\pi)^{-1}\int_{-\pi}^{\pi}u\dd x$，平均平方偏差为 $V(t)=(2\pi)^{-1}\int_{-\pi}^{\pi}(u-\bar u)^2\dd x$。求 $\bar u$、$V(t)$，并证明 $V(t)\le\ee^{-2\kappa t}V(0)$。
+\end{enumerate}
 \begin{solution}
-
-在 $[-\pi,\pi]$ 上，$x^2$ 的 Fourier 级数为
+\begin{enumerate}
+\item 周期空间模为 $1,\cos nx,\sin nx$，本征值分别为 $0,n^2,n^2$。
+初值 $x^2$ 为偶函数，正弦系数为零；余弦展开的常数项写为 $a_0/2$。
+由正交性，
 \[
-x^2=\frac{\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos(nx).
+a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}x^2\dd{x}=\frac{1}{\pi}\cdot\frac{2\pi^3}{3}=\frac{2\pi^2}{3},
 \]
-周期热方程对每个 Fourier 模态仅带来衰减因子 $\ee^{-\kappa n^2t}$，故解为
-\ansmath{u(x,t)=\frac{\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\ee^{-\kappa n^2t}\cos(nx).}
+\[
+a_n=\frac{1}{\pi}\int_{-\pi}^{\pi}x^2\cos nx\dd{x}
+=\frac{2}{\pi}\Bigl[\frac{x^2\sin nx}{n}+\frac{2x\cos nx}{n^2}
+-\frac{2\sin nx}{n^3}\Bigr]_{0}^{\pi}
+=\frac{4(-1)^n}{n^2},
+\]
+各非零模乘热传播因子 $\ee^{-\kappa n^2t}$，得
+\ansmath{u(x,t)=\frac{\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}
+\ee^{-\kappa n^2t}\cos(nx).}
+初始温度在接缝两侧相等，但其角导数分别为 $-2\pi$、$2\pi$；
+因此导数的周期边界只在 $t>0$ 要求，不能在接缝处对初值逐项求导。
+\item 周期边界令 $\dd\bar u/\dd t=(\kappa/2\pi)[u_x]_{-\pi}^{\pi}=0$，故 $\bar u=\pi^2/3$。余弦正交性给出
+\[
+V(t)=8\sum_{n\ge1}\frac{\ee^{-2\kappa n^2t}}{n^4},\qquad
+V(0)=\frac{1}{2\pi}\int_{-\pi}^{\pi}(x^2-\pi^2/3)^2\dd x=\frac{4\pi^4}{45}.
+\]
+因为 $n^2\ge1$，每项均满足所要求的指数上界。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-在扇形区域
-\[
-0<r<a,\qquad 0<\theta<\beta
-\]
-内求解 Laplace 方程
-\[
-\nabla^2u=0,
-\]
-边界条件为
+\begin{enumerate}
+\item 在扇形 $0<r<a$、$0<\theta<\beta$ 内求解 Laplace 方程 $\nabla^2u=0$，边界条件为
 \[
 u(r,0)=u(r,\beta)=0,
 \qquad
 u(a,\theta)=g(\theta).
 \]
-写出分离变量解。
+其中 $a>0$、$0<\beta<2\pi$，$g\in C^2[0,\beta]$ 且 $g(0)=g(\beta)=0$。要求 $u$ 在顶点有界，写出分离变量解。
+\item 当第一项系数 $A_1\ne0$ 时，求顶点附近 $|\nabla u|$ 的阶；区分梯度有界与 Dirichlet 积分局部有限的角度范围。
+\end{enumerate}
 \begin{solution}
-
-取 $u(r,\theta)=R(r)\Theta(\theta)$，代入极坐标 Laplace 方程得
+\begin{enumerate}
+\item 取 $u(r,\theta)=R(r)\Theta(\theta)$，代入极坐标 Laplace 方程得
 \[
 \frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=\lambda.
 \]
-由角向边界条件
+角向本征值问题为
 \[
-\Theta(0)=\Theta(\beta)=0
+\Theta''+\lambda\Theta=0,\qquad \Theta(0)=\Theta(\beta)=0,
 \]
-可得
 \[
 \Theta_n(\theta)=\sin\frac{n\pi\theta}{\beta},
 \qquad
@@ -152,18 +179,30 @@ u(a,\theta)=g(\theta).
 \[
 r^2R''+rR'-\left(\frac{n\pi}{\beta}\right)^2R=0,
 \]
-在 $r=0$ 有界要求舍去负幂项，故
-\[
+特征根为 $\pm n\pi/\beta$；在 $r=0$ 有界要求舍去负幂项，\[
 R_n(r)=C_n r^{n\pi/\beta}.
 \]
 于是解写成
 \[
 u(r,\theta)=\sum_{n=1}^{\infty}A_n\left(\frac{r}{a}\right)^{n\pi/\beta}\sin\frac{n\pi\theta}{\beta}.
 \]
-由 $u(a,\theta)=g(\theta)$，得
+由 $u(a,\theta)=g(\theta)$ 及正交性 $\int_0^{\beta}\Theta_m\Theta_n\dd{\theta}
+=\frac{\beta}{2}\delta_{mn}$，
 \ansmath{A_n=\frac{2}{\beta}\int_0^{\beta}g(\phi)\sin\frac{n\pi\phi}{\beta}\dd{\phi}.}
-故
-\ansmath{u(r,\theta)=\sum_{n=1}^{\infty}\left(\frac{2}{\beta}\int_0^{\beta}g(\phi)\sin\frac{n\pi\phi}{\beta}\dd{\phi}\right)\left(\frac{r}{a}\right)^{n\pi/\beta}\sin\frac{n\pi\theta}{\beta}.}
+最大值原理保证解唯一。
+\item 令 $\nu=\pi/\beta>0$。首项为 $A_1(r/a)^\nu\sin(\nu\theta)$，其径向导数和角向导数除以 $r$ 分别为
+\[
+A_1\nu a^{-\nu}r^{\nu-1}\sin(\nu\theta),\qquad
+A_1\nu a^{-\nu}r^{\nu-1}\cos(\nu\theta).
+\]
+故 $|\nabla u|\sim |A_1|\nu a^{-\nu}r^{\nu-1}$。
+当 $\beta\le\pi$ 时梯度有界，$\pi<\beta<2\pi$ 的凹角处梯度发散。然而面积测度为 $r\dd r\dd\theta$，其能量在 $0<r<\epsilon$ 内的主项是
+\[
+\beta A_1^2\nu^2a^{-2\nu}\int_0^\epsilon r^{2\nu-1}\dd r
+=\frac{\beta A_1^2\nu}{2}(\epsilon/a)^{2\nu}<\infty.
+\]
+因此题设全部角度均有有限局部能量，梯度发散不等于能量发散。
+\end{enumerate}
 \end{solution}
 \end{question}
 

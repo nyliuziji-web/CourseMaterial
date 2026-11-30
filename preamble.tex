@@ -1,46 +1,100 @@
+% One TeX preamble for course documents, standalone TikZ and Python PGF output.
+\ifdefined\CourseFigureStandalone
+  \usepackage{amsmath,amssymb,mathtools}
+  \usepackage{fontspec,unicode-math}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+  \setmathfont{Latin Modern Math}
+  \usepackage{graphicx,tikz,xparse,needspace}
+\else
 % ── Packages ──────────────────────────────────────────────
 \usepackage[a4paper,top=1.7cm,bottom=1.65cm,left=1.55cm,right=1.55cm,
   headsep=0.4cm,footskip=0.65cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,bm,esint}
+\usepackage{amsmath,amssymb,amsthm,mathtools,esint}
 \usepackage{enumitem,xparse,etoolbox,xstring,titlesec}
-\usepackage{multicol,longtable,booktabs,array,caption}
+\usepackage{multicol,longtable,booktabs,array,caption,calc}
 \usepackage{import,fancyhdr,lastpage,totcount}
 \usepackage{graphicx,tikz}
-\usepackage{physics,cancel}
+\usepackage{needspace,siunitx,dsfont,wasysym}
+% Wasy provides one genuine bold design. Scale it to the requested math size
+% instead of substituting medium-weight symbols in subscripts and superscripts.
+\makeatletter
+\input{uwasy.fd}
+\DeclareFontShape{U}{wasy}{m}{n}{<-> wasy10}{}
+\DeclareFontShape{U}{wasy}{b}{n}{<-> wasyb10}{}
+\makeatother
+\usepackage{cancel,slashed}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tcolorbox}
 \tcbuselibrary{breakable,skins}
 \usepackage{fancyvrb}
-
-% ── enumerate default styles ──────────────────────────────
-\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.3em,
-  itemsep=0.18em,topsep=0.18em,parsep=0pt}
-\setlist[enumerate,2]{label=(\alph*),leftmargin=2.2em,
-  itemsep=0.12em,topsep=0.12em,parsep=0pt}
-\setlist[enumerate,3]{label=(\roman*),leftmargin=2.1em,
-  itemsep=0.1em,topsep=0.1em,parsep=0pt}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\fi
 
 % ── TikZ ──────────────────────────────────────────────────
-\usetikzlibrary{trees,positioning}
-\tikzset{
-  every node/.append style={
-    inner sep=1.4pt, fill=white, fill opacity=0.88, text opacity=1
-  }
-}
+\usetikzlibrary{trees,positioning,arrows.meta,calc,patterns,angles,quotes,
+  decorations.markings,decorations.pathreplacing}
+\definecolor{CourseBlue}{HTML}{24689B}
+\definecolor{CourseOrange}{HTML}{C25B32}
+\definecolor{CoursePurple}{HTML}{75619D}
+\definecolor{CourseGreen}{HTML}{2E8064}
+\definecolor{CourseGold}{HTML}{A47920}
+\definecolor{CourseGray}{HTML}{65727D}
 
-% ── Tabular ───────────────────────────────────────────────
-\setlength{\LTleft}{0pt}
-\setlength{\LTright}{0pt}
+\newcommand{\FigureFont}{\rmfamily\fontsize{12}{14}\selectfont}
+\newcommand{\FigureSmallFont}{\rmfamily\fontsize{11}{13}\selectfont}
+\tikzset{
+  every picture/.append style={font=\FigureFont,line width=.75pt,
+    line cap=round,line join=round,>={Stealth[length=2mm,width=1.4mm]}},
+  every node/.append style={inner sep=2.5pt,outer sep=1.2pt},
+  figure label/.style={font=\FigureFont,inner sep=2.5pt},
+  figure small label/.style={font=\FigureSmallFont,inner sep=2pt}
+}
 
 % ── Short math commands ───────────────────────────────────
 \newcommand{\ee}{\mathrm{e}}
 \newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\kB}{k_{\mathrm{B}}}
 \newcommand{\Beta}{\mathrm{B}}
 \newcommand{\J}{\mathrm{J}}
+\DeclarePairedDelimiter{\ket}{\lvert}{\rangle}
+\DeclarePairedDelimiter{\bra}{\langle}{\rvert}
+\DeclarePairedDelimiterX{\braket}[2]{\langle}{\rangle}{#1\delimsize\vert #2}
+\DeclarePairedDelimiterX{\mel}[3]{\langle}{\rangle}{#1\delimsize\vert #2\delimsize\vert #3}
 
-% ── Statistics operators ──────────────────────────────────
-\let\tr\relax                                % undef before statmath (physics defines it)
-\usepackage{statmath}                       % \E, \cov, \V, \tr, …
+% ── Shared mathematical operators ──────────────────────────
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\PV}{PV}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Ai}{Ai}
+\DeclareMathOperator{\Bi}{Bi}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\erf}{erf}
+\DeclareMathOperator{\erfc}{erfc}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+% unicode-math initializes symbol aliases at begin-document. Apply the shared
+% operator spelling afterwards and use the font's actual bold-italic glyphs.
+\AtBeginDocument{%
+  \renewcommand{\Re}{\operatorname{Re}}%
+  \renewcommand{\Im}{\operatorname{Im}}%
+  \RenewDocumentCommand{\boldsymbol}{m}{\symbfit{#1}}%
+}
 \DeclareMathOperator{\Bin}{Bin}             % binomial distribution
 \DeclareMathOperator{\Pois}{Pois}           % Poisson distribution
 \DeclareMathOperator{\Exp}{Exp}             % exponential distribution
@@ -49,13 +103,67 @@
 \DeclareMathOperator{\Var}{Var}             % variance
 \DeclareMathOperator{\N}{N}                 % normal distribution
 
+% Shared Feynman diagram layout. Geometry and topology remain in figure sources.
+\tikzset{
+  feynpic/.style={x=1.65cm,y=1.65cm},
+  feyn/.style={line width=0.75pt,line cap=round,line join=round},
+  feynarrow/.style={feyn,postaction={decorate},
+    decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=1.0mm]}}}},
+}
+\def\feynvertex{0.034}
+\def\feynext{0.042}
+\newcommand{\feynlabelfont}{\FigureSmallFont}
+\newcommand{\feyncapfont}{\small}
+\newlength{\feynrowsep}\setlength{\feynrowsep}{6pt}
+
+% 单元格图题：理论名 No.编号, S=对称因子（由 figures/*.tex 调用）
+\newcommand{\feyntag}[3]{%
+  \node[anchor=south,inner sep=0.5pt,font=\feynlabelfont] at (0,0.99)
+  {No.~$#2$, $S=#3$};}
+
+% 一行图：#1 为图元，#2 为本行图数；整行居中，列距与行距统一
+\newcommand{\feynrow}[2]{%
+  \par\noindent\makebox[\linewidth][c]{%
+    \begin{tikzpicture}[feynpic]
+      \useasboundingbox (-1.02,-0.88) rectangle ({2.4632*(#2-1)+1.02},1.22);
+      #1%
+    \end{tikzpicture}}%
+  \par\vspace{\feynrowsep}}
+
+% 图块标题：置于图上方、自动编号并可被正文引用
+\newcounter{feynfig}
+\newcommand{\feyncaption}[2]{%
+  \par\addvspace{0.95em plus 0.25em minus 0.15em}%
+  \Needspace{4.8cm}%
+  \refstepcounter{feynfig}\label{#1}%
+  \noindent{\feyncapfont\textbf{图~\thefeynfig}\enspace #2}%
+  \par\nobreak\vspace{4pt}}
+
+
+\ifdefined\CourseFigureStandalone
+  \expandafter\endinput
+\fi
+% ── enumerate default styles ──────────────────────────────
+\setlist[enumerate,1]{label=(\alph*),leftmargin=2.3em,
+  itemsep=0.18em,topsep=0.18em,parsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.2em,
+  itemsep=0.12em,topsep=0.12em,parsep=0pt}
+\setlist[enumerate,3]{label=(\alph*),leftmargin=2.1em,
+  itemsep=0.1em,topsep=0.1em,parsep=0pt}
+\setlist[enumerate,4]{label=(\alph*),leftmargin=2.1em,
+  itemsep=0.1em,topsep=0.1em,parsep=0pt}
+
+% ── Tabular ───────────────────────────────────────────────
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+
 % ── Figure with caption (used by homework) ───────────────
 \NewDocumentCommand{\pyfig}{O{0.72\linewidth} m m}{%
   \par\smallskip
-  \begin{center}
+  \noindent\begin{minipage}{\linewidth}\centering
     \includegraphics[width=#1]{#2}%
     \par\vspace{0.25em}{\small #3\par}%
-  \end{center}
+  \end{minipage}\par
   \smallskip
 }
 
@@ -68,11 +176,21 @@
 \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
 \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}
 \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\@clubpenalty=10000
+\makeatother
 \setcounter{secnumdepth}{2}
 \setcounter{tocdepth}{2}
 
 % ── Header / footer ───────────────────────────────────────
 \pagestyle{fancy}
+% A split solution box can leave a drawing color active at shipout. Reset
+% header and footer colors independently of the body and of PDF renderer state.
+\fancyheadinit{\normalcolor}
+\fancyfootinit{\normalcolor}
 \fancyhf{}
 \fancyhead[L]{\small\bfseries\nouppercase{\leftmark}}
 \fancyhead[R]{\small\nouppercase{\rightmark}}
@@ -96,49 +214,47 @@
 \titleformat{\section}[block]{\centering\Large\bfseries}{}{0pt}{}
 \titlespacing*{\section}{0pt}{0.35em}{0.2em}
 \newcommand{\coursesection}[1]{%
-  \clearpage\phantomsection
-  \addcontentsline{toc}{section}{#1}%
-  \markboth{#1}{}}
-
-% ── Exam title helper ─────────────────────────────────────
-\newcommand{\examtitle}[3][]{%
-  \begin{center}
-    {\LARGE\bfseries #2\par}\vspace{0.4em}
-    {\Large\bfseries #3\par}
-    \if\relax\detokenize{#1}\relax\else\vspace{0.3em}{\small #1\par}\fi
-  \end{center}\vspace{0.4em}}
-\newcommand{\noteinfo}[1]{{\small\kaishu #1\par}}
-\newcommand{\instructions}[1]{\noteinfo{#1}}
+  \clearpage\ifShowSolutions\normalcolor\fi\phantomsection
+  \addcontentsline{toc}{section}{#1}}
 
 % ── Question counter ─────────────────────────────────────
+% Every paper starts at 1. Keep destinations unique in teacher compilations.
 \newcounter{question}
+\newcounter{questionanchor}
 \regtotcounter{question}
-\renewcommand{\theHquestion}{\arabic{subsection}.\arabic{question}}
+\renewcommand{\theHquestion}{\arabic{subsection}.\arabic{questionanchor}}
 
 % ── \heading{…} at top of each exam file ──────────────────
 \newcommand{\heading}[1]{%
+  \ifShowSolutions\normalcolor\fi
   \setcounter{question}{0}%
+  \setcounter{questionanchor}{0}%
+  \renewcommand{\thequestion}{\arabic{question}}%
   \def\HeadingCourse{#1}%
   \def\HeadingName{#1}%
   \IfSubStr{#1}{-}{%
     \StrBefore{#1}{-}[\HeadingCourse]%
     \StrBehind{#1}{-}[\HeadingName]%
   }{}%
+  \ifdefined\PaperCourseContext
+    \let\HeadingCourse\PaperCourseContext
+    \let\HeadingName\PaperTitleContext
+  \fi
   \refstepcounter{subsection}%
   \phantomsection
-  \addcontentsline{toc}{subsection}{#1}%
+  \addcontentsline{toc}{subsection}{\HeadingName}%
   \markboth{\HeadingCourse}{\HeadingName}%
-  \examtitle{\HeadingCourse}{\HeadingName}%
 }
 
 % ── Question environments ─────────────────────────────────
 % (non-collecting to allow verbatim/pycode inside)
-\NewDocumentEnvironment{question}{ O{} }{%
+\NewDocumentEnvironment{question}{}{%
+  \par\smallskip\ifShowSolutions\normalcolor\fi
+  \Needspace{5\baselineskip}%
+  \stepcounter{questionanchor}%
   \refstepcounter{question}%
-  \par\smallskip
   \noindent\hangindent=2.2em\hangafter=1
-  \textbf{\arabic{question}. }\ignorespaces
-  \ifstrempty{#1}{}{\textbf{(#1)}\ }%
+  \textbf{\thequestion. }\ignorespaces
 }{\par\smallskip}
 
 \NewDocumentEnvironment{choiceoptions}{ O{2} }{%
@@ -154,7 +270,9 @@
 \newcommand{\optionitem}[1]{\item #1}
 
 % ── Fill-in-the-blank ─────────────────────────────────────
-\NewDocumentCommand{\blank}{O{1.5cm}}{\makebox[#1]{\hrulefill}}
+\newlength{\blankwidth}
+\setlength{\blankwidth}{2cm}
+\newcommand{\blank}{\makebox[\blankwidth]{\hrulefill}}
 
 % ── Solution display (conditional on \ifShowSolutions) ────
 \newtcolorbox{solbox}{
@@ -174,11 +292,36 @@
   boxed title style={boxrule=0pt,arc=0.6mm,left=4pt,right=4pt,top=1pt,bottom=1pt}
 }
 
-\NewDocumentEnvironment{solution}{ +b }{%
+\makeatletter
+\NewDocumentEnvironment{solution}{}{%
   \ifShowSolutions
-    \begin{solbox}#1\end{solbox}%
+    \begin{solbox}%
+  \else
+    % Hidden solutions still execute (verbatim and references remain valid), but
+    % their discarded boxes have no visible layout to diagnose.
+    \setbox\@tempboxa=\vbox\bgroup\hsize=\linewidth
+    \hfuzz=\maxdimen\vfuzz=\maxdimen\hbadness=10000\vbadness=10000
+    % Labels in discarded boxes are not shipped to the auxiliary file.
+    % Only hidden reference text is replaced; visible question/solution references
+    % retain the normal hyperref/amsmath definitions and are fully checked.
+    \RenewDocumentCommand{\ref}{s m}{0}%
+    \RenewDocumentCommand{\pageref}{s m}{0}%
   \fi
-}{}
+}{%
+  \ifShowSolutions
+    \end{solbox}%
+  \else
+    \egroup
+  \fi
+}
+\makeatother
+
+% Restore body text after the enclosing environment groups have closed.
+% In XeLaTeX, a breakable box ending at a page boundary can otherwise leave
+% the drawing color active for the following question or imported paper.
+% Hidden solutions need no reset: avoid adding color specials to their vertical list.
+\AfterEndEnvironment{solution}{\ifShowSolutions\normalcolor\fi}
+\AfterEndEnvironment{question}{\ifShowSolutions\normalcolor\fi}
 
 \NewDocumentCommand{\ansmath}{m}{%
   \[ \boxed{\displaystyle #1} \]}
@@ -207,6 +350,7 @@
 % Python code blocks (verbatim, with a light frame)
 \DefineVerbatimEnvironment{pycode}{Verbatim}{%
   fontsize=\small,
+  samepage=true,
   frame=single,
   framesep=2.5mm,
   framerule=0.35pt,
@@ -216,3 +360,4 @@
   baselinestretch=1.02,
   tabsize=4
 }
+

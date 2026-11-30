@@ -1,0 +1,367 @@
+\heading{固体物理学-lj-模拟题3-期末}
+
+\begin{question}
+标准 BCS 平均场理论在 $T=0$、均匀 $s$ 波配对下，单粒子能量相对化学势为 $\xi_\mathbf{k}$，能隙参数为常数 $\Delta>0$，正常态满足 $\xi_{\mathbf{k}}=\xi_{-\mathbf{k}}$。
+\begin{enumerate}
+\item 写出 Nambu 基下的 $2\times2$ Bogoliubov--de Gennes 哈密顿量，求准粒子能谱。
+\item 由占据概率 $v_\mathbf{k}^2$ 解释 Fermi 面附近的粒子空穴混合。
+\item 在体积为 $V$ 的体系中，将配对壳内单自旋单位体积态密度近似为常数 $N(0)$，壳内成对吸引矩阵元为 $-g/V$（$g>0$），截断为 $|\xi|<\hbar\omega_{\mathrm{D}}$，$\omega_{\mathrm{D}}>0$ 为截止角频率。在弱耦合条件下推导零温隙方程的对数近似。
+\item 弱耦合、各向同性 BCS 模型下给出相干长度的估计及其与能隙的关系，并说明此估计为何不是普适恒等式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $c_{\mathbf{k} s}$ 湮灭波矢 $\mathbf{k}$、自旋 $s=\uparrow,\downarrow$ 的电子，满足费米反对易关系；$c^\dagger$ 为产生算符。取 $\Psi_{\mathbf{k}}=(c_{\mathbf{k}\uparrow},c_{-\mathbf{k}\downarrow}^\dagger)^{\mathsf T}$，并采用配对项为 $-\Delta c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger+\mathrm{h.c.}$ 的相位约定，则
+\[
+ H_{\mathrm{BdG}}(\mathbf{k})=\begin{pmatrix}\xi_{\mathbf{k}}&-\Delta\\-\Delta&-\xi_{\mathbf{k}}\end{pmatrix}.
+\]
+配对项整体正负可由规范相位改变，不影响能谱。由 $H_{\mathrm{BdG}}^2=(\xi^2+\Delta^2)I$，
+\[
+ \boxed{E_\pm=\pm E_{\mathbf{k}}},\qquad E_{\mathbf{k}}=\sqrt{\xi_{\mathbf{k}}^2+\Delta^2}.
+\]
+最小正准粒子激发能为 $\Delta$。
+\item 正能量本征矢可取 $(u,-v)^{\mathsf T}$，其中 $u,v\ge0$。本征方程给 $v/u=(E-\xi)/\Delta$，再用 $u^2+v^2=1$，
+\[
+ \boxed{u^2=\frac{1}{2}(1+\xi/E)},\quad
+ \boxed{v^2=\frac{1}{2}(1-\xi/E)},\quad uv=\frac{\Delta}{2E}.
+\]
+相应准粒子算符为 $\gamma=u c_{\mathbf{k}\uparrow}-v c_{-\mathbf{k}\downarrow}^\dagger$。该动量对的 BCS 基态可写成
+$\ket{\mathrm{BCS}}_{\mathbf{k}}=u\ket{0}+v c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger\ket{0}$，两项分别为空对和双占据对，因此每个电子态的占据概率为 $v^2$：远低于费米面趋于 1，远高于费米面趋于 0，在 $|\xi|\lesssim\Delta$ 内平滑变化，$\xi=0$ 时粒子空穴权重相等。
+\item 平均场自洽条件为 $\Delta=(g/V)\sum_{\mathbf{k}}\langle c_{-\mathbf{k}\downarrow}c_{\mathbf{k}\uparrow}\rangle$。上一问的基态给出反常平均 $\langle c_{-\mathbf{k}\downarrow}c_{\mathbf{k}\uparrow}\rangle=uv=\Delta/(2E_{\mathbf{k}})$，故
+\[
+ 1=\frac{g}{V}\sum_{|\xi|<\hbar\omega_{\mathrm{D}}}\frac{1}{2\sqrt{\xi^2+\Delta^2}}.
+\]
+以题设的单自旋单位体积态密度作连续态积分，则
+\begin{align*}
+ 1&=gN(0)\int_{-\hbar\omega_{\mathrm{D}}}^{\hbar\omega_{\mathrm{D}}}
+       \frac{\dd\xi}{2\sqrt{\xi^2+\Delta^2}}\\
+  &=gN(0)\arsinh(\hbar\omega_{\mathrm{D}}/\Delta).
+\end{align*}
+精确积分解及弱耦合极限为
+\[
+ \Delta=\frac{\hbar\omega_{\mathrm{D}}}{\sinh[1/(gN(0))]},\qquad
+ \boxed{\Delta\simeq2\hbar\omega_{\mathrm{D}}\ee^{-1/[gN(0)]}}.
+\]
+对数近似采用 $gN(0)\ll1$，即 $\Delta\ll\hbar\omega_{\mathrm{D}}$。
+\item 由带边线性化 $\xi\simeq\hbar v_{\mathrm{F}}(k-k_{\mathrm{F}})$，主要配对动量宽度为 $\delta k\sim\Delta/(\hbar v_{\mathrm{F}})$，Fourier 对偶给实空间尺度 $\xi\sim\hbar v_{\mathrm{F}}/\Delta$。干净、弱耦合、各向同性 BCS 模型通常定义 Pippard 相干长度为
+\[
+ \boxed{\xi_0=\frac{\hbar v_{\mathrm{F}}}{\pi\Delta(0)}}.
+\]
+其中 $1/\pi$ 取决于相干长度的具体定义。库珀对均方根尺寸、响应核长度与 Ginzburg--Landau 长度是不同定义；后者还随温度变化。散射、强耦合、低密度或各向异性配对也会改变长度关系，因此这不是任意超导体都满足的恒等式。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑一个粒子--空穴对称、半填充的二维电子模型。以费米能为零点，在 $|E|<W$ 的能窗内，其\emph{含自旋在内的总态密度}为
+\[g(E)=g_0\ln\frac{W}{|E|},\quad g_0>0,\quad W>0.\]
+其中 $W$ 的量纲为能量，$g_0$ 的量纲为能量的倒数。取 $\kB T\ll W$，固定粒子数，忽略能窗外的热激发。
+\begin{enumerate}
+\item 说明为何化学势在上述粒子--空穴对称模型中保持 $\mu=0$，并写出相对于 $T=0$ 的激发内能积分。
+\item 不把 $g(0)$ 直接代入普通 Sommerfeld 公式，求 $T\to0$ 时热容的\emph{首项}，包括对数前的准确系数。
+\item 比较正常光滑态密度的 $C_V\propto T$ 与本题结果；解释奇异态密度并不意味着有限温度热容发散。
+\item 设磁矩投影为 $\pm\mu_{\mathrm{B}}$（$\mu_{\mathrm{B}}>0$）。在 $\mu_{\mathrm{B}}|B|\ll \kB T$ 的弱场下，忽略轨道效应并取 $B=\mu_0H$。以 $\mathcal{M}$ 表示总磁矩，定义总响应 $\chi_P=(\partial\mathcal{M}/\partial H)_{N,T}$。求其领先项，并比较 $\chi_P$ 与总热容 $C_V/T$ 的比值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $f(E;\mu)=[\ee^{(E-\mu)/(\kB T)}+1]^{-1}$ 为 Fermi 分布。由于 $g(-E)=g(E)$ 且 $f(-E;0)=1-f(E;0)$，在 $\mu=0$ 时
+\[
+ N_{\mathrm{win}}(T)=\int_0^Wg(E)[f(E)+f(-E)]\dd E
+ =\int_0^Wg(E)\dd E=N_{\mathrm{win}}(0).
+\]
+这里 $N_{\mathrm{win}}$ 是能窗内粒子数，窗外完全占据的惰性态只为总粒子数增加一个温度无关常数。固定半填充的化学势因此保持零；正能电子数等于负能区的空穴数。内能差为
+\[
+ \boxed{\Delta U=\int_{-W}^WEg(E)[f(E)-\Theta(-E)]\dd E
+ =2g_0\int_0^W\frac{E\ln(W/E)}{\ee^{E/(\kB T)}+1}\dd E}.
+\]
+
+\item 令 $x=E/(\kB T)$，低温下延长积分上限只引入指数小误差，得到
+\[
+ \Delta U=2g_0(\kB T)^2\left[A\ln\frac{W}{\kB T}-B\right],
+\]
+其中
+\[
+ A=\int_0^\infty\frac{x\dd x}{\ee^x+1}
+ =\sum_{n\ge1}\frac{(-1)^{n-1}}{n^2}=\frac{\pi^2}{12},\qquad
+ B=\int_0^\infty\frac{x\ln x}{\ee^x+1}\dd x
+\]
+为有限常数。求导时保留对数中的温度依赖，
+\[
+ C_V=2g_0\kB^2T\left[2A\ln\frac{W}{\kB T}-A-2B\right].
+\]
+因此首项为
+\[
+ \boxed{C_V=\frac{\pi^2}{3}g_0\kB^2T\ln\frac{W}{\kB T}+O(T)}.
+\]
+
+\item 光滑态密度给 $C_V=(\pi^2/3)g(E_{\mathrm{F}})\kB^2T+o(T)$；本题的 $g$ 在费米面不可作普通 Taylor 展开，所以多出热能尺度截断的对数，$C_V/T$ 对数增大，而 $C_V\to0$。
+
+对任意非零低温，也可直接检查
+\[
+ C_V=\frac{1}{\kB T^2}\int_{-W}^W E^2g(E)f(E)[1-f(E)]\dd E.
+\]
+原点附近被积函数至多为常数乘 $E^2\ln(W/|E|)$，可积，故有限温度热容不会因单点态密度发散而变为无穷。
+\item $g(E)$ 已计双自旋且为总态密度，故这里的 $\chi_P$ 是总磁矩响应，量纲为体积。线性占据差给 $\chi_P=\mu_0\mu_{\mathrm{B}}^2\int g(E)(-\partial_Ef)\dd E$，换元 $x=E/(\kB T)$，归一热核为 $w(x)=\ee^x/(1+\ee^x)^2$，$\int w\dd x=1$，故
+\[
+\chi_P=\mu_0\mu_{\mathrm{B}}^2g_0\left[\ln\frac{W}{\kB T}-\int_{-\infty}^{\infty}w(x)\ln|x|\dd x\right]+o(1).
+\]
+最后积分在原点与无穷均收敛，因此对数首项系数为 $\mu_0\mu_{\mathrm{B}}^2g_0$。与热容相比，$\pi^2\kB^2\chi_P/[3\mu_0\mu_{\mathrm{B}}^2(C_V/T)]\to1$。有限温度消除了单点发散，弱场条件确保分裂未成为另一更大的截断尺度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+\begin{enumerate}
+\item 自旋量子数为 $1/2$ 的局域磁矩排列在 Bravais 格点上，$\mathbf{S}_i$ 表示实际自旋角动量除以 $\hbar$ 的算符，最近邻键各计一次。最近邻 Heisenberg 哈密顿量为 $H=-J\sum_{\langle ij\rangle}\mathbf{S}_i\cdot\mathbf{S}_j$。
+在 $J>0$ 时从完全极化基态的单自旋翻转出发导出单磁振子的色散形式，说明长波下为何通常为 $k^2$。
+\item 专取三维简单立方晶格、格距 $a>0$，写出完整单磁振子色散，求长波刚度 $D$，其中 $\hbar\omega\simeq Dk^2$。
+\item 在稀薄非相互作用磁振子近似下，求零场低温磁化强度的下降，设每减少一个自旋投影使磁矩减少 $g\mu_{\mathrm{B}}$，$g,\mu_{\mathrm{B}}>0$。
+\item 求同一近似下磁振子热容的低温系数，并说明态数与能量的两个 Bose 积分为何有不同的收敛要求。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 展开交换项：
+\[
+ H=-J\sum_{\langle ij\rangle}\left[S_i^zS_j^z+
+ \tfrac{1}{2}(S_i^+S_j^-+S_i^-S_j^+)\right].
+\]
+全极化态记为 $\ket{F}$，其能量 $E_F=-JN_bS^2$，$N_b$ 为最近邻键数。令 $\ket{j}=(2S)^{-1/2}S_j^-\ket{F}$；本题 $S=1/2$，这些单翻转态正交归一。与 $j$ 相连的 $z$ 根键各增加对角能 $JS$，横向项使翻转向每个近邻跃迁，幅度为 $-JS$，所以
+\[
+ (H-E_F)\ket{j}=JzS\ket{j}-JS\sum_{\boldsymbol{\delta}}\ket{j+\boldsymbol{\delta}}.
+\]
+对 $\ket{\mathbf{k}}=N^{-1/2}\sum_j\ee^{\ii\mathbf{k}\cdot\mathbf{R}_j}\ket{j}$，得到精确单磁振子色散
+\[
+ \boxed{\hbar\omega(\mathbf{k})=JS\sum_{\boldsymbol{\delta}}
+       [1-\cos(\mathbf{k}\cdot\boldsymbol{\delta})]},\qquad S=\tfrac{1}{2}.
+\]
+近邻集合中的 $\boldsymbol{\delta},-\boldsymbol{\delta}$ 配对消去奇次项，而均匀转动给 $\omega(0)=0$。故在 $k\to0$，
+\[
+ \hbar\omega\simeq\frac{JS}{2}\sum_{\boldsymbol{\delta}}
+             (\mathbf{k}\cdot\boldsymbol{\delta})^2.
+\]
+稳定且各向同性时为正系数乘 $k^2$；一般为各向异性的二次型。
+\item 六邻矢量为 $\pm a\hat{\mathbf{x}},\pm a\hat{\mathbf{y}},\pm a\hat{\mathbf{z}}$，故 $\hbar\omega=2JS[3-\cos(k_xa)-\cos(k_ya)-\cos(k_za)]$。长波展开给 $D=JSa^2$，单位为能量乘长度平方；本题 $S=1/2$。
+\item 记 $n_m$ 为磁振子数密度，$\zeta(s)=\sum_{r=1}^\infty r^{-s}$（$s>1$），$\Gamma(s)=\int_0^\infty x^{s-1}\ee^{-x}\dd x$（$s>0$）。每磁振子使总无量纲 $S^z$ 减一，故 $\Delta M=g\mu_{\mathrm{B}} n_m$。热力学极限中
+\[
+n_m\simeq\int\frac{\dd^3k}{(2\pi)^3}\frac{1}{\ee^{Dk^2/(\kB T)}-1}
+=\frac{\zeta(3/2)}{8\pi^{3/2}}\left(\frac{\kB T}{D}\right)^{3/2}.
+\]
+换元 $x=Dk^2/(\kB T)$ 后的积分为 $\Gamma(3/2)\zeta(3/2)$，由指数级数逐项积分获得。因此 $\Delta M\propto T^{3/2}$。需 $\kB T\ll JS$ 且 $n_ma^3\ll S$，以保持长波和稀薄条件。
+\item 多乘能量 $Dk^2$，热能体密度为 $u_m\simeq3\zeta(5/2)(\kB T)^{5/2}/(16\pi^{3/2}D^{3/2})$。因而
+\[
+c_m\simeq\frac{15\zeta(5/2)}{32\pi^{3/2}}\kB \left(\frac{\kB T}{D}\right)^{3/2}.
+\]
+对 $d$ 维二次色散，低波矢磁振子数被积径向函数约为 $k^{d-3}$，需 $d>2$；能量积分多一个 $k^2$，约为 $k^{d-1}$，任意 $d>0$ 都收敛。因此热能有限本身不能证明低维零场磁化仍稳定。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维自由电子气的 Fermi 波数为 $k_{\mathrm{F}}>0$，质量 $m>0$，自旋简并为 $2$，温度 $T=0$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 推导电子数密度、Fermi 能量、总动能密度与零温压强。
+\item 在固定密度下，引入弱均匀磁场，忽略轨道效应，忽略内部磁场反馈并取 $B=\mu_0H$（$\mu_0$ 为真空磁导率），仅考虑磁矩投影为 $\pm\mu_{\mathrm{B}}$ 的 Zeeman 分裂，$\mu_{\mathrm{B}}=e\hbar/(2m)$；求 Pauli 顺磁率的线性响应。
+\item 给出线性磁响应的弱场条件，并说明有限温度下的占据分布。
+\item 仍取零温且忽略轨道效应，放宽弱场条件。固定 $n$ 时求完全自旋极化的临界 $B>0$ 与临界以上的化学势，检验饱和磁化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 双自旋费米球计数给
+\[
+ \boxed{n=\frac{k_{\mathrm{F}}^3}{3\pi^2}},\qquad
+ \boxed{E_{\mathrm{F}}=\frac{\hbar^2k_{\mathrm{F}}^2}{2m}}.
+\]
+动能密度为
+\[
+ u=\frac{2}{(2\pi)^3}\int_0^{k_{\mathrm{F}}}\frac{\hbar^2k^2}{2m}4\pi k^2\dd k
+ =\frac{\hbar^2k_{\mathrm{F}}^5}{10\pi^2m}=\boxed{\frac{3}{5}nE_{\mathrm{F}}}.
+\]
+固定 $N$ 时 $U=uV\propto V^{-2/3}$，因此
+\[
+ \boxed{P=-\left(\frac{\partial U}{\partial V}\right)_N
+ =\frac{2}{3}u=\frac{2}{5}nE_{\mathrm{F}}}.
+\]
+\item 令 $D_s(E)$ 为单自旋单位体积态密度，$D(E)=2D_s(E)$。两自旋能量位移为 $\mp\mu_{\mathrm{B}}B$，固定总密度的化学势满足 $\mu(B)=E_{\mathrm{F}}+O(B^2)$，故
+\[
+ n_+-n_-=2D_s(E_{\mathrm{F}})\mu_{\mathrm{B}}B+O(B^3),\qquad
+ M=\mu_{\mathrm{B}}(n_+-n_-)=\mu_{\mathrm{B}}^2D(E_{\mathrm{F}})B+O(B^3).
+\]
+由 $D(E_{\mathrm{F}})=mk_{\mathrm{F}}/(\pi^2\hbar^2)=3n/(2E_{\mathrm{F}})$，弱磁化下 $B\simeq\mu_0H$，顺磁率为
+\[
+ \boxed{\chi_P=\mu_0\mu_{\mathrm{B}}^2D(E_{\mathrm{F}})
+ =\frac{\mu_0\mu_{\mathrm{B}}^2mk_{\mathrm{F}}}{\pi^2\hbar^2}}.
+\]
+\item 线性响应要求 $\mu_{\mathrm{B}}|B|\ll E_{\mathrm{F}}$；大场下占据差非线性且受 $|M|\le n\mu_{\mathrm{B}}$ 约束。有限温度须使用 Fermi--Dirac 分布，并保持粒子数：
+\[
+ \chi_P(T)=\mu_0\mu_{\mathrm{B}}^2\int_0^\infty
+ D(E)\left(-\frac{\partial f(E;\mu(T),T)}{\partial E}\right)\dd E.
+\]
+阶跃函数只适用于零温；有限温度的热展宽及维持粒子数所需的化学势移动均会改变响应。
+\item 定义 $\delta=\mu_{\mathrm{B}}B$、$C=(2m/\hbar^2)^{3/2}/(6\pi^2)$，单自旋密度为 $n_\pm=C[\mu\pm\delta]_+^{3/2}$，其中 $[x]_+=\max(x,0)$。第二支刚空时 $\mu=\delta$，固定数 $n=2CE_{\mathrm{F}}^{3/2}=C(2\delta)^{3/2}$ 给
+\[
+\mu_{\mathrm{B}}B_c=2^{-1/3}E_{\mathrm{F}}.
+\]
+$B\ge B_c$ 时只占较低自旋支，$\mu+\delta=2^{2/3}E_{\mathrm{F}}$，故 $\mu=2^{2/3}E_{\mathrm{F}}-\mu_{\mathrm{B}}B$、$M=n\mu_{\mathrm{B}}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取固定的两轨道正交基，$\sigma_{x,y,z}$ 为该基中的 $2\times2$ Pauli 矩阵。一维双能带模型 $H(k)=d_x(k)\sigma_x+d_y(k)\sigma_y+d_z(k)\sigma_z$ 在整个 BZ 有能隙，$d_i(k)$ 为光滑的实能量函数。只占据下带，晶格常数为 $a>0$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 给出 Berry 连接与 Zak 相位的定义，并解释何时 Zak 相位能够被量子化为 $0$ 或 $\pi$。
+\item 讨论仅凭 Zak 相位能否无条件断言边界上有严格零能态。
+\item 把坐标原点平移 $x_0$，令新坐标为 $x'=x-x_0$。推导单占据带 Zak 相位与电子极化的变化，并说明中性晶体中离子项如何补偿。
+\item 以 $q(k)=t_1+t_2\ee^{-2\ii ka}$、$0<t_1<t_2$ 构造手征哈密顿量
+\[
+H=\begin{pmatrix}0&q\\q^*&0\end{pmatrix}.
+\]
+求其 Zak 相位，并对半无限终止 $n=1,2,\ldots$ 构造所有 A 子格零模，以展示 Zak 相位不能计数一般边界态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对隔离占据带，在固定原点及胞内轨道嵌入约定下，
+\[
+ \mathcal{A}(k)=\ii\braket{u_-(k)}{\partial_ku_-(k)},\qquad
+ \boxed{\gamma=\oint_{\mathrm{BZ}}\mathcal{A}(k)\dd k\pmod{2\pi}}.
+\]
+积分应使用周期衔接的规范。若已把 BZ 两端按倒格周期识别，但所选本征矢在两端相位不同，则应使用
+\[
+ \gamma=\int_{-\pi/a}^{\pi/a}\mathcal{A}(k)\dd k
+    +\arg\braket{u_-(-\pi/a)}{u_-(\pi/a)}
+       \pmod{2\pi},
+\]
+其中末项补偿端点相位差。规范变换 $u\mapsto\ee^{\ii\varphi}u$ 使 $\mathcal{A}\mapsto\mathcal{A}-\partial_k\varphi$，整周相位只变 $2\pi$ 的整数倍。
+
+反演对称且原点取在反演中心时，$Pu(k)=\ee^{\ii\beta(k)}u(-k)$，一般的缝合相位不必为 $\pm1$；只有 $k=0,\pi/a$ 的反演本征值 $\eta(k)=\pm1$。对缝合关系求导，注意 $u(-k)$ 的自变量导数带一个负号，得到
+\[
+ \mathcal{A}(k)+\mathcal{A}(-k)=-\partial_k\beta(k),\qquad
+ \gamma=\int_0^{\pi/a}[\mathcal{A}(k)+\mathcal{A}(-k)]\dd k
+       =\beta(0)-\beta(\pi/a)\pmod{2\pi}.
+\]
+在两个反演不变动量，$\ee^{\ii\beta}=\eta$；利用 $\eta^{-1}=\eta$，因此
+\[
+ \ee^{\ii\gamma}=\frac{\eta(0)}{\eta(\pi/a)}
+                =\eta(0)\eta(\pi/a),
+\]
+故 $\gamma=0$ 或 $\pi$。对固定、$k$ 无关的两分量基底，另一种充分条件是模型具有子格手征对称，例如 $d_z=0$ 且 $\sigma_zH\sigma_z=-H$；
+令非对角元 $q=d_x-\ii d_y=|q|\ee^{\ii\varphi(k)}$，下带本征系数可取
+$u_-=(1,-\ee^{-\ii\varphi})^{\mathsf T}/\sqrt2$。直接求导得到
+$\mathcal{A}=\tfrac{1}{2}\partial_k\varphi$，故
+\[
+ \gamma=\frac{1}{2}\oint\dd\varphi=\pi\nu\pmod{2\pi},\qquad
+ \nu=\frac{1}{2\pi}\oint\dd\varphi\in\mathbb{Z}.
+\]
+
+若这两分量来自带有不同胞内位置的物理轨道，完整周期态的连接还要计入基底自身的连接；
+不能在改变轨道嵌入后仍无条件把系数绕数相位当作完整物理极化相位。没有这些量子化对称或相容约定时，Zak 相位一般连续取值。
+\item 不能无条件断言。Zak 相位描述占据态的体极化；单占据电子带的电子极化为 $P_{\mathrm{el}}=-e\gamma/(2\pi)\pmod e$，物理总极化还要包含离子背景。它能约束适当终止和填充下的边界电荷模整数部分，却不普遍保证某个能隙内单粒子边界态，更不保证其能量为零。
+
+例如只在末端加入局域在位势，体哈密顿量及其 Zak 相位不变，而原边界态的一阶能量移动为该势在边界态中的期望值；足够强时边界态还可并入体带。SSH 型零能保护需要相容的终止、非平庸手征绕数与保持手征对称的边界。有限链的两端态还可杂化成 $\pm E$。此外 Zak 相位只保留绕数的模二信息，不能单凭 $0/\pi$ 计出一般模型的边界态数目。
+\item 在相同物理态下，新周期函数为 $u_k'(x')=\ee^{\ii kx_0}u_k(x'+x_0)$，所以 $\mathcal{A}'=\mathcal{A}-x_0$，$\gamma'=\gamma-2\pi x_0/a$。电子极化变化为 $P_{\mathrm{el}}'-P_{\mathrm{el}}=ex_0/a$。每胞总离子电荷若为 $+e$，其位置同时减去 $x_0$，离子极化变化为 $-ex_0/a$，总极化不变。
+\item $q$ 顺时针绕原点两周，$\nu=-2$，所以 $\gamma=\pi\nu=0\pmod{2\pi}$。实空间 B 方程为 $t_1A_n+t_2A_{n+2}=0$。取 $r=t_1/t_2<1$，两个独立解分别在奇、偶 A 格点上，非零分量为 $A_{2j+1}=\sqrt{1-r^2}(-r)^j$ 或 $A_{2j+2}=\sqrt{1-r^2}(-r)^j$，$j\ge0$；全部 B 振幅为零。两态支集不交、各自归一，故有两个边界零模，而 Zak 相位模 $2\pi$ 却为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单原子铁磁晶格的自旋量子数为 $S=1/2,1,3/2,\ldots$，$S_i^z$ 表示实际角动量除以 $\hbar$。零场交换哈密顿量 $H_0$ 保持完整自旋旋转对称；记 $m_e$ 为自由电子质量，玻尔磁子为 $\mu_{\mathrm{B}}=e\hbar/(2m_e)$，$g>0$，外场 $B>0$ 沿基态极化方向，Zeeman 能为 $H_Z=-g\mu_{\mathrm{B}}B\sum_iS_i^z$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 讨论铁磁单磁振子频率在磁场作用下的变化。
+\item 用能量守恒与角动量变化解释是否仍应有严格无隙 Goldstone 模。
+\item 加入无耗散弱横向振荡磁场 $B_x(t)$。以平衡磁化 $M_0$ 为参数，线性化均匀进动方程，求磁化对 $B_x$ 的频率响应与共振频率。
+\item 再加入单离子易轴项 $-K\sum_i(S_i^z)^2$，$K>0$。从精确单翻转能量求区心缺口，特别检查 $S=1/2$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令零场交换单磁振子能量为 $\varepsilon_0(\mathbf{k})$。一次磁振子使总无量纲 $S^z$ 减少 1，所以 Zeeman 能增加 $g\mu_{\mathrm{B}}B$，得到
+\[
+ \boxed{\hbar\omega_B(\mathbf{k})=\varepsilon_0(\mathbf{k})+g\mu_{\mathrm{B}}B}.
+\]
+若零场模型保持完整自旋转动对称且 $\varepsilon_0(0)=0$，则
+\[
+ \boxed{\omega_B(0)=g\mu_{\mathrm{B}}B/\hbar>0}.
+\]
+\item 不依赖自旋波近似也有
+\[
+ [H_0,S^-_{\mathrm{tot}}]=0,\qquad
+ [H_Z,S^-_{\mathrm{tot}}]=g\mu_{\mathrm{B}}B S^-_{\mathrm{tot}}.
+\]
+因此对基态作用 $S^-_{\mathrm{tot}}$ 得到的均匀单翻转激发，角动量沿场分量减少 $\hbar$，交换能不变而总能量确实增加 $g\mu_{\mathrm{B}}B$；产生它需供给相应能量。
+
+外场把 $SU(2)$ 显式降为绕场轴的 $U(1)$，沿 $z$ 极化的基态\textbf{不自发破缺剩余的 $U(1)$}。所以此时无须有严格无隙 Goldstone 模，$B\to0$ 时若无其他各向异性，缺口消失，恢复零场的无隙自旋波。
+\item 定义 $\gamma_g=g\mu_{\mathrm{B}}/\hbar$、$\omega_0=\gamma_gB$。自旋对易关系给 $\dot{\mathbf{M}}=\gamma_g\mathbf{M}\times\mathbf{B}$，在线性阶有 $\dot M_x=\omega_0M_y$、$\dot M_y=\gamma_gM_0B_x-\omega_0M_x$。取 $\ee^{-\ii\omega t}$ 约定，得到
+\[
+\frac{M_x(\omega)}{B_x(\omega)}=\frac{\gamma_gM_0\omega_0}{\omega_0^2-(\omega+\ii0^+)^2}.
+\]
+$0^+$ 表示先绝热开启驱动的因果边界。理想无阻尼共振在 $|\omega|=\omega_0$。静态横向响应为 $M_0/B$。
+\item 单翻转格点的 $S_i^z$ 由 $S$ 变为 $S-1$，各向异性能量增加 $K[S^2-(S-1)^2]=K(2S-1)$。它对所有单翻转位置相同，所以区心缺口为 $\hbar\omega(0)=g\mu_{\mathrm{B}}B+K(2S-1)$。对 $S=1/2$，$(S_i^z)^2=1/4$ 是常数，该项不能产生各向异性缺口；大 $S$ 近似的 $2KS$ 不适用于 $S=1/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的无自旋二维电子气处在均匀 $\mathbf{B}=B\hat{\mathbf{z}}$（$B\ne0$）中，电子电荷为 $-e$（$e>0$），选择 Landau 规范 $\mathbf{A}=(0,Bx,0)$，并叠加缓变电势能 $U(x)=Fx$，$F$ 是实常量，量纲为力。
+\begin{enumerate}
+\item 在 $F=0$ 时求导引中心坐标 $X(k_y)$、Landau 能级与回旋频率。
+\item 取 $|F|\ell_B\sqrt{n+1}\ll\hbar\omega_c$，其中 $\ell_B=\sqrt{\hbar/(e|B|)}$。求 $E_n(k_y)$ 的一阶修正及沿 $y$ 的群速度。
+\item 把结果与经典 $\mathbf{E}\times\mathbf{B}$ 漂移比较，说明符号关系。
+\item 将势能改成 $U(x)=Fx+\kappa x^2/2$，$\kappa>0$，在该连续模型中精确配方求能量与沿 $y$ 的速度，并和平均位置处的电场漂移比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\psi=\ee^{\ii k_yy}\phi(x)$，
+\[
+ H_0=\frac{p_x^2}{2m}+\frac{(\hbar k_y+eBx)^2}{2m}
+ =\frac{p_x^2}{2m}+\frac{1}{2}m\omega_c^2(x-X)^2,
+\]
+其中
+\[
+ \boxed{X=-\frac{\hbar k_y}{eB}},\qquad
+ \boxed{\omega_c=\frac{e|B|}{m}},\qquad
+ \boxed{E_n^{(0)}=\hbar\omega_c(n+\tfrac{1}{2})}.
+\]
+\item 一阶微扰利用 $\langle x-X\rangle_n=0$，给出
+\[
+ E_n(k_y)=\hbar\omega_c(n+\tfrac{1}{2})+FX+O(F^2),
+ \qquad\boxed{v_y=\frac{1}{\hbar}\partial_{k_y}E_n=-\frac{F}{eB}}.
+\]
+
+\item $U=-e\phi=Fx$，故 $\mathbf{E}=(F/e)\hat{\mathbf{x}}$。经典零平均 Lorentz 力给
+\[
+ \boxed{\mathbf{v}_D=\frac{\mathbf{E}\times\mathbf{B}}{B^2}
+ =-\frac{F}{eB}\hat{\mathbf{y}}},
+\]
+这与能带群速度一致；$F=\partial_xU$ 是电势能梯度，电子受力为 $-F\hat{\mathbf{x}}$。
+\item 记 $\Omega^2=\omega_c^2+\kappa/m$，振子中心为 $x_*=(m\omega_c^2X-F)/(m\Omega^2)$。配方给
+\[
+E_n=\hbar\Omega(n+\tfrac{1}{2})+\frac{1}{2}m\omega_c^2X^2-\frac{(m\omega_c^2X-F)^2}{2m\Omega^2}.
+\]
+利用 $\partial_{k_y}X=-\hbar/(eB)$，得 $v_y=-\omega_c^2(F+\kappa X)/(eB\Omega^2)$。而 $F+\kappa x_*=\omega_c^2(F+\kappa X)/\Omega^2$，故 $v_y=-(F+\kappa\langle x\rangle)/(eB)$，与平均电势能梯度对应的漂移一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+体积 $V$ 内有 $N_d$ 个彼此独立的二聚体，每个含两个无量纲自旋 $1/2$ 算符 $\mathbf{s}_1,\mathbf{s}_2$。每个二聚体哈密顿量为 $H_d=J\mathbf{s}_1\cdot\mathbf{s}_2-b(s_1^z+s_2^z)$，$J>0$、$b=g\mu_{\mathrm{B}}B$、$g>0$ 为无量纲因子，$\mu_{\mathrm{B}}>0$ 为磁矩单位，$B\ge0$ 为磁感应强度；取 $B=\mu_0H$ 并忽略磁场反馈。
+\begin{enumerate}
+\item 在 $\ket{\uparrow\uparrow},\ket{\uparrow\downarrow},\ket{\downarrow\uparrow},\ket{\downarrow\downarrow}$ 基中求全部本征态与能量，写出单二聚体配分函数。
+\item 求磁化强度及零场线性磁化率，给出低温和高温极限，并说明它们与独立两个自旋的关系。
+\item 求零场内能、热容与熵的两端极限，另确定零温磁场驱动的基态交叉与饱和磁化。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 两个反平行态中的交换矩阵为 $J\begin{pmatrix}-1/4&1/2\\1/2&-1/4\end{pmatrix}$，所以单重态 $\ket{s}=(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$ 能量 $-3J/4$；三重态 $\ket{t_0}=(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})/\sqrt2$、$\ket{t_{\pm1}}=\ket{\uparrow\uparrow},\ket{\downarrow\downarrow}$ 能量分别为 $J/4-bm$。四态正交归一。将单重态能量作为零点，定义 $\beta=1/(\kB T)$，则 $Z_d=1+\ee^{-\beta J}[1+2\cosh(\beta b)]$。
+\item 磁化由 $M=(N_d/V)g\mu_{\mathrm{B}}\langle m\rangle$ 给出：
+\[
+M=\frac{N_d}{V}g\mu_{\mathrm{B}}\frac{2\ee^{-\beta J}\sinh(\beta b)}{1+\ee^{-\beta J}[1+2\cosh(\beta b)]},\qquad
+\chi=\frac{2\mu_0N_d(g\mu_{\mathrm{B}})^2}{V\kB T}\frac{\ee^{-\beta J}}{1+3\ee^{-\beta J}}.
+\]
+低温因单重态基态无磁矩而有 $\chi\sim2\mu_0N_d(g\mu_{\mathrm{B}})^2\ee^{-J/(\kB T)}/(V\kB T)$；高温给 $\chi\sim\mu_0N_d(g\mu_{\mathrm{B}})^2/(2V\kB T)$，等于两个独立自旋 $1/2$ 的 Curie 响应之和。
+\item 零场相对单重态基准的内能为 $U=3N_dJ\ee^{-x}/(1+3\ee^{-x})$，$x=J/(\kB T)$，求导得
+\[
+C_V=3N_d\kB \frac{x^2\ee^{-x}}{(1+3\ee^{-x})^2},\qquad
+S=N_d\kB \left[\ln(1+3\ee^{-x})+\frac{3x\ee^{-x}}{1+3\ee^{-x}}\right].
+\]
+$T\to0$ 时 $U,C_V,S$ 均趋零；高温 $U\to3N_dJ/4$、$C_V\to0$、$S\to N_d\kB \ln4$。零温磁场使 $t_{+1}$ 相对单重态能量为 $J-b$，故 $B_c=J/(g\mu_{\mathrm{B}})$。低于它基态磁化为零，高于它 $M=N_dg\mu_{\mathrm{B}}/V$；恰在交叉点基态简并，理想独立二聚体的有限温度极限给两态等权，不能在该点指定唯一纯态磁化。
+\end{enumerate}\end{solution}\end{question}

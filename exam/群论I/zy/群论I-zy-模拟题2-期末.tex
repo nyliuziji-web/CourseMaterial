@@ -1,0 +1,252 @@
+\heading{群论I-zy-模拟题2-期末}
+
+\begin{question}
+设 $G=C_4=\langle a\mid a^4=e\rangle$，在四维函数空间
+$\mathcal{H}=\{f:G\to\mathbb{C}\}$ 取内积
+$\langle f,h\rangle=\sum_{n=0}^3f(a^n)^*h(a^n)$。定义左平移
+$Tf(a^n)=f(a^{n-1})$，其中指数均模 $4$。
+\begin{enumerate}
+\item 证明 $T$ 为酉算符且 $T^4=I$，构造其四个一维特征标本征模；
+\item 定义 $P_k=\tfrac{1}{4}\sum_{r=0}^3\ii^{-kr}T^r$，证明 $P_k^2=P_k$、
+$P_kP_l=0$（$k\ne l$）以及 $\sum_kP_k=I$，并指明各投影的秩；
+\item 定义离散 Fourier 变换
+$\widehat f(k)=\sum_{n=0}^3f(a^n)\ee^{-2\pi\ii kn/4}$，求逆变换并证明
+Parseval 恒等式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 模4平移是坐标置换，故 \(\langle Tf,Th\rangle=\langle f,h\rangle\)，且 \(T^4=I\)。取 \(e_k(a^n)=\tfrac{1}{2}\ii^{-kn}\)，\(k=0,1,2,3\)，则 \(Te_k=\ii^ke_k\)。当 \(k\ne l\pmod4\) 时，有限等比和为 \((1-\ii^{4(k-l)})/(1-\ii^{k-l})=0\)；当 \(k=l\) 时和为4。故 \(\frac{1}{4}\sum_{n=0}^3\ii^{(k-l)n}=\delta_{kl}\)，这四个本征模构成正交归一基。
+\item 在该基上
+\(P_ke_j=\tfrac{1}{4}\sum_{r=0}^3\ii^{(j-k)r}e_j=\delta_{kj}e_j\)。所以 \(P_k=\ket{e_k}\bra{e_k}\) 为秩1正交投影，直接得到 \(P_k^2=P_k\)、\(P_kP_l=0\)（\(k\ne l\)）及 \(\sum_kP_k=I\)。
+\item 因 \(\langle e_{-k},f\rangle=\widehat f(k)/2\)，正交展开给出
+\[
+f(a^n)=\frac{1}{4}\sum_{k=0}^3\widehat f(k)\ii^{kn}.
+\]
+对展开系数用正交归一性，得到 Parseval 等式
+\(\sum_n|f(a^n)|^2=\frac{1}{4}\sum_k|\widehat f(k)|^2\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+正方形四顶点按逆时针编号，$\phi_1,\ldots,\phi_4$ 是复顶点函数空间的正交归一基，$D_4$ 只置换这些函数。
+取 $r:1\to2\to3\to4\to1$，$s$ 为经过顶点 $1,3$ 的反射。
+\begin{enumerate}
+\item 用特征标投影构造平凡表示的归一化基。
+\item 用投影算符构造二维不可约表示的正交归一基。
+\item 证明不存在在所有反射下均变号的非零顶点组合。
+\end{enumerate}
+\begin{solution}
+在顶点基上记 \(P(g)\phi_i=\phi_{g(i)}\)，所有矩阵都为酉矩阵。
+\begin{enumerate}
+\item 平凡表示的投影是群平均
+\(P_{A_1}=\tfrac{1}{8}\sum_{g\in D_4}P(g)\)。
+左乘任一 \(P(h)\) 只重排和中的八项，故其像在全部操作下不变；
+不变向量又被此平均保持，所以它确为投影。
+每个顶点可映到任一顶点，且恰有两个操作完成同一映射，因而
+\[
+P_{A_1}\phi_i=\frac{1}{4}(\phi_1+\phi_2+\phi_3+\phi_4).
+\]
+归一化后为 \(\Phi_{A_1}=(\phi_1+\phi_2+\phi_3+\phi_4)/2\)。
+\item 正方形平面上的二维表示取
+\[
+D_E(r)=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+D_E(s)=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+其特征标在 \(e,r^2\) 上为 \(2,-2\)，在其余六个操作上为零。
+代入特征标投影 \(P_E=\tfrac{2}{8}\sum_g\chi_E(g)^*P(g)\) 得
+\[
+P_E=\frac{1}{2}[I-P(r^2)],\qquad
+P_E\phi_1=\frac{\phi_1-\phi_3}{2},\quad
+P_E\phi_2=\frac{\phi_2-\phi_4}{2}.
+\]
+其像由下列正交归一向量张成：
+\[
+\Phi_{E,1}=\frac{\phi_1-\phi_3}{\sqrt2},\qquad
+\Phi_{E,2}=\frac{\phi_2-\phi_4}{\sqrt2}
+\]
+它们满足
+\(P(r)\Phi_{E,1}=\Phi_{E,2}\)、\(P(r)\Phi_{E,2}=-\Phi_{E,1}\)，
+\(P(s)\Phi_{E,1}=\Phi_{E,1}\)、\(P(s)\Phi_{E,2}=-\Phi_{E,2}\)，
+所以像上的矩阵正是上述 \(D_E\)。\(r\) 的两条复本征线被 \(s\) 交换，故该二维空间不可约。
+\item 若 \(v\) 在所有反射下都变号，则 \(P(s)v=-v\)、\(P(rs)v=-v\)，
+于是 \(P(r)v=P(rs)P(s)v=v\)。四顶点由 \(r\) 循环置换，故 \(v\) 的四个系数相同。
+但常数向量在 \(s\) 下不变，同时要求变号只能得到 \(v=0\)。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $F=\langle a,b\mid a^8=e,\ b^2=a^4,\ bab^{-1}=a^{-1}\rangle$。
+\begin{enumerate}
+\item 求 $F$ 的阶、中心及所有一维不可约复表示。
+\item 证明存在恰好三个二维不可约复表示，并给出其生成元矩阵形式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 \(ba=a^{-1}b\) 和 \(b^2=a^4\)，任意字化为 \(a^jb^l\)，\(0\le j<8,l=0,1\)，所以群阶至多16。取 \(\zeta=\ee^{\pi\ii/4}\)，矩阵 \(A=\diag(\zeta,\zeta^{-1})\)、\(B=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}\) 满足全部关系，且 \(A^j,A^jB\) 为16个不同矩阵，故群阶恰为16。\(a^j\) 中心当且仅当 \(a^j=a^{-j}\)，而 \(a^jba=a^{j-1}b\ne a^{j+1}b=aa^jb\)，所以 \(Z(F)=\{e,a^4\}\)。一维表示中 \(a\mapsto\varepsilon=\varepsilon^{-1}\)，故 \(\varepsilon=\pm1\)；\(b^2=a^4\) 再给 \(b\mapsto\eta=\pm1\)，共四个。
+\item 对 \(k=1,2,3\)，取
+\[
+A_k=\diag(\zeta^k,\zeta^{-k}),\qquad
+B_k=\begin{pmatrix}0&(-1)^k\\1&0\end{pmatrix}.
+\]
+它们满足 \(A_k^8=I\)、\(B_k^2=A_k^4=(-1)^kI\)、\(B_kA_kB_k^{-1}=A_k^{-1}\)。\(A_k\) 的两本征值不同，而 \(B_k\) 交换其本征线，因此没有共同不变直线，表示不可约。三者在 \(a\) 上的特征标分别为 \(\sqrt2,0,-\sqrt2\)，故互不等价。与四个一维表示一起，维数平方和为 \(4+3\cdot4=16\)，所以恰有这三个二维不可约表示。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $E$ 为 $S_3$ 的二维不可约实表示，取 $W=E\otimes E\otimes E$。
+\begin{enumerate}
+\item 计算 $W$ 的不可约分解。
+\item 求 $\operatorname{Sym}^2E$ 与 $\Lambda^2E$ 的分解，并说明其几何含义。
+\item 将 $W$ 复化后限制到正规子群 $C_3$，给出三个复一维特征标各自的重数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以平面正交基 \((e_x,e_y)\) 表示 \(E\)，三轮换为 \(120^\circ\) 转动，换位为反射。
+其迹分别为 \(2,2\cos(2\pi/3),0\)，故在三类 \((e,2C_3,3\sigma)\) 上
+\(\chi_E=(2,-1,0)\)。由张量积的特征标相乘，
+\(\chi_W=\chi_E^3=(8,-1,0)\)。
+平凡、符号及二维特征标分别为 \((1,1,1),(1,1,-1),(2,-1,0)\)，故其重数为
+\[
+m_{\mathbf{1}}=\frac{8-2}{6}=1,\quad
+m_{\sgn}=\frac{8-2}{6}=1,\quad
+m_E=\frac{16+2}{6}=3.
+\]
+因此 \(W\cong\mathbf{1}\oplus\sgn\oplus3E\)。
+\item 若 \(D_E(g)\) 的本征值为 \(\mu_1,\mu_2\)，则对称平方上的本征值为
+\(\mu_1^2,\mu_1\mu_2,\mu_2^2\)，外平方上为 \(\mu_1\mu_2\)。因此
+\[
+\chi_{\operatorname{Sym}^2E}(g)=\frac{\chi_E(g)^2+\chi_E(g^2)}{2},
+\qquad
+\chi_{\Lambda^2E}(g)=\frac{\chi_E(g)^2-\chi_E(g^2)}{2}.
+\]
+三轮换平方仍是三轮换，反射平方为单位，所以 \(\chi_E(g^2)=(2,-1,2)\)，
+两式分别给 \((3,0,1)=(1,1,1)+(2,-1,0)\) 和 \((1,1,-1)\)。
+故 \(\operatorname{Sym}^2E=\mathbf{1}\oplus E\)、\(\Lambda^2E=\sgn\)。
+具体对称基中，\((e_x\otimes e_x+e_y\otimes e_y)/\sqrt2\) 为不变量，
+\((e_x\otimes e_x-e_y\otimes e_y)/\sqrt2\) 与
+\((e_x\otimes e_y+e_y\otimes e_x)/\sqrt2\) 为二维无迹部分；
+它们对应二次函数 \(x^2+y^2\) 与 \((x^2-y^2,2xy)\)。
+外平方基 \((e_x\otimes e_y-e_y\otimes e_x)/\sqrt2\) 在转动下保持、反射下变号，
+对应定向面积。
+\item 令 \(\omega=\ee^{2\pi\ii/3}\)。复化后 \(C_3\) 生成元的本征线由
+\(e_x-\ii e_y\)、\(e_x+\ii e_y\) 张成，本征值为 \(\omega,\omega^{-1}\)。
+因此 \(E|_{C_3}=\lambda\oplus\bar\lambda\)，其中 \(\lambda(r)=\omega\)。
+三重张量基中，三个 \(\lambda\) 或三个 \(\bar\lambda\) 给两个平凡分量；
+两个 \(\lambda\) 和一个 \(\bar\lambda\) 有三种位置并给 \(\lambda\)，
+反之给三个 \(\bar\lambda\)。所以
+\[
+W|_{C_3}=2\mathbf{1}\oplus3\lambda\oplus3\bar\lambda.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设有限群 $G$ 的子群为 $H$，$\sigma$ 是 $G$ 的有限维复表示，$\rho$ 是 $H$ 的有限维复表示。\begin{enumerate}\item 说明限制 $\Res_H^G\sigma$ 与诱导 $\operatorname{Ind}_H^G\rho$ 的输入、作用空间和维数。\item 由显式作用及互反律证明 $\operatorname{Ind}_{\{e\}}^G\mathbf{1}$ 是左正则表示。\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 若 \(\sigma:G\to\operatorname{GL}(U)\)，限制表示保持空间 \(U\)，只对 \(h\in H\) 使用原矩阵 \(\sigma(h)\)，
+所以维数仍为 \(\dim U\)。
+若 \(\rho:H\to\operatorname{GL}(V)\)，诱导空间由符号 \(g\otimes v\) 的线性组合组成，附加关系
+\[
+gh\otimes v=g\otimes\rho(h)v\qquad(g\in G,\ h\in H).
+\]
+这就是 \(\mathbb{C}[G]\otimes_{\mathbb{C}[H]}V\)。选左陪集代表
+\(t_1,\ldots,t_q\)，其中 \(q=[G:H]\)，每个 \(g\) 唯一写成 \(t_i h\)，
+故空间是 \(q\) 份 \(t_i\otimes V\) 的直和，维数为 \([G:H]\dim V\)。
+作用规定为 \(D(g_0)(g\otimes v)=g_0g\otimes v\)；它保持上述关系，因而定义良好。
+在实际计算中先唯一分解 \(g_0t_i=t_j h\)，便有
+\[
+D(g_0)(t_i\otimes v)=t_j\otimes\rho(h)v.
+\]
+\item 对 \(H=\{e\}\)、\(V=\mathbb{C}\)，每个群元素单独作为陪集代表，基为
+\(e_h=h\otimes1\)。上式化为 \(L_g e_h=e_{gh}\)，即在 \(|G|\) 维空间上的左正则表示。
+Frobenius 互反律给出
+\[
+\dim\operatorname{Hom}_G(\operatorname{Ind}_{\{e\}}^G\mathbf{1},W)
+=\dim\operatorname{Hom}_{\{e\}}(\mathbb{C},W)=\dim W.
+\]
+若 \(W\) 不可约，这正是左边所计算的正则表示中 \(W\) 的重数。因此
+\[
+\mathbb{C}[G]\cong\bigoplus_{W\ \text{不可约}}(\dim W)W,
+\qquad |G|=\sum_W(\dim W)^2.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+点群 $D_{4h}$ 下 $z\sim A_{2u}$、$(x,y)\sim E_u$，$xy\sim B_{2g}$，
+$x^2-y^2\sim B_{1g}$。对复态空间中的 $A_{1g}\to E_g$ 跃迁，分别用反演宇称和直积判据判断下列算符的哪些分量为对称性允许：
+\begin{enumerate}\item 电偶极。\item 磁偶极。\item 无迹电四极。\end{enumerate}
+\begin{solution}
+允许条件是 $\Gamma_f^*\otimes\Gamma_{\mathcal{O}}\otimes\Gamma_i$ 含平凡表示。
+本题 $\Gamma_i=A_{1g}$、$\Gamma_f=E_g$；由 Schur 引理，
+$\dim\operatorname{Hom}_{D_{4h}}(E_g,\Gamma_{\mathcal{O}})$ 非零当且仅当算符表示含 $E_g$。
+
+\begin{enumerate}
+\item 电偶极 \(\mathbf{d}\) 是极矢量，反演使其变号，而初、末态均为偶宇称，故
+\(\mel{f}{d_i}{i}=-\mel{f}{d_i}{i}=0\)。
+按题给分类 \(d_z\sim A_{2u}\)、\((d_x,d_y)\sim E_u\)，直积的总宇称也均为奇，
+不可能含偶宇称的 \(A_{1g}\)，所以全部电偶极分量禁戒。
+\item 叉积在正交变换 \(R\) 下满足
+\((R\mathbf{a})\times(R\mathbf{b})=(\det R)R(\mathbf{a}\times\mathbf{b})\)，
+故磁偶极为轴矢量，反演下不变。\(M_z\) 在 \(C_{4z}\) 下不变、在 \(C_{2x}\) 下变号，属于 \(A_{2g}\)；
+\((M_x,M_y)\) 在 \(C_{4z}\) 下二维混合、在反演下为偶，属于 \(E_g\)。
+因此反演允许全部磁偶极分量，但完整点群只允许 \((M_x,M_y)\)，\(M_z\) 禁戒。
+\item 无迹电四极的五个独立分量可用以下二次函数表示其对称性：
+\[
+2z^2-x^2-y^2\sim A_{1g},\quad x^2-y^2\sim B_{1g},\quad
+xy\sim B_{2g},\quad(xz,yz)\sim E_g.
+\]
+每个分量都含两个坐标因子，因此反演宇称均为偶；反演条件本身不能再区分。
+\(C_{4z}\) 使前一个分量不变、使中间两个分量变号，并混合 \((xz,yz)\)，
+结合 \(C_{2x}\) 的符号即可得到上列分类，所以只有 \((xz,yz)\) 允许。
+
+允许通道的矩阵元仍可能因具体波函数而为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $S_4$ 的标准三维复表示 $V=\{(z_1,z_2,z_3,z_4):\sum z_i=0\}$。
+考虑外平方 $\bigwedge^2 V$。
+\begin{enumerate}
+\item 按轮换型 $1,(12),(12)(34),(123),(1234)$ 写出 $\chi_V$ 和
+$\chi_{\wedge^2V}$。
+\item 验证外平方不可约，并指出它与 $V$、符号表示 $\sgn$ 的关系。
+\item 解释为何在 $S_4$ 上三维外平方并不与标准三维表示等价，虽然两者维数相同。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 四点空间上的作用为 \(P(g)e_i=e_{g(i)}\)，置换特征标就是不动点数，依次为
+\((4,2,0,1,0)\)。常数线为平凡表示，其正交补为题给 \(V\)，故
+\(\chi_V=(3,1,-1,0,-1)\)。
+五种轮换型的平方分别为单位、单位、单位、三轮换、双换位，所以
+\(\chi_V(g^2)=(3,3,3,0,-1)\)。若 $g$ 在 $V$ 上的本征值为 $\lambda_i$，则
+\[
+\chi_{\wedge^2V}(g)=\sum_{i<j}\lambda_i\lambda_j
+=\frac{\chi_V(g)^2-\chi_V(g^2)}{2}.
+\]
+代入得
+\[
+\chi_{\wedge^2V}=\tfrac{1}{2}(9-3,1-3,1-3,0-0,1+1)
+=(3,-1,-1,0,1).
+\]
+\item 五类大小为 \((1,6,3,8,6)\)，因而
+\[
+\langle\chi_{\wedge^2V},\chi_{\wedge^2V}\rangle
+=\frac{9+6+3+0+6}{24}=1.
+\]
+该范数等于不可约分量重数的平方和，故外平方不可约。
+五类符号为 \((1,-1,1,1,-1)\)，与 \(\chi_V\) 逐项相乘正得到上述外平方特征标，
+所以 \(\wedge^2V\cong V\otimes\sgn\)。
+\item 在换位上两者特征标分别为 \(1,-1\)，故不等价。
+外平方多出 $\sgn$ 因子，奇置换上的特征标变号；相同维数不能消去这一差别。
+\end{enumerate}
+\end{solution}
+\end{question}

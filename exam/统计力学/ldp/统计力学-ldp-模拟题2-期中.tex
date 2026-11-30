@@ -1,0 +1,251 @@
+\heading{统计力学-ldp-模拟题2-期中}
+
+\begin{question}
+三维经典单原子理想气体有粒子数 $N\gg1$、质量 $m>0$、体积 $V>0$、温度 $T>0$，内部简并度为 $1$。定义热波长 $\lambda=h/\sqrt{2\pi m \kB T}$，取 $N\lambda^3/V\ll1$。亥姆霍兹自由能为
+\[
+F=N\kB T\left[\ln\frac{N\lambda^3}{V}-1\right].
+\]
+\begin{enumerate}
+\item 分别固定适当自然变量，求压强 $p$、每粒子化学势 $\mu$，并验证 $F=-pV+\mu N$。
+\item 对温度求导得到熵 $S$，再求内能 $U$；须保留热波长的温度依赖。
+\item 由 $F$ 的全微分导出麦克斯韦关系 $(\partial S/\partial V)_{T,N}=(\partial p/\partial T)_{V,N}$，并代入本题验证。
+\item 保持 $T,p$ 不变而将系统扩大为原来的 $\alpha>0$ 倍，讨论 $F,S,\mu$ 的变化；说明忽略斯特林次广延修正的作用。
+\item 若粒子的一个内部基态有简并度 $g\ge1$、其余能级冻结，求 $\mu,S,p,U$ 的改变，说明简并熵是否必然满足零温第三定律。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $p=-F_V|_{T,N}=N\kB T/V$，$\mu=F_N|_{T,V}=\kB T\ln(N\lambda^3/V)$。代入得到 $-pV+\mu N=F$。
+\item 由 $\partial_T\ln\lambda=-1/(2T)$，
+\[
+S=-F_T|_{V,N}=N\kB \left[\frac{5}{2}-\ln\frac{N\lambda^3}{V}\right],
+\qquad U=F+TS=\frac{3}{2}N\kB T.
+\]
+\item $\dd F=-S\dd T-p\dd V+\mu\dd N$ 的混合二阶偏导可交换，给出题述关系。两侧均为 $N\kB/V$。
+\item 固定 $T,p$ 时密度 $N/V$ 不变。将 $N,V$ 同乘 $\alpha$，$F,S$ 同乘 $\alpha$，$\mu$ 不变。给定自由能是热力学极限的广延主项；有限 $N$ 的 $\ln N!$ 还含对数大小的修正，不能要求该近似精确描述每个有限粒子数。
+\item 内部配分函数使 $Z$ 乘 $g^N$，故 $\mu$ 减少 $\kB T\ln g$，$S$ 增加 $N\kB \ln g$，而 $p,U$ 不变。这个结果只适用于经典平动条件及内部简并未被解除的温区；它不能外推到量子简并的零温极限，也不能据此证明系统有唯一基态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维周期盒的面积为 $A>0$，内有 $N\ge2$ 个不可分辨经典粒子，质量均为 $m>0$。粒子无相互作用，与温度 $T>0$ 的热库平衡，但总动量严格固定为 $\sum_i\mathbf{p}_i=\mathbf{0}$。定义约束配分函数
+\[
+Z_0=\frac{p_*^2}{N!h^{2N}}\int_{A^N}\prod_i\dd^2r_i
+\int_{\mathbb{R}^{2N}}\prod_i\dd^2p_i\,
+\delta^{(2)}\!\left(\sum_i\mathbf{p}_i\right)
+\ee^{-\beta\sum_i|\mathbf{p}_i|^2/(2m)},
+\quad \beta=(\kB T)^{-1},
+\]
+其中 $p_*>0$ 为与 $T,A$ 无关的固定参考动量；二维狄拉克分布满足 $\int\delta^{(2)}(\mathbf{p})\phi(\mathbf{p})\dd^2p=\phi(\mathbf{0})$。
+\begin{enumerate}
+\item 以正交变换分离质心动量，计算 $Z_0$；解释参考量及约束雅可比的作用。
+\item 求内能、热容、二维压强及各动量分量的协方差，验证总动量方差为零。
+\item 求单个粒子动量的归一化边缘分布，与无约束正则分布比较，并说明约束造成的有限 $N$ 修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对每个笛卡尔分量取第一条正交坐标 $P_\alpha=N^{-1/2}\sum_i p_{i\alpha}$，$\alpha=x,y$，其余 $N-1$ 条取和为零的正交基。总变换雅可比为 $1$，动能仍为全部新坐标平方和除以 $2m$。但
+\[
+\delta^{(2)}\!\left(\sum_i\mathbf{p}_i\right)
+=\frac{1}{N}\delta^{(2)}(\mathbf{P}).
+\]
+积分去掉两个质心分量，剩余高斯积分给出
+\[
+Z_0=\frac{A^N p_*^2}{N!h^{2N}N}(2\pi m \kB T)^{N-1}.
+\]
+$p_*^2$ 抵消狄拉克分布的逆动量平方量纲；其选择只改变固定的熵参考，不改变本题热响应。
+\item 对 $\beta$ 求导得 $U=(N-1)\kB T$、$C_A=(N-1)\kB$；对面积求导仍有 $PA=N\kB T$。设 $O_{ai}$ 是上述正交矩阵，$a=0$ 为质心行。对相对模式用高斯方差 $m\kB T$，逆变换得
+\[
+\langle p_{i\alpha}p_{j\beta}\rangle
+=m\kB T\,\delta_{\alpha\beta}
+\sum_{a=1}^{N-1}O_{ai}O_{aj}
+=m\kB T\,\delta_{\alpha\beta}
+\left(\delta_{ij}-\frac{1}{N}\right).
+\]
+对 $i,j$ 求和得到 $N-N^2/N=0$；平均动量均为零，故总动量确无涨落。
+\item 高斯向量的单粒子边缘仍为高斯；由上一问的协方差，
+\[
+f_1(\mathbf{p})=
+\frac{\exp\{-|\mathbf{p}|^2/[2m\kB T(1-1/N)]\}}{2\pi m\kB T(1-1/N)}.
+\]
+两个一维高斯积分使其归一化。与无约束分布相比，每分量方差减少 $m\kB T/N$，平均单粒子动能为 $(1-1/N)\kB T$。约束只删除两个总自由度，修正随 $N\to\infty$ 消失，但不同粒子间的负协方差是维持精确约束所必需的。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个表面有 $M$ 个彼此独立的吸附单元，每单元含两个可区分位置，占据数 $n_1,n_2\in\{0,1\}$。单元能量为 $-\epsilon(n_1+n_2)-J n_1n_2$，$\epsilon>0$ 与 $J$ 均有能量量纲，$J$ 可正可负。表面与温度 $T>0$、每粒子化学势 $\mu$ 的大粒子库平衡。忽略其他自由度，定义 $\beta=(\kB T)^{-1}$、$w=\ee^{\beta(\mu+\epsilon)}$、$v=\ee^{\beta J}$。
+\begin{enumerate}
+\item 逐一列出四种状态权重，求巨配分函数及平均每位置占据率 $\theta$。
+\item 求同一单元两位置的协方差及总吸附数方差，验证吸附响应与数目涨落的关系。
+\item 求 $\theta=1/2$ 时的化学势及斜率指标 $n_H=\partial\ln[\theta/(1-\theta)]/\partial\ln w$；讨论 $J=0$、$J\to\pm\infty$，并判断有限 $T,J$ 是否有真正的吸附相变。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 空、仅第一位、仅第二位、双占据的权重依次为 $1,w,w,vw^2$。单元巨配分函数为 $\xi=1+2w+vw^2$，整体为 $\Xi=\xi^M$。于是
+\[
+\theta=\frac{1}{2} w\partial_w\ln\xi
+=\frac{w+vw^2}{\xi},\qquad
+\langle N_{\mathrm{ad}}\rangle=2M\theta.
+\]
+\item $\langle n_1n_2\rangle=vw^2/\xi$，而 $\langle n_1\rangle=\langle n_2\rangle=\theta$，相减并展开分子得
+\[
+\Cov(n_1,n_2)=\frac{(v-1)w^2}{\xi^2}.
+\]
+吸引作用 $J>0$ 给正关联，排斥给负关联。单元占据数 $n=n_1+n_2$ 的二阶矩为 $(2w+4vw^2)/\xi$，故
+\[
+\Var N_{\mathrm{ad}}
+=M\left[\frac{2w+4vw^2}{\xi}-4\theta^2\right].
+\]
+直接对归一化概率求导有 $\partial_\mu P_n=\beta(n-\langle n\rangle)P_n$，所以 $\partial_\mu\langle N_{\mathrm{ad}}\rangle=\beta\Var N_{\mathrm{ad}}\ge0$。
+\item 半占据要求 $vw^2=1$，即 $\mu=-\epsilon-J/2$。此时令 $r=\sqrt v>0$，四态权重为 $1,1/r,1/r,1$，$\langle n\rangle=1$ 且 $\Var n=r/(1+r)$。由 $\partial_{\ln w}\theta=\Var n/2$，
+\[
+n_H\big|_{\theta=1/2}=\frac{2r}{1+r}.
+\]
+$J=0$ 时 $n_H=1$；$J\to+\infty$ 时趋于 $2$，因双占据成对出现；$J\to-\infty$ 时趋于零，半占据平台变宽。每单元只有四态，$\xi>0$，有限参数下 $\ln\Xi/M=\ln\xi$ 解析；即使 $M\to\infty$，独立有限单元也不产生有限温非解析相变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个均匀单相气体的每粒子体积为 $v>b$，温度为 $T>0$，状态方程
+\[
+p=\frac{\kB T}{v-b}-\frac{a}{v^2},
+\qquad a>0,\quad b>0,
+\]
+其中 $a$ 的单位为 $\mathrm{J\,m^3}$，$b$ 的单位为 $\mathrm{m^3}$。每粒子定容热容是正常数 $c_v$，单位 $\mathrm{J/K}$。仅讨论机械稳定支 $(\partial p/\partial v)_T<0$。节流过程无轴功、忽略宏观动能和重力势能。
+\begin{enumerate}
+\item 由热力学相容关系求内能 $u(T,v)$ 与熵 $s(T,v)$；给出所有积分常数所需的参考量。
+\item 令 $\mathcal{H}=u+pv$。求每粒子定压热容和焦耳--汤姆孙系数
+\[
+\mu_{\mathrm{JT}}=\left(\frac{\partial T}{\partial p}\right)_{\mathcal{H}},
+\]
+并求反转曲线的参数式 $T_i(v),p_i(v)$。
+\item 完整讨论反转曲线在正压区的两支、最大压强及零压端点温度，验证其机械稳定性，并给出局部降压冷却的判据。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\dd u=T\dd s-p\dd v$ 和自由能混合偏导，
+\[
+\left(\partial_vu\right)_T=T\left(\partial_Tp\right)_v-p=\frac{a}{v^2}.
+\]
+选择 $T_*>0,v_*>b$ 及参考 $u_*,s_*$，积分得到
+\[
+u=u_*+c_v(T-T_*)+a\left(\frac{1}{v_*}-\frac{1}{v}\right),
+\qquad
+s=s_*+c_v\ln\frac{T}{T_*}+\kB \ln\frac{v-b}{v_*-b}.
+\]
+
+\item 令正量 $D=\kB T/(v-b)^2-2a/v^3=-p_v|_T$，则 $v_T|_p=\kB/[(v-b)D]$。因此
+\[
+c_p=c_v+\frac{T\kB^2}{(v-b)^2D}>0.
+\]
+由 $\dd\mathcal{H}=T\dd s+v\dd p
+=c_p\dd T+[v-Tv_T|_p]\dd p$，
+\[
+\mu_{\mathrm{JT}}=\frac{1}{c_pD}
+\left[\frac{2a}{v^2}-\frac{\kB Tb}{(v-b)^2}\right].
+\]
+反转时方括号为零，得到
+\[
+T_i(v)=\frac{2a(v-b)^2}{\kB bv^2},
+\qquad p_i(v)=\frac{a(2v-3b)}{bv^2}.
+\]
+\item 正压要求 $v>3b/2$。对 $v$ 求导，
+$p_i'=2a(3b-v)/(bv^3)$，故峰值在 $v=3b$，
+\[
+p_{\max}=\frac{a}{3b^2},\qquad T_i(3b)=\frac{8a}{9\kB b}.
+\]
+令 $\pi=pb^2/a$，对于 $0<\pi<1/3$，反转体积两支为
+$v_\pm/b=[1\pm\sqrt{1-3\pi}]/\pi$；相应温度由 $T_i$ 代入。零压低体积端为 $v=3b/2$、$T=2a/(9\kB b)$；大体积端 $v\to\infty$ 给 $T=2a/(\kB b)$。在曲线上
+\[
+D_i=\frac{2a(v-b)}{bv^3}>0.
+\]
+所以两支均在局部机械稳定区。对于微小降压 $\dd p<0$，冷却须 $\mu_{\mathrm{JT}}>0$，即稳定状态满足 $T<T_i(v)$；超过该温度则升温。该判据不把进入两相区的均匀延拓当作真实单相节流。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+温度 $T>0$、体积 $V$ 的稀薄气体可发生电离 $\mathrm{A}\rightleftharpoons\mathrm{A}^++e^-$。原子核总密度为 $n_0>0$，总体电中性。忽略库仑相互作用，三种组分都满足经典非简并条件。中性原子内部能取 $-\chi$，离子、电子内部能取零，$\chi>0$ 为电离能；简并度分别为 $g_0,g_+,2$。重粒子平动质量均近似为 $M\gg m_e$，$m_e$ 为电子质量。令 $x\in(0,1)$ 为电离核比例，$\lambda_j=h/\sqrt{2\pi m_j \kB T}$。
+\begin{enumerate}
+\item 从三个理想气体的正则自由能及反应平衡条件，推导电离平衡方程，保留所有简并因子。
+\item 求 $x$ 的物理解，给出弱、强电离极限，并求压强和内能密度。
+\item 在固定 $n_0$ 下求 $\dd x/\dd T$ 与单位体积热容，证明电离产生的附加热容为正，并列出该近似可能失效的低温、高密度条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 组分 $j$ 的单粒子内部能为 $\epsilon_j$、简并度为 $g_j$，其自由能为
+$F_j=N_j\epsilon_j+N_j\kB T[\ln(n_j\lambda_j^3/g_j)-1]$。
+故 $\mu_j=\epsilon_j+\kB T\ln(n_j\lambda_j^3/g_j)$。令反应进度增加 $\dd\xi$，则
+$\dd F=(\mu_++\mu_e-\mu_0)\dd\xi$，平衡给出
+\[
+\frac{n_+n_e}{n_{\mathrm{A}}}
+=\frac{2g_+}{g_0}\frac{\lambda_0^3}{\lambda_+^3\lambda_e^3}
+\ee^{-\chi/(\kB T)}
+=K(T),\quad
+K(T)=\frac{2g_+}{g_0\lambda_e^3}\ee^{-\chi/(\kB T)}.
+\]
+最后等号用了重粒子质量近似。核数守恒及电中性给 $n_+=n_e=xn_0$、$n_{\mathrm{A}}=(1-x)n_0$，因此 $x^2/(1-x)=K/n_0$。
+\item 令无量纲 $\kappa=K/n_0>0$，物理解为
+\[
+x=\frac{\sqrt{\kappa^2+4\kappa}-\kappa}{2}
+=\frac{2\kappa}{\sqrt{\kappa^2+4\kappa}+\kappa}.
+\]
+另一个根为负。$\kappa\ll1$ 时 $x=\sqrt\kappa-\kappa/2+O(\kappa^{3/2})$；
+$\kappa\gg1$ 时 $x=1-\kappa^{-1}+O(\kappa^{-2})$。共有 $(1+x)n_0$ 个平动粒子每单位体积，故
+\[
+p=(1+x)n_0\kB T,\qquad
+\frac{U}{V}=n_0\left[\frac{3}{2}(1+x)\kB T-(1-x)\chi\right].
+\]
+\item 对平衡方程取对数并求导，得到
+\[
+\frac{\dd x}{\dd T}
+=\frac{x(1-x)}{2-x}\left(\frac{3}{2T}+\frac{\chi}{\kB T^2}\right)>0.
+\]
+因而
+\[
+\frac{C_V}{V}
+=\frac{3}{2}n_0\kB (1+x)
++n_0\left(\chi+\frac{3}{2}\kB T\right)\frac{\dd x}{\dd T}.
+\]
+第二项严格为正，包括电离能及新增电子的平动能。所有组分须满足 $n_j\lambda_j^3/g_j\ll1$；低温时其他束缚态或分子形成、高密度时电子简并及库仑关联，都可能破坏所用独立理想组分模型。所取的内部简并度还要求各组分未计入激发态的玻尔兹曼权重可忽略。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个质量 $m>0$ 的一维振子最初在温度 $T>0$ 下与热库平衡，哈密顿量为 $H_0=p^2/(2m)+m\omega_0^2q^2/2$，$\omega_0>0$。隔离振子，并在远短于 $\omega_0^{-1},\omega_1^{-1}$ 的时间内将频率改为 $\omega_1>0$；瞬间 $q,p$ 不变。令 $W=H_1-H_0$ 为外界对振子做的功，$a=\omega_1^2/\omega_0^2-1>-1$。全过程采用经典近似，要求 $\kB T\gg\hbar\max(\omega_0,\omega_1)$。
+\begin{enumerate}
+\item 从初始坐标高斯分布求 $\langle\ee^{-sW}\rangle$ 的收敛范围，求平均功和功方差，说明功的符号分支。
+\item 直接计算初、末频率在同一温度下的自由能差 $\Delta F$，验证 $\langle\ee^{-W/(\kB T)}\rangle=\ee^{-\Delta F/(\kB T)}$，证明 $\langle W\rangle\ge\Delta F$。
+\item 随后保持 $\omega_1$ 不变，使振子重新与原热库平衡，求平均吸热及总熵产生。比较瞬间改变与隔离、准静态改变频率所做的平均功。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 初始 $q$ 的方差为 $\kB T/(m\omega_0^2)$，故以标准正态变量 $X$ 表示，
+$W=a \kB T X^2/2$。因此高斯积分给出
+\[
+\langle\ee^{-sW}\rangle=(1+s a \kB T)^{-1/2},
+\qquad 1+s a \kB T>0.
+\]
+在 $s=0$ 求前两阶导数，
+$\langle W\rangle=a \kB T/2$、
+$\Var W=a^2(\kB T)^2/2$。
+$a>0$ 时 $W\ge0$，$-1<a<0$ 时 $W\le0$，$a=0$ 时功恒为零。
+\item 振子的高斯相空间积分为 $Z(\omega)=\kB T/(\hbar\omega)$，故
+\[
+\Delta F=\kB T\ln\frac{\omega_1}{\omega_0}
+=\frac{\kB T}{2}\ln(1+a).
+\]
+取 $s=(\kB T)^{-1}$，因 $1+a>0$，上一问给出的平均为 $(1+a)^{-1/2}$，恰等于所需指数。再由 $\ln(1+a)\le a$ 得到平均功下界；等号仅在 $\omega_1=\omega_0$ 时成立。
+\item 初、末平衡平均能量都为 $\kB T$；频率改变后的能量为 $\kB T+\langle W\rangle$。恢复平衡时没有参数功，所以振子吸热 $Q=-\langle W\rangle$。其平衡熵为 $\kB [1+\ln(\kB T/(\hbar\omega))]$，于是
+\[
+\Delta S_{\mathrm{tot}}
+=\kB \left[-\ln\frac{\omega_1}{\omega_0}+\frac{a}{2}\right]
+=\frac{\langle W\rangle-\Delta F}{T}\ge0.
+\]
+瞬时哈密顿演化本身不改变相空间熵，产生发生于随后不可逆热化。对于隔离慢变过程，$\dd E/\dd t=m\omega\dot\omega q^2$。在一个近似定频周期上平均，用 $\overline{q^2}=E/(m\omega^2)$ 得 $\dd E/\dd\omega=E/\omega$，因此 $E/\omega$ 不变，等价于轨道面积 $\oint p\dd q=2\pi E/\omega$ 不变。故平均功为 $\kB T(\omega_1/\omega_0-1)$。令 $r=\omega_1/\omega_0>0$，瞬时功减慢变功为 $\kB T(r-1)^2/2\ge0$。
+\end{enumerate}
+\end{solution}
+\end{question}

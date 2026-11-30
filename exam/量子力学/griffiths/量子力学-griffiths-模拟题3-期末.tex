@@ -1,0 +1,210 @@
+\heading{量子力学-griffiths-模拟题3-期末}
+
+\begin{question}
+质量为 $m>0$ 的粒子在一维周期点势 $V(x)=g\sum_{n\in\mathbb{Z}}\delta(x-na)$ 中运动，$g,a>0$。
+Bloch 波满足 $\psi(x+a)=\ee^{\ii qa}\psi(x)$，$q\in[-\pi/a,\pi/a]$。
+\begin{enumerate}
+\item 由一个晶胞的传递矩阵导出色散条件，定义全部无量纲变量。
+\item 在弱势极限 $\gamma=mg a/\hbar^2\ll1$，求第一带底到 $\gamma^2$ 阶，并给出带底有效质量的精确隐式表达式。
+\item 求第一布里渊区边界的领先能隙，说明为何不能简单用不含简并处理的平面波对角平均值求出能隙。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $E>0$，令 $k=\sqrt{2mE}/\hbar$、$z=ka$、$E_*=\hbar^2/(2ma^2)$。
+在 $(\psi,\psi')^{\mathsf T}$ 基中，自由传播及点势跳跃矩阵为
+\[
+ P=\begin{pmatrix}\cos ka&\sin ka/k\\-k\sin ka&\cos ka\end{pmatrix},\qquad
+ D=\begin{pmatrix}1&0\\2mg/\hbar^2&1\end{pmatrix}.
+\]
+晶胞矩阵 $M=DP$ 满足 $\det M=1$，其本征值为 $\ee^{\pm\ii qa}$。
+令 $\gamma=mga/\hbar^2$，由 $\Tr M=2\cos qa$ 得
+\[
+ \cos qa=F(z),\qquad F(z)=\cos z+\gamma\frac{\sin z}{z},\qquad E/E_*=z^2.
+\]
+允许能带要求 $|F|\le1$；因势非负，没有负能谱。
+\item 第一带底 $q=0$ 的正根 $z_0$ 满足 $z_0\tan(z_0/2)=\gamma$。
+展开为 $z_0^2/2+z_0^4/24=\gamma+O(\gamma^3)$，故
+$E_0/E_*=2\gamma-\gamma^2/3+O(\gamma^3)$。
+由 $F(z)=1+F'(z_0)(z-z_0)+\cdots$ 和 $\cos qa=1-(qa)^2/2+\cdots$，
+\[
+ E-E_0=-\frac{E_*z_0}{F'(z_0)}(qa)^2+O(q^4),\qquad
+ \frac{m^*}{m}=-\frac{F'(z_0)}{z_0},\quad
+ F'=-\sin z+\gamma\frac{z\cos z-\sin z}{z^2}.
+\]
+\item 区边界要求 $F=-1$。一根恰为 $z=\pi$，另一根令 $z=\pi+\delta$，
+展开得 $\delta^2/2-\gamma\delta/\pi=0$，故 $\delta=2\gamma/\pi+O(\gamma^2)$。
+能隙为 $\Delta E=4\gamma E_*+O(\gamma^2E_*)=2g/a+\cdots$。
+两平面波 $q=\pm\pi/a$ 原本简并，周期势在它们之间有 $g/a$ 的非对角元；仅取共同的对角平均 $g/a$ 会漏掉分裂。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子位于无限深阱 $-L/2<x<L/2$，加入弱势 $Fx$，$F$ 为实力。
+记 $k=\pi/L$、未扰动基态 $u_0=\sqrt{2/L}\cos kx$。
+\begin{enumerate}
+\item 通过展开本征方程，给出一阶能移和一阶波函数系数 $\eta$ 满足的非齐次边界问题，其中 $\psi=u_0+F\eta+O(F^2)$。
+\item 直接解此非齐次方程，保留端点条件和与 $u_0$ 的正交条件。
+\item 求二阶能量及诱导位移 $\langle x\rangle$，给出弱场控制参数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 奇偶性给出 $E^{(1)}=F\mel{u_0}{x}{u_0}=0$。
+比较一次项得 $(H_0-E_0)\eta=-xu_0$，即
+$\eta''+k^2\eta=(2m/\hbar^2)xu_0$，$\eta(\pm L/2)=0$、$\braket{u_0}{\eta}=0$。
+\item 由
+$(\partial_x^2+k^2)(x^2\sin kx)=2\sin kx+4kx\cos kx$、
+$(\partial_x^2+k^2)(x\cos kx)=-2k\sin kx$，可构造
+\[
+ \eta=\frac{m\sqrt{2/L}}{\hbar^2}
+ \left[\frac{x^2-L^2/4}{2k}\sin kx+\frac{x}{2k^2}\cos kx\right].
+\]
+该函数为奇函数，故正交条件自动成立；$x^2-L^2/4$ 与端点的余弦零值共同保证边界条件。
+\item 二阶能移为 $F^2\mel{u_0}{x}{\eta}$。
+将上式代入，所需两个积分为
+\[
+ \int_{-L/2}^{L/2}x(x^2-L^2/4)\sin2kx\dd x=-\frac{3L}{4k^3},\qquad
+ \int_{-L/2}^{L/2}x^2\cos^2kx\dd x=\frac{L^3}{24}-\frac{L}{4k^2}.
+\]
+它们由分部积分及 $kL=\pi$ 得到，因而
+$\mel{u_0}{x}{\eta}=(m/\hbar^2)[L^2/(24k^2)-5/(8k^4)]$。故
+\[
+ E=\frac{\pi^2\hbar^2}{2mL^2}
+ -\frac{mF^2L^4(15-\pi^2)}{24\hbar^2\pi^4}+O(F^4),\quad
+ \langle x\rangle=\frac{\dd E}{\dd F}
+ =-\frac{mFL^4(15-\pi^2)}{12\hbar^2\pi^4}+O(F^3).
+\]
+偶次能量结构来自 $F\to-F$ 的反射对称性。控制参数为 $m|F|L^3/\hbar^2\ll1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的三维粒子处于吸引球壳势 $V(r)=-g\delta(r-R)$，$g,R>0$，$g$ 的单位为能量乘长度。
+仅考虑 $s$ 波，写 $\psi(\mathbf{r})=u(r)/(\sqrt{4\pi}r)$，$u(0)=0$。
+\begin{enumerate}
+\item 从径向方程推导球壳处的跳跃条件，求负能束缚态的方程与出现阈值。
+\item 写出归一化径向波函数，并求刚超过阈值时的结合能。
+\item 用零能量内外解求散射长度，核对浅束缚态能量与散射长度的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\beta=2mg/\hbar^2$，跨壳积分得到
+$u(R^+)=u(R^-)$、$u'(R^+)-u'(R^-)=-\beta u(R)$。
+对 $E=-\hbar^2\kappa^2/(2m)$，内解为 $A\sinh\kappa r$，外解为衰减指数，故
+$\beta=\kappa[1+\coth(\kappa R)]$。
+右侧从 $1/R$ 严格增加至无穷，因此当且仅当 $\beta R>1$ 有一个 $s$ 波束缚态；等号处零能态不归一化。
+\item 可取
+\[
+ u(r)=N\begin{cases}\sinh\kappa r,&r<R,\\
+ \sinh\kappa R\,\ee^{-\kappa(r-R)},&r\ge R,
+ \end{cases}\quad
+ |N|^{-2}=\frac{\sinh2\kappa R}{4\kappa}-\frac{R}{2}+
+ \frac{\sinh^2\kappa R}{2\kappa}.
+\]
+若 $\epsilon=\beta R-1$ 为小正数，展开 $\coth z=z^{-1}+z/3+\cdots$ 得
+$\kappa R=\epsilon+O(\epsilon^2)$，因此 $E_b=-\hbar^2\epsilon^2/(2mR^2)+O(\epsilon^3)$。
+\item 零能量内解为 $Ar$，外解为 $B(r-a_s)$。
+连续与跳跃分别给出 $AR=B(R-a_s)$、$B-A=-\beta AR$，所以
+$a_s=\beta R^2/(\beta R-1)$。
+阈值上方 $a_s\sim R/\epsilon\gg R$，故 $E_b\sim-\hbar^2/(2ma_s^2)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无限深势阱的左壁固定于 $x=0$，右壁为 $L(t)=L_0+vt>0$，$L_0>0$、$v$ 为常速度，粒子质量为 $m>0$。
+初态制备为
+\[
+ \psi(x,0)=\sqrt{2/L_0}\sin(n\pi x/L_0)
+ \exp[\ii mvx^2/(2\hbar L_0)],\qquad n=1,2,\ldots .
+\]
+
+
+\begin{enumerate}
+\item 通过尺度变量 $y=x/L(t)$ 求精确时间演化态及其空间相位。
+\item 求概率流、平均位置和平均动能，核对位置均值的运动。
+\item 求右壁受到的量子压力，并验证能量变化率等于移动壁对粒子做功的速率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $\psi=L^{-1/2}f(y)\exp[\ii A(t)x^2+\ii B(t)]$。
+代入薛定谔方程，$\partial_yf$ 项要求 $A=mv/(2\hbar L)$；因 $\ddot L=0$，余下的 $x^2$ 项抵消。
+端点要求 $f=\sqrt2\sin n\pi y$，常数项给出
+\[
+ \psi=\sqrt{\frac{2}{L(t)}}\sin\frac{n\pi x}{L(t)}
+ \exp\left[\frac{\ii mvx^2}{2\hbar L(t)}
+ -\frac{\ii n^2\pi^2\hbar}{2m}\int_0^t\frac{\dd s}{L(s)^2}\right].
+\]
+对 $v\ne0$，积分为 $[L_0^{-1}-L(t)^{-1}]/v$；$v=0$ 取连续极限。
+\item 相位梯度给出 $j=vx|\psi|^2/L$。
+密度在尺度变量中不变，故 $\langle x\rangle=L/2$、$\dd\langle x\rangle/\dd t=v/2=\int j\dd x$。
+把振幅导数与相位导数平方相加，交叉项为纯虚而消失，得
+\[
+ \langle H\rangle=E_n(L)+\frac{mv^2}{2}
+ \left(\frac{1}{3}-\frac{1}{2n^2\pi^2}\right),\quad E_n(L)=\frac{n^2\pi^2\hbar^2}{2mL^2}.
+\]
+\item 右壁处波函数为零，压力的模为
+$\mathcal{F}=\hbar^2|\partial_x\psi(L^-)|^2/(2m)=n^2\pi^2\hbar^2/(mL^3)=2E_n/L$。
+于是 $\dd\langle H\rangle/\dd t=-2vE_n/L=-v\mathcal{F}$，与移动壁对粒子的功率一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个全同自旋 $1/2$ 费米子在无限深阱 $0<x<L$ 中，质量为 $m>0$，弱相互作用为 $g\delta(x_1-x_2)$，$g$ 为实能量乘长度，
+$|g|/L\ll\epsilon$，$\epsilon=\pi^2\hbar^2/(2mL^2)$。
+单粒子轨道为 $u_n=\sqrt{2/L}\sin(n\pi x/L)$。
+\begin{enumerate}
+\item 在一个粒子占 $u_1$、另一个占 $u_2$ 的空间中求接触相互作用的直接与交换矩阵元。
+\item 给出相容的自旋单态、三重态以及一阶能量，写出这一轨道子空间内的有效自旋哈密顿量。
+\item 求两个粒子都处于 $u_1$ 的基态一阶能量，并讨论微弱吸引和排斥时第一激发多重态的分支。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两个非对称乘积轨道为 $u_1(x_1)u_2(x_2)$ 与 $u_2(x_1)u_1(x_2)$。
+因点势把两个坐标设为同值，直接与交换积分相等：
+$J=K=g\int_0^Lu_1^2u_2^2\dd x=g/L$。
+因此矩阵为 $(g/L)\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$，对称、反对称本征值分别为 $2g/L,0$。
+\item 对称空间态配单态 $(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$，能量为 $5\epsilon+2g/L$。
+反对称空间态配三重态
+$\ket{\uparrow\uparrow},(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})/\sqrt2,\ket{\downarrow\downarrow}$，能量为 $5\epsilon$。
+令 $\mathbf{s}_j=\mathbf{S}_j/\hbar$，其上可写
+$H_{\mathrm{eff}}=5\epsilon+g/(2L)-(2g/L)\mathbf{s}_1\cdot\mathbf{s}_2$。
+\item 基态空间为 $u_1(x_1)u_1(x_2)$，配单态；
+$\int_0^Lu_1^4\dd x=3/(2L)$，故 $E_0=2\epsilon+3g/(2L)+O(g^2/(L^2\epsilon))$。
+弱排斥 $g>0$ 时第一激发为三重态；弱吸引 $g<0$ 时为单态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对自伴算符 $A,B$ 和归一化态，记 $\delta A=A-\langle A\rangle$、$\delta B=B-\langle B\rangle$，所有二阶矩均存在；标准差记为 $\Delta A=\sqrt{\langle(\delta A)^2\rangle}$、$\Delta B=\sqrt{\langle(\delta B)^2\rangle}$。
+若采用 $AB,BA$ 的算符平均，另要求态属于这两个乘积的共同定义域；若只知 $A\ket{\psi},B\ket{\psi}$ 存在，交叉项 $\langle\delta A\delta B\rangle$ 按 $\braket{\delta A\psi}{\delta B\psi}$ 定义，对易子与反对易子的平均也按相应二次型理解。
+另考虑自旋 $1/2$ 密度矩阵 $\rho=(I_2+\mathbf{r}\cdot\boldsymbol{\sigma})/2$，$|\mathbf{r}|\le1$，$\mathbf{S}=\hbar\boldsymbol{\sigma}/2$。
+\begin{enumerate}
+\item 从内积的 Cauchy--Schwarz 不等式推导含对称协方差的完整不确定关系。
+\item 对 $A=S_x,B=S_y$ 计算方差与协方差，给出不等式两侧之差。
+\item 判断哪些态使完整关系取等号，哪些纯态还使不含协方差的乘积不等式取等号。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\delta A\ket{\psi},\delta B\ket{\psi}$ 应用内积不等式，得到
+$\langle(\delta A)^2\rangle\langle(\delta B)^2\rangle\ge|\langle\delta A\delta B\rangle|^2$。
+把乘积拆成对称和反对称部分，其平均分别为实数与纯虚数，故
+\[
+ (\Delta A)^2(\Delta B)^2\ge C_{AB}^2+\frac{1}{4}|\langle[A,B]\rangle|^2,
+ \quad C_{AB}=\frac{1}{2}\langle\{\delta A,\delta B\}\rangle.
+\]
+对混合态可在算符内积 $\Tr(\rho X^\dagger Y)$ 中重复相同证明。
+\item 泡利矩阵满足 $\sigma_a\sigma_b=\delta_{ab}I_2+\ii\epsilon_{abc}\sigma_c$。
+于是
+$(\Delta S_x)^2=\hbar^2(1-r_x^2)/4$、
+$(\Delta S_y)^2=\hbar^2(1-r_y^2)/4$、$C_{xy}=-\hbar^2r_xr_y/4$。
+扣除协方差平方和交换子项后恰为
+$\hbar^4(1-|\mathbf{r}|^2)/16\ge0$。
+\item 完整关系取等号当且仅当 $|\mathbf{r}|=1$，即任意纯自旋态。
+若还要求 $(\Delta S_x)(\Delta S_y)=|\langle[S_x,S_y]\rangle|/2$，则必须另外有 $C_{xy}=0$，即 $r_xr_y=0$。
+\end{enumerate}
+\end{solution}
+\end{question}

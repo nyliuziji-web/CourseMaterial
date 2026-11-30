@@ -1,0 +1,96 @@
+\heading{固体物理学-dlj-模拟题1-期末}
+
+\begin{question}
+一维电子质量 $m>0$，周期势为 $V(x)=2V\cos(Gx)$，$G=2\pi/a$，$a>0$，$V$ 为非零实能量，$|V|\ll E_B=\hbar^2G^2/(8m)$。用长度 $L$ 的周期边界归一化平面波。
+\begin{enumerate}
+\item 对 $k=G/2+\kappa$，仅保留 $k$ 与 $k-G$ 两个近简并波，求有效矩阵和能谱。
+\item 在 $\kappa=0$ 求归一化态并说明 $V$ 正负与电荷密度分布的关系。
+\item 在 $|\hbar^2G\kappa/(2m)|\ll|V|$ 下求两支的曲率质量，并说明带底、带顶的适用范围。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 基底为 $L^{-1/2}\ee^{\ii kx}$、$L^{-1/2}\ee^{\ii(k-G)x}$。以 $I$ 表示二阶单位矩阵。势的两个 Fourier 分量均为 $V$，所以
+\[
+H=\left(E_B+\frac{\hbar^2\kappa^2}{2m}\right)I+
+\begin{pmatrix}\hbar^2G\kappa/(2m)&V\\V&-\hbar^2G\kappa/(2m)\end{pmatrix}.
+\]
+行列式给出
+\[
+E_\pm=E_B+\frac{\hbar^2\kappa^2}{2m}
+\pm\sqrt{V^2+\left(\frac{\hbar^2G\kappa}{2m}\right)^2}.
+\]
+忽略的远能级对结果产生 $O(V^2/E_B)$ 修正。
+\item 两个驻波为 $\sqrt{2/L}\cos(Gx/2)$ 和 $\sqrt{2/L}\sin(Gx/2)$，能量分别为 $E_B+V,E_B-V$。当 $V>0$ 时正弦态低，密度集中在势能低的位置；$V<0$ 时余弦态低。归一化用周期区间内 $\int\sin^2(Gx/2)\dd x=\int\cos^2(Gx/2)\dd x=L/2$。
+\item 根式展开为 $|V|+\hbar^4G^2\kappa^2/(8m^2|V|)+O(\kappa^4)$，故
+\[
+\frac{1}{m_\pm^*}=\frac{1}{m}\pm\frac{\hbar^2G^2}{4m^2|V|}.
+\]
+弱势条件使上支曲率正、下支曲率负，分别为区边界附近的上带底与下带顶。当 $V\to0$，二次展开窗口同时缩为零，不能先用此曲率再取整个自由电子极限。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+简单立方晶格格距 $a$，每格点有正交归一的 $p_x,p_y,p_z$ 轨道，公共在位能 $\varepsilon_p$。忽略自旋、轨道间跃迁及远邻：沿某轨道轴的最近邻矩阵元为 $-t_\sigma$，垂直其轴的为 $-t_\pi$，$t_\sigma,t_\pi$ 为实能量。
+\begin{enumerate}
+\item 写出三个 Bloch 基及哈密顿量矩阵。
+\item 求 $\Gamma$ 点简并及沿 $k_x$ 轴的能带分裂，并讨论 $t_\sigma=t_\pi$。
+\item 求各带在 $\Gamma$ 点的有效质量张量，给出该点为共同局部极小的条件。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 对 $N$ 个周期格点，$\ket{\alpha,\mathbf{k}}=N^{-1/2}\sum_{\mathbf{R}}\ee^{\ii\mathbf{k}\cdot\mathbf{R}}\ket{p_\alpha,\mathbf{R}}$，$\alpha=x,y,z$。一对相反邻点贡献 $-2t\cos(k_ia)$，故矩阵对角，且
+\[
+E_x=\varepsilon_p-2t_\sigma\cos k_xa-2t_\pi(\cos k_ya+\cos k_za),
+\]
+$E_y,E_z$ 由循环置换得到。正交轨道及周期和使三个 Bloch 基归一且正交。
+\item $\Gamma$ 点三能量均为 $E_\Gamma=\varepsilon_p-2t_\sigma-4t_\pi$。沿 $\mathbf{k}=(k,0,0)$，
+\[
+E_x-E_y=E_x-E_z=2(t_\sigma-t_\pi)(1-\cos ka),\qquad E_y=E_z.
+\]
+四重轴仍将 $p_y,p_z$ 联系，却不将 $p_x$ 与横向轨道联系。若 $t_\sigma=t_\pi$，本模型在全部 $\mathbf{k}$ 三重简并，这是额外的参数对称性。
+\item 由 $\hbar^{-2}\partial_i\partial_jE$ 定义逆有效质量，得
+$(m_x^{*-1})_{ij}=(2a^2/\hbar^2)\diag(t_\sigma,t_\pi,t_\pi)_{ij}$，另两带循环置换。三带均有严格正定的二次极小要求 $t_\sigma,t_\pi>0$；某项为零时该方向在此最近邻模型中整条平坦，不能称为具有有限正质量的严格极小。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+周期链长度 $L=Na$，每胞一个正交轨道，含两重自旋简并。能带为 $E(k)=\varepsilon_0-2t\cos ka$，$t>0$。零温每胞电子数为 $0<\nu<2$。
+\begin{enumerate}
+\item 求每胞总态密度 $D(E)$ 并验证归一化。
+\item 求费米波矢、化学势与每胞基态能量。
+\item 在常数弛豫时间 $\tau>0$ 下，采用一维线电流响应 $I=\sigma_{1D}\mathcal{E}$，由
+$\sigma_{1D}=2e^2\tau\int_{-\pi/a}^{\pi/a}\frac{\dd k}{2\pi}v(k)^2\delta(E(k)-\mu)$
+求输运系数；$e>0$ 为元电荷，$\mathcal{E}$ 为沿链弱电场。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 周期态计数为每自旋 $L\dd k/(2\pi)$。带内每个能量有 $\pm k$ 两根，$|E'(k)|=2ta\sqrt{1-[(E-\varepsilon_0)/(2t)]^2}$，故
+\[
+D(E)=\frac{2}{\pi\sqrt{4t^2-(E-\varepsilon_0)^2}},\quad |E-\varepsilon_0|<2t,
+\]
+带外为零。置 $E-\varepsilon_0=2t\sin\theta$，积分为 $2\pi^{-1}\int_{-\pi/2}^{\pi/2}\dd\theta=2$。
+\item $\nu=2a(2k_{\mathrm{F}})/(2\pi)$ 给 $k_{\mathrm{F}}=\pi\nu/(2a)$，于是
+\[
+\mu=\varepsilon_0-2t\cos(\pi\nu/2),\qquad
+\frac{U}{N}=\frac{a}{\pi}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}}E(k)\dd k
+=\varepsilon_0\nu-\frac{4t}{\pi}\sin(\pi\nu/2).
+\]
+\item $v(k)=\hbar^{-1}E'(k)$，因此每个根对积分贡献 $v_{\mathrm{F}}^2/(\hbar|v_{\mathrm{F}}|)$，$v_{\mathrm{F}}=2ta\sin(\pi\nu/2)/\hbar>0$。两根合计
+\[
+\sigma_{1D}=\frac{2e^2\tau v_{\mathrm{F}}}{\pi\hbar}
+=\frac{4e^2\tau ta}{\pi\hbar^2}\sin(\pi\nu/2).
+\]
+其量纲为电导乘长度，乘以电场得到电流。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+晶体含 $N$ 个原子、$3N$ 个谐振动模，角频率 $\omega_j$（$j=1,\ldots,3N$）随体积 $V$ 缓变，所有模具有相同的无量纲 Gr\"uneisen 参数 $\gamma=-\partial\ln\omega_j/\partial\ln V$。在平衡体积附近体积模量为常数 $K_T>0$。忽略电子热容，取外压固定，并在热膨胀的一阶近似中忽略 $\gamma$ 的体积变化。
+\begin{enumerate}
+\item 从单模自由能 $F_j=\hbar\omega_j/2+\kB T\ln(1-\ee^{-\hbar\omega_j/(\kB T)})$ 推导振动压力。
+\item 求体膨胀系数 $\alpha_V=V^{-1}(\partial V/\partial T)_P$ 与总振动热容 $C_V$ 的关系。
+\item 结合低温三维声学 $C_V=bVT^3$（$b>0$，单位为 $\mathrm{J\,m^{-3}\,K^{-4}}$）、高温 $C_V=3N\kB$，求两温区的膨胀规律，讨论 $\gamma<0$。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 令 $n_j=[\ee^{\hbar\omega_j/(\kB T)}-1]^{-1}$ 为单模平均占据，频率导数为
+$\partial F_j/\partial\omega_j=\hbar(1/2+n_j)=U_j/\omega_j$，其中 $U_j$ 为单模总能量。链式求导给 $P_{\mathrm{vib}}=-\sum_j(\partial F_j/\partial\omega_j)(\partial\omega_j/\partial V)=\gamma U_{\mathrm{vib}}/V$，包含零点压力。
+\item 沿定外压平衡路径，$0=(\partial P/\partial V)_T\dd V+(\partial P/\partial T)_V\dd T$。用 $K_T=-V(\partial P/\partial V)_T$，得到
+$\alpha_V=K_T^{-1}(\partial P/\partial T)_V=\gamma C_V/(K_TV)$。
+零点能虽影响平衡体积，在定体积求温度导数时不贡献热容。
+\item 低温有 $\alpha_V=\gamma bT^3/K_T$，积分得到
+$[V(T)-V(0)]/V(0)\simeq\gamma bT^4/(4K_T)$。高温有 $\alpha_V\simeq3\gamma N\kB/(K_TV)$，小温差下体积近似随温度线性变化。若 $\gamma<0$，两温区均为负热膨胀；该符号来自频率随体积增大而上升，不与正热容矛盾。
+\end{enumerate}\end{solution}\end{question}

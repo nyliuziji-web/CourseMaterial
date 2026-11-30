@@ -1,81 +1,47 @@
-﻿\heading{实验物理中的统计方法-yzw-模拟题3-期末}
+\heading{实验物理中的统计方法-yzw-模拟题3-期末}
 
 \begin{question}
 设物理量
 \[
 W=\ln\frac{X}{Y},
 \]
-其中 $X,Y$ 的标准差分别为 $\sigma_X,\sigma_Y$，协方差为 $c=\cov(X,Y)$。写出小误差近似下 $W$ 的不确定度公式。
+其中 $X,Y$ 同量纲，在展开点处均为正，且相对涨落足够小。$X,Y$ 的标准差分别为 $\sigma_X,\sigma_Y$，协方差为 $c=\Cov(X,Y)$。写出小误差近似下 $W$ 的不确定度公式。
 \begin{solution}
-由误差传播公式，
+在均值或测量中心值处，$W_X=1/X$、$W_Y=-1/Y$。一阶误差传播给出
 \[
-\sigma_W^2\approx
-\left(\frac{\partial W}{\partial X}\right)^2\sigma_X^2+
-\left(\frac{\partial W}{\partial Y}\right)^2\sigma_Y^2+
-2\frac{\partial W}{\partial X}\frac{\partial W}{\partial Y}c.
+\sigma_W\approx\left(\frac{\sigma_X^2}{X^2}
++\frac{\sigma_Y^2}{Y^2}-\frac{2c}{XY}\right)^{1/2}.
 \]
-而
-\[
-\frac{\partial W}{\partial X}=\frac1X,
-\qquad
-\frac{\partial W}{\partial Y}=-\frac1Y.
-\]
-故
-\ansmath{\sigma_W^2\approx \frac{\sigma_X^2}{X^2}+\frac{\sigma_Y^2}{Y^2}-\frac{2c}{XY}}
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\cdots,X_n$ 独立同分布，且概率密度为
+设 $n\ge1$，$X_1,\cdots,X_n$ 独立同分布，且概率密度为
 \[
-f(x;\theta)=\frac{2x}{\theta^2},\qquad 0<x<\theta,
+f(x;\theta)=\frac{2x}{\theta^2},\qquad 0<x\le\theta,
 \]
-其中 $\theta>0$。
+其中 $\theta>0$，支持区间外密度为零。
 \begin{enumerate}
 \item 求 $\theta$ 的矩估计量；
 \item 求 $\theta$ 的极大似然估计量；
 \item 由样本最大值构造一个无偏估计量。
 \end{enumerate}
 \begin{solution}
-先求总体均值：
+\begin{enumerate}
+\item \(\E[X]=\int_0^\theta2x^2/\theta^2\dd x=2\theta/3\)，故矩估计为 \(\hat\theta_{\mathrm{MOM}}=3\bar X/2\)。
+\item 记 \(M=X_{(n)}\)。似然在 \(\theta\ge M\) 上正比于 \(\theta^{-2n}\)，随 \(\theta\) 递减，故边界极大似然估计为 \(\hat\theta_{\mathrm{MLE}}=M\)。
+\item \(P(M\le x)=(x/\theta)^{2n}\)，\(0<x<\theta\)，因此
 \[
-\operatorname{E}[X]=\int_0^{\theta} x\cdot \frac{2x}{\theta^2}\dd{x}
-=\frac{2\theta}{3}.
+\E[M]=\int_0^\theta\frac{2n x^{2n}}{\theta^{2n}}\dd x=\frac{2n}{2n+1}\theta,
+\qquad \tilde\theta=\frac{2n+1}{2n}M
 \]
-故矩估计量满足
-\[
-\bar X=\frac{2\theta}{3},
-\]
-所以
-\ansmath{\hat\theta_{\rm MOM}=\frac{3}{2}\bar X}
-似然函数为
-\[
-L(\theta)=\prod_{i=1}^n \frac{2x_i}{\theta^2}\,\mathbf 1(0<x_i<\theta)
-\propto \theta^{-2n}\mathbf 1(\theta\ge X_{(n)}),
-\]
-其中 $X_{(n)}=\max(X_1,\cdots,X_n)$。显然当 $\theta$ 取到允许范围内最小值时似然最大，因此
-\ansmath{\hat\theta_{\rm MLE}=X_{(n)}}
-又因为
-\[
-P(X_{(n)}\le x)=\left(\frac{x^2}{\theta^2}\right)^n,
-\qquad 0<x<\theta,
-\]
-故其密度为
-\[
-f_{X_{(n)}}(x)=\frac{2n}{\theta^{2n}}x^{2n-1},
-\qquad 0<x<\theta.
-\]
-于是
-\[
-\operatorname{E}[X_{(n)}]=\frac{2n}{2n+1}\theta.
-\]
-因此无偏估计量可取
-\ansmath{\tilde\theta=\frac{2n+1}{2n}X_{(n)}}
+为无偏估计。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-某正态总体方差已知为 $\sigma^2=4$。现从该总体中抽取 $n=16$ 个样本，样本均值记为 $\bar X$。考虑检验
+某正态总体方差已知为 $\sigma^2=4$。现从该总体中独立抽取 $n=16$ 个样本，样本均值记为 $\bar X$。考虑检验
 \[
 H_0:\mu=0,
 \qquad
@@ -88,131 +54,54 @@ H_1:\mu>0.
 \end{enumerate}
 可取 $z_{0.95}=1.645$。
 \begin{solution}
-在 $H_0$ 下，
-\[
-\bar X\sim N\left(0,\frac{4}{16}\right)=N\left(0,\frac14\right).
-\]
-要求
-\[
-P_{H_0}(\bar X>c)=0.05,
-\]
-故
-\[
-c=z_{0.95}\times \frac{2}{4}=1.645\times 0.5=0.8225.
-\]
-当 $\mu=1$ 时，
-\[
-\bar X\sim N\left(1,\frac14\right).
-\]
-故功效为
-\[
-P(\bar X>0.8225\mid \mu=1)
-=P\left(Z>\frac{0.8225-1}{0.5}\right)
-=P(Z>-0.355).
-\]
-数值上
-\[
-P(Z>-0.355)\approx 0.639.
-\]
+\begin{enumerate}
+\item \(H_0\) 下 \(\bar X\sim \N(0,1/4)\)，故 \(c=\tfrac{1}{2}z_{0.95}=0.8225\)。
+\item 记 $\Phi$ 为标准正态累积分布函数。当 \(\mu=1\) 时，功效为 \(P(\bar X>0.8225)=1-\Phi((0.8225-1)/0.5)=\Phi(0.355)\approx0.6387\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-某物理量有两次测量结果：
+某无量纲物理量有两次无偏测量结果：
 \[
 A_1=1.20\pm 0.10,
 \qquad
 A_2=1.00\pm 0.20,
 \]
-二者的相关系数为 $\rho=0.2$。设要把这两个结果合并成一个最优线性无偏估计 $\hat A=w_1A_1+w_2A_2$（其中 $w_1+w_2=1$），求 $\hat A$ 及其不确定度。
+所给不确定度为已知标准差，二者的相关系数为 $\rho=0.2$。设要把这两个结果合并成一个方差最小的线性无偏估计 $\hat A=w_1A_1+w_2A_2$（其中 $w_1+w_2=1$），求 $\hat A$ 及其不确定度。
 \begin{solution}
-协方差矩阵为
+协方差为 \(c=0.2(0.10)(0.20)=0.004\)。令
+\(V(w)=0.01w^2+0.04(1-w)^2+2(0.004)w(1-w)\)，由 \(V'(w)=0\) 得
 \[
-V=\begin{pmatrix}
-0.10^2 & 0.2\times 0.10\times 0.20\\
-0.2\times 0.10\times 0.20 & 0.20^2
-\end{pmatrix}
-=
-\begin{pmatrix}
-0.01&0.004\\0.004&0.04
-\end{pmatrix}.
+w_1=\frac{0.04-0.004}{0.01+0.04-2(0.004)}=\frac{6}{7},\qquad w_2=\frac{1}{7}.
 \]
-最优线性无偏估计满足
+于是 \(\hat A=(6/7)1.20+(1/7)1.00=1.17143\)，
 \[
-w=\frac{V^{-1}\mathbf 1}{\mathbf 1^T V^{-1}\mathbf 1},
-\qquad \mathbf 1=\begin{pmatrix}1\\1\end{pmatrix}.
+\sigma_{\hat A}^2=\frac{0.01(0.04)-0.004^2}{0.01+0.04-2(0.004)}=0.00914286.
 \]
-计算得
-\[
-w_1=\frac67,\qquad w_2=\frac17.
-\]
-故
-\[
-\hat A=\frac67\times 1.20+\frac17\times 1.00
-=\frac{8.2}{7}\approx 1.1714.
-\]
-合并方差为
-\[
-\sigma_{\hat A}^2=\frac{1}{\mathbf 1^T V^{-1}\mathbf 1}\approx 0.00914,
-\]
-故
-\[
-\sigma_{\hat A}\approx 0.0956.
-\]
-因此
-\ansmath{\hat A=1.171\pm 0.096}
+故标准不确定度为 $\sigma_{\hat A}=0.0956183$。
 \end{solution}
 \end{question}
 
 \begin{question}
-某模型预言 4 个箱中的期望计数之比为
+4 个箱的计数相互独立且服从泊松分布，某模型预言其均值之比为
 \[
 1:2:1:1.
 \]
-归一化系数未知。现观测到的四个箱计数分别为
+归一化系数 $A\ge0$ 未知。现观测到的四个箱计数分别为
 \[
 18,\ 35,\ 20,\ 27.
 \]
 试作 $\chi^2$ 拟合优度检验，并判断是否需要拒绝该模型。可取自由度为 3 时 $5\%$ 显著性水平的临界值
 \[
-\chi^2_{0.95}(3)=7.815.
+\chi^2_{3,0.95}=7.815.
 \]
 \begin{solution}
-设期望计数为
+设各箱独立服从均值 \((A,2A,A,A)\) 的泊松分布。对数似然关于 \(A\) 的部分为 \(100\ln A-5A\)，故 \(\hat A=20\)。在拟合均值处计算皮尔逊统计量：
 \[
-E_1=A,\quad E_2=2A,\quad E_3=A,\quad E_4=A.
+Q=\frac{(18-20)^2}{20}+\frac{(35-40)^2}{40}+\frac{(20-20)^2}{20}+\frac{(27-20)^2}{20}=3.275.
 \]
-由总计数
-\[
-18+35+20+27=100
-\]
-得
-\[
-5A=100,
-\qquad A=20.
-\]
-故期望计数为
-\[
-(20,40,20,20).
-\]
-于是
-\[
-\chi^2=\frac{(18-20)^2}{20}+\frac{(35-40)^2}{40}+\frac{(20-20)^2}{20}+\frac{(27-20)^2}{20}.
-\]
-计算得
-\[
-\chi^2=\frac4{20}+\frac{25}{40}+0+\frac{49}{20}=3.275.
-\]
-因为归一化参数是由数据拟合得到的 1 个参数，所以自由度为
-\[
-4-1=3.
-\]
-比较可知
-\[
-3.275<7.815.
-\]
-故
-\anstext{在 $5\%$ 显著性水平下，不拒绝该模型。}
+估计一个归一化参数后自由度为 \(4-1=3\)，因 \(3.275<7.815\)，在5\%水平下不拒绝模型。
 \end{solution}
 \end{question}
 
@@ -225,9 +114,10 @@ y=bx.
 \[
 (1,1.2),\ (2,2.1),\ (3,2.9),\ (4,4.2),
 \]
-认为每个 $y$ 的测量标准差都为 $0.1$，彼此独立。用最小二乘法求 $b$、$\sigma_b$，并给出 $\chi^2_{\min}$。
+刻度变量均为无量纲量，$x$ 无误差，各点 $y$ 的误差均值为零，已知标准差均为 $0.1$，彼此独立。用最小二乘法求 $b$、$\sigma_b$，并给出 $\chi^2_{\min}$。
 \begin{solution}
-由于各点误差相同，最小二乘估计为
+最小化 $Q(b)=\sum_i(y_i-bx_i)^2/\sigma^2$，其中 $\sigma=0.1$。
+由 $Q'(b)=-2\sum_i x_i(y_i-bx_i)/\sigma^2=0$，最小二乘估计为
 \[
 \hat b=\frac{\sum x_i y_i}{\sum x_i^2}
 =\frac{1\times1.2+2\times2.1+3\times2.9+4\times4.2}{1^2+2^2+3^2+4^2}
@@ -237,58 +127,137 @@ y=bx.
 \[
 \sigma_b^2=\frac{\sigma^2}{\sum x_i^2}=\frac{0.1^2}{30},
 \qquad
-\sigma_b=\frac{0.1}{\sqrt{30}}\approx 0.0183.
+\sigma_b=\frac{0.1}{\sqrt{30}}\approx 0.0182574.
 \]
-再算残差平方和：
-\[
-\chi^2_{\min}=\sum_{i=1}^4\frac{(y_i-\hat b x_i)^2}{0.1^2}.
-\]
-代入可得
-\[
-\chi^2_{\min}=7.30.
-\]
+残差依次为 \((0.17,0.04,-0.19,0.08)\)，故 \(\chi^2_{\min}=(0.17^2+0.04^2+0.19^2+0.08^2)/0.1^2=7.30\)。
 \end{solution}
 \end{question}
 
 \begin{question}
-一次稀有信号搜索中观测到 $n=2$ 个事例，已知本底均值为 $b=0.5$，信号均值记为 $s$。若采用平坦先验
+某稀有信号搜索的计数服从均值为 $s+b$ 的泊松分布。现观测到 $n=2$ 个事例，已知本底均值为 $b=0.5$，信号均值记为 $s$。若采用平坦先验
 \[
 \pi(s)\propto 1,
 \qquad s\ge 0,
 \]
 求 $s$ 的后验众数和后验均值。
 \begin{solution}
-似然函数为
+乘以先验后，后验密度正比于 $\ee^{-s}(s+0.5)^2$（$s\ge0$）。其对数的一、二阶导数为
 \[
-L(s)\propto \ee^{-(s+b)}\frac{(s+b)^2}{2!}.
+-1+\frac{2}{s+0.5},\qquad -\frac{2}{(s+0.5)^2}<0,
 \]
-乘以平坦先验后，去掉与 $s$ 无关的常数，得
+故唯一众数为 $s_{\mathrm{mode}}=1.5$。
+利用 $\int_0^\infty s^k\ee^{-s}\dd s=k!$，得到归一化积分
+$2!+1!+\tfrac{1}{4}=13/4$，因此
 \[
-p(s\mid n=2)\propto \ee^{-s}(s+0.5)^2,
-\qquad s\ge 0.
-\]
-后验众数由
-\[
-\frac{d}{ds}\ln p(s\mid n)= -1+\frac{2}{s+0.5}=0
-\]
-给出，因此
-\[
-s_{\rm mode}=1.5.
-\]
-后验均值为
-\[
-\operatorname{E}[s\mid n=2]=\frac{\int_0^{\infty} s \ee^{-s}(s+0.5)^2\dd{s}}{\int_0^{\infty} \ee^{-s}(s+0.5)^2\dd{s}}.
-\]
-直接积分得
-\[
-\int_0^{\infty} \ee^{-s}(s+0.5)^2\dd{s}=\frac{13}{4},
-\qquad
-\int_0^{\infty} s \ee^{-s}(s+0.5)^2\dd{s}=\frac{33}{4}.
-\]
-因此
-\[
-\operatorname{E}[s\mid n=2]=\frac{33/4}{13/4}=\frac{33}{13}\approx 2.538.
+p(s\mid n=2)=\frac{4}{13}\ee^{-s}(s+0.5)^2\mathbf{1}_{s\ge0},\qquad
+\E[s\mid n=2]
+=\frac{3!+2!+\tfrac{1}{4}\,1!}{13/4}
+=\frac{33}{13}\approx2.53846.
 \]
 \end{solution}
 \end{question}
 
+\begin{question}
+两真实计数道的期望为 $\mu_1,\mu_2\ge0$。探测器以已知概率 $r\in[0,1/2]$ 把事例分到另一个道，除此以外无损失、无本底。观测计数 $N_1,N_2$ 独立泊松，均值为
+\[
+ \begin{pmatrix}\nu_1\\\nu_2\end{pmatrix}
+ =R\begin{pmatrix}\mu_1\\\mu_2\end{pmatrix},\qquad
+ R=\begin{pmatrix}1-r&r\\r&1-r\end{pmatrix}.
+\]
+记观测总数 $N=N_1+N_2$、差 $D=N_1-N_2$，真总数期望 $\nu=\mu_1+\mu_2$、真差 $\Delta=\mu_1-\mu_2$，并令 $a=1-2r$。
+\begin{enumerate}
+\item 求响应矩阵的两个单位本征向量和本征值。对 $a>0$ 求不施加非负约束的反演估计及其总模、差模协方差。
+\item 在 $\mu_1,\mu_2\ge0$ 下求完整的约束最大似然估计，讨论 $N=0$ 和 $r=1/2$。
+\item 对 $a>0$，保留总模估计 $N$，但用最小化 $(D-ad)^2+\lambda d^2$ 的实数 $d$ 估计差模，其中 $\lambda\ge0$ 已知。求估计的偏差和方差。
+\item 写出该差模估计的均方误差，并在给定真值 $\nu,\Delta$ 时求最优 $\lambda$，讨论 $\Delta=0$。说明此选择为何不能直接作为未知真谱下的实际规则。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单位本征向量 $(1,1)^{\mathsf T}/\sqrt2$、$(1,-1)^{\mathsf T}/\sqrt2$ 的本征值分别为 $1,a$。因此无约束反演为
+\[
+ \widehat\mu_1=\frac{1}{2}\left(N+\frac{D}{a}\right),\qquad
+ \widehat\mu_2=\frac{1}{2}\left(N-\frac{D}{a}\right).
+\]
+独立泊松计数给出 $\E N=\nu$、$\E D=a\Delta$，以及
+\[
+ \Var N=\nu,\qquad
+ \Var(D/a)=\frac{\nu}{a^2},\qquad
+ \Cov(N,D/a)=\frac{\nu_1-\nu_2}{a}=\Delta.
+\]
+差模的方差在 $a\downarrow0$ 时被放大。
+\item 若 $N>0,\nu>0$，联合似然分解为总计数的 $\Pois(\nu)$ 因子与给定 $N$ 的二项因子。令 $q=\Delta/\nu\in[-1,1]$，第一道的条件概率为 $(1+aq)/2$。对 $a>0$，二项对数似然为凹函数，故
+\[
+ \hat\nu=N,\qquad
+ \hat q=\max\{-1,\min\{1,D/(aN)\}\},\qquad
+ (\hat\mu_1,\hat\mu_2)=\frac{N}{2}(1+\hat q,1-\hat q).
+\]
+当 $N=0$ 时，最优 $\nu=0$，非负性迫使两真均值均为零。
+当 $r=1/2$ 时 $a=0$，数据只决定总模；$N>0$ 时所有满足 $\mu_1+\mu_2=N$ 的非负分配都具有相同最大似然。
+\item 求导为零得
+\[
+ \widehat\Delta_\lambda=\frac{aD}{a^2+\lambda},\qquad
+ \operatorname{Bias}(\widehat\Delta_\lambda)
+ =-\frac{\lambda\Delta}{a^2+\lambda},\qquad
+ \Var(\widehat\Delta_\lambda)
+ =\frac{a^2\nu}{(a^2+\lambda)^2}.
+\]
+
+\item 均方误差为
+\[
+ \operatorname{MSE}(\lambda)
+ =\frac{\lambda^2\Delta^2+a^2\nu}{(a^2+\lambda)^2},\qquad
+ \frac{\dd\operatorname{MSE}}{\dd\lambda}
+ =\frac{2a^2(\lambda\Delta^2-\nu)}{(a^2+\lambda)^3}.
+\]
+若 $\Delta\ne0$，唯一最优参数为 $\lambda_* =\nu/\Delta^2$。
+若 $\Delta=0,\nu>0$，风险随 $\lambda$ 增大而下降，极限 $\lambda\to\infty$ 给出恒为零的差估计；若 $\nu=0$，两计数恒零，风险本来为零。由于 $\nu,\Delta$ 未知，该最优值无法直接从观测数据确定。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{14\baselineskip}
+\begin{question}
+某粒子的真实寿命密度为 $\lambda\ee^{-\lambda t}$，$t\ge0$、$\lambda>0$，产生数为均值 $\nu\ge0$ 的泊松变量。给定寿命 $t$，探测概率为 $\ee^{-\kappa t}$，其中 $\kappa>0$ 已知，单位为 $\mathrm{s^{-1}}$；所有粒子独立。只记录被探测的 $n$ 个寿命 $t_1,\ldots,t_n$，记 $S=\sum_it_i$。
+\begin{enumerate}
+\item 求平均探测效率、探测计数分布及给定已探测后的寿命密度。
+\item 写出计数与寿命数据的联合似然，并对 $n>0$ 求 $\lambda,\nu$ 的估计，完整讨论无有限最大值的情形；另述 $n=0$。
+\item 给定 $n>0$，构造 $\lambda$ 及平均寿命 $\tau=1/\lambda$ 的 $95\%$ 等尾置信集合，讨论与物理参数域相交后的分支。
+\item 取 $n=20$、$S=8.00\,\mathrm{s}$、$\kappa=1.00\,\mathrm{s^{-1}}$，计算估计值与寿命区间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 效率为 $\eta=\int_0^\infty\lambda\ee^{-(\lambda+\kappa)t}\dd t=\lambda/(\lambda+\kappa)$。独立探测稀释泊松数，故探测计数服从 $\Pois(\nu\eta)$。条件密度为
+\[
+ f(t\mid\text{已探测})
+ =\frac{\lambda\ee^{-(\lambda+\kappa)t}}{\eta}
+ =(\lambda+\kappa)\ee^{-(\lambda+\kappa)t}.
+\]
+\item 将计数概率与各条件密度相乘，除去不依赖参数的因子，得
+\[
+ L(\lambda,\nu)\propto
+ \exp\!\left[-\frac{\nu\lambda}{\lambda+\kappa}\right]
+ (\nu\lambda)^n\ee^{-(\lambda+\kappa)S}.
+\]
+对固定 $\lambda$，$\hat\nu(\lambda)=n(\lambda+\kappa)/\lambda$。取固定参考时间 $t_0=1\,\mathrm{s}$，剖面对数似然为
+$n\ln[(\lambda+\kappa)t_0]-(\lambda+\kappa)S+\text{常数}$。
+当 $n>0$ 时，模型以概率一给出 $S>0$，先在该事件上求解。若 $n/S>\kappa$，严格凹性给出
+\[
+ \hat\lambda=\frac{n}{S}-\kappa,\qquad
+ \hat\nu=\frac{n(\hat\lambda+\kappa)}{\hat\lambda}.
+\]
+若 $n/S\le\kappa$，剖面在开参数域内递减，只有 $\lambda\downarrow0,\nu\to\infty$ 的上确界，没有有限最大似然点。若 $n>0,S=0$，沿 $\nu=n(\lambda+\kappa)/\lambda$ 令 $\lambda\to\infty$，似然无界，也没有有限极大值。若 $n=0$，取 $\nu=0$ 即达到最大值，寿命率不能由这些数据辨识。
+\item 对 $S>0$，条件寿命独立且指数率为 $\lambda+\kappa$，卷积给出 $2(\lambda+\kappa)S\sim\chi^2_{2n}$。记
+\[
+ \ell=\frac{\chi^2_{2n,0.025}}{2S}-\kappa,\qquad
+ u=\frac{\chi^2_{2n,0.975}}{2S}-\kappa.
+\]
+率的置信集合为 $[\ell,u]\cap(0,\infty)$。
+若 $\ell>0$，寿命集合为 $[1/u,1/\ell]$；若 $\ell\le0<u$，为 $[1/u,\infty)$；若 $u\le0$，集合为空。相交不改变对任意允许真值的条件覆盖概率。若 $S=0$，枢轴等尾不等式无解，置信集合为空。
+\item $\hat\lambda=1.5\,\mathrm{s^{-1}}$、$\hat\tau=2/3\,\mathrm{s}$、$\hat\nu=100/3$。率区间为 $[0.527065,2.708857]\,\mathrm{s^{-1}}$，寿命区间为
+\[
+ \tau\in[0.369159,1.897299]\,\mathrm{s}.
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}

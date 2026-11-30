@@ -1,0 +1,171 @@
+\heading{量子力学-cqh-模拟题1-期末}
+
+\begin{question}
+三个可区分的自旋 $1/2$ 位于三角形的三个顶点。令 $\mathbf{s}_j=\mathbf{S}_j/\hbar$，满足
+$[s_{ja},s_{kb}]=\ii\delta_{jk}\epsilon_{abc}s_{jc}$，其中 $a,b,c\in\{x,y,z\}$、重复指标求和、$\epsilon_{xyz}=1$。
+哈密顿算符为
+\[
+ H=J(\mathbf{s}_1\cdot\mathbf{s}_2+\mathbf{s}_2\cdot\mathbf{s}_3+\mathbf{s}_3\cdot\mathbf{s}_1)+K\mathcal{C},
+ \quad\mathcal{C}=\mathbf{s}_1\cdot(\mathbf{s}_2\times\mathbf{s}_3),\quad J>0,
+\]
+$J,K$ 都是能量。
+\begin{enumerate}
+\item 从自旋交换算符 $P_{ij}=2\mathbf{s}_i\cdot\mathbf{s}_j+1/2$ 出发，求 $\mathcal{C}$ 与循环置换 $T=P_{12}P_{23}$ 的关系；在总 $s_z=1/2$ 的三维空间中构造其归一化本征矢。
+\item 求全部八个态的能量和简并度，确定基态随 $K$ 的分支。
+\item 在温度 $T_{\mathrm{th}}>0$ 的正则系综中求配分函数和平均手征性 $\langle\mathcal{C}\rangle$，计算 $K=0$ 处的响应 $-\partial\langle\mathcal{C}\rangle/\partial K$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 不同顶点算符对易，故
+$[\mathbf{s}_1\cdot\mathbf{s}_2,\mathbf{s}_2\cdot\mathbf{s}_3]=-\ii\mathcal{C}$，从而
+$T-T^\dagger=-4\ii\mathcal{C}$、$\mathcal{C}=\ii(T-T^\dagger)/4$。
+以 $\ket{b_1}=\ket{\downarrow\uparrow\uparrow}$、
+$\ket{b_2}=\ket{\uparrow\downarrow\uparrow}$、$\ket{b_3}=\ket{\uparrow\uparrow\downarrow}$ 为基，$T$ 把 $b_1,b_2,b_3$ 依次循环。
+\[
+ \ket{k}=\frac{\ket{b_1}+\ee^{-\ii k}\ket{b_2}+\ee^{-2\ii k}\ket{b_3}}{\sqrt3},
+ \quad k=0,\ \frac{2\pi}{3},\ -\frac{2\pi}{3}
+\]
+的 $T$ 本征值为 $\ee^{\ii k}$，$\mathcal{C}$ 本征值为 $-\sin k/2$。三向量的正交性来自三次单位根之和为零。
+\item 由 $\mathbf{s}_{\mathrm{tot}}^2=9/4+2\sum_{i<j}\mathbf{s}_i\cdot\mathbf{s}_j$，交换能是
+$J[s(s+1)-9/4]/2$。$k=0$ 的对称态属于 $s=3/2$ 四重态，其手征性为零。
+另外两种循环本征值各给出一个 $s=1/2$ 双重态，故
+\[
+ E_{3/2}=3J/4\ (4\text{ 重}),\qquad
+ E_\pm=-3J/4\pm\sqrt3K/4\ (\text{各 }2\text{ 重}).
+\]
+总自旋降低算符给出 $s_z=-1/2$ 的伙伴。$K=\pm2\sqrt3J$ 时一个双重态与四重态能级重合，合为六重。$K\ne0$ 时基态手征性为 $-\sgn(K)\sqrt3/4$，有二重简并；$K=0$ 时两个双重态合为四重基态。
+\item 令 $\beta=1/(\kB T_{\mathrm{th}})$，$\kB$ 是玻尔兹曼常数，$A=3\beta J/4$、$u=\beta\sqrt3K/4$。逐能级求和得
+\[
+ Z=4\ee^{-A}+4\ee^A\cosh u,\qquad
+ \langle\mathcal{C}\rangle=-\frac{1}{\beta}\partial_K\ln Z
+ =-\frac{\sqrt3\ee^A\sinh u}{Z}.
+\]
+于是
+\[
+ -\left.\partial_K\langle\mathcal{C}\rangle\right|_{K=0}
+ =\frac{3\beta}{16}\frac{\ee^A}{\ee^{-A}+\ee^A}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+全实轴上一维非谐振子的哈密顿算符为
+$H=p^2/(2m)+m\omega^2x^2/2+\lambda x^4$，其中 $m>0$ 为质量、$\omega>0$ 为角频率、$\lambda\ge0$，$\lambda$ 的单位为 $\mathrm{J\,m^{-4}}$。
+\begin{enumerate}
+\item 从谐振子升降算符出发，求基态能量到 $\lambda^2$ 阶，并给出无量纲小参数。
+\item 用归一化试探态 $\psi_\Omega(x)=(m\Omega/(\pi\hbar))^{1/4}\exp[-m\Omega x^2/(2\hbar)]$、$\Omega>0$，求变分能量及最优参数方程。
+\item 将最优变分能量展开至 $\lambda^2$，与微扰结果比较；给出强耦合 $\lambda\to\infty$ 时该变分结果的标度及系数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $a=\sqrt{m\omega/(2\hbar)}x+\ii p/\sqrt{2m\hbar\omega}$、$[a,a^\dagger]=1$。
+逐次作用 $a+a^\dagger$，得到
+\[
+ (a+a^\dagger)^4\ket{0}=3\ket{0}+6\sqrt2\ket{2}+2\sqrt6\ket{4}.
+\]
+二阶能量只含 $n=2,4$ 的中间态：
+\begin{align*}
+ E_0&=\frac{\hbar\omega}{2}+\frac{3\lambda\hbar^2}{4m^2\omega^2}
+ +\lambda^2\left(\frac{\hbar}{2m\omega}\right)^4
+ \left(\frac{72}{-2\hbar\omega}+\frac{24}{-4\hbar\omega}\right)+O(\lambda^3)\\
+ &=\hbar\omega\left(\frac{1}{2}+\frac{3}{4}\varepsilon-\frac{21}{8}\varepsilon^2+O(\varepsilon^3)\right),
+ \quad\varepsilon=\frac{\lambda\hbar}{m^2\omega^3}\ll1.
+\end{align*}
+\item 高斯积分给出 $\langle x^2\rangle=\hbar/(2m\Omega)$、$\langle x^4\rangle=3\hbar^2/(4m^2\Omega^2)$，故
+\[
+ E_{\mathrm{v}}(\Omega)=\frac{\hbar\Omega}{4}+\frac{\hbar\omega^2}{4\Omega}
+                   +\frac{3\lambda\hbar^2}{4m^2\Omega^2}.
+\]
+驻点条件为 $\Omega^3-\omega^2\Omega-6\lambda\hbar/m^2=0$。在 $\Omega\ge\omega$ 上左侧严格递增，且两端能量发散，故此正根是唯一极小值。
+\item 令 $z=\Omega/\omega$，由 $z^3-z=6\varepsilon$ 得
+$z=1+3\varepsilon-\tfrac{27}{2}\varepsilon^2+\cdots$。代回后
+\[
+ E_{{\mathrm{v}},\min}=\hbar\omega\left(\frac{1}{2}+\frac{3}{4}\varepsilon-\frac{9}{4}\varepsilon^2+\cdots\right).
+\]
+它比二阶精确展开高 $3\hbar\omega\varepsilon^2/8$，符合变分上界。
+强耦合时 $\Omega\sim(6\lambda\hbar/m^2)^{1/3}$，二次势贡献次领先，故
+\[
+ E_{{\mathrm{v}},\min}\sim\frac{3\,6^{1/3}}{8}
+ \left(\frac{\lambda\hbar^4}{m^2}\right)^{1/3}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$、角频率为 $\omega>0$ 的谐振子最初处于基态。仅在 $0<t<T$ 施加力
+$F(t)=F_0\sin(\pi t/T)$，使 $H(t)=p^2/(2m)+m\omega^2x^2/2-F(t)x$，其中 $T>0$、$F_0$ 为实力。
+\begin{enumerate}
+\item 从海森堡方程或相互作用绘景推导 $t=T$ 的相干位移参数。
+\item 求末态全部能量测量概率和外力的平均净做功，单独处理 $\omega T=\pi$。
+\item 找出 $T>0$ 且 $F_0\ne0$ 时末态恰好回到基态的全部脉冲时长，并解释力在整个过程中非零为何仍可没有净激发。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $a=\sqrt{m\omega/(2\hbar)}x+\ii p/\sqrt{2m\hbar\omega}$。由
+$\dot a=-\ii\omega a+\ii F(t)/\sqrt{2m\hbar\omega}$ 得
+\[
+ \alpha(T)=\frac{\ii\ee^{-\ii\omega T}}{\sqrt{2m\hbar\omega}}
+ \int_0^T F(t)\ee^{\ii\omega t}\dd t.
+\]
+算符解是自由旋转加一个复数位移，所以初始真空演化为 $a$ 的本征态，参数即 $\alpha(T)$。
+令 $\Omega=\pi/T$；把正弦写成两个指数分别积分，得到
+\[
+ \alpha(T)=\frac{\ii F_0\Omega\ee^{-\ii\omega T}(1+\ee^{\ii\omega T})}{\sqrt{2m\hbar\omega}(\Omega^2-\omega^2)}\quad(\Omega\ne\omega).
+\]
+\item 相干态的数态展开来自递推 $\sqrt{n+1}c_{n+1}=\alpha c_n$，归一化给出
+$P_n=\ee^{-N}N^n/n!$，其中
+\[
+ N=|\alpha|^2=\frac{2F_0^2\Omega^2\cos^2(\omega T/2)}{m\hbar\omega(\Omega^2-\omega^2)^2},\qquad W=\hbar\omega N.
+\]
+共振脉冲 $\Omega=\omega$ 时，直接积分得
+$\int_0^T\sin\omega t\,\ee^{\ii\omega t}\dd t=\ii T/2$，故
+$\alpha=F_0T/(2\sqrt{2m\hbar\omega})$、$N=F_0^2T^2/(8m\hbar\omega)$，并不为零。
+\item 除去上述可去奇点，零激发要求 $1+\ee^{\ii\omega T}=0$，所以
+$T=(2r+1)\pi/\omega$，$r=1,2,\ldots$。相空间位移是各时刻外力响应按自由转动相位的矢量和；这些时长使该积分完全相消，末态只剩整体相位，平均净做功也为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+全实轴上质量为 $m>0$ 的粒子以能量 $E=\hbar^2k^2/(2m)>0$从左侧入射
+$V(x)=g[\delta(x)+\delta(x-L)]$，$g,L>0$。定义左侧波函数为
+$\ee^{\ii kx}+r\ee^{-\ii kx}$、右侧为 $t\ee^{\ii kx}$；$r,t$ 是反射和透射振幅。
+\begin{enumerate}
+\item 由单个点势的连续性及导数跳跃求单势垒振幅，再求双势垒透射振幅。
+\item 求全部完全透射条件，证明 $R+T=1$，其中 $R=|r|^2,T=|t|^2$。
+\item 在某个孤立共振 $k_r$ 处满足 $\zeta_r=mg/(\hbar^2k_r)\gg1$、$k_rL$ 为有限非零量时，求透射峰的能量全宽半高，并说明这些共振是不是束缚态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在零点有 $1+r_0=t_0$、$2\ii kr_0=2mgt_0/\hbar^2$，故令 $\zeta=mg/(\hbar^2k)$，得到
+$t_0=(1+\ii\zeta)^{-1}$、$r_0=-\ii\zeta/(1+\ii\zeta)$。
+两个势垒之间每多一次往返乘 $r_0^2\ee^{2\ii kL}$。对多次反射求和并扣除右侧波函数已有的自由相位，
+\[
+ t=\frac{t_0^2}{1-r_0^2\ee^{2\ii kL}}
+ =\frac{1}{(1+\ii\zeta)^2+\zeta^2\ee^{2\ii kL}}.
+\]
+\item 对分母取模平方并整理，
+\[
+ T=\frac{1}{1+4\zeta^2(\cos kL+\zeta\sin kL)^2}.
+\]
+完全透射要求 $\cos kL+\zeta\sin kL=0$；由于 $g>0$，不能把 $k=0$ 当作入射态。
+实势的定态概率流在每段为常数，点势两侧的流差为
+$(\hbar/m)\Im[\psi^*(2mg\psi/\hbar^2)]=0$。
+因此 $\hbar k(1-|r|^2)/m=\hbar k|t|^2/m$，即 $R+T=1$。
+\item 记 $f(k)=\cos kL+\zeta\sin kL$。因 $\zeta'=-\zeta/k$，在根处
+\[
+ f'(k_r)=\cos k_rL\left[L(\zeta_r+\zeta_r^{-1})+k_r^{-1}\right]
+ \sim\zeta_rL\cos k_rL.
+\]
+此时 $|\cos k_rL|\to1$，故
+$T\simeq[1+4\zeta_r^4L^2(k-k_r)^2]^{-1}$。
+半高点的波数偏移为 $1/(2\zeta_r^2L)$，所以能量全宽为
+\[
+ \Gamma\simeq\frac{\hbar^2k_r}{m\zeta_r^2L}.
+\]
+这些是具有有限寿命的散射共振；正势的二次型非负，而且 $E>0$ 的远区波是振荡函数，不能构成平方可积束缚态。
+\end{enumerate}
+\end{solution}
+\end{question}

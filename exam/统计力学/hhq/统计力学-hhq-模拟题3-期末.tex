@@ -1,0 +1,252 @@
+\heading{统计力学-hhq-模拟题3-期末}
+
+\begin{question}
+比较两个无内部简并的二维理想气体：一个由玻色子组成，另一个由费米子组成。两者质量均为 $m>0$、面积为 $A$、粒子数为 $N$，色散均为 $\varepsilon=\hbar^2k^2/(2m)$，基态能量为零。取热力学极限且 $n=N/A$ 固定，温度 $T>0$。令 $D_0=m/(2\pi\hbar^2)$ 为每面积每能量的态密度、$\lambda_T=h/\sqrt{2\pi m \kB T}$、$x=n\lambda_T^2$。
+\begin{enumerate}
+\item 分别积分粒子数方程，求逸度 $z_{\mathrm{B}},z_{\mathrm{F}}$ 与 $x$ 的关系。
+\item 证明两种统计的化学势差在固定 $n$ 时与温度无关。
+\item 由自由能或巨势微分推导固定温度下的 $\dd p=n\dd\mu$，结合零密度压强边界求 $p_{\mathrm{F}}-p_{\mathrm{B}}$。
+\item 求两系统内能之差，证明固定 $N,A$ 的热容完全相等，尽管平均占据不同。
+\item 在 $x\ll1$ 时给出两种压强的第二维里项，并解释上述精确差值与经典极限的一致性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\beta=(\kB T)^{-1}$。常数态密度使积分化为
+\[
+n_{\mathrm{B}}=-D_0\kB T\ln(1-z_{\mathrm{B}}),\qquad
+n_{\mathrm{F}}=D_0\kB T\ln(1+z_{\mathrm{F}}).
+\]
+由于 $D_0\kB T=\lambda_T^{-2}$，所以 $z_{\mathrm{B}}=1-\ee^{-x}$、$z_{\mathrm{F}}=\ee^x-1$。任意有限 $T,n$ 均有 $z_{\mathrm{B}}<1$，二维均匀玻色气体在有限温度不凝聚。
+\item 两者比值为 $z_{\mathrm{F}}/z_{\mathrm{B}}=\ee^x$，故
+\[
+\mu_{\mathrm{F}}-\mu_{\mathrm{B}}=\kB Tx=\frac{n}{D_0}=\frac{2\pi\hbar^2n}{m}.
+\]
+它没有温度依赖。
+\item 广延巨势满足 $\mathcal{G}=-pA$、$\dd\mathcal{G}=-S\dd T-N\dd\mu-p\dd A$，固定 $T,A$ 得 $\dd p=n\dd\mu$。把两种压强都视为相同 $n,T$ 的函数，
+\[
+\partial_n(p_{\mathrm{F}}-p_{\mathrm{B}})=n\partial_n(\mu_{\mathrm{F}}-\mu_{\mathrm{B}})=\frac{n}{D_0}.
+\]
+两者在 $n=0$ 都为零，因此 $p_{\mathrm{F}}-p_{\mathrm{B}}=n^2/(2D_0)$。
+\item 二次色散的二维能量积分与压力积分相等：巨势中对 $\ln(1\mp z\ee^{-\beta\varepsilon})$ 分部积分后，$p=D_0\int_0^\infty\varepsilon\bar n(\varepsilon)\dd\varepsilon=U/A$，边界项为零。因此
+\[
+U_{\mathrm{F}}-U_{\mathrm{B}}=\frac{An^2}{2D_0}=\frac{N^2}{2AD_0}.
+\]
+固定 $N,A$ 对温度求导，得到 $C_{V,\mathrm{F}}=C_{V,\mathrm{B}}$。
+\item 从 $\ln z_{\mathrm{F}}=\ln x+x/2+O(x^2)$、$\ln z_{\mathrm{B}}=\ln x-x/2+O(x^2)$，再积分 $\dd p=n\dd\mu$，
+\[
+p_{\mathrm{F},\mathrm{B}}=n\kB T\left[1\pm\frac{n\lambda_T^2}{4}+O(x^2)\right].
+\]
+两第二维里项之差为 $n^2\kB T\lambda_T^2/2=n^2/(2D_0)$，与精确结果一致；其相对经典压强的比例为 $x/2\to0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+某均匀系统的无量纲序参量为 $m$、小应变为 $e$。固定外应力 $\sigma$ 时，适当的自由能密度为
+\[
+f(m,e)=\frac{a(T-T_0)}{2}m^2+\frac{b}{4}m^4+\frac{c}{6}m^6
++\frac{K}{2}e^2-ge m^2-\sigma e,
+\]
+其中 $T>0$ 为温度，$a>0$ 的单位为 $\mathrm{Pa\,K^{-1}}$，$b,c,K,g,\sigma$ 均有压强量纲，$c,K>0$。只讨论小 $m,e$ 范围内该展开有效的局部相变。
+\begin{enumerate}
+\item 消去应变，写出 $f_{\mathrm{eff}}=f_0+rm^2/2+um^4/4+cm^6/6$ 中的 $r,u,f_0$。
+\item 当 $u>0$ 时求连续转变温度、序参量的临界主阶及定应力热容密度跃变。
+\item 当 $u<0$ 时，用极值与等自由能条件求一阶共存处 $r$ 和非零序参量，不得只用二次系数变号。
+\item 求一阶转变时两相的应变差、熵密度差和单位体积潜热；指明潜热对应的转变方向。
+\item 当 $u=0$ 时求临界幂次；比较固定应变 $e=0$ 与应变可松弛时的四次项，说明机械约束如何改变相变类型。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\partial_ef=Ke-gm^2-\sigma=0$ 给出 $e=(\sigma+gm^2)/K$，因 $K>0$ 这是应变方向的极小值。配方后
+\[
+f_0=-\frac{\sigma^2}{2K},\qquad
+r=a(T-T_0)-\frac{2g\sigma}{K},\qquad
+u=b-\frac{2g^2}{K}.
+\]
+\item 连续转变发生在 $r=0$，$T_c=T_0+2g\sigma/(aK)$，要求 $T_c>0$。当 $r<0$ 且接近零，$m^2=-r/u+O(r^2)$，平衡自由能相对 $m=0$ 降低 $r^2/(4u)$。熵密度为 $-\partial_Tf$，故有序相比无序相的热容密度增加 $\Delta c_\sigma=T_ca^2/(2u)$。
+\item 令非零极值的 $y=m^2>0$，极值条件为 $r+uy+cy^2=0$，等自由能为 $ry/2+uy^2/4+cy^3/6=0$。消去 $r$，得
+\[
+y_*=-\frac{3u}{4c}>0,\qquad r_* =\frac{3u^2}{16c}>0.
+\]
+该点 $f''(m_*)=2y_*(u+2cy_*)=-uy_*>0$，而 $m=0$ 也因 $r_*>0$ 为局部极小，存在共存。 对应温度 $T_*=T_0+[r_*+2g\sigma/K]/a$ 还须为正，且 $m_*,e_*$ 须处于展开有效范围；若 $T_*\le0$，正温区内没有这条共存转变。
+\item 以有序相减无序相定义差值，$\Delta e=gy_*/K$。在极值处，参数求导不需再对平衡 $m$ 求导，故 $\Delta s=-ay_*/2$。升温由有序相到无序相时吸热的潜热密度为 $\ell=T_*ay_*/2>0$；降温反向转变释放同样热量。
+\item $u=0$、$T_c>0$ 且 $r<0$ 时，$m^4=-r/c$，故 $|m|\propto(T_c-T)^{1/4}$。固定 $e=0$ 时四次系数保持 $b$；可松弛应变使其变为 $b-2g^2/K$。因此即使 $b>0$，足够强的序参量--应变耦合也可把连续转变变成一阶转变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维理想费米气体具有内部简并 $g$、质量 $m>0$、色散 $\varepsilon=\hbar^2k^2/(2m)$，粒子数 $N$ 和体积 $V$ 固定。记 $n=N/V$、$k_{\mathrm{F}}=(6\pi^2n/g)^{1/3}$、$\varepsilon_{\mathrm{F}}=\hbar^2k_{\mathrm{F}}^2/(2m)$、$v_{\mathrm{F}}=\hbar k_{\mathrm{F}}/m$。讨论 $t=\kB T/\varepsilon_{\mathrm{F}}\ll1$。
+\begin{enumerate}
+\item 对光滑函数 $\phi(\varepsilon)$，以费米面两侧的积分配对导出到 $T^2$ 阶的低温积分公式。
+\item 从态密度 $D(\varepsilon)=gV(2m)^{3/2}\sqrt\varepsilon/(4\pi^2\hbar^3)$ 求固定粒子数下的化学势修正和内能修正。
+\item 求热容与熵的首项，给出可逆绝热压缩时 $T$ 与 $n$ 的关系。
+\item 用动量通量或尺度变换证明 $pV=2U/3$，计算等温压缩系数到 $t^2$ 阶。
+\item 在局部平衡流体近似中求绝热声速 $c_s^2=m^{-1}(\partial p/\partial n)_{S/N}$，比较其修正与等温响应。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $\mu>0$、$\kB T\ll\mu$，令 $f(\varepsilon)=[\ee^{(\varepsilon-\mu)/(\kB T)}+1]^{-1}$。减去零温阶跃后，将 $\mu$ 两侧用 $x=|\varepsilon-\mu|/(\kB T)$ 配对，忽略远低于费米面的指数小端点项，
+\[
+\int_0^\infty\phi f\dd\varepsilon
+=\int_0^\mu\phi\dd\varepsilon
++\kB T\int_0^{\mu/(\kB T)}\frac{\phi(\mu+\kB Tx)-\phi(\mu-\kB Tx)}{\ee^x+1}\dd x+\text{指数小项}.
+\]
+交错指数级数给出 $\int_0^\infty x/(\ee^x+1)\dd x=\sum_{r\ge1}(-1)^{r-1}/r^2=\pi^2/12$。两函数之差的首项为 $2\kB Tx\phi'(\mu)$，故修正为 $\pi^2(\kB T)^2\phi'(\mu)/6$；下一代数阶为四阶，要求 $\phi$ 在热宽度内足够光滑。
+\item 记态密度前系数为 $D_* =gV(2m)^{3/2}/(4\pi^2\hbar^3)$。粒子数方程为
+\[
+N=D_*\left[\frac{2}{3}\mu^{3/2}+\frac{\pi^2}{12}(\kB T)^2\mu^{-1/2}\right]+O(Nt^4).
+\]
+与 $N=(2D_*/3)\varepsilon_{\mathrm{F}}^{3/2}$ 比较，得 $\mu=\varepsilon_{\mathrm{F}}[1-\pi^2t^2/12+O(t^4)]$。能量积分为 $U=D_*[2\mu^{5/2}/5+\pi^2(\kB T)^2\mu^{1/2}/4]+O(N\varepsilon_{\mathrm{F}}t^4)$，代入化学势得
+\[
+U=\frac{3}{5}N\varepsilon_{\mathrm{F}}\left[1+\frac{5\pi^2}{12}t^2+O(t^4)\right].
+\]
+\item 固定密度求导，$C_V=(\pi^2/2)N\kB t+O(N\kB t^3)$。由零温熵为零并积分 $\dd S=C_V\dd T/T$，$S/N=(\pi^2/2)\kB t+O(\kB t^3)$。所以低温可逆绝热过程保持 $t$ 不变，即 $Tn^{-2/3}$ 为常数。
+\item 各向同性下一个方向的动量通量为总 $\langle p^2/m\rangle$ 的三分之一，故 $pV=2U/3$。记 $p_0=2n\varepsilon_{\mathrm{F}}/5$，则 $p=p_0[1+5\pi^2t^2/12+O(t^4)]$。固定 $T$ 时 $\varepsilon_{\mathrm{F}}\propto n^{2/3}$，对两项分别求导得
+\[
+\kappa_T=\frac{1}{n}\left(\frac{\partial n}{\partial p}\right)_T
+=\frac{3}{2n\varepsilon_{\mathrm{F}}}\left[1-\frac{\pi^2}{12}t^2+O(t^4)\right].
+\]
+\item 固定 $S/N$ 时 $t$ 固定，所以 $\partial_np=(5/3)p/n$，
+\[
+c_s^2=\frac{v_{\mathrm{F}}^2}{3}\left[1+\frac{5\pi^2}{12}t^2+O(t^4)\right].
+\]
+它的温度修正大于等温斜率的 $\pi^2t^2/12$，因为绝热压缩同时升温。该声速需要维持局部平衡的散射机制，不能把完全无碰撞气体的动力学直接等同于流体声传播。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无内部简并的理想玻色原子处于三维各向异性谐振势，两个平面角频率相同为 $\omega_\perp$，轴向角频率为 $\omega_z\gg\omega_\perp$。以总基态能量为零，激发能为 $\hbar\omega_\perp(n_x+n_y)+\hbar\omega_z n_z$，三个量子数均为非负整数。平面方向可用连续谱，轴向必须保留离散求和。粒子数为 $N$、温度为 $T>0$，$\beta=(\kB T)^{-1}$、$z=\ee^{\beta\mu}$。
+取 $\kB =1.380649\times10^{-23}\,\mathrm{J\,K^{-1}}$，$\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$。
+\begin{enumerate}
+\item 求激发态数的级数表达式，保留所有轴向分支。
+\item 分别在 $\kB T\ll\hbar\omega_z$ 和 $\kB T\gg\hbar\omega_z$ 时求饱和激发态数的主项，解释温度幂次的变化。
+\item 取 $N=10^5$、$\omega_\perp=2\pi\times20\,\mathrm{s^{-1}}$、$\omega_z=2\pi\times5000\,\mathrm{s^{-1}}$，求临界温度。
+\item 写出全过程凝聚分数，结合图说明为何本组参数不能在整个凝聚温区统一使用纯二次或纯三次幂。
+\item 从单粒子指数积分对 $j\beta$ 求导，给出凝聚相内能的收敛级数，必须包含轴向激发能。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 平面两个量子数的连续积分为 $(j\beta\hbar\omega_\perp)^{-2}$，轴向几何和为 $(1-\ee^{-j\beta\hbar\omega_z})^{-1}$。令 $\delta=\beta\hbar\omega_z$，玻色占据展开给出
+\[
+N_{\mathrm{ex}}=\left(\frac{\kB T}{\hbar\omega_\perp}\right)^2
+\sum_{j=1}^{\infty}\frac{z^j}{j^2(1-\ee^{-j\delta})}.
+\]
+宏观总基态占据单独记为 $N_0=N-N_{\mathrm{ex}}$；平面连续近似要求 $\kB T\gg\hbar\omega_\perp$。
+\item 当 $\delta\gg1$，分母趋于一，$z\uparrow1$ 时 $N_{\mathrm{ex}}^{\max}\simeq\zeta(2)(\kB T/\hbar\omega_\perp)^2$。当 $\delta\ll1$，主项用 $1-\ee^{-j\delta}\simeq j\delta$ 得
+\[
+N_{\mathrm{ex}}^{\max}\simeq\zeta(3)\frac{(\kB T)^3}{\hbar^3\omega_\perp^2\omega_z}.
+\]
+后者也可直接把轴向量子数和化为积分得到；轴向热激发解冻增加一个积分自由度，温度幂次由二变三。
+\item 临界方程为
+\[
+u^2\sum_{j\ge1}\frac{1}{j^2(1-\ee^{-j/u})}
+=N\left(\frac{\omega_\perp}{\omega_z}\right)^2=1.6.
+\]
+左端对 $u>0$ 严格递增。计算时把级数写成 $\zeta(2)+\sum_{j\ge1}[j^2(\ee^{j/u}-1)]^{-1}$，后一部分指数收敛。二分法在 $u=0.8,0.9$ 间求根，得到 $u\simeq0.865$，即 $T_c\simeq2.08\times10^{-7}\,\mathrm{K}$。
+\item 令 $t=T/T_c$、$\delta_c=\hbar\omega_z/(\kB T_c)$，则
+\[
+\frac{N_0}{N}=1-t^2
+\frac{\sum_{j\ge1}[j^2(1-\ee^{-j\delta_c/t})]^{-1}}{\sum_{j\ge1}[j^2(1-\ee^{-j\delta_c})]^{-1}},\qquad 0<T\le T_c.
+\]
+当 $T\ge T_c$ 时，宏观凝聚分数为零。本题 $\delta_c\simeq1.16$，临界附近轴向热激发不可忽略，较低温时又逐渐冻结。上述凝聚相公式还须保持 $\kB T\gg\hbar\omega_\perp$，不能把平面连续近似外推至严格零温。
+\pyfig[0.86\linewidth]{figures/统计力学-hhq-模拟题3-期末-fig01.pdf}{同一粒子数与陷阱参数下的凝聚分数。实线保留轴向离散激发；两条虚线分别为归一到同一临界点的纯二维、纯三维幂律。$t=T/T_c$。极低温平面离散效应不包含在连续近似中。}
+\item 每个 $j$ 的单粒子积分为 $q_j=(j\beta\hbar\omega_\perp)^{-2}/(1-\ee^{-j\delta})$，能量积分为 $-\partial_{j\beta}q_j$。凝聚相取 $z=1$，得
+\[
+\begin{aligned}
+U={}&\frac{2(\kB T)^3}{\hbar^2\omega_\perp^2}
+\sum_{j\ge1}\frac{1}{j^3(1-\ee^{-j\delta})}\\
+&+\frac{\hbar\omega_z(\kB T)^2}{\hbar^2\omega_\perp^2}
+\sum_{j\ge1}\frac{\ee^{-j\delta}}{j^2(1-\ee^{-j\delta})^2}.
+\end{aligned}
+\]
+第一项是平面能量，第二项是轴向能量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维体积 $V$ 中无自旋理想费米气体处于零温，周期边界，所有 $|\mathbf{k}|\le k_{\mathrm{F}}$ 的平面波轨道占据，数密度 $n=k_{\mathrm{F}}^3/(6\pi^2)$。单粒子轨道归一化为 $V^{-1/2}\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$。定义一体密度矩阵 $\rho_1(\mathbf{r})=V^{-1}\sum_{|\mathbf{k}|\le k_{\mathrm{F}}}\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$、$r=|\mathbf{r}|$。
+\begin{enumerate}
+\item 计算 $\rho_1(r)$，给出 $r\to0$ 极限。
+\item 从占据轨道的反对称两粒子波函数求对密度，证明归一化对关联为 $g_2(r)=1-|\rho_1(r)|^2/n^2$。
+\item 求 $g_2(0)$ 及小 $r$ 首项，解释交换空穴。
+\item 定义静态结构因子 $S(\mathbf{q})=1+n\int[g_2(r)-1]\ee^{-\ii\mathbf{q}\cdot\mathbf{r}}\dd^3r$。将它化为两个费米球的重叠体积，计算全部 $q=|\mathbf{q}|$ 分支。
+\item 验证交换空穴的积分为一个粒子，并比较经典独立粒子的结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取极轴沿 $\mathbf{r}$，角积分为 $4\pi\sin(kr)/(kr)$，因此
+\[
+\rho_1(r)=\frac{1}{2\pi^2r}\int_0^{k_{\mathrm{F}}}k\sin(kr)\dd k
+=\frac{\sin x-x\cos x}{2\pi^2r^3},\qquad x=k_{\mathrm{F}}r.
+\]
+在原点 $\sin x-x\cos x=x^3/3+O(x^5)$，故 $\rho_1(0)=n$。
+\item 两个不同占据轨道 $a,b$ 的归一化反对称波函数为 $[\varphi_a(1)\varphi_b(2)-\varphi_b(1)\varphi_a(2)]/\sqrt2$。多粒子两点密度可写成 $n^{(2)}=\tfrac{1}{2}\sum_{a,b}|\varphi_a(1)\varphi_b(2)-\varphi_b(1)\varphi_a(2)|^2$；展开时两个直接项相等、两个交换项相等。直接项为 $\sum_{a,b}|\varphi_a(1)|^2|\varphi_b(2)|^2=n^2$，交换项为
+\[
+\sum_{a,b}\varphi_a^*(1)\varphi_a(2)\varphi_b^*(2)\varphi_b(1)
+=|\rho_1(\mathbf{r}_2-\mathbf{r}_1)|^2.
+\]
+相同轨道的两项恰抵消，所以可在求和中包含 $a=b$，得到 $n^{(2)}=n^2-|\rho_1|^2$，除以 $n^2$ 即为所求。
+\item $\rho_1/n=3(\sin x-x\cos x)/x^3=1-x^2/10+O(x^4)$，因此 $g_2(0)=0$、$g_2(r)=x^2/5+O(x^4)$。即使没有相互作用，反对称性也抑制相近位置的同种费米子对。
+\item 插入 $\rho_1$ 的傅里叶积分并对 $\mathbf{r}$ 积分，得到
+\[
+S(q)=1-\frac{1}{n}\int\frac{\dd^3k}{(2\pi)^3}
+\mathbf{1}_{|\mathbf{k}|<k_{\mathrm{F}}}\mathbf{1}_{|\mathbf{k}+\mathbf{q}|<k_{\mathrm{F}}}.
+\]
+令 $Q=q/k_{\mathrm{F}}$。$0\le Q\le2$ 时交集由两个球冠组成，每个球冠高为 $h_c=k_{\mathrm{F}}-q/2$；积分横截圆面积得球冠体积 $\pi h_c^2(k_{\mathrm{F}}-h_c/3)$。交集体积除以整球 $4\pi k_{\mathrm{F}}^3/3$ 后为 $1-3Q/4+Q^3/16$，因此
+\[
+S(q)=\begin{cases}3Q/4-Q^3/16,&0\le Q\le2,\\1,&Q\ge2.\end{cases}
+\]
+两支在 $Q=2$ 连续。
+\item 取 $q=0$ 得 $S(0)=0$，即 $n\int[g_2(r)-1]\dd^3r=-1$。等价地，轨道投影的幂等性给出 $\int|\rho_1(r)|^2\dd^3r=n$。经典独立粒子在热力学极限的局部对关联为一，无交换空穴，非零波矢结构因子为一；严格固定总数的零模约束应单独处理。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$N$ 个相同玻色子占据三个非简并单粒子轨道，能量分别为 $0,\Delta,2\Delta$，$\Delta>0$，无相互作用。总粒子数严格固定，温度为 $T>0$，$q=\exp[-\Delta/(\kB T)]\in(0,1)$。占据数为 $n_0,n_1,n_2\ge0$，$n_0+n_1+n_2=N$。
+\begin{enumerate}
+\item 直接求和证明正则配分函数为 $Z_N=(1-q^{N+1})(1-q^{N+2})/[(1-q)(1-q^2)]$。
+\item 求基态占据的完整概率 $\Pr(n_0=j)$。
+\item 固定 $T,\Delta$ 取 $N\to\infty$，求平均激发粒子数及基态占据方差，判断相对基态涨落。
+\item 先取 $\Delta\to0$、$N$ 有限，求原零能轨道的平均占据 $\langle n_0\rangle$ 与方差，不可直接代入含 $0/0$ 的式子。
+\item 比较两个取极限次序下该轨道的占据比例与相对涨落，并区分完全简并时单个轨道与整个基态子空间的占据。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $m=n_1+n_2$，则给定 $m$ 的能量权重之和为 $q^m\sum_{n_2=0}^m q^{n_2}=q^m(1-q^{m+1})/(1-q)$。对 $m=0,\ldots,N$ 再求和，
+\[
+Z_N=\frac{1}{1-q}\left[\frac{1-q^{N+1}}{1-q}
+-q\frac{1-q^{2N+2}}{1-q^2}\right]
+=\frac{(1-q^{N+1})(1-q^{N+2})}{(1-q)(1-q^2)}.
+\]
+\item $n_0=j$ 等价于 $m=N-j$，故
+\[
+\Pr(n_0=j)=\frac{q^{N-j}(1-q^{N-j+1})}{(1-q)Z_N},\qquad j=0,\ldots,N.
+\]
+
+\item 固定 $q<1$ 时，上界 $n_1+n_2\le N$ 的遗漏权重指数小，激发轨道趋于两个独立几何分布，参数分别为 $q,q^2$。因此
+\[
+\langle N_{\mathrm{ex}}\rangle=\frac{q}{1-q}+\frac{q^2}{1-q^2},\qquad
+\Var n_0=\frac{q}{(1-q)^2}+\frac{q^2}{(1-q^2)^2}+o(1).
+\]
+平均基态数为 $N-O(1)$，方差保持有限，所以相对均方根涨落趋零。
+\item $\Delta=0$ 时每个允许占据构型等权，构型数为 $\mathcal{C}_N=(N+1)(N+2)/2$。给定 $n_0=j$ 时剩下 $N-j$ 个粒子可在两轨道间作 $N-j+1$ 种分配，故概率为 $2(N-j+1)/[(N+1)(N+2)]$。设 $[t^N]$ 表示取 $t^N$ 的系数。用 $\sum_{j\ge0}jt^j=t/(1-t)^2$ 和 $\sum_{j\ge0}j(j-1)t^j=2t^2/(1-t)^3$，可得
+\begin{align*}
+\mathcal{C}_N\langle n_0\rangle
+  &=[t^N]\frac{t}{(1-t)^4}=\binom{N+2}{3},\\
+\mathcal{C}_N\langle n_0(n_0-1)\rangle
+  &=[t^N]\frac{2t^2}{(1-t)^5}=2\binom{N+2}{4}.
+\end{align*}
+除以 $\mathcal{C}_N$，再由 $n_0^2=n_0(n_0-1)+n_0$ 得
+\[
+\langle n_0\rangle=\frac{N}{3},\qquad
+\langle n_0(n_0-1)\rangle=\frac{N(N-1)}{6},
+\qquad \Var n_0=\frac{N(N+3)}{18}.
+\]
+\item 先以固定 $\Delta>0$ 取 $N\to\infty$，$\langle n_0\rangle/N\to1$、相对均方根涨落趋零。先令 $\Delta=0$ 再增大 $N$，三个轨道完全对称，$\langle n_0\rangle/N=1/3$，而 $\sqrt{\Var n_0}/\langle n_0\rangle\to1/\sqrt2$。此时三个轨道全属基态子空间，该子空间的总占据严格为 $N$；$1/3$ 只指选定轨道，不是总基态占据比例。有限模模型没有通常随体积增长的连续激发谱，上述结果说明能级塌缩与粒子数增长的极限不可交换。
+\end{enumerate}
+\end{solution}
+\end{question}

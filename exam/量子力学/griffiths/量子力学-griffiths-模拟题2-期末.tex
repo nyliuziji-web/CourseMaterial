@@ -1,0 +1,197 @@
+\heading{量子力学-griffiths-模拟题2-期末}
+
+\begin{question}
+质量为 $m>0$ 的粒子在球形核阱中以动能 $E+V_w$ 运动，其中 $E,V_w>0$。
+在核半径 $R>0$ 之外势能为 $V(r)=C/r$，$C>0$，并满足 $E<C/R$。
+忽略角动量，取撞击外壁的尝试频率为 $\nu=\sqrt{2(E+V_w)/m}/(2R)$。
+\begin{enumerate}
+\item 求外转折点并计算禁戒区的 WKB 作用量积分。
+\item 在仅保留指数领先阶的近似下求平均逃逸寿命，明确其适用条件。
+\item 对 $\rho=RE/C\ll1$ 展开寿命的对数，指出关于 $E^{-1/2}$ 的领先斜率以及核半径修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 外转折点为 $r_2=C/E$。令 $r=r_2\sin^2u$，则
+$\sqrt{C/r-E}\dd r=2r_2\sqrt E\cos^2u\dd u$，所以
+\[
+ S=\int_R^{r_2}\sqrt{2m(C/r-E)}\dd r
+ =\frac{C\sqrt{2m}}{\sqrt E}
+ [\arccos\sqrt\rho-\sqrt{\rho(1-\rho)}].
+\]
+
+\item 穿透概率的指数领先项为 $\mathcal{T}\simeq\exp(-2S/\hbar)$，
+每次撞击的稀小逃逸概率给出 $\tau\simeq\nu^{-1}\exp(2S/\hbar)$。
+要求 $S/\hbar\gg1$、各次尝试可用稳定阱内运动描述。势垒连接处的非指数前因子未在该模型中精确确定。
+\item 展开括号为 $\pi/2-2\sqrt\rho+\rho^{3/2}/3+O(\rho^{5/2})$，于是
+\[
+ \ln(\nu\tau)=\frac{\pi C\sqrt{2m}}{\hbar\sqrt E}
+ -\frac{4\sqrt{2mCR}}{\hbar}+O(E).
+\]
+第一项给出 $E^{-1/2}$ 的斜率 $\pi C\sqrt{2m}/\hbar$，第二项是半径引起的常数位移。
+$\ln\tau$ 还含缓慢变化的 $-\ln\nu$，故截距并非严格常数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个固定质子相距 $R>0$，一个电子质量为 $m>0$，$e>0$ 为元电荷。记 $a=4\pi\epsilon_0\hbar^2/(me^2)$、
+$\mathcal{R}=\hbar^2/(2ma^2)$、$s=R/a$。取两个归一化氢 $1s$ 轨道
+$u_A=\ee^{-r_A/a}/\sqrt{\pi a^3}$、$u_B=\ee^{-r_B/a}/\sqrt{\pi a^3}$，其中 $r_A,r_B$ 是到两核的距离。
+\begin{enumerate}
+\item 用长椭球坐标求重叠 $S=\braket{u_A}{u_B}$。
+\item 在两轨道变分空间解含核间排斥的广义本征问题，求成键与反键能量及归一化态。
+\item 求 $R\to\infty$ 的能量极限，解释为什么求力时必须对重叠矩阵也求导。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\xi=(r_A+r_B)/R\ge1$、$\eta=(r_A-r_B)/R\in[-1,1]$，方位角为 $\varphi$。
+体积元为 $R^3(\xi^2-\eta^2)\dd\xi\dd\eta\dd\varphi/8$。因此
+\[
+ S=\frac{s^3}{2}\int_1^\infty(\xi^2-1/3)\ee^{-s\xi}\dd\xi
+ =\ee^{-s}(1+s+s^2/3).
+\]
+最后一步对 $\xi^2$ 作两次分部积分。
+\item 用同一坐标积分，定义
+\[
+ D=a\mel{u_A}{r_B^{-1}}{u_A}
+ =\frac1s-\left(1+\frac1s\right)\ee^{-2s},\qquad
+ X=a\mel{u_A}{r_A^{-1}}{u_B}=(1+s)\ee^{-s}.
+\]
+两中心具有相同对角元
+$H_{AA}/\mathcal{R}=-1-2D+2/s$，非对角元
+$H_{AB}/\mathcal{R}=-S-2X+2S/s$。
+解 $\det(H-EG)=0$，其中 $G=\left(\begin{smallmatrix}1&S\\S&1\end{smallmatrix}\right)$，得到
+\[
+ \psi_\pm=\frac{u_A\pm u_B}{\sqrt{2(1\pm S)}},\qquad
+ \frac{E_\pm}{\mathcal{R}}=-1+\frac{2}{s}-\frac{2(D\pm X)}{1\pm S}.
+\]
+加号为空间无中心节点的成键组合，减号在两核中垂面有节点。
+\item $S,X\to0$、$D\sim1/s$，故两能量都趋于 $-\mathcal{R}$，即一个氢原子和一个远处质子的阈值。
+若系数列向量为 $c$，归一化为 $c^\dagger Gc=1$，对 $Hc=EGc$ 求导并左乘 $c^\dagger$，
+$E'=c^\dagger(H'-EG')c$。因此力 $-E'$ 包含 $G'$；轨道中心随 $R$ 改变时，忽略重叠导数会丢失有限项。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维球形势阱为 $V=-V_0$（$r<R$）、$V=0$（$r\ge R$），$V_0,R>0$，粒子质量为 $m>0$。
+采用归一化球对称试探态 $\psi_\beta=(\beta^3/\pi)^{1/2}\ee^{-\beta r}$，$\beta>0$。
+\begin{enumerate}
+\item 求变分能量，写成无量纲深度 $v=2mV_0R^2/\hbar^2$ 和无量纲宽度 $t=\beta R$ 的函数。
+\item 求该试探族能保证出现负能态的深度阈值。所需正根可数值求解，结果保留三位有效数字。
+\item 独立地由零能径向匹配求精确首个束缚态阈值，比较二者并解释不等式方向。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 动能由 $\int|\nabla\psi_\beta|^2\dd^3r=\beta^2$ 得到。
+阱内概率为
+$P(t)=\int_0^R4\beta^3r^2\ee^{-2\beta r}\dd r=1-\ee^{-2t}(1+2t+2t^2)$。
+因此在 $E_*=\hbar^2/(2mR^2)$ 单位下
+$E_{\mathrm{v}}/E_*=t^2-vP(t)$。
+\item 存在负变分值要求 $v>\min_{t>0}t^2/P(t)$。
+驻点满足 $2P=tP'$，而 $P'=4t^2\ee^{-2t}$，故非零正根满足
+$\ee^{2t}=1+2t+2t^2+2t^3$。
+数值根为 $t_*=0.726$，代回得 $v_{\mathrm{trial}}=2.94$。
+$t\to0$ 时 $t^2/P\sim3/(4t)$，$t\to\infty$ 时它趋于 $t^2$，所以此有限极小值给出阈值。
+\item 零能量内解为 $u\propto\sin(\sqrt v\,r/R)$，外部阈值解为常数。
+匹配导数得 $\cos\sqrt v=0$，首根 $v_c=\pi^2/4=2.47$。阈值处的常数外解不可归一化，须 $v>v_c$ 才有负能束缚态。
+变分上界低于零才能保证真实能量低于零，因此受限试探族的保证阈值应高于或等于精确阈值；$2.47<v<2.94$ 时未能检出束缚是试探函数限制，不能据此判定无束缚态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+粒子以波数 $k>0$ 在半径 $a>0$ 的三维硬球上散射，球内不可进入。
+球外第 $\ell$ 个分波径向函数为
+$u_\ell(r)\propto r[j_\ell(kr)\cos\delta_\ell-y_\ell(kr)\sin\delta_\ell]$，
+$j_\ell,y_\ell$ 是球贝塞尔函数。
+\begin{enumerate}
+\item 求所有分波的相移条件，并给出 $\ell=0,1$ 在 $ka\ll1$ 时的领先结果。
+\item 求低能总截面到 $(ka)^2$ 的相对修正，并给出首个 $p$ 波对总截面的贡献。
+\item 从分波振幅证明光学定理；说明只保留 $s$ 波不能用于 $ka\gg1$ 的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 硬壁要求 $u_\ell(a)=0$，所以 $\tan\delta_\ell=j_\ell(ka)/y_\ell(ka)$。
+由 $j_0(z)=\sin z/z$、$y_0(z)=-\cos z/z$ 及 $j_1(z)\sim z/3$、$y_1(z)\sim-z^{-2}$，取从零能连续且趋零的相移支，得 $\delta_0=-ka$、
+$\delta_1=-(ka)^3/3+O((ka)^5)$。
+\item 勒让德正交关系给出
+$\sigma=(4\pi/k^2)\sum_{\ell\ge0}(2\ell+1)\sin^2\delta_\ell$。
+因此
+\[
+ \sigma=4\pi a^2[1-(ka)^2/3+O((ka)^4)],\qquad
+ \sigma_{\ell=1}=\frac{4\pi}{3}a^6k^4+O(a^8k^6).
+\]
+
+\item 分波振幅为
+$f(\theta)=k^{-1}\sum_\ell(2\ell+1)\ee^{\ii\delta_\ell}\sin\delta_\ell P_\ell(\cos\theta)$。
+因硬球相移实且 $P_\ell(1)=1$，
+$\Im f(0)=k^{-1}\sum(2\ell+1)\sin^2\delta_\ell$，所以
+$\sigma=4\pi\Im f(0)/k$。
+当 $ka\gg1$ 时碰撞参数小于 $a$ 的许多角动量 $\ell\lesssim ka$ 都参与散射，低能截断不再控制误差。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+耦合轨道角动量 $l=1$ 与自旋 $s=1/2$，直积基记为 $\ket{m_l,m_s}$。
+总角动量为 $\mathbf{J}=\mathbf{L}+\mathbf{S}$，升降规则为
+$J_-\ket{j,m}=\hbar\sqrt{(j+m)(j-m+1)}\ket{j,m-1}$，$L,S$ 同理。
+\begin{enumerate}
+\item 从最高权态逐次下降，构造全部 $j=3/2$ 态。
+\item 用正交性与下降规则构造 $j=1/2$ 双重态，明确相位约定。
+\item 在 $\ket{j=1/2,m=1/2}$ 中测量 $S_z$，求结果、概率、条件轨道态及 $\langle L_z\rangle$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 最高权为 $\ket{3/2,3/2}=\ket{1,1/2}$。
+用 $J_-=L_-+S_-$ 并除以相应归一化系数，得到
+\begin{align*}
+ \ket{3/2,1/2}&=\sqrt{2/3}\ket{0,1/2}+\sqrt{1/3}\ket{1,-1/2},\\
+ \ket{3/2,-1/2}&=\sqrt{1/3}\ket{-1,1/2}+\sqrt{2/3}\ket{0,-1/2},\\
+ \ket{3/2,-3/2}&=\ket{-1,-1/2}.
+\end{align*}
+\item 在 $M=1/2$ 的二维空间选与上一态正交且 $\ket{0,1/2}$ 系数为正的向量：
+$\ket{1/2,1/2}=\sqrt{1/3}\ket{0,1/2}-\sqrt{2/3}\ket{1,-1/2}$。
+作用 $J_-$ 得
+$\ket{1/2,-1/2}=\sqrt{2/3}\ket{-1,1/2}-\sqrt{1/3}\ket{0,-1/2}$。
+
+\item $S_z=\hbar/2$ 的概率为 $1/3$，条件轨道态为 $m_l=0$；
+$S_z=-\hbar/2$ 的概率为 $2/3$，条件轨道态为 $m_l=1$。
+因此 $\langle L_z\rangle=(1/3)0+(2/3)\hbar=2\hbar/3$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二能级系统初态为 $(\ket{0}+\ket{1})/\sqrt2$，$\sigma_z\ket{0}=\ket{0}$、$\sigma_z\ket{1}=-\ket{1}$。
+每次实验中的哈密顿算符为 $H_\lambda=\hbar(\omega_0+\lambda)\sigma_z/2$，
+其中 $\lambda$ 在单次实验内固定，在不同实验间服从均值零、方差 $\Delta^2$ 的高斯分布，$\omega_0,\Delta$ 为角频率。
+\begin{enumerate}
+\item 求忽略 $\lambda$ 记录后的密度矩阵与纯度。
+\item 求其两个本征值及熵，解释单次实验的幺正性与平均态纯度下降如何相容。
+\item 在 $t=T/2$ 施加瞬时 $\sigma_x$ 脉冲，求 $t=T$ 的平均态。若两半程的噪声独立同分布，结果如何改变？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单次非对角元为 $\ee^{-\ii(\omega_0+\lambda)t}/2$。
+高斯积分给出 $\langle\ee^{-\ii\lambda t}\rangle=\ee^{-\Delta^2t^2/2}$，因此
+\[
+ \rho(t)=\frac{1}{2}\begin{pmatrix}1&\ee^{-\ii\omega_0t-\Delta^2t^2/2}\\
+ \ee^{\ii\omega_0t-\Delta^2t^2/2}&1\end{pmatrix},\quad
+ \Tr\rho^2=\frac{1+\ee^{-\Delta^2t^2}}{2}.
+\]
+\item 令 $r=\ee^{-\Delta^2t^2/2}$，本征值为 $(1\pm r)/2$，熵为
+$-\sum_{\pm}(1\pm r)\ln[(1\pm r)/2]/2$。
+每个已知 $\lambda$ 的态仍是纯态；平均过程丢弃了实验间的相位信息，因此可以产生混合态而不违反单次幺正演化。
+\item 因 $\sigma_x\sigma_z\sigma_x=-\sigma_z$，固定噪声时
+$U_\lambda(T/2)\sigma_xU_\lambda(T/2)=\sigma_x$。
+初态是 $\sigma_x$ 的正本征态，所以回到原纯态。
+若两半程噪声为独立 $\lambda_1,\lambda_2$，剩余相位与 $(\lambda_1-\lambda_2)T/2$ 成正比，方差为 $\Delta^2T^2/2$。
+因此平均末态为
+\[
+\rho(T)=\frac{1}{2}\begin{pmatrix}1&\ee^{-\Delta^2T^2/4}\\\ee^{-\Delta^2T^2/4}&1\end{pmatrix}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

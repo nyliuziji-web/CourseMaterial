@@ -1,0 +1,160 @@
+\heading{第6次作业}
+
+\begin{question}
+考虑 \(1+1\) 维手征费米子及其格点离散化。离散链采用偶数个格点和周期边界，最终考虑热力学极限。
+\begin{enumerate}
+  \item 求一组 \(2\times2\) 的 \(\gamma\) 矩阵，使其满足
+  \[
+  \{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}.
+  \]
+  定义 \(\gamma^5=\gamma^0\gamma^1\)，并验证 \((\gamma^5)^2=1\)。定义手征投影算符
+  \[
+  P_{R,L}=\frac{1\pm\gamma^5}{2}.
+  \]
+
+  \item 写出无质量狄拉克拉氏量，并推导两个手征分量 \(\psi_R\) 和 \(\psi_L\) 的运动方程。证明它们分别描述右行和左行模式。
+
+  \item 推导单个右行费米子的哈密顿量
+  \[
+  H_R=\int \dd{x}\,\psi_R^\dagger(-\ii\partial_x)\psi_R.
+  \]
+  验证其运动方程描述向右传播。
+
+  \item 将哈密顿量离散化到格距为 \(a>0\) 的一维格点上，使用差分近似
+  \[
+  \partial_x\psi_n\approx\frac{\psi_{n+1}-\psi_{n-1}}{2a}.
+  \]
+  推导动量空间中的哈密顿量及其色散关系 \(E(k)\)，其中 \(k\) 位于第一布里渊区。
+
+  \item 分析格点色散关系，找出所有零能点，在各零点附近展开，并确定每个低能模式的传播方向。解释为什么格点理论除所需的右行费米子外，还包含一个多余模式。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 取
+\[
+\gamma^0=\begin{pmatrix}0&1\\1&0\end{pmatrix}=\sigma_1,
+\qquad
+\gamma^1=\begin{pmatrix}0&-1\\1&0\end{pmatrix}=-\ii\sigma_2.
+\]
+矩阵乘法给出 $(\gamma^0)^2=I_2$、$(\gamma^1)^2=-I_2$、
+$\gamma^0\gamma^1=-\gamma^1\gamma^0=\sigma_3$，故满足所需 Clifford 关系。
+因此
+\[
+\gamma^5=\sigma_3,\qquad (\gamma^5)^2=I_2,\qquad
+P_R=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+P_L=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+在 $\psi=(\psi_R,\psi_L)^{\mathsf T}$ 中，两个投影分别保留第一、第二个分量。
+\item 定义 $\bar\psi=\psi^\dagger\gamma^0$，无质量拉氏量与方程为
+\[
+\mathcal{L}=\bar\psi\ii\gamma^\mu\partial_\mu\psi
+=\ii\psi_R^\dagger(\partial_t+\partial_x)\psi_R
+ +\ii\psi_L^\dagger(\partial_t-\partial_x)\psi_L,
+\]
+\[
+(\partial_t+\partial_x)\psi_R=0,\qquad
+(\partial_t-\partial_x)\psi_L=0.
+\]
+其一般解为 $\psi_R=f_R(x-t)$、$\psi_L=f_L(x+t)$，分别以速度 $+1$、$-1$ 传播。
+\item 右行分量的正则动量为 $\pi_R=\ii\psi_R^\dagger$。
+Legendre 变换消去时间导数项，得到
+\[
+H_R=\int\dd x\,(\pi_R\partial_t\psi_R-\mathcal{L}_R)
+=\int\dd x\,\psi_R^\dagger(-\ii\partial_x)\psi_R.
+\]
+取 $\{\psi_R(x),\psi_R^\dagger(y)\}=\delta(x-y)$、
+$\{\psi_R(x),\psi_R(y)\}=0$。由
+$[A,BC]=\{A,B\}C-B\{A,C\}$，
+\[
+[\psi_R(x),H_R]
+=\int\dd y\,\delta(x-y)(-\ii\partial_y)\psi_R(y)
+=-\ii\partial_x\psi_R(x).
+\]
+Heisenberg 方程 $\ii\partial_t\psi_R=[\psi_R,H_R]$ 给出右行方程。
+周期边界下，或场在无穷远衰减时，分部积分也保证 $H_R^\dagger=H_R$。
+\item 定义格点算符 $\psi_n=\sqrt a\,\psi_R(na)$，使
+$\{\psi_n,\psi_m^\dagger\}=\delta_{nm}$。中心差分给
+\[
+H_R=-\frac{\ii}{2a}\sum_n\psi_n^\dagger(\psi_{n+1}-\psi_{n-1}).
+\]
+对偶数个格点 $N$ 和周期边界，取
+\[
+\psi_n=\frac{1}{\sqrt N}\sum_k\ee^{\ii kna}\psi_k,
+\qquad k=\frac{2\pi j}{Na}\in[-\pi/a,\pi/a).
+\]
+利用 $\sum_n\ee^{\ii(k-k')na}=N\delta_{kk'}$，两项跳跃分别给出
+$\ee^{\ii ka}$、$\ee^{-\ii ka}$，故
+\[
+H_R=\sum_k\frac{-\ii}{2a}(\ee^{\ii ka}-\ee^{-\ii ka})
+\psi_k^\dagger\psi_k
+=\sum_k E(k)\psi_k^\dagger\psi_k,
+\qquad \boxed{E(k)=\frac{\sin(ka)}{a}}.
+\]
+\item 在布里渊区作为圆周的意义下，恰有两个不同零点：
+$k=0$ 与 $k=\pi/a\equiv-\pi/a$；后一端点不能重复计数。
+对 $|qa|\ll1$，
+\[
+E(q)=q+O(a^2q^3),\qquad
+E(\pi/a+q)=-q+O(a^2q^3).
+\]
+两处群速度 $v_g=\partial E/\partial k=\cos(ka)$ 分别为 $+1$ 与 $-1$。
+因此低能理论包含所需的右行分量和额外的左行分量，后者即中心差分产生的倍增模式。
+格距趋零时，第二个零点虽移到区边界，围绕它的激发能仍可任意小，因而不能按高能模式舍去。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{38\baselineskip}\fi
+\begin{question}
+一维自由粒子的哈密顿量为 $H=p^2/(2m)$，$m>0$。取 $\hbar=1$、$T>0$，位置本征态满足 $\braket{x}{y}=\delta(x-y)$。传播子 $K(x_f,T;x_i,0)=\mel{x_f}{\ee^{-\ii HT}}{x_i}$ 的路径积分为
+\[
+K(x_f,T;x_i,0)=\int_{x(0)=x_i}^{x(T)=x_f}\mathcal{D}x(t)\,\ee^{\ii S[x]},\qquad
+S[x]=\frac m2\int_0^T\dot x^{\,2}\dd t.
+\]
+通过计算证明
+\[
+K(x_f,T;x_i,0)
+=\sqrt{\frac{m}{2\pi\ii T}}\,
+\exp\left[\frac{\ii m(x_f-x_i)^2}{2T}\right].
+\]
+
+\begin{solution}
+先取欧氏时间 $T_{\mathrm{E}}>0$，分成 $N$ 段，$\Delta\tau=T_{\mathrm{E}}/N$。一段自由演化的核由动量高斯积分给出：
+\[
+\int_{\mathbb{R}}\frac{\dd p}{2\pi}
+\ee^{-\Delta\tau p^2/(2m)+\ii p(x_j-x_{j-1})}
+=\sqrt{\frac{m}{2\pi\Delta\tau}}
+\exp\!\left[-\frac{m(x_j-x_{j-1})^2}{2\Delta\tau}\right].
+\]
+插入 $N-1$ 组位置完备关系，令 $x_j=x_i+j(x_f-x_i)/N+\eta_j$，$\eta_0=\eta_N=0$，得
+\[
+S_N=\frac{m(x_f-x_i)^2}{2T_{\mathrm{E}}}
++\frac{m}{2\Delta\tau}\boldsymbol{\eta}^{\mathsf T}A_{N-1}\boldsymbol{\eta},
+\qquad
+(A_n)_{jk}=2\delta_{jk}-\delta_{j,k+1}-\delta_{j,k-1}.
+\]
+这里 $\boldsymbol{\eta}=(\eta_1,\ldots,\eta_{N-1})^{\mathsf T}$。
+记 $D_n=\det A_n$，沿首行展开得
+$D_n=2D_{n-1}-D_{n-2}$、$D_0=1$、$D_1=2$，因而 $D_n=n+1$。
+涨落高斯积分为
+\[
+\int\dd^{N-1}\eta\,
+\ee^{-m\boldsymbol{\eta}^{\mathsf T}A_{N-1}\boldsymbol{\eta}/(2\Delta\tau)}
+=\left(\frac{2\pi\Delta\tau}{m}\right)^{(N-1)/2}\frac{1}{\sqrt N}.
+\]
+与各时间片的归一化因子相乘，结果与 $N$ 无关：
+\[
+K_{\mathrm{E}}(x_f,T_{\mathrm{E}};x_i,0)
+=\sqrt{\frac{m}{2\pi T_{\mathrm{E}}}}
+\exp\!\left[-\frac{m(x_f-x_i)^2}{2T_{\mathrm{E}}}\right].
+\]
+此核对 $x_f$ 的积分为 $1$，并在 $T_{\mathrm{E}}\downarrow0$ 时趋于
+$\delta(x_f-x_i)$。最后沿 $\Re T_{\mathrm{E}}>0$ 取
+$T_{\mathrm{E}}\to0^++\ii T$，从正实轴连续选择平方根，得到
+\[
+\boxed{K(x_f,T;x_i,0)=\sqrt{\frac{m}{2\pi\ii T}}
+\exp\!\left[\frac{\ii m(x_f-x_i)^2}{2T}\right]}.
+\]
+\end{solution}
+\end{question}

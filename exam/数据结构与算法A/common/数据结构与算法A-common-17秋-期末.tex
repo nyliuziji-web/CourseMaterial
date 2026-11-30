@@ -1,60 +1,79 @@
 \heading{数据结构与算法A-common-17秋-期末}
 
-
-\textbf{一、选择填空题(7 小题，每空1 分，共10 分)}
 \begin{question}
-下列说法中正确的是 \blank。
+对有限无向图，记顶点数为 $n$；采用标准队列式广度优先搜索（BFS）和递归深度优先搜索（DFS）。下列说法中正确的是 \blank。
 
 \begin{choiceoptions}[1]
   \item 图的广度优先搜索中邻接点的寻找具有"先进后出"的特征。
   \item 连通图的生成树是该图的一个极大连通子图。
   \item 图的广度优先搜索是一个递归过程。
-  \item 在非连通图的遍历过程中，每调用一次深度优先搜索算法都得到该图的一个连通分量。
+  \item 在非连通图中，每次从一个尚未访问的顶点启动一次完整 DFS，都得到一个连通分量。
 \end{choiceoptions}
 
 \begin{solution}
-选 D。BFS 使用队列，特点是先进先出，而"先进后出"是栈的性质；连通图的生成树包含全部顶点和 $n-1$ 条边，是保持连通的极小连通子图，不是极大连通子图；BFS 通常用队列迭代实现，不是典型递归过程。非连通无向图中，每次从一个尚未访问的顶点启动 DFS，恰好访问到该顶点所在的连通分量，因此 DFS 的启动次数等于连通分量数，D 正确。
+选 D。一次完整 DFS 恰访问起点所在的连通分量。A 错：队列式 BFS 先进先出；B 错：生成树按边包含为极小连通生成子图，原图有环时它不是极大连通子图；C 错：题定 BFS 用队列迭代实现。
 \end{solution}
 \end{question}
 
 \begin{question}
-基于比较的内排序算法中，平均时间复杂度为O(nlogn)的算法 有 \blank，这其中稳定的排序算法有 \blank。
+对长度为 $n$ 的数组，考虑直接插入、冒泡、简单选择、快速、归并、堆排序的常见实现。平均复杂度以互异关键字的均匀随机输入排列为模型，快速排序取固定端点枢轴；稳定性仍按允许重复关键字的输入判断。
+\begin{enumerate}
+\item 哪些算法的平均时间复杂度为 $O(n\log n)$？
+\item 第 (a) 问列出的算法中哪些是稳定的？
+\end{enumerate}
 
 \begin{solution}
-平均时间复杂度为 $O(n\log n)$ 的典型比较排序有快速排序、归并排序、堆排序。快速排序平均每层划分总工作量为 $O(n)$，平均层数为 $O(\log n)$；归并排序每层合并 $O(n)$、层数 $O(\log n)$；堆排序建堆后做 $n$ 次删除最大/最小，每次 $O(\log n)$。其中稳定的是归并排序，因为合并时可让相等元素按原相对顺序输出。
+\begin{enumerate}
+\item 快速、归并和堆排序。题定随机排列模型下，快速排序的平均时间为 $\Theta(n\log n)$；归并和堆排序的最坏时间也为 $\Theta(n\log n)$。
+\item 归并排序稳定：合并时相等先取左段，保留原相对次序。普通原地快速排序和堆排序的远距离移动会破坏等键次序。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-在包含n 个关键码的线性表中从后向前进行顺序检索(0 下标为监视哨)。若第i 个关键码的检索概率为pi ，且满足如下分布 ：p1 = 1/2, p2 = 1/4,  ..., pn = 1/2\^{}n，则成功检索的平均检索长度为 \blank，失败检索的平均检索长度为 \blank。
+线性表的 $n\ge1$ 个互异关键字位于下标 $1,\ldots,n$，从后向前顺序查找，下标 0 存放监视哨。一次查询命中第 $i$ 个关键字的概率为 $2^{-i}$，失败概率为 $2^{-n}$；比较次数包括与监视哨的比较。
+\begin{enumerate}
+\item 求条件于查询成功的平均比较次数。
+\item 求条件于查询失败的比较次数。
+\end{enumerate}
 
 \begin{solution}
-若题意为 $p_i=2^{-i}$ 并按其归一化处理，则
-  \[
-  ASL_{succ}=\frac{\sum_{i=1}^n (n-i+1)2^{-i}}{1-2^{-n}}.
-  \]
-  从后向前顺序检索失败时需检查全部 $n$ 个关键码；若把 0 下标监视哨也计为一次比较，则 $ASL_{fail}=n+1$，否则为 $n$。
+\begin{enumerate}
+\item 以 $ASL_{\mathrm{succ}}$ 表示条件于查询成功的平均比较次数。命中第 $i$ 个关键字须比较 $n-i+1$ 次，而成功概率为 $\sum_{i=1}^n2^{-i}=1-2^{-n}$，故
+\[
+ASL_{\mathrm{succ}}=\frac{\sum_{i=1}^n(n-i+1)2^{-i}}{1-2^{-n}}
+=\frac{n-1+2^{-n}}{1-2^{-n}}.
+\]
+其中有限和可由 $\sum2^{-i}=1-2^{-n}$ 与 $\sum i2^{-i}=2-(n+2)2^{-n}$ 相减求得。
+\item 失败时逐一比较全部 $n$ 个关键字，最后与监视哨比较一次，共 $n+1$ 次。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-给定一组输入关键码 \{15,  1,  3,  14,  11,  2,  12,  10,  4,  17\}，采用大小为3 的最小堆进行置换选择排序的输出为 \blank。
+给定一组输入关键码 \{15,  1,  3,  14,  11,  2,  12,  10,  4,  17\}，采用容量为 3 的最小堆生成非递减的置换选择归并段。写出全部初始归并段，并用分隔符明确各段边界： \blank。
 
 \begin{solution}
-用大小为 3 的最小堆。初始装入 $15,1,3$，输出 $1$ 后读入 $14$，输出 $3$ 后读入 $11$，输出 $11$ 后读入 $2$，因 $2<11$ 被冻结到下一段；继续输出 $14,15$，第一段为 $1,3,11,14,15$。被冻结和后续读入元素形成第二段，排序后为 $2,4,10,12,17$。
+初始堆为 $\{1,3,15\}$。依次输出 $1,3,11$，对应读入 $14,11,2$；因 $2<11$，将 $2$ 冻结。
+随后输出 $14$ 并读入 $12$，输出 $15$ 并读入 $10$，$12,10$ 也均冻结，第一段结束。
+下一段以 $\{2,10,12\}$ 建堆，输出 $2$ 时读入 $4$，输出 $4$ 时读入 $17$，随后输出 $10,12,17$。
+因此两个初始归并段为
+\[
+\boxed{(1,3,11,14,15),\qquad(2,4,10,12,17)}.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-按照AVL 定义，下图所示的BST 中没有达到平衡状态的结点有 \blank。
+AVL 树要求每结点左右子树高度差的绝对值不超过 $1$。下图二叉搜索树（BST） 中没有达到平衡状态的结点有 \blank。
 
 \begin{center}
-\begin{tikzpicture}[level distance=9mm,
-  every node/.style={draw,circle,minimum size=6mm,inner sep=1pt},
-  level 1/.style={sibling distance=36mm},
-  level 2/.style={sibling distance=19mm},
-  level 3/.style={sibling distance=12mm},
-  level 4/.style={sibling distance=10mm}]
+\begin{tikzpicture}[level distance=14mm,
+  every node/.style={draw,circle,minimum size=8mm,inner sep=1pt},
+  level 1/.style={sibling distance=54mm},
+  level 2/.style={sibling distance=28mm},
+  level 3/.style={sibling distance=20mm},
+  level 4/.style={sibling distance=18mm}]
 \node {K}
   child {node {E}
     child {node {C}
@@ -75,112 +94,243 @@
 \end{tikzpicture}
 \end{center}
 \begin{solution}
-不平衡结点为 $K,F,J$。判断时从叶子向上计算每个结点左右子树高度，并检查平衡因子 $BF=h_L-h_R$ 是否属于 $\{-1,0,1\}$。结点 $K$ 的左右子树高度差超过 $1$；结点 $F$ 的右侧分支明显更深；结点 $J$ 的左侧子树更深且差值超过 $1$。其余结点左右高度差不超过 $1$，所以仍满足 AVL 平衡条件。画图作答时应在每个被判不平衡的结点旁标出左右高度，避免只凭肉眼倾斜判断。
+取叶高度为 $0$、空树高度为 $-1$；$h_L,h_R$ 为当前结点左右子树高度，$BF=h_L-h_R$ 为平衡因子。计算得到
+\[
+\begin{array}{c|rrr}
+\text{结点}&h_L&h_R&BF=h_L-h_R\\\hline
+K&4&1&3\\
+F&-1&2&-3\\
+J&1&-1&2
+\end{array}
+\]
+其余结点的平衡因子均在 $\{-1,0,1\}$ 中，所以不平衡结点恰为 $\boxed{K,F,J}$。
 \end{solution}
 \end{question}
 
 \begin{question}
-假设磁盘块大小是1024 字节，每个索引项需要8 个字节。 一个包含20000 条记录的数据文件，若采用二级索引， 则一级索引文件和二级索引文件共需占用 \blank 磁盘块。
+磁盘块大小为 1024 字节，每个索引项占 8 字节。数据文件含 20000 条记录，一级稠密索引对每条记录设一项，二级索引对一级的每个块设一项。 则一级索引文件和二级索引文件共需占用 \blank 磁盘块。
 
 \begin{solution}
-每个磁盘块可放 $1024/8=128$ 个索引项。一级索引要为 $20000$ 条记录各保存一个索引项，所以需要
-\[
-\left\lceil\frac{20000}{128}\right\rceil=157
-\]
-块；二级索引再为这 157 个一级索引块建立索引，需要
-\[
-\left\lceil\frac{157}{128}\right\rceil=2
-\]
-块。因此两级索引块总数为 $157+2=159$。这里计算的是索引占用块数，不包含原始数据文件块。
+每块容纳 $1024/8=128$ 项，故一级需 $\lceil20000/128\rceil=157$ 块；二级对一级各块设一项，需 $\lceil157/128\rceil=2$ 块，合计 $\boxed{159}$ 块。
 \end{solution}
 \end{question}
 
 \begin{question}
-给定两个广义表 S = ((a，(b)，c)，((d)，e))， T = (f，(g，((h))，i，j)); 利用广义表的Head 和Tail 运算， 则有
-d = \blank；
-h = \blank。
-
+给定广义表 $S=((a,(b),c),((d),e))$、$T=(f,(g,((h)),i,j))$。$\operatorname{Head}$ 取非空表的首元素，$\operatorname{Tail}$ 取删去首元素后余下的表。仅用这两个运算分别取出：
+\begin{enumerate}
+\item 原子 $d$；
+\item 原子 $h$。
+\end{enumerate}
 \begin{solution}
-$d=Head(Head(Head(Tail(S))))$；$h=Head(Head(Head(Tail(Head(Tail(T))))))$。广义表操作中，\texttt{Head} 取表的第一个元素，\texttt{Tail} 返回去掉第一个元素后剩余元素组成的表。求 $d$ 时先通过 \texttt{Tail(S)} 去掉表头，再连续取表头进入嵌套子表，直到取得原子 $d$。求 $h$ 时同理，但需要先进入 $T$ 的第二个元素对应的子表，再沿其第一分支继续取头。书写答案时要注意 \texttt{Tail} 的结果仍是表，因此经常需要再接一次 \texttt{Head} 才能进入目标子表。
+\begin{enumerate}
+\item $\operatorname{Tail}(S)=(((d),e))$，连续三次取表头依次得到 $((d),e)$、$(d)$、$d$，所以
+\[
+d=\operatorname{Head}(\operatorname{Head}(\operatorname{Head}(\operatorname{Tail}(S)))).
+\]
+\item \begin{minipage}[t]{\linewidth}
+先取 $\operatorname{Head}(\operatorname{Tail}(T))=(g,((h)),i,j)$，再取表尾得到 $(((h)),i,j)$；连续三次取头，依次得到 $((h))$、$(h)$、$h$。故
+\[
+h=\operatorname{Head}(\operatorname{Head}(\operatorname{Head}(\operatorname{Tail}(\operatorname{Head}(\operatorname{Tail}(T)))))).
+\]
+\end{minipage}
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\textbf{二、简答辨析题(5 小题，共15 分)}
-\begin{question}[2 分]
-将关键码序列(7, 8, 30,11, 18, 9, 14)存储到一个散列表中。散列表是一个下标从0 开始的一维数组， 若散列函数采用: H(key) = (key * 3) MOD 7， 处理冲突采用线性探测法，装填(负载)因子要求为0.7。
-(1) 请画出所构造的散列表;
-(2) 分别计算等概率情况下查找成功和查找不成功的平均查找长度。
-
+\begin{question}
+将关键码序列(7, 8, 30,11, 18, 9, 14)存储到一个散列表中。散列表是一个下标从0 开始的一维数组， 若散列函数采用: H(key) = (key * 3) MOD 7， 从空表按所列顺序插入，处理冲突采用线性探测法（探查地址对表长取模），装填(负载)因子要求为0.7。
+\begin{enumerate}
+\item 请画出所构造的散列表;
+\item 分别求成功与失败查找的平均探查槽数，记为 $ASL_{\mathrm{succ}}$、$ASL_{\mathrm{fail}}$（包括失败时遇到的首个空槽）：成功时七个已有关键字等概率，失败时七个可能初始散列地址等概率。
+\end{enumerate}
 \begin{solution}
-散列表长度满足 $7/L\le0.7$，故取 $L=10$。依次插入 $7,8,30,11,18,9,14$，$H(key)=3key\bmod7$，线性探测得到：
-  \begin{center}
-  \begin{tabular}{c|cccccccccc}
-  地址&0&1&2&3&4&5&6&7&8&9\\ \hline
-  关键码&7&14&--&8&--&11&30&18&9&--
-  \end{tabular}
-  \end{center}
-  成功比较次数为 $1,1,1,1,3,3,2$，$ASL_{succ}=12/7$。不成功查找从基地址 $0\sim6$ 出发的比较次数为 $3,2,1,2,1,5,4$，$ASL_{fail}=18/7$。
+\begin{enumerate}
+\item 装填因子要求表长 $L=7/0.7=10$，线性探查按模 10 循环；初始散列地址仍按模 7 计算。依次插入得到
+\begin{center}\begin{tabular}{c|rrrrrrrrrr}
+地址&0&1&2&3&4&5&6&7&8&9\\\hline
+关键字&7&14&--&8&--&11&30&18&9&--
+\end{tabular}\end{center}
+\item 七个关键字的成功查找次数依插入顺序为 $1,1,1,1,3,3,2$，故 $ASL_{\mathrm{succ}}=12/7$。失败查询的初始散列地址只能为 $0,\ldots,6$；若这七个地址等概率，检查到首个空槽的次数为 $3,2,1,2,1,5,4$，故
+\[
+\boxed{ASL_{\mathrm{fail}}=18/7.}
+\]
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[4 分]
-下图是一棵关键码为英文字符的m 阶B 树，依据字典序组织。 请回答下述问题：
+\begin{question}
+下图是一棵关键码为英文字符的m 阶B 树，依据字典序组织。“$m$ 阶”指每结点最多 $m-1$ 个关键字，非根结点至少 $\lceil m/2\rceil-1$ 个，非叶结点的孩子数比关键字数多 1，所有叶结点同层。 第 (b)--(d) 问取允许的最小阶数。插入溢出时上推下中位数，删除内部关键字时用后继替换；每结点占一页，查找路径未缓存。请回答：
 
 \begin{center}
-\begin{tikzpicture}[scale=0.82]
-  \tikzset{bt/.style={draw,rectangle,minimum height=6mm,inner sep=3pt}}
-  \node[bt] (r) at (3.7,3.0) {M};
-  \node[bt] (a) at (1.3,1.8) {D\quad H};
-  \node[bt] (b) at (6.0,1.8) {Q\quad T\quad X};
-  \node[bt] (a1) at (0.0,0.6) {B\quad C};
-  \node[bt] (a2) at (1.25,0.6) {F\quad G};
-  \node[bt] (a3) at (2.55,0.6) {J\quad K\quad L};
-  \node[bt] (b1) at (4.1,0.6) {N\quad P};
-  \node[bt] (b2) at (5.35,0.6) {R\quad S};
-  \node[bt] (b3) at (6.65,0.6) {V\quad W};
-  \node[bt] (b4) at (7.95,0.6) {Y\quad Z};
-  \draw (r)--(a); \draw (r)--(b);
-  \draw (a)--(a1); \draw (a)--(a2); \draw (a)--(a3);
-  \draw (b)--(b1); \draw (b)--(b2); \draw (b)--(b3); \draw (b)--(b4);
+\begin{tikzpicture}[x=1.16cm,y=1.2cm,bt/.style={draw,rectangle,minimum height=8mm,inner sep=3pt}]
+\node[bt] (r) at (4.95,2.4) {M};
+\node[bt] (a) at (1.8,1.2) {D\quad H};
+\node[bt] (b) at (8.1,1.2) {Q\quad T\quad X};
+\node[bt] (a1) at (0,0) {B\quad C};
+\node[bt] (a2) at (1.8,0) {F\quad G};
+\node[bt] (a3) at (3.6,0) {J\quad K\quad L};
+\node[bt] (b1) at (5.4,0) {N\quad P};
+\node[bt] (b2) at (7.2,0) {R\quad S};
+\node[bt] (b3) at (9,0) {V\quad W};
+\node[bt] (b4) at (10.8,0) {Y\quad Z};
+\draw (r)--(a);\draw (r)--(b);
+\draw (a)--(a1);\draw (a)--(a2);\draw (a)--(a3);
+\draw (b)--(b1);\draw (b)--(b2);\draw (b)--(b3);\draw (b)--(b4);
 \end{tikzpicture}
 \end{center}
-(1) 这是一棵合法的B 树，则m 可以取哪些值，并说明原因;
-(2) 若m 取所有可能值中的最小值，则
-(A) 给出查找字符V 的过程，并说明需要的读盘次数(假设根结点也需读盘操作)；
-(B) 给出插入字符I(H < I < J)的过程，并画出插入I 后的B 树；
-(C) 在原始B 树(即进行第(B)问的操作之前)的基础上，给出删除H 的过程，并画出删除H 后的B 树。
-
+\begin{enumerate}
+\item 这是一棵合法的 B 树，$m$ 可以取哪些值？说明原因。
+\item 给出查找字符 V 的过程，并说明需要的读盘次数（假设根结点也需读盘操作）。
+\item 给出插入字符 I（$H<I<J$）的过程，并画出插入 I 后的 B 树。
+\item 在原始 B 树（即进行上一问操作之前）的基础上，给出删除 H 的过程，并画出删除 H 后的 B 树。
+\end{enumerate}
 \begin{solution}
-该树最大结点关键字数为 $3$，故 $m\ge4$；又存在含 $2$ 个关键字的非根结点，需满足 $\lceil m/2\rceil-1\le2$，故 $m\le6$。所以 $m$ 可取 $4,5,6$。取最小值 $m=4$ 时，查找 $V$ 的路径为根结点 $[M]$、结点 $[Q,T,X]$、叶结点 $[V,W]$，需读盘 $3$ 次。插入 $I$ 时定位到叶结点 $[J,K,L]$，插入后溢出并分裂，向父结点上推中间关键字；删除 $H$ 时可用右侧子树中的后继关键字替换，再在对应叶结点删除后继关键字并检查是否下溢。
+\begin{enumerate}
+\item 最多含 3 个关键码的结点要求 $m\ge4$；含 2 个关键码的非根结点要求 $\lceil m/2\rceil-1\le2$，即 $m\le6$。因此 $\boxed{m=4,5,6}$。
+\item 查找 V 依次访问 $[M]\to[Q,T,X]\to[V,W]$，根也需读盘时共 3 次。
+\item \begin{minipage}[t]{\linewidth}
+插入 I 使叶 $[I,J,K,L]$ 溢出。约定上推下中位数 J，分裂为 $[I]$ 与 $[K,L]$，父变为 $[D,H,J]$，未再溢出：
+\begin{center}\begin{tikzpicture}[x=1.17cm,y=1.25cm,every node/.style={draw,rectangle,inner sep=3pt,minimum height=8mm}]
+\node (n0) at (5.6000000000000005,0.0) {M};
+\node (n1) at (2.4000000000000004,-1.0) {D\quad H\quad J};
+\node (n2) at (0,-2.0) {B\quad C};
+\node (n3) at (1.6,-2.0) {F\quad G};
+\node (n4) at (3.2,-2.0) {I};
+\node (n5) at (4.800000000000001,-2.0) {K\quad L};
+\node (n6) at (8.8,-1.0) {Q\quad T\quad X};
+\node (n7) at (6.4,-2.0) {N\quad P};
+\node (n8) at (8.0,-2.0) {R\quad S};
+\node (n9) at (9.6,-2.0) {V\quad W};
+\node (n10) at (11.2,-2.0) {Y\quad Z};
+\draw (n1)--(n2);
+\draw (n1)--(n3);
+\draw (n1)--(n4);
+\draw (n1)--(n5);
+\draw (n6)--(n7);
+\draw (n6)--(n8);
+\draw (n6)--(n9);
+\draw (n6)--(n10);
+\draw (n0)--(n1);
+\draw (n0)--(n6);
+\end{tikzpicture}\end{center}
+\end{minipage}
+
+\item 以右子树的最小关键码 J 替换 H，再从叶 $[J,K,L]$ 删除 J，剩 $[K,L]$，无需借位或合并：
+\begin{center}\begin{tikzpicture}[x=1.17cm,y=1.25cm,every node/.style={draw,rectangle,inner sep=3pt,minimum height=8mm}]
+\node (n0) at (4.4,0.0) {M};
+\node (n1) at (1.6,-1.0) {D\quad J};
+\node (n2) at (0,-2.0) {B\quad C};
+\node (n3) at (1.6,-2.0) {F\quad G};
+\node (n4) at (3.2,-2.0) {K\quad L};
+\node (n5) at (7.2,-1.0) {Q\quad T\quad X};
+\node (n6) at (4.800000000000001,-2.0) {N\quad P};
+\node (n7) at (6.4,-2.0) {R\quad S};
+\node (n8) at (8.0,-2.0) {V\quad W};
+\node (n9) at (9.6,-2.0) {Y\quad Z};
+\draw (n1)--(n2);
+\draw (n1)--(n3);
+\draw (n1)--(n4);
+\draw (n5)--(n6);
+\draw (n5)--(n7);
+\draw (n5)--(n8);
+\draw (n5)--(n9);
+\draw (n0)--(n1);
+\draw (n0)--(n5);
+\end{tikzpicture}\end{center}
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[4 分]
-现有8 个顺串，每个顺串的第一个关键码为S1[1..8] = \{17, 10, 2, 9, 13, 15, 12, 4\}，第二个关键码是S2[1..8] =\{23, 34, 38, 25, 27, 40, 36, 39\}，进行从小到大的归并。
-(1) 请写出初始构建的赢者树内部结点的数组A[1..7] 和 败者树内部结点的数组B[0..7](数组A 和B 存储的是1 到8 的顺串的下标，B[0]表示最终冠军);
-(2) 在输出第一个全局赢者并重构赢者树或败者树后，写出此时赢者树内部结点的数组A[1..7]和败者树内部结点的数组B[0..7]。
-
+\begin{question}
+现有8 个顺串，每个顺串的第一个关键码为S1[1..8] = \{17, 10, 2, 9, 13, 15, 12, 4\}，第二个关键码是S2[1..8] =\{23, 34, 38, 25, 27, 40, 36, 39\}，进行从小到大的归并。叶按顺串下标从左到右排列，内部结点按完全二叉树方式编号。
+\begin{enumerate}
+\item 请写出初始构建的赢者树内部结点的数组A[1..7] 和 败者树内部结点的数组B[0..7](数组A 和B 存储的是1 到8 的顺串的下标，B[0]表示最终冠军);
+\item 在输出第一个全局赢者并重构赢者树或败者树后，写出此时赢者树内部结点的数组A[1..7]和败者树内部结点的数组B[0..7]。
+\end{enumerate}
 \begin{solution}
-顺串归并题：第一轮全局最小来自第 3 个顺串，输出 $2$；随后第 8 个顺串首关键码 $4$ 成为下一全局最小。赢者树/败者树数组应按"存顺串下标而非关键码"的约定填写，重构时只更新输出顺串所在路径。
+\begin{enumerate}
+\item 底层胜者为 $2,3,5,8$，上层为 $3,8$，总冠军为 3。因此
+\[
+\boxed{A[1..7]=[3,3,8,2,3,5,8]},
+\]
+\[
+\boxed{B[0..7]=[3,8,2,5,1,4,6,7]}.
+\]
+
+\item 输出顺串 3 的首项 2 后，将其候选值换为 38，仅重赛该叶到根的路径，得到
+\[
+\boxed{A[1..7]=[8,4,8,2,4,5,8]},
+\]
+\[
+\boxed{B[0..7]=[8,4,2,5,1,3,6,7]}.
+\]
+新冠军为顺串 8，候选值为 4。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[3 分]
-请按照2, 1, 4, 5, 9 的插入顺序，建立一棵红黑树，并画出每插入一个元素后的红黑树。(用B 和R 表示结点的颜色)
+\begin{question}
+采用普通自底向上的红黑树插入修复，按 2、1、4、5、9 的顺序从空树插入，并画出每插入一个元素后的红黑树。（用 B、R 分别表示黑、红色，空孩子均黑色。）
 
 \begin{solution}
-按 $2,1,4,5,9$ 插入红黑树：插入 $2$ 后根为黑；插入 $1$、$4$ 为红，树仍平衡；插入 $5$ 时父 $4$ 与叔 $1$ 同为红，变色为 $1B,4B,2B,5R$；插入 $9$ 触发以 $4$ 为祖父的 RR 调整，得到根 $2B$，左子 $1B$，右子 $5B$，$5$ 的左子 $4R$、右子 $9R$。
+普通红黑树插入修复下，每次插入后的树如下，结点标签附 B 或 R 表示颜色。
+
+\begin{minipage}[t]{0.47\linewidth}\centering 插入 2 后\begin{center}\begin{tikzpicture}[y=1.25cm,treenode/.style={draw,circle,minimum size=8mm,inner sep=2pt},blacknode/.style={draw,rectangle,minimum size=8mm,inner sep=2pt},rednode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
+\node[treenode] (n0) at (0.0,0.0) {2B};
+\end{tikzpicture}\end{center}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering 插入 1 后\begin{center}\begin{tikzpicture}[y=1.25cm,treenode/.style={draw,circle,minimum size=8mm,inner sep=2pt},blacknode/.style={draw,rectangle,minimum size=8mm,inner sep=2pt},rednode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
+\node[treenode] (n0) at (0.0,-0.95) {1R};
+\node[treenode] (n1) at (0.95,0.0) {2B};
+\draw (n1)--(n0);
+\end{tikzpicture}\end{center}\end{minipage}
+\par\medskip
+
+\begin{minipage}[t]{0.47\linewidth}\centering 插入 4 后\begin{center}\begin{tikzpicture}[y=1.25cm,treenode/.style={draw,circle,minimum size=8mm,inner sep=2pt},blacknode/.style={draw,rectangle,minimum size=8mm,inner sep=2pt},rednode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
+\node[treenode] (n0) at (0.0,-0.95) {1R};
+\node[treenode] (n1) at (0.95,0.0) {2B};
+\node[treenode] (n2) at (1.9,-0.95) {4R};
+\draw (n1)--(n0);
+\draw (n1)--(n2);
+\end{tikzpicture}\end{center}\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering 插入 5 后\begin{center}\begin{tikzpicture}[y=1.25cm,treenode/.style={draw,circle,minimum size=8mm,inner sep=2pt},blacknode/.style={draw,rectangle,minimum size=8mm,inner sep=2pt},rednode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
+\node[treenode] (n0) at (0.0,-0.95) {1B};
+\node[treenode] (n1) at (0.95,0.0) {2B};
+\node[treenode] (n2) at (1.9,-0.95) {4B};
+\node[treenode] (n3) at (2.8499999999999996,-1.9) {5R};
+\draw (n2)--(n3);
+\draw (n1)--(n0);
+\draw (n1)--(n2);
+\end{tikzpicture}\end{center}\end{minipage}
+\par\medskip
+
+\begin{minipage}[t]{0.47\linewidth}\centering 插入 9 后\begin{center}\begin{tikzpicture}[y=1.25cm,treenode/.style={draw,circle,minimum size=8mm,inner sep=2pt},blacknode/.style={draw,rectangle,minimum size=8mm,inner sep=2pt},rednode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
+\node[treenode] (n0) at (0.0,-0.95) {1B};
+\node[treenode] (n1) at (0.95,0.0) {2B};
+\node[treenode] (n2) at (1.9,-1.9) {4R};
+\node[treenode] (n3) at (2.8499999999999996,-0.95) {5B};
+\node[treenode] (n4) at (3.8,-1.9) {9R};
+\draw (n3)--(n2);
+\draw (n3)--(n4);
+\draw (n1)--(n0);
+\draw (n1)--(n3);
+\end{tikzpicture}\end{center}\end{minipage}
+\par\medskip
+插入 5 时父 4 与叔 1 同红，变色；插入 9 时发生以 4 为祖父的 RR 情形，在 4 处左旋并将 5 置黑、4 置红。
 \end{solution}
 \end{question}
 
-\begin{question}[2 分]
-给定下面的一棵splay 树， 按照结点序列2, 3, 4, 5, 6, 7 访问所有结点之后，请画出访问后的splay 树形结构。
+\begin{question}
+对图示伸展树依次访问 $2,3,4,5,6,7$，每次按自底向上的 zig、zig-zig、zig-zag 规则将目标结点伸展到根。画出最终树形。
 
 \begin{center}
-\begin{tikzpicture}[level distance=10mm,
-  every node/.style={draw,circle,minimum size=6mm,inner sep=1pt},
-  level 1/.style={sibling distance=26mm},
-  level 2/.style={sibling distance=14mm}]
+\begin{tikzpicture}[level distance=14mm,
+  every node/.style={draw,circle,minimum size=8mm,inner sep=1pt},
+  level 1/.style={sibling distance=38mm},
+  level 2/.style={sibling distance=24mm}]
 \node {4}
   child {node {3}
     child {node {2}}
@@ -191,72 +341,64 @@ $d=Head(Head(Head(Tail(S))))$；$h=Head(Head(Head(Tail(Head(Tail(T))))))$。广�
 \end{tikzpicture}
 \end{center}
 \begin{solution}
-按序访问并在每次访问后伸展到根，根依次变为 $2,3,4,5,6,7$。每次访问的关键码都比当前根大，因此访问路径主要沿右子树下降；伸展时根据父子和祖孙方向分别执行 zig、zig-zig 或 zig-zag，把被访问结点旋到根。连续按递增序列访问会把较大的结点不断旋到根，较小结点被保留在左侧。最终 $7$ 为根，左孩子为 $6$，$6$ 的左孩子为 $5$，依次形成左链 $7-6-5-4-3-2$；右子树为空。
+每次访问后将目标伸展到根，根依次为 $2,3,4,5,6,7$，最终形成下列左链：
+\begin{center}\begin{tikzpicture}[y=1.25cm,treenode/.style={draw,circle,minimum size=8mm,inner sep=2pt},blacknode/.style={draw,rectangle,minimum size=8mm,inner sep=2pt},rednode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
+\node[treenode] (n0) at (0.0,-4.75) {2};
+\node[treenode] (n1) at (0.95,-3.8) {3};
+\node[treenode] (n2) at (1.9,-2.8499999999999996) {4};
+\node[treenode] (n3) at (2.8499999999999996,-1.9) {5};
+\node[treenode] (n4) at (3.8,-0.95) {6};
+\node[treenode] (n5) at (4.75,0.0) {7};
+\draw (n1)--(n0);
+\draw (n2)--(n1);
+\draw (n3)--(n2);
+\draw (n4)--(n3);
+\draw (n5)--(n4);
+\end{tikzpicture}\end{center}
 \end{solution}
 \end{question}
 
-\textbf{三、算法填空题(2 小题，每空1 分，共5 分)}
+\ifShowSolutions\Needspace{31\baselineskip}\fi
 \begin{question}
-下面是考虑墓碑问题的散列表插入算法，算法中不允许有重复关键码插入。\\
-\begin{pycode}
-class HashDict:
-    EMPTY = object()
-    TOMB = object()
-
-    def __init__(self, size):
-        self.M = size
-        self.currcnt = 0
-        self.HT = [self.EMPTY] * size
-
-    def p(self, key, i):
-        """探查函数。"""
-
-    def h(self, key):
-        """散列函数。"""
-
-    def get_key(self, elem):
-        """获取元素 elem 的关键码。"""
-
-    def eq(self, a, b):
-        return a == b
-
-    def hash_insert(self, elem):
-        insplace = None
-        i = 0
-        home = self.h(self.get_key(elem))
-        pos = home
-        tomb_pos = False
-
-        while ________:                 # 填空 1
-            if self.eq(elem, self.HT[pos]):
-                return False
-            if self.eq(self.TOMB, self.HT[pos]) and not tomb_pos:
-                ________                # 填空 2
-                tomb_pos = True
-            i += 1
-            ________                    # 填空 3：探查
-
-        if not tomb_pos:
-            insplace = pos              # 若无墓碑，则插入第一个空槽
-        self.HT[insplace] = elem
-        self.currcnt += 1
-        return True
+开放寻址散列表以 $\texttt{EMPTY}$ 标记从未使用的槽，以 $\texttt{TOMB}$ 标记已删除槽。容量 $M>0$，探查函数满足 $p(key,0)=0$，前 $M$ 次探查恰好覆盖全部槽。
+$\texttt{get\_key}$ 提取记录关键字，$\texttt{eq}$ 比较关键字。$\texttt{h}$ 为散列函数，$\texttt{HT}$ 为长度 $M$ 的槽数组，$\texttt{currcnt}$ 为有效记录数。不允许重复关键字，表满时插入失败。补全以下三个空白，使算法正确复用墓碑且不覆盖已有记录。
+\begin{pycode}[samepage=true]
+def hash_insert(self, elem):
+    key = self.get_key(elem)
+    home = self.h(key) % self.M
+    first_tomb = None
+    for i in range(self.M):
+        pos = (home + self.p(key, i)) % self.M
+        slot = self.HT[pos]
+        if slot is self.EMPTY:
+            target = pos if first_tomb is None else first_tomb
+            self.HT[target] = elem
+            self.currcnt += 1
+            return True
+        if slot is self.TOMB:
+            if first_tomb is None:
+                first_tomb = __________
+        elif self.eq(__________):
+            return False
+    if first_tomb is None:
+        return False
+    self.HT[__________] = elem
+    self.currcnt += 1
+    return True
 \end{pycode}
 \begin{solution}
-墓碑散列表插入：
-  \begin{enumerate}[leftmargin=2em]
-    \item \texttt{\detokenize{self.HT[pos] is not self.EMPTY and i < self.M}}；
-    \item \texttt{\detokenize{insplace = pos}}；
-    \item \texttt{pos = (home + self.p(self.get\_key(elem), i)) \% self.M}。
-  \end{enumerate}
-带墓碑的开放定址插入要区分三类位置：真正空位 \texttt{EMPTY}、已删除但可复用的 \texttt{TOMBSTONE}、以及被有效记录占用的位置。探查时不能在墓碑处停止查找，因为后面可能已有同关键字记录；但应记下遇到的第一个墓碑作为候选插入位置。若最终遇到真正空位，则优先把新元素放到已记录的墓碑位置，否则放到该空位；第三空给出的探查公式用于按第 $i$ 次探查继续计算下一个桶。
-  循环结束后，若此前没有遇到墓碑，则插入到第一个空槽；若遇到墓碑，则复用第一个墓碑位置。
+三个空白依次填写 $\texttt{pos}$、$\texttt{key, self.get\_key(slot)}$ 和 $\texttt{first\_tomb}$。
+遇到墓碑时只记住最早候选位置，并继续查找后续可能存在的重复键；遇到从未使用的槽，才可确定不存在该键并插入。若整条探查序列都没有空槽，但出现过墓碑，则在首个墓碑处插入；两者均没有时返回失败。
+每次成功插入只增加一次有效记录计数；重复键或满表失败均不改动数组。循环最多探查 $M$ 个槽，必然终止。
+
+
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{32\baselineskip}\fi
 \begin{question}
-设有一个仅由红、白、蓝3 种颜色的条块组成的序列，各种色块的个数和分布是随机的，但3 种颜色的总数为n。下面的代码实现了一种时间复杂度为O(n)的排序，使得这些条块按照红、白、蓝的顺序排好。请将其补全。\\
-\begin{pycode}
+长度为 $n\ge0$ 的序列仅含红、白、蓝三种色块。补全代码，在 $O(n)$ 时间内按红、白、蓝的次序排列。
+\begin{pycode}[samepage=true]
 RED, WHITE, BLUE = 1, 2, 3
 
 
@@ -269,37 +411,92 @@ def color_sort(array):
             insert_white += 1
 
         if array[i] == RED:
-            ________                    # 填空 4
-            ________                    # 填空 5
+            __________
+            __________
             array[insert_red] = RED
             insert_red += 1
             insert_white += 1
     return array
 \end{pycode}
 \begin{solution}
-三色排序填空：
-  \begin{enumerate}[leftmargin=2em]
-    \item \texttt{\detokenize{array[i] = array[insert_white]}}；
-    \item \texttt{\detokenize{array[insert_white] = array[insert_red]}}。
-  \end{enumerate}
-  然后题中已有语句 \texttt{\detokenize{array[insert_red] = RED}}，并同时推进两个插入边界。
-该算法维护三个区间边界：红色区在最前，白色区紧随其后，尚未扫描区和蓝色区在后。遇到红色元素时，需要把当前位置腾出，并把白区首元素后移到当前位置，再把红区尾后的元素移到白区首，最后在红区尾后写入 \texttt{RED}；因此两处填空正好完成这两次搬移。随后推进 \texttt{\detokenize{insert_red}} 和 \texttt{\detokenize{insert_white}}，即可保持“红、白、未处理、蓝”的循环不变式。
+两个空白分别填写
+\begin{pycode}[samepage=true]
+array[i] = array[insert_white]
+array[insert_white] = array[insert_red]
+\end{pycode}
+每轮开始时，记 $r=\texttt{insert\_red}$、$w=\texttt{insert\_white}$，保持
+\[
+[0,r):\text{红},\quad[r,w):\text{白},\quad[w,i):\text{蓝},\quad[i,n):\text{未扫描}.
+\]
+遇红色时，将蓝区首元素移到当前位置，将白区首元素移到蓝区首，再在红区末写红，同时增加 $r,w$。即使某区间为空，这些按顺序执行的赋值仍然有效。
+遇白色时只扩张白区，蓝色无需移动。每轮只作常数次赋值，时间为 $O(n)$，辅助空间为 $O(1)$。
 \end{solution}
 \end{question}
 
-\textbf{四、设计分析题(2 小题，共10 分)}
-\begin{question}[6 分]
-请设计一个算法求有向无环图(DAG)中每对顶点间的"最长简单路径"(所谓"最长简单路径"，是指该简单路径包含的边数最多)。以一个有向无环图作为输入，对于每对顶点，如果它们之间存在简单路径，则输出其中路径长度最长(边数最多)的简单路径，否则输出空。试分析你所设计算法的时间复杂度。
+\begin{question}
+给定有向无环图（DAG），设计算法，为每对顶点输出一条边数最多的简单路径；不可达时输出空。顶点到自身的零边路径视为有效路径。分析包含显式输出开销的时间复杂度。
 
 \begin{solution}
-对 DAG 先做拓扑排序。对每个源点 $s$，按拓扑序进行动态规划：\texttt{\detokenize{dist[s]=0}}，其余为 $-\infty$；扫描每条边 $(u,v)$，若 \texttt{\detokenize{dist[u]+1>dist[v]}} 则更新 \texttt{\detokenize{dist[v]}} 与前驱。对每个 $s$ 做一次即可得到从 $s$ 到所有点的最长简单路径。时间复杂度为 $O(|V|(|V|+|E|))$，若只求长度可直接保存距离，若要输出路径则同时保存前驱并回溯。
+记图为 $G=(V,E)$，$V,E$ 分别为顶点集、弧集，$n=|V|$；顶点编号从 $0$ 到 $n-1$，$\texttt{adj[u]}$ 存顶点 $u$ 的出邻点。令 $d(v)$ 为当前源点到 $v$ 的最长路径长度，不可达时为 $-\infty$。先作一次拓扑排序。对每个源点 $s$，按拓扑序推进距离和前驱；DAG 中路径不可能重复顶点，因此最长有向路径自动为简单路径。
+\begin{pycode}[samepage=true]
+from collections import deque
+
+
+def all_longest_paths(adj):
+    n = len(adj)
+    indegree = [0] * n
+    for neighbors in adj:
+        for v in neighbors:
+            indegree[v] += 1
+    queue = deque(v for v in range(n) if indegree[v] == 0)
+    topo = []
+    while queue:
+        u = queue.popleft()
+        topo.append(u)
+        for v in adj[u]:
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                queue.append(v)
+    for s in range(n):
+        dist = [-float("inf")] * n
+        parent = [None] * n
+        dist[s] = 0
+        for u in topo:
+            if dist[u] == -float("inf"):
+                continue
+            for v in adj[u]:
+                if dist[u] + 1 > dist[v]:
+                    dist[v] = dist[u] + 1
+                    parent[v] = u
+        for t in range(n):
+            if dist[t] == -float("inf"):
+                yield s, t, []
+                continue
+            path, u = [], t
+            while u is not None:
+                path.append(u)
+                u = parent[u]
+            yield s, t, path[::-1]
+\end{pycode}
+处理 $v$ 前，其所有可能前驱均已处理，递推 $d(v)=\max_{(u,v)\in E}(d(u)+1)$ 因而正确。
+
+动态规划耗时 $O(|V|(|V|+|E|))$。题目要求显式输出每条路径，还须加总输出长度 $L_{\mathrm{out}}$，故总时间为
+\[
+\boxed{O\bigl(|V|(|V|+|E|)+L_{\mathrm{out}}\bigr)}.
+\]
+$L_{\mathrm{out}}$ 最坏为 $\Theta(|V|^3)$，例如一条有向链。逐源输出时工作空间为 $O(|V|+|E|)$，不含已经输出的结果。
 \end{solution}
 \end{question}
 
-\begin{question}[4 分]
-利用证明基于比较的排序问题的复杂度下限的方法，试证明在已排序序列上基于比较的检索问题的复杂度下限是$\Omega$($\log$n)。
+\begin{question}
+设有序序列包含 $n\ge1$ 个互异关键字，查询只允许通过关键字比较来确定命中位置或失败。用决策树证明最坏比较次数下界为 $\Omega(\log n)$。
 
 \begin{solution}
-基于比较的有序表检索可看作决策树。若要判断目标属于哪个位置或哪个间隙，至少有 $n+1$ 个可能结果；一棵二叉比较决策树高为 $h$ 时最多区分 $2^h$ 个结果，故 $2^h\ge n+1$，即 $h\ge\lceil\log_2(n+1)\rceil=\Omega(\log n)$。
+搜索算法必须区分 $n$ 个不同成功位置以及“未找到”，至少有 $n+1$ 种输出。一次关键码比较即使允许“小于、等于、大于”三个结果，深度不超过 $h$ 的决策树也至多有 $3^h$ 个叶子，故
+\[
+3^h\ge n+1\quad\Longrightarrow\quad
+h\ge\log_3(n+1)=\boxed{\Omega(\log n)}.
+\]
+
 \end{solution}
 \end{question}

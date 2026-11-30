@@ -1,0 +1,413 @@
+\heading{第3次作业}
+
+\begin{question}
+考虑刚体在无外力矩时绕固定点（或质心）的转动，$I_1,I_2,I_3>0$ 为相应转动惯量主值，$\mathbf{e}_i$ 为随体主轴。讨论角速度沿某一主轴且大小恒定的解；以下稳定性专指随体角速度分量对小扰动的稳定性。
+\begin{enumerate}
+\item 证明任一自由刚体的欧拉方程都存在匀速转动的解，即沿此主轴方向角速度为常数，其他两个方向角速度为零；
+\item 设初始的角速度沿 $\mathbf{e}_1$ 方向，刚体受到小扰动，角速度变为 $\omega_i\to\omega_i+\delta\omega_i$，将欧拉方程展开到扰动 $\delta\omega_i$ 的一阶，求 $\delta\omega_i$ 所满足的微分方程，并写成小振动方程的形式；
+\item 设刚体的三个主轴转动惯量 $I_1<I_2<I_3$，利用第 (b) 问的结果，证明刚体沿着最小和最大转动惯量对应的主轴（即 $\mathbf{e}_1$ 和 $\mathbf{e}_3$）的匀速转动是稳定的，而沿着中间转动惯量对应的主轴（即 $\mathbf{e}_2$）的匀速转动是不稳定的。
+\end{enumerate}
+\begin{solution}
+在体坐标系中，角动量 $\mathbf{L}=\sum_{i=1}^3 I_i\omega_i\mathbf{e}_i$，无外力矩的欧拉方程为
+\[
+\begin{aligned}
+I_1\dot\omega_1&=(I_2-I_3)\omega_2\omega_3,\\
+I_2\dot\omega_2&=(I_3-I_1)\omega_3\omega_1,\\
+I_3\dot\omega_3&=(I_1-I_2)\omega_1\omega_2.
+\end{aligned}
+\]
+\begin{enumerate}
+\item 对任意 $a\in\{1,2,3\}$，令 $\omega_a=\Omega$、$\omega_b=\omega_c=0$（$b,c$ 是其余两轴）。上述欧拉方程的三个右端都为零，故 $\dot\omega_i=0$，从而 $\Omega$ 为常数。三个主轴方向均存在这种解。
+
+\item 令 $\omega_1=\Omega+\delta\omega_1$、$\omega_2=\delta\omega_2$、$\omega_3=\delta\omega_3$，将它们代入欧拉方程并舍去扰动的二次项，得
+\begin{equation*}
+\delta\dot\omega_1=0,\qquad
+\delta\dot\omega_2=\frac{(I_3-I_1)\Omega}{I_2}\delta\omega_3,\qquad
+\delta\dot\omega_3=\frac{(I_1-I_2)\Omega}{I_3}\delta\omega_2.
+\end{equation*}
+对后两式再取时间导数并互相代入，得到
+\[
+\delta\ddot\omega_2+\Omega_1^2\delta\omega_2=0,\qquad
+\delta\ddot\omega_3+\Omega_1^2\delta\omega_3=0,
+\quad
+\Omega_1^2=\frac{(I_3-I_1)(I_2-I_1)}{I_2I_3}\,\Omega^2.
+\]
+当 $\Omega_1^2>0$ 时横向扰动为有界振荡。沿轴的 $\delta\omega_1$ 为常数，只对应角速度大小的微小变化。
+
+\item 取 $\Omega\ne0$，以任意主轴 $\mathbf{e}_i$ 为基准，沿该轴取 $\omega_i=\Omega$，并令 $(i,j,k)$ 依次取 $(1,2,3)$、$(2,3,1)$ 或 $(3,1,2)$。一阶欧拉方程及其联立结果为
+\[
+I_j\delta\dot\omega_j=(I_k-I_i)\Omega\delta\omega_k,
+\quad I_k\delta\dot\omega_k=(I_i-I_j)\Omega\delta\omega_j,
+\]
+\begin{equation*}
+\delta\ddot\omega_j+\Omega_i^2\delta\omega_j=0,
+\qquad
+\Omega_i^2=\frac{(I_i-I_j)(I_i-I_k)}{I_jI_k}\,\Omega^2.
+\end{equation*}
+因为 $I_1<I_2<I_3$，
+\[
+\begin{aligned}
+\Omega_1^2&=\frac{(I_2-I_1)(I_3-I_1)}{I_2I_3}\Omega^2>0,\\
+\Omega_2^2&=-\frac{(I_2-I_1)(I_3-I_2)}{I_1I_3}\Omega^2<0,\\
+\Omega_3^2&=\frac{(I_3-I_1)(I_3-I_2)}{I_1I_2}\Omega^2>0.
+\end{aligned}
+\]
+故绕 $\mathbf{e}_1,\mathbf{e}_3$ 转动时一阶横向扰动保持有界，而绕 $\mathbf{e}_2$ 转动时存在 $\delta\omega_j\propto\exp(\sqrt{-\Omega_2^2}\,t)$ 的增长模，故前两种在线性阶稳定、中间主轴不稳定。对两端主轴，非线性稳定性亦由守恒量给出：令 $L=|\mathbf{L}|$，$L_i=I_i\omega_i$ 为角动量分量，$T=\tfrac{1}{2}\sum_i I_i\omega_i^2$ 为转动动能。在 $L^2$ 固定时，
+\[
+2T-\frac{L^2}{I_i}=\sum_{j\ne i}\left(\frac{1}{I_j}-\frac{1}{I_i}\right)L_j^2.
+\]
+$i=1$ 或 $3$ 时右端各系数同号，因而其初始小值将两个横向分量始终限制在小邻域内。
+再用 $L_i^2=L^2-\sum_{j\ne i}L_j^2$，并由连续性保持 $L_i$ 与非零初始值同号，
+纵向分量也始终接近原匀速转动的值。
+$\Omega=0$ 是静止解，不属于上述非零匀速转动的不稳定分支。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取直角坐标 $\mathbf{r}=(x,y,z)$，$\mathbf{e}_z$ 竖直向上。
+理想潘宁（Penning）阱由一对罩电极和一个环电极组成，电极表面是关于 $z$ 轴的旋转双曲面。罩电极和环电极的曲面方程分别为
+\[
+2z^2-x^2-y^2=2z_0^2,\qquad 2z^2-x^2-y^2=-r_0^2,
+\]
+其中 $z_0,r_0>0$。罩电极电势为 $U_0>0$，环电极电势为零。阱中另有沿 $z$ 轴正方向的均匀磁场 $\mathbf{B}=B\mathbf{e}_z$，其中 $B>0$。考虑阱中质量为 $m>0$、电荷为 $q>0$ 的非相对论粒子，忽略重力、辐射及粒子自身对外场的影响。采用理想静电四极场模型，阱中电势满足拉普拉斯方程。
+\begin{enumerate}
+\item 根据电极的等势面条件，求阱中的电势 $\Phi(x,y,z)$ 和电场 $\mathbf{E}(x,y,z)$。
+\item 取对称规范
+\[
+\mathbf{A}=\frac{B}{2}(-y,x,0).
+\]
+写出粒子的拉格朗日量，求正则动量 $p_x,p_y,p_z$，并求哈密顿量 $H(x,y,z,p_x,p_y,p_z)$。
+\item 写出全部六个哈密顿正则方程，并消去正则动量，得到 $x,y,z$ 满足的二阶运动方程。
+\item 求 $z$ 方向的运动通解；求 $x$--$y$ 平面运动的两个特征频率及稳定情形下的运动通解。确定一般初始条件下粒子在理想场模型中保持有界运动的参数条件，并讨论临界情形。
+\end{enumerate}
+\begin{solution}
+记 $d=2z_0^2+r_0^2$，其量纲为长度平方；$\rho=\sqrt{x^2+y^2}$ 为径向距离。
+\begin{enumerate}
+\item 轴对称四极电势设为 $\Phi=a_\Phi(2z^2-\rho^2)+c_\Phi$，其中 $a_\Phi,c_\Phi$ 为待定实系数。由于
+\[
+\nabla^2(2z^2-x^2-y^2)=4-2-2=0,
+\]
+它满足拉普拉斯方程。代入两个电极的等势面得
+\[
+2a_\Phi z_0^2+c_\Phi=U_0,\qquad -a_\Phi r_0^2+c_\Phi=0.
+\]
+解得 $a_\Phi=U_0/d$、$c_\Phi=U_0r_0^2/d$，所以
+\begin{equation*}
+\Phi=\frac{U_0}{d}(2z^2-x^2-y^2+r_0^2),\qquad
+\mathbf{E}=-\nabla\Phi=\frac{2U_0}{d}(x,y,-2z).
+\end{equation*}
+
+\item 由最小耦合拉格朗日量 $L=\tfrac{m}{2}\dot{\mathbf{r}}^{\,2}+q\mathbf{A}\cdot\dot{\mathbf{r}}-q\Phi$，得
+\[
+L=\frac{m}{2}(\dot x^2+\dot y^2+\dot z^2)
++\frac{qB}{2}(x\dot y-y\dot x)-\frac{qU_0}{d}(2z^2-x^2-y^2+r_0^2).
+\]
+依次对速度求导，
+\[
+ p_x=\frac{\partial L}{\partial\dot x}=m\dot x-\frac{qB}{2}y,\quad
+ p_y=m\dot y+\frac{qB}{2}x,\quad p_z=m\dot z.
+\]
+解出 $\dot x=(p_x+qBy/2)/m$、$\dot y=(p_y-qBx/2)/m$、$\dot z=p_z/m$，再作勒让德变换，得
+\[
+H=\frac{1}{2m}\left(p_x+\frac{qB}{2}y\right)^2
++\frac{1}{2m}\left(p_y-\frac{qB}{2}x\right)^2
++\frac{p_z^2}{2m}+\frac{qU_0}{d}(2z^2-x^2-y^2+r_0^2).
+\]
+
+\item 对上述哈密顿函数分别求偏导，得到全部六个正则方程
+\begin{equation*}
+\begin{aligned}
+\dot x&=\frac{p_x+qBy/2}{m},&
+\dot p_x&=\frac{qB}{2m}\left(p_y-\frac{qB}{2}x\right)+\frac{2qU_0}{d}x,\\
+\dot y&=\frac{p_y-qBx/2}{m},&
+\dot p_y&=-\frac{qB}{2m}\left(p_x+\frac{qB}{2}y\right)+\frac{2qU_0}{d}y,\\
+\dot z&=\frac{p_z}{m},&
+\dot p_z&=-\frac{4qU_0}{d}z.
+\end{aligned}
+\end{equation*}
+令 $\omega_c=qB/m$、$\omega_z^2=4qU_0/(md)>0$。对前三个方程求时间导数，并以相应的动量方程替换 $\dot p_i$，得
+\begin{equation*}
+\ddot x=\omega_c\dot y+\frac{\omega_z^2}{2}x,\qquad
+\ddot y=-\omega_c\dot x+\frac{\omega_z^2}{2}y,\qquad
+\ddot z=-\omega_z^2 z.
+\end{equation*}
+
+\item 轴向方程是谐振子方程，其通解为
+\[
+z(t)=z(0)\cos(\omega_z t)+\frac{\dot z(0)}{\omega_z}\sin(\omega_z t).
+\]
+在平面内令 $u=x+\ii y$，将前两式相加，得到
+\[
+\ddot u+\ii\omega_c\dot u-\frac{\omega_z^2}{2}u=0.
+\]
+代入 $u=u_0\exp(-\ii\omega t)$，特征方程为
+\[
+-\omega^2+\omega_c\omega-\frac{\omega_z^2}{2}=0,
+\quad \omega_\pm=\frac{\omega_c\pm\sqrt{\omega_c^2-2\omega_z^2}}{2}.
+\]
+当 $\omega_c^2>2\omega_z^2$ 时，$\omega_\pm$ 是不同的正实数，平面运动通解为
+\begin{equation*}
+ u(t)=C_+\ee^{-\ii\omega_+t}+C_-\ee^{-\ii\omega_-t},
+ \qquad x(t)=\Re u(t),\quad y(t)=\Im u(t),
+\end{equation*}
+其中
+\[
+C_+=\frac{\ii\dot u(0)-\omega_-u(0)}{\omega_+-\omega_-},\qquad
+C_-=\frac{\omega_+u(0)-\ii\dot u(0)}{\omega_+-\omega_-}.
+\]
+轴向运动亦有界。所求充要条件为
+\[
+\omega_c^2>2\omega_z^2
+\quad\Longleftrightarrow\quad
+\frac{q^2B^2}{m^2}>\frac{8qU_0}{md}
+\quad\Longleftrightarrow\quad qB^2d>8mU_0.
+\]
+若 $\omega_c^2=2\omega_z^2$，两个特征根合并为 $\omega_c/2$，
+\[
+u(t)=(C_1+C_2t)\ee^{-\ii\omega_ct/2}.
+\]
+一般初值有 $C_2\ne0$，故径向振幅线性增大；只有满足 $C_2=0$ 的特殊初值才有界。若 $\omega_c^2<2\omega_z^2$，根出现非零虚部，存在指数增长解。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个质量为 $m>0$ 的粒子在均匀重力场（$g>0$）中沿旋转对称的静止抛物面 $z=\kappa(x^2+y^2)$ 无摩擦滑动，其中 $\kappa>0$ 的量纲为长度的倒数，$z$ 轴竖直向上。选取柱坐标 $\{r,\varphi,z\}$。
+\begin{enumerate}
+\item 写出粒子的劳斯函数；
+\item 写出用劳斯函数表达的运动方程。
+\end{enumerate}
+\begin{solution}
+由约束 $z=\kappa r^2$，有 $\dot z=2\kappa r\dot r$，所以
+\[
+\dot{\mathbf{r}}^{\,2}=\dot r^2+r^2\dot\varphi^2+\dot z^2
+=(1+4\kappa^2r^2)\dot r^2+r^2\dot\varphi^2.
+\]
+消去 $z$ 后的拉格朗日量为
+\[
+L=\frac{m}{2}(1+4\kappa^2r^2)\dot r^2+\frac{m}{2}r^2\dot\varphi^2-mg\kappa r^2.
+\]
+\begin{enumerate}
+\item $\varphi$ 为循环坐标，故其共轭动量
+\[
+p_\varphi=\frac{\partial L}{\partial\dot\varphi}=mr^2\dot\varphi\equiv\ell
+\]
+守恒。取 $\mathcal{R}=L-p_\varphi\dot\varphi$，消去 $\dot\varphi=\ell/(mr^2)$，得
+\begin{equation*}
+\mathcal{R}(r,\dot r;\ell)=\frac{m}{2}(1+4\kappa^2r^2)\dot r^2-mg\kappa r^2-\frac{\ell^2}{2mr^2},\qquad r>0.
+\end{equation*}
+
+\item 按 $\frac{\dd}{\dd t}(\partial\mathcal{R}/\partial\dot r)-\partial\mathcal{R}/\partial r=0$ 计算，
+\[
+\frac{\partial\mathcal{R}}{\partial\dot r}=m(1+4\kappa^2r^2)\dot r,\qquad
+\frac{\dd}{\dd t}\frac{\partial\mathcal{R}}{\partial\dot r}
+=m(1+4\kappa^2r^2)\ddot r+8m\kappa^2r\dot r^2,
+\]
+\[
+\frac{\partial\mathcal{R}}{\partial r}
+=4m\kappa^2r\dot r^2-2mg\kappa r+\frac{\ell^2}{mr^3}.
+\]
+因此径向运动方程及循环变量重构方程为
+\[
+ m(1+4\kappa^2r^2)\ddot r+4m\kappa^2r\dot r^2+2mg\kappa r-\frac{\ell^2}{mr^3}=0,
+\qquad \dot\varphi=\frac{\ell}{mr^2}.
+\]
+当 $\ell\ne0$ 时离心势阻止粒子到达 $r=0$；$\ell=0$ 时可以穿过顶点，但柱坐标角在该点不定，须以过顶点的有符号子午线坐标继续运动。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{29\baselineskip}
+\begin{question}
+
+设 $q_i,p_i$（$i=1,\ldots,n$）为正则坐标和正则动量，$f,g,h$ 为相空间及时间上足够光滑的函数。完成下列证明与计算：
+\begin{enumerate}
+\item 证明乘积法则：
+\[
+\{fg,h\}=f\{g,h\}+g\{f,h\},\qquad \{f,gh\}=\{f,g\}h+g\{f,h\}.
+\]
+\item 证明雅可比恒等式：
+\[
+\{f,\{g,h\}\}+\{g,\{h,f\}\}+\{h,\{f,g\}\}=0.
+\]
+\item 若 $\{f_i\}$（$i=1,2,\ldots,n$）为相空间中的函数，$F=F(f_i)$ 和 $G=G(f_i)$ 为复合函数，证明
+\[
+\{F,G\}=\sum_i\frac{\partial F}{\partial f_i}\{f_i,G\}
+=\sum_j\frac{\partial G}{\partial f_j}\{F,f_j\}
+=\sum_{i,j}\frac{\partial F}{\partial f_i}\frac{\partial G}{\partial f_j}\{f_i,f_j\}.
+\]
+\item 电磁场中带电质点的哈密顿函数为
+\[
+H=\frac{1}{2m}(\mathbf{p}-e\mathbf{A})^2+e\phi,
+\]
+其中 $m>0$ 是质点质量，$e$ 是带符号的电荷，$\mathbf{A}$ 和 $\phi$ 是电磁场的矢势和标势，$\mathbf{p}$ 为正则动量，$\mathbf{v}$ 为速度。计算 $\{x,H\},\{y,H\},\{z,H\}$；$\{p_x,H\},\{p_y,H\},\{p_z,H\}$；$\{v_x,v_y\},\{v_y,v_z\},\{v_z,v_x\}$，并由此推导洛伦兹力方程。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由普通乘积求导法则
+\[
+\partial_{q_i}(fg)=f\,\partial_{q_i}g+g\,\partial_{q_i}f,
+\quad
+\partial_{p_i}(fg)=f\,\partial_{p_i}g+g\,\partial_{p_i}f,
+\]
+代入泊松括号的定义，得到
+\[
+\begin{aligned}
+\{fg,h\}&=\sum_i\left[(fg)_{q_i}h_{p_i}-(fg)_{p_i}h_{q_i}\right]\\
+&=f\sum_i(g_{q_i}h_{p_i}-g_{p_i}h_{q_i})
++g\sum_i(f_{q_i}h_{p_i}-f_{p_i}h_{q_i})\\
+&=f\{g,h\}+g\{f,h\}.
+\end{aligned}
+\]
+由反对称性，再得 $\{f,gh\}=-\{gh,f\}=\{f,g\}h+g\{f,h\}$。
+
+\item 记 $z=(q_1,\ldots,q_n,p_1,\ldots,p_n)$，$J=\begin{psmallmatrix}0&I_n\\-I_n&0\end{psmallmatrix}$。$I_n$ 为 $n\times n$ 单位矩阵，$a,b,c,d=1,\ldots,2n$。采用重复指标求和约定，$\{f,g\}=f_aJ_{ab}g_b$，其中 $f_a=\partial f/\partial z_a$、$f_{ab}=\partial^2f/(\partial z_a\partial z_b)$，且 $J_{ab}=-J_{ba}$、$f_{ab}=f_{ba}$。由于 $J$ 为常数，
+\[
+\{f,\{g,h\}\}=f_aJ_{ab}\bigl(g_{bc}J_{cd}h_d+g_cJ_{cd}h_{bd}\bigr).
+\]
+把该式和两项循环置换相加，按某一个函数的二阶导数分组。例如包含 $g_{bc}$ 的项之和为
+\[
+ g_{bc}f_a h_d\bigl(J_{ab}J_{cd}+J_{db}J_{ac}\bigr).
+\]
+括号中系数对 $b,c$ 反对称，因为
+\[
+\begin{aligned}
+&J_{ab}J_{cd}+J_{db}J_{ac}
++J_{ac}J_{bd}+J_{dc}J_{ab}\\
+&\hspace{1em}=J_{ab}(J_{cd}+J_{dc})+J_{ac}(J_{db}+J_{bd})=0.
+\end{aligned}
+\]
+与对称的 $g_{bc}$ 缩并为零。含 $f_{bc}$、$h_{bc}$ 的两组同理为零，因此雅可比恒等式成立。
+
+\item 复合函数的链式法则为
+\[
+\partial_{q_a}F=\sum_i\frac{\partial F}{\partial f_i}\partial_{q_a}f_i,
+\qquad
+\partial_{p_a}F=\sum_i\frac{\partial F}{\partial f_i}\partial_{p_a}f_i.
+\]
+代入定义后有
+\[
+\begin{aligned}
+\{F,G\}&=\sum_{a,i}\frac{\partial F}{\partial f_i}
+\left(\partial_{q_a}f_i\,\partial_{p_a}G
+-\partial_{p_a}f_i\,\partial_{q_a}G\right)
+=\sum_i\frac{\partial F}{\partial f_i}\{f_i,G\}.
+\end{aligned}
+\]
+对 $G$ 再用同一链式法则，
+\[
+\{f_i,G\}=\sum_j\frac{\partial G}{\partial f_j}\{f_i,f_j\},
+\qquad
+\{F,f_j\}=\sum_i\frac{\partial F}{\partial f_i}\{f_i,f_j\},
+\]
+故三种等价表达式均成立。
+
+\item 此问 $q_i=(x,y,z)_i$，$i,j,k=1,2,3$，重复指标求和。记 $\partial_i=\partial/\partial q_i$，$\delta_{ij}$ 是克罗内克符号，$\varepsilon_{ijk}$ 是右手系的全反对称符号（$\varepsilon_{123}=1$），磁场 $\mathbf{B}=\nabla\times\mathbf{A}$，速度 $v_i=(p_i-eA_i)/m$。由 $\{q_i,H\}=\partial H/\partial p_i$，得到
+\[
+\{x,H\}=v_x=\frac{p_x-eA_x}{m},\quad
+\{y,H\}=v_y=\frac{p_y-eA_y}{m},\quad
+\{z,H\}=v_z=\frac{p_z-eA_z}{m}.
+\]
+正则动量的泊松括号为 $\{p_i,H\}=-\partial_{q_i}H$。求导时 $p_j$ 与 $q_i$ 独立，因而
+\[
+\frac{\partial H}{\partial q_i}
+=\frac{1}{m}(p_j-eA_j)(-e\partial_i A_j)+e\partial_i\phi
+=-e v_j\partial_iA_j+e\partial_i\phi,
+\]
+即
+\[
+\begin{aligned}
+\{p_x,H\}&=e\left(\sum_jv_j\partial_xA_j-\partial_x\phi\right),\\
+\{p_y,H\}&=e\left(\sum_jv_j\partial_yA_j-\partial_y\phi\right),\\
+\{p_z,H\}&=e\left(\sum_jv_j\partial_zA_j-\partial_z\phi\right).
+\end{aligned}
+\]
+再利用 $\{q_i,p_j\}=\delta_{ij}$、$\{p_i,A_j\}=-\partial_iA_j$，计算不同速度分量的括号：
+\[
+\begin{aligned}
+\{v_i,v_j\}&=\frac{1}{m^2}\{p_i-eA_i,p_j-eA_j\}\\
+&=\frac{e}{m^2}(\partial_iA_j-\partial_jA_i)
+=\frac{e}{m^2}\varepsilon_{ijk}B_k.
+\end{aligned}
+\]
+因此
+\[
+\{v_x,v_y\}=\frac{e}{m^2}B_z,\qquad
+\{v_y,v_z\}=\frac{e}{m^2}B_x,\qquad
+\{v_z,v_x\}=\frac{e}{m^2}B_y.
+\]
+最后沿轨道求导：
+\[
+\begin{aligned}
+m\dot v_i&=\dot p_i-e\partial_tA_i-e\dot q_j\partial_jA_i\\
+&=\{p_i,H\}-e\partial_tA_i-e v_j\partial_jA_i\\
+&=e\bigl(-\partial_i\phi-\partial_tA_i\bigr)
++e v_j(\partial_iA_j-\partial_jA_i).
+\end{aligned}
+\]
+利用 $\mathbf{E}=-\nabla\phi-\partial_t\mathbf{A}$、$(\mathbf{v}\times\mathbf{B})_i=v_j(\partial_i A_j-\partial_j A_i)$，得到
+\[
+ m\dot{\mathbf{v}}=e(\mathbf{E}+\mathbf{v}\times\mathbf{B}).
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{35\baselineskip}\fi
+\begin{question}
+设一系统的哈密顿函数为
+\[
+H=\frac{1}{2}\bigl(Xq^2+2Yqp+Zp^2\bigr),
+\]
+其中 $(X,Y,Z)$ 是常参数，且 $Z>0$、$XZ>Y^2$。
+\begin{enumerate}
+\item 证明系统作简谐振动，振动角频率为 $\omega=\sqrt{XZ-Y^2}$；
+\item 作变换 $q=\sqrt Z\,Q$，且变换是正则的，变换后的系统的哈密顿函数为 $K=\tfrac{1}{2}P^2+\tfrac{1}{2}\omega^2Q^2$，求 $P$ 与 $q,p$ 的关系以及第二类母函数 $F_2(q,P)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 哈密顿方程为
+\[
+\dot q=\frac{\partial H}{\partial p}=Yq+Zp,
+\qquad
+\dot p=-\frac{\partial H}{\partial q}=-Xq-Yp.
+\]
+再求导并消去 $p$，
+\[
+\ddot q=Y\dot q+Z\dot p
+=Y(Yq+Zp)+Z(-Xq-Yp)
+=-(XZ-Y^2)q.
+\]
+由于 $XZ-Y^2>0$，故 $q$ 满足谐振子方程 $\ddot q+\omega^2q=0$，$\omega=\sqrt{XZ-Y^2}$。
+
+\item 由 $q=\sqrt Z\,Q$，得 $Q=q/\sqrt Z$。对 $Q$ 求时间导数，并利用上问的哈密顿方程，
+\[
+\dot Q=\frac{Yq+Zp}{\sqrt Z}
+=\frac{Y}{\sqrt Z}q+\sqrt Z\,p.
+\]
+要求 $K=\tfrac{1}{2}P^2+\tfrac{1}{2}\omega^2Q^2$，则 $\dot Q=\partial K/\partial P=P$，所以
+\begin{equation*}
+P=\sqrt Z\,p+\frac{Y}{\sqrt Z}q.
+\end{equation*}
+新变量 $Q,P$ 的单位为 $\mathrm{kg^{1/2}m}$、$\mathrm{kg^{1/2}m\,s^{-1}}$。由第二类母函数关系
+\[
+Q=\frac{\partial F_2}{\partial P}=\frac{q}{\sqrt Z},
+\qquad
+p=\frac{\partial F_2}{\partial q}=\frac{P-Yq/\sqrt Z}{\sqrt Z}
+\]
+积分得到（舍去无关的常数）
+\begin{equation*}
+F_2(q,P)=\frac{qP}{\sqrt Z}-\frac{Y}{2Z}q^2.
+\end{equation*}
+最后由 $q=\sqrt ZQ$、$p=(P-YQ)/\sqrt Z$ 代回原哈密顿量，
+\[
+\begin{aligned}
+H&=\frac{1}{2}\left[XZQ^2+2YQ(P-YQ)+(P-YQ)^2\right]\\
+&=\frac{1}{2}\left[P^2+(XZ-Y^2)Q^2\right]
+=\frac{1}{2}P^2+\frac{1}{2}\omega^2Q^2=K.
+\end{aligned}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

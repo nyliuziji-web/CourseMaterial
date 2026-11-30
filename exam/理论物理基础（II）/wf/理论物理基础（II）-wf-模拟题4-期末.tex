@@ -1,10 +1,10 @@
-﻿\heading{理论物理基础（II）-wf-模拟题4-期末}
+\heading{理论物理基础（II）-wf-模拟题4-期末}
 
 \begin{question}
-考虑一维对称双 $\delta$ 吸引势
+质量为 $m>0$ 的粒子处于一维对称双 $\delta$ 吸引势
 \[
 V(x)=-\alpha\bigl[\delta(x-a)+\delta(x+a)\bigr],
-\qquad \alpha>0,
+\qquad \alpha>0\ \text{（量纲为能量乘长度）},
 \qquad a>0.
 \]
 设束缚态能量为
@@ -12,20 +12,20 @@ V(x)=-\alpha\bigl[\delta(x-a)+\delta(x+a)\bigr],
 E=-\frac{\hbar^2\kappa^2}{2m},\qquad \kappa>0.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 写出偶宇称与奇宇称束缚态波函数的形式；
   \item 分别导出偶宇称与奇宇称束缚态满足的本征值方程；
   \item 证明奇宇称束缚态存在的条件为
   \[
   \frac{2m\alpha a}{\hbar^2}>1;
   \]
-  \item 在 $a$ 很大时，求偶宇称与奇宇称束缚态对应的 $\kappa$ 的近似表达式，保留首个指数小修正。
+  \item 在 $m\alpha a/\hbar^2\gg1$ 时，求偶宇称与奇宇称束缚态对应的 $\kappa$ 的近似表达式，保留首个指数小修正。
+\item 求两个宇称束缚态的归一化系数，写成以两个点势中心的衰减函数为基的形式。
 \end{enumerate}
 
 \begin{solution}
-由于势能关于原点对称，束缚态可分为偶宇称与奇宇称。
-
-偶宇称时可写为
+\begin{enumerate}
+\item 偶宇称时可写为
 \[
 \psi_+(x)=
 \begin{cases}
@@ -38,49 +38,70 @@ B \ee^{-\kappa |x|},& |x|>a.
 \psi_-(x)=
 \begin{cases}
 A\sinh(\kappa x),& |x|<a,\\
-B\,\mathrm{sgn}(x)\ee^{-\kappa |x|},& |x|>a.
+B\,\sgn(x)\ee^{-\kappa |x|},& |x|>a.
 \end{cases}
 \]
 
-在 $x=a$ 处，波函数连续而导数满足跳跃条件
+\item 对薛定谔方程在 $[a-\epsilon,a+\epsilon]$ 上积分。
+$\epsilon\to0$ 时普通能量项的积分趋于零，而点势项为 $-\alpha\psi(a)$，故
+$-\hbar^2[\psi'(a+0)-\psi'(a-0)]/(2m)-\alpha\psi(a)=0$。
+波函数连续而导数满足跳跃条件
 \[
 \psi'(a+0)-\psi'(a-0)=-\frac{2m\alpha}{\hbar^2}\psi(a).
 \]
-对偶宇称代入后，得到
+由连续性分别得 $B\ee^{-\kappa a}=A\cosh(\kappa a)$ 或
+$A\sinh(\kappa a)$，再除以非零的 $\psi(a)$，得到
+\[
+\kappa[1+\tanh(\kappa a)]=2m\alpha/\hbar^2\quad\text{（偶）},\qquad
+\kappa[1+\coth(\kappa a)]=2m\alpha/\hbar^2\quad\text{（奇）}.
+\]
+用双曲函数的指数表达式，偶宇称满足
 \ansmath{\kappa=\frac{m\alpha}{\hbar^2}\left(1+\ee^{-2\kappa a}\right).}
 对奇宇称代入后，得到
 \ansmath{\kappa=\frac{m\alpha}{\hbar^2}\left(1-\ee^{-2\kappa a}\right).}
 
-对奇宇称方程，记
+\item 对奇宇称方程，记
 \[
 g\equiv \frac{m\alpha}{\hbar^2}.
 \]
-其右边在 $\kappa=0$ 附近展开为
-\[
-g\left(1-\ee^{-2\kappa a}\right)=2ag\,\kappa+O(\kappa^2).
-\]
-要使方程 $\kappa=g(1-\ee^{-2\kappa a})$ 在 $\kappa>0$ 处存在非零解，必须有右边在原点处斜率大于 $1$，即
-\[
-2ag>1.
-\]
-故奇宇称束缚态存在的条件为
+令 $f(\kappa)=g(1-\ee^{-2a\kappa})-\kappa$。
+有 $f(0)=0$、$f''(\kappa)=-4a^2g\ee^{-2a\kappa}<0$，且 $f(\kappa)\to-\infty$。
+故正根存在当且仅当 $f'(0)=2ag-1>0$；等号只给不可归一化的零能阈值态。因此
 \ansmath{\frac{2m\alpha a}{\hbar^2}>1.}
 
-当 $a$ 很大时，两个束缚态都接近单个吸引 $\delta$ 势的结果 $\kappa=g$。将 $\kappa=g+\delta$ 代入，可得
+\item 取无量纲分离 $ga\gg1$，此时奇态存在条件也自动满足。两个束缚态都接近单个吸引 $\delta$ 势的结果 $\kappa=g$。分别令 $\kappa_\pm=g+\delta_\pm$，代入本征值方程，得到
 \[
-\kappa_+=g\left(1+\ee^{-2ga}\right)+O(\ee^{-4ga}),
-\qquad
-\kappa_-=g\left(1-\ee^{-2ga}\right)+O(\ee^{-4ga}).
+\delta_\pm=\pm g\ee^{-2ga}\ee^{-2a\delta_\pm}.
 \]
-因此
-\ansmath{\kappa_+\simeq \frac{m\alpha}{\hbar^2}\left(1+\ee^{-2m\alpha a/\hbar^2}\right),
+由 $ga\gg1$，迭代的首项为 $\delta_\pm=O(g\ee^{-2ga})$，因而 $a\delta_\pm\to0$。
+再用 $\ee^{-2a\delta_\pm}=1+O(ag\ee^{-2ga})$，可得
+\[
+\kappa_+=g\left(1+\ee^{-2ga}\right)+O(g^2a\ee^{-4ga}),
 \qquad
-\kappa_-\simeq \frac{m\alpha}{\hbar^2}\left(1-\ee^{-2m\alpha a/\hbar^2}\right).}
-对应能量分裂为偶宇称更低、奇宇称更高。
+\kappa_-=g\left(1-\ee^{-2ga}\right)+O(g^2a\ee^{-4ga}).
+\]
+\item 
+令 $\kappa_\pm$ 为对应的正根，取实归一化态
+\[
+\psi_\pm(x)=C_\pm\left[\ee^{-\kappa_\pm|x-a|}\pm\ee^{-\kappa_\pm|x+a|}\right].
+\]
+单个平方项积分为 $1/\kappa_\pm$；交叉项按 $x<-a$、$-a<x<a$、$x>a$ 分段，得到
+\[
+\int_{-\infty}^\infty\ee^{-\kappa(|x-a|+|x+a|)}\dd x
+=\ee^{-2\kappa a}(2a+1/\kappa).
+\]
+故取正的
+\[
+C_\pm=\left\{\frac{\kappa_\pm}{2[1\pm(1+2\kappa_\pm a)\ee^{-2\kappa_\pm a}]}\right\}^{1/2}.
+\]
+奇态只在其正根存在时使用；$1-(1+2\kappa a)\ee^{-2\kappa a}>0$，因此归一化系数为实数。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
+取 $e>0$，$\hat H_0$ 为无外场的氢原子哈密顿量。
 考虑氢原子的 $n=2$ 简并子空间中的两个态
 \[
 \psi_{200}(r,\theta,\phi)=\frac{1}{4\sqrt{2\pi a_0^3}}\left(2-\frac{r}{a_0}\right)\ee^{-r/(2a_0)},
@@ -88,38 +109,37 @@ g\left(1-\ee^{-2\kappa a}\right)=2ag\,\kappa+O(\kappa^2).
 \[
 \psi_{210}(r,\theta,\phi)=\frac{1}{4\sqrt{2\pi a_0^3}}\frac{r}{a_0}\cos\theta\,\ee^{-r/(2a_0)}.
 \]
-现在加入微扰哈密顿量
+其中 $a_0=4\pi\epsilon_0\hbar^2/(me^2)$，$m$ 为电子质量，质子视为固定。现在加入微扰哈密顿量
 \[
 \hat H'=F z,
 \]
-其中 $F$ 为实常数，$z=r\cos\theta$。只考虑由这两个态张成的二维子空间。
+其中 $F$ 为具有力的量纲的实常数，$z=r\cos\theta$。只求由这两个态张成的二维子空间上的投影哈密顿量；若将它作为实际氢原子的近似，取 $|F|a_0$ 远小于与其他主量子数能级的间隔。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
-  \item 计算矩阵元 $\langle 200|z|200\rangle$、$\langle 210|z|210\rangle$ 与 $\langle 200|z|210\rangle$；
+\begin{enumerate}
+  \item 计算矩阵元 $\mel{200}{z}{200}$、$\mel{210}{z}{210}$ 与 $\mel{200}{z}{210}$；
   \item 写出总哈密顿量 $\hat H_0+\hat H'$ 在基 $\{\psi_{200},\psi_{210}\}$ 下的矩阵，并求其本征值与归一化本征态；
   \item 若初态为 $\psi_{200}$，求任意时刻的态；
   \item 在该态下测量宇称，求得到偶宇称和奇宇称的概率。
 \end{enumerate}
 
 \begin{solution}
-由于 $z$ 在宇称下为奇函数，故对角元都为零：
+\begin{enumerate}
+\item 由于 $z$ 在宇称下为奇函数，故对角元都为零：
 \[
-\langle 200|z|200\rangle=0,
+\mel{200}{z}{200}=0,
 \qquad
-\langle 210|z|210\rangle=0.
+\mel{210}{z}{210}=0.
 \]
 而非对角元为
 \[
-\langle 200|z|210\rangle
-=\int \psi_{200}^*(r,\theta,\phi)\,r\cos\theta\,\psi_{210}(r,\theta,\phi)\,\dd[3]{r}
-=-3a_0.
+\mel{200}{z}{210}
+=\frac{1}{32\pi a_0^4}\int\cos^2\theta\dd\Omega
+\int_0^\infty r^4(2-r/a_0)\ee^{-r/a_0}\dd r
+=\frac{a_0}{24}[2\cdot4!-5!]=-3a_0.
 \]
-因此
-\ansmath{\langle 200|z|200\rangle=\langle 210|z|210\rangle=0,
-\qquad
-\langle 200|z|210\rangle=\langle 210|z|200\rangle=-3a_0.}
+由厄米性，$\mel{210}{z}{200}=-3a_0$。
 
-设氢原子第 $n=2$ 能级为 $E_2$，则在基 $\{\psi_{200},\psi_{210}\}$ 下
+\item 氢原子第 $n=2$ 能级为 $E_2=-\hbar^2/(8ma_0^2)$，投影哈密顿量在基 $\{\psi_{200},\psi_{210}\}$ 下
 \[
 \hat H_0+\hat H'\ \longleftrightarrow\ 
 \begin{pmatrix}
@@ -131,7 +151,7 @@ E_2 & -3Fa_0\\
 \ansmath{E_{\pm}=E_2\pm 3Fa_0,}
 \ansmath{\psi_{\pm}=\frac{1}{\sqrt2}\bigl(\psi_{200}\mp \psi_{210}\bigr).}
 
-把初态写成
+\item 把初态写成
 \[
 \psi_{200}=\frac{1}{\sqrt2}(\psi_++\psi_-),
 \]
@@ -142,38 +162,43 @@ E_2 & -3Fa_0\\
 再化回原基底，得
 \ansmath{\psi(t)=\ee^{-\ii E_2 t/\hbar}\left[\cos\left(\frac{3Fa_0 t}{\hbar}\right)\psi_{200}+\ii\sin\left(\frac{3Fa_0 t}{\hbar}\right)\psi_{210}\right].}
 
-因为 $\psi_{200}$ 为偶宇称态、$\psi_{210}$ 为奇宇称态，所以测量宇称时的概率就是各自振幅模方：
+\item 因为 $\psi_{200}$ 为偶宇称态、$\psi_{210}$ 为奇宇称态，所以测量宇称时的概率就是各自振幅模方：
 \ansmath{P_{\mathrm{even}}(t)=\cos^2\left(\frac{3Fa_0 t}{\hbar}\right),
 \qquad
 P_{\mathrm{odd}}(t)=\sin^2\left(\frac{3Fa_0 t}{\hbar}\right).}
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
 \begin{question}
+$Y_\ell^{m_\ell}$ 为归一化球谐函数，$\ell=0,1,\ldots$、$m_\ell=-\ell,\ldots,\ell$。
 考虑三维球形无限深势阱
 \[
 V(r)=
 \begin{cases}
-0,& 0<r<a,\\
+0,& 0\le r<a,\\
 +\infty,& r\ge a.
 \end{cases}
 \]
-粒子质量为 $m$。设波函数分离为
+粒子质量为 $m>0$，阱半径为 $a>0$，不计自旋自由度。设波函数分离为
 \[
-\psi(r,\theta,\phi)=R_{E\ell}(r)Y_\ell^m(\theta,\phi),
+\psi(r,\theta,\phi)=R_{E\ell}(r)Y_\ell^{m_\ell}(\theta,\phi),
 \qquad u(r)=rR_{E\ell}(r).
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 写出径向方程与边界条件；
   \item 对 $\ell=0$，求基态能量与归一化波函数；
   \item 说明第一激发态对应于哪一个 $\ell$，写出其能量方程与简并度。
 \end{enumerate}
 
 \begin{solution}
-球对称势下径向方程为
+\begin{enumerate}
+\item 球对称势下径向方程为
 \[
-\left[-\frac{\hbar^2}{2m}\frac{d^2}{dr^2}+\frac{\hbar^2\ell(\ell+1)}{2mr^2}\right]u(r)=Eu(r),
+\left[-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd r^2}+\frac{\hbar^2\ell(\ell+1)}{2mr^2}\right]u(r)=Eu(r),
 \qquad 0<r<a.
 \]
 边界条件是
@@ -181,9 +206,9 @@ V(r)=
 u(0)=0,
 \qquad u(a)=0.
 \]
-其中第二个条件来自 $r=a$ 处无限高势垒。
+原点处须取三维正则解 $u(r)=O(r^{\ell+1})$，不含点相互作用；第二个条件来自 $r=a$ 处无限高势垒。
 
-对 $\ell=0$，有
+\item 对 $\ell=0$，有
 \[
 u''+k^2u=0,
 \qquad k=\frac{\sqrt{2mE}}{\hbar}.
@@ -195,25 +220,78 @@ ka=n\pi,
 \]
 基态对应 $n=1$，故
 \ansmath{E_{\mathrm{gs}}=\frac{\pi^2\hbar^2}{2ma^2}.}
-归一化条件 $\int_0^a |u(r)|^2dr=1$ 给出 $A=\sqrt{2/a}$，从而
-\ansmath{u_{\mathrm{gs}}(r)=\sqrt{\frac{2}{a}}\sin\frac{\pi r}{a},
-\qquad
-R_{\mathrm{gs}}(r)=\sqrt{\frac{2}{a}}\frac{\sin(\pi r/a)}{r},}
-相应总波函数为
-\[
-\psi_{\mathrm{gs}}(r,\theta,\phi)=\frac{1}{\sqrt{4\pi}}R_{\mathrm{gs}}(r).
-\]
+归一化条件 $\int_0^a |u(r)|^2\dd r=1$ 给出 $A=\sqrt{2/a}$，从而
+\ansmath{\psi_{\mathrm{gs}}(r,\theta,\phi)
+=\frac{1}{\sqrt{2\pi a}}\frac{\sin(\pi r/a)}{r},\qquad 0\le r<a.}
+原点取连续极限，阱外为零。
 
-第一激发态不是 $\ell=0$ 的第二个径向根，而是 $\ell=1$ 的第一个根。对 $\ell=1$，径向解与球贝塞尔函数 $j_1(kr)$ 成正比，边界条件要求
+\item 对 $\ell=1$，径向方程为 $u''+(k^2-2/r^2)u=0$。
+直接代入可验证原点正则解
 \[
-j_1(ka)=0.
+u(r)=C\left(\frac{\sin kr}{kr}-\cos kr\right),\qquad u(r)=O(r^2)\quad(r\to0).
 \]
-这等价于
-\ansmath{\tan(ka)=ka.}
-其第一个正根记为 $x_1\approx 4.493$，所以第一激发能量为
+由 $u(a)=0$，非零根满足
+\ansmath{\tan(ka)=ka,\qquad ka>0.}
+其第一个正根 $x_1\approx4.493<2\pi$，低于 $\ell=0$ 的第二个径向根；离心势随 $\ell$ 增大，使各 $\ell\ge2$ 的最低径向能量高于 $\ell=1$。所以第一激发能量为
 \ansmath{E_{1\mathrm{st}}=\frac{\hbar^2 x_1^2}{2ma^2},\qquad x_1\approx 4.493.}
-由于 $\ell=1$ 时磁量子数 $m=-1,0,1$，该能级的简并度为
+由于 $\ell=1$ 时磁量子数 $m_\ell=-1,0,1$，该能级的简并度为
 \ansmath{g=2\ell+1=3.}
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\begin{question}
+两个质量均为 $m>0$、自旋均为 $1/2$ 的全同费米子处于一维角频率 $\omega>0$ 的谐振阱中。粒子位置为 $x_1,x_2\in\mathbb{R}$，相互作用与自旋无关，哈密顿量为
+\[
+H=\sum_{j=1}^2\left[-\frac{\hbar^2}{2m}\partial_{x_j}^2+\frac{m\omega^2x_j^2}{2}\right]
++g\delta(x_2-x_1).
+\]
+这里 $\delta$ 为积分归一的狄拉克分布，$g\in\mathbb{R}$ 的单位为 $\mathrm{J\,m}$。定义振子长度 $a=\sqrt{\hbar/(m\omega)}$；除最后一问外取 $|g|/(\hbar\omega a)\ll1$。自旋态 $\uparrow,\downarrow$ 分别有 $S_z=\pm\hbar/2$，归一化轨道为
+\[
+\psi_0(x)=(\pi a^2)^{-1/4}\ee^{-x^2/(2a^2)},\qquad
+\psi_1(x)=\sqrt2(x/a)\psi_0(x).
+\]
+\begin{enumerate}
+\item 用 $X=(x_1+x_2)/2$、$u=x_2-x_1$ 分离哈密顿量，写出坐标变换的雅可比及交换对称性对相对波函数的要求。
+\item 求无相互作用基态以及第一激发能级内全部状态的一阶能量修正，写明自旋与空间态，并计算所需接触积分。
+\item 分别讨论弱排斥、弱吸引和 $g=0$ 时基态与最低激发能级的简并度和激发能隙。
+\item 不再限制 $g$ 的大小，导出 $u=0$ 的连接条件，并求出全部空间反对称态的精确能量，说明它们为什么不受接触相互作用影响。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $x_1=X-u/2$、$x_2=X+u/2$ 得 $|\partial(x_1,x_2)/\partial(X,u)|=1$，且
+\[
+\begin{aligned}
+H_X&=-\frac{\hbar^2}{4m}\partial_X^2+m\omega^2X^2,\\
+H_u&=-\frac{\hbar^2}{m}\partial_u^2+\frac{m\omega^2u^2}{4}+g\delta(u),\qquad H=H_X+H_u.
+\end{aligned}
+\]
+质心质量为 $2m$，相对约化质量为 $m/2$。交换使 $u\mapsto-u$；自旋单态 $\chi_s=(\uparrow\downarrow-\downarrow\uparrow)/\sqrt2$ 必须配偶相对态，三重态 $\chi_t\in\{\uparrow\uparrow,(\uparrow\downarrow+\downarrow\uparrow)/\sqrt2,\downarrow\downarrow\}$ 必须配奇相对态。
+\item 基态为空间乘积 $\psi_0(x_1)\psi_0(x_2)$ 配 $\chi_s$，无扰能量为 $\hbar\omega$。定义接触积分
+\[
+I_0=\int_{-\infty}^{\infty}|\psi_0(x)|^4\dd x
+=\frac{1}{\pi a^2}\int_{-\infty}^{\infty}\ee^{-2x^2/a^2}\dd x
+=\frac{1}{\sqrt{2\pi}a}.
+\]
+基态修正为 $gI_0$。第一激发能量 $2\hbar\omega$ 的空间态为
+\[
+\Phi_\pm=\frac{\psi_0(x_1)\psi_1(x_2)\pm\psi_1(x_1)\psi_0(x_2)}{\sqrt2}.
+\]
+$\Phi_+\chi_s$ 的修正为
+\[
+2g\int|\psi_0|^2|\psi_1|^2\dd x
+=\frac{4g}{\pi a^4}\int x^2\ee^{-2x^2/a^2}\dd x
+=\frac{g}{\sqrt{2\pi}a}=gI_0.
+\]
+三个 $\Phi_-\chi_t$ 在 $x_1=x_2$ 时均为零，修正均为零。不同自旋态正交且扰动不作用于自旋，因此这些态已经对角化整个简并子空间。
+\item 基态在弱耦合下均为非简并单态。若 $g>0$，最低激发为三重态，能隙为 $\hbar\omega-gI_0+O(g^2/(\hbar\omega a^2))$；若 $g<0$，最低激发为单态，能隙为 $\hbar\omega$。后一结果实际上精确：两态的相对波函数相同，质心量子数相差 $1$。$g=0$ 时第一激发有一个单态和三个三重态，简并度为 $4$，能隙为 $\hbar\omega$。这些排序使用题给弱耦合条件。
+\item 对相对方程在原点附近积分，波函数连续而
+\[
+\phi'(0+)-\phi'(0-)=\frac{mg}{\hbar^2}\phi(0).
+\]
+奇相对态满足 $\phi(0)=0$，所以原谐振子奇态完整保留。以 $n_X=0,1,\ldots$ 标记质心量子数，以 $j=0,1,\ldots$ 写奇相对量子数 $n_u=2j+1$，全部能量为 $E_{n_X,j}=\hbar\omega(n_X+2j+2)$。
+其空间态分别为归一化的质心振子态与奇相对振子态之积，配任一三重自旋态；这一结论对任意有限实 $g$ 都成立。
+\end{enumerate}
+\end{solution}
+\end{question}

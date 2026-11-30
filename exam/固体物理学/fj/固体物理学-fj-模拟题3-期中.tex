@@ -1,0 +1,97 @@
+\heading{固体物理学-fj-模拟题3-期中}
+
+\begin{question}
+二维导带为 $E_+(\mathbf{k})=\hbar w k_x+\hbar v|\mathbf{k}|$，$v>0$、$|w|<v$，总简并为 $g$。其两带哈密顿量为 $H=\hbar w k_x I+\hbar v(k_x\sigma_x+k_y\sigma_y)$。零温化学势 $\mu>0$。其中 $\sigma_x,\sigma_y$ 为作用于两分量轨道基的 $2\times2$ Pauli 矩阵；这一轨道指标不计入真实自旋简并。 $I$ 为同一空间的单位矩阵。
+\begin{enumerate}
+\item 求导带载流子密度与态密度，给出全部变量替换和积分限。
+\item 说明倾斜对导带本征旋量及 Berry 相位的影响，并解释 $|w|\to v^-$ 时态密度增大的模型限制。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 令 $\eta=w/v$，极坐标中 $E=\hbar vk(1+\eta\cos\phi)$。因 $|\eta|<1$，每方向占据区为 $0\le k\le\mu/[\hbar v(1+\eta\cos\phi)]$。所以
+\[
+n=\frac{g\mu^2}{8\pi^2\hbar^2v^2}\int_0^{2\pi}\frac{\dd\phi}{(1+\eta\cos\phi)^2}.
+\]
+先令 $t=\tan(\phi/2)$，利用两个半圆的对称性得到
+\[
+J(\eta)=\int_0^{2\pi}\frac{\dd\phi}{1+\eta\cos\phi}
+=4\int_0^\infty\frac{\dd t}{(1+\eta)+(1-\eta)t^2}
+=\frac{2\pi}{\sqrt{1-\eta^2}}.
+\]
+由 $(1+\eta\cos\phi)^{-2}=(1+\eta\cos\phi)^{-1}-\eta\cos\phi(1+\eta\cos\phi)^{-2}$，所需积分为 $J+\eta J'=2\pi(1-\eta^2)^{-3/2}$，因此
+\[
+n=\frac{g\mu^2}{4\pi\hbar^2v^2(1-\eta^2)^{3/2}},\qquad
+D(\mu)=\frac{g\mu}{2\pi\hbar^2v^2(1-\eta^2)^{3/2}}.
+\]
+\item 倾斜项正比于单位阵，只移动本征值，不改变旋量 $u_+=(1,\ee^{\ii\phi})^{\mathsf T}/\sqrt2$。故 $\ii u^\dagger\partial_\phi u=-1/2$，绕原点闭合费米线的 Berry 相位为 $-\pi$。当 $|\eta|\to1$，某方向 $k_{\mathrm{F}}=\mu/[\hbar v(1-|\eta|)]$ 变大；实际晶体的线性色散仅到波矢截止 $k_c$ 有效，须 $\mu\ll\hbar vk_c(1-|\eta|)$。因此固定 $\mu$ 外推所得发散不能当作真实晶体的无穷态密度。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+两自旋简并的二维抛物电子气位于理想金属栅门上方距离 $d>0$，中间介质绝对介电率为 $\epsilon>0$（单位 $\mathrm{F\,m^{-1}}$）。电子面密度 $n$、质量 $m$，$k_{\mathrm{F}}=\sqrt{2\pi n}$、$v_{\mathrm{F}}=\hbar k_{\mathrm{F}}/m$，$D_0=m/(\pi\hbar^2)$。像电荷给相互作用
+$v_d(q)=e^2(1-\ee^{-2qd})/(2\epsilon q)$。在零温长波极限、频率位于粒子--空穴区上方时，给定
+$\chi_0=D_0[s/\sqrt{s^2-1}-1]$，$s=\omega/(v_{\mathrm{F}}q)>1$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 用随机相位极点条件 $1-v_d\chi_0=0$ 求 $qd\ll1$ 的声速，并证明它位于连续区之外。
+\item 求弱、强栅门耦合极限，说明以 $\chi_0\simeq nq^2/(m\omega^2)$ 近似时何时会失效。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item $v_d\to e^2d/\epsilon$，定义正的无量纲 $F=D_0e^2d/\epsilon$。极点给 $s/\sqrt{s^2-1}=1+1/F$。两边均正，平方后
+\[
+s^2=\frac{(1+F)^2}{1+2F},\qquad
+\omega=cq+o(q),\quad c=v_{\mathrm{F}}\frac{1+F}{\sqrt{1+2F}}.
+\]
+$s^2-1=F^2/(1+2F)>0$，故对任意固定 $F>0$，足够长波时声学模在 $\omega=v_{\mathrm{F}}q$ 之上。
+\item $F\ll1$ 时 $c/v_{\mathrm{F}}=1+F^2/2+O(F^3)$，模式紧贴连续谱边缘；$F\gg1$ 时 $c^2\simeq v_{\mathrm{F}}^2F/2=ne^2d/(m\epsilon)$。高频展开要求 $s\gg1$，只适合后一极限。若把它用于 $F\ll1$，会误给 $c<v_{\mathrm{F}}$，违反其推导条件。还须 $q\ll k_{\mathrm{F}}$ 且 $qd\ll1$。有限 $q$ 的粒子--空穴连续谱上边缘为
+$\omega_{\mathrm{edge}}=v_{\mathrm{F}}q+\hbar q^2/(2m)$，因此需
+\[
+\frac{q}{2k_{\mathrm{F}}}\ll\frac{c}{v_{\mathrm{F}}}-1
+\simeq\frac{F^2}{2}\quad(F\ll1).
+\]
+弱耦合与长波极限须满足 $q/k_{\mathrm{F}}\ll F^2$，不能在固定波矢下把 $F$ 任意降到零。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+各向同性二维费米圆上，弹性标量散射角核为 $w(\theta)=w_0(1+\alpha\cos\theta)$，$w_0>0$、$-1\le\alpha\le1$。非平衡分布写为 $\delta f(\phi)$，碰撞项为
+$\mathcal{I}[\delta f](\phi)=\int_0^{2\pi}\frac{\dd\theta}{2\pi}w(\theta)[\delta f(\phi+\theta)-\delta f(\phi)]$。
+\begin{enumerate}
+\item 求各角谐波 $\ee^{\ii l\phi}$ 的衰减率，$l\in\mathbb{Z}$，处理 $l=0$。
+\item 均匀弱电场沿 $x$，解释为何纵向电导使用 $l=\pm1$ 的寿命而非总出散射寿命，并求二者之比。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 对谐波代入，$\mathcal{I}[\ee^{\ii l\phi}]=-\tau_l^{-1}\ee^{\ii l\phi}$，
+\[
+\tau_l^{-1}=\int\frac{\dd\theta}{2\pi}w(\theta)(1-\ee^{\ii l\theta}).
+\]
+核为偶函数，虚部为零。Fourier 正交性给
+\[
+\tau_0^{-1}=0,\qquad \tau_{\pm1}^{-1}=w_0(1-\alpha/2),\qquad
+\tau_l^{-1}=w_0\quad(|l|\ge2).
+\]
+零谐波不衰减对应粒子数守恒，不可把它赋予有限弛豫时间。
+\item 电场驱动项正比于 $v_x=v_{\mathrm{F}}\cos\phi$，电流也投影到 $\cos\phi$，因此只有 $l=\pm1$ 参与稳态线性电导。总出散射率是 $\tau_q^{-1}=\int w\dd\theta/(2\pi)=w_0$，而
+\[
+\frac{\tau_{\mathrm{tr}}}{\tau_q}=\frac{1}{1-\alpha/2}.
+\]
+前向偏重 $\alpha>0$ 时输运寿命较长；后向偏重 $\alpha<0$ 时较短。粒子数守恒的入散射项正是两种寿命有别的来源。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+某孤立非简并能带的归一化周期态为 $\ket{u_{\mathbf{k}}}$，在一条闭合路径 $C$ 的邻域光滑，定义 $\mathcal{A}=\ii\braket{u}{\nabla_k u}$。准粒子波包的有效作用量为
+\[
+S=\int\!\left[\hbar\mathbf{k}\cdot\dot{\mathbf{r}}+\hbar\mathcal{A}(\mathbf{k})\cdot\dot{\mathbf{k}}-\varepsilon(\mathbf{k})+e\varphi(\mathbf{r})\right]\dd{t}.
+\]
+其中 $t$ 为时间，$\mathbf{r},\mathbf{k}$ 为波包中心位置与波矢，$\varepsilon(\mathbf{k})$ 为带能量，$-e$ 为电子电荷，$e>0$；$\varphi$ 为静电势，无磁场，$\mathbf{E}=-\nabla\varphi$。
+\begin{enumerate}
+\item 证明相位变换 $u\mapsto\ee^{\ii\chi(\mathbf{k})}u$ 只使作用量改变端点项，闭合路径 Berry 相位按 $2\pi$ 定义。
+\item 从作用量变分求半经典运动方程，给出二维 $\Omega_z$ 对横向速度的贡献和电荷符号。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 直接微分得 $\mathcal{A}'=\mathcal{A}-\nabla_k\chi$，所以
+$S'-S=-\hbar\int\dot\chi\dd t=-\hbar[\chi(t_f)-\chi(t_i)]$。固定端点变分不受影响。沿闭合路径，单值相位因子要求 $\chi(t_f)-\chi(t_i)=2\pi n$，因此 $\oint_C\mathcal{A}\cdot\dd\mathbf{k}$ 只改变 $-2\pi n$。
+\item 对 $r_i$ 变分，$\hbar\dot k_i=e\partial_i\varphi=-eE_i$。对 $k_i$ 变分，
+\[
+\hbar\dot r_i=\partial_{k_i}\varepsilon
+-\hbar(\partial_{k_i}\mathcal{A}_j-\partial_{k_j}\mathcal{A}_i)\dot k_j.
+\]
+令 $\boldsymbol{\Omega}=\nabla_k\times\mathcal{A}$，得到 $\dot{\mathbf{r}}=\hbar^{-1}\nabla_k\varepsilon-\dot{\mathbf{k}}\times\boldsymbol{\Omega}$。二维中若 $\mathbf{E}=E_x\hat{\mathbf{x}}$，则 $\dot k_x=-eE_x/\hbar$，反常横向速度为 $\dot r_y=\dot k_x\Omega_z=-eE_x\Omega_z/\hbar$。乘以电子电荷 $-e$ 后，$j_y/E_x=+(e^2/\hbar)\int f\Omega_z\dd^2k/(2\pi)^2$，与 $\sigma_{xy}=-\sigma_{yx}$ 的约定一致。
+\end{enumerate}\end{solution}\end{question}

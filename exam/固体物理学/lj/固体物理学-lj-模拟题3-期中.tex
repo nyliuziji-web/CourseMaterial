@@ -1,0 +1,361 @@
+\heading{固体物理学-lj-模拟题3-期中}
+
+\begin{question}
+晶体为面心立方（FCC）Bravais 点阵，传统立方胞边长为 $a>0$，可取原胞矢量 $\mathbf{a}_1=\tfrac{a}{2}(0,1,1)$ 等循环置换。
+\begin{enumerate}
+\item 从 $\mathbf{a}_i\cdot\mathbf{b}_j=2\pi\delta_{ij}$ 计算三个倒格基矢，并判断倒格子的 Bravais 类型。
+\item 求实空间原胞体积及倒格原胞体积，验证乘积。
+\item 以四个散射因子均为 $f\ne0$ 的原子组成的传统 FCC 立方胞为散射基底，推导常见的衍射结构因子消光规则。
+\item 从 FCC 倒格条件推导传统立方坐标下允许 Bragg 反射的指标奇偶性，解释为何选择了传统胞却仍需使用基元干涉因子。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对循环选取的 FCC 原始基矢，
+\[
+ \mathbf{a}_2\times\mathbf{a}_3=\frac{a^2}{4}(-1,1,1),\qquad
+ \mathbf{a}_1\cdot(\mathbf{a}_2\times\mathbf{a}_3)=\frac{a^3}{4}.
+\]
+用 $\mathbf{b}_i=2\pi(\mathbf{a}_j\times\mathbf{a}_k)/\Omega$，得到
+\[
+ \boxed{\mathbf{b}_1=\frac{2\pi}{a}(-1,1,1)},\quad
+ \boxed{\mathbf{b}_2=\frac{2\pi}{a}(1,-1,1)},\quad
+ \boxed{\mathbf{b}_3=\frac{2\pi}{a}(1,1,-1)}.
+\]
+它们是惯用立方边长 $4\pi/a$ 的 BCC 原始矢量，所以倒格子为 BCC。
+\item 正格原胞体积 $\Omega=a^3/4$。倒格整数矩阵的行列式为 $4$，故
+\[
+ \boxed{\Omega^*=4(2\pi/a)^3},\qquad
+ \boxed{\Omega\Omega^*=(2\pi)^3}.
+\]
+
+\item 立方惯用胞的四个位置为 $\mathbf{0}$、$a(0,1,1)/2$、$a(1,0,1)/2$、$a(1,1,0)/2$，因此
+\[
+ F_{HKL}=f[1+(-1)^{K+L}+(-1)^{H+L}+(-1)^{H+K}].
+\]
+当 $H,K,L$ 同为奇数或同为偶数时三项均为 $+1$，$F=4f$；混合奇偶时一项正、两项负，$F=0$。所以
+\[
+ \boxed{F_{HKL}=\begin{cases}4f,&H,K,L\text{ 同奇偶},\\0,&\text{其余}.\end{cases}}
+\]
+允许反射的结构因子强度为 $16|f|^2$。
+\item 任一真实倒格矢可写成
+\[
+ \mathbf{G}=h\mathbf{b}_1+k\mathbf{b}_2+l\mathbf{b}_3
+ =\frac{2\pi}{a}(-h+k+l,h-k+l,h+k-l).
+\]
+所以其立方坐标 $(H,K,L)$ 同奇偶。反过来
+\[
+ h=(K+L)/2,\qquad k=(H+L)/2,\qquad l=(H+K)/2,
+\]
+同奇偶恰保证三者均为整数，证明条件充分必要。
+
+使用立方惯用胞时，所取的直接平移子格较稀，其倒空间简单立方候选网格\textbf{较密}，包含一些不是真实 FCC 倒格矢的混合奇偶点；四中心干涉恰把它们消掉。若改用真正 FCC 原胞，则每胞只有一个相同原子，基元因子为 $f$，真实倒格矢已自动满足同奇偶条件。两种选胞方式的“胞数乘每胞振幅”相同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无自旋电子在二维方格子上以 $t>0$ 的最近邻跃迁运动。选择 Peierls 规范：沿 $x$ 方向跃迁为 $-t$，
+沿 $y$ 方向从坐标 $(n,m)$ 出发的跃迁为 $-t(-1)^n$（反向跃迁为厄米共轭），格距 $a>0$。这意味着每个方形回路的跃迁相位积为 $-1$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 说明回路的规范不变量及为何在此规范下可将两个相邻 $x$ 列选为最小磁原胞。
+\item 在偶数列 $A$、奇数列 $B$ 的磁 Bloch 基下求两条能带。
+\item 找出带接触点及其低能色散，解释普通零磁通最近邻方格能带的有效质量近似为何不能直接套用。
+\item 在半填充附近求单位面积、无自旋态密度的低能首项，并推导固定半填充下电子热容的低温幂律与系数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 回路两条纵向键位于相邻列，Peierls 相位积为
+\[
+ (-1)^n(-1)^{n+1}=-1.
+\]
+局域轨道相位重定义在闭合回路上逐项抵消，所以该积规范不变，表示 $\Phi/\Phi_0=1/2\pmod1$，$\Phi_0=h/e$。相位的符号随回路方向、电荷约定改变，但这里 $\ee^{\pm\ii\pi}$ 均为 $-1$。
+
+在格点振幅表示中，单粒子方程含
+\[
+ (H\psi)_{n,m}=-t[\psi_{n+1,m}+\psi_{n-1,m}
+       +(-1)^n(\psi_{n,m+1}+\psi_{n,m-1})].
+\]
+定义 $(T_x\psi)_{n,m}=(-1)^m\psi_{n-1,m}$、
+$(T_y\psi)_{n,m}=\psi_{n,m-1}$。代入上式可逐项验证它们都与 $H$ 对易，其中 $T_x$ 的补偿相位抵消了相邻列纵向键的变号。然而
+\[
+ (T_xT_y\psi)_{n,m}=(-1)^m\psi_{n-1,m-1},\qquad
+ (T_yT_x\psi)_{n,m}=(-1)^{m-1}\psi_{n-1,m-1}.
+\]
+因此 $T_xT_y=-T_yT_x$，不能同时对角化；选择 $T_x^2,T_y$ 即可取相邻两列为磁原胞，面积 $2a^2$。本规范的磁 BZ 为
+\[
+ -\frac{\pi}{2a}\le k_x<\frac{\pi}{2a},\qquad
+ -\frac{\pi}{a}\le k_y<\frac{\pi}{a}.
+\]
+若总格点数为 $N$，每条磁能带含 $N/2$ 个态，两带合计 $N$。
+\item 把 $n=2l$、$n=2l+1$ 分别记为 $A_{l,m},B_{l,m}$，取
+\[
+ \psi_{2l,m}=A\ee^{\ii(2lak_x+mak_y)},\qquad
+ \psi_{2l+1,m}=B\ee^{\ii(2lak_x+mak_y)}.
+\]
+偶列与两条纵向键相耦合给 $-2t\cos k_ya$，奇列因键符号相反给 $+2t\cos k_ya$；偶列的左右近邻分别为本胞与左胞的 $B$，给 $-t(1+\ee^{-2\ii k_xa})$。因此在此胞坐标基下，
+\[
+ H=\begin{pmatrix}
+ -2t\cos k_ya&-t(1+\ee^{-2\ii k_xa})\\
+ -t(1+\ee^{2\ii k_xa})&2t\cos k_ya
+ \end{pmatrix}.
+\]
+取 $U=\diag(1,\ee^{\ii k_xa})$，作 $H^{\prime}=U^\dagger HU$；因为 $1+\ee^{-2\ii k_xa}=2\ee^{-\ii k_xa}\cos k_xa$，非对角元变成实数。以 $\sigma_{x,z}$ 表示变换后偶列、奇列基中的 $2\times2$ Pauli 矩阵，得到等价形式
+\[
+ H'=-2t(\cos k_xa\,\sigma_x+\cos k_ya\,\sigma_z).
+\]
+因两个 Pauli 矩阵反对易，
+\[
+ \boxed{E_\pm=\pm2t\sqrt{\cos^2k_xa+\cos^2k_ya}}.
+\]
+这个实数规范在磁 BZ 边界可通过子格规范变换衔接，能谱仍周期。
+\item 带接触要求 $\cos k_xa=\cos k_ya=0$。$k_x=\pm\pi/(2a)$ 为同一对边界，故有\textbf{两个不等价}接触点
+\[
+ \boxed{\mathbf{k}_D=(-\pi/(2a),\,\pm\pi/(2a))}.
+\]
+在 $\mathbf{k}=\mathbf{k}_D+\mathbf{q}$ 附近，
+\[
+ \boxed{E_\pm\simeq\pm2ta|\mathbf{q}|},\qquad v_D=2ta/\hbar.
+\]
+接触点的锥形色散不可微，不能作带底的二次展开，故半填充低能激发不能使用零磁通 $\Gamma$ 带底的标量有效质量。
+\item 磁布里渊区有两个不等价 Dirac 点，每谷单带圆内态数为 $k^2/(4\pi)$。令 $\alpha=2ta=\hbar v_D$，则低能总态密度 $D(E)\simeq|E|/(\pi\alpha^2)$。粒子--空穴对称使半填充化学势为零，电子与空穴热激发均贡献能量，故
+\[
+\frac{U_T}{A}\simeq\frac{2}{\pi\alpha^2}\int_0^\infty\frac{E^2\dd E}{\ee^{E/(\kB T)}+1}
+=\frac{3\zeta(3)}{\pi\alpha^2}(\kB T)^3,
+\quad \frac{C_V}{A}\simeq\frac{9\zeta(3)\kB^3}{\pi\alpha^2}T^2.
+\]
+其中 $\zeta(3)=\sum_{r\ge1}r^{-3}$；Fermi 积分由交错指数级数得 $\int_0^\infty x^2/(\ee^x+1)\dd x=3\zeta(3)/2$。需 $\kB T\ll t$，使锥近似覆盖主要热激发。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一晶体的 Born--von Karman 周期边界为 $\mathbf{R}+N_i\mathbf{a}_i\equiv\mathbf{R}$，$N_i$ 为正整数。
+\begin{enumerate}
+\item 从平移本征值推导允许的 $\mathbf{k}$ 点数。
+\item 说明若每原胞一个轨道并计入自旋，单一能带至多容纳多少电子。
+\item 把周期边界推广为 $\psi(\mathbf{r}+N_i\mathbf{a}_i)=\ee^{\ii\theta_i}\psi(\mathbf{r})$，$\theta_i\in\mathbb{R}$。求波矢网格并证明改变扭转角不改总态数。
+\item 若以含 $r$ 个原始胞的周期超胞重新描述同一晶体，$r$ 为整除 $N$ 的正整数，说明波矢数、带数和总容量分别怎样变化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 采用主动平移 $(T_{\mathbf{a}_i}\psi)(\mathbf{r})=\psi(\mathbf{r}-\mathbf{a}_i)$，Bloch 态的平移本征值为 $\ee^{-\ii\mathbf{k}\cdot\mathbf{a}_i}$；周期边界要求
+\[
+ \ee^{-\ii N_i\mathbf{k}\cdot\mathbf{a}_i}=1,
+ \qquad\mathbf{k}\cdot\mathbf{a}_i=2\pi n_i/N_i.
+\]
+故
+\[
+ \boxed{\mathbf{k}=\sum_i\frac{n_i}{N_i}\mathbf{b}_i},\qquad
+ n_i=0,\ldots,N_i-1.
+\]
+每个 $n_i$ 按模 $N_i$ 计数，得到 $\boxed{N=N_1N_2N_3}$ 个不等价波矢，每态倒空间体积为 $(2\pi)^3/V$。
+\item 每原胞一个轨道给每个 $\mathbf{k}$ 一个空间态，计两种自旋后总单粒子态数为 $\boxed{2N}$，Pauli 原理允许至多 $2N$ 个电子。无自旋劈裂时通常称为一条双自旋能带；若分裂成两条自旋分支，每支各有 $N$ 个态，合计容量仍为 $2N$。
+\item Bloch 相位要求 $N_i\mathbf{k}\cdot\mathbf{a}_i=2\pi n_i+\theta_i$，故 $\mathbf{k}=\sum_i(n_i+\theta_i/(2\pi))\mathbf{b}_i/N_i$。网格整体平移，但每方向仍只有 $N_i$ 个模等价指标，总数仍为 $N$。$\theta_i$ 增加 $2\pi$ 只把该方向整数标签循环重排，不创造新态。
+\item 超胞倒格原胞体积缩为原来的 $1/r$，有限样品只含 $N/r$ 个超胞，故每条折叠带有 $N/r$ 个波矢。原每胞一个空间轨道变为超胞内 $r$ 个轨道，形成 $r$ 条折叠带；计双自旋，总容量为 $2r(N/r)=2N$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{15\baselineskip}
+\begin{question}
+二维自由电子气面积为 $A>0$，有 $N\gg1$ 个质量为 $m>0$ 的电子，采用周期边界与连续态近似，电子自旋简并为 $g_s=2$，无磁场且温度 $T=0$。
+\begin{enumerate}
+\item 由 $k$ 空间态计数求单位面积态密度 $D(E)$、Fermi 波数和 Fermi 能量。
+\item 求总能量与压强 $P=-\partial U/\partial A|_N$，说明此二维压强与能量密度的关系。
+\item 若引入 $m_x,m_y>0$ 的椭圆色散 $E=\hbar^2k_x^2/(2m_x)+\hbar^2k_y^2/(2m_y)$，求态密度如何改变。
+\item 回到质量为 $m$ 的各向同性情形，求零温等温可压缩率。假设已建立局域平衡，并忽略长程 Coulomb 场，求压力引起的长波密度波速度，与 $v_{\mathrm{F}}$ 比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $n=N/A$，正能量内累计态数为
+\[
+ \mathcal{N}(E)=\frac{2A}{(2\pi)^2}\pi k(E)^2
+ =\frac{AmE}{\pi\hbar^2}.
+\]
+因此\textbf{单位面积}态密度、费米波数与费米能为
+\[
+ \boxed{D(E)=\frac{1}{A}\frac{\dd\mathcal{N}}{\dd E}
+ =\frac{m}{\pi\hbar^2}\Theta(E)},\qquad
+ \boxed{k_{\mathrm{F}}=\sqrt{2\pi n}},\qquad
+ \boxed{E_{\mathrm{F}}=\frac{\pi\hbar^2n}{m}}.
+\]
+\item
+\[
+ U=A\int_0^{E_{\mathrm{F}}}ED(E)\dd E
+ =\frac{1}{2}NE_{\mathrm{F}}=\frac{\pi\hbar^2N^2}{2mA}.
+\]
+在固定 $N$ 下求导，
+\[
+ \boxed{P=-\left(\frac{\partial U}{\partial A}\right)_N
+ =\frac{\pi\hbar^2N^2}{2mA^2}=\frac{U}{A}}.
+\]
+这是二维压强，单位为能量每面积，等于基态能量面密度。
+\item 椭圆面积为
+\[
+ \pi\frac{\sqrt{2m_xE}}{\hbar}\frac{\sqrt{2m_yE}}{\hbar}
+ =\frac{2\pi E\sqrt{m_xm_y}}{\hbar^2}.
+\]
+乘以 $2A/(2\pi)^2$ 后对 $E$ 求导并除以 $A$，得到
+\[
+ \boxed{D(E)=\frac{\sqrt{m_xm_y}}{\pi\hbar^2}\Theta(E)}.
+\]
+因此质量替换为几何平均 $\sqrt{m_xm_y}$，仍为常数态密度。
+\item 由 $P=\pi\hbar^2n^2/(2m)$，可压缩率为 $\kappa_T=(1/n)(\partial n/\partial P)=m/(\pi\hbar^2n^2)=1/(nE_{\mathrm{F}})$。线性连续性与 Euler 方程分别为 $\partial_t\delta n+n\nabla\cdot\mathbf{v}=0$、$mn\partial_t\mathbf{v}=-\nabla\delta P$，合并给 $c^2=(1/m)\partial P/\partial n=E_{\mathrm{F}}/m=v_{\mathrm{F}}^2/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+\begin{enumerate}
+\item 一维周期弹性链仅作纵向振动，原子质量为 $m>0$、格距为 $a>0$。允许次近邻劲度系数 $K_2$ 和最近邻劲度系数 $K_1$，二者均为正。推导完整声学色散及长波声速，并讨论仅凭长波声速能否唯一反演 $K_1,K_2$。
+\item 求色散在 $0<ka<\pi$ 中的驻点条件，完整区分 $K_2\le K_1/4$ 与 $K_2>K_1/4$ 时最大频率的位置。
+\item 不先求态密度的分段表达式，计算全带频率平方平均 $\langle\omega^2\rangle$，并说明它怎样提供独立于声速的谱信息。
+\item 若测得 $A=v_s^2/a^2$ 与 $B=\langle\omega^2\rangle$，反演 $K_1,K_2$ 并给出满足题设两正刚度所需的不等式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对格点 $n$，运动方程为
+\[
+ m\ddot u_n=K_1(u_{n+1}+u_{n-1}-2u_n)
+ +K_2(u_{n+2}+u_{n-2}-2u_n).
+\]
+代入 $u_n\propto\ee^{\ii(kna-\omega t)}$，得到完整正频色散
+\[
+ \boxed{\omega(k)=2\sqrt{\frac{K_1\sin^2(ka/2)+K_2\sin^2(ka)}{m}}}.
+\]
+$K_1,K_2>0$ 保证 $\omega^2\ge0$。长波展开为
+\[
+ \omega^2=\frac{a^2}{m}(K_1+4K_2)k^2+O(k^4),\qquad
+ \boxed{v_s=a\sqrt{\frac{K_1+4K_2}{m}}}.
+\]
+一次声速测量只确定 $K_1+4K_2$，不能唯一确定两个参数。
+\item 对频率平方求导，$\partial_{ka}\omega^2=(2/m)\sin(ka)[K_1+4K_2\cos(ka)]$。若 $K_2\le K_1/4$，区间内单调上升，最大值在区边，$\omega_{\max}^2=4K_1/m$。若 $K_2>K_1/4$，在 $\cos(ka)=-K_1/(4K_2)$ 出现内部极大，值为 $\omega_{\max}^2=(2K_1+4K_2+K_1^2/(4K_2))/m$；区边此时转为局部极小。两分支在阈值连续。
+\item 每波矢占相同态数，故 $\langle\omega^2\rangle=(a/(2\pi))\int_{-\pi/a}^{\pi/a}\omega(k)^2\dd k$。两个正弦平方在整周期内都平均为 $1/2$，于是 $\langle\omega^2\rangle=2(K_1+K_2)/m$。声速测量只给 $K_1+4K_2$，二阶谱矩给另一线性组合，与只在 $k=0$ 作测量不同。
+\item 联立 $mA=K_1+4K_2$、$mB/2=K_1+K_2$，得 $K_2=m(A-B/2)/3$、$K_1=m(2B-A)/3$。正刚度要求 $B/2<A<2B$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+仅含纵向振动的一维单原子谐链的质量为 $m>0$、格距为 $a>0$、最近邻劲度系数为 $K>0$。声子群速度定义为 $v_g=\dd{\omega}/\dd{k}$。
+\begin{enumerate}
+\item 证明群速度与相速度一般不同。
+\item 用单原子最近邻链在区中心和区边界作具体比较，解释声子波包的传播速度应由哪个决定。
+\item 取每格点局域能量 $\mathcal{E}_n=m\dot u_n^2/2+K[(u_n-u_{n-1})^2+(u_{n+1}-u_n)^2]/4$。导出键能流并验证实行波的平均能流等于平均能量线密度乘群速度。
+\item 初始无啁啾的最小不确定 Gaussian 波包中心为 $0<k_0<\pi/a$，初始位置概率的均方根宽度为 $s_x$，且 $s_x\gg a$。保留 $\omega(k)$ 到二阶，求其中心运动及宽度随时间的变化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 相速度为 $v_p=\omega/k$（$k\ne0$），群速度为 $v_g=\dd\omega/\dd k$，故
+\[
+ \boxed{v_g=v_p+k\frac{\dd v_p}{\dd k}}.
+\]
+若在一段波矢范围内 $v_p$ 随 $k$ 改变，两者一般不同；线性色散使它们在该范围相同。
+\item 对单原子最近邻链，在 $0<k<\pi/a$，
+\[
+ \omega=2\sqrt{K/m}\sin(ka/2),\quad
+ v_g=a\sqrt{K/m}\cos(ka/2),\quad
+ v_p=\frac{2\sqrt{K/m}}{k}\sin(ka/2).
+\]
+从正侧取 $k\to0$，两者都趋于 $a\sqrt{K/m}$；在 $k=\pi/a$，
+\[
+ \boxed{v_g=0},\qquad
+ \boxed{v_p=\frac{2a}{\pi}\sqrt{K/m}}.
+\]
+反向波矢的速度相应反号。正频支在 $k=0$ 呈 $|k|$ 尖点，严格的双侧导数不唯一，应区分传播方向。
+
+窄波包叠加 $k\pm\delta k$ 后，其包络因子为
+$\cos[\delta k\,x-\delta\omega\,t]$，因而包络以 $\delta\omega/\delta k\to v_g$ 移动。区边模式相邻格点反相，平均能量输运为零；有限的 $\omega/k$ 并不表示波包仍以该速度传播。
+\item 对局域能量求时间导数并代入运动方程，整理为 $\dot{\mathcal{E}}_n=J_{n-1,n}-J_{n,n+1}$，其中 $J_{n,n+1}=-K(\dot u_n+\dot u_{n+1})(u_{n+1}-u_n)/2$。对 $u_n=A\cos(kna-\omega t)$ 作一周期平均，得 $\bar J=K\omega A^2\sin(ka)/2$、$\bar{\mathcal{E}}/a=m\omega^2A^2/(2a)$。由 $v_g=aK\sin(ka)/(m\omega)$，恰有 $\bar J=(\bar{\mathcal{E}}/a)v_g$；区边能流随 $\sin ka$ 归零。
+\item 写 $\omega(k)=\omega_0+v_g(k_0)\delta k+\omega''(k_0)\delta k^2/2$。最小不确定 Gaussian 的波矢方差为 $1/(4s_x^2)$，Fourier 积分给中心 $x_c(t)=x_c(0)+v_g(k_0)t$，宽度
+\[
+s_x(t)^2=s_x^2+\frac{[\omega''(k_0)t]^2}{4s_x^2},\qquad
+\omega''(k_0)=-\frac{a^2}{4}\omega(k_0).
+\]
+二阶曲率造成展宽而不改变中心的领先群速度。需波包谱宽远离区端并使被略去的三阶相位在所讨论时间内仍小。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无限长单原子链每个原子质量为 $m>0$，最近邻弹簧常数 $K>0$，格距 $a>0$，假设只有纵向声子。
+\begin{enumerate}
+\item 求色散 $\omega(k)$，给出一个布里渊区内最大频率 $\omega_{\max}$。
+\item 在热力学极限计算每原子的声子态密度 $g(\omega)/N$，并检查归一化。
+\item 分析带边态密度奇异的原因，区别相速度与群速度。
+\item 利用已归一化态密度求每原子的零点能，并求高温定容热容的第一个量子修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由运动方程
+$ m\ddot u_n=K(u_{n+1}+u_{n-1}-2u_n)$，行波代入得
+\[
+ \boxed{\omega(k)=2\sqrt{K/m}|\sin(ka/2)|},\qquad
+ \boxed{\omega_{\max}=2\sqrt{K/m}}.
+\]
+最大值在一个 BZ 的区界达到。
+\item 对长度 $L=Na$ 的周期链，$k$ 态密度为 $L/(2\pi)$。$0<\omega<\omega_{\max}$ 对应两个波矢根，因此总态密度为
+\[
+ g(\omega)=\frac{L}{\pi}\left|\frac{\dd k}{\dd\omega}\right|,
+ \qquad
+ |v_g|=\frac{a\omega_{\max}}{2}
+ \sqrt{1-(\omega/\omega_{\max})^2}.
+\]
+所以
+\[
+ \boxed{\frac{g(\omega)}{N}=
+ \frac{2}{\pi\omega_{\max}\sqrt{1-(\omega/\omega_{\max})^2}}},
+\]
+带外为零。换元 $x=\omega/\omega_{\max}$，
+\[
+ \int_0^{\omega_{\max}}\frac{g(\omega)}{N}\dd\omega
+ =\frac{2}{\pi}\int_0^1\frac{\dd x}{\sqrt{1-x^2}}=1,
+\]
+符合每原子一个纵向自由度。
+\item 在区界令 $k=\pi/a+q$，
+\[
+ \omega_{\max}-\omega\simeq\frac{\omega_{\max}a^2q^2}{8}.
+\]
+因此 $g(\omega)\propto(\omega_{\max}-\omega)^{-1/2}$，是群速度趋零产生的可积一维 van Hove 奇异性。
+
+态密度由 $1/|v_g|$ 控制，而相速度 $v_p=\omega/k$ 在区边仍为 $2a\sqrt{K/m}/\pi$。它们分别描述波包传播和相位变化，不能互换。
+\item 频率一阶矩为 $\int_0^{\omega_{\max}}\omega[g(\omega)/N]\dd\omega=2\omega_{\max}/\pi$，故 $U_{\mathrm{zp}}/N=\hbar\omega_{\max}/\pi$。二阶矩为 $\omega_{\max}^2/2$。单振子热容展开为 $\kB [1-(\hbar\omega/(\kB T))^2/12+O((\hbar\omega/(\kB T))^4)]$，积分得
+\[
+\frac{C_V}{N}=\kB \left[1-\frac{1}{24}\left(\frac{\hbar\omega_{\max}}{\kB T}\right)^2+O\left((\hbar\omega_{\max}/(\kB T))^4\right)\right].
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无限一维弹性层状介质每周期由两层组成，厚度为 $d_1,d_2>0$、周期 $a=d_1+d_2$，体质量密度为 $\rho_1,\rho_2>0$，纵向模量为 $C_1,C_2>0$。界面理想粘接，位移与法向应力连续。各层满足 $\rho_j\partial_t^2u=C_j\partial_x^2u$，截面积相同且无损耗。定义 $c_j=\sqrt{C_j/\rho_j}$、声阻抗 $Z_j=\rho_jc_j$。
+\begin{enumerate}
+\item 取时间因子 $\ee^{-\ii\omega t}$，以位移、应力为二分量状态推导单层转移矩阵并检查行列式。
+\item 由一周期矩阵的本征值推导 Bloch 色散，给出传播带与禁带的判据，并求长波有效声速。
+\item 当 $d_1/c_1=d_2/c_2=\tau_0$ 时，求第一禁带的两边界及中心频率，讨论 $Z_1=Z_2$ 和阻抗反差增大时的变化。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 以 $\Psi=(u,S)^{\mathsf T}$、$S=C_j\partial_xu$ 表示状态。层内波数 $k_j=\omega/c_j$，由 $u''+k_j^2u=0$，得到
+\[
+\Psi(x+d_j)=P_j\Psi(x),\quad
+P_j=\begin{pmatrix}\cos\theta_j&\sin\theta_j/(\omega Z_j)\\-\omega Z_j\sin\theta_j&\cos\theta_j\end{pmatrix},\quad
+\theta_j=\omega d_j/c_j.
+\]
+两对角乘积减非对角乘积为一，故 $\det P_j=1$；$\omega\to0$ 时分式按连续极限理解。
+\item 周期矩阵为 $P_2P_1$，本征值为 $\ee^{\pm\ii qa}$，行列式为一。取迹的一半得
+\[
+\cos qa=\cos\theta_1\cos\theta_2-\frac{1}{2}\left(\frac{Z_1}{Z_2}+\frac{Z_2}{Z_1}\right)\sin\theta_1\sin\theta_2\equiv F(\omega).
+\]
+$|F|\le1$ 时存在实 Bloch 波矢，$|F|>1$ 时波矢含虚部。低频展开两边到二阶，得到
+\[
+c_{\mathrm{eff}}=\frac{a}{\sqrt{(\rho_1d_1+\rho_2d_2)(d_1/C_1+d_2/C_2)}}.
+\]
+它等于串联静态有效模量 $a/(d_1/C_1+d_2/C_2)$ 除平均密度 $(\rho_1d_1+\rho_2d_2)/a$ 后的平方根。
+\item 定义 $r=Z_1/Z_2>0$、$A=(r+r^{-1})/2\ge1$、$\theta=\omega\tau_0$，则 $F=1-(1+A)\sin^2\theta$。第一禁带由 $F<-1$ 给出，边界为
+\[
+\omega_-\tau_0=\arcsin\frac{2\sqrt r}{1+r},\qquad
+\omega_+\tau_0=\pi-\arcsin\frac{2\sqrt r}{1+r}.
+\]
+中心为 $\pi/(2\tau_0)$。$r=1$ 时两边界合并且无禁带，即使两层速度不同也没有界面阻抗反射；$r$ 偏离一越多，边界间隔越大。
+\end{enumerate}\end{solution}\end{question}

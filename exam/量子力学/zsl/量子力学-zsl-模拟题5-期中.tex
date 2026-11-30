@@ -1,0 +1,191 @@
+\heading{量子力学-zsl-模拟题5-期中}
+
+\begin{question}
+一维粒子质量 $m>0$，$H(t)=p^2/(2m)-F(t)x$，$F(t)$ 为给定连续实外力，$p=-\ii\hbar\partial_x$。初态 $\psi_0\in L^2(\mathbb{R})$ 归一；讨论均值与方差时，假定其位置、动量二阶矩均有限，协方差按弱二次型定义。令 $\psi_f(x,t)$ 为同一初态的自由演化。
+\begin{enumerate}
+\item 用形如 $\psi(x,t)=\exp\{\ii[A(t)x+B(t)]/\hbar\}\psi_f(x-C(t),t)$ 的形式求精确解，规定 $A(0)=B(0)=C(0)=0$。
+\item 求位置、动量均值及方差的时间演化，允许初态有非零对称协方差。
+\item 当 $F(t)=F_0$ 为常数时，推导传播子 $K(x,t;x',0)$，完整保留含 $F_0^2$ 的相位。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将所设形式代入薛定谔方程，比较 $x\psi_f$、$\partial_x\psi_f$、$\psi_f$ 的系数，得到
+$\dot A=F,\dot C=A/m,\dot B=-A^2/(2m)$。故
+\[
+ A(t)=\int_0^tF(s)\dd s,\quad
+ C(t)=\frac{1}{m}\int_0^t(t-s)F(s)\dd s,\quad
+ B(t)=-\frac{1}{2m}\int_0^tA(s)^2\dd s.
+\]
+乘法相位及平移保范，故该解对任意归一初态成立。
+\item 记初始均值为 $x_0,p_0$，方差为 $\sigma_x^2,\sigma_p^2$，协方差为
+$C_{xp}=\Re\langle(x-x_0)\psi_0,(p-p_0)\psi_0\rangle$。
+由精确算符解 $p(t)=p(0)+A(t)$、$x(t)=x(0)+p(0)t/m+C(t)$，
+\[
+ \langle p\rangle=p_0+A,\quad \langle x\rangle=x_0+p_0t/m+C,\quad
+ \Var p=\sigma_p^2,\quad
+ \Var x=\sigma_x^2+2tC_{xp}/m+t^2\sigma_p^2/m^2.
+\]
+均匀力只平移相空间中心，不改变相对于自由演化的涨落。
+\item $A=F_0t,C=F_0t^2/(2m),B=-F_0^2t^3/(6m)$。自由传播子为
+$K_f=\sqrt{m/(2\pi\ii\hbar t)}\exp[\ii m(x-x')^2/(2\hbar t)]$，$t>0$。
+将 $x$ 换成 $x-C$ 并乘上述相位，展开平方得到
+\[
+ K=\sqrt{\frac{m}{2\pi\ii\hbar t}}
+ \exp\left\{\frac{\ii}{\hbar}\left[
+ \frac{m(x-x')^2}{2t}+\frac{F_0t}{2}(x+x')-\frac{F_0^2t^3}{24m}\right]\right\}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+谐振子满足 $[a,a^\dagger]=1$，归一化相干态 $a\ket{\alpha}=\alpha\ket{\alpha}$ 的数态展开为
+\[\ket{\alpha}=\ee^{-|\alpha|^2/2}\sum_{n\ge0}\frac{\alpha^n}{\sqrt{n!}}\ket{n}.\]考虑一次加粒子后归一化的状态 $\ket{\Psi}=C a^\dagger\ket{\alpha}$，取 $C>0$。
+\begin{enumerate}
+\item 求 $C$ 与全部数态概率，说明真空概率。
+\item 计算粒子数 $N=a^\dagger a$ 的均值和方差，并判定其与同均值 Poisson 分布的涨落大小。
+\item 求 $|\braket{\alpha}{\Psi}|^2$，讨论 $\alpha=0$ 和 $|\alpha|\to\infty$ 两个极限，说明平均粒子数为何不总只增加一。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $r=|\alpha|^2$。由 $aa^\dagger=N+1$，$C=(r+1)^{-1/2}$。
+$P_0=0$；对 $n\ge1$，
+\[
+ P_n=\frac{\ee^{-r}}{r+1}\frac{n r^{n-1}}{(n-1)!}.
+\]
+\item 在均值为 $r$ 的 Poisson 随机变量 $K$ 下，$\langle N^j\rangle=\mathbb{E}[(K+1)^{j+1}]/(r+1)$。
+由生成函数 $\exp[r(z-1)]$ 求导，$\mathbb{E} K^2=r^2+r$、$\mathbb{E} K^3=r^3+3r^2+r$，因此
+\[
+ \langle N\rangle=\frac{r^2+3r+1}{r+1},\quad
+ \Var N=\frac{r(r^2+2r+2)}{(r+1)^2},\quad
+ \Var N-\langle N\rangle=-\frac{2r^2+2r+1}{(r+1)^2}<0.
+\]
+它的粒子数涨落严格小于同均值 Poisson 分布。
+\item $\mel{\alpha}{a^\dagger}{\alpha}=\alpha^*$，故保真度为 $r/(r+1)$。
+$r=0$ 时得到纯 $\ket{1}$，与真空正交；$r\to\infty$ 时保真度趋一。
+平均粒子数增量为 $2-1/(r+1)$；加粒子操作将初始第 $n$ 项的概率额外乘以 $n+1$ 再归一化，因此增量不总为一。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维全轴波函数为 $\psi(x)=A\ee^{-a|x|}$，$a>0$ 为倒长度，$A>0$。粒子质量为 $m>0$，动量变换为
+$\widetilde\psi(p)=(2\pi\hbar)^{-1/2}\int\ee^{-\ii px/\hbar}\psi(x)\dd x$。
+\begin{enumerate}
+\item 求归一化系数、动量波函数和 $\Delta x\Delta p$。
+\item 判断 $\langle p^4\rangle$ 是否有限；解释波函数在原点的尖点与动量分布尾部的对应。
+\item 找出使此态为束缚基态的点势 $V=-g\delta(x)$，$g>0$，求总能量，并核对动能与势能之和。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $2A^2\int_0^\infty\ee^{-2ax}\dd x=1$，故 $A=\sqrt a$。
+左右半轴的指数积分相加得到
+\[
+ \widetilde\psi(p)=\sqrt{\frac{2a^3}{\pi\hbar}}\frac{1}{a^2+(p/\hbar)^2}.
+\]
+实偶态给零均值。由指数矩积分，$\langle x^2\rangle=1/(2a^2)$；
+动量二阶矩可由二次型 $\hbar^2\int|\psi'|^2\dd x=\hbar^2a^2$ 得到。
+因此 $\Delta x\Delta p=\hbar/\sqrt2>\hbar/2$。
+\item $|\widetilde\psi|^2$ 随 $|p|^{-4}$ 衰减，故 $p^4|\widetilde\psi|^2$ 趋于非零常数，四阶矩发散。
+$\psi'$ 在原点跳变，分布二阶导数含 $-2a\psi(0)\delta(x)$；故 $\psi$ 不在自由动能的算符域内，但属于其二次型域。
+\item 点势要求 $\psi'(0^+)-\psi'(0^-)=-2mg\psi(0)/\hbar^2$，左边为 $-2a\psi(0)$，所以 $g=\hbar^2a/m$。
+在 $x\ne0$ 的方程给
+$E=-\hbar^2a^2/(2m)$。二次型动能为 $T=\hbar^2a^2/(2m)$，势能为
+$V=-g|\psi(0)|^2=-\hbar^2a^2/m$，相加正好为 $E$。
+束缚方程 $a=mg/\hbar^2$ 只有一个正根，故此态为唯一束缚态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$、波数 $k>0$ 的粒子散射于有限的 $N$ 个等强点势
+$V(x)=g\sum_{n=0}^{N-1}\delta(x-na)$，$g>0$、$a>0$，$[g]=\mathrm{J\,m}$。
+每段自由区写作 $A\ee^{\ii kx}+B\ee^{-\ii kx}$，定义 $\zeta=mg/(\hbar^2k)$。
+\begin{enumerate}
+\item 从跃变条件构造单点转移矩阵，再构造一段长度 $a$ 的单元矩阵 $M$，求行列式和半迹 $\chi$。
+\item 用 Cayley--Hamilton 关系推导 $N$ 个点势的透射概率，并给出所用多项式的递推定义。
+\item 对 $N=3$ 给出全部完全透射条件；对 $|\chi|>1$ 说明大 $N$ 的衰减规律。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以下列向量采用在每个点势处重新取坐标原点的局部振幅，与题给全局系数只差单位模相位。由连续性和导数跃变解得该点右侧与左侧局部振幅关系
+\[
+ \binom{A_+}{B_+}=D\binom{A_-}{B_-},\quad
+ D=\begin{pmatrix}1-\ii\zeta&-\ii\zeta\\\ii\zeta&1+\ii\zeta\end{pmatrix}.
+\]
+从一个点移到下一个点的局部原点变换给自由传播矩阵 $P=\diag(\ee^{\ii ka},\ee^{-\ii ka})$，令 $M=PD$。
+$\det M=1$，$\chi=\Tr M/2=\cos ka+\zeta\sin ka$。
+在最后点势之后附加一段自由传播只改变透射相位，不改变概率，所以可用 $M^N$。
+\item 定义 $U_0=1,U_1=2\chi$、$U_n=2\chi U_{n-1}-U_{n-2}$，以及 $U_{-1}=0$。
+由 $M^2-2\chi M+I_2=0$ 归纳得
+$M^N=U_{N-1}M-U_{N-2}I_2$。
+通量 $|A|^2-|B|^2$ 守恒给 $|M_{22}^{(N)}|^2=1+|M_{21}^{(N)}|^2$；左入射右侧无反向波时 $t=1/M_{22}^{(N)}$。因此
+\[
+ T_N=\frac{1}{1+\zeta^2U_{N-1}(\chi)^2}.
+\]
+\item $N=3$ 时 $U_2=4\chi^2-1$。由于 $g>0,k$ 有限，$T_3=1$ 当且仅当
+$\cos ka+\zeta\sin ka=\pm1/2$。
+若 $|\chi|=\cosh\eta>1$，递推解给
+$|U_{N-1}|=\sinh(N\eta)/\sinh\eta$，故
+$T_N\sim4\sinh^2\eta\,\ee^{-2N\eta}/\zeta^2$。
+在边界 $|\chi|=1$ 时应取极限 $|U_{N-1}|=N$，衰减为代数而非指数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设全轴粒子质量为 $m>0$，给定无节点实函数 $\psi_0(x)=N\exp(-a x^4)$，$a>0$ 的单位为长度的 $-4$ 次方。构造一个实势能，使其成为能量恰为零的归一化基态。
+\begin{enumerate}
+\item 求 $N$ 和所需的势能 $V(x)$。
+\item 以因子分解证明零能态是基态，并求势能的极小位置及深度。
+\item 求 $\langle x^2\rangle$，说明势能为双阱时基态密度仍可在中心取最大值的原因。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用 $s=2ax^4$、$\dd x=(2a)^{-1/4}s^{-3/4}\dd s/4$，
+$\int_{\mathbb{R}}\ee^{-2ax^4}\dd x=\Gamma(1/4)/[2(2a)^{1/4}]$。
+因此 $N=[2(2a)^{1/4}/\Gamma(1/4)]^{1/2}$。
+由 $H\psi_0=0$，
+\[
+ V=\frac{\hbar^2}{2m}\frac{\psi_0''}{\psi_0}
+ =\frac{8\hbar^2a^2}{m}x^6-\frac{6\hbar^2a}{m}x^2.
+\]
+\item 令 $A=\dd/\dd x+4ax^3$，在衰减的光滑域上其伴随为
+$A^\dagger=-\dd/\dd x+4ax^3$。展开得
+$H=\hbar^2A^\dagger A/(2m)$，故能量二次型非负，而 $A\psi_0=0$，所以该态达到最低值。
+$V'=12\hbar^2ax(4ax^4-1)/m$，两个极小在
+$x=\pm(4a)^{-1/4}$，其值为 $-2\hbar^2\sqrt a/m$；中心为局部极大 $V(0)=0$。
+\item 同一变量替换给
+\[
+ \langle x^2\rangle=(2a)^{-1/2}\frac{\Gamma(3/4)}{\Gamma(1/4)}.
+\]
+密度为 $N^2\ee^{-2ax^4}$，在中心取唯一最大值，尽管其二阶导数在那里为零。
+此态的能量恰等于中心势垒，波函数形状由完整定态方程决定。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\clearpage\fi
+\begin{question}
+一维实势 $V\in L^1_{\mathrm{loc}}(\mathbb{R})$ 取全轴标准自伴实现，且负能束缚态及其一阶导数在两端趋零，哈密顿量为 $H=-\hbar^2\dd^2/(2m\dd x^2)+V(x)$，$m>0$。
+\begin{enumerate}
+\item 从定态方程证明束缚态的概率流恒为零。
+\item 用两个同能解的 Wronskian 证明一维束缚能级非简并，并说明波函数为何可取实。
+\item 比较长度 $L$ 的自由周期环。对 $k=2\pi n/L$、整数 $n\ne0$，求
+$\psi=(A\ee^{\ii kx}+B\ee^{-\ii kx})/\sqrt L$ 的归一化、密度与概率流，指出前两问证明中哪个边界条件不再成立。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $j=\hbar(\psi^*\psi'-\psi\psi'^*)/(2m\ii)$。
+对 $x$ 求导并用 $\psi''=2m(V-E)\psi/\hbar^2$，因 $V,E$ 实数得 $j'=0$。无穷远的衰减使常数 $j$ 必须为零。
+\item 对同能解 $f,g$，$W=fg'-f'g$ 满足 $W'=fg''-f''g=0$，边界衰减给 $W=0$。
+在 $f\ne0$ 的区间 $(g/f)'=0$，故两解成比例；常微分方程解的唯一性将比例延伸过孤立节点。实势使 $\psi^*$ 也是同能解，非简并性意味着二者相差常相位，可选择整体相位使波函数实。
+\item 周期积分消去 $\ee^{\pm2\ii kx}$，故归一化为 $|A|^2+|B|^2=1$，
+\[
+ \rho(x)=\frac{1+2\Re(AB^*\ee^{2\ii kx})}{L},\qquad
+ j=\frac{\hbar k}{mL}(|A|^2-|B|^2).
+\]
+两方向波同能且正交，流可非零。环上的端点相互等同而不是衰减到零，常 Wronskian 和常流不必为零。
+\end{enumerate}
+\end{solution}
+\end{question}

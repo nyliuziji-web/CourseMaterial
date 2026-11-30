@@ -1,121 +1,75 @@
-﻿\heading{数学物理方法（下）-第11次作业}
+\heading{第11次作业}
 
 
 \begin{question}
-将下列方程化为 Sturm--Liouville 型方程的标准形式：
-\[
-\begin{gathered}
-xy''+2y'+(x+\lambda)y=0,\\
-x(1-x)y''+(a-bx)y'-\lambda y=0,\\
-xy''+(1-x)y'+\lambda y=0,\\
-y''-2xy'+2\lambda y=0.
-\end{gathered}
-\]
+将下列方程分别化为 Sturm--Liouville 形式，并指出一个使首项系数和权函数为正的区间。$a,b$ 为实常数。
+\begin{enumerate}
+\item $xy''+2y'+(x+\lambda)y=0$。
+\item $x(1-x)y''+(a-bx)y'-\lambda y=0$。
+\item $xy''+(1-x)y'+\lambda y=0$。
+\item $y''-2xy'+2\lambda y=0$。
+\end{enumerate}
 \begin{solution}
-一般二阶方程
+将 $a_2y''+a_1y'+a_0y=0$ 乘以积分因子 $\mu$，要求 $(\mu a_2)'=\mu a_1$，即
+$\mu'/\mu=(a_1-a_2')/a_2$。
+\begin{enumerate}
+\item 取 $\mu=x$、$x>0$，得到
 \[
-a_2y''+a_1y'+(\lambda w-q)y=0
+-(x^2y')'-x^2y=\lambda xy.
 \]
-乘以积分因子 \(\mu\)，使 \((\mu a_2)'=\mu a_1\)，即可化为
+故 $p=x^2$、$q=-x^2$、$w=x$。
+\item 在 $0<x<1$，取 $\mu=x^{a-1}(1-x)^{b-a-1}$，得到
 \[
-(py')'+(\lambda w-q)y=0.
+-[x^a(1-x)^{b-a}y']'=(-\lambda)x^{a-1}(1-x)^{b-a-1}y.
 \]
-这里
+因此 $p=x^a(1-x)^{b-a}>0$、$q=0$、$w=x^{a-1}(1-x)^{b-a-1}>0$，谱参数为 $-\lambda$。
+\item 取 $\mu=\ee^{-x}$、$x>0$，得到
 \[
-p=\mu a_2,\qquad
-\frac{\mu'}{\mu}=\frac{a_1-a_2'}{a_2}.
+-(x\ee^{-x}y')'=\lambda\ee^{-x}y,
 \]
-也就是说，每一题都先把 \(y''\) 前的系数和 \(y'\) 前的系数配成一个全导数。
-
-第一式中 \(a_2=x,\ a_1=2\)，故
+其中 $p=x\ee^{-x}$、$q=0$、$w=\ee^{-x}$。
+\item 取 $\mu=\ee^{-x^2}$、$x\in\mathbb{R}$，得到
 \[
-\frac{\mu'}{\mu}=\frac{2-1}{x}=\frac1x,\qquad \mu=x.
+-(\ee^{-x^2}y')'=\lambda(2\ee^{-x^2})y,
 \]
-于是
-\[
-(x^2y')'+(\lambda x+x^2)y=0.
-\]
-
-第二式中 \(a_2=x(1-x),\ a_1=a-bx\)，故
-\[
-\frac{\mu'}{\mu}
-=\frac{a-bx-(1-2x)}{x(1-x)}
-=\frac{a-1+(2-b)x}{x(1-x)}.
-\]
-积分得
-\[
-\mu=x^{a-1}(1-x)^{b-a-1}.
-\]
-因此
-\[
-\left[x^a(1-x)^{b-a}y'\right]'
--\lambda x^{a-1}(1-x)^{b-a-1}y=0.
-\]
-
-第三式中
-\[
-\frac{\mu'}{\mu}=\frac{1-x-1}{x}=-1,\qquad \mu=\ee^{-x},
-\]
-故
-\[
-(x\ee^{-x}y')'+\lambda \ee^{-x}y=0.
-\]
-
-第四式中
-\[
-\frac{\mu'}{\mu}=-2x,\qquad \mu=\ee^{-x^2},
-\]
-故
-\[
-(\ee^{-x^2}y')'+2\lambda \ee^{-x^2}y=0.
-\]
-综上，四式分别对应
-\[
-p=x^2,\quad w=x;
-\]
-\[
-p=x^a(1-x)^{b-a},\quad w=x^{a-1}(1-x)^{b-a-1};
-\]
-\[
-p=x\ee^{-x},\quad w=\ee^{-x};
-\]
-\[
-p=\ee^{-x^2},\quad w=2\ee^{-x^2}.
-\]
+其中 $p=\ee^{-x^2}$、$q=0$、$w=2\ee^{-x^2}$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-定义
+在 $L^2(a,b)$ 上定义
 \[
-\hat Ly=-\frac d{dx}\left(p(x)y'\right)+q(x)y,
+Ly=-\frac{\dd}{\dd x}(p(x)y')+q(x)y,
+\quad
+D(L)=\{y\in H^2(a,b):y(a)=0,\ p(b)y'(b)+hy(b)=0\},
 \]
-并给定相应边界条件。求 \(\hat L\) 的伴算符并判断其是否自伴。
+其中 $a<b$，$p\in C^1[a,b]$ 为严格正的实函数，$q\in C[a,b]$ 为实函数，$h\in\mathbb{R}$。这里 $H^2$ 指函数及一阶导数绝对连续且二阶导数平方可积。求 $L$ 的伴随算符及其定义域，并判断是否自伴。
 \begin{solution}
-形式伴随仍为
+先确定伴随定义域中的函数具有所需的导数。若 $z\in D(L^\dagger)$，则存在 $g\in L^2$，使对所有内部紧支撑的光滑 $y$ 有 $\langle z,Ly\rangle=\langle g,y\rangle$。
+因此在分布意义下 $-(pz')'+qz=g$，即 $(pz')'=qz-g\in L^2$。
+积分一次可写成 $pz'=C+\int_a^x(qz-g)\,\dd s$，所以 $pz'$ 具有平方可积的一阶导数。
+因 $p\in C^1$ 且有严格正下界，除以 $p$ 后 $z'$ 及其一阶导数均平方可积，故 $z\in H^2$。
+现在可对一般的 $y\in D(L)$ 两次分部积分，得到
 \[
-\hat L^\dagger z=-\frac{\dd}{\dd{x}}\left(p(x)z'\right)+q(x)z
+\langle z,Ly\rangle
+=\int_a^b[-(p\overline z')'+q\overline z]y\dd x
++[p(\overline z'y-\overline zy')]_a^b.
 \]
-因为 \(p,q\) 为实函数。这个结论不是直接猜出来的，而是由分部积分得到。对任意允许函数 \(y,z\)，
+因此伴随微分表达式仍为 $L^\dagger z=-(pz')'+qz$。代入 $y$ 的边界条件，边界型为
 \[
-\int_a^b z\left[-(py')'+qy\right]\dd{x}
-=\int_a^b pz'y'\,\dd{x}+\int_a^b qzy\,\dd{x}-\left[zpy'\right]_a^b,
+[p(b)\overline{z'(b)}+h\overline{z(b)}]y(b)
++p(a)\overline{z(a)}y'(a).
 \]
-再对 \(pz'\) 项反向分部积分：
+可独立选取 $y'(a)$ 与 $y(b)$，故边界型恒为零当且仅当
 \[
-\int_a^b y\left[-(pz')'+qz\right]\dd{x}
-+\left[p(yz'-zy')\right]_a^b.
+z(a)=0,\qquad p(b)z'(b)+hz(b)=0.
 \]
-于是 Green 公式为
+于是
 \[
-\int_a^b(z\hat Ly-y\hat Lz)\,\dd{x}
-=\left[p(x)(yz'-zy')\right]_a^b.
+D(L^\dagger)=\{z\in H^2(a,b):z(a)=0,\ p(b)z'(b)+hz(b)=0\}=D(L).
 \]
-题设边界条件将 \(b\) 端的 \(y(b),y'(b)\) 与 \(a\) 端的 \(y(a),y'(a)\) 线性联系。伴随边界条件正是要求上式边界项对所有 \(y\in D(\hat L)\) 都为零。由于题设有 \(p(a)=p(b)\)、\(q(a)=q(b)\)，且两条边界条件成周期型配对，代入可使
-\[
-\left[p(yz'-zy')\right]_a^b=0
-\]
-对所有允许 \(y,z\) 成立。因此伴算符与原算符相同，\(\hat L\) 是自伴算符。
+伴随微分表达式和定义域都与原算符相同，因此 $L$ 自伴。
 \end{solution}
 \end{question}
 
@@ -123,11 +77,13 @@ p=\ee^{-x^2},\quad w=2\ee^{-x^2}.
 求解本征值问题
 \[
 X''(x)+\lambda^2X(x)=0,\qquad
-X(0)=0,\qquad X'(l)-i\lambda\beta X(l)=0,
+X(0)=0,\qquad X'(l)-\ii\lambda\beta X(l)=0,
 \]
-其中 \(0<\beta\ll1\)。
+其中 $l>0$，$\beta$ 为满足 $0<\beta<1$ 的无量纲常数，允许特征参数 $\lambda$ 为复数。
+给出精确特征值及本征函数，并求 $\beta\ll1$ 时的一阶近似。
 \begin{solution}
-由 \(X(0)=0\)，取
+当 $\lambda=0$ 时 $X=Ax+B$，边界给出 $A=B=0$，故零不是本征值。
+对 $\lambda\ne0$，由 $X(0)=0$ 取
 \[
 X=A\sin\lambda x.
 \]
@@ -139,10 +95,16 @@ X=A\sin\lambda x.
 \[
 \cot\lambda l=\ii\beta.
 \]
-因此
+令 $z=\exp(2\ii\lambda l)$，则
+$\cot(\lambda l)=\ii(z+1)/(z-1)$，所以
 \[
-\lambda_n l=\frac{(2n+1)\pi}{2}-\ii\,\operatorname{arctanh}\beta,
-\qquad n=0,1,2,\ldots .
+ z=-\frac{1+\beta}{1-\beta},\qquad
+ 2\ii\lambda l=\ln\frac{1+\beta}{1-\beta}+\ii(2n+1)\pi,
+\]
+对数为实对数。故
+\[
+\lambda_n l=\frac{(2n+1)\pi}{2}-\ii\,\artanh\beta,
+\qquad n\in\mathbb{Z},\qquad X_n(x)=C_n\sin(\lambda_nx),\ C_n\ne0.
 \]
 当 \(\beta\ll1\) 时
 \[
@@ -152,122 +114,137 @@ X=A\sin\lambda x.
 \end{question}
 
 \begin{question}
-求解本征值问题
+设 $a<b$、$\theta\in\mathbb{R}$。求解本征值问题
 \[
-i\frac d{dx}y(x)=\lambda y(x),\qquad a<x<b,\qquad
-y(b)=e^{i\theta}y(a).
+\ii\frac{\dd}{\dd x}y(x)=\lambda y(x),\qquad a<x<b,\qquad
+y(b)=\ee^{\ii\theta}y(a).
 \]
 \begin{solution}
-方程解为
+方程解为 $y=C\ee^{-\ii\lambda x}$。非零解的边界条件要求
 \[
-y=C \ee^{-\ii\lambda x}.
+\ee^{-\ii\lambda(b-a)}=\ee^{\ii\theta},
+\qquad -\lambda(b-a)=\theta-2n\pi.
 \]
-边界条件给出
+因此
 \[
-\ee^{-\ii\lambda b}=\ee^{\ii\theta}\ee^{-\ii\lambda a},
-\]
-故
-\[
-\lambda_n=\frac{2n\pi-\theta}{b-a},\qquad n\in\mathbb Z.
-\]
-本征函数可取
-\[
-y_n(x)=\exp\left(-\ii\lambda_n x\right).
+\lambda_n=\frac{2n\pi-\theta}{b-a},\qquad
+ y_n(x)=\ee^{-\ii\lambda_nx},\qquad n\in\mathbb{Z}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-设有两个半无界杆，初始温度分别为 \(0\) 和 \(u_0\)。在 \(t=0\) 时将两个端点相接，求 \(t>0\) 时杆中各点的温度分布。
+两根侧面绝热的半无限长均匀杆占据 $x<0$ 与 $x>0$。其导热率、热扩散率和截面积分别为 $K_i>0,\kappa_i>0,S_i>0$（$i=1,2$）；相对于同一参考温度的初始温差分别为 $0$ 和 $u_0$。$t=0$ 时两端通过热容可忽略且无接触热阻的接头连接，采用各横截面等温的一维模型。求 $t>0$ 的温差分布，并给出两杆材料、截面相同时的结果。
 
 \begin{solution}
-把两根杆接成整条实线，初值为阶跃函数
+理想接触和热流连续给出界面条件
 \[
-u(x,0)=
+u_1(0,t)=u_2(0,t)=T_c,\qquad
+S_1K_1u_{1x}(0^-,t)=S_2K_2u_{2x}(0^+,t).
+\]
+令 $\xi_i=x/(2\sqrt{\kappa_i t})$、$u_i=U_i(\xi_i)$。热方程化为 $U_i''+2\xi_iU_i'=0$，积分得 $U_i'=C_i\ee^{-\xi_i^2}$。定义
+$\erfc(s)=2\pi^{-1/2}\int_s^\infty\ee^{-v^2}\dd v$，
+并用两侧无穷远的初温和共同界面温度 $T_c$ 确定积分常数，得
+\[
+u(x,t)=
 \begin{cases}
-0,&x<0,\\
-u_0,&x>0.
+T_c\erfc\!\left(\dfrac{-x}{2\sqrt{\kappa_1t}}\right),&x<0,\\[5pt]
+u_0-(u_0-T_c)\erfc\!\left(\dfrac{x}{2\sqrt{\kappa_2t}}\right),&x>0.
 \end{cases}
 \]
-热方程基本解给出
+界面导数为 $u_{1x}(0^-,t)=T_c/\sqrt{\pi\kappa_1t}$ 和
+$u_{2x}(0^+,t)=(u_0-T_c)/\sqrt{\pi\kappa_2t}$。代入热流连续条件，得到
 \[
-u(x,t)=\frac{u_0}{\sqrt{4\pi\kappa t}}\int_0^\infty
-\exp\left[-\frac{(x-\xi)^2}{4\kappa t}\right]\dd{\xi}.
+\boxed{T_c=\frac{e_2}{e_1+e_2}u_0},\qquad
+e_i=\frac{S_iK_i}{\sqrt{\kappa_i}}.
 \]
-即
+当两杆材料和截面相同，$\kappa_1=\kappa_2=\kappa$、$e_1=e_2$，退化为（$\erf(s)=1-\erfc(s)$）
 \[
-u(x,t)=\frac{u_0}{2}\left[
-1+\operatorname{erf}\left(\frac{x}{2\sqrt{\kappa t}}\right)
-\right].
+\boxed{u(x,t)=\frac{u_0}{2}\left[1+
+\erf\!\left(\frac{x}{2\sqrt{\kappa t}}\right)\right]}.
 \]
+
 \end{solution}
 \end{question}
 
 \begin{question}
+设 $a>0$ 为波速，$\omega\ge0$ 为角频率，$A$ 为加速度幅度，$u$ 为位移。
 利用积分变换求解半直线波动问题
 \[
 \begin{cases}
-u_{tt}-a^2u_{xx}=\cos\omega t,\qquad 0<x<\infty,\ t>0,\\
+u_{tt}-a^2u_{xx}=A\cos\omega t,\qquad 0<x<\infty,\ t>0,\\
 u(0,t)=0,\qquad u_x(\infty,t)=0,\\
 u(x,0)=0,\qquad u_t(x,0)=0.
 \end{cases}
 \]
 \begin{solution}
-先取全空间常数特解
+对 $t$ 作 Laplace 变换，记像函数为 $U(x,s)$。零初值给出
 \[
-p(t)=\frac{1-\cos\omega t}{\omega^2}.
+U_{xx}-\frac{s^2}{a^2}U=-\frac{As}{a^2(s^2+\omega^2)}.
 \]
-为满足边界 \(u(0,t)=0\)，令 \(u=p+v\)，则 \(v\) 满足齐次波动方程和边界值 \(v(0,t)=-p(t)\)。半直线上的边界波向右传播，故
+舍去无穷远增长项并用 $U(0,s)=0$，得
 \[
-v(x,t)=
-\begin{cases}
-0,&0<t<x/a,\\
--p(t-x/a),&t\ge x/a.
+U(x,s)=\frac{A(1-\ee^{-sx/a})}{s(s^2+\omega^2)}.
+\]
+令
+\[
+p(t)=\begin{cases}
+A(1-\cos\omega t)/\omega^2,&\omega>0,\\
+At^2/2,&\omega=0.
 \end{cases}
 \]
-于是
+记 $H$ 为单位阶跃函数。由 Laplace 位移定理，
 \[
-u(x,t)=
-\begin{cases}
-\dfrac{1-\cos\omega t}{\omega^2},&0<t<x/a,\\[0.6em]
-\dfrac{\cos\omega(t-x/a)-\cos\omega t}{\omega^2},&t\ge x/a.
-\end{cases}
+\boxed{u(x,t)=p(t)-H(t-x/a)p(t-x/a)}.
 \]
+$p(0)=p'(0)=0$ 使 $x=at$ 两侧的函数及一阶导数相接；二阶导数可能跳变，
+因此解在两侧为经典解，并在整个区域满足分布形式的波动方程。
 \end{solution}
 \end{question}
 
 \begin{question}
-电子光学中的等径双筒镜可近似为两个无限接近的等径同轴长圆筒，半径为 \(a\)，电势分别为 \(V_0\) 和 \(-V_0\)。求筒内静电势。
+电子光学中的等径双筒镜可近似为两个无限接近的等径同轴长圆筒，半径为 \(a>0\)，电势分别为 $V_0$（$z>0$）和 $-V_0$（$z<0$），接缝位于 $z=0$，缝宽忽略。筒内无体电荷。求筒内有界静电势，要求远离接缝时趋于相应筒壁电势。
 
 \begin{solution}
-在圆柱坐标中，筒内满足
+轴对称电势满足
 \[
-u_{\rho\rho}+\frac1\rho u_\rho+u_{zz}=0,\qquad 0<\rho<a.
+u_{\rho\rho}+\frac{1}{\rho} u_\rho+u_{zz}=0,\qquad 0<\rho<a.
 \]
-按提示先取边界
+先用 $f_\epsilon(z)=V_0\ee^{-\epsilon|z|}\sgn z$ 正则化筒壁数据，$\epsilon>0$。
+按 $\hat f(s)=\int_{\mathbb{R}}f(z)\ee^{-\ii sz}\dd z$ 作 Fourier 变换，得
 \[
-u(a,z)=V_0\ee^{-k|z|}\operatorname{sgn}z
+\widehat f_\epsilon(s)
+=V_0\left[\int_0^\infty\ee^{-(\epsilon+\ii s)z}\dd z
+-\int_0^\infty\ee^{-(\epsilon-\ii s)z}\dd z\right]
+=-\frac{2\ii V_0s}{\epsilon^2+s^2}.
 \]
-作 Fourier 变换。对 \(z\) 变换后径向方程为
+变换后的径向方程为
+$\hat u_{\rho\rho}+\rho^{-1}\hat u_\rho-s^2\hat u=0$。
+在轴上有界且满足筒壁条件的解为
 \[
-\hat u_{\rho\rho}+\frac1\rho\hat u_\rho-s^2\hat u=0,
+\hat u_\epsilon(\rho,s)=\widehat f_\epsilon(s)
+\frac{I_0(|s|\rho)}{I_0(|s|a)}.
 \]
-有界解为
-\[
-\hat u(\rho,s)=\hat f(s)\frac{I_0(|s|\rho)}{I_0(|s|a)}.
-\]
-令 \(k\to0^+\)，其中 \(f(z)=V_0\operatorname{sgn}z\)，得
-\[
-u(\rho,z)=\frac1{2\pi}\int_{-\infty}^{\infty}
-\hat f(s)\frac{I_0(|s|\rho)}{I_0(|s|a)}\ee^{\ii sz}\,\dd{s},
-\qquad
-\hat f(s)=\frac{2V_0}{\ii s}.
-\]
-等价地，
+合并逆变换中的正、负频率，并令 $\epsilon\to0^+$，得到
 \[
 u(\rho,z)=\frac{2V_0}{\pi}\int_0^\infty
-\frac{I_0(k\rho)}{I_0(ka)}\frac{\sin kz}{k}\,\dd{k}.
+\frac{I_0(k\rho)}{I_0(ka)}\frac{\sin kz}{k}\dd k,
+\qquad 0\le\rho<a.
 \]
+该积分在 $k=0$ 有有限极限，且对 $\rho<a$ 在大 $k$ 端指数衰减。
+取 $\rho\to a^-$ 时，Dirichlet 积分给出筒壁电势 $V_0\sgn z$（$z\ne0$）；奇对称性给出 $u(\rho,0)=0$。
+
+为取远处极限，记 $h(k)=I_0(k\rho)/I_0(ka)$。
+由于 $h(k)=1+O(k^2)$ 且在大 $k$ 端指数衰减，
+$[h(k)-\ee^{-ak}]/k$ 在 $(0,\infty)$ 绝对可积，其正弦积分在 $|z|\to\infty$ 时趋零。
+剩余部分满足
+\[
+\frac{\dd}{\dd z}\int_0^\infty\ee^{-ak}\frac{\sin kz}{k}\dd k
+=\int_0^\infty\ee^{-ak}\cos kz\dd k
+=\frac{a}{a^2+z^2},
+\]
+故由 $z=0$ 的值，原积分为 $\arctan(z/a)$。
+因此 $u\to V_0$（$z\to+\infty$）、$u\to-V_0$（$z\to-\infty$）。
 \end{solution}
 \end{question}
 

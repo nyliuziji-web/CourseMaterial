@@ -1,0 +1,287 @@
+\heading{数据结构与算法A-common-模拟题3-期末}
+
+\begin{question}
+有向图有 $7$ 个顶点 $0,\ldots,6$，带权弧为 \[\begin{aligned}&(0,1,2),(1,2,1),(2,1,-3),(2,3,2),\\&(0,4,5),(5,6,-2),(6,5,1).\end{aligned}\]
+源点为 $0$。若可达负环后仍能到达某点，该点的最短游走长度记为 $-\infty$；不可达点记为 $+\infty$。
+\begin{enumerate}
+\item 逐点判断距离是有限、正无穷还是负无穷。
+\item 以最多使用 $j$ 条边的最短游走长度 $D_j(v)$ 建立递推，证明 $n-1$ 轮足以处理无可达负环的情形。
+\item 给出 Bellman--Ford 松弛后识别全部负无穷顶点的代码，说明为何还须沿出边传播标记。
+\item 解释“第 $n$ 轮仍能改善”的充分必要含义，分别讨论负环上、负环下游和只能到达负环的顶点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $0$ 距离为 $0$，$4$ 距离为 $5$；$1,2,3$ 距离为 $-\infty$，因为可达环 $1\to2\to1$ 权和为 $-2$，并可从中到达 $3$。$5,6$ 虽也有负环，却从 $0$ 不可达，因此距离为 $+\infty$。
+\item 令 $D_0(0)=0$，其他为 $+\infty$。保留原值或最后走一条入边，得到
+\[D_j(v)=\min\left(D_{j-1}(v),\min_{(u,v)\in E}[D_{j-1}(u)+w_{uv}]\right).
+\]
+若源点可达部分无负环，任何含重复顶点的最短候选游走都可去掉非负环而不增大长度，因此存在至多 $n-1$ 条边的简单最短路径。递推归纳覆盖所有此类路径，故 $n-1$ 轮足够。
+\item \begin{pycode}[samepage=true]
+from collections import deque
+
+def bellman_ford_all(n, edges, source):
+    distance = [float("inf")] * n
+    distance[source] = 0
+    adj = [[] for _ in range(n)]
+    for u, v, weight in edges:
+        adj[u].append(v)
+    for _ in range(n - 1):
+        changed = False
+        for u, v, weight in edges:
+            if distance[u] != float("inf"):
+                candidate = distance[u] + weight
+                if candidate < distance[v]:
+                    distance[v] = candidate
+                    changed = True
+        if not changed:
+            break
+    bad = [False] * n
+    queue = deque()
+    for u, v, weight in edges:
+        if distance[u] != float("inf"):
+            if distance[u] + weight < distance[v] and not bad[v]:
+                bad[v] = True
+                queue.append(v)
+    while queue:
+        u = queue.popleft()
+        for v in adj[u]:
+            if not bad[v]:
+                bad[v] = True
+                queue.append(v)
+    for v in range(n):
+        if bad[v]:
+            distance[v] = -float("inf")
+    return distance
+\end{pycode}
+原地松弛可在一轮传播多条边，但仍覆盖逐轮递推的全部路径，故上述轮数与检测条件不变。时间 $O(nm+n)$，空间 $O(n+m)$。
+\item 若无可达负环，上一问说明所有距离已正确，不能再改善。反之若某可达负环的每条边都不能改善，把这些不等式沿环相加会得 $0\le$ 环权和，与负权矛盾；因此检测必标到负环影响的某处，并沿出边覆盖全部下游。负环下游可先绕环任意多次再到达，所以没有有限最短值。只能到达负环、却不能从负环返回的上游点不一定受影响，如本题源点 $0$，其距离仍有限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无向图允许平行边但无自环，每条边有唯一编号，邻接项存 $(\text{邻点},\text{边编号})$。删除一条边后连通分量数增加，称该边为桥。先考察两条平行边连接 $0,1$，另有边 $1$--$2$、$2$--$3$、$3$--$1$、$3$--$4$。
+\begin{enumerate}
+\item 求全部桥，并说明两条平行边为何都不是桥。
+\item 深度优先遍历中定义发现时刻 $tin_u$ 和 $low_u$，从树边与返祖边推导递推关系。
+\item 证明树边 $u$--$v$ 为桥当且仅当 $low_v>tin_u$，并给出完整算法。
+\item 说明为何必须按边编号跳过父边；分析不连通图与复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 只有 $3$--$4$ 是桥。$1,2,3$ 构成环，删除其任一边仍有另一条连通路径；删除 $0,1$ 间一条平行边，另一条仍保持连通。
+\item 以首次访问顺序为 $tin_u$。$low_u$ 定义为从 $u$ 的 DFS 子树内出发，沿零条或若干树边向下，再至多用一条非父边到祖先，所能到达的最小发现时刻。初值 $low_u=tin_u$；树孩子 $v$ 返回后更新 $low_u\gets\min(low_u,low_v)$；遇到已发现、且不是同一条父边的邻点 $v$，更新 $low_u\gets\min(low_u,tin_v)$。无向 DFS 不存在连接两个独立完成分支的横叉边，否则较早分支会访问到较晚分支。
+\item 若 $low_v\le tin_u$，$v$ 的子树存在绕开树边返回 $u$ 或其祖先的路径，故删边仍连通；若 $low_v>tin_u$，该子树没有其他边通向外部，删去树边必断开。
+\Needspace{24\baselineskip}
+\begin{pycode}[samepage=true]
+def bridges(adj):
+    n = len(adj)
+    tin, low = [-1] * n, [0] * n
+    clock = 0
+    answer = []
+    def visit(u, parent_edge):
+        nonlocal clock
+        tin[u] = low[u] = clock
+        clock += 1
+        for v, edge_id in adj[u]:
+            if edge_id == parent_edge:
+                continue
+            if tin[v] == -1:
+                visit(v, edge_id)
+                low[u] = min(low[u], low[v])
+                if low[v] > tin[u]:
+                    answer.append(edge_id)
+            else:
+                low[u] = min(low[u], tin[v])
+    for u in range(n):
+        if tin[u] == -1:
+            visit(u, None)
+    return answer
+\end{pycode}
+\item 只按父顶点跳过会误删连接父子的其他平行边，把本可返到父点的边遗漏，进而把其中一条误判为桥。边编号只跳过实际入树的那一条边，其余平行边正确更新 $low$。外层逐个未访问顶点启动 DFS，覆盖全部连通分量。每顶点访问一次、每无向边检查两次，时间 $O(n+m)$，数组和递归栈为 $O(n)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二叉搜索树每结点存一个闭区间 $[l,r]$，其中 $l\le r$，并按互异的左端点 $l$ 排序。另存 \texttt{maxr}，等于本结点整棵子树中最大的右端点。给定查询闭区间 $[a,b]$，$a\le b$，要求找出任一相交区间或报告不存在。
+\begin{enumerate}
+\item 从空树按 $[5,8],[1,3],[10,12],[7,9],[2,6]$ 的顺序逐个插入，标明各结点的 \texttt{maxr}，查询 $[4,4]$ 的结果。
+\item 给出只沿一条根叶路径搜索的算法，明确闭区间端点接触的判断。
+\item 证明向左或向右搜索的剪枝条件正确，尤其说明“左子树可能相交但实际未相交”时为何不必回头搜索右侧。
+\item 若底层使用 AVL 树，说明插入、删除、旋转时怎样维护 \texttt{maxr}，给出时间和空间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 根为 $[5,8]$，左孩子 $[1,3]$ 的右孩子为 $[2,6]$；右孩子 $[10,12]$ 的左孩子为 $[7,9]$。这五结点的 \texttt{maxr} 按插入次序为 $12,6,12,9,6$。查询点 $4$ 与根不交，因左子树最大右端点为 $6\ge4$，向左并最终找到 $[2,6]$。
+\item \begin{pycode}[samepage=true]
+def find_overlap(root, a, b):
+    if a > b:
+        raise ValueError("invalid interval")
+    p = root
+    while p is not None:
+        if p.left_end <= b and a <= p.right_end:
+            return p
+        if p.left is not None and p.left.maxr >= a:
+            p = p.left
+        else:
+            p = p.right
+    return None
+\end{pycode}
+判断采用非严格不等式，端点接触也算相交。
+\item 左子树为空或其最大右端点小于 $a$ 时，左侧每个区间都在查询左边，故可以排除。否则左子树中存在一个区间 $I$ 的右端点不小于 $a$。若左子树确实没有相交区间，那么该 $I$ 的左端点必大于 $b$；搜索树次序于是保证当前及右子树的全部左端点也大于 $b$，右侧同样不可能相交。因此选择左侧不会漏掉仅在右侧存在的答案。
+\item 维护式为本结点右端点与左右孩子 \texttt{maxr} 的最大值，空孩子记为 $-\infty$。插入、删除后沿搜索路径向上重新计算；旋转先更新降为孩子的结点，再更新升为子树根的结点，因为后者依赖前者。每个局部更新为常数时间，AVL 高度为 $O(\log n)$，故查询和修改均为 $O(\log n)$；迭代查询仅需常数辅助空间，保存修改路径时需 $O(\log n)$ 空间。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{18\baselineskip}\else\Needspace{14\baselineskip}\fi
+\begin{question}
+红黑树规定根与外部空叶为黑色，红结点的孩子均为黑色，每条根到外部空叶的路径含相同数目的黑结点。考虑有 $15$ 个内部结点、四层均填满的二叉搜索树，根为第 $0$ 层。只改变颜色，不改变树形。
+\begin{enumerate}
+\item 分别给出红结点数最少和最多的合法着色，写出红、黑内部结点数。
+\item 证明任意满足上述条件的红黑树中红结点数 $R$ 与黑内部结点数 $B$ 满足 $R\le2B$，并据此证明本例最多着色数。
+\item 把每个黑内部结点与它的红孩子收缩到一个多关键字结点，说明得到何种搜索树，为什么所有外部叶同层。
+\item 定义从根到外部空叶的边数最大值为高度 $h$，从黑高度推出含 $n$ 个内部结点的树满足 $h\le2\log_2(n+1)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 全黑合法，红数为 $0$、黑内部结点为 $15$。让第 $1,3$ 层全红、第 $0,2$ 层全黑，也合法；红数为 $2+8=10$，黑内部结点为 $1+4=5$。每条路径的红黑层次相同，均没有连续红结点。
+\item 每个红结点的父结点都是黑内部结点，且一个黑结点至多有两个红孩子；按父子对应计数即得 $R\le2B$。因此 $n=R+B\ge3R/2$，即 $R\le\lfloor2n/3\rfloor$。本例 $n=15$ 得上界 $10$，上一问构造达到，故为最大。
+\item 每个收缩结点包含一个黑关键字以及零、一、两个红孩子关键字，共含 $1,2,3$ 个有序关键字，对应 $2,3,4$ 个孩子区间，形成 2--3--4 搜索树。红结点的孩子是黑色，故不会跨两层重复收缩；中序顺序保持。原树每条路径的黑结点数相等，收缩后每层恰对应一个黑内部结点，所以所有外部叶同层。
+\item 令 $b$ 为根到外部空叶的黑结点数，不计根、计外部空叶。高度为 $h$ 的最长路径无连续红结点且以黑空叶结束，故 $h\le2b$。对子树高度作归纳，可证黑高度为 $b$ 的子树至少含 $2^b-1$ 个内部结点。空叶的 $b=0$，结论成立；非空结点的两个孩子黑高度均至少为 $b-1$，由归纳假设，各含至少 $2^{b-1}-1$ 个内部结点，再加当前结点即得。于是 $n+1\ge2^b$，即 $b\le\log_2(n+1)$，合并得到所求上界。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+记录的排序关键字是 $32$ 位有符号整数，范围 $-2^{31}\le x<2^{31}$，记录还带原始位置。要求按整数大小稳定排序。使用按字节的最低有效位优先基数排序，每趟基数为 $256$，禁止比较排序。
+\begin{enumerate}
+\item 构造把有符号整数的大小顺序映为 $0,\ldots,2^{32}-1$ 无符号顺序的变换，并说明符号位的作用。
+\item 给出四趟稳定计数分配的完整程序，记录按 \texttt{(key, payload)} 形式存储。
+\item 证明经过第 $j$ 趟后已经按最低 $j$ 个字节有序，解释为何每趟必须稳定。
+\item 分析时间、空间；对 $[-1,2,-3,2,0]$ 写出带原位置的最终顺序，并说明如何验证越界输入。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $u=x+2^{31}$，因加同一常数严格保序且范围变为 $[0,2^{32}-1]$，可直接按无符号字节排序。若先把整数写成 $32$ 位补码，等价于翻转最高符号位；不能直接按原补码的无符号值排序，否则负数会排到非负数之后。
+\item \begin{pycode}[samepage=true]
+def radix_signed32(records):
+    data = list(records)
+    if any(not isinstance(x, int) or not -(1 << 31) <= x < (1 << 31)
+           for x, payload in data):
+        raise ValueError("not a signed 32-bit integer")
+    for shift in (0, 8, 16, 24):
+        count = [0] * 256
+        for x, payload in data:
+            digit = ((x + (1 << 31)) >> shift) & 255
+            count[digit] += 1
+        start = [0] * 256
+        for d in range(1, 256):
+            start[d] = start[d - 1] + count[d - 1]
+        out = [None] * len(data)
+        for record in data:
+            digit = ((record[0] + (1 << 31)) >> shift) & 255
+            out[start[digit]] = record
+            start[digit] += 1
+        data = out
+    return data
+\end{pycode}
+\item 首趟按最低字节分组即正确。归纳假设已有最低 $j$ 字节次序，第 $j+1$ 趟先按新字节分组；组内稳定保留原有的低 $j$ 字节次序，因此相当于按这 $j+1$ 字节的数值排序。四趟覆盖全部 $32$ 位。若不稳定，同一高字节组内的低位次序可能被破坏；例如已按低字节排好的 $1,2$，在相同高字节组中颠倒就会错序。
+\item 每趟计数、前缀和、分配共 $O(N+256)$，固定四趟故时间 $O(N+256)$，辅助空间 $O(N+256)$。带原位置的输出为 $(-3,2),(-1,0),(0,4),(2,1),(2,3)$。代码在排序前逐项检查整型及范围，不能通过截断高位把越界值悄悄变成另一个键。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+用置换选择生成外部排序初始归并段。内存最多存 $M=3$ 个记录；开始读入前三项建最小堆，每输出最小项 $x$ 后读入一个新项，若新项不小于 $x$ 则留在当前段的活动堆，否则冻结到下一段。活动堆空时开启新段。输入为 $4,1,7,2,6,3,8,5,0$。
+\begin{enumerate}
+\item 逐步写出活动堆与冻结项，给出所有初始归并段。
+\item 给出一般容量 $M\ge1$ 的生成器实现，每次返回段编号和一个输出值，不保存完整输出段。
+\item 证明每段非递减、全部记录恰输出一次且同时存储不超过 $M$ 项。
+\item 对严格递增、严格递减输入分别给出段数，并分析一般输入的时间成本；为何不能把平均段长 $2M$ 当成无条件保证？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 初始活动集合 $\{1,4,7\}$。依次输出并读入后，活动/冻结集合为
+\begin{align*}
+1:&\ \{2,4,7\}/\varnothing, &2:&\ \{4,6,7\}/\varnothing,\\
+4:&\ \{6,7\}/\{3\}, &6:&\ \{7,8\}/\{3\},\\
+7:&\ \{8\}/\{3,5\}, &8:&\ \varnothing/\{0,3,5\}.
+\end{align*}
+故第一段为 $1,2,4,6,7,8$，第二段为 $0,3,5$。
+\item \begin{pycode}[samepage=true]
+import heapq
+from itertools import islice
+
+def replacement_runs(stream, capacity):
+    if capacity < 1:
+        raise ValueError("nonpositive capacity")
+    source = iter(stream)
+    active = list(islice(source, capacity))
+    heapq.heapify(active)
+    frozen = []
+    run = 0
+    exhausted = False
+    while active:
+        value = heapq.heappop(active)
+        yield run, value
+        if not exhausted:
+            try:
+                incoming = next(source)
+            except StopIteration:
+                exhausted = True
+            else:
+                if incoming >= value:
+                    heapq.heappush(active, incoming)
+                else:
+                    frozen.append(incoming)
+        if not active and frozen:
+            active, frozen = frozen, []
+            heapq.heapify(active)
+            run += 1
+\end{pycode}
+\item 活动堆其余项都不小于刚弹出的最小值，新读入项只有满足同样条件才加入，所以当前段非递减。冻结项尚未输出，在下一段重新建堆；每条记录只读入一次；活动项直接输出，冻结项转入下一段后输出，均恰输出一次。一次读入发生在一次输出之后，同时保留项数不增；段切换只把冻结数组改作活动堆，不复制记录，因此最多 $M$ 项。
+\item 严格递增的非空输入只有一段；严格递减时每个新读项都被冻结，一段最多且除末段外恰输出 $M$ 项，因此共 $\lceil N/M\rceil$ 段。堆操作为 $O(\log(M+1))$，每次重建堆的总规模不超过全部冻结记录数，总时间 $O(N\log(M+1))$，空间 $O(M)$。平均段长的结论依赖输入随机性与分布，逆序例已证明它不能作为每一输入的下界。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+简单无向图顶点为 $0,1,2,3$，边为 $0$--$1$、$1$--$2$、$2$--$3$、$3$--$0$、$0$--$2$。游走允许重复顶点；简单路径不允许重复顶点。长度均按边数计。
+\begin{enumerate}
+\item 分别求从 $0$ 到 $3$、长度恰为 $3$ 的游走数和简单路径数，并列出全部简单路径。
+\item 定义邻接矩阵 $A$，证明 $(A^\ell)_{st}$ 统计长度 $\ell$ 的游走；指出它为什么一般不统计简单路径。
+\item 对一般 $n\le16$ 的简单图，给出用已访问顶点集合位掩码和当前终点统计恰长简单路径的算法，须处理 $s=t$ 与长度零。
+\item 证明只以“当前顶点、剩余长度”做记忆化不足，并给出集合状态算法的时间、空间上界。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 简单路径只有 $0\to1\to2\to3$，数为 $1$。另外四条游走为 $0\to1\to0\to3$、$0\to2\to0\to3$、$0\to3\to0\to3$、$0\to3\to2\to3$，故游走数为 $5$。
+\item 令 $A_{uv}=1$ 表示相邻，否则为零。$A^0=I$ 恰统计长度零的空游走。若结论对 $\ell$ 成立，则
+\[(A^{\ell+1})_{st}=\sum_v(A^\ell)_{sv}A_{vt}
+\]
+把游走按倒数第二顶点 $v$ 分解，逐一附上最后一条边，既不遗漏也不重复。矩阵乘法不记录此前走过哪些顶点，故允许回到旧顶点。
+\item \begin{pycode}[samepage=true]
+def simple_paths_exact(adj, source, target, length):
+    n = len(adj)
+    if length < 0 or length >= n:
+        return 0
+    states = {(1 << source, source): 1}
+    for _ in range(length):
+        following = {}
+        for (mask, u), count in states.items():
+            for v in adj[u]:
+                if mask & (1 << v):
+                    continue
+                key = (mask | (1 << v), v)
+                following[key] = following.get(key, 0) + count
+        states = following
+    return sum(count for (mask, u), count in states.items()
+               if u == target)
+\end{pycode}
+前提是合法顶点编号和无重复邻接项。长度零返回 $1$ 当且仅当 $s=t$；若 $s=t$ 且长度正，源点已在掩码内，不能重复进入，故返回零。
+\item 到同一顶点的两个前缀可能访问了不同顶点，后续允许走的边不同。例如长度同为 $2$ 的前缀 $0\to1\to2$ 与 $0\to3\to2$，在还剩一步、目标为 $3$ 时，前者允许走到 $3$，后者却因 $3$ 已访问而不允许，续接数分别为 $1,0$，故两变量不足。掩码记录的恰是全部禁止再访顶点；逐步加入一个新顶点使状态转移无环，按最后一步归纳得计数正确。状态至多 $n2^n$ 个，每个最多检查 $n-1$ 邻点，因此时间上界 $O(n^2 2^n)$、空间上界 $O(n2^n)$。
+\end{enumerate}
+\end{solution}
+\end{question}

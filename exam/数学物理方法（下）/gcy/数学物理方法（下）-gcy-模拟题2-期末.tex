@@ -1,162 +1,201 @@
-﻿\heading{数学物理方法（下）-gcy-模拟题2-期末}
-
+\heading{数学物理方法（下）-gcy-模拟题2-期末}
 
 \begin{question}
-在整条实轴上求解对流--扩散方程初值问题
+\begin{enumerate}
+\item 在整条实轴上求解对流--扩散方程初值问题
 \[
 \begin{cases}
  u_t+v u_x=\kappa u_{xx}, & -\infty<x<\infty,\ t>0,\\
  u(x,0)=\ee^{-\alpha x^2}, & \alpha>0.
 \end{cases}
 \]
-要求写出显式解。
+其中 $v\in\mathbb{R}$ 为恒定流速，$\kappa>0$ 为扩散系数，$\alpha$ 的量纲为长度的倒数平方，$u$ 为按初始峰值归一化的浓度。要求写出显式解。
+\item 计算守恒积分 $M=\int_{\mathbb{R}}u\dd x$、中心位置 $\bar x=M^{-1}\int xu\dd x$ 和方差 $\sigma_x^2=M^{-1}\int(x-\bar x)^2u\dd x$，并直接从偏微分方程导出这些量的演化。
+\end{enumerate}
 \begin{solution}
-
-可先作平移变换 $\xi=x-vt$，令 $u(x,t)=w(\xi,t)$，则
+\begin{enumerate}
+\item 作 Galilei 平移 $\xi=x-vt$，令 $u(x,t)=w(\xi,t)$：由 $u_t=w_t-vw_\xi$、$u_x=w_\xi$、
+$u_{xx}=w_{\xi\xi}$ 得 $u_t+vu_x=w_t$，初值只含 $\xi$，
 \[
- w_t=\kappa w_{\xi\xi},
- \qquad w(\xi,0)=\ee^{-\alpha \xi^2}.
+ w_t=\kappa w_{\xi\xi},\qquad w(\xi,0)=\ee^{-\alpha \xi^2}.
 \]
-Gaussian 初值在热方程下保持 Gaussian 形式，故
+作 Fourier 变换，初值为 Gaussian 积分，
 \[
- w(\xi,t)=\frac{1}{\sqrt{1+4\alpha\kappa t}}
- \exp\left(-\frac{\alpha \xi^2}{1+4\alpha\kappa t}\right).
+\hat w(k,0)=\int_{-\infty}^{\infty}\ee^{-\alpha\xi^2}\ee^{-\ii k\xi}\dd{\xi}
+=\sqrt{\frac{\pi}{\alpha}}\,\ee^{-k^2/(4\alpha)},
 \]
-代回 $\xi=x-vt$，得
+热方程给出 $\hat w(k,t)=\hat w(k,0)\ee^{-\kappa k^2t}$，即
+$\hat w=\sqrt{\pi/\alpha}\,\ee^{-Ak^2}$，$A=1/(4\alpha)+\kappa t$。逆变换为
+\[
+w(\xi,t)=\frac{1}{2\pi}\sqrt{\frac{\pi}{\alpha}}\int_{-\infty}^{\infty}
+\ee^{-Ak^2}\ee^{\ii k\xi}\dd{k}
+=\frac{1}{2\sqrt{\alpha A}}\,\ee^{-\xi^2/(4A)}.
+\]
+代回 $A=1/(4\alpha)+\kappa t$ 与 $\xi=x-vt$，
 \ansmath{u(x,t)=\frac{1}{\sqrt{1+4\alpha\kappa t}}
 \exp\left[-\frac{\alpha (x-vt)^2}{1+4\alpha\kappa t}\right].}
+\item 令 $B(t)=1+4\alpha\kappa t$，换元 $y=\sqrt{\alpha/B}(x-vt)$ 的 Jacobian 为 $\sqrt{B/\alpha}$，Gaussian 积分给出
+\[
+M=\sqrt{\pi/\alpha},\qquad \bar x=vt,\qquad \sigma_x^2=\frac{B}{2\alpha}=\frac{1}{2\alpha}+2\kappa t.
+\]
+用解的快速衰减消去无穷远边界项，原方程分部积分给出
+\[
+\dot M=0,\qquad \frac{\dd}{\dd t}\int xu\dd x=vM,\qquad
+\frac{\dd}{\dd t}\int x^2u\dd x=2v\int xu\dd x+2\kappa M.
+\]
+减去均值平方的导数即得 $\dd\sigma_x^2/\dd t=2\kappa$；结合 $\bar x(0)=0$、$\sigma_x^2(0)=1/(2\alpha)$，得到上述演化。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求三维上半空间
+\begin{enumerate}
+\item 求三维上半空间
 \[
-\mathbb R_+^3=\{(x,y,z):z>0\}
+\mathbb{R}_+^3=\{(x,y,z):z>0\}
 \]
 中 Dirichlet 问题的 Green 函数：
 \[
-\nabla^2 G(\mathbf r,\mathbf r')=-\delta(\mathbf r-\mathbf r'),
-\qquad G|_{z=0}=0.
+\nabla^2 G(\mathbf{r},\mathbf{r}')=-\delta(\mathbf{r}-\mathbf{r}'),
+\qquad G|_{z=0}=0,\qquad G\to0\quad(|\mathbf{r}|\to\infty).
 \]
-并写出位于 $(0,0,h)$ 的单位点源所产生的势函数。
+并写出位于 $(0,0,h)$（$h>0$）的单位点源所产生的势函数，即满足 $-\nabla^2u=\delta(x)\delta(y)\delta(z-h)$ 及同样边界条件的 $u$。
+\item 设边界给定连续且有紧支撑的函数 $f(x',y')$，求无源调和函数 $u$ 在 $z>0$ 内的边界积分表示，并证明积分核在边界平面上的积分为 $1$。
+\end{enumerate}
 \begin{solution}
-
-用镜像法。记
+\begin{enumerate}
+\item 取镜像点 $\mathbf{r}'^*=(x',y',-z')$。以源点为中心，球对称基本解在 $r\ne0$ 时满足
+$(r^2G_0')'=0$，故衰减解为 $G_0=A/r$。
+把 $-\nabla^2G_0=\delta^{(3)}$ 在半径 $\epsilon$ 的小球内积分，得
 \[
-\mathbf r'=(x',y',z'),
-\qquad
-\mathbf r'^*=(x',y',-z').
+-4\pi\epsilon^2G_0'(\epsilon)=4\pi A=1.
 \]
-则上半空间 Dirichlet Green 函数为
-\ansmath{G(\mathbf r,\mathbf r')=
-\frac{1}{4\pi|\mathbf r-\mathbf r'|}-
-\frac{1}{4\pi|\mathbf r-\mathbf r'^*|}.}
-它在 $z=0$ 上确为零，且满足所需奇性。
-
-若单位点源位于 $(0,0,h)$，则 $\mathbf r_0=(0,0,h)$，其镜像点为 $\mathbf r_0^*=(0,0,-h)$。势函数即为
-\ansmath{u(\mathbf r)=\frac{1}{4\pi}\left(\frac{1}{|\mathbf r-\mathbf r_0|}-\frac{1}{|\mathbf r-\mathbf r_0^*|}\right).}
+于是自由空间基本解为 $1/(4\pi|\mathbf{r}-\mathbf{r}'|)$。
+镜像奇点在区域外；在 $z=0$ 上两个距离相等，因此
+\[
+\boxed{G(\mathbf{r},\mathbf{r}')=\frac{1}{4\pi|\mathbf{r}-\mathbf{r}'|}
+-\frac{1}{4\pi|\mathbf{r}-\mathbf{r}'^*|}}.
+\]
+位于 $(0,0,h)$（$h>0$）的单位点源的势为
+\[
+\boxed{u(x,y,z)=\frac{1}{4\pi}\left[
+\frac{1}{\sqrt{x^2+y^2+(z-h)^2}}-\frac{1}{\sqrt{x^2+y^2+(z+h)^2}}\right]}.
+\]
+\item 以 $\mathbf{r}$ 为固定观察点，Green 第二公式应用于源坐标 $\mathbf{r}'$。由于 $G$ 在边界为零，
+\[
+u(\mathbf{r})=-\int_{z'=0}f(x',y')\partial_{n'}G(\mathbf{r},\mathbf{r}')\dd x'\dd y'.
+\]
+边界外法线为 $-\mathbf{e}_{z'}$，直接对两个距离求导，得到 Poisson 核
+\[
+-\partial_{n'}G=\frac{z}{2\pi[(x-x')^2+(y-y')^2+z^2]^{3/2}}\equiv P_z(x-x',y-y').
+\]
+在以投影点为中心的平面极坐标中，
+\[
+\int_{\mathbb{R}^2}P_z\dd x'\dd y'
+=z\int_0^\infty\frac{\rho\dd\rho}{(\rho^2+z^2)^{3/2}}=1.
+\]
+对任意固定半径 $\delta>0$，核在圆外的积分为 $z/\sqrt{\delta^2+z^2}\to0$，故用 $f$ 的连续性及上述归一化，边界积分随 $z\downarrow0$ 趋于 $f$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{15\baselineskip}
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
 \begin{question}
 考虑 Hilbert 空间 $L^2(0,2\pi)$ 上的算符
 \[
-\hat L=-i\frac{d}{dx},
+\hat L=-\ii\frac{\dd}{\dd x},
 \qquad
-D(\hat L)=\{u\in H^1(0,2\pi):u(2\pi)=\ee^{i\theta}u(0)\},
+D(\hat L)=\{u\in H^1(0,2\pi):u(2\pi)=\ee^{\ii\theta}u(0)\},
 \]
-其中 $\theta\in\mathbb R$ 为常数。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+其中 $x$ 为无量纲角变量，$\theta\in\mathbb{R}$ 为边界相位；$H^1$ 表示函数及其弱一阶导数均平方可积，取其绝对连续代表定义端点值。
+\begin{enumerate}
 \item 证明 $\hat L$ 是自伴的；
 \item 求全部本征值与本征函数。
+
+\item 定义乘法映射 $(Uu)(x)=\ee^{-\ii\theta x/(2\pi)}u(x)$。证明本征函数系完备，并求任意 $f\in L^2(0,2\pi)$ 的展开系数。
 \end{enumerate}
 \begin{solution}
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item 对 $u,v\in D(\hat L)$，有
 \[
 \langle \hat L u,v\rangle-\langle u,\hat L v\rangle
-=-\ii\int_0^{2\pi}u'\bar v\dd{x}+\ii\int_0^{2\pi}u\overline{v'}\dd{x}
+=-\ii\int_0^{2\pi}u'\bar v\dd{x}-\ii\int_0^{2\pi}u\overline{v'}\dd{x}
 =-\ii[u\bar v]_0^{2\pi}.
 \]
-而准周期边界给出
-\[
-u(2\pi)=\ee^{\ii\theta}u(0),\qquad v(2\pi)=\ee^{\ii\theta}v(0),
-\]
-故
-\[
-[u\bar v]_0^{2\pi}=\ee^{\ii\theta}u(0)\ee^{-\ii\theta}\overline{v(0)}-u(0)\overline{v(0)}=0.
-\]
-因此 $\hat L$ 对称；其伴随域满足同样边界条件，所以 $\hat L$ 自伴。
+准周期边界使 $[u\bar v]_0^{2\pi}=(\ee^{\ii\theta}\ee^{-\ii\theta}-1)u(0)\overline{v(0)}=0$。
+因此 $\hat L$ 对称。反求伴随域时，$u(0)$ 可任意，边界型迫使
+$\overline{v(0)}=\ee^{\ii\theta}\overline{v(2\pi)}$，亦即 $v(2\pi)=\ee^{\ii\theta}v(0)$。
+伴随微分表达式相同且域也相同，故自伴。
 
-\item 本征方程
+\item 本征方程 $-\ii u'=\lambda u$ 的非零解为 $u(x)=C\ee^{\ii\lambda x}$，其中 $C\ne0$ 为复常数。
+代入边界条件得 $\ee^{\ii2\pi\lambda}=\ee^{\ii\theta}$，即
+$2\pi\lambda=\theta+2\pi n$（$n\in\mathbb{Z}$）。所以全部本征值为
+\ansmath{\lambda_n=n+\frac{\theta}{2\pi},\qquad
+u_n(x)=\frac{1}{\sqrt{2\pi}}\ee^{\ii(n+\theta/(2\pi))x},\qquad n\in\mathbb{Z}.}
+
+\item 因乘子模为 $1$，$U$ 保持 $L^2$ 范数并把准周期边界变为周期边界，同时 $Uu_n=\ee^{\ii nx}/\sqrt{2\pi}$。周期指数函数系的完备性可由 Fourier 逼近得到：先以三角多项式一致逼近连续周期函数，再用连续函数在 $L^2$ 中的稠密性取极限。故 $\{u_n\}_{n\in\mathbb{Z}}$ 也是完备正交系，
 \[
- -\ii u'=\lambda u
+\begin{aligned}
+f&=\sum_{n\in\mathbb{Z}}c_nu_n\quad\text{（均方收敛）},\\
+c_n&=\frac{1}{\sqrt{2\pi}}\int_0^{2\pi}\ee^{-\ii(n+\theta/(2\pi))x}f(x)\dd x.
+\end{aligned}
 \]
-解为
-\[
-u(x)=C \ee^{\ii\lambda x}.
-\]
-代入边界条件：
-\[
-\ee^{\ii2\pi\lambda}=\ee^{\ii\theta}.
-\]
-故
-\[
-2\pi\lambda=\theta+2\pi n,
-\qquad n\in\mathbb Z.
-\]
-于是全部本征值为
-\ansmath{\lambda_n=n+\frac{\theta}{2\pi},\qquad n\in\mathbb Z,}
-相应本征函数可取
-\ansmath{u_n(x)=\frac{1}{\sqrt{2\pi}}\ee^{\ii(n+\theta/(2\pi))x}.}
 \end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{15\baselineskip}
 \begin{question}
-在区间 $0<x<l$ 上求算符
+\begin{enumerate}
+\item 设 $l>0$，$a>0$ 的量纲为长度的倒数，$f\in C[0,l]$。在区间 $0<x<l$ 上求算符
 \[
-L=-\frac{d^2}{dx^2}+a^2\qquad (a>0)
+L=-\frac{\dd^2}{\dd x^2}+a^2\qquad (a>0)
 \]
 配以 Dirichlet 边界条件 $u(0)=u(l)=0$ 的 Green 函数，即求 $G(x,\xi)$ 使得
 \[
-\left(-\frac{d^2}{dx^2}+a^2\right)G(x,\xi)=\delta(x-\xi),
+\left(-\frac{\dd^2}{\dd x^2}+a^2\right)G(x,\xi)=\delta(x-\xi),
 \qquad G(0,\xi)=G(l,\xi)=0.
 \]
 并写出方程 $Lu=f(x)$ 的解的积分表示。
+\item 求 $a\downarrow0$ 时的 Green 函数，并由积分核的非负性证明：若 $f\ge0$ 则 $u\ge0$；对一般 $f$，给出只依赖 $l$ 与 $\|f\|_\infty=\max_{[0,l]}|f|$ 的一致上界。
+\end{enumerate}
 \begin{solution}
-
-对 $x\neq \xi$，有齐次方程
+\begin{enumerate}
+\item 对 $x\ne\xi$，方程为 $-G_{xx}+a^2G=0$。左端为零的齐次解取 $\sinh(ax)$，右端为零的取 $\sinh(a(l-x))$。若 $G$ 在源点跳跃，二阶导数会产生 $\delta'$，故 $G$ 必须连续。记 $x_<=\min(x,\xi)$、$x_>=\max(x,\xi)$，连续的候选解可写成
 \[
--G''+a^2G=0,
+G(x,\xi)=K\sinh(ax_<)\sinh(a(l-x_>)).
 \]
-其解为双曲函数。为满足左右边界，可取
+在源点两侧积分 $-G_{xx}+a^2G=\delta(x-\xi)$，取区间长度趋于零，得到 $G_x(\xi+0,\xi)-G_x(\xi-0,\xi)=-1$。候选解的跳跃为
 \[
-G(x,\xi)=
-\begin{cases}
-A(\xi)\sinh(ax), & 0<x<\xi,\\
-B(\xi)\sinh(a(l-x)), & \xi<x<l.
-\end{cases}
+\begin{aligned}
+G_x(\xi+0,\xi)-G_x(\xi-0,\xi)
+ &=-aK\bigl[\sinh(a\xi)\cosh(a(l-\xi))
+ +\cosh(a\xi)\sinh(a(l-\xi))\bigr]\\
+ &=-aK\sinh(al).
+\end{aligned}
 \]
-在 $x=\xi$ 处连续，且由方程积分得导数跃变
+因此 $K=1/[a\sinh(al)]$，所求核与解为
 \[
-G_x(\xi+0,\xi)-G_x(\xi-0,\xi)=-1.
+\boxed{G(x,\xi)=\frac{\sinh(ax_<)\sinh(a(l-x_>))}{a\sinh(al)}},
+\qquad
+u(x)=\int_0^lG(x,\xi)f(\xi)\dd\xi.
 \]
-解得
-\ansmath{G(x,\xi)=\frac{1}{a\sinh(al)}
-\sinh(a x_<)\sinh\bigl(a(l-x_>)\bigr),}
-其中
+积分式满足零边界，作用 $L$ 后由源点归一化得到 $f(x)$。若有两个解，其差 $v$ 满足零边界及 $Lv=0$；分部积分给出 $\int_0^l[(v')^2+a^2v^2]\dd x=0$，故解唯一。
+\item 用 $\sinh(az)=az+O(a^3)$，得到
 \[
-x_<=\min\{x,\xi\},\qquad x_>=\max\{x,\xi\}.
+G_0(x,\xi)=\lim_{a\downarrow0}G(x,\xi)=\frac{x_<(l-x_>)}{l}.
 \]
-因此边值问题
+题中 $G\ge0$，故 $f\ge0$ 时积分解非负。记 $w(x)=\int_0^lG(x,\xi)\dd\xi$，则 $Lw=1$ 且 $w(0)=w(l)=0$，因此
 \[
-\left(-\frac{d^2}{dx^2}+a^2\right)u=f(x),
-\qquad u(0)=u(l)=0
+|u(x)|\le\|f\|_\infty w(x).
 \]
-的解为
-\ansmath{u(x)=\int_0^l G(x,\xi)f(\xi)\dd{\xi}.}
+为得到与 $a$ 无关的界，取 $v=x(l-x)/2$，则 $Lv=1+a^2v\ge1$。若 $v-w$ 有负的内部极小值，该处 $L(v-w)<0$，与 $L(v-w)\ge0$ 矛盾；端点值均为零。因此
+\[
+0\le w(x)\le\frac{x(l-x)}{2}\le\frac{l^2}{8},
+\qquad \boxed{\|u\|_\infty\le\frac{l^2}{8}\|f\|_\infty}.
+\]
+\end{enumerate}
 \end{solution}
 \end{question}
 

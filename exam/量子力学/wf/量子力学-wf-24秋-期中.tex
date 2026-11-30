@@ -1,0 +1,216 @@
+\heading{量子力学-wf-24秋-期中}
+
+\begin{question}
+一维谐振子 $H=p^2/(2m)+m\omega^2x^2/2$ 的质量为 $m>0$、角频率为 $\omega>0$。
+归一化基态与初态分别为
+\[
+\begin{aligned}
+ \psi_0(x)&=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+ \exp\!\left(-\frac{m\omega x^2}{2\hbar}\right),\\
+ \psi(x,0)&=(Ax+Bx^3)\psi_0(x).
+\end{aligned}
+\]
+这里 $A,B\in\mathbb{C}$，量纲分别为 $[A]=\mathrm{m^{-1}}$、$[B]=\mathrm{m^{-3}}$。
+\begin{enumerate}
+  \item 求归一化条件。
+  \item 测量能量的可能结果与概率。
+  \item 求 $\psi(x,t)$。
+  \item 求 $\langle x\rangle,\langle x^2\rangle,\langle p\rangle,\langle p^2\rangle$ 并验证不确定关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $s=\hbar/(2m\omega)$。由
+\[
+  x\ket{0}=\sqrt{s}\ket{1},\qquad
+  x^3\ket{0}=3s^{3/2}\ket{1}+\sqrt6\,s^{3/2}\ket{3}
+\]
+得
+\[
+  \ket{\psi(0)}=\sqrt s(A+3sB)\ket{1}+\sqrt6\,s^{3/2}B\ket{3}.
+\]
+归一化条件为
+\[
+  s|A+3sB|^2+6s^3|B|^2=1.
+\]
+\item 测量能量只可能得到
+\[
+  E_1={\frac{3}{2}}\hbar\omega,\qquad E_3={\frac{7}{2}}\hbar\omega,
+\]
+概率分别为 $s|A+3sB|^2$ 与 $6s^3|B|^2$。
+\item 时间演化
+\[
+  \ket{\psi(t)}=\sqrt s(A+3sB)\ee^{-3\ii\omega t/2}\ket{1}
+  +\sqrt6\,s^{3/2}B\ee^{-7\ii\omega t/2}\ket{3}.
+\]
+\item 态始终为奇宇称，故 $\langle x\rangle=\langle p\rangle=0$。记
+\[
+  c_1=\sqrt s(A+3sB),\qquad c_3=\sqrt6\,s^{3/2}B,
+\]
+其中 $|c_1|^2+|c_3|^2=1$。用
+\[
+  x^2=s(a^2+a^{\dagger2}+2a^\dagger a+1),\quad
+  p^2={\frac{\hbar m\omega}{2}}(-a^2-a^{\dagger2}+2a^\dagger a+1)
+\]
+得
+\[
+  \langle x^2\rangle=s\left(3|c_1|^2+7|c_3|^2
+  +2\sqrt6\,\Re\!\left[c_1^*c_3\ee^{-2\ii\omega t}\right]\right),
+\]
+\[
+  \langle p^2\rangle={\frac{\hbar m\omega}{2}}\left(3|c_1|^2+7|c_3|^2
+  -2\sqrt6\,\Re\!\left[c_1^*c_3\ee^{-2\ii\omega t}\right]\right).
+\]
+令 $r=|c_3|^2$，且 $|\Re(c_1^*c_3\ee^{-2\ii\omega t})|^2\le r(1-r)$，所以
+\[
+ \boxed{\langle x^2\rangle\langle p^2\rangle\ge\frac{\hbar^2}{4}
+ [(3+4r)^2-24r(1-r)]=\frac{\hbar^2}{4}(9+40r^2)\ge\frac{9\hbar^2}{4}>\frac{\hbar^2}{4}.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+质量为 $m>0$ 的粒子处于有限深方势阱与中心排斥 $\delta$ 势的叠加势：
+\[
+V(x)=\begin{cases}
+-V_0+V_1a\,\delta(x),& |x|<a,\\
+0,& |x|>a,
+\end{cases}
+\qquad V_0,V_1,a>0,\quad [V_0]=[V_1]=\mathrm{J}.
+\]
+\begin{enumerate}
+  \item 作图时令 $E_*=\hbar^2/(ma^2)$，取 $V_0=10E_*$、$V_1=2E_*$。这时最低三个本征态为束缚态，定性画出其波函数。后两问保留一般参数。
+  \item 对束缚态 $E\in(-V_0,0)$，令 $k=\sqrt{2m(E+V_0)}/\hbar$，求 $k$ 方程。
+  \item 求存在束缚态的参数条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 束缚态在 $|x|>a$ 指数衰减，阱内振荡；偶态在 $x=0$ 因排斥 $\delta$ 势满足 $\psi'(0^+)=mV_1a\,\psi(0)/\hbar^2$，因而出现尖点，奇态在 $x=0$ 为零且光滑。
+
+前三态依次为偶、奇、偶，内部节点数为 $0,1,2$。
+\pyfig[\linewidth]{figures/量子力学-wf-24秋-期中-fig01.pdf}{题设参数 $V_0/E_*=10,V_1/E_*=2$；虚线为阱边界，纵轴分别按最大振幅缩放。}
+\item 定义
+\[
+ \kappa=\sqrt{2mV_0/\hbar^2-k^2},\qquad
+ b=\frac{mV_1a}{\hbar^2}.
+\]
+偶态在 $0<x<a$ 可写为
+\[
+ \psi_e=A\left(\cos kx+\frac{b}{k}\sin kx\right),
+\]
+它自动满足中心跳变条件。外部解正比于 $\ee^{-\kappa(x-a)}$，
+所以 $x=a$ 处的匹配条件为 $\psi'_e(a)+\kappa\psi_e(a)=0$，即
+\[
+ \boxed{k(b+\kappa)\cos ka+(b\kappa-k^2)\sin ka=0.}
+\]
+奇态在中心为零，中心 $\delta$ 势不影响其导数，故阱内取
+$\psi_o=A\sin kx$，同样匹配得到
+\[
+ \boxed{k\cos ka+\kappa\sin ka=0.}
+\]
+两式均须取 $0<k<\sqrt{2mV_0}/\hbar$，并用
+$E=\hbar^2k^2/(2m)-V_0$ 得到能量。
+\item 令 $q=\sqrt{2mV_0}/\hbar$、$b=mV_1a/\hbar^2$。基态为无节点偶态。
+当它从零能进入负能区时，阱外零能解须先取有界的常数解，故 $\psi'(a)=0$。
+令偶态匹配式中的 $\kappa=0$、$k=q$，得到
+$b\cos qa-q\sin qa=0$。取无节点的最低分支，便有
+$qa=\arctan(b/q)$。增大 $V_0$ 只降低阱内势能；对任一归一化束缚态，
+$\partial E/\partial V_0=-\int_{-a}^{a}|\psi|^2\dd x<0$。
+故至少存在一个束缚态的条件为
+\[
+  qa>\arctan(b/q).
+\]
+
+等号时阱外为常数，不能归一化。若 $qa\ge\pi/2$，该条件对任意有限 $V_1$ 自动满足。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{17\baselineskip}\fi
+\begin{question}
+质量为 $m>0$、角频率为 $\omega>0$ 的三维各向同性谐振子
+\[
+  H={\frac{\mathbf{p}^2}{2m}}+{\frac{m\omega^2\mathbf{r}^2}{2}}.
+\]
+令 $\psi_{000}=(m\omega/\pi\hbar)^{3/4}\exp[-m\omega r^2/(2\hbar)]$，定义
+\[
+\varphi_1=\psi_{000},\quad \varphi_2=A_2x\psi_{000},\quad
+\varphi_3=A_3y\psi_{000},\quad \varphi_4=A_4z\psi_{000}.
+\]
+\begin{enumerate}
+  \item 求正的归一化因子 $A_2,A_3,A_4$。
+  \item 求 $L_x,L_y,L_z$ 在该基底下的矩阵。
+  \item 粒子另有自旋 $1/2$，定义 $\mathbf{J}=\mathbf{L}+\mathbf{S}$。对态 $\frac{1}{2}(\ket{\varphi_1}\ket{\downarrow}+\ket{\varphi_2}\ket{\uparrow}+\ket{\varphi_3}\ket{\uparrow}+\ket{\varphi_4}\ket{\uparrow})$，求联合测量 $J^2,J_z$ 的可能结果、概率与坍缩态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 基态有 $\langle x^2\rangle=\langle y^2\rangle=\langle z^2\rangle=\hbar/(2m\omega)$，所以
+$\boxed{A_2=A_3=A_4=\sqrt{2m\omega/\hbar}}$。
+\item 径向高斯被角动量湮灭，故只需让 $-\ii\hbar\mathbf{r}\times\nabla$ 作用于 $x,y,z$。在题定基中，
+\[
+ \begin{aligned}
+ L_x&=\hbar\begin{pmatrix}0&0&0&0\\0&0&0&0\\0&0&0&-\ii\\0&0&\ii&0\end{pmatrix},\quad
+ L_y=\hbar\begin{pmatrix}0&0&0&0\\0&0&0&\ii\\0&0&0&0\\0&-\ii&0&0\end{pmatrix},\\
+ L_z&=\hbar\begin{pmatrix}0&0&0&0\\0&0&-\ii&0\\0&\ii&0&0\\0&0&0&0\end{pmatrix}.
+ \end{aligned}
+\]
+\item 记 $\ket{s}=\varphi_1$，$\ket{p_0}=\varphi_4$，
+$\ket{p_+}=-(\varphi_2+\ii\varphi_3)/\sqrt2$，$\ket{p_-}=(\varphi_2-\ii\varphi_3)/\sqrt2$。
+初态为
+\[
+ \frac{1}{2}\ket{s}\ket{\downarrow}-\frac{1-\ii}{2\sqrt2}\ket{p_+}\ket{\uparrow}
+ +\frac{1}{2}\ket{p_0}\ket{\uparrow}+\frac{1+\ii}{2\sqrt2}\ket{p_-}\ket{\uparrow}.
+\]
+从最高权态作用 $J_-=L_-+S_-$，再在同一 $m_j$ 子空间取正交补，得到本题所需的耦合态
+\[
+\begin{aligned}
+ u_{3/2}&=\ket{p_+}\ket{\uparrow},\\
+ u_{1/2}&=(\sqrt2\ket{p_0}\ket{\uparrow}+\ket{p_+}\ket{\downarrow})/\sqrt3,\\
+ u_{-1/2}&=(\ket{p_-}\ket{\uparrow}+\sqrt2\ket{p_0}\ket{\downarrow})/\sqrt3,\\
+ v_{1/2}&=(-\ket{p_0}\ket{\uparrow}+\sqrt2\ket{p_+}\ket{\downarrow})/\sqrt3,\\
+ v_{-1/2}&=(-\sqrt2\ket{p_-}\ket{\uparrow}+\ket{p_0}\ket{\downarrow})/\sqrt3,
+\end{aligned}
+\]
+其中 $u$ 的 $j=3/2$，$v$ 的 $j=1/2$。投影所得结果为
+\[
+\boxed{\begin{array}{c|c|l}
+ (J^2,J_z)&P&\text{坍缩态}\\\hline
+ (15\hbar^2/4,3\hbar/2)&1/4&u_{3/2}\\
+ (15\hbar^2/4,\hbar/2)&1/6&u_{1/2}\\
+ (15\hbar^2/4,-\hbar/2)&1/12&u_{-1/2}\\
+ (3\hbar^2/4,\hbar/2)&1/12&v_{1/2}\\
+ (3\hbar^2/4,-\hbar/2)&5/12&\sqrt{3/5}\ket{s}\ket{\downarrow}-(1+\ii)v_{-1/2}/\sqrt5
+\end{array}}
+\]
+最后一项同时包含 $\ell=0,1$：只测 $J^2,J_z$ 不能区分这两个分量，必须保留相干叠加。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三个分别位于固定位置的自旋 $1/2$ 满足
+\[
+  H=J(\mathbf{S}_1\cdot\mathbf{S}_2+\mathbf{S}_2\cdot\mathbf{S}_3+\mathbf{S}_3\cdot\mathbf{S}_1)
+  ={\frac{J}{2}}\mathbf{S}^2-{\frac{9}{8}}J\hbar^2,\quad J>0.
+\]
+其中 $J$ 的量纲为能量除以角动量平方。初态为 $\ket{\psi(0)}=\ket{\downarrow\uparrow\uparrow}$。求 $\langle S_{1z}\rangle(t)$。
+\begin{solution}
+在 $M=1/2$ 子空间，令 $\ket{a}=\ket{\downarrow\uparrow\uparrow}$，归一化对称态为
+\[
+ \ket{q}=\frac{\ket{\downarrow\uparrow\uparrow}
+ +\ket{\uparrow\downarrow\uparrow}+\ket{\uparrow\uparrow\downarrow}}{\sqrt3}.
+\]
+$\ket{q}$ 属于 $S=3/2$，能量 $E_+=3J\hbar^2/4$；其正交补属于 $S=1/2$，能量 $E_-=-3J\hbar^2/4$。
+因为 $|\braket{q}{a}|^2=1/3$，演化后第一个自旋仍向下的振幅为
+\[
+ \braket{a}{\psi(t)}=\frac{1}{3}\ee^{-\ii E_+t/\hbar}
+ +\frac{2}{3}\ee^{-\ii E_-t/\hbar},
+\]
+所以 $P_{1\downarrow}=[5+4\cos(3J\hbar t/2)]/9$。其余两个积态中第一个自旋均向上，故
+\[
+ \langle S_{1z}\rangle(t)=\frac{\hbar}{2}(1-2P_{1\downarrow})
+ =-\frac{\hbar}{18}\left[1+8\cos\left(\frac{3J\hbar t}{2}\right)\right].
+\]
+\end{solution}
+\end{question}

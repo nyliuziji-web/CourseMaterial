@@ -1,0 +1,405 @@
+\heading{第4次作业}
+
+
+\begin{question}
+考虑四维实标量场，质量 $m>0$、耦合 $g\in\mathbb{R}$，围绕自由真空按 $g$ 的形式级数计算：
+\[
+\mathcal{L}=\tfrac{1}{2}\partial_\mu\phi\partial^\mu\phi-\tfrac{1}{2}m^2\phi^2
++\frac{g}{3!}:\!\phi^3\!:.
+\]
+相互作用正规序禁止同一顶点的自缩合；真空分支由真空归一化分母消去，保留其余连到外点的图，包括含多个顶点的一点子图。外点各有固定标号。
+\begin{enumerate}
+\item 枚举 $g^0,g^2,g^4,g^6$ 阶的连通二点图和连通四点图，给出各图对称因子及积分表达式。
+\item 列出至 $g^2$ 阶的全部非连通四点图及其贡献。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令
+\[
+\Delta(x-y)=-\ii\int\frac{\dd^4p}{(2\pi)^4}\frac{\ee^{-\ii{}p\cdot(x-y)}}{m^2-p^2-\ii0},\qquad
+\mathcal{L}_\mathrm{int}=\frac{g}{3!}:\!\phi^3\!:,
+\]
+对有 $V$ 个三价顶点的图 $G$，设内部顶点为 $y_1,\ldots,y_V$，固定外腿为 $x_1,\ldots,x_E$，以 $z_a$ 统指所有顶点与外点，$m_{ab}$ 表示 $z_a,z_b$ 之间的传播线条数，则
+\[
+\boxed{\mathcal{A}_G(x_1,\ldots,x_E)=\frac{g^V}{S_G}
+\int\prod_{v=1}^V(\ii\,\dd^4y_v)
+\prod_{a\le b}\Delta(z_a-z_b)^{m_{ab}},}
+\]
+其中仅内部顶点做时空积分，外腿有固定标号；对本题三价理论 $m_{vv}=0$。对称因子为
+\[
+\boxed{S_G=|\operatorname{Aut}_{\mathrm{ext}}G|
+\prod_{a<b}m_{ab}!\prod_v 2^{m_{vv}}m_{vv}!,}
+\]
+这是因为展开微扰算符时，带 $V$ 个三价顶点的项含
+$1/[V!(3!)^V]$；Wick 收缩给各顶点的 $3!$ 种半边置换，
+剩余不改变固定外腿图的置换数恰为 $S_G$，故单个拓扑的权重为 $1/S_G$。
+对二点 $V=2$ 的泡泡图，直接逐个计数：选择第一个顶点的外腿有 $3$ 种，
+第二个顶点的外腿有 $3$ 种，剩余两条内部线的匹配有 $2!$ 种，
+两个积分顶点还可交换，因而
+\[
+\frac{(2!)\times3\times3\times(2!)}{(2!)(3!)^2}
+=\frac{36}{72}=\frac{1}{2}.
+\]
+
+这里 $\operatorname{Aut}_{\mathrm{ext}}G$ 只计保持邻接关系且逐一固定外腿
+$x_1,\ldots,x_E$ 的内部顶点置换；传播线之间的置换已经另由重边阶乘计入。
+
+建立内部对称邻接矩阵 $M=(m_{ij})$ 及外腿关联表 $b$，满足
+\[
+2m_{ii}+\sum_{j\ne i}m_{ij}+\sum_{a=1}^E b_{ai}=3,
+\qquad \sum_{i=1}^V b_{ai}=1.
+\]
+对至少有一个相互作用顶点的图，顶点度数给出整数约束：
+把 $V$ 个三价顶点的 $3V$ 条半边分成 $E$ 条外腿和 $2I$ 条内部半边，
+\[
+3V=E+2I,\qquad I=\frac{3V-E}{2},\qquad
+L=I-V+1=\frac{V-E}{2}+1
+\]
+（最后一式用于连通图，$V=0$ 的自由传播线单独计入）。例如 $E=2,V=4$ 给 $I=5,L=2$；
+$E=4,V=6$ 给 $I=7,L=2$。这两个整数条件排除了不合奇偶的阶数。
+取 $m_{ii}=0$，枚举上述度数约束的非负整数解，保留连通图，并在固定外腿的内部顶点置换下取等价类，得到下表。各图标注编号与对称因子 $S$，积分由传播子乘积确定。
+\[
+\begin{array}{c|rrrr}
+&V=0&V=2&V=4&V=6\\\hline
+E=2,\ \text{连通图数}&1&1&4&22\\
+E=4,\ \text{连通图数}&0&3&24&213
+\end{array}
+\]
+$E=2$ 时各阶对称因子分布为
+\[
+\begin{array}{c|l}
+V&\text{图数}\ \{S:\#\}\\\hline
+2&\{2:1\}\\4&\{2:2,\ 4:2\}\\6&\{1:1,\ 2:5,\ 4:10,\ 8:6\}
+\end{array}
+\]
+$E=4$ 时连通图分别有 $V=2$ 的三种 $S=1$，$V=4$ 的九种 $S=1$ 和十五种 $S=2$，以及 $V=6$ 的四十五种 $S=1$、一百零八种 $S=2$、六十种 $S=4$。所有计数均固定外腿标号。
+
+以下按阶数列出四点连通图，实心点为相互作用顶点，空心圈为固定标号的外点；没有实心点的线条交叉不代表新的相互作用顶点。
+四点图中左上、左下、右上、右下的空心外点依次代表 $x_1,x_2,x_3,x_4$；二点图中左、右外点依次代表 $x_1,x_2$。比较图的拓扑及对称因子时始终固定这些外点标号，内部积分顶点则可重新编号。
+
+\feyncaption{feyn:p1v2}{$\phi^3$ 四点树图，$V=2$：No.~1--3，$S=1$}
+\input{figures/第4次作业-fig01.tex}
+
+\feyncaption{feyn:p1v4a}{$\phi^3$ 四点图，$V=4$：$S=1$ 的九种，No.~4--12}
+\input{figures/第4次作业-fig02.tex}
+\feyncaption{feyn:p1v4b}{$\phi^3$ 四点图，$V=4$：$S=2$ 的十五种，No.~13--27}
+\input{figures/第4次作业-fig03.tex}
+
+\feyncaption{feyn:p1v6a}{$\phi^3$ 四点图，$V=6$：$S=1$ 的四十五种，No.~28--72}
+\input{figures/第4次作业-fig04.tex}
+\feyncaption{feyn:p1v6b}{$\phi^3$ 四点图，$V=6$：$S=2$ 的一百零八种，No.~73--180}
+\input{figures/第4次作业-fig05.tex}
+\feyncaption{feyn:p1v6c}{$\phi^3$ 四点图，$V=6$：$S=4$ 的六十种，No.~181--240}
+\input{figures/第4次作业-fig06.tex}
+
+二点图共 $28$ 张，其中 $g^0$ 阶为自由传播子：
+\feyncaption{feyn:p1twoa}{$\phi^3$ 二点图，$V=0,2,4$：No.~250--255}
+\input{figures/第4次作业-fig08.tex}
+\feyncaption{feyn:p1twob}{$\phi^3$ 二点图，$V=6$：No.~256--277}
+\input{figures/第4次作业-fig09.tex}
+
+对二点图，列出 $g^2,g^4,g^6$ 阶的全部表达式（第 $g^0$ 阶由自由传播子给出）。令
+\[
+\mathcal{I}_V[F]=\int\prod_{a=1}^{V}(\ii\,\dd^4z_a)\,F,
+\qquad X_{a,j}=\Delta(x_a-z_j),\quad D_{ij}=\Delta(z_i-z_j).
+\]
+对每图 $G$，表达式统一为 $\mathcal{A}_{V,j}=g^V\mathcal{I}_V[F_{V,j}]/S_{V,j}$，其中 $V$ 为阶数、$j$ 为该阶图在上文二点图中的次序。下面列出各图对应的 $S_{V,j}$ 与 $F_{V,j}$。
+ $V=2$（共 1 图）：
+\begin{align*}
+\mathcal{A}_{2,1}&=\frac{g^{2}}{2}\,\mathcal{I}_{2}\!\left[X_{1,1}X_{2,2}D_{1,2}^{2}\right].
+\end{align*}
+ $V=4$（共 4 图）：
+\begin{align*}
+\mathcal{A}_{4,1}&=\frac{g^{4}}{2}\,\mathcal{I}_{4}\!\left[X_{1,1}X_{2,2}D_{1,3}D_{1,4}D_{2,3}D_{2,4}D_{3,4}\right],\\
+\mathcal{A}_{4,2}&=\frac{g^{4}}{2}\,\mathcal{I}_{4}\!\left[X_{1,1}X_{2,2}D_{1,2}D_{1,4}D_{2,3}D_{3,4}^{2}\right],\\
+\mathcal{A}_{4,3}&=\frac{g^{4}}{4}\,\mathcal{I}_{4}\!\left[X_{1,1}X_{2,1}D_{1,4}D_{2,3}^{2}D_{2,4}D_{3,4}\right],\\
+\mathcal{A}_{4,4}&=\frac{g^{4}}{4}\,\mathcal{I}_{4}\!\left[X_{1,1}X_{2,2}D_{1,4}^{2}D_{2,3}^{2}D_{3,4}\right].
+\end{align*}
+\begingroup
+\allowdisplaybreaks[4]
+ $V=6$（共 22 图）：
+\begin{align*}
+\mathcal{A}_{6,1}&=g^{6}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,4}D_{2,6}D_{3,4}D_{3,5}D_{3,6}D_{4,5}\right],\\
+\mathcal{A}_{6,2}&=\frac{g^{6}}{2}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,4}D_{2,6}D_{3,4}D_{3,5}^{2}D_{4,6}\right],\\
+\mathcal{A}_{6,3}&=\frac{g^{6}}{2}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,4}D_{2,6}D_{3,4}^{2}D_{3,5}D_{5,6}\right],\\
+\mathcal{A}_{6,4}&=\frac{g^{6}}{2}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,3}D_{2,4}D_{3,4}D_{3,6}D_{4,5}D_{5,6}\right],\\
+\mathcal{A}_{6,5}&=\frac{g^{6}}{2}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,2}D_{1,6}D_{2,5}D_{3,4}D_{3,5}D_{3,6}D_{4,5}D_{4,6}\right],\\
+\mathcal{A}_{6,6}&=\frac{g^{6}}{2}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,2}D_{1,6}D_{2,5}D_{3,4}^{2}D_{3,6}D_{4,5}D_{5,6}\right],\\
+\mathcal{A}_{6,7}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,1}D_{1,6}D_{2,4}D_{2,5}D_{2,6}D_{3,4}D_{3,5}D_{3,6}D_{4,5}\right],\\
+\mathcal{A}_{6,8}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,1}D_{1,6}D_{2,4}D_{2,5}D_{2,6}D_{3,4}D_{3,5}^{2}D_{4,6}\right],\\
+\mathcal{A}_{6,9}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,6}^{2}D_{2,4}D_{2,5}D_{3,4}D_{3,5}D_{3,6}D_{4,5}\right],\\
+\mathcal{A}_{6,10}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,6}^{2}D_{2,4}D_{2,5}D_{3,4}D_{3,5}^{2}D_{4,6}\right],\\
+\mathcal{A}_{6,11}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,5}D_{2,6}D_{3,4}^{2}D_{3,6}D_{4,5}\right],\\
+\mathcal{A}_{6,12}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,4}^{2}D_{3,5}D_{3,6}^{2}D_{4,5}\right],\\
+\mathcal{A}_{6,13}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,4}^{2}D_{3,4}D_{3,5}D_{3,6}D_{5,6}\right],\\
+\mathcal{A}_{6,14}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,3}D_{2,4}D_{3,5}D_{3,6}D_{4,5}D_{4,6}\right],\\
+\mathcal{A}_{6,15}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,2}D_{1,6}D_{2,6}D_{3,4}D_{3,5}D_{3,6}D_{4,5}^{2}\right],\\
+\mathcal{A}_{6,16}&=\frac{g^{6}}{4}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,2}D_{1,6}D_{2,5}D_{3,4}D_{3,6}^{2}D_{4,5}^{2}\right],\\
+\mathcal{A}_{6,17}&=\frac{g^{6}}{8}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,1}D_{1,6}D_{2,5}D_{2,6}^{2}D_{3,4}^{2}D_{3,5}D_{4,5}\right],\\
+\mathcal{A}_{6,18}&=\frac{g^{6}}{8}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,1}D_{1,6}D_{2,5}^{2}D_{2,6}D_{3,4}^{2}D_{3,6}D_{4,5}\right],\\
+\mathcal{A}_{6,19}&=\frac{g^{6}}{8}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,6}^{2}D_{2,5}D_{2,6}D_{3,4}^{2}D_{3,5}D_{4,5}\right],\\
+\mathcal{A}_{6,20}&=\frac{g^{6}}{8}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,6}^{2}D_{2,5}^{2}D_{3,4}^{2}D_{3,6}D_{4,5}\right],\\
+\mathcal{A}_{6,21}&=\frac{g^{6}}{8}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,6}^{2}D_{3,4}^{2}D_{3,5}D_{4,5}\right],\\
+\mathcal{A}_{6,22}&=\frac{g^{6}}{8}\,\mathcal{I}_{6}\!\left[X_{1,1}X_{2,2}D_{1,5}D_{1,6}D_{2,3}D_{2,4}D_{3,6}^{2}D_{4,5}^{2}\right].
+\end{align*}
+\endgroup
+
+\item 四点函数的非连通贡献如下。$O(g^0)$ 有 $(12)(34)$、$(13)(24)$、$(14)(23)$ 三种两条自由传播子的配对；$O(g^2)$ 除三种连通树图外，还有六种“二点泡泡修正 $\times$ 另一条自由线”，分别由选择哪一对外点作为泡泡端点得到，且每种对称因子均为 $2$。例如
+\[
+\mathcal{A}_{(12)\mathrm{bubble}\mid(34)}=
+\frac{g^2}{2}\Delta(x_3-x_4)\int\ii\,\dd^4y\,\ii\,\dd^4z\,
+\Delta(x_1-y)\Delta(y-z)^2\Delta(z-x_2).
+\]
+因此四点函数中 $V\le2$ 的非连通图共 $3+6=9$ 种：
+No.~241--243 为 $O(g^0)$ 的自由配对，No.~244--249 为 $O(g^2)$ 的泡泡修正乘自由线。
+$O(g^2)$ 的完整四点函数另有三张连通树图（No.~1--3），见图~\ref{feyn:p1disc}。
+\feyncaption{feyn:p1disc}{$\phi^3$ 四点非连通图（$O(g^2)$）：No.~241--249}
+\input{figures/第4次作业-fig07.tex}
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑四维实标量场，自由拉氏量为
+$\mathcal{L}_0=(\partial\phi)^2/2-m^2\phi^2/2$，其中 $m>0$。
+相互作用为 $\mathcal{L}_{\mathrm{int}}=g\phi^4/4!$，$g\in\mathbb{R}$，按自由真空附近的形式微扰级数计算。固定两个带标号外点，允许同一顶点自缩合，消去无外点的真空分支。枚举从 $g^0$ 至 $g^5$ 各阶的连通二点图拓扑，给出拓扑数，并列出 $g^5$ 阶各对称因子对应的图数；画出至 $g^3$ 阶的全部图。
+\begin{solution}
+设 $M=(m_{ij})$ 为内部邻接矩阵，固定两条外腿；每个内部顶点的度数为 $4$，允许自环。要求所有内部顶点与至少一个外点通过传播线相连。计数结果为
+\[
+\boxed{\begin{array}{c|rrrrrr}
+\text{微扰次数 }V&0&1&2&3&4&5\\\hline
+\text{不同拓扑数}&1&1&3&10&39&174
+\end{array}}
+\]
+$V=5$ 的 $174$ 张图按对称因子归并为
+\[
+\boxed{\begin{array}{c|rrrrrrrrrr}
+S&2&4&6&8&12&16&24&32&48&72\\\hline
+\#&1&10&1&34&3&48&17&30&24&6
+\end{array}}
+\]
+对固定两条外腿的五顶点图，内部顶点可重编号为 $1,\ldots,5$。
+若两条外腿接在同一顶点，取 $(e_1,e_2)=(1,1)$；
+若接在不同顶点，取 $(e_1,e_2)=(1,2)$。
+内部邻接矩阵 $M=(m_{ij})$ 的全部允许整数解满足
+\[
+\begin{gathered}
+m_{ij}=m_{ji}\in\mathbb{Z}_{\ge0},\qquad
+2m_{ii}+\sum_{j\ne i}m_{ij}
+=4-\delta_{ie_1}-\delta_{ie_2},\\
+\text{内部顶点形成连通图}.
+\end{gathered}
+\]
+第一类解在保持顶点 $1$ 不变的 $S_4$ 置换下取轨道，
+得到 $30$ 种拓扑；第二类在保持顶点 $1,2$ 各自不变的
+$S_3$ 置换下取轨道，得到 $144$ 种拓扑。
+故 $30+144=174$。对每个轨道代表的自同构数
+$a_G$ 与重边阶乘逐一计算，得到上表的十组计数，
+各组图数之和为 $174$。
+每一自环使用同一顶点的两个半边，交换这两个端点产生因子 $2$；
+同一顶点的 $r$ 个自环还可互换，产生 $r!$，
+故自环重数为 $r$ 时贡献 $2^rr!$。
+两个顶点间的 $r$ 条平行内部传播线可任意置换，贡献 $r!$。
+对带 $V\ge1$ 个四价顶点的连通二点图，半边计数和 Euler 公式给出
+\[
+4V=2+2I,\qquad I=2V-1,\qquad L=I-V+1=V.
+\]
+这些整数约束可用于剔除度数错误的邻接矩阵。对每个给定的矩阵，
+将固定两条外腿的内部顶点置换限制在保持矩阵和外腿关联表不变的置换群内，记其阶为 $a_G$，
+则\[S_G=a_G\prod_{i<j}m_{ij}!\prod_i2^{m_{ii}}m_{ii}!.\]
+例如一阶蝌蚪的自环给出 $S=2$；二阶三图的对称因子为 $4,4,6$，
+其中 $S=6$ 对应两顶点间有三条平行内线的日落图。
+
+图~\ref{feyn:p2}列出 $V\le3$ 的全部二点图。
+\feyncaption{feyn:p2}{$\phi^4$ 二点图，$V=0,1,2,3$：No.~1--15}
+\input{figures/第4次作业-fig10.tex}
+\end{solution}
+\end{question}
+
+\begin{question}
+对于四维复标量场
+$\mathcal{L}=\partial_\mu\phi^\dagger\partial^\mu\phi-m^2\phi^\dagger\phi-\lambda(\phi^\dagger\phi)^2/4$，
+其中 $m>0$、$\lambda\in\mathbb{R}$，按保持全局 $U(1)$ 的自由真空作形式微扰展开。
+推导有向顶点规则，并枚举 $1\le E\le4$、$0\le V\le2$ 的全部连通贡献；$E$ 为固定标号的外场数，$V$ 为相互作用顶点数。
+\begin{solution}
+由相互作用项对 $\phi,\phi,\phi^\dagger,\phi^\dagger$ 求四次变分，组合系数 $2!2!/4=1$，因此四价顶点包含恰好两条指入及两条指出的有向半边，顶点因子为 $-\ii\lambda$。传播子仅连接 $\phi$ 与 $\phi^\dagger$，方向从 $\phi$ 指向 $\phi^\dagger$。在全局变换 $\phi\mapsto\ee^{\ii\alpha}\phi$、
+$\phi^\dagger\mapsto\ee^{-\ii\alpha}\phi^\dagger$ 下，含 $n$ 个 $\phi$、$\bar n$ 个 $\phi^\dagger$ 的关联函数
+乘上 $\ee^{\ii(n-\bar n)\alpha}$。真空与作用量不变，故它对任意 $\alpha$ 均应保持原值；
+除非 $n=\bar n$，关联函数只能为零。因此奇数外场数的关联函数为零，$E=2,4$ 时两类外场数必须相等。
+
+令 $b_{i}^{\mathrm{out}},b_i^{\mathrm{in}}$ 为外腿占据数，$n_{ij}$ 为从第 $i$ 个内部顶点到第 $j$ 个内部顶点的有向边数，则
+\[
+\sum_jn_{ij}+b_i^{\mathrm{out}}=2,\qquad
+\sum_jn_{ji}+b_i^{\mathrm{in}}=2,\qquad
+\sum_i b_i^{\mathrm{out}}=\sum_i b_i^{\mathrm{in}}=E/2.
+\]
+例如带两个内部顶点、两条同向传播线的四点图，
+固定外腿后仍可交换这两条内部收缩，故 $S_G=2!$；
+若两条线的箭头相反，则一个是 $a\to b$，另一个是 $b\to a$，
+它们是不同类型的收缩，$n_{ab}!=n_{ba}!=1$，故 $S_G=1$。
+每个连通解具有振幅
+\[
+\mathcal{A}_G=\frac{(-\ii\lambda)^V}{S_G}
+\int\prod_{i=1}^V\dd^4y_i\prod_{a\to b}\Delta(z_b-z_a),\qquad
+S_G=|\operatorname{Aut}_{\mathrm{ext}}G|\prod_{ij}n_{ij}!.
+\]
+自由传播子为
+\[
+\Delta(x-y)=\mel{0}{T\phi^\dagger(x)\phi(y)}{0}_{\lambda=0}
+=-\ii\int\frac{\dd^4p}{(2\pi)^4}
+\frac{\ee^{-\ii p\cdot(x-y)}}{m^2-p^2-\ii0}.
+\]
+为逐图给出式子，令 $x_1,x_2$ 标记外部 $\phi^\dagger$，$y_1,y_2$ 标记外部 $\phi$。定义紧凑记号
+\[
+X_i(a)=\Delta(x_i-a),\quad Y_j(a)=\Delta(a-y_j),\quad
+D(a,b)=\Delta(a-b),\quad D_0=\Delta(0),\quad
+\int_{ab}=\int \dd^4a\,\dd^4b.
+\]
+固定外腿的图依次编号为 $1$--$13$，其中 $1$--$5$ 为二点图、$6$--$13$ 为四点图。振幅依图号记为 $\mathcal{A}_j$，箭头方向由 $\phi$ 指向 $\phi^\dagger$：
+\begin{align*}
+\mathcal{A}_{1}&=\Delta(x_1-y_1),\\
+\mathcal{A}_{2}&=(-\ii\lambda)\int \dd^4a\,X_1(a)Y_1(a)D_0,\\
+\mathcal{A}_{3}&=(-\ii\lambda)^2\int_{ab}X_1(a)Y_1(a)D(a,b)^2D_0,\\
+\mathcal{A}_{4}&=(-\ii\lambda)^2\int_{ab}X_1(a)Y_1(b)D(a,b)D_0^2,\\
+\mathcal{A}_{5}&=\frac{(-\ii\lambda)^2}{2}\int_{ab}X_1(a)Y_1(b)D(a,b)^3,\\
+\mathcal{A}_{6}&=(-\ii\lambda)\int \dd^4a\,X_1(a)X_2(a)Y_1(a)Y_2(a),\\
+\mathcal{A}_{7}&=(-\ii\lambda)^2\int_{ab}
+X_1(a)X_2(a)Y_1(a)Y_2(b)D(a,b)D_0,\\
+\mathcal{A}_{8}&=(-\ii\lambda)^2\int_{ab}
+X_1(a)X_2(a)Y_2(a)Y_1(b)D(a,b)D_0,\\
+\mathcal{A}_{9}&=(-\ii\lambda)^2\int_{ab}
+X_1(a)Y_1(a)Y_2(a)X_2(b)D(a,b)D_0,\\
+\mathcal{A}_{10}&=(-\ii\lambda)^2\int_{ab}
+X_1(a)Y_1(a)X_2(b)Y_2(b)D(a,b)^2,\\
+\mathcal{A}_{11}&=(-\ii\lambda)^2\int_{ab}
+X_1(a)Y_2(a)X_2(b)Y_1(b)D(a,b)^2,\\
+\mathcal{A}_{12}&=(-\ii\lambda)^2\int_{ab}
+X_2(a)Y_1(a)Y_2(a)X_1(b)D(a,b)D_0,\\
+\mathcal{A}_{13}&=\frac{(-\ii\lambda)^2}{2}\int_{ab}
+X_1(a)X_2(a)Y_1(b)Y_2(b)D(a,b)^2.
+\end{align*}
+\feyncaption{feyn:p3}{复标量 $\phi^4$ 理论的有向连通图，$E=2,4$ 且 $V\le2$：No.~1--13}
+\input{figures/第4次作业-fig11.tex}
+
+故按固定标号计数为
+\[
+\boxed{\begin{array}{c|rrr}
+&V=0&V=1&V=2\\\hline
+E=2&1&1&3\\E=4&0&1&7
+\end{array}}
+\]
+第 5、13 图的对称因子 $2$ 仅来自两条同向平行内线，其余图为 $1$。图中的有向自圈是 $\phi$--$\phi^\dagger$ 的一次内缩并，其对称因子不含实标量自环的端点交换因子 $2$。
+\end{solution}
+\end{question}
+
+\begin{question}
+四维实标量场的自由部分为 $\mathcal{L}_0=(\partial\phi)^2/2-m^2\phi^2/2$，$m>0$。
+实耦合 $g,h$ 的相互作用为
+\[
+\mathcal{L}_{\mathrm{int}}=\frac{g}{3!}\phi^3-\frac{h}{2}\phi\,\partial_\mu\phi\partial^\mu\phi.
+\]
+将相互作用作用量写成完全对称分布核 $f(x_1,x_2,x_3)$ 与三个场的积分，并求其三点顶角。再计算外腿按 $(k_1,-k_3,-k_4,k_2)$ 顺序接在闭合四边形上的一圈盒图：$k_1,k_2$ 流入、$k_3,k_4$ 流出，满足 $k_1+k_2=k_3+k_4$。写出坐标空间四点函数及 LSZ 截肢后的动量空间积分，注明所需正则化。
+\begin{solution}
+用 $\delta_{ab}=\delta^4(x_a-x_b)$ 及 $\partial_a\cdot\partial_b=\eta^{\mu\nu}\partial_{a\mu}\partial_{b\nu}$，可以取完全对称分布核
+\[
+\boxed{f(x_1,x_2,x_3)=\frac{g}{6}\delta_{12}\delta_{13}
+-\frac{h}{6}\left(\partial_1\cdot\partial_2+\partial_2\cdot\partial_3+
+\partial_3\cdot\partial_1\right)(\delta_{12}\delta_{13}).}
+\]
+对任意三个试验函数 $u,v,w$，分布的微分定义为
+\[
+\int\prod_{a=1}^3\dd^4x_a\,
+ u(x_1)v(x_2)w(x_3)
+ (\partial_1\cdot\partial_2)(\delta_{12}\delta_{13})
+=\int \dd^4x\,(\partial_\mu u)(\partial^\mu v)w.
+\]
+同理，$\partial_2\cdot\partial_3$ 与
+$\partial_3\cdot\partial_1$ 对应另两种选取微分场的方式。
+令三个试验函数均为 $\phi$，三项相等，因而
+对分布导数积分分部两次，有
+\[
+\int \dd^4x_1\dd^4x_2\dd^4x_3\,f\phi_1\phi_2\phi_3
+=\int \dd^4x\left(\frac{g}{6}\phi^3-\frac{h}{2}\phi\partial_\mu\phi\partial^\mu\phi\right).
+\]
+对每个场的 Fourier 模取 $\ee^{-\ii{}p\cdot x}$，两条导数线的乘积为
+\[
+(\partial_\mu \ee^{-\ii{}p_i x})(\partial^\mu \ee^{-\ii{}p_jx})
+=(-\ii{}p_{i\mu})(-\ii{}p_j^{\mu})\ee^{-\ii(p_i+p_j)x}
+=-p_i\cdot p_j\,\ee^{-\ii(p_i+p_j)x}.
+\]
+于是作用量中的 $-h\phi(\partial\phi)^2/2$ 贡献 $+h\sum_{i<j}p_i\cdot p_j$。特别地，由
+\[
+0=(p_1+p_2+p_3)^2=\sum_i p_i^2+2\sum_{i<j}p_i\cdot p_j
+\]
+便可写成完全对称的平方和形式。
+
+因此同一顶点三个流入动量 $p_1+p_2+p_3=0$ 的对称耦合为
+\[
+\mathcal{V}(p_1,p_2,p_3)=g+h\sum_{1\le i<j\le3}p_i\cdot p_j
+=g-\frac{h}{2}\sum_{i=1}^3p_i^2.
+\]
+四顶点盒图见图~\ref{feyn:p4}；实标量传播子没有方向箭头，图中 $q_i$ 为沿环路 $q_1\to q_2\to q_3\to q_4\to q_1$ 的圈动量。
+\feyncaption{feyn:p4}{含导数三次相互作用的一圈四外腿盒图，$S=1$}
+\input{figures/第4次作业-fig12.tex}
+四个三价内部顶点构成闭合四边形，固定外腿后无非平凡图自同构，故 $S=1$。依次沿图中左上、右上、右下、左下四个顶点，令外腿的有符号动量为 $\ell=(k_1,-k_3,-k_4,k_2)$，满足 $\sum_i\ell_i=0$；选定圈动量
+\[
+q_1=q,\quad q_2=q+k_1,\quad q_3=q+k_1-k_3,
+\quad q_4=q-k_2,\qquad q_5=q_1.
+\]
+这一路由在每个顶点满足
+\[
+\ell_i+q_i-q_{i+1}=0,\qquad i=1,2,3,4,\qquad
+\sum_{i=1}^4\ell_i=0.
+\]
+第 $i$ 个顶点的三个流入动量是 $\ell_i,q_i,-q_{i+1}$（下标循环），每个顶点给出 $\ii\mathcal{V}$，每条内部线给出
+$\ii/(q_i^2-m^2+\ii0)=-\ii/(m^2-q_i^2-\ii0)$。
+记 $\mathcal{A}_{\square}^{\mathrm{amp}}$ 为去掉外部传播子后、仍包含总动量守恒因子的完整图贡献。四个顶点与四条内部线的 $\ii$ 因子相乘为 $1$，因而
+\[
+\boxed{\mathcal{A}_{\square}^{\mathrm{amp}}=(2\pi)^4\delta^4(k_1+k_2-k_3-k_4)
+\int\frac{\dd^4q}{(2\pi)^4}\,
+\frac{\prod_{i=1}^4\mathcal{V}(\ell_i,q_i,-q_{i+1})}{\prod_{i=1}^4(m^2-q_i^2-\ii0)}.}
+\]
+按 $S-1$ 的矩阵元为 $\ii(2\pi)^4\delta^4(P_f-P_i)\mathcal{M}_{fi}$ 的约定，
+\[
+\mathcal{A}_{\square}^{\mathrm{amp}}
+=\ii(2\pi)^4\delta^4(k_1+k_2-k_3-k_4)\mathcal{M}_{\square}.
+\]
+因此上式圈积分等于 $\ii\mathcal{M}_{\square}$。
+四个顶点的动量守恒 $\delta$ 函数消去三个内部动量积分，并留下总动量守恒因子；三场对称核中的置换在顶点因子 $\mathcal{V}$ 中已计入。
+将顶点耦合代入，分子明确为
+\[
+\prod_{i=1}^4\mathcal{V}(\ell_i,q_i,-q_{i+1})
+=\prod_{i=1}^4\left[g-\frac{h}{2}
+\bigl(\ell_i^2+q_i^2+q_{i+1}^2\bigr)\right].
+\]
+圈动量趋于无穷时，每个 $q_i^2=q^2+O(|q|)$；
+若 $h\ne0$，分子最高次项为 $h^4(q^2)^4$，
+分母最高次项为 $(q^2)^4$，所以积分需紫外正则化，
+其最高表面发散次数为 $4$。可先在 $D=4-2\epsilon$ 维对圈积分解析延拓；所写表达式均作为此类紫外正规化后的振幅理解。
+若 $h=0$，分子为常数，盒图的大动量积分则收敛。
+
+截肢可以直接从外线传播子的极点看出。将指定图的坐标四点函数作 Fourier 变换，
+每条外线均给出 $\Delta_{\mathrm{F}}(k_i)=\ii/(k_i^2-m^2+\ii0)$，因此
+\[
+\widetilde G_{\square}(k_1,k_2,k_3,k_4)
+=\left[\prod_{i=1}^4\frac{\ii}{k_i^2-m^2+\ii0}\right]
+\mathcal{A}_{\square}^{\mathrm{amp}}.
+\]
+先乘四个逆传播子，再令外腿 $k_i^2\to m^2$，便提取出四个单粒子极点的系数；
+这就是此图所需的 LSZ 截肢。在指定盒图的最低耦合阶数中，外线采用自由留数 $1$。
+对应未截肢四点函数为
+\[
+\begin{aligned}
+\mathcal{A}_{\square}(x_1,\ldots,x_4)
+={}&(3!)^4\int\prod_{a=1}^4\bigl(\dd^{4}{u_a}\,\dd^{4}{v_a}\,\dd^{4}{w_a}\bigr)\\
+&\times\prod_{a=1}^4f(u_a,v_a,w_a)
+\prod_{a=1}^4\Delta(x_a-u_a)
+\prod_{a=1}^4\Delta(w_a-v_{a+1}),\qquad v_5=v_1.
+\end{aligned}
+\]
+在各 $f$ 的分布导数与 $\Delta$ 完成配对之后，可消去所有除一个圈动量以外的积分。
+四次三场插入的 $4!$ 顶点置换抵消微扰展开中的 $1/4!$；每个顶点的三条场腿仍有 $3!$ 种分配，产生 $(3!)^4$，
+它与四个 $f$ 中的 $1/3!$ 相消。特别在 $h=0$ 时，式子化为 $g^4$ 乘四条外传播子及四条环内传播子的积分，与动量空间 $S=1$ 的盒图一致。
+\end{solution}
+\end{question}

@@ -1,0 +1,218 @@
+\heading{群论I-zy-模拟题4-期中}
+
+\begin{question}
+设 $G=\langle a,b\mid a^7=b^3=e,\ bab^{-1}=a^2\rangle$，并以 $a^ib^j$ 为标准形。
+\begin{enumerate}
+\item 证明 $G$ 确为阶 $21$ 的非交换半直积，求中心与交换子群。
+\item 列出全部共轭类及其大小，解释为何两类非平凡 $a$ 的幂各有 $3$ 个元素。
+\item 确定不可约复表示的维数及一维表示；以 $a$ 在三维模中的特征值构造两个不等价的
+三维表示。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 模7乘数2满足 \(2^3\equiv1\)，而 \(2,2^2\not\equiv1\)，所以其阶为3。
+在 \(\mathbb{Z}/7\times\mathbb{Z}/3\) 上定义
+\((i,j)(k,l)=(i+2^j k,j+l)\)。\(2^3=1\) 保证指数代表无关，直接相乘可验结合律。
+取 \(a=(1,0),b=(0,1)\)，得到 \(a^7=b^3=e\) 及 \(bab^{-1}=a^2\)，且群非交换。
+题给关系又能将任意字化为 \(a^ib^j\)（\(0\le i<7,0\le j<3\)），故群至多21元；
+上述实际模型有21元，所以标准形唯一，\(G\cong C_7\rtimes C_3\)。
+\([b,a]=bab^{-1}a^{-1}=a\)，而 \(G/\langle a\rangle\cong C_3\) 交换，故 \(G'=\langle a\rangle\)。
+若 \(a^ib^j\) 在中心，与 \(a\) 交换要求 \(2^j=1\pmod7\)，即 \(j=0\)；
+再与 \(b\) 交换要求 \(2i=i\pmod7\)，即 \(i=0\)，故 \(Z(G)=\{e\}\)。
+\item 对 \(a^i\)，共轭于 \(a\) 不改变指数，共轭于 \(b\) 使指数乘2。
+非零指数的两个轨道为 \(\{1,2,4\}\)、\(\{3,6,5\}\)，所以各对应一个三元共轭类。
+一般地
+\[
+a^k(a^ib^j)a^{-k}=a^{i+(1-2^j)k}b^j.
+\]
+当 \(j=1,2\) 时，\(1-2^j\ne0\pmod7\)，随 \(k\) 遍历可得到全部7个指数。
+共轭又不改变交换商群中的 \(b^j\) 陪集，所以这两个七元集合彼此不能混合。
+全部共轭类是
+\[
+\{e\},\quad\{a,a^2,a^4\},\quad\{a^3,a^5,a^6\},\quad
+\{a^ib:0\le i<7\},\quad\{a^ib^2:0\le i<7\},
+\]
+大小为 \(1,3,3,7,7\)。
+\item 一维表示必须将交换子 \(a\) 映为1，故由 \(b\) 的像决定：
+\(a\mapsto1,b\mapsto\omega^k\)，其中 \(\omega=\ee^{2\pi\ii/3}\)、\(k=0,1,2\)。
+共有五个共轭类，故还剩两个维数大于1的不可约表示；其维数满足
+\(d_1^2+d_2^2=21-3=18\)，唯一整数解为 \(d_1=d_2=3\)。
+令 \(\zeta=\ee^{2\pi\ii/7}\)，对 \(t=1,3\) 在三维标准基上取
+\[
+A_t=\diag(\zeta^t,\zeta^{2t},\zeta^{4t}),\qquad
+B=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}.
+\]
+直接相乘给 \(A_t^7=B^3=I\)、
+\(BA_tB^{-1}=\diag(\zeta^{2t},\zeta^{4t},\zeta^t)=A_t^2\)。
+\(A_t\) 的三个本征值 $\lambda_1,\lambda_2,\lambda_3$ 互异，对应谱投影可直接写成
+\[
+P_j=\prod_{l\ne j}\frac{A_t-\lambda_l I}{\lambda_j-\lambda_l}.
+\]
+该多项式在第 $j$ 条本征线上为1、其余两条线上为0。
+任一共同不变子空间包含某个非零向量后，用这些投影便可提取一条本征线。
+\(B\) 循环置换三条本征线，于是该子空间必为全空间，表示不可约。
+两组 \(A_t\) 的本征值集合分别由指数 \(\{1,2,4\}\)、\(\{3,6,5\}\) 给出，互不相同，
+故不能相似，两个表示不等价。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $G=S_4$，从中等概率、独立选择两元素 $g,h$。记
+$C_G(g)=\{h\in G: hg=gh\}$。
+\begin{enumerate}
+\item 对一般轮换型 $1^{m_1}2^{m_2}\cdots$，解释为何
+$|C_{S_4}(g)|=\prod_{r\ge1}r^{m_r}m_r!$；
+\item 列出 $S_4$ 五种轮换型的类大小与中心化子阶，检验类方程；
+\item 求 $g,h$ 交换的概率，并推导有限群公式
+$\Pr(gh=hg)=k(G)/|G|$，其中 $k(G)$ 为共轭类数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 与 \(g\) 交换的置换必须将每个轮换送到同长度轮换，并保持轮换次序。对 \(m_r\) 个长度 \(r\) 的轮换，可以任意置换这些轮换（\(m_r!\) 种），并为各轮换选择起点（\(r^{m_r}\) 种）；不同长度独立，所以 \(|C_{S_4}(g)|=\prod_r r^{m_r}m_r!\)。
+\item 由类大小等于群阶除以中心化子阶，得到
+\[
+\begin{array}{c|ccccc}
+\text{轮换型}&1^4&2\,1^2&2^2&3\,1&4\\\hline
+|C_{S_4}(g)|&24&4&8&3&4\\
+|\mathcal{C}_g|&1&6&3&8&6
+\end{array}.
+\]
+类大小之和为24，类数为5。
+\item 交换有序对的总数为 \(\sum_g|C_G(g)|\)。每个共轭类的贡献为 \(|\mathcal{C}_g||C_G(g)|=|G|\)，故总数为 \(k(G)|G|\)，均匀独立抽样的交换概率为 \(k(G)/|G|\)。对 \(S_4\)，所求为 \(5/24\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对任意有限群 $G$ 的子群 $H$，设 $G$ 左乘作用于左陪集集合 $G/H$。
+\begin{enumerate}
+\item 严格证明核等于 $\bigcap_{g\in G}gHg^{-1}$，并由此说明何时这个作用忠实。
+\item 取 $G=S_4$、$H=\langle(123)\rangle$，求陪集数与作用核。
+\item 不枚举所有 $8$ 个陪集，计算元素 $(12)(34)$ 的固定陪集数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \(x\) 固定陪集 \(gH\) 当且仅当 \(xgH=gH\)，即 \(g^{-1}xg\in H\)，等价于 \(x\in gHg^{-1}\)。因此作用核为 \(\bigcap_{g\in G}gHg^{-1}\)。作用忠实当且仅当该交为 \(\{e\}\)。
+\item 陪集数为 \(24/3=8\)。\(H=\langle(123)\rangle\) 与其共轭 \(\langle(124)\rangle\) 是不同三阶子群，交仅单位元，所以所有共轭子群的交也为 \(\{e\}\)，作用核平凡。
+\item \((12)(34)\) 的任意共轭仍为二阶元，不能属于只有一阶、三阶元的 \(H\)，故固定陪集数为0。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+边长为 $a>0$ 的正 $n$ 边形（整数 $n\ge3$），顶点编号 $j\in\mathbb{Z}/n\mathbb{Z}$。设复顶点函数空间中的离散 Laplace
+算符为 $(Lf)_j=2f_j-f_{j+1}-f_{j-1}$，旋转 $r$ 作用为 $(rf)_j=f_{j-1}$、
+反射 $s$ 作用为 $(sf)_j=f_{-j}$。
+\begin{enumerate}
+\item 证明 $L$ 与二面体群 $D_n=\langle r,s\rangle$ 的作用对易；
+\item 用离散 Fourier 模求 $L$ 的全部本征值及各自的简并结构；
+\item 将本征空间按 $D_n$ 不变子空间分解，讨论 $n$ 为偶数时 $m=n/2$ 模的特殊性，
+并解释为何非零最低特征值控制扩散方程 $\partial_tu=-(D/a^2)L u$ 的慢弛豫。这里 $t\ge0$ 为时间，$u_j(t)$ 为第 $j$ 个顶点的浓度，给定任意初值 $u_j(0)$，周期条件为 $u_{j+n}=u_j$，$D>0$ 是量纲为 $\mathrm{m^2\,s^{-1}}$ 的扩散系数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \(L=2I-r-r^{-1}\)，故与 \(r\) 对易；由 \(srs=r^{-1}\)，\(sLs=2I-r^{-1}-r=L\)，故也与 \(s\) 对易，从而与整个 \(D_n\) 对易。
+\item 在内积 \(\langle f,h\rangle=\sum_{j=0}^{n-1}f_j^*h_j\) 下，有限等比和给 \(n^{-1}\sum_j\ee^{2\pi\ii(m-l)j/n}=\delta_{ml}\)，故 \(f_j^{(m)}=n^{-1/2}\ee^{2\pi\ii mj/n}\) 构成正交归一基。代入 \(L\) 给出
+\[
+\lambda_m=2-2\cos(2\pi m/n)=4\sin^2(\pi m/n),\quad m=0,\ldots,n-1.
+\]
+\(m=0\) 为单重零模，偶数 \(n\) 的 \(m=n/2\) 为单重本征值4；其余 \(m,n-m\) 成对，构成二重简并。因 \(\sin^2(\pi m/n)\) 在 \(0\le m\le n/2\) 严格递增，无其他简并。
+\item \(rf^{(m)}=\ee^{-2\pi\ii m/n}f^{(m)}\)、\(sf^{(m)}=f^{(-m)}\)。对 \(1\le m<n/2\)，两条不同的旋转本征线被反射交换，故其张成空间是二维不可约表示。\(m=0\) 为平凡表示；偶数情形的交错模 \(f_j^{(n/2)}=(-1)^j/\sqrt n\) 单独承载 \(r\mapsto-1,s\mapsto1\)。
+
+扩散解为 \(u(t)=\sum_mc_m\ee^{-D\lambda_mt/a^2}f^{(m)}\)，其中 \(c_m=\sum_j f_j^{(m)*}u_j(0)\)。均值对应零模而守恒，非零谱最小值 \(\lambda_1=4\sin^2(\pi/n)\) 决定最慢可能衰减率，弛豫时间 \(\tau=a^2/[4D\sin^2(\pi/n)]\)。若初值在该本征空间上的投影非零，长时行为即由它控制；投影为零时衰减更快。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
+\begin{question}
+写 $G=C_{12}\times C_{18}$ 为加法群。给定其子群
+$H=\langle(2,0),(0,3)\rangle\le G$。定义一维酉特征标
+
+\[
+\chi_{u,v}(x,y)=\exp\!\left[2\pi\ii\left(\frac{ux}{12}+\frac{vy}{18}\right)\right],
+\quad u\in\mathbb{Z}_{12},\ v\in\mathbb{Z}_{18}.
+\]
+
+\begin{enumerate}
+\item 求 $|H|$、商群 $G/H$ 的结构，并证明全部特征标构成 $G$ 的对偶群
+$\widehat G\cong G$；
+\item 求消灭子（annihilator）
+$H^\perp=\{\chi\in\widehat G:\chi(h)=1\ \forall h\in H\}$ 的所有参数和阶数；
+\item 从有限 Fourier 正交关系导出子群示性函数 $\mathbf{1}_H(g)$ 的特征标求和公式，
+并用具体的 $g\in H$ 与 $g\notin H$ 各检验一次。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \(H=\{(2a,3b)\}\cong C_6\times C_6\)，阶36；分量取商给 \(G/H\cong C_2\times C_3\cong C_6\)。两个生成元分别为12阶与18阶，故一维特征标在它们上的像必须分别是12次与18次单位根；这些选择独立且由乘法延拓到全群，因此题给 \(\chi_{u,v}\) 恰为全部216个特征标。参数相加对应特征标相乘，且不同参数在生成元上取值不同，因此 \((u,v)\mapsto\chi_{u,v}\) 给 \(\widehat G\cong G\)。
+\item 在 \((2,0),(0,3)\) 上取值为1要求 \(6\mid u\)、\(6\mid v\)，所以
+\(u\in\{0,6\}\)、\(v\in\{0,6,12\}\)，共6个，即 \(|H^\perp|=6\)。
+\item 对这些特征标求和可分离为两个有限几何和：
+\[
+\frac{1}{6}\sum_{u=0,6}\sum_{v=0,6,12}\chi_{u,v}(x,y)
+=\frac{1+(-1)^x}{2}\cdot\frac{1+\ee^{2\pi\ii y/3}+\ee^{4\pi\ii y/3}}{3}
+=\mathbf{1}_{2\mid x}\mathbf{1}_{3\mid y}=\mathbf{1}_H(x,y).
+\]
+取 \((2,3)\in H\)，六项均为1，平均为1；取 \((1,0)\notin H\)，两组各三项分别为1、−1，平均为0。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $A_4$ 作用在四个字母上。
+\begin{enumerate}
+\item 证明三个双换位连同单位元组成正规子群 $V_4$，并求 $A_4/V_4$。
+\item 证明 $A_4$ 的正规子群恰为 $\{e\}$、$V_4$、$A_4$（说明是否还有其他候选）。
+\item 判断 $A_4$ 是否含阶为 $6$ 的子群，并给出严格理由。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记三个双换位为 \(A=(12)(34),B=(13)(24),C=(14)(23)\)。
+它们平方均为单位元，\(AB=BA=C\) 且其余乘积同理，所以
+\(V_4=\{e,A,B,C\}\cong C_2^2\) 为子群。
+共轭保持双换位的轮换型，故 \(V_4\triangleleft A_4\)。商群阶为 \(12/4=3\)，
+非单位陪集由 \((123)V_4\) 生成，所以 \(A_4/V_4\cong C_3\)。
+\item 共轭于 \((123)\) 循环置换 \(A,C,B\)，所以三个双换位形成一类。
+对 \(g=(123)\)，与其交换的置换必须固定唯一不动点4，并在前三点上为 \(g\) 的幂，
+故中心化子就是三阶 \(\langle g\rangle\)，全在 \(A_4\) 内。
+因而三轮换的类大小为 \(12/3=4\)，八个三轮换分成两个四元类。
+
+正规子群为含单位元的整类之并，其候选阶为
+\(1+3a+4b\)，其中 \(a=0,1\)，\(b=0,1,2\)，即
+\(1,4,5,8,9,12\)。其中仅 \(1,4,12\) 整除12；
+阶4的候选只能是单位元与三个双换位的并，故所有正规子群恰为 \(\{e\},V_4,A_4\)。
+\item 若有阶6子群 $K$，其指数为2，非平凡左、右陪集同为 $A_4\setminus K$，故 $K$ 正规；这与第 (b) 问的分类矛盾。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$S_4$ 作用在集合 $X$（四个字母的所有划分为两对的方式）上，$|X|=3$。
+\begin{enumerate}
+\item 不直接使用特征标表，写出 $X$ 的三个元素及换位 $(12)$、三轮换 $(123)$
+的置换作用。
+\item 将 $\mathbb{C}^X$ 分解为不变的常数子空间及其正交补，证明后者是二维不可约表示。
+\item 推断这一二维表示的核、与符号表示张量之后的同构类型。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 \(A=12|34,B=13|24,C=14|23\)，令 \(P(g)e_X=e_{gX}\)。
+\((12)\) 固定 \(A\) 并交换 \(B,C\)，\((123)\) 按 \(A\to C\to B\to A\) 循环。
+像含一个换位与一个三轮换，故为三个对象的全部置换群 \(S_3\)。
+\item 常数线由 \(e_A+e_B+e_C\) 张成；置换矩阵是酉矩阵，所以其正交补
+\(W=\{a e_A+b e_B+c e_C:a+b+c=0\}\) 不变。
+在像群的单位、换位、三轮换上，三点置换的迹为 \((3,1,0)\)，减去常数线后
+\(\chi_W=(2,0,-1)\)。带类大小 \((1,3,2)\) 的范数为
+\((4+3\cdot0+2\cdot1)/6=1\)，故 \(W\) 不可约。
+\item 三个双换位均固定全部三个配对，故 \(V_4\) 包含于置换作用核。
+像阶为6，核阶为 \(24/6=4\)，所以该核恰为 \(V_4\)。
+若某像群元素在 \(W\) 上为恒等，它在常数线上也为恒等，便在整个三点置换空间上为恒等，
+只能是单位置换；因此 \(W\) 自身的核仍为 \(V_4\)。
+
+按 \(S_4\) 五类，\(\chi_W=(2,0,2,-1,0)\)，与符号特征标
+\((1,-1,1,1,-1)\) 相乘不变，故 \(W\otimes\sgn\cong W\)。
+\end{enumerate}
+\end{solution}
+\end{question}

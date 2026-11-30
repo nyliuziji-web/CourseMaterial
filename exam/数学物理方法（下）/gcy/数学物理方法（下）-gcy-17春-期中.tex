@@ -1,15 +1,13 @@
-﻿\heading{数学物理方法（下）-gcy-17春-期中}
+\heading{数学物理方法（下）-gcy-17春-期中}
 
-\begin{question}[简单计算和回答]
-
-设第一大题含 3 个小问：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.6em,itemsep=0.25em,topsep=0.2em]
-\item 在弦的横振动问题中，如果弦受到一个与速度成正比的阻尼（比例系数为 $d$），以及和弦的位移成正比的回复力（比例系数为 $k$），写出此时弦的振动方程。
-\item 试在直角坐标系、柱坐标系、球坐标系中对三维球对称线性谐振子的薛定谔方程分离变量：
+\begin{question}
+\begin{enumerate}
+\item 一根张力为 $T>0$、线密度为 $\rho>0$ 的弦作小振幅横振动。单位长度的阻尼力和回复力分别为 $-d u_t$ 和 $-ku$，其中 $d,k\ge0$。写出位移 $u(x,t)$ 满足的方程。
+\item 设质量 $m>0$、角频率 $\omega>0$，$\hbar$ 为约化 Planck 常数，$\psi$ 为复波函数。在直角坐标系、柱坐标系、球坐标系中对三维各向同性谐振子的薛定谔方程分离变量：
 \[
- i\hbar\frac{\partial \psi}{\partial t}=-\frac{\hbar^2}{2m}\nabla^2\psi+\frac12 m\omega^2(x^2+y^2+z^2)\psi.
+ \ii\hbar\frac{\partial \psi}{\partial t}=-\frac{\hbar^2}{2m}\nabla^2\psi+\frac{1}{2} m\omega^2(x^2+y^2+z^2)\psi.
 \]
-\item 求解本征值问题，并计算本征函数的模方：
+\item 设 $l>0$。求解本征值问题，计算各本征函数的范数平方，并给出归一化本征函数：
 \[
 \begin{cases}
 X''(x)+\lambda X(x)=0, & -l\le x\le l,\\
@@ -19,13 +17,9 @@ X'(-l)=0,\quad X'(l)=0.
 \end{enumerate}
 
 \begin{solution}
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.6em,itemsep=0.25em,topsep=0.2em]
-\item 若已把张力和线密度归一化为波速 $c$，则弦位移 $u(x,t)$ 满足
-\[
- u_{tt}+d u_t-c^2u_{xx}+ku=0.
-\]
-若不归一化，也可写成 $\rho u_{tt}+d u_t-Tu_{xx}+ku=0$。
+\begin{enumerate}
+\item 对长为 $\dd x$ 的弦元，张力的横向合力为 $T u_{xx}\dd x$，故 $\rho\dd x\,u_{tt}=(Tu_{xx}-du_t-ku)\dd x$，即
+\[\boxed{\rho u_{tt}+d u_t-Tu_{xx}+ku=0}.\]
 
 \item 分离变量写成 $\psi=\Phi \ee^{-\ii Et/\hbar}$。
 
@@ -43,26 +37,34 @@ Z''+\Bigl(\frac{2mE_z}{\hbar^2}-\frac{m^2\omega^2}{\hbar^2}z^2\Bigr)Z=0,
 
 柱坐标下令 $\Phi=R(\rho)\Theta(\varphi)Z(z)$，得
 \[
-\Theta''+m^2\Theta=0,
+\Theta''+s^2\Theta=0,\qquad s\in\mathbb{Z},
 \]
 \[
 Z''+\Bigl(\frac{2mE_z}{\hbar^2}-\frac{m^2\omega^2}{\hbar^2}z^2\Bigr)Z=0,
 \]
 \[
-R''+\frac1\rho R'+\Bigl(\frac{2mE_\perp}{\hbar^2}-\frac{m^2}{\rho^2}-\frac{m^2\omega^2}{\hbar^2}\rho^2\Bigr)R=0,
+R''+\frac{1}{\rho} R'+\Bigl(\frac{2mE_\perp}{\hbar^2}-\frac{s^2}{\rho^2}-\frac{m^2\omega^2}{\hbar^2}\rho^2\Bigr)R=0,
 \quad E_\perp+E_z=E.
 \]
 
-球坐标下令 $\Phi=R(r)Y_{\ell}^{m}(\theta,\varphi)$，则角向部分给出球谐函数，径向满足
+球坐标下令 $\Phi=R(r)\Theta(\theta)\ee^{\ii s\varphi}$，单值性要求 $s\in\mathbb{Z}$，极点处的正则性给出 $\ell=0,1,\ldots$、$|s|\le\ell$，且
+\[
+\frac{1}{\sin\theta}\frac{\dd}{\dd\theta}\left(\sin\theta\frac{\dd\Theta}{\dd\theta}\right)
++\left[\ell(\ell+1)-\frac{s^2}{\sin^2\theta}\right]\Theta=0.
+\]
+因此角向部分组合为球谐函数 $Y_\ell^s$，径向满足
 \[
 R''+\frac{2}{r}R'+\Bigl(\frac{2mE}{\hbar^2}-\frac{m^2\omega^2}{\hbar^2}r^2-\frac{\ell(\ell+1)}{r^2}\Bigr)R=0.
 \]
 
-\item 令 $\lambda=\mu^2\ge 0$。通解为 $X=A\cos \mu x+B\sin \mu x$。由边界条件
+\item 由 $\lambda\int_{-l}^l|X|^2\dd{x}=\int_{-l}^l|X'|^2\dd{x}$，知 $\lambda\ge0$。对正本征值令 $\lambda=\mu^2$。通解为 $X=A\cos \mu x+B\sin \mu x$。由边界条件
 \[
-X'(\pm l)=0
+-A\sin(\mu l)+B\cos(\mu l)=0,\qquad
+ A\sin(\mu l)+B\cos(\mu l)=0.
 \]
-可得两族本征对：
+两式相加、相减给出 $B\cos(\mu l)=A\sin(\mu l)=0$。
+当 $\sin(\mu l)=0$ 时 $B=0$；当 $\cos(\mu l)=0$ 时 $A=0$。
+另在 $\lambda=0$ 时 $X=A+Bx$，两端条件给出 $B=0$。因此本征对为
 \[
 \lambda_0=0,\qquad X_0(x)=1,
 \]
@@ -70,8 +72,8 @@ X'(\pm l)=0
 \lambda_n^{(c)}=\Bigl(\frac{n\pi}{l}\Bigr)^2,\qquad X_n^{(c)}(x)=\cos\frac{n\pi x}{l},\quad n=1,2,\dots,
 \]
 \[
-\lambda_n^{(s)}=\Bigl(\frac{(n+\tfrac12)\pi}{l}\Bigr)^2,
-\qquad X_n^{(s)}(x)=\sin\frac{(n+\tfrac12)\pi x}{l},\quad n=0,1,2,\dots.
+\lambda_n^{(s)}=\Bigl(\frac{(n+\tfrac{1}{2})\pi}{l}\Bigr)^2,
+\qquad X_n^{(s)}(x)=\sin\frac{(n+\tfrac{1}{2})\pi x}{l},\quad n=0,1,2,\dots.
 \]
 模方为
 \[
@@ -82,70 +84,62 @@ X'(\pm l)=0
 故归一化后可取
 \[
 \frac{1}{\sqrt{2l}},\qquad \frac{1}{\sqrt l}\cos\frac{n\pi x}{l},
-\qquad \frac{1}{\sqrt l}\sin\frac{(n+\tfrac12)\pi x}{l}.
+\qquad \frac{1}{\sqrt l}\sin\frac{(n+\tfrac{1}{2})\pi x}{l}.
 \]
 \end{enumerate}
-
-\ansmath{\|X_0\|^2=\int_{-l}^{l}1\dd{x}=2l,
-\qquad
-\|X_n^{(c)}\|^2=\|X_n^{(s)}\|^2=l\quad \frac{1}{\sqrt{2l}},\qquad \frac{1}{\sqrt l}\cos\frac{n\pi x}{l},
-\qquad \frac{1}{\sqrt l}\sin\frac{(n+\tfrac12)\pi x}{l}}
-
 \end{solution}
 \end{question}
 
-\begin{question}[一维弦受迫振动的半无界定解问题]
-
+\begin{question}
 求解
 \[
 \begin{cases}
 \dfrac{\partial^2u}{\partial t^2}-a^2\dfrac{\partial^2u}{\partial x^2}=A\cos\omega t,
 &0\le x<\infty,\ t\ge 0,\\
 \left.\dfrac{\partial u}{\partial x}\right|_{x=0}=0,\\
-u|_{t=0}=x^2,\qquad \left.\dfrac{\partial u}{\partial t}\right|_{t=0}=x.
+u|_{t=0}=B x^2,\qquad \left.\dfrac{\partial u}{\partial t}\right|_{t=0}=C x.
 \end{cases}
 \]
-
+其中 $a>0$ 为波速，$\omega\in\mathbb{R}$；$u$ 为位移，
+$A$、$B$、$C$ 分别具有加速度、长度倒数、时间倒数的量纲。
+若初始数据与边界导数不相容，按分段经典且满足分布方程的解理解。
 \begin{solution}
-
 采用偶延拓。令全轴上的初位移、初速度分别为
 \[
-f_e(x)=x^2,\qquad g_e(x)=|x|,
+f_e(x)=Bx^2,\qquad g_e(x)=C|x|,
 \]
-则满足 Neumann 边界条件的解可由全轴达朗贝尔公式给出：
+偶函数解在 $x=0$ 的空间导数为零，因此满足 Neumann 边界。
+全轴齐次解写成 $F(x+at)+G(x-at)$，初值给出
+$F+G=f_e$、$a(F'-G')=g_e$；解出 $F,G$ 并代回，再加上
+零初值、满足 $w''(t)=A\cos\omega t$ 的空间均匀受迫项，得到
 \[
   u(x,t)=\frac{f_e(x+at)+f_e(x-at)}{2}+\frac{1}{2a}\int_{x-at}^{x+at}g_e(\xi)\dd{\xi}
  +\int_0^t (t-\tau)A\cos\omega\tau\dd{\tau}.
-\]
-化简得
-\[
-  u(x,t)=x^2+a^2t^2+\frac{1}{2a}\int_{x-at}^{x+at}|\xi|\dd{\xi}+\frac{A}{\omega^2}(1-\cos\omega t).
 \]
 其中
 \[
 \int_{x-at}^{x+at}|\xi|\dd{\xi}
 =\frac{(x+at)|x+at|-(x-at)|x-at|}{2}.
 \]
-因此也可以写成
+代入并完成时间积分，得
 \[
- u(x,t)=x^2+a^2t^2+
- \frac{(x+at)|x+at|-(x-at)|x-at|}{4a}
- +\frac{A}{\omega^2}(1-\cos\omega t),\qquad x>0,\ t>0.
+\begin{aligned}
+ u(x,t)={}&B(x^2+a^2t^2)+C
+ \frac{(x+at)|x+at|-(x-at)|x-at|}{4a}\\
+ &+\frac{A}{\omega^2}(1-\cos\omega t).
+\end{aligned}
 \]
-
-\ansmath{u(x,t)=x^2+a^2t^2+
- \frac{(x+at)|x+at|-(x-at)|x-at|}{4a}
- +\frac{A}{\omega^2}(1-\cos\omega t),\qquad x>0,\ t>0}
-
+上述式用于 $\omega\ne0$；若 $\omega=0$，最后一项取极限 $At^2/2$。
+当 $C\ne0$ 时，初速度满足 $g'(0)=C\ne0$，与对 Neumann 条件求时间导数所得的角点相容条件不一致。
+此时公式在 $x=at$ 两侧为经典解，跨该特征线按分布方程理解，二阶导数不处处连续；
+当 $C=0$ 时，此不相容性消失。
 \end{solution}
 \end{question}
 
-\begin{question}[导热细杆]
-
-一个长度为 $l$ 的均匀导热细杆，侧面散热忽略，$x=0$ 端单位时间单位面积从外界吸收热量 $q$，$x=l$ 端保持温度为 $0$，初始温度分布为 $x-\cos x$。求杆中的温度分布随时间的变化。
+\begin{question}
+一个长度为 $l>0$ 的均匀导热细杆，侧面散热忽略，$x=0$ 端单位时间单位面积从外界吸收热量 $q$，$x=l$ 端保持温度为 $0$，导热系数为 $K>0$，热扩散率为 $\kappa>0$，初始温度相对于右端温度的差为 $\alpha x-\beta\cos(k_0x)$，其中 $\alpha$ 为温度梯度、$\beta$ 为温差、$k_0>0$ 为波数。求温差 $u(x,t)$；初值在 $L^2(0,l)$ 意义下满足。
 
 \begin{solution}
-
 记热方程为
 \[
  u_t=\kappa u_{xx},\qquad 0<x<l,
@@ -154,7 +148,7 @@ f_e(x)=x^2,\qquad g_e(x)=|x|,
 \[
  -K u_x(0,t)=q,\qquad u(l,t)=0,
 \]
-其中 $K$ 为导热系数。先取稳态项
+取稳态项
 \[
  v(x)=\frac{q}{K}(l-x),
 \]
@@ -165,60 +159,60 @@ f_e(x)=x^2,\qquad g_e(x)=|x|,
 这是混合边值问题，其本征函数为
 \[
  X_n(x)=\cos\mu_n x,
-\qquad \mu_n=\frac{(n+\tfrac12)\pi}{l},\quad n=0,1,2,\dots
+\qquad \mu_n=\frac{(n+\tfrac{1}{2})\pi}{l},\quad n=0,1,2,\dots
 \]
 故解可写成
 \[
  u(x,t)=\frac{q}{K}(l-x)+\sum_{n=0}^{\infty}c_n \ee^{-\kappa\mu_n^2 t}\cos(\mu_n x),
 \]
-其中系数由初值
+由余弦正交性，
 \[
- u(x,0)=x-\cos x
+  c_n=\frac{2}{l}\int_0^l\Bigl[\alpha x-\beta\cos(k_0x)-\frac{q}{K}(l-x)\Bigr]\cos(\mu_n x)\dd{x}.
 \]
-决定，即
+利用 $\cos(\mu_nl)=0$、$\sin(\mu_nl)=(-1)^n$，分部积分给出
 \[
-  c_n=\frac{2}{l}\int_0^l\Bigl[x-\cos x-\frac{q}{K}(l-x)\Bigr]\cos(\mu_n x)\dd{x}.
+\begin{aligned}
+\int_0^l x\cos(\mu_nx)\dd{x}
+&=\left[\frac{x\sin(\mu_nx)}{\mu_n}
+ +\frac{\cos(\mu_nx)}{\mu_n^2}\right]_0^l
+ =\frac{l(-1)^n}{\mu_n}-\frac{1}{\mu_n^2},\\
+\int_0^l(l-x)\cos(\mu_nx)\dd{x}&=\frac{1}{\mu_n^2},\\
+\int_0^l\cos(k_0x)\cos(\mu_nx)\dd{x}
+&=\frac{1}{2}\left[\frac{\sin((k_0-\mu_n)l)}{k_0-\mu_n}
+ +\frac{\sin((k_0+\mu_n)l)}{k_0+\mu_n}\right].
+\end{aligned}
 \]
-这就是温度分布的标准展开式。
-
-\ansmath{c_n=\frac{2}{l}\int_0^l\Bigl[x-\cos x-\frac{q}{K}(l-x)\Bigr]\cos(\mu_n x)\dd{x}}
-
+最后一式在 $k_0=\mu_n$ 时按连续极限取值。令
+$S(z)=\sin(zl)/z$，并定义 $S(0)=l$，于是
+\[
+c_n=\frac{2}{l}\left[\frac{\alpha l(-1)^n}{\mu_n}-\frac{\alpha+q/K}{\mu_n^2}
+-\frac{\beta}{2}\bigl[S(k_0-\mu_n)+S(k_0+\mu_n)\bigr]\right].
+\]
+给定初值一般不满足端点在 $t=0$ 的边界条件；初值在开区间内及 $L^2$ 意义下取到，边界条件对 $t>0$ 成立。
 \end{solution}
 \end{question}
 
-\begin{question}[空心导体圆柱的电势]
-
-一个半径为 $a$ 的无穷长空心导体圆柱，分成互相绝缘的两半，一半电势为 $V$，另一半接地，求圆柱内的电势分布。
+\begin{question}
+一个半径为 $a$ 的无穷长空心导体圆柱，沿轴向切成互相绝缘的两个半圆柱面。以轴线为极轴，$0<\theta<\pi$ 的半面保持电势 $V$，$\pi<\theta<2\pi$ 的半面接地。圆柱内没有电荷，求在全无限长圆柱内有界的内部电势分布。
 
 \begin{solution}
-
-这是二维 Laplace 方程的圆域边值问题。若以极坐标 $(r,\theta)$ 表示，并假定边界取值为
+先求与轴向坐标无关的解，它满足二维 Laplace 方程。设边界展开为 $a_0/2+\sum_{n\ge1}(a_n\cos n\theta+b_n\sin n\theta)$，则
 \[
- u(a,\theta)=
- \begin{cases}
- V,&0<\theta<\pi,\\
- 0,&\pi<\theta<2\pi,
- \end{cases}
+ a_0=\frac{1}{\pi}\int_0^\pi V\dd{\theta}=V,\qquad
+ a_n=\frac{V}{\pi}\int_0^\pi\cos n\theta\dd{\theta}=0,
 \]
-则其 Fourier 展开为
 \[
- u(a,\theta)=\frac{V}{2}+\frac{2V}{\pi}\sum_{m=0}^{\infty}
- \frac{\sin( (2m+1)\theta)}{2m+1}.
+ b_n=\frac{V}{\pi}\int_0^\pi\sin n\theta\dd{\theta}
+ =\frac{V[1-(-1)^n]}{n\pi}.
 \]
-圆内调和延拓为
+对第 $n\ge1$ 个角向模，径向方程为
+$r^2R_n''+rR_n'-n^2R_n=0$，解为 $r^n$ 与 $r^{-n}$；圆心有界性舍去后者。
+零模的 $\ln r$ 项也须舍去。逐模匹配 $r=a$ 处系数，得到
 \[
  u(r,\theta)=\frac{V}{2}+\frac{2V}{\pi}\sum_{m=0}^{\infty}
  \frac{1}{2m+1}\Bigl(\frac{r}{a}\Bigr)^{2m+1}\sin((2m+1)\theta),
  \qquad 0\le r<a.
 \]
-若原图所示两半的分割方向不同，只需把上式中的正弦项换成相应的余弦项即可，本质完全相同。
-
-\ansmath{u(r,\theta)=\frac{V}{2}+\frac{2V}{\pi}\sum_{m=0}^{\infty}
- \frac{1}{2m+1}\Bigl(\frac{r}{a}\Bigr)^{2m+1}\sin((2m+1)\theta),
- \qquad 0\le r<a}
-
+任一满足齐次侧壁条件的有界调和解可展开于圆盘的 Dirichlet 本征函数。其轴向系数满足 $b_j''=\lambda_j b_j$，其中 $\lambda_j>0$；在轴向两端同时有界迫使各 $b_j=0$。故上述解在题定有界类中唯一。
 \end{solution}
 \end{question}
-
-\clearpage
-

@@ -1,0 +1,216 @@
+\heading{第6次作业}
+
+\begin{question}
+在 $a\le x\le b$（$a<b$）上定义作用于二次可微函数 $f$ 的线性算符 $Lf=\frac{\dd}{\dd x}[p(x)\frac{\dd f}{\dd x}]+q(x)f$，其中 $p>0$ 连续可微，$q$ 连续。
+设线性无关解 $u,v$ 满足 $Lu=Lv=0$，分别满足左、右端的齐次分离边界条件
+$\alpha_s f(s)+\beta_s p(s)f'(s)=0$（$s=a,b$，每一对 $\alpha_s,\beta_s$ 不同时为零），并定义 $W=uv'-vu'$。源点取 $a<x'<b$，$\vartheta$ 表示海维赛德阶跃函数，$\delta$ 为一维单位积分狄拉克分布；第 (b) 问中 $\gamma$ 具有逆长度量纲。
+\begin{enumerate}
+\item 证明
+\[
+ G(x,x')=\frac{u(x)v(x')\vartheta(x'-x)+v(x)u(x')\vartheta(x-x')}{p(x')W(x')}
+\]
+满足 $LG=\delta(x-x')$ 及两端边界条件。
+\item 对算符 $\dd^2/\dd z^2-\gamma^2$，其中 $\gamma\ge0$、$z_0>0$、$0\le z\le z_0$，构造分别满足 $u(0)=0$、$v(z_0)=0$ 的两个独立解。
+\item 构造对应狄利克雷格林函数，并求 $\gamma=0$ 时的结果。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 由 $Lu=Lv=0$，
+\[
+(pW)'=p'(uv'-vu')+p(uv''-vu'')=0,
+\]
+故分母 $p(x')W(x')$ 是非零常数。在 $x\ne x'$ 处两段函数均满足齐次方程，故 $LG=0$。
+在 $x=x'$ 处，$G$ 连续，且
+\[
+\begin{aligned}
+ p(x')\left[\frac{\partial G}{\partial x}\right]_{x'-}^{x'+}
+ &=\frac{u(x')v'(x')-v(x')u'(x')}{W(u,v;x')}=1.
+\end{aligned}
+\]
+由于 $G$ 连续，其分布二阶导数不含 $\delta'$；导数的上述跳跃给出一个系数为 $1$ 的 $\delta$ 项，故
+\[\boxed{LG(x,x')=\delta(x-x')}.\]
+在左、右端邻域，$G$ 分别是 $u(x)$、$v(x)$ 的常数倍，故满足相应的齐次边界条件。
+
+  \item 当 $\gamma>0$ 时，通解为 $Z=A\ee^{\gamma z}+B\ee^{-\gamma z}$。满足相应端点条件的两个解可取
+\[
+\boxed{u(z)=\sinh(\gamma z),\qquad v(z)=\sinh[\gamma(z_0-z)]}.
+\]
+
+当 $\gamma=0$ 时，方程为 $Z^{\prime\prime}=0$，应改取独立解 $u=z$、$v=z_0-z$。
+
+  \item 对 $\gamma>0$，由
+\[
+W(u,v;z)=u(z)v'(z)-v(z)u'(z)=-\gamma\sinh(\gamma z_0),
+\]
+代入格林函数的构造式，得
+\[
+\boxed{G(z,z')=-\frac{\sinh(\gamma z_<)\sinh[\gamma(z_0-z_>)]}{\gamma\sinh(\gamma z_0)}},\qquad
+z_<=\min(z,z'),\quad z_>=\max(z,z').
+\]
+当 $\gamma=0$ 时用 $u=z$、$v=z_0-z$，或取上述极限，得到
+\[
+G(z,z')=-\frac{z_<(z_0-z_>)}{z_0}.
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$(r,\theta,\phi)$ 为球坐标且 $\theta$ 从 $+z$ 量起；$P_\ell$ 是 $\ell$ 阶勒让德多项式，$\ell$ 为非负整数。
+电荷 $\pm q$ 分别位于 $\pm\mathbf{a}=(0,0,\pm a)$，球域半径满足 $R_0>a>0$，其内部除这两个点电荷外为真空且无其他电荷。
+求球内满足 $\partial_r\phi|_{r=R_0}=0$ 的电势。取
+\[
+ \phi=\frac{1}{4\pi\epsilon_0}
+ \left(\frac{q}{r_1}-\frac{q}{r_2}\right)
+ +\sum_{\ell\ge0}c_\ell r^\ell P_\ell(\cos\theta),
+ \qquad r_{1,2}=|\mathbf{r}\mp\mathbf{a}|,
+\]
+并以 $c_0=0$ 固定加法常数。
+\begin{enumerate}
+\item 用勒让德母函数展开 $r>a$ 区域内的两个库仑势。
+\item 由诺伊曼边界条件求 $c_\ell$，并解释零阶相容性。
+\item 将 $(\ell+1)/\ell=1+1/\ell$，按两电荷分别写出分解 $\phi=\phi_++\phi_-$。
+\item 用 $1/\ell=\int_0^\infty\ee^{-\ell\xi}\dd\xi$ 将该级数写成点镜像与连续镜像的收敛积分。取
+$q'=qR_0/a$、$\mathbf{a}'=(R_0^2/a)\hat{\mathbf{z}}$，以及
+$q'_\xi=q'\ee^\xi$、$\mathbf{a}'_\xi=\mathbf{a}'\ee^\xi$。
+\end{enumerate}
+\begin{solution}
+记 $C_e=1/(4\pi\epsilon_0)$。
+\begin{enumerate}
+\item 母函数
+$\sum_{\ell\ge0}t^\ell P_\ell(u)=(1-2tu+t^2)^{-1/2}$ 在 $|t|<1$ 收敛。
+分别取 $t=\pm a/r$，得到
+\[
+ \phi_1=C_eq\sum_{\ell\ge0}\frac{a^\ell}{r^{\ell+1}}P_\ell(\cos\theta),\qquad
+ \phi_2=-C_eq\sum_{\ell\ge0}\frac{(-a)^\ell}{r^{\ell+1}}P_\ell(\cos\theta).
+\]
+\item 合并两源并在球面求径向导数，逐阶有
+\[
+ -\frac{(\ell+1)C_eq[1-(-1)^\ell]a^\ell}{R_0^{\ell+2}}
+ +\ell c_\ell R_0^{\ell-1}=0.
+\]
+因此
+\[
+ \boxed{c_\ell=C_eq\frac{\ell+1}{\ell}
+ [1-(-1)^\ell]\frac{a^\ell}{R_0^{2\ell+1}},\qquad\ell\ge1.}
+\]
+总电荷为零，使零阶源项与零法向通量相容；$c_0$ 不受该边界条件限制，按题设取零。
+\item 把系数分成两部分，
+\[
+ \phi_\pm=\pm C_e\left[
+ \frac{q}{r_{1,2}}+
+ \sum_{\ell\ge1}\frac{q(\pm a)^\ell r^\ell}{R_0^{2\ell+1}}P_\ell(\cos\theta)
+ +\sum_{\ell\ge1}\frac{q(\pm a)^\ell r^\ell}{\ell R_0^{2\ell+1}}P_\ell(\cos\theta)
+ \right].
+\]
+相加即得到全部奇数阶项，偶数阶项相消。
+\item 因 $r<R_0<a'=R_0^2/a$，
+\[
+ \frac{q'}{|\mathbf{r}\mp\mathbf{a}'|}-\frac{q'}{a'}
+ =\sum_{\ell\ge1}\frac{q(\pm a)^\ell r^\ell}{R_0^{2\ell+1}}P_\ell(\cos\theta).
+\]
+同时将镜像位置和电荷乘以 $\ee^\xi$，各 $\ell\ge1$ 项获得 $\ee^{-\ell\xi}$ 因子，而零阶项 $q'/a'=q/R_0$ 不变。
+因此
+\[
+ \int_0^\infty\left[\frac{q'_\xi}{|\mathbf{r}\mp\mathbf{a}'_\xi|}
+                    -\frac{q'}{a'}\right]\dd\xi
+ =\sum_{\ell\ge1}\frac{q(\pm a)^\ell r^\ell}{\ell R_0^{2\ell+1}}P_\ell(\cos\theta).
+\]
+对任意固定的 $r<R_0$，记 $t=r/a'<1$。由 $|P_\ell(\cos\theta)|\le1$，
+逐项绝对值之和满足
+\[
+ \sum_{\ell\ge1}\frac{|q'|}{a'}t^\ell\ee^{-\ell\xi}
+ \le\frac{|q'|}{a'}\frac{t\ee^{-\xi}}{1-t}.
+\]
+右端在 $0\le\xi<\infty$ 可积，因此可交换求和与积分，且连续镜像积分收敛。
+故所求镜像表示为
+\[
+ \boxed{\begin{aligned}
+ \phi_\pm=\pm C_e\bigg[&\frac{q}{r_{1,2}}
+ +\frac{q'}{|\mathbf{r}\mp\mathbf{a}'|}-\frac{q'}{a'}\\
+ &+\int_0^\infty\left(\frac{q'_\xi}{|\mathbf{r}\mp\mathbf{a}'_\xi|}
+                         -\frac{q'}{a'}\right)\dd\xi\bigg].
+ \end{aligned}}
+\]
+镜像均位于球域外。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$q$ 为给定电荷参数，$k=1,\ldots,4$ 标记点电荷；$i,j$ 及 $\alpha,\beta$ 标记 $x,y,z$ 分量。
+设 $a>0$。四个点电荷位于 $z=0$ 平面的
+$\mathbf{r}_1=(a,a,0)$、$\mathbf{r}_2=(a,-a,0)$、$\mathbf{r}_3=-\mathbf{r}_1$、$\mathbf{r}_4=-\mathbf{r}_2$。
+分别求以下两种配置的总电荷、偶极矩和无迹四极矩
+$Q_{ij}=\sum_kq_k(3r_{ki}r_{kj}-r_k^2\delta_{ij})$。
+\begin{enumerate}
+\item $q_1=q_2=-q_3=-q_4=q$。
+\item $q_1=q_3=-q_2=-q_4=q$。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 总电荷 $Q=q+q-q-q=0$；偶极矩为
+\[
+\mathbf{p}=q(\mathbf{r}_1+\mathbf{r}_2-\mathbf{r}_3-\mathbf{r}_4)
+=2q(\mathbf{r}_1+\mathbf{r}_2)=\boxed{4qa\hat{\mathbf{e}}_x}.
+\]
+因 $\mathbf{r}_3=-\mathbf{r}_1,\,\mathbf{r}_4=-\mathbf{r}_2$，且对应电荷相反，
+二次矩成对抵消，故 $\boxed{Q_{\alpha\beta}=0}$。
+
+  \item $Q=q-q+q-q=0$，由位置成对相反知 $\boxed{\mathbf{p}=0}$。
+各点均有 $r_j^2=2a^2$，对角分量因 $\sum q_j=0$ 而为零；
+仅 $xy$ 分量不为零：
+\[
+Q_{xy}=Q_{yx}=3\sum_jq_jx_jy_j
+=3(qa^2+qa^2+qa^2+qa^2)=12qa^2.
+\]
+因此
+\[
+\boxed{(Q_{\alpha\beta})=12qa^2\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix}}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{32\baselineskip}\fi
+\begin{question}
+$i,j=1,\ldots,4$ 标记偶极子，$\mathbf{r}_{ij}$ 为从 $i$ 到 $j$ 的位移，$r_{ij}=|\mathbf{r}_{ij}|$，$\hat{\mathbf{r}}_{ij}=\mathbf{r}_{ij}/r_{ij}$。
+真空中的四个理想点电偶极子固定在 $xy$ 平面边长为 $a>0$ 的正方形四角，其偶极矩大小均为 $p>0$。初、末态方向均沿 $\pm z$，受控转向过程中允许连续改变方向。
+\begin{enumerate}
+\item 初态为交错配置：$(0,0)$、$(a,a)$ 处沿 $+z$，$(0,a)$、$(a,0)$ 处沿 $-z$。求总相互作用能。
+\item 加上恒定外电场 $\mathbf{E}=E_0\hat{\mathbf{z}}$。外力准静态控制各偶极子转向，使末态全部沿 $+z$；始末动能相同，控制过程可回收能量且无耗散。求外力所需的最小净功。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+  \item 两个点偶极子的相互作用能为
+\[
+U_{ij}=\frac{\mathbf{p}_i\cdot\mathbf{p}_j-3(\mathbf{p}_i\cdot\hat{\mathbf{r}}_{ij})
+(\mathbf{p}_j\cdot\hat{\mathbf{r}}_{ij})}{4\pi\epsilon_0r_{ij}^3}.
+\]
+因 $\mathbf{p}_j\parallel\hat{\mathbf{e}}_z$、$\mathbf{r}_{ij}$ 在 $xy$ 平面，
+故 $U_{ij}=\mathbf{p}_i\cdot\mathbf{p}_j/(4\pi\epsilon_0r_{ij}^3)$。
+四条边上偶极矩反向，两条对角线上同向，因此
+\[
+\boxed{U_a=-4\frac{p^2}{4\pi\epsilon_0a^3}+2\frac{p^2}{4\pi\epsilon_0(\sqrt2a)^3}
+=\left(-4+\frac{1}{\sqrt2}\right)\frac{p^2}{4\pi\epsilon_0a^3}}.
+\]
+
+  \item 全部指向 $+z$ 后，相互作用能为
+\[
+U_b=4\frac{p^2}{4\pi\epsilon_0a^3}+2\frac{p^2}{4\pi\epsilon_0(\sqrt2a)^3},\qquad
+\Delta U_{\mathrm{int}}=U_b-U_a=\frac{2p^2}{\pi\epsilon_0a^3}.
+\]
+外场能 $U_{\mathrm{ext}}=-\sum_j\mathbf{p}_j\cdot\mathbf{E}$，
+初态为零、末态为 $-4pE_0$。故准静态、始末动能相同的可逆过程，外力净做功为
+\[
+\boxed{W_{\min}=\Delta(U_{\mathrm{int}}+U_{\mathrm{ext}})
+=\frac{2p^2}{\pi\epsilon_0a^3}-4pE_0}.
+\]
+该值可以为负，表示外力从体系取出能量；它是整个受控过程的净功，不是中途势垒高度。
+\end{enumerate}
+\end{solution}
+\end{question}

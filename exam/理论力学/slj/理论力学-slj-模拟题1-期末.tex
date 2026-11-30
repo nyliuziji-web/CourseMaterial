@@ -1,0 +1,351 @@
+\heading{理论力学-slj-模拟题1-期末}
+
+\begin{question}
+设 $m,\omega>0$。给定一维哈密顿量 $H=p^2/(2m)+\frac{1}{2}m\omega^2q^2$，引入随时间变化的生成函数 $F_2(q,P,t)=qP\ee^{-\gamma t}$，
+$\gamma>0$。
+\begin{enumerate}
+\item 计算正则变换 $Q,P$ 与原变量的关系，并验证基本泊松括号。
+\item 求新的哈密顿量 $K(Q,P,t)$，解释为何不能只将变量代入旧 $H$。
+\item 写出新坐标满足的二阶微分方程，验证它与 $q$ 的简谐振动相容。
+\item 另对原振子的归一化相平面考察旋转变换：证明定角旋转保持泊松括号，讨论将旋转角取为 $\omega t$ 时振子在新变量下为何可以静止。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $p=\partial_qF_2$、$Q=\partial_PF_2$ 得
+\[
+Q=q\ee^{-\gamma t},\qquad P=p\ee^{\gamma t},
+\qquad \{Q,P\}_{q,p}=\ee^{-\gamma t}\ee^{\gamma t}=1.
+\]
+其余基本括号 $\{Q,Q\}=\{P,P\}=0$。
+\item 含时正则变换满足 $K=H+\partial_tF_2$，因此
+\[
+K=\frac{P^2\ee^{-2\gamma t}}{2m}
++\frac{1}{2}m\omega^2Q^2\ee^{2\gamma t}-\gamma QP.
+\]
+最后一项来自坐标变换自身的时间变化；若漏去它，则哈密顿方程缺少
+$\dot Q=\ee^{-\gamma t}\dot q-\gamma Q$ 中的 $-\gamma Q$ 项。
+\item 新哈密顿方程为
+\[
+\dot Q=\frac{P\ee^{-2\gamma t}}{m}-\gamma Q,
+\qquad \dot P=-m\omega^2Q\ee^{2\gamma t}+\gamma P.
+\]
+将 $P=m\ee^{2\gamma t}(\dot Q+\gamma Q)$ 代入第二式，得
+\[
+\ddot Q+2\gamma\dot Q+(\omega^2+\gamma^2)Q=0.
+\]
+再代入 $Q=\ee^{-\gamma t}q$，左端恰为
+$\ee^{-\gamma t}(\ddot q+\omega^2q)$；表观衰减仅由坐标缩放引起。
+\item 在两轴同量纲的相平面 $(q,p/(m\omega))$ 中取旋转
+\[
+Q=q\cos\theta-\frac{p}{m\omega}\sin\theta,
+\qquad P=p\cos\theta+m\omega q\sin\theta.
+\]
+固定时刻的基本括号为
+\[
+\{Q,P\}=\cos^2\theta-
+\left(-\frac{\sin\theta}{m\omega}\right)m\omega\sin\theta=1.
+\]
+若 $\theta=\theta(t)$，直接对变换求全导并用 $\dot q=p/m$、$\dot p=-m\omega^2q$，得
+\[
+\dot Q=\left(1-\frac{\dot\theta}{\omega}\right)\frac{P}{m},
+\qquad
+\dot P=-\left(1-\frac{\dot\theta}{\omega}\right)m\omega^2Q.
+\]
+相应哈密顿量可取
+$K=(1-\dot\theta/\omega)[P^2/(2m)+m\omega^2Q^2/2]$。
+当 $\theta=\omega t$ 时 $K=0$，$Q,P$ 均为常数；它们记录原振子的初始相空间位置。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $m,\omega>0$。对一维系统 $H=p^2/(2m)+\tfrac{1}{2}m\omega^2q^2$，用第二类生成函数
+$F_2(q,P,t)$ 构造相空间旋转对应的正则变换 $Q=q\cos\omega t-p\sin\omega t/(m\omega)$、
+$P=p\cos\omega t+m\omega q\sin\omega t$；验证泊松括号并求新哈密顿量。
+\begin{solution}
+记 $c=\cos\omega t$、$s=\sin\omega t$。当 $c\ne0$ 时，由题给变换解得
+\[
+p=\frac{P-m\omega qs}{c},\qquad
+Q=\frac{q}{c}-\frac{P}{m\omega}\tan\omega t.
+\]
+分别按 $p=\partial_qF_2$、$Q=\partial_PF_2$ 积分得
+\[
+F_2(q,P,t)=\frac{qP}{c}
+-\frac{m\omega q^2}{2}\tan\omega t
+-\frac{P^2}{2m\omega}\tan\omega t.
+\]
+在基本括号中应将 $Q,P$ 都视为原变量 $(q,p)$ 的函数，故
+\[
+\{Q,P\}=c\cdot c-
+\left(-\frac{s}{m\omega}\right)(m\omega s)=c^2+s^2=1.
+\]
+逆变换为 $q=Qc+Ps/(m\omega)$、$p=Pc-m\omega Qs$，给出
+\[
+H=\frac{P^2}{2m}+\frac{1}{2}m\omega^2Q^2.
+\]
+固定 $q,P$ 求时间偏导，再代入逆变换：
+\[
+\partial_tF_2=\frac{\omega qPs}{c^2}
+-\frac{m\omega^2q^2}{2c^2}-\frac{P^2}{2mc^2}
+=-\frac{P^2}{2m}-\frac{1}{2}m\omega^2Q^2.
+\]
+所以 $K=H+\partial_tF_2=0$，新变量保持不变。
+在 $c=0$ 时旋转变换本身仍然正则，只是这组 $(q,P)$ 不能作为独立变量。
+在 $s\ne0$ 的互补坐标图内，可用第一类生成函数
+\[
+ F_1(q,Q,t)=\frac{m\omega}{2s}\bigl[c(q^2+Q^2)-2qQ\bigr].
+\]
+它给出 $p=m\omega(cq-Q)/s$、$P=m\omega(q-cQ)/s$，与原旋转完全一致；
+在 $c=0$ 的时刻化为 $F_1=-m\omega qQ/s$。固定 $q,Q$ 求导，
+$\partial_tF_1=-m\omega^2(q^2+Q^2-2cqQ)/(2s^2)=-H$，故仍有 $K=0$。
+\end{solution}
+\end{question}
+
+\begin{question}
+开普勒哈密顿量 $H=\mathbf{p}^2/(2m)-k/r$，其中 $m,k>0$，只在 $r=|\mathbf{r}|>0$ 处讨论，记 $\hat{\mathbf{r}}=\mathbf{r}/r$、$E=H$。定义 $\mathbf{L}=\mathbf{r}\times\mathbf{p}$
+和 $\mathbf{A}=\mathbf{p}\times\mathbf{L}-mk\hat{\mathbf{r}}$。证明 $\mathbf{A}$ 守恒，并推导 $\mathbf{A}^2=m^2k^2+2mH\mathbf{L}^2$；
+讨论 $E<0$ 时隐藏对称的几何意义。
+\begin{solution}
+中心力给出 $\dot{\mathbf{p}}=-k\hat{\mathbf{r}}/r^2$，因此 $\dot{\mathbf{L}}=\mathbf{r}\times\dot{\mathbf{p}}=0$。
+由 $\hat{\mathbf{r}}=\mathbf{r}/r$ 及三重积公式，
+\[
+\dot{\widehat{\mathbf{r}}}=\frac{\mathbf{p}-\hat{\mathbf{r}}(\hat{\mathbf{r}}\cdot\mathbf{p})}{mr}
+=-\frac{\hat{\mathbf{r}}\times\mathbf{L}}{mr^2},
+\]
+故
+\[
+\dot{\mathbf{A}}=\dot{\mathbf{p}}\times\mathbf{L}-mk\dot{\widehat{\mathbf{r}}}
+=-\frac{k}{r^2}\hat{\mathbf{r}}\times\mathbf{L}+
+\frac{k}{r^2}\hat{\mathbf{r}}\times\mathbf{L}=0.
+\]
+又因 $\mathbf{p}\cdot\mathbf{L}=0$，并且
+$\hat{\mathbf{r}}\cdot(\mathbf{p}\times\mathbf{L})=L^2/r$，所以
+\[
+A^2=p^2L^2-\frac{2mkL^2}{r}+m^2k^2
+=m^2k^2+2mHL^2.
+\]
+
+对于 $E<0$ 的非碰撞椭圆轨道，令 $\chi$ 为 $\mathbf{r}$ 与 $\mathbf{A}$ 的夹角，则
+\[
+Ar\cos\chi=L^2-mkr,
+\qquad r=\frac{L^2/(mk)}{1+e\cos\chi},\qquad e=\frac{A}{mk}.
+\]
+因此 $\mathbf{A}$ 沿近日点方向；它的守恒固定了椭圆长轴方向。圆轨道时 $A=0$，近日点方向不再唯一。
+
+在相空间中将
+$A_i=r_i p^2-p_i(\mathbf{r}\cdot\mathbf{p})-mk r_i/r$
+代入基本泊松括号，可得
+\[
+\{L_i,L_j\}=\varepsilon_{ijk}L_k,\qquad
+\{L_i,A_j\}=\varepsilon_{ijk}A_k,\qquad
+\{A_i,A_j\}=-2mH\varepsilon_{ijk}L_k.
+\]
+其中所需导数为
+$\partial_{p_j}A_i=2r_ip_j-\delta_{ij}(\mathbf{r}\cdot\mathbf{p})-p_ir_j$ 与
+$\partial_{r_j}A_i=\delta_{ij}p^2-p_ip_j-mk(\delta_{ij}/r-r_ir_j/r^3)$。
+具体地，令 $B_i=r_ip^2-p_i(\mathbf{r}\cdot\mathbf{p})$、$n_i=r_i/r$，则乘积法则给出
+\[
+ \{B_i,B_j\}=-p^2(r_ip_j-r_jp_i),\qquad
+ \{B_i,n_j\}+\{n_i,B_j\}=-\frac{2}{r}(r_ip_j-r_jp_i),
+ \qquad \{n_i,n_j\}=0.
+\]
+由 $A_i=B_i-mkn_i$ 合并，系数为 $-p^2+2mk/r=-2mH$，即得第三个括号。
+先在 $H<0$ 的相空间区域定义 $\mathbf{D}=\mathbf{A}/\sqrt{-2mH}$。因 $\{H,A_i\}=0$，计算括号时该归一化因子不贡献交叉项；再限制到 $H=E$ 的负能量面，即 $\mathbf{D}=\mathbf{A}/\sqrt{-2mE}$，括号变为
+$\{D_i,D_j\}=\varepsilon_{ijk}L_k$；同时
+\[
+\mathbf{L}\cdot\mathbf{D}=0,\qquad L^2+D^2=-\frac{mk^2}{2E}.
+\]
+令 $\mathbf{J}_\pm=(\mathbf{L}\pm\mathbf{D})/2$，上述括号给出
+\[
+\{J_{\pm i},J_{\pm j}\}=\varepsilon_{ijk}J_{\pm k},
+\qquad
+\{J_{+i},J_{-j}\}=0.
+\]
+两组彼此对易的三维转动代数构成 $\mathfrak{so}(4)$。它的隐藏对称性表示：除通常空间转动外，还有把同一能量下不同偏心率及取向的椭圆联系起来的变换。
+\end{solution}
+\end{question}
+
+\begin{question}
+体坐标取固定在刚体上的右手主轴基，$\Omega\ne0$ 为所考察的主轴匀速转动角速度。
+无外力矩自由刚体的主惯量满足 $0<I_1<I_2<I_3$。以下稳定性指体坐标角速度的稳定性，所比较的主轴转动角速度均非零。在体坐标中角动量分量为 $L_i=I_i\omega_i$。
+\begin{enumerate}
+\item 由 $\dot{\mathbf{L}}+\boldsymbol{\omega}\times\mathbf{L}=0$ 推导欧拉方程。
+\item 围绕三个主轴的匀速转动分别作线性稳定性分析。
+\item 从能量椭球面与角动量球面交线解释中间轴不稳定性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将 $L_i=I_i\omega_i$ 代入体坐标方程，第一分量为
+$I_1\dot\omega_1+(I_3-I_2)\omega_2\omega_3=0$，循环置换得
+\[
+I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3,\quad
+I_2\dot\omega_2=(I_3-I_1)\omega_3\omega_1,\quad
+I_3\dot\omega_3=(I_1-I_2)\omega_1\omega_2.
+\]
+\item 绕轴 $1$ 转动时，取 $\omega_1=\Omega+\delta\omega_1$，线性阶有
+\[
+\delta\dot\omega_1=0,\qquad
+\delta\dot\omega_2=\frac{(I_3-I_1)\Omega}{I_2}\delta\omega_3,
+\qquad
+\delta\dot\omega_3=-\frac{(I_2-I_1)\Omega}{I_3}\delta\omega_2.
+\]
+消去 $\delta\omega_3$ 得 $\delta\ddot\omega_2+\nu_1^2\delta\omega_2=0$，其中
+\[
+\nu_1^2=\frac{(I_3-I_1)(I_2-I_1)}{I_2I_3}\Omega^2>0.
+\]
+绕轴 $3$ 时同样得到有界横向振荡，频率平方为
+\[
+\nu_3^2=\frac{(I_3-I_2)(I_3-I_1)}{I_1I_2}\Omega^2>0.
+\]
+绕轴 $2$ 时，线性方程为
+\[
+\delta\dot\omega_1=-\frac{(I_3-I_2)\Omega}{I_1}\delta\omega_3,
+\qquad
+\delta\dot\omega_3=-\frac{(I_2-I_1)\Omega}{I_3}\delta\omega_1,
+\]
+故 $\delta\ddot\omega_1=\lambda^2\delta\omega_1$，
+$\lambda^2=(I_3-I_2)(I_2-I_1)\Omega^2/(I_1I_3)>0$。
+因此非零匀速转动绕最小和最大惯量轴稳定，绕中间轴有指数增长模而不稳定。
+\item 体坐标角动量端点位于
+\[
+\sum_iL_i^2=L^2,\qquad
+\sum_i\frac{L_i^2}{I_i}=2E
+\]
+的交线上。在固定 $L$ 的球面上，轴 $1$、轴 $3$ 分别对应能量极大和极小，邻近等能线形成闭合小环。
+在轴 $2$ 附近消去 $L_2$ 后，
+\[
+2E-\frac{L^2}{I_2}
+=\left(\frac{1}{I_1}-\frac{1}{I_2}\right)L_1^2
++\left(\frac{1}{I_3}-\frac{1}{I_2}\right)L_3^2.
+\]
+两个系数异号，故轴 $2$ 是球面能量的鞍点；经过它的分离曲线附近存在远离该点的轨道，对应线性分析中的增长模。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{24\baselineskip}\fi
+\begin{question}
+一维束缚系统 $H=p^2/(2m)+\lambda |q|^s$，$m,s,\lambda>0$；$\lambda$ 的量纲为能量除以长度的 $s$ 次方。
+只考虑 $E>0$ 的非平凡周期轨道；原点处势不光滑时，按能量守恒将两侧轨道以连续速度拼接。从作用变量 $J=(2\pi)^{-1}\oint p\,\dd{q}$ 出发推导 $J(E)$ 的幂律及振动频率随能量的标度；给出缓慢改变 $\lambda$ 时的能量绝热标度。
+\begin{solution}
+转折点为 $q_0=(E/\lambda)^{1/s}$。利用势能的偶对称性，
+\[
+J=\frac{2}{\pi}\int_0^{q_0}\sqrt{2m(E-\lambda q^s)}\,\dd q
+=\frac{2\sqrt{2mE}}{\pi}\left(\frac{E}{\lambda}\right)^{1/s}
+\int_0^1(1-x^s)^{1/2}\,\dd x.
+\]
+这里 $x=q/q_0$ 为无量纲积分变量，再令 $u=x^s$，则 $\dd x=s^{-1}u^{1/s-1}\dd u$，因此
+\[
+J=C_s\sqrt m\,\lambda^{-1/s}E^{\eta},\qquad
+\eta=\frac{1}{2}+\frac{1}{s},\qquad
+C_s=\frac{2\sqrt2}{\pi s}B\left(\frac{1}{s},\frac{3}{2}\right).
+\]
+这里 $B(a,b)=\int_0^1u^{a-1}(1-u)^{b-1}\dd u$，两个参数均为正，积分收敛。以 $T$ 表示冻结参数时的周期、$\langle f\rangle=T^{-1}\int_0^T f\dd t$ 表示周期平均。对作用积分求导时转折点的被积函数为零，不贡献端点项，故 $\dd J/\dd E=(2\pi)^{-1}\oint m\dd q/p=T/(2\pi)$。因此角频率为
+\[
+\omega=\frac{\dd E}{\dd J}
+=\frac{\lambda^{1/s}}{\eta C_s\sqrt m}E^{1/2-1/s}.
+\]
+当 $\lambda$ 在单个振动周期内变化很小、运动始终保持束缚时，
+$\dot E=\dot\lambda\,|q|^s$。对作用积分求偏导，并用 $\dd t=m\,\dd q/p$，有
+\[
+J_E=\frac{T}{2\pi},\qquad
+J_\lambda=-\frac{T}{2\pi}\langle |q|^s\rangle.
+\]
+因此在一个冻结参数的周期内，领先阶平均满足
+$\langle\dot J\rangle=J_E\dot\lambda\langle|q|^s\rangle+J_\lambda\dot\lambda=0$。
+由此得到能量的绝热标度
+\[
+\lambda^{-1/s}E^{(s+2)/(2s)}=\text{常数},\qquad
+E\propto\lambda^{2/(s+2)}.
+\]
+$s\le1$ 时势在原点不光滑；上述能量求积按左右两侧连续拼接使用。对于 $0<s<1$，力在原点发散但可积，过原点的轨道具有连续速度，不能把它当作原点处具有有限加速度的光滑解。
+\end{solution}
+\end{question}
+
+\begin{question}
+变分在时间端点为零，在空间取紧支撑或使边界项消失。
+实标量场 $\varphi(\mathbf{x},t)$ 的量纲为 $\mathrm{kg^{1/2}m^{-1/2}}$，$U(\varphi)$ 为实可微的势能密度，不显含空间和时间；$c>0$ 为常量波速。其拉氏密度为
+
+\[
+\mathcal{L}=\tfrac{1}{2}(\partial_t\varphi)^2-\tfrac{c^2}{2}|\nabla\varphi|^2-U(\varphi).
+\]
+
+推导场方程和能量守恒流；当 $U=\tfrac{1}{2}\omega_0^2\varphi^2$ 时求色散关系，其中 $\omega_0\ge0$ 为频率参数。
+\begin{solution}
+对 $S=\int\mathcal{L}\dd t\dd^3x$ 作变分，将 $\delta\dot\varphi$ 与 $\nabla\delta\varphi$ 上的导数分部积分移走，边界项按题设消失，得到
+$\delta S=\int(-\ddot\varphi+c^2\nabla^2\varphi-U')\delta\varphi\dd t\dd^3x$。
+故场方程为
+\[
+\ddot\varphi-c^2\nabla^2\varphi+U'(\varphi)=0.
+\]
+能量密度为
+\[
+u=\dot\varphi\mathcal{L}_{\dot\varphi}-\mathcal{L}
+=\frac{1}{2}\dot\varphi^2+\frac{c^2}{2}|\nabla\varphi|^2+U(\varphi).
+\]
+利用场方程，
+\[
+\partial_tu=\dot\varphi(\ddot\varphi+U')+
+ c^2\nabla\varphi\cdot\nabla\dot\varphi
+=c^2\nabla\cdot(\dot\varphi\nabla\varphi).
+\]
+因此守恒流为
+\[
+\partial_tu+\nabla\cdot\mathbf{S}=0,\qquad
+\mathbf{S}=-c^2\dot\varphi\nabla\varphi.
+\]
+令 $E=\int u\dd^3x$ 为所选空间区域中的能量，则它满足 $\dd E/\dd t=-\oint\mathbf{S}\cdot\dd\mathbf{A}$，在边界净通量为零时守恒。
+
+以 $\mathbf{k}$ 为实波矢、$k=|\mathbf{k}|$、$\omega$ 为角频率、$\ii^2=-1$。当 $U=\omega_0^2\varphi^2/2$ 时，将
+平面波 $\ee^{\ii(\mathbf{k}\cdot\mathbf{x}-\omega t)}$ 的实部代入场方程，得
+$(-\omega^2+c^2k^2+\omega_0^2)\varphi=0$，所以色散关系为
+\[
+\omega^2=c^2k^2+\omega_0^2.
+\]
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{35\baselineskip}\fi
+\begin{question}
+一维自由粒子从 $(q_0,t_0)$ 运动到 $(q,t)$，质量 $m>0$，令 $T=t-t_0>0$。
+\begin{enumerate}
+\item 求固定端点的经典轨道及在轨作用量 $S(q,t;q_0,t_0)$。
+\item 验证 $S$ 满足哈密顿--雅可比方程及两端的动量关系。
+\item 求混合二阶导数 $\partial_q\partial_{q_0}S$，讨论 $T\downarrow0$ 时的物理意义。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 自由粒子的方程为 $\ddot q=0$。满足端点条件的唯一经典轨道及其作用量为
+\[
+q_{\mathrm{cl}}(s)=q_0+\frac{q-q_0}{T}(s-t_0),\qquad
+S=\int_{t_0}^t\frac{m}{2}\dot q_{\mathrm{cl}}^{2}\,\dd s
+=\frac{m(q-q_0)^2}{2T}.
+\]
+\item 两端动量分别为
+\[
+p_f=\partial_qS=\frac{m(q-q_0)}{T},
+\qquad p_i=-\partial_{q_0}S=\frac{m(q-q_0)}{T}.
+\]
+又有
+\[
+\partial_tS=-\frac{m(q-q_0)^2}{2T^2}
+=-\frac{(\partial_qS)^2}{2m},
+\]
+故满足末端哈密顿--雅可比方程
+$\partial_tS+H(q,\partial_qS)=0$。
+初端时间的对应关系为
+\[
+\partial_{t_0}S=\frac{m(q-q_0)^2}{2T^2},\qquad
+\partial_{t_0}S-H(q_0,-\partial_{q_0}S)=0.
+\]
+
+\item 混合二阶导数为
+\[
+\partial_q\partial_{q_0}S=-\frac{m}{T}.
+\]
+当 $T\downarrow0$ 而位移 $q-q_0$ 固定非零时，连接端点所需的速度和动量均发散；这一极限没有有限动量的经典轨道。
+若保持物理初动量有限，则必须同时有 $q-q_0=p_iT/m\to0$，时间演化趋于恒等映射。
+该混合二阶导数的发散反映了两端坐标生成函数在零时间处的退化，并不表示粒子受到无限大的力。
+\end{enumerate}
+\end{solution}
+\end{question}

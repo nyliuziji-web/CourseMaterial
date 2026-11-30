@@ -1,0 +1,308 @@
+\heading{固体物理学-szy-模拟题4-期末}
+
+\begin{question}
+由 $N\ge3$ 个相同格点组成一维环，每个格点一个无自旋轨道，最近邻跃迁幅值 $t>0$，
+忽略电子相互作用，记正元电荷为 $e>0$。令 $c_j$ 湮灭第 $j$ 个格点上的电子，$c_j^\dagger$ 为其共轭，满足 $\{c_i,c_j^\dagger\}=\delta_{ij}$、$\{c_i,c_j\}=0$。沿环施加静态磁通 $\Phi$，通过 Peierls 相位取哈密顿量
+\[
+H=-t\sum_{j=0}^{N-1}\bigl(\ee^{\ii\varphi/N}c_{j+1}^\dagger c_j
++\ee^{-\ii\varphi/N}c_j^\dagger c_{j+1}\bigr),\quad
+c_N=c_0,\quad\varphi=2\pi\Phi/\Phi_0,\quad\Phi_0=h/e.
+\]
+\begin{enumerate}
+\item 用离散 Fourier 变换求单电子全部能级。
+\item 证明能级集合随磁通变化以 $\Phi_0$ 为周期，求单粒子能级对磁通的持续电流
+$I_m=-\partial E_m/\partial\Phi$。
+\item 讨论单电子基态在穿过半个磁通量子时为何可能发生能级交叉，
+解释 $\Phi$ 的作用不能仅通过环上局部磁场判断。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义动量模湮灭算符 $\widetilde c_m$，使 $c_j=N^{-1/2}\sum_{m=0}^{N-1}\ee^{2\pi\ii mj/N}\widetilde c_m$。对格点求和后，
+\[
+\sum_jc_{j+1}^\dagger c_j
+=\sum_m\ee^{-2\pi\ii m/N}\widetilde c_m^\dagger\widetilde c_m,
+\]
+因此
+\[
+H=\sum_mE_m(\Phi)\widetilde c_m^\dagger\widetilde c_m,
+\qquad\boxed{E_m=-2t\cos\frac{2\pi m-\varphi}{N}},
+\quad m=0,\ldots,N-1.
+\]
+\item 由
+\[
+E_m(\varphi+2\pi)=E_{m-1}(\varphi)
+\]
+（指标模 $N$）可知全部能级的集合以 $\Phi_0=h/e$ 为周期，故平衡基态能量和配分函数等也具有这一周期。固定标签的单支通常以 $N\Phi_0$ 为周期，而不必具有 $\Phi_0$ 周期。
+
+对固定能级求导得
+\[
+\boxed{I_m=-\frac{\partial E_m}{\partial\Phi}
+=\frac{4\pi t}{N\Phi_0}\sin\frac{2\pi m-\varphi}{N}}.
+\]
+
+\item 在 $0\le\varphi\le2\pi$ 内，单电子基态由 $m=0$ 和 $m=1$ 两支竞争。$\varphi=\pi$ 时
+\[
+E_0=E_1=-2t\cos(\pi/N),
+\]
+在题设均匀理想环中严格交叉：左侧由 $m=0$ 最低，右侧由 $m=1$ 最低。基态能量有尖点，其两侧电流分别为
+\[
+I_{0}(\pi)=-\frac{4\pi t}{N\Phi_0}\sin\frac{\pi}{N},
+\qquad I_{1}(\pi)=+\frac{4\pi t}{N\Phi_0}\sin\frac{\pi}{N}.
+\]
+恰在简并点，基态不唯一，电流取决于所选简并态或统计混合，不能用尖点处不存在的唯一导数指定它。
+
+所有链路相位的乘积为 $\ee^{\ii\varphi}$。局域规范变换可把相位从若干链路移开，却会将它保留在闭环边界条件中；除非 $\varphi$ 是 $2\pi$ 的整数倍，否则不能以单值规范同时消除整个环的相位。即使电子所在环路处磁场为零，环所围磁通仍改变谱与持续电流，这是 Aharonov--Bohm 效应的全局相位信息。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无限一维紧束缚链的最近邻跃迁为 $-t$（$t>0$），格距 $a>0$。均匀静电场使第 $n$ 个格点的在位势能为
+$n\Delta$，其中电子电荷 $q=-e$、$E$ 为沿链的电场分量，$\Delta=|qE|a>0$（选定坐标取正势梯）。以格点局域轨道 $\ket{n}$ 为正交归一基，单电子哈密顿量为
+\[
+H=-t\sum_n\left(\ket{n+1}\bra{n}+\ket{n}\bra{n+1}\right)
++\Delta\sum_n n\ket{n}\bra{n}.
+\]
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 不使用半经典运动方程，证明无限链有等间隔本征能 $E_m=m\Delta$，给出归一化本征波函数。
+\item 估计本征态空间展宽随 $t/\Delta$ 的标度，解释静电场何以导致离散位置局域化。
+\item 由相邻能级间距求相干叠加态的 Bloch 周期，并解释它为何与半经典 Bloch 振荡结论一致但推导方式不同。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对位点方程 $-t(\psi_{n+1}+\psi_{n-1})+n\Delta\psi_n=E\psi_n$ 作 Fourier 变换
+$\phi(\theta)=\sum_n\psi_n\ee^{\ii n\theta}$，得到
+\[
+ H=-2t\cos\theta-\ii\Delta\partial_\theta.
+\]
+令 $z=2t/\Delta$，本征方程的解为 $\phi(\theta)\propto\ee^{\ii E\theta/\Delta+\ii z\sin\theta}$。周期边界要求 $E/\Delta\in\mathbb{Z}$，故
+\[
+ E_m=m\Delta,\qquad \phi_m(\theta)=\ee^{\ii m\theta+\ii z\sin\theta}.
+\]
+乘以模为一的函数 $\ee^{\ii z\sin\theta}$ 是酉变换，所以 $\phi_m$ 构成内积 $(2\pi)^{-1}\int_0^{2\pi}\phi_m^*\phi_{m'}\dd\theta=\delta_{mm'}$ 下的正交完备基。定义整数阶 Bessel 函数
+\[
+ J_\nu(z)=\frac{1}{2\pi}\int_0^{2\pi}\ee^{\ii z\sin\theta-\ii\nu\theta}\dd\theta,
+\]
+取逆 Fourier 变换即得归一化格点波函数
+\[
+ \boxed{E_m=m\Delta,\qquad\psi_n^{(m)}=J_{n-m}(z)},\quad m\in\mathbb{Z}.
+\]
+
+\item 波函数关于中心 $m$ 的概率对称，$\langle n\rangle=m$。利用 Parseval 恒等式，
+\[
+\sum_n(n-m)^2J_{n-m}(z)^2
+=\frac{1}{2\pi}\int_0^{2\pi}|\partial_\theta\ee^{\ii z\sin\theta}|^2\dd\theta
+=\frac{z^2}{2}.
+\]
+因此均方根空间宽度精确为
+\[
+\boxed{\sqrt{\langle(x-ma)^2\rangle}=\frac{az}{\sqrt2}
+=\frac{\sqrt2\,at}{\Delta}}.
+\]
+对固定 $z$、$|n-m|\to\infty$，Bessel 尾部按 $(z/2)^{|n-m|}/|n-m|!$ 衰减，比简单指数更快。任何非零 $\Delta$ 的本征态均局域；$t/\Delta\gg1$ 时只是覆盖很多位点，并非真正扩展态。
+
+\item 用 $\tau$ 表示时间，任意叠加态满足
+\[
+\ket{\Psi(\tau)}=\sum_m c_m\ee^{-\ii m\Delta\tau/\hbar}\ket{\psi^{(m)}}.
+\]
+当 $\Delta\tau/\hbar=2\pi$ 时所有分量同时复相，故共同复现周期为
+\[
+\boxed{T_B=\frac{2\pi\hbar}{\Delta}=\frac{2\pi\hbar}{|qE|a}}.
+\]
+单一本征态的可观测量不随时间变化，特殊叠加也可能有更短周期；$T_B$ 是一般态的共同复现周期。
+
+半经典法用 $\hbar\dot k=qE$，扫过宽度 $2\pi/a$ 的 BZ 也需同一时间。两种方法一致，因为单胞势差与倒空间周期都由 $a$ 决定；本推导直接来自给定单带量子哈密顿量的完整谱，不使用半经典方程。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+格距为 $a>0$ 的无穷一维链上，单电子满足 $E\psi_n=-t(\psi_{n+1}+\psi_{n-1})+V\delta_{n0}\psi_0$，
+其中 $t>0$、$V\ne0$ 为实常数。未扰动能带为 $[-2t,2t]$。
+\begin{enumerate}
+\item 设归一化局域解 $\psi_n=A r^{|n|}$，$r$ 为实数、$|r|<1$，从远端与杂质点方程求 $r$。
+\item 给出束缚态能量、归一化常数及局域长度。
+\item 分别讨论吸引与排斥杂质为何均能产生带外态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $n\ne0$ 和 $n=0$ 分别代入局域形式，
+\[
+E=-t(r+r^{-1}),\qquad E=-2tr+V.
+\]
+消去 $E$ 得 $tr^2-Vr-t=0$。$V\ne0$ 时两根乘积为 $-1$，恰有一根的绝对值小于 1，即
+\[
+\boxed{r=\frac{V-\sgn(V)\sqrt{V^2+4t^2}}{2t}}.
+\]
+$V\to0^\pm$ 时此根趋于 $\mp1$；另一根的绝对值大于 1，不能归一化。
+
+\item 代回杂质点方程，
+\[
+\boxed{E_b=\sgn(V)\sqrt{V^2+4t^2}}.
+\]
+归一化要求
+\[
+1=|A|^2\left(1+2\sum_{n=1}^\infty r^{2n}\right)
+=|A|^2\frac{1+r^2}{1-r^2},
+\]
+故可取
+\[
+\boxed{A=\sqrt{\frac{1-r^2}{1+r^2}}}.
+\]
+令 $r=-\sgn(V)\ee^{-\eta}$，由 $r-r^{-1}=V/t$ 得
+$\sinh\eta=|V|/(2t)$。若格距为 $a$，振幅局域长度为
+\[
+\boxed{\xi=\frac{a}{\eta}=\frac{a}{\arsinh(|V|/(2t))}}.
+\]
+弱杂质时 $\xi\sim2ta/|V|$，$|E_b|-2t\sim V^2/(4t)$，态从相应带边连续分离。
+
+\item $V<0$ 时 $r>0$，$E_b<-2t$，波函数不交替变号；吸引势将态拉到带底以下。
+$V>0$ 时 $r<0$，$E_b>2t$，相邻振幅交替变号，与带顶附近的 Bloch 相位一致。
+
+未扰动单带谱在上下两端均有界，排斥势把态推到带顶之上同样使它无法与传播态共振，因而可形成局域态。对任意非零 $V$，上述解均满足 $|r|<1$，故没有有限阈值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维电子在某带底附近的色散满足
+$E(\mathbf{k})=E_c+\hbar^2k_x^2/(2m_x)+\hbar^2k_y^2/(2m_y)$，$m_x,m_y>0$。
+每个 $\mathbf{k}$ 有自旋二重简并，面积为 $A>0$，采用周期边界条件与宏观极限，无额外谷简并。填充限制在上述抛物近似的能区内，并忽略 Berry 曲率引起的反常速度及带间跃迁。
+\begin{enumerate}
+\item 求单位面积态密度 $g(E)/A$（$E>E_c$）和 $T=0$ 的面密度 $n$ 与 $E_{\mathrm{F}}-E_c$ 的关系。
+\item 说明加速方程 $\hbar\dot{\mathbf{k}}=\mathbf{F}$ 下的群速度及有效质量张量。
+\item 检验 $m_x=m_y$ 时的结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\epsilon=E-E_c>0$。等能椭圆半轴为
+$k_x^{\max}=\sqrt{2m_x\epsilon}/\hbar$、
+$k_y^{\max}=\sqrt{2m_y\epsilon}/\hbar$。计入自旋后，单位面积累计态数为
+\[
+\frac{\mathcal{N}(E)}{A}=\frac{2}{(2\pi)^2}\pi k_x^{\max}k_y^{\max}
+=\frac{\sqrt{m_xm_y}}{\pi\hbar^2}\epsilon.
+\]
+因此
+\[
+\boxed{\frac{g(E)}{A}=\frac{\sqrt{m_xm_y}}{\pi\hbar^2}},\qquad
+\boxed{n=\frac{\sqrt{m_xm_y}}{\pi\hbar^2}(E_{\mathrm{F}}-E_c)}.
+\]
+带底以下无态。
+
+\item 群速度及加速度为
+\[
+\boxed{\mathbf{v}=\left(\frac{\hbar k_x}{m_x},\frac{\hbar k_y}{m_y}\right)},
+\qquad
+\boxed{\dot{\mathbf{v}}=\left(\frac{F_x}{m_x},\frac{F_y}{m_y}\right)}.
+\]
+所以
+\[
+\boxed{(m^{*-1})_{ij}=\frac{1}{\hbar^2}\partial_{k_i}\partial_{k_j}E
+=\diag(1/m_x,1/m_y)},\qquad
+m^*=\diag(m_x,m_y).
+\]
+当 $m_x\ne m_y$，速度一般不平行于波矢，加速度一般也不平行于力；只有主轴方向等特殊情况平行。
+
+
+\item $m_x=m_y=m$ 时，
+\[
+\boxed{g(E)/A=m/(\pi\hbar^2),\qquad E_{\mathrm{F}}-E_c=\pi\hbar^2n/m},
+\]
+\[
+\mathbf{v}=\hbar\mathbf{k}/m,\qquad\dot{\mathbf{v}}=\mathbf{F}/m.
+\]
+此时费米椭圆退化为圆，$n=k_{\mathrm{F}}^2/(2\pi)$，与上述费米能关系一致；质量张量退化为各向同性标量质量乘单位矩阵。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item 为何单带模型的准动量只能按倒格矢定义？
+\item Bloch 振荡的有界速度是否要求真实电场周期变化？
+\item 孤立晶体中 Bloch 振荡与有热库的稳态电流是否相同？
+\item 弛豫时间碰撞项 $-(f-f_0)/\tau$ 何时守恒粒子数？
+\item 以概率分布代替占据数时，归一化和 Pauli 限制有什么不同？
+\item 实空间均匀是否意味着准动量分布也均匀？
+\item 为何平衡时间反演对称分布不产生净电流？
+\item 对于一维单带，最大群速度能否从带宽单独确定？
+\item 电流与能量平均分别探测分布的哪种对称部分？
+\item 稳态负微分电导是否等于负 Joule 热？
+\item 固定密度下电场引起的带内加热能否使单带平均能量无限增大？
+\item 为什么简单抛物带的恒定质量不能描述整个布里渊区？
+\item 规范变换会改变磁通环的单条键相位，哪些量仍不变？
+\item 持续电流与普通耗散直流电流的能量来源有何区别？
+\item Berry 相位与任意局域本征矢相位是否相同？
+\item 单带绝热运动需要除去什么非绝热过程？
+\item 从周期分布的微分方程求解时为何要检查边界项？
+\item 一个可观测量的闭合运动方程是否自动给出完整分布？
+\item 为什么数值积分一个尖锐低温分布时须做网格收敛检查？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 晶格平移的本征相位为 $\ee^{\ii\mathbf{k}\cdot\mathbf{R}}$。加上任意倒格矢 $\mathbf{G}$ 后所有相位不变，故 $\mathbf{k}$ 与 $\mathbf{k}+\mathbf{G}$ 是同一平移标签，而不是两个独立新增态。
+\item 不要求。静态场使准动量匀速扫过周期能带，而群速度是准动量的周期函数，因此可以发生周期运动。是否可观测还取决于散射和带间跃迁。
+\item 不是。孤立单带相干运动可周期复现，长时间不必产生净漂移；与热库交换能量和动量后，稳态分布可持续吸收场做功并形成耗散电流。
+\item 对全波矢积分后，碰撞项为 $-(N-N_0)/\tau$，因此必须使目标分布 $f_0$ 与当前分布有相同粒子数，或通过局域化学势调节。
+\item 单粒子概率对全部态之和为一；费米占据是每个单粒子态的平均粒子数，须处于零到一之间。稀薄非简并极限可先归一化概率再乘总粒子数，但不能外推到满带。
+\item 不意味着。实空间平移不变只排除位置依赖，准动量分布仍可有平衡能量权重或外场造成的奇函数部分。后者正是电流的来源。
+\item 能量满足 $E(\mathbf{k})=E(-\mathbf{k})$，平衡分布也为偶函数；速度为能量梯度而是奇函数。两者乘积在对称布里渊区积分为零。
+\item 不能。最大速度取决于能量对波矢的最大斜率，而带宽只给总极差。对确定的最近邻色散 $E=-2t\cos ka$ 才可得最大速率 $2ta/\hbar$。
+\item 在反演对称能带中速度是奇函数，电流仅探测分布的奇部分；能量是偶函数，平均能量只探测偶部分。因此相同能量并不能唯一确定电流。
+\item 不等于。负微分电导表示电流随场增大而减小，但电流仍可与场同向，因此总功率仍为正。微分响应的斜率与稳态功率的符号是不同量。
+\item 有界能带的平均单粒子能量受上下带边限制。因此单带内加热不能使平均能量无限增大。
+\item 抛物函数不具有倒格周期，并在无限波矢处无界。它只能近似某个极值附近，整区运动必须采用完整周期色散或合适的多带模型。
+\item 局域轨道相位改变会重新分配链路相位，但绕闭环的相位乘积、全部能谱与可观测电流不变。必须连同态和边界条件变换，不能只删掉某一链路相位。
+\item 理想平衡环的持续电流由能量对静态磁通的导数定义，不要求持续 Joule 耗散。普通稳态传导在有限电阻和电场下需由电源持续供能，并由热库带走。
+\item 局域本征矢可乘任意光滑相位，联络随之变化；闭合路径上的 Berry 相位在模 $2\pi$ 意义下才具有规范不变内容。开路径的联络积分还须指定端点相位或相应规范不变组合。
+\item 须使外场引发的带间跃迁足够小，并在所访问波矢范围保持与其他带的适当能隙。若带交叉或小隙处发生明显 Landau--Zener 跃迁，单带占据守恒不再成立。
+\item 对布里渊区积分分部时，只有函数及所需流在两端周期相接，边界项才相消。若把区端误当作吸收边界，就会丢失粒子并破坏晶格波矢的等价性。
+\item 不自动。少数矩只确定分布的若干 Fourier 分量，仍可能对应多个不同概率分布。若题目要求完整稳态，应另解分布方程并检查归一化及非负性。
+\item 分布可集中于宽度随温度缩小的波矢区间，粗网格可能漏掉峰而破坏归一化和电流。应细化网格并与解析归一化、对称性及低温极限比较，不能仅看曲线平滑。
+\end{enumerate}\end{solution}\end{question}
+\ifShowSolutions\Needspace{26\baselineskip}\fi
+\begin{question}
+一维稀薄电子气位于隔离的最近邻带 $\varepsilon(\theta)=-2t\cos\theta$，$\theta=ka\in[-\pi,\pi)$，格距 $a>0$、跃迁能量 $t>0$，电子线密度为 $n_l$。电子电荷为 $-e$。热库温度 $T>0$，粒子数固定，取常数弛豫时间 $\tau>0$。归一化概率 $P(\theta,u)$ 满足 $\int_{-\pi}^{\pi}P\dd\theta=1$，时间记为 $u$。沿 $+x$ 加恒定电场 $E\ge0$，采用周期边界的 Boltzmann 模型
+\[
+\partial_uP-\omega_B\partial_\theta P=-\frac{P-P_0}{\tau},\qquad
+\omega_B=\frac{eEa}{\hbar}.
+\]
+$P_0$ 是同温度下的归一化 Boltzmann 分布。定义 $I_m(z)=(2\pi)^{-1}\int_{-\pi}^{\pi}\ee^{z\cos\theta}\cos(m\theta)\dd\theta$，$m=0,1,\ldots$。忽略带间跃迁和空间非均匀性。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 求 $P_0$，并求平衡 $\langle\cos\theta\rangle$ 与平均能量。
+\item 用沿特征线的指数时间平均构造稳态 $P_s$，验证它的周期性、非负性、归一化及方程。
+\item 定义 $b=\omega_B\tau$，由完整分布求漂移速度与沿链电流 $I=-en_l\langle v\rangle$。
+\item 给出弱场线性电流与强场渐近式；求电流最大值及其电场位置。
+\item 证明负微分电导出现的条件，并说明此模型中的稳态耗散功率仍非负。
+\item 求稳态平均能量，并逐式验证每电子的场做功等于热库弛豫能量流。
+\item 从初始热平衡 $P(\theta,0)=P_0(\theta)$ 出发，求复矩 $C(u)=\langle\ee^{\ii\theta}\rangle$，进而给出瞬态电流。
+\item 讨论低温、高温以及 $\tau\to\infty$ 的极限，说明无散射极限与先取稳态的极限为何不能任意交换。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 定义 $z=2t/(\kB T)$。归一化给 $P_0=\ee^{z\cos\theta}/[2\pi I_0(z)]$。记 $c=I_1(z)/I_0(z)$，则平衡余弦平均为 $c$、正弦平均为零，平均能量为 $\varepsilon_0=-2tc$。对 $z>0$，$0<c<1$。
+\item 在过去时间间隔 $s\ge0$ 内，准动量漂移为 $-\omega_Bs$，故稳态可写为
+\[
+P_s(\theta)=\frac{1}{\tau}\int_0^\infty\ee^{-s/\tau}P_0(\theta+\omega_Bs)\dd s.
+\]
+各被积概率均周期、非负且归一，权重积分为一。对 $s$ 分部积分，$\omega_B\partial_\theta P_s=-P_0/\tau+P_s/\tau$，正是稳态方程；无穷端因指数权重为零。
+\item 速度为 $v=(a/\hbar)\partial_\theta\varepsilon=v_{max}\sin\theta$，$v_{max}=2ta/\hbar$。平移积分变量后，$\langle\sin\theta\rangle=-c\tau^{-1}\int_0^\infty\ee^{-s/\tau}\sin(\omega_Bs)\dd s=-cb/(1+b^2)$，因此
+\[
+\langle v\rangle=-v_{max}c\frac{b}{1+b^2},\qquad
+I=en_lv_{max}c\frac{b}{1+b^2}.
+\]
+其中 $I$ 的单位为安培。
+\item 若 $b\ll1$，$I\simeq (2n_le^2ta^2\tau c/\hbar^2)E$。若 $b\gg1$，$I\simeq en_lv_{max}c/b$。因 $\dd\bigl[b/(1+b^2)\bigr]/\dd b=(1-b^2)/(1+b^2)^2$，最大值在 $b=1$，即 $E_*={\hbar}/({ea\tau})$，且 $I_{\max}=en_lv_{max}c/2$。
+\item $E>E_*$ 时 $\dd I/\dd E<0$，为负微分电导；但 $E\ge0$ 时 $I\ge0$，故每单位长度的耗散功率 $IE\ge0$。
+\item 同样的余弦平均给 $\langle\cos\theta\rangle=c/(1+b^2)$，故 $\varepsilon_s=-2tc/(1+b^2)$。热库每电子带走的能量率为
+\[
+\frac{\varepsilon_s-\varepsilon_0}{\tau}=\frac{2tc}{\tau}\frac{b^2}{1+b^2}.
+\]
+每电子场功率为 $(-eE)\langle v\rangle=eEv_{max}cb/(1+b^2)$。利用 $eEv_{max}=2t\omega_B$，它等于上述热流。
+\item 用 $\ee^{\ii\theta}$ 乘动力学方程并对周期区间积分，边界项相消，得到 $\dd C/\dd u=-(\tau^{-1}+\ii\omega_B)C+c/\tau$。初值 $C(0)=c$，因此
+\[
+C(u)=\frac{c}{1+\ii b}+\frac{\ii bc}{1+\ii b}\ee^{-(1+\ii b)u/\tau},\qquad
+I(u)=-en_lv_{max}\Im C(u).
+\]
+初始电流为零，阻尼振荡在 $u\gg\tau$ 趋于上述稳态。
+\item 低温 $z\gg1$ 时分布集中在带底，Gaussian 展开给 $c=1-1/(2z)+O(z^{-2})$；高温 $z\ll1$ 时将指数展开得到 $c=z/2+O(z^3)=t/(\kB T)+O(z^3)$。低温外推仍需电子保持稀薄非简并。若先固定有限时间再取 $\tau\to\infty$，动力学无热库项，$C(u)=c\ee^{-\ii\omega_Bu}$，电流持续振荡而无收敛稳态；若先取 $u\to\infty$ 再增大 $\tau$，稳态电流趋零。两极限不同，原因是达到稳态所需时间也趋无穷。
+\end{enumerate}\end{solution}\end{question}

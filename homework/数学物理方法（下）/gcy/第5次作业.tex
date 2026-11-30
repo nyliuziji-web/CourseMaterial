@@ -1,80 +1,66 @@
-﻿\heading{数学物理方法（下）-第5次作业}
+\heading{第5次作业}
 
 
 \begin{question}
-一横截面半径为 \(a\) 的无穷长空心圆柱导体沿柱轴分成两半，互相绝缘。一半电势为 \(V\)，另一半电势为 \(-V\)，求柱内电势分布。
+一横截面半径为 \(a>0\) 的无穷长空心圆柱导体沿柱轴分成两半，互相绝缘。取柱坐标，$0<\phi<\pi$ 一半的电势为 \(V\)，$\pi<\phi<2\pi$ 另一半的电势为 \(-V\)。柱内无电荷，绝缘缝的宽度忽略。求在整个柱内有界的静电势。
 
 \begin{solution}
-设边界取为
+柱内电势与 $z$ 无关，满足平面 Laplace 方程。
+边界关于 $\phi=0$ 为奇函数，只需正弦项；原点有界选径向因子 $(\rho/a)^n$。
+边界投影系数为
 \[
-u(a,\phi)=
-\begin{cases}
-V,&0<\phi<\pi,\\
--V,&\pi<\phi<2\pi.
-\end{cases}
-\]
-柱内与 \(z\) 无关，满足平面 Laplace 方程。圆内有界解为
-\[
-u(\rho,\phi)=\sum_{n=1}^{\infty}\left(\frac{\rho}{a}\right)^n
-\left(A_n\cos n\phi+B_n\sin n\phi\right).
-\]
-边界函数为奇函数，只有正弦项，且
-\[
-B_n=\frac1\pi\int_0^{2\pi}u(a,\phi)\sin n\phi\,\dd{\phi}
+B_n=\frac{1}{\pi}\int_0^{2\pi}u(a,\phi)\sin n\phi\,\dd{\phi}
 =\frac{2V}{n\pi}\bigl(1-(-1)^n\bigr).
 \]
 故
 \[
 u(\rho,\phi)=\frac{4V}{\pi}\sum_{m=0}^{\infty}
-\frac1{2m+1}\left(\frac{\rho}{a}\right)^{2m+1}
+\frac{1}{2m+1}\left(\frac{\rho}{a}\right)^{2m+1}
 \sin(2m+1)\phi .
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-一横截面半径为 \(a\) 的无穷长均匀圆柱体，表面熏黑，平放在地上，阳光垂直于柱轴照射。设垂直于光线的单位面积在单位时间内吸收热量为 \(M\)，柱面按 Newton 冷却定律散热，外界温度为零。求柱内稳态温度分布。
+半径为 $a>0$、热导率为 $K>0$ 的无限长均匀圆柱由隔热细支架水平支撑，忽略接触导热。柱面完全吸收垂直于柱轴的平行辐射，垂直截面上的功率密度为 $M\ge0$，单位为 $\mathrm{W/m^2}$；整个柱面以换热系数 $H>0$ 按 Newton 冷却定律散热。求在整个柱内有界、相对于环境温度的稳态温差 $u$。
 
 \begin{solution}
-稳态温度满足圆内 Laplace 方程。若 \(K\) 为导热系数，\(H\) 为表面传热系数，外法向热流条件为
+取 $\phi=0$ 朝向光源。
+柱内 $\nabla^2u=0$，表面热平衡给出
 \[
--K u_\rho(a,\phi)=M\cos\phi-Hu(a,\phi)
+Ku_\rho(a,\phi)+Hu(a,\phi)=F(\phi),\qquad
+F(\phi)=M\max(\cos\phi,0).
 \]
-在受光半圆成立；背光半圆只有冷却项。把入射热流写作偶函数 \(F(\phi)\)，则边界条件为
+写 $F=A_0+\sum_{n\ge1}A_n\cos n\phi$，则
 \[
-K u_\rho(a,\phi)+Hu(a,\phi)=F(\phi).
+\begin{aligned}
+A_0&=\frac{1}{2\pi}\int_{-\pi/2}^{\pi/2}M\cos\phi\,\dd{\phi}=\frac{M}{\pi},\\
+A_1&=\frac{M}{\pi}\int_{-\pi/2}^{\pi/2}\cos^2\phi\,\dd{\phi}=\frac{M}{2},\\
+A_n&=\frac{M}{\pi}\left[\frac{\sin((n-1)\pi/2)}{n-1}
++\frac{\sin((n+1)\pi/2)}{n+1}\right]
+=-\frac{2M\cos(n\pi/2)}{\pi(n^2-1)},\quad n\ge2.
+\end{aligned}
 \]
-设
+对有界调和解 $u=C_0+\sum C_n(\rho/a)^n\cos n\phi$，边界逐项给出
+$HC_0=A_0$、$(H+Kn/a)C_n=A_n$。因此
 \[
-F(\phi)=A_0+\sum_{n=1}^{\infty}A_n\cos n\phi,
+\boxed{u(\rho,\phi)=\frac{M}{\pi H}
++\sum_{n=1}^{\infty}\frac{A_n}{H+Kn/a}
+\left(\frac{\rho}{a}\right)^n\cos n\phi}.
 \]
-其中
-\[
-A_0=\frac{2M}{\pi},\qquad
-A_1=\frac{M}{2},
-\]
-\[
-A_n=-\frac{2M\cos(n\pi/2)}{\pi(n^2-1)},\qquad n\ge2.
-\]
-则圆内有界解为
-\[
-u(\rho,\phi)=\frac{A_0}{H}
-+\sum_{n=1}^{\infty}
-\frac{A_n}{H+Kn/a}
-\left(\frac{\rho}{a}\right)^n\cos n\phi .
-\]
+
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑圆域 \(0\le x^2+y^2\le a^2\) 中的定解问题
+设 $a>0$、$A\in\mathbb{R}$。考虑圆域 \(0\le x^2+y^2\le a^2\) 中的定解问题
 \[
 \nabla^2u=A,\qquad
 \left.\frac{\partial u}{\partial\rho}\right|_{\rho=a}=B.
 \]
 选择常数 \(B\)，使该定解问题有解，并求出该解。
 \begin{solution}
-Neumann 问题的相容条件为
+对方程在圆盘上积分，由散度定理得必要条件
 \[
 \iint_D A\,\dd{S}=\int_{\partial D}B\,\dd{s}.
 \]
@@ -84,38 +70,42 @@ A\pi a^2=2\pi aB,\qquad B=\frac{Aa}{2}.
 \]
 取径向解，方程为
 \[
-\frac1\rho(\rho u_\rho)_\rho=A.
+\frac{1}{\rho}(\rho u_\rho)_\rho=A.
 \]
 有界性给出
 \[
 u(\rho)=\frac{A}{4}\rho^2+C.
 \]
-此时 \(u_\rho(a)=Aa/2=B\)。由于 Neumann 问题只差一个常数，以上即为通解。
+此时 \(u_\rho(a)=Aa/2=B\)。若还有另一解，两解之差 $w$ 满足 $\Delta w=0$、$\partial_nw=0$。
+分部积分给出 $\int_D|\nabla w|^2=\int_{\partial D}w\partial_nw-\int_Dw\Delta w=0$，
+故 $w$ 为常数。因此上式已包含全部正则解。
 \end{solution}
 \end{question}
 
 \begin{question}
-求扇形区域 \(0\le\rho\le a,\ 0\le\phi\le\alpha\) 中的稳态温度分布。区域内无热源，直边温度为 \(0^\circ\mathrm C\)，弧形边界温度为 \(100^\circ\mathrm C\)。问 \(\alpha=2\pi\) 时，边界 \(\phi\to0\) 与 \(\phi\to\alpha=2\pi\) 两侧温度及温度梯度是否连续？
+设 $a>0$、$0<\alpha\le2\pi$。求扇形区域 \(0<\rho<a,\ 0<\phi<\alpha\) 中有界的稳态温差 $u$。温差相对于 $T_{\mathrm{ref}}=273.15\,\mathrm{K}$ 定义。区域内无热源，直边温差为零，弧形边界温差为 $\Delta T=100\,\mathrm{K}$。当 $\alpha=2\pi$ 时，将两条直边理解为径向割线的两侧。问 \(\alpha=2\pi\) 时，边界 \(\phi\to0\) 与 \(\phi\to\alpha=2\pi\) 两侧温度及温度梯度是否连续？
 \begin{solution}
-令
+直边零温与原点有界选出调和模态
+$(\rho/a)^{n\pi/\alpha}\sin(n\pi\phi/\alpha)$。
+由弧边温差的正弦投影得
 \[
-u(\rho,\phi)=\sum_{n=1}^{\infty}A_n
-\left(\frac{\rho}{a}\right)^{n\pi/\alpha}
-\sin\frac{n\pi\phi}{\alpha}.
-\]
-由 \(u(a,\phi)=100\) 得
-\[
-A_n=\frac{2}{\alpha}\int_0^\alpha100\sin\frac{n\pi\phi}{\alpha}\,\dd{\phi}
-=\frac{200}{n\pi}\bigl(1-(-1)^n\bigr).
+A_n=\frac{2}{\alpha}\int_0^\alpha\Delta T\sin\frac{n\pi\phi}{\alpha}\,\dd{\phi}
+=\frac{2\Delta T}{n\pi}\bigl(1-(-1)^n\bigr).
 \]
 于是
 \[
 u(\rho,\phi)=\sum_{n=1}^{\infty}
-\frac{200(1-(-1)^n)}{n\pi}
+\frac{2\Delta T(1-(-1)^n)}{n\pi}
 \left(\frac{\rho}{a}\right)^{n\pi/\alpha}
 \sin\frac{n\pi\phi}{\alpha}.
 \]
-当 \(\alpha=2\pi\) 时两条边重合，但规定的边界值仍为零，而弧边极限一般不使角向导数连续；温度本身在割线两侧相同为零，梯度的角向分量通常不连续。
+当 $\alpha=2\pi$ 时，对 $0<\rho<a$，割线两侧温差都为零，即温度均为 $T_{\mathrm{ref}}$，而
+\[
+u_\phi(\rho,0^+)=\frac{2\Delta T}{\pi}\frac{\sqrt{\rho/a}}{1-\rho/a},\qquad
+u_\phi(\rho,2\pi^-)=-\frac{2\Delta T}{\pi}\frac{\sqrt{\rho/a}}{1-\rho/a}.
+\]
+两侧 $\mathbf{e}_\phi$ 方向相同，故温度连续而梯度不连续；
+割线与外圆的交点处边界值本身也发生跳变。
 \end{solution}
 \end{question}
 
@@ -123,82 +113,82 @@ u(\rho,\phi)=\sum_{n=1}^{\infty}
 求本征值问题
 \[
 \begin{cases}
-\dfrac1\rho\dfrac d{d\rho}\left(\rho\dfrac{dR}{d\rho}\right)+\dfrac{\lambda}{\rho^2}R(\rho)=0,\qquad 0<a<\rho<b,\\
+\dfrac{1}{\rho}\dfrac{\dd}{\dd\rho}\left(\rho\dfrac{\dd R}{\dd\rho}\right)+\dfrac{\lambda}{\rho^2}R(\rho)=0,\qquad 0<a<\rho<b,\\
 R'(a)=0,\qquad R(b)=0.
 \end{cases}
 \]
 \begin{solution}
-令 \(\lambda=\mu^2\)。方程化为 Euler 方程
+将方程乘以 $\rho\overline R$ 并积分，利用边界条件得
+\[
+\lambda\int_a^b\frac{|R|^2}{\rho}\,\dd{\rho}
+=\int_a^b\rho|R'|^2\,\dd{\rho}>0
+\]
+（非零本征函数不可能是常数）。故可令 $\lambda=\mu^2>0$。方程化为 Euler 方程
 \[
 \rho^2R''+\rho R'+\mu^2R=0,
 \]
 故
 \[
-R=C\cos(\mu\ln\rho)+D\sin(\mu\ln\rho).
+R=C\cos\left(\mu\ln\frac{\rho}{a}\right)
+ +D\sin\left(\mu\ln\frac{\rho}{a}\right).
 \]
-条件 \(R'(a)=0\) 给出
+两端边界依次给出
 \[
--C\sin(\mu\ln a)+D\cos(\mu\ln a)=0,
-\]
-即 \(R=C\cos\mu\ln(\rho/a)\)。再由 \(R(b)=0\) 得
-\[
-\cos\left(\mu\ln\frac ba\right)=0.
+R'(a)=\frac{\mu D}{a}=0\ \Longrightarrow\ D=0,
+\qquad
+\cos\left(\mu\ln\frac{b}{a}\right)=0.
 \]
 所以
 \[
 \mu_n=\frac{(2n+1)\pi}{2\ln(b/a)},\qquad
 \lambda_n=\mu_n^2,\qquad
-R_n(\rho)=\cos\left(\mu_n\ln\frac{\rho}{a}\right).
+R_n(\rho)=\cos\left(\mu_n\ln\frac{\rho}{a}\right),\qquad n=0,1,2,\ldots.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-求解球内的定解问题
+设球的物理半径为 $R_0>0$，热扩散率为 $\chi>0$。以下用无量纲径向坐标
+$r=r_{\mathrm{phys}}/R_0$，记 $\kappa=\chi/R_0^2$（单位为 $\mathrm{s^{-1}}$）；
+$u,A$ 为温差，$p\ge0$ 为无量纲实参数。求解球内的定解问题，初值按均方极限取到，球面边界在 $t>0$ 施加
 \[
 \begin{cases}
 u_t-\dfrac{\kappa}{r^2}\dfrac{\partial}{\partial r}\left(r^2u_r\right)=0,\qquad 0<r<1,\ t>0,\\
-u|_{r=0}\text{ 有界},\qquad u|_{r=1}=Ae^{-(p\pi)^2\kappa t},\\
+u|_{r=0}\text{ 有界},\qquad u|_{r=1}=A\ee^{-(p\pi)^2\kappa t},\\
 u|_{t=0}=0.
 \end{cases}
 \]
 并讨论 \(p\) 等于正整数 \(m\) 时的情况。
 \begin{solution}
-令 \(v=ru\)，利用
-\[
-\frac1{r^2}\frac{\partial}{\partial r}(r^2u_r)=\frac1r v_{rr},
-\]
-得
-\[
-v_t-\kappa v_{rr}=0,\qquad v(0,t)=0,\qquad v(1,t)=Ae^{-(p\pi)^2\kappa t},\qquad v(r,0)=0.
-\]
+令 $v=ru$，则 $v_t=\kappa v_{rr}$，$v(0,t)=0$、
+$v(1,t)=A\ee^{-\sigma t}$、$v(r,0)=0$，其中 $\sigma=\kappa(p\pi)^2$、$s_n=\kappa(n\pi)^2$。
 取
 \[
-v=A r \ee^{-(p\pi)^2\kappa t}+w.
+v=A r\ee^{-\sigma t}+w,\qquad
+w=\sum_{n=1}^{\infty}b_n(t)\sin n\pi r.
 \]
-则 \(w(0,t)=w(1,t)=0\)，且
+$w$ 的边界为零，初值为 $-Ar$，且 $w_t-\kappa w_{rr}=A\sigma r\ee^{-\sigma t}$。
+由
 \[
-w_t-\kappa w_{rr}=A\kappa(p\pi)^2r \ee^{-(p\pi)^2\kappa t}.
+c_n=2\int_0^1r\sin n\pi r\,\dd{r}
+=\frac{2(-1)^{n+1}}{n\pi}
 \]
-展开 \(w=\sum b_n(t)\sin n\pi r\)，并用
+得到 $b_n'+s_nb_n=A\sigma c_n\ee^{-\sigma t}$、$b_n(0)=-Ac_n$。故
 \[
-r=\sum_{n=1}^{\infty}\frac{2(-1)^{n+1}}{n\pi}\sin n\pi r,
+b_n(t)=
+\begin{cases}
+\displaystyle Ac_n\frac{\sigma\ee^{-\sigma t}-s_n\ee^{-s_nt}}{s_n-\sigma},&s_n\ne\sigma,\\[4pt]
+Ac_n(\sigma t-1)\ee^{-\sigma t},&s_n=\sigma.
+\end{cases}
 \]
-可得当 \(p\ne n\) 时
+所求解为
 \[
-b_n(t)=\frac{2A p^2(-1)^{n+1}}{n(p^2-n^2)}
-\left(\ee^{-(n\pi)^2\kappa t}-\ee^{-(p\pi)^2\kappa t}\right).
+\boxed{u(r,t)=A\ee^{-\sigma t}
++\frac{1}{r}\sum_{n=1}^{\infty}b_n(t)\sin n\pi r},\qquad 0<r\le1,\ t>0.
 \]
-因此
-\[
-u(r,t)=A \ee^{-(p\pi)^2\kappa t}
-+\frac1r\sum_{n=1}^{\infty}b_n(t)\sin n\pi r.
-\]
-若 \(p=m\) 为正整数，\(n=m\) 项由共振极限给出
-\[
-b_m(t)=2A(-1)^m m\pi\kappa t\,\ee^{-(m\pi)^2\kappa t},
-\]
-其余项仍用上式。
+当 $p=m$ 为正整数时，仅第 $m$ 项改用上面的第二式；
+$r=0$ 处取连续极限 $\sin(n\pi r)/r\to n\pi$。
+$t=0$ 的初值在 $0\le r<1$ 成立，边角 $(1,0)$ 的数据在 $A\ne0$ 时不相容。
 \end{solution}
 \end{question}
 

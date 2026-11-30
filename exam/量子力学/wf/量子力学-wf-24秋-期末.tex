@@ -1,0 +1,334 @@
+\heading{量子力学-wf-24秋-期末}
+
+\begin{question}
+二维谐振子
+\[
+  H_0={\frac{p_x^2+p_y^2}{2m}}+{\frac{m\omega^2}{2}}(x^2+y^2),
+\]
+取质量 $m>0$、角频率 $\omega>0$，加入微扰 $V=\lambda x^2y^2$，其中 $\lambda\ge0$ 的量纲为能量除以长度四次方，且 $\lambda\hbar/(m^2\omega^3)\ll1$。
+\begin{enumerate}
+  \item 用微扰论求基态能量至 $\lambda^2$。
+  \item 用角频率为 $\Omega>0$ 的变分谐振子基态求 $E(\Omega)$ 并最小化至 $\lambda^2$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记无量纲小参数 $g=\lambda\hbar/(m^2\omega^3)$。由
+\[
+  x=\sqrt{\frac{\hbar}{2m\omega}}(a_x+a_x^\dagger),\quad
+  y=\sqrt{\frac{\hbar}{2m\omega}}(a_y+a_y^\dagger)
+\]
+得
+\[
+  V\ket{00}=\lambda\left({\frac{\hbar}{2m\omega}}\right)^2
+  (\ket{00}+\sqrt2\ket{20}+\sqrt2\ket{02}+2\ket{22}).
+\]
+三个中间态的能量分母依次为 $-2\hbar\omega,-2\hbar\omega,-4\hbar\omega$，故
+\[
+  E_0=\hbar\omega+\lambda\left({\frac{\hbar}{2m\omega}}\right)^2
+  -{\frac{3\lambda^2}{\hbar\omega}}\left({\frac{\hbar}{2m\omega}}\right)^4+O(\hbar\omega g^3).
+\]
+\item 变分能量为
+\[
+  E(\Omega)={\frac{\hbar}{2}}\left(\Omega+{\frac{\omega^2}{\Omega}}\right)
+  +\lambda\left({\frac{\hbar}{2m\Omega}}\right)^2 .
+\]
+对 $\Omega$ 求导得 $\Omega^3-\omega^2\Omega-\lambda\hbar/m^2=0$。
+此方程在 $\Omega\ge\omega$ 有唯一正根；结合 $E(0^+)=E(\infty)=\infty$，该根给出全局最小值。
+代入 $\Omega/\omega=1+a g+b g^2+O(g^3)$ 比较同次幂，得
+\[
+  \Omega=\omega\left[1+\frac{g}{2}-\frac{3g^2}{8}+O(g^3)\right].
+\]
+最小能量
+\[
+  E_{\mathrm{var}}=\hbar\omega+\lambda\left({\frac{\hbar}{2m\omega}}\right)^2
+  -{\frac{2\lambda^2}{\hbar\omega}}\left({\frac{\hbar}{2m\omega}}\right)^4+O(\hbar\omega g^3).
+\]
+
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$、角频率为 $\omega>0$ 的一维谐振子
+$H_0=p^2/(2m)+m\omega^2x^2/2$ 从 $t=0$ 起受方波外力
+\[
+  V(t)=-f(t)x,\qquad
+  f(t)=\begin{cases}
+  f,&nT<t<(n+1/2)T,\\
+  -f,&(n+1/2)T<t<(n+1)T.
+  \end{cases}
+\]
+其中 $f$ 为实力幅值，$T>0$ 为驱动周期，$n=0,1,2,\ldots$；$t=0$ 时系统为 $H_0$ 的基态。
+\begin{enumerate}
+  \item 用含时微扰论求 $P_{0\to1}(t)$ 的最低非零阶项。
+  \item 给出长时间频率分布意义下的跃迁速率 $\Gamma_{0\to1}$，并说明离散无耗散振子在共振与非共振处的含义。
+  \item 精确求 $\ket{\psi(T)}$ 与 $P_{0\to1}(T)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写 $t=NT+\tau$，$N\in\mathbb{N}_0$、$0\le\tau<T$，并令 $u=\ee^{\ii\omega T/2}$。
+一个不完整周期的积分为
+\[
+ F(\tau)=\int_0^\tau f(t')\ee^{\ii\omega t'}\dd{t'}
+ =\frac{f}{\ii\omega}\begin{cases}
+ \ee^{\ii\omega\tau}-1,&0\le\tau\le T/2,\\
+ 2u-1-\ee^{\ii\omega\tau},&T/2\le\tau<T.
+ \end{cases}
+\]
+完整一周期为 $F(T)=-f(u-1)^2/(\ii\omega)$，所以
+\[
+ \boxed{P_{0\to1}^{(2)}(t)=\frac{1}{2m\hbar\omega}
+ \left|F(T)\sum_{n=0}^{N-1}\ee^{\ii\omega nT}+\ee^{\ii\omega NT}F(\tau)\right|^2.}
+\]
+该近似要求 $P_{0\to1}^{(2)}(t)\ll1$。
+\item 令 $\Omega_d=2\pi/T$，方波的傅里叶展开为
+\[
+ f(t)=\frac{4f}{\pi}\sum_{\ell=1,3,5,\ldots}\frac{\sin(\ell\Omega_dt)}{\ell}.
+\]
+利用长时间分布极限 $4\sin^2(\delta t/2)/(t\delta^2)\to2\pi\delta(\delta)$，形式上的黄金规则速率为
+\[
+ \boxed{\Gamma_{0\to1}=\frac{4f^2}{\pi m\hbar\omega}
+ \sum_{\ell=1,3,5,\ldots}\frac{\delta(\omega-\ell\Omega_d)}{\ell^2}.}
+\]
+离散无耗散振子在非共振处 $P^{(2)}(t)/t\to0$；精确共振时最低阶概率正比 $t^2$，不能解释为有限常数速率。
+上式的 $\delta$ 峰应按频率分布理解。
+\item 线性外力将真空演化为相干态。相互作用表象中的位移参数为
+$\alpha_I=\ii\int_0^T f(t')\ee^{\ii\omega t'}\dd{t'}/\sqrt{2m\hbar\omega}$。
+回到薛定谔表象后，
+\[
+ \boxed{\ket{\psi(T)}=\ee^{\ii\Phi}\ket{\alpha_T},\qquad
+ \alpha_T=-\frac{f}{\sqrt{2m\hbar\omega^3}}(1-\ee^{-\ii\omega T/2})^2,}
+\]
+\[
+ \Phi=-\frac{\omega T}{2}+\frac{f^2}{2m\hbar\omega^3}
+ [\omega T-4\sin(\omega T/2)+\sin\omega T].
+\]
+相位中 $-\omega T/2$ 是零点能贡献。为求驱动相位，写相互作用表象的生成元
+\[
+ A(t)=\frac{\ii f(t)}{\sqrt{2m\hbar\omega}}
+ \left(a\ee^{-\ii\omega t}+a^\dagger\ee^{\ii\omega t}\right),\qquad
+ [A(t_1),A(t_2)]=\frac{\ii f(t_1)f(t_2)}{m\hbar\omega}\sin[\omega(t_1-t_2)].
+\]
+对易子为数，Magnus 展开在二阶终止，故驱动相位为
+\[
+ \frac{1}{2m\hbar\omega}\int_0^T\dd t_1\int_0^{t_1}\dd t_2\,
+ f(t_1)f(t_2)\sin[\omega(t_1-t_2)].
+\]
+两个同号半周期与跨半周期部分分别贡献
+$f^2[T/\omega-2\sin(\omega T/2)/\omega^2]$ 和
+$-f^2[2\sin(\omega T/2)-\sin\omega T]/\omega^2$，相加即得 $\Phi$ 的驱动项。
+由相干态展开，
+\[
+ \boxed{P_{0\to1}(T)=|\alpha_T|^2\ee^{-|\alpha_T|^2}.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三个质量为 $m>0$ 的无自旋全同粒子在半径 $R>0$ 的圆环上运动，取 $\theta_i\in[0,2\pi)$，每个角坐标满足周期边界条件，
+\[
+  H_0=-{\frac{\hbar^2}{2mR^2}}(\partial_{\theta_1}^2+\partial_{\theta_2}^2+\partial_{\theta_3}^2).
+\]
+\begin{enumerate}
+  \item 求三个全同玻色子和费米子的基态、第一激发态。
+  \item 把圆周按固定坐标轴划为四个等长象限。对两种统计的基态，分别计算三个粒子各占不同象限的概率。
+  \item 对微扰 $V=\lambda\sum_{i<j}D(\theta_i,\theta_j)$，$D=4R^2\sin^2[(\theta_i-\theta_j)/2]$，其中 $\lambda$ 为实参数，量纲为能量除以长度平方，$|\lambda|R^2\ll\hbar^2/(2mR^2)$。分别求两种统计的基态能量至 $\lambda^2$。
+\end{enumerate}
+\begin{solution}
+令 $\epsilon=\hbar^2/(2mR^2)$，归一化单粒子态为 $\varphi_k(\theta)=(2\pi)^{-1/2}\ee^{\ii k\theta}$。
+\begin{enumerate}
+\item 对给定的三个单粒子动量 $(k_1,k_2,k_3)$，记动量 $k$ 出现的次数为 $n_k$，
+并定义归一化对称态及反对称态
+\[
+ \begin{aligned}
+ \Psi_{\mathrm{B}}(k_1,k_2,k_3)
+ &=\frac{1}{\sqrt{3!\prod_k n_k!}}
+ \sum_{\sigma\in S_3}\prod_{j=1}^3\varphi_{k_{\sigma(j)}}(\theta_j),\\
+ \Psi_{\mathrm{F}}(k_1,k_2,k_3)
+ &=\frac{1}{\sqrt{3!}}\det[\varphi_{k_i}(\theta_j)]_{i,j=1}^3 .
+ \end{aligned}
+\]
+反对称态要求三个动量互不相同。
+玻色子基态为 $(0,0,0)$，$E=0$；第一激发态为 $(0,0,\pm1)$ 的对称态，$E=\epsilon$，二重简并。
+费米子基态占据 $(-1,0,1)$，$E=2\epsilon$；第一激发态占据
+$(-2,-1,0),(-2,0,1),(-1,0,2),(0,1,2)$，$E=5\epsilon$，四重简并。
+\item 玻色子基态的三个角坐标独立均匀，故
+\[
+ \boxed{P_{\mathrm{B}}=4\cdot3\cdot2/4^3=3/8.}
+\]
+对费米子，以 $k=-1,0,1$ 为矩阵指标，令
+\[
+ (A_q)_{jk}=\int_{q\pi/2}^{(q+1)\pi/2}\varphi_j^*(\theta)\varphi_k(\theta)\dd\theta,
+ \quad q=0,1,2,3.
+\]
+展开斯莱特行列式并逐个坐标积分，得到象限占据数的生成多项式
+$G(z_0,z_1,z_2,z_3)=\det(\sum_q z_qA_q)$。
+每个 $A_q$ 的对角元为 $1/4$，非对角元为
+\[
+ (A_q)_{jk}=\frac{\ee^{\ii(k-j)(q+1)\pi/2}-\ee^{\ii(k-j)q\pi/2}}{2\pi\ii(k-j)}.
+\]
+具体地，
+\[
+ A_0=\begin{pmatrix}
+ 1/4&(1+\ii)/(2\pi)&\ii/(2\pi)\\
+ (1-\ii)/(2\pi)&1/4&(1+\ii)/(2\pi)\\
+ -\ii/(2\pi)&(1-\ii)/(2\pi)&1/4
+ \end{pmatrix},\qquad
+ A_q=D_qA_0D_q^\dagger,
+\]
+其中 $D_q=\diag(\ee^{\ii q\pi/2},1,\ee^{-\ii q\pi/2})$。
+四种空象限等价，所以 $P_{\mathrm{F}}=4[z_0z_1z_2]\det(z_0A_0+z_1A_1+z_2A_2)$。
+将 $3\times3$ 行列式按六项展开，所求系数分别来自对角乘积、一个对角元及一对非对角元、三个非对角元：
+\[
+ [z_0z_1z_2]\det(\cdots)=\frac{3}{32}+\frac{5}{8\pi^2}+\frac{1}{\pi^3}.
+\]
+因此
+\[
+ \boxed{P_{\mathrm{F}}=\frac{3}{8}+\frac{5}{2\pi^2}+\frac{4}{\pi^3}\simeq0.75731.}
+\]
+\item 记 $O=\sum_{i\ne j}\ee^{\ii(\theta_i-\theta_j)}$，则 $V=\lambda R^2(6-O)$；
+以下以 $g=\lambda R^2/\epsilon$ 为无量纲展开参数。
+对归一化玻色基态，六个动量平移项合为
+\[
+ O\ket{0,0,0}_{\mathrm{B}}=\sqrt6\ket{-1,0,1}_{\mathrm{B}}.
+\]
+末态能量为 $2\epsilon$，所以
+\[
+ \boxed{E_{\mathrm{B}}=6\lambda R^2-\frac{6\lambda^2R^4}{2\epsilon}+O(\epsilon g^3)
+.}
+\]
+对费米基态，泡利排斥消去重复占据项；将剩余态按递增动量重排，得到
+\[
+ O\ket{-1,0,1}_{\mathrm{F}}=-2\ket{-1,0,1}_{\mathrm{F}}+\ket{-2,0,2}_{\mathrm{F}}.
+\]
+后一态能量为 $8\epsilon$，故
+\[
+ \boxed{E_{\mathrm{F}}=2\epsilon+8\lambda R^2-\frac{\lambda^2R^4}{6\epsilon}+O(\epsilon g^3)
+.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
+\begin{question}
+三个质量为 $m>0$、自旋为 $1/2$ 的全同粒子在半径为 $R>0$ 的圆环上运动。
+分别讨论总态完全对称的玻色模型和完全反对称的费米模型。
+每个 $\theta_i\in[0,2\pi)$ 满足周期边界条件，未扰动哈密顿量为
+\[
+ H_0=-\frac{\hbar^2}{2mR^2}\sum_{i=1}^3\partial_{\theta_i}^2.
+\]
+记 $\delta_{2\pi}(\theta)=\sum_{n\in\mathbb{Z}}\delta(\theta-2\pi n)$。
+\begin{enumerate}
+  \item 求三个全同自旋 $1/2$ 玻色子和费米子的 $H_0$ 基态能量与波函数。
+  \item 加入
+  \[
+  V=\lambda\sum_{i<j}\delta_{2\pi}(\theta_i-\theta_j)S_{ix}S_{jx},
+  \]
+  其中 $\lambda$ 为实参数，量纲为能量除以角动量平方，$|\lambda|\hbar^2\ll\hbar^2/(2mR^2)$。求原基态子空间的一阶能级分裂，并给出最低分支。
+  \item 从费米子基态取出粒子 $1,2$，测量 $(\mathbf{S}_1+\mathbf{S}_2)^2$，求结果与概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\varphi_{k\sigma}(\theta,s)=(2\pi)^{-1/2}\ee^{\ii k\theta}\chi_\sigma(s)$；下文 $\psi^F_{a,b,c}=\det[\varphi_a(j),\varphi_b(j),\varphi_c(j)]/\sqrt{3!}$ 表示归一化斯莱特态。玻色子基态空间部分 $(2\pi)^{-3/2}$ 全在 $k=0$，需配完全对称的三个自旋 $1/2$ 态，即总自旋量子数 $s=3/2$ 的四重态：
+\[
+  \ket{\psi^{B}_{0,0,0}}\ket{s=3/2,m_z},\qquad m_z={\frac{3}{2}},{\frac{1}{2}},-{\frac{1}{2}},-{\frac{3}{2}},
+\]
+能量为 $0$。
+
+费米子基态可用单粒子轨道-自旋态的反对称行列式构造。最低能量是两个粒子占据 $k=0$ 的两种自旋、第三个粒子占据 $k=\pm1$ 中之一，因此能量
+\[
+  E_{\mathrm{F}}^{(0)}={\frac{\hbar^2}{2mR^2}}
+\]
+并有四重简并，可取为
+\[
+  \ket{\psi^F_{-1\uparrow,0\uparrow,0\downarrow}},\quad
+  \ket{\psi^F_{-1\downarrow,0\uparrow,0\downarrow}},\quad
+  \ket{\psi^F_{0\uparrow,0\downarrow,1\uparrow}},\quad
+  \ket{\psi^F_{0\uparrow,0\downarrow,1\downarrow}}.
+\]
+
+\item 玻色基态的每对接触密度均为 $1/(2\pi)$，故投影后的微扰为
+\[
+ V_{\mathrm{B}}=\frac{\lambda}{4\pi}\left(S_x^2-\frac{3\hbar^2}{4}\right).
+\]
+在 $s=3/2$ 四重态中，$m_x=\pm3/2$ 与 $m_x=\pm1/2$ 的能移分别为
+$3\lambda\hbar^2/(8\pi)$ 与 $-\lambda\hbar^2/(8\pi)$，各二重。
+所以最低能量的一阶项为
+\[
+ E_{B,0}^{(1)}=
+ \begin{cases}
+ -\lambda\hbar^2/(8\pi),&\lambda\ge0,\quad m_x=\pm1/2,\\
+ 3\lambda\hbar^2/(8\pi),&\lambda<0,\quad m_x=\pm3/2.
+ \end{cases}
+\]
+$\lambda=0$ 时，四个原基态仍然简并。
+对费米子，在 $S_x$ 基中，每个斯莱特态有两个同向自旋和一个反向自旋。
+同向自旋对的空间接触密度因交换抵消为零；两对异向自旋的接触密度各为 $1/(2\pi)$，
+且每对 $S_{ix}S_{jx}=-\hbar^2/4$，所以
+\[
+ \boxed{\Delta E_{\mathrm{F}}^{(1)}=-\frac{\lambda\hbar^2}{4\pi}.}
+\]
+微扰守恒总动量，不能混合 $k=1$ 与 $k=-1$ 的态；在同一总动量扇区，接触点的两费米子自旋只能为单态，
+因此结果与选择的自旋量子化方向无关，一阶仍四重简并。
+
+\item 两粒子的总自旋平方可取 $0$ 或 $2\hbar^2$。
+基态总自旋量子数为 $s=1/2$，由
+\[
+ \sum_{i<j}\langle\mathbf{S}_i\cdot\mathbf{S}_j\rangle
+ =\frac{1}{2}\left[\frac{3}{4}-3\frac{3}{4}\right]\hbar^2=-\frac{3}{4}\hbar^2
+\]
+及粒子置换对称性，每对 $\langle\mathbf{S}_i\cdot\mathbf{S}_j\rangle=-\hbar^2/4$。
+若单态概率为 $p$，则 $-3p/4+(1-p)/4=-1/4$，故 $\boxed{p=1/2}$，三重态概率也为 $1/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的无自旋玻色子在半径为 $R>0$ 的圆环上运动，
+每个角坐标满足周期边界条件。粒子互不重合的区域中，
+\[
+ H=-\frac{\hbar^2}{2mR^2}\sum_j\partial_{\theta_j}^2.
+\]
+硬核相互作用由接触边界条件
+$\Psi(\ldots,\theta_i=\theta_j,\ldots)=0$ 表示。
+研究这一模型与自由费米子的对应关系。
+\begin{enumerate}
+  \item 对两个全同玻色子，用贝特假设写出波函数并说明与费米子波函数的关系。
+  \item 对三个全同玻色子重复上述讨论。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在一个不跨越接触点的排序区域内，贝特形式为
+\[
+ \Psi_{\mathrm{F}}=C[\ee^{\ii(k_1\theta_1+k_2\theta_2)}-\ee^{\ii(k_2\theta_1+k_1\theta_2)}],\qquad k_1\ne k_2.
+\]
+取 $C=1/(2\pi\sqrt2)$ 时，在全角坐标域中的态已归一化。两项系数相反保证接触处为零。令
+\[
+ A_2=\sgn\sin\frac{\theta_1-\theta_2}{2},\qquad \Psi_{\mathrm{B}}=A_2\Psi_{\mathrm{F}},
+\]
+便得到对称的硬核玻色态；在每个排序区域 $A_2$ 为常数，故动能相同。
+将任一坐标增加 $2\pi$ 时，$A_2$ 变号，周期玻色边界因此要求 $\Psi_{\mathrm{F}}$ 反周期：
+\[
+ \boxed{k_j\in\mathbb{Z}+\frac{1}{2},\qquad E=\frac{\hbar^2}{2mR^2}(k_1^2+k_2^2).}
+\]
+基态取 $k_1=-1/2,k_2=1/2$，$E_0=\hbar^2/(4mR^2)$。
+\item 对三粒子，在排序区域内取
+\[
+ \Psi_{\mathrm{F}}=C\sum_{\sigma\in S_3}\sgn(\sigma)
+ \exp\!\left[\ii\sum_{j=1}^3k_{\sigma(j)}\theta_j\right],\qquad
+ \Psi_{\mathrm{B}}=\prod_{i<j}\sgn\sin\frac{\theta_i-\theta_j}{2}\,\Psi_{\mathrm{F}}.
+\]
+归一化常数为 $C=1/[\sqrt6(2\pi)^{3/2}]$。此时任一坐标绕环一周使两个符号因子变号，总乘子不变，所以
+\[
+ \boxed{k_j\in\mathbb{Z}\text{ 且两两不同},\qquad
+ E=\frac{\hbar^2}{2mR^2}\sum_jk_j^2.}
+\]
+三粒子能谱与周期自由费米子相同，基态占据 $-1,0,1$，$E_0=\hbar^2/(mR^2)$。
+\end{enumerate}
+一般态须用 $A_N\Psi_{\mathrm{F}}$；只有适当选相的基态可简写为 $|\Psi_{\mathrm{F}}|$。
+\end{solution}
+\end{question}
+

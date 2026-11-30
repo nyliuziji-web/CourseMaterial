@@ -1,7 +1,7 @@
-\heading{数学物理方法（上）-第10次作业}
+\heading{第10次作业}
 
 \begin{question}
-判断下列函数在 \(\infty\) 点处的性质，其中 \(n\in\mathbb{Z}\)：
+判断下列函数在 \(\infty\) 点处的性质，其中 \(n\in\mathbb{Z}\)；根式未预先选支，应区分局部单值支的孤立奇点与分支点：
 
 \begin{enumerate}
 \item \(z^n\);
@@ -43,18 +43,18 @@
   \(\sin(\pm z^{n/2})\)：\(n>0\) 时为本性奇点，\(n<0\) 时可去，
   延拓值为 \(0\)。当 \(n=0\) 时函数为常数 \(\pm\sin1\)。
 
-  \item 当 \(z\to\infty\) 时，\(\displaystyle\frac{z-1}{z-2}\to 1\)，因此有
-   \[
-   \lim_{z\to\infty} \sqrt{\frac{z-1}{z-2}} = \pm 1
-   \]
-   （取决于分支），故函数在 \(\infty\) 处为可去奇点。
+  \item 令 $t=1/z$，则
+  \[
+  \sqrt{\frac{z-1}{z-2}}=\sqrt{\frac{1-t}{1-2t}}.
+  \]
+  被开方函数在 $t=0$ 邻域解析且非零，故可取两个解析平方根分支，
+  其在 $t=0$ 的值分别为 $\pm1$。因此每一固定分支在无穷远均可去。
 
   \item 做代换 \(t=1/z\)，
    \[
    \sqrt{\frac{1}{t}-1} = t^{-1/2}\sqrt{1-t},
    \]
-   绕 \(t=0\) 一周后函数变号，故 \(\infty\) 是分支点，不是所谓
-   “\(1/2\) 阶极点”。
+   绕 \(t=0\) 一周后函数变号，故 \(\infty\) 是分支点，不能归类为极点。
 
   \item 做代换 \(t=1/z\)，有
    \[
@@ -79,58 +79,46 @@ f(z)=\sum_{n=0}^\infty z^{n!}=z+z+z^2+z^6+z^{24}+\cdots,\qquad |z|<1.
 
 \begin{solution}
 \begin{enumerate}
-  \item 当 \(z=1\) 时，有 \(f(1)=\displaystyle\sum_{n=0}^\infty 1\) 发散，因此 \(1\) 为 \(f(z)\) 的奇点。
-
-  \item 当 \(z_0\) 为 \(z^{k!}=1\) 的根时，那么对于 \(n>k\)，有
-   \[
-   z_0^{n!} = z_0^{k!\cdot (k+1)\cdot (k+2)\cdots n} = 1^{(k+1)(k+2)\cdots n} = 1,
-   \]
-   因此有
-   \[
-   f(z_0) = \sum_{n=0}^{k-1} z_0^{n!} + \sum_{n=k}^\infty 1,
-   \]
-   级数发散，故 \(z_0\) 为 \(f(z)\) 的奇点。
-
-  \item 在单位圆上的奇点为 \(\ee^{2\pi \ii \cdot k/n!}\)，其中 \(n\in\mathbb{N},\,0\le k<n!\)，因此对于任意单位圆上的点，其邻域内一定存在奇点，因此不可能将 \(f(z)\) 延拓到单位圆外。
+\item 对 $0<r<1$，$f(r)$ 的各项非负。任取 $M$，
+\[
+f(r)\ge\sum_{n=0}^M r^{n!}\longrightarrow M+1\quad(r\uparrow1).
+\]
+因 $M$ 任意，$f(r)\to+\infty$，故不可能在 $1$ 的邻域解析延拓。
+\item 若 $z_0^{k!}=1$，则对 $n\ge k$ 有 $z_0^{n!}=1$，因此
+\[
+f(rz_0)=\sum_{n=0}^{k-1}r^{n!}z_0^{n!}+\sum_{n=k}^\infty r^{n!}.
+\]
+前一和有界，后一和在 $r\uparrow1$ 时趋于 $+\infty$，故 $z_0$ 也是不能解析延拓通过的奇点。
+\item 这些单位根在单位圆上稠密。若能通过单位圆上任一点作解析延拓，则该点的某开圆盘内存在延拓函数；该圆盘也包含上述某个奇点，与第 (b) 问矛盾。
+所以每个边界点均不能通过，单位圆是自然边界。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求证：
+记 $\Gamma(z)=\int_0^\infty\ee^{-t}t^{z-1}\dd t$（$\Re z>0$），正实数 $t$ 的复幂用实对数定义。求证：
 \[
-\Gamma(z)=\int_L \ee^{-t} t^{z-1}\dd{t},\quad \operatorname{Re} z>0,
+\Gamma(z)=\int_L \ee^{-t} t^{z-1}\dd{t},\quad \Re z>0,
 \]
-\(L\) 是自原点出发的射线，\(0<|t|<\infty,\;|\arg t|<\pi/2\)。
+其中 $L$ 为 $t=r\ee^{\ii\theta_0}$（$0<r<\infty$、$|\theta_0|<\pi/2$），
+方向从原点指向无穷远，且 $t^{z-1}=\exp[(z-1)(\ln r+\ii\theta_0)]$。
 
 \begin{solution}
-\begin{center}
-\begin{tikzpicture}
-\draw[->] (0,0) -- (6,0) node[right] {$x$};
-\draw[->] (0,-1) -- (0,4) node[above] {$y$};
-\draw[thick,->] (0,0) -- (30:4) node[below right] {$L$};
-\draw[thick,->] (0,0) -- (4,0) node[below] {$L'$};
-\draw[thick] (4,0) arc (0:30:4);
-\node at (4.5,1) {$C_R$};
-\filldraw (0,0) circle (2pt);
-\node at (0,0) [below left] {$O$};
-\end{tikzpicture}
-\end{center}
-考察积分路径，由于 \(\ee^{-t} t^{z-1}\) 在右半平面解析，因此由柯西积分定理
+设射线辐角为 $\theta_0$，$|\theta_0|<\pi/2$，在右半平面取 $\log t=\ln|t|+\ii\arg t$、$|\arg t|<\pi/2$。
+用两射线与半径 $\epsilon,R$ 的圆弧围成扇形环域；被积函数在环域内解析，故边界积分为零。
+在连接两射线的圆弧上，$|\arg t|\le|\theta_0|$，于是
 \[
-\int_L \ee^{-t} t^{z-1}\dd{t}
-= \int_{L'} \ee^{-t} t^{z-1}\dd{t} + \int_{C_R} \ee^{-t} t^{z-1}\dd{t}.
+\left|\int_{C_R}\ee^{-t}t^{z-1}\,\dd t\right|
+\le C R^{\Re z}\ee^{-R\cos\theta_0}\longrightarrow0,
 \]
-在 \(C_R\) 上，令 \(t=R\ee^{\ii\phi}\)，有
 \[
-\Bigl|\int_{C_R} \ee^{-t} t^{z-1}\dd{t}\Bigr|
-\le \int_{0}^{\theta_0} \ee^{-R\cos\phi} R^{\operatorname{Re}z-1} \ee^{|\operatorname{Im}z|\phi} R\dd{\phi}
-\le C R^{\operatorname{Re}z} \ee^{-R\cos\theta_0} \to 0 \quad (R\to\infty).
+\left|\int_{C_\epsilon}\ee^{-t}t^{z-1}\,\dd t\right|
+\le C'\epsilon^{\Re z}\ee^\epsilon\longrightarrow0.
 \]
-因此 \(\displaystyle\lim_{R\to\infty}\int_{C_R} \ee^{-t} t^{z-1}\dd{t}=0\)，从而
+前者利用 $\cos\theta_0>0$，后者利用 $\Re z>0$。
+令 $R\to\infty$、$\epsilon\to0$，两条射线积分相等，故
 \[
-\int_L \ee^{-t} t^{z-1}\dd{t} = \int_{L'} \ee^{-t} t^{z-1}\dd{t}
-= \int_0^\infty \ee^{-t} t^{z-1}\dd{t} = \Gamma(z),\quad \operatorname{Re}z>0.
+\int_L\ee^{-t}t^{z-1}\,\dd t=\int_0^\infty\ee^{-t}t^{z-1}\,\dd t=\Gamma(z).
 \]
 \end{solution}
 \end{question}

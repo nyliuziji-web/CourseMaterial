@@ -1,0 +1,208 @@
+\heading{计算物理学-cj-模拟题1-期中}
+
+\begin{question}
+矩阵 $A\in\mathbb{C}^{3\times2}$ 为
+\[
+ A=\begin{pmatrix}1&1\\\ii\varepsilon&0\\0&\ii\varepsilon\end{pmatrix},\qquad 0<\varepsilon\ll1.
+\]
+内积取 $\langle\mathbf{x},\mathbf{y}\rangle=\mathbf{x}^\dagger\mathbf{y}$，范数取欧氏范数。
+\begin{enumerate}
+\item 按两列顺序构造薄 QR 分解，规定 $R$ 的对角元为正。
+\item 求两个奇异值及条件数，比较通过正规方程与 QR 求最小二乘问题的敏感性。
+\item 对 $\mathbf{y}=(0,1,-1)^{\mathsf T}$ 求最小二乘解；说明当 $\varepsilon^2$ 小于舍入尺度时，显式形成 $A^\dagger A$ 可能丢失什么信息。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 第一列的范数为 $r_{11}=\sqrt{1+\varepsilon^2}$，故
+$\mathbf{q}_1=(1,\ii\varepsilon,0)^{\mathsf T}/r_{11}$、$r_{12}=1/r_{11}$。
+第二列减去投影后为
+$(\varepsilon^2,-\ii\varepsilon,\ii\varepsilon(1+\varepsilon^2))^{\mathsf T}/(1+\varepsilon^2)$，因此
+\[
+ r_{22}=\frac{\varepsilon\sqrt{2+\varepsilon^2}}{\sqrt{1+\varepsilon^2}},\qquad
+ \mathbf{q}_2=\frac{(\varepsilon,-\ii,\ii(1+\varepsilon^2))^{\mathsf T}}{\sqrt{(1+\varepsilon^2)(2+\varepsilon^2)}}.
+\]
+由共轭内积直接得 $Q^\dagger Q=I_2$，其中 $Q=(\mathbf{q}_1,\mathbf{q}_2)$，$R$ 为上述系数组成的上三角矩阵。
+\item Gram 矩阵为
+$A^\dagger A=\left(\begin{smallmatrix}1+\varepsilon^2&1\\1&1+\varepsilon^2\end{smallmatrix}\right)$，对称与反对称方向的本征值为 $2+\varepsilon^2,\varepsilon^2$。
+故奇异值为 $\sqrt{2+\varepsilon^2},\varepsilon$，条件数为 $\sqrt{2+\varepsilon^2}/\varepsilon$。
+正规方程的矩阵条件数为其平方；QR 不额外平方条件数，但不能消除原问题固有的病态。
+\item 由 $A^\dagger\mathbf{y}=(-\ii\varepsilon,\ii\varepsilon)^{\mathsf T}$，沿小本征值方向求解得到
+$\widehat{\mathbf{x}}=(-\ii/\varepsilon,\ii/\varepsilon)^{\mathsf T}$，其残差恰为零。
+该解的范数为 $\sqrt2/\varepsilon$，表明小奇异方向能放大数据作用。
+若 $1+\varepsilon^2$ 舍入为 $1$，显式 Gram 矩阵变为秩一，完全丢失反对称方向的信息；原 $A$ 的量级为 $\varepsilon$ 的两个虚数条目仍可表示。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+实对称正定矩阵 $A\in\mathbb{R}^{n\times n}$ 的谱包含在已知区间 $[a,b]$，$0<a<b$。求解 $A\mathbf{x}=\mathbf{f}$，初始误差为 $\mathbf{e}_0$。允许第 $k$ 步误差为 $p_k(A)\mathbf{e}_0$，其中 $p_k$ 次数至多 $k$，并满足 $p_k(0)=1$。
+\begin{enumerate}
+\item 用 $T_k(\cos\theta)=\cos(k\theta)$ 构造区间上具有交替极值的误差多项式。
+\item 证明它在给定约束下最小化区间最大绝对值。
+\item 给出以条件数上界 $\kappa=b/a$ 表示的误差界。
+\item 把多项式三项递推改写成只需矩阵乘向量的解迭代，不能使用未知精确解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $z(\lambda)=(a+b-2\lambda)/(b-a)$、$z_0=z(0)>1$，定义
+\[
+ p_k(\lambda)=\frac{T_k(z(\lambda))}{T_k(z_0)}.
+\]
+由余弦加法公式，$T_{k+1}(z)=2zT_k(z)-T_{k-1}(z)$，所以它确为次数 $k$ 的多项式。$[a,b]$ 映到 $[-1,1]$，因此最大值为 $1/T_k(z_0)$，在 $k+1$ 个余弦极值点交替取正负。
+\item 若另一多项式 $q$ 满足 $q(0)=1$ 且最大模严格更小，则在上述相邻极值点处，$p_k-q$ 的符号交替，故区间内至少有 $k$ 个互异零点。
+它在区间外的 $\lambda=0$ 还为零，总零点数超过其次数 $k$，只能恒为零，与严格更小矛盾。故该式达到最小最大误差界。
+\item \begin{minipage}[t]{\linewidth}
+正交谱分解给 $\|\mathbf{e}_k\|_2\le\max_{[a,b]}|p_k|\,\|\mathbf{e}_0\|_2$。
+令 $\rho=(\sqrt\kappa-1)/(\sqrt\kappa+1)\in(0,1)$，则
+$z_0=(\rho+\rho^{-1})/2$，递推得到 $T_k(z_0)=(\rho^k+\rho^{-k})/2$。因此
+\[
+ \|\mathbf{e}_k\|_2\le\frac{2\rho^k}{1+\rho^{2k}}\|\mathbf{e}_0\|_2
+ \le2\rho^k\|\mathbf{e}_0\|_2.
+\]
+\end{minipage}
+\item 定义 $B=((a+b)I_n-2A)/(b-a)$、$D_k=T_k(z_0)$。
+先取 $\mathbf{x}_1=\mathbf{x}_0+2(\mathbf{f}-A\mathbf{x}_0)/(a+b)$。对 $k\ge1$ 设
+$\alpha_k=2D_k/D_{k+1}$、$\beta_k=D_{k-1}/D_{k+1}$，则
+\[
+ \mathbf{x}_{k+1}=\alpha_k B\mathbf{x}_k-\beta_k\mathbf{x}_{k-1}
+                  +\frac{2\alpha_k}{b-a}\mathbf{f}.
+\]
+因 $D_{k+1}=2z_0D_k-D_{k-1}$，代入精确解后常数项恰好抵消，误差满足所需三项递推。每步只需一次 $A\mathbf{x}_k$ 与向量加法。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无量纲扩散边界问题为 $-(k(x)u')'=6$，$0<x<1$，$u(0)=u(1)=0$。材料界面位于 $x=1/3$，左侧 $k=1$，右侧 $k=4$，界面温度和通量连续。用节点 $0,1/3,1$ 的连续分段线性有限元近似。
+\begin{enumerate}
+\item 从方程分部积分建立弱形式，说明界面项和端点项。
+\item 计算唯一内点自由度的刚度与载荷，求有限元解。
+\item 逐段求精确解，并比较界面节点值。
+\item 证明有限元解的能量极小性质，计算本例误差的能量范数平方。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取端点为零的连续测试函数 $v$，分两段积分得
+\[
+ \int_0^1ku'\frac{\dd v}{\dd x}\dd x=\int_0^1 6v\dd x.
+\]
+外端点因 $v=0$ 消失；界面两侧的 $ku'$ 连续，且 $v$ 具有同一界面值，所以界面边界项相消。
+不要求 $u'$ 连续，因为导热率跨界面改变。
+\item 帽函数 $\phi$ 在三节点的值为 $0,1,0$，左导数 $3$、右导数 $-3/2$。写 $U=c\phi$，则
+\[
+ K=\int k(\phi')^2\dd x=3+6=9,\qquad
+ F=\int6\phi\dd x=3,
+\]
+故 $c=1/3$，即 $U=x$（左段）、$U=(1-x)/2$（右段）。
+\item 每段积分方程得到 $u_L=-3x^2+A x$、$u_R=-3x^2/4+B x+C$。
+通量连续给 $A=4B$，函数连续及 $u_R(1)=0$ 再给 $B=1/2,C=1/4$。因此
+\[
+ u_L=-3x^2+2x,\qquad u_R=-\frac{3}{4}x^2+\frac{1}{2}x+\frac{1}{4}.
+\]
+两段在界面均取 $1/3$，恰等于有限元节点值，但段内二次曲线仍与分段直线不同。
+\item 泛函 $\mathcal{E}[v]=\tfrac{1}{2}\int_0^1 k(\frac{\dd v}{\dd x})^2\dd x-\int_0^1 6v\dd x$ 的一阶变分为弱方程，二阶变分为正定的 $\int_0^1 k[\frac{\dd(\delta v)}{\dd x}]^2\dd x$。所以有限元解是该有限维空间内唯一极小值。
+由弱方程得误差 $e=u-U$ 与所有有限元函数能量正交，故任意近似 $V$ 满足
+$\|u-V\|_k^2=\|e\|_k^2+\|U-V\|_k^2$，其中 $\|w\|_k^2=\int_0^1 k(\frac{\dd w}{\dd x})^2\dd x$。
+本例每段二次曲线与其弦线的导数误差为 $-6(x-x_c)/k$，段长记 $h_s$，积分为 $36h_s^3/(12k)$。两段相加得到
+$\|e\|_k^2=1/9+2/9=1/3$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+初值问题为 $\dot y=-\gamma[y-\cos(\omega t)]-\omega\sin(\omega t)$、$y(0)=y_0$。其中 $y$ 无量纲，$\gamma\gg\omega>0$ 均为角频率量纲。
+\begin{enumerate}
+\item 求精确解，识别快衰减与慢变化两个时间尺度。
+\item 写出显式 Euler、后向 Euler 和梯形时间格式，比较快模态的稳定性与衰减。
+\item 说明舍弃初始快过程后的步长选择，给出应同时检查的精度指标。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $e=y-\cos\omega t$，则 $\dot e=-\gamma e$，因此
+$y(t)=\cos(\omega t)+(y_0-1)\ee^{-\gamma t}$。
+初始层尺度为 $\gamma^{-1}$，长期驱动尺度为 $\omega^{-1}$，两者比值很大。
+\item 记 $F(t,y)$ 为题设右端，$t_n=nh$。三种格式依次为
+$y_{n+1}=y_n+hF(t_n,y_n)$、
+$y_{n+1}=y_n+hF(t_{n+1},y_{n+1})$、
+$y_{n+1}=y_n+h[F(t_n,y_n)+F(t_{n+1},y_{n+1})]/2$。
+比较同一算法中两条轨迹的差，强迫项抵消；快模态乘子依次为
+\[
+ 1-\gamma h,\qquad \frac{1}{1+\gamma h},\qquad
+ \frac{1-\gamma h/2}{1+\gamma h/2}.
+\]
+显式法要求 $\gamma h\le2$；后两法对所有正步长模长不超过一。大 $\gamma h$ 时后向法迅速抑制快模态，梯形法却趋于 $-1$，可能保留交替振荡。
+\item 若目标包含初始层，仍须以 $h\ll\gamma^{-1}$ 分辨其形状，稳定性不能替代精度。若初始层已衰减且只关心慢过程，隐式格式可按 $h\omega\ll1$ 选择步长，并用加密时间网格比较幅值和相位。
+还应检查非线性或线性求解残差，以及 $y_n-\cos\omega t_n$ 是否保留不应有的快振荡。后向法全局一阶、梯形法全局二阶的结论均以有限时间和足够光滑解为前提。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二分类样本的无量纲特征为 $\mathbf{x}\in\mathbb{R}^d$、标签为 $t\in\{0,1\}$。参数为 $\mathbf{w}\in\mathbb{R}^d$，记 $z=\mathbf{w}^{\mathsf T}\mathbf{x}$，单样本负对数似然为 $\ell(z)=\ln(1+\ee^z)-tz$。
+\begin{enumerate}
+\item 用计算图的反向链式法则推导参数梯度，并明确中间伴随量。
+\item 推导 Hessian，判断单样本及多样本损失的凸性和严格凸条件。
+\item 给出避免大正、负 $z$ 时溢出的稳定函数值与 sigmoid 计算式。
+\item 比较自动微分与有限差分的误差来源，说明梯度数值核验应怎样选择方向和步长。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $a=\ee^z,b=1+a,c=\ln b$，则损失为 $c-tz$。反向从 $\bar\ell=1$ 出发，得到
+$\bar c=1$、$\bar b=1/b$、$\bar a=1/b$，从两条路径汇总到 $z$ 的伴随量为
+$\bar z=a/(1+a)-t$。记 $s=1/(1+\ee^{-z})$，则
+$\nabla_{\mathbf{w}}\ell=(s-t)\mathbf{x}$。
+\item 由 $\dd s/\dd z=s(1-s)$，有
+$\nabla^2\ell=s(1-s)\mathbf{x}\mathbf{x}^{\mathsf T}$，为半正定秩一矩阵（$\mathbf{x}\ne0$）。
+多样本求和得到 $X^{\mathsf T}WX$，其中 $X$ 的行是特征向量，$W$ 的对角元为各 $s_i(1-s_i)>0$。有限参数下当特征张成整个参数空间时正定。
+这给严格凸性；但若数据可完全线性分离，无正则化损失的下确界可能仅在参数无穷远取得，严格凸并不保证有限极小点存在。
+\item 稳定的 softplus 写成
+$\ln(1+\ee^z)=\max(z,0)+\ln(1+\ee^{-|z|})$；程序中用 \texttt{log1p} 计算末项。若 $z\ge0$，取 $s=1/(1+\ee^{-z})$；若 $z<0$，取 $s=\ee^z/(1+\ee^z)$。
+两分支都只对非正数取指数。在 $z=0$，softplus 的导数为 $1/2$，sigmoid 的导数为 $1/4$。
+计算损失本身时可直接采用 $\ell=(1-t)\max(z,0)+t\max(-z,0)+\ln(1+\ee^{-|z|})$，使各项非负；这样在 $t=1,z\gg1$ 时也不会先把极小的 \texttt{log1p} 项加到 $z$ 上，再减去 $z$ 而丢失该项。
+\item 自动微分按运算的导数执行链式法则，不引入差分截断误差，但仍受浮点舍入、错误计算图及不可微程序分支影响。
+可选单位方向 $\mathbf{v}$，比较 $\mathbf{v}^{\mathsf T}\nabla\ell$ 与
+$[\ell(\mathbf{w}+h\mathbf{v})-\ell(\mathbf{w}-h\mathbf{v})]/(2h)$。需扫一组缩小的 $h$，寻找二阶截断误差下降与舍入误差上升之间的平台。方向应覆盖非零梯度和接近零梯度两类情况。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+以独立 $U_j\sim U(0,1)$ 计算 $I=\int_0^1\ee^x\dd x$。考虑控制变量估计
+$\widehat I_\beta=M^{-1}\sum_{j=1}^M[\ee^{U_j}-\beta(U_j-1/2)]$，其中 $\beta$ 为预先固定的实数。
+\begin{enumerate}
+\item 证明无偏并推导方差最小的系数。
+\item 完成所需积分，给出最优方差的显式表达。
+\item 若改用反变量对 $(U,1-U)$，求一对贡献的方差，并按相同函数评价次数比较。
+\item 说明从同一批样本估计 $\beta$ 的潜在偏差，给出保持无偏的一种可执行安排。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\E U=\int_0^1u\,\dd u=1/2$，控制项均值为零，因此任意固定 $\beta$ 都无偏。单样本方差是
+$\Var(\ee^U)+\beta^2\Var U-2\beta\Cov(\ee^U,U)$。
+对 $\beta$ 求导，得
+$\beta_* =\Cov(\ee^U,U)/\Var U$；最小方差为
+$\Var(\ee^U)-\Cov(\ee^U,U)^2/\Var U$，样本平均再除以 $M$。
+\item 直接积分有
+\[
+ \E\ee^U=\ee-1,\quad
+ \E\ee^{2U}=(\ee^2-1)/2,\quad
+ \E(U\ee^U)=1,\quad\Var U=1/12.
+\]
+故协方差为 $(3-\ee)/2$，$\beta_*=6(3-\ee)$，且
+\[
+ \Var\widehat I_{\beta_*}=\frac{1}{M}
+ \left[\frac{\ee^2-1}{2}-(\ee-1)^2-3(3-\ee)^2\right].
+\]
+\item 一对的平均为 $Y=(\ee^U+\ee^{1-U})/2$。乘积恒为 $\ee$，因此
+\[
+ \Var Y=\frac{\ee^2-1}{4}+\frac{\ee}{2}-(\ee-1)^2.
+\]
+每对需要两次指数评价；使用 $M$ 对时方差为上述值除以 $M$，应与 $2M$ 个独立样本均值的方差比较。协方差
+$\ee-(\ee-1)^2<0$，故相同评价次数下，配对降低方差。
+\item 若 $\widehat\beta$ 与同批 $\overline U-1/2$ 相关，则
+$\E[\widehat\beta(\overline U-1/2)]$ 不必为零，有限样本估计可能有偏。
+可先用独立预实验样本估计系数，再固定它，在另一批独立生产样本上计算均值。对预实验条件化后控制项均值仍为零，故总体无偏；标准误差应由生产样本的实际控制后方差估计。
+\end{enumerate}
+\end{solution}
+\end{question}
+

@@ -1,0 +1,363 @@
+\heading{数据结构与算法B-common-模拟题2-期末}
+
+\begin{question}
+长度为 $6$ 的顺序表容量充足，在 $7$ 个插入位置中等概率选择一个，平均需要移动多少个原元素？
+\begin{solution}
+在位置 $i=0,\ldots,6$ 插入时移动 $6-i$ 项，平均为 $(6+5+\cdots+0)/7=3$。
+\end{solution}
+\end{question}
+\begin{question}
+容量为 $8$、下标从 $0$ 开始的计数式循环队列，队首下标为 $6$、元素数为 $5$，下一次入队位置是多少？
+\begin{solution}
+位置为 $(6+5)\bmod8=3$。
+\end{solution}
+\end{question}
+\begin{question}
+一棵二叉树有 $15$ 个结点、$6$ 个叶结点，度为一的结点有多少个？度按孩子数计。
+\begin{solution}
+设度为一、二的数目为 $n_1,n_2$。边数恒等式 $n_1+2n_2=14$ 与 $6+n_1+n_2=15$ 给出 $n_2=5,n_1=4$。
+\end{solution}
+\end{question}
+\begin{question}
+互异关键字搜索树的中序序列是否可能为 $2,4,3,5$？说明原因。
+\begin{solution}
+不能。互异关键字搜索树的中序必须严格递增；给定序列在 $4,3$ 处下降。
+\end{solution}
+\end{question}
+\begin{question}
+最小二叉堆有至少三个元素。将元素按非递减次序排列并保留重复值，第二项是否一定在根的两个孩子之一？
+\begin{solution}
+是。任一更深结点不小于其所在根孩子；除根后的最小值因此在两孩子中取得，重复键时按多重集合的第二项理解。
+\end{solution}
+\end{question}
+\begin{question}
+含 $7$ 个顶点、$5$ 条边的无向森林有多少棵树？
+\begin{solution}
+有 $2$ 棵。每个树分量有“顶点数减一”条边，求和得分量数 $c=7-5=2$。
+\end{solution}
+\end{question}
+\begin{question}
+一个有向图中全部入度之和与全部出度之和各是多少？设弧数为 $m$。
+\begin{solution}
+两者都为 $m$。每条弧恰对终点入度和起点出度各贡献一。
+\end{solution}
+\end{question}
+\begin{question}
+一个非空有向无环图至少有一个入度零顶点吗？证明你的结论。
+\begin{solution}
+有。若每点入度均正，沿前驱不断回溯，在有限顶点中必重复，形成有向环，矛盾。
+\end{solution}
+\end{question}
+\begin{question}
+对任意图保证 BFS 的最少边数路径也是最小权路径，一个充分的边权条件是什么？
+\begin{solution}
+全部边权相同且非负。此时路径权为同一常数乘边数；零权时所有可达路径同权，BFS 也给出最短路径之一。
+\end{solution}
+\end{question}
+\begin{question}
+图含零权边但无负边，Dijkstra 算法的非负权正确性证明是否仍适用？
+\begin{solution}
+适用。证明只用到后续路径权不能降低已走前缀，不要求每条边严格为正。
+\end{solution}
+\end{question}
+\begin{question}
+记录先按学号、再按成绩从高到低排序，要求同成绩保留学号顺序。第二趟须满足什么条件？
+\begin{solution}
+第二趟按成绩稳定排序。稳定性保留第一趟已建立的同成绩记录间学号次序。
+\end{solution}
+\end{question}
+\begin{question}
+互异已升序数组用首元素为枢轴的二向快速排序，最坏递推和量级是什么？
+\begin{solution}
+$T(n)=T(n-1)+\Theta(n)$，逐项求和为 $\Theta(n^2)$；每次只确定一个端点。
+\end{solution}
+\end{question}
+\begin{question}
+二路归并遇到相同键时，优先取左段还是右段才能保持稳定？
+\begin{solution}
+优先左段，因为左段记录在原序列中更早；各段本身已稳定时，此规则将稳定性传至合并结果。
+\end{solution}
+\end{question}
+\begin{question}
+模 $11$ 的双重散列若步长恰为 $11$，能够遍历全部槽吗？
+\begin{solution}
+不能。步长模 $11$ 为零，每次都回到初始槽，周期为一。
+\end{solution}
+\end{question}
+\begin{question}
+最小生成树算法是否必须要求所有边权非负？
+\begin{solution}
+不必。割上换边与环上删最重边的论证只比较相对大小，负边同样适用。
+\end{solution}
+\end{question}
+\begin{question}
+无权图的 $0$--$1$ 邻接矩阵 $A$ 的 $(A^3)_{uv}$ 一般统计简单路径还是允许重复顶点的游走？
+\begin{solution}
+统计长度三的游走。矩阵乘法逐步累加中间顶点，不记录此前是否访问过。
+\end{solution}
+\end{question}
+\begin{question}
+$T(1)=1,T(n)=2T(n/2)+n$，$n=2^k$。给出精确 $T(n)$。
+\begin{solution}
+每个非叶层总成本为 $n$，共 $k$ 层，叶层成本为 $n$，所以 $T(n)=n(1+\log_2n)$。
+\end{solution}
+\end{question}
+\begin{question}
+并查集只按集合大小合并而不压缩路径，某结点深度每增加一次，其所在集合大小至少如何变化？
+\begin{solution}
+至少加倍。只有它所在根作为较小集合被挂到另一个根时，全部原结点深度增加一；合并后规模至少为原来的两倍。
+\end{solution}
+\end{question}
+\begin{question}
+散列表中删除一个开放寻址关键字后，为什么通常需保留删除标记？
+\begin{solution}
+其后可能仍有沿同一探查链插入的键；把槽直接设为空会使查找提前停止。删除标记允许查询继续并可供后续插入复用。
+\end{solution}
+\end{question}
+\begin{question}
+一棵三层的非空 $5$ 阶 B 树，根至少有两个孩子，其余内部结点至少三个孩子，非根结点至少两个关键字。全树最少有多少关键字？
+\begin{solution}
+根最少一个关键字，第二层两个结点各两个，第三层六个结点各两个，共 $1+4+12=17$。
+\end{solution}
+\end{question}
+\begin{question}
+无向简单图顶点为 $0,\ldots,5$，边为 $0$--$1$、$0$--$2$、$1$--$3$、$2$--$3$、$1$--$4$、$3$--$5$、$4$--$5$。邻接点按编号递增扫描。
+\begin{enumerate}
+\item 从 $0$ 作 BFS，列出出队次序、距离和一棵 BFS 树。
+\item 求从 $0$ 到各点的最短路径条数，列出到 $5$ 的全部最短路径。
+\item 写出同时求距离和条数的程序。
+\item 证明入队时标记能避免重复入队，说明不连通图的返回值与复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 出队次序为 $0,1,2,3,4,5$，距离为 $(0,1,1,2,2,3)$；树边为 $0$--$1$、$0$--$2$、$1$--$3$、$1$--$4$、$3$--$5$。
+\item 条数为 $(1,1,1,2,1,3)$。到 $5$ 的三条最短路径是 $0,1,3,5$；$0,2,3,5$；$0,1,4,5$。到源点的空路径计一条。
+\item \begin{pycode}[samepage=true]
+from collections import deque
+
+def bfs_count(adj, source):
+    distance = [-1] * len(adj)
+    count = [0] * len(adj)
+    distance[source], count[source] = 0, 1
+    queue = deque([source])
+    while queue:
+        u = queue.popleft()
+        for v in adj[u]:
+            if distance[v] == -1:
+                distance[v] = distance[u] + 1
+                queue.append(v)
+            if distance[v] == distance[u] + 1:
+                count[v] += count[u]
+    return distance, count
+\end{pycode}
+\item 队列按距离层次处理；一个顶点首次发现即确定最小层数并标记，之后的邻边不会再次入队，但同层前驱仍会累加条数。到下一层的路径按最后一条边分解且互不重叠，所以累加正确。不可达点距离为 $-1$、条数为零。时间 $O(n+m)$、辅助空间 $O(n)$，条数的整数加法按单位成本计。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+无向图顶点为 $A,B,C,D,E$，边权为 $AB:1,AC:4,BC:2,BD:5,CD:1,CE:3,DE:2$。同权边按规范端点对的字典序检查。
+\begin{enumerate}
+\item 执行 Kruskal 算法，列出接受、拒绝的边及最小总权。
+\item 解释同权边存在为何不必导致最小生成树不唯一，并证明本题唯一。
+\item 用并查集写出求最小生成森林的程序，连通时即为最小生成树。
+\item 加入孤立顶点 $F$ 后会发生什么？给出时间复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按 $AB,CD,BC,DE,CE,AC,BD$ 检查。前四条被接受，总权 $1+1+2+2=6$；后三条各形成环，拒绝。
+\item 非树边 $CE$ 的树路径为 $CDE$，最大权 $2<3$；$AC$ 的树路径为 $ABC$，最大权 $2<4$；$BD$ 的路径为 $BCD$，最大权 $2<5$。记所得树为 $T$。任一其他树 $T'$ 含某条 $e\notin T$；删除 $e$ 所得割必被 $T$ 中连接 $e$ 两端的路径穿过。取该路径上的跨割边 $f$，由以上严格不等式有 $w(f)<w(e)$，以 $f$ 替换 $e$ 就降低 $T'$ 总权，故 $T'$ 不能最优。全图有同权边并不妨碍这种唯一性。
+\item \begin{pycode}[samepage=true]
+def kruskal(n, edges):
+    parent, size = list(range(n)), [1] * n
+    def find(x):
+        while x != parent[x]:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    chosen, total = [], 0
+    for u, v, weight in sorted(edges, key=lambda e: (e[2], e[0], e[1])):
+        a, b = find(u), find(v)
+        if a == b:
+            continue
+        if size[a] < size[b]:
+            a, b = b, a
+        parent[b] = a
+        size[a] += size[b]
+        chosen.append((u, v, weight))
+        total += weight
+    return chosen, total
+\end{pycode}
+顶点以 $0,\ldots,n-1$ 编号，边的端点按小者在前规范保存。
+\item 新增孤立点后不存在覆盖全部顶点的生成树，程序返回原五点的四条最小树边加孤立分量，森林总权仍为 $6$。排序为 $O(m\log(m+1))$；只利用按大小合并的高度上界，也足以给出并查集部分 $O(m\log(n+1))$，初始化 $O(n)$。并查集数组占 $O(n)$ 空间，\texttt{sorted} 产生边列表及排序暂存，共需 $O(n+m)$ 辅助空间。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+逆序对定义为位置 $i<j$ 且关键字 $A_i>A_j$ 的一对。数组下标从 $0$ 开始，允许相同关键字。要求稳定排序并同时计算逆序对数。
+\begin{enumerate}
+\item 求 $[3_a,1_b,2_c,1_d]$ 的全部逆序对和稳定排序结果。
+\item 在二路归并中推导选右段首元素时新增逆序对数，说明相等时不应计数。
+\item 给出返回有序数组和逆序数的程序。
+\item 证明三个来源的逆序对互斥且完整，分析时间与空间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 逆序位置为 $(0,1),(0,2),(0,3),(2,3)$，共 $4$ 对；稳定结果为 $1_b,1_d,2_c,3_a$。相等的两个 $1$ 不构成逆序。
+\item 左、右段已分别排序。若右首 $R_j<L_i$，左段尚余的全部 $n_L-i$ 项均不小于 $L_i$，故都与 $R_j$ 构成逆序；若 $L_i\le R_j$，先取左项且不新增跨段逆序，等号同时保证稳定。
+\item \begin{pycode}[samepage=true]
+def sort_and_inversions(a):
+    if len(a) < 2:
+        return list(a), 0
+    middle = len(a) // 2
+    left, x = sort_and_inversions(a[:middle])
+    right, y = sort_and_inversions(a[middle:])
+    out, i, j, count = [], 0, 0, x + y
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            out.append(left[i])
+            i += 1
+        else:
+            out.append(right[j])
+            j += 1
+            count += len(left) - i
+    out.extend(left[i:])
+    out.extend(right[j:])
+    return out, count
+\end{pycode}
+代码比较数值关键字；记录版本把比较换成 \texttt{record.key}，其余连接次序不变。
+\item 每对位置要么同在左半、同在右半、要么跨两半，三类互斥。前两类递归计算，跨段类恰在右元素越过剩余左元素时计入一次。每层归并扫描线性、层数为 $O(\log(n+1))$，故时间 $O(n\log(n+1))$。递归中各层同时存活的数组总长度受几何和控制，峰值辅助空间为 $O(n)$，另有 $O(\log(n+1))$ 栈。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+从空二叉搜索树依次插入互异键 $20,10,30,5,15,25,35,22,27$，每结点保存 \texttt{key,left,right}。删除有两个孩子的结点时采用中序后继替换；查找时每访问一个结点计一次三路关键字比较。
+\begin{enumerate}
+\item 给出初始树的孩子表，求等概率成功查找的平均关键字比较次数。
+\item 删除 $20$，给出新树并重新求平均比较次数。
+\item 写出通用删除程序，找不到关键字时保持原树。
+\item 证明后继一定没有左孩子，解释替换后为何仍满足搜索树次序；给出最坏成本。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 根 $20$ 的孩子为 $10,30$；$10$ 的孩子为 $5,15$；$30$ 的孩子为 $25,35$；$25$ 的孩子为 $22,27$。深度和为 $16$，九个结点成功平均比较 $(16+9)/9=25/9$。
+\item 后继是右子树最小键 $22$。根键改为 $22$，从 $25$ 的左侧摘去原 $22$ 结点，其他关系不变。八结点深度和为 $13$，平均 $(13+8)/8=21/8$。
+\item \begin{pycode}[samepage=true]
+def bst_delete(root, key):
+    if root is None:
+        return None
+    if key < root.key:
+        root.left = bst_delete(root.left, key)
+    elif key > root.key:
+        root.right = bst_delete(root.right, key)
+    elif root.left is None:
+        return root.right
+    elif root.right is None:
+        return root.left
+    else:
+        successor = root.right
+        while successor.left is not None:
+            successor = successor.left
+        root.key = successor.key
+        root.right = bst_delete(root.right, successor.key)
+    return root
+\end{pycode}
+\item 后继是右子树最左结点，若它还有左孩子就不是最小值。因此摘除它时只需以其右孩子接替。后继大于原左子树全部键，且不大于原右子树全部键；移走重复的原后继后严格次序恢复。时间与递归空间为 $O(h)$，未平衡树高度 $h$ 最坏为 $n$，不能无条件写成对数。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+表长 $7$，哈希函数 $h(x)=x\bmod7$，线性探查按地址循环加一。从空表插入 $10,17,24,5,12$。一次“槽检查”包括最后遇到空槽；一次“关键字比较”仅在槽内确有键时发生。
+\begin{enumerate}
+\item 给出表及等概率成功查找的平均槽检查数。
+\item 失败查询 $19$ 经过哪些地址？分别计算槽检查数与关键字比较数。
+\item 删除 $17$ 并保留墓碑，再插入 $31$，为排除重复键应查到哪里、最终存在哪里？
+\item 从原始插入序列改用头插的分离链接法，给出链表及等概率成功查询的平均关键字比较数，说明两方法的存储差异。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 地址 $0,1,\ldots,6$ 的内容为 $12,\varnothing,\varnothing,10,17,24,5$。五次成功检查数按输入次序为 $1,2,3,2,3$，平均 $11/5$。
+\item $19\bmod7=5$，检查地址 $5,6,0,1$，最后在空槽 $1$ 确认失败，因此四次槽检查、三次关键字比较。
+\item $31$ 初始地址为 $3$，依次查 $3,4,5,6,0,1$；记录最早墓碑 $4$，但不能立刻停止，因为同键可能已在后面。到从未使用槽 $1$ 确认不存在后，把 $31$ 写入 $4$。
+\item 桶 $3$ 的链为 $24\to17\to10$，桶 $5$ 的链为 $12\to5$，其余为空。成功比较数为 $3,2,1,2,1$，平均 $9/5$。链接法需要额外结点和链接存储，每个桶允许保存多个键；开放寻址将全部键保存在表槽中，须保留空槽或明确定义满表停止。
+\end{enumerate}
+\end{solution}
+\end{question}
+\ifShowSolutions\else\Needspace{12\baselineskip}\fi
+\begin{question}
+五个符号 $A,B,C,D,E$ 的出现次数分别为 $8,4,2,1,1$，消息含这些 $16$ 个符号。用二进制前缀码编码，根到左、右孩子的边分别记为 $0,1$。
+\begin{enumerate}
+\item 构造一棵 Huffman 树，列出合并权及一组码字。
+\item 求总编码位数、平均码长，与等长三位码比较；忽略码表开销。
+\item 用最轻叶交换与缩约说明这种合并为何最优。
+\item 前缀码是否能自动检测单个位翻转？用本题码字举反例。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 依次合并 $1+1=2,2+2=4,4+4=8,8+8=16$。可取 $A:0,B:10,C:110,D:1110,E:1111$，其叶权从浅至深正是 $8,4,2,1,1$。
+\item 总位数为 $8\times1+4\times2+2\times3+1\times4+1\times4=30$，也等于内部合并权之和 $2+4+8+16$。平均 $30/16=1.875$ 比特/符号；等长码要 $48$ 位，减少 $18$ 位即 $37.5\%$。
+\item 最优树可去掉只有一个孩子的内部结点。取一对最深兄弟叶，把两个最小权与其交换；因为把较小权放到更大深度不会增加 $\sum_i w_i d_i$，可令最小权成为最深兄弟。将这两叶缩为和权单叶，原成本等于缩约成本加两权之和；缩约树若不最优，展开后也会改进原树。归纳得到最小权逐次合并的正确性。
+\item 不能。码字 $D=1110$ 的末位翻转后成为同样合法的 $E=1111$，前缀译码无法识别该错误。前缀性只保证无差错时的唯一解码。
+\end{enumerate}
+\end{solution}
+\end{question}
+\ifShowSolutions\else\Needspace{22\baselineskip}\fi
+\begin{question}
+外部排序文件有 $80$ 个记录块，内存有 $B=5$ 个缓冲块。生成初始段时每次读满内存、内部排序后全部写回；之后用每个输入段一块和输出一块缓冲进行最大路数归并，每轮所有文件数据均读写一次，最终结果须落盘。忽略尾块填充。
+\begin{enumerate}
+\item 求初始段数、每轮最大归并路数和归并轮数。
+\item 逐轮计算读写总块数，包含初始段生成。
+\item 一般 $N$ 块、$B\ge3$ 缓冲下写出轮数公式，并说明向上取整。
+\item 对本例若要求仅一轮归并完成，最少需要多少缓冲块？给出证明。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 初始段数为 $80/5=16$；最大四路归并，第一轮得到四段、第二轮得到一段，需两轮归并。
+\item 初始段生成读 $80$、写 $80$，计 $160$ 块；两轮归并各读写 $160$ 块，合计 $3\times160=480$ 块。
+\item 非空文件 $N\ge1$ 的初始段数 $R=\lceil N/B\rceil$，每轮最多将段数缩至原来的 $1/(B-1)$ 并向上取整，故归并轮数 $p=\lceil\log_{B-1}R\rceil$（$R=1$ 时为零）。总传输为 $2N(1+p)$。向上取整来自任何非空尾段都占一个归并输入。空文件 $N=0$ 时没有初始段或归并轮，传输量为零，不代入 $\log R$。
+\item 一轮要求 $\lceil80/B\rceil\le B-1$，等价于 $80\le B(B-1)$。$B=9$ 时 $72<80$ 不够，$B=10$ 时 $90\ge80$ 可行，故最少十块。此时八个初始段只需八个输入缓冲加一个输出缓冲，满足容量。
+\end{enumerate}
+\end{solution}
+\end{question}
+\Needspace{15\baselineskip}
+\begin{question}
+六项任务 $A,B,C,D,E,F$ 的工时分别为 $2,4,3,5,2,1$，每项不中断。先后约束为 $A\to C,A\to D,B\to D,C\to E,D\to E,E\to F$，箭头表示后项须等待前项完成；先假定并行工作人员充足。
+\begin{enumerate}
+\item 求每项最早开始、完成时刻及最短完工时间。
+\item 以最短完工时间为截止，求最迟开始时刻、总时差及关键任务链。
+\item 给出拓扑序下求最早完成时刻的递推和 Python 程序；若约束有环应拒绝。
+\item 若只有一名工作人员，最短时间是多少？若有两名，能否实现第 (a) 问工期？给出可行安排。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 最早开始时刻按 $A$ 至 $F$ 为 $(0,0,2,4,9,11)$，最早完成为 $(2,4,5,9,11,12)$，工期为 $12$。每任务开始取全部前驱完成时间的最大值。
+\item 逆推最迟开始为 $(2,0,6,4,9,11)$，减去最早开始得时差 $(2,0,4,0,0,0)$。关键链是 $B\to D\to E\to F$，总长 $4+5+2+1=12$。
+\item \begin{pycode}[samepage=true]
+from collections import deque
+
+def earliest_finish(adj, duration):
+    indegree = [0] * len(adj)
+    for edges in adj:
+        for v in edges:
+            indegree[v] += 1
+    start = [0] * len(adj)
+    finish = [0] * len(adj)
+    queue = deque(i for i, degree in enumerate(indegree) if degree == 0)
+    visited = 0
+    while queue:
+        u = queue.popleft()
+        visited += 1
+        finish[u] = start[u] + duration[u]
+        for v in adj[u]:
+            start[v] = max(start[v], finish[u])
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                queue.append(v)
+    if visited != len(adj):
+        raise ValueError("cyclic prerequisites")
+    return start, finish
+\end{pycode}
+工时为非负数、数组长度与顶点数相同。处理时全部前驱均已完成，归纳得递推正确；时间 $O(n+m)$、辅助空间 $O(n)$。
+\item 一名工作人员必须串行，总工时 $2+4+3+5+2+1=17$，按任一拓扑序可达到。两名时可在 $[0,2]$ 做 $A$、$[2,5]$ 做 $C$；另一人 $[0,4]$ 做 $B$、$[4,9]$ 做 $D$，随后任一人 $[9,11]$ 做 $E$、$[11,12]$ 做 $F$，达到 $12$。
+\end{enumerate}
+\end{solution}
+\end{question}

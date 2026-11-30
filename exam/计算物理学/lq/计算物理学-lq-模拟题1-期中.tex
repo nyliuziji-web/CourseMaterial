@@ -1,0 +1,152 @@
+\heading{计算物理学-lq-模拟题1-期中}
+
+\begin{question}
+以浮点数计算实函数 $f(x)=\sqrt{1+x}-1$，$0<x\ll1$。舍入单位为 $u>0$；每次非零基本运算按相对误差至多 $u$ 的模型估计，忽略上溢和下溢。
+\begin{enumerate}
+\item 从问题本身的相对条件数出发，区分输入敏感性与直接公式中的相消误差。
+\item 构造稳定的等价公式，比较两者相对误差的量级。
+\item 对光滑实函数 $g$，用中心差分计算 $\dd g/\dd t$。设函数值绝对误差至多 $uG$，$|g^{(3)}|\le M$，其中 $G,M>0$，推导误差界与最优步长尺度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $f'=1/(2\sqrt{1+x})$，相对条件数为
+\[
+ \kappa_f(x)=\left|\frac{xf'}{f}\right|=\frac{\sqrt{1+x}+1}{2\sqrt{1+x}}\longrightarrow1.
+\]
+因此小的相对输入误差只产生同阶相对输出误差。直接计算的平方根约为 $1$，其绝对舍入误差为 $O(u)$；减去 $1$ 后真实结果约为 $x/2$，相对误差可达 $O(u/x)$。这属于算法中的相消，不能由问题条件数解释。
+\item 乘以共轭因子得到 $f(x)=x/(\sqrt{1+x}+1)$。分母约为 $2$，相加无相消，因此在给定模型下分母相对误差及最终除法相对误差均为 $O(u)$，所得结果相对误差为 $O(u)$。当 $x\lesssim u$ 时直接算法甚至可能因 $1+x$ 舍入为 $1$ 而给零；等价公式仍保留分子中的 $x$。
+\item 定义 $D_h=[g(t+h)-g(t-h)]/(2h)$，$h>0$。两个 Taylor 展开相减，得到 $D_h-g'(t)=h^2g^{(3)}(\xi)/6$，其中 $\xi\in(t-h,t+h)$。两个函数值误差最多相加为 $2uG$，故
+\[
+ |\widetilde D_h-g'(t)|\le\frac{Mh^2}{6}+\frac{uG}{h}.
+\]
+这里 $\widetilde D_h$ 先表示用近似函数值作精确差商；若减法和除法也舍入，还须计入 $O(u|\widetilde D_h|)$ 的运算误差。对所列两项主误差界求导得 $h_*=(3uG/M)^{1/3}$，最小界为 $M^{1/3}(3uG)^{2/3}/2$，额外运算误差不改变这一主导步长尺度。以上表达要求步长区间内确实满足导数界，且 $t\pm h$ 在浮点数中可区分。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+实函数 $f\in C^4[0,1]$ 的端点函数值和导数均已知。记 $f_j=f(j)$、$d_j=(\dd f/\dd x)(j)$，其中 $j=0,1$。
+\begin{enumerate}
+\item 构造满足这四个条件的三次 Hermite 插值多项式，并证明唯一性。
+\item 积分该多项式，导出仅含四个端点数据的求积式。
+\item 推导插值余项及求积误差的符号和系数；据此说明为何单纯减小端点函数值误差不能消除截断误差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 各基函数需在指定端点具有单位值或单位导数，其余三个数据为零。解四个线性条件可得
+\[
+ H(x)=f_0(2x^3-3x^2+1)+f_1(-2x^3+3x^2)
+       +d_0(x^3-2x^2+x)+d_1(x^3-x^2).
+\]
+两候选之差是三次多项式，却在 $0,1$ 各有二重零点，故只能恒为零。
+\item 四个基函数的积分依次为 $1/2,1/2,1/12,-1/12$，所以
+\[
+ Q=\frac{f_0+f_1}{2}+\frac{d_0-d_1}{12}.
+\]
+该公式对所有三次及以下多项式精确。
+\item 固定 $x\in(0,1)$，从 $f-H$ 减去常数倍 $t^2(t-1)^2$，使所得函数在 $t=x$ 也为零。计入两个端点的重数，反复用 Rolle 定理四次，得到
+\[
+ f(x)-H(x)=\frac{f^{(4)}(\xi_x)}{4!}x^2(x-1)^2.
+\]
+权函数非负，连续性及积分中值定理给出
+\[
+ \int_0^1 f(x)\dd x-Q=\frac{f^{(4)}(\xi)}{24}\int_0^1x^2(x-1)^2\dd x
+ =\frac{f^{(4)}(\xi)}{720},\quad 0<\xi<1.
+\]
+数据即使精确，四阶导所代表的曲率变化仍可使误差非零；例如 $f=x^4$ 时 $I=1/5$、$Q=1/6$，误差恰为 $24/720=1/30$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在 $[0,1]$ 上定义带权内积 $\langle f,g\rangle=\int_0^1xf(x)g(x)\dd x$，拟用两个节点近似 $I(f)=\int_0^1xf(x)\dd x$。
+\begin{enumerate}
+\item 构造首一二次正交多项式 $p_2$，求两个节点。
+\item 求权重，证明所得求积公式对三次及以下多项式精确。
+\item 对 $f\in C^4[0,1]$ 推导误差项，计算 $f(x)=x^4$ 时的确切误差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $p_2=x^2+ax+b$。与 $1,x$ 正交给
+\[
+ \frac{1}{4}+\frac{a}{3}+\frac{b}{2}=0,\qquad \frac{1}{5}+\frac{a}{4}+\frac{b}{3}=0.
+\]
+解得 $a=-6/5,b=3/10$，因此 $x_\pm=(6\pm\sqrt6)/10$，均在开区间内且互异。
+\item 由常数和一次矩条件，$w_-+w_+=1/2$、$w_-x_-+w_+x_+=1/3$，得到
+\[
+ w_\pm=\frac{1}{4}\pm\frac{1}{6\sqrt6},\qquad Q(f)=w_-f(x_-)+w_+f(x_+).
+\]
+任意三次多项式可除成 $f=q p_2+r$，$q,r$ 的次数至多一。正交性使 $I(qp_2)=0$，节点又使 $Q(qp_2)=0$；而 $I(r)=Q(r)$，从而得证。
+\item 在两节点作值和一阶导匹配的三次插值，其余项为 $f^{(4)}(\xi_x)p_2(x)^2/24$。积分后因 $xp_2^2\ge0$，有
+\[
+ I(f)-Q(f)=\frac{f^{(4)}(\xi)}{24}\int_0^1xp_2(x)^2\dd x
+ =\frac{f^{(4)}(\xi)}{14400}.
+\]
+直接展开积分给 $1/6-12/25+51/100-6/25+9/200=1/600$。对 $f=x^4$，四阶导为 $24$，所以误差为 $1/600$，求积值为 $1/6-1/600=33/200$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+线性方程 $A\mathbf{x}=\mathbf{b}$ 中
+\[
+ A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix},\qquad \mathbf{b}=(1,0,1)^{\mathsf T}.
+\]
+所有向量在 $\mathbb{R}^3$，误差用欧氏范数衡量。
+\begin{enumerate}
+\item 求精确解及 $A$ 的全部本征值，判断正定性。
+\item 分别推导 Jacobi 与按分量顺序 $1,2,3$ 的 Gauss--Seidel 迭代矩阵，比较渐近收敛因子。
+\item 给出残差与相对解误差之间的上界，并说明小残差与高精度之间的条件数限制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 代入得 $\mathbf{x}_*=(1,1,1)^{\mathsf T}$。特征行列式为 $(2-\lambda)[(2-\lambda)^2-2]$，所以本征值为 $2,2\pm\sqrt2$，均正。
+\item 对角部分 $D=2I_3$，有 $B_J=I_3-D^{-1}A$，即相邻非对角元为 $1/2$、其他元为零。本征值为 $0,\pm1/\sqrt2$，所以 $\rho(B_J)=1/\sqrt2$。
+Gauss--Seidel 每步依次更新
+$x'_1=(1+x_2)/2$、$x'_2=(x'_1+x_3)/2$、$x'_3=(1+x'_2)/2$，对误差去掉常数项得到
+\[
+ B_G=\begin{pmatrix}0&1/2&0\\0&1/4&1/2\\0&1/8&1/4\end{pmatrix}.
+\]
+其特征值为 $0,0,1/2$，故渐近因子为 $1/2$，在一般初始误差下快于 Jacobi。谱半径描述渐近速率，不能把它当作每一步欧氏范数都严格缩小的比例。
+\item 定义 $\mathbf{r}=\mathbf{b}-A\widetilde{\mathbf{x}}$，则 $\mathbf{x}_* -\widetilde{\mathbf{x}}=A^{-1}\mathbf{r}$。又 $\|\mathbf{b}\|\le\|A\|\|\mathbf{x}_*\|$，故
+\[
+ \frac{\|\mathbf{x}_*-\widetilde{\mathbf{x}}\|}{\|\mathbf{x}_*\|}
+ \le\kappa_2(A)\frac{\|\mathbf{r}\|}{\|\mathbf{b}\|},\qquad
+ \kappa_2(A)=\frac{2+\sqrt2}{2-\sqrt2}=3+2\sqrt2.
+\]
+若要求相对误差至多 $\varepsilon$，可用 $\|\mathbf{r}\|/\|\mathbf{b}\|\le\varepsilon/(3+2\sqrt2)$ 作为充分停止条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在三个自变量 $x_i=-1,0,1$ 处观测到 $y_i=1,0,2$。采用模型 $y_i=a+b x_i+\epsilon_i$，误差独立、均值零、方差 $\sigma^2>0$，各量均为无量纲。
+\begin{enumerate}
+\item 求无约束最小二乘估计和残差平方和。
+\item 若精确物理约束为 $a+b=1/2$，重新求估计与残差平方和。
+\item 在约束确实成立的假设下，求约束估计的协方差矩阵，并解释为何它秩亏。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设计矩阵 $X$ 的三行为 $(1,-1),(1,0),(1,1)$。由
+\[
+ X^{\mathsf T}X=\diag(3,2),\qquad X^{\mathsf T}\mathbf{y}=(3,1)^{\mathsf T},
+\]
+得到 $\hat a=1,\hat b=1/2$。三残差依次为 $1/2,-1,1/2$，故平方和为 $3/2$。
+\item 代入 $a=1/2-b$，拟合值为 $1/2+b(x_i-1)$。一元正规方程为
+\[
+ \hat b=\frac{\sum_i(x_i-1)(y_i-1/2)}{\sum_i(x_i-1)^2}=-\frac{1}{10},\qquad
+ \hat a=\frac{3}{5}.
+\]
+拟合值为 $0.7,0.6,0.5$，残差为 $0.3,-0.6,1.5$，故平方和为 $27/10$。约束减少了可调空间，因此平方和增大。
+\item 写 $\hat b-b=\sum_i(x_i-1)\epsilon_i/5$，独立性给 $\Var\hat b=\sigma^2/5$。
+因 $\hat a-a=-(\hat b-b)$，所以
+\[
+ \Cov\begin{pmatrix}\hat a\\\hat b\end{pmatrix}
+ =\frac{\sigma^2}{5}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+沿 $(1,1)^{\mathsf T}$ 的方差为零，正是精确约束锁定了 $a+b$；只有正交方向仍有随机误差。
+\end{enumerate}
+\end{solution}
+\end{question}
+

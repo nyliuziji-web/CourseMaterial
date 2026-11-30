@@ -1,18 +1,16 @@
-﻿\heading{理论物理基础（II）-wf-模拟题3-期中}
+\heading{理论物理基础（II）-wf-模拟题3-期中}
 
-
-\textbf{计算题（共 100 分）}
-
-\begin{question}[14分]
-两个 Einstein 固体 $A,B$ 可以交换能量但总振子数与总能量子数固定。已知 $A$ 含有 $N_A=4$ 个独立振子，$B$ 含有 $N_B=3$ 个独立振子，总能量子数为 $q=8$。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{question}
+振子激发能为非负整数乘以 $\hbar\omega$；$q_A$ 为 $A$ 的激发数，$0\le q_A\le8$ 且取整数。
+两个爱因斯坦固体 $A,B$ 的全部一维振子具有相同角频率 $\omega>0$。能量子数只计相对总零点能的激发数。两部分只能交换能量，各自振子数及两者的总能量子数固定。已知 $A$ 含有 $N_A=4$ 个独立振子，$B$ 含有 $N_B=3$ 个独立振子，总能量子数为 $q=8$。
+\begin{enumerate}
 \item 写出当 $A$ 含有 $q_A$ 个能量子时两部分的多重度 $\Omega_A,\Omega_B$；
 \item 求总多重度 $\Omega_{\mathrm{tot}}(q_A)$；
-\item 找出最概然的 $q_A$，并说明为什么“最概然分配”不一定等于把能量子严格按振子数比例平均分完后的整数部分。
+\item 找出最概然的 $q_A$，计算其均值与方差，并说明最概然分配与按振子数比例得到的平均分配有何区别。
 \end{enumerate}
 \begin{solution}
-
-Einstein 固体的多重度为
+\begin{enumerate}
+\item 将 $q$ 个相同能量子用 $N-1$ 个隔板分到 $N$ 个有标签的独立振子上，允许某个振子得到零个能量子。于是多重度为
 \[
 \Omega(N,q)=\binom{q+N-1}{q}.
 \]
@@ -22,13 +20,13 @@ Einstein 固体的多重度为
 \Omega_B(q_B)=\binom{q_B+2}{q_B},
 \qquad q_B=8-q_A.
 \]
-故总多重度
+\item 故总多重度
 \[
 \Omega_{\mathrm{tot}}(q_A)=\Omega_A(q_A)\Omega_B(8-q_A)
 =\binom{q_A+3}{q_A}\binom{10-q_A}{8-q_A}.
 \]
 
-逐项计算得
+\item 逐项计算得
 \[
 \begin{array}{c|ccccccccc}
 q_A & 0&1&2&3&4&5&6&7&8\\ \hline
@@ -37,27 +35,36 @@ q_A & 0&1&2&3&4&5&6&7&8\\ \hline
 \Omega_{\mathrm{tot}} & 45&144&280&420&525&560&504&360&165
 \end{array}
 \]
-所以总多重度在 $q_A=5$ 时达到最大，即
+这些多重度之和为 $\binom{14}{8}=3003$，故 $P(q_A)=\Omega_{\mathrm{tot}}(q_A)/3003$；七个振子在微正则系综中等价，每个振子的平均激发数为 $8/7$，故 $\langle q_A\rangle=4\times8/7=32/7$，它与众数是不同的统计量。总多重度在 $q_A=5$ 时达到最大，即
 \ansmath{q_A^{\ast}=5,\qquad q_B^{\ast}=3.}
 
-若只按振子数比例平均，则
+均值 $32/7$ 由振子数比例确定，众数 $5$ 则由离散多重度最大化确定，两者不必相等。
+
+方差可以不逐项平方求和。令 $z$ 为无量纲计数变量，利用
+$\sum_{q_A\ge0}\Omega_A(q_A)z^{q_A}=(1-z)^{-4}$，两次求导后乘 $z^2(1-z)^{-3}$，
+总激发数为 $8$ 的系数给出
 \[
-q_A\approx q\frac{N_A}{N_A+N_B}=8\cdot\frac{4}{7}\approx4.57,
+\langle q_A(q_A-1)\rangle
+=\frac{4\cdot5\binom{14}{6}}{\binom{14}{8}}=20,
+\qquad
+\Var(q_A)=20+\frac{32}{7}-\left(\frac{32}{7}\right)^2=\frac{180}{49}.
 \]
-这说明“最概然分配”来自组合数最大化，而不是简单地把总能量按振子数比例作四舍五入；只有在大数极限下，两者才会越来越接近。
+组合恒等式来自 $(1-z)^{-r}=\sum_{q\ge0}\binom{q+r-1}{q}z^q$，其系数亦可直接由隔板计数得到。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[18分]
-有 $N$ 个彼此独立、固定在格点上的自旋 $1/2$ 磁矩置于均匀磁场 $B$ 中。取平行于磁场的单粒子能量为 $-\mu B$，反平行能量为 $+\mu B$。设全系统总能量为 $U$。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{question}
+$T$ 由熵对能量的导数定义，允许正、负温度。
+有 $N$ 个彼此独立、固定在格点上的自旋 $1/2$ 磁矩置于均匀磁场 $B$ 中。取平行于磁场的单粒子能量为 $-\mu B$，反平行能量为 $+\mu B$。设磁矩大小 $\mu>0$（单位 $\mathrm{J/T}$）、$B>0$，全系统总能量为 $U$。该有界自旋子系统与无界平动自由度有效隔离。
+\begin{enumerate}
 \item 设有 $n$ 个磁矩处于低能级，写出 $\Omega(n)$ 与 $U(n)$；
-\item 在热力学极限下用 Stirling 公式求 $1/T=(\partial S/\partial U)_{N,B}$；
+\item 在热力学极限且 $-N\mu B<U<N\mu B$ 时，用斯特林公式求 $1/T=(\partial S/\partial U)_{N,B}$；
 \item 由此求出 $U(T)$ 与定磁场热容 $C_B$，并说明什么时候会出现负温度。
 \end{enumerate}
 \begin{solution}
-
-若有 $n$ 个磁矩在低能级，则其余 $N-n$ 个在高能级，因此
+\begin{enumerate}
+\item 若有 $n$ 个磁矩在低能级，则其余 $N-n$ 个在高能级，因此
 \[
 \Omega(n)=\binom{N}{n},
 \]
@@ -70,15 +77,15 @@ U(n)=(-\mu B)n+(+\mu B)(N-n)=(N-2n)\mu B.
 n=\frac{N-U/(\mu B)}{2}.
 \]
 
-熵为
+\item 熵为
 \[
-S=k\ln \Omega
-\approx k\left[N\ln N-n\ln n-(N-n)\ln(N-n)\right].
+S=\kB\ln \Omega
+\approx \kB\left[N\ln N-n\ln n-(N-n)\ln(N-n)\right].
 \]
 于是
 \[
 \frac{\partial S}{\partial n}
-=k\ln\frac{N-n}{n},
+=\kB\ln\frac{N-n}{n},
 \qquad
 \frac{\partial U}{\partial n}=-2\mu B.
 \]
@@ -87,55 +94,49 @@ S=k\ln \Omega
 \frac{1}{T}
 =\left(\frac{\partial S}{\partial U}\right)_{N,B}
 =\frac{\partial S/\partial n}{\partial U/\partial n}
-=\frac{k}{2\mu B}\ln\frac{n}{N-n}.
+=\frac{\kB}{2\mu B}\ln\frac{n}{N-n}.
 \]
 再代入 $n=\frac{N-U/(\mu B)}{2}$，得
 \ansmath{
 \frac{1}{T}
-=\frac{k}{2\mu B}
+=\frac{\kB}{2\mu B}
 \ln\!\left(\frac{N-U/(\mu B)}{N+U/(\mu B)}\right).
 }
 
-令 $x=\mu B/(kT)$。由上式可化为
+\item 令 $x=\mu B/(\kB T)$。由上式可化为
 \[
 \exp(2x)=\frac{N-U/(\mu B)}{N+U/(\mu B)},
 \]
 从而
-\[
-U=-N\mu B\tanh x.
-\]
-故
-\ansmath{U(T)=-N\mu B\tanh\!\left(\frac{\mu B}{kT}\right).}
+\ansmath{U(T)=-N\mu B\tanh\!\left(\frac{\mu B}{\kB T}\right).}
 
-定磁场热容
-\[
-C_B=\left(\frac{\partial U}{\partial T}\right)_B
-=N\mu B\,\operatorname{sech}^2 x\cdot \frac{\mu B}{kT^2}
-\]
-即
+定磁场热容由 $C_B=(\partial_TU)_{N,B}$ 得
 \ansmath{
 C_B
-=Nk\left(\frac{\mu B}{kT}\right)^2
-\operatorname{sech}^2\!\left(\frac{\mu B}{kT}\right).
+=N\kB\left(\frac{\mu B}{\kB T}\right)^2
+\sech^2\!\left(\frac{\mu B}{\kB T}\right).
 }
 
 当 $U<0$（低能级占多数）时，括号中的对数为正，故 $T>0$；当 $U>0$（高能级占多数、发生粒子数反转）时，对数为负，故
 \ansmath{U>0\ \Longleftrightarrow\ T<0.}
+$U=0$ 对应 $1/T=0$。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[16分]
-有 $N$ 个彼此独立、彼此可区分的局域中心。每个中心有一个基态，能量为 $0$；还有三个简并激发态，能量都为 $\varepsilon$。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{question}
+有 $N$ 个彼此独立、彼此可区分的局域中心。每个中心有一个基态，能量为 $0$；还有三个简并激发态，能量都为 $\varepsilon>0$，温度取 $T>0$。
+\begin{enumerate}
 \item 求单中心配分函数 $z$ 和全系统配分函数 $Z_N$；
-\item 求平均能量 $U$ 与热容 $C$；
+\item 求平均能量 $U$ 与固定能级间隔时的热容 $C$；
 \item 证明热容峰值位置满足一个超越方程。
 \end{enumerate}
 \begin{solution}
-
-记
+\begin{enumerate}
+\item 令 $\beta=1/(\kB T)$，记
 \[
-x=\beta\varepsilon=\frac{\varepsilon}{kT}.
+x=\beta\varepsilon=\frac{\varepsilon}{\kB T}.
 \]
 单中心配分函数为
 \[
@@ -144,56 +145,58 @@ z=1+3\ee^{-x},
 故全系统配分函数
 \ansmath{Z_N=(1+3\ee^{-x})^N.}
 
-平均能量
+\item 平均能量
 \[
 U=-\frac{\partial}{\partial \beta}\ln Z_N
 =-N\frac{\partial}{\partial \beta}\ln(1+3\ee^{-x})
 =N\varepsilon\frac{3\ee^{-x}}{1+3\ee^{-x}}.
 \]
-因此
-\ansmath{
-U=N\varepsilon\frac{3\ee^{-x}}{1+3\ee^{-x}}.
-}
 
 热容
 \[
 C=\left(\frac{\partial U}{\partial T}\right)_N
-=Nkx^2\frac{3\ee^{-x}}{(1+3\ee^{-x})^2}.
+=N\kB x^2\frac{3\ee^{-x}}{(1+3\ee^{-x})^2}.
 \]
-故
-\ansmath{
-C=Nk\left(\frac{\varepsilon}{kT}\right)^2
-\frac{3\ee^{-\varepsilon/(kT)}}{\left(1+3\ee^{-\varepsilon/(kT)}\right)^2}.
-}
 
-令
+\item 令
 \[
 f(x)=x^2\frac{3\ee^{-x}}{(1+3\ee^{-x})^2}.
 \]
-对 $x$ 求导并令其为零，可得峰值位置满足
+在 $T>0$ 时 $x>0$，对 $f$ 取对数导数，
 \[
-( x-2)\ee^x=3(x+2).
+\frac{f'(x)}{f(x)}=\frac{2}{x}-1+
+\frac{6\ee^{-x}}{1+3\ee^{-x}}.
 \]
-因此热容峰值温度 $T_\ast$ 由
+令其为零，得 $(x-2)\ee^x=3(x+2)$，根必有 $x>2$。
+记 $h(x)=(x-2)\ee^x/(x+2)$，有
+\[
+\frac{h'(x)}{h(x)}=1+\frac{1}{x-2}-\frac{1}{x+2}=1+\frac{4}{x^2-4}>0\quad(x>2).
+\]
+故 $h$ 在 $x>2$ 严格递增，由零增至无穷，
+所以驻点唯一；结合 $C\to0$（$T\to0,\infty$），它确为峰值。
+因此 $T_\ast$ 满足
 \ansmath{
-\left(\frac{\varepsilon}{kT_\ast}-2\right)\ee^{\varepsilon/(kT_\ast)}
+\left(\frac{\varepsilon}{\kB T_\ast}-2\right)\ee^{\varepsilon/(\kB T_\ast)}
 =
-3\left(\frac{\varepsilon}{kT_\ast}+2\right)
+3\left(\frac{\varepsilon}{\kB T_\ast}+2\right)
 }
-确定。
+数值解为 $\varepsilon/(\kB T_*)\simeq2.8450$，即 $\kB T_*/\varepsilon\simeq0.3515$。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[16分]
-考虑一个最简单的吸附模型：共有 $M$ 个彼此独立的吸附位，每个位至多容纳一个粒子；某位被占据时其能量为 $-\varepsilon$，空位能量取为 $0$。体系与温度为 $T$、化学势为 $\mu$ 的粒子库接触。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\ifShowSolutions\else\Needspace{12\baselineskip}\fi
+\begin{question}
+考虑吸附模型：共有正整数 $M$ 个彼此独立的吸附位，每个位至多容纳一个粒子；某位被占据时其能量为 $-\varepsilon$（$\varepsilon>0$），空位能量取为 $0$，两种状态均无内部简并。体系与温度为 $T>0$、化学势为 $\mu$ 的粒子库接触。
+\begin{enumerate}
 \item 求巨配分函数 $\Xi$；
 \item 求恰有 $n$ 个位被占据的概率 $P(n)$；
-\item 求平均占据数 $\langle n\rangle$ 与涨落 $\mathrm{Var}(n)$。
+\item 求平均占据数 $\langle n\rangle$ 与涨落 $\Var(n)$。另对 $M\ge2$，条件固定总占据数为 $n$ 时，求任意两个不同格点占据数的协方差。
 \end{enumerate}
 \begin{solution}
-
-单个位只有两种可能：空位对应权重 $1$，占据对应权重
+\begin{enumerate}
+\item 令 $\beta=1/(\kB T)$。单个位只有两种可能：空位对应权重 $1$，占据对应权重
 \[
 \ee^{-\beta(E-\mu N)}=\ee^{-\beta(-\varepsilon-\mu)}=\ee^{\beta(\mu+\varepsilon)}.
 \]
@@ -206,7 +209,7 @@ f(x)=x^2\frac{3\ee^{-x}}{(1+3\ee^{-x})^2}.
 \Xi=\left(1+\ee^{\beta(\mu+\varepsilon)}\right)^M.
 }
 
-恰有 $n$ 个位被占据时，组合因子为 $\binom{M}{n}$，相应权重为 $\ee^{\beta(\mu+\varepsilon)n}$，故
+\item 恰有 $n$ 个位被占据时，组合因子为 $\binom{M}{n}$，相应权重为 $\ee^{\beta(\mu+\varepsilon)n}$，故
 \[
 P(n)=\frac{\binom{M}{n}\ee^{\beta(\mu+\varepsilon)n}}{\Xi}
 =\binom{M}{n}f^n(1-f)^{M-n},
@@ -216,121 +219,96 @@ P(n)=\frac{\binom{M}{n}\ee^{\beta(\mu+\varepsilon)n}}{\Xi}
 f=\frac{\ee^{\beta(\mu+\varepsilon)}}{1+\ee^{\beta(\mu+\varepsilon)}}
 =\frac{1}{\ee^{-\beta(\mu+\varepsilon)}+1}.
 \]
-所以
-\ansmath{
-P(n)=\binom{M}{n}f^n(1-f)^{M-n},
-\qquad
-f=\frac{1}{\ee^{-\beta(\mu+\varepsilon)}+1}.
-}
 
-由二项分布立刻得到
+\item 令 $X_j$ 为第 $j$ 个格点的占据数，则 $X_j=0,1$，$\langle X_j\rangle=f$，$\Var(X_j)=f-f^2$。
+由 $n=\sum_{j=1}^M X_j$ 及各格点独立，得到
 \[
 \langle n\rangle=Mf,\qquad
-\mathrm{Var}(n)=Mf(1-f).
+\Var(n)=Mf(1-f).
 \]
-故
-\ansmath{
-\langle n\rangle=\frac{M}{\ee^{-\beta(\mu+\varepsilon)}+1},
-\qquad
-\mathrm{Var}(n)=Mf(1-f).
-}
-这里的单个位平均占据率正是 Fermi--Dirac 形式，容易与“粒子是费米子”混淆；其实这里出现这一形式的根本原因只是\textbf{每个位至多占一个粒子}。
+
+条件固定 $n$ 后，所有 $\binom Mn$ 种配置等权。对 $i\ne j$，
+\[
+\langle X_i\mid n\rangle=\frac{n}{M},\qquad
+\langle X_iX_j\mid n\rangle=\frac{\binom{M-2}{n-2}}{\binom Mn}
+=\frac{n(n-1)}{M(M-1)}.
+\]
+故 $\Cov(X_i,X_j\mid n)=-n(M-n)/[M^2(M-1)]$。
+$n=0,M$ 时所有格点状态确定，协方差为零；$M=1$ 时不存在两个不同格点。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[18分]
-设两边各装有 $N$ 个、温度相同的单原子理想气体，体积都为 $V$。先讨论两边是同一种气体的情形，再讨论它们是两种不同气体的情形。用热德布罗意波长 $\lambda$ 表示理想气体熵。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\ifShowSolutions\Needspace{18\baselineskip}\fi
+\begin{question}
+
+设两边各装有 $N$ 个、温度相同且为正的单原子经典理想气体，体积都为 $V>0$。整个容器刚性绝热，抽去两侧间的隔板后达到新平衡。先讨论两边是同一种气体的情形，再讨论它们是两种不同气体的情形。用热德布罗意波长 $\lambda=h/\sqrt{2\pi m\kB T}$ 表示理想气体熵；不同组分应使用各自质量对应的热波长。取热力学极限，只保留与粒子数同阶的熵项。
+\begin{enumerate}
 \item 若错误地把同种气体中的粒子当成可区分粒子，不写 $1/N!$ 修正，求抽去隔板后的熵变；
-\item 若采用正确的 Gibbs 修正，求同种气体混合的熵变；
+\item 若采用正确的吉布斯修正，求同种气体混合的熵变；
 \item 若左右两侧本来是两种不同气体，各有 $N$ 个粒子，求混合熵。
 \end{enumerate}
 \begin{solution}
-
-若把粒子错误地当成可区分粒子，则熵可写成
+容器刚性绝热，能量守恒；经典单原子理想气体的总内能仅依赖温度，故末态温度不变。
+\begin{enumerate}
+\item 不作吉布斯修正时，$S_{\mathrm{wrong}}=N\kB[\ln(V/\lambda^3)+3/2]$。
+每个粒子的可用体积从 $V$ 变为 $2V$，因此
+\ansmath{\Delta S_{\mathrm{wrong}}=2N\kB\ln2.}
+\item 作吉布斯修正并用斯特林近似，
 \[
-S_{\mathrm{wrong}}=Nk\ln\frac{V}{\lambda^3}+\text{与 }T\text{ 有关但与 }V\text{ 无关的项}.
+S(T,V,N)=N\kB\left[\ln\frac{V}{N\lambda^3}+\frac{5}{2}\right].
 \]
-初态两边总熵为
-\[
-S_i=2Nk\ln\frac{V}{\lambda^3}+\text{常数},
-\]
-末态每个粒子都可进入总体积 $2V$，故
-\[
-S_f=2Nk\ln\frac{2V}{\lambda^3}+\text{常数}.
-\]
-因此错误做法给出
-\ansmath{\Delta S_{\mathrm{wrong}}=2Nk\ln 2.}
-
-正确做法应写入 Gibbs 修正：
-\[
-S=Nk\left[\ln\!\left(\frac{V}{N\lambda^3}\right)+\frac52\right].
-\]
-对于同种气体，初态总熵
-\[
-S_i=2Nk\left[\ln\!\left(\frac{V}{N\lambda^3}\right)+\frac52\right].
-\]
-末态是 $2N$ 个同种粒子处于总体积 $2V$ 中，因此
-\[
-S_f=2Nk\left[\ln\!\left(\frac{2V}{2N\lambda^3}\right)+\frac52\right]
-=2Nk\left[\ln\!\left(\frac{V}{N\lambda^3}\right)+\frac52\right].
-\]
-故
-\ansmath{\Delta S_{\mathrm{same}}=0.}
-
-若左右为两种不同气体，则它们即使在混合后也必须分别计数：每一类气体的可用体积都从 $V$ 变成 $2V$，于是各自增加
-\[
-Nk\ln 2.
-\]
-总混合熵为
-\ansmath{\Delta S_{\mathrm{mix}}=2Nk\ln 2.}
+同种气体混合前后密度相同，故
+\ansmath{\Delta S_{\mathrm{same}}=S(T,2V,2N)-2S(T,V,N)=0.}
+\item 不同组分分别计数。各组分的粒子数与热波长不变，可用体积均增加一倍，各贡献 $N\kB\ln2$，因此
+\ansmath{\Delta S_{\mathrm{mix}}=2N\kB\ln2.}
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[18分]
-三维体积为 $V$ 的盒中有 $N$ 个自旋 $1/2$、互不相互作用的理想费米子，温度取 $T=0$。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 求费米波数 $k_F$ 与费米能 $\varepsilon_F$；
+\begin{question}
+
+三维体积为 $V>0$ 的盒中有 $N>0$ 个质量为 $m>0$、自旋 $1/2$ 的非相对论理想费米子，温度取 $T=0$。采用热力学极限，忽略边界修正和自旋能级分裂。
+\begin{enumerate}
+\item 求费米波数 $k_{\mathrm{F}}$ 与费米能 $\varepsilon_{\mathrm{F}}$；
 \item 求基态总能量 $U$；
 \item 求压强 $p$ 与平均每粒子能量 $\bar\varepsilon$。
 \end{enumerate}
 \begin{solution}
-
-三维动量空间中，每个量子态占据体积 $(2\pi/L)^3=(2\pi)^3/V$，自旋简并度为 $2$。在 $T=0$ 时所有 $|\bm k|\le k_F$ 的态都被占满，因此
+\begin{enumerate}
+\item 三维波矢空间中，每个轨道量子态占据体积 $(2\pi)^3/V$，自旋简并度为 $2$。在 $T=0$ 时所有 $|\mathbf{k}|\le k_{\mathrm{F}}$ 的态都被占满，因此
 \[
-N=2\cdot \frac{V}{(2\pi)^3}\cdot \frac{4\pi k_F^3}{3}
-=\frac{Vk_F^3}{3\pi^2}.
+N=2\cdot \frac{V}{(2\pi)^3}\cdot \frac{4\pi k_{\mathrm{F}}^3}{3}
+=\frac{Vk_{\mathrm{F}}^3}{3\pi^2}.
 \]
 故
 \[
-k_F=(3\pi^2 n)^{1/3},\qquad n=\frac{N}{V}.
+k_{\mathrm{F}}=(3\pi^2 n)^{1/3},\qquad n=\frac{N}{V}.
 \]
 费米能为
 \ansmath{
-\varepsilon_F=\frac{\hbar^2k_F^2}{2m}
+\varepsilon_{\mathrm{F}}=\frac{\hbar^2k_{\mathrm{F}}^2}{2m}
 =\frac{\hbar^2}{2m}(3\pi^2 n)^{2/3}.
 }
 
-总能量
+\item 总能量
 \[
-U=2\cdot \frac{V}{(2\pi)^3}\int_{|\bm k|\le k_F}\frac{\hbar^2k^2}{2m}\,\dd[3]{k}
-=\frac{V\hbar^2}{2m\pi^2}\int_0^{k_F}k^4\,\dd{k}
-=\frac{V\hbar^2k_F^5}{10m\pi^2}.
+U=2\cdot \frac{V}{(2\pi)^3}\int_{|\mathbf{k}|\le k_{\mathrm{F}}}\frac{\hbar^2k^2}{2m}\,\dd^{3}{k}
+=\frac{V\hbar^2}{2m\pi^2}\int_0^{k_{\mathrm{F}}}k^4\,\dd{k}
+=\frac{V\hbar^2k_{\mathrm{F}}^5}{10m\pi^2}.
 \]
-利用 $N=\frac{Vk_F^3}{3\pi^2}$ 化简，得
-\ansmath{U=\frac35 N\varepsilon_F.}
+利用 $N=\frac{Vk_{\mathrm{F}}^3}{3\pi^2}$ 化简，得
+\ansmath{U=\frac{3}{5} N\varepsilon_{\mathrm{F}}.}
 
-于是平均每粒子能量为
-\ansmath{\bar\varepsilon=\frac{U}{N}=\frac35\varepsilon_F.}
-
-对于自由粒子体系有
-\[
-p=\frac{2}{3}\frac{U}{V},
-\]
-因此
+\item 平均每粒子能量为 $\bar\varepsilon=U/N=3\varepsilon_{\mathrm{F}}/5$。
+固定 $N$ 时，$\varepsilon_{\mathrm{F}}\propto(N/V)^{2/3}$，故
+$U=(3/5)N\varepsilon_{\mathrm{F}}\propto V^{-2/3}$。零温下由能量的体积导数得
 \ansmath{
-p=\frac{2}{5}n\varepsilon_F.
+p=-\left(\frac{\partial U}{\partial V}\right)_N
+=\frac{2U}{3V}=\frac{2}{5}n\varepsilon_{\mathrm{F}}.
 }
+
+\end{enumerate}
 \end{solution}
 \end{question}
 

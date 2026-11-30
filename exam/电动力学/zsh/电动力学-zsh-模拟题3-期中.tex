@@ -1,0 +1,421 @@
+\heading{电动力学-zsh-模拟题3-期中}
+
+\begin{question}
+采用直角坐标 $\mathbf{r}=(x,y,z)$，$\boldsymbol{\rho}=(x,y)$。
+点电荷 $q\ne0$ 位于 $(0,0,h)$，$h>0$。区域 $z>0$ 和 $z<-\ell$ 的介电常数为
+$\varepsilon_1>0$，层内 $-\ell<z<0$ 为 $\varepsilon_2>0$，厚度 $\ell>0$。
+各介质均匀、线性、各向同性；界面无自由面电荷，电势 $\Phi$ 在无穷远趋零，
+电场 $\mathbf{E}=-\nabla\Phi$、电位移 $\mathbf{D}=\varepsilon\mathbf{E}$，$\varepsilon$ 取所在区域的介电常数。
+\begin{enumerate}
+\item 采用平面傅里叶变换，从两个界面的边界条件求三个区域的电势，并将上方的感应势写成镜像级数。
+\item 求电荷所受的极化反作用力，讨论两种介电常数大小关系及力的方向。
+\item 求 $\ell\to\infty$、$\ell\to0$、$\varepsilon_2=\varepsilon_1$ 和固定 $\ell>0$ 下 $\varepsilon_2\to\infty$ 的极限。
+\item 求去除点电荷自能后的相互作用能，并由距离导数核对力。
+令 $\xi=h/\ell$、$r_\varepsilon=(\varepsilon_1-\varepsilon_2)/(\varepsilon_1+\varepsilon_2)$，
+绘出 $r_\varepsilon=0.2,0.5,0.8$ 时反作用力与相应半无限介质结果之比。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义平面波矢 $\mathbf{k}_\parallel=(k_x,k_y)$、$k=|\mathbf{k}_\parallel|$，变换对为
+\[
+ \Phi(\boldsymbol{\rho},z)=\int\frac{\dd^2 k_\parallel}{(2\pi)^2}
+  \ee^{\ii\mathbf{k}_\parallel\cdot\boldsymbol{\rho}}\phi(\mathbf{k}_\parallel,z),
+ \qquad
+ \phi(\mathbf{k}_\parallel,z)=\int\dd^2\rho\,
+  \ee^{-\ii\mathbf{k}_\parallel\cdot\boldsymbol{\rho}}\Phi(\boldsymbol{\rho},z).
+\]
+这里 $\ii^2=-1$；$k$ 的单位为 $\mathrm{m^{-1}}$，$\phi$ 的单位为 $\mathrm{V\,m^2}$。
+点源方程为 $(\partial_z^2-k^2)\phi=-q\delta(z-h)/\varepsilon_1$，
+$\delta$ 为单位积分的狄拉克分布。跨源积分得到导数跳跃 $-q/\varepsilon_1$。
+因此对 $k>0$，令 $R,C,D,T$ 为无量纲待定系数，可以写
+\[
+ \phi=\frac{q}{2\varepsilon_1k}
+ \begin{cases}
+ \ee^{-k|z-h|}+R\ee^{-k(z+h)},&z>0,\\
+ \ee^{-kh}(C\ee^{kz}+D\ee^{-kz}),&-\ell<z<0,\\
+ \ee^{-kh}T\ee^{k(z+\ell)},&z<-\ell .
+ \end{cases}
+\]
+每个界面上 $\Phi$ 与 $\varepsilon\partial_z\Phi$ 连续。记
+$s=\ee^{-2k\ell}$，四个方程为
+\[
+\begin{aligned}
+1+R&=C+D,& \varepsilon_1(1-R)&=\varepsilon_2(C-D),\\
+C\ee^{-k\ell}+D\ee^{k\ell}&=T,&
+\varepsilon_2(C\ee^{-k\ell}-D\ee^{k\ell})&=\varepsilon_1T .
+\end{aligned}
+\]
+后两式先给 $D=-r_\varepsilon s C$，再代入前两式，得到
+\[
+\begin{aligned}
+R(k)&=\frac{r_\varepsilon(1-s)}{1-r_\varepsilon^2s},&
+C(k)&=\frac{1+r_\varepsilon}{1-r_\varepsilon^2s},\\
+D(k)&=-r_\varepsilon s C(k),&
+T(k)&=\frac{(1-r_\varepsilon^2)\ee^{-k\ell}}{1-r_\varepsilon^2s}.
+\end{aligned}
+\]
+将这些系数代入变换积分即为三个区域的势，且 $|r_\varepsilon|<1$ 保证分母非零。
+对上方区域展开
+\[
+ R(k)=r_\varepsilon-(1-r_\varepsilon^2)
+       \sum_{n=1}^{\infty}r_\varepsilon^{\,2n-1}\ee^{-2nk\ell}.
+\]
+二维反变换核满足
+$\int\dd^2k_\parallel\,\ee^{\ii\mathbf{k}_\parallel\cdot\boldsymbol{\rho}-ka}/[(2\pi)^2k]
+=1/(2\pi\sqrt{\rho^2+a^2})$，$a>0$、$\rho=|\boldsymbol{\rho}|$；
+它也可由上述均匀介质点源解的唯一性与库仑势直接对应得到。
+故
+\[
+\begin{aligned}
+\Phi(z>0)=\frac{q}{4\pi\varepsilon_1}\bigg[
+ &\frac{1}{\sqrt{\rho^2+(z-h)^2}}
+ +\frac{r_\varepsilon}{\sqrt{\rho^2+(z+h)^2}}\\
+ &-(1-r_\varepsilon^2)\sum_{n=1}^{\infty}
+ \frac{r_\varepsilon^{\,2n-1}}{\sqrt{\rho^2+(z+h+2n\ell)^2}}\bigg].
+\end{aligned}
+\]
+级数指标 $n$ 遍历正整数。像电荷依次位于 $z=-h$ 和 $z=-h-2n\ell$，均在上方求解区域之外。
+
+\item 只对感应势求场，再乘真实电荷 $q$。横向分量因对称性抵消，得到
+\[
+ F_z=\frac{q^2}{16\pi\varepsilon_1}
+ \left[\frac{r_\varepsilon}{h^2}
+ -(1-r_\varepsilon^2)\sum_{n=1}^{\infty}
+  \frac{r_\varepsilon^{\,2n-1}}{(h+n\ell)^2}\right].
+\]
+为判断整串项的符号，可直接使用
+$F_z=q^2\int_0^\infty kR(k)\ee^{-2kh}\dd k/(4\pi\varepsilon_1)$。
+在 $k>0$ 时 $R(k)$ 与 $r_\varepsilon$ 同号，所以
+$\varepsilon_2>\varepsilon_1$ 时吸引，$\varepsilon_2<\varepsilon_1$ 时排斥。
+
+\item $\ell\to\infty$ 时 $R\to r_\varepsilon$，只余第一像电荷，恢复半无限介质；
+$\ell\to0$ 时 $R\to0$，全空间恢复介质 $\varepsilon_1$。
+$\varepsilon_2=\varepsilon_1$ 时全部反射项恒为零。
+固定 $\ell>0$ 后令 $\varepsilon_2\to\infty$，有 $r_\varepsilon\to-1$、$R\to-1$，
+上方趋于接地导体平面的势，层内和下方电势趋零。
+
+\item 将电荷从零线性建立，介质响应也线性增长，故
+\[
+\begin{aligned}
+ U(h)&=\frac{1}{2}q\Phi_{\mathrm{ind}}(0,h)\\
+ &=\frac{q^2}{16\pi\varepsilon_1}
+ \left[\frac{r_\varepsilon}{h}
+ -(1-r_\varepsilon^2)\sum_{n=1}^{\infty}
+ \frac{r_\varepsilon^{\,2n-1}}{h+n\ell}\right].
+\end{aligned}
+\]
+在 $h>0$ 的紧子区间级数及其导数一致收敛，所以逐项求导合法，$-\dd U/\dd h=F_z$。
+半无限介质的力为 $F_\infty=q^2r_\varepsilon/(16\pi\varepsilon_1h^2)$。
+对 $r_\varepsilon\ne0$，
+\[
+ \frac{F_z}{F_\infty}
+ =1-(1-r_\varepsilon^2)\sum_{n=1}^{\infty}
+   r_\varepsilon^{\,2n-2}\frac{\xi^2}{(\xi+n)^2}.
+\]
+该比值只依赖 $r_\varepsilon^2$，故负的 $r_\varepsilon$ 给出相同归一化曲线，
+但实际力方向相反。$\xi\to0$ 时比值趋 $1$，$\xi\to\infty$ 时趋 $0$；
+有限厚度时能量与力不再是单一的 $h^{-1}$、$h^{-2}$ 幂律。
+\pyfig[0.86\linewidth]{figures/电动力学-zsh-模拟题3-期中-fig01.pdf}{有限介质层反作用力。横轴 $\xi=h/\ell$，纵轴 $F_z/F_\infty$，各曲线的 $r_\varepsilon$ 在图例中给出。}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$I$ 为回路电流，$\mathbf{S}$ 是按右手规则定向的面积矢量，$\mathbf{B}_{\mathrm{ext}}$ 是外磁感应强度；$i,j,k,l$ 是求和的空间指标，$\epsilon_{123}=1$。
+刚性小电流回路的磁偶极矩为 $\mathbf{m}=I\mathbf{S}$，置于空间缓变的静态外磁场中。回路尺度远小于外场变化尺度，电源维持电流恒定；求空间和角度导数时保持 $I$ 与回路形状不变。
+\begin{enumerate}
+\item 求力矩及势能。
+\item 说明在非均匀磁场中的力如何从势能导出。
+\item 为什么不应将内部自场能简单计入 $-\mathbf{m}\cdot\mathbf{B}$？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+外场在回路尺度内近似均匀时，
+$\dd\mathbf{F}=I\dd\mathbf{l}\times\mathbf{B}_{\mathrm{ext}}$。
+用 $\mathbf{S}=\frac{1}{2}\oint\mathbf{r}\times\dd\mathbf{l}$ 及
+$\oint x_j\dd l_i=\epsilon_{jik}S_k$，可得
+\[
+ \boldsymbol{\tau}
+  =I\oint[\dd\mathbf{l}(\mathbf{r}\cdot\mathbf{B}_{\mathrm{ext}})
+       -\mathbf{B}_{\mathrm{ext}}(\mathbf{r}\cdot\dd\mathbf{l})]
+  =\boxed{\mathbf{m}\times\mathbf{B}_{\mathrm{ext}}} .
+\]
+第二项因 $\oint\mathbf{r}\cdot\dd\mathbf{l}=0$ 消失。
+由转动功 $\delta U=-\boldsymbol{\tau}\cdot\delta\boldsymbol{\theta}$，机械相互作用势为
+\[
+ \boxed{U_{\mathrm{mech}}=-\mathbf{m}\cdot\mathbf{B}_{\mathrm{ext}}} .
+\]
+对由电源维持的电流回路，这个势已包括电源能量交换的效果。
+
+\item
+将外场展开到回路位置的一阶，均匀项对合力的贡献为零，梯度项给出
+\[
+ F_i=I\epsilon_{ijk}\partial_lB_k\oint x_l\dd l_j
+     =m_k\partial_iB_k-m_i\partial_kB_k .
+\]
+由 $\nabla\cdot\mathbf{B}=0$，
+\[
+ \boxed{\mathbf{F}=\nabla(\mathbf{m}\cdot\mathbf{B}_{\mathrm{ext}})
+       =-\nabla U_{\mathrm{mech}}} .
+\]
+
+\item
+记 $L$ 为回路自感，$U_e$ 为外场源自能，$\Phi_{\mathrm{ext}}$ 为穿过回路的外磁通，$\mathbf{A}_s,\mathbf{A}_e$ 分别为回路及外场源的矢势。场能的自能和互能必须分开。若回路与外场源的电流分别为
+$\mathbf{J}_s,\mathbf{J}_e$，则总场能为
+\[
+ U_{\mathrm{field}}=\frac{1}{2}\int(\mathbf{J}_s+\mathbf{J}_e)
+                     \cdot(\mathbf{A}_s+\mathbf{A}_e)\dd V
+   =\frac{1}{2}LI^2+U_e+I\Phi_{\mathrm{ext}} .
+\]
+对局域静态电流，在真空库仑规范下
+$\mathbf{A}_e(\mathbf{r})=\mu_0\int\mathbf{J}_e(\mathbf{r}')/(4\pi|\mathbf{r}-\mathbf{r}'|)\dd V'$。
+将其代入交叉积分，交换 $\mathbf{r},\mathbf{r}'$ 后得到另一个交叉积分，故二者相等：
+$\int\mathbf{J}_s\cdot\mathbf{A}_e\dd V=
+  \int\mathbf{J}_e\cdot\mathbf{A}_s\dd V=I\Phi_{\mathrm{ext}}$。
+因此场互能为 $+I\Phi_{\mathrm{ext}}\simeq+\mathbf{m}\cdot\mathbf{B}_{\mathrm{ext}}$，
+固定电流时扣除维持电流的电源作用后，机械势才是其负值。
+
+回路自能为 $LI^2/2$，不能把自身非均匀的磁场代入 $-\mathbf{m}\cdot\mathbf{B}$ 来代替它。
+对刚性、固定电流的孤立回路，自能与整体位置和取向无关，可以作为常量保留或略去，
+并非与机械互能必然重复计算。若回路形状或电流改变，自能也会变化，必须另行计入。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{J}_f,\mathbf{K}_f$ 为自由体电流与面电流密度，$\Phi_m$ 为磁标势。
+讨论静磁场的磁标势；各介质的磁导率均为正常数，不含独立于磁场的永久磁化。
+\begin{enumerate}
+\item 在空间区域中不存在自由电流，且磁介质均匀、线性、各向同性，
+说明磁标势 $\mathbf{H}=-\nabla\Phi_m$ 的局部存在性，以及全局单值性所需的条件。
+\item 若相邻两均匀磁介质相接且界面无自由面电流，推导 $\Phi_m$ 的边界条件及其与静电边值问题的联系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+静磁场满足 $\nabla\times\mathbf{H}=\mathbf{J}_f$。
+无自由电流时 $\mathbf{H}$ 局部无旋，故可局部定义
+$\mathbf{H}=-\nabla\Phi_m$。
+若区域单连通，则可在全区域选取单值磁标势；
+更一般的充要条件是所有闭回路的 $\mathbf{H}$ 环量均为零，单连通是常用的充分条件。
+例如在以 $\mathbf{r}_0$ 为参考点的小单连通邻域内，定义 $\Phi_m(\mathbf{r})=-\int_{\mathbf{r}_0}^{\mathbf{r}}\mathbf{H}\cdot\dd\boldsymbol{\ell}$；两条路径之差为闭环积分，由斯托克斯定理和 $\nabla\times\mathbf{H}=0$ 为零，故此定义局部路径无关。在均匀线性各向同性介质中，
+\[
+ \nabla\cdot\mathbf{B}=0,\quad\mathbf{B}=\mu\mathbf{H}
+ \quad\Longrightarrow\quad
+ \boxed{\nabla\cdot(\mu\nabla\Phi_m)=0},\qquad \nabla^2\Phi_m=0 .
+\]
+无电流的多连通区域仍可能环绕区域外的电流。
+例如直导线外 $H_\varphi=I/(2\pi r)$，局部势为 $-I\varphi/(2\pi)$，
+绕线一周改变 $-I$，所以不能选取全局单值势。
+
+\item
+设法向 $\hat{\mathbf{n}}$ 从介质 $1$ 指向介质 $2$，并假定界面无自由面电流。
+边界条件为
+\[
+ \hat{\mathbf{n}}\times(\mathbf{H}_2-\mathbf{H}_1)=0,\qquad
+ \hat{\mathbf{n}}\cdot(\mathbf{B}_2-\mathbf{B}_1)=0 .
+\]
+第一式说明 $\Phi_{m2}-\Phi_{m1}$ 在连通界面上为常量；
+调整势的加性常量后可取其为零。第二式给出
+\[
+ \boxed{\Phi_{m1}=\Phi_{m2},\qquad
+ \mu_1\partial_n\Phi_{m1}=\mu_2\partial_n\Phi_{m2}} .
+\]
+这与无自由面电荷的静电介质问题在数学上对应，
+可在相同区域、源条件及边界条件下作 $\mu\leftrightarrow\varepsilon$ 的替换。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{r}$ 为源位置，$\mathbf{R}$ 为观察位置，$R=|\mathbf{R}|$；$i,j=1,2,3$ 重复时求和，$P_l$ 为 $l$ 阶勒让德多项式。
+真空中，由紧支集静电荷分布 $\rho(\mathbf{r})$ 定义 $Q=\int\rho\,\dd^3r$，
+$\mathbf{p}=\int\rho\mathbf{r}\,\dd^3r$，
+$Q_{ij}=\int\rho(3x_ix_j-r^2\delta_{ij})\,\dd^3r$。
+\begin{enumerate}
+\item 从 $|\mathbf{R}-\mathbf{r}|^{-1}$ 的泰勒展开导出远场势直到四极矩阶，并明确展开条件。
+\item 推导平移坐标原点 $\mathbf{r}'=\mathbf{r}-\mathbf{a}$ 后 $\mathbf{p}'$ 的变换规律，
+并判断何时偶极矩与原点无关。
+\item 对 $+q$ 位于 $\pm a\hat{\mathbf{z}}$、$-2q$ 位于原点的分布（$q\ne0$、$a>0$），求前两个非零多极矩并判断势的远场衰减阶。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+令电荷分布局限在 $r\le L$，$\mathbf{n}=\mathbf{R}/R$。当 $R>L$ 时多极级数收敛，
+若还要只保留低阶项，应有 $L/R\ll1$。
+写 $|\mathbf{R}-\mathbf{r}|^{-1}=R^{-1}(1+\xi)^{-1/2}$，
+$\xi=-2\mathbf{n}\cdot\mathbf{r}/R+r^2/R^2$，再用
+$(1+\xi)^{-1/2}=1-\xi/2+3\xi^2/8+\cdots$，按 $r/R$ 收集到二阶，得
+\[
+ \frac{1}{|\mathbf{R}-\mathbf{r}|}
+  =\frac{1}{R}+\frac{\mathbf{n}\cdot\mathbf{r}}{R^2}
+   +\frac{3(\mathbf{n}\cdot\mathbf{r})^2-r^2}{2R^3}
+   +O\left(\frac{r^3}{R^4}\right) .
+\]
+逐项乘以 $\rho$ 积分，得到
+\[
+ \boxed{\Phi(\mathbf{R})=\frac{1}{4\pi\epsilon_0}
+   \left[\frac{Q}{R}+\frac{\mathbf{p}\cdot\mathbf{n}}{R^2}
+       +\frac{Q_{ij}n_in_j}{2R^3}\right]+\text{高阶项}} .
+\]
+若 $Q_{\mathrm{abs}}=\int|\rho|\dd V$，被略去的势一般为
+$O(Q_{\mathrm{abs}}L^3/(\epsilon_0R^4))$。
+
+\item
+坐标平移不改变积分电荷，故
+\[
+ \boxed{\mathbf{p}'=\int\rho(\mathbf{r}-\mathbf{a})\dd V
+      =\mathbf{p}-Q\mathbf{a}} .
+\]
+对任意原点平移都不变的充要条件是 $Q=0$。
+
+\item
+该分布有 $Q=0$、$\mathbf{p}=0$，关于反演对称使全部奇数阶矩为零。
+首个非零矩为
+\[
+ \boxed{Q_{ij}=qa^2\begin{pmatrix}-2&0&0\\0&-2&0\\0&0&4\end{pmatrix}} .
+\]
+第二个非零多极阶为 $l=4$。
+定义轴对称勒让德矩 $M_l=\sum_aq_a r_a^lP_l(\cos\theta_a)$，
+则对偶数 $l\ge2$ 有 $M_l=2qa^l$，所以 $M_2=2qa^2$、$M_4=2qa^4$。
+直接展开三个点电荷的势得
+\[
+ \boxed{\Phi(R,\theta)=\frac{1}{4\pi\epsilon_0}
+  \left[\frac{2qa^2}{R^3}P_2(\cos\theta)
+       +\frac{2qa^4}{R^5}P_4(\cos\theta)
+       +O\left(\frac{qa^6}{R^7}\right)\right]},
+\]
+其中 $P_4(x)=(35x^4-30x^2+3)/8$。
+一般方向的势以 $R^{-3}$ 衰减；在 $P_2=0$ 的特殊方向，四极势项消失，
+首项改为非零的 $R^{-5}$ 项。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{E},\mathbf{D}$ 为电场与电位移，$\rho_f$ 为自由电荷密度，$\delta$ 表示无穷小的准静态变化。
+考虑介电常数为正常数的介质，其电场与电位移满足 $\mathbf{D}=\varepsilon\mathbf{E}$。
+\begin{enumerate}
+\item 对材料参数固定、均匀线性各向同性、无耗且无色散的介质，由准静态充电功推导电能密度 $u=\tfrac{1}{2}\mathbf{E}\cdot\mathbf{D}$。
+\item 利用无边缘效应的平行板间一维串联分层介质的法向边界条件判断介电常数增大时 $E$、$D$ 分别如何变化
+（极板自由面电荷固定，内部层间无自由面电荷）。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+准静态添加自由电荷 $\delta\rho_f$ 时，外源做功
+$\delta W=\int\Phi\,\delta\rho_f\dd V$。
+用 $\delta\rho_f=\nabla\cdot\delta\mathbf{D}$ 分部积分，
+在边界项已包含于电源或无穷远项消失时，
+\[
+ \delta W=\int\mathbf{E}\cdot\delta\mathbf{D}\dd V .
+\]
+均匀、线性、无耗且无色散的介质满足 $\mathbf{E}=\mathbf{D}/\varepsilon$，故
+\[
+ \boxed{u=\int_{\mathbf{0}}^{\mathbf{D}}\mathbf{E}(\mathbf{D}')\cdot\dd\mathbf{D}'
+   =\frac{D^2}{2\varepsilon}=\frac{1}{2}\mathbf{E}\cdot\mathbf{D}
+   =\frac{1}{2}\varepsilon E^2} .
+\]
+
+\item
+跨介质界面，$D_{2n}-D_{1n}=\sigma_{f,\mathrm{interface}}$。
+一维串联分层的内部界面无自由电荷，且极板自由电荷密度固定为 $\sigma_f$，所以
+\[
+ \boxed{D_n=\sigma_f\quad\text{各层相同},\qquad E_{n,i}=\sigma_f/\varepsilon_i} .
+\]
+增大某一层的介电常数时，该层 $|E|$ 减小（非零自由电荷时），而所有层的 $D$ 均不变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+采用柱坐标 $(r,\varphi,z)$。内芯电流沿 $+z$ 为正，撇号表示每单位轴向长度的量。
+无限长同轴电缆的内芯半径 $a>0$、外导体内半径 $b>a$，两者传输大小相等、方向相反的稳恒电流 $I$，
+电流仅沿轴向、均匀分布于两导体表面，间隙为真空，所有区域均无材料磁响应，也无外加磁场。
+\begin{enumerate}
+\item 求 $a<r<b$ 的磁场。
+\item 求单位长度磁能。
+\item 由能量定义推导单位长度电感，并讨论 $b\downarrow a$ 的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+同轴轴向面电流的自场为环向场。
+对半径 $r$ 的同心圆用安培定律，
+$2\pi rB_\varphi=\mu_0I_{\mathrm{enc}}$。
+由于电流只在表面，$I_{\mathrm{enc}}$ 在 $r<a$、$a<r<b$、$r>b$ 分别为 $0,I,0$，故
+\[
+ \boxed{\mathbf{B}=\frac{\mu_0I}{2\pi r}\hat{\boldsymbol{\varphi}}\quad(a<r<b)}
+\]
+且其余区域场为零。
+
+\item
+单位长度磁能为
+\[
+ \boxed{U'_B=\int_a^b\frac{B^2}{2\mu_0}\,2\pi r\dd r
+     =\frac{\mu_0I^2}{4\pi}\ln\frac{b}{a}} .
+\]
+
+\item
+与 $U'_B=L'I^2/2$ 比较，得到
+\[
+ \boxed{L'=\frac{\mu_0}{2\pi}\ln\frac{b}{a}} .
+\]
+当 $b-a\ll a$，
+$L'\simeq\mu_0(b-a)/(2\pi a)\to0$，固定电流下磁能也趋零。
+这是题设表面电流模型的外部电感；导体内部无磁场，因此没有额外内部磁能。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$(r,\varphi)$ 为平面极坐标，$V_0$ 为给定电压。
+在二维真空楔形区域 $0<r<R,\ 0<\varphi<\alpha$ 中无电荷，$R>0$、$0<\alpha<2\pi$，所有物理量与轴向坐标 $z$ 无关。两条径向边界接地，
+外侧圆弧被保持在 $\Phi(R,\varphi)=V_0\sin(\pi\varphi/\alpha)$。
+\begin{enumerate}
+\item 分离变量求唯一有界解 $\Phi(r,\varphi)$。
+\item 求尖端附近电场的幂律，判断什么角度下尖端场发散。
+\item 验证虽然有场发散，尖端附近的局部静电能仍可积。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+设 $\Phi=f(r)g(\varphi)$，由二维拉普拉斯方程得到
+\[
+ \frac{r}{f}\frac{\dd}{\dd r}\left(r\frac{\dd f}{\dd r}\right)
+   =-\frac{g''}{g}=s^2 .
+\]
+两条径向边界接地，故 $g=\sin(s\varphi)$、$s=n\pi/\alpha$、$n\ge1$；
+径向解为 $r^s,r^{-s}$，有界性排除后一支。
+外圆弧仅有第一正弦谐波，故
+\[
+ \boxed{\Phi(r,\varphi)=V_0\left(\frac{r}{R}\right)^s\sin(s\varphi),
+ \qquad s=\frac{\pi}{\alpha}>0} .
+\]
+其他谐波的外边界系数为零，因此其正则径向解系数也为零，唯一有界解即为上式。
+
+\item
+逐分量求梯度，
+\[
+ \mathbf{E}=-V_0sR^{-s}r^{s-1}
+   [\sin(s\varphi)\hat{\mathbf{r}}+\cos(s\varphi)\hat{\boldsymbol{\varphi}}],
+ \qquad
+ \boxed{|\mathbf{E}|=|V_0|sR^{-s}r^{s-1}} .
+\]
+对非零 $V_0$，$\alpha>\pi$ 时场在尖端发散，$\alpha=\pi$ 时为有限常量，
+$\alpha<\pi$ 时趋零。
+
+\item
+按真空计算单位轴长能量，取尖端附近半径 $\delta$ 的扇形，
+\[
+ W'(\delta)=\frac{\epsilon_0}{2}\int_0^\delta r\dd r
+      \int_0^\alpha|\mathbf{E}|^2\dd\varphi
+   =\frac{\epsilon_0\alpha V_0^2s}{4}
+       \left(\frac{\delta}{R}\right)^{2s} .
+\]
+由于 $s>0$，径向积分 $\int_0^\delta r^{2s-1}\dd r$ 收敛，
+且 $W'(\delta)\to0$。所以点处的场强发散并不导致该邻域能量发散。
+\end{enumerate}
+\end{solution}
+\end{question}

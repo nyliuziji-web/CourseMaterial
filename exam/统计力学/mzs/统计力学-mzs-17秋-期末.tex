@@ -1,90 +1,184 @@
 \heading{统计力学-mzs-17秋-期末}
 
 \begin{question}
+$\mu$ 为每粒子化学势，$\beta=(\kB T)^{-1}$。
 \begin{enumerate}
-\item 已知单粒子能级 $\epsilon_s$、简并度 $\omega_s$，写出 BE、FD 分布的平均占据数及巨配分函数。
-\item 什么是 BEC？水蒸气凝结成水滴是否属于 BEC？
-\item 讨论弱简并 BE、FD 理想气体的压强相对经典气体的偏差及原因。
-\item 比较 Einstein 与 Debye 固体热容理论的处理方法。
+\item 已知单粒子能级 $\epsilon_s$、简并度 $\omega_s$，写出玻色、费米分布的平均占据数及巨配分函数。
+\item 什么是玻色--爱因斯坦凝聚？水蒸气凝结成水滴是否属于玻色--爱因斯坦凝聚？
+\item 在相同 $T,V,N$ 下，讨论三维非相对论性弱简并玻色、费米理想气体的压强相对经典气体的偏差及原因。
+\item 比较爱因斯坦与德拜固体热容理论的处理方法。
 \end{enumerate}
 \begin{solution}
-令逸度 $z=\ee^{\beta\mu}$。每个能级的平均粒子数为
-\[\bar n_s^{\rm B}=\frac{\omega_s}{z^{-1}\ee^{\beta\epsilon_s}-1},\qquad \bar n_s^{\rm F}=\frac{\omega_s}{z^{-1}\ee^{\beta\epsilon_s}+1}.\]
-巨配分函数分别为
-\[\Xi_{\rm B}=\prod_s(1-z\ee^{-\beta\epsilon_s})^{-\omega_s},\qquad \Xi_{\rm F}=\prod_s(1+z\ee^{-\beta\epsilon_s})^{\omega_s}.\]
-BEC 是大量玻色子宏观占据最低单粒子态；普通水蒸气液化由分子相互作用驱动，不是 BEC。弱简并时交换效应使 $p_{\rm B}<p_{\rm MB}<p_{\rm F}$。Einstein 模型把晶格振动视为同频独立振子；Debye 模型把晶体视为弹性连续介质，引入声子线性色散及截止频率，正确给出低温 $C_V\propto T^3$。
+\begin{enumerate}
+\item 令 $z=\ee^{\beta\mu}$、$x_s=z\ee^{-\beta\epsilon_s}$。
+单态求和分别为 $\sum_{n\ge0}x_s^n=(1-x_s)^{-1}$ 和 $1+x_s$；简并态独立，故
+\[
+\Xi_B=\prod_s(1-x_s)^{-\omega_s},\qquad
+\Xi_{\mathrm{F}}=\prod_s(1+x_s)^{\omega_s}.
+\]
+令 $\bar n_s$ 为能级 $s$ 的总平均占据数，由 $\bar n_s=-\beta^{-1}\partial_{\epsilon_s}\ln\Xi$，
+\[
+\boxed{\bar n_s^B=\frac{\omega_s}{\ee^{\beta(\epsilon_s-\mu)}-1}},\qquad
+\boxed{\bar n_s^F=\frac{\omega_s}{\ee^{\beta(\epsilon_s-\mu)}+1}}.
+\]
+玻色情形要求 $x_s<1$，凝聚极限需把基态单独处理。
+\item 玻色--爱因斯坦凝聚指热力学极限下某个单粒子态的占据数与总粒子数同阶。水蒸气液化是分子相互作用导致的气液相变，本身不意味着单粒子态的宏观占据。
+\item 令 $n=N/V$、$\lambda_T=h/\sqrt{2\pi m\kB T}$，$m$ 为粒子质量，$g$ 为内部简并度。在弱简并区 $y=n\lambda_T^3/g\ll1$，
+\[
+\frac{p}{n\kB T}=1\mp\frac{y}{2^{5/2}}+O(y^2),
+\]
+上、下号分别对应玻色、费米气体。玻色交换聚束和费米泡利阻塞分别给出负、正修正，故 $p_B<p_{\mathrm{MB}}<p_{\mathrm{F}}$。
+\item 爱因斯坦模型取 $3N$ 个同频振子，低温热容按指数衰减；德拜模型保留
+$\omega=c_sk$ 的声学谱，其中 $\omega,k,c_s$ 依次为角频率、波数和声速，$N$ 为原子数；用总模数 $3N$ 确定截止频率 $\omega_{\mathrm{D}}$，并记 $\Theta_{\mathrm{D}}=\hbar\omega_{\mathrm{D}}/\kB$。三维低频态密度正比于 $\omega^2$，因而
+\[
+C_V\simeq\frac{12\pi^4}{5}N\kB (T/\Theta_{\mathrm{D}})^3,\qquad T\ll\Theta_{\mathrm{D}}.
+\]
+两模型在经典高温极限均给出 $3N\kB$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-均匀电场 $E$ 沿 $z$ 轴，经典刚性双原子分子具有偶极矩 $d$、转动惯量 $I$。单分子哈密顿量
-\[h=\frac{\bm p^2}{2m}+\frac{1}{2I}\left(p_\theta^2+\frac{p_\phi^2}{\sin^2\theta}\right)-dE\cos\theta.\]
-求正则配分函数、内能和 $C_V$，并讨论高低温极限。
+温度为 $T>0$。
+体积 $V$ 中有 $N$ 个相同的经典刚性异核双原子分子（分子轴有方向，交换两端不是同一构型），质量为 $m$、永久偶极矩为 $d>0$、转动惯量为 $I$。分子间相互作用可忽略，沿 $z$ 轴的均匀电场为 $E>0$。偶极矩 $d$ 的单位为 $\mathrm{C\,m}$，$E$ 的单位为 $\mathrm{V/m}$。$\mathbf{p}\in\mathbb{R}^3$ 为质心动量；$\theta\in[0,\pi]$、$\phi\in[0,2\pi)$ 为分子轴的极角和方位角，$p_\theta,p_\phi\in\mathbb{R}$ 为其共轭角动量。单分子哈密顿量
+\[\mathcal{H}_1=\frac{\mathbf{p}^2}{2m}+\frac{1}{2I}\left(p_\theta^2+\frac{p_\phi^2}{\sin^2\theta}\right)-dE\cos\theta.\]
+\begin{enumerate}
+\item 求正则配分函数。
+\item 求内能与固定外电场下的定容热容 \(C_{V,E}\)。
+\item 讨论弱定向与强定向的经典温区，并说明后者的有效范围。
+\end{enumerate}
 \begin{solution}
-记 $x=dE/(k_BT)$、$\lambda_T=h/\sqrt{2\pi mk_BT}$。单粒子平动部分为 $V/\lambda_T^3$。转动相空间积分为
+记 $\beta=1/(\kB T)$。
+记 $x=dE/(\kB T)$、$\lambda_T=h/\sqrt{2\pi m\kB T}$。\begin{enumerate}
+\item 单粒子平动部分为 $V/\lambda_T^3$。转动相空间积分为
 \begin{align*}
-q_{\rm rot}&=\frac1{h^2}\int\dd{p_\theta}\dd{p_\phi}\dd{\theta}\dd{\phi}\,
+q_{\mathrm{rot}}&=\frac{1}{h^2}\int\dd{p_\theta}\dd{p_\phi}\dd{\theta}\dd{\phi}\,
 \exp\left[-\beta\frac{p_\theta^2+p_\phi^2/\sin^2\theta}{2I}+x\cos\theta\right]\\
-&=\boxed{\frac{8\pi^2Ik_BT}{h^2}\frac{\sinh x}{x}}.
+&=\frac{2\pi I\kB T}{h^2}\int_0^{2\pi}\dd\phi\int_0^\pi
+\sin\theta\,\ee^{x\cos\theta}\dd\theta\\
+&=\boxed{\frac{8\pi^2I\kB T}{h^2}\frac{\sinh x}{x}}.
 \end{align*}
 故
-\[\boxed{Z_N=\frac1{N!}\left[\frac{V}{\lambda_T^3}\frac{8\pi^2Ik_BT}{h^2}\frac{\sinh x}{x}\right]^N}.\]
-定义 Langevin 函数 $L(x)=\coth x-1/x$，
-\[\boxed{U=N\left[\frac52k_BT-dE\,L(x)\right]}.\]
-因此
-\[\boxed{C_V=Nk_B\left[\frac72-x^2\operatorname{csch}^2x\right]}.\]
-高温 $x\ll1$：$U\simeq N[\tfrac52k_BT-(dE)^2/(3k_BT)]$，$C_V\to(5/2)Nk_B$；低温强定向 $x\gg1$：$U\simeq N[(7/2)k_BT-dE]$，$C_V\to(7/2)Nk_B$。后者是经典强场极限；真正量子极低温还会出现转动冻结。
+\[\boxed{Z_N=\frac{1}{N!}\left[\frac{V}{\lambda_T^3}\frac{8\pi^2I\kB T}{h^2}\frac{\sinh x}{x}\right]^N}.\]
+\item 定义朗之万函数 $L(x)=\coth x-1/x$，
+\[\boxed{U=N\left[\frac{5}{2}\kB T-dE\,L(x)\right]}.
+\]
+由 $U=-\partial_\beta\ln Z_N$，平动和转动动能贡献 $5N\kB T/2$，场耦合贡献 $-NdE L(x)$。固定 $E$ 时，$\dd x/\dd T=-x/T$、$L'(x)=x^{-2}-\sinh^{-2}x$，故
+\[\boxed{C_{V,E}=N\kB \left[\frac{7}{2}-\frac{x^2}{\sinh^2x}\right]}.\]
+\item 平动的经典条件是 $N\lambda_T^3/V\ll1$；除这一条件外，无场转动的经典条件为 $\kB T\gg\hbar^2/(2I)$。在满足这一条件的弱定向区 $x\ll1$，$U\simeq N[\tfrac{5}{2}\kB T-(dE)^2/(3\kB T)]$，$C_V\to(5/2)N\kB$；强定向 $x\gg1$：$U\simeq N[(7/2)\kB T-dE]$，$C_V\to(7/2)N\kB$。后者要求定向势能大于热能，同时小振动的量子能隙仍远小于热能，即 $\hbar\sqrt{dE/I}\ll \kB T\ll dE$（取 $dE>0$）。因此它是经典强定向窗口，不能作为固定场下 $T\to0$ 的量子热容极限。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-三维无简并粒子满足 $\epsilon(k)=A|k|^\gamma$，$0<\gamma<3$。
+体积 $V$ 的三维周期盒中，无内部简并的理想玻色粒子满足 $\epsilon(k)=Ak^\gamma$，$k=|\mathbf{k}|$ 为波数，$A>0$ 的单位为 $\mathrm{J}\,\mathrm{m}^{\gamma}$，$0<\gamma<3$。温度 $T>0$，取热力学极限；$\beta=(\kB T)^{-1}$。
 \begin{enumerate}
-\item 求能态密度。
-\item 按“光子气体”即 $\mu=0$ 处理，求 $p,S$。
-\item 若粒子数守恒，求 BEC 临界温度。
+\item 求态密度 $D(\epsilon)$，即 $D(\epsilon)\dd\epsilon$ 为相应能量区间的态数。
+\item 若粒子数不守恒、化学势 $\mu=0$，固定静态零模而统计 $k>0$ 的动力学模，求压强 $p$、熵 $S$。
+\item 若粒子数 $N$ 守恒、数密度 $n=N/V$，求凝聚临界温度 $T_c$。
 \end{enumerate}
 \begin{solution}
-令 $s=3/\gamma$。由 $\mathcal N=Vk^3/(6\pi^2)$，
+下文 $\Gamma(s)=\int_0^\infty x^{s-1}\ee^{-x}\dd x$（$s>0$），$\zeta(s)=\sum_{j=1}^\infty j^{-s}$（$s>1$）分别为伽马函数和黎曼泽塔函数。
+\begin{enumerate}
+\item 令 $s=3/\gamma$。由 $\mathcal{N}=Vk^3/(6\pi^2)$，
 \[\boxed{D(\epsilon)=\frac{V}{2\pi^2\gamma}A^{-3/\gamma}\epsilon^{3/\gamma-1}}.\]
-记 $C=V(2\pi^2\gamma)^{-1}A^{-s}$。$\mu=0$ 时
-\[U=C\Gamma(s+1)\zeta(s+1)(k_BT)^{s+1}.\]
-幂律色散的维里关系为 $pV=(\gamma/3)U=U/s$，故
+\item 记 $C=V(2\pi^2\gamma)^{-1}A^{-s}$。展开 $(\ee^x-1)^{-1}=\sum_{\ell\ge1}\ee^{-\ell x}$，逐项令 $y=\ell x$，得到
+\[
+\int_0^\infty\frac{x^{a-1}\dd x}{\ee^x-1}
+=\Gamma(a)\sum_{\ell\ge1}\ell^{-a}=\Gamma(a)\zeta(a),\quad a>1.
+\]
+$\mu=0$ 时把 $x=\beta\epsilon$ 代入 $U=\int_0^\infty\epsilon D(\epsilon)/(\ee^{\beta\epsilon}-1)\dd\epsilon$，有
+\[U=C\Gamma(s+1)\zeta(s+1)(\kB T)^{s+1}.\]
+以 $\mathbf{p}=\hbar\mathbf{k}$ 为动量、$\mathbf{v}=\nabla_p\epsilon$ 为群速度。各向同性使法向动量流为 $\langle\mathbf{p}\cdot\mathbf{v}\rangle/3$；由于 $\mathbf{p}\cdot\mathbf{v}=\gamma\epsilon$，得到 $pV=(\gamma/3)U=U/s$，故
 \[\boxed{p=\frac{\gamma}{3}\frac{U}{V}},\qquad \boxed{S=\frac{U+pV}{T}=\left(1+\frac{\gamma}{3}\right)\frac{U}{T}}.\]
-BEC 临界点
-\[n=\frac{1}{2\pi^2\gamma}A^{-s}\Gamma(s)\zeta(s)(k_BT_c)^s,\]
+熵式还用了广延关系 $TS=U+pV-\mu N$，此处 $\mu=0$。\item 在 $\mu\uparrow0$ 时，激发态密度饱和；$s>1$ 保证低能粒子数积分收敛。凝聚临界点
+\[n=\frac{1}{2\pi^2\gamma}A^{-s}\Gamma(s)\zeta(s)(\kB T_c)^s,\]
 因此
-\[\boxed{T_c=\frac{A}{k_B}\left[\frac{2\pi^2\gamma n}{\Gamma(3/\gamma)\zeta(3/\gamma)}\right]^{\gamma/3}}.\]
+\[\boxed{T_c=\frac{A}{\kB}\left[\frac{2\pi^2\gamma n}{\Gamma(3/\gamma)\zeta(3/\gamma)}\right]^{\gamma/3}}.\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-三维极端相对论费米气满足 $\epsilon=pc$，总简并度为 $g$。求能态密度、零温费米能，并给出低温下化学势、能量和 $C_V$ 的最低阶温度修正。
+取周期边界及热力学极限，$\mathbf{p}$ 为三维动量、$p=|\mathbf{p}|$，$c$ 为速度常数，$n=N/V$ 为数密度；只计正能粒子，不计反粒子和真空能。$\mu$ 为化学势。
+温度为 $T>0$。
+三维极端相对论费米气满足 $\epsilon=pc$，固定粒子数为 $N$、体积为 $V$、总简并度为 $g$。\begin{enumerate}
+\item 求能态密度与零温费米能。
+\item 在固定 \(N,V\) 下，求低温化学势和内能的最低阶温度修正。
+\item 求低温定容热容。
+\end{enumerate}
 \begin{solution}
-\[\boxed{D(\epsilon)=\frac{gV}{2\pi^2\hbar^3c^3}\epsilon^2}.\]
-零温时
-\[n=\frac{g}{6\pi^2\hbar^3c^3}\epsilon_F^3,\qquad \boxed{\epsilon_F=\hbar c\left(\frac{6\pi^2n}{g}\right)^{1/3}}.\]
-Sommerfeld 展开并保持 $N$ 不变，
-\[\boxed{\mu(T)=\epsilon_F\left[1-\frac{\pi^2}{3}\left(\frac{k_BT}{\epsilon_F}\right)^2+O(T^4)\right]}.\]
-能量为
-\[\boxed{\frac{U}{N}=\frac34\epsilon_F\left[1+\frac{2\pi^2}{3}\left(\frac{k_BT}{\epsilon_F}\right)^2+O(T^4)\right]},\]
-于是
-\[\boxed{C_V=\pi^2Nk_B\frac{k_BT}{\epsilon_F}+O(T^3)}.\]
+\begin{enumerate}
+\item 动量球计数给出
+\[
+\mathcal{N}(\epsilon)=\frac{gV\epsilon^3}{6\pi^2\hbar^3c^3},\qquad
+D(\epsilon)=C\epsilon^2,\qquad C=\frac{gV}{2\pi^2\hbar^3c^3}.
+\]
+由 $N=C\epsilon_{\mathrm{F}}^3/3$，
+\[
+\boxed{\epsilon_{\mathrm{F}}=\hbar c\left(\frac{6\pi^2n}{g}\right)^{1/3}}.
+\]
+\item 令 $\tau=\kB T$、$t=\tau/\epsilon_{\mathrm{F}}\ll1$。索末菲展开为
+\[
+\int_0^\infty\frac{\varphi(\epsilon)\dd\epsilon}{\ee^{(\epsilon-\mu)/\tau}+1}
+=\int_0^\mu\varphi(\epsilon)\dd\epsilon+
+\frac{\pi^2\tau^2}{6}\varphi'(\mu)+O(\tau^4).
+\]
+取 $\varphi=C\epsilon^2$，定粒子数条件给出
+\[
+N=C\left(\frac{\mu^3}{3}+\frac{\pi^2\tau^2\mu}{3}\right)+O\!\left(C\epsilon_{\mathrm{F}}^3\ee^{-\mu/\tau}\right)
+=\frac{C\epsilon_{\mathrm{F}}^3}{3},
+\qquad
+\boxed{\mu=\epsilon_{\mathrm{F}}\left[1-\frac{\pi^2}{3}t^2+O(t^4)\right]}.
+\]
+取 $\varphi=C\epsilon^3$，再代入定粒子数下的 $\mu(T)$，
+\[
+U=C\left(\frac{\mu^4}{4}+\frac{\pi^2\tau^2\mu^2}{2}\right)+O(C\tau^4),
+\qquad
+\boxed{\frac{U}{N}=\frac{3}{4}\epsilon_{\mathrm{F}}\left[1+\frac{2\pi^2}{3}t^2+O(t^4)\right]}.
+\]
+\item 在固定 $N,V$ 下对上式求导，
+\[
+\boxed{C_V=N\kB \left[\pi^2t+O(t^3)\right]}.
+\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
+
 \begin{question}
-\[u(r)=\begin{cases}\infty,&r\le a,\\-\varepsilon,&a<r<R,\\0,&r\ge R.\end{cases}\]
-求 Mayer 函数、$B_2(T)$、一阶维里状态方程、使 $B_2=0$ 的 Boyle 温度 $T_0$，并判断 $T$ 高低时的等效吸引/排斥。
+三维经典气体的粒子数为 $N$、体积为 $V$、数密度为 $n=N/V$、温度为 $T>0$。两体中心势为
+\[u(r)=\begin{cases}\infty,&r\le a,\\-\varepsilon,&a<r<R,\\0,&r\ge R,\end{cases}\]
+其中 $r$ 为粒子间距、$R>a>0$ 为长度、$\varepsilon>0$ 为阱深。$\beta=(\kB T)^{-1}$。取足够低密度，使活动度和密度展开均收敛。
+\begin{enumerate}
+\item 求迈耶函数及第二维里系数 $B_2(T)$。
+\item 求压强 $P$ 至 $n^2$ 阶的状态方程。
+\item 求使 $B_2(T_0)=0$ 的波义耳温度 $T_0$，判断温度高于、低于它时的等效吸引或排斥。
+\end{enumerate}
 \begin{solution}
-\[f(r)=\ee^{-\beta u(r)}-1=\begin{cases}-1,&r\le a,\\\ee^{\beta\varepsilon}-1,&a<r<R,\\0,&r\ge R.\end{cases}\]
-因此
-\[\boxed{B_2=\frac{2\pi}{3}\left[a^3-(R^3-a^3)(\ee^{\beta\varepsilon}-1)\right]},\]
-\[\boxed{P=nk_BT(1+B_2n+\cdots)}.\]
-令 $B_2(T_0)=0$，
-\[\ee^{\varepsilon/k_BT_0}=\frac{R^3}{R^3-a^3},\]
-故
-\[\boxed{T_0=\frac{\varepsilon}{k_B\ln[R^3/(R^3-a^3)]}}.\]
-$T>T_0$ 时 $B_2>0$，排斥效应占优；$T<T_0$ 时 $B_2<0$，吸引效应占优。
+记 $A_f=\int|\ee^{-\beta u(r)}-1|\dd^3r$。
+\begin{enumerate}
+\item 迈耶函数为
+\[
+f(r)=\begin{cases}
+-1,&r\le a,\\
+\ee^{\beta\varepsilon}-1,&a<r<R,\\
+0,&r\ge R.
+\end{cases}
+\]
+由 $B_2=-2\pi\int_0^\infty f(r)r^2\dd r$，
+\[
+\boxed{B_2(T)=\frac{2\pi}{3}\left[a^3-(R^3-a^3)(\ee^{\beta\varepsilon}-1)\right]}.
+\]
+\item 截断到第二维里项，
+\[
+\boxed{P=n\kB T\left[1+B_2(T)n+O((nA_f)^2)\right]}.
+\]
+\item $B_2(T_0)=0$ 给出 $\ee^{\varepsilon/(\kB T_0)}=R^3/(R^3-a^3)$，因此
+\[
+\boxed{T_0=\frac{\varepsilon}{\kB \ln[R^3/(R^3-a^3)]}}.
+\]
+$T>T_0$ 时 $B_2>0$，低密度下排斥效应占优；$T<T_0$ 时 $B_2<0$，吸引效应占优。
+\end{enumerate}
 \end{solution}
 \end{question}

@@ -1,142 +1,93 @@
 \heading{实验物理中的统计方法-yzw-模拟题5-期末}
 
-\begin{question}[判断题]
-设 $X_1,\ldots,X_n$ 是来自均值为 $\mu$、方差为 $\sigma^2$ 的任意总体的简单随机样本。令
+\begin{question}
+设 $X_1,\ldots,X_n$ 是来自均值为 $\mu$、方差为 $\sigma^2$ 的任意总体的简单随机样本，其中 $n\ge2$、$0<\sigma^2<\infty$。记 $\bar X=n^{-1}\sum_{i=1}^nX_i$。令
 \[
 T=\frac{\sqrt n(\bar X-\mu)}{S},\qquad
-S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2.
+S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2.
 \]
 则对任意有限方差总体，$T$ 都精确服从自由度为 $n-1$ 的 $t$ 分布。
+判断上述陈述是否正确，并说明理由。
 \begin{solution}
-命题错误。$T\sim t(n-1)$ 的精确结论依赖于总体正态性；若只假定有限方差，一般只能在较弱条件下由中心极限定理得到近似正态结论，不能得到精确 $t$ 分布。
-\anstext{错误}
+错误。例如取 $X_i$ 独立服从 $\operatorname{Bernoulli}(1/2)$，总体方差为 $1/4$，但所有样本相同的概率为 $2^{1-n}>0$；在该事件上 $S=0$，题给比值甚至没有有限定义，因而不可能精确服从连续的 $t$ 分布。
+正态总体下，标准化均值与独立的残差平方和才给出所述精确 $t_{n-1}$ 枢轴。
 \end{solution}
 \end{question}
 
-\begin{question}[判断题]
-若估计量 $\hat\theta$ 是无偏估计，且对所有参数值均达到 Cram\'er--Rao 下界，则它是有效估计量；但最大似然估计量不一定在有限样本下无偏。
+\begin{question}
+在克拉默—拉奥正则条件下，若估计量 $\hat\theta$ 是无偏估计，且对所有参数值均达到克拉默—拉奥下界，则它是有效估计量；但最大似然估计量不一定在有限样本下无偏。
+判断上述陈述是否正确，并说明理由。
 \begin{solution}
-第一句是有效估计量的常见定义之一。第二句也正确，例如正态总体方差的 MLE 为
-\[
-\hat\sigma^2_{\rm MLE}=\frac1n\sum_{i=1}^n(X_i-\bar X)^2,
-\]
-其期望为 $(n-1)\sigma^2/n$，有限样本下有偏。
-\anstext{正确}
+正确。在克拉默—拉奥正则条件下，无偏且达到下界即为有效估计。极大似然估计未必有限样本无偏，例如正态总体均值未知时，\(\hat\sigma^2=n^{-1}\sum_i(X_i-\bar X)^2\) 的期望为 \((n-1)\sigma^2/n\)。
 \end{solution}
 \end{question}
 
-\begin{question}[填空题]
-设 $\hat\theta_1,\ldots,\hat\theta_m$ 是同一参数 $\theta$ 的无偏估计量，记
+\begin{question}
+设 $m\ge1$ 为整数，$\hat\theta_1,\ldots,\hat\theta_m$ 是同一参数 $\theta$ 的无偏估计量，记
 \[
-\hat{\boldsymbol\theta}=(\hat\theta_1,\ldots,\hat\theta_m)^T,
+\hat{\boldsymbol{\theta}}=(\hat\theta_1,\ldots,\hat\theta_m)^{\mathsf T},
 \qquad
-V=\cov(\hat{\boldsymbol\theta})
+V=\Cov(\hat{\boldsymbol{\theta}})
 \]
-且 $V$ 正定。在线性无偏估计量 $\tilde\theta=\sum_{i=1}^m w_i\hat\theta_i$、$\sum_iw_i=1$ 中，方差最小的权重为
+其中 $V\in\mathbb{R}^{m\times m}$ 为正定协方差矩阵。在线性无偏估计量 $\tilde\theta=\sum_{i=1}^m w_i\hat\theta_i$、$\sum_iw_i=1$ 中，方差最小的权重为
 \[
-\boldsymbol w=\blank[5.5cm],\qquad
-\Var(\tilde\theta)=\blank[5.5cm].
+\mathbf{w}=\blank,\qquad
+\Var(\tilde\theta)=\blank.
 \]
 \begin{solution}
-用拉格朗日乘子最小化 $\boldsymbol w^TV\boldsymbol w$，约束为 $\mathbf1^T\boldsymbol w=1$。令
+记 $\mathbf{1}=(1,\ldots,1)^{\mathsf T}\in\mathbb{R}^m$、$\mathbf{w}=(w_1,\ldots,w_m)^{\mathsf T}$。
+以 $\lambda$ 为拉格朗日乘子，最小化 $\mathbf{w}^{\mathsf T}V\mathbf{w}$ 并施加 $\mathbf{1}^{\mathsf T}\mathbf{w}=1$，得到
+$2V\mathbf{w}=\lambda\mathbf{1}$。用约束确定比例系数，故
 \[
-2V\boldsymbol w-\lambda\mathbf1=0,
+ \mathbf{w}=\frac{V^{-1}\mathbf{1}}{\mathbf{1}^{\mathsf T}V^{-1}\mathbf{1}},\qquad
+ \Var(\tilde\theta)=\mathbf{w}^{\mathsf T}V\mathbf{w}=
+ \frac{1}{\mathbf{1}^{\mathsf T}V^{-1}\mathbf{1}}.
 \]
-可得 $\boldsymbol w\propto V^{-1}\mathbf1$。归一化后
-\[
-\boldsymbol w=\frac{V^{-1}\mathbf1}{\mathbf1^TV^{-1}\mathbf1}.
-\]
-因此
-\[
-\Var(\tilde\theta)=\boldsymbol w^TV\boldsymbol w
-=\frac1{\mathbf1^TV^{-1}\mathbf1}.
-\]
-
+$V$ 正定保证目标严格凸，所求权重是唯一最小点。
 \end{solution}
 \end{question}
 
 \begin{question}
-某暗物质实验的零假设为"只有本底"，本底期望为 $b=4.2$ 个事件。若观测到 $n_{\rm obs}=9$ 个事件，采用右尾检验，求局部 $p$ 值，并给出等效的单边高斯显著性 $Z$。
+某暗物质实验在预先指定的信号区及固定观测窗口内进行计数，零假设为“只有本底”，本底计数服从均值为 $b=4.2$ 的泊松分布，且该均值已知。若观测到总计数 $n_{\mathrm{obs}}=9$，采用右尾检验，求局部 $p$ 值，并给出等效的单边高斯显著性 $Z$。
 \begin{solution}
-在零假设下 $N\sim\Pois(4.2)$，右尾 $p$ 值为
-\[
-p=P(N\ge 9\mid b=4.2)
-=1-\sum_{n=0}^{8}\frac{4.2^n\ee^{-4.2}}{n!}.
-\]
-数值上
-\[
-p\approx 2.793\times10^{-2}.
-\]
-等效单边高斯显著性定义为 $p=1-\Phi(Z)$，故
-\[
-Z=\Phi^{-1}(1-p)\approx 1.91.
-\]
-\ansmath{p\approx 0.0279,\\ Z\approx1.91}
+零假设下 \(N\sim\Pois(4.2)\)，故右尾概率为 \(p=1-\ee^{-4.2}\sum_{n=0}^8 4.2^n/n!=0.0279322\)。记 $\Phi$ 为标准正态累积分布函数。由 \(1-\Phi(Z)=p\)，得单边高斯显著性 \(Z=1.91209\)。
 \end{solution}
 \end{question}
 
 \begin{question}
-某稀有衰变实验观测到 $n_{\rm obs}=1$ 个候选事件，已知本底期望为 $b=0.8$，且本底不确定度忽略。用经典单边构造求信号期望 $s$ 的 $95\%$ 置信上限，即令
+某稀有衰变实验的计数服从均值为 $s+b$ 的泊松分布。在固定观测窗口内观测到总计数 $n_{\mathrm{obs}}=1$，已知本底期望为 $b=0.8$，且本底不确定度忽略。用经典单边构造求非负信号期望 $s$ 的 $95\%$ 置信上限，即令
 \[
-P(N\le n_{\rm obs}\mid s_{\rm up}+b)=0.05.
+P(N\le n_{\mathrm{obs}}\mid s_{\mathrm{up}}+b)=0.05.
 \]
-求 $s_{\rm up}$。
+求 $s_{\mathrm{up}}$。
 \begin{solution}
-令 $\mu=s_{\rm up}+b$。因为 $n_{\rm obs}=1$，有
-\[
-P(N\le1\mid\mu)=\ee^{-\mu}(1+\mu)=0.05.
-\]
-数值求解得
-\[
-\mu\approx4.7439.
-\]
-因此
-\[
-s_{\rm up}=\mu-b\approx4.7439-0.8=3.9439.
-\]
-\ansmath{s_{\rm up}\approx3.94}
+令 \(\mu=s_{\mathrm{up}}+0.8\)，上限方程为 \(\ee^{-\mu}(1+\mu)=0.05\)。左边在 \(\mu>0\) 上严格递减，唯一数值解为 \(\mu=4.74386\)，故 \(s_{\mathrm{up}}=3.94386\)。
 \end{solution}
 \end{question}
 
 \begin{question}
 设 $T_1,\ldots,T_n$ 为独立指数寿命测量，密度为
 \[
-f(t;\tau)=\frac1\tau\ee^{-t/\tau},\qquad t\ge0.
+f(t;\tau)=\frac{1}{\tau}\ee^{-t/\tau},\qquad t\ge0,\qquad\tau>0.
 \]
-已知观测到 $n=4$ 个事件，总衰变时间 $\sum_i t_i=1.80\,\mathrm{ps}$。写出 $\tau$ 的中心 $90\%$ 置信区间，答案可用卡方分位数表示。
+已知观测到 $n=4$ 个事件，总衰变时间 $\sum_i t_i=1.80\times10^{-12}\,\mathrm{s}$。写出 $\tau$ 的中心 $90\%$ 置信区间，答案可用卡方分位数表示。
 \begin{solution}
-若 $T_i\sim\Exp(\tau)$，则
+每个 $2T_i/\tau$ 的密度为 $\ee^{-y/2}/2$（$y>0$），即 $\chi^2_2$ 密度，独立相加得 $2\sum_iT_i/\tau\sim\chi^2_8$。
+将其夹在下侧5\%与95\%分位数之间，再对 $\tau$ 反解，中心90\%置信区间为
 \[
-\frac{2\sum_{i=1}^n T_i}{\tau}\sim\chi^2_{2n}.
-\]
-中心 $90\%$ 区间满足
-\[
-P\!\left(\chi^2_{0.05,2n}\le\frac{2S}{\tau}\le\chi^2_{0.95,2n}\right)=0.90,
-\qquad S=\sum_i t_i.
-\]
-解得
-\[
-\frac{2S}{\chi^2_{0.95,2n}}\le\tau\le
-\frac{2S}{\chi^2_{0.05,2n}}.
-\]
-代入 $n=4,S=1.80\,\mathrm{ps}$ 得
-\[
-\tau\in\left[
-\frac{3.60}{\chi^2_{0.95,8}},
-\frac{3.60}{\chi^2_{0.05,8}}
-\right]\mathrm{ps}.
-\]
-\ansmath{\tau\in\left[\dfrac{3.60}{\chi^2_{0.95,8}},\dfrac{3.60}{\chi^2_{0.05,8}}\right]\mathrm{ps}}
+\tau\in\left[\frac{3.60\times10^{-12}}{\chi^2_{8,0.95}},
+\frac{3.60\times10^{-12}}{\chi^2_{8,0.05}}\right]\mathrm{s}.
+\]分母分位数 \(\chi^2_{8,q}\) 满足 \(P(\chi^2_8\le\chi^2_{8,q})=q\)。
 \end{solution}
 \end{question}
 
 \begin{question}
-在加权直线拟合中，给定非随机的 $x_i$ 和相互独立的观测值
+在加权直线拟合中，给定非随机的 $x_i$、固定参考值 $x_0$ 和相互独立的观测值
 \[
-y_i\sim N\bigl(\alpha+\beta(x_i-x_0),\sigma_i^2\bigr),
+y_i\sim \N\bigl(\alpha+\beta(x_i-x_0),\sigma_i^2\bigr),
 \qquad i=1,\ldots,n,
 \]
-其中 $\sigma_i$ 已知但不相等。令 $u_i=x_i-x_0$，$w_i=1/\sigma_i^2$。求 $\alpha,\beta$ 的最大似然估计量。
+其中 $n\ge2$，各 $\sigma_i>0$ 已知但不相等。令 $u_i=x_i-x_0$，$w_i=1/\sigma_i^2$。求 $\alpha,\beta$ 的最大似然估计量。
 \begin{solution}
 最大化似然等价于最小化
 \[
@@ -156,41 +107,25 @@ S_0=\sum_iw_i,
 \begin{pmatrix}\hat\alpha\\\hat\beta\end{pmatrix}
 =\begin{pmatrix}Y_0\\Y_1\end{pmatrix}.
 \]
-令 $\Delta=S_0S_2-S_1^2$，则
+令 $\Delta=S_0S_2-S_1^2$。若 $x_i$ 不全相同，则 $\Delta>0$，且
 \[
 \hat\alpha=\frac{S_2Y_0-S_1Y_1}{\Delta},
 \qquad
 \hat\beta=\frac{S_0Y_1-S_1Y_0}{\Delta}.
-\]
-\ansmath{\hat\alpha=\dfrac{S_2Y_0-S_1Y_1}{S_0S_2-S_1^2},\qquad
-\hat\beta=\dfrac{S_0Y_1-S_1Y_0}{S_0S_2-S_1^2}}
+\]若全部 \(u_i=u_0\)，只能辨识 \(\alpha+\beta u_0=Y_0/S_0\)，满足此式的各组参数具有相同最大似然。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\ldots,X_n$ 是来自正态总体 $N(\mu,\sigma^2)$ 的样本。记
+设 $X_1,\ldots,X_n$ 是来自正态总体 $\N(\mu,\sigma^2)$ 的独立同分布样本，其中 $n\ge2$、$\sigma^2>0$，记样本均值 $\bar X=n^{-1}\sum_iX_i$。令
 \[
-S_n^2=\frac1n\sum_{i=1}^n(X_i-\bar X)^2,
+S_n^2=\frac{1}{n}\sum_{i=1}^n(X_i-\bar X)^2,
 \qquad
-S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2.
+S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2.
 \]
 求 $S_n^2$ 的偏差，并说明 $S^2$ 与 $S_n^2$ 哪一个是 $\sigma^2$ 的无偏估计。
 \begin{solution}
-基本恒等式给出
-\[
-\E\left[\sum_{i=1}^n(X_i-\bar X)^2\right]=(n-1)\sigma^2.
-\]
-因此
-\[
-\E(S_n^2)=\frac{n-1}{n}\sigma^2,
-\qquad
-\Bias(S_n^2)=\E(S_n^2)-\sigma^2=-\frac{\sigma^2}{n}.
-\]
-而
-\[
-\E(S^2)=\sigma^2.
-\]
-\ansmath{\Bias(S_n^2)=-\sigma^2/n,\qquad S^2\text{ 无偏}}
+由 \(\sum_i(X_i-\bar X)^2=\sum_i(X_i-\mu)^2-n(\bar X-\mu)^2\) 取期望，得到残差平方和期望为 \((n-1)\sigma^2\)。因此 \(\E[S_n^2]=(n-1)\sigma^2/n\)，偏差为 \(-\sigma^2/n\)；而 \(\E[S^2]=\sigma^2\)，故 \(S^2\) 无偏。
 \end{solution}
 \end{question}
 
@@ -198,9 +133,9 @@ S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2.
 在单个计数道中，检验
 \[
 H_0:s=0,
-\qquad H_1:s\ge0,
+\qquad H_1:s>0,
 \]
-已知本底为 $b$ 且无不确定度。对观测数 $n>b$，泊松似然为
+已知本底为 $b\ge0$ 且无不确定度。对观测数 $n>b$，泊松似然为
 \[
 L(s)=\frac{(s+b)^n\ee^{-(s+b)}}{n!}.
 \]
@@ -210,121 +145,96 @@ q_0=-2\ln\frac{L(s=0)}{L(\hat s)}
 \]
 并代入 $n=9,b=4.2$ 求近似显著性 $Z=\sqrt{q_0}$。
 \begin{solution}
-当 $n>b$ 时，非约束最大似然估计为
+对 \(b>0\)，\(\ell'(s)=n/(s+b)-1\)。因题设 \(n>b\)，约束 \(s\ge0\) 下的极大值为 \(\hat s=n-b\)。代入似然比得到
 \[
-\hat s=n-b.
+q_0=2\left[n\ln\frac{n}{b}-(n-b)\right].
 \]
-于是
-\[
-q_0=-2\left[\ln L(0)-\ln L(n-b)\right]
-=2\left[n\ln\frac n b-(n-b)\right].
-\]
-代入 $n=9,b=4.2$，得
-\[
-q_0=2\left[9\ln\frac9{4.2}-4.8\right]\approx4.119,
-\qquad
-Z\approx\sqrt{4.119}=2.03.
-\]
-\ansmath{q_0=2\left[n\ln\dfrac n b-(n-b)\right],\qquad Z\approx2.03}
+取 \(n=9,b=4.2\) 得 \(q_0=4.11852\)，单参数边界检验的大样本换算给出 \(Z=2.02941\)。若 \(b=0<n\)，零假设下观测概率为零，\(q_0=+\infty\)。
 \end{solution}
 \end{question}
 
 \begin{question}
-两个实验对同一物理量 $x$ 的测量结果为 $x_1,x_2$，协方差矩阵为
+两个实验对同一物理量 $x$ 的无偏测量结果为 $x_1,x_2$，记 $\mathbf{x}=(x_1,x_2)^{\mathsf T}$、$\mathbf{1}=(1,1)^{\mathsf T}$、$\mathbf{w}=(w_1,w_2)^{\mathsf T}$。协方差矩阵为
 \[
 V=\begin{pmatrix}
 \sigma_1^2&\rho\sigma_1\sigma_2\\
 \rho\sigma_1\sigma_2&\sigma_2^2
-\end{pmatrix},\qquad -1<\rho<1.
+\end{pmatrix},\qquad \sigma_1,\sigma_2>0,\quad -1<\rho<1.
 \]
 求广义最小二乘平均值 $\hat x=w_1x_1+w_2x_2$ 的权重和方差。
 \begin{solution}
-使用
+令 $c=\rho\sigma_1\sigma_2$、$w_2=1-w_1$，待最小化的方差为
 \[
-\hat x=\frac{\mathbf1^TV^{-1}\mathbf x}{\mathbf1^TV^{-1}\mathbf1},
-\qquad
-\V(\hat x)=\frac1{\mathbf1^TV^{-1}\mathbf1}.
+V(w_1)=\sigma_1^2w_1^2+\sigma_2^2(1-w_1)^2+2cw_1(1-w_1).
 \]
-直接代入二阶矩阵逆可得
+因 $D=\sigma_1^2+\sigma_2^2-2c=\Var(x_1-x_2)>0$，$V''=2D>0$。由 $V'=0$ 得
 \[
-w_1=\frac{\sigma_2^2-\rho\sigma_1\sigma_2}
-{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2},
-\qquad
-w_2=\frac{\sigma_1^2-\rho\sigma_1\sigma_2}
-{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}.
+w_1=\frac{\sigma_2^2-c}{D},\qquad
+w_2=\frac{\sigma_1^2-c}{D},\qquad
+\hat x=\frac{(\sigma_2^2-c)x_1+(\sigma_1^2-c)x_2}{D}.
 \]
-方差为
+代回方差，得
 \[
-\V(\hat x)=\frac{\sigma_1^2\sigma_2^2(1-\rho^2)}
-{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}.
+\Var(\hat x)=\frac{\sigma_1^2\sigma_2^2-c^2}{D}
+=\frac{\sigma_1^2\sigma_2^2(1-\rho^2)}{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}.
 \]
-\ansmath{w_1=\frac{\sigma_2^2-\rho\sigma_1\sigma_2}{D},\quad
-w_2=\frac{\sigma_1^2-\rho\sigma_1\sigma_2}{D},\quad
-\V(\hat x)=\frac{\sigma_1^2\sigma_2^2(1-\rho^2)}{D}}
-其中 $D=\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2$。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\ldots,X_n$ 独立同分布于指数分布 $f(x;\tau)=\tau^{-1}\ee^{-x/\tau}$。求 $\tau$ 的最大似然估计量、Fisher 信息 $I_n(\tau)$，并判断该估计量是否达到 Cram\'er--Rao 下界。
+设 $n\ge1$，$X_1,\ldots,X_n$ 独立同分布于指数分布 $f(x;\tau)=\tau^{-1}\ee^{-x/\tau}$（$x\ge0$，$\tau>0$）。求 $\tau$ 的最大似然估计量、费舍尔信息 $I_n(\tau)$，并判断该估计量是否达到 克拉默—拉奥下界。
 \begin{solution}
-对数似然为
+取与 $X_i$ 同单位的固定正参考值 $x_0$，记 $S=\sum_{i=1}^nX_i$。
+略去与参数无关的常数，对数似然及其导数为
 \[
-\ell(\tau)=-n\ln\tau-\frac1\tau\sum_iX_i.
+ \ell(\tau)=-n\ln(\tau/x_0)-S/\tau,
+ \qquad \ell'(\tau)=\frac{S-n\tau}{\tau^2}.
 \]
-令
+当 $S>0$ 时，导数在 $\hat\tau=\bar X=S/n$ 两侧由正变负，故这是唯一全局极大值。
+当 $S=0$ 时，似然在 $\tau\downarrow0$ 时无界；该事件在连续模型下概率为零。
+单个观测的费舍尔信息为
 \[
-\ell'(\tau)=-\frac n\tau+\frac{\sum_iX_i}{\tau^2}=0,
+ I_1(\tau)=\E\left[\left(-\frac{1}{\tau}+\frac{X}{\tau^2}\right)^2\right]
+ =\frac{1}{\tau^2},\qquad I_n(\tau)=\frac{n}{\tau^2}.
 \]
-得
-\[
-\hat\tau=\bar X.
-\]
-单个观测的 Fisher 信息为
-\[
-I_1(\tau)=\E\left[\left(-\frac1\tau+\frac X{\tau^2}\right)^2\right]=\frac1{\tau^2},
-\]
-故 $I_n(\tau)=n/\tau^2$，CRLB 为 $\tau^2/n$。又
-\[
-\V(\bar X)=\frac{\tau^2}{n},
-\]
-且 $\bar X$ 无偏，所以达到 CRLB。
-\ansmath{\hat\tau=\bar X,\qquad I_n(\tau)=\frac n{\tau^2},\qquad \bar X\text{ 达到 CRLB}}
+这里使用 $\E X=\tau$、$\Var X=\tau^2$。由独立性，$\E\bar X=\tau$、
+$\Var(\bar X)=\tau^2/n$，等于正则模型的克拉默—拉奥下界 $1/I_n(\tau)$。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $\hat\theta$ 满足
+设 $V>0$，估计量 $\hat\theta$ 满足
 \[
-\sqrt n(\hat\theta-\theta)\xrightarrow{d}N(0,V).
+\sqrt n(\hat\theta-\theta)\xrightarrow{d}\N(0,V).
 \]
-用 Delta 方法给出 $g(\theta)=\theta^2$ 的估计量 $g(\hat\theta)$ 的渐近分布。若 $\theta=0$，一阶 Delta 方法是否仍给出非退化正态近似？
+用德尔塔方法给出 $g(\theta)=\theta^2$ 的估计量 $g(\hat\theta)$ 的渐近分布。若 $\theta=0$，一阶德尔塔方法是否仍给出非退化正态近似？
 \begin{solution}
-当 $g'(\theta)=2\theta$ 时，一阶 Delta 方法给出
+直接展开平方，
+\[
+\sqrt n(\hat\theta^2-\theta^2)
+=2\theta\sqrt n(\hat\theta-\theta)
++\frac{[\sqrt n(\hat\theta-\theta)]^2}{\sqrt n}.
+\]
+已知第一个缩放误差收敛到有限正态变量，故其平方在概率意义下有界，末项依概率趋于零。因此
 \[
 \sqrt n\{g(\hat\theta)-g(\theta)\}
-\xrightarrow{d}N\bigl(0,4\theta^2V\bigr).
+\xrightarrow{d}\N\bigl(0,4\theta^2V\bigr).
 \]
-若 $\theta=0$，一阶导数为零，上式方差退化为 $0$，不能给出非退化正态近似。此时需使用二阶展开：若 $\sqrt n\hat\theta\Rightarrow N(0,V)$，则
+若 $\theta=0$，一阶导数为零，上式方差退化为 $0$，不能给出非退化正态近似。此时需使用二阶展开：若 $\sqrt n\hat\theta\Rightarrow \N(0,V)$，则
 \[
 n\hat\theta^2\Rightarrow V\chi_1^2.
 \]
-\ansmath{\sqrt n(\hat\theta^2-\theta^2)\Rightarrow N(0,4\theta^2V);\quad \theta=0\text{ 时一阶方法退化}}
 \end{solution}
 \end{question}
 
 \begin{question}
-一次拟合有 $k=6$ 个独立计数区间，模型中用极大似然估计了两个连续参数。若最小 Pearson 卡方量为 $\chi^2_{\min}=7.4$，近似求拟合优度检验的自由度和 $p$ 值表达式。
+一次拟合有 $k=6$ 个独立泊松计数区间，各箱期望计数足够大。模型共含两个可辨识的连续参数，真值为正则内部点，均用最大似然估计。若在最大似然拟合值处的 皮尔逊卡方量为 $\chi^2_{\min}=7.4$，近似求拟合优度检验的自由度和 $p$ 值表达式。
 \begin{solution}
-拟合优度的近似自由度为
+计数标准化后，大计数极限给出六维标准正态向量。线性化的拟合从中去掉参数切向空间的两个独立方向；剩余四个正交正态分量的平方和近似为 $\chi^2_4$。故自由度 $\nu=6-2=4$，
 \[
-\nu=k-1-m=6-1-2=3,
+ p=P(\chi^2_4\ge7.4)=\ee^{-7.4/2}(1+7.4/2)\approx0.116201.
 \]
-其中 $k-1$ 来自总数约束，$m=2$ 为拟合参数个数。因此
-\[
-p=P(\chi^2_3\ge 7.4)=1-F_{\chi^2_3}(7.4).
-\]
-\ansmath{\nu=3,\\ p=1-F_{\chi^2_3}(7.4)}
+尾概率由积分 $\chi^2_4$ 密度 $x\ee^{-x/2}/4$ 得到。
 \end{solution}
 \end{question}
 
@@ -336,77 +246,115 @@ p=P(\chi^2_3\ge 7.4)=1-F_{\chi^2_3}(7.4).
 \rho\sigma_A\sigma_B&\sigma_B^2
 \end{pmatrix}.
 \]
-用误差传播公式给出比值 $R=A/B$ 在一阶近似下的方差。
+假设 $b\ne0$ 且 $\sigma_B\ll|b|$，用局部线性误差传播给出比值 $R=A/B$ 的一阶传播方差。
 \begin{solution}
-令 $g(A,B)=A/B$，则梯度为
+在 $(a,b)$ 处，$\nabla(A/B)=(1/b,-a/b^2)^{\mathsf T}$，故一阶传播方差为
 \[
-\nabla g=\left(\frac1b,-\frac a{b^2}\right)^T.
+\Var(R)\simeq\frac{\sigma_A^2}{b^2}
++\frac{a^2\sigma_B^2}{b^4}
+-\frac{2a\rho\sigma_A\sigma_B}{b^3}.
 \]
-一阶 Delta 方法给出
-\[
-\V(R)\approx
-\frac{\sigma_A^2}{b^2}+\frac{a^2\sigma_B^2}{b^4}
--2\frac{a}{b^3}\rho\sigma_A\sigma_B.
-\]
-也可写成
-\[
-\V(R)\approx R_0^2\left[
-\left(\frac{\sigma_A}{a}\right)^2+
-\left(\frac{\sigma_B}{b}\right)^2
--2\rho\frac{\sigma_A}{a}\frac{\sigma_B}{b}
-\right],
-\quad R_0=\frac ab.
-\]
-\ansmath{\V(A/B)\approx\frac{\sigma_A^2}{b^2}+\frac{a^2\sigma_B^2}{b^4}-2\frac{a\rho\sigma_A\sigma_B}{b^3}}
-\end{solution}
-\end{question}
-
-\begin{question}[判断题]
-在正则条件成立且参数真值位于参数空间内部时，似然比统计量 $-2\ln\lambda$ 在大样本下服从卡方分布。若被检验参数位于物理边界上，例如 $s\ge0$ 且检验 $s=0$，则仍总是服从普通的 $\chi^2_1$ 分布。
-\begin{solution}
-前半句是 Wilks 定理的典型结论；后半句错误。边界情形不满足 Wilks 定理的内部点条件，常出现混合分布，例如单个非负信号强度的边界检验中渐近分布常为 $\frac12\delta(0)+\frac12\chi^2_1$。
-\anstext{错误}
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\ldots,X_n\sim N(\mu,\sigma^2)$，$\mu,\sigma^2$ 均未知。已知样本均值为 $\bar x=10.0$，样本标准差为 $s=2.0$，样本量为 $n=16$。写出 $\mu$ 的 $95\%$ 等尾双侧置信区间表达式，并指出该区间长度是否依赖样本观测值。
+对两个嵌套模型，记 $\lambda=\sup_{H_0}L/\sup_{H_1\cup H_0}L$。在正则条件成立且参数真值位于参数空间内部时，似然比统计量 $-2\ln\lambda$ 在大样本下服从卡方分布。若被检验参数位于物理边界上，例如 $s\ge0$ 且检验 $s=0$，则仍总是服从普通的 $\chi^2_1$ 分布。
+判断上述陈述是否正确，并说明理由。
 \begin{solution}
-当 $\sigma$ 未知时使用 $t$ 分布：
+错误。参数位于内部且满足正则条件时，威尔克斯定理给出自由度等于两嵌套模型参数维数之差的渐近卡方分布。边界情形须另行分析；例如仅有一个非负强度、其余参数正则且有效信息为正时，令 $h\ge0$ 为按有效信息平方根缩放的参数偏移，$Z$ 为标准化得分。剖面对数似然的局部二次展开为
+$\ell(h)-\ell(0)=hZ-h^2/2+o_p(1)$，其中 $Z\Rightarrow \N(0,1)$。
+二次式在约束域的最大点为 $\hat h=\max(0,Z)$，所以似然比统计量的极限为
+$2[\hat hZ-\hat h^2/2]=[\max(0,Z)]^2$。当 $Z\le0$ 时统计量为零，当 $Z>0$ 时为 $Z^2$，因而得到 \(\tfrac{1}{2}\delta_0+\tfrac{1}{2}\chi^2_1\)，并非普通 \(\chi^2_1\)。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $X_1,\ldots,X_n$ 独立同分布于 $\N(\mu,\sigma^2)$，$\mu,\sigma^2$ 均未知。已知样本均值为 $\bar x=10.0$，无偏样本方差的平方根为 $s=2.0$，样本量为 $n=16$。写出 $\mu$ 的 $95\%$ 等尾双侧置信区间表达式，并指出该区间长度是否依赖样本观测值。
+\begin{solution}
+正态样本均值与无偏样本方差独立，标准化均值与残差平方和分别服从正态和卡方分布，故
 \[
 \frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}.
 \]
-故
+令 $t_{15,q}$ 为自由度 $15$ 的 $t$ 分布的下侧 $q$ 分位数。故
 \[
-\mu\in\left[\bar x-t_{0.975,15}\frac{s}{\sqrt n},
-\bar x+t_{0.975,15}\frac{s}{\sqrt n}\right]
-=\left[10.0-t_{0.975,15}\cdot0.5,
-10.0+t_{0.975,15}\cdot0.5\right].
+\mu\in\left[\bar x-t_{15,0.975}\frac{s}{\sqrt n},
+\bar x+t_{15,0.975}\frac{s}{\sqrt n}\right]
+=\left[10.0-t_{15,0.975}\cdot0.5,
+10.0+t_{15,0.975}\cdot0.5\right].
 \]
-区间长度为 $2t_{0.975,15}s/\sqrt n$，依赖观测到的样本标准差 $s$。
-\ansmath{\left[10.0-0.5t_{0.975,15},\,10.0+0.5t_{0.975,15}\right],\quad \text{长度依赖 }s}
+区间长度为 $2t_{15,0.975}s/\sqrt n$，依赖观测到的样本标准差 $s$。
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\ldots,X_n$ 独立同分布于 $\Bin(M,p)$，其中 $M$ 已知，$p$ 未知。求 $p$ 的最大似然估计量及其渐近方差。
+设 $n\ge1$，$X_1,\ldots,X_n$ 独立同分布于 $\Bin(M,p)$，其中正整数 $M\ge1$ 已知，$0\le p\le1$ 未知。求 $p$ 的最大似然估计量及其渐近方差。
 \begin{solution}
-总计数 $Y=\sum_iX_i\sim\Bin(nM,p)$。似然为
+总成功数 \(Y=\sum_iX_i\sim\Bin(nM,p)\)。似然正比于 \(p^Y(1-p)^{nM-Y}\)，求极大值得 \(\hat p=Y/(nM)\)，全失败或全成功时分别取0、1。由二项方差，\(\Var(\hat p)=p(1-p)/(nM)\) 精确成立；大样本且 \(0<p<1\) 时可用正态近似，并以 \(\hat p\) 代入估计该方差。
+\end{solution}
+\end{question}
+
+\begin{question}
+两个同量纲测量组成二维正态向量 $(X,Y)^{\mathsf T}$，其均值为 $(a,b)^{\mathsf T}$，其中 $a,b\in\mathbb{R}$、$b\ne0$，已知正定协方差矩阵
 \[
-L(p)\propto p^Y(1-p)^{nM-Y}.
+ \Sigma=\begin{pmatrix}\sigma_X^2&c\\c&\sigma_Y^2\end{pmatrix},\qquad
+ \sigma_X,\sigma_Y>0,\quad c^2<\sigma_X^2\sigma_Y^2.
 \]
-因此
+观测值为 $X=A,Y=B$，待估无量纲比值为 $\theta=a/b$。
+\begin{enumerate}
+\item 利用 $X-\theta Y$ 构造 $\theta$ 的精确 $95\%$ 置信集合，并把条件写成二次不等式。记 $z$ 为标准正态的 $0.975$ 分位数。
+\item 按二次项系数及判别式讨论有界区间、两条无界射线、半直线和全实轴的全部分支，并判断正定协方差下是否会得到空集。
+\item 以同一测量单位取 $A=1.00$、$B=0.20$、$\sigma_X=0.10$、$\sigma_Y=0.20$、$c=0$，用 $z=1.96$ 计算置信集合，并与直接线性误差传播给出的区间比较。
+\item 当 $|B|\gg z\sigma_Y$ 时，推导区间的首阶近似；说明该局部近似能否保证正态比值存在精确的有限方差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 真参数满足 $a-\theta b=0$，故
 \[
-\hat p=\frac{Y}{nM}=\frac{\bar X}{M}.
+ Z_\theta=\frac{X-\theta Y}{\sqrt{\sigma_X^2-2\theta c+\theta^2\sigma_Y^2}}\sim \N(0,1).
 \]
-由二项分布方差或 Fisher 信息，
+正定性保证分母对所有实 $\theta$ 为正。反解 $|Z_\theta|\le z$ 得
 \[
-\V(\hat p)=\frac{p(1-p)}{nM},
+ \mathcal{C}=\{\theta\in\mathbb{R}:u\theta^2-2v\theta+w\le0\},
 \]
-实际估计时可用 plug-in 形式
+其中 $u=B^2-z^2\sigma_Y^2$、$v=AB-z^2c$、$w=A^2-z^2\sigma_X^2$。
+对任一允许的真参数，$P(\theta\in\mathcal{C})=P(|Z_\theta|\le z)=0.95$；集合不必有界。
+\item 记 $\Delta=v^2-uw$。当 $u>0$ 时，$\Delta>0$，集合为两根之间的闭区间，根为 $(v\pm\sqrt\Delta)/u$。
+当 $u<0,\Delta>0$ 时，把两根按 $r_-<r_+$ 排序，集合为
+$(-\infty,r_-]\cup[r_+,\infty)$；若 $u<0,\Delta\le0$，集合为 $\mathbb{R}$。
+当 $u=0,v>0$ 时，集合为 $[w/(2v),\infty)$；当 $u=0,v<0$ 时，为 $(-\infty,w/(2v)]$。
+当 $u=v=0$ 时，$B^2=z^2\sigma_Y^2$ 且 $A=Bc/\sigma_Y^2$，于是
+$w=-z^2\det\Sigma/\sigma_Y^2<0$，集合仍为 $\mathbb{R}$。
+
+这些分支没有空集。为验证第一支中 $\Delta$ 的符号，配方得
 \[
-\widehat{\V}(\hat p)=\frac{\hat p(1-\hat p)}{nM}.
+ \Delta=z^2\left[
+ \sigma_Y^2\left(A-\frac{Bc}{\sigma_Y^2}\right)^2
+ +\frac{\det\Sigma}{\sigma_Y^2}
+ (B^2-z^2\sigma_Y^2)\right]>0\quad(u>0).
 \]
-\ansmath{\hat p=\frac1{nM}\sum_{i=1}^nX_i,\qquad \V(\hat p)\approx\frac{p(1-p)}{nM}}
+\item 数值系数为 $u=-0.113664$、$v=0.2$、$w=0.961584$，所以
+\[
+ \mathcal{C}=(-\infty,-5.158980]\cup[1.639836,\infty).
+\]
+直接线性化以 $A/B=5$ 为中心，给出的标准误差为
+\[
+ s_{\mathrm{lin}}=\sqrt{\frac{\sigma_X^2}{B^2}
+ +\frac{A^2\sigma_Y^2}{B^4}-\frac{2Ac}{B^3}}
+ =5.024938,
+\]
+从而得有限区间 $[-4.848878,14.848878]$。分母的误差与观测值相当，线性展开失效；精确反演仍允许分母接近零。
+\item 令 $r=A/B$、$\theta=r+\delta$。原不等式可写为
+\[
+ B^2\delta^2\le z^2\left[
+ \sigma_X^2-2rc+r^2\sigma_Y^2
+ +2\delta(r\sigma_Y^2-c)+\delta^2\sigma_Y^2\right].
+\]
+令 $\varepsilon=z\sigma_Y/|B|\ll1$。由 $|r\sigma_Y^2-c|\le\sigma_Y\sqrt{\sigma_X^2-2rc+r^2\sigma_Y^2}$，右侧后两项相对首项分别为 $O(\varepsilon)$、$O(\varepsilon^2)$，故首阶区间为
+\[
+ \theta\simeq\frac{A}{B}\pm
+ \frac{z}{|B|}\sqrt{\sigma_X^2-2(A/B)c+(A/B)^2\sigma_Y^2}.
+\]
+这是高概率区域内的局部近似。非退化正态分母在零附近始终有正密度，而正定协方差使给定 $Y=y$ 后的 $X$ 仍有正的条件方差；因此 $\E(X^2/Y^2)$ 的零邻域积分发散。上述传播量不能解释为正态比值精确存在的全局方差。
+\end{enumerate}
 \end{solution}
 \end{question}

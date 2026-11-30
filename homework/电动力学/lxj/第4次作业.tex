@@ -1,0 +1,160 @@
+\heading{第4次作业}
+
+\begin{question}
+场点为 $\mathbf{r}'=(x',y',z')$；$\partial_{n'}$ 为盒边界外法向导数，$\delta^{(3)}$ 为单位积分点源分布。以下 $\delta_{nm}$ 为克罗内克符号，$n,m,l$ 为非负整数指标。
+设 $a,b,d>0$，矩形盒 $V=(0,a)\times(0,b)\times(0,d)$ 的体积为 $V_0=abd$，源点 $\mathbf{r}$ 位于盒内。求满足
+\[
+ \nabla'^2G_N(\mathbf{r},\mathbf{r}')=-\delta^{(3)}(\mathbf{r}-\mathbf{r}')+\frac{1}{V_0},
+ \qquad\partial_{n'}G_N\big|_{\partial V}=0,
+ \qquad\int_VG_N(\mathbf{r},\mathbf{r}')\dd^3r'=0
+\]
+的诺伊曼格林函数，并说明常数补偿项的作用。
+\begin{solution}
+一维诺伊曼本征函数为余弦函数，其正交归一形式为
+\[
+ u_n^{(a)}(x)=\sqrt{\frac{2-\delta_{n0}}{a}}\cos\frac{n\pi x}{a},
+ \qquad n=0,1,2,\ldots.
+\]
+在另外两方向作相同构造，令
+$U_{nml}=u_n^{(a)}(x)u_m^{(b)}(y)u_l^{(d)}(z)$，则
+\[
+ -\nabla^2U_{nml}=\lambda_{nml}U_{nml},\qquad
+ \lambda_{nml}=\left(\frac{n\pi}{a}\right)^2+
+ \left(\frac{m\pi}{b}\right)^2+\left(\frac{l\pi}{d}\right)^2.
+\]
+这些余弦函数在盒内构成完备正交基。因此
+$\delta^{(3)}(\mathbf{r}-\mathbf{r}')=\sum_{n,m,l\ge0}U_{nml}(\mathbf{r})U_{nml}(\mathbf{r}')$。
+将 $G_N=\sum g_{nml}(\mathbf{r})U_{nml}(\mathbf{r}')$ 代入题设方程，非零模的系数满足
+\[
+ -\lambda_{nml}g_{nml}(\mathbf{r})=-U_{nml}(\mathbf{r}).
+\]
+常数零模为 $U_{000}=1/\sqrt{V_0}$；源项中的 $1/V_0$ 正好抵消它，不能以零本征值作分母。
+零平均条件又给出 $g_{000}=0$。因此
+\[
+ \boxed{G_N(\mathbf{r},\mathbf{r}')=
+ \lim_{s\to0^+}\sum_{\substack{n,m,l\ge0\\(n,m,l)\ne(0,0,0)}}
+ \frac{\ee^{-s\lambda_{nml}}U_{nml}(\mathbf{r})U_{nml}(\mathbf{r}')}{\lambda_{nml}}.}
+\]
+这里 $s>0$ 的量纲为长度平方，使级数绝对收敛；$s\to0^+$ 按分布理解，在异于源点处得到通常的格林函数。
+每个非零模都满足端点条件且体平均为零。对级数施加场点拉普拉斯算符并取上述极限，得到
+\[
+ \nabla'^2G_N=-\sum_{(n,m,l)\ne(0,0,0)}U_{nml}(\mathbf{r})U_{nml}(\mathbf{r}')
+ =-\delta^{(3)}(\mathbf{r}-\mathbf{r}')+\frac{1}{V_0}.
+\]
+右端积分为 $-1+1=0$，与零边界通量相容，这就是常数补偿项的作用。
+零平均条件固定了诺伊曼解的加法常数。
+\end{solution}
+\end{question}
+
+\begin{question}
+源点的撇号表示积分变量，$\delta^{(3)}$ 为单位积分三维狄拉克分布。
+考虑真空半空间 $z>0$ 中以 $z=0$ 为边界的静电问题。
+\begin{enumerate}
+\item 真空中的点电荷 $q$ 位于接地无限导体平面 $z=0$ 上方 $(0,0,d)$，$d>0$。求平面上的感应面电荷密度及其总量。
+\item 上半空间为真空且无电荷，取 $a>0$；边界电势在 $x^2+y^2<a^2$ 内为 $V_0$，在 $x^2+y^2>a^2$ 处为零，无穷远电势趋于零。求正 $z$ 轴上的电势。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 在 $z=-d$ 放置镜像电荷 $-q$，上半空间的势为
+\[
+ \phi=\frac{q}{4\pi\epsilon_0}\left[
+ \frac{1}{\sqrt{x^2+y^2+(z-d)^2}}-
+ \frac{1}{\sqrt{x^2+y^2+(z+d)^2}}\right].
+\]
+该势满足正确点源、零平面边值和无穷远衰减，由唯一性给出实际势。
+由 $\sigma=-\epsilon_0\partial_z\phi|_{z=0^+}$，得
+\[
+\boxed{\sigma(x,y)=-\frac{qd}{2\pi(x^2+y^2+d^2)^{3/2}}}.
+\]
+令 $r=\sqrt{x^2+y^2}$ 为平面径向坐标，积分得
+\begin{align*}
+\int\sigma\,\dd x\dd y
+&=-qd\int_0^\infty\frac{r\,\dd r}{(r^2+d^2)^{3/2}}\\
+&=\boxed{-q}.
+\end{align*}
+
+\item 令 $\mathbf{r}'^*=(x',y',-z')$。由镜像构造的半空间格林函数为
+\[
+ G_D(\mathbf{r},\mathbf{r}')=\frac{1}{4\pi}\left(
+ \frac{1}{|\mathbf{r}-\mathbf{r}'|}-\frac{1}{|\mathbf{r}-\mathbf{r}'^*|}\right),
+ \qquad \nabla'^2G_D=-\delta^{(3)}(\mathbf{r}'-\mathbf{r}).
+\]
+在 $z'=0$ 上，外法向为 $-\hat{\mathbf{z}}$，故
+\[
+ \partial_{n'}G_D=-\partial_{z'}G_D
+ =-\frac{z}{2\pi[(x-x')^2+(y-y')^2+z^2]^{3/2}}.
+\]
+格林第二恒等式对无源势给出 $\phi(\mathbf{r})=-\int_{z'=0}\phi(\mathbf{r}')\partial_{n'}G_D\,\dd S'$。因此轴上有
+\[
+\phi(0,0,z)=\frac{z}{2\pi}\int\frac{\phi(x',y',0)\,\dd x'\dd y'}{(x'^2+y'^2+z^2)^{3/2}}.
+\]
+仅圆盘 $r'\le a$ 有贡献，因此
+\begin{align*}
+\phi(0,0,z)
+&=V_0z\int_0^a\frac{r'\,\dd r'}{(r'^2+z^2)^{3/2}}\\
+&=\boxed{V_0\left(1-\frac{z}{\sqrt{z^2+a^2}}\right)}.
+\end{align*}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{10\baselineskip}
+\begin{question}
+电势记为 $\phi$，球坐标满足 $r=\sqrt{x^2+y^2+z^2}$、$z=r\cos\theta$，$\theta$ 从 $+z$ 轴量起。
+上半空间 $z>0$ 为真空且无电荷。取 $a>0$，边界 $z=0$ 上的电势在正方形 $|x|<a$、$|y|<a$ 内为 $V_0$，正方形外为零，且无穷远电势趋于零。
+\begin{enumerate}
+\item 写出任意 $z>0$ 处电势的积分表达式。
+\item 求边界上 $y=0$、$x>a$ 处电场的法向分量。
+\item 在 $r\gg a$ 时，先展开积分核再积分，将电势按球坐标展开到 $r^{-4}$ 阶。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 由上半空间的泊松积分，
+\[
+\phi(x,y,z)=\frac{V_0z}{2\pi}
+\int_{-a}^{a}\dd x'\int_{-a}^{a}\dd y'\,
+\frac{1}{[(x-x')^2+(y-y')^2+z^2]^{3/2}},\qquad z>0.
+\]
+\item 在 $x>a$、$y=0$ 的边界处，积分核无奇点，可以先对 $z$ 求导再令 $z\to0^+$：
+\[
+E_z=-\frac{V_0}{2\pi}\int_{-a}^a\dd x'\int_{-a}^a
+\frac{\dd y'}{[(x-x')^2+y'^2]^{3/2}}.
+\]
+令 $u=x-x'>0$，则 $\dd x'=-\dd u$，上下限由 $x+a$ 变到 $x-a$。内积分为
+\[
+\int_{-a}^a\frac{\dd y'}{(u^2+y'^2)^{3/2}}
+=\left[\frac{y'}{u^2\sqrt{u^2+y'^2}}\right]_{-a}^a
+=\frac{2a}{u^2\sqrt{u^2+a^2}}.
+\]
+利用 $\dd\bigl[\sqrt{u^2+a^2}/u\bigr]/\dd u=-a^2/(u^2\sqrt{u^2+a^2})$，继续积分得到
+\begin{align*}
+E_z&=-\frac{V_0a}{\pi}\int_{x-a}^{x+a}\frac{\dd u}{u^2\sqrt{u^2+a^2}}\\
+&=-\frac{V_0}{\pi a}\left[
+\frac{\sqrt{(x-a)^2+a^2}}{x-a}-\frac{\sqrt{(x+a)^2+a^2}}{x+a}\right].
+\end{align*}
+\item 记 $s=x'^2+y'^2$、$w=xx'+yy'$。原积分中的核等于
+\[
+\frac{1}{r^3}\left(1+\frac{s-2w}{r^2}\right)^{-3/2}
+=\frac{1}{r^3}\left[1-\frac{3(s-2w)}{2r^2}
++\frac{15(s-2w)^2}{8r^4}+\cdots\right].
+\]
+在固定观察方向取 $r\gg a$。正方形上含奇数次 $x'$ 或 $y'$ 的项积分为零；保留到电势的 $r^{-4}$ 阶，二次项只需留下 $4w^2$。各矩为
+\begin{align*}
+\int\dd x'\dd y'&=4a^2, &
+\int s\,\dd x'\dd y'&=\frac{8a^4}{3},\\
+\int w^2\dd x'\dd y'&=\frac{4a^4}{3}(x^2+y^2), &
+x^2+y^2&=r^2\sin^2\theta.
+\end{align*}
+把这些矩与 $z=r\cos\theta$ 代回，得到
+\begin{align*}
+\phi&=\frac{V_0z}{2\pi r^3}
+\left[4a^2+\frac{a^4(10\sin^2\theta-4)}{r^2}+O(a^6/r^4)\right]\\
+&=\frac{2V_0a^2\cos\theta}{\pi r^2}
++\frac{V_0a^4(5\sin^2\theta-2)\cos\theta}{\pi r^4}
++O(V_0a^6/r^6).
+\end{align*}
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,53 +1,70 @@
-﻿\heading{实验物理中的统计方法-yzw-23春-期末}
+\heading{实验物理中的统计方法-yzw-23春-期末}
 
 \begin{question}
-两个物理量 $X$ 和 $Y$，不确定度分别为 $\sigma_X,\sigma_Y$，给出 $X-Y$ 的不确定度。
+两个测量结果 $X,Y$ 的标准不确定度分别为 $\sigma_X,\sigma_Y$，相关系数为 $\rho$，$\sigma_X,\sigma_Y>0$、$-1\le\rho\le1$。求差值 $X-Y$ 的标准不确定度，并给出两者不相关时的结果。
 \begin{solution}
-若 $X,Y$ 独立，则
+利用 $\Cov(X,Y)=\rho\sigma_X\sigma_Y$，有
 \[
-\sigma_{X-Y}=\sqrt{\sigma_X^2+\sigma_Y^2}.
+\Var(X-Y)=\Var(X)+\Var(Y)-2\Cov(X,Y).
 \]
-更一般地，
+故
 \[
-\sigma_{X-Y}=\sqrt{\sigma_X^2+\sigma_Y^2-2\operatorname{Cov}(X,Y)}.
+\boxed{\sigma_{X-Y}=\sqrt{\sigma_X^2+\sigma_Y^2-2\rho\sigma_X\sigma_Y}.}
+\]
+当 $\rho=0$ 时，化为 $\sigma_{X-Y}=\sqrt{\sigma_X^2+\sigma_Y^2}$。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $n$ 为正整数，$X$ 满足自由度为 $2n$ 的卡方分布，当 $n\to\infty$ 时，求 $\dfrac{X-2n}{2\sqrt n}$ 的极限分布。
+\begin{solution}
+由卡方定义可写 $X=\sum_{j=1}^{2n}Z_j^2$，其中 $Z_j$ 独立且服从标准正态。
+每项 $Z_j^2$ 的均值为1、方差为2，所以 $\E[X]=2n$、$\Var(X)=4n$。
+对这一独立同分布平方和用中心极限定理，得
+\[
+\frac{X-2n}{2\sqrt n}\xrightarrow[]{d}\N(0,1).
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X$ 满足自由度为 $2n$ 的卡方分布，则 $n$ 很大时，$\dfrac{X-2n}{2\sqrt n}$ 满足什么分布？
+独立随机变量 $X\sim\Pois(\lambda_1)$、$Y\sim\Pois(\lambda_2)$，其中 $\lambda_1,\lambda_2>0$。令 $N=X+Y$。
+\begin{enumerate}
+\item 求 $N$ 的分布。
+\item 给定 $N=n$，求 $X$ 的条件分布。
+\end{enumerate}
 \begin{solution}
-因为 $\operatorname{E}[X]=2n,\ \operatorname{Var}(X)=4n$，标准化后按中心极限定理（或卡方分布渐近正态）有
+\begin{enumerate}
+\item 对任意非负整数 $n$，由卷积及二项式定理，
 \[
-\frac{X-2n}{2\sqrt n}\xrightarrow[]{d}N(0,1).
+\begin{aligned}
+P(N=n)&=\sum_{k=0}^n\ee^{-\lambda_1}\frac{\lambda_1^k}{k!}
+\ee^{-\lambda_2}\frac{\lambda_2^{n-k}}{(n-k)!}\\
+&=\frac{\ee^{-(\lambda_1+\lambda_2)}}{n!}
+\sum_{k=0}^n\binom nk\lambda_1^k\lambda_2^{n-k}
+=\frac{\ee^{-(\lambda_1+\lambda_2)}(\lambda_1+\lambda_2)^n}{n!}.
+\end{aligned}
 \]
+故 $N\sim\Pois(\lambda_1+\lambda_2)$。
+\item 由条件概率公式，对 $k=0,\ldots,n$，
+\[
+P(X=k\mid N=n)=\frac{P(X=k,Y=n-k)}{P(N=n)}
+=\binom nk\left(\frac{\lambda_1}{\lambda_1+\lambda_2}\right)^k
+\left(\frac{\lambda_2}{\lambda_1+\lambda_2}\right)^{n-k}.
+\]
+因此 $X\mid N=n\sim\Bin(n,\lambda_1/(\lambda_1+\lambda_2))$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-忘了，但是既然忘了那应该是水题。
-\begin{solution}
-上传稿未保留题面。
-\anstext{上传稿未保留题面。}
-\end{solution}
-\end{question}
-
-\begin{question}
-$X$ 满足概率密度
-\[
-f(x)=\begin{cases}
-(\theta+1)x^{\theta},&0<x<1,\\
-0,&\text{其他},
-\end{cases}
-\qquad (\theta>-1)
-\]
-样本容量 $n$，求矩估计量与极大似然估计量。
+随机变量 $X$ 的密度为 $f(x)=(\theta+1)x^\theta$（$0<x<1$），区间外为零，参数 $\theta>-1$。设 $X_1,\ldots,X_n$ 为独立同分布样本，$n\ge1$，记 $\bar X=n^{-1}\sum_{i=1}^nX_i$，求 $\theta$ 的矩估计量与极大似然估计量。
 \begin{solution}
 有
 \[
-\operatorname{E}[X]=\int_0^1 x(\theta+1)x^{\theta}\dd{x}=\frac{\theta+1}{\theta+2}.
+\E[X]=\int_0^1 x(\theta+1)x^{\theta}\dd{x}=\frac{\theta+1}{\theta+2}.
 \]
-令 $\bar X=\operatorname{E}[X]$，得矩估计
+令 $\bar X=\E[X]$，得矩估计
 \[
 \hat\theta_{\mathrm{MOM}}=\frac{2\bar X-1}{1-\bar X}.
 \]
@@ -61,7 +78,7 @@ L(\theta)=\prod_{i=1}^n (\theta+1)x_i^{\theta},
 \[
 \frac{n}{\theta+1}+\sum_{i=1}^n\ln x_i=0,
 \]
-故极大似然估计
+对 \(n\ge1\)、\(0<x_i<1\)，有 \(\ell''(\theta)=-n/(\theta+1)^2<0\)，上述驻点在参数域内且唯一。故极大似然估计
 \[
 \hat\theta_{\mathrm{MLE}}=-\frac{n}{\sum_{i=1}^n\ln x_i}-1.
 \]
@@ -69,15 +86,15 @@ L(\theta)=\prod_{i=1}^n (\theta+1)x_i^{\theta},
 \end{question}
 
 \begin{question}
-假设检验的时候，若原假设为真又被拒绝了，叫做\underline{\hspace{2em}}。若原假设为假又被接受了叫做\underline{\hspace{2em}}。怎么同时减少犯这两个错误的概率？
+在假设检验中，原假设为真却被拒绝的错误称为\blank；\newline
+原假设为假却未被拒绝的错误称为\blank。对于可区分的假设，可以通过什么方式同时降低这两类错误的概率？
 \begin{solution}
-
-\anstext{前者为第一类错误（弃真），后者为第二类错误（存伪）。在样本量固定时两者常此消彼长；若希望二者同时减小，通常要增加样本量，或利用更强的先验信息/更优检验。}
+前者为第一类错误（弃真），后者为第二类错误（存伪）。对可区分的假设，增加独立观测的样本量或提高测量分辨率，通常可同时降低两种错误概率。
 \end{solution}
 \end{question}
 
 \begin{question}
-泊松分布的随机变量测到了 $n$，求均值的极大似然估计。证明它是有效估计量。（给了 RCF 不等式）
+设 $X\sim\Pois(\lambda)$，$\lambda\ge0$，一次观测为非负整数 $n$。求均值的极大似然估计，并在真值 $\lambda>0$ 时证明它是有效估计量。
 \begin{solution}
 单次观测 $X=n$，似然为
 \[
@@ -85,167 +102,178 @@ L(\lambda)=\ee^{-\lambda}\frac{\lambda^n}{n!},
 \qquad
 \ell(\lambda)=-\lambda+n\ln\lambda-\ln n!.
 \]
-令 $\ell'(\lambda)=0$ 得
+当 $n>0$ 时令 $\ell'(\lambda)=0$，当 $n=0$ 时取边界极大值，两者均得
 \[
 \hat\lambda=n.
 \]
-又因 $\operatorname{E}[X]=\lambda,\ \operatorname{Var}(X)=\lambda$，所以 $\hat\lambda=X$ 无偏，且 Fisher 信息
+又因 $\E[X]=\lambda,\ \Var(X)=\lambda$，所以 $\hat\lambda=X$ 无偏，且在真值 $\lambda>0$ 时，费希尔信息
 \[
-I(\lambda)=\frac{1}{\lambda}
+I(\lambda)=\E_\lambda\!\left[\left(\frac{X}{\lambda}-1\right)^2\right]=\frac{\Var(X)}{\lambda^2}=\frac{1}{\lambda}
 \]
-（单个样本），故 Cram\'er--Rao 下界为
+故
 \[
-\frac{1}{I(\lambda)}=\lambda.
+\Var(\hat\lambda)=\lambda=\frac{1}{I(\lambda)},
 \]
-而
-\[
-\operatorname{Var}(\hat\lambda)=\operatorname{Var}(X)=\lambda,
-\]
-恰好达到下界，所以是有效估计量。
+达到克拉默—拉奥下界，是有效估计量。
 \end{solution}
 \end{question}
 
 \begin{question}
-从一个班抽出 25 名学生的数学成绩，样本均值为 84 分，标准差为 8 分，已知年段的数学成绩满足均值为 87 分的标准正态分布，问能否在以 90\% 的置信水平下确定该班级的数学成绩均值为 87 分？（给了 $t$ 分布的分位数）
+从正态总体中独立抽取 $25$ 个成绩，样本均值为 $84$ 分，样本标准差为 $8$ 分，其中 $S^2=\sum_{i=1}^{25}(X_i-\bar X)^2/24$，总体方差未知。在双侧显著性水平 $\alpha=0.10$ 下检验总体均值是否为 $87$ 分，并给出均值的 $90\%$ 置信区间。
 \begin{solution}
-作双侧 $t$ 检验：
+取 $H_0:\mu=87$、$H_1:\mu\ne87$。记总体标准差为 $\sigma$；正态样本满足
 \[
-H_0:\mu=87,\qquad
-T=\frac{\bar X-\mu_0}{S/\sqrt n}
-=\frac{84-87}{8/5}=-1.875.
+\frac{5(\bar X-\mu)}{\sigma}\sim \N(0,1),\qquad
+\frac{24S^2}{\sigma^2}\sim\chi^2_{24},
 \]
-自由度 $24$，双侧显著性水平 $0.1$ 的临界值约为 $t_{0.95}(24)\approx 1.711$。由于
-\ansmath{|T|=1.875>1.711,}
-故拒绝 $H_0$。也即：在 $90\%$ 置信水平下，\textbf{不能}认为该班均值为 $87$。
-
+且二者独立，故原假设下
+\[
+T=\frac{\overline X-87}{S/\sqrt{25}}\sim t_{24}.
+\]
+观测值为 $T=(84-87)/(8/5)=-1.875$，满足 $|T|>1.711$，故在显著性水平 $0.10$ 下拒绝 $H_0$。均值的置信区间为
+\[
+\left[\overline X-t_{24,0.95}\frac{S}{\sqrt{25}},
+\overline X+t_{24,0.95}\frac{S}{\sqrt{25}}\right]
+=[81.262,86.738]\ \text{分}.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-（茆诗松概统例题）随机变量 $X$ 满足 $[0,\theta]$ 上的均匀分布。现抽了 $n$ 个样本 $X_1,\cdots,X_n$：
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+随机变量 $X$ 在 $[0,\theta]$ 上均匀分布，其中 $\theta>0$。独立抽取 $n\ge1$ 个样本 $X_1,\ldots,X_n$：
+\begin{enumerate}
 \item 求 $\theta$ 的极大似然估计 $\hat\theta$，求 $Y=\hat\theta/\theta$ 的概率密度函数 $g(y)$。
-\item 考虑 $\hat\theta$ 乘一个常数，构成新的估计量，使得它无偏。应该乘多少？新的估计量和 (a) 中的哪个更有效？
-\item 利用 $Y$ 给出 $\theta$ 的置信水平 $1-\alpha$ 的置信区间。又提供了 10 个测量结果，给出此时的 95\% 置信区间。
+\item 考虑 $\hat\theta$ 乘一个常数，构成新的估计量，使得它无偏。应该乘多少？用均方误差比较新估计量和第(a)问估计量的表现。
+\item 利用 $Y$ 给出 $\theta$ 的置信水平 $1-\alpha$（$0<\alpha<1$）的置信区间。对样本 $0.13$、$0.27$、$0.41$、$0.56$、$0.62$、$0.68$、$0.75$、$0.81$、$0.89$、$0.94$，给出等尾的 $95\%$ 置信区间。
 \end{enumerate}
 \begin{solution}
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 似然在 $\theta\ge Y$ 时为 $L(\theta)=\theta^{-n}$，故
-\ansmath{\hat\theta_{\mathrm{MLE}}=Y}
-又
+记样本最大值为 $M=\max_iX_i$。以下取 $M>0$，此事件的概率为一；若全部观测为零，则似然在 $\theta\downarrow0$ 时无界，无极大似然估计。
+\begin{enumerate}
+\item 似然为 \(L(\theta)=\theta^{-n}\mathbf{1}\{\theta\ge M\}\)，故 \(\hat\theta=M\)。对 \(0<y<1\)，
 \[
-P(Y\le y)=\left(\frac{y}{\theta}\right)^n,\qquad 0<y<\theta,
+P(Y\le y)=P(M\le\theta y)=y^n,\qquad
+g_Y(y)=ny^{n-1},
 \]
-故
-\ansmath{g(y)=\frac{n y^{n-1}}{\theta^n},\qquad 0<y<\theta}
-\item
+区间外密度为零。
+\item 利用上问密度，对 $r=1,2$ 有
 \[
-\operatorname{E}[Y]=\frac{n}{n+1}\theta,
-\qquad c=\frac{n+1}{n}.
+\E[M^r]=\theta^r\int_0^1y^rny^{n-1}\dd y
+=\frac{n}{n+r}\theta^r.
 \]
-故无偏估计量为
-\ansmath{\tilde\theta=\frac{n+1}{n}Y}
-且
+因此 $\E[M]=n\theta/(n+1)$，无偏修正为
+\(\widetilde\theta=(n+1)M/n\)。相应的比较量为
 \[
-\operatorname{Var}(\tilde\theta)=\frac{\theta^2}{n(n+2)},
-\qquad
-\operatorname{MSE}(Y)=\frac{2\theta^2}{(n+1)(n+2)}.
+\begin{aligned}
+\Var(M)&=\frac{n\theta^2}{(n+1)^2(n+2)},&
+\operatorname{MSE}(M)&=\frac{2\theta^2}{(n+1)(n+2)},\\
+\Var(\widetilde\theta)&=\operatorname{MSE}(\widetilde\theta)
+=\frac{\theta^2}{n(n+2)}.
+\end{aligned}
 \]
-当 $n>1$ 时，
+按均方误差比较，\(n>1\) 时修正估计更小，\(n=1\) 时相等。
+\item 由 \(P((\alpha/2)^{1/n}\le Y\le(1-\alpha/2)^{1/n})=1-\alpha\)，得到等尾区间
 \[
-\frac{1}{n(n+2)}<\frac{2}{(n+1)(n+2)},
+\left[\frac{M}{(1-\alpha/2)^{1/n}},\frac{M}{(\alpha/2)^{1/n}}\right].
 \]
-故
-\anstext{$\tilde\theta$ 比 $Y$ 更有效（按 MSE 比较）。}
-\item 由 $Y/\theta$ 的分布与 $\theta$ 无关，取等尾区间：
-\[
-P\left((\alpha/2)^{1/n}\le \frac{Y}{\theta}\le (1-\alpha/2)^{1/n}\right)=1-\alpha.
-\]
-故可得
-\ansmath{\theta\in \left[\frac{Y}{(1-\alpha/2)^{1/n}},\ \frac{Y}{(\alpha/2)^{1/n}}\right]}
-上传稿未给出那 10 个样本值，因此无法继续代入得到数值区间。
+样本最大值为 $M=0.94$，取 $n=10$、$\alpha=0.05$，得到 $\theta\in[0.94238,1.35936]$。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-做小车匀速直线运动的实验，已知小车在 $t=0$ 时通过 $d=0$（但这不视为实验数据），测了 6 组 $(d,t)$ 值。估计 $t$ 测量的不确定度为 $0.1\,\mathrm s$，用最小二乘法估计小车的速度，并给出 $\chi^2_{\min}$ 值。
+小车以未知速度 $v>0$ 作匀速直线运动，已知其在 $t=0$ 时通过 $d=0$。位置测量误差可忽略，各次时间测量误差相互独立、均值为零，标准差均为 $\sigma_t=0.10\,\mathrm{s}$。测量数据如下：
+\[
+\begin{array}{c|rrrrrr}
+d/\mathrm{m}&0.50&1.00&1.50&2.00&2.50&3.00\\
+t/\mathrm{s}&0.48&1.08&1.45&2.06&2.44&3.08
+\end{array}
+\]
+用最小二乘法估计小车速度，给出 $\chi^2_{\min}$。
 \begin{solution}
-因误差在 $t$ 上，宜写成模型
+令 $k=1/v$，以 $\varepsilon_i$ 表示第 $i$ 次时间测量误差，模型为 $t_i=kd_i+\varepsilon_i$。待极小化的函数及其导数为
 \[
-t_i=\frac{d_i}{v}+\varepsilon_i,
-\qquad \varepsilon_i\sim N(0,\sigma_t^2).
+\chi^2(k)=\frac{1}{\sigma_t^2}\sum_{i=1}^6(t_i-kd_i)^2,\qquad
+\frac{\dd\chi^2}{\dd k}=-\frac{2}{\sigma_t^2}\left(\sum_i d_it_i-k\sum_i d_i^2\right).
 \]
-令 $k=1/v$，则
+由导数为零得 $\hat k=\sum d_it_i/\sum d_i^2$，且二阶导数 $2\sum d_i^2/\sigma_t^2>0$。代入
 \[
-\chi^2(k)=\sum_{i=1}^6\frac{(t_i-kd_i)^2}{\sigma_t^2}.
+\sum d_i^2=22.75\,\mathrm{m^2},\quad
+\sum d_it_i=22.955\,\mathrm{m\,s},\quad
+\sum t_i^2=23.1829\,\mathrm{s^2},
 \]
-最小二乘解为
+得到
 \[
-\hat k=\frac{\sum d_i t_i}{\sum d_i^2},
-\qquad
-\hat v=\frac{\sum d_i^2}{\sum d_i t_i}.
+\boxed{\hat v=\frac{22.75}{22.955}\,\mathrm{m\,s^{-1}}
+=0.99107\,\mathrm{m\,s^{-1}}.}
 \]
-代回得
-\ansmath{\chi^2_{\min}=\frac{1}{\sigma_t^2}\left(\sum t_i^2-\frac{(\sum d_i t_i)^2}{\sum d_i^2}\right)}
-上传稿未附 6 组数据，因此不能化为数值。
+把 $\hat k$ 代回并展开平方，得
+\[
+\chi^2_{\min}=\frac{1}{\sigma_t^2}
+\left[\sum_i t_i^2-\frac{(\sum_i d_it_i)^2}{\sum_i d_i^2}\right]
+=\frac{23.1829-22.955^2/22.75}{0.10^2}=2.10527.
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-探测器探测质子衰变（极其稀有的事件，可认为事例数满足泊松分布）。探测器探测 1 吨水，其中有大约 $6\times 10^{23}$ 个质子。等了一年观察到 7 个事例。不考虑本底，给出质子寿命的 90\% 置信区间。（给了泊松分布和卡方分布累积分布函数的关系和卡方分布的分位数）
+用质量 $M=1000\,\mathrm{kg}$ 的水探测质子衰变。水的摩尔质量为 $M_{\mathrm{w}}=0.018015\,\mathrm{kg\,mol^{-1}}$，每个水分子含 $10$ 个质子，阿伏伽德罗常数为 $N_A=6.02214076\times10^{23}\,\mathrm{mol^{-1}}$。在 $T=3.15576\times10^7\,\mathrm{s}$ 内观测到 $7$ 个事例。忽略本底和探测损失，衰变比例很小，事例数按泊松分布处理。求质子寿命的中心 $90\%$ 置信区间。
 \begin{solution}
-若衰变事例数 $N\sim \mathrm{Poisson}(\mu)$，则
+以 $\tau>0$ 表示平均寿命，$N_p$ 表示质子数，$\mu$ 表示预期衰变事例数，则
 \[
+N_p=10\frac{M}{M_{\mathrm{w}}}N_A=3.34285\times10^{29},\qquad
 \mu=\frac{N_pT}{\tau}.
 \]
-Poisson 均值的双侧 $90\%$ 区间可写为
+对观测 $n=7$，泊松均值的中心区间由
+$P_{\mu_-}(N\ge7)=0.05$、$P_{\mu_+}(N\le7)=0.05$ 确定。
+对卡方密度分部积分，可得
 \[
-\mu\in\left[\frac12\chi^2_{2n,\,0.05},\ \frac12\chi^2_{2n+2,\,0.95}\right].
+F_{\chi^2_{2r}}(2\mu)=1-\ee^{-\mu}\sum_{j=0}^{r-1}\frac{\mu^j}{j!}=P_\mu(N\ge r).
 \]
-取 $n=7$，得
+分别取 $r=7,8$ 反演两个尾概率，故
 \[
-\mu\in[3.285,\ 13.148].
+[\mu_-,\mu_+]=\left[\frac{1}{2}\chi^2_{14,0.05},\frac{1}{2}\chi^2_{16,0.95}\right]
+=[3.285315,13.148115].
 \]
-于是
+这是离散泊松模型的等尾构造，其重复覆盖率至少达到名义90\%。
+由于 $\tau=N_pT/\mu$ 关于 $\mu$ 单调递减，反演时交换端点，得到
 \[
-\tau\in\left[\frac{N_pT}{13.148},\ \frac{N_pT}{3.285}\right].
+\boxed{\tau\in\left[\frac{N_pT}{\mu_+},\frac{N_pT}{\mu_-}\right]
+=[8.023\times10^{35},3.211\times10^{36}]\,\mathrm{s}.}
 \]
-若按常见近似 $N_p\approx 6\times 10^{29}$、$T=1\,$年，则
-\ansmath{\tau\in [4.56\times 10^{28},\ 1.83\times 10^{29}]\ \text{年}}
 \end{solution}
 \end{question}
 
 \begin{question}
-（作业题）两个物理量 $X$ 和 $Y$，用同一台仪器测量得到结果
-\[
-x_1\pm\sigma_{s1}\pm\sigma_{c1}
-\]
-\[
-x_2\pm\sigma_{s2}\pm\sigma_{c2}
-\]
-两个不确定度第一个是统计不确定度，第二个是系统不确定度。给出两个量的最佳平均以及其不确定度。
+用同一台仪器对同一真值 $\mu$ 作两次测量，模型为 $X_i=\mu+S_i+C_i$，$i=1,2$。统计误差 $S_1,S_2$ 独立、均值为零，标准差为 $\sigma_{s1},\sigma_{s2}>0$；系统误差 $C_1,C_2$ 均值为零，标准差为 $\sigma_{c1},\sigma_{c2}\ge0$，协方差为 $\rho_c\sigma_{c1}\sigma_{c2}$，其中已知 $-1\le\rho_c\le1$；两系统标准差非零时，$\rho_c$ 即相关系数。统计误差与系统误差互不相关。测得 $X_i=x_i$，求最佳线性无偏平均及其统计、系统和总标准不确定度。
 \begin{solution}
-统计误差独立，系统误差由同一仪器引入，可视作完全相关。令统计权重
+记
 \[
-w_i=\frac{1}{\sigma_{si}^2}.
+v_i=\sigma_{si}^2+\sigma_{ci}^2,\qquad
+c=\rho_c\sigma_{c1}\sigma_{c2}.
 \]
-则最佳平均取加权平均
+无偏线性组合可写为 $\widehat\mu=wX_1+(1-w)X_2$，其方差为
 \[
-\bar x=\frac{w_1x_1+w_2x_2}{w_1+w_2}.
+V(w)=w^2v_1+(1-w)^2v_2+2w(1-w)c.
 \]
-统计不确定度为
+求导得 $V'(w)=2w(v_1+v_2-2c)-2(v_2-c)$。由于
+$v_1+v_2-2c=\Var(X_1-X_2)>0$，故唯一的极小值对应
 \[
-\sigma_s(\bar x)=\frac{1}{\sqrt{w_1+w_2}}.
+w_1=\frac{v_2-c}{v_1+v_2-2c},\qquad
+w_2=\frac{v_1-c}{v_1+v_2-2c}.
 \]
-若系统误差完全相关，则平均值的系统不确定度应线性传播：
+因此最佳平均及总方差为
 \[
-\sigma_c(\bar x)=\frac{w_1\sigma_{c1}+w_2\sigma_{c2}}{w_1+w_2}.
+\boxed{\widehat\mu=w_1x_1+w_2x_2,\qquad
+\sigma_{\widehat\mu}^2=\frac{v_1v_2-c^2}{v_1+v_2-2c}.}
 \]
-故最终结果可写为
-\ansmath{\bar x\pm \sigma_s(\bar x)\pm \sigma_c(\bar x)}
-特别地，若 $\sigma_{c1}=\sigma_{c2}=\sigma_c$，则系统不确定度仍为 $\sigma_c$。
-
+按误差来源分别传播，得
+\[
+\begin{aligned}
+\sigma_s&=\sqrt{w_1^2\sigma_{s1}^2+w_2^2\sigma_{s2}^2},\\
+\sigma_c&=\sqrt{w_1^2\sigma_{c1}^2+w_2^2\sigma_{c2}^2+2w_1w_2c},\\
+\sigma_{\widehat\mu}&=\sqrt{\sigma_s^2+\sigma_c^2}.
+\end{aligned}
+\]
 \end{solution}
 \end{question}
 

@@ -1,0 +1,190 @@
+\heading{统计力学-mzs-模拟题3-期中}
+
+\begin{question}
+\begin{enumerate}
+\item 对可加系统，说明熵对内能的凹性如何保证接触后的热稳定性，并讨论负温度情形。
+\item 若一个系统的正则配分函数在任意有限 $N$ 都是有限个正指数项之和，它能否在有限 $N$、实 $T>0$ 有真正的平衡热力学奇点？
+\item 给定两个变量 $A,B$，证明 $\Cov(A,B)^2\le\Var(A)\Var(B)$，并写等号条件。
+\item 固定总粒子数的两子系统，其数目涨落为什么必定负相关？
+\item 无量纲局域序参量 $m$ 的自由能密度为 $f=rm^2/2+um^4/4$，$u>0$。区分 $r<0$ 时的零场对称系综平均与选定纯相平均。
+\item 概率分布 $p_i$ 的熵 $-\kB \sum_i p_i\ln p_i$ 是否只在热平衡时才有定义？说明概率熵与熵增陈述各需要什么条件。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item $S_{UU}=-1/(T^2C_V)$。两体交换能量时二阶总熵变为 $(S_{1,UU}+S_{2,UU})(\delta U)^2/2$；各自严格凹便保证等温驻点为熵极大。$T^2$ 使这一判据也适用于有界谱的负温支，负温本身并不要求负热容。
+\item 有限和对 $\beta=1/(\kB T)$ 解析，且实轴 $Z>0$，所以 $F=-\kB T\ln Z$ 及其有限阶导数无奇点。尖峰可很窄，但真正相变需要相应热力学极限及极限不一致收敛。
+\item 对实 $a$，$\langle[(A-\langle A\rangle)-a(B-\langle B\rangle)]^2\rangle\ge0$。取二次式最小值即得不等式；非零方差时等号要求两个中心化变量几乎处处线性相关。 任一方差为零时，该中心化变量几乎处处为零，协方差亦为零，等号自动成立。
+\item $\delta N_2=-\delta N_1$，所以 $\Cov(N_1,N_2)=-\Var(N_1)\le0$。这来自严格守恒，不能用独立巨正则涨落同时描述两子系统而忽略约束。
+\item 极小值位于 $m=\pm\sqrt{-r/u}$。有限体积零场概率关于 $m\mapsto-m$ 对称，故均值为零；先用微弱场选支、取热力学极限后撤场可得到其中一个非零平均。两种极限次序不同。
+\item 只要概率归一化且熵和收敛，概率熵即可定义。它是否单调取决于动力学、粗粒化和环境；孤立可逆哈密顿演化保留细粒相空间熵，不能仅凭熵的定义就推出单调增加。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+三种可区分化学种类 $A,B,C$ 构成经典理想混合气体，质量都为 $m>0$，内态简并度均为一。总粒子数 $N\gg1$、体积 $V$、温度 $T>0$ 固定，三种粒子数 $N_j>0$。记 $x_j=N_j/N$、$\sum_jx_j=1$、$n=N/V$、$\lambda=h/\sqrt{2\pi m\kB T}$，取 $n\lambda^3\ll1$。
+\begin{enumerate}
+\item 求自由能及三种每粒子化学势，保留所有组成依赖。
+\item 三种纯气体起初以隔板隔开，各占 $V_j=x_jV$，具有相同 $T$、压强。撤去隔板后求熵变，以及在相同温度下可逆分离所需最小功。
+\item 以 $x_A,x_B$ 为独立变量、$x_C=1-x_A-x_B$，计算混合自由能的完整 $2\times2$ 海森矩阵并判断稳定性。
+\item 另考虑 $N$ 个独立取样粒子的种类标号，每个标号以给定概率 $x_j$ 抽取。求三种计数的协方差，说明总数约束，并与上一问海森矩阵的逆比较。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 每组分 $Z_j=(V/\lambda^3)^{N_j}/N_j!$。用斯特林公式，
+\[
+F=N\kB T\left[\ln(n\lambda^3)-1+\sum_jx_j\ln x_j\right],\qquad
+\mu_j=\kB T\ln(n x_j\lambda^3).
+\]
+\item 各组分由 $x_jV$ 扩散至 $V$，内能不变，故
+\[
+\Delta S=-N\kB \sum_jx_j\ln x_j>0,\qquad
+W_{\min}=T\Delta S.
+\]
+可逆分离需要种类选择性半透装置；若三种标号物理上完全不可辨，则不能按三组分计数并提取这一分离功。
+\item 只需对 $N\kB T\sum x_j\ln x_j$ 求导，得到
+\[
+\mathsf H=N\kB T
+\begin{pmatrix}x_A^{-1}+x_C^{-1}&x_C^{-1}\\x_C^{-1}&x_B^{-1}+x_C^{-1}\end{pmatrix},
+\qquad \det\mathsf H=\frac{(N\kB T)^2}{x_Ax_Bx_C}>0.
+\]
+首主子式正，故内部组成区严格凸，理想混合不会发生自发分相。
+\item 计数概率是 $N!\prod_jx_j^{n_j}/\prod_jn_j!$，$\sum_jn_j=N$。将每个粒子的种类指示变量相加，得到
+\[
+\Cov(n_i,n_j)=N(x_i\delta_{ij}-x_ix_j).
+\]
+这里 $\delta_{ij}$ 为克罗内克符号。每行和为零，对应总数无涨落。取 $(A,B)$ 子块并除以 $N^2$，恰等于 $\kB T\mathsf H^{-1}$。这说明海森矩阵只应在两个独立组成方向上求逆。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+$N$ 个固定、独立的三态磁性单元有状态 $s=0,\pm1$，单元能量 $E_s=Ds^2-\mu_m Bs$。$D>0$ 为能量，$\mu_m>0$ 为磁矩（单位 $\mathrm{J/T}$），$B\ge0$ 为磁感应强度。温度 $T>0$，忽略场自身能量。记 $b=\mu_mB$、$\beta=(\kB T)^{-1}$，总磁矩为 $\mathcal{M}=N\mu_m\langle s\rangle$。
+\begin{enumerate}
+\item 求配分函数、$\langle s\rangle$、内能以及任意场的磁化响应 $\partial_B\mathcal{M}$。
+\item 求热容的显式有限和表达式，给出零场低温与高温的磁化响应主项。
+\item 讨论零温全部场区间的基态、磁矩和熵，特别处理能级交叉点。
+\item 在 $|D-b|,\kB T\ll D$ 的交叉点附近求两能级近似下的熵。对每单元熵严格介于 $0$ 与 $\kB \ln2$ 的可逆绝热线，给出温度随 $B$ 的标度及可达范围。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 记 $q=1+2\ee^{-\beta D}\cosh(\beta b)$，$Z=q^N$，则
+\[
+m\equiv\langle s\rangle=\frac{2\ee^{-\beta D}\sinh(\beta b)}{q},\qquad
+r\equiv\langle s^2\rangle=\frac{2\ee^{-\beta D}\cosh(\beta b)}{q},
+\quad U=N(Dr-bm).
+\]
+对归一化权重求导得 $\partial_B\mathcal{M}=N\beta\mu_m^2(r-m^2)\ge0$，单位为 $\mathrm{J/T^2}$。
+\item 令 $\bar E=U/N$。由 $-\partial_\beta\bar E=\langle E_s^2\rangle-\bar E^2$，
+\[
+C_B=\frac{N}{\kB T^2}\left[
+\frac{(D-b)^2\ee^{-\beta(D-b)}+(D+b)^2\ee^{-\beta(D+b)}}{q}-\bar E^2\right].
+\]
+在 $B=0$，$\partial_B\mathcal{M}=2N\mu_m^2\beta\ee^{-\beta D}/(1+2\ee^{-\beta D})$。低温主项为 $2N\mu_m^2\ee^{-D/(\kB T)}/(\kB T)$；高温主项为 $2N\mu_m^2/(3\kB T)$。
+\item $B_c=D/\mu_m$。在 $B<B_c$，唯一基态为 $s=0$，$\mathcal{M}=0,S=0$；在 $B>B_c$，唯一基态为 $s=+1$，$\mathcal{M}=N\mu_m,S=0$。恰在 $B=B_c$，$s=0,+1$ 等能，独立单元有 $2^N$ 个基态。沿正温等权极限 $S=N\kB \ln2$、$\mathcal{M}=N\mu_m/2$；选定某一基态的磁矩与该热系综均值须区分。
+\item 忽略能量约为 $2D$ 的 $s=-1$，令 $u=(D-b)/(\kB T)$，$p=1/(1+\ee^u)$。每单元熵为
+\[
+s=-\kB [p\ln p+(1-p)\ln(1-p)]
+=\kB \left[\ln(1+\ee^{-u})+\frac{u}{1+\ee^u}\right].
+\]
+它为 $u$ 的偶函数，在 $|u|>0$ 随 $|u|$ 严格下降。因此给定 $0<s<\kB \ln2$ 确定一个 $u_*>0$，两侧绝热线为 $T=|D-\mu_mB|/(\kB u_*)$。每条支只可从一侧逼近 $(B_c,0)$；有限正温的交叉点熵至少为 $\kB \ln2$，不能沿该低熵绝热线穿过。近似还要求被忽略态的玻尔兹曼权重很小。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一个中性晶体有两组各 $N$ 个可区分格位。正、负缺陷必须成对产生，但形成后可分别占据各自组内任意格位；每格至多一个相应缺陷。若缺陷对数为 $n=0,\ldots,N$，能量为 $2\epsilon n$，$\epsilon>0$。忽略缺陷间相互作用，温度 $T>0$。定义 $x=\ee^{-\epsilon/(\kB T)}$。
+\begin{enumerate}
+\item 求有限 $N$ 配分函数、缺陷数概率，以及内能、热容与 $n$ 的矩的关系。
+\item 在 $N\to\infty$、$x>0$ 固定时，用构型熵的驻点推导缺陷比例。
+\item 对驻点作二阶展开求数目方差和热容主项。比较与把两类缺陷独立作二项分布的结果。
+\item 比较先固定 $N$ 再降温与先取热力学极限再降温的主项，明确鞍点近似失效的尺度。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 每组独立选择 $n$ 个格位，故
+\[
+Z_N=\sum_{n=0}^N\binom Nn^2x^{2n},\qquad
+P(n)=\binom Nn^2x^{2n}/Z_N.
+\]
+$U=2\epsilon\langle n\rangle$，对 $\beta=(\kB T)^{-1}$ 求导得到 $C=4\epsilon^2\Var(n)/(\kB T^2)$。
+\item 令 $r=n/N$，用斯特林公式，概率权重对数的广延项为
+$2N[-r\ln r-(1-r)\ln(1-r)+r\ln x]$。一阶导数为零给 $\ln[(1-r)/r]+\ln x=0$，故
+\[
+r_* =\frac{x}{1+x}=\frac{1}{1+\ee^{\epsilon/(\kB T)}}.
+\]
+二阶导数为 $-2N/[r_*(1-r_*)]<0$，唯一驻点为最大值。
+\item 写 $n=Nr_*+\delta n$，指数中的二次项为 $-(\delta n)^2/[Nr_*(1-r_*)]$，因此
+\[
+\Var(n)\simeq\frac{N r_*(1-r_*)}{2},\qquad
+C\simeq2N\kB \left(\frac{\epsilon}{\kB T}\right)^2r_*(1-r_*).
+\]
+严格中性约束将两组的计数绑在一起；单独一组的二项分布方差 $Nr_*(1-r_*)$ 比这里大一倍。
+\item 固定 $N$ 且 $Nx\ll1$ 时 $Z_N=1+N^2x^2+O(N^4x^4)$，故
+\[
+\langle n\rangle\simeq N^2\ee^{-2\epsilon/(\kB T)},\qquad
+C\simeq4\kB \left(\frac{\epsilon}{\kB T}\right)^2N^2\ee^{-2\epsilon/(\kB T)}.
+\]
+热力学极限的低温主项则为 $\langle n\rangle\simeq Nx$，激活指数不同。鞍点需要 $Nr_*\gg1$ 且 $N(1-r_*)\gg1$，低温的关键尺度为 $Nx\gg1$；它与有限 $N$ 首对缺陷主导的条件互斥。
+\begin{center}
+\includegraphics[width=.96\linewidth]{exam/统计力学/mzs/figures/统计力学-mzs-模拟题3-期中-fig01.pdf}
+\par\small 每组 $N=64$ 时的有限和数值结果；竖虚线为 $Nx=1$，首对近似仅绘于其低温侧。
+\end{center}
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+$N$ 个独立双态单元的能量最初为 $0,\Delta_i$（$\Delta_i>0$），在温度 $T>0$ 的热库中平衡。$t=0$ 瞬间将激发能改为 $\Delta_f>0$，随后固定能级并与原热库弛豫。令 $p(t)$ 为激发概率，跃迁率为
+\[
+w_+=\Gamma\ee^{-\beta\Delta_f/2},\qquad
+w_-=\Gamma\ee^{\beta\Delta_f/2},\qquad
+\beta=(\kB T)^{-1},\quad\Gamma>0,
+\]
+$\Gamma$ 的单位为 $\mathrm{s^{-1}}$；$w_+$ 从基态到激发态。
+\begin{enumerate}
+\item 写主方程，求满足初始条件的完整 $p(t)$ 与弛豫时间。
+\item 求瞬间外界所做功及随后吸收的总热量，并核对能量守恒。
+\item 定义二元相对熵 $D(p\Vert q)=p\ln(p/q)+(1-p)\ln[(1-p)/(1-q)]$。证明弛豫过程中 $D(p(t)\Vert p_f)$ 单调下降，其中 $p_f$ 为最终平衡概率。
+\item 求系统、热库的总熵产生，分别给出时间积分式与初、末概率的表达式。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 流入减流出给 $\dot p=w_+(1-p)-w_-p$。平衡概率 $p_f=w_+/(w_++w_-)=1/(1+\ee^{\beta\Delta_f})$，初值 $p_i=1/(1+\ee^{\beta\Delta_i})$。所以
+\[
+p(t)=p_f+(p_i-p_f)\ee^{-t/\tau},\qquad
+\tau=[2\Gamma\cosh(\beta\Delta_f/2)]^{-1}.
+\]
+\item 瞬间概率不变，故 $W=Np_i(\Delta_f-\Delta_i)$。随后能级固定，$Q=N\Delta_f(p_f-p_i)$，以系统吸热为正。相加为 $W+Q=Np_f\Delta_f-Np_i\Delta_i$，等于内能变化。
+\item 令概率流 $J=w_+(1-p)-w_-p=\dot p$。详细平衡给 $w_+/w_-=p_f/(1-p_f)$，因此
+\[
+\frac{\dd D}{\dd t}
+=J\ln\frac{p(1-p_f)}{p_f(1-p)}
+=-[w_+(1-p)-w_-p]\ln\frac{w_+(1-p)}{w_-p}\le0.
+\]
+最后一步用 $(a-b)\ln(a/b)\ge0$（$a,b>0$），等号仅在 $p=p_f$。
+\item 单元概率熵为 $\kB h(p)$，$h(p)=-p\ln p-(1-p)\ln(1-p)$；热库熵变率为 $-N\Delta_f\dot p/T$。故
+\[
+\dot S_{\mathrm{prod}}=N\kB J\ln\frac{w_+(1-p)}{w_-p}\ge0,
+\quad \Delta S_{\mathrm{prod}}=\int_0^\infty\dot S_{\mathrm{prod}}\dd t
+=N\kB D(p_i\Vert p_f).
+\]
+瞬间能级改变只做功，不改变概率熵；熵产生来自随后不可逆弛豫。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+两个固定、彼此弱耦合的双态自旋集合含 $N_1,N_2\ge1$ 个可区分单元。每单元能量为 $0$ 或 $\epsilon>0$，无其他自由度；总激发数 $Q$ 严格固定，$0\le Q\le N=N_1+N_2$。允许两集合交换激发，在总能量壳内取等概率。第一集合激发数记为 $q$。
+\begin{enumerate}
+\item 写 $q$ 的完整分布、允许范围，并证明归一化。
+\item 求 $q$ 的均值和方差，以及两集合能量协方差。
+\item 在两集合都宏观且 $0<Q/N<1$ 时求共同温度，讨论正、负温及无穷温的区间；求定外参量热容的符号。
+\item 初始一集合为负温、另一集合为正温。由总熵的一阶变分判断最初能量流向，并解释总激发数守恒为何仍可导致最终正温或负温。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 第一集合选 $q$ 个激发位，第二集合选 $Q-q$ 个，故
+\[
+P(q)=\frac{\binom{N_1}q\binom{N_2}{Q-q}}{\binom NQ},\quad
+\max(0,Q-N_2)\le q\le\min(N_1,Q).
+\]
+恒等式 $\sum_q\binom{N_1}q\binom{N_2}{Q-q}=\binom NQ$ 是 $(1+t)^{N_1}(1+t)^{N_2}=(1+t)^N$ 中 $t^Q$ 的系数相等。
+\item \begin{minipage}[t]{\linewidth}令 $I_i$ 表示第一组第 $i$ 位是否激发。总共均匀选择 $Q$ 位，故 $\langle I_i\rangle=Q/N$，不同位的联合概率为 $Q(Q-1)/[N(N-1)]$。相加得到
+\[
+\langle q\rangle=\frac{N_1Q}{N},\qquad
+\Var(q)=\frac{N_1N_2Q(N-Q)}{N^2(N-1)}.
+\]
+\end{minipage}
+两组能量分别为 $\epsilon q,\epsilon(Q-q)$，协方差为 $-\epsilon^2\Var(q)$。端点 $Q=0,N$ 的方差为零。
+\item 令 $r=Q/N$，熵的广延部分为 $S=N\kB [-r\ln r-(1-r)\ln(1-r)]$。由 $U=N\epsilon r$，
+\[
+\beta=\frac{1}{\kB T}=\frac{1}{\epsilon}\ln\frac{1-r}{r}.
+\]
+$r<1/2$ 为正温，$r>1/2$ 为负温；$r=1/2$ 对应 $\beta=0$，须以逆温度描述。反解 $r=(1+\ee^{\beta\epsilon})^{-1}$，得 $C=N\kB (\beta\epsilon)^2r(1-r)\ge0$。
+\item 若第一组获得 $\delta U_1$，总熵一阶变分为 $\kB (\beta_1-\beta_2)\delta U_1$。当 $\beta_1<0<\beta_2$ 时，熵增加要求 $\delta U_1<0$，即能量由负温集合流向正温集合。最终激发比例为初始总激发数除以 $N$；它可大于也可小于 $1/2$，故最终温度符号取决于总能量，而不由任何一个初态的温度符号单独决定。有界谱使负逆温权重仍可归一化。
+\end{enumerate}\end{solution}\end{question}

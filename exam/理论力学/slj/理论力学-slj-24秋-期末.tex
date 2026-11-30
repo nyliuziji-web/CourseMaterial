@@ -1,10 +1,10 @@
 \heading{理论力学-slj-24秋-期末}
 
-\begin{question}[阻尼振子与 Hamilton--Jacobi 方程]
-设系统的拉格朗日函数为
+\begin{question}
+设 $q$ 为质点的位移，$m$ 为质量，$\lambda$ 为量纲 $\mathrm{kg/s}$ 的阻尼系数，$\omega_0$ 为角频率。系统的拉格朗日函数为
 \[
   L(q,\dot q,t)=\ee^{\lambda t/m}
-  \left(\frac12m\dot q^2-\frac12m\omega_0^2q^2\right),
+  \left(\frac{1}{2}m\dot q^2-\frac{1}{2}m\omega_0^2q^2\right),
   \qquad \lambda,m,\omega_0>0.
 \]
 \begin{enumerate}
@@ -13,101 +13,66 @@
     F_2(q,P,t)=\ee^{\lambda t/(2m)}qP,
   \]
   求对应正则变换后的正则变量 $Q,P$（用 $q,p,t$ 表示），以及新的哈密顿函数 $K(Q,P,t)$；
-  \item 对新的哈密顿函数，利用 Hamilton--Jacobi 方程求哈密顿主函数 $S$，并由此写出 $Q,P$ 在运动中满足的关系式；
+  \item 对新的哈密顿函数，利用哈密顿--雅可比方程求哈密顿主函数 $S$，并由此写出 $Q,P$ 在运动中满足的关系式；
   \item 讨论当参数 $\lambda,m,\omega_0$ 不同时，原始运动问题的三类解 $q(t)$。
 \end{enumerate}
 
-试卷上给出的积分公式（$A,B>0$）为
-\[
-  \int\frac{\dd x}{\sqrt{A+Bx^2}}
-  =\frac{1}{\sqrt{B}}\operatorname{arcsinh}\left(\sqrt{\frac{B}{A}}x\right)+C,
-\]
-\[
-  \int\frac{\dd x}{\sqrt{A-Bx^2}}
-  =\frac{1}{\sqrt{B}}\arcsin\left(\sqrt{\frac{B}{A}}x\right)+C.
-\]
-
 \begin{solution}
-正则动量为
-\[
-  p=\frac{\partial L}{\partial\dot q}=m\ee^{\lambda t/m}\dot q,
-  \qquad
-  \dot q=\frac{p}{m}\ee^{-\lambda t/m}.
-\]
-因此原哈密顿量为
-\[
-  H(q,p,t)=p\dot q-L
-  =\frac{p^2}{2m}\ee^{-\lambda t/m}
-  +\frac12m\omega_0^2q^2\ee^{\lambda t/m}.
-\]
-由第二类生成函数
-\[
-  F_2(q,P,t)=\ee^{\lambda t/(2m)}qP
-\]
-得
-\[
-  Q=\frac{\partial F_2}{\partial P}=\ee^{\lambda t/(2m)}q,
-  \qquad
-  p=\frac{\partial F_2}{\partial q}=\ee^{\lambda t/(2m)}P.
-\]
-新哈密顿量为
-\[
-  K=H+\frac{\partial F_2}{\partial t}
-  =\frac{P^2}{2m}+\frac12m\omega_0^2Q^2+\frac{\lambda}{2m}QP.
-\]
-配方可写为
-\[
-  K=\frac{1}{2m}\left(P+\frac\lambda2Q\right)^2
-  +\frac12m\left(\omega_0^2-\frac{\lambda^2}{4m^2}\right)Q^2.
-\]
-令
-\[
-  \gamma=\frac{\lambda}{2m},
-  \qquad
-  \Omega^2=\omega_0^2-\gamma^2.
-\]
-Hamilton--Jacobi 方程取分离形式 $S=W(Q,E)-Et$，则
-\[
-  \frac{1}{2m}\left(\frac{\partial W}{\partial Q}\right)^2
-  +\frac{\lambda}{2m}Q\frac{\partial W}{\partial Q}
-  +\frac12m\omega_0^2Q^2=E.
-\]
-解得
-\[
-  \frac{\partial W}{\partial Q}
-  =-\frac\lambda2Q\pm\sqrt{2mE-m^2\Omega^2Q^2},
-\]
-从而
-\ansmath{S(Q,E,t)=-Et-\frac\lambda4Q^2
-  \pm\int^Q\sqrt{2mE-m^2\Omega^2u^2}\,\dd u.}
-当 $\Omega^2$ 为正、零、负时，上式中的积分分别化为反正弦型、幂函数型、反双曲正弦型。
-
-原变量 $q$ 直接满足
-\[
-  \ddot q+\frac{\lambda}{m}\dot q+\omega_0^2q=0.
-\]
-因此三类解为：
+令 $\gamma=\lambda/(2m)$，$\Omega^2=\omega_0^2-\gamma^2$。
 \begin{enumerate}
-  \item 欠阻尼 $\omega_0^2>\lambda^2/(4m^2)$：
-  \ansmath{q(t)=\ee^{-\lambda t/(2m)}
-    \left(C_1\cos\Omega t+C_2\sin\Omega t\right),
-    \quad
-    \Omega=\sqrt{\omega_0^2-\frac{\lambda^2}{4m^2}}.}
-  \item 临界阻尼 $\omega_0^2=\lambda^2/(4m^2)$：
-  \ansmath{q(t)=\ee^{-\lambda t/(2m)}(C_1+C_2t).}
-  \item 过阻尼 $\omega_0^2<\lambda^2/(4m^2)$：令
-  \[
-    \kappa=\sqrt{\frac{\lambda^2}{4m^2}-\omega_0^2},
-  \]
-  则
-  \ansmath{q(t)=\ee^{-\lambda t/(2m)}
-    \left(C_1\ee^{\kappa t}+C_2\ee^{-\kappa t}\right).}
-\end{enumerate}
-正则动量由
+\item 由 $p=m\ee^{2\gamma t}\dot q$ 得
 \[
-  p=m\ee^{\lambda t/m}\dot q
+\boxed{H=\frac{p^2\ee^{-2\gamma t}}{2m}
++\frac{1}{2}m\omega_0^2q^2\ee^{2\gamma t}.}
 \]
-求得。
+由 $p=\partial_qF_2$、$Q=\partial_PF_2$，
+\[
+\boxed{Q=\ee^{\gamma t}q,\qquad P=\ee^{-\gamma t}p.}
+\]
+加上生成函数的显含时项，
+\[
+\boxed{K=H+\partial_tF_2
+=\frac{(P+m\gamma Q)^2}{2m}+\frac{1}{2}m\Omega^2Q^2.}
+\]
+\item 取 $S=W(Q,E)-Et$，其中 $E=K$ 为守恒常数，并非原振子的瞬时机械能。哈密顿--雅可比方程给出
+\[
+W_Q=-m\gamma Q+\eta\sqrt{2mE-m^2\Omega^2Q^2},\qquad \eta=\pm1.
+\]
+故局部完全积分为
+\[
+\boxed{S=-Et-\frac{1}{2}m\gamma Q^2+\eta F(Q,E).}
+\]
+当 $\Omega^2>0$、$E>0$ 时，令 $D=\sqrt{2mE-m^2\Omega^2Q^2}$，积分为
+\[
+F=\frac{1}{2}QD+\frac{E}{\Omega}\arcsin\frac{m\Omega Q}{\sqrt{2mE}}.
+\]
+当 $\Omega=0$ 时，$F=Q\sqrt{2mE}$（$E\ge0$）。
+当 $\Omega^2=-\kappa^2<0$ 且 $E\ne0$ 时，令 $D=\sqrt{2mE+m^2\kappa^2Q^2}$，在 $D$ 为实的支上
+\[
+F=\frac{1}{2}QD+\frac{E}{\kappa}\ln\left|\frac{m\kappa Q+D}{p_*}\right|,
+\]
+$p_*$ 为任意非零参考动量。$E=0$ 时改取 $F=m\kappa Q|Q|/2$，在不跨越 $Q=0$ 的局部支上有 $F_Q=m\kappa|Q|$，从而包含 $Q=C\ee^{\pm\kappa t}$ 两类零能量解。
+$E<0$ 时实运动限于 $|Q|\ge\sqrt{-2E/(m\kappa^2)}$，在等号处转向；
+$E>0$ 时 $Q$ 可穿过原点。$Q=0$、$P=0$ 是零能量的静止解。
+在非静止且 $D>0$ 的局部支上，由 $P=S_Q$ 和积分常数 $\beta=S_E$ 得
+\[
+\boxed{P+m\gamma Q=\eta D,\qquad
+ t+\beta=\eta\int^Q\frac{m\dd u}{\sqrt{2mE-m^2\Omega^2u^2}}.}
+\]
+例如 $\Omega^2>0$ 时，$Q=\sqrt{2E/(m\Omega^2)}\sin[\Omega(t+\beta)]$，
+$P=m\dot Q-m\gamma Q$；在转折点接续平方根的另一支。
+$\Omega=0,E=0$ 时还有 $Q=C$、$P=-m\gamma C$ 的解，其中 $C$ 为任意常数。
+若 $\Omega^2>0$，$E=0$ 只给出 $Q=P=0$，$E<0$ 无实轨道。
+\item 对上述关系求导，得到 $\ddot Q+\Omega^2Q=0$；由 $q=\ee^{-\gamma t}Q$，
+\[
+\boxed{q(t)=\begin{cases}
+\ee^{-\gamma t}(C_1\cos\Omega t+C_2\sin\Omega t),&\omega_0>\gamma,\\
+\ee^{-\gamma t}(C_1+C_2t),&\omega_0=\gamma,\\
+\ee^{-\gamma t}(C_1\ee^{\kappa t}+C_2\ee^{-\kappa t}),&\omega_0<\gamma,
+\end{cases}}
+\]
+其中 $C_1,C_2$ 为由初态确定的实常数（临界分支中的 $C_2$ 具有速度量纲），最后一种 $\kappa=\sqrt{\gamma^2-\omega_0^2}$。三类分别为欠阻尼、临界阻尼和过阻尼。
+\end{enumerate}
 \end{solution}
 
 \end{question}

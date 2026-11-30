@@ -1,0 +1,348 @@
+\heading{理论力学-hbs-模拟题3-期末}
+
+\begin{question}
+一维非线性振子的哈密顿量为
+$H(q,p)=p^2/(2m)+m\omega_0^2q^2/2+\lambda q^4/4$，其中 $m,\omega_0,\lambda>0$，$q$ 为位置，$p$ 为动量，$\lambda$ 的单位为能量除以长度四次方。使用未扰动谐振子的变量
+$q=\sqrt{2J/(m\omega_0)}\sin\theta$、$p=\sqrt{2m\omega_0J}\cos\theta$，$J>0$，$\theta$ 模 $2\pi$。
+\begin{enumerate}
+\item 验证 $(\theta,J)$ 正则，并写出其中的完整哈密顿量。
+\item 构造第二类生成函数 $F_2(\theta,\mathcal{J})=\theta\mathcal{J}+\lambda S_1(\theta,\mathcal{J})$，使新哈密顿量在一阶不依赖新角变量 $\Theta$；要求 $S_1$ 为零平均的周期函数。
+\item 求振动频率的一阶修正，分别用 $\mathcal{J}$ 和实际转折振幅 $a>0$ 表示，并说明近似范围。
+\item 从能量积分独立推导周期的一阶展开，与正则变换结果比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 计算
+$\partial_\theta q\,\partial_Jp-\partial_Jq\,\partial_\theta p
+=\cos^2\theta+\sin^2\theta=1$，所以 $\dd q\wedge\dd p=\dd\theta\wedge\dd J$。
+代入得
+\[
+ H=\omega_0J+\frac{\lambda J^2}{m^2\omega_0^2}\sin^4\theta.
+\]
+$J=0$ 对应静止解，角变量无定义。
+\item 由生成函数定义
+$J=\mathcal{J}+\lambda\partial_\theta S_1$、$\Theta=\theta+\lambda\partial_{\mathcal{J}}S_1$。保留 $\lambda$ 一阶，得到
+\[
+ K=\omega_0\mathcal{J}+\lambda\left(\omega_0\partial_\theta S_1+
+ \frac{\mathcal{J}^2}{m^2\omega_0^2}\sin^4\theta\right)+O(\lambda^2).
+\]
+这里的 $O(\lambda^2)$ 表示在固定 $m,\omega_0,\mathcal{J}$ 下的展开；相对误差由后述无量纲参数控制。
+周期函数的导数平均为零，而
+$\sin^4\theta=3/8-(1/2)\cos2\theta+(1/8)\cos4\theta$。因此取
+\[
+ S_1=\frac{\mathcal{J}^2}{m^2\omega_0^3}
+ \left(\frac{\sin2\theta}{4}-\frac{\sin4\theta}{32}\right)
+\]
+即可消去振荡项，其周期平均确为零。新哈密顿量为
+\[
+ K=\omega_0\mathcal{J}+\frac{3\lambda\mathcal{J}^2}{8m^2\omega_0^2}
+ +O\!\left(\omega_0\mathcal{J}\varepsilon^2\right),\qquad
+ \varepsilon=\frac{\lambda\mathcal{J}}{m^2\omega_0^3}\ll1.
+\]
+\item 因为 $\Theta$ 在一阶是循环变量，$\mathcal{J}$ 在该阶守恒，振动频率为
+\[
+ \Omega=\partial_{\mathcal{J}}K
+ =\omega_0\left[1+\frac{3\lambda\mathcal{J}}{4m^2\omega_0^3}
+ +O(\varepsilon^2)\right].
+\]
+周期正则变换只改变轨道上的相位形状，不改变一整圈的频率。转折点能量为
+$E=m\omega_0^2a^2/2+\lambda a^4/4$，故零阶 $\mathcal{J}=m\omega_0a^2/2$；将它代入已含 $\lambda$ 的项即可得到
+\[
+ \Omega=\omega_0[1+3\delta/8+O(\delta^2)],\qquad
+ \delta=\frac{\lambda a^2}{m\omega_0^2}\ll1.
+\]
+即所达振幅内，四次势能与二次势能之比须远小于 $1$。
+\item 由 $\dot q^2=2[E-V(q)]/m$，周期为
+\[
+ T=4\sqrt{\frac{m}{2}}\int_0^a\frac{\dd q}{\sqrt{E-V(q)}}.
+\]
+置 $q=a\sin u$、$\dd q=a\cos u\,\dd u$，且
+\[
+ E-V(q)=\frac{m\omega_0^2a^2}{2}\cos^2u
+ \left[1+\frac{\delta}{2}(1+\sin^2u)\right].
+\]
+于是
+\begin{align*}
+ T&=\frac{4}{\omega_0}\int_0^{\pi/2}
+ \left[1+\frac{\delta}{2}(1+\sin^2u)\right]^{-1/2}\dd u\\
+ &=\frac{4}{\omega_0}\left[\frac{\pi}{2}-
+ \frac{\delta}{4}\left(\frac{\pi}{2}+\frac{\pi}{4}\right)+O(\delta^2)\right]
+ =\frac{2\pi}{\omega_0}[1-3\delta/8+O(\delta^2)].
+\end{align*}
+因此 $2\pi/T$ 与上式一致。变量替换消除了转折点的平方根奇性，也使积分区间固定，故小参数展开可在整个积分区间一致进行。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$、摆长 $l>0$ 的无阻尼单摆在重力加速度 $g>0$ 下运动。角坐标为 $q$（连续展开时可超出一个周期），动量为 $p=I\dot q$，$I=ml^2$；记 $U=mgl$、$\omega_0=\sqrt{U/I}$。哈密顿量为 $H=p^2/(2I)+U(1-\cos q)$，能量为 $E\ge0$。
+\begin{enumerate}
+\item 对 $0<E<2U$，从 $J=(2\pi)^{-1}\oint p\,\dd q$ 推导往复振动的作用变量。
+\item 证明 $\partial J/\partial E=T/(2\pi)$，求振动周期，并验证小振幅极限。
+\item 对 $E>2U$，分别说明两种转动方向，求一次完整转动的正作用变量和周期。
+\item 推导两侧接近分离轨道时周期的对数发散，解释两种作用变量的分离轨道极限为何不同，并说明 $E=0,2U$ 的特殊解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $k=\sqrt{E/(2U)}$，转折角 $q_{\max}=2\arcsin k$。轨道上
+$p=\pm2\sqrt{IU}\sqrt{k^2-\sin^2(q/2)}$，故
+\[
+ J_{\mathrm{lib}}=\frac{4\sqrt{IU}}{\pi}\int_0^{q_{\max}}
+ \sqrt{k^2-\sin^2(q/2)}\,\dd q.
+\]
+置 $\sin(q/2)=k\sin u$，有
+$\dd q=2k\cos u\,\dd u/\sqrt{1-k^2\sin^2u}$，得到
+\[
+ J_{\mathrm{lib}}=\frac{8\sqrt{IU}}{\pi} k^2
+ \int_0^{\pi/2}\frac{\cos^2u}{\sqrt{1-k^2\sin^2u}}\,\dd u.
+\]
+定义完全椭圆积分
+\[
+ K(k)=\int_0^{\pi/2}\frac{\dd u}{\sqrt{1-k^2\sin^2u}},\qquad
+ \mathcal{E}(k)=\int_0^{\pi/2}\sqrt{1-k^2\sin^2u}\,\dd u,
+ \quad 0\le k<1.
+\]
+由定义相减，
+$\mathcal{E}(k)-(1-k^2)K(k)=k^2\int_0^{\pi/2}\cos^2u/\sqrt{1-k^2\sin^2u}\,\dd u$，所以
+\[
+ J_{\mathrm{lib}}=\frac{8\sqrt{IU}}{\pi}[\mathcal{E}(k)-(1-k^2)K(k)].
+\]
+\item 固定 $q$ 时，能量关系给出 $\partial_Ep=I/p$。积分端点处 $p=0$，求作用变量导数时移动端点项为零，因此
+\[
+ \frac{\partial J}{\partial E}=\frac{1}{2\pi}\oint\frac{I}{p}\,\dd q
+ =\frac{1}{2\pi}\oint\dd t=\frac{T}{2\pi}.
+\]
+也可直接对四分之一周期作前述替换，得到
+$T_{\mathrm{lib}}=4K(k)/\omega_0$。当 $k\to0$，展开被积函数给出
+$K(k)=(\pi/2)[1+k^2/4+O(k^4)]$，从而
+$T_{\mathrm{lib}}\to2\pi/\omega_0$、$J_{\mathrm{lib}}\to E/\omega_0$。
+\item 现在定义 $k=\sqrt{2U/E}<1$。由于 $p$ 不经过零，$\dot q$ 的符号恒定，正、反转互为时间反演。沿实际转动方向积分 $p\,\dd q$ 均为正；用 $|p|$ 在 $q\in[0,2\pi]$ 上表示：
+\begin{align*}
+ J_{\mathrm{rot}}&=\frac{1}{2\pi}\int_0^{2\pi}\sqrt{2IE}\sqrt{1-k^2\sin^2(q/2)}\,\dd q
+ =\frac{2\sqrt{2IE}}{\pi}\mathcal{E}(k),\\
+ T_{\mathrm{rot}}&=\sqrt{\frac{I}{2E}}\int_0^{2\pi}\frac{\dd q}{\sqrt{1-k^2\sin^2(q/2)}}
+ =4\sqrt{\frac{I}{2E}}K(k).
+\end{align*}
+两种方向的周期相同；连续展开角分别增加和减少 $2\pi$。
+\item 令 $k'=\sqrt{1-k^2}\to0^+$。取中间尺度 $k'\ll\eta\ll1$，将 $K$ 的积分在 $u=\pi/2-\eta$ 分开。远离上端时积分首项为
+$\int_0^{\pi/2-\eta}\sec u\,\dd u\sim\ln(2/\eta)$；令 $w=\pi/2-u$，端点段首项为
+$\int_0^\eta\dd w/\sqrt{k'^2+w^2}\sim\ln(2\eta/k')$。
+相加消去人为尺度，得到 $K(k)=\ln(4/k')+o(1)$。因而
+\begin{align*}
+ T_{\mathrm{lib}}&=\frac{4}{\omega_0}
+ \left[\ln\!\left(4\sqrt{\frac{2U}{2U-E}}\right)+o(1)\right],&&E\uparrow2U,\\
+ T_{\mathrm{rot}}&=\frac{2}{\omega_0}
+ \left[\ln\!\left(4\sqrt{\frac{2U}{E-2U}}\right)+o(1)\right],&&E\downarrow2U.
+\end{align*}
+$\mathcal{E}(1)=\int_0^{\pi/2}\cos u\,\dd u=1$，而 $(1-k^2)K(k)\to0$，故
+$J_{\mathrm{lib}}\to8\sqrt{IU}/\pi$、$J_{\mathrm{rot}}\to4\sqrt{IU}/\pi$。
+振动闭曲线包含正负动量两支，转动一次只沿其中一支绕角圆一圈，所以两种闭路的极限面积相差一倍，不能将其强行拼成同一个光滑作用变量坐标。
+$E=0$ 只有 $q=2n\pi,p=0$ 的稳定静止解；$E=2U$ 既有 $q=(2n+1)\pi,p=0$ 的不稳定静止解，也有无限时间渐近到达势顶的非静止分离轨道，$n\in\mathbb{Z}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的粒子在平面内受旋转的各向异性谐振势约束。实验室坐标为 $(x,y)$，共轭动量为 $(p_x,p_y)$。势能主轴以常角速度 $\Omega\ge0$ 旋转：
+\[
+ V(x,y,t)=\frac{m}{2}\left[\omega_x^2(x\cos\Omega t+y\sin\Omega t)^2+
+ \omega_y^2(-x\sin\Omega t+y\cos\Omega t)^2\right],
+ \quad 0<\omega_x<\omega_y.
+\]
+\begin{enumerate}
+\item 用第二类生成函数建立旋转坐标 $(X,Y)$ 及其共轭动量 $(P_X,P_Y)$，推导新哈密顿量 $K$。
+\item 写出旋转坐标运动方程，求两个简正模频率的平方及模振幅方程。
+\item 给出随 $\Omega$ 变化的全部线性稳定区间，单独处理临界角速度；另取 $\omega_y=2\omega_x$，画出 $\nu_\pm^2/\omega_x^2$ 随 $\Omega/\omega_x\in[0,3]$ 的曲线。
+\item 判断快旋转稳定区的新哈密顿量是否正定，并用实验室能量和角动量说明守恒量的物理意义。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取
+\[
+ F_2=(x\cos\Omega t+y\sin\Omega t)P_X+(-x\sin\Omega t+y\cos\Omega t)P_Y.
+\]
+于是 $X=\partial_{P_X}F_2$、$Y=\partial_{P_Y}F_2$ 是随势转动的坐标，原、新动量也由同一正交矩阵联系，故动能仍为 $(P_X^2+P_Y^2)/(2m)$。
+固定 $x,y,P_X,P_Y$ 时，$\partial_tF_2=\Omega(YP_X-XP_Y)$，因而
+\[
+ K=\frac{P_X^2+P_Y^2}{2m}+\frac{m}{2}(\omega_x^2X^2+\omega_y^2Y^2)
+ -\Omega(XP_Y-YP_X).
+\]
+\item 正则方程先给出
+$\dot X=P_X/m+\Omega Y$、$\dot Y=P_Y/m-\Omega X$，再消去动量得
+\[
+ \ddot X+ (\omega_x^2-\Omega^2)X-2\Omega\dot Y=0,
+ \qquad \ddot Y+(\omega_y^2-\Omega^2)Y+2\Omega\dot X=0.
+\]
+用复模 $X=A\ee^{\ii\nu t}$、$Y=B\ee^{\ii\nu t}$（实际运动取实部），振幅满足
+\[
+ \begin{pmatrix}
+ \omega_x^2-\Omega^2-\nu^2&-2\ii\Omega\nu\\
+ 2\ii\Omega\nu&\omega_y^2-\Omega^2-\nu^2
+ \end{pmatrix}\binom AB=0.
+\]
+行列式为零即
+\[
+ \nu^4-(\omega_x^2+\omega_y^2+2\Omega^2)\nu^2
+ +(\omega_x^2-\Omega^2)(\omega_y^2-\Omega^2)=0.
+\]
+因此
+\[
+ \nu_\pm^2=\frac{\omega_x^2+\omega_y^2+2\Omega^2
+ \pm\sqrt{(\omega_x^2-\omega_y^2)^2+8\Omega^2(\omega_x^2+\omega_y^2)}}{2}.
+\]
+当 $\Omega\nu\ne0$ 时可取 $A$ 自由，$B=(\omega_x^2-\Omega^2-\nu^2)A/(2\ii\Omega\nu)$；$\Omega=0$ 时直接取两个坐标轴上的线性振动模。
+\item 两根之和恒正，判别式严格为正，根的乘积是
+$(\omega_x^2-\Omega^2)(\omega_y^2-\Omega^2)$。因此 $0\le\Omega<\omega_x$ 或 $\Omega>\omega_y$ 时两根均正，所有解有界；$\omega_x<\Omega<\omega_y$ 时 $\nu_-^2<0$，存在指数增长解。
+在 $\Omega=\omega_x$ 处，取任意常数速度 $c$，有精确解
+\[
+ X=ct+d,\qquad Y=-\frac{2\Omega c}{\omega_y^2-\Omega^2},
+\]
+其中 $d$ 为长度常数；$\Omega=\omega_y$ 处则有
+$Y=ct+d$、$X=2\Omega c/(\omega_x^2-\Omega^2)$。
+所以零频根伴随线性增长，临界点不能归入所有扰动有界的稳定区。
+令 $r=\Omega/\omega_x$、$f_\pm=\nu_\pm^2/\omega_x^2$，在 $\omega_y=2\omega_x$ 时
+$f_\pm=(5+2r^2\pm\sqrt{9+40r^2})/2$；下图直接由该表达式计算，阴影为不稳定区。
+\pyfig[0.82\linewidth]{exam/理论力学/hbs/figures/理论力学-hbs-模拟题3-期末-fig01.pdf}{旋转各向异性势的两支频率平方。横纵坐标均按题中定义无量纲化；低频支在 $1<r<2$ 为负。}
+\item 完成平方可得
+\begin{align*}
+ K={}&\frac{(P_X+m\Omega Y)^2+(P_Y-m\Omega X)^2}{2m}\\
+ &+\frac{m}{2}[(\omega_x^2-\Omega^2)X^2+(\omega_y^2-\Omega^2)Y^2].
+\end{align*}
+当 $\Omega>\omega_y$ 时后两系数均为负，$K$ 不是正定二次型；其有界运动来自速度耦合与回复项共同决定的谱，不能仅由势能项的符号判断。
+记实验室能量 $E_{\mathrm{lab}}=H$、轴向角动量 $L_z=xp_y-yp_x=XP_Y-YP_X$。旋转势满足 $\partial_tV=-\Omega\partial_\varphi V$，其中 $\varphi$ 是实验室极角；力矩 $\tau_z=-\partial_\varphi V$，所以
+\[
+ \dot E_{\mathrm{lab}}=\Omega\tau_z,\qquad \dot L_z=\tau_z,
+ \qquad K=E_{\mathrm{lab}}-\Omega L_z=\text{常数}.
+\]
+驱动装置可交换能量与角动量，单独的实验室机械能并不守恒。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{33\baselineskip}\fi
+\ifShowSolutions\Needspace{23\baselineskip}\fi
+\begin{question}
+一水平转台绕固定竖直轴无摩擦转动，转动惯量为 $I_0>0$。质量 $m>0$ 的滑块可沿台上的光滑直径槽运动；槽上标定正方向，滑块的有符号位置为 $x\in\mathbb{R}$。滑块通过劲度系数 $k>0$ 的理想弹簧连接轴心，势能为 $kx^2/2$。转台方位角为 $\varphi$，无外力矩，总角动量固定为 $\ell$。
+\begin{enumerate}
+\item 推导拉格朗日量，以固定 $\ell$ 作部分勒让德变换，写出滑块的有效势。
+\item 用无量纲参数 $\chi=m\ell^2/(kI_0^2)$ 求全部相对平衡位置及其稳定性，处理临界值。
+\item 求各稳定分支的小振动频率和转台角速度。
+\item 在 $\chi>1$ 时按能量区分滑块是否穿过轴心，并比较外部装置改为维持恒定角速度 $\Omega$ 时的方程与稳定条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 滑块速度平方为 $\dot x^2+x^2\dot\varphi^2$，故
+\[
+ L=\frac{m}{2}\dot x^2+\frac{I_0+mx^2}{2}\dot\varphi^2-\frac{k}{2}x^2,
+ \qquad p_\varphi=(I_0+mx^2)\dot\varphi=\ell.
+\]
+劳斯函数为 $\mathcal{R}=L-\ell\dot\varphi=m\dot x^2/2-U_\ell(x)$，其中
+\[
+ U_\ell(x)=\frac{k}{2}x^2+\frac{\ell^2}{2(I_0+mx^2)},\qquad
+ m\ddot x=-U_\ell'(x),\quad
+ E=\frac{m}{2}\dot x^2+U_\ell(x).
+\]
+\item 对有效势求导，
+\[
+ U_\ell'(x)=x\left[k-\frac{m\ell^2}{(I_0+mx^2)^2}\right].
+\]
+$x=0$ 总为平衡，$U_\ell''(0)=k(1-\chi)$。若 $\chi<1$，它是唯一的稳定极小值；若 $\chi>1$，它为不稳定极大值，另有两个极小值
+\[
+ x_\pm=\pm\sqrt{\frac{I_0}{m}(\sqrt\chi-1)}.
+\]
+在 $\chi=1$，二次项消失，展开为
+$U_\ell(x)=U_\ell(0)+kmx^4/(2I_0)+O(x^6)$，故仍为非线性稳定的严格极小值，但没有非零的线性小振动频率。
+\item 一般二阶导数为
+\[
+ U_\ell''(x)=k-\frac{m\ell^2(I_0-3mx^2)}{(I_0+mx^2)^3}.
+\]
+所以 $\chi<1$ 时中心分支有
+$\nu_0^2=k(1-\chi)/m$、$\dot\varphi_0=\ell/I_0$。
+$\chi>1$ 时，将平衡条件 $m\ell^2=k(I_0+mx_\pm^2)^2$ 代入，得到
+\[
+ \nu_\pm^2=\frac{4kx_\pm^2}{I_0+mx_\pm^2}
+ =\frac{4k}{m}(1-\chi^{-1/2}),\qquad
+ \dot\varphi_\pm=\frac{\ell}{I_0\sqrt\chi}
+ =\sgn(\ell)\sqrt{\frac{k}{m}}.
+\]
+滑块扰动伴随转台角速度变化。
+\item 设 $U_{\min}=U_\ell(x_\pm)$、$E_s=U_\ell(0)=\ell^2/(2I_0)$。
+$E=U_{\min}$ 为相对平衡；$U_{\min}<E<E_s$ 时滑块局限在一个势阱，$x$ 不变号；$E>E_s$ 时可穿过轴心并在两侧转折。$E=E_s$ 包含中心不稳定平衡及两条渐近到达中心的分离轨道，到中心所需时间无限，因为
+$E_s-U_\ell(x)=k(\chi-1)x^2/2+O(x^4)$，时间积分含 $\int\dd x/|x|$。
+若外部驱动维持 $\dot\varphi=\Omega$，径向方程改为
+\[
+ m\ddot x+(k-m\Omega^2)x=0.
+\]
+$|\Omega|<\sqrt{k/m}$ 时有界振动，$|\Omega|>\sqrt{k/m}$ 时有指数增长，等号时有 $x=x_0+v_0t$ 的自由漂移。恒速驱动交换角动量，不能套用固定 $\ell$ 的有效势；特别是固定 $\ell$ 在临界点的四次稳定项，在恒定 $\Omega$ 模型中不存在。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{19\baselineskip}\fi
+\begin{question}
+无外力矩的非对称刚体具有主转动惯量 $0<I_1<I_2<I_3$。在随体右手主轴基 $\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3$ 中，角动量分量为 $L_i=I_i\omega_i$，其中 $\omega_i$ 是角速度分量，$i=1,2,3$。角动量大小固定为 $\ell>0$。
+\begin{enumerate}
+\item 从惯性系角动量守恒推导随体系 Euler 方程，验证两个独立二次守恒量。
+\item 分别研究绕三个主轴匀速转动的线性稳定性，给出中间轴扰动的增长率。
+\item 在能量 $E=\ell^2/(2I_2)$ 上，求满足 $L_2(0)=0$、$L_1(0)>0,L_3(0)>0$ 的完整分离轨道。
+\item 对 $0<\epsilon<1$，求 $L_2$ 从 $-(1-\epsilon)\ell$ 变到 $+(1-\epsilon)\ell$ 的时间，说明 $\epsilon\to0$ 的行为以及惯性系角动量是否反向。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 旋转基满足 $\dot{\mathbf{e}}_i=\boldsymbol{\omega}\times\mathbf{e}_i$，因此惯性系的 $\dd\mathbf{L}/\dd t=0$ 等价于随体分量式
+$\dot{\mathbf{L}}+\boldsymbol{\omega}\times\mathbf{L}=0$。逐项写出
+\begin{align*}
+ \dot L_1&=(I_3^{-1}-I_2^{-1})L_2L_3,\\
+ \dot L_2&=(I_1^{-1}-I_3^{-1})L_3L_1,\\
+ \dot L_3&=(I_2^{-1}-I_1^{-1})L_1L_2.
+\end{align*}
+乘 $2L_i$ 后相加，系数相消，得到 $L_1^2+L_2^2+L_3^2=\ell^2$；乘 $L_i/I_i$ 后相加同样相消，得到
+$E=L_1^2/(2I_1)+L_2^2/(2I_2)+L_3^2/(2I_3)$ 恒定。
+\item 对第一轴平衡 $(\ell,0,0)$，线性化的 $\delta L_2,\delta L_3$ 满足
+\[
+ \delta\ddot L_2=-\ell^2(I_1^{-1}-I_3^{-1})(I_1^{-1}-I_2^{-1})\delta L_2,
+\]
+系数为负，横向扰动振荡。第三轴同理给出稳定频率平方
+$\ell^2(I_1^{-1}-I_3^{-1})(I_2^{-1}-I_3^{-1})$。
+第二轴平衡 $(0,\ell,0)$ 附近则有
+\[
+ \delta\ddot L_1=\lambda^2\delta L_1,\qquad
+ \lambda=\ell\sqrt{(I_1^{-1}-I_2^{-1})(I_2^{-1}-I_3^{-1})}
+ =\frac{\ell}{I_2}\sqrt{\frac{(I_2-I_1)(I_3-I_2)}{I_1I_3}}>0.
+\]
+存在 $\ee^{\lambda t}$ 模，故中间轴不稳定；反向主轴转动具有相同的稳定性。
+\item 将能量乘 $2I_2$ 并减去角动量模长关系，得到
+\[
+ (I_1^{-1}-I_2^{-1})L_1^2=(I_2^{-1}-I_3^{-1})L_3^2.
+\]
+由于初始两者均正且有限时刻不经过零，选取正平方根比。定义
+\[
+ A=\ell\sqrt{\frac{I_1(I_3-I_2)}{I_2(I_3-I_1)}},\qquad
+ B=\ell\sqrt{\frac{I_3(I_2-I_1)}{I_2(I_3-I_1)}}.
+\]
+则 $A^2+B^2=\ell^2$，并由模长约束有
+$L_1=A\sqrt{1-L_2^2/\ell^2}$、$L_3=B\sqrt{1-L_2^2/\ell^2}$。
+代入第二个 Euler 方程，利用
+$(I_1^{-1}-I_3^{-1})AB=\lambda\ell$，得到
+\[
+ \frac{\dd(L_2/\ell)}{\dd t}=\lambda[1-(L_2/\ell)^2].
+\]
+从零初值积分为 $\artanh(L_2/\ell)=\lambda t$，所以
+\[
+ L_1(t)=A\sech(\lambda t),\quad
+ L_2(t)=\ell\tanh(\lambda t),\quad
+ L_3(t)=B\sech(\lambda t),\qquad
+ \omega_i(t)=L_i(t)/I_i.
+\]
+直接微分另外两分量也满足其 Euler 方程，因而给出了完整随体角速度解。
+\item 时间差为
+\[
+ \Delta t=\frac{2}{\lambda}\artanh(1-\epsilon)
+ =\frac{1}{\lambda}\ln\frac{2-\epsilon}{\epsilon}
+ =\frac{1}{\lambda}[\ln(2/\epsilon)+O(\epsilon)].
+\]
+对数发散表明到达两端的中间轴转动需无限时间；$\lambda^{-1}$ 是靠近该不稳定轴的特征时间。
+随体分量 $L_2$ 变号表示刚体主轴相对固定角动量方向发生转动；惯性系的角动量矢量始终恒定，并未反向。
+\end{enumerate}
+\end{solution}
+\end{question}

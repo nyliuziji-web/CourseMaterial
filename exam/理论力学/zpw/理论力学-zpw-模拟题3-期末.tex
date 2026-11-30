@@ -1,0 +1,271 @@
+\heading{理论力学-zpw-模拟题3-期末}
+
+\begin{question}
+$\Phi_t$ 为从初态到时刻 $t$ 的相流，$D\Phi_t$ 为其对初值的雅可比矩阵。
+一维哈密顿系统 $H=p^2/(2m)+\lambda q^4/4$，$m,\lambda>0$，取任意有限初值 $(q_0,p_0)$。
+\begin{enumerate}
+\item 写出哈密顿向量场并证明它的相空间散度为零。
+\item 将小时间步映射写至 $O(\Delta t)$，计算其雅可比矩阵行列式至一阶。
+\item 说明为什么一阶检验不足以构成有限时刻的严格体积守恒证明；使用演化矩阵方程完成论证。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 哈密顿方程给出
+\[
+\mathbf{v}(q,p)=(\dot q,\dot p)=\left(\frac{p}{m},-\lambda q^3\right),\qquad
+\nabla\cdot\mathbf{v}=\partial_q(p/m)+\partial_p(-\lambda q^3)=0.
+\]
+\item 精确流的小时间展开为
+\[
+q'=q+\frac{p}{m}\Delta t+O(\Delta t^2),\qquad
+p'=p-\lambda q^3\Delta t+O(\Delta t^2),
+\]
+所以
+\[
+D\Phi_{\Delta t}=
+\begin{pmatrix}1&\Delta t/m\\-3\lambda q^2\Delta t&1\end{pmatrix}
++O(\Delta t^2),\qquad
+\boxed{\det D\Phi_{\Delta t}=1+O(\Delta t^2)}.
+\]
+\item 一阶展开不能确定高阶项，有限时间的面积守恒须由完整演化方程证明。
+令 $J(t)=\partial(q(t),p(t))/\partial(q_0,p_0)$，对运动方程关于初值求导，
+\[
+\dot J=A(t)J,\qquad
+A(t)=\begin{pmatrix}0&1/m\\-3\lambda q(t)^2&0\end{pmatrix},\qquad J(0)=\mathbb{I}.
+\]
+矩阵基本解可逆，行列式满足
+\[
+\frac{\dd}{\dd t}\det J
+=\det J\,\Tr(J^{-1}AJ)
+=\det J\,\Tr A=0.
+\]
+故 $\boxed{\det D\Phi_t=1}$，任何相空间区域的面积均被严格保持。
+本题能量守恒且 $m,\lambda>0$，有限初值的轨道有界，光滑流可延拓到全部有限时间。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{15\baselineskip}
+\begin{question}
+$\varphi$ 以逆时针为正，作用变量取 $I=(2\pi)^{-1}\oint p_\varphi\,\dd\varphi$，积分方向另行指定。
+半径 $R>0$ 的圆环上一粒子质量 $m>0$，角坐标 $\varphi\sim\varphi+2\pi$，拉格朗日量
+\[L=\frac{1}{2}mR^2\dot\varphi^2+\kappa\dot\varphi,\]
+其中 $\kappa$ 为量纲 $\mathrm{kg\,m^2/s}$ 的固定实常量，允许绕行整数圈。研究纯粹经典动力学。
+\begin{enumerate}
+\item 求正则动量、哈密顿函数、运动方程及机械角动量。
+\item 计算定向绕行一周的 $\oint p_\varphi\,\dd{\varphi}$ 与作用量变量 $I$，分析 $\kappa$ 对两者的影响。
+\item 解释 $\kappa\dot\varphi$ 为何局部是全导数，却不能用圆周上的单值函数全局写成 $\dd{F}(\varphi)/\dd{t}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由定义
+\[
+p_\varphi=mR^2\dot\varphi+\kappa,
+\qquad H=p_\varphi\dot\varphi-L
+=\frac{(p_\varphi-\kappa)^2}{2mR^2}.
+\]
+$\varphi$ 为循环坐标，故 $\dot p_\varphi=0$、$\ddot\varphi=0$。
+机械角动量是 $L_{\mathrm{mech}}=mR^2\dot\varphi=p_\varphi-\kappa$。
+固定机械初始条件时，$\kappa$ 不改变运动和机械能。
+\item 先约定圆周的正向为 $\varphi$ 增加方向。沿该正向闭合循环，
+\[
+\oint p_\varphi\dd\varphi=2\pi p_\varphi
+=2\pi(L_{\mathrm{mech}}+\kappa),\qquad
+\boxed{I=\frac{1}{2\pi}\oint p_\varphi\dd\varphi=L_{\mathrm{mech}}+\kappa}.
+\]
+所以在相同机械轨道上，这两个量分别平移 $2\pi\kappa$ 和 $\kappa$。
+若循环取反向，两积分均变号。特别是沿运动方向绕行一周，记
+$\sigma=\sgn\dot\varphi$，则
+\[
+\oint_{\mathrm{orbit}}p_\varphi\dd\varphi=2\pi\sigma(L_{\mathrm{mech}}+\kappa),
+\qquad I_{\mathrm{orbit}}=|L_{\mathrm{mech}}|+\sigma\kappa.
+\]
+静止解没有非平凡的运动周期；以上定向循环也可作为相空间圆周上的几何积分理解。
+\item 在可选取连续实角坐标的局部坐标片上，$\kappa\dot\varphi=\dd(\kappa\varphi)/\dd t$，
+对固定端点的小变分只贡献 $\kappa\delta\varphi|_{t_1}^{t_2}=0$。
+但圆周上的单值函数须满足 $F(\varphi+2\pi)=F(\varphi)$，从而 $\oint\dd F=0$；
+另一方面，$\oint\kappa\dd\varphi=2\pi\kappa$。当 $\kappa\ne0$ 时两者矛盾，故不存在这种全局单值 $F$。
+当 $\kappa=0$ 时可取常数 $F$，不存在障碍。
+
+闭合绕行 $n$ 圈时，此项贡献 $2\pi\kappa n$。一般固定端点路径的贡献为 $\kappa(\varphi_f-\varphi_i+2\pi n)$；同端点、不同绕数的路径之间相差 $2\pi\kappa\Delta n$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$A>0$ 为最大位移的领先阶幅值。
+质量 $m>0$ 的振子满足
+\[H=\frac{p^2}{2m}+\frac{1}{2}m\omega_0^2q^2+\frac{\lambda}{4}q^4,\quad \omega_0>0,\quad\lambda>0.\]
+在 $\lambda A^2\ll m\omega_0^2$ 的弱非线性、振幅约为 $A$ 的振动中，仅计算 $\lambda$ 的一阶平均修正。
+\begin{enumerate}
+\item 用未扰动谐振子构造作用角变量 $q(I,\theta),p(I,\theta)$。
+\item 对角变量平均求等效哈密顿函数 $\bar H(I)$ 与一阶频率修正。
+\item 用 $I\simeq m\omega_0A^2/2$ 写出振幅依赖的频率，并解释为什么平均频移不代表精确波形仍是正弦。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对未扰动谐振子取
+\[
+q=\sqrt{\frac{2I}{m\omega_0}}\sin\theta,
+\qquad p=\sqrt{2m\omega_0I}\cos\theta.
+\]
+它们满足 $q_\theta p_I-q_Ip_\theta=\cos^2\theta+\sin^2\theta=1$，故 $(\theta,I)$ 为正则变量，
+并且 $H_0=\omega_0I$。
+\item 代入四次项，
+\[
+H(I,\theta)=\omega_0I+\frac{\lambda I^2}{m^2\omega_0^2}\sin^4\theta.
+\]
+由 $\sin^4\theta=(3-4\cos2\theta+\cos4\theta)/8$，其平均为 $3/8$。
+取近恒等正则变换
+\[
+F_2(\theta,J)=\theta J+\lambda S_1(\theta,J),\qquad
+I=J+\lambda\partial_\theta S_1.
+\]
+将它代入哈密顿函数并保留一阶项，得到
+\[
+K=\omega_0J+\lambda\left[
+ \omega_0\partial_\theta S_1+\frac{J^2}{m^2\omega_0^2}\sin^4\theta\right]
++O(\lambda^2).
+\]
+取
+\[
+\partial_\theta S_1=\frac{J^2}{m^2\omega_0^3}
+ \left(\frac{3}{8}-\sin^4\theta\right).
+\]
+利用上面的三角展开，可直接取周期函数
+\[
+ S_1=\frac{J^2}{m^2\omega_0^3}
+       \left(\frac{1}{4}\sin2\theta-\frac{1}{32}\sin4\theta\right).
+\]
+新角与 $\theta$ 仅相差 $O(\lambda)$，在已有 $\lambda$ 因子的一阶项中替换角变量只产生二阶误差。
+这样 $K$ 在本阶不再含角变量。
+把新的平均作用量 $J$ 重新记为 $I$，得到
+\[
+\boxed{\bar H(I)=\omega_0I+\frac{3\lambda I^2}{8m^2\omega_0^2}},\qquad
+\boxed{\omega(I)=\omega_0+\frac{3\lambda I}{4m^2\omega_0^2}}.
+\]
+这里的常值 $I$ 应理解为一阶平均后的作用量；原始未扰动变量沿精确运动还含小的周期变化。
+\item 令 $\epsilon=\lambda A^2/(m\omega_0^2)\ll1$，用零阶关系
+$I\simeq m\omega_0A^2/2$ 代入一阶修正，得
+\[
+\boxed{\omega(A)=\omega_0\left[1+\frac{3}{8}\epsilon+O(\epsilon^2)\right]}.
+\]
+正的四次势使振幅增大时频率升高。
+但在方程 $\ddot q+\omega_0^2q+(\lambda/m)q^3=0$ 中，若零阶取 $q=A\cos\omega t$，则
+\[
+q^3=\frac{A^3}{4}(3\cos\omega t+\cos3\omega t).
+\]
+基频项产生上述频移，三倍频项则产生相对大小为 $O(\epsilon)$ 的波形修正。
+所以一阶平均的匀速角运动并不使原坐标的精确波形成为单一正弦。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{24\baselineskip}\fi
+\begin{question}
+在三维右手直角坐标中取位置 $\mathbf{r}=(x,y,z)$、正则动量 $\mathbf{p}=(p_x,p_y,p_z)$；重复空间指标求和，$\varepsilon_{123}=1$。
+三维各向同性振子的哈密顿函数为 $H=\mathbf{p}^2/(2m)+m\omega^2\mathbf{r}^2/2$，其中 $m,\omega>0$。定义 $L_i=\varepsilon_{ijk}r_jp_k$。
+\begin{enumerate}
+\item 逐项证明 $\{L_i,r_j\}=\varepsilon_{ijk}r_k$ 与 $\{L_i,p_j\}=\varepsilon_{ijk}p_k$。
+\item 由此推出 $\{L_i,L_j\}=\varepsilon_{ijk}L_k$ 和 $\{L_i,H\}=0$。
+\item 解释为何三个角动量分量虽全部守恒，却不能被当作三个互相对合的刘维尔积分；
+给出另外一组两两对合的三个守恒量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用基本括号和乘积法则，
+\begin{align*}
+\{L_i,r_j\}
+&=\varepsilon_{ik\ell}\bigl(\{r_k,r_j\}p_\ell+r_k\{p_\ell,r_j\}\bigr)
+=-\varepsilon_{ikj}r_k=\varepsilon_{ijk}r_k,\\
+\{L_i,p_j\}
+&=\varepsilon_{ik\ell}\bigl(\{r_k,p_j\}p_\ell+r_k\{p_\ell,p_j\}\bigr)
+=\varepsilon_{ij\ell}p_\ell.
+\end{align*}
+物理转动的主动变换按 $\delta r_j=\delta\alpha\{r_j,L_i\}$ 定义时，应注意括号顺序与上式相反。
+\item 令 $n=1,2,3$ 为另一个求和指标，再次使用乘积法则，
+\[
+\{L_i,L_j\}=\varepsilon_{jk\ell}
+\bigl(\varepsilon_{ikn}r_np_\ell+\varepsilon_{i\ell n}r_kp_n\bigr)
+=r_ip_j-r_jp_i=\boxed{\varepsilon_{ijk}L_k}.
+\]
+
+同时
+\[
+\{L_i,\mathbf{r}^2\}=2\varepsilon_{ijk}r_jr_k=0,
+\qquad \{L_i,\mathbf{p}^2\}=2\varepsilon_{ijk}p_jp_k=0,
+\]
+因为对称张量与反对称张量收缩为零。因此 $\{L_i,H\}=0$，三个角动量分量均守恒。
+\item 刘维尔积分除守恒和函数独立外，还要求两两泊松括号为零。
+$\{L_x,L_y\}=L_z$ 等并非恒等于零，所以三个角动量分量不能直接组成这样的积分组。
+可取各方向能量
+\[
+E_i=\frac{p_i^2}{2m}+\frac{1}{2}m\omega^2r_i^2\quad(i=x,y,z).
+\]
+它们分别只依赖一对共轭变量，故 $\{E_i,E_j\}=0$，又 $H=E_x+E_y+E_z$，所以 $\{E_i,H\}=0$。
+每个非零梯度 $\dd E_i=m\omega^2r_i\dd r_i+(p_i/m)\dd p_i$ 支持在不同坐标对上，
+因此在每对 $(r_i,p_i)$ 均非零的开集上三者函数独立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的粒子在第一象限 $x,y>0$ 中运动，哈密顿量为
+\[
+H=\frac{p_x^2+p_y^2}{2m}+\frac{m\omega^2}{2}(x^2+y^2)+\frac{\alpha}{x^2}+\frac{\beta}{y^2},
+\qquad\omega,\alpha,\beta>0.
+\]
+$x,y$ 为位置，$p_x,p_y$ 为正则动量，$\alpha,\beta$ 的单位为 $\mathrm{J\,m^2}$。
+采用 $x=r\cos\theta,y=r\sin\theta$，$r>0,0<\theta<\pi/2$。
+\begin{enumerate}
+\item 由正则一形式求 $p_r,p_\theta$，把哈密顿--雅可比主函数分离为 $S=W_r(r)+W_\theta(\theta)-Et$，写出两个完整求积式。
+\item 构造与 $H$ 对合的独立角向运动积分 $C$，求 $C$ 与能量 $E$ 的允许下界。
+\item 令 $u=r^2$，求其精确运动方程和一般非退化周期；讨论径向振动消失与角向振动消失的边界情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因
+$p_x\dd x+p_y\dd y=(p_x\cos\theta+p_y\sin\theta)\dd r+r(-p_x\sin\theta+p_y\cos\theta)\dd\theta$，所以
+\[
+p_r=p_x\cos\theta+p_y\sin\theta,\qquad
+p_\theta=r(-p_x\sin\theta+p_y\cos\theta).
+\]
+哈密顿量化为
+\[
+H=\frac{p_r^2}{2m}+\frac{m\omega^2r^2}{2}+\frac{C}{2mr^2},\qquad
+C=p_\theta^2+\frac{2m\alpha}{\cos^2\theta}+\frac{2m\beta}{\sin^2\theta}.
+\]
+$S$ 为具有作用量量纲的主函数，$E,C$ 为分离常数。代入 $H(r,\theta,\partial_rS,\partial_\theta S)=E$，得到
+\[
+\begin{aligned}
+W_r&=\int^r\pm\sqrt{2mE-m^2\omega^2\rho^2-C/\rho^2}\dd\rho,\\
+W_\theta&=\int^\theta\pm\sqrt{C-2m\alpha/\cos^2\vartheta-2m\beta/\sin^2\vartheta}\dd\vartheta.
+\end{aligned}
+\]
+$\rho,\vartheta$ 为积分变量，符号按每段动量方向选择，在转折点连接相邻符号支。
+\item $C$ 只依赖正则对 $(\theta,p_\theta)$，而 $H$ 对它的依赖仅为 $C/(2mr^2)$，故直接由泊松括号定义得 $\{C,H\}=0$。
+当 $p_r\ne0$ 且 $\dd C\ne0$ 时，$\dd H$ 含非零 $\dd p_r$ 分量，$\dd C$ 没有，故二者独立；这已构成稠密正则区域上的两个对合积分。
+令 $a=\sqrt{2m\alpha}$、$b=\sqrt{2m\beta}$，二者量纲均为作用量。由
+\[
+\frac{a^2}{\cos^2\theta}+\frac{b^2}{\sin^2\theta}-(a+b)^2
+=\frac{(a\sin^2\theta-b\cos^2\theta)^2}{\sin^2\theta\cos^2\theta}\ge0
+\]
+得到 $C\ge(a+b)^2$。
+径向有效势的最小值为 $\omega\sqrt C$，在 $r^2=\sqrt C/(m\omega)$ 达到，故
+$E\ge\omega\sqrt C\ge\omega(a+b)$。
+\item 由 $\ddot r=C/(m^2r^3)-\omega^2r$ 及能量积分，
+\[
+\ddot u=2\dot r^2+2r\ddot r=\frac{4E}{m}-4\omega^2u.
+\]
+于是
+\[
+r^2(t)=\frac{E}{m\omega^2}
++\frac{\sqrt{E^2-\omega^2C}}{m\omega^2}\cos[2\omega(t-t_0)],
+\]
+$t_0$ 为由初态确定的径向相位常数。$E>\omega\sqrt C$ 时径向周期为 $\pi/\omega$，且下转折半径严格为正。
+$E=\omega\sqrt C$ 时半径恒定；角运动仍由 $C$ 决定，并不必然匀速。
+无论 $E$ 是否达到下界，只要 $C=(a+b)^2$，上述非负平方与 $p_\theta^2$ 就必须同时为零，故 $p_\theta=0$、$\tan^2\theta=b/a$，角度恒定。若 $E>\omega(a+b)$，质点沿这一固定射线作径向周期振动；只有再取 $E=\omega(a+b)$ 时，径向运动也消失，成为静态平衡点。
+其余有限能量轨道不触及坐标轴，因为两条正势垒在那里发散。
+\end{enumerate}
+\end{solution}
+\end{question}

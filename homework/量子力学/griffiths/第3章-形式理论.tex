@@ -1,490 +1,448 @@
 \heading{第3章-形式理论}
+
+\Needspace{135pt}
+\begin{question}
+在复函数空间 $L^2(\mathbb{R})$ 中，把几乎处处相等的函数视为同一个元素，并定义
+\[
+\braket{f}{g}=\int_{\mathbb{R}}f^*(x)g(x)\,\dd x,\qquad
+\|f\|^2=\braket{f}{f}.
+\]
+\begin{enumerate}
+\item 证明平方可积函数构成复矢量空间。
+若只保留可归一化的非零函数，所得集合是否仍为矢量空间？
+\item 验证上述积分的共轭对称性、第二变量的线性和正定性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 若 $f,g\in L^2$，由 Schwarz 不等式
+\[
+\|f+g\|^2=\|f\|^2+\|g\|^2+2\Re\braket{f}{g}
+\le(\|f\|+\|g\|)^2<\infty.
+\]
+对任意 $c\in\mathbb{C}$，又有 $\|cf\|^2=|c|^2\|f\|^2<\infty$，且零函数属于 $L^2$；
+逐点加法与数乘满足矢量空间的其余公理，所以平方可积函数组成矢量空间。
+可归一化函数要求 $0<\|f\|<\infty$，不包含零矢量，且 $f+(-f)=0$，
+因此可归一化函数集不构成矢量空间。
+
+\item Schwarz 不等式保证积分有限。对 $f,g,h\in L^2(\mathbb{R})$ 及复数 $a,b$，
+\[
+\begin{aligned}
+\braket{f}{ag+bh}
+&=\int f^*(ag+bh)\dd x=a\braket{f}{g}+b\braket{f}{h},\\
+\braket{g}{f}^*
+&=\left(\int g^*f\dd x\right)^*=\int f^*g\dd x=\braket{f}{g},\\
+\braket{f}{f}&=\int|f|^2\dd x\ge0.
+\end{aligned}
+\]
+最后一式等号当且仅当 $f=0$ 几乎处处。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{75pt}
 \begin{question}
 \begin{enumerate}
-\item 证明全体平方可积函数集构成一个矢量空间(参考 A.1 节中的定义)。提示:要点是证明两个平方可积函数之和也平方可积;利用式 (3.7)。全体可归一化的函数集构成矢量空间吗?
-\item 证明式 (3.6) 中的积分满足内积条件(A.2 节)。
+\item 设 $x\in(0,1)$ 是无量纲变量，$\nu\in\mathbb{R}$。求 $f(x)=x^\nu$ 属于 $L^2(0,1)$ 的充要条件。
+\item 对于 $\nu=1/2$ 的特定情况,$f(x)$ 还在希尔伯特空间吗?$x f(x)$ 呢?$(\dd/\dd{x})f(x)$ 呢?
 \end{enumerate}
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:}
-\begin{enumerate}[leftmargin=2.2em,itemsep=0.12em,topsep=0.12em,parsep=0pt]
-\item 式 (3.7):Schwarz 不等式:$|\langle f|g\rangle|^2\le \langle f|f\rangle\langle g|g\rangle$。
-\item 式 (3.6):函数空间内积:$\langle f|g\rangle=\int f^*(x)g(x)\dd x$。
-\end{enumerate}
-
 \begin{solution}
-(1) 设 $f,g\in L^2$,则
-\[
-|f+g|^2\le (|f|+|g|)^2\le 2|f|^2+2|g|^2 .
-\]
-两边积分得
-\[
-\int |f+g|^2\dd x\le 2\int |f|^2\dd x+2\int |g|^2\dd x<\infty,
-\]
-所以 $f+g\in L^2$。数乘也显然封闭:$\alpha f\in L^2$。因此平方可积函数构成矢量空间。
-
-若“可归一化函数”理解为非零平方可积函数,则它不含零矢量,严格说不构成矢量空间;若理解为所有 $L^2$ 函数包括零函数,则正是上面的空间。若指已经归一化为范数 $1$ 的函数,则更不是矢量空间,因为两个归一化函数之和通常不归一化,数乘也会改变范数。
-
-(2) 定义
-\[
-\left\langle f|g \right\rangle=\int f^*(x)g(x)\dd x .
-\]
-它满足
-\[
-\left\langle f|g \right\rangle=\left\langle g|f \right\rangle^*,\qquad
-\left\langle f|ag+bh \right\rangle=a\left\langle f|g \right\rangle+b\left\langle f|h \right\rangle,
-\]
-并且
-\[
-\left\langle f|f \right\rangle=\int |f(x)|^2\dd x\ge 0,
-\]
-等号仅当 $f=0$(在几乎处处意义下)成立。因此它满足内积公理。
-\end{solution}
-\end{question}
-
-\begin{question}
 \begin{enumerate}
-\item 对 $\nu$ 取什么范围时,在 $(0,1)$ 区间内的函数 $f(x)=x^\nu$ 在希尔伯特空间中?假设 $\nu$ 是实数,但不必为正数。
-\item 对于 $\nu=1/2$ 的特定情况,$f(x)$ 还在希尔伯特空间吗?$x f(x)$ 呢?$(\mathrm d/\mathrm dx)f(x)$ 呢?
+\item 平方范数为
+\[
+\|f\|^2=\lim_{\epsilon\to0^+}\int_\epsilon^1x^{2\nu}\dd x.
+\]
+当 $2\nu+1\ne0$ 时该积分等于
+$(1-\epsilon^{2\nu+1})/(2\nu+1)$；当 $2\nu+1=0$ 时等于 $-\ln\epsilon$。
+故
+\[
+\boxed{f\in L^2(0,1)\iff\nu>-\frac{1}{2}}.
+\]
+
+\item 当 $f=\sqrt{x}$ 时，
+\[
+\int_0^1|f|^2\dd x=\frac{1}{2},\qquad
+\int_0^1|xf|^2\dd x=\frac{1}{4},
+\]
+所以 $f$ 与 $xf$ 均属于此希尔伯特空间。但
+\[
+f'=\frac{1}{2\sqrt{x}},\qquad
+\int_0^1|f'|^2\dd x=\frac{1}{4}\int_0^1\frac{\dd x}{x}=\infty,
+\]
+故 $f'\notin L^2(0,1)$。
 \end{enumerate}
-\begin{solution}
-(1) 只需检查
-\[
-\int_0^1 |x^\nu|^2\dd x=\int_0^1 x^{2\nu}\dd x
-\]
-是否收敛。该积分在 $x=0$ 处收敛当且仅当
-\[
-2\nu>-1,
-\]
-所以
-\[
-\boxed{\nu>-\frac12.}
-\]
-
-(2) 当 $\nu=1/2$ 时,$f(x)=\sqrt{x}$,显然在 $L^2(0,1)$ 中。又
-\[
-xf(x)=x^{3/2},
-\]
-也在 $L^2(0,1)$ 中。但
-\[
-\frac{\dd f}{\dd x}=\frac1{2\sqrt{x}},
-\qquad
-\left|\frac{\dd f}{\dd x}\right|^2=\frac1{4x},
-\]
-而 $\int_0^1 x^{-1}\dd x$ 发散,所以 $f'(x)$ 不在希尔伯特空间中。
 \end{solution}
 \end{question}
 
+\Needspace{90pt}
 \begin{question}
-证明如果对于所有的 $h$(希尔伯特空间中)都有
+设线性算符 $Q$ 的定义域 $D(Q)$ 是希尔伯特空间的线性子空间。
+证明以下两个条件等价：
 \[
-\left\langle h|\hat Q h \right\rangle=\left\langle \hat Q h|h \right\rangle,
+\braket{h}{Qh}=\braket{Qh}{h}\quad(h\in D(Q)),\qquad
+\braket{f}{Qg}=\braket{Qf}{g}\quad(f,g\in D(Q)).
 \]
-则对于所有的 $f$ 和 $g$ 也有
-\[
-\left\langle f|\hat Q g \right\rangle=\left\langle \hat Q f|g \right\rangle,
-\]
-也就是,两种“厄米算符”的定义是等价的:式 (3.16) 和式 (3.17)。提示:先令 $h=f+g$,然后再令 $h=f+\ii g$。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (3.16--3.17):厄米算符定义:$\langle f|Qg\rangle=\langle Qf|g\rangle$;等价地,$\langle f|Qf\rangle$ 对任意 $f$ 为实数。}
 
 \begin{solution}
-由假设,对任意 $h$ 有
+取 $f,g$ 属于 $Q$ 的同一线性定义域。对 $h=f+g$ 展开假设，
+消去对角项，得到
 \[
-\left\langle h|\hat Qh \right\rangle=\left\langle \hat Qh|h \right\rangle.
+\braket{f}{Qg}+\braket{g}{Qf}
+=\braket{Qf}{g}+\braket{Qg}{f}.
 \]
-先取 $h=f+g$,展开并消去分别来自 $f$ 和 $g$ 的项,得
+再取 $h=f+\ii g$，注意内积对第一个变量反线性，得到
 \[
-\left\langle f|\hat Q g \right\rangle+\left\langle g|\hat Q f \right\rangle
-=\left\langle \hat Q f|g \right\rangle+\left\langle \hat Q g|f \right\rangle.\tag{1}
+\ii\braket{f}{Qg}-\ii\braket{g}{Qf}
+=\ii\braket{Qf}{g}-\ii\braket{Qg}{f}.
 \]
-再取 $h=f+\ii g$,同理展开得
+第二式除以 $\ii$ 后与第一式相加，给出
 \[
-\ii\left\langle f|\hat Q g \right\rangle-\ii\left\langle g|\hat Q f \right\rangle
-=-\ii\left\langle \hat Q f|g \right\rangle+\ii\left\langle \hat Q g|f \right\rangle.\tag{2}
+\boxed{\braket{f}{Qg}=\braket{Qf}{g}}.
 \]
-将式 (2) 除以 $\ii$ 后与式 (1) 相加,得到
-\[
-2\left\langle f|\hat Qg \right\rangle=2\left\langle \hat Q f|g \right\rangle,
-\]
-即
-\[
-\boxed{\left\langle f|\hat Qg \right\rangle=\left\langle \hat Q f|g \right\rangle}.
-\]
-因此两个定义等价。
+反向蕴含只需令 $g=f=h$。
+对无界算符，它们表述的是对称性，完整的自伴性还要求算符与伴随具有相同定义域。
 \end{solution}
 \end{question}
 
+\Needspace{215pt}
 \begin{question}
+取质量 $m>0$。
+本题所说的厄米性指 $\braket{f}{Qg}=\braket{Qf}{g}$。以下 $Q,R$ 是该空间上的线性算符，$f,g$ 是定义域中的任意矢量。各乘积在同一稠密不变定义域上讨论；第 (d) 问取实势 $V(x)$，并要求边界型 $[f^*g'-f'^*g]_{\mathrm{bdry}}$ 为零。
 \begin{enumerate}
 \item 证明两个厄米算符之和仍是厄米算符。
 \item 假设 $\hat Q$ 是厄米的,且 $\alpha$ 为复数。$\alpha\hat Q$ 在什么条件下也是厄米的?
 \item 在什么条件下两个厄米算符的积也是厄米算符?
 \item 证明位置算符 $(\hat x=x)$ 和哈密顿算符
 \[
-\hat H=-\frac{\hbar^2}{2m}\frac{\mathrm d^2}{\mathrm dx^2}+V(x)
+\hat H=-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd{x}^2}+V(x)
 \]
 是厄米算符。
 \end{enumerate}
 \begin{solution}
-(1) 若 $\hat Q$、$\hat R$ 厄米,则
-\[
-(\hat Q+\hat R)^\dagger=\hat Q^\dagger+\hat R^\dagger=\hat Q+\hat R,
-\]
-故和仍厄米。
-
-(2) 若 $\hat Q^\dagger=\hat Q$,则
-\[
-(\alpha\hat Q)^\dagger=\alpha^*\hat Q.
-\]
-它等于 $\alpha\hat Q$ 当且仅当 $\alpha^*=\alpha$,即 $\alpha$ 为实数。
-
-(3) 若 $\hat Q$、$\hat R$ 厄米,则
-\[
-(\hat Q\hat R)^\dagger=\hat R\hat Q.
-\]
-因此积为厄米当且仅当
-\[
-\hat Q\hat R=\hat R\hat Q,
-\]
-即二者对易。
-
-(4) 对位置算符,
-\[
-\left\langle f|xg \right\rangle=\int f^*xg\dd x=\int (xf)^*g\dd x=\left\langle xf|g \right\rangle,
-\]
-所以 $x$ 厄米。对哈密顿量,设 $V(x)$ 为实函数,且波函数满足使边界项消失的条件,则两次分部积分给出
-\[
-\int f^*\left(-\frac{\hbar^2}{2m}g''\right)\dd x
-=\int \left(-\frac{\hbar^2}{2m}f''\right)^*g\dd x.
-\]
-势能项因 $V=V^*$ 也是厄米的,所以 $\hat H$ 厄米。
-\end{solution}
-\end{question}
-
-\begin{question}
 \begin{enumerate}
-\item 求出 $x$、$\ii$ 和 $\mathrm d/\mathrm dx$ 的厄米共轭算符。
-\item 证明
+\item 对任意 $f,g$，
 \[
-(\hat Q\hat R)^\dagger=\hat R^\dagger\hat Q^\dagger,
-\qquad
-(\hat Q+\hat R)^\dagger=\hat R^\dagger+\hat Q^\dagger,
-\qquad
-(c\hat Q)^\dagger=c^*\hat Q^\dagger .
+\braket{f}{(\hat Q+\hat R)g}
+=\braket{\hat Qf}{g}+\braket{\hat Rf}{g}
+=\braket{(\hat Q+\hat R)f}{g},
 \]
-\item 构建 $a_+$ 的厄米共轭算符(式 (2.48))。
+故和为厄米算符。
+
+\item 有
+\[
+\braket{f}{\alpha\hat Qg}
+-\braket{\alpha\hat Qf}{g}
+=(\alpha-\alpha^*)\braket{\hat Qf}{g}.
+\]
+若 $\hat Q\ne0$，此式对任意 $f,g$ 为零当且仅当 $\boxed{\alpha\in\mathbb{R}}$；
+若 $\hat Q=0$，任意复数 $\alpha$ 都可以。
+
+\item 在共同不变定义域上，
+\[
+\braket{f}{\hat Q\hat Rg}
+=\braket{\hat Qf}{\hat Rg}
+=\braket{\hat R\hat Qf}{g}.
+\]
+因此积满足厄米内积条件，当且仅当
+$\boxed{\hat Q\hat R=\hat R\hat Q}$ 在该域内成立。
+
+\item 因 $x$ 为实数，
+\[
+\braket{f}{xg}=\int f^*xg\dd x
+=\int(xf)^*g\dd x=\braket{xf}{g}.
+\]
+对实势 $V=V^*$，两次分部积分给出
+\[
+\braket{f}{Hg}-\braket{Hf}{g}
+=-\frac{\hbar^2}{2m}[f^*g'-f'^*g]_{\mathrm{bdry}}.
+\]
+在无穷远衰减的条件下，或在有限区间采用 Dirichlet、周期等使此边界型为零的条件，
+便有 $\braket{f}{Hg}=\braket{Hf}{g}$。
 \end{enumerate}
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (2.48):谐振子升降算符:$a_\pm=(1/\sqrt{2\hbar m\omega})(\mp\ii p+m\omega x)$,并有 $H=\hbar\omega(a_+a_-+1/2)$。}
-
-\begin{solution}
-(1) 在通常边界条件下,
-\[
-x^\dagger=x,
-\qquad
-\ii^\dagger=-\ii,
-\qquad
-\left(\frac{\dd}{\dd x}\right)^\dagger=-\frac{\dd}{\dd x}.
-\]
-最后一个等式来自分部积分:
-\[
-\int f^*g'\dd x=\left[f^*g\right]_{\rm bdry}-\int (f')^*g\dd x.
-\]
-边界项为零时即得结论。
-
-(2) 由伴随算符定义,
-\[
-\left\langle f|\hat Q\hat Rg \right\rangle=\left\langle \hat Q^\dagger f|\hat Rg \right\rangle
-=\left\langle \hat R^\dagger\hat Q^\dagger f|g \right\rangle,
-\]
-故 $(\hat Q\hat R)^\dagger=\hat R^\dagger\hat Q^\dagger$。同理可得
-\[
-(\hat Q+\hat R)^\dagger=\hat Q^\dagger+\hat R^\dagger,
-\qquad
-(c\hat Q)^\dagger=c^*\hat Q^\dagger.
-\]
-
-(3) 谐振子的升降算符可写成
-\[
-a_\pm=\frac1{\sqrt{2\hbar m\omega}}\left(\mp\hbar\frac{\dd}{\dd x}+m\omega x\right).
-\]
-利用上面结果,
-\[
-\boxed{a_+^\dagger=a_-},
-\qquad
-\boxed{a_-^\dagger=a_+}.
-\]
 \end{solution}
 \end{question}
 
+\Needspace{185pt}
 \begin{question}
-考虑算符
-\[
-\hat Q=\frac{\mathrm d^2}{\mathrm d\phi^2},
-\]
-其中 $\phi$ 是极坐标中的方位角(同例题 3.1),且函数同样遵从式 (3.26)。$\hat Q$ 是厄米算符吗?求出它的本征函数和本征值。$\hat Q$ 的谱是什么?这个谱是简并的吗?
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (3.26):角变量波函数需单值:$\psi(\phi+2\pi)=\psi(\phi)$。}
-
-\begin{solution}
-在周期边界条件 $f(\phi+2\pi)=f(\phi)$ 下,
-\[
-\int_0^{2\pi} f^*g''\dd\phi
-=\int_0^{2\pi} (f'')^*g\dd\phi,
-\]
-边界项因周期性相消,所以 $\hat Q=\dd^2/\dd\phi^2$ 是厄米算符。
-
-本征方程为
-\[
-\frac{\dd^2 f}{\dd\phi^2}=qf.
-\]
-周期归一化本征函数为
-\[
-f_n(\phi)=\frac1{\sqrt{2\pi}}\ee^{\ii n\phi},
-\qquad n=0,\pm1,\pm2,\ldots,
-\]
-本征值为
-\[
-q_n=-n^2.
-\]
-因此谱为
-\[
-\{0,-1,-4,-9,\ldots\}.
-\]
-除 $q_0=0$ 外,每个本征值 $-n^2$ 都由 $n$ 与 $-n$ 两个态给出,所以是二重简并的。
-\end{solution}
-\end{question}
-
-\begin{question}
+谐振子质量 $m>0$、角频率 $\omega>0$，$p=-\ii\hbar\dd/\dd x$。记 $I$ 为恒等算符，$H^1(\mathbb{R})$ 为函数及其一阶弱导数均平方可积的空间，数态 $\ket{n}$ 是 $H=p^2/(2m)+m\omega^2x^2/2$ 的归一化本征态，能量为 $(n+1/2)\hbar\omega$，$n=0,1,\ldots$。
 \begin{enumerate}
-\item 假设 $f(x)$ 和 $g(x)$ 是 $\hat Q$ 的两个具有相同本征值 $q$ 的本征函数,证明任何 $f$ 和 $g$ 的线性组合也都是 $\hat Q$ 的本征函数,且本征值为 $q$。
-\item 验证 $f(x)=\exp(x)$ 与 $g(x)=\exp(-x)$ 是算符 $\mathrm d^2/\mathrm dx^2$ 具有相同本征值的两个本征函数。由 $f$ 和 $g$ 的线性组合构造两个波函数,使得在 $(-1,1)$ 范围内它们正交。
+\item 在 $L^2(\mathbb{R})$ 中求位置乘法算符 $x$、常数乘法算符 $\ii I$ 和弱导数 $\dd/\dd x$ 的伴随；位置算符取自然定义域，导数算符取 $H^1(\mathbb{R})$。
+\item 对有界算符 $Q,R$ 及复数 $c$，证明
+\[
+(QR)^\dagger=R^\dagger Q^\dagger,\qquad
+(Q+R)^\dagger=Q^\dagger+R^\dagger,\qquad
+(cQ)^\dagger=c^*Q^\dagger.
+\]
+\item 对谐振子 $a_+=(m\omega x-\ii p)/\sqrt{2\hbar m\omega}$，求其伴随，并与
+$a_-=(m\omega x+\ii p)/\sqrt{2\hbar m\omega}$ 比较。两算符从有限个谐振子数态的线性组合出发取闭包；同时给出它们在数态系数表示中的定义域。
 \end{enumerate}
 \begin{solution}
-(1) 若
+\begin{enumerate}
+\item 对位置乘法算符和常数乘法算符，
 \[
-\hat Q f=qf,
+\braket{f}{xg}=\braket{xf}{g},
 \qquad
-\hat Q g=qg,
+\braket{f}{\ii g}=\braket{-\ii f}{g},
 \]
-则对任意常数 $a,b$,
+所以 $\boxed{x^\dagger=x,\quad\ii^\dagger=-\ii}$。
+又因
+\[
+\int f^*g'\dd x=[f^*g]_{\mathrm{bdry}}-\int(f')^*g\dd x,
+\]
+在使边界型消失的相应伴随定义域上，
+$\boxed{(\dd/\dd x)^\dagger=-\dd/\dd x}$。
+这里还须确定伴随定义域。若 $h$ 属于导数算符的伴随定义域，存在 $v\in L^2$ 使
+$\braket{h}{\phi'}=\braket{v}{\phi}$ 对每个光滑紧支撑 $\phi$ 成立；按弱导数定义，这等价于 $h'=-v\in L^2$。故 $h\in H^1(\mathbb{R})$。反之，每个 $H^1$ 函数都满足上述分部积分式，因而
+\[
+D\bigl((\dd/\dd x)^\dagger\bigr)=H^1(\mathbb{R}).
+\]
+同样，用紧支撑测试函数可知位置算符伴随必须作用为 $xh$，所以
+$D(x^\dagger)=D(x)=\{h\in L^2:xh\in L^2\}$；常数乘法算符的定义域则为整个 $L^2$。
+
+\item 由伴随定义，
+\[
+\begin{aligned}
+\braket{f}{QRg}
+&=\braket{Q^\dagger f}{Rg}
+=\braket{R^\dagger Q^\dagger f}{g},\\
+\braket{f}{(Q+R)g}
+&=\braket{(Q^\dagger+R^\dagger)f}{g},\\
+\braket{f}{cQg}
+&=c\braket{Q^\dagger f}{g}
+=\braket{c^*Q^\dagger f}{g}.
+\end{aligned}
+\]
+各算符有界，等式两边均在整个希尔伯特空间上定义。
+
+\item 升降算符满足 $a_+\ket{n}=\sqrt{n+1}\ket{n+1}$、$a_-\ket{n}=\sqrt n\ket{n-1}$，并取 $a_-\ket{0}=0$。在数态基中写 $f=\sum_{n\ge0}c_n\ket{n}$。由升降作用，
+\[
+ \|a_+f\|^2=\sum_{n\ge0}(n+1)|c_n|^2,\qquad
+ \|a_-f\|^2=\sum_{n\ge0}n|c_n|^2.
+\]
+因此两者的闭包分别以这两个和有限为定义域；因 $f\in L^2$，两条件等价。
+对任意有限数态组合 $f$，内积 $\braket{g}{a_+f}$ 中第 $n$ 个系数为
+$\sqrt{n+1}\,g_{n+1}^*$。它能表示为某个平方可积矢量与 $f$ 的内积，当且仅当
+$\sum_{n\ge0}(n+1)|g_{n+1}|^2<\infty$，这正是 $a_-$ 的定义域。
+因此，在上述闭算符定义域上，
+\[
+ \boxed{a_+^\dagger=a_-,\qquad
+ D(a_+^\dagger)=D(a_-)
+ =\left\{\sum_{n\ge0}g_n\ket{n}:\sum_{n\ge0}(n+1)|g_n|^2<\infty\right\}}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+以无量纲角坐标 $\phi\in(0,2\pi)$ 为自变量，在 $L^2(0,2\pi)$ 中考虑 $Q=\dd^2/\dd\phi^2$，定义域为满足
+$f(2\pi)=f(0)$、$f'(2\pi)=f'(0)$ 的 $H^2$ 函数，即函数及其一、二阶弱导数均平方可积。
+判断其厄米性，求归一化本征函数、全部本征值及各本征值的简并度。
+\begin{solution}
+对题给定义域中的 $f,g$ 两次分部积分得
+\[
+\braket{f}{Qg}-\braket{Qf}{g}
+=[f^*g'-f'^*g]_0^{2\pi}=0,
+\]
+故该周期实现对称。反过来，令 $g(0)=g(2\pi)$ 与 $g'(0)=g'(2\pi)$ 独立变化，边界型对所有 $g$ 为零迫使伴随域中的 $f$ 满足相同两条周期条件；局部测试函数又给 $f\in H^2$。所以伴随域与原域相同，该实现自伴。
+本征方程 $f''=qf$ 中，周期性将振荡解的波数限制为整数，
+归一化本征函数与本征值为
+\[
+\boxed{f_n(\phi)=\frac{1}{\sqrt{2\pi}}\ee^{\ii n\phi},
+\qquad q_n=-n^2},\qquad n\in\mathbb{Z}.
+\]
+$q=0$ 的周期解只有常数；$q>0$ 的指数型解没有非零周期解。
+因此谱为 $\{0,-1,-4,-9,\ldots\}$；零本征值不简并，
+每个 $-n^2$（$n\ge1$）均为二重简并，对应 $f_n$ 与 $f_{-n}$。
+\end{solution}
+\end{question}
+
+\Needspace{120pt}
+\begin{question}
+\begin{enumerate}
+\item 假设 $f(x)$ 和 $g(x)$ 是线性算符 $\hat Q$ 的两个具有相同本征值 $q$ 的本征函数,证明任何非零的 $f$ 和 $g$ 的线性组合也都是 $\hat Q$ 的本征函数,且本征值为 $q$。
+\item 令 $x$ 为无量纲变量，只考察微分表达式而不预设自伴边界条件。验证 $f(x)=\exp(x)$ 与 $g(x)=\exp(-x)$ 是算符 $\dd^2/\dd{x}^2$ 具有相同本征值的两个本征函数。由 $f$ 和 $g$ 的线性组合构造两个波函数,使得在 $(-1,1)$ 范围内它们正交。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对任意复常数 $a,b$，由算符线性性，
 \[
 \hat Q(af+bg)=a\hat Qf+b\hat Qg=q(af+bg).
 \]
-所以任意线性组合仍是本征值为 $q$ 的本征函数。
+因此任意非零线性组合仍是本征值 $q$ 的本征函数。
 
-(2) 对 $D^2=\dd^2/\dd x^2$,
+\item 直接求导得 $(\ee^{\pm x})''=\ee^{\pm x}$，两者本征值都是 $1$。
+取 $u=\cosh x=(f+g)/2$、$v=\sinh x=(f-g)/2$，则
 \[
-D^2\ee^x=\ee^x,
-\qquad
-D^2\ee^{-x}=\ee^{-x},
+\braket{u}{v}=\int_{-1}^1\cosh x\sinh x\dd x
+=\frac{1}{2}[\sinh^2x]_{-1}^1=0.
 \]
-所以二者本征值同为 $1$。在 $(-1,1)$ 上可取
-\[
-u(x)=\ee^x+\ee^{-x}=2\cosh x,
-\qquad
-v(x)=\ee^x-\ee^{-x}=2\sinh x.
-\]
-一个为偶函数,一个为奇函数,因此
-\[
-\int_{-1}^{1}u(x)v(x)\dd x=0,
-\]
-它们正交。
+故这两个非零线性组合满足所求正交条件。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{100pt}
 \begin{question}
+取无量纲角坐标 $\phi\in[0,2\pi]$，内积为 $\int_0^{2\pi}f^*g\dd\phi$。$Q_1$ 的定义域为一阶弱导数平方可积且端点周期的函数；$Q_2$ 要求再有二阶弱导数平方可积且一阶导数也周期。取
+$f_n(\phi)=(2\pi)^{-1/2}\ee^{-\ii n\phi}$，$n\in\mathbb{Z}$。
 \begin{enumerate}
-\item 验证例题 3.1 中厄米算符的本征值是实数。证明具有不同本征值的本征函数正交。
-\item 对习题 3.6 中的算符做同样的验证。
+\item 对 $Q_1=\ii\dd/\dd\phi$，验证其本征值为实数，并直接积分证明不同本征值的本征函数正交。
+\item 对 $Q_2=\dd^2/\dd\phi^2$ 做同样的验证，并说明其简并性。
 \end{enumerate}
 \begin{solution}
-(1) 例题 3.1 中的算符为 $\hat L_z=-\ii\hbar\dd/\dd\phi$,周期本征函数为
+\begin{enumerate}
+\item 直接求导得
 \[
-f_n(\phi)=\frac1{\sqrt{2\pi}}\ee^{\ii n\phi},
+Q_1f_n=nf_n.
 \]
-本征值
+所以本征值 $n$ 为实数。对于 $m\ne n$，
 \[
-\ell_n=n\hbar
+\braket{f_m}{f_n}
+=\frac{1}{2\pi}\int_0^{2\pi}\ee^{\ii(m-n)\phi}\dd\phi
+=\frac{\ee^{2\pi\ii(m-n)}-1}{2\pi\ii(m-n)}=0.
 \]
-显然为实数。若 $m\ne n$,则
-\[
-\int_0^{2\pi} f_m^*f_n\dd\phi
-=\frac1{2\pi}\int_0^{2\pi}\ee^{\ii(n-m)\phi}\dd\phi=0,
-\]
-所以不同本征值的本征函数正交。
 
-(2) 对习题 3.6,
-\[
-\hat Qf_n=-n^2f_n.
-\]
-本征值 $-n^2$ 为实数;当本征值不同,即 $m^2\ne n^2$ 时,仍有
-\[
-\left\langle f_m|f_n \right\rangle=0.
-\]
-同一 $n^2$ 对应的 $\pm n$ 是简并子空间,可在其中取任意正交归一线性组合。
+\item 同一组函数满足 $Q_2f_n=-n^2f_n$，本征值仍为实数。
+当 $m^2\ne n^2$ 时必有 $m\ne n$，故上式也证明不同本征值的本征函数正交。
+$\pm n$ 属于同一简并子空间，以上选择还使它们在 $n\ne0$ 时彼此正交。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{105pt}
 \begin{question}
 \begin{enumerate}
-\item 列举一个第 2 章中的哈密顿量(谐振子除外),它仅有离散谱。
-\item 列举一个第 2 章中的哈密顿量(自由粒子除外),它仅有连续谱。
-\item 列举一个第 2 章中的哈密顿量(有限深方势阱除外),它既有离散谱又有连续谱。
+\item 列举一个一维哈密顿量(谐振子除外),它仅有离散谱。
+\item 列举一个一维哈密顿量(自由粒子除外),它仅有连续谱。
+\item 列举一个一维哈密顿量(有限深方势阱除外),它既有离散谱又有连续谱。
 \end{enumerate}
 \begin{solution}
-可以举例如下。
-
-(1) 仅有离散谱:无限深方势阱,其能量
+以下哈密顿量为 $H=-\hbar^2\dd^2/(2m\dd x^2)+V(x)$。取粒子质量 $m>0$、阱宽 $a>0$（硬壁处波函数为零），$\alpha>0$ 的量纲为能量乘长度。
+\begin{enumerate}
+\item 宽度为 $a$ 的无限深方势阱只有离散谱
 \[
-E_n=\frac{n^2\pi^2\hbar^2}{2ma^2}
+E_n=\frac{n^2\pi^2\hbar^2}{2ma^2},\qquad n=1,2,\ldots.
 \]
-离散。
-
-(2) 仅有连续谱:排斥的 $\delta$ 函数势垒 $V(x)=\alpha\delta(x)$($\alpha>0$),没有束缚态,只有散射态的连续谱。
-
-(3) 既有离散谱又有连续谱:吸引的 $\delta$ 函数势阱 $V(x)=-\alpha\delta(x)$($\alpha>0$)。它有一个束缚态
+\item 在全实轴取连续波函数并施加原点导数跳跃 $\psi'(0^+)-\psi'(0^-)=2m\alpha\psi(0)/\hbar^2$。排斥势 $V(x)=\alpha\delta(x)$ 的能量二次型为
+$\hbar^2\int|\psi'|^2\dd x/(2m)+\alpha|\psi(0)|^2\ge0$，排除了负能态。
+非负能量的外侧自由解不可能在全直线上平方可积，故没有离散本征态，仅有连续谱 $[0,\infty)$。
+\item 吸引势 $V(x)=-\alpha\delta(x)$ 有一个离散能级
 \[
-E=-\frac{m\alpha^2}{2\hbar^2},
+E_b=-\frac{m\alpha^2}{2\hbar^2},
 \]
-并有 $E>0$ 的连续散射谱。
+其中波函数连续，导数跳跃为 $-2m\alpha\psi(0)/\hbar^2$；束缚态取 $A\ee^{-\kappa|x|}$，原点导数跳跃给 $\kappa=m\alpha/\hbar^2$，所以负能级恰好一个；正能散射态同时给出连续谱 $[0,\infty)$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-无限深方势阱的基态是动量的本征函数吗?如果是的话,它的动量是多少?如果不是,给出理由。(进一步的讨论参见习题 3.34。)
+设 $m,a>0$。质量为 $m$ 的粒子处于 $0<x<a$ 的无限深方势阱，基态为
+$\psi_1(x)=\sqrt{2/a}\sin(\pi x/a)$，阱外为零。
+它是否为动量本征态？将波函数向阱外补零，用全直线动量算符 $p=-\ii\hbar\dd/\dd x$ 的作用说明理由。
 \begin{solution}
-无限深方势阱基态为
+在阱内，
 \[
-\psi_1(x)=\sqrt{\frac2a}\sin\frac{\pi x}{a},\qquad 0<x<a.
+-\ii\hbar\frac{\dd\psi_1}{\dd x}
+=-\ii\hbar\frac{\pi}{a}\sqrt{\frac{2}{a}}\cos\frac{\pi x}{a}.
 \]
-若它是动量本征函数,则应有
-\[
--\ii\hbar\frac{\dd\psi_1}{\dd x}=p\psi_1
-\]
-其中 $p$ 为常数。但左边正比于 $\cos(\pi x/a)$,并不正比于 $\sin(\pi x/a)$。因此基态不是动量本征函数,没有确定动量。
-
-直观上,$\sin(\pi x/a)$ 可看作向右和向左传播平面波的叠加,所以它含有相反方向的动量成分,但在有限势阱中不能简单地把它说成单一动量态。
+这不能写成某个常数 $p$ 乘以 $\psi_1(x)$，所以基态不是动量本征态，
+没有确定动量。
 \end{solution}
 \end{question}
 
+\Needspace{85pt}
 \begin{question}
-对处于谐振子基态的粒子,求出其动量空间波函数 $\Phi(p,t)$。对该粒子的动量进行测量,得到其结果处在经典范围(具有相同能量)以外的几率是多大(精确到两位数)?提示:数值计算部分可查阅数学手册中“正态分布”或“误差函数”,或使用 Mathematica 软件。
+谐振子质量 $m>0$、角频率 $\omega>0$，$p=-\ii\hbar\partial_x$ 是动量算符。
+对 $H=p^2/(2m)+m\omega^2x^2/2$ 的基态粒子，求出其动量空间波函数 $\Phi(p,t)$。对该粒子的动量进行测量,得到其结果处在经典范围(具有相同能量)以外的概率是多大(保留两位有效数字)?
 \begin{solution}
-谐振子基态为
+令 $\alpha=m\omega/\hbar$。归一化基态为 $\Psi(x,t)=(\alpha/\pi)^{1/4}\ee^{-\alpha x^2/2-\ii\omega t/2}$。用 $\int_{\mathbb{R}}\ee^{-a x^2+b x}\dd x=\sqrt{\pi/a}\ee^{b^2/(4a)}$（$a>0$，$b$ 可为复数）作 Fourier 变换得
 \[
-\psi_0(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
-\exp\left(-\frac{m\omega x^2}{2\hbar}\right).
+\begin{aligned}
+\Phi(p,t)
+&=\frac{(\alpha/\pi)^{1/4}\ee^{-\ii\omega t/2}}{\sqrt{2\pi\hbar}}
+\int_{-\infty}^{\infty}\exp\left(-\frac{\alpha}{2}x^2-\frac{\ii px}{\hbar}\right)\dd x\\
+&=\boxed{\frac{\ee^{-p^2/(2m\hbar\omega)}\ee^{-\ii\omega t/2}}{(\pi m\hbar\omega)^{1/4}}}.
+\end{aligned}
 \]
-傅里叶变换给出
+在经典能量 $E_0=\hbar\omega/2$ 下，
+$p^2/(2m)\le E_0$，所以经典动量范围为 $|p|\le\sqrt{m\hbar\omega}$。
+定义互补误差函数
 \[
-\Phi(p,t)=\left(\frac1{\pi m\hbar\omega}\right)^{1/4}
-\exp\left(-\frac{p^2}{2m\hbar\omega}\right)\ee^{-\ii\omega t/2}.
+ \erfc(z)=\frac{2}{\sqrt\pi}\int_z^\infty\ee^{-u^2}\dd u,\qquad z\in\mathbb{R}.
 \]
-因此
+令 $u=p/\sqrt{m\hbar\omega}$，则范围外概率为
 \[
-|\Phi(p,t)|^2=\frac1{\sqrt{\pi m\hbar\omega}}
-\exp\left(-\frac{p^2}{m\hbar\omega}\right).
-\]
-基态能量为 $E_0=\hbar\omega/2$。对应的经典动量范围满足
-\[
-\frac{p^2}{2m}\le E_0,
-\qquad |p|\le \sqrt{m\hbar\omega}.
-\]
-令 $u=p/\sqrt{m\hbar\omega}$,则处在经典范围之外的几率为
-\[
-P_{\rm out}=\frac1{\sqrt\pi}\int_{|u|>1}\ee^{-u^2}\dd u
-=1-\operatorname{erf}(1)\approx 0.157.
-\]
-两位有效数字为
-\[
-\boxed{P_{\rm out}\approx 0.16.}
+\boxed{P_{\mathrm{out}}=\frac{2}{\sqrt\pi}\int_1^\infty\ee^{-u^2}\dd u
+=\erfc(1)=0.157299\ldots\simeq0.16}.
 \]
 \end{solution}
 \end{question}
 
+\Needspace{115pt}
 \begin{question}
-由式 (2.101) 引入的函数 $\Psi(x,t)$ 求出自由粒子的 $\Phi(p,t)$。提示:对于自由粒子,$|\Phi(p,t)|^2$ 和时间无关,这是该系统动量守恒的一个表现。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (2.101):自由粒子波包的动量展开:}\[\Psi(x,t)=(2\pi\hbar)^{-1/2}\int \Phi(p,0)\ee^{\ii(px-p^2t/2m)/\hbar}\dd p.\]
-
+取质量 $m>0$。
+记 $x,t,p$ 分别为位置、时间和动量，$\Phi(p,0)$ 为归一化的初始动量振幅。自由粒子的波包写为（Fourier 积分按 $L^2$ 意义理解）
+\[
+\Psi(x,t)=\frac{1}{\sqrt{2\pi\hbar}}\int_{\mathbb{R}}\Phi(p,0)
+\ee^{\ii(px-p^2t/2m)/\hbar}\,\dd p.
+\]
+由 Fourier 逆变换求 $\Phi(p,t)$，并说明动量概率密度为何不随时间改变。
 \begin{solution}
-自由粒子一般波包可写为
+将题给动量展开代入逆变换，利用
+$\int\ee^{\ii(p'-p)x/\hbar}\dd x=2\pi\hbar\delta(p'-p)$，得
 \[
-\Psi(x,t)=\frac1{\sqrt{2\pi}}\int_{-\infty}^{\infty}
-\phi(k)\exp\left[\ii kx-\ii\frac{\hbar k^2}{2m}t\right]\dd k.
+\begin{aligned}
+\Phi(p,t)
+&=\frac{1}{\sqrt{2\pi\hbar}}\int\Psi(x,t)\ee^{-\ii px/\hbar}\dd x\\
+&=\int\Phi(p',0)\ee^{-\ii p'^2t/(2m\hbar)}\delta(p'-p)\dd p'\\
+&=\boxed{\Phi(p,0)\ee^{-\ii p^2t/(2m\hbar)}}.
+\end{aligned}
 \]
-另一方面,动量空间展开为
-\[
-\Psi(x,t)=\frac1{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}
-\Phi(p,t)\ee^{\ii px/\hbar}\dd p.
-\]
-令 $p=\hbar k$,比较两式可得
-\[
-\boxed{\Phi(p,t)=\frac1{\sqrt\hbar}\,\phi\left(\frac p\hbar\right)
-\exp\left(-\ii\frac{p^2}{2m\hbar}t\right).}
-\]
-因此
-\[
-|\Phi(p,t)|^2=\frac1\hbar\left|\phi\left(\frac p\hbar\right)\right|^2,
-\]
-与时间无关,正体现自由粒子的动量守恒。
+因此 $|\Phi(p,t)|^2=|\Phi(p,0)|^2$，自由演化只改变每个动量分量的相位，
+不改变其测量概率。
 \end{solution}
 \end{question}
 
+\Needspace{180pt}
 \begin{question}
-证明
+记 $\Psi(x,t)$ 为归一化位置波函数、$\Phi(p,t)$ 为动量波函数，$x,p,t$ 分别是位置、动量和时间。采用 Fourier 变换
 \[
-\langle x\rangle=\int_{-\infty}^{\infty}\Phi^*(p,t)\left(-\ii\hbar\frac{\partial}{\partial p}\right)\Phi(p,t)\,\mathrm dp .
-\tag{3.57}
+\Phi(p,t)=\frac{1}{\sqrt{2\pi\hbar}}\int_{\mathbb{R}}\ee^{-\ii px/\hbar}\Psi(x,t)\,\dd x.
 \]
-提示:注意到
+先对光滑且快速衰减的波函数证明
 \[
-x\exp(\ii px/\hbar)=-\ii\hbar\frac{\partial}{\partial p}\exp(\ii px/\hbar),
+\langle x\rangle=\int_{\mathbb{R}}\Phi^*(p,t)
+\left(\ii\hbar\frac{\partial}{\partial p}\right)\Phi(p,t)\,\dd p,
 \]
-并利用式 (2.147)。则在动量空间中,位置算符是 $-\ii\hbar\partial/\partial p$。更为普遍地,原则上可以像在位置空间中一样在动量空间做所有的计算。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (2.147):动量空间变换:$\Phi(p,t)=(2\pi\hbar)^{-1/2}\int \ee^{-\ii px/\hbar}\Psi(x,t)\dd x$。}
+并说明动量表象的位置算符。
 
 \begin{solution}
-采用傅里叶表示
+题设衰减条件使分部积分的边界项消失，故
 \[
-\Psi(x,t)=\frac1{\sqrt{2\pi\hbar}}\int \Phi(p,t)\ee^{\ii px/\hbar}\dd p.
+\begin{aligned}
+x\Psi(x,t)
+&=\frac{1}{\sqrt{2\pi\hbar}}\int\Phi(p,t)
+\left(-\ii\hbar\partial_p\ee^{\ii px/\hbar}\right)\dd p\\
+&=\frac{1}{\sqrt{2\pi\hbar}}\int
+\left(\ii\hbar\partial_p\Phi(p,t)\right)\ee^{\ii px/\hbar}\dd p.
+\end{aligned}
 \]
-则
+由 Fourier 变换保持内积，得到
 \[
-\langle x\rangle=\int \Psi^*(x,t)x\Psi(x,t)\dd x.
+\boxed{\langle x\rangle=\int_{-\infty}^{\infty}
+\Phi^*(p,t)\left(\ii\hbar\frac{\partial}{\partial p}\right)\Phi(p,t)\dd p}.
 \]
-利用
-\[
-x \ee^{\ii px/\hbar}=-\ii\hbar\frac{\partial}{\partial p}\ee^{\ii px/\hbar},
-\]
-得
-\[
-\langle x\rangle
-=\frac1{2\pi\hbar}\int\dd x\int\dd p'\int\dd p\,
-\Phi^*(p')\ee^{-\ii p'x/\hbar}\left[-\ii\hbar\frac{\partial}{\partial p}\ee^{\ii px/\hbar}\right]\Phi(p).
-\]
-对 $p$ 分部积分,并用
-\[
-\int \ee^{\ii(p-p')x/\hbar}\dd x=2\pi\hbar\delta(p-p'),
-\]
-即得
-\[
-\boxed{\langle x\rangle=\int_{-\infty}^{\infty}\Phi^*(p,t)
-\left(-\ii\hbar\frac{\partial}{\partial p}\right)\Phi(p,t)\dd p.}
-\]
-所以动量表象中的位置算符为 $-\ii\hbar\partial/\partial p$。
+\par\noindent\begin{minipage}{\linewidth}
+因此动量表象中的位置算符是 $x_p=\ii\hbar\partial_p$。
+其自然自伴定义域由 $\Phi\in L^2$ 且弱导数 $\partial_p\Phi\in L^2$ 的函数构成。
+\end{minipage}\par
+
 \end{solution}
 \end{question}
 
+\Needspace{310pt}
 \begin{question}
+$A,B,C$ 表示线性算符，$[A,B]=AB-BA$；$x$ 是位置乘法算符，$p=-\ii\hbar\dd/\dd x$。以下乘积在共同不变定义域上计算，第 (b) 问 $n$ 为正整数；所用函数及级数须使各项运算有定义。
 \begin{enumerate}
 \item 证明下列对易关系:
 \[
@@ -496,440 +454,395 @@ x \ee^{\ii px/\hbar}=-\ii\hbar\frac{\partial}{\partial p}\ee^{\ii px/\hbar},
 \]
 \item 对可以进行泰勒级数展开的任意函数 $f(x)$,更普遍地证明
 \[
-[f(x),p]=\ii\hbar\frac{\mathrm df}{\mathrm dx}.
-\tag{3.66}
+[f(x),p]=\ii\hbar\frac{\dd{f}}{\dd{x}}.
 \]
 \item 对简谐振子,证明
 \[
 [\hat H,a_\pm]=\pm\hbar\omega a_\pm .
-\tag{3.67}
 \]
-提示:利用式 (2.54)。
+其中 $m>0$、$\omega>0$ 分别为质量和角频率，$a_\pm=(m\omega x\mp\ii p)/\sqrt{2m\hbar\omega}$，$H=\hbar\omega(a_+a_-+1/2)$。
 \end{enumerate}
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (2.54):升降算符作用:$a_+\ket n=\sqrt{n+1}\ket{n+1}$,$a_-\ket n=\sqrt n\ket{n-1}$。}
-
 \begin{solution}
-(1) 由定义 $[A,B]=AB-BA$,
+\begin{enumerate}
+\item 展开定义得
 \[
-[A+B,C]=(A+B)C-C(A+B)=[A,C]+[B,C].
-\]
-又
-\[
-[AB,C]=ABC-CAB=A(BC-CB)+(AC-CA)B=A[B,C]+[A,C]B.
+\begin{aligned}
+[A+B,C]&=AC+BC-CA-CB=[A,C]+[B,C],\\
+[AB,C]&=ABC-ACB+ACB-CAB=A[B,C]+[A,C]B.
+\end{aligned}
 \]
 
-(2) 用归纳法。$n=1$ 时即 $[x,p]=\ii\hbar$。若
-\[
-[x^n,p]=\ii\hbar n x^{n-1},
-\]
-则
+\item $n=1$ 时为 $[x,p]=\ii\hbar$。若对 $n$ 成立，则
 \[
 [x^{n+1},p]=x[x^n,p]+[x,p]x^n
-=\ii\hbar n x^n+\ii\hbar x^n
-=\ii\hbar(n+1)x^n.
+=\ii\hbar n x^n+\ii\hbar x^n=\ii\hbar(n+1)x^n.
+\]
+故 $\boxed{[x^n,p]=\ii\hbar n x^{n-1}}$ 对正整数 $n$ 成立，
+$n=0$ 时两者对易。
+
+\item 对 $f(x)=\sum_{n=0}^\infty a_nx^n$，在可逐项求导的收敛区间内，
+\[
+\boxed{[f(x),p]=\sum_{n=0}^\infty a_n[x^n,p]
+=\ii\hbar\sum_{n=1}^\infty na_nx^{n-1}=\ii\hbar f'(x)}.
 \]
 
-(3) 若
+\item 由定义及 $[x,p]=\ii\hbar$ 得 $[a_-,a_+]=1$。因此
 \[
-f(x)=\sum_{n=0}^{\infty}a_nx^n,
+\begin{aligned}
+[H,a_+]&=\hbar\omega a_+[a_-,a_+]=\hbar\omega a_+,\\
+[H,a_-]&=\hbar\omega[a_+,a_-]a_-=-\hbar\omega a_-.
+\end{aligned}
 \]
-则
-\[
-[f(x),p]=\sum_n a_n[x^n,p]
-=\ii\hbar\sum_n n a_nx^{n-1}
-=\ii\hbar\frac{\dd f}{\dd x}.
-\]
-
-(4) 谐振子哈密顿量可写为
-\[
-\hat H=\hbar\omega\left(a_+a_-+\frac12\right).
-\]
-利用 $[a_-,a_+]=1$,
-\[
-[H,a_+]=\hbar\omega[a_+a_-,a_+]=\hbar\omega a_+,
-\]
-\[
-[H,a_-]=\hbar\omega[a_+a_-,a_-]=-\hbar\omega a_-.
-\]
-故
-\[
-\boxed{[H,a_\pm]=\pm\hbar\omega a_\pm.}
-\]
+这些等式在题定的共同不变定义域上成立。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{125pt}
 \begin{question}
-对于位置 $(A=x)$ 的不确定性和能量 $(B=p^2/2m+V)$ 的不确定性,证明著名的“你的车速”不确定原理:
+设 $V=V(x)$ 为实势，所需算符乘积和方差均有定义。
+取质量 $m>0$，$x$ 为位置，$p=-\ii\hbar\partial_x$ 为动量，$H=p^2/(2m)+V(x)$。对归一化态记 $\sigma_Q^2=\langle Q^2\rangle-\langle Q\rangle^2$ 为可观测量 $Q$ 的方差。
+证明位置与能量的不确定关系：
 \[
 \sigma_x\sigma_H\geq \frac{\hbar}{2m}|\langle p\rangle|.
 \]
-对于定态,它告诉不了你多少——为什么不能?
+对具有有限位置矩的归一化定态，这一关系能否给出非零的位置不确定度下界？
 \begin{solution}
-广义不确定关系给出
+由 $[x,V(x)]=0$ 和 $[x,p]=\ii\hbar$，
 \[
-\sigma_x\sigma_H\ge \frac12\left|\left\langle\frac1\ii[x,H]\right\rangle\right|.
+[x,H]=\frac{[x,p]p+p[x,p]}{2m}=\frac{\ii\hbar}{m}p.
 \]
-由于
+令 $u=(x-\langle x\rangle)\Psi$、$v=(H-\langle H\rangle)\Psi$。由 Schwarz 不等式，
+$\sigma_x\sigma_H=\|u\|\|v\|\ge|\braket{u}{v}|\ge|\Im\braket{u}{v}|$。
+而 $2\ii\Im\braket{u}{v}=\langle[x,H]\rangle$，故在题设定义域条件下得到
 \[
-[x,H]=\left[x,\frac{p^2}{2m}\right]+[x,V(x)]
-=\frac1{2m}\bigl([x,p]p+p[x,p]\bigr)
-=\frac{\ii\hbar}{m}p,
+\boxed{\sigma_x\sigma_H\ge\frac{1}{2}|\langle[x,H]\rangle|
+=\frac{\hbar}{2m}|\langle p\rangle|}.
 \]
-所以
-\[
-\boxed{\sigma_x\sigma_H\ge \frac{\hbar}{2m}|\langle p\rangle|.}
-\]
-
-对于定态,概率密度与时间无关,因而 $\langle x\rangle$ 不随时间变。由埃伦菲斯特定理
-\[
-\frac{\dd\langle x\rangle}{\dd t}=\frac{\langle p\rangle}{m},
-\]
-得 $\langle p\rangle=0$。此时右端为零,所以该不等式只给出平庸结论。
+对具有有限位置矩的归一化定态，$\sigma_H=0$，且 $\langle x\rangle$ 不随时间改变；
+由 $\dd\langle x\rangle/\dd t=\langle p\rangle/m$ 得 $\langle p\rangle=0$。
+所以不等式退化成 $0\ge0$，不提供位置不确定度的非零下界。
 \end{solution}
 \end{question}
 
 \begin{question}
-证明两个非对易算符不能拥有完备的共同本征函数集。提示:证明如果 $\hat P$ 和 $\hat Q$ 拥有完备的共同本征函数集,则对于希尔伯特空间的任意函数 $f$ 有 $[\hat P,\hat Q]f=0$。
+证明两个有界、非对易的算符不能拥有完备的共同本征函数集。
 \begin{solution}
-设 $\{\ket{e_n}\}$ 是 $\hat P$ 和 $\hat Q$ 的一组完备共同本征矢,
+设共同本征函数集的有限线性组合在希尔伯特空间中稠密。对其中每个本征矢，
 \[
-\hat P\ket{e_n}=p_n\ket{e_n},
-\qquad
-\hat Q\ket{e_n}=q_n\ket{e_n}.
+P\ket{e_n}=p_n\ket{e_n},\qquad Q\ket{e_n}=q_n\ket{e_n}
 \]
-于是
+给出 $[P,Q]\ket{e_n}=0$，所以交换子也在任意有限线性组合上为零。
+对任意 $f$，由完备性选取这些有限线性组合 $f_N$ 使 $\|f_N-f\|\to0$。有界性保证
 \[
-\hat P\hat Q\ket{e_n}=p_nq_n\ket{e_n},
-\qquad
-\hat Q\hat P\ket{e_n}=q_np_n\ket{e_n},
+\|[P,Q]f\|=\|[P,Q](f-f_N)\|
+\le2\|P\|\|Q\|\|f-f_N\|\longrightarrow0.
 \]
-故
-\[
-[\hat P,\hat Q]\ket{e_n}=0.
-\]
-任意矢量可展开为 $\ket f=\sum_n c_n\ket{e_n}$,所以
-\[
-[\hat P,\hat Q]\ket f=\sum_n c_n[\hat P,\hat Q]\ket{e_n}=0.
-\]
-因此若有完备共同本征函数集,二者必须对易。反过来说,非对易算符不可能有完备共同本征函数集。
+因此 $[P,Q]=0$ 在整个空间成立，与非对易假设矛盾。
 \end{solution}
 \end{question}
 
+\Needspace{120pt}
 \begin{question}
-求式 (3.69) 的解 $\Psi(x)$。注意:$\langle x\rangle$ 和 $\langle p\rangle$ 都是常数(和 $x$ 无关)。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (3.69):达到 $x,p$ 不确定关系等号时满足 $\partial_x\Psi=[-(x-\langle x\rangle)/(2\sigma_x^2)+\ii\langle p\rangle/\hbar]\Psi$。}
-
+设 $x_0,p_0$ 为实常数、$\sigma_x>0$，其中 $x_0,\sigma_x$ 为长度，$p_0$ 为动量。求归一化波函数满足
+\[
+\frac{\dd\Psi}{\dd x}=\left[-\frac{x-x_0}{2\sigma_x^2}
++\frac{\ii p_0}{\hbar}\right]\Psi.
+\]
+说明解中允许的整体相位。
 \begin{solution}
-等号成立条件给出的微分方程可写成
+题给一阶方程的积分为
 \[
-\left(x-\langle x\rangle\right)\Psi
-=-2\sigma_x^2\left(\frac{\partial}{\partial x}-\frac{\ii\langle p\rangle}{\hbar}\right)\Psi,
+\Psi(x)=A\exp\!\left[-\frac{(x-x_0)^2}{4\sigma_x^2}
++\frac{\ii p_0x}{\hbar}\right].
 \]
-其中 $\langle x\rangle$、$\langle p\rangle$ 为常数。整理为
+由 $1=|A|^2\int\ee^{-(x-x_0)^2/(2\sigma_x^2)}\dd x
+=|A|^2\sqrt{2\pi}\sigma_x$，归一化解为
 \[
-\frac1\Psi\frac{\dd\Psi}{\dd x}
-=-\frac{x-\langle x\rangle}{2\sigma_x^2}+\frac{\ii\langle p\rangle}{\hbar}.
+\boxed{\Psi(x)=\frac{\ee^{\ii\theta}}{(2\pi\sigma_x^2)^{1/4}}
+\exp\!\left[-\frac{(x-x_0)^2}{4\sigma_x^2}+\frac{\ii p_0x}{\hbar}\right]},
+\qquad\theta\in\mathbb{R}.
 \]
-积分得
-\[
-\Psi(x)=A\exp\left[-\frac{(x-\langle x\rangle)^2}{4\sigma_x^2}
-+\frac{\ii\langle p\rangle x}{\hbar}\right].
-\]
-归一化常数可取
-\[
-A=(2\pi\sigma_x^2)^{-1/4}\ee^{\ii\alpha},
-\]
-其中整体相位 $\alpha$ 任意。也就是说,满足最小不确定关系的波包是高斯波包。
+任意常数整体相位 $\ee^{\ii\theta}$ 均满足方程与归一化条件。
 \end{solution}
 \end{question}
 
+\Needspace{205pt}
 \begin{question}
-在下列特殊情况中应用式 (3.73):
+取质量 $m>0$，$x$ 为位置算符，$p=-\ii\hbar\partial_x$ 为动量算符，$I$ 为恒等算符，$Q$ 为所考察算符。
+对于 $H=p^2/(2m)+V(x,t)$，使用 Ehrenfest 定理
+\[
+\frac{\dd\langle Q\rangle}{\dd t}=\frac{\ii}{\hbar}\langle[H,Q]\rangle+
+\left\langle\frac{\partial Q}{\partial t}\right\rangle
+\]
+分别讨论下列算符，解释结果的物理意义：
 \begin{enumerate}
-\item $Q=1$;
-\item $Q=H$;
-\item $Q=x$;
+\item $Q=I$；
+\item $Q=H$；
+\item $Q=x$；
 \item $Q=p$。
 \end{enumerate}
-对每种情况,特别是参考式 (1.27)、式 (1.33)、式 (1.38) 和能量守恒(式 (2.21) 后的注释),对你的结果进行讨论。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:}
-\begin{enumerate}[leftmargin=2.2em,itemsep=0.12em,topsep=0.12em,parsep=0pt]
-\item 式 (3.73):广义 Ehrenfest 定理:$\dd\langle Q\rangle/\dd t=(\ii/\hbar)\langle[H,Q]\rangle+\langle\partial Q/\partial t\rangle$。
-\item 式 (1.27):若势能 $V$ 为实函数,则总概率守恒:$\dd_t\int |\Psi|^2\dd x=0$。等价地,$\partial_t|\Psi|^2+\partial_xJ=0$。
-\item 式 (1.27,1.33,1.38):常用结果:实势下概率守恒;$\langle p\rangle=m\dd\langle x\rangle/\dd t$;Ehrenfest 定理给出 $\dd\langle p\rangle/\dd t=-\langle \partial V/\partial x\rangle$。
-\item 式 (2.21):若 $\Psi=\sum_n c_n\psi_n \ee^{-\ii E_nt/\hbar}$,则 $\langle H\rangle=\sum_n |c_n|^2E_n$。
-\end{enumerate}
-
+假设势能为实函数，态满足所需定义域和边界条件。
 \begin{solution}
-式 (3.73) 是
-\[
-\frac{\dd\langle Q\rangle}{\dd t}
-=\frac{\ii}{\hbar}\langle[H,Q]\rangle+\left\langle\frac{\partial Q}{\partial t}\right\rangle .
-\]
-
-(1) $Q=1$ 时,$[H,1]=0$ 且 $\partial Q/\partial t=0$,所以
-\[
-\frac{\dd}{\dd t}\langle 1\rangle=0,
-\]
-即归一化守恒。
-
-(2) $Q=H$ 时,$[H,H]=0$,故
-\[
-\frac{\dd\langle H\rangle}{\dd t}=\left\langle\frac{\partial H}{\partial t}\right\rangle.
-\]
-若哈密顿量不显含时间,能量期望值守恒。
-
-(3) $Q=x$ 时,
-\[
-[H,x]=\left[\frac{p^2}{2m},x\right]=-\frac{\ii\hbar}{m}p,
-\]
-所以
-\[
-\frac{\dd\langle x\rangle}{\dd t}=\frac{\langle p\rangle}{m}.
-\]
-
-(4) $Q=p$ 时,
-\[
-[H,p]=[V(x),p]=\ii\hbar\frac{\partial V}{\partial x},
-\]
-故
-\[
-\frac{\dd\langle p\rangle}{\dd t}=-\left\langle\frac{\partial V}{\partial x}\right\rangle.
-\]
-后两式就是埃伦菲斯特定理,对应经典的 $v=p/m$ 和 $F=-\partial V/\partial x$。
-\end{solution}
-\end{question}
-
-\begin{question}
-用式 (3.73)(或者习题 3.18(c) 和 (d))证明:
 \begin{enumerate}
-\item 对于描述自由粒子 $V(x)=0$ 的任意归一化波包,$\langle x\rangle$ 以恒定速度运动(这是牛顿第一定律的量子类似物)。注释:虽然曾用习题 2.42 中的高斯波包来证明,但结论是普适的。
-\item 对于任意粒子处于谐振子 $V(x)=\frac12m\omega^2x^2$ 势场中的波包,$\langle x\rangle$ 以经典频率振动。注释:虽然曾用习题 2.49 中的高斯波包来证明,但结论是普适的。
+\item $[H,1]=0$、$\partial_t1=0$，故
+\[
+\boxed{\frac{\dd}{\dd t}\langle1\rangle=0}.
+\]
+这表示总概率 $\int|\Psi|^2\dd x$ 守恒。
+
+\item 因 $[H,H]=0$，
+\[
+\boxed{\frac{\dd\langle H\rangle}{\dd t}=\langle\partial_tH\rangle}.
+\]
+若 $H$ 不显含时间，平均能量守恒。
+
+\item 由 $[H,x]=-\ii\hbar p/m$，
+\[
+\boxed{\frac{\dd\langle x\rangle}{\dd t}=\frac{\langle p\rangle}{m}},
+\]
+即平均速度等于平均动量除以质量。
+
+\item 由 $[H,p]=\ii\hbar\partial_xV$，
+\[
+\boxed{\frac{\dd\langle p\rangle}{\dd t}=-\langle\partial_xV\rangle},
+\]
+即平均动量的变化率等于平均作用力。
 \end{enumerate}
+\end{solution}
+\end{question}
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (3.73):广义 Ehrenfest 定理:$\dd\langle Q\rangle/\dd t=(\ii/\hbar)\langle[H,Q]\rangle+\langle\partial Q/\partial t\rangle$。}
-
+\Needspace{125pt}
+\begin{question}
+粒子质量 $m>0$，谐振子角频率 $\omega>0$，$x$ 为位置，$p=-\ii\hbar\partial_x$ 为动量，$V$ 为势能。
+设归一化波包具有有限的位置、动量期望，并满足 Ehrenfest 定理的条件。
+使用 $\dd\langle x\rangle/\dd t=\langle p\rangle/m$ 和
+$\dd\langle p\rangle/\dd t=-\langle V'(x)\rangle$ 证明：
+\begin{enumerate}
+\item 自由粒子 $V=0$ 的平均位置作匀速运动。
+\item 谐振子 $V=m\omega^2x^2/2$ 的平均位置以角频率 $\omega$ 振动。
+\end{enumerate}
+用初始的两个均值表示结果。
+\ifShowSolutions\Needspace{12\baselineskip}\fi
 \begin{solution}
-(1) 自由粒子 $V=0$ 时,埃伦菲斯特定理给出
+\begin{enumerate}
+\item 自由粒子有 $\dd\langle p\rangle/\dd t=0$，再积分
+$\dd\langle x\rangle/\dd t=\langle p\rangle/m$，得到
 \[
-\frac{\dd\langle p\rangle}{\dd t}=0.
+\boxed{\langle x\rangle(t)=\langle x\rangle(0)
++\frac{\langle p\rangle(0)}{m} t}.
 \]
-于是 $\langle p\rangle$ 为常数,并且
-\[
-\frac{\dd\langle x\rangle}{\dd t}=\frac{\langle p\rangle}{m}=\mathrm{const.}.
-\]
-因此 $\langle x\rangle$ 匀速运动。
+这一恒速运动与波包的具体形状无关。
 
-(2) 谐振子势
+\item 谐振子满足
 \[
-V(x)=\frac12m\omega^2x^2
-\]
-给出
-\[
-\frac{\dd\langle p\rangle}{\dd t}=-m\omega^2\langle x\rangle.
-\]
-结合 $\dd\langle x\rangle/\dd t=\langle p\rangle/m$,得到
-\[
+\frac{\dd\langle p\rangle}{\dd t}=-m\omega^2\langle x\rangle,
+\qquad
 \frac{\dd^2\langle x\rangle}{\dd t^2}+\omega^2\langle x\rangle=0.
-\]
-故 $\langle x\rangle$ 以经典频率 $\omega$ 作简谐振动。
-\end{solution}
-\end{question}
-
-\begin{question}
-对习题 2.5 中的波函数和可观测量 $x$,通过精确计算 $\sigma_H$、$\sigma_x$ 和 $\mathrm d\langle x\rangle/\mathrm dt$ 来验证能量-时间不确定原理。
-\begin{solution}
-习题 2.5 中
-\[
-\langle x\rangle=\frac a2-\frac{16a}{9\pi^2}\cos(3\omega t),
-\qquad
-\frac{\dd\langle x\rangle}{\dd t}=\frac{16a\omega}{3\pi^2}\sin(3\omega t).
-\]
-两能级等权叠加给出
-\[
-\langle H\rangle=\frac{E_1+E_2}{2},
-\qquad
-\sigma_H=\frac{E_2-E_1}{2}=\frac32\hbar\omega.
-\]
-又
-\[
-\langle x^2\rangle
-=a^2\left(\frac13-\frac{5}{16\pi^2}\right)-\frac{16a^2}{9\pi^2}\cos(3\omega t),
-\]
-所以
-\[
-\sigma_x^2
-=a^2\left(\frac1{12}-\frac{5}{16\pi^2}\right)
--\left(\frac{16a}{9\pi^2}\right)^2\cos^2(3\omega t).
-\]
-能量-时间不确定关系对 $Q=x$ 为
-\[
-\sigma_H\sigma_x\ge \frac{\hbar}{2}\left|\frac{\dd\langle x\rangle}{\dd t}\right|.
-\]
-代入上式后等价于
-\[
-\sigma_x\ge \frac{16a}{9\pi^2}|\sin(3\omega t)|.
-\]
-由于
-\[
-a^2\left(\frac1{12}-\frac{5}{16\pi^2}\right)
->\left(\frac{16a}{9\pi^2}\right)^2,
-\]
-该不等式对所有 $t$ 都成立。
-\end{solution}
-\end{question}
-
-\begin{question}
-对习题 2.42 中的自由粒子波包和可观测量 $x$,通过精确计算 $\sigma_H$、$\sigma_x$ 和 $\mathrm d\langle x\rangle/\mathrm dt$ 来验证能量-时间不确定原理。
-\begin{solution}
-对习题 2.42 的运动高斯包,初态
-\[
-\Psi(x,0)=\left(\frac{2a}{\pi}\right)^{1/4}\ee^{-ax^2}\ee^{\ii\ell x}
-\]
-具有
-\[
-\langle p\rangle=\hbar\ell,
-\qquad
-\sigma_p^2=\hbar^2a.
-\]
-自由粒子哈密顿量为 $H=p^2/2m$。对高斯动量分布,
-\[
-\sigma_H=\frac1{2m}\sqrt{4\langle p\rangle^2\sigma_p^2+2\sigma_p^4}
-=\frac{\hbar^2}{2m}\sqrt{4a\ell^2+2a^2}.
-\]
-位置不确定度为
-\[
-\sigma_x(t)=\frac1{2\sqrt a}\sqrt{1+\left(\frac{2\hbar at}{m}\right)^2},
-\]
-而
-\[
-\frac{\dd\langle x\rangle}{\dd t}=\frac{\hbar\ell}{m}.
 \]
 因此
 \[
-\sigma_H\sigma_x(t)
-\ge \sigma_H\sigma_x(0)
-=\frac{\hbar^2}{4m}\sqrt{4\ell^2+2a}
-\ge \frac{\hbar^2|\ell|}{2m}
-=\frac\hbar2\left|\frac{\dd\langle x\rangle}{\dd t}\right|.
+\boxed{\langle x\rangle(t)=\langle x\rangle(0)\cos\omega t
++\frac{\langle p\rangle(0)}{m\omega}\sin\omega t}.
 \]
-故能量-时间不确定关系成立;随时间扩散只会增大左端。
+其频率为经典角频率 $\omega$；两初始均值都为零时，中心始终位于零点。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{110pt}
 \begin{question}
-证明当所涉及的可观测量为 $x$ 时,能量-时间不确定原理还原为在习题 3.15 中证明的不确定原理。
-\begin{solution}
-能量-时间不确定关系为
+记 $\sigma_H,\sigma_x$ 分别为能量、位置的标准差。
+阱宽 $a>0$。
+取质量 $m>0$。
+粒子处于 $0<x<a$ 的无限深方势阱，
+$\psi_n=\sqrt{2/a}\sin(n\pi x/a)$，$E_n=n^2\pi^2\hbar^2/(2ma^2)$，初态为
+$\Psi(x,0)=(\psi_1+\psi_2)/\sqrt2$。
+精确计算 $\sigma_H$、$\sigma_x(t)$ 及 $\dd\langle x\rangle/\dd t$，验证
 \[
-\sigma_H\sigma_Q\ge \frac\hbar2\left|\frac{\dd\langle Q\rangle}{\dd t}\right|.
+\sigma_H\sigma_x\ge\frac{\hbar}{2}\left|\frac{\dd\langle x\rangle}{\dd t}\right|.
 \]
-取 $Q=x$,由埃伦菲斯特定理
+\begin{solution}
+取 $\omega=\pi^2\hbar/(2ma^2)$，所用态为
+$\Psi=(\psi_1\ee^{-\ii\omega t}+\psi_2\ee^{-4\ii\omega t})/\sqrt2$。
+两能级等概率，故
 \[
-\frac{\dd\langle x\rangle}{\dd t}=\frac{\langle p\rangle}{m}.
+\langle H\rangle=\frac{5}{2}\hbar\omega,\qquad
+\langle H^2\rangle=\frac{17}{2}\hbar^2\omega^2,\qquad
+\boxed{\sigma_H=\frac{3}{2}\hbar\omega}.
+\]
+由正弦本征函数积分，
+\[
+\begin{aligned}
+\mel{n}{x}{n}&=a/2,&
+\mel{n}{x^2}{n}&=a^2\left(\frac{1}{3}-\frac{1}{2n^2\pi^2}\right),\\
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\mel{1}{x}{2}
+&=\frac{1}{a}\int_0^ax\left(\cos\frac{\pi x}{a}-\cos\frac{3\pi x}{a}\right)\dd x
+=-\frac{16a}{9\pi^2},\\
+\mel{1}{x^2}{2}&=-\frac{16a^2}{9\pi^2}.
+\end{aligned}
+\]
+最后一式也可由关于 $a/2$ 的宇称给出
+$\mel{1}{(x-a/2)^2}{2}=0$ 得到。
+于是
+\[
+\begin{aligned}
+\langle x\rangle&=\frac{a}{2}-\frac{16a}{9\pi^2}\cos(3\omega t),\\
+\langle x^2\rangle&=a^2\left(\frac{1}{3}-\frac{5}{16\pi^2}\right)
+-\frac{16a^2}{9\pi^2}\cos(3\omega t).
+\end{aligned}
+\]
+记 $A=16/(9\pi^2)$、$B=1/12-5/(16\pi^2)$，则
+\[
+\boxed{\sigma_x=a\sqrt{B-A^2\cos^2(3\omega t)},\qquad
+\frac{\dd\langle x\rangle}{\dd t}=3aA\omega\sin(3\omega t)}.
+\]
+所需关系的两边平方之差为
+\[
+\sigma_H^2\sigma_x^2-
+\frac{\hbar^2}{4}\left(\frac{\dd\langle x\rangle}{\dd t}\right)^2
+=\frac{9}{4}\hbar^2\omega^2a^2(B-A^2)>0,
+\]
+其中 $B-A^2=1/12-5/(16\pi^2)-256/(81\pi^4)>0$。
+故所求关系在所有时刻成立。
+\end{solution}
+\end{question}
+
+\Needspace{135pt}
+\begin{question}
+记 $\sigma_H,\sigma_x$ 分别为能量、位置的标准差。
+取质量 $m>0$。
+自由粒子初态为
+\[
+\Psi(x,0)=\left(\frac{2a}{\pi}\right)^{1/4}\ee^{-ax^2+\ii\ell x},
+\qquad a>0,\quad\ell\in\mathbb{R}.
+\]
+计算 $\sigma_H$、$\sigma_x(t)$ 及 $\dd\langle x\rangle/\dd t$，验证
+$\sigma_H\sigma_x\ge(\hbar/2)|\dd\langle x\rangle/\dd t|$。
+这里 $a$ 和 $\ell$ 的量纲分别为长度的 $-2$ 次方和 $-1$ 次方。
+\begin{solution}
+采用 $\Phi(p,0)=(2\pi\hbar)^{-1/2}\int\Psi(x,0)\ee^{-\ii px/\hbar}\dd x$，完成平方后的 Gaussian 积分给
+\[
+\Phi(p,0)=\frac{\exp[-(p-\hbar\ell)^2/(4a\hbar^2)]}{(2\pi a\hbar^2)^{1/4}}.
+\]
+因此动量分布是均值 $\bar p=\hbar\ell$、方差
+$s_p^2=\hbar^2a$ 的正态分布。其二阶和四阶矩为
+\[
+\langle p^2\rangle=\bar p^2+s_p^2,\qquad
+\langle p^4\rangle=\bar p^4+6\bar p^2s_p^2+3s_p^4.
+\]
+对自由哈密顿量 $H=p^2/(2m)$，因此
+\[
+\boxed{\sigma_H=\frac{\sqrt{\langle p^4\rangle-\langle p^2\rangle^2}}{2m}
+=\frac{\hbar^2}{2m}\sqrt{4a\ell^2+2a^2}}.
+\]
+初态满足 $\langle x\rangle_0=0$、$\sigma_x^2(0)=1/(4a)$，直接积分还得
+$\langle xp+px\rangle_0-2\langle x\rangle_0\langle p\rangle_0=0$。
+自由演化满足 $x(t)=x+pt/m$，因此令 $\tau=2\hbar at/m$ 后有
+\[
+\boxed{\sigma_x(t)=\sqrt{\frac{1}{4a}+\frac{\hbar^2at^2}{m^2}}
+=\frac{\sqrt{1+\tau^2}}{2\sqrt a},\qquad
+\frac{\dd\langle x\rangle}{\dd t}=\frac{\hbar\ell}{m}}.
 \]
 于是
 \[
-\sigma_H\sigma_x\ge \frac\hbar2\frac{|\langle p\rangle|}{m}
-=\frac{\hbar}{2m}|\langle p\rangle|,
+\sigma_H\sigma_x(t)
+=\frac{\hbar^2}{4m}\sqrt{(4\ell^2+2a)(1+\tau^2)}
+\ge\frac{\hbar^2|\ell|}{2m}
+=\frac{\hbar}{2}\left|\frac{\dd\langle x\rangle}{\dd t}\right|.
 \]
-这正是习题 3.15 的结论。
+对 $a>0$ 该关系成立；$\ell=0$ 时右端为零，无需除以平均速度。
 \end{solution}
 \end{question}
 
+\Needspace{115pt}
 \begin{question}
-证明投影算符等幂(idempotent):$P^2=P$。求 $P$ 的本征值,并描述其本征矢量。
+记 $\sigma_H,\sigma_x$ 分别为能量、位置的标准差。
+取质量 $m>0$。
+对于 $H=p^2/(2m)+V(x)$，证明以位置为可观测量的关系
+\[
+\sigma_H\sigma_x\ge\frac{\hbar}{2}\left|\frac{\dd\langle x\rangle}{\dd t}\right|
+\]
+等价于 $\sigma_H\sigma_x\ge\hbar|\langle p\rangle|/(2m)$。
+假定各期望和方差存在且 Ehrenfest 定理成立。
 \begin{solution}
-设 $P$ 是投影到某子空间 $S$ 的投影算符。任意矢量可分解为
+Ehrenfest 关系给出 $\dd\langle x\rangle/\dd t=\langle p\rangle/m$，因此
 \[
-\ket\alpha=\ket\alpha_S+\ket\alpha_\perp,
+\frac{\hbar}{2}\left|\frac{\dd\langle x\rangle}{\dd t}\right|
+=\frac{\hbar}{2m}|\langle p\rangle|.
 \]
-其中 $\ket\alpha_S\in S$,$\ket\alpha_\perp\perp S$。投影一次给出
-\[
-P\ket\alpha=\ket\alpha_S.
-\]
-再次投影仍得到同一个矢量:
-\[
-P^2\ket\alpha=P\ket\alpha_S=\ket\alpha_S=P\ket\alpha.
-\]
-因此
-\[
-\boxed{P^2=P.}
-\]
-若 $P\ket v=\lambda\ket v$,再作用一次得
-\[
-P^2\ket v=\lambda^2\ket v,
-\]
-但 $P^2=P$,所以 $\lambda^2=\lambda$。故本征值只能为
-\[
-\boxed{\lambda=0\quad\text{或}\quad 1.}
-\]
-本征值 $1$ 的本征矢是投影子空间内的矢量;本征值 $0$ 的本征矢是与该子空间正交的矢量。
+两不等式右端相同，故等价；该代入也适用于 $\langle p\rangle=0$。
 \end{solution}
 \end{question}
 
 \begin{question}
-证明:若 $\hat Q$ 是厄米算符,则在任意正交归一基内所表示的矩阵元满足
+设 $P$ 是到闭子空间 $S$ 的正交投影。证明其幂等性：$P^2=P$。求 $P$ 的本征值,并描述其本征矢量。
+\begin{solution}
+把任意矢量正交分解为
+$\ket{v}=\ket{v_S}+\ket{v_\perp}$，其中 $v_S\in S$、$v_\perp\in S^\perp$。于是
+\[
+P^2\ket{v}=P\ket{v_S}=\ket{v_S}=P\ket{v},
+\]
+所以 $\boxed{P^2=P}$。
+若 $P\ket{v}=\lambda\ket{v}$ 且 $\ket{v}\ne0$，则
+$\lambda^2\ket{v}=P^2\ket{v}=P\ket{v}=\lambda\ket{v}$，故
+\[
+\boxed{\lambda\in\{0,1\}}.
+\]
+本征值 $1$ 的本征矢是 $S$ 中所有非零矢量；
+本征值 $0$ 的本征矢是 $S^\perp$ 中所有非零矢量。
+若 $P=0$ 或 $P=I$，分别只有本征值 $0$ 或 $1$。
+\end{solution}
+\end{question}
+
+\Needspace{95pt}
+\begin{question}
+证明:若 $\hat Q$ 是厄米算符,则在属于其定义域的任意正交归一基内所表示的矩阵元满足
 \[
 Q_{mn}=Q_{nm}^*.
 \]
 换句话说,$\hat Q$ 由厄米矩阵表示。
 \begin{solution}
-在正交归一基 $\{\ket{e_n}\}$ 中,
+在属于 $Q$ 定义域的正交归一基 $\{\ket{e_n}\}$ 中，
+$Q_{mn}=\braket{e_m}{Qe_n}$。利用厄米内积条件与共轭对称性，
 \[
-Q_{mn}=\bra{e_m}\hat Q\ket{e_n}.
+\boxed{Q_{mn}=\braket{Qe_m}{e_n}
+=\braket{e_n}{Qe_m}^*=Q_{nm}^*}.
 \]
-若 $\hat Q$ 厄米,则
-\[
-Q_{nm}^*=\left(\bra{e_n}\hat Q\ket{e_m}\right)^*
-=\bra{e_m}\hat Q^\dagger\ket{e_n}
-=\bra{e_m}\hat Q\ket{e_n}=Q_{mn}.
-\]
-因此
-\[
-\boxed{Q_{mn}=Q_{nm}^*.}
-\]
-这正是矩阵厄米性的条件。
 \end{solution}
 \end{question}
 
+\Needspace{90pt}
 \begin{question}
 考虑算符
 \[
 \hat H=\epsilon\bigl(\ket{1}\bra{1}-\ket{1}\bra{2}-\ket{2}\bra{1}+\ket{2}\bra{2}\bigr),
 \]
-这里 $\ket{1}$、$\ket{2}$ 是正交归一基,$\epsilon$ 为一个具有能量量纲的数值。求出其本征值和本征矢(用 $\ket{1}$ 和 $\ket{2}$ 的线性组合表示)。用这组基来表示 $\hat H$ 的矩阵是什么?
+这里 $\ket{1}$、$\ket{2}$ 是二维复空间的有序正交归一基,$\epsilon$ 为一个具有能量量纲的实数。求出其本征值和本征矢(用 $\ket{1}$ 和 $\ket{2}$ 的线性组合表示)。用这组基来表示 $\hat H$ 的矩阵是什么?
 \begin{solution}
-在基 $\{\ket1,\ket2\}$ 中,
+在有序基 $\{\ket{1},\ket{2}\}$ 中，矩阵元为 $H_{ij}=\mel{i}{H}{j}$，因此
 \[
-H=\epsilon\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\boxed{H=\epsilon\begin{pmatrix}1&-1\\-1&1\end{pmatrix}}.
 \]
-本征方程给出本征值
+以 $I$ 表示 $2\times2$ 单位矩阵，特征方程
 \[
-E_-=0,
-\qquad
-E_+=2\epsilon.
+\det(H-EI)=(\epsilon-E)^2-\epsilon^2=E(E-2\epsilon)=0
 \]
-对应的归一化本征矢为
+给出 $E=0,2\epsilon$。当 $\epsilon\ne0$ 时，归一化本征矢分别为
 \[
-\ket{E_-}=\frac1{\sqrt2}(\ket1+\ket2),
-\qquad
-\ket{E_+}=\frac1{\sqrt2}(\ket1-\ket2).
+\boxed{\ket{E=0}=\frac{\ket{1}+\ket{2}}{\sqrt2},\qquad
+\ket{E=2\epsilon}=\frac{\ket{1}-\ket{2}}{\sqrt2}}.
 \]
-也就是说,$\hat H$ 的矩阵就是
-\[
-\boxed{\epsilon\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.}
-\]
+若 $\epsilon=0$，则 $H=0$，任意非零矢量均为零本征值的本征矢。
 \end{solution}
 \end{question}
 
+\Needspace{125pt}
 \begin{question}
 考虑由正交归一基 $\ket{1}$、$\ket{2}$、$\ket{3}$ 构成的三维矢量空间,右矢 $\ket{\alpha}$ 和 $\ket{\beta}$ 分别为
 \[
@@ -939,330 +852,277 @@ E_+=2\epsilon.
 \]
 \begin{enumerate}
 \item 构造出 $\bra{\alpha}$ 和 $\bra{\beta}$(以对偶基 $\bra{1}$、$\bra{2}$、$\bra{3}$ 来表示)。
-\item 求出 $\left\langle \alpha|\beta \right\rangle$ 和 $\left\langle \beta|\alpha \right\rangle$,并证实 $\left\langle \beta|\alpha \right\rangle=\left\langle \alpha|\beta \right\rangle^*$。
+\item 求出 $\braket*{\alpha}{\beta}$ 和 $\braket*{\beta}{\alpha}$,并证实 $\braket*{\beta}{\alpha}=\braket*{\alpha}{\beta}^*$。
 \item 在这组基中,求出算符 $A=\ket{\alpha}\bra{\beta}$ 的所有 9 个矩阵元。相应的矩阵是厄米矩阵吗?
 \end{enumerate}
 \begin{solution}
-(1) 由右矢系数取复共轭得到
+\begin{enumerate}
+\item 对系数取复共轭，得
 \[
-\bra\alpha=-\ii\bra1-2\bra2+\ii\bra3,
+\boxed{\bra{\alpha}=-\ii\bra{1}-2\bra{2}+\ii\bra{3},\qquad
+\bra{\beta}=-\ii\bra{1}+2\bra{3}}.
+\]
+
+\item 利用基的正交归一性，
+\[
+\boxed{\braket{\alpha}{\beta}=(-\ii)(\ii)+\ii(2)=1+2\ii},
 \qquad
-\bra\beta=-\ii\bra1+2\bra3.
+\boxed{\braket{\beta}{\alpha}=(-\ii)(\ii)+2(-\ii)=1-2\ii}.
 \]
+两者互为复共轭。
 
-(2) 计算内积:
+\item 外积给出全部九个矩阵元：
 \[
-\left\langle \alpha|\beta \right\rangle=(-\ii)(\ii)+(-2)(0)+(\ii)(2)=1+2\ii,
-\]
-\[
-\left\langle \beta|\alpha \right\rangle=(-\ii)(\ii)+0(-2)+2(-\ii)=1-2\ii.
-\]
-确有
-\[
-\left\langle \beta|\alpha \right\rangle=\left\langle \alpha|\beta \right\rangle^*.
-\]
-
-(3) $A=\ket\alpha\bra\beta$ 的矩阵等于列向量 $\alpha$ 乘行向量 $\beta^\dagger$:
-\[
-A=\begin{pmatrix}\ii\\-2\\-\ii\end{pmatrix}
+\boxed{A=\begin{pmatrix}\ii\\-2\\-\ii\end{pmatrix}
 \begin{pmatrix}-\ii&0&2\end{pmatrix}
-=\begin{pmatrix}
-1&0&2\ii\\
-2\ii&0&-4\\
--1&0&-2\ii
-\end{pmatrix}.
+=\begin{pmatrix}1&0&2\ii\\2\ii&0&-4\\-1&0&-2\ii\end{pmatrix}}.
 \]
-它不满足 $A_{mn}=A_{nm}^*$,例如 $A_{13}=2\ii$ 而 $A_{31}^*=-1$,所以不是厄米矩阵。
+例如 $A_{13}=2\ii\ne A_{31}^*=-1$，所以该矩阵不是厄米矩阵。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{280pt}
 \begin{question}
-设 $\hat Q$ 具有一组完备的正交归一本征矢
+设无量纲自伴算符 $\hat Q$ 具有一组完备的正交归一本征矢
 \[
 \hat Q\ket{e_n}=q_n\ket{e_n}\qquad(n=1,2,3,\ldots).
 \]
 \begin{enumerate}
-\item 证明 $\hat Q$ 可写成谱分解(spectral decomposition)形式:
+\item 证明 $\hat Q$ 可写成谱分解形式:
 \[
-\hat Q=\sum_n q_n\ket{e_n}\bra{e_n}.\tag{3.103}
+\hat Q=\sum_n q_n\ket{e_n}\bra{e_n}.
 \]
-提示:算符是通过它对所有可能矢量的作用来表征的,因此对任意矢量 $\ket{\alpha}$,你需要证明
+\item 给定标量函数 $f$，定义 $\hat Q$ 函数的另一种方法是通过谱分解:
 \[
-\hat Q\ket{\alpha}=\left(\sum_n q_n\ket{e_n}\bra{e_n}\right)\ket{\alpha}.
+f(\hat Q)=\sum_n f(q_n)\ket{e_n}\bra{e_n}.
 \]
-\item 定义 $\hat Q$ 函数的另一种方法是通过谱分解:
-\[
-f(\hat Q)=\sum_n f(q_n)\ket{e_n}\bra{e_n}.\tag{3.104}
-\]
-证明:对于 $\exp(\hat Q)$ 的情况,这等同于式 (3.100)。
+证明:对 $\exp(\hat Q)$，此定义在有限本征态线性组合上等价于 $\sum_{k=0}^\infty Q^k/k!$；说明有界与无界情形的定义域差别。
 \end{enumerate}
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (3.100):算符指数的级数定义:$\ee^{\hat Q}=\sum_{n=0}^{\infty}\hat Q^n/n!$。}
-
 \begin{solution}
-(1) 任意矢量可按完备正交归一本征基展开:
+\begin{enumerate}
+\item 对 $Q$ 定义域内的 $\ket{\alpha}=\sum_n c_n\ket{e_n}$，由 $\braket{e_n}{Q\alpha}=\braket{Qe_n}{\alpha}=q_nc_n$ 及完备性，$\sum_n|q_nc_n|^2=\|Q\alpha\|^2$，故有
 \[
-\ket\alpha=\sum_n \ket{e_n}\left\langle e_n|\alpha \right\rangle.
+Q\ket{\alpha}=\sum_nq_nc_n\ket{e_n}
+=\left(\sum_nq_n\ket{e_n}\bra{e_n}\right)\ket{\alpha}.
 \]
-于是
-\[
-\hat Q\ket\alpha=\sum_n q_n\ket{e_n}\left\langle e_n|\alpha \right\rangle.
-\]
-另一方面,
-\[
-\left(\sum_n q_n\ket{e_n}\bra{e_n}\right)\ket\alpha
-=\sum_n q_n\ket{e_n}\left\langle e_n|\alpha \right\rangle.
-\]
-二者对任意 $\ket\alpha$ 作用相同,所以
-\[
-\boxed{\hat Q=\sum_n q_n\ket{e_n}\bra{e_n}.}
-\]
+反之，若 $\sum_n|q_nc_n|^2<\infty$，有限截断 $\alpha_N$ 与 $Q\alpha_N$ 分别收敛。
+自伴算符 $Q$ 的闭性保证 $\alpha\in D(Q)$，故这正是谱分解的自然定义域。
 
-(2) 若用幂级数定义
+\item 对每个本征矢，$Q^k\ket{e_n}=q_n^k\ket{e_n}$，故
 \[
-\ee^{\hat Q}=\sum_{k=0}^{\infty}\frac{\hat Q^k}{k!},
+\left(\sum_{k=0}^\infty\frac{Q^k}{k!}\right)\ket{e_n}
+=\sum_{k=0}^\infty\frac{q_n^k}{k!}\ket{e_n}
+=\ee^{q_n}\ket{e_n}.
 \]
-则由谱分解得
+因此两种定义在有限本征矢线性组合上相同，给出
 \[
-\hat Q^k=\sum_n q_n^k\ket{e_n}\bra{e_n}.
+\boxed{\ee^Q=\sum_n\ee^{q_n}\ket{e_n}\bra{e_n}}.
 \]
-因此
-\[
-\ee^{\hat Q}=\sum_n\left(\sum_{k=0}^{\infty}\frac{q_n^k}{k!}\right)
-\ket{e_n}\bra{e_n}
-=\sum_n \ee^{q_n}\ket{e_n}\bra{e_n},
-\]
-与式 (3.104) 中 $f(q)=\ee^q$ 的定义一致。
+若 $Q$ 有界，指数级数按算符范数收敛，上式对全空间成立。
+若 $Q$ 无界，按幂级数求值还须逐一检查各项有定义及级数按矢量范数收敛。
+谱定义的自然域为 $\sum_n\ee^{2q_n}|c_n|^2<\infty$；有限本征态组合上的指数算符取闭包即得到该谱实现。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{75pt}
 \begin{question}
-令 $D=\mathrm d/\mathrm dx$(导数算符)。求:
+在无量纲变量 $x$ 的多项式空间中，令 $D=\dd/\dd{x}$(导数算符)。求:
 \begin{enumerate}
 \item $(\sin D)x^3$;
 \item $\bigl(1-D/2\bigr)^{-1}x$。
 \end{enumerate}
 \begin{solution}
-(1) 用幂级数定义
+\begin{enumerate}
+\item 在三次多项式上，五阶及更高阶导数均为零，因此
 \[
-\sin D=D-\frac{D^3}{3!}+\frac{D^5}{5!}-\cdots.
-\]
-作用在 $x^3$ 上时,$D x^3=3x^2$,$D^3x^3=6$,更高阶导数为零。因此
-\[
-(\sin D)x^3=3x^2-\frac{6}{6}=\boxed{3x^2-1}.
+\boxed{(\sin D)x^3=\left(D-\frac{D^3}{3!}\right)x^3
+=3x^2-\frac{6}{6}=3x^2-1}.
 \]
 
-(2) 几何级数给出
+\item 在多项式空间中，几何级数对每个多项式仅有有限个非零项，故
 \[
-(1-D/2)^{-1}=1+\frac D2+\frac{D^2}{2^2}+\cdots.
+\boxed{(1-D/2)^{-1}x
+=\left(1+\frac{D}{2}+\frac{D^2}{4}+\cdots\right)x=x+\frac{1}{2}}.
 \]
-作用在 $x$ 上时,$Dx=1$,$D^2x=0$,故
-\[
-(1-D/2)^{-1}x=x+\frac12.
-\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{280pt}
 \begin{question}
-考虑两个相互不对易的算符 $A$ 和 $B$,令 $C=[A,B]$,但它们都与对易式对易:$[A,C]=[B,C]=0$。
+在允许所用幂级数逐项运算和求导的共同定义域上，考虑两个无量纲、相互不对易的算符 $A$ 和 $B$,令 $C=[A,B]$（$[A,B]=AB-BA$），但它们都与对易式对易:$[A,C]=[B,C]=0$。
 \begin{enumerate}
-\item 证明
+\item 对正整数 $n$，证明
 \[
 [A^n,B]=nA^{n-1}C.
 \]
-提示:利用式 (3.65),对 $n$ 采用归纳法证明。
 \item 证明
 \[
-[\mathrm \ee^A,B]=\mathrm \ee^A C,
+[\ee^A,B]=\ee^A C,
 \]
-其中 $\mathrm \ee^A$ 由幂级数定义。
-\item 推导贝克-坎贝尔-豪斯多夫公式(Baker-Campbell-Hausdorff formula):
+其中 $\ee^A$ 由幂级数定义。
+\item 推导贝克–坎贝尔–豪斯多夫公式:
 \[
-\mathrm \ee^{A+B}=\mathrm \ee^A\mathrm \ee^B\mathrm \ee^{-C/2}.
+\ee^{A+B}=\ee^A\ee^B\ee^{-C/2}.
 \]
-提示:定义函数
-\[
-F(\lambda)=\mathrm \ee^{\lambda(A+B)},\qquad
-G(\lambda)=\mathrm \ee^{\lambda A}\mathrm \ee^{\lambda B}\mathrm \ee^{-\lambda^2C/2}.
-\]
-当 $\lambda=0$ 时这两个函数相等;证明它们满足同样的微分方程 $\mathrm dF/\mathrm d\lambda=(A+B)F$ 和 $\mathrm dG/\mathrm d\lambda=(A+B)G$。因此,对所有 $\lambda$,这两个函数本身相等。
 \end{enumerate}
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (3.65):对易子乘积规则:$[AB,C]=A[B,C]+[A,C]B$,$[A,BC]=[A,B]C+B[A,C]$。}
-
 \begin{solution}
-(1) 对 $n=1$,结论就是 $[A,B]=C$。若
-\[
-[A^n,B]=nA^{n-1}C,
-\]
-则利用 $[XY,B]=X[Y,B]+[X,B]Y$ 得
+\begin{enumerate}
+\item $n=1$ 时结论即 $[A,B]=C$。若对 $n$ 成立，则
 \[
 [A^{n+1},B]=A[A^n,B]+[A,B]A^n
-=nA^nC+CA^n.
+=nA^nC+CA^n=(n+1)A^nC,
 \]
-因 $[A,C]=0$,$CA^n=A^nC$,所以
-\[
-[A^{n+1},B]=(n+1)A^nC.
-\]
-归纳完成。
+最后一步用了 $[A,C]=0$。归纳得 $[A^n,B]=nA^{n-1}C$。
 
-(2) 由幂级数,
+\item 在级数可逐项运算的共同定义域内，
 \[
-[\ee^A,B]=\sum_{n=0}^{\infty}\frac1{n!}[A^n,B]
-=\sum_{n=1}^{\infty}\frac{nA^{n-1}C}{n!}
-=\ee^A C.
+\boxed{[\ee^A,B]=\sum_{n=1}^\infty\frac{nA^{n-1}C}{n!}
+=\ee^A C}.
 \]
 
-(3) 令
+\item 对实参数 $\lambda$ 定义
 \[
-F(\lambda)=\ee^{\lambda(A+B)},
-\qquad
+F(\lambda)=\ee^{\lambda(A+B)},\qquad
 G(\lambda)=\ee^{\lambda A}\ee^{\lambda B}\ee^{-\lambda^2C/2}.
 \]
-显然 $F(0)=G(0)=1$。又因为 $C$ 与 $A,B$ 都对易,且
+则 $F(0)=G(0)=I$，且 $F'=(A+B)F$。
+第 (b) 问对 $\lambda A$ 给出
 \[
-[\ee^{\lambda A},B]=\lambda \ee^{\lambda A}C,
+\ee^{\lambda A}B=(B+\lambda C)\ee^{\lambda A}.
 \]
-直接求导可得
+利用 $C$ 与各因子对易，逐项求导得
 \[
-\frac{\dd G}{\dd\lambda}=(A+B)G.
+\begin{aligned}
+G'
+&=AG+\ee^{\lambda A}B\ee^{\lambda B}\ee^{-\lambda^2C/2}
+-\lambda CG\\
+&=AG+(B+\lambda C)G-\lambda CG=(A+B)G.
+\end{aligned}
 \]
-而 $F$ 也满足同一方程
+两者在题设允许的收敛幂级数域内解析；同一微分方程和初值使其第 $k$ 阶 Taylor 系数都为 $(A+B)^k/k!$，故 $F(\lambda)=G(\lambda)$。
+取 $\lambda=1$ 得
 \[
-\frac{\dd F}{\dd\lambda}=(A+B)F.
+\boxed{\ee^{A+B}=\ee^A\ee^B\ee^{-C/2}}.
 \]
-初值相同,解唯一,故 $F(\lambda)=G(\lambda)$。令 $\lambda=1$,得到
-\[
-\boxed{\ee^{A+B}=\ee^A\ee^B\ee^{-C/2}.}
-\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-利用例题 3.9 中的方法推导出位置空间到能量空间波函数 $c_n(t)$ 的变换。假设能谱是不连续的,势能不显含时间。
+设不显含时间的哈密顿量具有完备离散正交归一本征基，
+$H\ket{n}=E_n\ket{n}$，$E_n$ 为能级，$n$ 为本征态标签，$\psi_n(x)=\braket{x}{n}$；$\ket{x}$ 是满足 $\braket{x}{x'}=\delta(x-x')$ 的位置广义本征矢，$\Psi(x,t)=\braket{x}{\Psi(t)}$。
+由完备关系推导位置波函数 $\Psi(x,t)$ 与能量展开系数
+$c_n(t)=\braket{n}{\Psi(t)}$ 的正反变换，并求 $c_n(t)$ 的时间演化。
 \begin{solution}
-设定态本征函数满足
+插入位置完备关系得
 \[
-\hat H\psi_n(x)=E_n\psi_n(x),
-\qquad
-\int\psi_m^*(x)\psi_n(x)\dd x=\delta_{mn}.
+\boxed{c_n(t)=\int\braket{n}{x}\braket{x}{\Psi(t)}\dd x
+=\int\psi_n^*(x)\Psi(x,t)\dd x}.
 \]
-任意态可展开为
+反变换为 $\Psi(x,t)=\sum_n c_n(t)\psi_n(x)$。
+投影含时薛定谔方程到 $\bra{n}$，得到
 \[
-\Psi(x,t)=\sum_n c_n(t)\psi_n(x).
+\ii\hbar\dot c_n=E_nc_n,\qquad
+\boxed{c_n(t)=c_n(0)\ee^{-\ii E_nt/\hbar}}.
 \]
-两边乘以 $\psi_m^*(x)$ 并积分,得
-\[
-\boxed{c_m(t)=\int\psi_m^*(x)\Psi(x,t)\dd x.}
-\]
-将展开式代入含时薛定谔方程,利用 $H\psi_n=E_n\psi_n$,得到
-\[
-\ii\hbar\dot c_n(t)=E_n c_n(t),
-\]
-所以
-\[
-\boxed{c_n(t)=c_n(0)\ee^{-\ii E_nt/\hbar}.}
-\]
-这就是从位置空间到能量空间波函数的变换及其时间演化。
+若有简并，$n$ 同时包含区分简并态的指标。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{17\baselineskip}\fi
 \begin{question}
-勒让德多项式(Legendre polynomials)。用格拉姆-施密特方法(习题 A.4)在区间 $-1\leq x\leq 1$ 内对函数 $1,x,x^2,x^3$ 进行正交归一化。你可能会认出这些结果:除了归一化外,它们是勒让德多项式(习题 2.64 和表 4.1)。
+取无量纲变量 $x$，用格拉姆-施密特方法在区间 $-1\leq x\leq 1$ 内对函数 $1,x,x^2,x^3$ 进行正交归一化。所得结果除归一化因子外即为前四个勒让德多项式。
 \begin{solution}
-在区间 $[-1,1]$ 上,内积为
+采用 $\braket{f}{g}=\int_{-1}^1 f^*g\dd x$，
+对非负整数 $r$ 使用 $\int_{-1}^1x^{2r}\dd x=2/(2r+1)$、奇次幂积分为零。
+逐项去除已有方向的投影，得到
 \[
-\left\langle f|g \right\rangle=\int_{-1}^{1}f(x)g(x)\dd x.
+\begin{aligned}
+v_0&=1,&\|v_0\|^2&=2,\\
+v_1&=x,&\|v_1\|^2&=\frac{2}{3},\\
+v_2&=x^2-\frac{\braket{1}{x^2}}{\braket{1}{1}}
+=x^2-\frac{1}{3},&
+\|v_2\|^2&=\frac{2}{5}-\frac{4}{9}+\frac{2}{9}=\frac{8}{45},\\
+v_3&=x^3-\frac{\braket{x}{x^3}}{\braket{x}{x}}x
+=x^3-\frac{3}{5}x,&
+\|v_3\|^2&=\frac{2}{7}-\frac{12}{25}+\frac{6}{25}=\frac{8}{175}.
+\end{aligned}
 \]
-对 $1,x,x^2,x^3$ 做格拉姆-施密特正交归一化,得到
+$v_1$ 对 $v_0$、$v_2$ 对 $v_1$、$v_3$ 对 $v_0,v_2$ 的投影均因宇称为零。
+各项除以自己的范数，得
 \[
-u_0(x)=\frac1{\sqrt2},
-\]
-\[
-u_1(x)=\sqrt{\frac32}\,x,
-\]
-\[
-u_2(x)=\sqrt{\frac58}\,(3x^2-1),
-\]
-\[
-u_3(x)=\sqrt{\frac78}\,(5x^3-3x).
-\]
-除归一化因子外,它们正是
-\[
-P_0=1,
-\quad P_1=x,
-\quad P_2=\frac12(3x^2-1),
-\quad P_3=\frac12(5x^3-3x).
-\]
-归一化因子统一写为
-\[
-\sqrt{\frac{2\ell+1}{2}}P_\ell(x),
-\qquad \ell=0,1,2,3.
+\boxed{\begin{aligned}
+u_0&=\frac{1}{\sqrt2},& u_1&=\sqrt{\frac{3}{2}}x,\\
+u_2&=\sqrt{\frac{5}{8}}(3x^2-1),&
+u_3&=\sqrt{\frac{7}{8}}(5x^3-3x).
+\end{aligned}}
 \]
 \end{solution}
 \end{question}
 
+\Needspace{170pt}
 \begin{question}
-反厄米算符等于其负的厄米共轭:
+本题取有界算符。反厄米算符等于其负的厄米共轭:
 \[
-\hat Q^\dagger=-\hat Q.\tag{3.111}
+\hat Q^\dagger=-\hat Q.
 \]
 \begin{enumerate}
-\item 证明反厄米算符的期望值是虚数。
-\item 证明反厄米算符的本征值是虚数。
+\item 证明反厄米算符的期望值是纯虚数（允许为零）。
+\item 证明反厄米算符的本征值是纯虚数（允许为零）。
 \item 证明属于反厄米算符不同本征值的本征矢是正交的。
 \item 证明两个厄米算符的对易式是反厄米的。那么两个反厄米算符的对易式呢?
 \item 证明任一算符 $\hat Q$ 都可以表示为一个厄米算符 $\hat A$ 和一个反厄米算符 $\hat B$ 之和。用 $\hat Q$ 和它的伴算符 $\hat Q^\dagger$ 表出 $\hat A$ 和 $\hat B$。
 \end{enumerate}
 \begin{solution}
-(1) 若 $Q^\dagger=-Q$,则
+\begin{enumerate}
+\item 对归一化态，
 \[
-\langle Q\rangle^*=\left\langle Q\psi|\psi \right\rangle=\left\langle \psi|Q^\dagger\psi \right\rangle=-\left\langle \psi|Q\psi \right\rangle=-\langle Q\rangle.
+\langle Q\rangle^*=\mel{\psi}{Q^\dagger}{\psi}
+=-\langle Q\rangle,
 \]
-所以 $\langle Q\rangle$ 为纯虚数(也可为零)。
+所以 $\langle Q\rangle$ 为纯虚数，允许为零。
 
-(2) 若 $Q\ket q=q\ket q$,则
+\item 若 $Q\ket{q}=q\ket{q}$ 且 $\ket{q}\ne0$，则
 \[
-q=\frac{\bra qQ\ket q}{\left\langle q|q \right\rangle}
+q=\frac{\mel{q}{Q}{q}}{\braket{q}{q}},
 \]
-是 $Q$ 的期望值,故 $q$ 为纯虚数。
+由第 (a) 问 $q^*=-q$，故本征值为纯虚数。
 
-(3) 令 $A=\ii Q$,则
+\item 对 $Q\ket{n}=q_n\ket{n}$、$Q\ket{m}=q_m\ket{m}$，
 \[
-A^\dagger=(-\ii)Q^\dagger=(-\ii)(-Q)=\ii Q=A,
+q_n\braket{m}{n}
+=\mel{m}{Q}{n}
+=-\braket{Qm}{n}=-q_m^*\braket{m}{n}
+=q_m\braket{m}{n}.
 \]
-所以 $A$ 厄米。$Q$ 的不同本征值对应 $A$ 的不同实本征值,因此本征矢正交。
+若 $q_n\ne q_m$，必有 $\braket{m}{n}=0$。
 
-(4) 若 $A,B$ 厄米,则
+\item 若 $A^\dagger=A$、$B^\dagger=B$，则
 \[
-[A,B]^\dagger=[B,A]=-[A,B],
+[A,B]^\dagger=B^\dagger A^\dagger-A^\dagger B^\dagger
+=BA-AB=-[A,B].
 \]
-所以对易式反厄米。若 $A,B$ 反厄米,则
-\[
-[A,B]^\dagger=[B^\dagger,A^\dagger]=[-B,-A]=[B,A]=-[A,B],
-\]
-仍是反厄米。
+若两者均反厄米，两个负号相乘后同样得到 $-[A,B]$，所以两种情形的对易子均反厄米。
 
-(5) 任一算符 $Q$ 可分解为
+\item 取
 \[
-Q=\frac{Q+Q^\dagger}{2}+\frac{Q-Q^\dagger}{2}.
+\boxed{A=\frac{Q+Q^\dagger}{2},\qquad
+B=\frac{Q-Q^\dagger}{2}},
 \]
-其中
-\[
-\boxed{A=\frac{Q+Q^\dagger}{2}}
-\]
-厄米,而
-\[
-\boxed{B=\frac{Q-Q^\dagger}{2}}
-\]
-反厄米。
+则 $A+B=Q$，且 $A^\dagger=A$、$B^\dagger=-B$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{20\baselineskip}\fi
+\ifShowSolutions\Needspace{175pt}\fi
 \begin{question}
-相继测量(Sequential measurements)。算符 $\hat A$ 表示可观测量 $A$,它的两个归一化本征态是 $\psi_1$ 和 $\psi_2$,相应本征值分别为 $a_1$ 和 $a_2$。算符 $\hat B$ 表示可观测量 $B$,它的两个归一化本征态是 $\phi_1$ 和 $\phi_2$,相应本征值分别为 $b_1$ 和 $b_2$。两组本征态之间有关系:
+在二维系统中进行间隔可忽略的理想投影测量，设 $a_1\ne a_2$、$b_1\ne b_2$。算符 $\hat A$ 表示可观测量 $A$,它的两个归一化本征态是 $\psi_1$ 和 $\psi_2$,相应本征值分别为 $a_1$ 和 $a_2$。算符 $\hat B$ 表示可观测量 $B$,它的两个归一化本征态是 $\phi_1$ 和 $\phi_2$,相应本征值分别为 $b_1$ 和 $b_2$。两组本征态之间有关系:
 \[
 \psi_1=\frac{3\phi_1+4\phi_2}{5},
 \qquad
@@ -1270,154 +1130,165 @@ Q=\frac{Q+Q^\dagger}{2}+\frac{Q-Q^\dagger}{2}.
 \]
 \begin{enumerate}
 \item 对可观测量 $A$ 进行测量,结果为 $a_1$。那么在测量后(瞬时)体系处在什么态?
-\item 现在如果再对 $B$ 进行测量,可能的结果是什么?出现的几率是多少?
-\item 恰好在测量 $B$ 后,再次测量 $A$,那么结果为 $a_1$ 的几率是多少?(请注意,如果我告诉你 $B$ 测量的结果,答案将非常不同。)
+\item 现在如果再对 $B$ 进行测量,可能的结果是什么?出现的概率是多少?
+\item 恰好在测量 $B$ 后,再次测量 $A$,那么结果为 $a_1$ 的概率是多少?同时给出已知中间结果为 $b_1$ 或 $b_2$ 时的条件概率。
 \end{enumerate}
 \begin{solution}
-(1) 第一次测量 $A$ 得到 $a_1$ 后,态坍缩为对应本征态
+\begin{enumerate}
+\item 测得 $a_1$ 后，系统处于 $\boxed{\psi_1}$，整体相位不影响物理状态。
+
+\item 由 $\psi_1=(3\phi_1+4\phi_2)/5$，测量结果及概率为
 \[
-\boxed{\psi_1.}
+\boxed{P(b_1)=\frac{9}{25},\qquad P(b_2)=\frac{16}{25}}.
 \]
 
-(2) 用 $B$ 的本征态展开
+\item $B$ 的测量结果未知时，两条测量分支的概率相加：
 \[
-\psi_1=\frac{3}{5}\phi_1+\frac{4}{5}\phi_2.
+\boxed{P(a_1)=P(b_1)P(a_1|b_1)+P(b_2)P(a_1|b_2)
+=\frac{9}{25}\frac{9}{25}+\frac{16}{25}\frac{16}{25}
+=\frac{337}{625}}.
 \]
-因此第二次测量 $B$ 可能得到
-\[
-b_1\quad\text{或}\quad b_2,
-\]
-其几率分别为
-\[
-P(b_1)=\left|\frac35\right|^2=\frac9{25},
-\qquad
-P(b_2)=\left|\frac45\right|^2=\frac{16}{25}.
-\]
-
-(3) 若不记录 $B$ 的具体结果,则测量 $B$ 后体系成为混合情况:以 $9/25$ 的几率为 $\phi_1$,以 $16/25$ 的几率为 $\phi_2$。再次测量 $A$ 得 $a_1$ 的总几率为
-\[
-P(a_1)=\frac9{25}|\left\langle \psi_1|\phi_1 \right\rangle|^2
-+\frac{16}{25}|\left\langle \psi_1|\phi_2 \right\rangle|^2
-=\left(\frac9{25}\right)^2+\left(\frac{16}{25}\right)^2.
-\]
-所以
-\[
-\boxed{P(a_1)=\frac{337}{625}.}
-\]
+若已知中间结果为 $b_1$ 或 $b_2$，相应条件概率分别为 $9/25$ 或 $16/25$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{140pt}
 \begin{question}
+阱宽 $a>0$。
+取质量 $m>0$。
+令 $n=1,2,\ldots$、$E_n=n^2\pi^2\hbar^2/(2ma^2)$。质量为 $m$ 的粒子处于 $0<x<a$ 的无限深方势阱，阱内 $\psi_n=\sqrt{2/a}\sin(n\pi x/a)$，阱外为零。按全直线 Fourier 变换定义动量测量概率。
 \begin{enumerate}
 \item 对无限深方势阱中第 $n$ 个定态,求动量空间波函数 $\Phi_n(p,t)$。
-\item 求几率密度 $|\Phi_n(p,t)|^2$。对于 $n=1,2,5,10$,画出几率密度函数。在 $n$ 很大时,$p$ 的最概然值是多少?这是你所预期的吗?将你的结果与习题 3.10 做比较。
-\item 利用 $\Phi_n(p,t)$ 计算 $p^2$ 处在第 $n$ 个状态的期望值;将你的结果与习题 2.4 做比较。
+\item 求概率密度 $|\Phi_n(p,t)|^2$。对于 $n=1,2,5,10$,画出概率密度函数。在 $n$ 很大时,$p$ 的最概然值是多少?说明其经典极限，以及为什么这不等于具有确定动量。
+\item 利用 $\Phi_n(p,t)$ 计算 $p^2$ 处在第 $n$ 个状态的期望值;与 $2mE_n$ 比较。
 \end{enumerate}
 \begin{solution}
-(1) 对 $0<x<a$ 的无限深方势阱,
+\begin{enumerate}
+\item 记 $b=n\pi$、$q=ap/\hbar$，令 $u=x/a$。利用正弦的指数展开，
 \[
-\psi_n(x)=\sqrt{\frac2a}\sin\frac{n\pi x}{a},
-\qquad E_n=\frac{n^2\pi^2\hbar^2}{2ma^2}.
+\int_0^1\sin(bu)\ee^{-\ii qu}\dd u
+=\frac{1}{2\ii}\left[
+\frac{1-\ee^{-\ii(q-b)}}{\ii(q-b)}
+-\frac{1-\ee^{-\ii(q+b)}}{\ii(q+b)}\right]
+=\frac{b[1-(-1)^n\ee^{-\ii q}]}{b^2-q^2}.
 \]
-动量空间波函数为
+故
 \[
-\Phi_n(p,t)=\frac{\ee^{-\ii E_nt/\hbar}}{\sqrt{\pi a\hbar}}
-\frac{(n\pi/a)\left[1-(-1)^n\ee^{-\ii ap/\hbar}\right]}
-{(n\pi/a)^2-(p/\hbar)^2}.
+\boxed{\Phi_n(p,t)=\sqrt{\frac{a}{\pi\hbar}}
+\frac{b[1-(-1)^n\ee^{-\ii q}]}{b^2-q^2}
+\ee^{-\ii E_nt/\hbar}}.
 \]
-该式在表面奇点处取极限即可。
+$q=\pm b$ 为可去奇点，分式极限分别为 $\mp\ii/2$。
 
-(2) 几率密度为
+\item 取模平方，得
 \[
-|\Phi_n(p,t)|^2=\frac1{\pi a\hbar}
-\frac{(n\pi/a)^2\left|1-(-1)^n\ee^{-\ii ap/\hbar}\right|^2}
-{\left[(n\pi/a)^2-(p/\hbar)^2\right]^2},
+\boxed{|\Phi_n(p,t)|^2=\frac{2ab^2}{\pi\hbar}
+\frac{1-(-1)^n\cos q}{(q^2-b^2)^2}}.
 \]
-与时间无关。对于大的 $n$,主峰集中在
-\[
-\boxed{p\approx \pm\frac{n\pi\hbar}{a}.}
-\]
-这正是经典上能量 $E_n$ 对应的动量大小。
+该概率密度不随时间改变。
+\pyfig[\linewidth]{homework/量子力学/griffiths/figures/第3章-形式理论-fig01.pdf}{无限深方势阱定态的连续动量分布；竖虚线为 $p=\pm n\pi\hbar/a$。}
+当 $n$ 很大时，两个主峰在
+$\boxed{p\simeq\pm n\pi\hbar/a}$ 附近，符合经典能量对应的动量大小。
+有限 $n$ 时分布具有宽度，并非两个动量本征态的离散混合；特别是基态的分布主峰在零附近，
+与基态不是动量本征态的结论一致。
 
-(3) 用动量空间计算
+\item 令 $N(q)=1-(-1)^n\cos q$。由动量密度直接计算，
 \[
-\langle p^2\rangle=\int p^2|\Phi_n(p,t)|^2\dd p
+\langle p^2\rangle=\frac{2b^2\hbar^2}{\pi a^2}
+\int_{-\infty}^{\infty}\frac{q^2N(q)}{(q^2-b^2)^2}\dd q.
 \]
-等价于位置空间中的
+利用分解
 \[
-\langle p^2\rangle=\int_0^a\psi_n^*(-\hbar^2\partial_x^2)\psi_n\dd x.
+\frac{q^2}{(q^2-b^2)^2}
+=\frac{1}{4}\left[\frac{1}{(q-b)^2}+\frac{1}{(q+b)^2}\right]
++\frac{1}{2(q^2-b^2)},
 \]
-由于
+以及 $b=n\pi$ 时 $N(q)=1-\cos(q\mp b)$，两个平方分母项的积分都为
 \[
--\hbar^2\psi_n''=\left(\frac{n\pi\hbar}{a}\right)^2\psi_n,
+\int_{-\infty}^{\infty}\frac{1-\cos u}{u^2}\dd u
+=2\int_0^\infty\frac{\sin u}{u}\dd u=\pi.
 \]
-得
+最后一步可由加入 $\ee^{-\eta u}$ 后的积分 $\arctan(1/\eta)$、再令 $\eta\to0^+$ 得到。
+剩余项以部分分式拆成 $1/(q-b)$ 与 $1/(q+b)$；移变量后均是
+$(1-\cos u)/u$ 的对称主值，故其差的收敛积分为零。
+因此原积分等于 $\pi/2$，即
 \[
-\boxed{\langle p^2\rangle=\frac{n^2\pi^2\hbar^2}{a^2}.}
+\boxed{\langle p^2\rangle=\frac{n^2\pi^2\hbar^2}{a^2}=2mE_n},
 \]
-这与 $E_n=\langle p^2\rangle/(2m)$ 完全一致。
+与位置表象的结果相同。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{22\baselineskip}\fi
+\ifShowSolutions\else\Needspace{200pt}\fi
 \begin{question}
 考虑波函数
 \[
 \psi(x,0)=
 \begin{cases}
-\displaystyle \frac{1}{\sqrt{2n\lambda}}\,\mathrm \ee^{2\pi \ii x/\lambda},& -n\lambda<x<n\lambda,\\[0.4em]
+\displaystyle \frac{1}{\sqrt{2n\lambda}}\,\ee^{2\pi \ii x/\lambda},& -n\lambda<x<n\lambda,\\[0.4em]
 0,& \text{其他地方},
 \end{cases}
 \]
-这里 $n$ 是某个正整数。在区间 $-n\lambda<x<n\lambda$ 上,它是纯正弦函数(波长为 $\lambda$),但由于振荡没有伸展到无限远处,它的动量仍然有一个分布范围。求出动量空间的波函数 $\Phi(p,0)$;画出 $|\psi(x,0)|^2$ 和 $|\Phi(p,0)|^2$;求出峰宽 $w_x$ 和 $w_p$(主峰两边零点之间的距离)。注意当 $n\to\infty$ 时,每一个峰宽如何变化。利用 $w_x$ 和 $w_p$ 估算 $\Delta x$ 和 $\Delta p$,验证不确定原理是否满足。提示:如果尝试计算 $\sigma_p$,你将会感到很意外;你能够分析问题的原因所在吗?
+其中 $x$ 为位置，$p$ 表示动量，$\Phi(p,0)=(2\pi\hbar)^{-1/2}\int\psi(x,0)\ee^{-\ii px/\hbar}\dd x$。这里 $n$ 为正整数，$\lambda>0$，$L=n\lambda$，$p_0=2\pi\hbar/\lambda$。
+\begin{enumerate}
+\item 求动量波函数 $\Phi(p,0)$。
+\item 绘出位置与动量概率密度。
+\item 求位置支撑宽度 $w_x$ 和动量主峰最近两个零点间距 $w_p$，讨论 $n\to\infty$ 的极限，并用宽度估计不确定度乘积。
+\item 精确求位置标准差，判断动量的一阶绝对矩及二阶矩是否存在，解释结论与两端截断的关系。
+\end{enumerate}
 \begin{solution}
-令
+\begin{enumerate}
+\item 直接积分得
 \[
-p_0=\frac{2\pi\hbar}{\lambda}.
+\begin{aligned}
+\Phi(p,0)
+&=\frac{1}{\sqrt{4\pi L\hbar}}\int_{-L}^L
+\ee^{-\ii(p-p_0)x/\hbar}\dd x\\
+&=\boxed{\sqrt{\frac{L}{\pi\hbar}}
+\frac{\sin[(p-p_0)L/\hbar]}{(p-p_0)L/\hbar}}.
+\end{aligned}
 \]
-傅里叶变换给出
+在 $p=p_0$ 处取连续极限。
+\item 以 $\mathbf{1}_{(-L,L)}$ 表示该区间的示性函数，两种概率密度分别是
 \[
-\Phi(p,0)=\frac1{\sqrt{2\pi\hbar}}\frac1{\sqrt{2n\lambda}}
-\int_{-n\lambda}^{n\lambda}
-\exp\left[\frac{\ii}{\hbar}(p_0-p)x\right]\dd x.
+|\psi(x,0)|^2=\frac{1}{2L}\,\mathbf{1}_{(-L,L)}(x),\qquad
+|\Phi(p,0)|^2=\frac{L}{\pi\hbar}\left(\frac{\sin q}{q}\right)^2,
+\quad q=\frac{(p-p_0)L}{\hbar}.
 \]
-因此
+\pyfig[\linewidth]{homework/量子力学/griffiths/figures/第3章-形式理论-fig02.pdf}{截断平面波的矩形位置密度与动量主峰；$L=n\lambda$。}
+\item 位置分布的支撑宽度为 $2L$，动量主峰两边最近零点是 $q=\pm\pi$，故
 \[
-\boxed{\Phi(p,0)=\sqrt{\frac{\hbar}{\pi n\lambda}}
-\frac{\sin[(p_0-p)n\lambda/\hbar]}{p_0-p}.}
+\boxed{w_x=2n\lambda,\qquad w_p=\frac{2\pi\hbar}{n\lambda},\qquad
+w_xw_p=4\pi\hbar}.
 \]
-位置空间几率密度是宽度 $2n\lambda$ 的矩形:
-\[
-|\psi(x,0)|^2=\frac1{2n\lambda}
-\quad(-n\lambda<x<n\lambda),
-\]
-动量空间几率密度是以 $p_0$ 为中心的 $\operatorname{sinc}^2$ 型峰。
+当 $n\to\infty$，$w_x\to\infty$、$w_p\to0$，动量概率分布在弱意义下趋于
+$\delta(p-p_0)$。以主峰零点间距的一半估计 $\Delta x\sim L$、$\Delta p\sim\pi\hbar/L$，
+有 $\Delta x\Delta p\sim\pi\hbar$。
 
-主峰在
+\item 这些宽度不是标准差。位置标准差为 $\sigma_x=L/\sqrt3$，
+但动量密度具有 $\sin^2q/q^2$ 尾部，
 \[
-(p_0-p)n\lambda/\hbar=\pm\pi
+\int(p-p_0)^2|\Phi|^2\dd p
+=\frac{\hbar^2}{\pi L^2}\int_{-\infty}^{\infty}\sin^2q\dd q=\infty.
 \]
-处第一次为零,故
-\[
-w_x=2n\lambda,
-\qquad
-w_p=\frac{2\pi\hbar}{n\lambda}.
-\]
-于是
-\[
-w_xw_p=4\pi\hbar=2h,
-\]
-量级上满足不确定原理。随着 $n\to\infty$,$w_x\to\infty$ 而 $w_p\to0$,趋向单一动量态。
-
-若直接计算 $\sigma_p$ 会遇到发散。这是因为波函数在 $x=\pm n\lambda$ 处有突变,导数含有奇异贡献;等价地说,动量分布的尾部衰减不够快,使 $\int p^2|\Phi|^2\dd p$ 发散。
+甚至 $\int|p|\,|\Phi|^2\dd p$ 也发散，$p_0$ 仅是对称主值意义下的平均值；
+该态没有有限的动量标准差。原因是位置波函数在两端突变，导数含有 $\delta$ 项，
+不在动量算符的平方可积导数定义域内。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{19\baselineskip}\fi
+\ifShowSolutions\else\Needspace{180pt}\fi
 \begin{question}
 假设
 \[
 \psi(x,0)=\frac{A}{x^2+a^2}\qquad(-\infty<x<\infty),
 \]
-式中,$A$ 和 $a$ 是常数。
+令 $p=-\ii\hbar\partial_x$ 为动量算符，$\sigma_x,\sigma_p$ 为对应标准差，$\Phi(p,0)=(2\pi\hbar)^{-1/2}\int\psi(x,0)\ee^{-\ii px/\hbar}\dd x$。式中 $a\in\mathbb{R}\setminus\{0\}$，$a$ 的量纲为长度，$A>0$ 为待定归一化常数。
 \begin{enumerate}
 \item 通过对 $\psi(x,0)$ 归一化确定 $A$ 的值。
 \item 求出 $\langle x\rangle$、$\langle x^2\rangle$ 和 $\sigma_x$(在 $t=0$ 时刻)。
@@ -1426,524 +1297,426 @@ w_xw_p=4\pi\hbar=2h,
 \item 对该状态验证海森伯不确定原理。
 \end{enumerate}
 \begin{solution}
-(1) 归一化条件为
+记 $b=|a|>0$。
+\begin{enumerate}
+\item 从 $\int_{-\infty}^{\infty}(x^2+b^2)^{-1}\dd x=\pi/b$ 对 $b$ 求导，得
 \[
-1=A^2\int_{-\infty}^{\infty}\frac{\dd x}{(x^2+a^2)^2}
-=A^2\frac{\pi}{2a^3}.
+\int_{-\infty}^{\infty}\frac{\dd x}{(x^2+b^2)^2}
+=-\frac{1}{2b}\frac{\dd}{\dd b}\frac{\pi}{b}=\frac{\pi}{2b^3}.
 \]
-故可取
+因此由 $A>0$ 得
+$\boxed{A=\sqrt{2b^3/\pi}}$。
+
+\item 密度为偶函数，故 $\langle x\rangle=0$。由
 \[
-\boxed{A=\sqrt{\frac{2a^3}{\pi}}.}
+\frac{x^2}{(x^2+b^2)^2}
+=\frac{1}{x^2+b^2}-\frac{b^2}{(x^2+b^2)^2},
+\]
+得到
+\[
+\boxed{\langle x^2\rangle
+=\frac{2b^3}{\pi}\left(\frac{\pi}{b}-\frac{\pi}{2b}\right)=b^2,
+\qquad \sigma_x=b}.
 \]
 
-(2) $|\psi|^2$ 为偶函数,所以
+\item 对 $p>0$，在下半平面闭合 Fourier 积分，顺时针围住 $x=-\ii b$；
+对 $p<0$，在上半平面逆时针围住 $x=\ii b$。
+例如 $p>0$ 时，下半平面极点的留数为
+$\ee^{-bp/\hbar}/(-2\ii b)$，乘以顺时针围道因子 $-2\pi\ii$ 后得到 $\pi\ee^{-bp/\hbar}/b$；$p<0$ 的结果由相同计算得到。因此
 \[
-\langle x\rangle=0.
-\]
-又
-\[
-\int_{-\infty}^{\infty}\frac{x^2\dd x}{(x^2+a^2)^2}=\frac{\pi}{2a},
-\]
-故
-\[
-\langle x^2\rangle=A^2\frac{\pi}{2a}=a^2,
+\int_{-\infty}^{\infty}\frac{\ee^{-\ii px/\hbar}}{x^2+b^2}\dd x
+=\frac{\pi}{b}\ee^{-b|p|/\hbar},
 \qquad
-\boxed{\sigma_x=a.}
-\]
-
-(3) 利用
-\[
-\int_{-\infty}^{\infty}\frac{\ee^{-\ii px/\hbar}}{x^2+a^2}\dd x
-=\frac\pi a \ee^{-a|p|/\hbar},
-\]
-得
-\[
-\boxed{\Phi(p,0)=\sqrt{\frac a\hbar}\,\ee^{-a|p|/\hbar}.}
-\]
-归一化验证:
-\[
-\int_{-\infty}^{\infty}|\Phi|^2\dd p
-=\frac a\hbar\int_{-\infty}^{\infty}\ee^{-2a|p|/\hbar}\dd p=1.
-\]
-
-(4) $|\Phi|^2$ 为偶函数,所以
-\[
-\langle p\rangle=0.
-\]
-并且
-\[
-\langle p^2\rangle=\frac a\hbar 2\int_0^\infty p^2\ee^{-2ap/\hbar}\dd p
-=\frac{\hbar^2}{2a^2}.
-\]
-故
-\[
-\boxed{\sigma_p=\frac{\hbar}{\sqrt2a}.}
-\]
-
-(5) 因此
-\[
-\sigma_x\sigma_p=a\frac{\hbar}{\sqrt2a}=\frac\hbar{\sqrt2}>\frac\hbar2,
-\]
-海森伯不确定原理成立。
-\end{solution}
-\end{question}
-
-\begin{question}
-位力定理(Virial theorem)。利用式 (3.73) 证明
-\[
-\frac{\mathrm d}{\mathrm dt}\langle xp\rangle=2\langle T\rangle-\left\langle x\frac{\partial V}{\partial x}\right\rangle,
-\tag{3.112}
-\]
-式中,$T$ 是动能($H=T+V$)。对于定态,式 (3.112) 的左边为 0(为什么?),所以有
-\[
-2\langle T\rangle=\left\langle x\frac{\mathrm dV}{\mathrm dx}\right\rangle .
-\tag{3.113}
-\]
-这称之为位力定理。利用它证明谐振子的定态有 $\langle T\rangle=\langle V\rangle$,并验证这是否与习题 2.11 和习题 2.12 中所得结果一致。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:}
-\begin{enumerate}[leftmargin=2.2em,itemsep=0.12em,topsep=0.12em,parsep=0pt]
-\item 式 (3.73):广义 Ehrenfest 定理:$\dd\langle Q\rangle/\dd t=(\ii/\hbar)\langle[H,Q]\rangle+\langle\partial Q/\partial t\rangle$。
-\item 式 (3.112):一维位力定理形式:$\dd\langle xp\rangle/\dd t=2\langle T\rangle-\langle xV'(x)\rangle$。定态中左端为零。
-\end{enumerate}
-
-\begin{solution}
-取 $Q=xp$。由式 (3.73),若 $Q$ 不显含时间,
-\[
-\frac{\dd}{\dd t}\langle xp\rangle=\frac{\ii}{\hbar}\langle[H,xp]\rangle.
-\]
-其中
-\[
-H=\frac{p^2}{2m}+V(x)=T+V.
-\]
-先算动能项:
-\[
-\left[\frac{p^2}{2m},xp\right]
-=\frac1{2m}[p^2,x]p
-=\frac1{2m}(-2\ii\hbar p)p
-=-\frac{\ii\hbar}{m}p^2.
-\]
-势能项为
-\[
-[V,xp]=x[V,p]=x\,\ii\hbar\frac{\dd V}{\dd x}.
-\]
-所以
-\[
-\frac{\dd}{\dd t}\langle xp\rangle
-=\frac{\ii}{\hbar}\left\langle-\frac{\ii\hbar}{m}p^2
-+\ii\hbar x\frac{\dd V}{\dd x}\right\rangle
-=\frac{\langle p^2\rangle}{m}-\left\langle x\frac{\dd V}{\dd x}\right\rangle.
-\]
-即
-\[
-\boxed{\frac{\dd}{\dd t}\langle xp\rangle=2\langle T\rangle-\left\langle x\frac{\dd V}{\dd x}\right\rangle.}
-\]
-定态中任意不显含时间的可观测量期望值不随时间变,所以左边为零。于是
-\[
-2\langle T\rangle=\left\langle x\frac{\dd V}{\dd x}\right\rangle.
-\]
-对谐振子 $V=\frac12m\omega^2x^2$,有
-\[
-x\frac{\dd V}{\dd x}=m\omega^2x^2=2V,
-\]
-故
-\[
-2\langle T\rangle=2\langle V\rangle,
-\qquad
-\boxed{\langle T\rangle=\langle V\rangle.}
-\]
-这与谐振子定态中总能量平均分配在动能和势能上的结果一致。
-\end{solution}
-\end{question}
-
-\begin{question}
-在能量-时间不确定性原理的一个有趣形式中,$\Delta t=\tau/\pi$;这里 $\tau$ 是 $\psi(x,t)$ 演变为与 $\psi(x,0)$ 相正交的状态所需要的时间。利用对某个(任意的)势场中的两个(正交归一的)定态波函数的线性组合
-\[
-\psi(x,0)=\frac{1}{\sqrt2}\bigl[\psi_1(x)+\psi_2(x)\bigr]
-\]
-来验证这个结论。
-\begin{solution}
-初态为
-\[
-\psi(0)=\frac1{\sqrt2}(\psi_1+\psi_2),
-\]
-随时间演化为
-\[
-\psi(t)=\frac1{\sqrt2}\left(\psi_1\ee^{-\ii E_1t/\hbar}
-+\psi_2\ee^{-\ii E_2t/\hbar}\right).
-\]
-与初态的重叠为
-\[
-\left\langle \psi(0)|\psi(t) \right\rangle
-=\frac12\left(\ee^{-\ii E_1t/\hbar}+\ee^{-\ii E_2t/\hbar}\right)
-=\ee^{-\ii(E_1+E_2)t/(2\hbar)}
-\cos\frac{(E_2-E_1)t}{2\hbar}.
-\]
-首次正交要求余弦为零,因此
-\[
-\tau=\frac{\pi\hbar}{E_2-E_1}.
-\]
-该态的能量平均和不确定度为
-\[
-\langle H\rangle=\frac{E_1+E_2}{2},
-\qquad
-\sigma_H=\frac{E_2-E_1}{2}.
-\]
-若定义
-\[
-\Delta t=\frac\tau\pi=\frac{\hbar}{E_2-E_1},
-\]
-则
-\[
-\sigma_H\Delta t=\frac{E_2-E_1}{2}\frac{\hbar}{E_2-E_1}=\frac\hbar2.
-\]
-这正好达到能量-时间不确定关系的下限。
-\end{solution}
-\end{question}
-
-\begin{question}
-以谐振子(正交归一的)定态为基(式 (2.68)),求出矩阵元 $\bra{n}x\ket{n'}$ 和 $\bra{n}p\ket{n'}$。你已经在习题 2.12 里计算过矩阵对角元($n=n'$);用同样方法计算更一般的情况。构造出相应的(无限)矩阵 $X$ 和 $P$。证明:在该基中,$(1/2m)P^2+(m\omega^2/2)X^2=H$ 是对角矩阵;它的对角矩阵元是你所预期的吗?
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (2.67--2.68):谐振子定态:}\[\begin{aligned}E_n&=(n+1/2)\hbar\omega,\\\Psi(x,t)&=\sum_n c_n\psi_n(x)\ee^{-\ii E_nt/\hbar}.\end{aligned}\]
-
-\begin{solution}
-由
-\[
-x=\sqrt{\frac{\hbar}{2m\omega}}(a_++a_-),
-\qquad
-p=\ii\sqrt{\frac{m\hbar\omega}{2}}(a_+-a_-),
-\]
-以及
-\[
-a_+\ket n=\sqrt{n+1}\ket{n+1},
-\qquad
-a_-\ket n=\sqrt n\ket{n-1},
-\]
-得
-\[
-\boxed{\bra n x\ket{n'}=\sqrt{\frac{\hbar}{2m\omega}}
-\left(\sqrt{n'+1}\,\delta_{n,n'+1}+\sqrt{n'}\,\delta_{n,n'-1}\right).}
-\]
-同理
-\[
-\boxed{\bra n p\ket{n'}=\ii\sqrt{\frac{m\hbar\omega}{2}}
-\left(\sqrt{n'+1}\,\delta_{n,n'+1}-\sqrt{n'}\,\delta_{n,n'-1}\right).}
-\]
-因此 $X$ 和 $P$ 都只是相邻能级之间有非零矩阵元的三对角无限矩阵。
-
-由升降算符关系,
-\[
-H=\hbar\omega\left(a_+a_-+\frac12\right),
-\]
-所以在能量本征基中
-\[
-\boxed{H_{nn'}=\hbar\omega\left(n+\frac12\right)\delta_{nn'}.}
-\]
-将上面的 $X$、$P$ 代入 $(1/2m)P^2+(m\omega^2/2)X^2$,非对角项相消,正好得到该对角矩阵。
-\end{solution}
-\end{question}
-
-\begin{question}
-谐振子势中粒子的波函数一般可写为
-\[
-\Psi(x,t)=\sum_n c_n\psi_n(x)\mathrm \ee^{-\ii E_nt/\hbar}.
-\]
-证明位置期望值为
-\[
-\langle x\rangle=C\cos(\omega t-\phi),
-\]
-其中实常数 $C$ 和 $\phi$ 由下式给出:
-\[
-C\ee^{-\ii\phi}=\left(\frac{2\hbar}{m\omega}\right)^{1/2}
-\sum_{n=0}^{\infty}\sqrt{n+1}\,c_{n+1}^*c_n.
-\]
-所以,谐振子的位置期望值以经典频率 $\omega$ 振动(正如埃伦菲斯特定理预期的那样;见习题 3.19(b))。提示:利用式 (3.114)。作为一个例子,找出习题 2.40 中波函数的 $C$ 和 $\phi$ 的值。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (3.114):谐振子矩阵元:$\bra n x\ket{n'}=\sqrt{\hbar/(2m\omega)}(\sqrt{n'+1}\delta_{n,n'+1}+\sqrt{n'}\delta_{n,n'-1})$。}
-
-\begin{solution}
-利用习题 3.39 的矩阵元,
-\[
-\langle x\rangle
-=\sum_{n,n'}c_n^*c_{n'}\ee^{\ii(E_n-E_{n'})t/\hbar}\bra n x\ket{n'}.
-\]
-只有 $n'=n\pm1$ 的项非零,且 $E_{n+1}-E_n=\hbar\omega$,于是
-\[
-\langle x\rangle=\sqrt{\frac{\hbar}{2m\omega}}
-\sum_{n=0}^{\infty}\sqrt{n+1}
-\left(c_{n+1}^*c_n\ee^{\ii\omega t}+c_n^*c_{n+1}\ee^{-\ii\omega t}\right).
-\]
-写成实部形式:
-\[
-\langle x\rangle=\operatorname{Re}\left[
-\left(\frac{2\hbar}{m\omega}\right)^{1/2}
-\sum_{n=0}^{\infty}\sqrt{n+1}\,c_{n+1}^*c_n\,\ee^{\ii\omega t}\right].
-\]
-若定义
-\[
-C\ee^{-\ii\phi}=\left(\frac{2\hbar}{m\omega}\right)^{1/2}
-\sum_{n=0}^{\infty}\sqrt{n+1}\,c_{n+1}^*c_n,
-\]
-便有
-\[
-\boxed{\langle x\rangle=C\cos(\omega t-\phi).}
-\]
-
-习题 2.40 中
-\[
-c_0=\frac35,
-\qquad c_1=-\frac{2\sqrt2}{5},
-\qquad c_2=\frac{2\sqrt2}{5}.
-\]
-故
-\[
-\sum_n\sqrt{n+1}c_{n+1}^*c_n
-=c_1c_0+\sqrt2c_2c_1
-=-\frac{14\sqrt2}{25}.
+\boxed{\Phi(p,0)=\sqrt{\frac{b}{\hbar}}\,\ee^{-b|p|/\hbar}}.
 \]
 因此
 \[
-C\ee^{-\ii\phi}=-\frac{28}{25}\sqrt{\frac{\hbar}{m\omega}},
+\int|\Phi|^2\dd p=\frac{2b}{\hbar}\int_0^\infty\ee^{-2bp/\hbar}\dd p=1.
 \]
-可取
+
+\item 密度仍为偶函数，所以 $\langle p\rangle=0$。
+令 $c=2b/\hbar$，两次分部积分得 $\int_0^\infty p^2\ee^{-cp}\dd p=2/c^3$，故
 \[
-\boxed{C=\frac{28}{25}\sqrt{\frac{\hbar}{m\omega}},\qquad \phi=\pi.}
+\boxed{\langle p^2\rangle=\frac{2b}{\hbar}\frac{2}{(2b/\hbar)^3}
+=\frac{\hbar^2}{2b^2},\qquad
+\sigma_p=\frac{\hbar}{\sqrt2b}}.
+\]
+
+\item 两种标准差的乘积为
+\[
+\boxed{\sigma_x\sigma_p=\frac{\hbar}{\sqrt2}>\frac{\hbar}{2}},
+\]
+满足海森伯不确定关系。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{155pt}
+\begin{question}
+粒子质量 $m>0$、谐振子角频率 $\omega>0$，$x$ 为位置，$p=-\ii\hbar\partial_x$ 为动量，$V'(x)=\dd V/\dd x$，$Q$ 表示不显含时间的算符。
+设 $H=p^2/(2m)+V(x)$，所用算符乘积和期望均有定义，分部积分的边界项为零。
+\begin{enumerate}
+\item 由 $\dd\langle Q\rangle/\dd t=(\ii/\hbar)\langle[H,Q]\rangle$ 推导
+\[
+\frac{\dd\langle xp\rangle}{\dd t}=2\langle T\rangle-\langle xV'(x)\rangle,
+\qquad T=p^2/(2m),
+\]
+并说明定态中为何得到 $2\langle T\rangle=\langle xV'\rangle$。
+\item 对 $V=m\omega^2x^2/2$ 求第 $n$ 个定态的 $\langle T\rangle$、$\langle V\rangle$，并列出 $n=0,1$ 的结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 利用交换子乘积公式，
+\[
+\begin{aligned}
+[H,xp]
+&=\frac{1}{2m}[p^2,x]p+x[V,p]\\
+&=-\frac{\ii\hbar}{m}p^2+\ii\hbar xV'(x).
+\end{aligned}
+\]
+因此 Ehrenfest 公式给出
+\[
+\boxed{\frac{\dd\langle xp\rangle}{\dd t}
+=\frac{\ii}{\hbar}\langle[H,xp]\rangle
+=2\langle T\rangle-\langle xV'(x)\rangle}.
+\]
+$xp$ 虽非厄米，却只比对称算符 $(xp+px)/2$ 多常数 $\ii\hbar/2$，
+不影响上式的时间导数。对定态 $\Psi=\psi\ee^{-\ii Et/\hbar}$，
+期望积分中的两个时间因子相消，故 $\langle xp\rangle$ 恒定，得到
+$2\langle T\rangle=\langle xV'\rangle$。
+
+\item 谐振子有 $xV'=m\omega^2x^2=2V$，因而
+\[
+\boxed{\langle T\rangle_n=\langle V\rangle_n
+=\frac{E_n}{2}=\frac{\hbar\omega}{2}\left(n+\frac{1}{2}\right)}.
+\]
+特别地，$n=0,1$ 分别为 $\hbar\omega/4$、$3\hbar\omega/4$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{115pt}
+\begin{question}
+令 $\tau>0$ 为初态首次演变到与自身正交的态所需时间，并定义特征时间 $\Delta t=\tau/\pi$。对不显含时间的势场中两个正交归一、能量不等的定态，记两态为 $\psi_1,\psi_2$，对应 $H\psi_j=E_j\psi_j$（$j=1,2$），其中 $H$ 为哈密顿量。取等权初态
+\[
+\psi(x,0)=\frac{1}{\sqrt2}\bigl[\psi_1(x)+\psi_2(x)\bigr]
+\]
+求 $\tau$ 和能量标准差 $\sigma_H$，验证 $\sigma_H\Delta t=\hbar/2$。
+\begin{solution}
+含时态与初态的重叠为
+\[
+\braket{\psi(0)}{\psi(t)}
+=\frac{1}{2}\left(\ee^{-\ii E_1t/\hbar}+\ee^{-\ii E_2t/\hbar}\right)
+=\ee^{-\ii(E_1+E_2)t/(2\hbar)}
+\cos\frac{(E_2-E_1)t}{2\hbar}.
+\]
+当 $E_1\ne E_2$，首次正交时间为
+\[
+\tau=\frac{\pi\hbar}{|E_2-E_1|}.
+\]
+两能量等概率，故
+\[
+\sigma_H^2=\frac{E_1^2+E_2^2}{2}
+-\left(\frac{E_1+E_2}{2}\right)^2
+=\frac{(E_2-E_1)^2}{4}.
+\]
+取 $\Delta t=\tau/\pi$，即有
+\[
+\boxed{\sigma_H\Delta t=\frac{|E_2-E_1|}{2}
+\frac{\hbar}{|E_2-E_1|}=\frac{\hbar}{2}}.
 \]
 \end{solution}
 \end{question}
 
+\Needspace{120pt}
 \begin{question}
-谐振子处于这样的一种态:当对其能量进行测量时,所得结果是 $(1/2)\hbar\omega$ 或 $(3/2)\hbar\omega$ 的几率相等。在这种状态下,$\langle p\rangle$ 最大的可能值是多少?假设在 $t=0$ 时刻该值为最大,$\Psi(x,t)$ 是什么?
+谐振子质量 $m>0$、角频率 $\omega>0$，$x$ 为位置，$p=-\ii\hbar\partial_x$ 为动量，$a_\pm=(m\omega x\mp\ii p)/\sqrt{2m\hbar\omega}$。
+对 $H=p^2/(2m)+m\omega^2x^2/2$，取正交归一数态基 $\ket{n}$，$n=0,1,\ldots$。
+\begin{enumerate}
+\item 求 $X_{nn'}=\mel{n}{x}{n'}$ 与 $P_{nn'}=\mel{n}{p}{n'}$。
+\item 写出 $X,P$ 的无限矩阵。
+\item 验证 $P^2/(2m)+m\omega^2X^2/2$ 为对角矩阵，求其对角元并解释。
+\end{enumerate}
 \begin{solution}
-能量只可能为 $\frac12\hbar\omega$ 和 $\frac32\hbar\omega$,且几率相等,所以态的一般形式为
+\begin{enumerate}
+\item 由 $[x,p]=\ii\hbar$ 得 $[a_-,a_+]=1$、$a_+a_-=H/(\hbar\omega)-1/2$。故 $\|a_-\ket{n}\|^2=n$、$\|a_+\ket{n}\|^2=n+1$。选择相邻数态相位，使升降系数非负，再用 $x=\sqrt{\hbar/(2m\omega)}(a_++a_-)$、$p=\ii\sqrt{m\hbar\omega/2}(a_+-a_-)$，得
 \[
-\ket\psi=\frac1{\sqrt2}\ket0+\frac{\ee^{\ii\theta}}{\sqrt2}\ket1.
+\begin{aligned}
+\boxed{X_{nn'}=\sqrt{\frac{\hbar}{2m\omega}}
+\left(\sqrt{n'+1}\delta_{n,n'+1}+\sqrt{n'}\delta_{n,n'-1}\right)},\\
+\boxed{P_{nn'}=\ii\sqrt{\frac{m\hbar\omega}{2}}
+\left(\sqrt{n'+1}\delta_{n,n'+1}-\sqrt{n'}\delta_{n,n'-1}\right)}.
+\end{aligned}
 \]
-动量算符为
+\item 按 $n=0,1,2,\ldots$ 排列，其无限矩阵为
 \[
-p=\ii\sqrt{\frac{m\hbar\omega}{2}}(a_+-a_-).
+X=\sqrt{\frac{\hbar}{2m\omega}}
+\begin{pmatrix}
+0&1&0&0&\cdots\\
+1&0&\sqrt2&0&\cdots\\
+0&\sqrt2&0&\sqrt3&\cdots\\
+0&0&\sqrt3&0&\ddots\\
+\vdots&\vdots&\vdots&\ddots&\ddots
+\end{pmatrix},
 \]
-只有 $\ket0$ 和 $\ket1$ 的交叉项贡献,计算得
+\[
+P=\ii\sqrt{\frac{m\hbar\omega}{2}}
+\begin{pmatrix}
+0&-1&0&0&\cdots\\
+1&0&-\sqrt2&0&\cdots\\
+0&\sqrt2&0&-\sqrt3&\cdots\\
+0&0&\sqrt3&0&\ddots\\
+\vdots&\vdots&\vdots&\ddots&\ddots
+\end{pmatrix}.
+\]
+\item 将两者平方相加时，$a_+^2$、$a_-^2$ 项抵消，留下
+\[
+\frac{P^2}{2m}+\frac{m\omega^2X^2}{2}
+=\frac{\hbar\omega}{4}\left[-(a_+-a_-)^2+(a_++a_-)^2\right]
+=\frac{\hbar\omega}{2}(a_+a_-+a_-a_+).
+\]
+由 $a_+a_-\ket{n}=n\ket{n}$、$a_-a_+\ket{n}=(n+1)\ket{n}$，故
+\[
+\boxed{H_{nn'}=\hbar\omega\left(n+\frac{1}{2}\right)\delta_{nn'}},
+\]
+即对角元恰为谐振子的能级。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{160pt}
+\begin{question}
+谐振子质量 $m>0$、角频率 $\omega>0$，$\psi_n$ 是第 $n$ 个归一化能量本征函数，$c_n$ 是初始展开系数。
+谐振子的态为 $\Psi(x,t)=\sum_{n=0}^\infty c_n\psi_n(x)\ee^{-\ii E_nt/\hbar}$，
+$E_n=(n+1/2)\hbar\omega$，$\sum_n|c_n|^2=1$，并假定 $\sum_n(n+1)|c_n|^2<\infty$，以保证以下期望与级数收敛。
+\begin{enumerate}
+\item 利用位置算符只连接相邻数态，证明
+\[
+\langle x\rangle=C\cos(\omega t-\phi),\qquad
+C\ee^{-\ii\phi}=\sqrt{\frac{2\hbar}{m\omega}}
+\sum_{n=0}^\infty\sqrt{n+1}\,c_{n+1}^*c_n.
+\]
+\item 当 $c_0=3/5$、$c_1=-2\sqrt2/5$、$c_2=2\sqrt2/5$，其余系数为零时，求 $C\ge0$ 和 $\phi$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 位置算符的相邻矩阵元为
+$\mel{n+1}{x}{n}=\sqrt{\hbar(n+1)/(2m\omega)}$ 及其共轭，其余为零。
+把态展开代入期望值，得到
+\[
+\langle x\rangle
+=\sqrt{\frac{\hbar}{2m\omega}}
+\sum_{n=0}^{\infty}\sqrt{n+1}
+\left(c_{n+1}^*c_n\ee^{\ii\omega t}
++c_n^*c_{n+1}\ee^{-\ii\omega t}\right).
+\]
+记
+\[
+Z=\sqrt{\frac{2\hbar}{m\omega}}
+\sum_{n=0}^{\infty}\sqrt{n+1}\,c_{n+1}^*c_n
+=C\ee^{-\ii\phi},\qquad C=|Z|\ge0,
+\]
+则
+\[
+\boxed{\langle x\rangle=\Re(Z\ee^{\ii\omega t})
+=C\cos(\omega t-\phi)}.
+\]
+若 $Z=0$，$C=0$，相位 $\phi$ 可任取。
+
+\item 代入题给系数，
+\[
+\sum_n\sqrt{n+1}\,c_{n+1}^*c_n
+=-\frac{6\sqrt2}{25}-\frac{8\sqrt2}{25}
+=-\frac{14\sqrt2}{25}.
+\]
+因此可取
+\[
+\boxed{C=\frac{28}{25}\sqrt{\frac{\hbar}{m\omega}},\qquad\phi=\pi}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{130pt}
+\begin{question}
+谐振子参数满足 $m,\omega>0$，$p=-\ii\hbar\partial_x$ 为动量。采用实归一化能量本征函数
+\[
+\psi_0=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\ee^{-m\omega x^2/(2\hbar)},\qquad
+\psi_1=\sqrt{\frac{2m\omega}{\hbar}}\,x\psi_0,
+\]
+对应态矢记为 $\ket{0},\ket{1}$。
+谐振子处于纯态：当对其能量进行测量时,所得结果是 $(1/2)\hbar\omega$ 或 $(3/2)\hbar\omega$ 的概率相等。在这种状态下,$\langle p\rangle$ 最大的可能值是多少?假设在 $t=0$ 时刻该值为最大,$\Psi(x,t)$ 是什么?
+\begin{solution}
+选定整体相位后，满足能量概率条件的纯态为
+\[
+\ket{\Psi}=\frac{1}{\sqrt2}\left(\ket{0}+\ee^{\ii\theta}\ket{1}\right).
+\]
+令 $p_* =\sqrt{m\hbar\omega/2}$，
+矩阵元由积分给出
+\[
+p_{01}=\int\psi_0(-\ii\hbar\partial_x)\psi_1\dd x
+=-\ii\hbar\sqrt{\frac{2m\omega}{\hbar}}
+\left(1-\frac{m\omega}{\hbar}\langle x^2\rangle_0\right)
+=-\ii p_*,
+\]
+其中 $\langle x^2\rangle_0=\hbar/(2m\omega)$，且 $p_{10}=p_{01}^*=\ii p_*$。故
 \[
 \langle p\rangle
-=\sqrt{\frac{m\hbar\omega}{2}}\,\sin\theta
+=\frac{1}{2}\left(-\ii p_*\ee^{\ii\theta}
++\ii p_*\ee^{-\ii\theta}\right)=p_*\sin\theta.
 \]
-(相位约定不同只会改变 $\theta$ 的定义)。因此最大值为
+于是
 \[
-\boxed{\langle p\rangle_{\max}=\sqrt{\frac{m\hbar\omega}{2}}.}
+\boxed{\langle p\rangle_{\max}=\sqrt{\frac{m\hbar\omega}{2}}},
 \]
-若在 $t=0$ 取最大,可令 $\theta=\pi/2$(或等价相位约定)。于是
+在 $\theta=\pi/2\pmod{2\pi}$ 时达到。若最大值在 $t=0$ 取得，则
 \[
-\boxed{\Psi(x,t)=\frac1{\sqrt2}\psi_0(x)\ee^{-\ii\omega t/2}
-+\frac{\ii}{\sqrt2}\psi_1(x)\ee^{-3\ii\omega t/2}.}
+\boxed{\Psi(x,t)=\frac{1}{\sqrt2}\left[
+\psi_0(x)\ee^{-\ii\omega t/2}
++\ii\psi_1(x)\ee^{-3\ii\omega t/2}\right]}.
 \]
-若采用相反的 $p$ 矩阵元号约定,只需把 $\ii$ 改为 $-\ii$,物理最大值不变。
 \end{solution}
 \end{question}
 
+\Needspace{460pt}
 \begin{question}
-谐振子的相干态(Coherent states of the harmonic oscillator)。在谐振子定态中(式 (2.67)),仅当 $n=0$ 时的状态符合不确定原理的极限 $\sigma_x\sigma_p=\hbar/2$;如同你在习题 2.12 得到的那样,在一般情况下有 $\sigma_x\sigma_p=(2n+1)\hbar/2$。但是,某些线性叠加(所谓的相干态)也会取不确定度乘积的最小值。它们是降算符的本征函数:
+谐振子质量 $m>0$、角频率 $\omega>0$，$x$ 为位置，$p=-\ii\hbar\partial_x$ 为动量，$a_\pm=(m\omega x\mp\ii p)/\sqrt{2m\hbar\omega}$；$\ket{n}$ 是能量为 $E_n=(n+1/2)\hbar\omega$ 的归一化数态，$n=0,1,\ldots$。$\sigma_x,\sigma_p$ 表示位置和动量标准差。
+相干态是降算符的归一化本征态：
 \[
 a_-\ket{\alpha}=\alpha\ket{\alpha},
 \]
-这里,本征值 $\alpha$ 可以是任何复数。
+其中 $\alpha\in\mathbb{C}$ 为无量纲本征值。
 \begin{enumerate}
-\item 对态 $\ket{\alpha}$ 计算 $\langle x\rangle$、$\langle x^2\rangle$、$\langle p\rangle$ 和 $\langle p^2\rangle$。提示:利用例题 2.5 中的方法;注意 $a_+$ 是 $a_-$ 的厄米共轭算符。不要假定 $\alpha$ 是实数。
+\item 对态 $\ket{\alpha}$ 计算 $\langle x\rangle$、$\langle x^2\rangle$、$\langle p\rangle$ 和 $\langle p^2\rangle$。
 \item 求出 $\sigma_x$ 和 $\sigma_p$;证明 $\sigma_x\sigma_p=\hbar/2$。
-\item 像任何其他波函数一样,相干态可以利用能量本征态展开:
+\item 将相干态按能量本征态展开为
 \[
-\ket{\alpha}=\sum_{n=0}^{\infty}c_n\ket n.
+\ket{\alpha}=\sum_{n=0}^{\infty}c_n\ket{n}.
 \]
 证明展开系数是
 \[
 c_n=\frac{\alpha^n}{\sqrt{n!}}c_0.
 \]
 \item 通过归一化 $\ket{\alpha}$ 确定 $c_0$。
-\item 现在,引入时间因子 $\ket n\to \mathrm \ee^{-\ii E_nt/\hbar}\ket n$,证明 $\ket{\alpha(t)}$ 仍然是 $a_-$ 的本征态,但本征值是随时间变化的:
+\item 证明自由演化后的态仍是 $a_-$ 的本征态，其本征值为
 \[
-\alpha(t)=\mathrm \ee^{-\ii\omega t}\alpha.
+\alpha(t)=\ee^{-\ii\omega t}\alpha.
 \]
-因此一个相干态将维持相干,并继续取不确定度乘积的最小值。
-\item 基于 (a)、(b) 和 (e) 中得到的结果,求出作为时间函数的 $\langle x\rangle$ 和 $\sigma_x$。如果把复数 $\alpha$ 写成如下形式将会大有帮助:
-\[
-\alpha=C\sqrt{\frac{m\omega}{2\hbar}}\,\mathrm \ee^{\ii\phi},
-\]
-其中 $C$ 和 $\phi$ 是实数。注释:在某种意义上,相干态的行为是准经典的。
+\item 求随时间变化的 $\langle x\rangle$ 和 $\sigma_x$，并解释相干态中心运动的准经典性质。
 \item 基态 $(\ket{n=0})$ 本身是相干态吗?如果是,它的本征值是什么?
 \end{enumerate}
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (2.67--2.68):谐振子定态:}\[\begin{aligned}E_n&=(n+1/2)\hbar\omega,\\\Psi(x,t)&=\sum_n c_n\psi_n(x)\ee^{-\ii E_nt/\hbar}.\end{aligned}\]
-
 \begin{solution}
-记
+\begin{enumerate}
+\item 记 $x_* =\sqrt{\hbar/(2m\omega)}$、$p_* =\sqrt{m\hbar\omega/2}$，则 $x=x_*(a_++a_-)$、$p=\ii p_*(a_+-a_-)$。
+从 $[x,p]=\ii\hbar$ 得 $[a_-,a_+]=1$。由 $a_-\ket{\alpha}=\alpha\ket{\alpha}$ 及其伴随，
 \[
-x=\sqrt{\frac{\hbar}{2m\omega}}(a_-+a_+),
-\qquad
-p=\ii\sqrt{\frac{m\hbar\omega}{2}}(a_+-a_-).
+\langle a_-\rangle=\alpha,\quad
+\langle a_+\rangle=\alpha^*,\quad
+\langle a_+a_-\rangle=|\alpha|^2,\quad
+\langle a_-a_+\rangle=|\alpha|^2+1.
 \]
-由于
+再用 $\langle a_-^2\rangle=\alpha^2$、$\langle a_+^2\rangle=\alpha^{*2}$，得到
 \[
-a_-\ket\alpha=\alpha\ket\alpha,
-\qquad
-\bra\alpha a_+=\alpha^*\bra\alpha,
-\]
-有
-\[
-\langle x\rangle=\sqrt{\frac{\hbar}{2m\omega}}(\alpha+\alpha^*),
-\]
-\[
-\langle p\rangle=\ii\sqrt{\frac{m\hbar\omega}{2}}(\alpha^*-\alpha).
-\]
-又利用 $a_-a_+=a_+a_-+1$,
-\[
-\langle x^2\rangle=\frac{\hbar}{2m\omega}
-\left(\alpha^2+\alpha^{*2}+2|\alpha|^2+1\right),
-\]
-\[
-\langle p^2\rangle=\frac{m\hbar\omega}{2}
-\left(2|\alpha|^2+1-\alpha^2-\alpha^{*2}\right).
-\]
-因此
-\[
-\sigma_x^2=\frac{\hbar}{2m\omega},
-\qquad
-\sigma_p^2=\frac{m\hbar\omega}{2},
-\]
-所以
-\[
-\boxed{\sigma_x\sigma_p=\frac\hbar2.}
+\boxed{\begin{aligned}
+\langle x\rangle&=x_*(\alpha+\alpha^*),\\
+\langle x^2\rangle&=x_*^2(\alpha^2+\alpha^{*2}+2|\alpha|^2+1),\\
+\langle p\rangle&=\ii p_*(\alpha^*-\alpha),\\
+\langle p^2\rangle&=p_*^2(2|\alpha|^2+1-\alpha^2-\alpha^{*2}).
+\end{aligned}}
 \]
 
-展开
+\item 分别减去均值平方后，所有含 $\alpha$ 的项抵消，故
 \[
-\ket\alpha=\sum_{n=0}^{\infty}c_n\ket n.
+\boxed{\sigma_x=\sqrt{\frac{\hbar}{2m\omega}},\qquad
+\sigma_p=\sqrt{\frac{m\hbar\omega}{2}},\qquad
+\sigma_x\sigma_p=\frac{\hbar}{2}}.
 \]
-由 $a_-\ket\alpha=\alpha\ket\alpha$ 得
+
+\item 对数态展开施加 $a_-$，并将求和指标平移：
 \[
-\sqrt{n+1}\,c_{n+1}=\alpha c_n,
+a_-\sum_{n=0}^\infty c_n\ket{n}
+=\sum_{n=0}^\infty\sqrt{n+1}\,c_{n+1}\ket{n}
+=\alpha\sum_{n=0}^\infty c_n\ket{n}.
+\]
+比较系数，$c_{n+1}=\alpha c_n/\sqrt{n+1}$，迭代得
+\[
+\boxed{c_n=\frac{\alpha^n}{\sqrt{n!}}c_0}.
+\]
+
+\item 归一化要求
+\[
+1=\sum_n|c_n|^2=|c_0|^2\sum_{n=0}^\infty\frac{|\alpha|^{2n}}{n!}
+=|c_0|^2\ee^{|\alpha|^2}.
+\]
+选择整体相位后可取 $\boxed{c_0=\ee^{-|\alpha|^2/2}}$。
+
+\item 演化后的态为
+\[
+\ket{\Psi(t)}=\ee^{-\ii\omega t/2}\ee^{-|\alpha|^2/2}
+\sum_{n=0}^\infty\frac{(\alpha\ee^{-\ii\omega t})^n}{\sqrt{n!}}\ket{n}.
+\]
+其系数仍满足第 (c) 问的递推，故
+\[
+\boxed{a_-\ket{\Psi(t)}=\alpha(t)\ket{\Psi(t)},\qquad
+\alpha(t)=\alpha\ee^{-\ii\omega t}}.
+\]
+由第 (b) 问，其不确定度乘积仍为 $\hbar/2$。
+
+\item 写 $\alpha=C\sqrt{m\omega/(2\hbar)}\ee^{\ii\phi}$，其中 $C\ge0$ 为长度、$\phi\in\mathbb{R}$。代入第 (a) 问的均值，得
+\[
+\boxed{\langle x\rangle(t)=C\cos(\omega t-\phi),\qquad
+\sigma_x(t)=\sqrt{\frac{\hbar}{2m\omega}}}.
+\]
+中心作经典谐振动，而波包宽度保持不变。
+
+\item 因 $a_-\ket{0}=0$，基态就是 $\boxed{\alpha=0}$ 的相干态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{130pt}
+\begin{question}
+设 $A,B$ 为自伴可观测量算符，$I$ 为恒等算符，$\sigma_A,\sigma_B$ 为它们的标准差，归一化态 $\psi$ 满足以下乘积与方差的定义域条件。
+令 $\Delta A=A-\langle A\rangle$、$\Delta B=B-\langle B\rangle$，
+$C=-\ii[A,B]$、$D=AB+BA-2\langle A\rangle\langle B\rangle I$。
+\begin{enumerate}
+\item 对 $z=\braket{\Delta A\psi}{\Delta B\psi}$ 使用 Schwarz 不等式，保留其实部和虚部，证明
+\[
+\sigma_A^2\sigma_B^2\ge\frac{1}{4}\left(\langle C\rangle^2+\langle D\rangle^2\right).
+\]
+\item 当 $B=A$ 时计算两边，说明该关系给出了什么限制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对题给 $z$ 使用 Schwarz 不等式，得
+\[
+\sigma_A^2\sigma_B^2\ge|z|^2=(\Re z)^2+(\Im z)^2.
+\]
+利用 $A,B$ 的厄米性，
+\[
+\begin{aligned}
+2\Im z&=\frac{1}{\ii}\langle[\Delta A,\Delta B]\rangle
+=-\ii\langle[A,B]\rangle=\langle C\rangle,\\
+2\Re z&=\langle\Delta A\Delta B+\Delta B\Delta A\rangle
+=\langle AB+BA\rangle-2\langle A\rangle\langle B\rangle
+=\langle D\rangle.
+\end{aligned}
 \]
 故
 \[
-\boxed{c_n=\frac{\alpha^n}{\sqrt{n!}}c_0.}
-\]
-归一化要求
-\[
-1=|c_0|^2\sum_{n=0}^{\infty}\frac{|\alpha|^{2n}}{n!}
-=|c_0|^2\ee^{|\alpha|^2},
-\]
-可取
-\[
-\boxed{c_0=\ee^{-|\alpha|^2/2}.}
+\boxed{\sigma_A^2\sigma_B^2\ge\frac{1}{4}
+\left(\langle C\rangle^2+\langle D\rangle^2\right)}.
 \]
 
-含时演化为
-\[
-\ket{\alpha(t)}=\ee^{-|\alpha|^2/2}
-\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\ee^{-\ii(n+1/2)\omega t}\ket n.
-\]
-略去整体相位 $\ee^{-\ii\omega t/2}$ 后,系数中 $\alpha$ 被替换为
-\[
-\boxed{\alpha(t)=\alpha \ee^{-\ii\omega t}.}
-\]
-
-若
-\[
-\alpha=C\sqrt{\frac{m\omega}{2\hbar}}\ee^{\ii\phi},
-\]
-则
-\[
-\boxed{\langle x\rangle=C\cos(\omega t-\phi)},
-\qquad
-\boxed{\sigma_x=\sqrt{\frac{\hbar}{2m\omega}}}\quad\text{恒定}.
-\]
-基态 $\ket0$ 本身是相干态,对应本征值
-\[
-\boxed{\alpha=0.}
-\]
+\item 当 $B=A$ 时，$C=0$，而
+$\langle D\rangle=2(\langle A^2\rangle-\langle A\rangle^2)=2\sigma_A^2$，
+所以不等式变成 $\sigma_A^4\ge\sigma_A^4$，恒取等号，没有给出新的限制。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}
-扩展的不确定原理。广义不确定原理(式 (3.62))指出
-\[
-\sigma_A^2\sigma_B^2\geq \frac14\langle C\rangle^2,
-\]
-其中 $\hat C=-\ii[\hat A,\hat B]$。
-\begin{enumerate}
-\item 证明它可以拓展为
-\[
-\sigma_A^2\sigma_B^2\geq \frac14\left(\langle C\rangle^2+\langle D\rangle^2\right),\tag{3.115}
-\]
-其中
-\[
-\hat D=\hat A\hat B+\hat B\hat A-2\langle A\rangle\langle B\rangle.
-\]
-提示:保留式 (3.60) 中的实部项 $\operatorname{Re}(z)$。
-\item 当 $B=A$ 时,验证式 (3.115)(在这种情况下,标准的不确定原理是平庸的,因为 $C=0$;遗憾的是,扩展的不确定原理也没什么帮助)。
-\end{enumerate}
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:}
-\begin{enumerate}[leftmargin=2.2em,itemsep=0.12em,topsep=0.12em,parsep=0pt]
-\item 式 (3.62):广义不确定原理:$\sigma_A\sigma_B\ge \frac12|\langle[A,B]\rangle|$。
-\item 式 (3.60):不确定关系证明中令 $f=(A-\langle A\rangle)\psi$、$g=(B-\langle B\rangle)\psi$,$z=\langle f|g\rangle$,则 $\sigma_A^2\sigma_B^2\ge |z|^2$。
-\item 式 (3.115):扩展不确定关系:$\sigma_A^2\sigma_B^2\ge\frac14(\langle C\rangle^2+\langle D\rangle^2)$,$C=-\ii[A,B]$,$D=AB+BA-2\langle A\rangle\langle B\rangle$。
-\end{enumerate}
-
-\begin{solution}
-令
-\[
-\Delta A=A-\langle A\rangle,
-\qquad
-\Delta B=B-\langle B\rangle.
-\]
-柯西不等式给出
-\[
-\sigma_A^2\sigma_B^2
-=\left\langle \Delta A\psi|\Delta A\psi \right\rangle\left\langle \Delta B\psi|\Delta B\psi \right\rangle
-\ge |\left\langle \Delta A\psi|\Delta B\psi \right\rangle|^2.
-\]
-右端复数的模平方等于实部平方加虚部平方:
-\[
-|z|^2=(\operatorname{Re}z)^2+(\operatorname{Im}z)^2.
-\]
-其中
-\[
-2\operatorname{Im}z=\frac1\ii\langle[A,B]\rangle=\langle C\rangle,
-\]
-而
-\[
-2\operatorname{Re}z
-=\langle\Delta A\Delta B+\Delta B\Delta A\rangle
-=\langle AB+BA-2\langle A\rangle\langle B\rangle\rangle
-=\langle D\rangle.
-\]
-所以
-\[
-\boxed{\sigma_A^2\sigma_B^2\ge
-\frac14\left(\langle C\rangle^2+\langle D\rangle^2\right).}
-\]
-
-当 $B=A$ 时,$C=0$,且
-\[
-D=2(A^2-\langle A\rangle^2).
-\]
-于是
-\[
-\langle D\rangle=2\sigma_A^2,
-\]
-不等式变为
-\[
-\sigma_A^4\ge \frac14(4\sigma_A^4)=\sigma_A^4,
-\]
-只是恒等式。
-\end{solution}
-\end{question}
-
+\Needspace{285pt}
 \begin{question}
 某三能级体系哈密顿量的矩阵形式表示为
 \[
@@ -1953,7 +1726,7 @@ a&0&b\\
 b&0&a
 \end{pmatrix},
 \]
-其中 $a,b,c$ 都是实数。
+矩阵采用固定有序正交归一基 $e_1=(1,0,0)^{\mathsf T}$、$e_2=(0,1,0)^{\mathsf T}$、$e_3=(0,0,1)^{\mathsf T}$。其中 $a,b,c$ 都是具有能量量纲的实数。
 \begin{enumerate}
 \item 如果体系的初始态是
 \[
@@ -1967,89 +1740,52 @@ b&0&a
 求 $\ket{s(t)}$。
 \end{enumerate}
 \begin{solution}
-矩阵的本征矢很容易看出:
+\begin{enumerate}
+\item 由 $He_2=ce_2$，
 \[
-\ket{+}=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\end{pmatrix},
-\quad E_+=a+b;
-\qquad
-\ket{-}=\frac1{\sqrt2}\begin{pmatrix}1\\0\\-1\end{pmatrix},
-\quad E_-=a-b;
-\]
-并且
-\[
-\ket{2}=\begin{pmatrix}0\\1\\0\end{pmatrix},
-\quad E_2=c.
+\boxed{\ket{s(t)}=\ee^{-\ii ct/\hbar}
+\begin{pmatrix}0\\1\\0\end{pmatrix}}.
 \]
 
-(1) 若
+\item 在 $e_1,e_3$ 子空间，按有序基 $(e_1,e_3)$，哈密顿量为 $aI+b\sigma_x$，其中 $I$ 为 $2\times2$ 单位矩阵、$\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。
+因 $\sigma_x^2=I$，其指数为
 \[
-\ket{s(0)}=\begin{pmatrix}0\\1\\0\end{pmatrix}=\ket2,
+\ee^{-\ii Ht/\hbar}
+=\ee^{-\ii at/\hbar}\left[I\cos\frac{bt}{\hbar}
+-\ii\sigma_x\sin\frac{bt}{\hbar}\right].
 \]
-则
-\[
-\boxed{\ket{s(t)}=\ee^{-\ii ct/\hbar}\begin{pmatrix}0\\1\\0\end{pmatrix}.}
-\]
-
-(2) 若
-\[
-\ket{s(0)}=\begin{pmatrix}1\\0\\0\end{pmatrix}
-=\frac1{\sqrt2}(\ket+ +\ket-),
-\]
-则
-\[
-\ket{s(t)}=\frac1{\sqrt2}\left(\ee^{-\ii(a+b)t/\hbar}\ket+
-+\ee^{-\ii(a-b)t/\hbar}\ket-\right).
-\]
-化回原基,
+作用于初态 $e_1$，得到
 \[
 \boxed{\ket{s(t)}=\ee^{-\ii at/\hbar}
-\begin{pmatrix}
-\cos(bt/\hbar)\\0\\-\ii\sin(bt/\hbar)
-\end{pmatrix}.}
+\begin{pmatrix}\cos(bt/\hbar)\\0\\-\ii\sin(bt/\hbar)\end{pmatrix}}.
 \]
+该式也包含 $b=0$ 及与 $c$ 简并的情形，不需除以能量差。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求以谐振子能量的本征态作为基矢展开的位置算符。也就是说,按照
-\[
-c_n(t)=\left\langle n|s(t) \right\rangle
-\]
-表示出
-\[
-\bra{n}x\ket{s(t)}.
-\]
-提示:利用式 (3.114)。
-
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (3.114):谐振子矩阵元:$\bra n x\ket{n'}=\sqrt{\hbar/(2m\omega)}(\sqrt{n'+1}\delta_{n,n'+1}+\sqrt{n'}\delta_{n,n'-1})$。}
-
+谐振子质量 $m>0$、角频率 $\omega>0$，$x$ 为位置，$p=-\ii\hbar\partial_x$ 为动量，$a_\pm=(m\omega x\mp\ii p)/\sqrt{2m\hbar\omega}$。
+设 $\ket{s(t)}\in D(x)$，以谐振子数态 $\ket{n}$ 为基，令
+$c_n(t)=\braket{n}{s(t)}$。
+用这些展开系数表示 $\mel{n}{x}{s(t)}$。
 \begin{solution}
-设
+由 $x=\sqrt{\hbar/(2m\omega)}(a_++a_-)$、$a_+a_-\ket{n}=n\ket{n}$ 及 $[a_-,a_+]=1$，选数态相位后升降系数分别为 $\sqrt{n+1}$、$\sqrt n$。插入数态完备关系，得（$n\ge0$，约定 $c_{-1}=0$）
 \[
-\ket{s(t)}=\sum_{n=0}^{\infty}c_n(t)\ket n.
+\begin{aligned}
+\mel{n}{x}{s(t)}
+&=\sum_{n'=0}^\infty\mel{n}{x}{n'} c_{n'}(t)\\
+&=\boxed{\sqrt{\frac{\hbar}{2m\omega}}
+\left[\sqrt n\,c_{n-1}(t)+\sqrt{n+1}\,c_{n+1}(t)\right]}.
+\end{aligned}
 \]
-由习题 3.39,
-\[
-\bra n x\ket{n'}=\sqrt{\frac{\hbar}{2m\omega}}
-\left(\sqrt{n'+1}\delta_{n,n'+1}+\sqrt{n'}\delta_{n,n'-1}\right).
-\]
-因此
-\[
-\bra n x\ket{s(t)}=\sum_{n'}c_{n'}(t)\bra n x\ket{n'}.
-\]
-只剩 $n'=n-1$ 和 $n'=n+1$ 两项:
-\[
-\boxed{\bra n x\ket{s(t)}=
-\sqrt{\frac{\hbar}{2m\omega}}
-\left(\sqrt n\,c_{n-1}(t)+\sqrt{n+1}\,c_{n+1}(t)\right),}
-\]
-其中约定 $c_{-1}=0$。
+
 \end{solution}
 \end{question}
 
+\Needspace{365pt}
 \begin{question}
-某个三能级体系哈密顿量的矩阵形式表示为
+在固定有序正交归一基 $e_1,e_2,e_3$ 中，某个三能级体系哈密顿量的矩阵形式表示为
 \[
 H=\hbar\omega\begin{pmatrix}
 1&0&0\\
@@ -2071,7 +1807,7 @@ B=\mu\begin{pmatrix}
 0&1&0
 \end{pmatrix},
 \]
-式中,$\omega$、$\lambda$ 和 $\mu$ 都是正实数。
+式中，$\omega>0$ 的单位为 $\mathrm{s^{-1}}$，$\lambda,\mu>0$ 分别具有可观测量 $A,B$ 的单位。
 \begin{enumerate}
 \item 求出 $H$、$A$ 和 $B$ 的本征值和归一化的本征函数。
 \item 假设体系初始态为一般的状态
@@ -2080,307 +1816,307 @@ B=\mu\begin{pmatrix}
 \qquad |c_1|^2+|c_2|^2+|c_3|^2=1,
 \]
 求(在 $t=0$ 时刻)$H$、$A$ 和 $B$ 的期望值。
-\item $\ket{s(t)}$ 是什么?如果你在 $t$ 时刻测量该态的能量,可能会获得什么样的值,几率分别是多少?对可观测量 $A$ 和 $B$,回答同样的问题。
+\item $\ket{s(t)}$ 是什么?在 $t$ 时刻测量该态的能量，可能值及其概率分别是多少？对可观测量 $A$ 和 $B$,回答同样的问题。
 \end{enumerate}
 \begin{solution}
-(1) $H$ 的本征值为
+\begin{enumerate}
+\item 以 $I$ 表示 $3\times3$ 单位矩阵，各特征方程为
 \[
-\hbar\omega,
-\quad 2\hbar\omega,
-\quad 2\hbar\omega,
+\begin{aligned}
+\det(H-EI)&=(\hbar\omega-E)(2\hbar\omega-E)^2,\\
+\det(A-qI)&=(2\lambda-q)(q^2-\lambda^2),\\
+\det(B-qI)&=(2\mu-q)(q^2-\mu^2).
+\end{aligned}
 \]
-对应本征矢可取
+每个 $2\times2$ 非对角块的本征矢分量相等或相反，归一化得
 \[
-\begin{pmatrix}1\\0\\0\end{pmatrix},
-\quad
-\begin{pmatrix}0\\1\\0\end{pmatrix},
-\quad
-\begin{pmatrix}0\\0\\1\end{pmatrix}.
+\begin{array}{c|c|c}
+\text{算符}&\text{本征值}&\text{归一化本征矢}\\\hline
+H&\hbar\omega&e_1\\
+ &2\hbar\omega&e_2,\ e_3\\\hline
+A&\lambda&(e_1+e_2)/\sqrt2\\
+ &-\lambda&(e_1-e_2)/\sqrt2\\
+ &2\lambda&e_3\\\hline
+B&2\mu&e_1\\
+ &\mu&(e_2+e_3)/\sqrt2\\
+ &-\mu&(e_2-e_3)/\sqrt2
+\end{array}
+\]
+其中 $H$ 的 $2\hbar\omega$ 本征空间为 $\Span\{e_2,e_3\}$，
+该空间内任意单位矢量也是相应本征态。
+
+\item 记 $\mathbf{c}=(c_1,c_2,c_3)^{\mathsf T}$。对 $Q=H,A,B$ 按 $\langle Q\rangle=\mathbf{c}^\dagger Q\mathbf{c}$ 计算，得
+\[
+\boxed{\begin{aligned}
+\langle H\rangle_0&=\hbar\omega(|c_1|^2+2|c_2|^2+2|c_3|^2),\\
+\langle A\rangle_0&=\lambda(c_1^*c_2+c_2^*c_1+2|c_3|^2),\\
+\langle B\rangle_0&=\mu(2|c_1|^2+c_2^*c_3+c_3^*c_2).
+\end{aligned}}
 \]
 
-$A$ 的本征值和归一化本征矢为
-\[
-\lambda:\frac1{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix},
-\qquad
--\lambda:\frac1{\sqrt2}\begin{pmatrix}1\\-1\\0\end{pmatrix},
-\qquad
-2\lambda:\begin{pmatrix}0\\0\\1\end{pmatrix}.
-\]
-
-$B$ 的本征值和归一化本征矢为
-\[
-2\mu:\begin{pmatrix}1\\0\\0\end{pmatrix},
-\qquad
-\mu:\frac1{\sqrt2}\begin{pmatrix}0\\1\\1\end{pmatrix},
-\qquad
--\mu:\frac1{\sqrt2}\begin{pmatrix}0\\1\\-1\end{pmatrix}.
-\]
-
-(2) 对
-\[
-\ket{s(0)}=\begin{pmatrix}c_1\\c_2\\c_3\end{pmatrix},
-\]
-有
-\[
-\langle H\rangle=\hbar\omega(|c_1|^2+2|c_2|^2+2|c_3|^2),
-\]
-\[
-\langle A\rangle=\lambda(c_1^*c_2+c_2^*c_1+2|c_3|^2),
-\]
-\[
-\langle B\rangle=\mu(2|c_1|^2+c_2^*c_3+c_3^*c_2).
-\]
-
-(3) 时间演化为
+\item 各能量分量分别获得相位，故
 \[
 \boxed{\ket{s(t)}=\begin{pmatrix}
-c_1\ee^{-\ii\omega t}\\
-c_2\ee^{-2\ii\omega t}\\
-c_3\ee^{-2\ii\omega t}
-\end{pmatrix}.}
+c_1\ee^{-\ii\omega t}\\c_2\ee^{-2\ii\omega t}\\c_3\ee^{-2\ii\omega t}
+\end{pmatrix}}.
 \]
-测量能量得到 $\hbar\omega$ 的几率为 $|c_1|^2$,得到 $2\hbar\omega$ 的几率为 $|c_2|^2+|c_3|^2$。
-
-测量 $A$ 的几率为
+以 $P_Q(q)$ 表示测量 $Q$ 得本征值 $q$ 的概率，能量的测量概率为
 \[
-P_A(\lambda)=\frac12\left|c_1\ee^{-\ii\omega t}+c_2\ee^{-2\ii\omega t}\right|^2,
+P_H(\hbar\omega)=|c_1|^2,\qquad
+P_H(2\hbar\omega)=|c_2|^2+|c_3|^2.
 \]
+将此态投影到第 (a) 问给出的 $A$、$B$ 本征矢，得到
 \[
-P_A(-\lambda)=\frac12\left|c_1\ee^{-\ii\omega t}-c_2\ee^{-2\ii\omega t}\right|^2,
-\qquad
-P_A(2\lambda)=|c_3|^2.
+\boxed{\begin{aligned}
+P_A(\lambda)&=\frac{1}{2}|c_1\ee^{\ii\omega t}+c_2|^2,\\
+P_A(-\lambda)&=\frac{1}{2}|c_1\ee^{\ii\omega t}-c_2|^2,\\
+P_A(2\lambda)&=|c_3|^2,
+\end{aligned}\qquad
+\begin{aligned}
+P_B(2\mu)&=|c_1|^2,\\
+P_B(\mu)&=\frac{1}{2}|c_2+c_3|^2,\\
+P_B(-\mu)&=\frac{1}{2}|c_2-c_3|^2.
+\end{aligned}}
 \]
-测量 $B$ 的几率为
-\[
-P_B(2\mu)=|c_1|^2,
-\qquad
-P_B(\mu)=\frac12|c_2+c_3|^2,
-\qquad
-P_B(-\mu)=\frac12|c_2-c_3|^2.
-\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{480pt}
 \begin{question}
-超对称性(supersymmetry)。考虑两个算符
+取质量 $m>0$，$p=-\ii\hbar\partial_x$ 为全实轴上的动量算符，撇号表示对 $x$ 求导。
+考虑超对称伴随算符
 \[
 \hat A=\ii\frac{\hat p}{\sqrt{2m}}+W(x),
 \qquad
-\hat A^\dagger=-\ii\frac{\hat p}{\sqrt{2m}}+W(x),\tag{3.116}
+\hat A^\dagger=-\ii\frac{\hat p}{\sqrt{2m}}+W(x),
 \]
-$W(x)$ 为某个函数。通过对两个算符按照不同次序相乘,可以构建两个哈密顿量:
+$W(x)$ 为实函数，量纲为能量的平方根，算符采用相容的定义域；允许将分段光滑函数的导数按分布理解。通过对两个算符按照不同次序相乘,可以构建两个哈密顿量:
 \[
 \hat H_1=\hat A^\dagger\hat A=\frac{p^2}{2m}+V_1(x),
 \qquad
-\hat H_2=\hat A\hat A^\dagger=\frac{p^2}{2m}+V_2(x).\tag{3.117}
+\hat H_2=\hat A\hat A^\dagger=\frac{p^2}{2m}+V_2(x).
 \]
-$V_1$ 和 $V_2$ 称为超对称伴势(supersymmetric partner potentials)。$\hat H_1$ 和 $\hat H_2$ 的能量和本征态以有趣的方式联系在一起。
+$V_1$ 和 $V_2$ 称为超对称伴势。
 \begin{enumerate}
-\item 用超势 $W(x)$(superpotential)表示出势 $V_1(x)$ 和 $V_2(x)$。
-\item 证明:如果 $\psi_n^{(1)}$ 是 $\hat H_1$ 的本征态,其本征值为 $E_n^{(1)}$,那么 $\hat A\psi_n^{(1)}$ 是 $\hat H_2$ 的本征态,且本征值也为 $E_n^{(1)}$。同样证明,如果 $\psi_n^{(2)}$ 是 $\hat H_2$ 的本征态,其本征值为 $E_n^{(2)}$,那么 $\hat A^\dagger\psi_n^{(2)}$ 是 $\hat H_1$ 的本征态,且本征值也为 $E_n^{(2)}$。因此,这两个哈密顿量有着完全相同的能谱。
+\item 用超势 $W(x)$ 表示 $V_1(x)$ 和 $V_2(x)$。
+\item 证明:如果 $\psi_n^{(1)}$ 是 $\hat H_1$ 的本征态,其本征值为 $E_n^{(1)}$,那么 $\hat A\psi_n^{(1)}$ 是 $\hat H_2$ 的本征态,且本征值也为 $E_n^{(1)}$。同样证明,如果 $\psi_n^{(2)}$ 是 $\hat H_2$ 的本征态,其本征值为 $E_n^{(2)}$,那么 $\hat A^\dagger\psi_n^{(2)}$ 是 $\hat H_1$ 的本征态,且本征值也为 $E_n^{(2)}$。说明映射所得矢量何时非零，并辨析非零能级与零能级的配对关系。
 \item 通常情况下,通过选择 $W(x)$ 使 $\hat H_1$ 的基态满足
 \[
-\hat A\psi_0^{(1)}(x)=0,\tag{3.118}
+\hat A\psi_0^{(1)}(x)=0,
 \]
-同时 $E_0^{(1)}=0$。利用这些条件,用基态波函数 $\psi_0^{(1)}(x)$ 表示出超势 $W(x)$。(实际上,$\hat A\psi_0^{(1)}(x)=0$ 本身就意味着 $\hat H_2$ 的本征态要比 $\hat H_1$ 少一个,缺少的本征值为 $E_0^{(1)}$。)
+同时 $E_0^{(1)}=0$。利用这些条件,用基态波函数 $\psi_0^{(1)}(x)$ 表示出超势 $W(x)$。说明该零能态为何不被 $A$ 映到非零态。
 \item 考虑狄拉克 $\delta$ 函数势阱:
 \[
-V_1(x)=\frac{m\alpha^2}{2\hbar^2}-\alpha\delta(x),\tag{3.119}
+V_1(x)=\frac{m\alpha^2}{2\hbar^2}-\alpha\delta(x),
 \]
-常数项 $m\alpha^2/(2\hbar^2)$ 包含在内,因此 $E_0^{(1)}=0$。它只有一个束缚态(式 (2.132))
+其中 $\alpha>0$ 的量纲为能量乘长度。常数项 $m\alpha^2/(2\hbar^2)$ 包含在内,因此 $E_0^{(1)}=0$。它只有一个束缚态
 \[
-\psi_0^{(1)}(x)=\frac{\sqrt{m\alpha}}{\hbar}\exp\left(-\frac{m\alpha}{\hbar^2}|x|\right).\tag{3.120}
+\psi_0^{(1)}(x)=\frac{\sqrt{m\alpha}}{\hbar}\exp\left(-\frac{m\alpha}{\hbar^2}|x|\right).
 \]
-利用 (a) 和 (c) 部分的结果以及习题 2.23(b),求出超势 $W(x)$ 和伴势 $V_2(x)$。你可能会认识这个伴势;显然它没有束缚态。这两个系统之间的超对称性解释了一个事实,即它们的反射系数和透射系数是相同的(见 2.5.2 节的最后一段)。
+利用 (a)、(c) 的结果及 $\dd(\sgn x)/\dd x=2\delta(x)$，求超势 $W(x)$ 和伴势 $V_2(x)$。判断伴势是否有束缚态，并说明两伴势在相同入射能量下的反射系数、透射系数为何分别相同。
 \end{enumerate}
 
-\par\smallskip
-\noindent{\kaishu 为避免查阅正文,本题中引用的公式为:式 (2.132):$\delta$ 势阱 $V(x)=-\alpha\delta(x)$ 的束缚态:}\[\begin{aligned}\psi(x)&=\sqrt{m\alpha}/\hbar\,\ee^{-m\alpha|x|/\hbar^2},\\E&=-m\alpha^2/(2\hbar^2).\end{aligned}\]
-
 \begin{solution}
-(1) 由于 $p=-\ii\hbar\dd/\dd x$,
+记 $c=\hbar/\sqrt{2m}$，则 $A=c\partial_x+W$、$A^\dagger=-c\partial_x+W$。
+\begin{enumerate}
+\item 对试探函数 $f$ 展开乘积，
 \[
-A=\frac{\hbar}{\sqrt{2m}}\frac{\dd}{\dd x}+W(x),
-\qquad
-A^\dagger=-\frac{\hbar}{\sqrt{2m}}\frac{\dd}{\dd x}+W(x).
-\]
-注意导数不与 $W$ 对易,直接相乘得
-\[
-H_1=A^\dagger A=\frac{p^2}{2m}+W^2-\frac{\hbar}{\sqrt{2m}}W',
-\]
-\[
-H_2=AA^\dagger=\frac{p^2}{2m}+W^2+\frac{\hbar}{\sqrt{2m}}W'.
-\]
-所以
-\[
-\boxed{V_1=W^2-\frac{\hbar}{\sqrt{2m}}W',
-\qquad
-V_2=W^2+\frac{\hbar}{\sqrt{2m}}W'.}
-\]
-
-(2) 若 $H_1\psi_n^{(1)}=E_n^{(1)}\psi_n^{(1)}$,则
-\[
-H_2(A\psi_n^{(1)})=AA^\dagger A\psi_n^{(1)}=A H_1\psi_n^{(1)}
-=E_n^{(1)}A\psi_n^{(1)}.
-\]
-所以 $A\psi_n^{(1)}$ 是 $H_2$ 的同能量本征态,除非它为零。类似地,
-\[
-H_1(A^\dagger\psi_n^{(2)})=A^\dagger H_2\psi_n^{(2)}
-=E_n^{(2)}A^\dagger\psi_n^{(2)}.
-\]
-
-(3) 若 $A\psi_0^{(1)}=0$,则
-\[
-\frac{\hbar}{\sqrt{2m}}\frac{\dd\psi_0^{(1)}}{\dd x}+W\psi_0^{(1)}=0,
+\begin{aligned}
+A^\dagger Af&=-c^2f''-c(W'f+Wf')+cWf'+W^2f,\\
+AA^\dagger f&=-c^2f''+c(W'f+Wf')-cWf'+W^2f.
+\end{aligned}
 \]
 故
 \[
-\boxed{W(x)=-\frac{\hbar}{\sqrt{2m}}\frac{\dd}{\dd x}\ln\psi_0^{(1)}(x).}
+\boxed{V_1=W^2-\frac{\hbar}{\sqrt{2m}}W',\qquad
+V_2=W^2+\frac{\hbar}{\sqrt{2m}}W'}.
 \]
 
-(4) 对
+\item 若 $H_1\psi=E\psi$，则
 \[
-\psi_0^{(1)}\propto \ee^{-\beta|x|},
-\qquad
-\beta=\frac{m\alpha}{\hbar^2},
+H_2(A\psi)=AA^\dagger A\psi=AH_1\psi=E(A\psi).
 \]
-有
+若 $H_2\chi=E\chi$，同理
+$H_1(A^\dagger\chi)=A^\dagger H_2\chi=E(A^\dagger\chi)$。
+但所得矢量必须非零。对归一化本征态，
 \[
-\frac{\dd}{\dd x}\ln\psi_0^{(1)}=-\beta\operatorname{sgn}(x).
+\|A\psi\|^2=\mel{\psi}{H_1}{\psi}=E,\qquad
+\|A^\dagger\chi\|^2=\mel{\chi}{H_2}{\chi}=E.
 \]
-于是
+所以 $E>0$ 时两者通过 $A/\sqrt E$、$A^\dagger/\sqrt E$ 一一对应。
+$E=0$ 时上述范数为零，映射所得矢量必为零，零模不能由此配对。
+
+\item 取实归一化零模，由一阶方程 $A\psi_0^{(1)}=0$ 可知其在 $W$ 有限的连通区间内不能有零点，否则一阶初值问题的唯一性会使它恒为零。因此
 \[
-\boxed{W(x)=\frac{\alpha\sqrt m}{\sqrt2\hbar}\operatorname{sgn}(x).}
+\boxed{W(x)=-\frac{\hbar}{\sqrt{2m}}
+\frac{\psi_0^{(1)\prime}(x)}{\psi_0^{(1)}(x)}}.
 \]
-因为
+同时 $H_1\psi_0^{(1)}=A^\dagger A\psi_0^{(1)}=0$，
+该零能态正是第 (b) 问中可能失去配对的态。
+
+\item 令 $\beta=m\alpha/\hbar^2$，则
+$\psi_0^{(1)\prime}/\psi_0^{(1)}=-\beta\sgn x$，从而
 \[
-W^2=\frac{m\alpha^2}{2\hbar^2},
-\qquad
-W'=\frac{\sqrt2\alpha\sqrt m}{\hbar}\delta(x),
+\boxed{W(x)=\frac{\alpha\sqrt m}{\sqrt2\hbar}\sgn x}.
 \]
-得到
+利用 $\partial_x\sgn x=2\delta(x)$，有
 \[
-V_1=\frac{m\alpha^2}{2\hbar^2}-\alpha\delta(x),
+W^2=\frac{m\alpha^2}{2\hbar^2},\qquad
+\frac{\hbar}{\sqrt{2m}}W'=\alpha\delta(x).
 \]
-并且伴势为
+所以
 \[
-\boxed{V_2=\frac{m\alpha^2}{2\hbar^2}+\alpha\delta(x).}
+\boxed{V_2(x)=\frac{m\alpha^2}{2\hbar^2}+\alpha\delta(x)}.
 \]
-这就是加上常数背景的排斥 $\delta$ 势垒,它没有束缚态。
+两哈密顿量的定义域均要求波函数在原点连续、在两侧有平方可积二阶弱导数；跨原点积分定态方程给出 $\psi'(0^+)-\psi'(0^-)=\mp2m\alpha\psi(0)/\hbar^2$，分别对应 $H_1,H_2$。$V_2$ 是加上常数背景的排斥 $\delta$ 势垒，其相对背景的能量二次型非负，非负相对能量的外侧解又不能平方可积，所以没有束缚态。
+$A^\dagger$ 的形式零模正比于 $\ee^{\beta|x|}$，不可归一化，
+故 $H_1$ 的束缚零模在 $H_2$ 中没有配对。
+对连续谱，令 $w=\alpha\sqrt m/(\sqrt2\hbar)$。两端势能均趋于 $w^2$，故总能量须有 $E>w^2$，并令 $k=\sqrt{2m(E-w^2)}/\hbar$；两端超势为 $W(\pm\infty)=\pm w$。
+记第 $j$ 个伴势的左入射态在左端为 $\ee^{\ii kx}+r_j\ee^{-\ii kx}$、右端为 $t_j\ee^{\ii kx}$，$r_j,t_j$ 是反射和透射振幅（$j=1,2$）。将 $A=c\partial_x+W$ 作用于左入射散射态并重新令入射振幅为 $1$，得到
+\[
+ r_2=\frac{-\ii ck-w}{\ii ck-w}\,r_1,\qquad
+ t_2=\frac{\ii ck+w}{\ii ck-w}\,t_1.
+\]
+两个比值的模均为 $1$，且两端渐近波数相同，故反射率 $R_j=|r_j|^2$、透射率 $T_j=|t_j|^2$ 满足 $R_2=R_1$、$T_2=T_1$。
+散射态以入射振幅归一化；第 (b) 问的单位范数关系仅适用于束缚态。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\clearpage\fi
+\Needspace{210pt}
 \begin{question}
-算符不仅可以由其作用定义(对它作用的矢量进行操作),也可以由域来定义(算符作用的矢量集合)。在有限维矢量空间中,域就是整个空间;我们不必担心它。但是,对希尔伯特空间中的大多数算符,域是受限制的。特别地,在 $\hat Q$ 的域中,只允许函数 $\hat Q f(x)$ 留在希尔伯特空间中。厄米算符的作用与它自伴算符的作用是一样的(习题 3.5),但实际上要表示可观测量还要求更多东西:$\hat Q$ 和 $\hat Q^\dagger$ 的域必须是相同的。这种算符称为自伴算符(self-adjoint)。
+以下线性算符均稠密定义。对称性要求
+$\braket{g}{Qf}=\braket{Qg}{f}$ 对所有 $f,g\in D(Q)$ 成立；
+自伴性还要求 $D(Q)=D(Q^\dagger)$。考察动量微分表达式的不同定义域。
 \begin{enumerate}
-\item 在有限区间 $0\leq x\leq a$ 内,考虑动量算符 $\hat p=-\ii\hbar\mathrm d/\mathrm dx$。考虑到无限深方势阱,域可以定义为函数集 $f(x)$,且 $f(0)=f(a)=0$(不言而喻,$f(x)$ 和 $\hat p f(x)$ 都在 $L^2(0,a)$ 中)。证明 $\hat p$ 是厄米的:$\left\langle g|\hat p f \right\rangle=\left\langle \hat p^\dagger g|f \right\rangle$ 且 $\hat p^\dagger=\hat p$。它是自伴算符吗?提示:只要 $f(0)=f(a)=0$,$g(0)$ 或 $g(a)$ 没有限制——$\hat p^\dagger$ 的域要比 $\hat p$ 的域大很多。
-\item 假设对于某些固定的复数 $\lambda$,我们扩展 $\hat p$ 的域以包含形式 $f(a)=\lambda f(0)$ 的所有函数。必须对 $\hat p^\dagger$ 做什么样的限制条件才能使得 $\hat p$ 是厄米的?$\lambda$ 取什么值时,$\hat p$ 是自伴算符?评注:严格地讲,有限区间内没有动量算符——或者更确切地说,有无穷多种,没有方法去确定哪一个是“正确的”。(在习题 3.34 中,我们是通过处理无限空间来避免这个问题的。)
+\item 在有限区间 $0\leq x\leq a$（$a>0$）内,考虑动量算符 $\hat p=-\ii\hbar\dd/\dd{x}$。考虑到无限深方势阱,域取为 $D(p)=\{f\in H^1(0,a):f(0)=f(a)=0\}$，其中 $H^1$ 表示函数及其一阶弱导数均平方可积，端点值取连续代表元。证明 $\hat p$ 在该域上对称，并求伴随算符的作用与定义域。它是自伴算符吗?
+\item 对固定复数 $\lambda$，将 $\hat p$ 的定义域改为 $D(p)=\{f\in H^1(0,a):f(a)=\lambda f(0)\}$。求 $\hat p^\dagger$ 的边界条件，并判断 $\hat p$ 何时对称。$\lambda$ 取什么值时,$\hat p$ 是自伴算符?说明边界相位为何属于定义算符所必需的信息。
 \item 对于半无限区域 $0\leq x\leq\infty$,情况又会如何?在这种情况下,动量自伴算符存在吗?
 \end{enumerate}
 \begin{solution}
-(1) 在 $[0,a]$ 上,
+\begin{enumerate}
+\item 将题给定义域记为 $H_0^1(0,a)$。
+分部积分给出
 \[
-\left\langle g|pf \right\rangle=-\ii\hbar\int_0^ag^*f'\dd x
-=-\ii\hbar[g^*f]_0^a-\ii\hbar\int_0^a(-g'^*)f\dd x.
+\braket{g}{pf}-\braket{pg}{f}
+=-\ii\hbar[g^*f]_0^a=0.
 \]
-若 $f(0)=f(a)=0$,边界项为零,故
+所以 $p$ 在此域上对称。伴随仍以 $-\ii\hbar\partial_x$ 作用，
+但只需 $g\in H^1(0,a)$，没有端点限制：
 \[
-\left\langle g|pf \right\rangle=\left\langle pg|f \right\rangle.
+\boxed{D(p^\dagger)=H^1(0,a)\supsetneq H_0^1(0,a)=D(p)}.
 \]
-因此 $p^\dagger=p$ 作为微分表达式是成立的。但 $p^\dagger$ 的域中 $g(0)$、$g(a)$ 不必为零,域比 $p$ 的域大,所以它不是自伴算符。
+因此二者只有微分表达式相同，算符并不自伴。
 
-(2) 若把 $p$ 的域取为
+\item 若 $D(p)=\{f\in H^1(0,a):f(a)=\lambda f(0)\}$，
+边界型变为
 \[
-f(a)=\lambda f(0),
+-\ii\hbar[\lambda g^*(a)-g^*(0)]f(0).
 \]
-则边界项要求
+由于 $f(0)$ 可以任取，伴随定义域必须满足
 \[
-g^*(a)f(a)-g^*(0)f(0)=0.
+\boxed{g(0)=\lambda^*g(a)}.
 \]
-对任意满足边界条件的 $f$,这意味着
+当 $\lambda\ne0$ 时，这可写成 $g(a)=g(0)/\lambda^*$；
+当 $\lambda=0$ 时应保留 $g(0)=0$，不能除以 $\lambda$。
+要使 $p$ 本身对称，原域中的每个 $g$ 也须满足伴随条件，要求 $|\lambda|^2=1$。
+这时两个域正好相同，故
 \[
-\lambda g^*(a)=g^*(0),
+\boxed{p\text{ 自伴}\iff |\lambda|=1,
+\quad\lambda=\ee^{\ii\theta},\quad\theta\in\mathbb{R}}.
 \]
-即
+例如本征方程给 $f(x)\propto\ee^{\ii px/\hbar}$，边界条件使
 \[
-\boxed{g(a)=\frac{1}{\lambda^*}g(0).}
+p_n=\frac{\hbar}{a}(2\pi n+\theta),\qquad n\in\mathbb{Z}.
 \]
-要使 $p$ 自伴,$p$ 与 $p^\dagger$ 的域相同,需
-\[
-\lambda=\frac1{\lambda^*},
-\]
-也就是
-\[
-\boxed{|\lambda|=1.}
-\]
+不同的边界相位产生不同的动量谱；仅给出微分表达式而不给出 $\theta$，就没有唯一指定算符。
 
-(3) 在半无限区间 $[0,\infty)$ 上,为使边界项在 $x=0$ 消失,通常必须对 $f(0)$ 加限制;但伴算符的域会给出不同限制。严格分析显示一阶动量算符在半直线上没有自伴扩张。因此半直线上的真正自伴动量算符不存在。
+\item 在半直线上，$H^1(0,\infty)$ 函数的无穷远边界项消失，剩余边界型为
+\[
+\braket{g}{pf}-\braket{pg}{f}
+=\ii\hbar g^*(0)f(0).
+\]
+对称性要求对域中每个 $f$ 都有 $\ii\hbar|f(0)|^2=0$，所以必有 $f(0)=0$。
+但这一限制使任意 $g\in H^1(0,\infty)$ 都满足伴随关系，伴随域不要求 $g(0)=0$。
+于是任何这样的对称实现都不能与其伴随具有相同定义域。
+因此半直线上的微分动量 $-\ii\hbar\partial_x$ 没有自伴实现。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{200pt}
 \begin{question}
+取质量 $m>0$，$x,p$ 分别为位置和动量，$H=p^2/(2m)$，采用 Fourier 约定
+\[
+\Phi(p,t)=\frac{1}{\sqrt{2\pi\hbar}}\int_{\mathbb{R}}\Psi(x,t)\ee^{-\ii px/\hbar}\dd x.
+\]
+自由粒子初态为 $\Psi(x,0)=(2a/\pi)^{1/4}\ee^{-ax^2+\ii\ell x}$，$a>0$、$\ell\in\mathbb{R}$，$[a]=\mathrm{m^{-2}}$、$[\ell]=\mathrm{m^{-1}}$。
 \begin{enumerate}
 \item 在动量空间中,写出自由粒子的含时薛定谔方程,并求解。
-\item 求运动的高斯波包(习题 2.42)$\Phi(p,0)$,并构造 $\Phi(p,t)$。给出 $|\Phi(p,t)|^2$,注意到它是不依赖于时间的。
-\item 通过计算包含 $\Phi$ 的适当积分计算 $\langle p\rangle$ 和 $\langle p^2\rangle$,将答案和习题 2.42 的结果做比较。
-\item 证明 $\langle H\rangle=\langle p\rangle^2/2m+\langle H\rangle_0$(这里,脚标“0”表示高斯定态),并讨论这个结果。
+\item 求上述运动高斯波包的$\Phi(p,0)$,并构造 $\Phi(p,t)$。给出 $|\Phi(p,t)|^2$,注意到它是不依赖于时间的。
+\item 通过计算包含 $\Phi$ 的适当积分计算 $\langle p\rangle$ 和 $\langle p^2\rangle$,说明这些矩与波包的漂移及展宽的联系。
+\item 证明 $\langle H\rangle=\langle p\rangle^2/2m+\langle H\rangle_0$(这里,脚标“0”表示同宽度、平均动量为零的自由高斯波包),并讨论这个结果。
 \end{enumerate}
 \begin{solution}
-(1) 在动量空间中,自由粒子哈密顿量为
+\begin{enumerate}
+\item 动量表象中的哈密顿量为乘法算符 $p^2/(2m)$，故
 \[
-H=\frac{p^2}{2m},
-\]
-所以含时薛定谔方程为
-\[
-\ii\hbar\frac{\partial\Phi(p,t)}{\partial t}=\frac{p^2}{2m}\Phi(p,t).
-\]
-其解是
-\[
-\boxed{\Phi(p,t)=\Phi(p,0)\exp\left(-\ii\frac{p^2}{2m\hbar}t\right).}
+\ii\hbar\partial_t\Phi(p,t)=\frac{p^2}{2m}\Phi(p,t),\qquad
+\boxed{\Phi(p,t)=\Phi(p,0)\ee^{-\ii p^2t/(2m\hbar)}}.
 \]
 
-(2) 对习题 2.42 的初态
+\item 对初态作高斯积分，
 \[
-\Psi(x,0)=\left(\frac{2a}{\pi}\right)^{1/4}\ee^{-ax^2}\ee^{\ii\ell x},
-\]
-傅里叶变换得
-\[
-\boxed{\Phi(p,0)=\left(\frac1{2\pi a\hbar^2}\right)^{1/4}
-\exp\left[-\frac{(p-\hbar\ell)^2}{4a\hbar^2}\right].}
+\begin{aligned}
+\Phi(p,0)
+&=\frac{(2a/\pi)^{1/4}}{\sqrt{2\pi\hbar}}
+\int_{-\infty}^{\infty}\ee^{-ax^2-\ii(p/\hbar-\ell)x}\dd x\\
+&=\frac{1}{(2\pi a\hbar^2)^{1/4}}
+\exp\!\left[-\frac{(p-\hbar\ell)^2}{4a\hbar^2}\right].
+\end{aligned}
 \]
 因此
 \[
-\Phi(p,t)=\left(\frac1{2\pi a\hbar^2}\right)^{1/4}
-\exp\left[-\frac{(p-\hbar\ell)^2}{4a\hbar^2}
--\ii\frac{p^2t}{2m\hbar}\right],
+\boxed{\Phi(p,t)=\frac{\exp[-(p-\hbar\ell)^2/(4a\hbar^2)
+-\ii p^2t/(2m\hbar)]}{(2\pi a\hbar^2)^{1/4}}},
 \]
-并且
+其不含时间的密度为
 \[
-|\Phi(p,t)|^2=\frac1{\sqrt{2\pi a\hbar^2}}
-\exp\left[-\frac{(p-\hbar\ell)^2}{2a\hbar^2}\right],
+\boxed{|\Phi(p,t)|^2=\frac{1}{\sqrt{2\pi a\hbar^2}}
+\exp\!\left[-\frac{(p-\hbar\ell)^2}{2a\hbar^2}\right]}.
 \]
-与时间无关。
 
-(3) 由该高斯分布,
+\item 令 $u=(p-\hbar\ell)/(\hbar\sqrt{2a})$，
+则 $|\Phi|^2\dd p=\pi^{-1/2}\ee^{-u^2}\dd u$。利用奇积分为零及
+$\pi^{-1/2}\int u^2\ee^{-u^2}\dd u=1/2$，得到
 \[
-\boxed{\langle p\rangle=\hbar\ell,}
-\qquad
-\boxed{\langle p^2\rangle=\hbar^2(\ell^2+a).}
+\boxed{\begin{aligned}
+\langle p\rangle&=\frac{1}{\sqrt\pi}\int
+(\hbar\ell+\hbar\sqrt{2a}u)\ee^{-u^2}\dd u=\hbar\ell,\\
+\langle p^2\rangle&=\frac{1}{\sqrt\pi}\int
+(\hbar\ell+\hbar\sqrt{2a}u)^2\ee^{-u^2}\dd u
+=\hbar^2(\ell^2+a).
+\end{aligned}}
 \]
-这与位置空间中运动高斯波包的群速度 $v=\hbar\ell/m$ 和动量宽度 $\sigma_p=\hbar\sqrt a$ 一致。
+它们给出群速度 $\langle p\rangle/m=\hbar\ell/m$ 和宽度
+$\sigma_p=\hbar\sqrt a$。初态的位置、动量对称化协方差为零；由自由演化 $x(t)=x(0)+p(0)t/m$，得
+\[
+\sigma_x^2(t)=\frac{1}{4a}+\frac{\sigma_p^2t^2}{m^2}
+=\frac{1}{4a}+\frac{\hbar^2a t^2}{m^2}.
+\]
+所以动量均值决定匀速漂移，动量方差决定展宽。
 
-(4) 平均能量为
+\item 由 $H=p^2/(2m)$，
 \[
-\langle H\rangle=\frac{\langle p^2\rangle}{2m}
-=\frac{(\hbar\ell)^2}{2m}+\frac{\hbar^2a}{2m}.
+\boxed{\langle H\rangle=\frac{\hbar^2(\ell^2+a)}{2m}
+=\frac{\langle p\rangle^2}{2m}+\langle H\rangle_0,
+\qquad \langle H\rangle_0=\frac{\hbar^2a}{2m}}.
 \]
-其中第一项是波包整体平动动能,第二项
-\[
-\boxed{\langle H\rangle_0=\frac{\hbar^2a}{2m}}
-\]
-是静止高斯包由有限动量宽度带来的内部动能。因此
-\[
-\boxed{\langle H\rangle=\frac{\langle p\rangle^2}{2m}+\langle H\rangle_0.}
-\]
+第一项为波包中心的平移动能，第二项来自有限的动量宽度。
+下标 $0$ 指平均动量为零的自由高斯波包；它仍会展宽，并非能量本征定态。
+\end{enumerate}
 \end{solution}
 \end{question}
+

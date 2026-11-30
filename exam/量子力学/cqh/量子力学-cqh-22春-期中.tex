@@ -1,0 +1,213 @@
+\heading{量子力学-cqh-22春-期中}
+
+\begin{question}
+考虑被无限高墙限制在 $-a<x<a$ 内、质量为 $m>0$ 的一维粒子，其中 $a>0$，中心处另有强度为 $\alpha>0$ 的 $\delta$ 势，$\alpha$ 的量纲为能量乘长度。势函数为
+\[
+V(x)=\begin{cases}
++\infty,&x\le -a,\\
+-\alpha\delta(x),&-a<x<a,\\
++\infty,&x\ge a.
+\end{cases}
+\]
+\begin{enumerate}
+  \item 对上述吸引 $\delta$ 势，画出基态波函数的形状，并说明基态能量可能为正、零或负；
+  \item 画出第一激发态波函数的形状；
+  \item 若中心势改为排斥 $\delta$ 势 $+\alpha\delta(x)$，分别画出基态和第一激发态的形状；
+  \item 对排斥 $\delta$ 势，讨论极限 $\alpha\to\infty$ 下基态和第一激发态的变化，并说明是否违背节点定理。
+\end{enumerate}
+\begin{solution}
+令 $\gamma=m\alpha/\hbar^2$。波函数连续，吸引势处满足
+\[
+ \psi'(0^+)-\psi'(0^-)=-2\gamma\psi(0).
+\]
+\begin{enumerate}
+\item 基态为偶函数、在开区间内无节点。除去归一化常数，其形状为
+\[
+ \psi_0(x)\propto\begin{cases}
+ \sin k(a-|x|),&E=\hbar^2k^2/(2m)>0,\quad k\cot ka=\gamma,\\
+ a-|x|,&E=0,\quad\gamma a=1,\\
+ \sinh\kappa(a-|x|),&E=-\hbar^2\kappa^2/(2m)<0,\quad\kappa\coth\kappa a=\gamma.
+ \end{cases}
+\]
+由于 $k\cot ka$ 在 $0<ka<\pi/2$ 从 $1/a$ 降到 $0$，而 $\kappa\coth\kappa a>1/a$，故
+\[
+ \boxed{E_0>0\ (\gamma a<1),\qquad E_0=0\ (\gamma a=1),\qquad E_0<0\ (\gamma a>1).}
+\]
+三种形状均在中心取得尖峰；正能支在半阱内向下凹，零能支为直线，负能支向上凹。
+\item 奇态满足 $\psi(0)=0$，不受中心势影响。第一激发态为
+\[
+ \boxed{\psi_1(x)=a^{-1/2}\sin(\pi x/a),\qquad E_1=\pi^2\hbar^2/(2ma^2).}
+\]
+\item 排斥势使导数跳变为 $+2\gamma\psi(0)$。基态仍为偶函数，
+\[
+ \psi_0(x)\propto\sin k(a-|x|),\qquad k\cot ka=-\gamma,\qquad \pi/2<ka<\pi.
+\]
+它在中心有正的局部极小值，左右各有一个极大值。第一激发态仍为第 (b) 问的奇态。
+\item 当 $\alpha\to\infty$，$ka\to\pi$，故
+\[
+ \psi_0(x)\longrightarrow a^{-1/2}|\sin(\pi x/a)|,\qquad E_0\longrightarrow E_1.
+\]
+第一激发态保持不变。有限 $\alpha$ 时基态中心始终非零；极限中硬壁把区域分为两个不连通的半阱，能级简并，不再满足连通区间上非简并节点定理的前提。
+\end{enumerate}
+\pyfig[\linewidth]{exam/量子力学/cqh/figures/量子力学-cqh-22春-期中-fig01.pdf}{由本征方程求得的归一化波函数。左图分别取 $\gamma a=0.5,1,2$，对应正、零、负基态能量；中图取 $\gamma a=2$ 并与硬壁极限比较；右图为不受点势影响的第一奇态。}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子处于无限深势阱，阱宽 $L>0$，阱内范围为 $0\le x\le L$。$t=0$ 时刻粒子的波函数为
+\[
+\Psi(x,0)=\begin{cases}1/\sqrt L,&0\le x\le L,\\0,&\text{其他位置}.
+\end{cases}
+\]
+\begin{enumerate}
+  \item 若 $t=0$ 测量能量，测得第 $n$ 个能级 $E_n$ 的概率 $P_n(0)$ 是多少？
+  \item 若不在 $t=0$ 测量，而在 $t$ 时刻测量能量，$P_n(t)$ 是多少？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 阱中归一化本征态为 $\psi_n=\sqrt{2/L}\sin(n\pi x/L)$，$n\ge1$，能量为 $E_n=n^2\pi^2\hbar^2/(2mL^2)$。投影系数为
+\[
+ c_n=\frac{\sqrt2}{L}\int_0^L\sin\frac{n\pi x}{L}\dd{x}
+ =\frac{\sqrt2}{n\pi}[1-(-1)^n].
+\]
+因此
+\[
+ \boxed{P_n(0)=\begin{cases}8/(n^2\pi^2),&n\text{ 为奇数},\\0,&n\text{ 为偶数}.\end{cases}}
+\]
+\item 初态是归一化的 $L^2(0,L)$ 态，虽不属于 Dirichlet 哈密顿量的算符定义域，仍可按其能量本征基作幺正演化；端点处单点取值不影响上述投影。由 $c_n(t)=c_n\ee^{-\ii E_nt/\hbar}$，故
+\[
+ \boxed{P_n(t)=|c_n(t)|^2=P_n(0).}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子在一维全空间中运动，散射势为
+\[
+  V(x)=V\theta(x)-{\frac{\hbar^2g}{2m}}\delta(x),\qquad V>0,
+  \quad g>0.
+\qquad [g]=\mathrm{m^{-1}}.
+\]
+\begin{enumerate}
+  \item 能量 $E>V$ 的粒子从左方入射，求反射系数 $R$；
+  \item 高能极限下是否与纯阶跃势散射结果相同？
+  \item 是否存在 $E<0$ 束缚态？若存在给出能级和波函数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $k=\sqrt{2mE}/\hbar$、$k'=\sqrt{2m(E-V)}/\hbar$，取
+\[
+ \psi(x)=\begin{cases}\ee^{\ii kx}+r\ee^{-\ii kx},&x<0,\\t\ee^{\ii k'x},&x>0.\end{cases}
+\]
+连续性与导数跳变条件给出
+\[
+ 1+r=t,\qquad \ii k't-\ii k(1-r)=-gt.
+\]
+消去 $t$，得
+\[
+ r=-\frac{g+\ii(k'-k)}{g+\ii(k+k')},\qquad
+ \boxed{R=\frac{g^2+(k-k')^2}{g^2+(k+k')^2}.}
+\]
+\item 当 $E\to\infty$、$g>0$ 固定时，$k-k'\sim kV/(2E)$，所以
+\[
+ R\sim\frac{\hbar^2g^2}{8mE},\qquad
+ R_{\mathrm{step}}\sim\frac{V^2}{16E^2}.
+\]
+二者都趋于零，但首项及衰减阶不同，不能用纯阶跃势近似其高能反射率。
+\item 令 $\kappa=\sqrt{-2mE}/\hbar>0$、$\kappa'=\sqrt{2m(V-E)}/\hbar$。衰减解及连接条件为
+\[
+ \psi(x)=A\begin{cases}\ee^{\kappa x},&x<0,\\\ee^{-\kappa'x},&x>0,\end{cases}
+ \qquad \kappa+\kappa'=g,\qquad \kappa'^2-\kappa^2=2mV/\hbar^2.
+\]
+因此
+\[
+ \kappa=\frac{g}{2}-\frac{mV}{g\hbar^2},\qquad
+ \kappa'=\frac{g}{2}+\frac{mV}{g\hbar^2}.
+\]
+归一化要求 $A^2[(2\kappa)^{-1}+(2\kappa')^{-1}]=1$。恰有一个束缚态，当且仅当
+\[
+ \boxed{g^2>\frac{2mV}{\hbar^2},\quad
+ E=-\frac{\hbar^2}{2m}\left(\frac{g}{2}-\frac{mV}{g\hbar^2}\right)^2,
+ \quad A=\sqrt{\frac{2\kappa\kappa'}{\kappa+\kappa'}}.}
+\]
+等号时 $\kappa=0$，左半轴波函数不衰减，不能归一化，故不是束缚态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑半轴 $x\ge0$ 上的一维吸引反平方势 $V(x)=-\alpha/x^2$（$\alpha>0$，量纲为能量乘长度平方）中质量为 $m>0$ 的粒子，定态方程为
+\[
+  -{\frac{\hbar^2}{2m}}\psi''(x)-{\frac{\alpha}{x^2}}\psi(x)=E\psi(x).
+\]
+从 $C_c^\infty(0,\infty)$ 上的能量二次型出发，要求存在能量下有界且原点概率流为零的自伴实现。求临界耦合 $\alpha_0$；在亚临界及临界情形采用该二次型的 Friedrichs 扩张，并说明超临界时仅要求 $j(0)=0$ 是否足以排除落向中心。
+\begin{solution}
+令 $\psi\sim x^n$，比较薛定谔方程中 $x^{n-2}$ 的系数，得到
+\[
+ n(n-1)+\frac{2m\alpha}{\hbar^2}=0,\qquad
+ n_\pm=\frac{1}{2}\pm\nu,\quad
+ \nu=\sqrt{\frac{1}{4}-\frac{2m\alpha}{\hbar^2}}.
+\]
+当 $0<\alpha<\hbar^2/(8m)$，$\nu$ 为实数。取保持能量有下界的 Friedrichs 边界条件，即原点处保留 $x^{1/2+\nu}$ 支，
+\[
+ \psi\sim A x^{1/2+\nu},\qquad
+ j=\frac{\hbar}{m}\Im(\psi^*\psi')\longrightarrow0.
+\]
+下有界性由能量二次型检验。对 $\psi\in C_c^\infty(0,\infty)$ 分部积分得
+\[
+ \int_0^\infty\left|\psi'-\frac{\psi}{2x}\right|^2\dd{x}
+ =\int_0^\infty|\psi'|^2\dd{x}-\frac{1}{4}\int_0^\infty\frac{|\psi|^2}{x^2}\dd{x}\ge0.
+\]
+故
+\[
+ \langle H\rangle\ge
+ \left(\frac{\hbar^2}{8m}-\alpha\right)
+ \int_0^\infty\frac{|\psi|^2}{x^2}\dd{x}\ge0
+ \quad\left(\alpha\le\frac{\hbar^2}{8m}\right).
+\]
+为证明 $1/4$ 不能提高，取非零实函数 $f\in C_c^\infty(\mathbb{R})$、任意长度 $\ell>0$，令
+$\psi_L(x)=\sqrt{x}\,f(\ln(x/\ell)/L)$，其中 $L>0$ 无量纲。作代换 $t=\ln(x/\ell)/L$，有
+\[
+ \int_0^\infty\frac{|\psi_L|^2}{x^2}\dd x=L\int_{\mathbb{R}}f(t)^2\dd t,
+ \qquad
+ \int_0^\infty|\psi_L'|^2\dd x
+ =\frac{L}{4}\int f^2\dd t+\frac{1}{L}\int(f')^2\dd t.
+\]
+交叉项为 $\int ff'\dd t=0$，故两积分之比随 $L\to\infty$ 趋于 $1/4$。
+超过临界耦合后，取充分大的 $L$ 并归一化即可使二次型为负；
+再用 $\psi_s(x)=s^{1/2}\psi(sx)$ 令能量按 $s^2$ 趋于负无穷。因此
+\[
+ \boxed{\alpha_0=\frac{\hbar^2}{8m}.}
+\]
+在临界点须选择不含 $\sqrt{x}\ln(x/\ell)$ 的上述边界条件。超临界时
+$\psi\sim\sqrt{x}(A\ee^{\ii\sigma\ln(x/\ell)}+B\ee^{-\ii\sigma\ln(x/\ell)})$，
+其中 $\sigma=\sqrt{2m\alpha/\hbar^2-1/4}$，且
+\[
+ j(0)=\frac{\hbar\sigma}{m}(|A|^2-|B|^2).
+\]
+取 $|A|=|B|$ 仍可零流，但不能消除能量无下界的落向中心问题。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $E,V$ 为实的能量参数，$a,a^\dagger$ 作用在通常的振子 Fock 空间，$[a,a^\dagger]=\beta^2$，$\beta>0$ 为无量纲常数。对哈密顿量
+\[
+  H=E a^\dagger a+V(a+a^\dagger)
+\]
+通过平移振子算符求本征值。
+\begin{solution}
+当 $E\ne0$ 时令 $b=(a+V/E)/\beta$，则 $[b,b^\dagger]=1$。配方得
+\[
+ H=E\left(a^\dagger+\frac{V}{E}\right)\left(a+\frac{V}{E}\right)-\frac{V^2}{E}
+ =E\beta^2 b^\dagger b-\frac{V^2}{E}.
+\]
+因此
+\[
+ \boxed{E_n=E\beta^2n-\frac{V^2}{E},\qquad n=0,1,2,\ldots\quad(E\ne0).}
+\]
+$E>0$ 时 $n=0$ 为基态；$E<0$ 时谱无下界。
+当 $E=0$，若 $V=0$ 则 $H=0$，所有态的能量均为零；若 $V\ne0$，令
+$Q=(a+a^\dagger)/(\sqrt2\beta)$，则 $H=\sqrt2\beta VQ$，能谱为整个实轴的连续谱，没有归一化能量本征态。
+\end{solution}
+\end{question}

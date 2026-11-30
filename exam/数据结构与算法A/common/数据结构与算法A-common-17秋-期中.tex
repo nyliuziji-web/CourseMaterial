@@ -1,10 +1,8 @@
 \heading{数据结构与算法A-common-17秋-期中}
 
-
-\textbf{一、 选择与填空(每空2 分，共24 分)}
 \begin{question}
-下面函数的时间复杂度是(    )\\
-\begin{pycode}
+函数参数 $n$ 为非负整数，$m,k$ 为任意整数，算术及每次输出均按常数时间计。下面函数时间复杂度的最紧渐近上界是哪一项？
+\begin{pycode}[samepage=true]
 def recursive(n, m, k):
     if n <= 0:
         print(m, k)
@@ -19,12 +17,15 @@ def recursive(n, m, k):
   \item $O(n!)$
 \end{choiceoptions}
 \begin{solution}
-选 $O(2^n)$。该递归每次把规模为 $n$ 的问题分成两个规模为 $n-1$ 的子问题，除递归调用外只做常数或低阶工作，因此可写成 $T(n)=2T(n-1)+O(1)$。展开递归树，第 $i$ 层有 $2^i$ 个结点，直到深度 $n$，结点总数为 $1+2+\cdots+2^n=O(2^n)$。所以指数项主导，不能化简成多项式复杂度。
+选 C。递归树第 $i$ 层有 $2^i$ 次调用，深度为 $n$，每次调用只做常数工作，故
+\[
+T(n)=\Theta\!\left(\sum_{i=0}^{n}2^i\right)=\Theta(2^n).
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-完成在双循环链表结点p 之后插入s 的操作为(       ):\\
+在非空双循环链表的结点 $p$ 后插入尚未入表的新结点 $s$，下列哪些操作序列正确？$\texttt{next}$ 与 $\texttt{prev}$ 分别为后继、前驱指针。
 \begin{choiceoptions}[2]
   \item p.next.prev=s; s.prev=p; s.next=p.next; p.next=s;
   \item p.next.prev=s; p.next=s; s.prev=p; s.next=p.next;
@@ -32,12 +33,12 @@ def recursive(n, m, k):
   \item s.prev=p; s.next=p.next; s.prev.next=s; s.next.prev=s;
 \end{choiceoptions}
 \begin{solution}
-A、C、D 的赋值次序均能正确完成在双循环链表结点 $p$ 后插入 $s$。正确插入需要同时维护四条链接：$s$ 的前驱为 $p$，$s$ 的后继为原来的 $p.next$，原后继的前驱改为 $s$，$p$ 的后继改为 $s$。B 错在过早令 \texttt{\detokenize{p.next=s}}，随后 \texttt{\detokenize{s.next=p.next}} 会读到已经被改写的新值，使 \texttt{\detokenize{s.next}} 指向自身，原来的后继结点丢失。
+选 A、C、D，三者均保留原后继并正确更新四条链接。B 错在过早令 \texttt{\detokenize{p.next=s}}，随后 \texttt{\detokenize{s.next=p.next}} 会读到已经被改写的新值，使 \texttt{\detokenize{s.next}} 指向自身，原来的后继结点丢失。
 \end{solution}
 \end{question}
 
 \begin{question}
-设栈S 和队列Q 初始状态为空，元素e1，e2，e3，e4，e5，e6 依次通过栈S，一个元素出栈后即进队列Q，若6 个元素出队序列是e2，e4，e3，e6，e5，e1，则栈S 的容量至少是(       )\\
+栈 $S$ 与队列 $Q$ 初始为空。六个互异元素 $e_1,\ldots,e_6$ 依次进入 $S$，每个元素出栈后立即进入 $Q$。若出队次序为 $e_2,e_4,e_3,e_6,e_5,e_1$，则 $S$ 的容量至少为 \blank。\\
 \begin{choiceoptions}
   \item 2;
   \item 3;
@@ -45,107 +46,172 @@ A、C、D 的赋值次序均能正确完成在双循环链表结点 $p$ 后插�
   \item 6
 \end{choiceoptions}
 \begin{solution}
-容量至少为 3。过程为：压入 $e_1,e_2$ 后弹出 $e_2$；压入 $e_3,e_4$ 后弹出 $e_4,e_3$；压入 $e_5,e_6$ 后弹出 $e_6,e_5,e_1$，最大栈深为 3。
+容量至少为 3。过程为：压入 $e_1,e_2$ 后弹出 $e_2$；压入 $e_3,e_4$ 后弹出 $e_4,e_3$；压入 $e_5,e_6$ 后弹出 $e_6,e_5,e_1$，最大栈深为 3。这个容量也不能再减小：为了在 $e_3$ 之前弹出 $e_4$，且把 $e_1$ 留到最后，弹出 $e_4$ 前栈中必须同时保留 $e_1,e_3,e_4$，所以至少需要 3 个位置。
 \end{solution}
 \end{question}
 
 \begin{question}
-设循环队列的容量为40 (序号从0 到39) ，现经过一系列的入队和出队运算后： 1) front=12，rear=19；2)front=19，rear=12；在这两种情况下，循环队列中的元素个数分别为 \blank 和 \blank 。\\
+循环队列使用下标为 $0,\ldots,39$ 的数组，$front$ 指向队首，$rear$ 指向下一入队位置。分别求以下两种情况下的元素数：
+\begin{enumerate}
+\item $front=12,rear=19$；
+\item $front=19,rear=12$。
+\end{enumerate}
 \begin{solution}
-按通常约定 \texttt{\detokenize{front}} 指向队首、\texttt{\detokenize{rear}} 指向下一个可插入位置，循环队列元素个数为
+元素数为 $(rear-front+40)\bmod40$。
+\begin{enumerate}
+\item $(19-12+40)\bmod40=7$。
+\item $(12-19+40)\bmod40=33$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+长度为 $n$ 的字符串有多少个非空子串出现位置？按起止位置计数，即使内容相同，只要位置不同也分别计数。
+\begin{solution}
+长度为 $k$ 的子串有 $n-k+1$ 个起点，因此总数为
 \[
-(rear-front+40)\bmod40.
+\sum_{k=1}^n(n-k+1)=\frac{n(n+1)}{2}.
 \]
-把题给两组 \texttt{\detokenize{front}}、\texttt{\detokenize{rear}} 代入即可分别得到 $7$ 和 $33$。公式中加上容量 $40$ 是为了避免 \texttt{\detokenize{rear<front}} 时出现负数，最后再取模回到合法范围。
 \end{solution}
 \end{question}
 
 \begin{question}
-一个n 位的字符串共有 \blank 个子串。\\
+已知二叉树有 $n>0$ 个结点，则度为2 的结点最多有 \blank 个。\\
 \begin{solution}
-长度为 $n$ 的字符串中，长度为 $1$ 的子串有 $n$ 个，长度为 $2$ 的有 $n-1$ 个，依此类推，长度为 $n$ 的有 $1$ 个。因此非空子串总数为 $n+(n-1)+\cdots+1=n(n+1)/2$；若教材把空串也计作子串，则再加 $1$。
+记度为一、二的结点数为 $n_1,n_2$。按孩子数计边，$n_1+2n_2=n-1$，故
+\[
+n_2\le\left\lfloor\frac{n-1}{2}\right\rfloor.
+\]
+完全二叉树在奇数 $n$ 时有 $n_1=0$，偶数 $n$ 时有 $n_1=1$，均达到此上界。
 \end{solution}
 \end{question}
 
 \begin{question}
-已知二叉树有n 个结点 (n > 0)，则度为2 的结点最多有 \blank 个。\\
+用下标从 0 开始的数组存储含 50 个元素的最小堆。已知堆中没有重复元素。给出最大元素的下标可能的取值范围为 \blank 到 \blank 。\\
 \begin{solution}
-度为 2 的结点最多为 $\lfloor(n-1)/2\rfloor$。设度为 $0,1,2$ 的结点数分别为 $n_0,n_1,n_2$，二叉树恒有 $n_0=n_2+1$。总结点数 $n=n_0+n_1+n_2=2n_2+n_1+1$，因此 $n_2=(n-n_1-1)/2$。要让 $n_2$ 最大，应使度为 1 的结点数 $n_1$ 尽量小：当 $n$ 为奇数取 $n_1=0$，当 $n$ 为偶数取 $n_1=1$，统一得到 $\lfloor(n-1)/2\rfloor$。
+最大元素只能位于叶结点：若位于内部结点，则堆序与关键字互异性要求每个孩子都严格大于它，产生矛盾。
+下标从 0 开始时，结点 $i$ 的左孩子为 $2i+1$，所以内部结点须满足 $2i+1<50$，即 $i\le24$。因此最大元素的下标范围为 $25$ 至 $49$。
 \end{solution}
 \end{question}
 
 \begin{question}
-用数组存储一个有50 个元素的最小值堆。已知堆中没有重复元素。给出最大元素的下标可能的取值范围为 \blank 到 \blank 。\\
+某二进制 Huffman 码共有 5 个码字，其中一个码字为 $1101$。求这 5 个码字长度的算术平均值。
 \begin{solution}
-若堆数组采用 0 下标，最大元素只能出现在叶结点位置，范围为 $25$ 到 $49$；若采用 1 下标，则为 $26$ 到 $50$。因为这是小根堆，父结点关键字不大于孩子，所以最大关键字不可能出现在任何内部结点，否则它的孩子会更大或等大而违反“最大”的位置判断。含 50 个元素的完全二叉树中，0 下标最后一个内部结点为 $\lfloor(50-2)/2\rfloor=24$，叶子从 $25$ 开始；1 下标最后一个内部结点为 $\lfloor50/2\rfloor=25$，叶子从 $26$ 开始。
-\end{solution}
-\end{question}
-
-\begin{question}
-假设用于通信的电文由5 个字符组成。已知其中一个字符的Huffman 编码为1101，则该Huffman 编码树的平均编码长度为 \blank 。\\
-\begin{solution}
-仅给出一个 Huffman 码字 \texttt{\detokenize{1101}} 不能唯一确定按频率加权的平均编码长度。平均编码长度需要知道每个字符的频率以及所有字符的码长；一个码字只能说明其中某个叶子的深度为 $4$，不能推出整棵 Huffman 树。若补充约定为 5 个字符等概率，且码长集合为 $1,2,3,4,4$，则平均编码长度为
+Huffman 树的每个内部结点有两个孩子。通向深度 4 的已知叶子的路径旁，在每一级至少还须有一棵非空子树；加上该叶，至少需要 5 个叶子。
+现在恰有 5 个叶子，故这四棵旁支都只能是单叶，全部码长为 $1,2,3,4,4$。所求算术平均为
 \[
 \frac{1+2+3+4+4}{5}=\frac{14}{5}.
 \]
-若权值不同，即使码长集合相同，加权平均值也会改变。
 \end{solution}
 \end{question}
 
 \begin{question}
-假设先根次序遍历某棵树的结点次序为 \texttt{GABCDIJEFH}，\\
+一棵有序树的结点标识互不相同，其先根遍历次序为 \texttt{GABCDIJEFH}，
 后根次序遍历该树的结点次序为 \texttt{BADIJCFEHG}。那么 I 结点的父结点是 \blank 。\\
 \begin{solution}
-$I$ 的父结点是 $C$。先根序第一个结点 $G$ 为根，后根序最后一个结点也为 $G$；递归分割可知 $G$ 的孩子依次为 $A,C,E,H$。在 $C$ 对应的子序列中，先根片段为 $CDIJ$，后根片段为 $DIJC$，所以 $C$ 的孩子为 $D,I,J$，从而 $I$ 的父结点为 $C$。
+先根序第一个结点 $G$ 为根，后根序最后一个结点也为 $G$；递归分割可知 $G$ 的孩子依次为 $A,C,E,H$。在 $C$ 对应的子序列中，先根片段为 $CDIJ$，后根片段为 $DIJC$，所以 $C$ 的孩子为 $D,I,J$，从而 $I$ 的父结点为 $C$。
 \end{solution}
 \end{question}
 
 \begin{question}
-一个拥有144 个结点的完全三叉树，现在从倒数第二层上任取一个结点，该结点为叶结点的概率为 \blank 。\\
+一棵完全三叉树含 144 个结点：除末层外各层均满，末层按从左到右顺序填充。现在从倒数第二层的所有结点中等概率选取一个，该结点为叶结点的概率为 \blank 。\\
 \begin{solution}
-补全题意为“从倒数第二层任取一个结点，该结点为叶结点的概率”。完全三叉树前 5 层共有 $1+3+9+27+81=121$ 个结点，144 个结点说明第 6 层有 23 个结点，占据第 5 层前 $\lceil23/3\rceil=8$ 个父结点，因此第 5 层叶结点数为 $81-8=73$，概率为 $73/81$。
+前五层共有 $1+3+9+27+81=121$ 个结点，第六层有 $144-121=23$ 个结点，占用第五层的 $\lceil23/3\rceil=8$ 个父结点。倒数第二层共 81 个结点，其中 $81-8=73$ 个无孩子；等概率选取该层结点时，概率为 $\boxed{73/81}$。
 \end{solution}
 \end{question}
 
-\textbf{二、 辨析与简答(共24 分)}
 \begin{question}
-(6 分)现有一个由单链表和循环单链表构成的特殊链表，单链表的头元素是head，末尾元素为tail，head.….tail 即是一条普通的链表，同时tail 元素还是另一条循环单链表的头元素。如A.B.C.D.E.F.G.H.E 就是一个特殊链表，其中head 为A，tail 为E。\\
-现在你只知道head，但是你想知道这个循环链表中有多少元素，但同时你的剩余空间十分的小，所以你想用尽可能小的空间来解决问题，请问你会怎么做？(依据占用空间给分)
+从单链表头指针 $head$ 出发，先经过一段不重复的链，再在结点 $tail$ 进入一个环。现在只给出 $head$，不知道 $tail$。设计额外空间尽可能小的算法，求环中的结点数，并说明时间和空间复杂度。
 \begin{solution}
-用 Floyd 快慢指针。先令慢指针每次走一步、快指针每次走两步，若链表有环，两者一定会在环内相遇；若快指针遇到空指针，则不是循环链表。相遇后固定其中一个指针，从相遇点沿 \texttt{next} 继续走，直到再次回到相遇点，走过的边数就是环长；对于纯循环链表，这个环长也就是元素个数。算法只使用常数个指针和计数器，空间复杂度 $O(1)$，时间复杂度 $O(n)$。
+先用一快一慢两个指针找到环内相遇点，再从该点绕环一周计数；若快指针遇空，则返回 $0$。
+
+\begin{pycode}[samepage=true]
+def cycle_length(head):
+    slow = fast = head
+    while fast is not None and fast.next is not None:
+        slow, fast = slow.next, fast.next.next
+        if slow is fast:
+            length, cur = 1, slow.next
+            while cur is not slow:
+                length += 1
+                cur = cur.next
+            return length
+    return 0
+\end{pycode}
+进入环后，两指针的相对位置每步改变一条边，至多再走一个环长便相遇。若从头可达的互异结点有 $n$ 个，寻找相遇点和计环长共需 $O(n)$ 时间、$O(1)$ 空间。
 \end{solution}
 \end{question}
 
 \begin{question}
-(6 分)假设以I 和O 分别表示入栈和出栈操作，栈的初始和终态均为空，入栈和出栈的操作序列可表示为仅由I 和O 组成的序列，称可以操作的序列为合法序列，否则为非法序列。如 IOIIOIOO 合法，IOOIOIIO 和IIIOIOIO 为非法。请给出一个算法，判断所给操作序列是否合法。
+假设以I 和O 分别表示入栈和出栈操作，栈的初始和终态均为空，入栈和出栈的操作序列可表示为仅由I 和O 组成的序列，称可以操作的序列为合法序列，否则为非法序列。请给出一个算法，判断所给操作序列是否合法。
 \begin{solution}
-扫描操作串，用计数器记录当前栈深：遇到 I 加 1，遇到 O 减 1。任意前缀中 O 的数量不得超过 I，即栈深不能为负，否则说明在空栈上执行了出栈操作；扫描结束时 I 与 O 数量相等，即栈深为 0，否则说明仍有元素未弹出或出栈次数过多。两条件同时满足则该 I/O 序列合法。若题目还给定栈容量 $m$，则扫描过程中还需额外检查栈深是否超过 $m$。
+用计数器记录栈深：I 加 $1$，O 减 $1$。任何前缀的深度须非负，保证出栈时有元素；最终深度须为零，保证终态为空。长度为 $n$ 的串可在 $O(n)$ 时间、$O(1)$ 空间内判断。
+
+\begin{pycode}[samepage=true]
+def legal_operations(operations):
+    depth = 0
+    for op in operations:
+        if op == "I":
+            depth += 1
+        elif op == "O":
+            depth -= 1
+            if depth < 0:
+                return False
+        else:
+            return False
+    return depth == 0
+\end{pycode}
 \end{solution}
 \end{question}
 
 \begin{question}
-(6 分)给定一棵用数组存储的完全二叉树\{10, 5, 12, 3, 2, 1, 8\}\\
-(1) 用筛选建堆法将该完全二叉树调整为最大值堆。画出调整后得到的最大值堆，并说明在调整过程中都依次交换了哪些元素。(注：画堆只需要写出层次遍历序列结果即可)\\
-(2) 将6、7、14 按顺序插入(1)得到的最大值堆，堆的空间足够大，画出插入14 后得到的最大值堆，并说明在插入14 的过程中都依次交换了哪些元素。\\
-(3) 对(2)得到的堆进行3 次deleteMax，画出第3 次deleteMax 后得到的堆，并说明在第3 次deleteMax 的过程中都依次交换了哪些元素。
+给定一棵用数组存储的完全二叉树\{10, 5, 12, 3, 2, 1, 8\}\\
+\begin{enumerate}
+\item 用筛选建堆法将该完全二叉树调整为最大值堆。画出调整后得到的最大值堆，并说明在调整过程中都依次交换了哪些元素。(注：画堆只需要写出层次遍历序列结果即可)
+\item 将 6、7、14 按顺序插入第 (a) 问得到的最大堆，堆的空间足够大，画出插入14 后得到的最大值堆，并说明在插入14 的过程中都依次交换了哪些元素。
+\item 对第 (b) 问得到的堆进行 3 次 deleteMax，画出第3 次deleteMax 后得到的堆，并说明在第3 次deleteMax 的过程中都依次交换了哪些元素。
+\end{enumerate}
 \begin{solution}
-初始数组 $\{10,5,12,3,2,1,8\}$ 经筛选建最大堆得 $\{12,5,10,3,2,1,8\}$，主要交换 $10\leftrightarrow12$。依次插入 $6,7,14$ 后，插入 14 的交换为 $14\leftrightarrow2$、$14\leftrightarrow7$、$14\leftrightarrow12$，得到 $\{14,12,10,6,7,1,8,3,5,2\}$。随后连续 3 次 \texttt{\detokenize{deleteMax}} 后堆为 $\{8,7,5,6,2,1,3\}$；第 3 次删除中的下滤交换为 $3\leftrightarrow8$、$3\leftrightarrow5$。
+\begin{enumerate}
+\item 从最后一个非叶结点向前下滤，结点 12、5 无需调整，在根处交换 $10\leftrightarrow12$，得到层序 $[12,5,10,3,2,1,8]$。
+\item 插入 6 后为 $[12,6,10,5,2,1,8,3]$，插入 7 后为 $[12,7,10,6,2,1,8,3,5]$。插入 14 时依次交换 $14\leftrightarrow2$、$14\leftrightarrow7$、$14\leftrightarrow12$，得到
+\[
+[14,12,10,6,7,1,8,3,5,2].
+\]
+\item 前两次删除后分别为
+\[
+[12,7,10,6,2,1,8,3,5],\qquad [10,7,8,6,2,1,5,3].
+\]
+第三次先交换根 10 与末元素 3 并移除末项，再下滤交换 $3\leftrightarrow8$、$3\leftrightarrow5$，得到
+\[
+\boxed{[8,7,5,6,2,1,3].}
+\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-(6 分)对下列15 个等价对进行合并，给出所得等价类树的图示。在初始情况下，集合中的每个元素分别在独立的等价类中。使用重量权衡合并规则，合并时子树结点少的并入结点数多的那棵(多的那个作为新树根，少的那个根作为新根的直接子结点)；若两棵树规模同样大，则把根值较大的并入根值较小(新树根取值小的)。同时，采用路径压缩优化。\\
+对下列15 个等价对进行合并，给出所得等价类树的图示。在初始情况下，集合中的每个元素分别在独立的等价类中。使用重量权衡合并规则，合并时子树结点少的并入结点数多的那棵(多的那个作为新树根，少的那个根作为新根的直接子结点)；若两棵树规模同样大，则把根值较大的并入根值较小(新树根取值小的)。每对端点均先各执行一次完整路径压缩查根，再合并；最后不额外进行查根。
 (0,2) (1,2) (3,4) (3,1) (3,5) (9,11) (12,14) (12,9) (4,14) (6,7) (8,10) (8,7) (7,11) (10,15) (10,13)
 \begin{solution}
-按题给重量权衡规则并在查找时路径压缩，所有 $0\sim15$ 最终合并为一个等价类，代表元可取 $0$。重量权衡保证小树挂到大树下，避免树高快速增长；路径压缩则在 \texttt{find} 返回时把访问路径上的结点直接改挂到根。若题目要求画“全部操作结束并完全压缩”的等价类树，可画成以 $0$ 为根，其余结点均为 $0$ 的孩子；若只画严格按操作序列产生的中间形态，应保留那些没有被最后一次 \texttt{find} 访问到的父子边。
+严格按给定顺序合并并仅压缩实际查根路径，最终父指针数组为
+\[
+[-1,0,0,0,0,0,0,6,0,0,0,0,9,0,9,0].
+\]
+其中第八次合并 $(12,9)$ 的两树同规模，根 12 挂到根 9；随后含 9 的集合并到根 0。结点 12、14 的路径未再查找，因此仍指向 9。对应树为
+\begin{center}\begin{tikzpicture}[y=1cm,every node/.style={draw,circle,inner sep=2pt,minimum size=8mm}]
+\node(n0)at(5.5,4.5){0};
+\foreach \v/\x in {1/0,2/1,3/2,4/3,5/4,6/5,8/6,9/7,10/8,11/9,13/10,15/11}{\node(n\v)at(\x,.7){\v};\draw(n0)--(n\v);}
+\node(n7)at(5,-.6){7};\draw(n6)--(n7);
+\node(n12)at(6.5,-.6){12};\draw(n9)--(n12);
+\node(n14)at(7.5,-.6){14};\draw(n9)--(n14);
+\end{tikzpicture}\end{center}
 \end{solution}
 \end{question}
 
-\textbf{三、 算法填空(每空3 分，共24 分)}
 \begin{question}
-下面的算法利用一个栈将一给定的序列从小到大排序。长度为n的序列由1, 2, …, n这n个连续的正整数组成。请补全下面的代码段，使其可以判断给定的序列是否可以利用一个栈进行排序，如果可以，输出相应的操作。\\
-例如：序列4 3 1 2，此序列可以排序，输出：push push push pop push pop pop pop。\\
-\begin{pycode}
+给定 $1,2,\ldots,n$ 的一个排列。补全代码，判断能否借助一个栈按升序输出；若能，输出相应操作。转换函数仅在合法性检查通过后调用，调用前清空栈，容量至少为 $n$。
+\begin{pycode}[samepage=true]
 class Stack:
     def clear(self): ...
     def push(self, item): ...
@@ -165,7 +231,7 @@ def is_legal():
     for i in range(n):
         for j in range(i + 1, n):
             for k in range(j + 1, n):
-                if ________:       # 填空 1
+                if __________:
                     return False
     return True
 
@@ -173,9 +239,9 @@ def is_legal():
 def transform():
     # 输出转换操作
     cur, i = 1, 0
-    while ________:                # 填空 2
-        while s.is_empty() or ________:    # 填空 3
-            ________               # 填空 4
+    while __________:
+        while s.is_empty() or __________:
+            __________
             print("push", end=" ")
             if cur == s.top():
                 break
@@ -183,98 +249,140 @@ def transform():
         print("pop", end=" ")
         cur += 1
 \end{pycode}
+\Needspace{9\baselineskip}
 \begin{solution}
-一个排列可由一个栈排成升序，当且仅当不存在 $i<j<k$ 且 $sequence[k]<sequence[i]<sequence[j]$ 的 231 模式。填空为：
-  \begin{enumerate}[leftmargin=2em]
-    \item \texttt{\detokenize{sequence[k] < sequence[i] < sequence[j]}}；
-    \item \texttt{\detokenize{cur <= n}}；
-    \item \texttt{\detokenize{cur < s.top()}}；
-    \item \texttt{\detokenize{s.push(sequence[i]); i += 1}}。
-  \end{enumerate}
+四空依次为
+\begin{pycode}[samepage=true]
+sequence[k] < sequence[i] < sequence[j]
+cur <= n
+cur < s.top()
+s.push(sequence[i]); i += 1
+\end{pycode}
+第一式检测 231 模式：若输入先后出现 $x,y,z$ 且 $z<x<y$，为先输出 $z$，$x,y$ 都必须先入栈，而 $y$ 会挡住 $x$，因此不能递增输出。
+
+反之，尽早弹出当前所需值的贪心过程若在输入耗尽后失败，取栈中最小未输出值 $x$ 及紧邻其上的 $y>x$。$y$ 入栈时 $x$ 已在栈顶却未弹出，说明尚在等待某个 $z<x$。$z$ 当时必未读入，否则只能在 $x$ 下方，也会一直未输出，与 $x$ 最小矛盾。于是输入含 $x,y,z$ 的 231 模式。故避开此模式恰为可排序条件，四个填空在题定调用前提下成立。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{36\baselineskip}\fi
 \begin{question}
-下面的算法将一个用带右链的先根次序法表示的森林转换为用带度数的后根次序法表示。请利用题目给出的树结点ADT和栈ADT，填充空格，使其成为完整的算法。\\
-\begin{pycode}
+设森林有 $n\ge0$ 个结点，按先根顺序连续存储；对非叶结点，$\texttt{next\_node(node)}$ 返回存储中的下一个结点，即其第一个孩子。$\texttt{rlink}$ 指向右兄弟，$\texttt{ltag}=1$ 表示无孩子。补全下面的算法，把该森林转换为带度数的后根序；初次从森林的第一个根调用，$count=0$，输出数组容量等于总结点数；空森林的根为 $None$，应返回 0。可在函数入口补充必要的空指针判断。
+\begin{pycode}[samepage=true]
 class RlinkTreeNode:
     def __init__(self, info, ltag, rlink=None):
         self.info = info
         self.ltag = ltag       # 1 表示没有左子结点
         self.rlink = rlink     # 右兄弟
 
-
 class PostTreeNode:
     def __init__(self):
         self.info = None
         self.degree = 0
 
-
 post_tree = [PostTreeNode() for _ in range(n)]
 count = 0
-
 
 def convert(node):
     """返回右兄弟链上的结点数量(包括自己)。"""
     global count
     if node.ltag == 1:
-        # 填空 5
+        __________
         post_tree[count].degree = 0
         count += 1
     else:
         tmp = convert(next_node(node))   # 访问第一个子结点
         post_tree[count].info = node.info
-        # 填空 6
+        __________
         count += 1
 
-    if ________:                         # 填空 7
+    if __________:
         return convert(node.rlink) + 1
     else:
-        # 填空 8
+        __________
 \end{pycode}
 \begin{solution}
-带右链先根序转带度数后根序的填空：
-  \begin{enumerate}[leftmargin=2em]
-    \item \texttt{\detokenize{post_tree[count].info = node.info}}；
-    \item \texttt{\detokenize{post_tree[count].degree = tmp}}；
-    \item \texttt{\detokenize{node.rlink is not None}}；
-    \item \texttt{\detokenize{return 1}}。
-  \end{enumerate}
-算法思想是先递归处理当前结点的所有孩子，再把当前结点写入后根序数组。变量 \texttt{tmp} 统计当前结点实际拥有的孩子个数，因此写入结点信息后还要写入度数。右链 \texttt{rlink} 表示兄弟关系，若兄弟存在，就继续沿右链处理并把兄弟也计入父结点的孩子序列；返回值用于告诉上一层当前子树贡献了一个孩子。这样输出顺序满足“先孩子、后根”，并且每个结点附带正确度数。
-\end{solution}
-\end{question}
-
-\textbf{四、 算法设计与实现 (14 分)}
-\begin{question}
-(8 分) 编写算法伪码，对给定的字符串str，返回其最长重复子串及其下标位置。如 str="abcdaccdac"，则子串"cdac"是str 的最长重复子串，下标为2。\\
-(重复子串允许重叠)
-\begin{solution}
-可用后缀数组。构造所有后缀及其起始下标，按字典序排序；最长重复子串一定是相邻后缀的最长公共前缀之一。依次计算相邻后缀 LCP，取最长者及较小起始下标即可。朴素实现时间 $O(n^2\log n)$，若用线性 LCP 算法可降为 $O(n\log n)$ 或更优。
-\end{solution}
-\end{question}
-
-\begin{question}
-(6 分)给出一个算法，求一棵树的树高。可以写出伪代码，需要相应的注释，或者写出详细算法思路。对时间复杂度无具体要求。
-\begin{solution}
-树高递归算法：若结点为空，返回 $-1$；若为叶子，返回 $0$；否则递归求所有孩子子树的高度，取最大值后加 $1$ 作为当前结点高度。这个定义把高度理解为从该结点到最深叶子的边数，因此叶子高度为 $0$。若教材按“层数”定义树高，则空树为 $0$、叶结点为 $1$，相应地把上述返回值整体加 $1$ 即可。遍历每个结点一次，时间复杂度 $O(n)$。
-\end{solution}
-\end{question}
-
-\textbf{五、 分析证明题 (共 14 分)}
-\begin{question}
-(8 分)二叉树的内部路径长度是指所有节点的深度的和。假设将N 个互不相同的随机元素插入一棵空的二叉搜索树。请证明得到的二叉搜索树的内部路径长度期望为 O(NlogN)。
-\begin{solution}
-随机插入得到的 BST 与快速排序递归树同分布。设 $\operatorname{E}[I_N]$ 为内部路径长度期望，根的左子树规模 $i$ 在 $0\sim N-1$ 上等可能，因此
-  \[
-  \operatorname{E}[I_N]=N-1+\frac1N\sum_{i=0}^{N-1}(\operatorname{E}[I_i]+\operatorname{E}[I_{N-1-i}]),
-  \]
-  解得 $\operatorname{E}[I_N]=O(N\log N)$。
+补全后的函数为
+\begin{pycode}[samepage=true]
+def convert(node):
+    global count
+    if node is None:
+        return 0
+    if node.ltag == 1:
+        post_tree[count].info = node.info
+        post_tree[count].degree = 0
+        count += 1
+    else:
+        degree = convert(next_node(node))
+        post_tree[count].info = node.info
+        post_tree[count].degree = degree
+        count += 1
+    if node.rlink is not None:
+        return convert(node.rlink) + 1
+    return 1
+\end{pycode}
+调用一次 $\texttt{convert}$ 会处理当前结点及其全部右兄弟。非叶结点先递归处理孩子链，再输出自身，因此得到后根次序。孩子链返回其结点数，恰是父结点的度数；当前结点再加上右兄弟数返回给上一层。
+空森林返回 $0$，不写入输出数组。
 \end{solution}
 \end{question}
 
 \begin{question}
-(6 分)证明按先根次序周游树获得的序列与其对应二叉树的前序周游获得的序列相同。
+编写算法伪码，对给定的字符串str，返回其最长非空重复子串及最早出现的下标（从 0 开始）。相同最大长度时选择最早起点；没有非空重复子串时返回空串和 $-1$。重复子串允许重叠。
 \begin{solution}
-树的孩子兄弟表示中，树的“第一个孩子”成为对应二叉树的左孩子，“右兄弟”成为右孩子。树的先根遍历先访问根，再依次访问各子树；对应二叉树的前序遍历也是先访问根，再沿左孩子进入第一个子树，并沿右孩子依次访问兄弟子树。因此两者访问序列相同。
+记输入字符串为 $s$，长度为 $n$，$s_i$ 为下标 $i$ 处字符；$0\le i<j<n$。令 $L(i,j)$ 为从位置 $i,j$ 开始的两个后缀的最长公共前缀长度，则
+\[
+L(i,j)=\begin{cases}1+L(i+1,j+1),&s_i=s_j,\\0,&s_i\ne s_j.\end{cases}
+\]
+边界 $L(n,j)=L(i,n)=0$。取所有 $i<j$ 中的最大值即可；不限制 $L(i,j)\le j-i$，因此允许重叠。按 $i$ 从后向前计算，只需保留相邻两行。
+\begin{pycode}[samepage=true]
+def longest_repeat(s):
+    n = len(s)
+    next_row = [0] * (n + 1)
+    best, start = 0, -1
+    for i in range(n - 1, -1, -1):
+        row = [0] * (n + 1)
+        for j in range(i + 1, n):
+            if s[i] == s[j]:
+                row[j] = 1 + next_row[j + 1]
+                if row[j] > best or (row[j] == best and i < start):
+                    best, start = row[j], i
+        next_row = row
+    return (s[start:start + best], start) if best else ("", -1)
+\end{pycode}
+时间 $O(n^2)$，额外空间 $O(n)$。
+\end{solution}
+\end{question}
+
+\begin{question}
+树高按根到最深叶子的边数计，空树高度为 $-1$。给出求一棵树树高的算法。
+\begin{solution}
+空树返回 $-1$，叶结点返回 $0$；其余结点依次递归求各孩子子树的高度，取最大值再加 $1$。遍历孩子时只保留当前最大高度，无需保存全部孩子的结果。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{33\baselineskip}\fi
+\begin{question}
+二叉树的内部路径长度是指所有节点的深度的和。将 $N$ 个互异关键字按均匀随机排列的次序插入空二叉搜索树，根深度为 0。请证明得到的二叉搜索树的内部路径长度期望为 $O(N\log N)$。
+\begin{solution}
+对整数 $0\le n\le N$，令 $a_n$ 为 $n$ 结点内部路径长度的期望，$a_0=a_1=0$。根的秩均匀分布，两个子树的所有结点接到根后深度各增 1，故
+\[
+a_n=n-1+\frac{2}{n}\sum_{i=0}^{n-1}a_i.
+\]
+将该式乘以 $n$，减去 $n-1$ 对应的式子，得到
+\[
+na_n=(n+1)a_{n-1}+2(n-1),\qquad
+\frac{a_n}{n+1}-\frac{a_{n-1}}{n}=\frac{2(n-1)}{n(n+1)}.
+\]
+利用 $\frac{n-1}{n(n+1)}=-1/n+2/(n+1)$ 求和，得
+\[
+\boxed{a_n=2(n+1)H_n-4n=O(n\log n)},\qquad H_n=\sum_{j=1}^n\frac{1}{j}.
+\]
+由于 $1/x$ 单调递减，有 $\ln(n+1)\le H_n\le1+\ln n$；这给出最后一步的 $O(n\log n)$ 上界。
+\end{solution}
+\end{question}
+
+\begin{question}
+把有序树按“左指针指第一个孩子、右指针指右兄弟”的规则转换为二叉树。证明原树的先根遍历序列与该二叉树的前序遍历序列相同。
+\begin{solution}
+对有序森林的结点数归纳。空森林的两个序列均为空；非空森林的首树根为 $r$，孩子森林为 $F_1$，其余根组成森林 $F_2$。两种遍历都按 $r,F_1,F_2$ 的次序输出，由归纳假设 $F_1,F_2$ 内的序列分别相同，故整个序列相同。取只有一个根的森林即得原命题。
 \end{solution}
 \end{question}

@@ -1,0 +1,607 @@
+\heading{第7次作业}
+
+\begin{question}
+考虑四维复标量场
+$\mathcal{L}=\partial_\mu\phi^\dagger\partial^\mu\phi-m^2\phi^\dagger\phi-\lambda(\phi^\dagger\phi)^2/4$，
+其中 $m^2,\lambda$ 为实参数，$x^\mu$ 为时空坐标，$\partial_\mu=\partial/\partial x^\mu$，重复指标 $\mu=0,1,2,3$ 求和。$\alpha$ 为无穷小实相位。在 $\delta\phi=-\ii\alpha\phi$ 下推导 $n=0,1,2$ 的 Ward--Takahashi 恒等式。
+其中 $n$ 为电流之外插入的 $\phi$ 或 $\phi^\dagger$ 因子数；使用保持该 $U(1)$ 对称性的调节器与归一化真空关联函数。
+\begin{solution}
+以 $T$ 表示时间排序，$\delta^{(4)}$ 表示积分归一的四维狄拉克分布。将常数参数局域化为 $\alpha(x)$。由
+$\delta\phi=-\ii\alpha\phi$、$\delta\phi^\dagger=\ii\alpha\phi^\dagger$，
+势能的变分为零，动能中不含 $\partial\alpha$ 的项相消，故
+\begin{align*}
+\delta\mathcal{L}&=+\partial_\mu(\delta\phi^\dagger)\partial^\mu\phi+\partial_\mu\phi^\dagger\partial^\mu(\delta\phi)\\
+&=-\ii\bigl[\phi\partial^\mu\phi^\dagger-\phi^\dagger\partial^\mu\phi\bigr]\partial_\mu\alpha
+=:j^\mu\partial_\mu\alpha,\\
+j^\mu&=-\ii\bigl(\phi\partial^\mu\phi^\dagger-\phi^\dagger\partial^\mu\phi\bigr),\qquad \partial_\mu j^\mu=0\quad\text{（在经典场方程成立时）}.
+\end{align*}
+对任意 $\mathcal{O}=\prod_a\Phi_a(x_a)$，其中 $\Phi_a$ 为 $\phi$ 或 $\phi^\dagger$，
+记 $q(\phi)=-1$、$q(\phi^\dagger)=+1$，其变分为
+\[
+\delta\mathcal{O}=\ii\sum_a q_a\alpha(x_a)
+\prod_b\Phi_b(x_b).
+\]
+
+每个时空点的相位变换是两个实场分量的旋转，Jacobian 为 $1$，故题设调节器下的场测度不变。
+对带插入的归一化路径积分作此局域变量代换，得到
+\[
+0=\left\langle\delta\mathcal{O}+\ii\mathcal{O}\int \dd^4x\,j^\mu\partial_\mu\alpha\right\rangle
+=\left\langle\delta\mathcal{O}-\ii\int \dd^4x\,\alpha\,\partial_\mu[Tj^\mu(x)\mathcal{O}]\right\rangle.
+\]
+比较任意局域函数 $\alpha(x)$ 的系数，得到
+\[
+\boxed{\partial_\mu\left\langle Tj^\mu(x)\prod_{a=1}^n\Phi_a(x_a)\right\rangle
+=\sum_{a=1}^nq_a\delta^{(4)}(x-x_a)\left\langle T\prod_{b=1}^n\Phi_b(x_b)\right\rangle.}
+\]
+依次取前三个 $n$：
+\begin{align*}
+n=0:\quad&\partial_\mu\langle j^\mu(x)\rangle=0,\\
+n=1:\quad&\partial_\mu\langle Tj^\mu(x)\phi(y)\rangle=-\delta^{(4)}(x-y)\langle\phi(y)\rangle,\\
+&\partial_\mu\langle Tj^\mu(x)\phi^\dagger(y)\rangle=+\delta^{(4)}(x-y)\langle\phi^\dagger(y)\rangle,\\
+n=2:\quad&\partial_\mu\langle Tj^\mu(x)\phi(y)\phi^\dagger(z)\rangle\\
+&\qquad=\bigl[-\delta^{(4)}(x-y)+\delta^{(4)}(x-z)\bigr]\langle T\phi(y)\phi^\dagger(z)\rangle.
+\end{align*}
+对 $\phi(y)\phi(z)$，右端为 $-[\delta^4(x-y)+\delta^4(x-z)]\langle T\phi(y)\phi(z)\rangle$；对两个 $\phi^\dagger$，符号相反。在保持 $U(1)$ 的真空中，这两类带电关联函数为零。
+\end{solution}
+\end{question}
+
+\begin{question}
+对四维 $\phi^4$ 理论
+$\mathcal{L}=\frac{1}{2}(\partial\phi)^2-\frac{1}{2}\omega_0^2\phi^2+\frac{g}{24}\phi^4$，
+其中 $\phi(x)$ 是重整化实标量场，$\omega_0>0$ 是重整化质量参数，$\mu>0$ 是减法尺度，$g$ 为实耦合，$(\partial\phi)^2=\partial_\nu\phi\partial^\nu\phi$，$\nu=0,1,2,3$。围绕自由真空作形式微扰展开。
+定义二点函数的逆分母为 $\widehat\Delta^{-1}(k)=\omega_0^2-k^2-\Pi(k^2)$，
+四点顶点因子为 $\ii V_4$。采用 $\Pi(-\mu^2)=\Pi'(-\mu^2)=0$，以及对称点 $V_4=g$；
+该点四条外动量均流入，满足
+$\sum_i k_i=0$、$k_i^2=-\mu^2$、$k_i\cdot k_j=\mu^2/3$（$i\ne j$）。
+求一圈函数、物理极点质量，以及固定裸理论时随减法尺度 $\mu$ 的 Callan--Symanzik 演化。
+\begin{solution}
+题设对称减法点的三个通道满足
+\[
+P_{s,\star}^2=P_{t,\star}^2=P_{u,\star}^2=-\frac{4}{3}\mu^2,
+\]
+其中 $P_s=k_1+k_2$、$P_t=k_1+k_3$、$P_u=k_1+k_4$。
+
+一圈二点 1PI 图只有不依赖外动量的蝌蚪。它的两条外腿接顶点有 $4\cdot3$ 种，
+除以 $4!$ 后权重为 $1/2$；按本题自能符号，记
+\[
+A=\frac{g}{2}\int\frac{-\ii\,\dd^4\ell}{(2\pi)^4}
+\frac{1}{\omega_0^2-\ell^2-\ii0}
+\]
+为保留同一调节器的积分常数。将二次反项定义为
+$\mathcal{L}_{\mathrm{ct}}^{(2)}
+=\delta Z(\partial\phi)^2/2-\delta m^2\phi^2/2$，则
+\[
+\Pi_{\mathrm{ren}}^{(1)}(k^2)=A+\delta Z\,k^2-\delta m^2.
+\]
+条件 $\Pi'(-\mu^2)=0$、$\Pi(-\mu^2)=0$ 依次给出 $\delta Z=0$、$\delta m^2=A$，从而
+\[
+\boxed{\Pi_{\mathrm{ren}}(k^2)=O(g^2),\qquad
+\Delta^{-1}(k)=\omega_0^2-k^2+O(g^2),\qquad m^2=\omega_0^2+O(g^2).}
+\]
+这里极点质量满足 $\Delta^{-1}(k^2=m^2)=0$；$O(g^2)$ 为两圈及更高阶二点修正。
+
+四点一圈的 $s,t,u$ 泡泡图各有对称因子 $1/2$。两顶点及两内部传播子的因子相乘为 $(\ii g)^2\ii^2=g^2$，Wick 旋转又给 $\ii$。Feynman 参数化后，令
+$D(P^2,x)=\omega_0^2-x(1-x)P^2-\ii0$，欧氏积分差为
+\[
+\int\frac{\dd^4\ell_E}{(2\pi)^4}
+\left[\frac{1}{(\ell_E^2+D)^2}-\frac{1}{(\ell_E^2+D_\star)^2}\right]
+=-\frac{1}{16\pi^2}\ln\frac{D}{D_\star},
+\qquad D_\star=\omega_0^2+\frac{4}{3}\mu^2x(1-x).
+\]
+该差可先对质量平方参数求导：
+$\partial_DI(D)=-2\int\dd^4\ell_E/
+[(2\pi)^4(\ell_E^2+D)^3]=-1/(16\pi^2D)$，
+再从 $D_\star$ 积分到 $D$，得到上述有限对数。
+故满足 $V_4|_\star=g$ 的一圈函数为
+\[
+\boxed{V_4=g-\frac{g^2}{32\pi^2}\sum_{P\in\{P_s,P_t,P_u\}}
+\int_0^1\dd{x}\,\ln\frac{\omega_0^2-x(1-x)P^2-\ii0}{\omega_0^2+\tfrac{4}{3}\mu^2x(1-x)}+O(g^3).}
+\]
+
+定义 $\beta_g=\mu\dd g/\dd\mu$、$\beta_m=(\mu/\omega_0)\dd\omega_0/\dd\mu$，
+以及场的重标度率 $\gamma_\phi=\tfrac{\mu}{2}\dd\ln Z_\phi/\dd\mu$。
+裸场与参数记为 $\phi_B,m_B,g_B$，其关系是
+$\phi_B=Z_\phi^{1/2}\phi$、$Z_\phi=1+\delta Z$、
+$m_B^2=(\omega_0^2+\delta m^2)/Z_\phi$、
+$g_B=(g+\delta g)/Z_\phi^2$，其中 $\delta g\,\phi^4/24$ 是四次反项。
+在同一调节器下固定这些裸量，对 $\mu$ 求导定义上述运行率。
+固定裸场与裸参数时，$n$ 点不可约顶点满足
+$\Gamma_r^{(n)}=Z_\phi^{n/2}\Gamma_B^{(n)}$，所以
+\[
+\left(\mu\partial_\mu+\beta_g\partial_g
++\beta_m\omega_0\partial_{\omega_0}-n\gamma_\phi\right)\Gamma_r^{(n)}=0.
+\]
+这就是这里使用的 Callan--Symanzik 方程：改变减法点产生的显式尺度变化，
+由参数与场归一化的变化补偿。
+对二点逆分母 $\omega_0^2-k^2+O(g^2)$，$k^2$ 系数先给出
+$\gamma_\phi=O(g^2)$，常数项再给出 $\beta_m=O(g^2)$。
+四点顶点的树级为 $g$，故 $4\gamma_\phi V_4$ 到 $O(g^3)$ 才有贡献；
+四点方程在 $O(g^2)$ 阶化为
+\[
+0=\mu\partial_\mu V_4+\beta_g\partial_gV_4+O(g^3),\qquad
+\partial_gV_4=1+O(g).
+\]
+固定 $g,\omega_0,P$ 求偏导，只有 $D_\star$ 含 $\mu$，因此
+\[
+\boxed{\beta_g=-\frac{g^2\mu^2}{4\pi^2}\int_0^1\dd{x}\,
+\frac{x(1-x)}{\omega_0^2+\tfrac{4}{3}\mu^2x(1-x)}+O(g^3).}
+\]
+为求出阈值函数，先令 $r=\omega_0/\mu>0$、$u=2x-1$、$a=\sqrt{1+3r^2}$。由被积函数关于 $u$ 的偶性，
+\begin{align*}
+\int_0^1\frac{x(1-x)\,\dd{x}}{r^2+\tfrac{4}{3}x(1-x)}
+&=\frac{3}{4}\int_0^1\frac{1-u^2}{a^2-u^2}\,\dd{u}\\
+&=\frac{3}{4}\left[1-\frac{3r^2}{a}\artanh\frac{1}{a}\right],
+\end{align*}
+其中 $\int_0^1\dd{u}/(a^2-u^2)=a^{-1}\artanh(1/a)$。于是
+\[
+\boxed{\beta_g=-\frac{3g^2}{16\pi^2}
+\left[1-\frac{3r^2}{\sqrt{1+3r^2}}
+\artanh\!\frac{1}{\sqrt{1+3r^2}}\right]+O(g^3).}
+\]
+$r=0$ 时取连续极限。该减法方案中，$\mu\ll\omega_0$ 时
+$\beta_g=-g^2\mu^2/(24\pi^2\omega_0^2)+O(g^2\mu^4/\omega_0^4,g^3)$；
+$\mu\gg\omega_0$ 时 $\beta_g\simeq-3g^2/(16\pi^2)$。在后一尺度区间积分得
+\[
+\boxed{g(\mu)\simeq\frac{g(\mu_R)}{1+\dfrac{3g(\mu_R)}{16\pi^2}\ln(\mu/\mu_R)}.}
+\]
+该式要求沿演化区间均有 $\mu\gg\omega_0$，且运行耦合满足 $|g(\mu)|/(16\pi^2)\ll1$。它保留了一圈重求和的对数依赖。
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $I_2$ 为二阶单位矩阵，
+\[
+T=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+D=\diag(1,-1),\qquad
+C^0=\begin{pmatrix}0&D\\-D&0\end{pmatrix},\qquad C^i=-C^0A_i,
+\]
+其中
+\[
+A_1=\begin{pmatrix}0&I_2\\I_2&0\end{pmatrix},\quad
+A_2=\begin{pmatrix}0&T\\-T&0\end{pmatrix},\quad
+A_3=\begin{pmatrix}I_2&0\\0&-I_2\end{pmatrix}.
+\]
+令 $I_4$ 为四阶单位矩阵，$\phi$ 为四分量实马约拉纳（Majorana）场，$x^\mu$ 为时空坐标，$\partial_\mu=\partial/\partial x^\mu$，$\mu=0,1,2,3$、$i=1,2,3$，重复指标求和。场满足 $(C^\mu\partial_\mu+m)\phi=0$，其中 $m\ge0$。定义
+$\Gamma^\mu=\ii C^\mu$、$C^5=C^0C^1C^2C^3$、
+$S^{\mu\nu}=\ii[\Gamma^\mu,\Gamma^\nu]/4$。
+\begin{enumerate}
+\item 验证 Clifford 代数，求 $C^5$、六个 $S^{\mu\nu}$ 及其谱。
+\item 求沿 $x^3$ 方向的推动和绕 $x^3$ 轴的转动矩阵。采用
+$\phi'(x')=L\phi(x)$；正快度 $\zeta$ 的坐标推动满足
+$x'^0=x^0\cosh\zeta+x^3\sinh\zeta$、
+$x'^3=x^3\cosh\zeta+x^0\sinh\zeta$，正转角从 $x^1$ 轴转向 $x^2$ 轴。
+\item 证明标准等时反对易关系在时间演化下保持；求一般常数矩阵 $R$ 使
+\[
+\phi_a(t,\mathbf{x})\phi_b(t,\mathbf{y})
+-\sigma\phi_b(t,\mathbf{y})\phi_a(t,\mathbf{x})
+=R_{ab}\delta^3(\mathbf{x}-\mathbf{y})
+\]
+在时间演化下保持，其中 $\sigma=\pm1$。分别讨论 $m\ne0$ 与 $m=0$，并区分代数条件与厄米场量子化条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 先由二阶矩阵计算
+$T^2=-I_2$、$D^2=I_2$、$TD=-DT$。
+代入四阶分块矩阵即得 $A_i^2=I_4$、$A_iA_j=-A_jA_i$（$i\ne j$），
+且各 $A_i$ 均与反对称的 $C^0$ 反对易。
+由于 $C^i=-C^0A_i$，可直接用矩阵乘法验证下面的四个平方及反对易关系。
+四个实矩阵 $C^\mu$ 满足
+$(C^0)^{\mathsf T}=-C^0$、$(C^i)^{\mathsf T}=C^i$，并有
+\[
+(C^0)^2=-I_4,\qquad(C^i)^2=I_4,\qquad
+C^\mu C^\nu+C^\nu C^\mu=0\quad(\mu\ne\nu).
+\]
+令
+\[
+\boxed{\Gamma^\mu:=\ii{}C^\mu,\qquad
+\{\Gamma^\mu,\Gamma^\nu\}=2\eta^{\mu\nu}I_4.}
+\]
+这样 $\Gamma^0$ 的平方为 $+I_4$，$\Gamma^i$ 的平方为 $-I_4$；
+实 Majorana 方程 $(C^\mu\partial_\mu+m)\phi=0$ 等价于
+\[
+\boxed{(\ii\Gamma^\mu\partial_\mu-m)\phi=0.}
+\]
+由 $C^iC^0=-C^0C^i$，
+\[
+(C^0C^i)^{\mathsf T}=(C^i)^{\mathsf T}(C^0)^{\mathsf T}=-C^iC^0=C^0C^i,
+\]
+所以 $C^0C^i$ 为对称矩阵。
+
+取 $C^5=C^0C^1C^2C^3$，矩阵乘法给出
+\[
+\boxed{C^5=\begin{pmatrix}
+0&-1&0&0\\1&0&0&0\\0&0&0&-1\\0&0&1&0
+\end{pmatrix}},\qquad (C^5)^2=-I_4.
+\]
+另有
+$\Gamma^5=\ii\Gamma^0\Gamma^1\Gamma^2\Gamma^3
+=\ii{}C^5$，故 $(\Gamma^5)^2=I_4$。
+
+定义自旋生成元
+\[
+\boxed{S^{\mu\nu}:=\frac{\ii}{4}[\Gamma^\mu,\Gamma^\nu]
+=-\frac{\ii}{4}[C^\mu,C^\nu]
+=-\frac{\ii}{2}C^\mu C^\nu\quad(\mu\ne\nu).}
+\]
+
+\begin{align*}
+S^{10}&=\frac{\ii}{2}\begin{pmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{pmatrix},&
+S^{20}&=\frac{\ii}{2}\begin{pmatrix}0&0&0&1\\0&0&-1&0\\0&-1&0&0\\1&0&0&0\end{pmatrix},\\
+S^{30}&=\frac{\ii}{2}\diag(1,1,-1,-1),&
+S^{23}&=\frac{\ii}{2}\begin{pmatrix}0&0&0&1\\0&0&-1&0\\0&1&0&0\\-1&0&0&0\end{pmatrix},\\
+S^{31}&=\frac{\ii}{2}\begin{pmatrix}0&0&-1&0\\0&0&0&-1\\1&0&0&0\\0&1&0&0\end{pmatrix},&
+S^{12}&=\frac{\ii}{2}\begin{pmatrix}0&1&0&0\\-1&0&0&0\\0&0&0&-1\\0&0&1&0\end{pmatrix}.
+\end{align*}
+从
+\[
+(C^0C^i)^2=- (C^0)^2(C^i)^2=I_4,
+\qquad
+(C^iC^j)^2=-(C^i)^2(C^j)^2=-I_4\quad(i\ne j)
+\]
+及 $S^{\mu\nu}=-\ii C^\mu C^\nu/2$ 得
+\[
+(S^{i0})^2=-\frac{1}{4}I_4,\qquad
+(S^{ij})^2=\frac{1}{4}I_4.
+\]
+各生成元的迹为零，因此 $+\ii/2$ 与 $-\ii/2$（或 $+1/2$ 与 $-1/2$）
+各有两个特征值；$C^5$ 亦由 $(C^5)^2=-I_4$ 与 $\Tr C^5=0$ 确定特征值：
+\[
+\boxed{\begin{gathered}
+\operatorname{spec}(C^5)=\{+\ii,+\ii,-\ii,-\ii\},\\
+\operatorname{spec}(S^{i0})=\{+\ii/2,+\ii/2,-\ii/2,-\ii/2\},\\
+\operatorname{spec}(S^{23})=\operatorname{spec}(S^{31})=\operatorname{spec}(S^{12})
+=\{+1/2,+1/2,-1/2,-1/2\}.
+\end{gathered}}
+\]
+\item 对推动先计算共轭变换。
+由 $\phi'(x')=L\phi(x)$ 及导数的逆坐标变换，方程协变性要求
+$L^{-1}C^\mu L=\Lambda^\mu{}_{\nu}C^\nu$。
+令 $L(\zeta)=\ee^{-\zeta C^0C^3/2}$，使用
+$[C^0C^3,C^0]=2C^3$、$[C^0C^3,C^3]=2C^0$，
+可得
+\[
+L(\zeta)^{-1}C^0L(\zeta)=C^0\cosh\zeta+C^3\sinh\zeta,
+\quad
+L(\zeta)^{-1}C^3L(\zeta)=C^3\cosh\zeta+C^0\sinh\zeta.
+\]
+
+令 $\zeta$ 为沿 $x^3$ 方向的快度。由于
+$(C^0C^3)^2=I_4$、$(C^1C^2)^2=-I_4$，逐项求指数级数得
+\begin{align*}
+\boxed{L_{\mathrm{boost}}(\zeta)}
+&=\ee^{-\zeta C^0C^3/2}
+=\cosh\tfrac{\zeta}{2} I_4-\sinh\tfrac{\zeta}{2} C^0C^3
+=\diag(\ee^{-\zeta/2},\ee^{-\zeta/2},\ee^{\zeta/2},\ee^{\zeta/2}),\\
+\boxed{L_{\mathrm{rot}}(\theta)}
+&=\ee^{-\theta C^1C^2/2}
+=\cos\tfrac{\theta}{2} I_4-\sin\tfrac{\theta}{2} C^1C^2,
+\qquad L_{\mathrm{rot}}(2\pi)=-I_4.
+\end{align*}
+记 $c=\cos(\theta/2)$、$s=\sin(\theta/2)$，旋转矩阵具体为
+\[
+L_{\mathrm{rot}}(\theta)=
+\begin{pmatrix}c&s&0&0\\-s&c&0&0\\0&0&c&-s\\0&0&s&c\end{pmatrix}.
+\]
+它满足 $L_{\mathrm{rot}}^{-1}C^1L_{\mathrm{rot}}=C^1\cos\theta-C^2\sin\theta$、
+$L_{\mathrm{rot}}^{-1}C^2L_{\mathrm{rot}}=C^1\sin\theta+C^2\cos\theta$，与题给坐标正向一致。
+
+\item 由 $(C^0)^{-1}=-C^0$ 将自由场方程整理为
+\[
+\partial_t\phi=A_i\partial_i\phi+M\phi,
+\qquad A_i=C^0C^i=A_i^{\mathsf T},\quad M=mC^0=-M^{\mathsf T}.
+\]
+若 $F_{ab}(x,y)=\{\phi_a(t,\mathbf{x}),\phi_b(t,\mathbf{y})\}$，逐项求导得到
+\[
+\partial_tF_{ab}
+=(A_i)_{ac}\partial_{x_i}F_{cb}+(A_i)_{bc}\partial_{y_i}F_{ac}
++M_{ac}F_{cb}+M_{bc}F_{ac}.
+\]
+对 $F_{ab}=R_{ab}\delta^3(\mathbf{x}-\mathbf{y})$，
+\[
+\begin{aligned}
+\partial_tF
+&=\sum_i(A_iR-RA_i^{\mathsf T})\partial_{x_i}\delta^3
++(MR+RM^{\mathsf T})\delta^3.
+\end{aligned}
+\]
+其中
+$\partial_{y_i}\delta^3(\mathbf{x}-\mathbf{y})
+=-\partial_{x_i}\delta^3(\mathbf{x}-\mathbf{y})$。
+当 $R=I_4$ 时，$A_i-A_i^{\mathsf T}=M+M^{\mathsf T}=0$，因此标准等时反对易关系在时间演化下保持。
+考虑代数关系
+$\phi_a(x)\phi_b(y)-\sigma\phi_b(y)\phi_a(x)=R_{ab}\delta^3(\mathbf{x}-\mathbf{y})$。
+将 $x,a$ 与 $y,b$ 交换后有 $R^{\mathsf T}=-\sigma R$、$\sigma^2=1$（$R\ne0$）。
+零矩阵 $R=0$ 对两种 $\sigma$ 都满足时间保持性；以下分类取 $R\ne0$。
+再次求时间导数，独立比较 $\partial_i\delta^3$ 和 $\delta^3$ 系数：
+\[
+A_iR=RA_i^{\mathsf T}=RA_i,\qquad MR+RM^{\mathsf T}=0.
+\]
+由于 $M^{\mathsf T}=-M$，后一条件恰为 $[M,R]=0$；故 $m\ne0$ 时需要 $[C^0,R]=0$。
+用前述三个对称矩阵 $A_i$ 的二阶分块形式直接解交换子方程。
+将任意复 $4\times4$ 常数矩阵写为 $R=\left(\begin{smallmatrix}X&Y\\Z&W\end{smallmatrix}\right)$。
+由 $[A_3,R]=0$ 先得到 $Y=Z=0$；
+由 $[A_1,R]=0$ 得到 $W=X$；
+再由 $[A_2,R]=0$ 得到 $XT=TX$。
+令 $X=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$，
+直接解四个矩阵元方程可得 $d=a$、$c=-b$，因此
+$X=aI_2+bT$。
+而 $C^5=\diag(-T,-T)$，重命名第二个任意系数后，解空间为
+\[
+\boxed{R=aI_4+bC^5,\qquad a,b\in\mathbb{C}.}
+\]
+再利用 $[C^0,C^5]=2C^0C^5$、$[C^0,I_4]=0$，可知
+$m\ne0$ 时 $b=0$。于是 $R=aI_4$ 为对称矩阵；由 $R^{\mathsf T}=-\sigma R$
+必有 $\sigma=-1$，得到
+\[
+\boxed{m\ne0:\quad R=aI_4\ (a\ne0),\qquad\sigma=-1.}
+\]
+若 $m=0$，质量项条件消失。除 $\sigma=-1,\ R=aI_4$ 外，时间保持性在纯代数意义上还允许
+\[
+\boxed{m=0:\quad \sigma=+1,\quad R=bC^5\ (b\ne0).}
+\]
+这些是所列交换子方程的解，尚需区别于物理量子化的条件。对厄米 Majorana 场，反对易关系的正定性要求 $a>0$，归一化后取 $a=1$；对易关系逐个分量取厄米共轭，要求 $R_{ab}^*=-R_{ab}$，
+所以 $b$ 必须为纯虚数。结合 $R^{\mathsf T}=-R$，此时作为数值矩阵的 $R$ 满足 $R^\dagger=R$。
+即使取这样的非零 $b$，时间保持性本身也不保证正能量与正定 Hilbert 空间中的一致量子化。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{10\baselineskip}\fi
+\begin{question}
+自由厄米四分量马约拉纳场 $\phi(x)$ 满足 $(C^\mu\partial_\mu+m)\phi=0$，$m>0$；$x^\mu$ 为时空坐标，$\partial_\mu=\partial/\partial x^\mu$。
+取实 $4\times4$ 矩阵 $\{C^\mu,C^\nu\}=-2\eta^{\mu\nu}I_4$，其中 $I_4$ 为单位矩阵，$\mu,\nu=0,1,2,3$；空间指标 $i,j,k=1,2,3$，场分量指标 $a,b=1,\ldots,4$，重复指标求和。$\delta$ 为克罗内克符号，$\delta^3$ 为三维狄拉克分布，$\epsilon_{ijk}$ 为 $\epsilon_{123}=1$ 的全反对称符号。另有
+$(C^0)^{\mathsf T}=-C^0$、$(C^i)^{\mathsf T}=C^i$，并定义
+$A_i=C^0C^i$、$S^{\mu\nu}=-\ii[C^\mu,C^\nu]/4$。
+等时关系为 $\{\phi_a(t,\mathbf{x}),\phi_b(t,\mathbf{y})\}
+=\delta_{ab}\delta^3(\mathbf{x}-\mathbf{y})$，场在空间无穷远充分衰减。
+把转动生成元 $M^{ij}$ 写成场的双线性形式，并计算其与
+$J_i=\epsilon_{ijk}M^{jk}/2$、自由哈密顿量 $H$ 及总动量 $P_i$ 的对易关系。
+\begin{solution}
+对有限维费米代数取
+$\{\psi_a,\psi_b\}=\delta_{ab}$，并设 $K=-K^{\mathsf T}$。则
+\[
+\left[\psi_c,\frac{1}{2}\psi_aK_{ab}\psi_b\right]
+=\frac{1}{2}\bigl(\delta_{ca}K_{ab}\psi_b
+-\psi_aK_{ab}\delta_{cb}\bigr)
+=K_{cb}\psi_b.
+\]
+连续场的核与导数情形按分布意义延拓，同一双线性恒等式在积分形式下仍成立。
+
+在同一时间 $t$，令
+\[
+\mathfrak j^{ij}=-\ii(x^i\partial_j-x^j\partial_i)I_4+S^{ij},\qquad
+\boxed{M^{ij}=\frac{1}{2}\int_{\mathbb{R}^3}\dd^3x:\!\phi^{\mathsf T}(t,\mathbf{x})\mathfrak j^{ij}\phi(t,\mathbf{x})\!:}
+\]
+其中正则序仅去除可能的真空常数，导数作用于右侧的场。$\mathfrak j^{ij}$ 是单粒子 Hilbert 空间上的厄米算符，且相对于 Majorana 双线性型是反对称核。将上述费米双线性恒等式用于分布核，并对导数项做一次分部积分（场在空间无穷远充分衰减），逐项得
+\[
+[\phi_a(x),M^{ij}]=(\mathfrak j^{ij}\phi)_a(x)
+=\frac{1}{\ii}(x^i\partial_j-x^j\partial_i)\phi_a(x)+(S^{ij})_{ab}\phi_b(x),
+\]
+定义 $J_i=\frac{1}{2}\epsilon_{ijk}M^{jk}$ 和 $\mathfrak j_i=\frac{1}{2}\epsilon_{ijk}\mathfrak j^{jk}$。空间轨道部分为 $\mathfrak l_i=-\ii\epsilon_{ijk}x_j\partial_k$。
+由乘积求导直接得到
+$[x_a\partial_b,x_c\partial_d]=x_a\delta_{bc}\partial_d-x_c\delta_{da}\partial_b$，
+缩并两个 Levi--Civita 符号便有
+$[\mathfrak l_i,\mathfrak l_j]=\ii\epsilon_{ijk}\mathfrak l_k$。
+自旋部分 $\mathfrak s_1=-\ii C^2C^3/2$，其余两项作循环置换，例如
+\[
+[\mathfrak s_1,\mathfrak s_2]
+=-\tfrac{1}{4}(C^2C^3C^3C^1-C^3C^1C^2C^3)
+=\tfrac{1}{2} C^1C^2=\ii\mathfrak s_3.
+\]
+循环置换给出另外两式；自旋矩阵不依赖 $\mathbf{x}$，所以
+$[\mathfrak l_i,\mathfrak s_j]=0$，从而
+\[
+[\mathfrak j_i,\mathfrak j_j]=\ii\epsilon_{ijk}\mathfrak j_k.
+\]
+对任意此类反对称的一体核 $A,B$，定义 $Q_A=\frac{1}{2}\int:\!\phi^TA\phi\!:$。
+先在有限模式调节器下使用 $[Q_A,\phi]=-A\phi$ 以及
+$[Q_A,\phi^{\mathsf T}]=-\phi^{\mathsf T}A^{\mathsf T}=\phi^{\mathsf T}A$，得到
+\[
+[Q_A,Q_B]
+=\frac{1}{2}\int:\!\phi^{\mathsf T}(AB-BA)\phi\!:
+=Q_{[A,B]}.
+\]
+对这里的自由场整体平移、转动荷，真空与调节器均保持相应对称性，
+正规序常数的交换子为零，空间边界项也由衰减条件消失。因此
+\[
+\boxed{[J_i,J_j]=\ii\epsilon_{ijk}J_k.}
+\]
+自由哈密顿量对应的单粒子算符 $h=-A_j(-\ii\partial_j)+\ii mC^0$，即 $h=\ii A_j\partial_j+\ii mC^0$，且 $P_j$ 对应 $p_j=-\ii\partial_j$。令
+$\mathfrak l_i=-\ii\epsilon_{iab}x_a\partial_b$，
+$\mathfrak s_i=\epsilon_{iab}S^{ab}/2$，则
+\[
+[\mathfrak l_i,p_j]=\ii\epsilon_{ijk}p_k,
+\qquad [\mathfrak s_i,A_j]=\ii\epsilon_{ijk}A_k,
+\qquad [\mathfrak s_i,C^0]=0.
+\]
+第二式可由 $[S^{ab},\Gamma^j]$ 的 Clifford 恒等式直接代入得到。
+由于 $h=-A_jp_j+\ii{}mC^0$，将上式逐项相乘，
+\begin{align*}
+[\mathfrak j_i,h]
+&=-[\mathfrak s_i,A_j]p_j-A_j[\mathfrak l_i,p_j]
++\ii{}m[\mathfrak s_i,C^0]\\
+&=-\ii\epsilon_{ijk}(A_kp_j+A_jp_k)=0,\\
+[\mathfrak j_i,p_j]&=[\mathfrak l_i,p_j]
+=\ii\epsilon_{ijk}p_k.
+\end{align*}
+由一体算符提升至双线性算符，得到
+\[
+\boxed{[J_i,H]=0,\qquad[J_i,P_j]=\ii\epsilon_{ijk}P_k.}
+\]
+最后用 $M^{ij}=\epsilon_{ij\ell}J_\ell$，将结果写成题目要求的形式：
+\[
+\boxed{\begin{aligned}
+[M^{ij},J_k]&=\ii(\delta_{ik}J_j-\delta_{jk}J_i),\\
+[M^{ij},H]&=0,\\
+[M^{ij},P_k]&=\ii(\delta_{ik}P_j-\delta_{jk}P_i).
+\end{aligned}}
+\]
+
+\end{solution}
+\end{question}
+
+\begin{question}
+设四维自由厄米马约拉纳场 $\phi$ 有四个分量，质量为 $m>0$。$x,y$ 为时空点，$\partial_\mu=\partial/\partial x^\mu$，$\mu=0,1,2,3$；空间指标 $i=1,2,3$、场指标 $a,b=1,\ldots,4$，重复指标求和。$I_4$ 为四阶单位矩阵，$\delta_{ab}$ 为克罗内克符号，$\delta^3$ 为三维狄拉克分布。场满足
+$(C^\mu\partial_\mu+m)\phi=0$ 及
+$\{\phi_a(t,\mathbf{x}),\phi_b(t,\mathbf{y})\}
+=\delta_{ab}\delta^3(\mathbf{x}-\mathbf{y})$。
+实矩阵满足 $\{C^\mu,C^\nu\}=-2\eta^{\mu\nu}I_4$，
+$(C^0)^{\mathsf T}=-C^0$、$(C^i)^{\mathsf T}=C^i$；记
+$\Gamma^\mu=\ii C^\mu$、$A_i=C^0C^i$。
+计算真空二点函数 $\mel{0}{\phi_a(x)\phi_b(y)}{0}$、时间序两点函数及其 Fourier 积分。
+\begin{solution}
+记 $t=x^0-y^0$、$\mathbf{r}=\mathbf{x}-\mathbf{y}$。
+设费米模式算符满足
+$\{b_s(\mathbf{p}),b_{s'}^\dagger(\mathbf{q})\}
+=(2\pi)^3\delta_{ss'}\delta^3(\mathbf{p}-\mathbf{q})$，并设
+\[
+\phi(x)=\int\frac{\dd^3p}{(2\pi)^3}\sum_{s=\pm}
+\left[b_s(\mathbf{p})u_s(\mathbf{p})\ee^{-\ii{}p\cdot x}
++b_s^\dagger(\mathbf{p})u_s^*(\mathbf{p})\ee^{+\ii{}p\cdot x}\right],
+\qquad p^0=\omega_p=\sqrt{\mathbf{p}^2+m^2}.
+\]
+题设的单粒子算符满足
+\[
+h(\mathbf{p})=-A_i p_i+\ii{}mC^0,
+\qquad A_i=C^0C^i,
+\qquad h^2=\omega_p^2 I_4,
+\qquad h^\dagger=h.
+\]
+因为 $h^\dagger=h$、$h^2=\omega_p^2I_4$，谱分解仅有 $\pm\omega_p$。先定义
+\[
+P_\pm(\mathbf{p})=\frac{1}{2}\left(I_4\pm\frac{h(\mathbf{p})}{\omega_p}\right).
+\]
+由 $h^2=\omega_p^2I_4$、$h^\dagger=h$ 和 $\Tr h=0$，它们是秩二的正交谱投影。
+归一化 $\sum_su_s(\mathbf{p})u_s^\dagger(\mathbf{p})=P_+(\mathbf{p})$，
+则由 $h(\mathbf{p})^*=-h(-\mathbf{p})$，
+$\sum_su_s^*(\mathbf{p})u_s^{\mathsf T}(\mathbf{p})=P_-(-\mathbf{p})$。
+此归一化确实重现等时反对易关系：将负频率项换元 $\mathbf{p}\mapsto-\mathbf{p}$ 后，
+两个自旋求和相加为 $P_+(\mathbf{p})+P_-(\mathbf{p})=I_4$，空间 Fourier 积分即给 $I_4\delta^3(\mathbf{x}-\mathbf{y})$。
+
+展开两个场，利用 $b_s\ket{0}=0$ 和
+$\mel{0}{b_s(\mathbf{p})b_{s'}^\dagger(\mathbf{q})}{0}
+=(2\pi)^3\delta_{ss'}\delta^3(\mathbf{p}-\mathbf{q})$，得到
+\[
+\boxed{\mel{0}{\phi_a(x)\phi_b(y)}{0}
+=\int\frac{\dd^3p}{(2\pi)^3}
+[P_+(\mathbf{p})]_{ab}\ee^{-\ii\omega_pt
++\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}.}
+\]
+$\langle\phi_b(y)\phi_a(x)\rangle$ 的矩阵顺序经
+$\mathbf{p}\mapsto-\mathbf{p}$ 换元后成为
+$\int \dd^3p\,P_-(\mathbf{p})\ee^{+\ii\omega_pt+\ii\mathbf{p}\cdot\mathbf{r}}/(2\pi)^3$。
+故费米时间排序给出
+\[
+\boxed{S_{\mathrm{F}}(t,\mathbf{r})=
+\int\frac{\dd^3p}{(2\pi)^3}\ee^{\ii\mathbf{p}\cdot\mathbf{r}}
+\left[\theta(t)P_+(\mathbf{p})\ee^{-\ii\omega_pt}
+-\theta(-t)P_-(\mathbf{p})\ee^{\ii\omega_pt}\right].}
+\]
+首先对空间作 Fourier 变换得到 $\mathbf{p}=\mathbf{k}$，
+再用
+\[
+\int_0^\infty \dd{t}\,\ee^{\ii{}at-\epsilon t}
+=\frac{\ii}{a+\ii0},\qquad
+\int_{-\infty}^0\dd{t}\,\ee^{\ii{}bt+\epsilon t}
+=\frac{-\ii}{b-\ii0}
+\]
+分别处理两个时间区间。对时间序函数作 Fourier 变换并乘以 $\ii$，得
+\begin{align*}
+\ii\int \dd^4x\,\ee^{+\ii{}k\cdot x}S_{\mathrm{F}}(x)
+&=-\frac{P_+(\mathbf{k})}{k^0-\omega_k+\ii0}
+-\frac{P_-(\mathbf{k})}{k^0+\omega_k-\ii0}\\
+&=-\frac{k^0(P_++P_-)+\omega_k(P_+-P_-)}{(k^0)^2-\omega_k^2+\ii0}\\
+&=\boxed{-\frac{k^0I_4+h(\mathbf{k})}{k^2-m^2+\ii0}}
+=\boxed{-\frac{(\Gamma^\mu k_\mu+m)\Gamma^0}{k^2-m^2+\ii0}}.
+\end{align*}
+
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $\Psi$ 为质量 $m>0$ 的四维自由狄拉克（Dirac）场，四个分量标为 $a,b=1,\ldots,4$。以 $t$ 为时间、$\mathbf{x},\mathbf{y}$ 为空间位置，场满足
+\[
+\{\Psi_a(t,\mathbf{x}),\Psi_b^\dagger(t,\mathbf{y})\}
+=\delta_{ab}\delta^3(\mathbf{x}-\mathbf{y}),
+\]
+其余等时反对易子为零。$\delta_{ab}$ 为克罗内克符号，$\delta^3$ 为三维狄拉克分布，$I_4$ 为四阶单位矩阵，$\ket{0}$ 为归一化真空。时空指标 $\mu=0,1,2,3$，空间指标 $i=1,2,3$，重复指标求和，$T$ 表示费米时间排序。
+计算 $\mel{0}{\Psi_a(x)\Psi_b(y)}{0}$、$\mel{0}{T\Psi_a(x)\Psi_b^\dagger(y)}{0}$ 与对应的 Fourier 积分。
+\begin{solution}
+以 $s=1,2$ 标记两个独立自旋态，$\mathbf{p},\mathbf{q}$ 为三动量。两类模算符 $b_s,d_s$ 相互独立，满足
+$\{b_s(\mathbf{p}),b_{s'}^\dagger(\mathbf{q})\}
+=\{d_s(\mathbf{p}),d_{s'}^\dagger(\mathbf{q})\}
+=(2\pi)^3\delta_{ss'}\delta^3(\mathbf{p}-\mathbf{q})$，
+其他反对易子为零。选取纯虚的 Dirac 矩阵 $\Gamma^\mu$，满足
+$\{\Gamma^\mu,\Gamma^\nu\}=2\eta^{\mu\nu}I_4$、
+$(\Gamma^0)^\dagger=\Gamma^0$、$(\Gamma^i)^\dagger=-\Gamma^i$。
+令 $C^\mu=-\ii\Gamma^\mu$、$A_i=C^0C^i$、
+$h(\mathbf{p})=\Gamma^0\Gamma^i p_i+m\Gamma^0$
+及 $P_\pm=(I_4\pm h/\omega_p)/2$，其中
+$\omega_p=\sqrt{\mathbf{p}^2+m^2}$。
+Clifford 关系给出 $h^2=(\mathbf{p}^2+m^2)I_4$，厄米性给出 $h^\dagger=h$，
+所以 $(I_4\pm h/\omega_p)/2$ 是正交投影：平方仍为自身，两者乘积为零、和为单位矩阵。
+又 $\Tr h=0$，两个子空间各为二维。
+此时 $h(\mathbf{p})^*=-h(-\mathbf{p})$，负能旋量可用正能旋量的复共轭构造。取归一化使
+$\sum_su_su_s^\dagger=P_+(\mathbf{p})$，
+$\sum_su_s^*u_s^{\mathsf T}=P_-(-\mathbf{p})$，并写
+\[
+\Psi(x)=\int\frac{\dd^3p}{(2\pi)^3}\sum_s
+\bigl[b_s(\mathbf{p})u_s(\mathbf{p})\ee^{-\ii{}p\cdot x}
++d_s^\dagger(\mathbf{p})u_s^*(\mathbf{p})\ee^{+\ii{}p\cdot x}\bigr],
+\quad p^0=\omega_p.
+\]
+由于 $\Psi\Psi$ 的四类算符乘积均无真空收缩（尤其
+$\langle bd^\dagger\rangle=0$），得到
+\[
+\boxed{\mel{0}{\Psi_a(x)\Psi_b(y)}{0}=0.}
+\]
+但 $\Psi\Psi^\dagger$ 中 $bb^\dagger$ 收缩不为零。记
+$t=x^0-y^0$、$\mathbf{r}=\mathbf{x}-\mathbf{y}$，
+利用 $\langle bb^\dagger\rangle=\langle dd^\dagger\rangle=(2\pi)^3\delta$，
+\begin{align*}
+\mel{0}{\Psi_a(x)\Psi_b^\dagger(y)}{0}
+&=\int\frac{\dd^3p}{(2\pi)^3}[P_+(\mathbf{p})]_{ab}
+ \ee^{-\ii\omega_pt+\ii\mathbf{p}\cdot\mathbf{r}},\\
+\mel{0}{\Psi_b^\dagger(y)\Psi_a(x)}{0}
+&=\int\frac{\dd^3p}{(2\pi)^3}[P_-(\mathbf{p})]_{ab}
+ \ee^{\ii\omega_pt+\ii\mathbf{p}\cdot\mathbf{r}}.
+\end{align*}
+这两个收缩分别对应正、负频率部分。时间排序定义为
+\[
+T\Psi_a(x)\Psi_b^\dagger(y)
+=\theta(t)\Psi_a(x)\Psi_b^\dagger(y)
+-\theta(-t)\Psi_b^\dagger(y)\Psi_a(x).
+\]
+
+交换费米算符引入负号，故
+\[
+\boxed{\langle T\Psi_a(x)\Psi_b^\dagger(y)\rangle
+=\int\frac{\dd^3p}{(2\pi)^3}\ee^{\ii\mathbf{p}\cdot\mathbf{r}}
+\left[\theta(t)P_+(\mathbf{p})\ee^{-\ii\omega_pt}
+-\theta(-t)P_-(\mathbf{p})\ee^{\ii\omega_pt}\right]_{ab}.}
+\]
+先作空间积分，再对时间作带收敛因子的积分：
+\[
+\int_0^\infty \dd{t}\,\ee^{\ii(k^0-\omega)t-\epsilon t}
+=\frac{\ii}{k^0-\omega+\ii0},\qquad
+\int_{-\infty}^0\dd{t}\,\ee^{\ii(k^0+\omega)t+\epsilon t}
+=\frac{-\ii}{k^0+\omega-\ii0}.
+\]
+乘以 $\ii$ 得到
+\begin{align*}
+\ii\int \dd^4x\,\ee^{+\ii{}k\cdot x}
+\langle T\Psi_a(x)\Psi_b^\dagger(0)\rangle
+&=-\left[\frac{P_+(\mathbf{k})}{k^0-\omega_k+\ii0}
++\frac{P_-(\mathbf{k})}{k^0+\omega_k-\ii0}\right]_{ab}\\
+&=\boxed{\left[-\frac{k^0I_4+h(\mathbf{k})}{k^2-m^2+\ii0}\right]_{ab}}.
+\end{align*}
+这里 $h(\mathbf{k})=-\mathbf{A}\cdot\mathbf{k}+\ii{}mC^0$，且
+$k^2=(k^0)^2-|\mathbf{k}|^2$。等价地，若 $\Gamma^\mu k_\mu=k^0\Gamma^0-\sum_i k^i\Gamma^i$，
+\[
+-\frac{k^0I_4+h(\mathbf{k})}{k^2-m^2+\ii0}
+=-\frac{(\Gamma^\mu k_\mu+m)\Gamma^0}{k^2-m^2+\ii0}.
+\]
+
+\end{solution}
+\end{question}

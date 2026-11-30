@@ -1,337 +1,182 @@
 \heading{理论物理基础（II）-wf-26春-期中}
 
-\begin{question}[25 分]
-一个经典理想气体的内能为 $U=Nc_VT$，物态方程为 $pV=Nk_BT$，这里 $U,N,T,p,V$ 分别为内能、粒子数、温度、压强、体积，且定容比热 $c_V$ 为正的常量。考虑一个可逆多方过程，过程中 $pV^n=\text{常量}$，``多方指数'' $n$ 为无量纲常数。用下标 $i$ 与 $f$ 分别标记初态与末态的物理量。下面问题的结果都应该用初态温度 $T_i$、初态体积 $V_i$、$N$ 和前面给出的常量表示。
+\begin{question}
+一个经典理想气体的内能为 $U=Nc_VT$，物态方程为 $pV=N\kB T$，设 $N,T_i,V_i>0$。每粒子定容热容 $c_V>0$ 为常量。考虑一个可逆多方过程，过程中 $pV^n=\text{常量}$，多方指数 $n$ 为无量纲常数。用下标 $i$ 与 $f$ 分别标记初态与末态的物理量。
 \begin{enumerate}
     \item 如末态体积为初态的二倍，$V_f=2V_i$，计算过程中外界对气体做的功 $W$。
     \item 按上一问中条件，计算过程中气体的吸热 $Q$。
     \item 按上一问中条件，计算过程中气体的熵的变化量 $\Delta S\equiv S_f-S_i$。
 \end{enumerate}
 \begin{solution}
-在可逆准静态过程中，气体压强始终满足
+由 $pV^n=p_iV_i^n$ 和 $p_iV_i=N\kB T_i$，
 \[
-    pV^n=p_iV_i^n,
-    \qquad
-    p_iV_i=Nk_BT_i.
+p(V)=N\kB T_iV_i^{n-1}V^{-n},\qquad T_f/T_i=2^{1-n}.
 \]
-因此沿过程有
-\[
-    p(V)=p_i\left(\frac{V_i}{V}\right)^n
-    =Nk_BT_iV_i^{n-1}V^{-n}.
-\]
-又因为题目采用外界对气体做功的符号约定，对可逆体积功有
-\[
-    \delta W=-p\dd{V},
-    \qquad
-    \dd{U}=\delta Q+\delta W.
-\]
+取外界对气体做功为正，第一律为 $\Delta U=Q+W$。
 \begin{enumerate}
-    \item 当 $n\ne 1$ 时，
-    \[
-        W=-\int_{V_i}^{V_f}p\dd{V}
-        =-Nk_BT_iV_i^{n-1}\int_{V_i}^{2V_i}V^{-n}\dd{V}.
-    \]
-    计算积分得
-    \[
-        W
-        =-Nk_BT_iV_i^{n-1}\left.\frac{V^{1-n}}{1-n}\right|_{V_i}^{2V_i}
-        =Nk_BT_i\frac{2^{1-n}-1}{n-1}.
-    \]
-    因此
-    \[
-        \boxed{W=Nk_BT_i\frac{2^{1-n}-1}{n-1}\quad(n\ne 1).}
-    \]
-    当 $n=1$ 时，过程为等温过程，取极限可得
-    \[
-        \boxed{W=-Nk_BT_i\ln 2.}
-    \]
-
-    \item 由多方关系和物态方程，
-    \[
-        \frac{T_f}{T_i}
-        =\frac{p_fV_f}{p_iV_i}
-        =\frac{p_iV_i^nV_f^{1-n}}{p_iV_i}
-        =\left(\frac{V_f}{V_i}\right)^{1-n}
-        =2^{1-n}.
-    \]
-    所以内能变化为
-    \[
-        \Delta U=Nc_V(T_f-T_i)=Nc_VT_i(2^{1-n}-1).
-    \]
-    第一律给出
-    \[
-        Q=\Delta U-W.
-    \]
-    代入上一问的 $W$，得
-    \[
-        Q=Nc_VT_i(2^{1-n}-1)-Nk_BT_i\frac{2^{1-n}-1}{n-1}.
-    \]
-    即
-    \[
-        \boxed{Q=NT_i(2^{1-n}-1)\left(c_V-\frac{k_B}{n-1}\right)\quad(n\ne 1).}
-    \]
-    当 $n=1$ 时，$\Delta U=0$，故
-    \[
-        \boxed{Q=Nk_BT_i\ln 2.}
-    \]
-
-    \item 对粒子数 $N$ 不变的经典理想气体，由热力学基本关系
-    \[
-        T\dd{S}=\dd{U}+p\dd{V}
-    \]
-    得
-    \[
-        \dd{S}=Nc_V\frac{\dd{T}}{T}+Nk_B\frac{\dd{V}}{V}.
-    \]
-    因此熵变只与初末态有关：
-    \[
-        \Delta S=Nc_V\ln\frac{T_f}{T_i}+Nk_B\ln\frac{V_f}{V_i}.
-    \]
-    代入 $T_f/T_i=2^{1-n}$ 和 $V_f/V_i=2$，得到
-    \[
-        \Delta S=Nc_V(1-n)\ln2+Nk_B\ln2.
-    \]
-    因此
-    \[
-        \boxed{\Delta S=N\bigl[(1-n)c_V+k_B\bigr]\ln2.}
-    \]
+\item 对 $n\ne1$，
+\[
+W=-N\kB T_iV_i^{n-1}\int_{V_i}^{2V_i}V^{-n}\dd V
+=-N\kB T_iV_i^{n-1}\left[\frac{V^{1-n}}{1-n}\right]_{V_i}^{2V_i}.
+\]
+当 $n=1$ 时，积分为 $-N\kB T_i\int_{V_i}^{2V_i}\dd V/V$。故
+\[
+\boxed{W=\begin{cases}
+N\kB T_i(2^{1-n}-1)/(n-1),&n\ne1,\\
+-N\kB T_i\ln2,&n=1.
+\end{cases}}
+\]
+\item 由 $\Delta U=Nc_VT_i(2^{1-n}-1)$ 和 $Q=\Delta U-W$，
+\[
+\boxed{Q=\begin{cases}
+NT_i(2^{1-n}-1)\left(c_V-\dfrac{\kB}{n-1}\right),&n\ne1,\\
+N\kB T_i\ln2,&n=1.
+\end{cases}}
+\]
+\item 由 $T\dd S=\dd U+p\dd V$，
+\[
+\Delta S=Nc_V\int_{T_i}^{T_f}\frac{\dd T}{T}
++N\kB\int_{V_i}^{2V_i}\frac{\dd V}{V}
+=Nc_V\ln\frac{T_f}{T_i}+N\kB\ln2.
+\]
+代入温度比，得到
+\[
+\boxed{\Delta S=N[(1-n)c_V+\kB]\ln2.}
+\]
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[25 分]
-考虑粒子数为 $N$ 的单原子经典理想气体，平衡时内能为 $\frac{3}{2}Nk_BT$，物态方程为 $pV=Nk_BT$。将气体密封在正四棱柱形状的绝热容器内，容器的三边长分别为 $L,L,H$。气体中每个原子的质量为 $m$，处于重力加速度为 $g$ 的均匀重力场内，设气体形成的局域平衡态的温度始终均匀。
+\ifShowSolutions\Needspace{25\baselineskip}\fi
+\begin{question}
+取 $z$ 为从当前底面竖直向上的坐标，并假定各处满足经典条件 $n(z)\lambda^3\ll1$，其中 $\lambda=h/\sqrt{2\pi m\kB T}$。
+考虑粒子数为 $N$ 的单原子经典理想气体，热运动内能为 $U_{\mathrm{kin}}=\frac{3}{2}N\kB T$，局域压强与数密度满足 $p(z)=n(z)\kB T$。将气体密封在正四棱柱形状的绝热容器内，容器的三边长分别为 $L,L,H$，$L,H>0$。气体中每个原子的质量为 $m>0$，初温 $T>0$，取经典连续态及大粒子数近似，处于重力加速度为 $g>0$ 的均匀重力场内，设气体形成的局域平衡态的温度始终均匀。
 \begin{enumerate}
-    \item 初始时，容器的 $H$ 边沿着竖直方向，容器的底面为重力势能零点，气体的温度为 $T$。计算气体的总内能 $U$。注意这里的内能包括重力势能。
-    \item 按上一问中条件，计算气体的总熵 $S$。结果可以含有一个未知常量与 $N$ 的乘积。
-    \item 将容器缓慢地放倒，使一个 $L$ 边沿着竖直方向。列出气体末态温度 $T'$ 满足的方程并说明理由。
+    \item 初始时，容器的 $H$ 边沿着竖直方向，容器的底面为重力势能零点，气体的温度为 $T$。计算包含重力势能的总能量 $U$。
+    \item 按上一问中条件，计算气体的总熵 $S$。
+    \item 将容器可逆绝热地缓慢放倒，使一个 $L$ 边沿着竖直方向。列出气体末态温度 $T'$ 满足的方程并说明理由。
 \end{enumerate}
 \begin{solution}
-设竖直坐标为 $h$，底面处 $h=0$，单个原子的重力势能为 $mgh$。令
-\[
-    y_a(T)=\frac{mga}{k_BT},
-    \qquad
-    \lambda_T=\frac{h}{\sqrt{2\pi mk_BT}},
-\]
-其中 $a$ 表示容器沿竖直方向的高度，$\lambda_T$ 是热德布罗意波长。
+定义 $a=mg/(\kB T)$、$y=aH$ 及
+$\lambda_T=\sqrt{2\pi\hbar^2/(m\kB T)}$。
 \begin{enumerate}
-    \item 初态竖直高度为 $H$，水平截面积为 $L^2$。局域平衡下数密度满足 Boltzmann 分布：
-    \[
-        n(h)=n_0\exp\left(-\frac{mgh}{k_BT}\right).
-    \]
-    由归一化条件
-    \[
-        N=L^2\int_0^H n_0\exp\left(-\frac{mgh}{k_BT}\right)\dd{h}
-    \]
-    得
-    \[
-        n_0=\frac{Nmg}{L^2k_BT}\frac{1}{1-\exp[-mgH/(k_BT)]}.
-    \]
-    总能量由平动内能和重力势能两部分组成：
-    \[
-        U=\int_0^HL^2n(h)\left(\frac{3}{2}k_BT+mgh\right)\dd{h}.
-    \]
-    第一部分直接给出 $\frac{3}{2}Nk_BT$。第二部分需要计算平均高度：
-    \[
-        \langle h\rangle
-        =\frac{\int_0^Hh\exp[-mgh/(k_BT)]\dd{h}}{\int_0^H\exp[-mgh/(k_BT)]\dd{h}}
-        =\frac{k_BT}{mg}-\frac{H}{\exp[mgH/(k_BT)]-1}.
-    \]
-    所以重力势能为
-    \[
-        Nmg\langle h\rangle
-        =Nk_BT-\frac{NmgH}{\exp[mgH/(k_BT)]-1}.
-    \]
-    因此总内能为
-    \[
-        \boxed{U=\frac{5}{2}Nk_BT-\frac{NmgH}{\exp[mgH/(k_BT)]-1}.}
-    \]
-
-    \item 用经典正则系综可以直接得到包含相空间体积常数的熵。初态的单粒子配分函数为
-    \[
-        Z_1(T,H)=\frac{1}{h^3}\int_{0}^{H}L^2\dd{h}\int \dd[3]{p}\,
-        \exp\left[-\frac{p^2/(2m)+mgh}{k_BT}\right].
-    \]
-    动量积分给出 $\lambda_T^{-3}$，故
-    \[
-        Z_1(T,H)=\frac{L^2}{\lambda_T^3}\frac{k_BT}{mg}
-        \left(1-\exp\left[-\frac{mgH}{k_BT}\right]\right).
-    \]
-    对非定域经典粒子，$Z_N=Z_1^N/N!$。由
-    \[
-        S=k_B(\ln Z_N+\beta U),
-        \qquad \beta=\frac{1}{k_BT},
-    \]
-    并用 Stirling 公式 $\ln N!\simeq N\ln N-N$，得到
-    \[
-        S=Nk_B\left[\ln\frac{Z_1}{N}+1\right]+\frac{U}{T}.
-    \]
-    代入上一问的 $U$，可得
-    \[
-        \boxed{
-        S=Nk_B\left\{
-        \ln\left[\frac{L^2k_BT}{Nmg\lambda_T^3}
-        \left(1-\exp\left[-\frac{mgH}{k_BT}\right]\right)\right]
-        +\frac{7}{2}-\frac{mgH/(k_BT)}{\exp[mgH/(k_BT)]-1}
-        \right\}.}
-    \]
-    如果不写出相空间常数，也可以把与参考温度和相空间单位有关的部分并入 $N$ 倍常量中；依赖于 $T,H,L,N,m,g$ 的部分与上式一致。
-
-    \item 缓慢放倒且容器绝热，若过程保持准静态，则过程可逆且无热交换，因此气体熵保持不变。需要注意，转动容器时外力可通过改变气体在重力场中的分布对系统做功，所以不能把总内能当成守恒量使用。
-
-    对竖直高度为 $a$、水平截面积为 $A$ 的同一类容器，有
-    \[
-        Z_1(T,a,A)=\frac{A}{\lambda_T^3}\frac{k_BT}{mg}
-        \left(1-\exp\left[-\frac{mga}{k_BT}\right]\right),
-    \]
-    从而
-    \[
-        S(T,a,A)=Nk_B\left\{
-        \ln\left[\frac{Ak_BT}{Nmg\lambda_T^3}
-        \left(1-\exp\left[-\frac{mga}{k_BT}\right]\right)\right]
-        +\frac{7}{2}-\frac{mga/(k_BT)}{\exp[mga/(k_BT)]-1}
-        \right\}.
-    \]
-    初态为 $a=H,A=L^2,T$；末态为 $a=L,A=LH,T'$。因此 $T'$ 满足
-    \[
-    \boxed{
-    \begin{aligned}
-    &\ln\left[\frac{L^2k_BT}{Nmg\lambda_T^3}
-    \left(1-\exp\left[-\frac{mgH}{k_BT}\right]\right)\right]
-    -\frac{mgH/(k_BT)}{\exp[mgH/(k_BT)]-1} \\
-    &\quad =
-    \ln\left[\frac{LHk_BT'}{Nmg\lambda_{T'}^3}
-    \left(1-\exp\left[-\frac{mgL}{k_BT'}\right]\right)\right]
-    -\frac{mgL/(k_BT')}{\exp[mgL/(k_BT')]-1}.
-    \end{aligned}}
-    \]
-    这就是末态温度的隐式方程。
+\item 局域力学平衡给出 $\dd p/\dd z=-mgn$。结合 $p=n\kB T$ 与均匀温度，
+得 $\dd n/\dd z=-an$，所以 $n(z)=n_0\ee^{-az}$。再由粒子数归一化，
+\[
+n_0=\frac{Na}{L^2(1-\ee^{-aH})},\qquad
+\langle z\rangle=\frac{[-(z/a+1/a^2)\ee^{-az}]_0^H}{(1-\ee^{-aH})/a}
+=\frac{1}{a}-\frac{H}{\ee^{aH}-1}.
+\]
+所以包含重力势能的总内能为
+\[
+\boxed{U=\frac{3}{2}N\kB T+Nmg\langle z\rangle
+=N\kB T\left(\frac{5}{2}-\frac{y}{\ee^y-1}\right).}
+\]
+\item 单粒子配分函数和经典全同粒子配分函数为
+\[
+Z_1=\frac{L^2}{\lambda_T^3}\int_0^H\ee^{-az}\dd z
+=\frac{L^2}{a\lambda_T^3}(1-\ee^{-y}),\qquad Z_N=Z_1^N/N!.
+\]
+在热力学极限下，$\ln N!\simeq N\ln N-N$。由
+$S=\kB\ln Z_N+U/T$，得
+\[
+\boxed{S=N\kB\left[\ln\frac{L^2(1-\ee^{-y})}{Na\lambda_T^3}
++\frac{7}{2}-\frac{y}{\ee^y-1}\right].}
+\]
+相空间常数的另一选择只改变一个与 $N$ 成正比的常量。
+\item 缓慢绝热放倒使过程可逆，故 $S_f=S_i$；转动时外力可做功，不能令 $U_f=U_i$。
+记 $y'=mgL/(\kB T')$。末态截面积为 $LH$，且
+$(a\lambda_T^3)^{-1}\propto T^{5/2}$，因此
+\[
+\boxed{\frac{5}{2}\ln\frac{T'}{T}+
+\ln\frac{H(1-\ee^{-y'})}{L(1-\ee^{-y})}
+-\frac{y'}{\ee^{y'}-1}+\frac{y}{\ee^y-1}=0,\qquad T'>0.}
+\]
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[25 分]
-考虑三维空间中粒子数为 $N$ 的非相对论无自旋玻色子理想气体，即近独立自由粒子体系。该玻色子的能量--动量关系为 $\varepsilon_{\mathbf p}=\mathbf p^2/(2m)$。初始时，该气体在体积为 $V$ 的绝热容器内处于平衡，且有 $N_0=N/2$ 的粒子凝聚为 Bose--Einstein 凝聚体。下面的结果都应仅用题干中给出的量和物理常量表示。
+\ifShowSolutions\Needspace{20\baselineskip}\fi
+\begin{question}
+考虑 $m,V>0$，三维空间中粒子数为 $N$ 的非相对论无自旋理想玻色气体，能量--动量关系为 $\varepsilon_{\mathbf{p}}=\mathbf{p}^2/(2m)$。忽略有限尺寸修正，采用热力学极限；允许任意微弱而足以实现再平衡的碰撞，其平衡能谱和物态方程仍按理想气体处理。初始时，该气体在体积为 $V$ 的绝热容器内处于平衡，且有 $N_0=N/2$ 的粒子凝聚为玻色—爱因斯坦凝聚体。
 \begin{enumerate}
-    \item 求出该玻色气体初始时的温度 $T$。注意这不是粒子数为 $N$ 的临界温度。
+    \item 求出该玻色气体初始时的温度 $T$。
     \item 求出该玻色气体初始时的压强 $p$ 和熵 $S$。
-    \item 突然将容器体积扩大为 $V'=2V$，让该玻色气体做自由膨胀。计算重新达到平衡后 Bose--Einstein 凝聚体的粒子数 $N_0'$。
+    \item 突然将容器体积扩大为 $V'=2V$，让该玻色气体做自由膨胀。计算重新达到平衡后玻色—爱因斯坦凝聚体的粒子数 $N_0'$。
 \end{enumerate}
 \begin{solution}
-三维非相对论理想玻色气体在凝聚相中有 $\mu=0$，非凝聚粒子数和内能分别为
+下文使用 $\Gamma(s)=\int_0^\infty y^{s-1}\ee^{-y}\dd y$（$s>0$）和 $\zeta(s)=\sum_{j=1}^\infty j^{-s}$（$s>1$），积分变量 $y$ 无量纲。
+凝聚相中取基态能量为零，热力学极限给出 $\mu=0$。每个动量态的平均占据为
+$n_{\mathbf{p}}=[\exp(\beta p^2/2m)-1]^{-1}$，$\beta=1/(\kB T)$。
+球壳态数为 $4\pi Vp^2\dd p/h^3$。令 $x=\beta p^2/(2m)$，所需积分可由
 \[
-    N_{\rm ex}=\frac{V}{\lambda_T^3}\zeta\left(\frac{3}{2}\right),
+\int_0^\infty\frac{x^{s-1}}{\ee^x-1}\dd x
+=\sum_{\ell=1}^\infty\int_0^\infty x^{s-1}\ee^{-\ell x}\dd x
+=\Gamma(s)\sum_{\ell=1}^\infty\ell^{-s}
+=\Gamma(s)\zeta(s),\quad s>1
+\]
+求出，其中各项非负，逐项积分成立。分别取 $s=3/2,5/2$，非凝聚粒子数和内能为
+\[
+    N_{\mathrm{ex}}=\frac{V}{\lambda_T^3}\zeta\left(\frac{3}{2}\right),
     \qquad
-    U=\frac{3}{2}k_BT\frac{V}{\lambda_T^3}\zeta\left(\frac{5}{2}\right),
+    U=\frac{3}{2}\kB T\frac{V}{\lambda_T^3}\zeta\left(\frac{5}{2}\right),
 \]
 其中
 \[
-    \lambda_T=\frac{h}{\sqrt{2\pi mk_BT}}.
+    \lambda_T=\frac{h}{\sqrt{2\pi m\kB T}}.
 \]
 \begin{enumerate}
-    \item 初态有 $N_0=N/2$，所以非凝聚粒子数为
+    \item 由 $N_{\mathrm{ex}}=N/2$，
     \[
-        N_{\rm ex}=N-N_0=\frac{N}{2}.
-    \]
-    因此
-    \[
-        \frac{N}{2}=\frac{V}{\lambda_T^3}\zeta\left(\frac{3}{2}\right).
-    \]
-    由 $\lambda_T=h/\sqrt{2\pi mk_BT}$ 解得
-    \[
-        \boxed{T=\frac{h^2}{2\pi mk_B}
+        \frac{N}{2}=\frac{V}{\lambda_T^3}\zeta(3/2),\qquad
+        \boxed{T=\frac{h^2}{2\pi m\kB}
         \left[\frac{N}{2V\zeta(3/2)}\right]^{2/3}.}
     \]
 
-    \item 初态内能为
+    \item 等方动量分布给出
     \[
-        U=\frac{3}{2}k_BT\frac{V}{\lambda_T^3}\zeta\left(\frac{5}{2}\right)
-        =\frac{3}{2}k_BT\frac{N}{2}\frac{\zeta(5/2)}{\zeta(3/2)}.
+        p=\frac{1}{V}\sum_{\mathbf{p}}\frac{p_x^2}{m}n_{\mathbf{p}}
+        =\frac{1}{3V}\sum_{\mathbf{p}}\frac{\mathbf{p}^2}{m}n_{\mathbf{p}}
+        =\frac{2U}{3V}.
     \]
-    即
+    代入 $N_{\mathrm{ex}}=N/2$ 及上问温度，
     \[
-        U=\frac{3}{4}Nk_BT\frac{\zeta(5/2)}{\zeta(3/2)}.
-    \]
-    非相对论自由气体满足
-    \[
-        pV=\frac{2}{3}U,
-    \]
-    所以
-    \[
-        p=\frac{Nk_BT}{2V}\frac{\zeta(5/2)}{\zeta(3/2)}.
-    \]
-    再代入上一问的温度，得到
-    \[
-        \boxed{
-        p=\frac{h^2}{2\pi m}
+        \boxed{p=\frac{h^2}{2\pi m}
         \left(\frac{N}{2V}\right)^{5/3}
         \frac{\zeta(5/2)}{\zeta(3/2)^{5/3}}.}
     \]
-    熵可由热力学关系
+    由 $\mu=0$ 和欧拉关系，
     \[
-        S=\frac{U+pV-\mu N}{T}
-    \]
-    求得。凝聚相中 $\mu=0$，且 $pV=2U/3$，故
-    \[
-        S=\frac{5U}{3T}
-        =\frac{5}{2}k_B\frac{V}{\lambda_T^3}\zeta\left(\frac{5}{2}\right)
-        =\frac{5}{2}k_B\frac{N}{2}\frac{\zeta(5/2)}{\zeta(3/2)}.
-    \]
-    因此
-    \[
-        \boxed{S=\frac{5}{4}Nk_B\frac{\zeta(5/2)}{\zeta(3/2)}.}
+        S=\frac{U+pV-\mu N}{T}=\frac{5U}{3T},\qquad
+        \boxed{S=\frac{5}{4}N\kB\frac{\zeta(5/2)}{\zeta(3/2)}.}
     \]
 
-    \item 自由膨胀过程中容器绝热，外界不做体积功，理想气体内部也没有相互作用能，因此总粒子数和内能守恒。设末态仍有凝聚体，末态体积为 $2V$，温度为 $T'$。由内能守恒，
+    \item 自由膨胀中 $N,U$ 守恒。设末态仍有凝聚体，利用 $U\propto VT^{5/2}$，
     \[
-        \frac{3}{2}k_BT\frac{V}{\lambda_T^3}\zeta\left(\frac{5}{2}\right)
-        =\frac{3}{2}k_BT'\frac{2V}{\lambda_{T'}^3}\zeta\left(\frac{5}{2}\right).
+        VT^{5/2}=2V(T')^{5/2},\qquad T'=T\,2^{-2/5}.
     \]
-    由于 $\lambda_T^{-3}\propto T^{3/2}$，上式等价于
+    于是
     \[
-        VT^{5/2}=2V(T')^{5/2},
+        N'_{\mathrm{ex}}=2N_{\mathrm{ex}}\left(\frac{T'}{T}\right)^{3/2}
+        =N2^{-3/5},\qquad
+        \boxed{N_0'=N\left(1-2^{-3/5}\right).}
     \]
-    从而
-    \[
-        T'=T\,2^{-2/5}.
-    \]
-    末态非凝聚粒子数为
-    \[
-        N'_{\rm ex}=\frac{2V}{\lambda_{T'}^3}\zeta\left(\frac{3}{2}\right)
-        =2\frac{V}{\lambda_T^3}\left(\frac{T'}{T}\right)^{3/2}\zeta\left(\frac{3}{2}\right).
-    \]
-    利用初态 $V\lambda_T^{-3}\zeta(3/2)=N/2$，得到
-    \[
-        N'_{\rm ex}=2\cdot\frac{N}{2}\cdot\left(2^{-2/5}\right)^{3/2}
-        =N2^{-3/5}.
-    \]
-    因此
-    \[
-        \boxed{N_0'=N-N'_{\rm ex}=N\left(1-2^{-3/5}\right).}
-    \]
-    该结果为正，所以末态确实仍处于凝聚相，自洽。
+    因 $N_0'>0$，凝聚相假设自洽。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[25 分]
-考虑 $N$ 个 $N\gg 1$ 全同的定域近独立粒子。每个粒子有三个状态，分别标记为 $k=1,0,-1$。单粒子状态 $k$ 的能量为 $\varepsilon_k=D(1-k^2)$，``磁矩''为 $m_k=\gamma k$，其中 $D,\gamma$ 均为正的常量。
+\begin{question}
+考虑 $N\gg1$ 个占据不同固定格点的同种近独立粒子，格点标签可区分。每个粒子有三个状态，分别标记为 $k=1,0,-1$。单粒子状态 $k$ 的能量为 $\varepsilon_k=D(1-k^2)$，磁矩为 $m_k=\gamma k$，其中 $D>0$ 为能量，$\gamma>0$ 为磁矩，单位分别为 $\mathrm{J}$、$\mathrm{J/T}$；$B$ 表示沿固定轴的有符号磁感应强度。
 \begin{enumerate}
-    \item 考虑总能量为 $E=\sum_{i=1}^N\varepsilon_{k_i}$、``总磁矩''为 $M=\sum_{i=1}^Nm_{k_i}$ 的平衡态孤立系统。求热力学极限下的``比熵'' $S(E,M)/N$。
+    \item 考虑总能量为 $E=\sum_{i=1}^N\varepsilon_{k_i}$、总磁矩为 $M=\sum_{i=1}^Nm_{k_i}$ 的平衡态孤立系统。求热力学极限下的每粒子熵 $S(E,M)/N$。
     \item 这个系统的热力学基本关系为
     \[
         \dd{S}=\frac{\dd{U}}{T}-\frac{B}{T}\dd{M},
     \]
-    其中 $T$ 为温度，$B$ 为``外磁场''。求出``比内能'' $u(T,B)=U(T,B)/N$ 及``比磁矩'' $m(T,B)=M(T,B)/N$ 作为 $T$ 和 $B$ 的函数。
-    \item 考虑``绝热去磁''过程，缓慢绝热地改变外磁场 $B$，计算温度的变化率 $(\partial T/\partial B)_S$。为简化计算，可以定义
-    \[
-        q=\frac{D}{k_BT},
-        \qquad
-        x=\frac{\gamma B}{k_BT}=\frac{q\gamma B}{D}.
-    \]
-\end{enumerate}
+    其中 $T>0$ 为温度，$B$ 为外磁场，$U$ 不包含外场耦合 $-BM$。求出每粒子内能 $u(T,B)=U(T,B)/N$ 及每粒子磁矩 $m(T,B)=M(T,B)/N$ 作为 $T$ 和 $B$ 的函数。
+    \item 考虑可逆绝热去磁过程，缓慢绝热地改变外磁场 $B$，计算温度的变化率 $(\partial T/\partial B)_S$。\end{enumerate}
 \begin{solution}
-状态 $k=0$ 的能量为 $D$、磁矩为 $0$；状态 $k=1$ 和 $k=-1$ 的能量为 $0$、磁矩分别为 $\gamma$ 和 $-\gamma$。
 \begin{enumerate}
     \item 设 $n_1,n_0,n_{-1}$ 分别为处于 $k=1,0,-1$ 的粒子数，则
     \[
@@ -340,14 +185,6 @@
         Dn_0=E,
         \qquad
         \gamma(n_1-n_{-1})=M.
-    \]
-    解得
-    \[
-        n_0=\frac{E}{D},
-        \qquad
-        n_1=\frac{1}{2}\left(N-\frac{E}{D}+\frac{M}{\gamma}\right),
-        \qquad
-        n_{-1}=\frac{1}{2}\left(N-\frac{E}{D}-\frac{M}{\gamma}\right).
     \]
     在给定 $E,M$ 的条件下，微观态数为
     \[
@@ -367,23 +204,12 @@
         \qquad
         p_{-1}=\frac{1}{2}\left(1-\frac{e}{D}-\frac{m}{\gamma}\right).
     \]
-    用 Stirling 公式 $\ln n!\simeq n\ln n-n$，有
+    用斯特林公式得到
     \[
-        \frac{S(E,M)}{N}=\frac{k_B\ln\Omega}{N}
-        =-k_B\left(p_1\ln p_1+p_0\ln p_0+p_{-1}\ln p_{-1}\right).
+    \boxed{\frac{S(E,M)}{N}=-\kB\sum_{k=-1}^{1}p_k\ln p_k,\qquad
+    0\le e\le D,\quad |m|\le\gamma(1-e/D).}
     \]
-    因此
-    \[
-        \boxed{
-        \frac{S(E,M)}{N}=-k_B\left[
-        \frac{e}{D}\ln\frac{e}{D}
-        +\frac{1}{2}\left(1-\frac{e}{D}+\frac{m}{\gamma}\right)
-        \ln\frac{1-\frac{e}{D}+\frac{m}{\gamma}}{2}
-        +\frac{1}{2}\left(1-\frac{e}{D}-\frac{m}{\gamma}\right)
-        \ln\frac{1-\frac{e}{D}-\frac{m}{\gamma}}{2}
-        \right],}
-    \]
-    其中 $e=E/N$、$m=M/N$。该式的适用区域由 $p_0,p_1,p_{-1}\ge 0$ 决定。
+    边界处采用连续约定 $0\ln0=0$。
 
     \item 外场 $B$ 下，态 $k$ 的有效能量为
     \[
@@ -391,25 +217,25 @@
     \]
     因此单粒子配分函数为
     \[
-        Z_1(T,B)=\sum_{k=-1}^{1}\exp\left[-\frac{\varepsilon_k-Bm_k}{k_BT}\right]
-        =\exp\left(-\frac{D}{k_BT}\right)+2\cosh\left(\frac{\gamma B}{k_BT}\right).
+        Z_1(T,B)=\sum_{k=-1}^{1}\exp\left[-\frac{\varepsilon_k-Bm_k}{\kB T}\right]
+        =\exp\left(-\frac{D}{\kB T}\right)+2\cosh\left(\frac{\gamma B}{\kB T}\right).
     \]
     三个单粒子状态的概率分别为
     \[
-        P_0=\frac{\exp[-D/(k_BT)]}{Z_1},
+        P_0=\frac{\exp[-D/(\kB T)]}{Z_1},
         \qquad
-        P_1=\frac{\exp[\gamma B/(k_BT)]}{Z_1},
+        P_1=\frac{\exp[\gamma B/(\kB T)]}{Z_1},
         \qquad
-        P_{-1}=\frac{\exp[-\gamma B/(k_BT)]}{Z_1}.
+        P_{-1}=\frac{\exp[-\gamma B/(\kB T)]}{Z_1}.
     \]
-    这里要求的内能 $U$ 是未扣除 $BM$ 的系统内能，因此
+    系统内能 $U$ 不含外场耦合能 $-BM$，因此
     \[
         u(T,B)=\frac{U}{N}=\sum_kP_k\varepsilon_k=DP_0.
     \]
     于是
     \[
         \boxed{
-        u(T,B)=D\frac{\exp[-D/(k_BT)]}{\exp[-D/(k_BT)]+2\cosh[\gamma B/(k_BT)]}.}
+        u(T,B)=D\frac{\exp[-D/(\kB T)]}{\exp[-D/(\kB T)]+2\cosh[\gamma B/(\kB T)]}.}
     \]
     同理，比磁矩为
     \[
@@ -418,28 +244,20 @@
     因此
     \[
         \boxed{
-        m(T,B)=\gamma\frac{2\sinh[\gamma B/(k_BT)]}{\exp[-D/(k_BT)]+2\cosh[\gamma B/(k_BT)]}.}
+        m(T,B)=\gamma\frac{2\sinh[\gamma B/(\kB T)]}{\exp[-D/(\kB T)]+2\cosh[\gamma B/(\kB T)]}.}
     \]
 
-    \item 使用题目建议的变量
+    \item 令
     \[
-        q=\frac{D}{k_BT},
+        q=\frac{D}{\kB T},
         \qquad
-        x=\frac{\gamma B}{k_BT},
+        x=\frac{\gamma B}{\kB T},
         \qquad
         Z=\exp(-q)+2\cosh x.
     \]
-    三个概率为
+    熵可直接由 $s=-\kB\sum_kP_k\ln P_k$ 写为
     \[
-        P_0=\frac{\exp(-q)}{Z},
-        \qquad
-        P_1=\frac{\exp x}{Z},
-        \qquad
-        P_{-1}=\frac{\exp(-x)}{Z}.
-    \]
-    熵可直接由 $s=-k_B\sum_kP_k\ln P_k$ 写为
-    \[
-        \frac{s(q,x)}{k_B}=\ln Z+\frac{q\exp(-q)-2x\sinh x}{Z},
+        \frac{s(q,x)}{\kB}=\ln Z+\frac{q\exp(-q)-2x\sinh x}{Z},
         \qquad s=\frac{S}{N}.
     \]
     绝热过程满足 $\dd{s}=0$，即
@@ -451,34 +269,44 @@
     \[
         \dd{q}=-\frac{q}{T}\dd{T},
         \qquad
-        \dd{x}=\frac{\gamma}{k_BT}\dd{B}-\frac{x}{T}\dd{T}.
+        \dd{x}=\frac{\gamma}{\kB T}\dd{B}-\frac{x}{T}\dd{T}.
     \]
     代入 $\dd{s}=0$ 后得
     \[
         \left(\frac{\partial T}{\partial B}\right)_S
-        =\frac{\gamma}{k_B}
+        =\frac{\gamma}{\kB}
         \frac{(\partial s/\partial x)_q}{q(\partial s/\partial q)_x+x(\partial s/\partial x)_q}.
     \]
-    对 $s(q,x)$ 求偏导并化简：
+    为展开偏导，先记 $A=q\ee^{-q}-2x\sinh x$，则
+    \[
+    Z_q=-\ee^{-q},\quad Z_x=2\sinh x,\quad
+    A_q=(1-q)\ee^{-q},\quad A_x=-2\sinh x-2x\cosh x,
+    \]
+    并用 $s_j/\kB=Z_j/Z+A_j/Z-AZ_j/Z^2$（$j=q,x$）。
+    由此得到
     \[
         \left(\frac{\partial s}{\partial x}\right)_q
-        =-\frac{2k_B\exp q}{(2\exp q\cosh x+1)^2}
+        =-\frac{2\kB\exp q}{(2\exp q\cosh x+1)^2}
         \left(q\sinh x+x\cosh x+2x\exp q\right),
     \]
     \[
         q\left(\frac{\partial s}{\partial q}\right)_x+x\left(\frac{\partial s}{\partial x}\right)_q
-        =-\frac{2k_B\exp q}{(2\exp q\cosh x+1)^2}
+        =-\frac{2\kB\exp q}{(2\exp q\cosh x+1)^2}
         \left[(q^2+x^2)\cosh x+2qx\sinh x+2x^2\exp q\right].
     \]
     因此公共因子相消，得到
     \[
         \boxed{
         \left(\frac{\partial T}{\partial B}\right)_S
-        =\frac{\gamma}{k_B}
-        \frac{q\sinh x+x\cosh x+2x\exp q}
-        {(q^2+x^2)\cosh x+2qx\sinh x+2x^2\exp q},}
+        =\frac{\gamma}{\kB}
+        \frac{q\sinh x+x\cosh x+2x\exp q}{(q^2+x^2)\cosh x+2qx\sinh x+2x^2\exp q},}
     \]
-    其中 $q=D/(k_BT)$、$x=\gamma B/(k_BT)$。
+    分母可写成
+    \[
+    \frac{1}{2}(q+x)^2\ee^x+\frac{1}{2}(q-x)^2\ee^{-x}+2x^2\ee^q>0
+    \quad(q>0),
+    \]
+    因而没有有限温度奇点；$B=0$ 时 $x=0$，对称性给出 $(\partial T/\partial B)_S=0$。
 \end{enumerate}
 \end{solution}
 \end{question}

@@ -1,0 +1,181 @@
+\heading{计算物理学-cj-模拟题2-期中}
+
+\begin{question}
+给定 $A=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$、$\mathbf{e}=(1,0)^{\mathsf T}$、$\mathbf{b}=(1,1)^{\mathsf T}$。对实参数 $t$，定义 $A_t=A+t\mathbf{e}\mathbf{e}^{\mathsf T}$。所有量均无量纲。
+\begin{enumerate}
+\item 由 $A_t\mathbf{x}=\mathbf{b}$ 推导秩一更新后的逆矩阵公式。
+\item 求 $A_t$ 正定、奇异和不定的参数范围，说明判别依据。
+\item 求线性方程的解并讨论奇异点的相容性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 先左乘 $A^{-1}$，得 $\mathbf{x}=A^{-1}\mathbf{b}-tA^{-1}\mathbf{e}(\mathbf{e}^{\mathsf T}\mathbf{x})$。
+再左乘 $\mathbf{e}^{\mathsf T}$，解出标量
+$\mathbf{e}^{\mathsf T}\mathbf{x}=(\mathbf{e}^{\mathsf T}A^{-1}\mathbf{b})/(1+t\mathbf{e}^{\mathsf T}A^{-1}\mathbf{e})$。此推导对任意右端成立，因而
+\[
+ A_t^{-1}=A^{-1}-\frac{tA^{-1}\mathbf{e}\mathbf{e}^{\mathsf T}A^{-1}}{1+t\mathbf{e}^{\mathsf T}A^{-1}\mathbf{e}},
+ \qquad A^{-1}=\frac{1}{3}\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+该式的条件是分母非零；这里分母为 $1+2t/3$。
+\item 令 $\mathbf{w}=A^{-1/2}\mathbf{e}$。合同变换给
+$A^{-1/2}A_tA^{-1/2}=I_2+t\mathbf{w}\mathbf{w}^{\mathsf T}$。垂直于 $\mathbf{w}$ 的特征值为 $1$，沿其方向的为 $1+t\|\mathbf{w}\|^2=1+2t/3$。合同变换保持二次型的正负方向数，故 $t>-3/2$ 时正定，$t=-3/2$ 时半正定且秩一，$t<-3/2$ 时不定。
+\item 代入 $A^{-1}\mathbf{b}=(1,1)^{\mathsf T}/3$，化简得
+\[
+ \mathbf{x}=\frac{1}{3+2t}\begin{pmatrix}1\\1+t\end{pmatrix},\qquad t\ne-3/2.
+\]
+在奇异点，零向量方向可取 $\mathbf{n}=(-2,1)^{\mathsf T}$，但 $\mathbf{n}^{\mathsf T}\mathbf{b}=-1\ne0$，所以方程无解。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在节点 $x=0,1,2$ 上给定函数值 $0,1,0$。求分段三次函数 $S$，要求 $S,\frac{\dd S}{\dd x},\frac{\dd^2 S}{\dd x^2}$ 在节点连续，并满足自然边界条件 $\frac{\dd^2 S}{\dd x^2}(0)=\frac{\dd^2 S}{\dd x^2}(2)=0$。
+\begin{enumerate}
+\item 由端点二阶导数表示每段三次多项式，求中间节点的二阶导数。
+\item 写出两段多项式并计算积分与弯曲泛函 $\int_0^2[\frac{\dd^2 S}{\dd x^2}(x)]^2\,\dd{x}$。
+\item 证明它在通过给定节点、具有平方可积二阶弱导数的函数中最小化上述泛函。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $M_j=S''(j)$，$j=0,1,2$。各段的 $S''$ 在两端值之间线性插值；积分两次并匹配函数值后，节点一阶导数连续给出
+\[
+ M_0+4M_1+M_2=6[(0-1)-(1-0)]=-12.
+\]
+由 $M_0=M_2=0$，得 $M_1=-3$。
+\item 左段满足 $S''=-3x$、$S(0)=0$、$S(1)=1$，故
+\[
+ S(x)=\begin{cases}
+ \frac{3}{2}x-\frac{1}{2}x^3,&0\le x\le1,\\
+ \frac{3}{2}(2-x)-\frac{1}{2}(2-x)^3,&1\le x\le2.
+ \end{cases}
+\]
+利用关于 $x=1$ 的对称性，
+\[
+ \int_0^2S\dd x=2\left(\frac{3}{4}-\frac{1}{8}\right)=\frac{5}{4},
+ \qquad \int_0^2(S'')^2\dd x=2\int_0^19x^2\dd x=6.
+\]
+\item 写竞争函数为 $v=S+w$，则 $w\in H^2(0,2)$ 且 $w(0)=w(1)=w(2)=0$。
+逐段分部积分两次，有 $\int_0^2S''w''\dd x=0$：各段 $S^{(4)}=0$，含 $w$ 的端点项为零；$S''$ 与 $w'$ 在内节点连续，使相应边界项相消；外端的 $S''$ 为零。因此
+\[
+ \int_0^2(v'')^2\dd x=6+\int_0^2(w'')^2\dd x\ge6.
+\]
+等号要求 $w''=0$，即 $w$ 为整体一次函数；由节点零值知 $w=0$，故极小解唯一。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+求非线性方程 $F(\mathbf{x})=\mathbf{0}$，其中 $\mathbf{x}=(x,y)^{\mathsf T}$，
+$F(\mathbf{x})=(x^2+y^2-1,x-y)^{\mathsf T}$。初始点为 $\mathbf{x}_0=(1,0)^{\mathsf T}$。记 Jacobian 为 $J$，使用欧氏范数及矩阵 Frobenius 范数。
+\begin{enumerate}
+\item 计算一次 Newton 步及新的函数值。
+\item 以 $B_0=J(\mathbf{x}_0)$ 开始，求满足新割线方程且离 $B_0$ 最近的矩阵 $B_1$。
+\item 从约束本身推导这一最小变化公式。
+\item 说明精确 Newton 迭代在第一步之后的轨迹及其极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $J(x,y)=\left(\begin{smallmatrix}2x&2y\\1&-1\end{smallmatrix}\right)$。
+解 $J(\mathbf{x}_0)\mathbf{s}=-F(\mathbf{x}_0)=(0,-1)^{\mathsf T}$：第一行给 $2s_x=0$，第二行给 $s_x-s_y=-1$，故 $\mathbf{s}=(0,1)^{\mathsf T}$。因此 $\mathbf{x}_1=(1,1)^{\mathsf T}$，$F(\mathbf{x}_1)=(1,0)^{\mathsf T}$。
+\item 函数增量为 $\mathbf{z}=F(\mathbf{x}_1)-F(\mathbf{x}_0)=(1,-1)^{\mathsf T}$。
+$B_0\mathbf{s}=(0,-1)^{\mathsf T}$，故未满足的割线量为 $\mathbf{r}=\mathbf{z}-B_0\mathbf{s}=(1,0)^{\mathsf T}$。
+于是
+\[
+ B_1=B_0+\frac{\mathbf{r}\mathbf{s}^{\mathsf T}}{\mathbf{s}^{\mathsf T}\mathbf{s}}
+ =\begin{pmatrix}2&1\\1&-1\end{pmatrix}.
+\]
+\item 令更新量为 $D$，约束为 $D\mathbf{s}=\mathbf{r}$。逐行最小化行向量 $\mathbf{d}_i$ 的范数，并要求 $\mathbf{d}_i\cdot\mathbf{s}=r_i$。
+正交分解 $\mathbf{d}_i=r_i\mathbf{s}/\|\mathbf{s}\|^2+\mathbf{d}_i^\perp$，第二项垂直于 $\mathbf{s}$，所以范数平方在 $\mathbf{d}_i^\perp=0$ 时唯一最小。合并各行即得上述公式，前提是 $\mathbf{s}\ne0$。
+\item 当 $x=y=a>0$ 时，第二行要求两个更新分量相等；第一行给 $4a\delta=1-2a^2$，故
+$a_{k+1}=a_k/2+1/(4a_k)$，即求 $2a^2=1$ 的标量 Newton 迭代。
+从 $a_1=1$ 得 $a_2=3/4>1/\sqrt2$。对 $a>1/\sqrt2$，有
+$a_{k+1}-1/\sqrt2=(a_k-1/\sqrt2)^2/(2a_k)>0$ 且 $a_{k+1}<a_k$，故单调收敛到 $(1/\sqrt2,1/\sqrt2)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在周期区间 $0\le x<2\pi$ 上，取 $N=8$ 个等距节点 $x_j=2\pi j/N$，$j=0,\ldots,N-1$，场 $u(x)=\cos3x$。离散 Fourier 系数定义为 $\widehat u_k=N^{-1}\sum_j u(x_j)\ee^{-\ii kx_j}$，逆变换为相应离散求和。
+\begin{enumerate}
+\item 计算点乘平方 $u_j^2$ 的离散频谱，并说明与连续平方频谱的区别。
+\item 设计补零到 $M=12$ 点后平方、再截断到 $|k|\le3$ 的流程，求最后保留的系数。
+\item 说明程序使用未归一化正变换时，补零与逆变换之间需要的幅度因子。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 连续恒等式给 $u^2=(1+\cos6x)/2$，即系数 $c_0=1/2$、$c_{\pm6}=1/4$。八点网格上，$6\equiv-2\pmod8$、$-6\equiv2\pmod8$，故离散平方产生 $\widehat{u^2}_0=1/2$、$\widehat{u^2}_{\pm2}=1/4$。低频 $\pm2$ 是折叠产生的伪分量。
+\item 先保存 $u$ 的归一化系数 $\widehat u_{\pm3}=1/2$，将它们置入十二点频率槽，其余补零。逆变换后在十二点上计算平方，再作归一化正变换。
+平方的非零频率只在 $0,\pm6$；十二点的 Nyquist 槽合并 $+6,-6$，但它不在最后保留的 $|k|\le3$ 中。因此截断后仅 $c_0=1/2$，恢复了所求低频投影。
+\item 若程序返回 $U_k=\sum_j u_j\ee^{-2\pi\ii jk/N}$，则旧系数为 $N\widehat u_k$。直接补零后调用含 $1/M$ 的逆变换，会把场压低为 $N/M$ 倍。
+所以应把补零后的频谱乘 $M/N$ 后逆变换；平方后得到的 $M$ 点正变换再除以 $M$，才能恢复归一化系数。频率槽按正负频率定位。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两状态系统 $X\in\{0,1\}$ 的目标概率为 $\pi_0=1/4,\pi_1=3/4$。提议概率为 $q(1|0)=4/5$、$q(0|1)=1/5$，其余概率用于提议原状态。
+\begin{enumerate}
+\item 从详细平衡求两种非平凡提议的 Metropolis--Hastings 接受率与实际转移矩阵。
+\item 从转移矩阵推导平稳时指标变量 $X_n$ 的滞后相关系数。
+\item 求长链样本均值的渐近方差及有效样本量。
+\item 若错误地使用只含目标概率比的接受率，求其实际平稳概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 要求 $\pi_xq(y|x)a(y|x)=\pi_yq(x|y)a(x|y)$，可取 $a(y|x)=\min\{1,\pi_yq(x|y)/[\pi_xq(y|x)]\}$。
+因此 $a(1|0)=3/4$、$a(0|1)=1$，按状态 $0,1$ 排列的转移矩阵为
+$P=\left(\begin{smallmatrix}2/5&3/5\\1/5&4/5\end{smallmatrix}\right)$。
+\item 直接计算条件期望得 $\E(X_{n+1}\mid X_n=x)=3/5+(1/5)x$。减去平稳均值 $3/4$ 后为原偏差的 $1/5$ 倍。
+反复条件化给 $\E(X_{n+k}-3/4\mid X_n)=(1/5)^k(X_n-3/4)$，故 $\rho_k=(1/5)^k$，而单点方差为 $3/16$。
+\item 对 $M$ 项平均展开双重协方差和，得
+\[
+ \Var\overline X_M=\frac{3}{16M}\left[1+2\sum_{k=1}^{M-1}(1-k/M)(1/5)^k\right].
+\]
+当 $M\to\infty$，括号趋于 $1+2(1/5)/(1-1/5)=3/2$，所以渐近方差为 $9/(32M)$，有效独立样本量为 $2M/3$。
+\item 错误规则给 $P_{01}=4/5$、$P_{10}=(1/5)(1/3)=1/15$。平稳时两方向流相等，故 $\widetilde\pi_1=P_{01}/(P_{01}+P_{10})=12/13$，显著偏离目标 $3/4$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+无量纲函数 $f(x)$ 服从零均值 Gaussian 过程，核为 $k(x,x')=\exp[-(x-x')^2/(2\ell^2)]$，$\ell>0$。在 $x=-a,+a$（$a>0$）观测到 $y_1=-b,y_2=b$，每点独立噪声为零均值、方差 $\sigma^2>0$ 的 Gaussian 变量。
+\begin{enumerate}
+\item 写出观测协方差矩阵并用对称、反对称基求逆。
+\item 由联合 Gaussian 分布配方推导任意 $x$ 处潜在函数的后验均值和方差。
+\item 讨论固定 $a>0$ 时噪声趋零的插值极限。
+\item 讨论 $a\to0$ 时保留噪声与同时去除噪声的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $r=\ee^{-2a^2/\ell^2}$、$d=1+\sigma^2$，观测协方差为
+$C=\left(\begin{smallmatrix}d&r\\r&d\end{smallmatrix}\right)$。
+规范基 $(1,1)^{\mathsf T}/\sqrt2$、$(-1,1)^{\mathsf T}/\sqrt2$ 的本征值分别为 $d+r,d-r>0$，故逆矩阵在这两方向的本征值为其倒数。
+\item 记 $k_-=k(x,-a)$、$k_+=k(x,a)$，列向量 $\mathbf{k}=(k_-,k_+)^{\mathsf T}$。
+联合协方差为 $\left(\begin{smallmatrix}1&\mathbf{k}^{\mathsf T}\\\mathbf{k}&C\end{smallmatrix}\right)$。
+变量 $z=f(x)-\mathbf{k}^{\mathsf T}C^{-1}\mathbf{y}$ 与 $\mathbf{y}$ 的协方差为零；联合 Gaussian 的指数配方使二者独立，其方差为 $1-\mathbf{k}^{\mathsf T}C^{-1}\mathbf{k}$。于是
+\begin{align*}
+ m(x)&=\frac{b(k_+-k_-)}{d-r},\\
+ s^2(x)&=1-\frac{(k_++k_-)^2}{2(d+r)}-\frac{(k_+-k_-)^2}{2(d-r)}.
+\end{align*}
+这里是潜在函数的方差；预测带噪声的新观测须再加 $\sigma^2$。
+\item 因 $a>0$，有 $r<1$，所以 $\sigma\to0$ 时矩阵仍正定。在 $x=+a$，$\mathbf{k}=(r,1)^{\mathsf T}$ 恰为 $C$ 的第二列，故均值为 $b$、方差为零；在 $-a$ 同理得到 $-b$。
+\item \begin{minipage}[t]{\linewidth}
+记 $h(x)=\ee^{-x^2/(2\ell^2)}$。固定 $\sigma>0$ 而令 $a\to0$，均值趋于零，方差趋于
+$1-2h(x)^2/(2+\sigma^2)$；在 $x=0$，它等于 $\sigma^2/(2+\sigma^2)$。
+
+若 $a,\sigma$ 同时趋于零，反对称方向的分母为
+$d-r=\sigma^2+2a^2/\ell^2+O(a^4)$，而 $k_+-k_-=2axh(x)/\ell^2+O(a^3)$。
+令 $\eta=\sigma^2\ell^2/(2a^2)$，则对固定 $x\ne0$、$b\ne0$，有
+\[
+ m(x)\sim\frac{bxh(x)}{a(1+\eta)},\qquad
+ s^2(x)=1-h(x)^2\left[1+\frac{x^2/\ell^2}{1+\eta}\right]+o(1).
+\]
+$x=0$ 或 $b=0$ 时均值恒为零。上述式子表明联合极限依赖噪声与间距的相对速度；例如先令 $a\to0$、再令 $\sigma\to0$，得到 $m=0$、$s^2=1-h^2$。反过来先去除噪声，再令 $a\to0$，则 $m(x)\sim bxh(x)/a$，对 $bx\ne0$ 发散，而方差趋于 $1-h(x)^2(1+x^2/\ell^2)$。后一路径还保留了差商约束 $[f(a)-f(-a)]/(2a)=b/a$；即使 $b=0$，它仍额外约束 $f'(0)=0$，所以两种方差极限不同。
+
+在端点 $a=\sigma=0$ 本身，$C$ 的反对称本征值为零。$b\ne0$ 时同一点被要求同时取相反值，数据模型不相容，不能用普通矩阵求逆构造插值；$b=0$ 时两个完全重合的观测只有 $f(0)=0$ 这一约束，可去除冗余，但这不等同于保留上述差商的极限过程。
+\end{minipage}
+\end{enumerate}
+\end{solution}
+\end{question}
+

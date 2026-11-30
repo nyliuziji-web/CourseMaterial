@@ -1,0 +1,101 @@
+\heading{固体物理学-fj-模拟题2-期末}
+
+\begin{question}
+二维电子哈密顿量为 $H=\hbar^2k^2I/(2m)+\alpha(k_y\sigma_x-k_x\sigma_y)$，$m>0$、$\alpha>0$。两本征带各非简并，不再额外计自旋因子。定义 $k_R=m\alpha/\hbar^2$、$E_R=\hbar^2k_R^2/(2m)$，能量零点取 $k=0$ 的交叉点。
+其中 $I$ 为 $2\times2$ 单位矩阵，$\sigma_x,\sigma_y,\sigma_z$ 为作用于真实自旋 $\{\ket{\uparrow},\ket{\downarrow}\}$ 基的 Pauli 矩阵。
+\begin{enumerate}
+\item 求两带色散、最低能量，以及 $-E_R<\mu<0$ 时两条费米圆半径。
+\item 分别求 $-E_R<\mu<0$ 与 $\mu>0$ 时每面积态密度和电子浓度，检查 $\mu=0$ 的连续性。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 自旋部分平方为 $\alpha^2k^2I$，故
+\[
+E_\pm=\frac{\hbar^2k^2}{2m}\pm\alpha k,\qquad
+E_- =\frac{\hbar^2(k-k_R)^2}{2m}-E_R.
+\]
+最低能量为 $-E_R$，在半径 $k_R$ 的圆上取得。令 $\kappa=\sqrt{2m(\mu+E_R)}/\hbar$，负化学势区 $0<\kappa<k_R$，占据环的内外半径为 $k_R-\kappa,k_R+\kappa$。
+\item 每个非简并态的波矢测度为 $(2\pi)^{-2}$。负化学势时环面积给
+\[
+n=\frac{(k_R+\kappa)^2-(k_R-\kappa)^2}{4\pi}=\frac{k_R\kappa}{\pi},\quad
+D(\mu)=\frac{mk_R}{\pi\hbar^2\kappa}.
+\]
+正化学势时两带从原点分别占据到 $k_-=k_R+\kappa$、$k_+=-k_R+\kappa$，因此
+\[
+n=\frac{k_-^2+k_+^2}{4\pi}=\frac{k_R^2+\kappa^2}{2\pi}
+=\frac{m(\mu+2E_R)}{\pi\hbar^2},\quad D=\frac{m}{\pi\hbar^2}.
+\]
+$\mu=0$ 时 $\kappa=k_R$，两侧均有 $n=k_R^2/\pi$、$D=m/(\pi\hbar^2)$。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+二维孤立能带在一个非简并鞍点附近写为 $E(\mathbf{k})-E_s=A k_x^2-B k_y^2$，$A,B>0$，忽略更高阶项及自旋。令 $u=\sqrt A k_x+\sqrt B k_y$、$v=\sqrt A k_x-\sqrt B k_y$，并在该局部模型中采用 $|u|,|v|<\Lambda$，$\Lambda$ 具有能量平方根的量纲。
+\begin{enumerate}
+\item 明确 Jacobian，计算 $|E-E_s|<\Lambda^2$ 的每面积局部态密度。
+\item 在零温、化学势接近 $E_s$ 时求密度相对 $\mu=E_s$ 的变化，说明态密度发散与有限态数不矛盾。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item $E-E_s=uv$，反变换为 $k_x=(u+v)/(2\sqrt A)$、$k_y=(u-v)/(2\sqrt B)$，故 $\dd k_x\dd k_y=\dd u\dd v/(2\sqrt{AB})$。记 $\epsilon=E-E_s$，积分掉 $v$ 得
+\[
+D(E)=\frac{1}{8\pi^2\sqrt{AB}}
+\int_{|\epsilon|/\Lambda<|u|<\Lambda}\frac{\dd u}{|u|}
+=\frac{1}{4\pi^2\sqrt{AB}}\ln\frac{\Lambda^2}{|\epsilon|}.
+\]
+对正负 $\epsilon$，允许的 $u$ 两分支均已计入；截止决定对数中的常数尺度。
+\item 令 $\delta=\mu-E_s$，积分给
+\[
+\Delta n=\frac{\delta}{4\pi^2\sqrt{AB}}
+\left[\ln\frac{\Lambda^2}{|\delta|}+1\right],\qquad 0<|\delta|\ll\Lambda^2.
+\]
+$\delta\ln|\delta|\to0$，所以粒子数连续且有限，只有其对化学势的导数发散。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+两张相同二维电子层相距 $d>0$，无隧穿，每层面密度 $n$、质量 $m$，介质绝对介电率 $\epsilon>0$（单位 $\mathrm{F\,m^{-1}}$）。层内相互作用 $v(q)=e^2/(2\epsilon q)$，层间相互作用 $v(q)\ee^{-qd}$。在 $q\ll k_{\mathrm{F}}$ 且 $\omega\gg v_{\mathrm{F}}q$ 时，每层无相互作用密度响应为 $\chi_0\simeq nq^2/(m\omega^2)$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 写出两层自洽密度方程，求同相、反相本征通道及两支频率。
+\item 给出 $qd\ll1$ 的领先色散，分别检查高频近似的自洽条件，说明反相声学模式的限制。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 无外驱动时 $\delta\mathbf{n}=\chi_0\mathsf V\delta\mathbf{n}$，其中
+\[
+\mathsf V=v(q)\begin{pmatrix}1&\ee^{-qd}\\\ee^{-qd}&1\end{pmatrix}.
+\]
+归一化本征矢为 $(1,\pm1)^{\mathsf T}/\sqrt2$，本征值为 $v(1\pm\ee^{-qd})$。极点条件给
+\[
+\omega_\pm^2(q)=\frac{ne^2q}{2m\epsilon}(1\pm\ee^{-qd}).
+\]
+同相模的远处电场增强，反相模两层远场相消。
+\item 由 $\ee^{-qd}=1-qd+O(q^2d^2)$，
+\[
+\omega_+^2=\frac{ne^2}{m\epsilon}q+O(q^2),\qquad
+\omega_-^2=\frac{ne^2d}{2m\epsilon}q^2+O(q^3).
+\]
+对同相模，$\omega_+/(v_{\mathrm{F}}q)\to\infty$，足够小 $q$ 自洽。反相模的比值趋于常数 $c_-/v_{\mathrm{F}}$，$c_-^2=ne^2d/(2m\epsilon)$，必须另要求 $c_-\gg v_{\mathrm{F}}$。若不满足，不能凭此近似判定声学极点的精确速度或阻尼，须保留响应的完整频率依赖。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+扩散金属膜厚 $b$，沿 $z$ 取周期边界，面内无限，扩散系数 $D$。回返概率密度为
+\[
+P(0,t)=\frac{1}{b}\sum_{n\in\mathbb{Z}}\int\frac{\dd^2q_\parallel}{(2\pi)^2}
+\exp\left[-Dt\left(q_\parallel^2+\frac{4\pi^2n^2}{b^2}\right)\right].
+\]
+其中 $t>0$ 为时间，$\mathbf{q}_\parallel$ 为面内波矢，$n\in\mathbb{Z}$ 为横向模式指标；只讨论远大于弹性散射时间 $\tau>0$ 的扩散过程，相干时间记为 $\tau_\phi>\tau$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 求 $t\ll b^2/D$ 与 $t\gg b^2/D$ 的主导回返概率，说明求和的两种近似。
+\item 对 $\delta\sigma=-2e^2D(\pi\hbar)^{-1}\int_\tau^{\tau_\phi}P(0,t)\dd t$，说明低温相干长度跨过膜厚后，体电导和片电导 $b\sigma$ 的相干时间依赖。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 面内高斯积分为 $1/(4\pi Dt)$，因此
+\[
+P(0,t)=\frac{1}{4\pi Dtb}\sum_n\ee^{-4\pi^2Dtn^2/b^2}.
+\]
+短时间有许多 $n$ 参与，以 $(1/b)\sum_n\to\int\dd q_z/(2\pi)$，得到 $P\simeq(4\pi Dt)^{-3/2}$。长时间仅 $n=0$ 保留，得到 $P\simeq1/(4\pi Dtb)$，非零项按 $\exp[-4\pi^2Dt/b^2]$ 衰减。
+\item 当 $\sqrt{D\tau_\phi}\ll b$，主导积分为三维 $t^{-3/2}$，对上截止的依赖是常数加正的 $\tau_\phi^{-1/2}$。当 $\sqrt{D\tau_\phi}\gg b$，把积分在任一交叉尺度 $t_b\sim b^2/D$ 分段，长时部分给
+\[
+\delta\sigma=\text{与 }\tau_\phi\text{ 无关的常数}
+-\frac{e^2}{2\pi^2\hbar b}\ln\frac{\tau_\phi}{t_b}+o(1).
+\]
+所以片电导 $b\sigma$ 的对数系数为 $-e^2/(2\pi^2\hbar)$，不再含膜厚；交叉位置的数值常数只影响积分常数。
+\end{enumerate}\end{solution}\end{question}

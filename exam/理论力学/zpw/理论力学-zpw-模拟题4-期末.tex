@@ -1,0 +1,247 @@
+\heading{理论力学-zpw-模拟题4-期末}
+
+\begin{question}
+在整个 $(q,p)\in\mathbb{R}^2$ 相空间上考虑 $H(q,p,t)=a(t)qp$，其中 $a(t)$ 为已知连续可微函数，量纲为时间的倒数，
+定义 $A(t)=\int_0^t a(s)\,\dd{s}$。
+\begin{enumerate}
+\item 求任意初值 $(q_0,p_0)$ 的精确轨道，并证明相流严格保面积。
+\item 构造随流动的正则变量 $Q=\ee^{-A(t)}q,\ P=\ee^{A(t)}p$，给出生成函数并求新哈密顿函数 $K$。
+\item 分析 $qp$ 与 $H$ 各自的守恒性，以及当 $a(t)$ 变号时相轨道的特点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 哈密顿方程为 $\dot q=a(t)q$、$\dot p=-a(t)p$。用积分因子，包含零初值的精确解为
+\[
+\boxed{q=q_0\ee^{A(t)},\qquad p=p_0\ee^{-A(t)}}.
+\]
+流映射对初值的雅可比矩阵为 $\diag(\ee^A,\ee^{-A})$，其行列式恒为 $1$，所以严格保面积。
+\item 取第二类生成函数
+\[
+F_2(q,P,t)=qP\ee^{-A(t)}.
+\]
+由 $p=\partial_qF_2=P\ee^{-A}$、$Q=\partial_PF_2=q\ee^{-A}$ 得到题给变换，
+并且 $\{Q,P\}_{q,p}=1$。新哈密顿函数为
+\[
+K=H+\partial_tF_2=aqP\ee^{-A}-aqP\ee^{-A}=\boxed{0}.
+\]
+因此 $Q=q_0$、$P=p_0$ 是随流坐标。
+\item 沿轨道 $qp=q_0p_0$ 恒定，而
+\[
+H(t)=a(t)q_0p_0,\qquad \dot H=\dot a(t)q_0p_0.
+\]
+故非零乘积的轨道上，$H$ 在一个时间区间守恒当且仅当 $a$ 在该区间为常数；坐标轴上的轨道则恒有 $H=0$。
+
+当 $q_0p_0\ne0$ 时相点始终处于同一支双曲线上，且 $q,p$ 的符号不变。
+$a=0$ 时相点瞬时静止，$a$ 变号使其沿原曲线反向运动。
+若乘积为零，轨道在相应坐标轴上；原点本身为静止解。
+长期行为由 $A(t)$ 决定；$A$ 有界时轨道有界，$A\to\pm\infty$ 时双曲线上的一个坐标发散、另一个趋零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$r$ 为曲面上的有向经线弧长，$\varphi$ 为方位角；粒子仅受保持在曲面上的理想法向反力，无外加势能。
+质量 $m>0$ 的自由粒子在二维曲面上运动，其度规给定为
+\[\dd{s}^2=\dd{r}^2+(r^2+a^2)\,\dd{\varphi}^2,\qquad -\infty<r<\infty,\ a>0,\ \varphi\sim\varphi+2\pi.\]
+在 $r\to+\infty$ 区域入射，远处速率为 $v>0$、守恒角动量大小为 $|L|=mvb$，$b\ge0$。
+\begin{enumerate}
+\item 从度规写出哈密顿函数、循环坐标积分与有效径向势。
+\item 求临界碰撞参数 $b_c$，区分越过 $r=0$ 到另一端和折返同一端的轨道。
+\item 研究 $b=b_c$ 时喉部 $r=0$ 的线性稳定性（假定 $b_c>0$）。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由度规得
+\[
+\mathcal{L}=\frac{m}{2}[\dot r^2+(r^2+a^2)\dot\varphi^2],\qquad
+p_r=m\dot r,\quad p_\varphi=m(r^2+a^2)\dot\varphi=L.
+\]
+$\varphi$ 为循环坐标，故 $L$ 守恒，且
+\[
+\boxed{H=\frac{p_r^2}{2m}+\frac{p_\varphi^2}{2m(r^2+a^2)}},\qquad
+U_{\mathrm{eff}}(r)=\frac{L^2}{2m(r^2+a^2)}.
+\]
+度规在 $r=0$ 仍非退化，该处是半径为 $a$ 的圆形喉部。
+若 $L\ne0$，有效势随 $|r|$ 增大而减小，在喉部取得最大值 $L^2/(2ma^2)$。
+\item $E=mv^2/2$，因此
+\[
+\dot r^2=v^2\left(1-\frac{b^2}{r^2+a^2}\right),\qquad\boxed{b_c=a}.
+\]
+$b<a$ 时右端处处为正，入射粒子穿过 $r=0$ 到达负 $r$ 端；
+$b>a$ 时在 $r_t=\sqrt{b^2-a^2}>0$ 转向，返回原端。
+方位速度 $\dot\varphi=L/[m(r^2+a^2)]$ 的符号始终由 $L$ 决定，径向折返并不使它反号。
+
+在 $b=a$ 时，正 $r$ 入射支满足
+$\dot r=-vr/\sqrt{r^2+a^2}\sim-(v/a)r$，因此只在 $t\to\infty$ 时趋近喉部，不能在有限时间越过。
+\item 固定非零 $L$，喉部是圆测地线，且
+\[
+U'_{\mathrm{eff}}(r)=-\frac{L^2r}{m(r^2+a^2)^2},\qquad
+U''_{\mathrm{eff}}(0)=-\frac{L^2}{ma^4}.
+\]
+线性径向扰动满足
+\[
+\delta\ddot r=\frac{L^2}{m^2a^4}\delta r,
+\qquad
+\delta r=c_+\ee^{vt/a}+c_-\ee^{-vt/a}
+\quad (|L|=mva).
+\]
+存在指数增长模，故圆测地线不稳定。临界入射支在局部沿衰减方向趋近它。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+任意初值记为 $x_0,y_0,p_{x0},p_{y0}$。
+设 $m,\omega,\lambda>0$，考虑四维正则系统
+\[
+ H=\frac{p_x^2}{2m}+\frac{1}{2}m\omega^2x^2
+  +\frac{p_y^2}{2m}-\frac{1}{2}m\lambda^2y^2.
+\]
+\begin{enumerate}
+\item 求原点的特征值和任意初始条件下的运动。
+\item 证明能量守恒，并构造能量有限但位移指数增长的初值。
+\item 证明相空间体积守恒，解释它与不稳定性为何相容。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 正则方程为
+\[
+ \dot x=p_x/m,\quad\dot p_x=-m\omega^2x,\qquad
+ \dot y=p_y/m,\quad\dot p_y=m\lambda^2y.
+\]
+其特征值为 $\pm\ii\omega,\pm\lambda$，其中有一个正实根。
+一般解为
+\[
+ \begin{aligned}
+ x&=x_0\cos\omega t+\frac{p_{x0}}{m\omega}\sin\omega t,&
+ p_x&=p_{x0}\cos\omega t-m\omega x_0\sin\omega t,\\
+ y&=y_0\cosh\lambda t+\frac{p_{y0}}{m\lambda}\sinh\lambda t,&
+ p_y&=p_{y0}\cosh\lambda t+m\lambda y_0\sinh\lambda t.
+ \end{aligned}
+\]
+\item 因 $H$ 不显含时间，$\dot H=\{H,H\}=0$。
+取 $x_0=p_{x0}=0$、$y_0=\varepsilon\ne0$、$p_{y0}=m\lambda\varepsilon$，则
+\[
+ y=\varepsilon\ee^{\lambda t},\quad p_y=m\lambda\varepsilon\ee^{\lambda t},
+ \qquad H=\frac{p_y^2}{2m}-\frac{1}{2}m\lambda^2y^2=0.
+\]
+初扰动可任意小，却最终离开任意给定邻域。能量二次型不正定，故零能量面也含无界方向。
+\item 相流散度为
+\[
+ \partial_x(p_x/m)+\partial_{p_x}(-m\omega^2x)
+ +\partial_y(p_y/m)+\partial_{p_y}(m\lambda^2y)=0.
+\]
+两块演化矩阵的行列式分别为
+$\cos^2\omega t+\sin^2\omega t=1$ 与
+$\cosh^2\lambda t-\sinh^2\lambda t=1$。
+完整流因而严格保体积。沿不稳定方向的指数伸长由稳定方向的指数压缩补偿，体积不变并不约束各方向的长度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{24\baselineskip}\fi
+\begin{question}
+质量为 $m>0$ 的振子具有哈密顿函数
+\[
+ H(q,p,t)=\frac{p^2}{2m}+\frac{1}{2}m\omega^2q^2-Fq\cos\Omega t,
+ \qquad\omega,\Omega,F>0,
+\]
+初值为 $q(0)=p(0)=0$。
+\begin{enumerate}
+\item 求非共振轨道，并由 $\Omega\to\omega$ 的极限得到共振解。
+\item 求振子机械能 $E=p^2/(2m)+m\omega^2q^2/2$ 的功率方程及共振增长的最高阶项。
+\item 令 $(q_c,p_c)$ 为第 (a) 问的特解，证明 $Q=q-q_c$、$P=p-p_c$ 逐时正则，并求其运动方程及新哈密顿函数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 正则方程等价于 $\ddot q+\omega^2q=(F/m)\cos\Omega t$、$p=m\dot q$。
+当 $\Omega\ne\omega$，由余弦特解和零初值给出
+\[
+ \boxed{q=\frac{F(\cos\Omega t-\cos\omega t)}{m(\omega^2-\Omega^2)},\qquad
+ p=\frac{F(-\Omega\sin\Omega t+\omega\sin\omega t)}{\omega^2-\Omega^2}.}
+\]
+令 $\Omega=\omega+\epsilon$。分子余弦之差为
+$-\epsilon t\sin\omega t+O(\epsilon^2)$，分母为
+$-2\omega\epsilon+O(\epsilon^2)$，所以固定时间的共振极限为
+\[
+ \boxed{q=\frac{Ft}{2m\omega}\sin\omega t,\qquad
+ p=\frac{F}{2\omega}\sin\omega t+\frac{Ft}{2}\cos\omega t.}
+\]
+\item 沿运动
+\[
+ \boxed{\dot E=\frac{p}{m}(\dot p+m\omega^2q)=\frac{Fp}{m}\cos\Omega t.}
+\]
+共振时直接代入有
+\[
+ E=\frac{F^2}{8m\omega^2}
+ [\omega^2t^2+\omega t\sin2\omega t+\sin^2\omega t]
+ =\boxed{\frac{F^2t^2}{8m}+O(t)}.
+\]
+\item 固定时间的平移满足 $\{Q,P\}=1$。两组方程相减得
+\[
+ \dot Q=P/m,\qquad\dot P=-m\omega^2Q.
+\]
+取 $F_2=(q-q_c)(P+p_c)$，由 $p=\partial_qF_2$、$Q=\partial_PF_2$ 恢复该变换。
+计算 $K=H+\partial_tF_2$，利用 $\dot q_c=p_c/m$ 和
+$\dot p_c=-m\omega^2q_c+F\cos\Omega t$ 消去所有一次项，得
+\[
+ K=\frac{P^2}{2m}+\frac{1}{2}m\omega^2Q^2+C(t),\qquad
+ C(t)=-\frac{p_c^2}{2m}+\frac{1}{2}m\omega^2q_c^2-Fq_c\cos\Omega t.
+\]
+在生成函数中加入 $-\int_0^t C(s)\dd s$（$s$ 为积分时间）即可去掉此纯时间项。
+零初值原轨道对应 $Q=P=0$；其他初态的新变量作自由谐振。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的一维振子在每个周期内先以角频率 $\omega_1>0$ 演化时间 $\tau_1>0$，再以 $\omega_2>0$ 演化时间 $\tau_2>0$，随后重复。
+每段哈密顿量为 $H_j=p^2/(2m)+m\omega_j^2q^2/2$（$j=1,2$），$q,p$ 为位置与动量，周期为 $\mathcal{T}=\tau_1+\tau_2$。
+频率瞬时切换时 $q,p$ 连续，外部机构可对振子做功。以每次第一段开始前的状态为采样点。
+\begin{enumerate}
+\item 求两段演化矩阵和一个周期的映射矩阵 $M$，给出其迹与行列式。
+\item 依据矩阵本征值判定所有采样轨道有界的条件，完整处理 $\Tr M=\pm2$ 的边界。
+\item 对 $\omega_1\tau_1=\omega_2\tau_2=\pi/2$，求增长率；计算切换瞬间的能量改变量，解释为何每段势均为正定仍可不稳定。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在列向量 $\mathbf{z}=(q,p)^{\mathsf T}$ 上，第 $j$ 段的矩阵为
+\[
+M_j=\begin{pmatrix}
+\cos a_j&\sin a_j/(m\omega_j)\\
+-m\omega_j\sin a_j&\cos a_j
+\end{pmatrix},\qquad a_j=\omega_j\tau_j.
+\]
+每个矩阵的行列式为 $1$，一个周期先后作用给出 $M=M_2M_1$，因此 $\det M=1$。
+相乘取迹得到
+\[
+\Tr M=2\cos a_1\cos a_2
+-\left(\frac{\omega_1}{\omega_2}+\frac{\omega_2}{\omega_1}\right)\sin a_1\sin a_2.
+\]
+\item 令 $h=\Tr M/2$，特征值即每周期乘子为
+$\lambda_\pm=h\pm\sqrt{h^2-1}$，乘积为 $1$。
+若 $|h|<1$，两者为不同的单位模共轭数，$M$ 可对角化，所以所有 $M^n\mathbf{z}_0$ 有界。
+若 $|h|>1$，有一个实特征值模大于 $1$，一般初态指数增长。
+若 $h=\sigma=\pm1$，凯莱--哈密顿等式给出 $(M-\sigma\mathbb{I}_2)^2=0$，其中 $\mathbb{I}_2$ 为二阶单位矩阵。
+若 $M=\sigma\mathbb{I}_2$，所有轨道周期或反周期有界；否则令 $N=\sigma M-\mathbb{I}_2\ne0$，则 $N^2=0$，且
+\[
+M^n=\sigma^n(\mathbb{I}_2+nN),
+\]
+一般初态线性增长，只有 $N\mathbf{z}_0=0$ 的特殊初态有界。
+每段内有限时间传播矩阵也一致有界，因此上述判定同时控制连续时间运动。
+\item 四分之一周期条件使
+\[
+M=\begin{pmatrix}-\omega_1/\omega_2&0\\0&-\omega_2/\omega_1\end{pmatrix}.
+\]
+若 $\omega_1\ne\omega_2$，最大增长率为
+\[
+\gamma=\frac{|\ln(\omega_2/\omega_1)|}{\mathcal{T}}>0.
+\]
+若两频率相等，则 $M=-\mathbb{I}_2$，没有增长。
+频率从 $\omega_a$ 切换到 $\omega_b$ 时，位置 $q_s$ 和动量连续，故瞬时能量改变
+$\Delta E=m(\omega_b^2-\omega_a^2)q_s^2/2$。
+两次切换发生在不同相位，能量增减不必相消；增长模被周期驱动持续供能，正定的冻结势能不意味着含时系统的能量守恒。
+\end{enumerate}
+\end{solution}
+\end{question}

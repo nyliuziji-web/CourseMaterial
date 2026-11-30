@@ -1,0 +1,270 @@
+\heading{统计力学-ldp-模拟题3-期中}
+
+\begin{question}
+三个等能状态按 $i=0,1,2$ 排成环，指标按模 $3$ 计算。顺时针 $i\to i+1$ 的跃迁率为 $u>0$，逆时针为 $v>0$，两者单位均为 $\mathrm{s^{-1}}$。$P_i(t)$ 为状态概率，$\sum_iP_i=1$。
+\begin{enumerate}
+\item 写出连续时间主方程及其 $3\times3$ 生成矩阵，验证概率守恒。
+\item 求稳态概率和每条定向边的净概率流。
+\item 用离散傅里叶基求三个松弛本征值，判断任意初态是否收敛到该稳态。
+\item 写出逐边细致平衡条件，说明稳态是否必然是无驱动热平衡态。
+\item 按每条无向边计一次，定义稳态熵产生率为
+$\dot S_{\mathrm{prod}}=\kB \sum_{i=0}^2(uP_i-vP_{i+1})\ln[uP_i/(vP_{i+1})]$。求其数值表达式及等号条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 流入减流出给 $\dot P_i=uP_{i-1}+vP_{i+1}-(u+v)P_i$。按列向量 $\mathbf{P}=(P_0,P_1,P_2)^{\mathsf T}$，
+\[
+\dot{\mathbf{P}}=
+\begin{pmatrix}-(u+v)&v&u\\u&-(u+v)&v\\v&u&-(u+v)\end{pmatrix}\mathbf{P}.
+\]
+每列和为零，所以总概率的时间导数为零；非对角元非负保证概率非负。
+\item 均匀分布 $P_i=1/3$ 使每个导数为零。沿顺时针边的净流为 $J=(u-v)/3$，可以非零而仍满足节点的流入、流出平衡。
+\item 取向量分量 $a_i^{(r)}=3^{-1/2}\ee^{2\pi\ii r i/3}$，$r=0,1,2$，其中 $\ii^2=-1$。代入给
+\[
+\lambda_r=u\ee^{-2\pi\ii r/3}+v\ee^{2\pi\ii r/3}-(u+v).
+\]
+故 $\lambda_0=0$，其余为 $-3(u+v)/2\pm\ii\sqrt3(u-v)/2$。非稳态分量指数衰减，归一化使零模系数固定，因而稳态唯一且可达。
+\item 细致平衡要求 $uP_i=vP_{i+1}$ 对每条边成立。相乘给 $(u/v)^3=1$，由正率得到 $u=v$。若 $u\ne v$，均匀稳态仍有循环流，需要外部驱动维持，不能把稳态等同于热平衡。
+\item 代入均匀概率，得到
+$\dot S_{\mathrm{prod}}=\kB (u-v)\ln(u/v)\ge0$。
+因为 $\ln x$ 严格递增，两因子同号；等号仅在 $u=v$ 成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的一个经典粒子在整个二维平面运动，坐标 $\mathbf{r}$、动量 $\mathbf{p}$，哈密顿量
+\[
+H=\frac{|\mathbf{p}|^2}{2m}+\kappa\ln\left(1+\frac{|\mathbf{r}|^2}{a^2}\right),
+\qquad \kappa>0,\quad a>0,
+\]
+其中 $\kappa$ 为能量，$a$ 为长度。与温度 $T>0$ 的热库平衡，相空间单元为 $h^2$。定义 $s=\kappa/(\kB T)$。
+\begin{enumerate}
+\item 计算配分函数，确定正则概率能归一化的完整温度范围，并求位置概率密度。
+\item 在收敛范围内求内能及热容，将动能和势能贡献分别说明。
+\item 求 $\langle|\mathbf{r}|^2\rangle$，确定其存在范围，并解释为什么配分函数有限不保证这个二阶矩有限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 动量积分为 $2\pi m \kB T$。位置极坐标积分中令 $y=1+r^2/a^2$，有 $2\pi r\dd r=\pi a^2\dd y$，于是
+\[
+\int_{\mathbb{R}^2}\ee^{-s\ln(1+r^2/a^2)}\dd^2r
+=\pi a^2\int_1^\infty y^{-s}\dd y
+=\frac{\pi a^2}{s-1}
+\]
+当且仅当 $s>1$ 收敛。因此
+\[
+Z=\frac{2\pi^2ma^2 \kB T}{h^2(s-1)},\qquad
+\rho(\mathbf{r})=\frac{s-1}{\pi a^2}(1+r^2/a^2)^{-s},
+\quad 0<T<\frac{\kappa}{\kB}.
+\]
+上端 $s=1$ 对数发散，$s<1$ 为幂发散；势能无上界仍不足以保证任意温度下都束缚。
+\item 由 $\partial_s\ln\int_1^\infty y^{-s}\dd y=-1/(s-1)$ 得
+$\langle\ln(1+r^2/a^2)\rangle=1/(s-1)$。动量的两个高斯自由度贡献 $\kB T$，故
+\[
+U=\kB T+\frac{\kappa}{s-1}
+=\kB T+\frac{\kappa \kB T}{\kappa-\kB T},
+\quad
+C=\kB \left[1+\frac{\kappa^2}{(\kappa-\kB T)^2}\right].
+\]
+趋近归一化阈值时，粒子越来越多地采样远处的大势能区域。
+\item 用同一变量 $y$，
+\[
+\langle r^2\rangle
+=a^2(s-1)\int_1^\infty(y-1)y^{-s}\dd y
+=\frac{a^2}{s-2},\qquad s>2.
+\]
+当 $1<s\le2$，概率本身可归一化，而在径向尾部插入 $r^2$ 后积分变为 $\int^\infty r^{3-2s}\dd r$，不再收敛。故有限二阶矩仅在 $T<\kappa/(2\kB)$ 存在；这是重尾分布的矩条件，与能量均值的存在条件不同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一条由 $M\ge1$ 节组成的拉链只能从一端顺次打开；允许状态由打开节数 $n=0,\ldots,M$ 标记。每打开一节增加内能 $\epsilon>0$、增加长度 $a>0$，并有 $g>1$ 种相同能量的内部构型；不同打开节的构型独立。温度为 $T>0$，外界施加恒定拉力 $f\ge0$，统计权重中的有效能量为 $(\epsilon-fa)n$。令 $\beta=(\kB T)^{-1}$、$r=g\ee^{-\beta(\epsilon-fa)}$。
+\begin{enumerate}
+\item 求有限 $M$ 的配分函数、平均长度和长度方差；须给出 $r=1$ 的连续极限。
+\item 在 $M\to\infty$ 时求每节自由能及打开比例，讨论可由非负拉力到达的转变线与两相熵差。
+\item 若取消顺次打开限制，使每一节均可独立打开，重新求自由能与打开比例，并比较其有限温度解析性与原模型的涨落尺度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 构型简并已含在 $r^n$ 内，故
+\[
+Z_M=\sum_{n=0}^Mr^n=\frac{1-r^{M+1}}{1-r}\quad(r\ne1).
+\]
+令 $L_{\mathrm{op}}=an$ 为相对于全闭合态的长度增量。对 $\ln r$ 求导，得到
+\begin{align*}
+\langle L_{\mathrm{op}}\rangle/a
+&=\frac{r}{1-r}-\frac{(M+1)r^{M+1}}{1-r^{M+1}},\\
+\Var L_{\mathrm{op}}/a^2
+&=\frac{r}{(1-r)^2}-\frac{(M+1)^2r^{M+1}}{(1-r^{M+1})^2}.
+\end{align*}
+$r=1$ 时 $n$ 在 $0,\ldots,M$ 上均匀，直接求和给
+$Z_M=M+1$、$\langle L_{\mathrm{op}}\rangle=aM/2$、
+$\Var L_{\mathrm{op}}=a^2M(M+2)/12$。
+\item 当 $r<1$，$\ln Z_M/M\to0$；当 $r>1$，$\ln Z_M/M\to\ln r$。每节受力自由能为
+\[
+\phi=\lim_{M\to\infty}\frac{-\kB T\ln Z_M}{M}
+=\min(0,\epsilon-fa-\kB T\ln g).
+\]
+因此打开比例从 $0$ 跳到 $1$，共存线为
+$f_c(T)=(\epsilon-\kB T\ln g)/a$。
+当 $0<T\le\epsilon/(\kB \ln g)$，该线位于允许的非负拉力区；更高温时 $f\ge0$ 全在打开侧。两支的每节熵差为 $\kB \ln g$，沿固定力穿过共存线的吸热为 $T\kB \ln g=\epsilon-fa$。有限 $M$ 的配分函数始终是正多项式，非解析性只出现在极限后。
+\item 无顺序限制时，各节独立，$Z_{\mathrm{ind}}=(1+r)^M$，
+$\phi_{\mathrm{ind}}=-\kB T\ln(1+r)$，
+$\langle n\rangle/M=r/(1+r)$，
+$\Var L_{\mathrm{op}}=a^2Mr/(1+r)^2$。
+有限 $T,f$ 下这些量解析，即使取 $M\to\infty$ 也没有跳变。原拉链在 $r=1$ 的方差正比于 $M^2$，允许整个宏观长度连续游移；独立链的方差只正比于 $M$，相对涨落趋零。顺序约束改变了构型数的指数增长方式。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维经典稀薄气体有粒子数密度 $n=N/V$、温度 $T>0$，成对势为 $u(r)=\epsilon$（$0\le r<a$）与 $u(r)=0$（$r\ge a$），其中 $a>0$ 为长度、$\epsilon>0$ 为能量、$r$ 为粒子间距。定义 $\beta=(\kB T)^{-1}$、$q=1-\ee^{-\beta\epsilon}$、迈耶函数 $f(r)=\ee^{-\beta u(r)}-1$，取 $na^3\ll1$。压力展开为 $p/(\kB T)=n+B_2n^2+B_3n^3+\cdots$。
+\begin{enumerate}
+\item 计算 $B_2$。从活动度展开 $p/(\kB T)=z+b_2z^2+b_3z^3+\cdots$、$n=z\partial_z[p/(\kB T)]$ 推出 $B_3=4b_2^2-2b_3$。这里 $z$ 的量纲为数密度。
+\item 分别计算三点链图与三角图的积分，求 $B_3$。推导所需重叠体积并完成径向积分。
+\item 由压强积分得到每粒子相互作用自由能，求内能修正至 $n^2$ 阶，并比较 $\beta\epsilon\ll1$ 与 $\beta\epsilon\gg1$ 的物理极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $f(r)=-q$ 在半径 $a$ 的球内，外部为零，故
+$B_2=-\frac{1}{2}\int f(r)\dd^3r=2\pi a^3q/3$。
+将密度级数反解为
+$z=n-2b_2n^2+(8b_2^2-3b_3)n^3+\cdots$，
+代回压力，得到 $B_2=-b_2$、$B_3=4b_2^2-2b_3$。
+\item 记 $I=\int f(r)\dd^3r=-4\pi a^3q/3$。
+三种三点链图各给 $I^2$，三角图给
+$J=\int f(r)f(s)f(|\mathbf{r}-\mathbf{s}|)\dd^3r\dd^3s$。
+因此 $b_2=I/2$、$b_3=(3I^2+J)/6$，上问组合消去全部链图，留下 $B_3=-J/3$。
+
+重叠区域由两个高度 $a-r/2$ 的球冠组成；单冠体积为
+$\int_{r/2}^{a}\pi(a^2-x^2)\dd x$，因此重叠体积为 $\mathcal{V}(r)=\pi(4a+r)(2a-r)^2/12$（$0\le r\le2a$）。
+三条边都须短于 $a$，固定 $\mathbf{r}$ 后第三点可用体积为 $\mathcal{V}(r)$，故
+\[
+J=-4\pi q^3\int_0^a r^2\mathcal{V}(r)\dd r
+=-\frac{\pi^2q^3}{3}
+\int_0^a(16a^3r^2-12a^2r^3+r^5)\dd r
+=-\frac{5\pi^2a^6q^3}{6}.
+\]
+于是 $B_3=5\pi^2a^6q^3/18$。
+\item 取相互作用自由能 $F_{\mathrm{ex}}/N\to0$ 于 $n\to0$。由
+$p_{\mathrm{ex}}=n^2\partial_n(F_{\mathrm{ex}}/N)$，
+\[
+\frac{F_{\mathrm{ex}}}{N}=\kB T\left(nB_2+\frac{n^2B_3}{2}\right)
++O\!\left(\kB T(na^3)^3\right).
+\]
+利用 $\partial_Tq=-\epsilon\ee^{-\beta\epsilon}/(\kB T^2)$，保留相同密度阶，得到
+\[
+\frac{U_{\mathrm{ex}}}{N}
+=\epsilon\ee^{-\beta\epsilon}
+\left(\frac{2\pi a^3n}{3}+\frac{5\pi^2a^6n^2q^2}{12}\right).
+\]
+高温时 $q\simeq\beta\epsilon$，第二维里内能趋于均匀分布的平均重叠能 $2\pi a^3n\epsilon/3$；低温时 $q\to1$，维里系数趋于直径 $a$ 的硬球值，而重叠概率指数小，内能修正趋零。后者仍须保持经典条件及低密度截断有效。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{14\baselineskip}
+\begin{question}
+长度 $L>0$、截面积 $A>0$ 的圆柱内，一个无摩擦活塞把左右两侧的经典理想气体分开。活塞位置为 $0<x<L$，左、右固定粒子数分别为 $N_L,N_R\ge1$；两侧及活塞与同一温度 $T>0$ 的热库平衡。活塞只沿轴向运动，无外力，质量 $M_p>0$，气体不穿透活塞。积分掉全部动量后，研究活塞的位置分布。定义贝塔函数 $B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\dd t$，$a,b>0$。
+\begin{enumerate}
+\item 推导位置的归一化概率密度，求其最概然值和平均值，并解释二者的有限粒子数差异。
+\item 求位置方差，以及下列给定活塞位置时的条件平均压强对位置分布的平均值，并验证平均力平衡：
+\[
+p_L=\frac{N_L\kB T}{Ax},\qquad
+p_R=\frac{N_R\kB T}{A(L-x)}.
+\]
+\item 在两侧粒子数都很大且比例固定时，从有效自由能的二次展开独立求方差首项，并与精确结果比较；说明只把均值位置代入压强为何不精确。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定 $x$ 时，两侧位置积分分别给 $(Ax)^{N_L}$ 与 $[A(L-x)]^{N_R}$。所有质量、动量积分及不可分辨因子与 $x$ 无关，在归一化中消去。因此
+\[
+P(x)=\frac{x^{N_L}(L-x)^{N_R}}{L^{N_L+N_R+1}B(N_L+1,N_R+1)}.
+\]
+对 $\ln P$ 求导得最概然位置
+$x_{\mathrm{mp}}=LN_L/(N_L+N_R)$。
+由贝塔积分分部积分的递推式
+$B(a+1,b)=aB(a,b)/(a+b)$，
+\[
+\langle x\rangle=L\frac{N_L+1}{N_L+N_R+2}.
+\]
+概率密度一般偏斜，平均值与峰值并不相同；只有粒子数相等时对称性使二者都在中点。
+\item 再用一次递推求 $\langle x^2\rangle$，相减得
+\[
+\Var x=
+\frac{L^2(N_L+1)(N_R+1)}{(N_L+N_R+2)^2(N_L+N_R+3)}.
+\]
+逆一阶矩为
+$\langle x^{-1}\rangle=(N_L+N_R+1)/(LN_L)$，
+$\langle(L-x)^{-1}\rangle=(N_L+N_R+1)/(LN_R)$。
+所以
+\[
+\langle p_L\rangle=\langle p_R\rangle
+=\frac{(N_L+N_R+1)\kB T}{AL}.
+\]
+条件 $N_L,N_R\ge1$ 保证这些逆矩有限。
+\item 令 $N=N_L+N_R$。与位置有关的有效自由能为
+$F(x)=-\kB T[N_L\ln(x/L)+N_R\ln(1-x/L)]$。
+在 $x_{\mathrm{mp}}$ 处，
+\[
+F''(x_{\mathrm{mp}})
+=\frac{\kB T\,N^3}{L^2N_LN_R}.
+\]
+局部高斯积分给 $\Var x\simeq \kB T/F''=L^2N_LN_R/N^3$，与精确式的大 $N$ 首项一致。精确平均包含 $1/x$ 的非线性：$\langle1/x\rangle\ne1/\langle x\rangle$。由 $1/x$ 的凸性，前者更大，忽略涨落会漏掉有限粒子数的压强修正。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\clearpage\fi
+\begin{question}
+$N$ 条彼此独立的一维通道各含一个质量 $m>0$ 的粒子，通道由固定标号区分，公共长度为 $L>0$。每个粒子在 $0<x<L$ 的无限深势阱内，波函数在两端为零，能级为 $E_j=E_1j^2$，$E_1=\pi^2\hbar^2/(2mL^2)$，$j=1,2,\ldots$。温度为 $T>0$，定义 $\beta=(\kB T)^{-1}$、$\lambda=h/\sqrt{2\pi m \kB T}$。总端壁力为 $P=-\partial_LF|_{T,N}$，单位为牛顿。
+\begin{enumerate}
+\item 写出精确配分函数，并用高斯函数的傅里叶变换推导单通道高温展开
+\[
+q=L/\lambda-1/2+O[(L/\lambda)\ee^{-4\pi L^2/\lambda^2}].
+\]
+\item 在 $\lambda/L\ll1$ 下求内能、热容及端壁力的首个边界修正，解释 $-1/2$ 来自何处。
+\item 在 $\kB T\ll E_1$ 时求内能、热容及端壁力的主导行为；明确基态能量是否计入，并比较高、低温的压强能量关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 通道固定编号，每通道恰一粒子，无跨通道排列因子，故
+$Z=q^N$，$q=\sum_{j\ge1}\ee^{-a j^2}$，$a=\beta E_1=\pi\lambda^2/(4L^2)$。
+配平方并计算高斯傅里叶积分，
+\[
+\int_{\mathbb{R}}\ee^{-at^2-2\pi\ii\ell t}\dd t
+=\sqrt{\frac{\pi}{a}}\ee^{-\pi^2\ell^2/a}.
+\]
+将高斯函数周期化，在原点求 Fourier 级数之和，再用正负 $j$ 对称性，得
+\[
+q=\frac{1}{2}\left[\sqrt{\frac{\pi}{a}}
+\sum_{\ell\in\mathbb{Z}}\ee^{-\pi^2\ell^2/a}-1\right]
+=\frac{L}{\lambda}-\frac{1}{2}+
+\frac{2L}{\lambda}\sum_{\ell\ge1}\ee^{-4\pi L^2\ell^2/\lambda^2}.
+\]
+最后级数的首项控制题给余项。
+\item 令 $y=\lambda/(2L)\ll1$。忽略指数小项，
+$\ln q=\ln(L/\lambda)+\ln(1-y)$，且 $\partial_Ty=-y/(2T)$。因此
+\[
+U=\frac{N\kB T}{2}[1+y+O(y^2)],\quad
+C_L=\frac{N\kB}{2}[1+y/2+O(y^2)],\quad
+P=\frac{N\kB T}{L}[1+y+O(y^2)].
+\]
+$-1/2$ 是把双向整数高斯和改成仅 $j\ge1$ 的狄利克雷边界谱时，去掉 $j=0$ 再除以二所产生的边界项。它不能用周期盒的零模计数代替。
+\item 第一激发能隙为 $3E_1$，故
+$q=\ee^{-\beta E_1}[1+\ee^{-3\beta E_1}+O(\ee^{-8\beta E_1})]$。
+于是
+\[
+U=NE_1+3NE_1\ee^{-3\beta E_1}
+[1+O(\ee^{-3\beta E_1})],
+\quad
+C_L=9N\kB (\beta E_1)^2\ee^{-3\beta E_1}
+[1+O(\ee^{-3\beta E_1})].
+\]
+由于每个能级都满足 $\partial_LE_j=-2E_j/L$，
+$P=2U/L$ 对任意温度精确成立。这里保留基态能 $NE_1$，所以零温仍有 $P\to2NE_1/L$；高温则恢复 $PL\simeq N\kB T$。给能量减去随 $L$ 变化的基态项会同时改变壁力，不能视为固定能量零点平移。
+\end{enumerate}
+\end{solution}
+\end{question}

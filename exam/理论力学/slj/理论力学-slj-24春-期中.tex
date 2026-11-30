@@ -1,103 +1,65 @@
 \heading{理论力学-slj-24春-期中}
 
-\begin{question}[离心调速器]
-如图，离心调速器以恒定角速度 $\omega$ 转动，$A$ 和 $B$ 的质量均为 $m$，$C$ 的质量为 $M$，各轻杆的长度均为 $L$。用虚功原理求系统平衡时的张角 $\varphi$。
+\begin{question}
+如图，离心调速器由外部驱动绕竖直轴以恒定角速度 $\omega$ 转动，顶部铰点固定，$C$ 只沿转轴无摩擦滑动，各铰链光滑。$A$ 和 $B$ 的质量均为 $m>0$，$C$ 的质量为 $M>0$，各轻杆的长度均为 $L>0$，重力加速度为 $g>0$。上方轻杆与竖直向下方向的夹角为 $\varphi$，取 $0\le\varphi<\pi/2$。用虚功原理求平衡张角及其存在条件。
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,font=\small]
-  \coordinate (T) at (0,1.86);
-  \coordinate (A1) at (-0.84,0.34);
-  \coordinate (B1) at (0.84,0.34);
-  \coordinate (C1) at (0,-1.04);
-  \draw[line width=0.8pt] (0,2.08) -- (0,-1.38);
-  \draw[line width=0.8pt] (T)--(-0.64,0.34)--(C1)--(0.64,0.34)--cycle;
-  \fill[blue!60] (-1.14,0.16) rectangle (-0.70,0.52);
-  \fill[blue!60] (0.70,0.16) rectangle (1.14,0.52);
-  \fill[blue!60] (-0.24,-1.22) rectangle (0.24,-0.86);
-  \node[left] at (-1.22,0.34) {$A$};
-  \node[right] at (1.22,0.34) {$B$};
-  \node[right] at (0.30,-1.04) {$C$};
-  \draw (0.03,1.38) arc[start angle=-87,end angle=-52,radius=0.42];
-  \node[right] at (0.24,1.44) {$\varphi$};
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,font=\FigureFont]
+  \coordinate (T) at (0,1.8);
+  \coordinate (A1) at (-1,0.3);
+  \coordinate (B1) at (1,0.3);
+  \coordinate (C1) at (0,-1.2);
+  \draw[line width=0.8pt] (0,2.2) -- (0,-1.55);
+  \draw[line width=0.8pt] (T)--(A1)--(C1)--(B1)--cycle;
+  \fill[CourseBlue] (-1.22,0.12) rectangle (-0.78,0.48);
+  \fill[CourseBlue] (0.78,0.12) rectangle (1.22,0.48);
+  \fill[CourseBlue] (-0.24,-1.38) rectangle (0.24,-1.02);
+  \node[left] at (-1.28,0.3) {$A$};
+  \node[right] at (1.28,0.3) {$B$};
+  \node[right] at (0.30,-1.2) {$C$};
+  \draw (0,1.3) arc[start angle=-90,end angle=-56.31,radius=0.5];
+  \node[anchor=east] at (-.28,1.15) {$\varphi$};\draw[CourseGray] (-.20,1.15)--(.13,1.30);
+  \draw[->] (0.30,2.08) arc[start angle=0,end angle=290,x radius=0.30,y radius=0.10];
+  \node[above] at (0,2.22) {$\omega$};
 \end{tikzpicture}
 
-{\small 题 1 示意图}
 \end{center}
 
 \begin{solution}
-在随调速器匀速转动的参考系中使用有效势能。设两侧小球到转轴的距离为
+$z_A,z_B,z_C$ 为竖直坐标，$r_A,r_B$ 为到转轴的距离。
+以顶部铰点为高度零点，有 $z_A=z_B=-L\cos\varphi$、
+$z_C=-2L\cos\varphi$、$r_A=r_B=L\sin\varphi$。
+在共转系中，约束力不作虚功，重力和离心力的虚功为
 \[
-  r=L\sin\varphi.
+\delta W=\left[-2(m+M)gL\sin\varphi
++2m\omega^2L^2\sin\varphi\cos\varphi\right]\delta\varphi.
 \]
-以顶部铰点为高度零点，两个小球的高度均为 $-L\cos\varphi$，滑块 $C$ 的高度为 $-2L\cos\varphi$。因此重力势能为
+由 $\delta W=0$，除闭合位置 $\varphi=0$ 外，非零平衡张角为
 \[
-  V_g=-2mgL\cos\varphi-2MgL\cos\varphi.
+\boxed{\varphi=\arccos\frac{(m+M)g}{m\omega^2L},\qquad
+\omega^2>\frac{(m+M)g}{mL}.}
 \]
-两个小球的离心势能为
-\[
-  V_c=-2\cdot\frac12m\omega^2r^2=-m\omega^2L^2\sin^2\varphi.
-\]
-有效势能
-\[
-  V_{\mathrm{eff}}=-2(m+M)gL\cos\varphi-m\omega^2L^2\sin^2\varphi.
-\]
-平衡条件为
-\[
-  \frac{\dd V_{\mathrm{eff}}}{\dd\varphi}=0.
-\]
-除去 $\sin\varphi=0$ 的退化位置，得
-\[
-  2(m+M)gL-2m\omega^2L^2\cos\varphi=0.
-\]
-故
-\[
-  \boxed{\cos\varphi=\frac{(m+M)g}{m\omega^2L}}.
-\]
-存在非零张角平衡要求
-\[
-  \boxed{\omega^2\ge \frac{(m+M)g}{mL}}.
-\]
-
-
-\medskip
-\textbf{虚功写法：}令 $\varphi$ 作虚位移 $\delta\varphi$。两球的高度变化为
-\[
-  \delta z_A=\delta z_B=L\sin\varphi\,\delta\varphi,
-\]
-滑块 $C$ 的高度变化为
-\[
-  \delta z_C=2L\sin\varphi\,\delta\varphi.
-\]
-重力虚功为
-\[
-  \delta W_g=-2mgL\sin\varphi\,\delta\varphi
-  -2MgL\sin\varphi\,\delta\varphi.
-\]
-离心力只作用于两侧小球，每个小球的离心力为 $m\omega^2L\sin\varphi$，径向位移为 $L\cos\varphi\delta\varphi$，所以
-\[
-  \delta W_c=2m\omega^2L^2\sin\varphi\cos\varphi\,\delta\varphi.
-\]
-由 $\delta W_g+\delta W_c=0$，除去 $\sin\varphi=0$ 后即得前述平衡条件。
+等号时该支退化为 $\varphi=0$，不属于非零张角。
 \end{solution}
 \end{question}
 
-\begin{question}[摆长线性变化的单摆]
-设单摆的摆长满足
+\begin{question}
+固定悬点下用可伸缩的轻直杆连接质量为 $m>0$ 的质点，杆长由外部装置控制，摆动限制在竖直平面内。重力加速度为 $g>0$，摆角 $\varphi$ 从竖直向下方向量起。设杆长满足
 \[
   l(t)=l_0-vt,
 \]
-其中 $v$ 为常量，且 $t<l_0/v$。使用拉格朗日方法求摆角 $\varphi$ 所满足的微分方程。
+其中 $l_0>0$、$v>0$ 为常量，且 $0\le t<l_0/v$。使用拉格朗日方法求摆角 $\varphi$ 所满足的微分方程。
 
 \begin{solution}
 摆长 $l(t)=l_0-vt$ 是给定函数，不作为广义坐标。摆角为 $\varphi$ 时，动能和势能可写为
 \[
-  T=\frac12m\left(\dot l^2+l^2\dot\varphi^2\right),
+  T=\frac{1}{2}m\left(\dot l^2+l^2\dot\varphi^2\right),
   \qquad
   V=-mgl\cos\varphi.
 \]
 与 $\varphi$ 有关的拉格朗日量为
 \[
-  L=\frac12ml^2\dot\varphi^2+mgl\cos\varphi.
+  L=\frac{1}{2}ml^2\dot\varphi^2+mgl\cos\varphi.
 \]
 拉格朗日方程给出
 \[
@@ -112,44 +74,32 @@
   \boxed{\ddot\varphi-\frac{2v}{l_0-vt}\dot\varphi
   +\frac{g}{l_0-vt}\sin\varphi=0}.
 \]
-
-
-\medskip
-\textbf{方程检查：}虽然 $\dot l^2$ 出现在动能中，但它不含 $\varphi$ 与 $\dot\varphi$，所以不会进入 $\varphi$ 的 Euler--Lagrange 方程。由于 $l(t)$ 显含时间，系统机械能一般不守恒；外部收放摆线会对摆球作功。小角度近似下方程变为
-\[
-  \ddot\varphi-\frac{2v}{l_0-vt}\dot\varphi
-  +\frac{g}{l_0-vt}\varphi=0,
-\]
-其中中间项来自角动量 $ml^2\dot\varphi$ 中随时间改变的 $l^2$。
-
-
-\medskip
-如果从极坐标速度公式出发，质点速度平方为
-\[
-  v_p^2=\dot l^2+l^2\dot\varphi^2.
-\]
-这里没有 $2\dot l l\dot\varphi$ 交叉项，因为径向单位矢量与切向单位矢量正交。势能若取最低点为零，可写成 $mgl(1-\cos\varphi)$；与本文采用的 $-mgl\cos\varphi$ 只差一个显含时间的函数 $mgl(t)$，不会改变 $\varphi$ 方程。
 \end{solution}
 \end{question}
 
-\begin{question}[椭圆摆]
-考虑如图所示的椭圆摆。滑块 $A$ 的位置坐标为 $x$，摆长为 $L$，摆角为 $\theta$，滑块 $A$ 和摆球 $B$ 的质量均为 $m$。初始条件为 $t=0$ 时 $\theta=\theta_0$，$x=0$。
+\begin{question}
+
+考虑如图所示的椭圆摆。滑块 $A$ 的位置坐标为 $x$，摆长为 $L$，摆角为 $\theta$，滑块 $A$ 和摆球 $B$ 的质量均为 $m$。初始条件为 $\theta(0)=\theta_0$、$x(0)=0$、$\dot x(0)=u_0$、$\dot\theta(0)=\omega_0$，其中三个初值参数均已知。取 $m,L>0$；滑块沿水平直线无摩擦滑动，摆球由轻直杆通过光滑铰链连接滑块，$\theta$ 从竖直向下方向量起，重力加速度为 $g>0$。
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,font=\small]
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,font=\FigureFont]
   \draw[line width=0.8pt] (-2.15,0) -- (2.15,0);
   \foreach \x in {-2.00,-1.78,...,-1.18} {\draw[thin] (\x,0) -- (\x-0.18,-0.18);} 
   \draw[line width=0.8pt] (-1.15,0) rectangle (0.95,1.44);
-  \node at (-0.15,0.82) {$A$};
+  \node at (-0.65,0.85) {$A$};
   \coordinate (P) at (-0.04,0.84);
   \coordinate (Q) at (1.30,-1.20);
-  \draw[line width=1.4pt,cyan!50!black] (P) -- (Q);
+  \draw[line width=1.4pt,CourseBlue] (P) -- (Q);
   \draw[line width=0.8pt,fill=white] (P) circle (0.12);
-  \draw[line width=0.8pt,fill=yellow!85!black] (Q) circle (0.14);
+  \draw[line width=0.8pt,fill=CourseGold] (Q) circle (0.14);
   \node[right] at (1.48,-1.18) {$B$};
+  \draw[dashed] (P)--++(0,-1.45);
+  \draw (-0.04,0.29) arc[start angle=-90,end angle=-56.7,radius=0.55];
+  \node[anchor=east] at (-.30,-.30) {$\theta$};\draw[CourseGray] (-.22,-.23)--(.10,.28);
+  \node[right] at (0.78,-0.32) {$L$};
+  \draw[->] (1.15,1.10)--(2.15,1.10) node[above] {$x$};
 \end{tikzpicture}
 
-{\small 题 3 示意图}
 \end{center}
 
 \begin{enumerate}
@@ -158,20 +108,15 @@
 \end{enumerate}
 
 \begin{solution}
-滑块 $A$ 的坐标为 $x$，摆球 $B$ 的坐标为
+滑块 $A$ 的坐标为 $x$，以滑块轨道为竖直坐标零点、竖直向上为正，摆球 $B$ 的坐标为
 \[
   X_B=x+L\sin\theta,
   \qquad
   Y_B=-L\cos\theta .
 \]
-两者质量均为 $m$，故
+总动能为
 \[
-  T=\frac12m\dot x^2+\frac12m\left[(\dot x+L\cos\theta\dot\theta)^2
-  +(L\sin\theta\dot\theta)^2\right].
-\]
-即
-\[
-  T=m\dot x^2+mL\cos\theta\dot x\dot\theta+\frac12mL^2\dot\theta^2.
+T=m\dot x^2+mL\cos\theta\dot x\dot\theta+\frac{1}{2}mL^2\dot\theta^2.
 \]
 势能为
 \[
@@ -180,10 +125,10 @@
 \begin{enumerate}
   \item 拉格朗日量为
   \[
-    L=T-V=m\dot x^2+mL\cos\theta\dot x\dot\theta
-    +\frac12mL^2\dot\theta^2+mgL\cos\theta.
+    \mathcal{L}=T-V=m\dot x^2+mL\cos\theta\dot x\dot\theta
+    +\frac{1}{2}mL^2\dot\theta^2+mgL\cos\theta.
   \]
-  拉格朗日方程为
+  由欧拉--拉格朗日方程，
   \[
     2\ddot x+L\left(\cos\theta\ddot\theta-\sin\theta\dot\theta^2\right)=0,
   \]
@@ -196,101 +141,113 @@
   \]
   为初积分。能量也守恒：
   \[
-    E=m\dot x^2+mL\cos\theta\dot x\dot\theta+\frac12mL^2\dot\theta^2-mgL\cos\theta.
+    E=m\dot x^2+mL\cos\theta\dot x\dot\theta+\frac{1}{2}mL^2\dot\theta^2-mgL\cos\theta.
   \]
-  若初始总水平动量为零，则
+  代入初值得
   \[
-    \dot x=-\frac L2\cos\theta\dot\theta,
+  P=2mu_0+mL\cos\theta_0\,\omega_0,\qquad
+  E=mu_0^2+mL\cos\theta_0\,u_0\omega_0+\frac{1}{2}mL^2\omega_0^2-mgL\cos\theta_0.
   \]
-  从而可将运动化为 $\theta$ 的一维问题。
+  积分动量关系得
+  \[
+  x(t)=\frac{Pt}{2m}-\frac{L}{2}(\sin\theta-\sin\theta_0),\qquad
+  E=\frac{P^2}{4m}+\frac{mL^2}{4}(2-\cos^2\theta)\dot\theta^2-mgL\cos\theta.
+  \]
+  因而在每一单调支上，选该支的参考点 $(t_*,\theta_*)$，有
+  \[
+  t-t_*=\sigma\int_{\theta_*}^{\theta(t)}
+  \frac{L\sqrt{m(2-\cos^2\vartheta)}\,\dd\vartheta}{2\sqrt{E-P^2/(4m)+mgL\cos\vartheta}},\qquad \sigma=\sgn\dot\theta.
+  \]
+  初始支取 $t_*=0$、$\theta_*=\theta_0$；经过转折点后以该转折时刻与角度作为新的参考点。
+  非零初始角速度确定起始符号，在转折点续接；初速为零但不处于平衡时，
+  由运动方程给出的初始角加速度确定离开转折点的方向。
+  令 $\mathcal{E}=E-P^2/(4m)$。当 $\mathcal{E}=-mgL$ 时，摆角保持在最低点；
+  $-mgL<\mathcal{E}<mgL$ 时，摆角在 $\cos\theta=-\mathcal{E}/(mgL)$ 所定的转折点间往复；
+  $\mathcal{E}>mgL$ 时持续转动。
+  在 $\mathcal{E}=mgL$ 上，除精确停在最高点的平衡解外，其余为无限时间趋近最高点的分离轨道。
 \end{enumerate}
-
-
-\medskip
-\textbf{化为一维问题：}若初始时系统水平总动量为零，则循环坐标给出 $P=0$，即
-\[
-  2\dot x+L\cos\theta\dot\theta=0.
-\]
-将其代入能量，可得
-\[
-  E=mL^2\left(\frac12-\frac14\cos^2\theta\right)\dot\theta^2-mgL\cos\theta.
-\]
-于是 $\theta(t)$ 可由一阶方程求出，随后再由
-\[
-  \dot x=-\frac L2\cos\theta\dot\theta
-\]
-积分得到 $x(t)$。这说明系统的两个初积分足以把运动降为求积问题。
 \end{solution}
 \end{question}
 
-\begin{question}[圆盘作无滑动滚动]
-在 $xOy$ 平面上，一个质量为 $m$、半径为 $R$ 的均匀圆盘作无滑动滚动，并满足约束：盘心到接触点的连线始终垂直于平面。
+\begin{question}
+在水平 $xOy$ 平面上，一个质量为 $m>0$、半径为 $R>0$ 的均匀薄圆盘作无滑动滚动。理想支架使盘始终竖直，且对盘的方位转动和自转不施加广义力；静摩擦足以维持无滑动。
 \begin{enumerate}
   \item 分析系统的自由度，并选取合适的广义坐标；
   \item 写出系统的拉格朗日量 $L$，并用拉格朗日乘子法求系统的运动微分方程。
 \end{enumerate}
 
 \begin{solution}
-圆盘始终竖直，故可取盘心坐标 $(x,y)$、圆盘前进方向角 $\varphi$ 和自转角 $\psi$ 为广义坐标。其中 $\varphi$ 是圆盘平面法线在 $xOy$ 平面内的方位角，$\psi$ 是绕圆盘对称轴的自转角。
 
-均匀圆盘关于对称轴的转动惯量为
+设盘心在水平面上的坐标为 $(x,y)$，圆盘平面在水平面内的方位角为 $\varphi$（从 $+x$ 轴向 $+y$ 轴量起），圆盘绕自身对称轴滚动的转角为 $\psi$（正向使盘心沿 $(\cos\varphi,\sin\varphi)$ 前进）。薄圆盘关于竖直直径方向的转动惯量为
 \[
-  I_3=\frac12mR^2,
+  I_1=\frac{1}{4}mR^2,
 \]
-关于任一直径的转动惯量为
+关于自身对称轴的转动惯量为
 \[
-  I_1=\frac14mR^2.
+  I_3=\frac{1}{2}mR^2.
 \]
-因此无约束形式的动能为
-\[
-  T=\frac12m(\dot x^2+\dot y^2)
-    +\frac12 I_3\dot\psi^2+\frac12 I_1\dot\varphi^2
-  =\frac12m(\dot x^2+\dot y^2)
-    +\frac14mR^2\dot\psi^2+\frac18mR^2\dot\varphi^2 .
-\]
-势能为常数，可取为零，故 $L=T$。
 
-纯滚动约束是接触点瞬时速度为零，即
-\[
-  \dot x=R\dot\psi\cos\varphi,
-  \qquad
-  \dot y=R\dot\psi\sin\varphi .
-\]
-这两个约束不可积分为仅含坐标的方程，因此系统有 $4$ 个广义坐标、$2$ 个独立非完整约束，运动自由度为
-\ansmath{4-2=2.}
+\begin{enumerate}
+  \item 若不考虑无滑动约束，构型变量可取
+  \[
+    q=(x,y,\varphi,\psi).
+  \]
+  无滑动滚动给出两个速度约束：
+  \[
+    \dot x-R\dot\psi\cos\varphi=0,
+    \qquad
+    \dot y-R\dot\psi\sin\varphi=0.
+  \]
+  用 $\partial_x,\partial_y,\partial_\varphi,\partial_\psi$ 表示构型坐标方向的偏导算符。允许速度由
+  $X_1=\partial_\varphi$、
+  $X_2=\partial_\psi+R\cos\varphi\,\partial_x+R\sin\varphi\,\partial_y$ 张成。
+  但 $[X_1,X_2]=-R\sin\varphi\,\partial_x+R\cos\varphi\,\partial_y$
+  不在其张成空间内，故按可积性判据，这两个速度约束不能积分为构型约束。
+  构型空间维数为 $4$，独立允许速度数为 $2$。
 
-用拉格朗日乘子 $\lambda_1,\lambda_2$ 写约束为
-\[
-  \dot x-R\dot\psi\cos\varphi=0,
-  \qquad
-  \dot y-R\dot\psi\sin\varphi=0 .
-\]
-Lagrange--d'Alembert 方程为
-\[
-  m\ddot x=\lambda_1,
-  \qquad
-  m\ddot y=\lambda_2,
-\]
-\[
-  \frac12mR^2\ddot\psi
-  =-R(\lambda_1\cos\varphi+\lambda_2\sin\varphi),
-  \qquad
-  \frac14mR^2\ddot\varphi=0.
-\]
-连同两个约束方程共同决定系统运动。由最后一式可知
-\ansmath{\dot\varphi=\text{const.}}
-即圆盘前进方向的角速度保持不变。若先代入约束，则约化拉格朗日量为
-\[
-  L_{\mathrm{red} }
-  =\frac34mR^2\dot\psi^2+\frac18mR^2\dot\varphi^2,
-\]
-但要强调：由于约束是非完整约束，严格推导运动方程应使用上面的乘子法，而不能把非完整约束当作完整约束直接变分。
+  \item 拉格朗日量为纯动能
+  \[
+    L=\frac{1}{2}m(\dot x^2+\dot y^2)
+      +\frac{1}{2}I_1\dot\varphi^2+\frac{1}{2}I_3\dot\psi^2.
+  \]
+  用拉格朗日--达朗贝尔乘子法，对约束
+  \[
+    f_1=\dot x-R\dot\psi\cos\varphi=0,
+    \qquad
+    f_2=\dot y-R\dot\psi\sin\varphi=0
+  \]
+  引入具有力的量纲的乘子 $\lambda_1,\lambda_2$，分别为接触力的水平分量。按 $q_1=x,q_2=y,q_3=\varphi,q_4=\psi$ 编号，$Q_i$ 表示第 $i$ 个约束广义力，$i=1,2,3,4$。其表达式为
+  \[
+    Q_i=\lambda_1\frac{\partial f_1}{\partial\dot q_i}
+        +\lambda_2\frac{\partial f_2}{\partial\dot q_i}.
+  \]
+  于是得到
+  \[
+    m\ddot x=\lambda_1,
+    \qquad
+    m\ddot y=\lambda_2,
+  \]
+  \[
+    I_1\ddot\varphi=0,
+  \]
+  \[
+    I_3\ddot\psi=-R(\lambda_1\cos\varphi+
+    \lambda_2\sin\varphi).
+  \]
+  再加上两个约束方程
+  \[
+    \dot x=R\dot\psi\cos\varphi,
+    \qquad
+    \dot y=R\dot\psi\sin\varphi.
+  \]
+\end{enumerate}
 \end{solution}
 
 \end{question}
 
-\begin{question}[四自由度系统的小振动]
-一个自由度为 $4$ 的理想、完整且稳定约束的保守力学体系，其广义坐标为 $q_\alpha$（$\alpha=1,2,3,4$）。相应势能与动能二次型的系数矩阵分别为（其中 $\omega_0>0$）
+\begin{question}
+记 $\mathbf{q}=(q_1,q_2,q_3,q_4)^{\mathsf T}$。
+一个受理想、完整、定常约束的四自由度保守力学体系，在稳定平衡附近以质量加权位移 $q_\alpha$（$\alpha=1,2,3,4$，量纲为 $\mathrm{kg}^{1/2}\mathrm{m}$）作广义坐标。动能与势能的二次近似为 $T_2=\dot{\mathbf{q}}^{\mathsf T}\mathbf{T}\dot{\mathbf{q}}/2$、$V_2=\mathbf{q}^{\mathsf T}\mathbf{V}\mathbf{q}/2$，其系数矩阵为（$\omega_0>0$ 为角频率）
 \[
   \mathbf{V}=\begin{pmatrix}
     1&0&0&0\\
@@ -313,173 +270,94 @@ Lagrange--d'Alembert 方程为
 \end{enumerate}
 
 \begin{solution}
-小振动方程可写为
-\[
-  \mathbf T\ddot{\boldsymbol q}+\omega_0^2\mathbf V\boldsymbol q=0.
-\]
-令
-\[
-  \boldsymbol q=\boldsymbol a\ee^{\ii\omega t},
-  \qquad
-  \lambda=\frac{\omega^2}{\omega_0^2},
-\]
-得到广义本征值问题
-\[
-  (\mathbf V-\lambda\mathbf T)\boldsymbol a=0.
-\]
-直接计算
-\[
-  \det(\mathbf V-\lambda\mathbf T)=(\lambda-1)^3(\lambda-2).
-\]
-因此本征频率为
-\ansmath{\omega=\omega_0\quad(\text{三重}),\qquad \omega=\sqrt2\,\omega_0\quad(\text{单重}).}
-对应的本征矢量可取为
-\[
-  \lambda=1:
-  \quad
-  (1,0,0,0)^{\mathsf T},\quad
-  (0,1,0,0)^{\mathsf T},\quad
-  (0,0,1,1)^{\mathsf T},
-\]
-\[
-  \lambda=2:
-  \quad
-  (0,0,1,0)^{\mathsf T}.
-\]
+令 $\mathbf{W}=\mathbf{V}/\omega_0^2$。
 \begin{enumerate}
-  \item 由前两个本征矢量可见，$q_1$ 与 $q_2$ 本身已经是简正坐标；$q_3,q_4$ 的组合还需要重新选取。
-  \item 按
-  \[
-    \boldsymbol q=Q_1(1,0,0,0)^{\mathsf T}
-    +Q_2(0,1,0,0)^{\mathsf T}
-    +Q_3(0,0,1,1)^{\mathsf T}
-    +Q_4(0,0,1,0)^{\mathsf T}
-  \]
-  展开，可得
-  \[
-    q_1=Q_1,
-    \qquad
-    q_2=Q_2,
-    \qquad
-    q_3=Q_3+Q_4,
-    \qquad
-    q_4=Q_3.
-  \]
-  因而一组简正坐标为
-  \ansmath{Q_1=q_1,
-    \qquad Q_2=q_2,
-    \qquad Q_3=q_4,
-    \qquad Q_4=q_3-q_4.}
-  它们满足
-  \[
-    \ddot Q_1+\omega_0^2Q_1=0,
-    \quad
-    \ddot Q_2+\omega_0^2Q_2=0,
-    \quad
-    \ddot Q_3+\omega_0^2Q_3=0,
-  \]
-  \[
-    \ddot Q_4+2\omega_0^2Q_4=0.
-  \]
-  所以
-  \[
-    Q_j=A_j\cos(\omega_jt)+B_j\sin(\omega_jt),
-  \]
-  其中 $\omega_1=\omega_2=\omega_3=\omega_0$，$\omega_4=\sqrt2\omega_0$。
-  \item 简并频率为 $\omega_0$，简并度为 $3$；频率 $\sqrt2\omega_0$ 不简并。
+\item 运动方程为 $\mathbf{T}\ddot{\mathbf{q}}+\mathbf{V}\mathbf{q}=0$。
+以 $\omega$ 表示模态角频率，取 $\lambda=\omega^2/\omega_0^2$，有
+\[
+\det(\mathbf{W}-\lambda\mathbf{T})
+=(1-\lambda)^2[(2-\lambda)(3-2\lambda)-(-2+\lambda)^2]
+=(\lambda-1)^3(\lambda-2).
+\]
+相应本征矢可取
+\[
+a_1=(1,0,0,0)^{\mathsf T},\quad a_2=(0,1,0,0)^{\mathsf T},\quad
+ a_3=(0,0,1,1)^{\mathsf T},\quad a_4=(0,0,1,0)^{\mathsf T}.
+\]
+这些四维实向量满足 $a_j^{\mathsf T}\mathbf{T} a_k=\delta_{jk}$，其中 $j,k=1,2,3,4$、$\delta_{jk}$ 为克罗内克符号。以 $A_j,B_j$ 为由初态决定的实常数，一般解为
+\[
+\boxed{\mathbf{q}(t)=\sum_{j=1}^4a_j[A_j\cos(\omega_jt)+B_j\sin(\omega_jt)],\quad
+\omega_{1,2,3}=\omega_0,\ \omega_4=\sqrt2\omega_0.}
+\]
+$q_1,q_2$ 独立振动；此外左本征坐标 $q_4$ 也满足独立方程，
+$q_3$ 需与 $q_4$ 组合。
+\item 将两个二次型配成平方：
+\[
+T_2=\frac{1}{2}\left[\dot q_1^2+\dot q_2^2+(\dot q_3-\dot q_4)^2+\dot q_4^2\right],
+\]
+\[
+V_2=\frac{\omega_0^2}{2}\left[q_1^2+q_2^2+2(q_3-q_4)^2+q_4^2\right].
+\]
+故一组简正坐标为
+\[
+\boxed{Q_1=q_1,\quad Q_2=q_2,\quad Q_3=q_4,\quad Q_4=q_3-q_4.}
+\]
+各 $Q_j$ 的解为 $Q_j=A_j\cos(\omega_jt)+B_j\sin(\omega_jt)$，
+频率如上。
+\item $\omega_0$ 三重简并，$\sqrt2\omega_0$ 不简并。
 \end{enumerate}
 \end{solution}
 
 \end{question}
 
-\begin{question}[等时摆曲线]
-一般单摆的运动周期依赖于振幅。若要求物体在任意振幅下都作简谐运动，问它应沿怎样的曲线运动？请用拉格朗日方法求解。
+\begin{question}
+取最低点为原点，$x$ 轴水平、$y$ 轴竖直向上。
+质量为 $m>0$ 的质点在竖直平面内沿固定光滑曲线无摩擦滑动，只受重力和曲线约束力，重力加速度为 $g>0$。以最低点为弧长原点，要求质点在曲线允许的振幅范围内，其有向弧长严格满足同一角频率的简谐运动方程。求该曲线及允许的振幅范围，使用拉格朗日方法推导。
 
 \begin{solution}
-设曲线上从最低点量起的弧长为 $s$，高度为 $y(s)$。质点沿曲线运动时
+以从最低点量起的有符号弧长 $s$ 为广义坐标，拉格朗日量为
 \[
-  L=\frac12m\dot s^2-mgy(s).
+L=\frac{1}{2}m\dot s^2-mgy(s),\qquad \ddot s+g y'(s)=0.
 \]
-若要求任意振幅下运动都为简谐振动，则应有
+要使允许范围内的运动严格满足 $\ddot s+\omega^2s=0$（$\omega>0$），须有
 \[
-  \ddot s+\omega^2 s=0.
+y(s)=\frac{\omega^2s^2}{2g}=\frac{s^2}{8a},\qquad a=\frac{g}{4\omega^2}.
 \]
-与 Euler--Lagrange 方程
+由弧长定义，取 $x$ 随 $s$ 增大的方向，
 \[
-  m\ddot s+mg\frac{\dd y}{\dd s}=0
+\frac{\dd x}{\dd s}=\sqrt{1-\left(\frac{\dd y}{\dd s}\right)^2}
+=\sqrt{1-\frac{s^2}{16a^2}}.
 \]
-比较，得到
+令 $s=4a\sin(\theta/2)$，积分并用 $x(0)=0$，得倒摆线弧
 \[
-  \frac{\dd y}{\dd s}=\frac{\omega^2}{g}s,
-  \qquad
-  y=\frac{\omega^2}{2g}s^2.
+\boxed{x=a(\theta+\sin\theta),\qquad y=a(1-\cos\theta),\qquad -\pi<\theta<\pi.}
 \]
-这说明高度必须是弧长的二次函数。
-
-满足这一性质的曲线是摆线。令生成圆半径为 $a$，摆线可写为
+弧长振幅须小于 $4a$，以避开端点尖点。在此范围内，
 \[
-  x=a(\theta+\sin\theta),
-  \qquad
-  y=a(1-\cos\theta).
+\ddot s+\frac{g}{4a}s=0,\qquad
+\boxed{T_{\mathrm{per}}=4\pi\sqrt{a/g}},
 \]
-从最低点量起的弧长为
-\[
-  s=4a\sin\frac\theta2,
-\]
-而高度为
-\[
-  y=2a\sin^2\frac\theta2=\frac{s^2}{8a}.
-\]
-于是运动方程为
-\[
-  \ddot s+\frac{g}{4a}s=0,
-\]
-周期为
-\ansmath{T=4\pi\sqrt{\frac ag},}
-与振幅无关。因此所求等时摆曲线为
-\ansmath{x=a(\theta+\sin\theta),\qquad y=a(1-\cos\theta)}
-或与之平移、反向后的同一摆线。
-
-
-\medskip
-\textbf{几何核查：}对摆线参数式
-\[
-  x=a(\theta+\sin\theta),\qquad y=a(1-\cos\theta),
-\]
-有
-\[
-  \frac{\dd x}{\dd\theta}=a(1+\cos\theta),
-  \qquad
-  \frac{\dd y}{\dd\theta}=a\sin\theta.
-\]
-故弧长微元为
-\[
-  \dd s=a\sqrt{(1+\cos\theta)^2+\sin^2\theta}\,\dd\theta
-  =2a\cos\frac\theta2\,\dd\theta,
-\]
-从最低点起积分得到 $s=4a\sin(\theta/2)$。代回高度 $y=2a\sin^2(\theta/2)$，确有 $y=s^2/(8a)$，因此运动方程严格线性，而不是小振幅近似线性。
+周期 $T_{\mathrm{per}}$ 与振幅无关。
 \end{solution}
 
 \end{question}
 
-\begin{question}[三种宇宙速度]
-求第一、第二和第三宇宙速度，并给出推导过程。
+\begin{question}
+推导并计算第一、第二和第三宇宙速度。
 
-可取地球质量 $M_\oplus$、地球半径 $R_\oplus$、太阳质量 $M_\odot$ 和日地距离 $R_E$ 为已知量；数值计算时可使用 $g=9.81\,\mathrm{m/s^2}$。
+可取地球质量 $M_\oplus$、地球半径 $R_\oplus$、太阳质量 $M_\odot$ 和日地距离 $R_E$ 为已知量；数值计算取 $g=9.81\,\mathrm{m/s^2}$、$R_\oplus=6.37\times10^6\,\mathrm{m}$，以及地球公转速率 $v_E=2.98\times10^4\,\mathrm{m/s}$；将地球看成球对称天体，将地球绕太阳的轨道近似为圆；忽略大气阻力和地球自转，采用两体拼接近似。
 
 \begin{solution}
-以下按通常定义，三种宇宙速度均指从地球表面附近发射、忽略大气阻力和地球自转修正时的速度。
-
 第一宇宙速度是近地圆轨道速度，由万有引力提供向心力：
 \[
-  \frac{GM_\oplus m}{R_\oplus^2}=m\frac{v_1^2}{R_\oplus}.
+  \frac{GM_\oplus}{R_\oplus^2}=\frac{v_1^2}{R_\oplus}.
 \]
 故
 \ansmath{v_1=\sqrt{\frac{GM_\oplus}{R_\oplus}}=\sqrt{gR_\oplus}\approx 7.91\,\mathrm{km/s}.}
 
 第二宇宙速度是从地球表面逃逸到无穷远且剩余速度为零的速度。由能量守恒
 \[
-  \frac12mv_2^2-\frac{GM_\oplus m}{R_\oplus}=0,
+  \frac{1}{2}v_2^2-\frac{GM_\oplus}{R_\oplus}=0,
 \]
 得
 \ansmath{v_2=\sqrt{\frac{2GM_\oplus}{R_\oplus}}=\sqrt2\,v_1\approx 11.2\,\mathrm{km/s}.}
@@ -488,11 +366,12 @@ Lagrange--d'Alembert 方程为
 \[
   v_E=\sqrt{\frac{GM_\odot}{R_E}},
 \]
-其中 $R_E$ 为日地距离。飞行器在地球轨道处相对太阳逃逸所需的日心速度为
+飞行器在地球轨道处相对太阳逃逸所需的日心速度为
 \[
   v_{\mathrm{esc},\odot}=\sqrt{\frac{2GM_\odot}{R_E}}=\sqrt2\,v_E.
 \]
-若沿地球公转方向发射，需要的地球逃逸后的双曲线剩余速度最小，为
+以 $\mathbf{v}_E$ 表示地球的日心速度、$\mathbf{v}_\infty$ 表示飞行器离开地球影响区后的相对速度；二者模长分别为 $v_E,v_\infty$。由 $|\mathbf{v}_E+\mathbf{v}_\infty|\le v_E+v_\infty$，
+取地球逃逸后的双曲线剩余速度与地球公转速度同向时，所需 $v_\infty$ 最小，为
 \[
   v_\infty=(\sqrt2-1)v_E.
 \]
@@ -502,76 +381,46 @@ Lagrange--d'Alembert 方程为
 \]
 于是
 \ansmath{v_3=\sqrt{v_2^2+\bigl[(\sqrt2-1)v_E\bigr]^2}\approx 16.7\,\mathrm{km/s}.}
-这里 $v_E\approx29.8\,\mathrm{km/s}$。题目给出的月球、太阳半径和博雅塔高度等数据不进入标准三种宇宙速度的主导计算；若要求从其他天体表面发射，只需把相应的 $M,R$ 代入同样的逃逸速度公式。
-
-
-\medskip
-\textbf{数值计算：}第一、第二宇宙速度只涉及地球的 $M_\oplus,R_\oplus$。第三宇宙速度还需要日地距离 $R_E$，因为必须先比较地球公转速度与太阳逃逸速度。取日地平均距离
-\[
-  R_E=1\,\mathrm{AU},\qquad v_E\simeq29.8\,\mathrm{km/s}.
-\]
-最小第三宇宙速度要求从地球出发时沿地球公转方向获得双曲剩余速度；若方向不沿公转方向，所需地面速度会更大。
 \end{solution}
 
 \end{question}
 
-\begin{question}[Yukawa 势中的稳定圆轨道]
-电子在势场
+\begin{question}
+质量为 $m>0$ 的电子在中心势场
 \[
   V(r)=-\frac{k\ee^{-\alpha_0 r}}{r}
 \]
-中运动。分析稳定圆轨道应满足的条件。
+中作非相对论运动，其中 $k>0$、$\alpha_0\ge0$。在保持非零角动量不变的径向扰动下，分析稳定圆轨道应满足的条件。
 
 \begin{solution}
-有效势能为
+在轨道平面内，角动量 $J=mr^2\dot\varphi\ne0$ 守恒。固定 $J$ 的径向有效势为
 \[
-  V_{\mathrm{eff}}(r)=\frac{J^2}{2mr^2}-\frac{k\ee^{-\alpha_0 r}}{r}.
+V_{\mathrm{eff}}(r)=\frac{J^2}{2mr^2}-\frac{k\ee^{-\alpha_0 r}}{r}.
 \]
-圆轨道半径为 $a$ 时，
+圆轨道半径 $a>0$ 满足 $V_{\mathrm{eff}}'(a)=0$，即
 \[
-  V_{\mathrm{eff}}'(a)=0.
+\frac{J^2}{m}=ka(1+\alpha_0 a)\ee^{-\alpha_0 a}.
 \]
-稳定性要求
+将此式代入二阶导数，得
 \[
-  V_{\mathrm{eff}}''(a)>0.
+V_{\mathrm{eff}}''(a)=\frac{k\ee^{-\alpha_0 a}}{a^3}(1+\alpha_0 a-\alpha_0^2a^2).
 \]
-计算并利用圆轨道条件消去 $J$，得
+因此 $\alpha_0=0$ 时圆轨道稳定。$\alpha_0>0$ 时，令 $\xi_*=(1+\sqrt5)/2$，有
 \[
-  V_{\mathrm{eff}}''(a)=\frac{k\ee^{-\alpha_0a}}{a^3}
-  \left(1+\alpha_0a-\alpha_0^2a^2\right).
+\boxed{0<\alpha_0 a<\xi_*\text{ 时稳定，}\qquad \alpha_0 a>\xi_*\text{ 时不稳定。}}
 \]
-因此稳定圆轨道满足
+临界点 $\alpha_0 a=\xi_*$ 虽有 $V_{\mathrm{eff}}''(a)=0$，但
 \[
-  \boxed{1+\alpha_0a-\alpha_0^2a^2>0},
+V_{\mathrm{eff}}^{(3)}(a)=-\frac{k\ee^{-\alpha_0 a}}{a^4}(\alpha_0 a+2)\ne0,
 \]
-即
-\[
-  \boxed{0<\alpha_0a<\frac{1+\sqrt5}{2}}.
-\]
+故为驻点拐点，仍不稳定。
 
-
-\medskip
-\textbf{关键步骤：}若写成径向扰动形式，令 $r=a+\rho$，则
+对 $\alpha_0>0$，圆轨道存在性由 $f(r)=r(1+\alpha_0 r)\ee^{-\alpha_0 r}$ 决定。
+由于 $f'(r)=\ee^{-\alpha_0 r}(1+\alpha_0 r-\alpha_0^2r^2)$，其唯一最大值在 $r=\xi_*/\alpha_0$。定义
 \[
-  m\ddot\rho+V_{\mathrm{eff}}''(a)\rho=0.
+J_*^2=\frac{mk}{\alpha_0}\xi_*(1+\xi_*)\ee^{-\xi_*}.
 \]
-所以稳定圆轨道不仅要求存在圆轨道，即 $V_{\mathrm{eff}}'(a)=0$，还要求 $V_{\mathrm{eff}}''(a)>0$。当
-\[
-  \alpha_0a=\frac{1+\sqrt5}{2}
-\]
-时为临界情形，二次项消失，需要保留更高阶项；超过此值时有效势在圆轨道半径处为极大值，径向扰动会增大。
-
-
-\medskip
-圆轨道的角速度也可写出。由 $J=ma^2\dot\varphi$ 和圆轨道条件得
-\[
-  \dot\varphi^2=\frac{k\ee^{-\alpha_0a}(1+\alpha_0a)}{ma^3}.
-\]
-若径向扰动稳定，则径向振动频率为
-\[
-  \omega_r^2=\frac{k\ee^{-\alpha_0a}}{ma^3}
-  (1+\alpha_0a-\alpha_0^2a^2).
-\]
-注意 $\omega_r$ 与圆周角速度一般不相等，因此轨道微扰后通常不再闭合。
+$0<J^2<J_*^2$ 时存在内、外两个圆轨道，分别稳定、不稳定；
+$J^2=J_*^2$ 时两支合并为不稳定的临界轨道；$J^2>J_*^2$ 时无圆轨道。
 \end{solution}
 \end{question}

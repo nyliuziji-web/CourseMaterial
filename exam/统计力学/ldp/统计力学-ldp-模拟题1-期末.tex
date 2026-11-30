@@ -1,0 +1,274 @@
+\heading{统计力学-ldp-模拟题1-期末}
+
+\begin{question}
+一个能量为 $\epsilon$ 的非简并单粒子轨道与温度 $T>0$、每粒子化学势 $\mu$ 的库平衡。定义 $\beta=(\kB T)^{-1}$、$y=\ee^{-\beta(\epsilon-\mu)}$。轨道占据数记为 $n$。
+\begin{enumerate}
+\item 对玻色子从占据数求和得到单轨道巨配分函数、概率及归一化条件。
+\item 对费米子完成同样计算，并说明为何不允许 $n=2$。
+\item 对两种统计分别求占据数方差，写成平均占据数 $\bar n$ 的函数。
+\item 对一个内部简并为 $g$ 的能级，说明应如何计算总平均数和方差；能否把单轨道方差公式中的 $\bar n$ 直接换成整个能级平均数？
+\item 玻色基态能量取零。固定其平均占据数为 $N_0>0$，求 $\mu$ 及相对方均根涨落；说明将这个巨正则结果用于严格固定总粒子数时需要补充什么约束。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 玻色 $n=0,1,\ldots$，几何级数给 $\xi_B=(1-y)^{-1}$、$P_n=(1-y)y^n$，要求 $0<y<1$，即 $\mu<\epsilon$。
+\item 费米单轨道只有 $n=0,1$，故 $\xi_{\mathrm{F}}=1+y$，$P_0=1/(1+y)$、$P_1=y/(1+y)$。轨道已包含自旋标号；同一单粒子态因反对称性不能被两个相同费米子占据。
+\item $\bar n=y\partial_y\ln\xi$，而对归一化概率求导给 $y\partial_y\bar n=\Var n$。因此玻色 $\bar n=y/(1-y)$、$\Var n=\bar n(1+\bar n)$；费米 $\bar n=y/(1+y)$、$\Var n=\bar n(1-\bar n)$。
+\item 理想巨正则体系的 $g$ 个独立轨道平均数为 $g\bar n$，方差为 $g\bar n(1\pm\bar n)$。若记总平均数为 $\bar N_g$，方差为 $\bar N_g[1\pm\bar N_g/g]$，不能漏掉轨道数。
+\item $N_0=(\ee^{-\beta\mu}-1)^{-1}$ 给
+$\mu=-\kB T\ln(1+1/N_0)$，
+相对方均根涨落为 $\sqrt{1+1/N_0}$，在 $N_0\to\infty$ 时趋于 $1$。严格固定总数要求 $n_0=N-N_{\mathrm{ex}}$；必须在同一受约束系综中计算激发态涨落，不能把独立巨正则零模的方差直接移植过去。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+体积 $V$ 的三维周期盒内有 $N$ 个无相互作用的自旋 $1/2$ 费米子，质量 $m>0$、内部简并度 $g=2$，温度为零。总数密度为 $n=N/V$，单粒子能量包含静能，
+\[
+E(p)=\sqrt{m^2c^4+c^2p^2},\qquad p=|\mathbf{p}|.
+\]
+不计反粒子和真空能。定义费米动量 $p_{\mathrm{F}}$、无量纲 $x_{\mathrm{F}}=p_{\mathrm{F}}/(mc)$。
+
+\begin{enumerate}
+\item 从动量态计数求 $n(p_{\mathrm{F}})$、费米能 $E_{\mathrm{F}}$ 及每单位体积、每单位能量的态密度。
+\item 积分求总能量密度 $u=U/V$ 与机械压强 $P$，给出双曲变量替换和雅可比。
+\item 求非相对论、极端相对论极限，并由 $c_s^2=c^2\,\dd P/\dd u$ 求零温绝热声速，证明其不超过 $c/\sqrt3$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 每个动量态占据体积 $(2\pi\hbar)^3/V$，故
+\[
+n=\frac{g}{2\pi^2\hbar^3}\int_0^{p_{\mathrm{F}}}p^2\dd p
+=\frac{g p_{\mathrm{F}}^3}{6\pi^2\hbar^3},\qquad E_{\mathrm{F}}=mc^2\sqrt{1+x_{\mathrm{F}}^2}.
+\]
+由 $p=\sqrt{E^2-m^2c^4}/c$、$\dd p/\dd E=E/(c^2p)$，得到
+$D(E)/V=gE\sqrt{E^2-m^2c^4}/(2\pi^2\hbar^3c^3)$，定义域为 $E\ge mc^2$，下方为零。
+\item 各向同性动量流使 $P=(1/3)\int p\,v(p)\,\dd n$，其中 $v(p)=\dd E/\dd p=c^2p/E$。因此
+\[
+u=\frac{g}{2\pi^2\hbar^3}\int_0^{p_{\mathrm{F}}}p^2E(p)\dd p,\quad
+P=\frac{g}{6\pi^2\hbar^3}\int_0^{p_{\mathrm{F}}}\frac{c^2p^4}{E(p)}\dd p.
+\]
+令 $p=mc\sinh t$，则 $\dd p=mc\cosh t\,\dd t$，上限为 $t_F=\arsinh x_{\mathrm{F}}=\ln(x_{\mathrm{F}}+\sqrt{1+x_{\mathrm{F}}^2})$。
+能量积分化成 $\int\sinh^2t\cosh^2t\,\dd t=\sinh(4t)/32-t/8$；
+压强积分化成 $\int\sinh^4t\,\dd t=\sinh(4t)/32-\sinh(2t)/4+3t/8$。
+还原变量得
+\begin{align*}
+u&=\frac{gm^4c^5}{16\pi^2\hbar^3}
+\left[x_{\mathrm{F}}\sqrt{1+x_{\mathrm{F}}^2}(2x_{\mathrm{F}}^2+1)-\arsinh x_{\mathrm{F}}\right],\\
+P&=\frac{gm^4c^5}{48\pi^2\hbar^3}
+\left[x_{\mathrm{F}}\sqrt{1+x_{\mathrm{F}}^2}(2x_{\mathrm{F}}^2-3)+3\arsinh x_{\mathrm{F}}\right].
+\end{align*}
+
+\item 当 $x_{\mathrm{F}}\ll1$，展开单粒子能量为 $mc^2+p^2/(2m)+\cdots$ 后积分，得到
+$u=nmc^2+3np_{\mathrm{F}}^2/(10m)+O(nmc^2x_{\mathrm{F}}^4)$、
+$P=np_{\mathrm{F}}^2/(5m)[1+O(x_{\mathrm{F}}^2)]$。
+当 $x_{\mathrm{F}}\gg1$，$E\simeq cp$，故 $u\simeq3np_{\mathrm{F}}c/4$、$P\simeq np_{\mathrm{F}}c/4=u/3$。
+直接对积分上限求导，
+\[
+\frac{\dd u}{\dd n}=E_{\mathrm{F}},\qquad
+\frac{\dd P}{\dd n}=\frac{p_{\mathrm{F}}v_{\mathrm{F}}}{3},\qquad
+c_s^2=\frac{c^2x_{\mathrm{F}}^2}{3(1+x_{\mathrm{F}}^2)},
+\]
+其中 $v_{\mathrm{F}}=cx_{\mathrm{F}}/\sqrt{1+x_{\mathrm{F}}^2}$。即 $c_s=v_{\mathrm{F}}/\sqrt3<c/\sqrt3$，极端相对论极限趋于上界。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维均匀理想玻色气体有固定总数密度 $n>0$、质量 $m>0$、温度 $T>0$。粒子有一个内部基态及 $g\ge1$ 个简并激发内部态，内部能分别为 $0$ 与 $\Delta>0$，可相互转化，因而共享化学势 $\mu$。各支平动能均为 $p^2/(2m)$，取周期边界及热力学极限。定义 $\lambda=h/\sqrt{2\pi m \kB T}$、
+$G_s(z)=\sum_{\ell\ge1}z^\ell/\ell^s$，
+$\zeta(s)=G_s(1)$（$s>1$）。
+\begin{enumerate}
+\item 从动量积分推导临界温度 $T_c$ 的方程及凝聚态密度；说明为何只有内部基态的零动量轨道发生宏观占据。
+\item 以 $T_0=(2\pi\hbar^2/m\kB)[n/\zeta(3/2)]^{2/3}$ 为无激发内部支时的临界温度，证明 $T_0/(1+g)^{2/3}<T_c<T_0$，并求 $\Delta/(\kB T_0)\gg1$ 的首项温移。
+\item 在 $0<T<T_c$ 求能量密度和定容热容密度，显式保留内部激发能及其对热容的贡献。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $z=\ee^{\beta\mu}$、$\beta=(\kB T)^{-1}$。展开玻色分布为几何级数，每项动量高斯积分为
+$\int\ee^{-\ell\beta p^2/(2m)}\dd^3p/(2\pi\hbar)^3=\lambda^{-3}\ell^{-3/2}$。
+于是
+\[
+n_{\mathrm{ex}}=\lambda^{-3}
+\left[G_{3/2}(z)+gG_{3/2}(z\ee^{-\beta\Delta})\right].
+\]
+最低能量为零，凝聚阈值 $z\uparrow1$，故
+\[
+n=\lambda_c^{-3}\left[\zeta(3/2)+gG_{3/2}(\ee^{-\Delta/(\kB T_c)})\right].
+\]
+其右侧随 $T_c$ 严格增加，从零到无穷，根唯一。凝聚区
+$n_0=n-\lambda^{-3}[\zeta(3/2)+gG_{3/2}(\ee^{-\beta\Delta})]$。
+激发内部态的零动量平均占据为 $(\ee^{\beta\Delta}-1)^{-1}$，每轨道有限；只有能量为零的非简并轨道可积累与体积同阶的粒子。
+\item 对有限正 $\Delta,T$，$0<G_{3/2}(\ee^{-\beta\Delta})<\zeta(3/2)$，代入单调的临界方程得到严格上下界。令 $x_0=\Delta/(\kB T_0)\gg1$、
+$T_c=T_0(1+\delta)$。用 $G_s(q)=q+O(q^2)$ 及 $(1+\delta)^{3/2}=1+3\delta/2+O(\delta^2)$，
+\[
+\delta=-\frac{2g}{3\zeta(3/2)}\ee^{-x_0}
++O\!\left((1+x_0)\ee^{-2x_0}\right)
+\]
+（固定 $g$）。额外内部支增加激发态容量，因此临界温度降低。
+\item 在凝聚区 $\mu=0$。令 $q=\ee^{-x}$、$x=\Delta/(\kB T)$，动量积分的动能矩给 $3\kB T/(2\ell)$，故
+\[
+u=\frac{\kB T}{\lambda^3}
+\left\{\frac{3}{2}[\zeta(5/2)+gG_{5/2}(q)]
++gxG_{3/2}(q)\right\}.
+\]
+级数逐项求导给 $qG_s'(q)=G_{s-1}(q)$，而 $T\partial_Tq=xq$。因此
+\[
+\frac{C_V}{V}=\frac{\kB}{\lambda^3}
+\left\{\frac{15}{4}[\zeta(5/2)+gG_{5/2}(q)]
++3gxG_{3/2}(q)+gx^2G_{1/2}(q)\right\}.
+\]
+最后两项来自激发内部支粒子数随温度增加及其能隙能量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+长度为 $L$ 的一维经典硬杆模型中有 $N\gg1$ 根长度 $b>0$、质量 $m>0$ 的相同杆，杆整体位于盒内。均匀支的平均场吸引能为 $-aN^2/L$，$a>0$ 的单位为 $\mathrm{J\,m}$。非均匀态的模型自由能定义为各宏观均匀区自由能之和，界面项相对体积可忽略。温度为 $T>0$，$\lambda=h/\sqrt{2\pi m\kB T}$，均匀支的位置计数给
+\[
+Z_N=\frac{(L-Nb)^N}{N!\lambda^N}\ee^{\beta aN^2/L},
+\qquad L>Nb,\quad\beta=(\kB T)^{-1}.
+\]
+用 $n=N/L$ 表示线密度，$P$ 表示与长度共轭的力。
+\begin{enumerate}
+\item 求热力学极限每粒子自由能、$P$ 及化学势，确定临界密度、温度和力。
+\item 允许模型的两个宏观均匀相共存，忽略界面项。由固定总长、总数下的自由能极小推出共存条件，证明等面积条件；明确不稳定均匀支如何被两相混合替代。
+\item 令 $\tau=1-T/T_c>0$ 很小，求两相密度差及均匀相失稳边界密度的首项，并比较二者；须从本题状态方程展开。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用 $\ln N!=N\ln N-N+o(N)$，
+\[
+f=\frac{F}{N}=\kB T\left[\ln\frac{n\lambda}{1-nb}-1\right]-an,
+\quad P=\frac{n\kB T}{1-nb}-an^2.
+\]
+化学势为 $\mu=f+n\partial_nf$，即
+$\mu=\kB T[\ln(n\lambda/(1-nb))+nb/(1-nb)]-2an$。
+由 $P_n=P_{nn}=0$，
+\[
+n_c=\frac{1}{3b},\qquad \kB T_c=\frac{8a}{27b},\qquad P_c=\frac{a}{27b^2}.
+\]
+\item 将体系分为两相，$\dd N_2=-\dd N_1$、$\dd L_2=-\dd L_1$。总自由能变化为
+$(\mu_1-\mu_2)\dd N_1-(P_1-P_2)\dd L_1$，故可交换粒子和长度的共存态满足 $\mu_1=\mu_2$、$P_1=P_2=P_{\mathrm{co}}$。
+以每粒子长度 $v=1/n$ 表示自由能，$P=-\partial_vf$、$\mu=f+Pv$。两端化学势相等等价于
+\[
+f(v_g)-f(v_l)=-P_{\mathrm{co}}(v_g-v_l)
+\quad\Longleftrightarrow\quad
+\int_{v_l}^{v_g}[P(v,T)-P_{\mathrm{co}}]\dd v=0.
+\]
+两相混合自由能是连接端点的直线，长度分数由总长度与总数约束确定。均匀支若 $P_n<0$，压缩响应为负、自由能局部不凸，不能作为稳定平衡；共存区还包括部分局部稳定但自由能较高的亚稳均匀态。
+\item 写 $n=n_c(1+\delta)$。精确约化状态方程为
+\[
+\frac{P}{P_c}=\frac{8(1+\delta)(1-\tau)}{2-\delta}-3(1+\delta)^2
+=1-4\tau-6\tau\delta+\frac{3}{2}\delta^3
++O(\tau\delta^2+\delta^4).
+\]
+在 $\delta=O(\sqrt\tau)$ 的首阶，共存的等面积与等压条件关于 $\delta=0$ 对称，给 $P_{\mathrm{co}}/P_c=1-4\tau+O(\tau^2)$ 及
+$\delta_l=2\sqrt\tau+O(\tau)$、
+$\delta_g=-2\sqrt\tau+O(\tau)$。
+等面积的变量为 $v$，此阶 $\dd v=-\dd\delta/n_c+O(\delta\dd\delta)$，故上述对称积分有效。于是
+\[
+n_l-n_g=4n_c\sqrt\tau+O(n_c\tau).
+\]
+局部稳定边界由 $\partial_\delta P=0$ 给
+$\delta_{\mathrm{sp}}=\pm2\sqrt{\tau/3}+O(\tau)$。
+其间是不稳定支；均匀相失稳边界与共存端点之间为亚稳区，二者不能混同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个均匀体系的无量纲实序参量为 $m\in\mathbb{R}$，自由能密度
+\[
+f(m)=\frac{a}{2}m^2-\frac{w}{3}m^3+\frac{u}{4}m^4-hm,\qquad u,w>0.
+\]
+$a,h$ 可独立调节，四个系数均具有能量密度量纲；平衡态取全局最小，忽略空间涨落。
+\begin{enumerate}
+\item 用一次平移消去三次项，给出新的二次系数 $r$ 与共轭场 $H$，求一阶共存线的终点 $(a_c,h_c,m_c)$。
+\item 求终点以下的共存序参量、局部稳定性及两条失稳边界，区分共存与亚稳极限。
+\item 求均匀响应 $\chi=\partial m/\partial h|_a$，比较沿 $H=0$ 的两侧及 $a=a_c$、$h\to h_c$ 的临界行为。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $m=\phi+w/(3u)$，直接展开四次多项式，
+\[
+f=f_0+\frac{r}{2}\phi^2+\frac{u}{4}\phi^4-H\phi,\quad
+r=a-\frac{w^2}{3u},\quad
+H=h-\frac{aw}{3u}+\frac{2w^3}{27u^2},
+\]
+其中 $f_0$ 与 $\phi$ 无关。共存要求 $H=0,r<0$，因两对称极小值的自由能相同。终点为
+$a_c=w^2/(3u)$、$h_c=w^3/(27u^2)$、$m_c=w/(3u)$。
+\item 在 $H=0,r<0$，驻点为 $\phi=0,\pm\sqrt{-r/u}$。二阶导数 $r+3u\phi^2$ 在中心为负，在两侧为 $-2r>0$。故
+$m_\pm=m_c\pm\sqrt{-r/u}$。
+失稳时驻点方程与二阶导数同时为零，
+\[
+H=r\phi+u\phi^3,\qquad \phi_{\mathrm{sp}}=\pm\sqrt{\frac{-r}{3u}},
+\quad H_{\mathrm{sp}}=\frac{2r}{3}\phi_{\mathrm{sp}}.
+\]
+因此两失稳场大小为 $2(-r)^{3/2}/(3\sqrt{3u})$。在两者之间存在两个极小值及一个极大值；只有 $H=0$ 两极小值等深，非零场时一支是亚稳态。
+\item 在稳定驻点对 $h$ 求导，固定 $a$ 时 $\partial_hH=1$，
+\[
+\chi=\frac{1}{r+3u\phi^2}.
+\]
+$H=0,r>0$ 时 $\phi=0$、$\chi=1/r$；$r<0$ 时沿任一纯相 $\chi=1/(-2r)$。穿过共存线的全局序参量本身跳跃，不能把纯相导数当作跳跃处的普通导数。
+在 $r=0$，$\phi=(H/u)^{1/3}$ 为实立方根，故
+$\chi=[3u^{1/3}|H|^{2/3}]^{-1}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$N$ 个可区分格点各取 $q\ge3$ 种状态之一，$q$ 为整数。令 $N_\alpha$ 为状态 $\alpha=1,\ldots,q$ 的格点数，$\sum_\alpha N_\alpha=N$。全连接波茨模型定义为
+\[
+H=-\frac{J}{2N}\sum_{\alpha=1}^qN_\alpha^2,\qquad J>0,
+\]
+$J$ 为能量，取温度 $T>0$ 及热力学极限。无外场。
+\begin{enumerate}
+\item 从多项式计数推导概率分数 $p_\alpha=N_\alpha/N$ 的自由能泛函，并说明非均匀稳定极小值为何只能有一个较大的 $p_\alpha$。
+\item 用 $p_1=[1+(q-1)m]/q$、$p_{\alpha>1}=(1-m)/q$，$0\le m<1$，写出相对于无序态的自由能和驻点方程。
+\item 求非零共存序参量、转变温度和每格点潜热，并验证得到的是稳定共存而非仅一个驻点。可在验证全局极小时讨论函数 $\ln[(1+(q-1)m)/(1-m)]/m$ 的极值个数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定计数的构型数为 $N!/\prod_\alpha N_\alpha!$。用斯特林展开，概率权重的指数给每格点自由能
+\[
+f(\mathbf{p})=-\frac{J}{2}\sum_\alpha p_\alpha^2
++\kB T\sum_\alpha p_\alpha\ln p_\alpha,\quad
+p_\alpha\ge0,\quad\sum_\alpha p_\alpha=1.
+\]
+\par\noindent\begin{minipage}{\linewidth}
+有限 $T$ 的极小值在内部：从零概率处分出小概率的熵项 $p\ln p$ 会降低自由能。乘子方程为 ${\ln p_\alpha-\beta Jp_\alpha=\text{常数}}$。
+\end{minipage}
+
+函数 $\ln p-\beta Jp$ 严格凹、先升后降，同一水平至多有两个正根。较大根位于 $p>1/(\beta J)$，对应二阶系数 $\kB T/p-J<0$。若两个分量都取该大根，在它们之间作和为零的概率转移即使二阶自由能降低。因此稳定非均匀极小值至多有一个大分量，其余相等。
+\item 直接代入并减去 $m=0$ 值，
+\begin{align*}
+\Delta f={}&-\frac{J(q-1)}{2q}m^2\\
+&+\frac{\kB T}{q}\left\{[1+(q-1)m]\ln[1+(q-1)m]
++(q-1)(1-m)\ln(1-m)\right\}.
+\end{align*}
+求导得到
+\[
+\Delta f'(m)=\frac{q-1}{q}
+\left\{-Jm+\kB T\ln\frac{1+(q-1)m}{1-m}\right\}.
+\]
+所以非零驻点满足对数等于 $\beta Jm$，无序态 $m=0$ 始终是驻点。
+\item 同时解 $\Delta f=0$、$\Delta f'=0$，代入可得
+\[
+m_c=\frac{q-2}{q-1},\qquad
+\kB T_c=\frac{J(q-2)}{2(q-1)\ln(q-1)}.
+\]
+此时大、小概率比为 $(q-1)^2$；熵差由自由能相等或直接概率熵计算得到。无序相吸收的每格点潜热为
+\[
+\ell=u_{\mathrm{dis}}-u_{\mathrm{ord}}
+=\frac{J(q-1)m_c^2}{2q}
+=\frac{J(q-2)^2}{2q(q-1)}>0.
+\]
+为确定全局性，令 $g(m)=\ln[(1+(q-1)m)/(1-m)]/m$。$m^2g'(m)$ 的导数为
+\[
+\frac{mq[\,2(q-1)m-(q-2)\,]}{[1+(q-1)m]^2(1-m)^2}.
+\]
+它先负后正，所以 $g$ 只有一个内部极小值。又 $g(0)=q$，在共存温度 $\beta_cJ<q$，因为对 $r=q-1>1$ 有 $2r\ln r<r^2-1$。在 $m_c$ 处 $g'(m_c)>0$，同一不等式给出其符号。因此非零驻点中较小的是极大值，$m_c$ 是唯一的有序极小值。有限温边界不是极小值，结合第一问，$m=0,m_c$ 等深且都是全局稳定态。
+\end{enumerate}
+\end{solution}
+\end{question}

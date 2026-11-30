@@ -1,0 +1,321 @@
+\heading{量子场论-zhx-模拟题1-期末}
+
+
+\begin{question}
+四维标量 QED 的复标量质量 $m>0$，耦合 $e$ 为实数。定义 $D_\mu=\partial_\mu+\ii eA_\mu$、$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$，
+$\mathcal{L}=(D_\mu\Phi)^*(D^\mu\Phi)-m^2|\Phi|^2-F_{\mu\nu}F^{\mu\nu}/4$。
+\begin{enumerate}
+\item 展开相互作用，分别找出三点与四点光子--标量耦合。
+\item 由局域 $U(1)$ 变换验证完整拉氏量的规范不变性，解释为什么不能删除 $e^2A^2|\Phi|^2$。
+\item 对单光子顶点 $(p+p')^\mu$，用在壳条件证明 $q_\mu(p+p')^\mu=0$；讨论此结论的适用条件。
+\item 说明标量 QED 的两光子两标量接触顶点为什么与三点顶点一起进入规范不变的两光子散射振幅。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 直接展开协变导数得
+\[
+\mathcal{L}_{\mathrm{int}}=\ii eA_\mu(\Phi\partial^\mu\Phi^*-\Phi^*\partial^\mu\Phi)
++e^2A_\mu A^\mu\Phi^*\Phi.
+\]
+若各场的 Fourier 因子取 $\ee^{-\ii px}$，三个动量均流入顶点，则
+$A_\mu\Phi(p)\Phi^*(p')$ 顶点为 $\ii e(p'-p)^\mu$。
+四点项对两个光子场求导产生 $2\eta^{\mu\nu}$，再乘作用量展开的 $\ii $，故四点顶点为
+$2\ii e^2\eta^{\mu\nu}$。沿标量线以 $p$ 入射、$p'$ 出射时，三点因子为 $-\ii e(p+p')^\mu$。
+\item 取 $\Phi'=\ee^{\ii e\alpha(x)}\Phi$、$A'_\mu=A_\mu-\partial_\mu\alpha$，则
+\[
+D'_\mu\Phi'=\ee^{\ii e\alpha}D_\mu\Phi,
+\]
+故完整的标量动能、质量项及 $F^2$ 均不变。若删去四点项，令 $B_\mu=\partial_\mu\alpha$，剩余拉氏量的变化为
+\[
+\delta(\mathcal{L}-e^2A^2|\Phi|^2)
+=-e^2[(A-B)^2-A^2]|\Phi|^2
+=e^2(2A\cdot B-B^2)|\Phi|^2,
+\]
+一般不为零，因此非零耦合时不能删除该项。
+\item 对 $q=p'-p$，
+\[
+q_\mu(p+p')^\mu=p'^2-p^2=0.
+\]
+这里只要求两条标量外腿质量相同并且在壳，不要求 $q^2=0$。若有一条标量腿离壳，收缩等于两条逆传播子之差，通常不为零；此时应对完整振幅使用 Ward 恒等式。
+\item 例如标量 Compton 散射 $p+k=p'+k'$，其中 $p,p^{\prime}$ 是入、出射标量动量，$k,k^{\prime}$ 是入、出射光子动量。光子在壳，定义 $\mathcal{M}=\epsilon_\mu(k)\epsilon_\nu^*(k^{\prime})\mathcal{M}^{\mu\nu}$；树级张量振幅为
+\[
+\mathcal{M}^{\mu\nu}=e^2\left[2\eta^{\mu\nu}
+-\frac{(2p+k)^\mu(2p'+k')^\nu}{(p+k)^2-m^2}
+-\frac{(2p'-k)^\mu(2p-k')^\nu}{(p-k')^2-m^2}\right].
+\]
+利用 $k\cdot(2p+k)=(p+k)^2-m^2$ 和
+$k\cdot(2p'-k)=-[(p-k')^2-m^2]$，得
+\[
+k_\mu\mathcal{M}^{\mu\nu}
+=e^2[2k-(2p'+k')+(2p-k')]^\nu=0.
+\]
+对出射光子，利用
+$k'\cdot(2p'+k')=(p+k)^2-m^2$、
+$k'\cdot(2p-k')=-[(p-k')^2-m^2]$，同样得到
+\[
+k'_\nu\mathcal{M}^{\mu\nu}
+=e^2[2k'-(2p+k)+(2p'-k)]^\mu=0.
+\]
+两幅交换图的入射收缩留下 $-2e^2k^\nu$，恰由接触图抵消，故三图缺一不可。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维实 $\phi^4$ 理论 $\mathcal{L}=\tfrac{1}{2}(\partial\phi)^2-\tfrac{1}{2}m^2\phi^2-\lambda\phi^4/4!$，其中 $m>0$ 为粒子质量，$\lambda$ 为实无量纲耦合。取单粒子归一化 $\braket{\mathbf{p}}{\mathbf{q}}=2E_p(2\pi)^3\delta^3(\mathbf{p}-\mathbf{q})$，并定义
+\[
+\mel{k_1k_2}{S-1}{p_1p_2}
+=\ii(2\pi)^4\delta^4(p_1+p_2-k_1-k_2)\mathcal{M},
+\qquad s=(p_1+p_2)^2.
+\]
+
+\begin{enumerate}
+\item 在 $s>4m^2$ 时求 $\phi\phi\to\phi\phi$ 的最低阶不变振幅，利用完全相同末态的相空间因子写出质心系
+$\dd{\sigma}/\dd{\Omega}$。
+\item 说明外腿和对称因子的处理。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 四点顶点为 $-\ii \lambda$，因此最低阶 $\ii \mathcal{M}=-\ii \lambda$，即
+$\mathcal{M}=-\lambda$。质心系中两入射粒子的三动量为 $\pm\mathbf{p}_i$、能量均为 $\sqrt s/2$。
+由归一化产生的通量因子为
+\[
+4E_1E_2|\mathbf{v}_1-\mathbf{v}_2|
+=4E_1E_2p_i\left(\frac{1}{E_1}+\frac{1}{E_2}\right)=4p_i\sqrt s.
+\]
+对每条末态线使用态密度 $\dd^3k/[(2\pi)^3 2E_k]$，两体相空间是
+\[
+\dd\Phi_2=(2\pi)^4\delta^4(P-k_1-k_2)
+\frac{\dd^3k_1}{(2\pi)^3 2E_1}
+\frac{\dd^3k_2}{(2\pi)^3 2E_2}.
+\]
+先用空间 $\delta$ 函数令 $\mathbf{k}_2=-\mathbf{k}_1$，再取 $p=|\mathbf{k}_1|$，得到
+\[
+\frac{\dd\Phi_2}{\dd\Omega}
+=\frac{1}{16\pi^2}\int_0^\infty
+\frac{p^2\dd p}{E_1E_2}\delta(\sqrt s-E_1-E_2)
+=\frac{p_f}{16\pi^2\sqrt s}.
+\]
+最后一步用了 $\dd(E_1+E_2)/\dd p=p\sqrt s/(E_1E_2)$，在能量守恒根 $p=p_f$ 处取值。
+在整个立体角上积分会将两粒相同末态计算两次，所以
+\[
+\boxed{\frac{\dd\sigma}{\dd\Omega}
+=\frac{1}{2!}\frac{|\mathcal{M}|^2}{64\pi^2s}\frac{p_f}{p_i}
+=\frac{\lambda^2}{128\pi^2s}},\qquad s>4m^2.
+\]
+若只积分一个无重复的半球，则不再乘 $1/2!$。
+\item 展开相互作用演化算符的一阶项
+$-\ii\lambda\int\dd^4x\,\phi(x)^4/4!$。将四个带标记外线场分别与顶点的四个场配对，
+有 $4\cdot3\cdot2\cdot1=4!$ 种，所以每幅接触图的系数为 $-\ii\lambda$。
+
+散射振幅由 LSZ 约化截去外线传播子后取在壳极限；树级单粒子极点的留数 $Z=1$，无需额外的外线归一化因子。
+带标记外线已把收缩计数用尽，接触树图没有额外图对称因子。
+末态的 $1/2!$ 来自物理相空间计数，与顶点中的 $4!$ 及圈图对称因子是不同来源。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取费米子质量 $m>0$，$\gamma^\mu$ 为四阶 Dirac 矩阵，$I$ 为四阶单位矩阵，$\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$。定义 $\bar u=u^\dagger\gamma^0$、$\slashed{p}=\gamma^\mu p_\mu$ 和
+$\sigma^{\mu\nu}=\tfrac{\ii}{2}[\gamma^\mu,\gamma^\nu]$。正能 Dirac 外线满足 $(\slashed{p}-m)u(p)=0$、
+$\bar u(p')(\slashed{p}'-m)=0$，并取 $p^2=p'^2=m^2$。
+\begin{enumerate}
+\item 由两条在壳方程推导 Gordon 恒等式，把 $\bar u(p')\gamma^\mu u(p)$ 分为对流项与反对称自旋项；
+\item 令 $q=p'-p$，直接验证两个项收缩 $q_\mu$ 各自为零；
+\item 解释为什么该分解使长波外电磁场与电荷运动和内禀自旋的耦合可以分别识别，以及离壳内线为何不能直接套用此在壳恒等式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由在壳方程和 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$，
+\begin{align*}
+2m\bar u'\gamma^\mu u
+&=\bar u'(\slashed{p}'\gamma^\mu+\gamma^\mu\slashed{p})u,\\
+\slashed{p}'\gamma^\mu&=p'^\mu+\ii \sigma^{\mu\nu}p'_\nu,\qquad
+\gamma^\mu\slashed{p}=p^\mu-\ii \sigma^{\mu\nu}p_\nu.
+\end{align*}
+所以
+\[
+\boxed{\bar u(p')\gamma^\mu u(p)=
+\bar u(p')\left[\frac{(p+p')^\mu}{2m}
++\frac{\ii \sigma^{\mu\nu}(p'-p)_\nu}{2m}\right]u(p)}.
+\]
+\item 令 $q=p'-p$，对流项的收缩为
+$q\cdot(p+p')=p'^2-p^2=0$；自旋项的收缩为
+$q_\mu\sigma^{\mu\nu}q_\nu=0$，因为两个 $q$ 的乘积对称、$\sigma^{\mu\nu}$ 反对称。
+\item 第一项随平均四动量而变，在非相对论极限给出电荷随粒子运动的对流电流；
+第二项与动量转移成正比。记三枚二阶 Pauli 矩阵为 $\boldsymbol{\sigma}$，自旋算符为 $\mathbf{S}=\boldsymbol{\sigma}/2$。低速自旋态用归一化二分量旋量 $\chi$ 表示，
+$u(p)\simeq\sqrt{2m}(\chi,\boldsymbol{\sigma}\cdot\mathbf{p}\,\chi/(2m))^{\mathsf T}$。
+令 $q_e$ 为粒子电荷。将相对论外线归一化的 $2m$ 除去后，电荷流的空间分量成为
+\[
+\mathbf{j}=\frac{q_e}{2m}\chi'^\dagger
+\bigl[\mathbf{p}+\mathbf{p}'+\ii\boldsymbol{\sigma}\times\mathbf{q}\bigr]\chi,
+\qquad \mathbf{q}=\mathbf{p}'-\mathbf{p}.
+\]
+对 Fourier 分量 $\mathbf{B}=\ii\mathbf{q}\times\mathbf{A}$，自旋电流在 $-\mathbf{j}\cdot\mathbf{A}$ 中给出
+\[
+H_{\mathrm{spin}}=-\frac{q_e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}
+=-\frac{q_e}{m}\mathbf{S}\cdot\mathbf{B},
+\]
+由磁矩定义 $\boldsymbol{\mu}=gq_e\mathbf{S}/(2m)$，可读出点状 Dirac 粒子树级 $g=2$。
+推导两次使用了外线 Dirac 方程；离壳传播子端点不满足这些方程，故不能把恒等式直接套到内线顶点。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取质量 $m>0$、重整化尺度 $\mu>0$，外动量 $p$ 为欧氏实四向量。考虑在 $d=4-2\epsilon$ 维解析延拓的欧氏动量积分
+\[
+ I(p^2)=\mu^{2\epsilon}\int\frac{\dd^{4-2\epsilon}\ell}{(2\pi)^{4-2\epsilon}}
+ \frac{1}{(\ell^2+m^2)[(\ell+p)^2+m^2]}.
+\]
+\begin{enumerate}
+\item 使用 Feynman 参数将分母合并，再移动积分变量完成平方。
+\item 用维数正规化给出 $1/\epsilon$ 极点，并判断极点是否依赖外动量 $p$。
+\item 解释极点为局域反项这一事实与表观发散度的联系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用 $1/(AB)=\int_0^1\dd x\,[xA+(1-x)B]^{-2}$ 合并分母，并令 $k=\ell+(1-x)p$，则
+\[
+x(\ell^2+m^2)+(1-x)[(\ell+p)^2+m^2]
+=k^2+\Delta(x),\qquad \Delta(x)=m^2+x(1-x)p^2.
+\]
+于是 $I=\mu^{2\epsilon}\int_0^1\dd x\int\dd^dk/(2\pi)^d\,(k^2+\Delta)^{-2}$，$d=4-2\epsilon$。
+\item 记 $\Delta=m^2+x(1-x)p^2>0$。在 $0<\Re d<4$ 内，
+角积分为 $2\pi^{d/2}/\Gamma(d/2)$，再以 $u=k^2/\Delta$ 换元。
+最后的积分可令 $t=u/(1+u)$ 化成
+$\int_0^1t^{d/2-1}(1-t)^{1-d/2}\dd t
+=\Gamma(d/2)\Gamma(2-d/2)$，因此
+\[
+\int\frac{\dd^dk}{(2\pi)^d}\frac{1}{(k^2+\Delta)^2}
+=\frac{\Delta^{d/2-2}}{(4\pi)^{d/2}\Gamma(d/2)}
+\int_0^\infty\frac{u^{d/2-1}\dd u}{(1+u)^2}
+=\frac{\Gamma(2-d/2)}{(4\pi)^{d/2}}\Delta^{d/2-2}.
+\]
+令 $d=4-2\epsilon$，用 $\Gamma(\epsilon)=1/\epsilon+O(1)$ 得
+\[
+I(p^2)=\frac{\mu^{2\epsilon}\Gamma(\epsilon)}{(4\pi)^{2-\epsilon}}
+\int_0^1\Delta(x)^{-\epsilon}\dd x
+=\frac{1}{16\pi^2\epsilon}+O(1).
+\]
+极点与外动量无关，$m,p,\mu$ 只影响有限部分。
+\item 大动量下被积函数为 $\ell^{-4}$，表观发散度为 $4-4=0$，所以发散的外动量多项式至多为常数。
+这一点也可由求导确认：
+\[
+\frac{\partial I}{\partial p^2}
+=-2\mu^{2\epsilon}\int_0^1\dd x\,x(1-x)
+\int\frac{\dd^dk}{(2\pi)^d}\frac{1}{(k^2+\Delta)^3},
+\]
+该积分紫外收敛。动量空间的常数对应坐标空间各顶点重合的 $\delta$ 函数，故由局域反项吸收。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\newpage\fi
+\begin{question}
+一个质量 $M>0$ 的 Dirac 费米子 $\psi$ 与质量 $m>0$ 的实标量 $\phi$ 发生 Yukawa 相互作用
+$\mathcal{L}_{\mathrm{int}}=-g\phi\bar\psi\psi$，$g$ 为实耦合。考虑树级
+$\psi(p_1)\bar\psi(p_2)\to\phi(k_1)\phi(k_2)$，所有外腿在壳。
+这里 $\psi$ 为四分量旋量，$\bar\psi=\psi^\dagger\gamma^0$，$\slashed{a}=\gamma^\mu a_\mu$；$\gamma^\mu$ 为四阶 Dirac 矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$，其中 $I_4$ 为四阶单位矩阵。
+\begin{enumerate}
+\item 指出全部连通树图，并给出 $t=(p_1-k_1)^2$、$u=(p_1-k_2)^2$ 两道的自旋量不变振幅。
+\item 解释为何两个相同标量末态要把 $t,u$ 两幅图\emph{相加}，而不是因为末态全同而只算一幅；说明积分总截面时的计数因子。
+\item 在质心系给出 $t,u$ 关于散射角的表达，验证 $\theta\mapsto\pi-\theta$ 恰好交换两道；指出过程的阈值条件及靠近阈值时两道为何趋于同一运动学值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 共有两幅树图，由一条内部费米子线分别传递 $p_1-k_1$ 与 $p_1-k_2$。
+采用顶点 $-\ii g$，
+\[
+\ii \mathcal{M}=(-\ii g)^2\bar v(p_2)\left[
+\frac{\ii (\slashed{p}_1-\slashed{k}_1+M)}{t-M^2+\ii 0}
++\frac{\ii (\slashed{p}_1-\slashed{k}_2+M)}{u-M^2+\ii 0}\right]u(p_1).
+\]
+两个内部动量均沿同一费米子箭头方向选取。
+\item 交换 $k_1,k_2$ 交换两幅图；玻色末态要求对称的振幅，故必须先将两图相加再取模平方，包含干涉项。
+在完整两粒末态相空间上积分时乘 $1/2!$，不能用此计数因子删除其中一幅图。
+\item 质心系各粒子能量均为 $\sqrt s/2$，令
+\[
+p_i=\sqrt{s/4-M^2},\qquad p_f=\sqrt{s/4-m^2},
+\]
+并以 $\theta$ 表示 $\mathbf{p}_1$ 与 $\mathbf{k}_1$ 的夹角，则
+\[
+t=M^2+m^2-\frac{s}{2}+2p_ip_f\cos\theta,\qquad
+u=M^2+m^2-\frac{s}{2}-2p_ip_f\cos\theta.
+\]
+变换 $\theta\mapsto\pi-\theta$ 使 $\cos\theta$ 反号，恰好交换 $t,u$。
+物理运动学区要求 $s\ge4\max(M^2,m^2)$；在其阈值至少有 $p_i,p_f$ 之一趋零，故
+$t-u=4p_ip_f\cos\theta\to0$。
+两个 Mandelstam 变量相等不自动意味着两项自旋量矩阵元相等；若末态阈值 $p_f\to0$，则另有 $k_1=k_2$，两项才确实相同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑具有正则动能的两个实标量 $\sigma,\pi$，全局 $O(2)$ 势为 $V=\lambda(\sigma^2+\pi^2-v^2)^2/4$，其中 $\lambda>0,v>0$。选真空
+$\langle\sigma\rangle=v$。
+\begin{enumerate}
+\item 求质量矩阵、Goldstone 模与三点相互作用。
+\item 说明为何不能把平坦真空方向误判为势整体不稳定。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\sigma=v+h$，则
+\[
+V=\lambda v^2h^2+\lambda v(h^3+h\pi^2)
++\frac{\lambda}{4}(h^4+2h^2\pi^2+\pi^4).
+\]
+以 $(h,\pi)$ 为基，真空处的 Hessian 为
+\[
+(M^2)_{ab}=\left.\frac{\partial^2V}{\partial\varphi_a\partial\varphi_b}\right|_{(v,0)}
+=\begin{pmatrix}2\lambda v^2&0\\0&0\end{pmatrix}.
+\]
+故径向模 $m_h^2=2\lambda v^2$，切向 Goldstone 模 $m_\pi^2=0$。
+三点相互作用为 $\mathcal{L}_3=-\lambda v h^3-\lambda v h\pi^2$，相应顶点为
+$hhh:-6\ii \lambda v$、$h\pi\pi:-2\ii \lambda v$。
+\item $V\ge0$ 且在整个圆周 $\sigma^2+\pi^2=v^2$ 上取零，真空没有负曲率方向。
+写作 $(\sigma,\pi)=(v+\rho)(\cos\vartheta,\sin\vartheta)$ 可见势仅依赖 $\rho$，沿角向恒定。
+因此角向平坦只表示真空简并，并不导致势无下界。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在维数正规化中取 $\mu>0$，考虑无外尺度的欧氏积分 $I=\mu^{2\epsilon}\int \dd^{4-2\epsilon}p\,(p^2)^{-2}$，
+省略整体角积分常数。
+\begin{enumerate}
+\item 对径向积分在任意固定尺度 $\Lambda>0$ 处分成红外、紫外两部分，分别分析收敛条件。
+\item 解释“无尺度积分在维数正规化中为零”是否意味着它既没有紫外发散也没有红外发散。
+\item 对一个带外动量 $q^2\ne0$ 的圈图，说明为什么不能直接沿用这一置零规则。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 省略角因子后
+\[
+I=\mu^{2\epsilon}\left(\int_0^\Lambda\dd p\,p^{-1-2\epsilon}
++\int_\Lambda^\infty\dd p\,p^{-1-2\epsilon}\right).
+\]
+红外部分收敛要求 $\Re\epsilon<0$，在该区域等于
+$-\mu^{2\epsilon}\Lambda^{-2\epsilon}/(2\epsilon)$；紫外部分收敛要求 $\Re\epsilon>0$，
+等于 $+\mu^{2\epsilon}\Lambda^{-2\epsilon}/(2\epsilon)$。没有使原完整积分同时在两端收敛的 $\epsilon$ 区域。
+\item 分别解析延拓后两式相消，所以无尺度积分在维数正规化约定下取零。
+这个零包含紫外与红外极点的抵消，不意味着两端都收敛。若需要确定紫外反项，
+必须先借外动量、质量或其他红外调节把两种来源分开。
+\item 非零外动量引入尺度。对欧氏质量零泡图，用
+$1/(AB)=\int_0^1\dd x\,[xA+(1-x)B]^{-2}$ 并移动 $k=p+(1-x)q$，
+分母化为 $[k^2+x(1-x)q^2]^2$。
+动量积分给出 $\Gamma(2-d/2)[x(1-x)q^2]^{d/2-2}/(4\pi)^{d/2}$，于是
+\begin{align*}
+J(q^2)&=\mu^{2\epsilon}\int\frac{\dd^{4-2\epsilon}p}{(2\pi)^{4-2\epsilon}}
+\frac{1}{p^2(p+q)^2}\\
+&=\frac{\mu^{2\epsilon}\Gamma(\epsilon)}{(4\pi)^{2-\epsilon}}
+(q^2)^{-\epsilon}\int_0^1\dd x\,[x(1-x)]^{-\epsilon}\\
+&=\frac{1}{16\pi^2}\left[\frac{1}{\epsilon}-\gamma_{\mathrm{E}}+\ln4\pi
+-\ln\frac{q^2}{\mu^2}+2\right]+O(\epsilon).
+\end{align*}
+其中 $\int_0^1\ln[x(1-x)]\dd x=-2$。对欧氏 $q^2>0$，此图在 $p=0,-q$ 附近均红外收敛，
+显示的极点是紫外极点；它既有非零尺度，也有非零有限部分，不能套用无尺度积分置零规则。
+\end{enumerate}
+\end{solution}
+\end{question}

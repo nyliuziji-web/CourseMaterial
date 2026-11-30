@@ -1,134 +1,144 @@
-﻿\heading{数学物理方法（下）-gcy-21春-期末}
+\heading{数学物理方法（下）-gcy-21春-期末}
 
-\begin{question}[积分题]
-
-计算
+\begin{question}
+以 $J_0$ 表示第一类零阶 Bessel 函数，对 $x\in\mathbb{R}$ 计算
 \[
-\int_0^x \cos(x-t)J_0(t)\,dt.
+\int_0^x \cos(x-t)J_0(t)\,\dd t.
 \]
 
 \begin{solution}
-
-这是卷积。记
+这是卷积 $\cos x*J_0(x)$。由 $J_0$ 的级数
 \[
-F(x)=\int_0^x \cos(x-t)J_0(t)\dd{t}.
-\]
-作 Laplace 变换：
-\[
-\mathcal L\{\cos x\}=\frac{s}{s^2+1},
+J_0(x)=\sum_{k=0}^{\infty}\frac{(-1)^k}{(k!)^2}\Bigl(\frac{x}{2}\Bigr)^{2k},
 \qquad
-\mathcal L\{J_0(x)\}=\frac{1}{\sqrt{s^2+1}}.
+\mathcal{L}\{x^{2k}\}=\frac{(2k)!}{s^{2k+1}},
 \]
-于是
+先在实数 $s>1$ 的绝对收敛区域逐项变换，得到
 \[
-\mathcal L\{F\}=\frac{s}{(s^2+1)^{3/2}}.
+\mathcal{L}\{J_0\}=\frac{1}{s}\sum_{k=0}^{\infty}\binom{2k}{k}
+\Bigl(-\frac{1}{4s^2}\Bigr)^{k}
+=\frac{1}{s}\Bigl(1+\frac{1}{s^2}\Bigr)^{-1/2}=\frac{1}{\sqrt{s^2+1}},
 \]
-又由 Laplace 变换导数性质 $\mathcal L\{xf(x)\}=-\frac{d}{ds}\mathcal L\{f(x)\}$，
+而 $\mathcal{L}\{\cos x\}=s/(s^2+1)$。卷积定理给出
 \[
-\mathcal L\{xJ_0(x)\}=-\frac{d}{ds}\frac{1}{\sqrt{s^2+1}}=\frac{s}{(s^2+1)^{3/2}}.
+\mathcal{L}\{F\}=\frac{s}{s^2+1}\cdot\frac{1}{\sqrt{s^2+1}}
+=\frac{s}{(s^2+1)^{3/2}}.
 \]
-所以
+又由导数性质 $\mathcal{L}\{xf(x)\}=-\frac{\dd}{\dd s}\mathcal{L}\{f(x)\}$，
+\[
+-\frac{\dd}{\dd s}(s^2+1)^{-1/2}=\frac{s}{(s^2+1)^{3/2}}
+=\mathcal{L}\{xJ_0(x)\}.
+\]
+两个像函数相同，故在 $x\ge0$ 上相等。对负 $x$ 将积分变量反向，原积分与 $xJ_0(x)$ 均为奇函数，结论因而对全部实数成立：
 \ansmath{\int_0^x \cos(x-t)J_0(t)\dd{t}=xJ_0(x).}
-
 \end{solution}
 \end{question}
 
-\begin{question}[圆盘内热方程]
-
+\begin{question}
 求解定解问题
 \[
 \begin{cases}
-\dfrac{\partial u}{\partial t}-\kappa\nabla^2u=y,\\
-u|_{x^2+y^2=a^2}=x^2-y^2,\quad t>0,\\
+\dfrac{\partial u}{\partial t}-\kappa\nabla^2u=By,\\
+u|_{x^2+y^2=a^2}=A(x^2-y^2),\quad t>0,\\
 u|_{t=0}=0,\quad x^2+y^2<a^2.
 \end{cases}
 \]
 
+其中 $a,\kappa>0$，$u$ 为温差，$A$ 的单位为 $\mathrm{K/m^2}$，$B$ 的单位为 $\mathrm{K/(m\,s)}$。初值按 $L^2$ 意义满足。
+
 \begin{solution}
-
-令 $u=w+v$，其中 $w$ 是与时间无关的稳态解，满足
+取稳态解
 \[
--\kappa \nabla^2 w=y,
-\qquad w|_{r=a}=x^2-y^2.
+w=A(x^2-y^2)-\frac{B(x^2+y^2-a^2)y}{8\kappa},
 \]
-先取边界项的调和延拓
+因为 $\nabla^2(x^2-y^2)=0$、$\nabla^2(r^2y)=8y$。
+令 $u=w+v$，则 $v$ 满足齐次热方程、零边界，初值为
+$-Ar^2\cos2\theta+B(r^3-a^2r)\sin\theta/(8\kappa)$。
+记 $j_{m,n}$ 为 $J_m$ 的第 $n$ 个正零点。
+径向函数来自
+$r^2R''+rR'+(k^2r^2-m^2)R=0$，原点有界选 $J_m(kr)$，外圆零值令 $ka=j_{m,n}$。
+将 Bessel 方程代入导数可得
 \[
- w_1=x^2-y^2=r^2\cos 2\theta.
+\frac{\dd}{\dd z}\left\{\frac{z^2}{2}\left[J_m'(z)^2+
+\left(1-\frac{m^2}{z^2}\right)J_m(z)^2\right]\right\}=zJ_m(z)^2.
 \]
-再取零边界特解
+在零点处 $J_m'=-J_{m+1}$，由此算出
+$\int_0^a rJ_m^2(j_{m,n}r/a)\dd r=a^2J_{m+1}^2(j_{m,n})/2$。
+由 $[z^{m+1}J_{m+1}(z)]'=z^{m+1}J_m(z)$ 可得 $\int_0^a r^{m+1}J_m(jr/a)\dd r=a^{m+2}J_{m+1}(j)/j$。令 $j=j_{1,n}$，使用
+$[r^2J_2(jr/a)]'=(j/a)r^2J_1(jr/a)$，得
 \[
- w_2=-\frac{(r^2-a^2)y}{8\kappa}=-\frac{(r^2-a^2)r\sin\theta}{8\kappa},
+\begin{aligned}
+\int_0^a(r^4-a^2r^2)J_1(jr/a)\dd{r}
+&=-\frac{2a}{j}\int_0^a r^3J_2(jr/a)\dd{r}\\
+&=-\frac{2a^5}{j^2}J_3(j)
+=-\frac{8a^5}{j^3}J_2(j).
+\end{aligned}
 \]
-因为在二维中有
+这里端点项因 $r^2-a^2$ 及 $r^2J_2$ 而消失，并用了 $J_1(j)=0$ 时的递推式。初值投影于是给出
 \[
-\nabla^2(r^2 y)=8y.
+\begin{aligned}
+A_n&=\frac{B\int_0^a(r^4-a^2r^2)J_1(j_{1,n}r/a)\dd{r}}{4\kappa a^2J_2^2(j_{1,n})}
+ =-\frac{2Ba^3}{\kappa j_{1,n}^3J_2(j_{1,n})},\\
+B_n&=-\frac{2A\int_0^a r^3J_2(j_{2,n}r/a)\dd{r}}{a^2J_3^2(j_{2,n})}
+ =-\frac{2Aa^2}{j_{2,n}J_3(j_{2,n})}.
+\end{aligned}
 \]
-故
+所求解为
 \[
- w(x,y)=x^2-y^2-\frac{(x^2+y^2-a^2)y}{8\kappa}.
+\begin{aligned}
+u={}&w+\sum_{n=1}^{\infty}A_n\ee^{-\kappa j_{1,n}^2t/a^2}J_1(j_{1,n}r/a)\sin\theta\\
+&+\sum_{n=1}^{\infty}B_n\ee^{-\kappa j_{2,n}^2t/a^2}J_2(j_{2,n}r/a)\cos2\theta.
+\end{aligned}
 \]
-于是 $v=u-w$ 满足齐次热方程、零边界和初值 $v(x,y,0)=-w(x,y)$。它可按圆盘上的 Bessel 本征函数展开：
-\[
- v(r,\theta,t)=
- \sum_{n\ge1}A_n \ee^{-\kappa j_{1,n}^2 t/a^2}J_1\!\Bigl(\frac{j_{1,n}r}{a}\Bigr)\sin\theta
- +
- \sum_{n\ge1}B_n \ee^{-\kappa j_{2,n}^2 t/a^2}J_2\!\Bigl(\frac{j_{2,n}r}{a}\Bigr)\cos2\theta,
-\]
-系数由 $-w$ 的正交展开确定。因此标准答案可写为
-\ansmath{u=w+v,\quad w=x^2-y^2-\dfrac{(x^2+y^2-a^2)y}{8\kappa}.}
-
 \end{solution}
 \end{question}
 
-\begin{question}[本征值问题的自伴性]
-
-回忆版题面中第三题写成
+\begin{question}
+在 $L^2(0,l)$ 上考虑算符 $L=-\dd^2/\dd x^2$，其定义域为满足下列边界条件的 $H^2(0,l)$ 函数：
 \[
-\begin{cases}
-y''+\lambda y=0,\qquad 0<x<l,\\
 y(l)=\alpha y(0),\qquad y'(l)=\beta y'(0).
-\end{cases}
 \]
-并询问何时自伴。
+其中 $\alpha,\beta\in\mathbb{C}$ 为无量纲常数，$l>0$；$H^2$ 表示函数及其一阶导数绝对连续，二阶导数平方可积。求 $L$ 自伴的充要条件。
 
 \begin{solution}
-
-边界条件为
+由分部积分，需考察边界型
 \[
- y(l)=\alpha y(0),\qquad y'(l)=\beta y'(0),
+B(y,z)=[\bar y z'-\bar y'z]_0^l.
 \]
-这是非分离（non-separated）的周期型边界条件。计算 Green 边界型：
+若 $y,z$ 均满足题定边界条件，则
 \[
-[\bar y z'-\bar y' z]_{0}^{l}
-= \bigl[\bar y(l)z'(l)-\bar y'(l)z(l)\bigr]
-- \bigl[\bar y(0)z'(0)-\bar y'(0)z(0)\bigr].
+B(y,z)=(\bar\alpha\beta-1)\bar y(0)z'(0)
+-(\bar\beta\alpha-1)\bar y'(0)z(0).
 \]
-代入边界条件 $y(l)=\alpha y(0)$, $y'(l)=\beta y'(0)$（取复共轭得 $\bar y(l)=\bar\alpha\bar y(0)$, $\bar y'(l)=\bar\beta\bar y'(0)$；$z$ 满足同类条件）：
-\begin{align*}
-&= \bigl[\bar\alpha\bar y(0)\cdot\beta z'(0)-\bar\beta\bar y'(0)\cdot\alpha z(0)\bigr]
-- \bigl[\bar y(0)z'(0)-\bar y'(0)z(0)\bigr] \\
-&= (\bar\alpha\beta-1)\bigl[\bar y(0)z'(0)-\bar y'(0)z(0)\bigr].
-\end{align*}
-要使得对所有满足边界条件的 $y,z$ 均有 $[\bar y z'-\bar y' z]_{0}^{l}=0$，需且只需 $\bar\alpha\beta = 1$（等价地 $\alpha\bar\beta = 1$）。
-此时该 Sturm--Liouville 本征值问题是自伴的，本征函数构成完备正交系。
-
-\ansmath{\bar\alpha\beta = 1}
-
+初端值和导数可独立指定，故对称性要求
+\ansmath{\bar\alpha\beta=1.}
+再检查伴随域。以紧支撑光滑函数测试可知伴随微分表达式为 $-z''$，且 $z\in H^2(0,l)$。
+只对 $y$ 施加原边界条件时，
+\[
+B(y,z)=\overline{y(0)}[\overline\alpha z'(l)-z'(0)]
+-\overline{y'(0)}[\overline\beta z(l)-z(0)].
+\]
+因此伴随域满足 $z'(0)=\bar\alpha z'(l)$、$z(0)=\bar\beta z(l)$。
+当上述必要条件成立时，$\alpha,\beta$ 均非零，这两式等价于
+$z(l)=\alpha z(0)$、$z'(l)=\beta z'(0)$，伴随域与原域相同，故该条件也充分。
 \end{solution}
 \end{question}
 
-\begin{question}[均匀带电圆盘的电荷密度]
-
-有一总电量为 $Q$、半径为 $a$ 的均匀带电圆盘，分别给出直角坐标、柱坐标、球坐标下空间的电荷密度分布函数。
+\begin{question}
+圆心位于原点、处于 $z=0$ 平面的均匀带电圆盘，半径为 $a>0$，总电量为 $Q$。分别给出下列坐标中的三维电荷密度：
+\begin{enumerate}
+\item 直角坐标 $(x,y,z)$。
+\item 柱坐标 $(r,\varphi,z)$。
+\item 球坐标 $(r,\theta,\varphi)$。
+\end{enumerate}
 
 \begin{solution}
-
 圆盘面电荷密度为
 \[
 \sigma=\frac{Q}{\pi a^2}.
 \]
 故在三种坐标下可写为：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.6em,itemsep=0.25em,topsep=0.2em]
+\begin{enumerate}
 \item 直角坐标：
 \[
 \rho(x,y,z)=\frac{Q}{\pi a^2}\,\delta(z)\,H(a^2-x^2-y^2).
@@ -137,46 +147,64 @@ y(l)=\alpha y(0),\qquad y'(l)=\beta y'(0).
 \[
 \rho(r,\varphi,z)=\frac{Q}{\pi a^2}\,\delta(z)\,H(a-r).
 \]
-\item 球坐标：由于 $z=r\cos\theta$，且平面 $z=0$ 对应 $\theta=\pi/2$，因此
+\item 球坐标：对 $r>0$，$r\cos\theta$ 在 $\theta=\pi/2$ 处的导数绝对值为 $r$，由一维 $\delta$ 函数的变量代换得
+$\delta(r\cos\theta)=\delta(\theta-\pi/2)/r$。因此
 \[
 \rho(r,\theta,\varphi)=\frac{Q}{\pi a^2}\,\frac{\delta(\theta-\pi/2)}{r}\,H(a-r).
 \]
 \end{enumerate}
-其中 $H$ 为 Heaviside 阶跃函数。
-
-\ansmath{\rho(r,\varphi,z)=\frac{Q}{\pi a^2}\,\delta(z)\,H(a-r)\quad \rho(r,\theta,\varphi)=\frac{Q}{\pi a^2}\,\frac{\delta(\theta-\pi/2)}{r}\,H(a-r)}
-
+其中 $H$ 为阶跃函数。球坐标式在原点按带测度的分布理解：乘上 $r^2\sin\theta\dd r\dd\theta\dd\varphi$ 后，径向权为 $r$，积分给出
+$[Q/(\pi a^2)]\,2\pi\int_0^a r\dd r=Q$，原点没有额外点电荷。
 \end{solution}
 \end{question}
 
-\begin{question}[三维无界空间波动方程的 Green 函数]
-
+\begin{question}
 求解三维无界空间中
 \[
 \begin{cases}
-\dfrac{\partial^2u}{\partial t^2}-c^2\nabla^2u=f(\mathbf r),\\
-u|_{t=0}=g(\mathbf r),\qquad \left.\dfrac{\partial u}{\partial t}\right|_{t=0}=h(\mathbf r)
+\dfrac{\partial^2u}{\partial t^2}-c^2\nabla^2u=f(\mathbf{r}),\\
+u|_{t=0}=g(\mathbf{r}),\qquad \left.\dfrac{\partial u}{\partial t}\right|_{t=0}=h(\mathbf{r})
 \end{cases}
 \]
-对应的 Green 函数。
+对应的迟滞 Green 函数，并写出初值问题的解。其中 $c>0$，$f,g,h$ 为给定光滑函数；若 $u$ 表示位移，则 $f$、$g$、$h$ 分别具有加速度、位移、速度的量纲。
 
 \begin{solution}
 
-三维波动算子的迟滞 Green 函数为
-\ansmath{G(\mathbf r,t;\mathbf r',t')=
-\frac{\delta\!\left(t-t'-\dfrac{|\mathbf r-\mathbf r'|}{c}\right)}{4\pi c^2|\mathbf r-\mathbf r'|}
-\,H(t-t').}
-因此 Kirchhoff 公式写成
+取空间 Fourier 变换后，每个波数满足
 \[
- u(\mathbf r,t)=
- \iiint G(\mathbf r,t;\mathbf r',0)h(\mathbf r')\,\dd{^3\mathbf r'}
- +\frac{\partial}{\partial t}\iiint G(\mathbf r,t;\mathbf r',0)g(\mathbf r')\,\dd{^3\mathbf r'}
- +\iiint\!\int_0^t G(\mathbf r,t;\mathbf r',\tau)f(\mathbf r',\tau)\dd{\tau}\,\dd{^3\mathbf r'}.
+(\partial_t^2+c^2k^2)\widehat G(\mathbf{k},t)=\delta(t),
+\qquad \widehat G=0\quad(t<0).
 \]
-若 $f$ 与时间无关，上式第三项再对 $\tau$ 直接积分即可。
-
+在 $t=0$ 处积分得到 $\partial_t\widehat G(0^+)=1$，故
+$\widehat G=H(t)\sin(ckt)/(ck)$。采用
+$\widehat G(\mathbf{k},t)=\int\ee^{-\ii\mathbf{k}\cdot\mathbf{R}}G(\mathbf{R},t)\dd^3R$，逆变换的角积分给出
+\[
+ G(\mathbf{R},t)=\frac{H(t)}{(2\pi)^3}
+ \int_0^\infty\frac{\sin(ckt)}{ck}k^2\frac{4\pi\sin(kR)}{kR}\dd{k}
+ =\frac{H(t)}{2\pi^2cR}\int_0^\infty\sin(kR)\sin(ckt)\dd{k}.
+\]
+为计算最后的积分，先乘收敛因子 $\ee^{-\epsilon k}$，再用积化和差：
+\[
+\int_0^\infty\ee^{-\epsilon k}\sin(kR)\sin(ckt)\dd k
+=\frac{1}{2}\left[\frac{\epsilon}{\epsilon^2+(R-ct)^2}
+-\frac{\epsilon}{\epsilon^2+(R+ct)^2}\right].
+\]
+当 $\epsilon\to0^+$，$\epsilon/(\epsilon^2+x^2)$ 在分布意义趋于 $\pi\delta(x)$。
+对 $R,t>0$，第二项的支撑不在区域内，故积分为 $\pi\delta(R-ct)/2$。
+再用 $\delta(R-ct)=\delta(t-R/c)/c$，得到
+三维波动算子的迟滞 Green 函数为
+\ansmath{G(\mathbf{r},t;\mathbf{r}',t')=
+\frac{\delta\!\left(t-t'-\dfrac{|\mathbf{r}-\mathbf{r}'|}{c}\right)}{4\pi c^2|\mathbf{r}-\mathbf{r}'|}
+\,H(t-t').}
+这个核满足 $G(0^+)=0$、$\partial_tG(0^+)=\delta^{(3)}$。
+利用初值跳跃条件，并对静态源的迟滞时间积分，得
+\[
+\begin{aligned}
+ u(\mathbf{r},t)={}&\int G(\mathbf{r},t;\mathbf{r}',0)h(\mathbf{r}')\dd^3\mathbf{r}'
+ +\frac{\partial}{\partial t}\int G(\mathbf{r},t;\mathbf{r}',0)g(\mathbf{r}')\dd^3\mathbf{r}'\\
+ &+\int_{|\mathbf{r}-\mathbf{r}'|<ct}
+ \frac{f(\mathbf{r}')}{4\pi c^2|\mathbf{r}-\mathbf{r}'|}\dd^3\mathbf{r}'.
+\end{aligned}
+\]
 \end{solution}
 \end{question}
-
-\clearpage
-

@@ -1,0 +1,219 @@
+\heading{量子力学-wf-18秋-期中}
+
+\begin{question}
+二维希尔伯特空间中取一组非正交基 $\ket{1},\ket{2}$，满足 $\braket{1}{1}=\braket{2}{2}=1$、$\braket{1}{2}=1/2$。线性算符 $A$ 的作用为 $A\ket{1}=\ket{2}$，$A\ket{2}=-\ket{1}$。
+\begin{enumerate}
+  \item 判断 $A$ 是否为厄米算符，是否为幺正算符；
+  \item 求本征值和归一化本征态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在题给基中，坐标矩阵与 Gram 矩阵为
+\[
+ A=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ G=\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},
+\]
+系数列 $u,v$ 的内积为 $u^\dagger Gv$。计算得
+\[
+ A^\dagger G=\begin{pmatrix}1/2&1\\-1&-1/2\end{pmatrix}
+ \ne GA=\begin{pmatrix}1/2&-1\\1&-1/2\end{pmatrix},
+\]
+故 $A$ 非厄米；又
+\[
+ A^\dagger GA=\begin{pmatrix}1&-1/2\\-1/2&1\end{pmatrix}\ne G,
+\]
+故也非幺正。
+\item 特征方程为 $\lambda^2+1=0$。向量 $\ket{1}\mp\ii\ket{2}$ 的交叉内积互相抵消，范数平方均为 $2$，因此
+\[
+ \lambda=\pm\ii,\qquad \ket{\lambda=\pm\ii}=\frac{\ket{1}\mp\ii\ket{2}}{\sqrt2}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维各向同性谐振子的哈密顿量为
+\[
+  H_0={\frac{p_x^2+p_y^2}{2m}}+{\frac{m\omega^2}{2}}(x^2+y^2).
+\]
+其中 $m>0$ 为质量、$\omega>0$ 为角频率，定义 $a_q=\sqrt{m\omega/(2\hbar)}q+\ii p_q/\sqrt{2m\hbar\omega}$（$q=x,y$）；$z_1,z_2$ 为无量纲复数。
+\begin{enumerate}
+  \item 写出基态波函数以及全部能级和本征态；
+  \item 写出 $x,y,p_x,p_y$ 的海森堡方程和解；
+  \item 初态为 $A\exp(z_1a_x^\dagger+z_2a_y^\dagger)\ket{\phi_0}$，取 $A>0$，求归一化常数 $A$ 与 $x,y,p_x,p_y$ 的期望；
+  \item 证明 $L=(xp_y-yp_x)/\hbar$ 守恒；
+  \item 求 $L$ 的本征值和本征态；
+  \item 对实无量纲角参数 $\theta$，求 $\ee^{\ii\theta L}x\ee^{-\ii\theta L}$ 与 $\ee^{\ii\theta L}y\ee^{-\ii\theta L}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 基态
+\[
+  \phi_0(x,y)=\left({\frac{m\omega}{\pi\hbar}}\right)^{1/2}\exp[-{\frac{m\omega(x^2+y^2)}{2\hbar}}].
+\]
+以 $\ket{0}=\ket{\phi_0}$ 表示基态，本征态为
+\[
+  \ket{n_x,n_y}={\frac{(a_x^\dagger)^{n_x}(a_y^\dagger)^{n_y}}{\sqrt{n_x!n_y!}}}\ket{0},
+  \qquad E_{n_xn_y}=\hbar\omega(n_x+n_y+1),\quad n_x,n_y=0,1,\ldots.
+\]
+总激发数 $N=n_x+n_y$ 的能级为 $\hbar\omega(N+1)$，简并度为 $N+1$。
+\item 海森堡方程为
+\[
+  \dot x={\frac{p_x}{m}},\quad \dot p_x=-m\omega^2x,
+  \qquad \dot y={\frac{p_y}{m}},\quad \dot p_y=-m\omega^2y,
+\]
+对 $(q,p_q)=(x,p_x)$ 或 $(y,p_y)$，解统一为
+\[
+ q(t)=q(0)\cos\omega t+\frac{p_q(0)}{m\omega}\sin\omega t,
+ \quad p_q(t)=p_q(0)\cos\omega t-m\omega q(0)\sin\omega t.
+\]
+\item 用 $\mel{0}{\ee^{z_i^*a_i}\ee^{z_i a_i^\dagger}}{0}=\ee^{|z_i|^2}$，归一化常数
+\[
+  A=\exp[-(|z_1|^2+|z_2|^2)/2].
+\]
+随时间 $z_i(t)=z_i\ee^{-\ii\omega t}$，故
+\[
+  \langle x\rangle=\sqrt{\frac{\hbar}{2m\omega}}(z_1\ee^{-\ii\omega t}+z_1^*\ee^{\ii\omega t}),
+\]
+\[
+  \langle p_x\rangle=-\ii\sqrt{\frac{\hbar m\omega}{2}}(z_1\ee^{-\ii\omega t}-z_1^*\ee^{\ii\omega t}),
+\]
+$y,p_y$ 将 $z_1$ 换成 $z_2$。
+
+\item 用上问运动方程直接求导，
+\[
+ \hbar\dot L=\frac{p_xp_y-p_yp_x}{m}-m\omega^2(xy-yx)=0,
+\]
+故 $L$ 守恒。
+\item 定义圆偏振算符
+\[
+  a_\pm={\frac{a_x\mp\ii a_y}{\sqrt2}},
+\]
+则
+\[
+  L=a_+^\dagger a_+-a_-^\dagger a_-.
+\]
+归一化共同本征态为
+\[
+ \ket{n_+,n_-}=\frac{(a_+^\dagger)^{n_+}(a_-^\dagger)^{n_-}}{\sqrt{n_+!n_-!}}\ket{0},
+ \quad L=n_+-n_-\in\mathbb{Z}.
+\]
+\item 由 $[L,x]=\ii y$、$[L,y]=-\ii x$，共轭变换满足 $X'=-Y,Y'=X$，因此
+\[
+  \ee^{\ii\theta L}x\ee^{-\ii\theta L}=x\cos\theta-y\sin\theta,
+  \quad
+  \ee^{\ii\theta L}y\ee^{-\ii\theta L}=y\cos\theta+x\sin\theta.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+两模费米福克空间中，$\{f_i,f_j^\dagger\}=\delta_{ij}$、$\{f_i,f_j\}=0$，定义三个无量纲双线性算符
+\[
+  S_x=f_2^\dagger f_1^\dagger+f_1f_2,
+  \quad S_y=-\ii f_2^\dagger f_1^\dagger+\ii f_1f_2,
+  \quad S_z=f_1^\dagger f_1+f_2^\dagger f_2-1.
+\]
+\begin{enumerate}
+  \item 写出福克基；
+  \item 求 $[S_x,S_y]$、$[S_y,S_z]$、$[S_z,S_x]$；
+  \item 写出矩阵表示；
+  \item 取 $\theta\in\mathbb{R}$、$a,b,c\in\mathbb{C}$，均无量纲，计算 $\ee^{\ii\theta S_x/2}(aS_x+bS_y+cS_z)\ee^{-\ii\theta S_x/2}$；
+  \item 求 $S_z+S_y$ 的全部本征值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取正交基
+\[
+  \ket{0},
+  \quad \ket{12}=f_1^\dagger f_2^\dagger\ket{0},
+  \quad f_1^\dagger\ket{0},
+  \quad f_2^\dagger\ket{0}.
+\]
+\item 注意 $f_2^\dagger f_1^\dagger\ket{0}=-\ket{12}$，偶粒子数子空间中
+\[
+  S_x=-\sigma_x,
+  \qquad S_y=\sigma_y,
+  \qquad S_z=-\sigma_z,
+\]
+奇粒子数子空间中三者均为零。因此
+\[
+  [S_x,S_y]=2\ii S_z,
+  \quad [S_y,S_z]=2\ii S_x,
+  \quad [S_z,S_x]=2\ii S_y.
+\]
+\item 矩阵为
+\[
+S_x=\begin{pmatrix}0&-1&0&0\\-1&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\quad
+S_y=\begin{pmatrix}0&-\ii&0&0\\\ii&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},
+\]
+\[
+S_z=\begin{pmatrix}-1&0&0&0\\0&1&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+\item 由对易关系可得
+\[
+  \ee^{\ii\theta S_x/2}S_y\ee^{-\ii\theta S_x/2}=S_y\cos\theta-S_z\sin\theta,
+\]
+\[
+  \ee^{\ii\theta S_x/2}S_z\ee^{-\ii\theta S_x/2}=S_z\cos\theta+S_y\sin\theta,
+\]
+故
+\[
+\ee^{\ii\theta S_x/2}(aS_x+bS_y+cS_z)\ee^{-\ii\theta S_x/2}
+=aS_x+(b\cos\theta+c\sin\theta)S_y+(c\cos\theta-b\sin\theta)S_z.
+\]
+\item $S_z+S_y$ 在偶子空间为 $-\sigma_z+\sigma_y$，故本征值为
+\[
+  \sqrt2,
+  \quad -\sqrt2,
+  \quad 0,
+  \quad 0.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$H_1,H_2$ 均为二维希尔伯特空间。在两个空间上分别定义泡利矩阵 $\sigma_1=\sigma_x,\sigma_2=\sigma_y$ 与 $\sigma'_1=\sigma_x,\sigma'_2=\sigma_y$。求复合空间中算符
+\[
+  O=\sigma_1\otimes\sigma'_1+\sigma_2\otimes\sigma'_2
+\]
+的本征值，并说明它不能分解为单个直积算符 $O_1\otimes O_2$。
+\begin{solution}
+定义 $\sigma_\pm=(\sigma_1\pm\ii\sigma_2)/2$，则
+\[
+ O=2(\sigma_+\otimes\sigma'_-+\sigma_-\otimes\sigma'_+).
+\]
+它将 $\ket{+-},\ket{-+}$ 互换并乘 $2$，将 $\ket{++},\ket{--}$ 湮灭，故谱为
+$2,-2,0,0$，非零本征值的归一化态为 $(\ket{+-}\pm\ket{-+})/\sqrt2$。
+若 $O=O_1\otimes O_2$，按第一空间指标分块，各块必须均与同一个 $O_2$ 成比例。但本题的块矩阵为
+\[
+ O=\begin{pmatrix}0&2\sigma'_-\\2\sigma'_+&0\end{pmatrix},
+\]
+其中两个非零块线性独立，故不能分解为单个直积。
+\end{solution}
+\end{question}
+
+\begin{question}
+定义在整个希尔伯特空间上的线性算符 $P$ 满足投影条件 $P^2=P$。若对任意态 $\psi$ 有
+\[
+  \braket{(1-P)\psi}{P\psi}=0,
+\]
+证明 $P$ 是厄米算符。
+\begin{solution}
+由 $P^2=P$，任意态可唯一分解为
+$\psi=(1-P)\psi+P\psi\in\ker P\oplus\operatorname{ran}P$。
+任取 $u\in\ker P$、$v\in\operatorname{ran}P$，将 $\psi=u+v$ 代入题设，即得
+$\braket{u}{v}=0$，故两个子空间正交。
+因此对任意 $\phi,\psi$，
+\[
+ \braket{\phi}{P\psi}
+ =\braket{P\phi}{P\psi}
+ =\braket{P\phi}{\psi}.
+\]
+这正是 $P=P^\dagger$ 的条件。并且正交分解给出 $\|P\psi\|\le\|\psi\|$，所以在全空间定义时 $P$ 为有界的正交投影。
+\end{solution}
+\end{question}

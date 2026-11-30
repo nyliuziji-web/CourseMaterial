@@ -1,10 +1,13 @@
-
 \heading{电动力学-zsh-25春-期末}
 
-\begin{question}[Lorentz 变换、规范变换与不变量]
+\begin{question}
+$\varphi,\mathbf{A}$ 为标势与矢势，时空指标取 $0,1,2,3$，空间指标取 $1,2,3$，重复上下指标求和，$\partial_\mu=\partial/\partial x^\mu$；$\eta$ 为度规矩阵，$\Lambda$ 为 $4\times4$ 洛伦兹矩阵，$\epsilon_{123}=1$。
+记 $x^\mu=(ct,\mathbf{r})$、$A^\mu=(\varphi/c,\mathbf{A})$，
+$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$。势与规范函数均足够光滑；
+惯性系相对速度为 $\mathbf{v}$，$|\mathbf{v}|<c$、$\beta=|\mathbf{v}|/c$、$\gamma=(1-\beta^2)^{-1/2}$。
 \begin{enumerate}
-  \item 叙述 $A^\mu$、$F^{\mu\nu}$、$A_\mu A^\mu$ 在 Lorentz 变换下的性质。
-  \item 推导电磁场 $\mathbf E,\mathbf B$ 在惯性系变换下的公式。
+  \item 叙述 $A^\mu$、$F^{\mu\nu}$、$A_\mu A^\mu$ 在洛伦兹变换下的性质。
+  \item 推导电磁场 $\mathbf{E},\mathbf{B}$ 在惯性系变换下的公式。
   \item 写出规范变换。
   \item 判断 $F_{\mu\nu}$ 与 $A_\mu A^\mu$ 是否规范不变。
   \item 求 $F_{\mu\nu}F^{\mu\nu}$。
@@ -12,233 +15,279 @@
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item $A^\mu=(\varphi/c,\mathbf A)$ 是四矢量；$F^{\mu\nu}$ 是二阶反对称张量；$A_\mu A^\mu$ 是 Lorentz 标量。因此在 Lorentz 变换下 $A^\mu$ 的分量线性混合，$F^{\mu\nu}$ 的分量按二阶张量规律混合，而 $A_\mu A^\mu$ 的数值不变。
+  \item 洛伦兹变换下
+  \[
+    A'^\mu=\Lambda^\mu{}_{\nu}A^\nu,\qquad
+    F'^{\mu\nu}=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}F^{\rho\sigma} .
+  \]
+  二者分别为四矢量与二阶反对称张量，分量通常随惯性系改变。
+  利用 $\Lambda^{\mathsf T}\eta\Lambda=\eta$，
+  \[
+    A'_\mu A'^\mu=A_\mu A^\mu=\varphi^2/c^2-\mathbf{A}^2,
+  \]
+  因而此缩并为洛伦兹标量。
 
-  \item 把场分解为平行和垂直于相对速度 $\mathbf v$ 的分量。由场张量变换可得
+  \item 上述定义给出 $F^{0i}=-E_i/c$、$F^{ij}=-\epsilon_{ijk}B_k$。
+  设 $S'$ 相对 $S$ 以 $v\hat{\mathbf{x}}$ 运动，
+  $\Lambda^0{}_0=\Lambda^1{}_1=\gamma$、
+  $\Lambda^0{}_1=\Lambda^1{}_0=-\gamma\beta$，
+  $\Lambda^2{}_2=\Lambda^3{}_3=1$，其余分量为零。
+  则
   \[
-    \boxed{\mathbf E'_\parallel=\mathbf E_\parallel,
+    F'^{01}=\gamma^2(1-\beta^2)F^{01}=F^{01},\qquad F'^{23}=F^{23},
+  \]
+  \[
+    F'^{02}=\gamma F^{02}-\gamma\beta F^{12}
+       =-\frac{\gamma}{c}(E_y-vB_z),
     \qquad
-    \mathbf B'_\parallel=\mathbf B_\parallel,}
+    F'^{12}=-\gamma\beta F^{02}+\gamma F^{12}
+       =-\gamma(B_z-vE_y/c^2) .
+  \]
+  另外两个分量同法给出 $E'_z=\gamma(E_z+vB_y)$、
+  $B'_y=\gamma(B_y+vE_z/c^2)$。按相对速度方向分解，得到
+  \[
+    \boxed{\mathbf{E}'_\parallel=\mathbf{E}_\parallel,\quad
+      \mathbf{E}'_\perp=\gamma(\mathbf{E}_\perp+\mathbf{v}\times\mathbf{B}),}
   \]
   \[
-    \boxed{\mathbf E'_\perp=\gamma(\mathbf E_\perp+\mathbf v\times\mathbf B),
-    \qquad
-    \mathbf B'_\perp=\gamma\left(\mathbf B_\perp-\frac1{c^2}\mathbf v\times\mathbf E\right)} .
-  \]
-  等价完整形式是
-  \[
-    \mathbf E'=\gamma(\mathbf E+\mathbf v\times\mathbf B)
-    -\frac{\gamma^2}{\gamma+1}\frac{\mathbf v}{c^2}(\mathbf v\cdot\mathbf E),
-  \]
-  \[
-    \mathbf B'=\gamma\left(\mathbf B-\frac1{c^2}\mathbf v\times\mathbf E\right)
-    -\frac{\gamma^2}{\gamma+1}\frac{\mathbf v}{c^2}(\mathbf v\cdot\mathbf B) .
+    \boxed{\mathbf{B}'_\parallel=\mathbf{B}_\parallel,\quad
+      \mathbf{B}'_\perp=\gamma\left(\mathbf{B}_\perp-\frac{\mathbf{v}\times\mathbf{E}}{c^2}\right).}
   \]
 
   \item 规范变换为
   \[
-    \boxed{A_\mu\to A_\mu+\partial_\mu\chi} .
+    \boxed{\mathbf{A}'=\mathbf{A}+\nabla\chi,\qquad
+      \varphi'=\varphi-\partial_t\chi,\qquad
+      A'_\mu=A_\mu-\partial_\mu\chi} .
   \]
-  三维形式是 $\mathbf A\to\mathbf A+\nabla\chi$，$\varphi\to\varphi-\partial_t\chi$。
+  梯度的旋度为零及混合偏导可交换，保证 $\mathbf{E}'=\mathbf{E}$、$\mathbf{B}'=\mathbf{B}$。
 
-  \item $F_{\mu\nu}$ 规范不变，因为
+  \item 场张量中的附加项为
+  $-\partial_\mu\partial_\nu\chi+\partial_\nu\partial_\mu\chi=0$，
+  因此 $F_{\mu\nu}$ 规范不变。而
   \[
-    F'_{\mu\nu}=F_{\mu\nu}+\partial_\mu\partial_\nu\chi-
-    \partial_\nu\partial_\mu\chi=F_{\mu\nu} .
+    A'_\mu A'^\mu=A_\mu A^\mu-2A^\mu\partial_\mu\chi
+      +\partial_\mu\chi\partial^\mu\chi
   \]
-  但 $A_\mu A^\mu$ 一般不规范不变，因为变换后会多出 $2A^\mu\partial_\mu\chi+\partial_\mu\chi\partial^\mu\chi$。
+  一般改变，故 $A_\mu A^\mu$ 虽是洛伦兹标量，却不是规范不变量。
 
-  \item 有
+  \item 升降指标给出 $F_{0i}=E_i/c$、$F_{ij}=F^{ij}$，所以
   \[
-    \boxed{F_{\mu\nu}F^{\mu\nu}=2\left(B^2-\frac{E^2}{c^2}\right)} .
+    \sum_iF_{0i}F^{0i}=-E^2/c^2,\qquad
+    \sum_{i,j}F_{ij}F^{ij}=2B^2 .
   \]
-  若取 $c=1$，即 $2(B^2-E^2)$。
+  第一类还须计入 $i0$ 分量，而第二类的双重求和已包含 $ij$ 和 $ji$，因此
+  \[
+    \boxed{F_{\mu\nu}F^{\mu\nu}
+       =2\left(B^2-\frac{E^2}{c^2}\right)} .
+  \]
 
-  \item 不可能。若某系只有电场，则该系中 $B=0$，故不变量 $B^2-E^2/c^2<0$；若另一系只有磁场，则 $E=0$，故同一不变量应 $>0$。同一个 Lorentz 不变量不能同时为正和为负。零场除外。
+  \item 对非零场不可能。若某系为纯电场，则不变量
+  $B^2-E^2/c^2<0$；若另一系为纯磁场，同一不变量应大于零，产生矛盾。
+  零场在所有惯性系中仍为零。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[相对论辐射功率分解与磁场中圆周运动]
+\begin{question}
+$t$ 为实验室时间，$\mathbf{v}$ 为粒子速度，$\gamma=(1-v^2/c^2)^{-1/2}$，$\tau$ 为固有时间。时空指标取 $0,1,2,3$，重复上下指标求和。$a_*$ 为瞬时静止系的加速度大小。
+在真空经典电磁理论中，电子静质量为 $m>0$、电荷为 $-e$（$e>0$）。
+总辐射功率按同一发射事件、对全方向积分，并按源的坐标时间计量。
 \begin{enumerate}
-  \item 从 Larmor 公式出发，得到相对论辐射功率分解
+  \item 从瞬时静止系的拉莫尔辐射出发，将实验室加速度分解为相对于速度的平行和垂直分量，得到相对论辐射功率分解
   \[
     P=P_\parallel+P_\perp .
   \]
-  \item 相对论性电子电荷量大小为 $e$、质量为 $m$、动量大小为 $p$，在匀强磁场 $B_0$ 中作圆周运动，求轨道半径。
+  \item 相对论性电子电荷量大小为 $e$、质量为 $m$、动量大小为 $p>0$，在匀强磁场 $B_0>0$ 中作垂直磁场的圆周运动。每周期辐射损耗很小，求瞬时轨道半径。
   \item 利用上一问结果求辐射功率。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-  \item 瞬时静止系中 Larmor 公式为
-  \[
-    P^*=\frac{e^2a_*^2}{6\pi\varepsilon_0c^3} .
-  \]
-  辐射总功率可写成四加速度模的标量形式
-  \[
-    P=-\frac{e^2}{6\pi\varepsilon_0c^3}a_\mu a^\mu .
-  \]
-  将三维加速度分解为平行和垂直于速度的部分，
-  \[
-    \mathbf a=\mathbf a_\parallel+\mathbf a_\perp,
-  \]
-  可得
-  \[
-    -a_\mu a^\mu=\gamma^6a_\parallel^2+\gamma^4a_\perp^2 .
-  \]
-  因而
-  \[
-    \boxed{P=\frac{e^2}{6\pi\varepsilon_0c^3}
-    \left(\gamma^6a_\parallel^2+\gamma^4a_\perp^2\right)} .
-  \]
-  即
-  \[
-    P_\parallel=\frac{e^2\gamma^6a_\parallel^2}{6\pi\varepsilon_0c^3},
-    \qquad
-    P_\perp=\frac{e^2\gamma^4a_\perp^2}{6\pi\varepsilon_0c^3} .
-  \]
+  \item 瞬时静止系的拉莫尔功率为 $P_*=e^2a_*^2/(6\pi\epsilon_0c^3)$，辐射角分布关于反向对称，故在固有时 $\dd\tau$ 内辐射的总动量为零，
+  辐射四动量为 $(P_*\dd\tau/c,\mathbf{0})$。
+  变换到实验室系有 $\dd E_{\mathrm{rad}}=\gamma P_*\dd\tau$、
+  $\dd t=\gamma\dd\tau$，于是按源的时间定义的瞬时总功率满足 $P=P_*$。
 
-  \item 在磁场中 $\mathbf v\perp\mathbf B_0$，Lorentz 力只改变动量方向。圆周运动满足
+  记实验室三加速度为 $\mathbf{a}=\dd\mathbf{v}/\dd t$，四加速度为
+  $\alpha^\mu=\dd\bigl[\gamma(c,\mathbf{v})\bigr]/\dd\tau$。
+  由 $\dd/\dd\tau=\gamma\dd/\dd t$ 及
+  $\dot\gamma=\gamma^3\mathbf{v}\cdot\mathbf{a}/c^2$，
+  空间分量为
+  $\boldsymbol{\alpha}=\gamma^2\mathbf{a}+
+  \gamma^4(\mathbf{v}\cdot\mathbf{a})\mathbf{v}/c^2$。
+  将加速度分成纵、横两部分，并用 $1+\gamma^2v^2/c^2=\gamma^2$，得到
   \[
-    \frac{pv}{R}=evB_0 .
+    \alpha^0=\gamma^4\frac{\mathbf{v}\cdot\mathbf{a}}{c},\qquad
+    \boldsymbol{\alpha}=\gamma^4\mathbf{a}_\parallel+\gamma^2\mathbf{a}_\perp .
+  \]
+  由 $\alpha_\mu\alpha^\mu=-a_*^2$ 及纵、横分量正交，
+  \[
+    a_*^2=\gamma^6a_\parallel^2+\gamma^4a_\perp^2 .
   \]
   因此
+  \[
+    \boxed{P=P_\parallel+P_\perp
+      =\frac{e^2}{6\pi\epsilon_0c^3}
+       (\gamma^6a_\parallel^2+\gamma^4a_\perp^2)} .
+  \]
+  两项分别对应同一实验室系中给定的纵向与横向加速度。
+
+  \item 对电子，磁力为 $-e\mathbf{v}\times\mathbf{B}_0$。
+  圆周运动要求 $\mathbf{v}\perp\mathbf{B}_0$，由动量转向率的大小
+  \[
+    \left|\frac{\dd\mathbf{p}}{\dd t}\right|=\frac{pv}{R}=evB_0
+  \]
+  得到
   \[
     \boxed{R=\frac{p}{eB_0}} .
   \]
 
-  \item 磁场力给出
+  \item 在每周期损耗较小的近似中，主导加速度横向于速度，
   \[
-    \frac{\dd{\mathbf p}}{\dd{t}}=e\mathbf v\times\mathbf B_0 .
+    a_\perp=\frac{v^2}{R}=\frac{evB_0}{\gamma m},\qquad a_\parallel\simeq0 .
   \]
-  因为加速度垂直于速度，$\dd{\mathbf p}/\dd{t}=\gamma m\mathbf a$，所以
+  代入第 (a) 问，得到
   \[
-    a=\frac{evB_0}{\gamma m} .
-  \]
-  代入垂直加速度辐射公式，
-  \[
-    P=\frac{e^2}{6\pi\varepsilon_0c^3}\gamma^4a^2
-    =\frac{e^4B_0^2}{6\pi\varepsilon_0m^2c^3}\gamma^2v^2 .
-  \]
-  又 $p=\gamma mv$，故
-  \[
-    \boxed{P=\frac{e^4B_0^2p^2}{6\pi\varepsilon_0m^4c^3}} .
+    P=\frac{e^4B_0^2\gamma^2v^2}{6\pi\epsilon_0m^2c^3}
+      =\boxed{\frac{e^4B_0^2p^2}{6\pi\epsilon_0m^4c^3}} .
   \]
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[Liénard--Wiechert 势中 $\nabla\varphi$ 的推导]
-已知运动电荷的推迟量
+\begin{question}
+$\mathbf{r},t$ 为观察位置和时间，$\varphi$ 为标势，$\mathbf{A}$ 为矢势，$R_*=|\mathbf{R}_*|$。点电荷位置、速度、加速度分别为 $\mathbf{r}_*(s),\mathbf{v}(s)=\dd\mathbf{r}_*/\dd s,\mathbf{a}(s)=\dd\mathbf{v}/\dd s$，$s$ 为源的坐标时间。
+真空中点电荷 $e$（带符号）的轨迹二次可微，推迟时刻满足 $t-t_*=|\mathbf{r}-\mathbf{r}_*(t_*)|/c$。已知推迟量
 \[
-  \mathbf R_* = \mathbf r-\mathbf r_*(t_*),
+  \mathbf{R}_* = \mathbf{r}-\mathbf{r}_*(t_*),
   \qquad
-  \mathbf v_* = \mathbf v(t_*),
+  \mathbf{v}_* = \mathbf{v}(t_*),
   \qquad
-  \mathbf a_* = \mathbf a(t_*),
+  \mathbf{a}_* = \mathbf{a}(t_*),
 \]
 以及
 \[
-  \varphi=\frac{e}{4\pi\varepsilon_0s_*},
+  \varphi=\frac{e}{4\pi\epsilon_0s_*},
   \qquad
-  s_*=R_* - \frac{\mathbf v_*\cdot\mathbf R_*}{c} .
+  s_*=R_* - \frac{\mathbf{v}_*\cdot\mathbf{R}_*}{c} .
 \]
-用关键导数求 $\nabla\varphi$。
+设推迟时刻存在、$|\mathbf{v}_*|<c$ 且 $R_*>0$，用关键导数求固定观察时间的 $\nabla\varphi$。
 \begin{solution}
 记
 \[
-  \mathbf n=\frac{\mathbf R_*}{R_*},
+  \mathbf{n}=\frac{\mathbf{R}_*}{R_*},
   \qquad
-  \boldsymbol\beta=\frac{\mathbf v_*}{c},
+  \boldsymbol{\beta}=\frac{\mathbf{v}_*}{c},
   \qquad
-  \kappa=1-\mathbf n\cdot\boldsymbol\beta,
+  \kappa=1-\mathbf{n}\cdot\boldsymbol{\beta},
   \qquad
   s_*=R_*\kappa .
 \]
-推迟时刻满足
+亚光速条件给 $\kappa>0$。在固定观测时间 $t$ 下，对推迟关系隐式求导得到
 \[
-  t-t_*=\frac{R_*}{c} .
-\]
-关键导数为
-\[
-  \nabla t_*=-\frac{\mathbf n}{c\kappa},
+  \nabla t_*=-\frac{\mathbf{n}}{c\kappa},
   \qquad
-  \nabla R_* =\frac{\mathbf n}{\kappa} .
+  \nabla R_* =\frac{\mathbf{n}}{\kappa} .
 \]
-对 $s_*=R_* - \boldsymbol\beta\cdot\mathbf R_*$ 求梯度。对任意小位移 $\delta\mathbf r$，
+对 $s_*=R_* - \boldsymbol{\beta}\cdot\mathbf{R}_*$ 求梯度。对任意小位移 $\delta\mathbf{r}$，
 \[
-  \delta t_*=-\frac{\mathbf n\cdot\delta\mathbf r}{c\kappa},
+  \delta t_*=-\frac{\mathbf{n}\cdot\delta\mathbf{r}}{c\kappa},
   \qquad
-  \delta\mathbf R_*=
-  \delta\mathbf r-\mathbf v_*\delta t_*
-  =\delta\mathbf r+\boldsymbol\beta\frac{\mathbf n\cdot\delta\mathbf r}{\kappa} .
+  \delta\mathbf{R}_*=
+  \delta\mathbf{r}-\mathbf{v}_*\delta t_*
+  =\delta\mathbf{r}+\boldsymbol{\beta}\frac{\mathbf{n}\cdot\delta\mathbf{r}}{\kappa} .
 \]
 又
 \[
-  \delta\boldsymbol\beta=\frac{\mathbf a_*}{c}\delta t_*
-  =-\frac{\mathbf a_*}{c^2}\frac{\mathbf n\cdot\delta\mathbf r}{\kappa} .
+  \delta\boldsymbol{\beta}=\frac{\mathbf{a}_*}{c}\delta t_*
+  =-\frac{\mathbf{a}_*}{c^2}\frac{\mathbf{n}\cdot\delta\mathbf{r}}{\kappa} .
 \]
 于是
 \[
 \begin{aligned}
-  \delta(\boldsymbol\beta\cdot\mathbf R_*)
-  &=\delta\boldsymbol\beta\cdot\mathbf R_*+\boldsymbol\beta\cdot\delta\mathbf R_* \\
-  &=\boldsymbol\beta\cdot\delta\mathbf r
-  +\left(\beta^2-\frac{\mathbf a_*\cdot\mathbf R_*}{c^2}\right)
-    \frac{\mathbf n\cdot\delta\mathbf r}{\kappa} .
+  \delta(\boldsymbol{\beta}\cdot\mathbf{R}_*)
+  &=\delta\boldsymbol{\beta}\cdot\mathbf{R}_*+\boldsymbol{\beta}\cdot\delta\mathbf{R}_* \\
+  &=\boldsymbol{\beta}\cdot\delta\mathbf{r}
+  +\left(\beta^2-\frac{\mathbf{a}_*\cdot\mathbf{R}_*}{c^2}\right)
+    \frac{\mathbf{n}\cdot\delta\mathbf{r}}{\kappa} .
 \end{aligned}
 \]
-同时
+结合 $\delta R_*=\mathbf{n}\cdot\delta\mathbf{r}/\kappa$，得
 \[
-  \delta R_* = \frac{\mathbf n\cdot\delta\mathbf r}{\kappa} .
-\]
-故
-\[
-  \nabla s_*=-\boldsymbol\beta+\frac{1-\beta^2+R_*(\mathbf n\cdot\mathbf a_*)/c^2}{\kappa}\mathbf n .
+  \nabla s_*=-\boldsymbol{\beta}
+  +\frac{1-\beta^2+R_*(\mathbf{n}\cdot\mathbf{a}_*)/c^2}{\kappa}\mathbf{n} .
 \]
 最后
 \[
-  \nabla\varphi=-\frac{e}{4\pi\varepsilon_0}\frac{\nabla s_*}{s_*^2}
+  \nabla\varphi=-\frac{e}{4\pi\epsilon_0}\frac{\nabla s_*}{s_*^2}
 \]
 给出
 \[
   \boxed{
   \nabla\varphi
-  =\frac{e}{4\pi\varepsilon_0R_*^2\kappa^2}
-  \left[\boldsymbol\beta-\frac{1-\beta^2+R_*(\mathbf n\cdot\mathbf a_*)/c^2}{\kappa}\mathbf n\right]} .
+  =\frac{e}{4\pi\epsilon_0R_*^2\kappa^2}
+  \left[\boldsymbol{\beta}-\frac{1-\beta^2+R_*(\mathbf{n}\cdot\mathbf{a}_*)/c^2}{\kappa}\mathbf{n}\right]} .
 \]
-其中 $\mathbf v_*,\mathbf a_*,\mathbf n,R_*$ 均取推迟时刻。
 \end{solution}
 \end{question}
 
-\begin{question}[对 Maxwell 方程组的认识]
-叙述对 Maxwell 方程组及其协变形式的认识。
+\begin{question}
+$\rho,\mathbf{j}$ 为电荷与电流密度。时空指标取 $0,1,2,3$，空间指标取 $1,2,3$，重复上下指标求和。$\partial_\mu=\partial/\partial x^\mu$，三维完全反对称符号满足 $\epsilon_{123}=1$。
+从含源真空麦克斯韦方程出发，说明电荷守恒与初始散度约束、引入势后的规范自由度、场张量的协变形式，并导出无源平面波的色散与横向偏振条件。
 \begin{solution}
-\begin{enumerate}
-  \item Maxwell 方程组把静电、静磁、电磁感应和位移电流统一为一套局域场方程：
-  \[
-  \begin{gathered}
-    \nabla\cdot\mathbf E=\rho/\varepsilon_0,
-    \qquad
-    \nabla\cdot\mathbf B=0,\\
-    \nabla\times\mathbf E=-\partial_t\mathbf B,
-    \qquad
-    \nabla\times\mathbf B=\mu_0\mathbf j+\frac1{c^2}\partial_t\mathbf E .
-  \end{gathered}
-  \]
-  \item 它们蕴含电荷守恒。对 Ampere--Maxwell 方程取散度并用 Gauss 定律，可得
-  \[
-    \partial_t\rho+\nabla\cdot\mathbf j=0 .
-  \]
-  \item 在势函数语言中，$\mathbf E$ 与 $\mathbf B$ 可由 $\varphi,\mathbf A$ 表示，且势具有规范自由度。规范自由度说明势不是唯一的，物理量是场强和 Wilson 相位等规范不变量。
-  \item 在相对论语言中，四个方程可写为
-  \[
-    \partial_\mu F^{\mu\nu}=\mu_0j^\nu,
-    \qquad
-    \partial_\mu\tilde F^{\mu\nu}=0,
-  \]
-  这显示电磁理论天然满足 Lorentz 协变性。
-  \item 无源区域中 Maxwell 方程给出波动方程，电磁波以速度 $c=1/\sqrt{\varepsilon_0\mu_0}$ 传播，并且是横波。
-\end{enumerate}
+在真空中，麦克斯韦方程为
+\[
+  \nabla\cdot\mathbf{E}=\rho/\epsilon_0,\qquad
+  \nabla\times\mathbf{B}-\frac{1}{c^2}\partial_t\mathbf{E}=\mu_0\mathbf{j},
+\]
+\[
+  \nabla\cdot\mathbf{B}=0,\qquad
+  \nabla\times\mathbf{E}+\partial_t\mathbf{B}=0 .
+\]
+对安培—麦克斯韦方程取散度，再用电场高斯定律，得
+\[
+  \partial_t\rho+\nabla\cdot\mathbf{j}=0 .
+\]
+因此局域电荷守恒是含源方程的相容性条件。两条散度方程也是初始场的约束；
+由旋度方程和连续性方程，
+\[
+ \partial_t(\nabla\cdot\mathbf{B})=-\nabla\cdot(\nabla\times\mathbf{E})=0,
+\]
+\[
+ \partial_t\left(\nabla\cdot\mathbf{E}-\frac{\rho}{\epsilon_0}\right)
+ =c^2\nabla\cdot(\nabla\times\mathbf{B})
+ -\frac{\nabla\cdot\mathbf{j}+\partial_t\rho}{\epsilon_0}=0.
+\]
+故初始时满足的散度约束会在演化中保持。
+
+在局部可引入势
+$\mathbf{B}=\nabla\times\mathbf{A}$、$\mathbf{E}=-\nabla\varphi-\partial_t\mathbf{A}$，
+自动满足齐次方程。势有规范自由度
+$\mathbf{A}\mapsto\mathbf{A}+\nabla\chi$、$\varphi\mapsto\varphi-\partial_t\chi$。
+令 $x^0=ct$、$A^\mu=(\varphi/c,\mathbf{A})$、
+$j^\mu=(c\rho,\mathbf{j})$，并定义
+\[
+  F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu,
+  \qquad \widetilde F^{\mu\nu}=\frac{1}{2}\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma},\qquad \epsilon^{0123}=1 .
+\]
+麦克斯韦方程可写成
+\[
+  \boxed{\partial_\mu F^{\mu\nu}=\mu_0j^\nu,\qquad
+    \partial_\mu\widetilde F^{\mu\nu}=0} .
+\]
+这里 $F^{0i}=-E_i/c$、$F^{ij}=-\epsilon_{ijk}B_k$。
+方程两边按相同的张量规律变换，因此在惯性系变换下保持形式；
+电、磁场是同一反对称张量的不同分量。在洛伦茨规范 $\partial_\mu A^\mu=0$ 下，
+$\Box A^\mu=\mu_0j^\mu$，其中 $\Box=c^{-2}\partial_t^2-\nabla^2$。
+
+在无源区域，对旋度方程再取旋度，结合散度为零，得到
+\[
+  (\nabla^2-c^{-2}\partial_t^2)\mathbf{E}=0,\qquad
+  (\nabla^2-c^{-2}\partial_t^2)\mathbf{B}=0 .
+\]
+令 $\mathbf{E}_0,\mathbf{B}_0$ 为复场振幅，平面波因子取 $\ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega t)}$；$\mathbf{k}$ 为非零实波矢，$\omega>0$ 为角频率。代入上述方程及散度条件，得到$\omega=c|\mathbf{k}|$，
+$\mathbf{k}\cdot\mathbf{E}_0=\mathbf{k}\cdot\mathbf{B}_0=0$，
+$\mathbf{B}_0=\mathbf{k}\times\mathbf{E}_0/\omega$。
+因此自由电磁波以 $c=1/\sqrt{\epsilon_0\mu_0}$ 传播，具有两个独立横向偏振。
 \end{solution}
 \end{question}

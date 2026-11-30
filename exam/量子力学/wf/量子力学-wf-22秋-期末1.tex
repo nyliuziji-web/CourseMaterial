@@ -1,0 +1,219 @@
+\heading{量子力学-wf-22秋-期末1}
+
+\begin{question}
+质量 $m>0$、角频率 $\omega>0$ 的二维各向同性谐振子
+\[
+H_0={\frac{p_x^2}{2m}}+{\frac{m\omega^2x^2}{2}}+{\frac{p_y^2}{2m}}+{\frac{m\omega^2y^2}{2}}.
+\]
+\begin{enumerate}
+  \item 写出基态和第一激发态波函数。
+  \item 加入 $H_1=Vx^2y^2$，其中 $V\ge0$ 的量纲为能量除以长度四次方，且 $V\hbar/(m^2\omega^3)\ll1$。求基态能量至 $V^2$。
+  \item 求第一激发能级的一阶修正。
+  \item 求第一激发能级的二阶修正。
+  \item 以 $H_\Omega=(p_x^2+p_y^2)/(2m)+m\Omega^2(x^2+y^2)/2$（$\Omega>0$）的基态为试探态，最小化 $H_0+H_1$ 的能量期望。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 本征态为 $\psi_{n_xn_y}=\psi_{n_x}(x)\psi_{n_y}(y)$，能量
+\[
+  E_{n_xn_y}=\hbar\omega(n_x+n_y+1).
+\]
+基态 $\psi_{00}=(m\omega/\pi\hbar)^{1/2}\exp[-m\omega(x^2+y^2)/(2\hbar)]$；第一激发态为 $\psi_{10}=\sqrt{2m\omega/\hbar}\,x\psi_{00}$、$\psi_{01}=\sqrt{2m\omega/\hbar}\,y\psi_{00}$。
+
+\item 记无量纲微扰参数 $g=V\hbar/(m^2\omega^3)$。用 $x=\sqrt{\hbar/(2m\omega)}(a_x+a_x^\dagger)$，有
+\[
+  H_1\ket{00}=V\left({\frac{\hbar}{2m\omega}}\right)^2
+  \left(\ket{00}+\sqrt2\ket{20}+\sqrt2\ket{02}+2\ket{22}\right).
+\]
+非对角项分别给出分母 $-2\hbar\omega,-2\hbar\omega,-4\hbar\omega$，故
+\[
+ E_{00}= \hbar\omega
+  +V\left({\frac{\hbar}{2m\omega}}\right)^2
+  -{\frac{3V^2\hbar^3}{16m^4\omega^5}}+O(\hbar\omega g^3).
+\]
+\item 第一激发子空间中一阶久期矩阵为
+\[
+  3V\left({\frac{\hbar}{2m\omega}}\right)^2 I_2,
+\]
+简并不解除。
+\item 记 $C=\hbar/(2m\omega)$，有
+\[
+ H_1\ket{10}=VC^2(3\ket{10}+\sqrt6\ket{30}+3\sqrt2\ket{12}+\sqrt{12}\ket{32}).
+\]
+各方向宇称守恒，故两个简并态间的有效非对角元仍为零。二阶修正为
+\[
+ (VC^2)^2\left(\frac{6}{-2\hbar\omega}+\frac{18}{-2\hbar\omega}+\frac{12}{-4\hbar\omega}\right),
+\]
+对 $\ket{10},\ket{01}$ 相同：
+\[
+  \Delta E_{10}^{(2)}=\Delta E_{01}^{(2)}
+  =-{\frac{15V^2\hbar^3}{16m^4\omega^5}}.
+\]
+\item 变分基态取频率 $\Omega$ 的二维谐振子基态，
+\[
+  E(\Omega)={\frac{\hbar}{2}}\left(\Omega+{\frac{\omega^2}{\Omega}}\right)
+  +V\left({\frac{\hbar}{2m\Omega}}\right)^2 .
+\]
+对 $\Omega>0$ 求导，驻点满足
+\[
+ \Omega_*^3-\omega^2\Omega_*-\frac{V\hbar}{m^2}=0.
+\]
+当 $V\ge0$，取唯一满足 $\Omega_*\ge\omega$ 的根，变分上界为 $E(\Omega_*)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子在周长 $L>0$ 的圆环上运动，满足周期边界条件。在 $t=0$ 前系统处于自由基态；$t=0$ 起加入随实常速度 $v$ 匀速运动的梳状 $\delta$ 势，实强度 $\alpha$ 的量纲为能量乘长度
+\[
+  V(x,t)=\alpha\sum_{j\in\mathbb{Z}}\delta(x-vt-jL).
+\]
+\begin{enumerate}
+  \item 写出自由粒子本征值与归一化本征函数。
+  \item 令 $\ket{\psi}=\sum_n c_n(t)\ee^{-\ii E_nt/\hbar}\ket{n}$，推导 $c_n$ 方程。
+  \item 在固定 $t\ge0$ 下按 $\alpha$ 展开，求从基态到第一激发能级的最低非零阶跃迁概率。
+  \item 引入运动坐标 $y=x-vt$，将问题化为不含时的薛定谔方程，并推导该方程时间演化生成元的最低本征值所满足的方程。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\boxed{\psi_n=L^{-1/2}\ee^{2\pi\ii nx/L},\quad E_n=2\pi^2\hbar^2n^2/(mL^2),\quad n\in\mathbb{Z}}$。
+\item 在一个周期内积分得
+\[
+ V_{n\ell}(t)=\frac{\alpha}{L}\ee^{2\pi\ii(\ell-n)vt/L}.
+\]
+将题设展开代入薛定谔方程并投影到 $\ket{n}$，可得
+\[
+ \boxed{\ii\hbar\dot c_n=\frac{\alpha}{L}\sum_\ell
+ \ee^{\ii[(E_n-E_\ell)/\hbar+2\pi(\ell-n)v/L]t}c_\ell.}
+\]
+\item 初态为 $n=0$。记 $\delta_\pm=(E_1-E_0)/\hbar\mp2\pi v/L$，则
+\[
+ c_{\pm1}^{(1)}=-\frac{\ii\alpha}{\hbar L}\int_0^t\ee^{\ii\delta_\pm t'}\dd{t'},\qquad
+ \boxed{P_{0\to\pm1}=\frac{4\alpha^2}{\hbar^2L^2}
+ \frac{\sin^2(\delta_\pm t/2)}{\delta_\pm^2}.}
+\]
+第一激发能级的总概率为两者之和。共振 $\delta_\pm=0$ 时取连续极限 $P=\alpha^2t^2/(\hbar^2L^2)$；微扰要求总激发概率 $\sum_{n\ne0}|c_n^{(1)}|^2\ll1$。
+\item 令 $y=x-vt$，$\widetilde\psi(y,t)=\psi(y+vt,t)$，则
+\[
+ \ii\hbar\partial_t\widetilde\psi=\left[\frac{p_y^2}{2m}-vp_y+\alpha\delta_L(y)\right]\widetilde\psi.
+\]
+再令 $\widetilde\psi=\ee^{\ii mvy/\hbar}\chi$，消去一次导数后，定态方程为
+\[
+ \left[-\frac{\hbar^2}{2m}\partial_y^2+\alpha\delta_L(y)\right]\chi
+ =\epsilon\chi,\quad \epsilon=\widetilde E+\frac{1}{2}mv^2,
+ \quad\chi(y+L)=\ee^{-\ii mvL/\hbar}\chi(y).
+\]
+自由传播矩阵及跳变矩阵为
+\[
+ F=\begin{pmatrix}\cos kL&\sin kL/k\\-k\sin kL&\cos kL\end{pmatrix},\qquad
+ D=\begin{pmatrix}1&0\\2m\alpha/\hbar^2&1\end{pmatrix},\quad
+ k^2=2m\epsilon/\hbar^2.
+\]
+$DF$ 的本征值为 $\ee^{\pm\ii mvL/\hbar}$，比较迹得到不除去任何可能零点的谱方程
+\[
+ \boxed{\cos\frac{mvL}{\hbar}=\cos kL+\frac{m\alpha}{\hbar^2k}\sin kL,
+ \qquad\widetilde E=\frac{\hbar^2k^2}{2m}-\frac{1}{2}mv^2.}
+\]
+取给出最低 $\widetilde E$ 的根。$\widetilde E$ 为运动坐标下的生成元本征值，实验室中的哈密顿量则随时间变化。$k=0$ 时以 $\sin kL/k\to L$ 取极限；$\epsilon<0$ 时令 $k=\ii\kappa$，相应使用双曲函数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个全同粒子在一维全实轴的谐振势中运动，其中 $m,\omega>0$，
+\[
+  H_0={\frac{p_1^2+p_2^2}{2m}}+{\frac{m\omega^2}{2}}(x_1^2+x_2^2).
+\]
+\begin{enumerate}
+  \item 写出两个无自旋玻色子的基态、第一激发态、第二激发态。
+  \item 对无自旋费米子重复上述问题。
+  \item 对具有两个自旋内态的自旋 $1/2$ 玻色模型和费米子写出基态和第一激发态。
+  \item 对自旋 $1/2$ 费米子加入实微扰 $H_1=\lambda(p_1+p_2)(S_{1x}+S_{2x})$，其中 $\lambda$ 的量纲为 $\mathrm{kg^{-1}m^{-1}}$，且 $m\lambda^2\hbar^2\ll\hbar\omega$。求原基态及原第一激发能级的最低非零阶能量修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用归一化单粒子谐振子本征态 $\psi_n$。对 $i<j$ 定义
+\[
+ \Psi_{ij}^{B,F}
+ =\frac{\psi_i(x_1)\psi_j(x_2)\pm\psi_j(x_1)\psi_i(x_2)}{\sqrt2},
+\]
+其中上号为对称态，下号为反对称态；相同轨道的玻色态为
+$\Psi_{ii}^{B}=\psi_i(x_1)\psi_i(x_2)$。无自旋玻色子的最低三个能级为
+\[
+ \begin{array}{c|c}
+ \text{态}&E\\\hline
+ \Psi_{00}^B&\hbar\omega\\
+ \Psi_{01}^B&2\hbar\omega\\
+ \Psi_{02}^B,\Psi_{11}^B&3\hbar\omega
+ \end{array}
+\]
+\item 无自旋费米子的最低三个能级为
+\[
+ \begin{array}{c|c}
+ \Psi_{01}^F&2\hbar\omega\\
+ \Psi_{02}^F&3\hbar\omega\\
+ \Psi_{03}^F,\Psi_{12}^F&4\hbar\omega
+ \end{array}
+\]
+\item 自旋单态与三重态取
+\[
+ \chi_s=\frac{\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}}{\sqrt2},\quad
+ \chi_{t0}=\frac{\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}}{\sqrt2},\quad
+ \chi_{t+}=\ket{\uparrow\uparrow},\quad\chi_{t-}=\ket{\downarrow\downarrow}.
+\]
+总波函数按交换对称性组合。玻色子基态为空间对称 $\Psi_{00}^{B}$ 乘自旋三重态；费米子基态为空间对称 $\Psi_{00}^{B}$ 乘自旋单态。第一激发能级 $2\hbar\omega$ 中，玻色子可为空间对称乘三重态或空间反对称乘单态；费米子相反。
+
+\item 原基态为空间基态乘自旋单态；原第一激发能级由一个单态和三个三重态组成。改用总自旋 $S_x=S_{1x}+S_{2x}$ 的表象。自旋单态或 $S_x=0$ 的三重态中 $H_1$ 不起作用；$S=1,S_x=\pm\hbar$ 子空间中
+\[
+  H_1=\pm\lambda\hbar(p_1+p_2),
+\]
+令 $P=p_1+p_2$，质心动能为 $P^2/(4m)$。固定 $S_x$ 后
+\[
+ \frac{P^2}{4m}+\lambda PS_x
+ =\frac{(P+2m\lambda S_x)^2}{4m}-m\lambda^2S_x^2.
+\]
+所以单态及 $S_x=0$ 态修正为零，$S_x=\pm\hbar$ 态的最低非零修正（并且是精确位移）为
+\[
+  \Delta E=-m\lambda^2\hbar^2.
+\]
+所以原基态保持不变；原第一激发能级分成两个不移动的态与两个下移 $m\lambda^2\hbar^2$ 的态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+两个可分辨的自旋 $1/2$ 磁矩在 $z$ 向静磁场中。$B_0,B_1$ 为实磁感应强度，实旋磁比 $\gamma$ 的单位为 $\mathrm{s^{-1}T^{-1}}$，横场角频率 $\omega\ge0$。设 $\gamma B_0>0$，
+\[
+  H_0=-\gamma B_0(S_{1z}+S_{2z}),
+\]
+系统在 $t=0$ 处于相应静态哈密顿量的基态，此时加入小的旋转横场
+\[
+  V(t)=-\gamma B_1[\cos\omega t(S_{1x}+S_{2x})-\sin\omega t(S_{1y}+S_{2y})].
+\]
+\begin{enumerate}
+  \item 用含时微扰论求从基态到最高能态的最低非零阶跃迁概率。
+  \item 若 $H_0$ 还含 $J\mathbf{S}_1\cdot\mathbf{S}_2$，$J>0$ 的量纲为能量除以角动量平方，重做计算。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\gamma B_0>0$，基态为 $\ket{\uparrow\uparrow}$。横场可写作
+\[
+  V(t)=-{\frac{\gamma B_1}{2}}\left(\ee^{\ii\omega t}S_{1+}
+  +\ee^{-\ii\omega t}S_{1-}+\ee^{\ii\omega t}S_{2+}
+  +\ee^{-\ii\omega t}S_{2-}\right).
+\]
+记 $\delta=\gamma B_0-\omega$，每个自旋的翻转振幅为
+$a(t)=(\ii\gamma B_1/2)\int_0^t\ee^{\ii\delta t'}\dd{t'}$。
+两个自旋独立演化，二阶总振幅为 $a(t)^2$，因此
+\[
+  P_{\uparrow\uparrow\to\downarrow\downarrow}(t)
+  \simeq(\gamma B_1)^4{\frac{\sin^4[(\gamma B_0-\omega)t/2]}{(\gamma B_0-\omega)^4}}.
+\]
+\item 加入交换作用后，三重态能量整体加 $J\hbar^2/4$，单态为 $-3J\hbar^2/4$。若 $J\hbar^2>\gamma B_0\hbar$，基态为单态，横场保持总自旋，不能跃迁到最高三重态，概率为零。若 $J\hbar^2<\gamma B_0\hbar$，基态仍为 $\ket{\uparrow\uparrow}$，唯一中间态为三重态 $\ket{1,0}$，结果与上式相同。
+
+当 $J\hbar^2=\gamma B_0\hbar$ 时基态简并。若初态在其中的 $\ket{\uparrow\uparrow}$ 权重为 $p$，跃迁概率为第 (a) 问结果的 $p$ 倍。
+$\delta=0$ 时 (a) 问取极限 $(\gamma B_1t)^4/16$；共振微扰式要求 $|\gamma B_1|t\ll1$。离共振时可取 $|\gamma B_1|\ll|\delta|$，并要求 $(\gamma B_1)^2t/|\delta|\ll1$，使频率修正的累计相位可忽略。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,144 @@
+\heading{量子场论-tsn-模拟题2-期末}
+
+\begin{question}
+四维实标量场具有自由 Feynman 传播子 $D_{\mathrm{F}}(p)=\ii/(p^2-m^2+\ii0)$，相互作用 $\mathcal{L}_{\mathrm{int}}=-\lambda\phi^4/4!$，其中 $m>0$ 为粒子质量，$\lambda>0$ 为四维无量纲耦合常数，$p$ 为传播的四动量。采用 $d=4-2\epsilon$ 维正则化和尺度 $\mu>0$。约定全传播子为 $\ii/[p^2-m^2-\Sigma(p^2)+\ii0]$。
+\begin{enumerate}
+\item 由缩并计数推导一圈二点自能的积分（给出对称因子），并解释其为何与外动量无关。
+\item 将积分 Wick 转动后通过 Schwinger 参数求极点与有限部分。
+\item 引入 $-\delta m^2\phi^2/2+\delta Z(\partial\phi)^2/2$，使全传播子在 $p^2=m^2$ 处有单位留数。求到 $O(\lambda)$ 的反项，并说明为何该阶不需要场强反项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 Dyson 一阶展开中两个带标号外点与四价顶点相连有 $4\times3$ 种配法，剩余两场互配，故系数为 $12/4!=1/2$。动量空间截肢插入为
+\[
+ -\ii\Sigma_1=-\frac{\ii\lambda}{2}\mu^{2\epsilon}\int\frac{\dd^dk}{(2\pi)^d}\frac{\ii}{k^2-m^2+\ii0}.
+\]
+顶点入射与出射的外动量相等，内部闭合线的动量 $k$ 独立于 $p$。Wick 转动 $k^0=\ii k_4$（Feynman 极点避开转动象限）后，两个因子 $\ii$ 与分母的负号抵消，得 $\Sigma_1=\lambda I_E/2$，其中 $I_E=\mu^{2\epsilon}\int\dd^dk_E/[(2\pi)^d(k_E^2+m^2)]$。
+\item 对 $\Re d<2$ 先求收敛积分，继而解析延拓。由 $1/A=\int_0^\infty\dd s\,\ee^{-sA}$ 及 $d$ 维高斯积分，有
+\begin{align*}
+ I_E&=\frac{\mu^{2\epsilon}}{(4\pi)^{d/2}}\int_0^\infty\dd s\,s^{-d/2}\ee^{-sm^2}\\
+ &=\frac{\mu^{2\epsilon}(m^2)^{d/2-1}}{(4\pi)^{d/2}}\Gamma(1-d/2).
+\end{align*}
+第二行取 $u=sm^2$，$\dd s=\dd u/m^2$。由 $\Gamma(\epsilon-1)=\Gamma(1+\epsilon)/[\epsilon(\epsilon-1)]=-1/\epsilon+\gamma_{\mathrm{E}}-1+O(\epsilon)$，其中 $\gamma_{\mathrm{E}}$ 为 Euler 常数，得
+\[
+ I_E=\frac{m^2}{16\pi^2}\left[-\frac{1}{\epsilon}+\gamma_{\mathrm{E}}-1-\ln\frac{4\pi\mu^2}{m^2}\right]+O(\epsilon).
+\]
+\item 反项对逆传播子的贡献为 $\delta Zp^2-\delta m^2$，故至一圈
+\[
+ G(p)=\frac{\ii}{p^2-m^2-\Sigma_1+\delta Zp^2-\delta m^2+\ii0}.
+\]
+极点条件为 $-\Sigma_1+\delta Zm^2-\delta m^2=0$，单位留数要求分母对 $p^2$ 的导数为 1，即 $1-\Sigma_1'(m^2)+\delta Z=1$。因 $\Sigma_1$ 不含 $p^2$，所以
+\[
+ \delta Z=0,\qquad \delta m^2=-\frac{\lambda}{2} I_E.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{10\baselineskip}
+\begin{question}
+四维实标量场 $A,B,C$ 的质量分别为 $m_A,m_B,m_C>0$，相互作用 $\mathcal{L}_{\mathrm{int}}=-gABC$，$g$ 为实耦合。研究 $A(p_1)+B(p_2)\to A(p_3)+B(p_4)$ 的树级散射。定义 $s=(p_1+p_2)^2$、$t=(p_1-p_3)^2$、$u=(p_1-p_4)^2$，各外粒子均在质量壳上。设散射能量远离内部粒子极点。
+\begin{enumerate}
+\item 列出所有二顶点树图，写出截肢振幅，解释为何没有 $t$ 通道。
+\item 在质心系由四动量守恒推出 $s+t+u=2m_A^2+2m_B^2$，并以散射角 $\theta$ 表示 $t$ 和 $u$。
+\item 从两体相空间推导弹性散射微分截面 $\dd\sigma/\dd\Omega$；讨论 $m_C^2\gg s,|u|$ 时的接触相互作用极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 每个顶点必须含一条 $A$、一条 $B$ 和一条 $C$ 线。四条外线仅含两个 $A$、两个 $B$，故内部线必为 $C$。两种配法为 $(p_1,p_2)|(p_3,p_4)$ 与 $(p_1,-p_4)|(p_2,-p_3)$，分别给 $s,u$ 通道。$t$ 通道需一个顶点同时连接两个 $A$，不允许。用两个 $-\ii g$ 和一个 $\ii/(q^2-m_C^2+\ii0)$，得
+\[
+ \mathcal{M}=-g^2\left(\frac{1}{s-m_C^2+\ii0}+\frac{1}{u-m_C^2+\ii0}\right).
+\]
+\item 由 $p_1+p_2=p_3+p_4$，$s+t+u=p_1^2+p_2^2+p_3^2+p_4^2=2m_A^2+2m_B^2$。令质心系入射、出射的 $A$ 三动量分别为 $\mathbf{p},\mathbf{p}'$，$|\mathbf{p}|=|\mathbf{p}'|=p$，$\cos\theta=\mathbf{p}\cdot\mathbf{p}'/p^2$。由 $E_A+E_B=\sqrt s$ 和 $E_A^2-E_B^2=m_A^2-m_B^2$，得到
+\[
+ E_A=\frac{s+m_A^2-m_B^2}{2\sqrt s},\quad p^2=\frac{[s-(m_A+m_B)^2][s-(m_A-m_B)^2]}{4s}.
+\]
+能量转移为零，所以 $t=-|\mathbf{p}-\mathbf{p}'|^2=-2p^2(1-\cos\theta)$，$u=2m_A^2+2m_B^2-s+2p^2(1-\cos\theta)$。
+\item 采用相对论归一化，质心系通量因子为 $4\sqrt{(p_1\cdot p_2)^2-m_A^2m_B^2}=4p\sqrt s$。两体相空间为
+\[
+ \dd\Phi_2=\frac{p_f^2\dd p_f\dd\Omega}{4(2\pi)^2E_A'E_B'}\delta(\sqrt s-E_A'-E_B'),
+\]
+其中已用三动量 delta 函数消去另一末态积分。径向 delta 的 Jacobian 为 $p_f(1/E_A'+1/E_B')=p_f\sqrt s/(E_A'E_B')$，故 $\dd\Phi_2/\dd\Omega=p/(16\pi^2\sqrt s)$。由于末态不同种，无 $1/2!$，得到
+\[
+ \frac{\dd\sigma}{\dd\Omega}=\frac{1}{64\pi^2s}|\mathcal{M}|^2.
+\]
+当 $m_C^2\gg s,|u|$，$1/(q^2-m_C^2)=-m_C^{-2}[1+q^2/m_C^2+\cdots]$，于是 $\mathcal{M}\simeq2g^2/m_C^2$。振幅近似与角度无关，总截面 $\sigma\simeq g^4/(4\pi s m_C^4)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维理论中一个 Dirac 场 $\psi$ 与电磁外场 $A_\mu$ 耦合，拉氏密度为 $\mathcal{L}=\bar\psi(\ii\gamma^\mu\partial_\mu-m)\psi-e\bar\psi\gamma^\mu A_\mu\psi$，其中 $m>0$ 为费米子质量，$e$ 为实无量纲电荷耦合，$\bar\psi=\psi^\dagger\gamma^0$。假定规范函数 $\alpha(x)$ 光滑且在边界消失。
+$\gamma^\mu$ 为四阶 Dirac 矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$，其中 $I_4$ 为四阶单位矩阵。
+\begin{enumerate}
+\item 证明局域变换 $\psi\mapsto\ee^{-\ii e\alpha}\psi$、$A_\mu\mapsto A_\mu+\partial_\mu\alpha$ 保持拉氏密度不变。
+\item 写出树级费米子顶点并证明对任意动量 $p,q$ 有 $q_\mu\gamma^\mu=S_0^{-1}(p+q)-S_0^{-1}(p)$，其中 $S_0^{-1}(p)=\slashed{p}-m$。
+\item 定义一圈光子自能张量（整体常数记为 $C$）
+\[
+ \Pi^{\mu\nu}(q)=C\int\frac{\dd^dp}{(2\pi)^d}\Tr[\gamma^\mu S_0(p+q)\gamma^\nu S_0(p)],
+\]
+其中 $S_0(p)=(\slashed{p}+m)/(p^2-m^2+\ii0)$ 表示除去公共 $\ii$ 因子的 Feynman 传播函数。使用允许环动量平移的正则化证明 $q_\mu\Pi^{\mu\nu}=0$，并写出其张量结构。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 共轭场变换为 $\bar\psi'=\bar\psi\ee^{\ii e\alpha}$。导数作用于相位产生
+\[
+ \bar\psi'\ii\gamma^\mu\partial_\mu\psi'=\bar\psi\ii\gamma^\mu\partial_\mu\psi+e\bar\psi\gamma^\mu\psi\partial_\mu\alpha.
+\]
+相互作用变为原相互作用减去 $e\bar\psi\gamma^\mu\psi\partial_\mu\alpha$，两项抵消，质量项不变。
+\item 由相互作用项在 Dyson 指数中乘 $\ii$，顶点为 $-\ii e\gamma^\mu$。定义 $\slashed{p}=\gamma^\mu p_\mu$，则
+\[
+ S_0^{-1}(p+q)-S_0^{-1}(p)=(\slashed{p}+\slashed{q}-m)-(\slashed{p}-m)=q_\mu\gamma^\mu.
+\]
+\item 将恒等式代入，利用迹的循环性，并在分布极限下令 $S_0^{-1}(p)S_0(p)=I_4$：
+\begin{align*}
+ q_\mu\Pi^{\mu\nu}(q)&=C\int\frac{\dd^dp}{(2\pi)^d}\Tr\bigl[(S_0^{-1}(p+q)-S_0^{-1}(p))S_0(p+q)\gamma^\nu S_0(p)\bigr]\\
+ &=C\int\frac{\dd^dp}{(2\pi)^d}\left\{\Tr[\gamma^\nu S_0(p)]-\Tr[S_0(p+q)\gamma^\nu]\right\}=0.
+\end{align*}
+最后一步在第二项令 $p'=p+q$，Jacobian 为 1。Lorentz 协变性且无其他外矢量，要求 $\Pi^{\mu\nu}=A(q^2)\eta^{\mu\nu}+B(q^2)q^\mu q^\nu$，横向条件给 $A=-q^2B$，即 $\Pi^{\mu\nu}=(q^\mu q^\nu-q^2\eta^{\mu\nu})B(q^2)$。在 $q=0$ 处应以正则极限理解。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+四维实标量轻场 $\phi$、重场 $H$ 的拉氏密度为
+\[
+ \mathcal{L}=\frac{1}{2}(\partial\phi)^2-\frac{1}{2}m^2\phi^2
+ +\frac{1}{2}(\partial H)^2-\frac{1}{2}M^2H^2-\frac{g}{2}H\phi^2,
+ \qquad 0<m\ll M,
+\]
+其中 $m,M$ 分别为轻场和重场的质量，$g$ 为实常数，质量维数为 $1$。只讨论围绕 $\phi=H=0$ 的树级低能散射，所有交换道的四动量平方模均远小于 $M^2$。
+\begin{enumerate}
+\item 从重场方程出发，采用 Feynman 边界条件求其形式解；用配方将重场消去，求轻场的非局域作用量。
+\item 将非局域核展开至 $M^{-4}$，给出局域四场作用及两导数作用，说明分部积分中的边界条件。
+\item 直接计算 $\phi\phi\to\phi\phi$ 的三个重场交换道，并与局域作用逐项匹配。指出只保留所求两阶时振幅误差的阶数，以及此形式展开不能证明的真空稳定性问题。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $K=\Box+M^2$、$J=\phi^2$。重场满足 $KH=-gJ/2$，故 $H_{\mathrm{cl}}=-(g/2)K_{\mathrm{F}}^{-1}J$，其中 $K_{\mathrm{F}}^{-1}$ 的 Fourier 核为 $(M^2-q^2-\ii0)^{-1}$。忽略边界全导数后
+\[
+ -\frac{1}{2}HKH-\frac{g}{2}HJ
+ =-\frac{1}{2}\left(H+\frac{g}{2}K_{\mathrm{F}}^{-1}J\right)K
+ \left(H+\frac{g}{2}K_{\mathrm{F}}^{-1}J\right)+\frac{g^2}{8}JK_{\mathrm{F}}^{-1}J.
+\]
+因此 $\Delta S_{\mathrm{eff}}=(g^2/8)\int\dd^4x\dd^4y\,\phi^2(x)K_{\mathrm{F}}^{-1}(x,y)\phi^2(y)$。
+\item 对源所含的低动量展开几何级数，得到
+\begin{align*}
+ K_{\mathrm{F}}^{-1}&=M^{-2}-M^{-4}\Box+O(M^{-6}\Box^2),\\
+ \Delta\mathcal{L}_{\mathrm{eff}}
+ &=\frac{g^2}{8M^2}\phi^4-\frac{g^2}{8M^4}\phi^2\Box\phi^2
+ =\frac{g^2}{8M^2}\phi^4+\frac{g^2}{8M^4}(\partial_\mu\phi^2)^2+\cdots.
+\end{align*}
+最后一式在作用量中使用分部积分，要求场充分衰减使边界项消失。
+\item 每个 $H\phi\phi$ 顶点为 $-\ii g$：两条相同轻场外线的 $2!$ 配法消去 $1/2$。定义 $s=(p_1+p_2)^2$、$t=(p_1-p_3)^2$、$u=(p_1-p_4)^2$，外动量按入射 $p_1,p_2$、出射 $p_3,p_4$ 标记，则
+\begin{align*}
+ \mathcal{M}&=g^2\left(\frac{1}{M^2-s}+\frac{1}{M^2-t}+\frac{1}{M^2-u}\right)\\
+ &=\frac{3g^2}{M^2}+\frac{g^2(s+t+u)}{M^4}
+ +O\!\left(\frac{g^2(s^2+t^2+u^2)}{M^6}\right).
+\end{align*}
+局域四场顶点为 $4!g^2/(8M^2)=3g^2/M^2$。两导数项固定外腿二分配对有 $2!\,2!\,2=8$ 种接法，$-\Box$ 给该对总动量平方；三个配对之和即 $g^2(s+t+u)/M^4$。在壳 $s+t+u=4m^2$，本阶为 $4g^2m^2/M^4$，高阶仍依赖散射角。
+每道的展开以 $|q^2|/M^2$ 控制，接近 $s=M^2$ 极点时失效。消去静态 $H$ 得势能 $m^2\phi^2/2-g^2\phi^4/(8M^2)$，$g\ne0$ 时大场无下界，树级低能展开不能保证全局稳定；$g=0$ 则退化为稳定的自由理论。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,22 +1,22 @@
-﻿\heading{数学物理方法（下）-gcy-模拟题1-期中}
-
+\heading{数学物理方法（下）-gcy-模拟题1-期中}
 
 \begin{question}
-设一根长度为 $l$ 的均匀细杆作纵振动。杆受到与速度成正比的阻尼和与位移成正比的回复力，位移记为 $u(x,t)$，其中 $0<x<l$。杆的上端固定，下端自由。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+一根长为 $l$、线密度为 $\rho$ 的均匀细杆作纵振动，轴向刚度 $E$ 等于杨氏模量与截面积之积。相对于静力平衡构型的位移为 $u(x,t)$，单位长度的额外阻尼力和回复力为 $-du_t$ 与 $-ku$，其中 $d,k\ge0$。取 $l,\rho,E>0$，坐标 $x$ 从上端沿杆轴向下增加。$E$ 的量纲为力，$d$、$k$ 分别为单位长度的黏滞阻尼系数和弹性回复系数。杆的上端 $x=0$ 固定，下端 $x=l$ 自由。
+\begin{enumerate}
 \item 写出控制方程与边界条件；
 \item 令 $u(x,t)=X(x)T(t)$，写出相应的分离后常微分方程；
 \item 写出空间本征值问题，并给出本征值、本征函数与模方。
 \end{enumerate}
 \begin{solution}
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 可写为
+\begin{enumerate}
+\item 对长度 $\dd x$ 的杆元，轴向力为 $E u_x$，两端轴向力之差为
+$E u_{xx}\dd x$。杆元质量为 $\rho\dd x$；计入题给的两种体力，
+牛顿方程为 $\rho\dd x\,u_{tt}=(E u_{xx}-d u_t-ku)\dd x$。因此
 \[
 \rho u_{tt}+d u_t-Eu_{xx}+ku=0,
 \qquad 0<x<l,
 \]
-其中 $\rho$ 为线密度，$E$ 为等效弹性常数。上端固定、下端自由对应
+上端固定、下端自由对应
 \[
  u(0,t)=0,\qquad u_x(l,t)=0.
 \]
@@ -36,43 +36,64 @@ X''+\mu^2X=0,
 \qquad X(0)=0,\quad X'(l)=0,
 \qquad \mu^2=\frac{\lambda}{E}.
 \]
-通解 $X=A\cos\mu x+B\sin\mu x$。由 $X(0)=0$ 得 $A=0$，再由 $X'(l)=0$ 得
+先由边界条件分部积分，得到
 \[
-\cos(\mu l)=0\Longrightarrow \mu_n=\frac{(n+\tfrac12)\pi}{l},\quad n=0,1,2,\dots
+ \lambda\int_0^l|X|^2\dd{x}=E\int_0^l|X'|^2\dd{x}>0
+\]
+（常数函数若满足 $X(0)=0$ 只能为零），故没有零模和负本征值。
+正谱的通解为 $X=A\cos\mu x+B\sin\mu x$。由 $X(0)=0$ 得 $A=0$，再由 $X'(l)=0$ 得
+\[
+\cos(\mu l)=0\Longrightarrow \mu_n=\frac{(n+\tfrac{1}{2})\pi}{l},\quad n=0,1,2,\dots
 \]
 故
 \[
-\lambda_n=E\mu_n^2=E\Bigl(\frac{(n+\tfrac12)\pi}{l}\Bigr)^2,
-\qquad X_n(x)=\sin\frac{(n+\tfrac12)\pi x}{l}.
+\lambda_n=E\mu_n^2=E\Bigl(\frac{(n+\tfrac{1}{2})\pi}{l}\Bigr)^2,
+\qquad X_n(x)=\sin\frac{(n+\tfrac{1}{2})\pi x}{l}.
 \]
 模方为
 \[
-\|X_n\|^2=\int_0^l X_n(x)^2\dd{x}=\frac l2.
+\|X_n\|^2=\int_0^l X_n(x)^2\dd{x}=\frac{l}{2}.
 \]
-归一化后可取 $\sqrt{2/l}\,X_n(x)$。
 \end{enumerate}
-\ansmath{\lambda_n=E\mu_n^2=E\Bigl(\frac{(n+\tfrac12)\pi}{l}\Bigr)^2,
-\qquad X_n(x)=\sin\frac{(n+\tfrac12)\pi x}{l}\quad \|X_n\|^2=\int_0^l X_n(x)^2\dd{x}=\frac l2}
-
 \end{solution}
 \end{question}
 
 \begin{question}
-讨论下列势函数对应的薛定谔方程在哪些坐标系中可分离变量，并简述理由：
-\[
-V_1(x,y,z)=\alpha(x^2+y^2+z^2),\qquad V_2(x,y,z)=\beta z^2,
-\qquad V_3(x,y,z)=\frac{\gamma}{x^2+y^2+z^2}.
-\]
-可选坐标系：直角坐标、柱坐标、球坐标。
-\begin{solution}
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item $V_1=\alpha r^2$ 是中心势，因此在球坐标可分离；又因 $r^2=x^2+y^2+z^2$ 是三个单变量项之和，所以在直角坐标也可分离；在柱坐标中 $r^2=\rho^2+z^2$，同样可分离。故三种坐标都可分离。
-\item $V_2=\beta z^2$ 只依赖 $z$，因此在直角坐标中可分离；在柱坐标中仍只依赖 $z$，也可分离；在球坐标中 $z=r\cos\theta$，势写成 $\beta r^2\cos^2\theta$，耦合了 $r,\theta$，一般不可分离。
-\item $V_3=\gamma/r^2$ 仅依赖 $r$，在球坐标可分离；在柱坐标中写成 $\gamma/(\rho^2+z^2)$，耦合 $\rho,z$，不可分离；在直角坐标中写成 $\gamma/(x^2+y^2+z^2)$，耦合三个变量，也不可分离。
+质量为 $m>0$ 的粒子分别处于下列势场。讨论其定态薛定谔方程能否在直角坐标、柱坐标、球坐标中完全分离变量，并给出理由。
+$\alpha,\beta,\gamma$ 为实常数，其中 $\alpha,\beta$ 的量纲为能量除以长度平方，
+$\gamma$ 的量纲为能量乘以长度平方。
+\begin{enumerate}
+\item $V_1=\alpha(x^2+y^2+z^2)$。
+\item $V_2=\beta z^2$。
+\item $V_3=\gamma/(x^2+y^2+z^2)$，讨论区域不含势的奇点。
 \end{enumerate}
-\anstext{见上。}
-
+\begin{solution}
+将坐标乘积形式代入 $-\hbar^2\nabla^2\psi/(2m)+V\psi=\mathcal{E}\psi$，除以波函数后，各坐标的微分项必须分开。
+直角坐标中得到三个单变量项之和，故要求
+$V=V_x(x)+V_y(y)+V_z(z)$。
+柱坐标的角导数带系数 $1/\rho^2$，因此要求
+$V=V_\rho(\rho)+V_z(z)+V_\varphi(\varphi)/\rho^2$。
+球坐标中先将方程乘以 $r^2$，再将角方程乘以 $\sin^2\theta$，得到条件
+\[
+V=V_r(r)+\frac{V_\theta(\theta)}{r^2}
++\frac{V_\varphi(\varphi)}{r^2\sin^2\theta}.
+\]
+\begin{enumerate}
+\item $V_1=\alpha x^2+\alpha y^2+\alpha z^2=\alpha\rho^2+\alpha z^2=\alpha r^2$，分别满足上述三类形式，故均可分离。
+\item $V_2=\beta z^2$ 只依赖 $z$，故在直角坐标和柱坐标均可分离。
+球坐标乘积分离要求 $r^2V$ 可写成径向项与角向项之和，而
+\[
+ \partial_r\partial_\theta(r^2V_2)
+ =-8\beta r^3\sin\theta\cos\theta
+\]
+在 $\beta\ne0$ 时不恒为零，故不能完全分离；$\beta=0$ 时势为零，三种坐标均可分离。
+\item $V_3=\gamma/r^2$ 为中心势，在球坐标可分离。柱坐标下完全分离要求势能的 $\rho,z$ 部分可相加，而
+\[
+ \partial_\rho\partial_zV_3=\frac{8\gamma\rho z}{(\rho^2+z^2)^3}
+\]
+在 $\gamma\ne0$ 时不恒为零。同理直角坐标下
+$\partial_x\partial_yV_3=8\gamma xy/(x^2+y^2+z^2)^3$ 不恒为零，故也不能分离。$\gamma=0$ 时势为零，三种坐标均可分离。
+\end{enumerate}
 \end{solution}
 \end{question}
 
@@ -85,62 +106,49 @@ Ly=-y'',
 \[
 y(l)=\alpha y(0),\qquad y'(l)=\beta y'(0),
 \]
-其中 $\alpha,\beta\in\mathbb C$ 为常数。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+其中 $l>0$，$\alpha,\beta\in\mathbb{C}$ 为无量纲常数。定义域为满足上述边界条件的 $H^2(0,l)$ 函数，即函数及其一阶导数可取绝对连续代表，二阶导数平方可积；Hilbert 空间为 $L^2(0,l)$。
+\begin{enumerate}
 \item 求该边值问题自伴的条件；
 \item 在自伴条件下，说明本征值为实数；
 \item 当 $\alpha=\beta=1$ 时，求全部本征值和本征函数。
 \end{enumerate}
 \begin{solution}
-
-对任意足够光滑的 $y,z$，Green 公式给出
+\begin{enumerate}
+\item Green 公式给出
 \[
-\langle Ly,z\rangle-\langle y,Lz\rangle=[-y'\bar z+y\bar z']_0^l.
+\begin{aligned}
+\langle Ly,z\rangle-\langle y,Lz\rangle
+&=[-y'\overline z+y\overline z']_0^l\\
+&=(1-\beta\overline\alpha)y'(0)\overline{z(0)}
++(\alpha\overline\beta-1)y(0)\overline{z'(0)}.
+\end{aligned}
 \]
-由边界条件代入，边界项化为
+两个初端值可独立变化，故自伴的必要条件为 $\boxed{\alpha\overline\beta=1}$。
+以紧支撑光滑函数测试伴随关系，得伴随域中的 $z$ 满足 $z''\in L^2$，故 $z\in H^2$。对任意满足原边界条件的 $y$，保留 $z$ 的端点值，边界型为
 \[
--y'(l)\overline{z(l)}+y(l)\overline{z'(l)}+y'(0)\overline{z(0)}-y(0)\overline{z'(0)}
-=(1-\beta\overline\alpha)y'(0)\overline{z(0)}+(\alpha\overline\beta-1)y(0)\overline{z'(0)}.
+y'(0)[\overline{z(0)}-\beta\overline{z(l)}]
++y(0)[\alpha\overline{z'(l)}-\overline{z'(0)}].
 \]
-因此对所有满足同类边界条件的 $y,z$ 都为零，当且仅当
+它对全部 $y$ 消失，当且仅当
+$z(0)=\overline\beta z(l)$、$z'(0)=\overline\alpha z'(l)$。
+若 $\alpha\overline\beta=1$，则 $\alpha,\beta$ 均非零，这两式恰等价于
+$z(l)=\alpha z(0)$、$z'(l)=\beta z'(0)$，故伴随域与原域相同。
+\item 若 $Ly=\lambda y$、$y\ne0$，则
+$(\lambda-\overline\lambda)\|y\|^2=
+\langle Ly,y\rangle-\langle y,Ly\rangle=0$，所以 $\lambda\in\mathbb{R}$。
+\item 周期条件下 $\lambda\|y\|^2=\int_0^l|y'|^2\dd{x}\ge0$。
+零本征值对应常数；正本征值的周期条件给出 $\mu l=2n\pi$，因此
 \[
-\alpha\overline\beta=1.
+\boxed{\lambda_0=0,\quad y_0=1},\qquad
+\boxed{\lambda_n=(2n\pi/l)^2},\quad
+E_n=\Span\{\cos(2n\pi x/l),\sin(2n\pi x/l)\},\ n\ge1.
 \]
-这就是自伴条件。
-
-自伴后，标准 Sturm--Liouville 理论立即推出本征值为实数；也可令 $Ly=\lambda y$，取内积得
-\[
-\lambda\langle y,y\rangle=\langle Ly,y\rangle\in\mathbb R.
-\]
-
-当 $\alpha=\beta=1$ 时是周期边界条件。方程
-\[
--y''=\lambda y
-\]
-分三种情形：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item $\lambda=0$：解为常数，故有本征值 $\lambda_0=0$，本征函数 $y_0(x)=1$；
-\item $\lambda=\mu^2>0$：通解 $A\cos\mu x+B\sin\mu x$。由周期条件得到
-\[
-\mu l=2n\pi,\qquad n=1,2,\dots
-\]
-故
-\[
-\lambda_n=\Bigl(\frac{2n\pi}{l}\Bigr)^2,
-\quad y_n^{(1)}=\cos\frac{2n\pi x}{l},
-\quad y_n^{(2)}=\sin\frac{2n\pi x}{l};
-\]
-\item $\lambda<0$ 时只有零解，不给本征值。
 \end{enumerate}
-\ansmath{\mu l=2n\pi,\qquad n=1,2,\dots\quad \lambda_n=\Bigl(\frac{2n\pi}{l}\Bigr)^2,
-\quad y_n^{(1)}=\cos\frac{2n\pi x}{l},
-\quad y_n^{(2)}=\sin\frac{2n\pi x}{l};}
-
 \end{solution}
 \end{question}
 
 \begin{question}
-求解定解问题
+设 $a>0$。求以下定解问题的广义解，初始条件按均方极限理解；并说明是否存在连同初始边界角点在内均二阶连续的经典解：
 \[
 \begin{cases}
  u_{tt}-a^2u_{xx}=0, & 0<x<\pi,\ t>0,\\
@@ -159,9 +167,17 @@ u(x,t)=A_0+B_0t+\sum_{n=1}^{\infty}\bigl(A_n\cos nat+B_n\sin nat\bigr)\cos nx.
 
 对 $f(x)=x(\pi-x)$，
 \[
-A_0=\frac1\pi\int_0^{\pi}x(\pi-x)\dd{x}=\frac{\pi^2}{6}.
+A_0=\frac{1}{\pi}\int_0^{\pi}x(\pi-x)\dd{x}=\frac{\pi^2}{6}.
 \]
 对 $n\ge1$，
+\[
+\begin{aligned}
+ \int_0^\pi x(\pi-x)\cos(nx)\dd{x}
+ &=-\frac{1}{n}\int_0^\pi(\pi-2x)\sin(nx)\dd{x}\\
+ &=-\frac{\pi[1+(-1)^n]}{n^2}.
+\end{aligned}
+\]
+因此
 \[
 A_n=\frac{2}{\pi}\int_0^{\pi}x(\pi-x)\cos nx\dd{x}
 =\begin{cases}
@@ -171,14 +187,15 @@ A_n=\frac{2}{\pi}\int_0^{\pi}x(\pi-x)\cos nx\dd{x}
 \]
 又 $g(x)=\cos2x$ 说明只有 $n=2$ 的速度模态非零，因此
 \[
-B_2\cdot 2a=1\Longrightarrow B_2=\frac1{2a},\qquad B_n=0\ (n\ne2),\quad B_0=0.
+B_2\cdot 2a=1\Longrightarrow B_2=\frac{1}{2a},\qquad B_n=0\ (n\ne2),\quad B_0=0.
 \]
 故
-\ansmath{u(x,t)=\frac{\pi^2}{6}-\sum_{m=1}^{\infty}\frac1{m^2}\cos(2ma t)\cos(2mx)+\frac{1}{2a}\sin(2at)\cos 2x.}
-其中用了 $A_{2m}=-1/m^2$。
+\ansmath{u(x,t)=\frac{\pi^2}{6}-\sum_{m=1}^{\infty}\frac{1}{m^2}\cos(2ma t)\cos(2mx)+\frac{1}{2a}\sin(2at)\cos 2x.}
+初位移的导数在两端分别为 $\pi,-\pi$，与 Neumann 边界不相容，因此该式按能量解理解；不能要求初始角点及由其发出的特征线处具有连续二阶导数。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
 \begin{question}
 求解热传导问题
 \[
@@ -188,118 +205,70 @@ B_2\cdot 2a=1\Longrightarrow B_2=\frac1{2a},\qquad B_n=0\ (n\ne2),\quad B_0=0.
  u(x,0)=0.
 \end{cases}
 \]
-要求写成“稳态项 $+$ 瞬态级数”的形式。
+其中 $u$ 为相对参考温度的温差，$l>0$，$K>0$ 为导热系数，$\kappa>0$ 为热扩散率；$q$ 是左端沿正 $x$ 方向输入的恒定热流密度，量纲为功率除以面积。要求写成稳态项与瞬态级数之和，初始条件取 $t\to0^+$ 的温度极限。
 \begin{solution}
-
-先求稳态解 $v(x)$：
+稳态项满足 $v''=0$、$-Kv'(0)=q$、$v(l)=0$，故 $v=q(l-x)/K$。
+令 $w=u-v$，则
 \[
-\kappa v''=0,
-\qquad -K v'(0)=q,
-\qquad v(l)=0.
+w_t=\kappa w_{xx},\qquad w_x(0,t)=w(l,t)=0,\qquad
+w(x,0)=-q(l-x)/K.
+\]
+混合边界的空间本征函数为 $\cos(\mu_nx)$，其中
+$\mu_n=(n+\tfrac{1}{2})\pi/l$、$n\ge0$，模方为 $l/2$。
+因此 $w=\sum_{n\ge0}c_n\ee^{-\kappa\mu_n^2t}\cos(\mu_nx)$。
+由分部积分及 $\cos(\mu_nl)=0$，
+\[
+\int_0^l(l-x)\cos(\mu_nx)\dd x=\frac{1}{\mu_n^2},\qquad
+c_n=-\frac{2q}{Kl\mu_n^2}.
 \]
 故
-\[
- v(x)=\frac{q}{K}(l-x).
-\]
-令 $w=u-v$，则 $w$ 满足
-\[
-\begin{cases}
- w_t=\kappa w_{xx},\\
- w_x(0,t)=0,\quad w(l,t)=0,\\
- w(x,0)=-\dfrac{q}{K}(l-x).
-\end{cases}
-\]
-相应本征问题
-\[
-X''+\mu^2X=0,
-\qquad X'(0)=0,
-\quad X(l)=0
-\]
-给出
-\[
-\mu_n=\frac{(n+\tfrac12)\pi}{l},\qquad X_n(x)=\cos\mu_n x.
-\]
-故
-\[
- w(x,t)=\sum_{n=0}^{\infty}c_n \ee^{-\kappa\mu_n^2 t}\cos\mu_n x.
-\]
-系数为
-\[
- c_n=\frac{2}{l}\int_0^l\left(-\frac{q}{K}(l-x)\right)\cos\mu_n x\dd{x}
- =-\frac{2q}{Kl\mu_n^2}.
-\]
-因此
-\ansmath{u(x,t)=\frac{q}{K}(l-x)-\sum_{n=0}^{\infty}\frac{2q}{Kl\mu_n^2}\ee^{-\kappa\mu_n^2 t}\cos\mu_n x,
-\qquad \mu_n=\frac{(n+\tfrac12)\pi}{l}.}
+\ansmath{u(x,t)=\frac{q}{K}(l-x)-\sum_{n=0}^{\infty}
+\frac{2q}{Kl\mu_n^2}\ee^{-\kappa\mu_n^2t}\cos(\mu_nx).}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{32\baselineskip}\fi
 \begin{question}
-在上半环域
-\[
- a<r<b,\qquad 0<\theta<\pi
-\]
-中求解 Laplace 方程
-\[
-\nabla^2u=0,
-\]
-满足边界条件
+
+\begin{enumerate}
+\item 在上半环域 $a<r<b$、$0<\theta<\pi$（$0<a<b$）内求解 Laplace 方程 $\nabla^2u=0$，满足边界条件
 \[
 \frac{\partial u}{\partial r}(a,\theta)=0,
 \qquad u(b,\theta)=0,
 \qquad u(r,0)=u(r,\pi)=0.
 \]
 写出分离变量后的本征结构，不必求出所有展开系数。
+\item 将外弧条件改为 $u(b,\theta)=V\sin\theta$，$V\in\mathbb{R}$，其余边界条件不变。求 $u$ 及积分
+\[
+\mathcal{D}=\int_0^\pi\int_a^b|\nabla u|^2r\dd r\dd\theta,
+\]
+并讨论 $b\downarrow a$ 时的极限。
+\end{enumerate}
 \begin{solution}
-
-取 $u(r,\theta)=R(r)\Theta(\theta)$。代入后得
+\begin{enumerate}
+\item 设 $u=R\Theta$。两条直边的零值给出
+$\Theta_n=\sin n\theta$、$n\ge1$，径向方程为
+$r^2R_n''+rR_n'-n^2R_n=0$，故 $R_n=A_nr^n+B_nr^{-n}$。
+内弧 $R_n'(a)=0$ 给出 $B_n=A_na^{2n}$；外弧又要求
 \[
-\frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=\lambda.
+A_n(b^n+a^{2n}b^{-n})=0.
 \]
-由于 $u(r,0)=u(r,\pi)=0$，角向满足
+括号严格为正，故 $A_n=B_n=0$，全部系数均为零。因此
+\[\boxed{u(r,\theta)=0}.\]
+\item 外弧只有 $\sin\theta$ 模态，内弧零法向导数给出 $R=A(r+a^2/r)$。由 $R(b)=V$，
 \[
-\Theta''+n^2\Theta=0,
-\qquad \Theta(0)=\Theta(\pi)=0,
+u(r,\theta)=V\frac{r+a^2/r}{b+a^2/b}\sin\theta.
 \]
-故
+两条直边的 $u$ 为零，内弧的法向导数为零。对调和解用 Green 公式，只有外弧贡献：
 \[
-\Theta_n(\theta)=\sin n\theta,
-\qquad n=1,2,\dots
+\begin{aligned}
+\mathcal{D}&=b\int_0^\pi u(b,\theta)u_r(b,\theta)\dd\theta\\
+&=\frac{bV^2(1-a^2/b^2)}{b+a^2/b}\int_0^\pi\sin^2\theta\dd\theta
+=\frac{\pi V^2}{2}\frac{b^2-a^2}{b^2+a^2}.
+\end{aligned}
 \]
-对于每个 $n$，径向满足 Euler 方程
-\[
-r^2R''+rR'-n^2R=0,
-\]
-故
-\[
-R_n(r)=A_n r^n+B_n r^{-n}.
-\]
-边界条件
-\[
-R_n'(a)=0,
-\qquad R_n(b)=0
-\]
-给出
-\[
-A_n a^{n-1}-B_n a^{-n-1}=0,
-\qquad A_n b^n+B_n b^{-n}=0.
-\]
-解得比例关系
-\[
-B_n=A_n a^{2n}
-\quad\text{（或直接由两式联立给出）},
-\]
-更方便的写法是取
-\[
-R_n(r)=r^n+\frac{a^{2n}}{r^n},
-\]
-再用 $R_n(b)=0$ 调整整体常数，或写成
-\[
-R_n(r)=\left(r^n+\frac{a^{2n}}{r^n}\right)-\frac{b^n+a^{2n}b^{-n}}{b^n-a^{2n}b^{-n}}\left(r^n-\frac{a^{2n}}{r^n}\right).
-\]
-因此通解结构为
-\ansmath{u(r,\theta)=\sum_{n=1}^{\infty}C_n R_n(r)\sin n\theta,}
-其中 $R_n$ 满足上面的两个径向边界条件，系数由额外边界数据决定。
+因此薄环极限为 $\mathcal{D}\sim\pi V^2(b-a)/(2a)\to0$，与有界切向梯度在趋零面积上的积分一致。
+\end{enumerate}
 \end{solution}
 \end{question}
 

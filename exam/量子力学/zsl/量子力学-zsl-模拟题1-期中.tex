@@ -1,0 +1,213 @@
+\heading{量子力学-zsl-模拟题1-期中}
+
+\begin{question}
+两个可分辨自旋 $1/2$ 的状态空间为 $\mathbb{C}^2\otimes\mathbb{C}^2$。在 $S_z$ 基 $\ket{\uparrow}=(1,0)^{\mathsf T},\ket{\downarrow}=(0,1)^{\mathsf T}$ 中，定义
+\[
+ \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ \sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
+ \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad S_i=\frac{\hbar}{2}\sigma_i.
+\]
+下标 $1,2$ 指明作用的粒子。令 $A=\sigma_{1x}\sigma_{2x}$、$B=\sigma_{1z}\sigma_{2z}$，以及
+$H=J_xA+J_zB+h\sigma_{1z}$；$J_x,J_z,h$ 为实能量参数。
+\begin{enumerate}
+\item 证明 $A,B$ 对易，构造其全部共同归一化本征态。
+\item 从 $A,B$ 构造四个秩为一的正交投影算符，并说明为什么不能同时指定单个粒子的 $S_z$。
+\item 求 $H$ 的全部能级、基态和简并条件，允许任意实参数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单粒子矩阵满足 $\sigma_x\sigma_z=-\ii\sigma_y$、$\sigma_z\sigma_x=\ii\sigma_y$，因此两粒子的两个负号相消，$AB=BA=-\sigma_{1y}\sigma_{2y}$。对 $a,b=\pm1$，取
+\[
+ \ket{a,+}=\frac{\ket{\uparrow\uparrow}+a\ket{\downarrow\downarrow}}{\sqrt2},\qquad
+ \ket{a,-}=\frac{\ket{\uparrow\downarrow}+a\ket{\downarrow\uparrow}}{\sqrt2}.
+\]
+$A$ 交换每式的两项而 $B$ 分别给出正、负号，故本征值为 $(a,b)$。四态互相正交并张成四维空间。
+\item 因 $A^2=B^2=I_4$，可写
+\[
+ P_{ab}=\frac{1}{4}(I_4+aA)(I_4+bB).
+\]
+各因子对易，直接平方得到 $P_{ab}^2=P_{ab}$；不同符号的因子乘积为零，且 $\sum_{a,b}P_{ab}=I_4$。三个非恒等 Pauli 乘积迹均为零，故 $\Tr P_{ab}=1$。对 $j=1,2$，$\{A,\sigma_{jz}\}=0$，故 $A$ 与任一 $\sigma_{jz}$ 没有共同本征态。
+\item $B$ 仍守恒。在 $b=+$ 的有序基 $(\uparrow\uparrow,\downarrow\downarrow)$ 和 $b=-$ 的基 $(\uparrow\downarrow,\downarrow\uparrow)$ 中分别有
+\[
+ H_b=bJ_zI_2+\begin{pmatrix}h&J_x\\J_x&-h\end{pmatrix},\qquad
+ E_{b,s}=bJ_z+sR,\quad R=\sqrt{J_x^2+h^2},\quad s=\pm1.
+\]
+$R>0$ 时，令 $\cos\theta=h/R,\sin\theta=J_x/R$，矩阵的上、下本征向量可取
+$(\cos\frac{\theta}{2},\sin\frac{\theta}{2})^{\mathsf T}$ 和 $(-\sin\frac{\theta}{2},\cos\frac{\theta}{2})^{\mathsf T}$。基态能量为 $-|J_z|-R$。若 $J_zR\ne0$，取 $b=-\sgn J_z,s=-$，基态唯一；$J_z=0,R>0$ 时两个 $b$ 扇区的下本征态构成二重基态；$R=0,J_z\ne0$ 时基态为 $b=-\sgn J_z$ 的整个二维子空间；二者均零时四重简并。除此以外，两中间能级在 $|J_z|=R>0$ 相交，基态仍唯一。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+谐振子满足 $H=\hbar\omega(a^\dagger a+1/2)$、$[a,a^\dagger]=1$，其中 $\omega>0$ 为角频率，$a\ket{0}=0$ 且 $\ket{0}$ 归一。定义位移 $D(\alpha)=\exp(\alpha a^\dagger-\alpha^*a)$，其中 $\alpha\in\mathbb{C}$ 无量纲。
+\begin{enumerate}
+\item 推导 $D(\alpha)D(\beta)$，并求相干态 $\ket{\alpha}=D(\alpha)\ket{0}$ 的重叠。
+\item 四次瞬时操作的总算符为 $U=D(\alpha)D(\beta)D(-\alpha)D(-\beta)$。求 $U$，讨论其对任意初态的作用。
+\item 一个二能级辅助系统初态为 $(\ket{0}_c+\ket{1}_c)/\sqrt2$；仅在 $\ket{1}_c$ 分支对振子施加 $U$。求最后测得 $\ket{+}_c=(\ket{0}_c+\ket{1}_c)/\sqrt2$ 的概率，并解释振子末态能量为何没有变化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $X=\alpha a^\dagger-\alpha^*a$、$Y=\beta a^\dagger-\beta^*a$，则
+$[X,Y]=\alpha\beta^*-\alpha^*\beta\equiv c$ 为纯虚数。由求导
+$\ee^{tX}Y\ee^{-tX}=Y+tc$，所以 $F(t)=\ee^{tX}\ee^{tY}$ 满足
+$F'=(X+Y+tc)F$、$F(0)=I$。各项彼此对易，积分得到
+\[
+ D(\alpha)D(\beta)=\ee^{(\alpha\beta^*-\alpha^*\beta)/2}D(\alpha+\beta).
+\]
+同样分解 $D(\alpha)=\ee^{-|\alpha|^2/2}\ee^{\alpha a^\dagger}\ee^{-\alpha^*a}$。由 $\ket{n}=(a^\dagger)^n\ket{0}/\sqrt{n!}$ 的正交性，
+\[
+ \braket{\alpha}{\beta}
+ =\ee^{-(|\alpha|^2+|\beta|^2)/2}\sum_{n=0}^\infty\frac{(\alpha^*\beta)^n}{n!}
+ =\ee^{-(|\alpha|^2+|\beta|^2)/2+\alpha^*\beta}.
+\]
+\item 逐次应用乘法式，位移参数相加为零而相位留下
+\[
+ U=\ee^{\alpha\beta^*-\alpha^*\beta}I
+   =\ee^{\ii\Phi}I,\qquad \Phi=2\Im(\alpha\beta^*).
+\]
+它对任意纯态仅添加相同的整体相位，对任意密度矩阵都不改变。
+\item 条件操作后总态为
+$(\ket{0}_c+\ee^{\ii\Phi}\ket{1}_c)\ket{\psi}/\sqrt2$，因此
+\[
+ P_+=\left|\frac{1+\ee^{\ii\Phi}}{2}\right|^2
+ =\frac{1+\cos\Phi}{2}.
+\]
+相位成为辅助系统中可观测的相对相位。振子的密度矩阵不变，故末态能量期望等于初值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的自旋 $1/2$ 粒子沿 $x$ 轴从左入射，哈密顿量为
+\[
+ H=-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2}+\lambda\delta(x)\,\mathbf{n}\cdot\boldsymbol{\sigma},
+ \qquad \mathbf{n}=(\sin\theta,0,\cos\theta),\quad 0\le\theta\le\pi.
+\]
+$\lambda>0$ 的单位为 $\mathrm{J\,m}$，$\boldsymbol{\sigma}$ 是标准二维 Pauli 矩阵；入射自旋为 $\sigma_z$ 的 $+1$ 本征态 $\ket{\uparrow}$，波数 $k>0$，能量 $E=\hbar^2k^2/(2m)$。
+\begin{enumerate}
+\item 从方程积分推导界面条件及反射、透射的二维矩阵。
+\item 求透射和反射中自旋翻转的绝对概率，以及给定透射后的自旋翻转条件概率；证明总通量守恒。
+\item 求全部束缚态及归一化波函数，说明散射振幅的哪个极点对应此态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 不含 $\delta'$ 势要求自旋波函数连续；在原点两侧积分给出
+$\psi'(0^+)-\psi'(0^-)=2m\lambda(\mathbf{n}\cdot\boldsymbol{\sigma})\psi(0)/\hbar^2$。
+写 $\psi_<=\ee^{\ii kx}\chi+\ee^{-\ii kx}r\chi$、$\psi_>=\ee^{\ii kx}t\chi$，则
+$t=I_2+r$，$2\ii kr=2m\lambda(\mathbf{n}\cdot\boldsymbol{\sigma})t/\hbar^2$。令无量纲 $g=m\lambda/(\hbar^2k)$，利用 $(\mathbf{n}\cdot\boldsymbol{\sigma})^2=I_2$，得到
+\[
+ t=(I_2+\ii g\mathbf{n}\cdot\boldsymbol{\sigma})^{-1}
+  =\frac{I_2-\ii g\mathbf{n}\cdot\boldsymbol{\sigma}}{1+g^2},\qquad
+ r=\frac{-g^2I_2-\ii g\mathbf{n}\cdot\boldsymbol{\sigma}}{1+g^2}.
+\]
+\item 因 $\mathbf{n}\cdot\boldsymbol{\sigma}\ket{\uparrow}
+=\cos\theta\ket{\uparrow}+\sin\theta\ket{\downarrow}$，有
+\[
+ T_\downarrow=R_\downarrow=\frac{g^2\sin^2\theta}{(1+g^2)^2},\qquad
+ T=\frac{1}{1+g^2},\quad R=\frac{g^2}{1+g^2},\quad
+ P(\downarrow\mid T)=\frac{g^2\sin^2\theta}{1+g^2}.
+\]
+两侧波数相同，因此振幅模平方就是通量比。矩阵式 $t^\dagger t+r^\dagger r=I_2$ 对任意入射自旋保证 $T+R=1$。
+\item 在 $\mathbf{n}\cdot\boldsymbol{\sigma}$ 的 $s=\pm1$ 本征通道，势为 $s\lambda\delta(x)$。负能态设 $\psi=C\ee^{-\kappa|x|}\ket{s}_{\mathbf{n}}$；跃变条件为 $-2\kappa=2ms\lambda/\hbar^2$。仅 $s=-1$ 给出
+\[
+ \kappa=\frac{m\lambda}{\hbar^2},\quad
+ E_b=-\frac{m\lambda^2}{2\hbar^2},\quad
+ \psi_b=\sqrt\kappa\,\ee^{-\kappa|x|}
+ \begin{pmatrix}-\sin(\theta/2)\\\cos(\theta/2)\end{pmatrix}.
+\]
+归一化用了 $\int_{\mathbb{R}}\ee^{-2\kappa|x|}\dd x=1/\kappa$。在吸引通道 $t_-(k)=k/(k-\ii m\lambda/\hbar^2)$ 的上半平面极点 $k=\ii\kappa$ 对应此平方可积态；另一通道的极点在下半平面，不是束缚态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\clearpage\fi
+\begin{question}
+两个可分辨自旋 $1$ 的算符为 $\mathbf{S}_1,\mathbf{S}_2$。单粒子基 $\ket{m}$ 满足 $S_z\ket{m}=\hbar m\ket{m}$，$m=1,0,-1$，且
+$S_-\ket{m}=\hbar\sqrt{2-m(m-1)}\ket{m-1}$。记总自旋 $\mathbf{J}=\mathbf{S}_1+\mathbf{S}_2$，交换算符 $P\ket{m_1,m_2}=\ket{m_2,m_1}$。
+\begin{enumerate}
+\item 从最高权态和降低算符构造 $J=2,1,0$ 的全部 $M=0$ 归一化耦合态，并求交换宇称。
+\item 求 $X=\mathbf{S}_1\cdot\mathbf{S}_2/\hbar^2$ 的三个本征值，以 $X$ 的多项式表示投影 $P_J$。
+\item 对 $H=uX+vX^2$（$u,v$ 为实能量），给出基态自旋的完整参数分区。若粒子为占据同一空间轨道的全同自旋 $1$ 玻色子，应如何改变答案？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\ket{2,2}=\ket{1,1}$ 两次降低，得到
+\[
+ \ket{2,0}=\frac{\ket{1,-1}+2\ket{0,0}+\ket{-1,1}}{\sqrt6}.
+\]
+在 $M=1$ 子空间中与 $\ket{2,1}=(\ket{1,0}+\ket{0,1})/\sqrt2$ 正交的最高权态为
+$\ket{1,1}_J=(\ket{1,0}-\ket{0,1})/\sqrt2$；再降低并除以 $\sqrt2\hbar$ 得
+\[
+ \ket{1,0}_J=\frac{\ket{1,-1}-\ket{-1,1}}{\sqrt2},\qquad
+ \ket{0,0}_J=\frac{\ket{1,-1}-\ket{0,0}+\ket{-1,1}}{\sqrt3}.
+\]
+最后一态由归一化及对前两态的正交条件唯一确定；其被 $J_\pm$ 湮灭。$J=2,0$ 为交换对称，$J=1$ 为反对称，降低算符与交换对易，故同一多重态宇称一致。
+\item 因 $J^2=S_1^2+S_2^2+2\mathbf{S}_1\cdot\mathbf{S}_2$，$X$ 在 $J=0,1,2$ 的本征值依次为 $-2,-1,1$。在这些根上插值得
+\[
+ P_0=\frac{X^2-I}{3},\quad
+ P_1=-\frac{(X+2I)(X-I)}{2},\quad
+ P_2=\frac{(X+2I)(X+I)}{6}.
+\]
+\item 三个能量分别为 $e_0=-2u+4v,e_1=-u+v,e_2=u+v$，简并度为 $1,3,5$。逐对比较可得
+\[
+ \begin{array}{c|c}
+ J=0&u\ge3v\ \text{且}\ u\ge v\\
+ J=1&u\ge0\ \text{且}\ u\le3v\\
+ J=2&u\le0\ \text{且}\ u\le v
+ \end{array}
+\]
+严格不等号内只有指定的自旋多重态为基态；边界上把能量相等且最低的多重态合并。全同玻色子同轨道时仅允许 $J=0,2$，于是 $u>v$ 取 $J=0$，$u<v$ 取 $J=2$，$u=v$ 时两者合成六重基态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{14\baselineskip}
+\begin{question}
+质量为 $m>0$ 的一维自由粒子在 $t=0$ 的归一化态为
+\[
+ \psi(x,0)=(2\pi s^2)^{-1/4}
+ \exp\!\left[-\frac{(x-x_0)^2}{4s^2}+\frac{\ii p_0(x-x_0)}{\hbar}\right],
+ \quad s>0.
+\]
+$x_0,s$ 为长度，$p_0$ 为动量。动量变换约定为
+$\widetilde\psi(p)=(2\pi\hbar)^{-1/2}\int_{\mathbb{R}}\ee^{-\ii px/\hbar}\psi(x)\dd x$。
+\begin{enumerate}
+\item 求 $\widetilde\psi(p,0)$ 和 $\psi(x,t)$，保留整体的时间相位。
+\item 求密度、概率流 $j=(\hbar/m)\Im(\psi^*\partial_x\psi)$，验证连续性方程。
+\item 求位置和动量方差及对称协方差 $C=\langle\{x-\langle x\rangle,p-\langle p\rangle\}\rangle/2$，说明标准不确定度乘积为何增长而协方差不等式仍取等号。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 平方配方使用
+$\int_{-\infty}^{\infty}\ee^{-ay^2+by}\dd y=\sqrt{\pi/a}\ee^{b^2/(4a)}$（$\Re a>0$），得
+\[
+ \widetilde\psi(p,0)=\left(\frac{2s^2}{\pi\hbar^2}\right)^{1/4}
+ \ee^{-s^2(p-p_0)^2/\hbar^2-\ii px_0/\hbar}.
+\]
+在逆变换中乘自由相位 $\ee^{-\ii p^2t/(2m\hbar)}$，再次配方。令 $\tau=\hbar t/(2ms^2)$、$X=x-x_0-p_0t/m$，得到
+\[
+ \psi(x,t)=\frac{(2\pi s^2)^{-1/4}}{\sqrt{1+\ii\tau}}
+ \exp\!\left[-\frac{X^2}{4s^2(1+\ii\tau)}
+ +\frac{\ii p_0(x-x_0)}{\hbar}-\frac{\ii p_0^2t}{2m\hbar}\right],
+\]
+平方根取从 $t=0$ 的 $1$ 连续延拓的分支。
+\item 记 $s_t^2=s^2(1+\tau^2)$，则
+\[
+ \rho=\frac{\ee^{-X^2/(2s_t^2)}}{\sqrt{2\pi s_t^2}},\qquad
+ j=\rho\left[\frac{p_0}{m}+\frac{\hbar\tau X}{2ms^2(1+\tau^2)}\right].
+\]
+令 $b=\dot s_t/s_t=\hbar\tau/[2ms^2(1+\tau^2)]$，直接微分得
+$\partial_t\rho=\rho[-b+(p_0X/m+bX^2)/s_t^2]$，而
+$\partial_xj=\rho[b-(p_0X/m+bX^2)/s_t^2]$，两者相加为零。
+\item 在海森堡绘景 $x(t)=x(0)+p(0)t/m$、$p(t)=p(0)$。初态有
+$\Var x=s^2,\Var p=\hbar^2/(4s^2),C(0)=0$，所以
+\[
+ \Var x(t)=s_t^2,\quad
+ \Var p(t)=\frac{\hbar^2}{4s^2},\quad
+ C(t)=\frac{\hbar^2t}{4ms^2}=\frac{\hbar\tau}{2}.
+\]
+因此 $\Delta x\Delta p=(\hbar/2)\sqrt{1+\tau^2}$，但
+$\Var x\Var p-C^2=\hbar^2/4$。自由演化产生位置与动量的相关性，增长部分恰好由 $C^2$ 计入。
+\end{enumerate}
+\end{solution}
+\end{question}

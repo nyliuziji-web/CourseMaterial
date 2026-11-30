@@ -1,16 +1,15 @@
-﻿\heading{高等数学A（II）-common-模拟题1-期末}
-
+\heading{高等数学A（II）-common-模拟题1-期末}
 
 \begin{question}
-求下列初值问题的解：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item $y'-2y=\e\e\e\e\ee^{2x},\quad y(0)=1$；
+求下列初值问题在实轴上的全部实解，立方根取实值：
+\begin{enumerate}
+\item $y'-2y=\ee^{2x},\quad y(0)=1$；
 \item $y'=y^{1/3},\quad y(0)=0$；
-\item $y''-2y'+y=x\e\e\e\e\ee^{x},\quad y(0)=0,\ y'(0)=1$。
+\item $y''-2y'+y=x\ee^{x},\quad y(0)=0,\ y'(0)=1$。
+\item 比较 $y'=y^{1/3}$ 与 $y'=|y|$ 在 $y(0)=0$ 的唯一性。对后一方程证明零解唯一。
 \end{enumerate}
 \begin{solution}
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item 用积分因子 $\ee^{-2x}$，
 \[
 (\ee^{-2x}y)'=1\Longrightarrow \ee^{-2x}y=x+C.
@@ -19,9 +18,9 @@
 \ansmath{y=(x+1)\ee^{2x}.}
 \item 方程可分离：
 \[
- y^{-1/3}dy=dx\Longrightarrow \frac32 y^{2/3}=x+C.
+ y^{-1/3}\dd{y}=\dd{x}\Longrightarrow \frac{3}{2} y^{2/3}=x+C.
 \]
-因右端在 $y=0$ 处不满足 Lipschitz 条件，初值问题不唯一。典型解为
+分离变量只适用于非零分支。正解严格增加、负解严格减少，均不能在向右延伸时回到零；因此经过原点的解只能先在零处等待，再沿某个固定符号的分支离开。全部实解为
 \[
  y\equiv0,
 \]
@@ -29,171 +28,187 @@
 \[
  y(x)=\begin{cases}
  0,&x\le c,\\
- \bigl(\frac23(x-c)\bigr)^{3/2},&x\ge c.
+ \pm\bigl(\frac{2}{3}(x-c)\bigr)^{3/2},&x\ge c.
  \end{cases}
 \]
+在拼接点，函数与一阶导数都连续，且导数为零，故上述族确实满足原方程。
 \item 设 $y=\ee^{x}v$，则
 \[
  y''-2y'+y=\ee^{x}v''=x\ee^{x},
 \]
-故 $v''=x$。积分得
-\[
- v=\frac{x^3}{6}+C_1x+C_2.
-\]
-于是
-\[
- y=\ee^{x}\left(\frac{x^3}{6}+C_1x+C_2\right).
-\]
-由初值 $y(0)=0$ 得 $C_2=0$；再算
-\[
- y'(0)=C_1=1.
-\]
-故
+故 $v''=x$，初值化为 $v(0)=0$、$v'(0)=1$。两次积分得 $v=x+x^3/6$，所以
 \ansmath{y=\ee^{x}\left(x+\frac{x^3}{6}\right).}
+\item 立方根函数在零点的导数无界，前面已经构造出任意等待时间的多个解。对 $y'=|y|$，设 $H(t)=\int_0^t|y(s)|\dd s$（$t\ge0$），由积分方程有 $|y(t)|\le H(t)$，故 $H'\le H$、$H(0)=0$。于是 $(\ee^{-t}H)'\le0$，结合 $H\ge0$ 得 $H=0$、$y=0$；负时间反向作相同估计也为零。因此实轴上零解唯一。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-讨论函数项级数
+设 $p\in\mathbb{R}$，讨论函数项级数
 \[
 \sum_{n=1}^{\infty}\frac{\sin nx}{n^p}
 \]
 在下列区间上的一致收敛性：
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item $[\delta,2\pi-\delta]$，其中 $0<\delta<\pi$；
 \item $[0,2\pi]$。
+\item 在 $p=1$ 时求 $0<x<2\pi$ 的和函数，并说明端点处的值及为何不可能全区间一致收敛。
 \end{enumerate}
 \begin{solution}
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 在 $[\delta,2\pi-\delta]$ 上，部分和
+\begin{enumerate}
+\item 若 $p>0$，在 $[\delta,2\pi-\delta]$ 上
 \[
-\sum_{k=1}^{N}\sin kx=\frac{\sin\frac{Nx}{2}\sin\frac{(N+1)x}{2}}{\sin\frac{x}{2}}
+\left|\sum_{k=1}^N\sin kx\right|\le\frac{1}{\sin(x/2)}\le\frac{1}{\sin(\delta/2)},
 \]
-由于 $\sin(x/2)$ 远离 $0$，故部分和一致有界。再结合 $1/n^p\downarrow0$，由 Dirichlet 判别法知：
-\ansmath{\text{对任意 }p>0,\ \sum\frac{\sin nx}{n^p}\text{ 在 }[\delta,2\pi-\delta]\text{上一致收敛。}}
-\item 在 $[0,2\pi]$ 上，当 $p>1$ 时由 Weierstrass 判别法一致收敛；当 $0<p\le1$ 时不一致收敛，因为靠近 $x=0$ 时部分和不能一致有界，且点 $x=0$ 成为 Dirichlet 判别法失败的位置。故
-\ansmath{[0,2\pi]\text{ 上一致收敛当且仅当 }p>1.}
+令 $M=1/\sin(\delta/2)$，对任意尾段记 $A_k=\sum_{j=m}^k\sin jx$，则 $|A_k|\le2M$。
+分部求和给出
+\[
+\left|\sum_{k=m}^n\frac{\sin kx}{k^p}\right|
+\le2M\left[\frac{1}{n^p}+\sum_{k=m}^{n-1}\left(\frac{1}{k^p}-\frac{1}{(k+1)^p}\right)\right]
+=\frac{2M}{m^p}.
+\]
+右端与 $x$ 无关且趋于零，故一致收敛。
+若 $p\le0$，取区间内一个 $x/\pi$ 为非整数有理数的点，则 $\sin nx$ 是不恒为零的周期数列，通项不趋于零，因而不在整个区间上逐点收敛。故此区间上一致收敛当且仅当 $p>0$。
+\item 若 $p>1$，由 $|\sin nx|/n^p\le n^{-p}$ 和 Weierstrass 判别法一致收敛。
+若 $0<p\le1$，取 $x_N=\pi/(4N)$，则 $N\le n\le2N$ 时 $\sin(nx_N)\ge1/\sqrt2$，于是
+\[
+\sum_{n=N}^{2N}\frac{\sin(nx_N)}{n^p}
+\ge\frac{N+1}{\sqrt2(2N)^p}\not\longrightarrow0.
+\]
+这违反一致收敛的 Cauchy 准则。$p\le0$ 时逐点收敛已不成立，故 $[0,2\pi]$ 上一致收敛当且仅当 $p>1$。
+\item 先加收敛因子 $0<r<1$。由对几何级数积分，$\sum_{n\ge1}(r\ee^{\ii x})^n/n=-\log(1-r\ee^{\ii x})$，故其虚部是所求加权正弦和。固定 $0<x<2\pi$，$1-\ee^{\ii x}=2\sin(x/2)\ee^{\ii(x/2-\pi/2)}$，于是 $r\uparrow1$ 的极限为 $(\pi-x)/2$。原级数由前问的分部求和收敛；对收敛级数 Abel 极限等于原和（由分部求和控制尾段可得），所以其和就是该函数。两端每项均为零，和为零；内侧极限分别为 $\pi/2,-\pi/2$，不连续。因此连续部分和不可能在闭区间一致收敛到它。
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-求函数 $f(x)=|x|$ 在 $[-\pi,\pi]$ 上的 Fourier 级数，并由此求和
+设 $f(x)=|x|$，$-\pi\le x\le\pi$。
+\begin{enumerate}\item 求其周期延拓的 Fourier 级数。\item 由此求和
 \[
 \sum_{n=1}^{\infty}\frac{1}{(2n-1)^2}.
 \]
 
+\item 用 Parseval 等式求 $\sum_{m=1}^\infty(2m-1)^{-4}$。
+\end{enumerate}
 \begin{solution}
-
+\begin{enumerate}\item
 $f$ 为偶函数，仅含余弦项。先算
 \[
-a_0=\frac{2}{\pi}\int_0^{\pi}x\,dx=\pi.
+a_0=\frac{2}{\pi}\int_0^{\pi}x\,\dd{x}=\pi.
 \]
 对 $n\ge1$，
 \[
-a_n=\frac{2}{\pi}\int_0^{\pi}x\cos nx\,dx
+a_n=\frac{2}{\pi}\int_0^{\pi}x\cos nx\,\dd{x}
 =\frac{2}{\pi}\frac{(-1)^n-1}{n^2}.
 \]
 故偶数项为零，奇数项为
 \[
 a_{2m-1}=-\frac{4}{\pi(2m-1)^2}.
 \]
-因此
-\ansmath{|x|=\frac{\pi}{2}-\frac{4}{\pi}\sum_{m=1}^{\infty}\frac{\cos(2m-1)x}{(2m-1)^2},\qquad -\pi<x<\pi.}
-取 $x=0$，得
+$|x|$ 的周期延拓在端点也连续，并且分段光滑，故 Fourier 收敛定理在每一点给出函数本身。因此
+\ansmath{|x|=\frac{\pi}{2}-\frac{4}{\pi}\sum_{m=1}^{\infty}\frac{\cos(2m-1)x}{(2m-1)^2},\qquad -\pi\le x\le\pi.}
+\item 取 $x=0$，得
 \[
 0=\frac{\pi}{2}-\frac{4}{\pi}\sum_{m=1}^{\infty}\frac{1}{(2m-1)^2},
 \]
 故
 \ansmath{\sum_{m=1}^{\infty}\frac{1}{(2m-1)^2}=\frac{\pi^2}{8}.}
+\item 本例的 Parseval 等式为 $\pi^{-1}\int_{-\pi}^{\pi}x^2\dd x=a_0^2/2+\sum_{n\ge1}a_n^2$。代入已算系数得
+\[\frac{2\pi^2}{3}=\frac{\pi^2}{2}+\frac{16}{\pi^2}\sum_{m=1}^\infty\frac{1}{(2m-1)^4},\]
+所以所求和为 $\pi^4/96$。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设
+\begin{enumerate}
+\item 设
 \[
  f(x)=\ln(1+x+x^2).
 \]
 求其在 $x=0$ 处的幂级数展开，并给出收敛半径。
+\item 讨论所得幂级数在 $x=1,-1$ 处的收敛性并求和。
+\item 能否把该幂级数逐项求导后直接代入 $x=\pm1$ 得到导数？与原函数的导数比较。
+\end{enumerate}
 \begin{solution}
-
-注意
+\begin{enumerate}
+\item 对 $|x|<1$，由 $1+x+x^2=(1-x^3)/(1-x)$，
 \[
-1+x+x^2=\frac{1-x^3}{1-x},\qquad x\ne1.
+f(x)=\ln(1-x^3)-\ln(1-x)
+=\sum_{n=1}^\infty a_nx^n,\qquad
+ a_n=\begin{cases}1/n,&3\nmid n,\\-2/n,&3\mid n.\end{cases}
 \]
-因此在 $|x|<1$ 内
-\[
- f(x)=\ln(1-x^3)-\ln(1-x).
-\]
-用
-\[
-\ln(1-t)=-\sum_{n=1}^{\infty}\frac{t^n}{n},\qquad |t|<1,
-\]
-得
-\[
- f(x)=\sum_{n=1}^{\infty}\frac{x^n}{n}-\sum_{n=1}^{\infty}\frac{x^{3n}}{n}.
-\]
-故展开为
-\ansmath{f(x)=x+\frac{x^2}{2}-\frac{2x^3}{3}+\frac{x^4}{4}+\frac{x^5}{5}-\frac{x^6}{3}+\cdots}
-更紧凑地写成
-\ansmath{f(x)=\sum_{n=1}^{\infty}\frac{x^n}{n}-\sum_{n=1}^{\infty}\frac{x^{3n}}{n}.}
-由于最近奇点来自 $1+x+x^2=0$ 的根 $\ee^{\pm 2\pi\ii/3}$，模长均为 $1$，故收敛半径
-\ansmath{R=1.}
+因 $\limsup|a_n|^{1/n}=1$，收敛半径 $R=1$。
+\item 写 $a_n=b_n/n$，其中 $b_n$ 按 $1,1,-2$ 周期重复。$b_n$ 以及 $(-1)^nb_n$ 的周期和均为零，所以部分和有界；Dirichlet 判别使两个端点级数均收敛。绝对值系数按 $1/n$ 量级，不绝对收敛。由 Abel 定理及 $\ln(1+x+x^2)$ 的实轴连续性，端点和分别为 $\ln3$ 与 $0$。
+\item 导数级数的第 $n$ 项是 $b_nx^{n-1}$，在两个端点的通项模都不趋于零，故导数级数都发散。原函数在这两点却可导，$f'=(1+2x)/(1+x+x^2)$ 给出 $f'(1)=1$、$f'(-1)=-1$。收敛半径内部的逐项求导定理不能直接扩大到端点。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{10\baselineskip}
 \begin{question}
-讨论级数
+\begin{enumerate}
+\item 讨论级数
 \[
 \sum_{n=1}^{\infty}\frac{(-1)^n}{n^x+n\ln(n+1)}
 \]
-关于参数 $x\in\mathbb R$ 的收敛域与绝对收敛域。
-\begin{solution}
-
-对任意固定 $x\in\mathbb R$，分母均趋于 $+\infty$，且
-\[
- a_n(x)=\frac{1}{n^x+n\ln(n+1)}
-\]
-最终单调下降到 $0$，故由 Leibniz 判别法，级数对一切 $x$ 收敛。
-
-再看绝对收敛：
-\[
-\sum_{n=1}^{\infty}\frac{1}{n^x+n\ln(n+1)}.
-\]
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 若 $x>1$，分母主导项为 $n^x$，与 $\sum n^{-x}$ 同阶，绝对收敛；
-\item 若 $x=1$，与 $\sum 1/(n\ln n)$ 同阶，发散；
-\item 若 $x<1$，分母主导项为 $n\ln n$，仍与 $\sum 1/(n\ln n)$ 同阶，发散。
+关于参数 $x\in\mathbb{R}$ 的收敛域与绝对收敛域。
+\item 证明该交错级数在整个参数轴 $x\in\mathbb{R}$ 上一致收敛，并给出一个与 $x$ 无关的余项上界。
 \end{enumerate}
+\begin{solution}
+记 $a_n(x)=[n^x+n\ln(n+1)]^{-1}$。先证明它从 $n=2$ 起对所有 $x$ 统一递减。
+当 $x\ge0$ 时分母递增；当 $x<0$、$t\ge2$ 时，令 $u=-x\ln t>0$，有
+\[
+|xt^{x-1}|=\frac{u\ee^{-u}}{t\ln t}\le\frac{1}{\ee t\ln t},
+\]
 故
-\ansmath{\text{收敛域为 }\mathbb R,\qquad \text{绝对收敛域为 }(1,\infty).}
+\[
+\frac{\dd}{\dd t}[t^x+t\ln(t+1)]
+\ge-\frac{1}{\ee t\ln t}+\ln(t+1)+\frac{t}{t+1}>0.
+\]
+同时 $0<a_n(x)\le[n\ln(n+1)]^{-1}\to0$。
+\begin{enumerate}
+\item 由 Leibniz 判别法，所有实数 $x$ 均收敛。
+当 $x>1$ 时，$a_n(x)\sim n^{-x}$，故绝对收敛；当 $x\le1$ 时，
+$a_n(x)\sim1/(n\ln n)$，故绝对值级数发散。
+因此收敛域为 $\mathbb{R}$，绝对收敛域为 $(1,\infty)$，其余参数条件收敛。
+\item 对 $N\ge1$，统一单调性给出交错余项界
+\[
+|R_N(x)|\le a_{N+1}(x)
+\le\frac{1}{(N+1)\ln(N+2)}\to0.
+\]
+右端与 $x$ 无关，故在整个参数轴上一致收敛。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设参数积分
+\begin{enumerate}
+\item 设参数积分
 \[
-F(a)=\int_0^{\infty}\ee^{-ax}\frac{\sin x}{x}\,dx,\qquad a>0.
+F(a)=\int_0^{\infty}\ee^{-ax}\frac{\sin x}{x}\,\dd{x},\qquad a>0.
 \]
-求 $F(a)$。
+在 $x=0$ 处按连续极限解释 $\sin x/x$，求 $F(a)$。
+\item 利用对振荡尾积分的一致估计，证明 $a\to0^+$ 时可恢复未加阻尼的 Dirichlet 积分，并求其值。
+\end{enumerate}
 \begin{solution}
-
-对 $a>0$ 可对参数求导：
+\begin{enumerate}
+\item 对 $a\ge a_0>0$，被积函数及其 $a$ 导数的绝对值均不超过可积函数 $\ee^{-a_0x}$，故可在积分号下求导：
 \[
-F'(a)=-\int_0^{\infty}\ee^{-ax}\sin x\,dx=-\frac{1}{1+a^2}.
+F'(a)=-\int_0^\infty\ee^{-ax}\sin x\,\dd x.
 \]
-故
+分部积分给出
 \[
-F(a)=-\arctan a+C.
+\int_0^\infty\ee^{-ax}\sin x\,\dd x
+=\left[-\frac{\ee^{-ax}(a\sin x+\cos x)}{1+a^2}\right]_0^\infty
+=\frac{1}{1+a^2}.
 \]
-又当 $a\to\infty$ 时，由支配收敛定理 $F(a)\to0$，于是
+于是 $F(a)=-\arctan a+C$。又 $|F(a)|\le\int_0^\infty\ee^{-ax}\dd x=1/a$，故 $F(a)\to0$（$a\to\infty$），得到
 \[
-0=-\frac\pi2+C\Longrightarrow C=\frac\pi2.
+\boxed{F(a)=\frac{\pi}{2}-\arctan a=\arctan\frac{1}{a}.}
 \]
-故
-\ansmath{F(a)=\frac\pi2-\arctan a=\arctan\frac1a.}
+\item 对 $a\ge0$，$g_a(x)=\ee^{-ax}/x$ 在 $x>0$ 单调下降。把 $\int_R^Tg_a(x)\sin x\dd x$ 分部积分，可用 $g_a(R)+g_a(T)+\int_R^T|g_a'|\le2g_a(R)\le2/R$ 控制。令 $T\to\infty$，尾部界对 $a\ge0$ 一致。固定有限区间内可取 $a\to0$，再令 $R\to\infty$，所以 $\int_0^\infty\sin x/x\dd x=\lim_{a\to0^+}F(a)=\pi/2$。
+\end{enumerate}
 \end{solution}
 \end{question}
 

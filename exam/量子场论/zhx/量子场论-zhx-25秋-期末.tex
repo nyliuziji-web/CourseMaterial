@@ -1,156 +1,140 @@
 \heading{量子场论-zhx-25秋-期末}
 
-\begin{question}[40 分]
-四维单个复标量场的可重整拉格朗日量密度为
+\begin{question}
+四维单个复标量场记为 $\Phi$，质量参数满足 $m^2>0$，无量纲自耦合常数为 $\lambda\ge0$，其可重整拉格朗日量密度为
 \[
-\mathcal L=\partial_\mu\Phi^\dagger\partial^\mu\Phi
--m^2\Phi^\dagger\Phi-\frac\lambda4(\Phi^\dagger\Phi)^2.
+\mathcal{L}=\partial_\mu\Phi^\dagger\partial^\mu\Phi
+-m^2\Phi^\dagger\Phi-\frac{\lambda}{4}(\Phi^\dagger\Phi)^2.
 \]
 \begin{enumerate}
   \item 写下所有费曼规则；
-  \item 写下所有非零 $2\to2$ 过程，画出相应费曼图，并计算相应树图散射振幅；
+  \item 列出电荷守恒所允许的 $2\to2$ 过程，画出相应费曼图，并计算相应树图散射振幅；
   \item 画出上述过程的所有单圈单粒子不可约费曼图，并在维数正规化下算出相应发散项。
 \end{enumerate}
 \begin{solution}
-采用 $D=4-2\epsilon$ 和 Lorentz 不变 $S$ 矩阵约定。
+采用 $D=4-2\epsilon$，调节尺度 $\mu>0$，并约定截肢图之和为 $\ii\mathcal{M}$。
 \begin{enumerate}
-  \item 二次项给出复标量传播子
-  \[
-  \boxed{\frac{\ii}{p^2-m^2+\ii0}},
-  \]
-  传播线有 $U(1)$ 电荷流向，只连接 $\Phi$ 与 $\Phi^\dagger$。相互作用
-  \[
-  \mathcal L_{\rm int}=-\frac\lambda4\Phi^{\dagger2}\Phi^2
-  \]
-  对两只 $\Phi$ 与两只 $\Phi^\dagger$ 求泛函导数时产生 $2!2!$，恰好抵消 $1/4$，故四点顶点为
-  \[
-  \boxed{-\ii\lambda}.
-  \]
-  顶点必须有两条箭头流入、两条箭头流出，因此显式体现整体 $U(1)$ 荷守恒。
-
-  \item 令 $\Phi$ 粒子与 $\Phi^\dagger$ 反粒子的电荷分别为 $+1,-1$。除交叉等价的标号重排外，非零弹性过程为
-  \[
-  \Phi\Phi\to\Phi\Phi,
-  \qquad
-  \Phi^\dagger\Phi^\dagger\to\Phi^\dagger\Phi^\dagger,
-  \qquad
-  \Phi\Phi^\dagger\to\Phi\Phi^\dagger.
-  \]
-  诸如 $\Phi\Phi\to\Phi^\dagger\Phi^\dagger$ 的过程因 $U(1)$ 荷不守恒而为零。三类非零过程的树图拓扑均为单个四点接触顶点；箭头表示 $U(1)$ 荷流：
-  \begin{center}
+\item 传播子只连接 $\Phi$ 与 $\Phi^\dagger$，因子为 $\ii/(p^2-m^2+\ii0)$。
+每个顶点有两条 $\Phi$ 线与两条 $\Phi^\dagger$ 线；$2!2!$ 抵消拉氏量系数 $1/4$，故
+\[
+ \boxed{\Phi^2\Phi^{\dagger2}:\ -\ii\lambda.}
+\]
+每个顶点附动量守恒 $\delta$ 函数，每个独立圈积分为 $\mu^{2\epsilon}\int\dd^D\ell/(2\pi)^D$，
+按保持箭头和外线标号的图自同构除以对称因子。截肢外标量因子为 $1$。
+\item 由 $U(1)$ 荷守恒，除外线重标号外，非零过程为
+$\Phi\Phi\to\Phi\Phi$、$\Phi^\dagger\Phi^\dagger\to\Phi^\dagger\Phi^\dagger$、
+$\Phi\Phi^\dagger\to\Phi\Phi^\dagger$。相应接触图为
+\begin{center}
   \begin{tikzpicture}[scale=0.88,line cap=round]
     \foreach \x/\lab/\a/\b/\c/\d in {0/$\Phi\Phi\to\Phi\Phi$/1/1/1/1,4.3/$\Phi^\dagger\Phi^\dagger\to\Phi^\dagger\Phi^\dagger$/-1/-1/-1/-1,8.6/$\Phi\Phi^\dagger\to\Phi\Phi^\dagger$/1/-1/1/-1}{
       \begin{scope}[xshift=\x cm]
         \fill (0,0) circle (2.2pt);
-        \draw[thick,->] (-1.25,0.8)--(-0.08,0.05);
-        \draw[thick,->] (-1.25,-0.8)--(-0.08,-0.05);
-        \draw[thick,->] (0.08,0.05)--(1.25,0.8);
-        \draw[thick,->] (0.08,-0.05)--(1.25,-0.8);
-        \node[font=\scriptsize,align=center] at (0,-1.35) {\lab};
+        \ifnum\a=1\draw[thick,->] (-1.25,0.8)--(-0.08,0.05);\else\draw[thick,<-] (-1.25,0.8)--(-0.08,0.05);\fi
+        \ifnum\b=1\draw[thick,->] (-1.25,-0.8)--(-0.08,-0.05);\else\draw[thick,<-] (-1.25,-0.8)--(-0.08,-0.05);\fi
+        \ifnum\c=1\draw[thick,->] (0.08,0.05)--(1.25,0.8);\else\draw[thick,<-] (0.08,0.05)--(1.25,0.8);\fi
+        \ifnum\d=1\draw[thick,->] (0.08,-0.05)--(1.25,-0.8);\else\draw[thick,<-] (0.08,-0.05)--(1.25,-0.8);\fi
+        \node[align=center] at (0,-1.35) {\lab};
       \end{scope}
     }
   \end{tikzpicture}
   \end{center}
-  树图都只有一个四点接触顶点，因此
-  \[
-  \boxed{\ii\mathcal M_{\rm tree}=-\ii\lambda},
-  \qquad
-  \boxed{\mathcal M_{\rm tree}=-\lambda},
-  \]
-  其中对全同粒子末态，截面计算时另按相空间规范加入 $1/2!$ 对称因子，而不改变顶点振幅本身。
-
-  \item 一圈 1PI 图包括二点函数的 tadpole，以及四点函数中两个四点顶点组成的 bubble。四点函数有 $s,t,u$ 三种外腿配对，必须逐一保留与 $U(1)$ 荷流相容的收缩。代表性拓扑如下：
-  \begin{center}
-  \begin{tikzpicture}[scale=0.90,line cap=round]
-    \begin{scope}[xshift=-3.0cm]
-      \draw[thick,->] (-1.4,0)--(-0.05,0); \draw[thick,->] (0.05,0)--(1.4,0);
-      \fill (0,0) circle (2pt);
-      \draw[thick] (0,0) .. controls (-0.75,0.95) and (0.75,0.95) .. (0,0);
-      \node[font=\scriptsize] at (0,-0.65) {二点 tadpole};
-    \end{scope}
-    \begin{scope}[xshift=2.2cm]
-      \fill (-0.55,0) circle (2pt); \fill (0.55,0) circle (2pt);
-      \draw[thick] (-0.55,0) arc (180:0:0.55 and 0.55);
-      \draw[thick] (0.55,0) arc (0:-180:0.55 and 0.55);
-      \draw[thick,->] (-1.6,0.75)--(-0.6,0.08); \draw[thick,->] (-1.6,-0.75)--(-0.6,-0.08);
-      \draw[thick,->] (0.6,0.08)--(1.6,0.75); \draw[thick,->] (0.6,-0.08)--(1.6,-0.75);
-      \node[font=\scriptsize] at (0,-1.0) {四点 bubble（另有 $t,u$ 通道）};
-    \end{scope}
-  \end{tikzpicture}
-  \end{center}
-  真空泡与散射振幅无关。
-
-  二点 tadpole 与外动量无关，所以其 UV 极点只能重整化质量，不能产生 $p^2$ 反项：
-  \[
-  \boxed{\delta Z_\Phi^{(1)}=0}.
-  \]
-  直接用一个四点顶点收缩成环，得到
-  \[
-  \ii\Sigma_{\rm tad}
-  =(-\ii\lambda)\mu^{2\epsilon}
-  \int\frac{\dd[D]{\ell}}{(2\pi)^D}
-  \frac{\ii}{\ell^2-m^2+\ii0}.
-  \]
-  其 MS 极点为 $\Sigma_{\rm div}=\lambda m^2/(16\pi^2\epsilon)$(自能 $\Sigma$ 的整体号取决于 $\ii\Gamma^{(2)}=\ii(p^2-m^2)-\ii\Sigma$ 的定义)。因此可取
-  \[
-  \boxed{\delta m^2=\frac{\lambda m^2}{16\pi^2}\frac1\epsilon}.
-  \]
-
-  四点函数的组合因子可不靠记忆而由实分量指标计算。令
-  \[
-  \Phi=\frac{\phi_1+\ii\phi_2}{\sqrt2},\qquad
-  -\frac\lambda4(\Phi^\dagger\Phi)^2
-  =-\frac{g}{4!}(\phi_a\phi_a)^2,
-  \qquad g=\frac32\lambda.
-  \]
-  对 $O(N)$ 形式(最后取 $N=2$)，四点顶点为
-  \[
-  -\frac{\ii g}{3}T_{abcd},\qquad
-  T_{abcd}=\delta_{ab}\delta_{cd}+\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc}.
-  \]
-  每个 bubble 的两个内部线给出对称因子 $1/2$，而三种通道的指标收缩满足
-  \[
-  T_{abef}T_{efcd}+T_{acef}T_{efbd}+T_{adef}T_{efbc}
-  =(N+8)T_{abcd}.
-  \]
-  又有
-  \[
-  \mu^{2\epsilon}\int\frac{\dd[D]{\ell}}{(2\pi)^D}
-  \frac1{(\ell^2-m^2+\ii0)^2}\Big|_{\rm div}
-  =\frac{\ii}{16\pi^2\epsilon}.
-  \]
-  因而一圈四点 1PI 极点为
-  \[
-  \ii\Gamma^{(4)}_{\rm div}
-  =\frac{\ii g^2(N+8)}{288\pi^2\epsilon}T_{abcd}.
-  \]
-  用反项顶点 $-\ii\delta g\,T_{abcd}/3$ 消去它，得到
-  \[
-  \delta g=\frac{N+8}{96\pi^2}\frac{g^2}{\epsilon}.
-  \]
-  取 $N=2$ 并用 $g=3\lambda/2$，即
-  \[
-  \boxed{\delta\lambda=\frac{5\lambda^2}{32\pi^2}\frac1\epsilon}.
-  \]
-  裸耦合 $\lambda_0=\mu^{2\epsilon}(\lambda+\delta\lambda)$ 对 $\mu$ 不变，故
-  \[
-  \boxed{\beta_\lambda=-2\epsilon\lambda+\frac{5\lambda^2}{16\pi^2}+\mathcal O(\lambda^3)}.
-  \]
-  在严格四维极限 $\epsilon\to0$ 时只剩后一项。
+三者均有 $\boxed{\mathcal{M}_{\mathrm{tree}}=-\lambda}$。
+\item 这些 $2\to2$ 过程的一圈四点 1PI 图均为两个四点顶点间连接两条标量线的泡图，
+记 $p_1,p_2$ 入射，$p_3,p_4$ 出射，
+$s=(p_1+p_2)^2$、$t=(p_1-p_3)^2$、$u=(p_1-p_4)^2$。
+三种通道的外线配对分别为 $(12)|(34)$、$(13)|(24)$、$(14)|(23)$：
+\begin{center}
+\begin{tikzpicture}[scale=.78,line cap=round,
+ charged/.style={thick,postaction={decorate},decoration={markings,
+ mark=at position .55 with {\arrow{>}}}}]
+ \foreach \X/\Y/\lab/\a/\b/\c/\d/\lt/\lb/\rt/\rb/\same in {
+ 0/0/s/1/2/3/4/1/1/-1/-1/1,
+ 4.7/0/t/1/3/2/4/1/-1/1/-1/0,
+ 9.4/0/u/1/4/2/3/1/-1/1/-1/0,
+ 0/-4.4/s/1/2/3/4/1/-1/-1/1/0,
+ 4.7/-4.4/t/1/3/2/4/1/-1/-1/1/0,
+ 9.4/-4.4/u/1/4/2/3/1/1/-1/-1/1}{
+  \begin{scope}[xshift=\X cm,yshift=\Y cm]
+   \fill (-.6,0) circle (2pt);\fill (.6,0) circle (2pt);
+   \draw[charged] (-.6,0) arc (180:0:.6 and .5);
+   \ifnum\same=1
+    \draw[charged] (-.6,0) arc (-180:0:.6 and .5);
+   \else
+    \draw[charged] (.6,0) arc (0:-180:.6 and .5);
+   \fi
+   \ifnum\lt=1\draw[charged] (-1.5,.8)--(-.6,0);\else\draw[charged] (-.6,0)--(-1.5,.8);\fi
+   \ifnum\lb=1\draw[charged] (-1.5,-.8)--(-.6,0);\else\draw[charged] (-.6,0)--(-1.5,-.8);\fi
+   \ifnum\rt=1\draw[charged] (1.5,.8)--(.6,0);\else\draw[charged] (.6,0)--(1.5,.8);\fi
+   \ifnum\rb=1\draw[charged] (1.5,-.8)--(.6,0);\else\draw[charged] (.6,0)--(1.5,-.8);\fi
+   \node[] at (-1.95,1.10) {$p_{\a}$};
+   \node[] at (-1.95,-1.10) {$p_{\b}$};
+   \node[] at (1.95,1.10) {$p_{\c}$};
+   \node[] at (1.95,-1.10) {$p_{\d}$};
+   \node[] at (0,-1.48) {$\lab$};
+  \end{scope}}
+ \node[] at (4.7,1.85) {$\Phi\Phi\to\Phi\Phi$};
+ \node[] at (4.7,-2.40) {$\Phi\Phi^\dagger\to\Phi\Phi^\dagger$};
+\end{tikzpicture}
+\end{center}
+全反粒子过程由第一行全部箭头反向得到。
+同向的两条内部线可互换，因子为 $1/2$；反向线由箭头区分，因子为 $1$。
+取外出粒子标号 $3$ 与入射 $1$ 电荷相同，各过程的三个系数为
+\[
+ \begin{array}{c|ccc}
+ \text{过程}&C_s&C_t&C_u\\\hline
+ \Phi\Phi\to\Phi\Phi&1/2&1&1\\
+ \Phi^\dagger\Phi^\dagger\to\Phi^\dagger\Phi^\dagger&1/2&1&1\\
+ \Phi\Phi^\dagger\to\Phi\Phi^\dagger&1&1&1/2
+ \end{array}
+\]
+例如同号粒子的 $s$ 道两内部线同向，其余两道反向。定义
+\[
+ I(q^2)=\mu^{2\epsilon}\int\frac{\dd^D\ell}{(2\pi)^D}
+ \frac{1}{(\ell^2-m^2+\ii0)[(\ell+q)^2-m^2+\ii0]}.
+\]
+记 $A=\ell^2-m^2+\ii0$、$B=(\ell+q)^2-m^2+\ii0$。
+用 $1/(AB)=\int_0^1\dd x\,[(1-x)A+xB]^{-2}$ 合并分母，得
+\[
+ (1-x)A+xB=(\ell+xq)^2-\Delta+\ii0,\qquad
+ \Delta=m^2-x(1-x)q^2.
+\]
+令 $k=\ell+xq$，平移的 Jacobian 为 1。先取 $q^2\le0$，使 $\Delta>0$，并在收敛的维数区域作 Wick 转动 $k^0=\ii k_4$，测度给出 $\ii$，分母平方中的负号抵消。以 $k_E^2=k_4^2+\mathbf{k}^2$ 表示欧氏模方，有
+\begin{align*}
+ I(q^2)&=\ii\mu^{2\epsilon}\int_0^1\dd{x}
+ \int\frac{\dd^D k_E}{(2\pi)^D}(k_E^2+\Delta)^{-2}\\
+ &=\frac{\ii\mu^{2\epsilon}}{(4\pi)^{D/2}}
+ \int_0^1\dd{x}\int_0^\infty\dd{\tau}\,\tau^{1-D/2}\ee^{-\tau\Delta}\\
+ &=\frac{\ii\mu^{2\epsilon}}{(4\pi)^{2-\epsilon}}\Gamma(\epsilon)
+ \int_0^1\dd{x}\,\Delta^{-\epsilon}.
+\end{align*}
+第二行利用 Schwinger 参数和 $D$ 维高斯积分 $(\pi/\tau)^{D/2}$，第三行令 $u=\tau\Delta$。
+因 $\Gamma(\epsilon)=1/\epsilon+O(1)$，参数积分在 $\epsilon=0$ 时为 $1$，故
+\[
+ I(q^2)=\frac{\ii}{16\pi^2\epsilon}+O(1).
+\]
+该紫外极点与外动量无关；物理动量由 $\Delta-\ii0$ 的边界值延拓得到。
+因此各过程均有
+\[
+ \ii\mathcal{M}^{(1)}=\lambda^2[C_sI(s)+C_tI(t)+C_uI(u)],\qquad
+ \boxed{\ii\mathcal{M}^{(1)}_{\mathrm{div}}=\frac{5\ii\lambda^2}{32\pi^2\epsilon}.}
+\]
+这由 $-\ii\delta\lambda$ 抵消，其中 $\delta\lambda=5\lambda^2/(32\pi^2\epsilon)$。
+外腿自能插入不属于这里要求的四点 1PI 图。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[40 分]
-标量 QED。
+\begin{question}
+考虑实电荷耦合 $e$ 的标量 QED。复标量 $\Phi$ 的质量满足 $m>0$，自相互作用为 $-\lambda(\Phi^\dagger\Phi)^2/4$，其中 $\lambda\ge0$。
+散射外粒子均在壳，光子取物理横向极化。
 \begin{enumerate}
-  \item 将第一题理论耦合到 Maxwell 场，写出标量 QED 的完整拉格朗日量密度；
+  \item 将上述复标量理论耦合到 Maxwell 场，写出标量 QED 的完整拉格朗日量密度；
   \item 在费曼规范下写出该理论所有费曼规则；
   \item 计算树图过程
   \[
   \Phi(p_1)+\Phi^*(p_2)\to\gamma(k_1)+\gamma(k_2),
   \]
-  写成 $\mathcal M=\mathcal M_{\mu\nu}\epsilon^{\mu,*}(k_1)\epsilon^{\nu,*}(k_2)$，并具体检验 Ward 恒等式。
+  写成 $\mathcal{M}=\mathcal{M}_{\mu\nu}\epsilon^{\mu,*}(k_1)\epsilon^{\nu,*}(k_2)$，并具体检验 Ward 恒等式。
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
@@ -163,66 +147,62 @@
   完整规范不变拉氏量为
   \[
   \boxed{
-  \mathcal L=(D_\mu\Phi)^\dagger D^\mu\Phi
+  \mathcal{L}=(D_\mu\Phi)^\dagger D^\mu\Phi
   -m^2\Phi^\dagger\Phi
-  -\frac\lambda4(\Phi^\dagger\Phi)^2
-  -\frac14F_{\mu\nu}F^{\mu\nu}}.
+  -\frac{\lambda}{4}(\Phi^\dagger\Phi)^2
+  -\frac{1}{4}F_{\mu\nu}F^{\mu\nu}}.
   \]
   为给出费曼规范传播子，可再加入规范固定项
   \[
-  \mathcal L_{\rm gf}=-\frac12(\partial_\mu A^\mu)^2.
-  \]
-  规范变换可取
-  \[
-  \Phi\to\ee^{-\ii e\alpha(x)}\Phi,
-  \qquad A_\mu\to A_\mu+\partial_\mu\alpha.
+  \mathcal{L}_{\mathrm{gf}}=-\frac{1}{2}(\partial_\mu A^\mu)^2.
   \]
 
-  \item 费曼规范中的规则为
-  \[
-  \text{标量：}\quad \frac{\ii}{p^2-m^2+\ii0},
-  \qquad
-  \text{光子：}\quad \frac{-\ii g_{\mu\nu}}{k^2+\ii0},
-  \]
-  \[
-  \Phi\Phi^\dagger A_\mu:\quad \boxed{\ii e(p+p')_\mu},
-  \]
-  \[
-  \Phi\Phi^\dagger A_\mu A_\nu:\quad \boxed{2\ii e^2g_{\mu\nu}},
-  \]
-  \[
-  \Phi^2\Phi^{\dagger2}:\quad \boxed{-\ii\lambda}.
-  \]
-  外部出射光子乘 $\epsilon_\mu^*(k)$；外部标量按通常 LSZ 归一化处理。
-
-  \item 树图共有三幅：两幅标量交换图和一幅 seagull 接触图。下图中实线箭头表示带电标量，虚线表示光子：
+  \item 费曼传播子为
+\[
+ \Phi:\frac{\ii}{p^2-m^2+\ii0},\qquad A_\mu:\frac{-\ii \eta_{\mu\nu}}{k^2+\ii0}.
+\]
+因 $\mathcal{L}_{\mathrm{int}}=\ii eA_\mu(\Phi\partial^\mu\Phi^\dagger-\Phi^\dagger\partial^\mu\Phi)+e^2A^2\Phi^\dagger\Phi-\lambda\Phi^{\dagger2}\Phi^2/4$，
+以 $\ee^{-\ii px}$ 及全入射动量约定，顶点为
+\[
+ \boxed{\begin{aligned}
+ A_\mu\Phi(p)\Phi^\dagger(p') &: \ii e(p'-p)_\mu,\\
+ A_\mu A_\nu\Phi\Phi^\dagger &:2\ii e^2\eta_{\mu\nu},\\
+ \Phi^2\Phi^{\dagger2} &:-\ii\lambda.
+ \end{aligned}}
+\]
+四点电磁顶点的 $2$ 来自两个光子的两种配对，纯标量顶点的 $2!2!$ 抵消 $1/4$。
+截肢外标量取 $1$，入射光子取 $\epsilon_\mu$，出射光子取 $\epsilon_\mu^*$，$k\cdot\epsilon=0$。
+每个顶点保留总动量守恒，每个独立圈积分为 $\int\dd^4\ell/(2\pi)^4$；同线置换按图的对称因子处理。
+规范条件 $\partial\cdot A$ 的变分为 $\Box\alpha$，故规范固定行列式 $\det\Box$ 不依赖场，
+用鬼场表示它时只有自由动能，不产生额外相互作用图。
+  \item 树图共有三幅：两幅标量交换图和一幅接触图。下图中实线箭头表示带电标量，虚线表示光子：
   \begin{center}
   \begin{tikzpicture}[scale=0.86,line cap=round]
     \begin{scope}[xshift=-4.5cm]
       \fill (-0.45,0) circle (2pt); \fill (0.45,0) circle (2pt);
-      \draw[thick,->] (-1.65,-0.8)--(-0.5,-0.05);
-      \draw[thick,->] (1.65,-0.8)--(0.5,-0.05);
+      \draw[thick,->] (-1.65,-0.8) node[below] {$p_1$}--(-0.5,-0.05);
+      \draw[thick,<-] (1.65,-0.8) node[below] {$p_2$}--(0.5,-0.05);
       \draw[thick,->] (-0.45,0)--(0.45,0);
-      \draw[thick,dashed] (-0.45,0)--(-1.55,0.85);
-      \draw[thick,dashed] (0.45,0)--(1.55,0.85);
-      \node[font=\scriptsize] at (0,-1.25) {$t$ 通道};
+      \draw[thick,dashed] (-0.45,0)--(-1.55,0.85) node[above] {$k_1$};
+      \draw[thick,dashed] (0.45,0)--(1.55,0.85) node[above] {$k_2$};
+      \node[] at (0,-1.25) {$t$ channel};
     \end{scope}
     \begin{scope}[xshift=0cm]
       \fill (-0.45,0) circle (2pt); \fill (0.45,0) circle (2pt);
-      \draw[thick,->] (-1.65,-0.8)--(-0.5,-0.05);
-      \draw[thick,->] (1.65,-0.8)--(0.5,-0.05);
+      \draw[thick,->] (-1.65,-0.8) node[below] {$p_1$}--(-0.5,-0.05);
+      \draw[thick,<-] (1.65,-0.8) node[below] {$p_2$}--(0.5,-0.05);
       \draw[thick,->] (-0.45,0)--(0.45,0);
-      \draw[thick,dashed] (-0.45,0)--(1.55,0.85);
-      \draw[thick,dashed] (0.45,0)--(-1.55,0.85);
-      \node[font=\scriptsize] at (0,-1.25) {$u$ 通道};
+      \draw[thick,dashed] (-0.45,0)--(1.55,0.85) node[above] {$k_2$};
+      \draw[thick,dashed] (0.45,0)--(-1.55,0.85) node[above] {$k_1$};
+      \node[] at (0,-1.25) {$u$ channel};
     \end{scope}
     \begin{scope}[xshift=4.5cm]
       \fill (0,0) circle (2.4pt);
-      \draw[thick,->] (-1.55,-0.8)--(-0.08,-0.04);
-      \draw[thick,->] (1.55,-0.8)--(0.08,-0.04);
-      \draw[thick,dashed] (0,0)--(-1.45,0.85);
-      \draw[thick,dashed] (0,0)--(1.45,0.85);
-      \node[font=\scriptsize] at (0,-1.25) {seagull};
+      \draw[thick,->] (-1.55,-0.8) node[below] {$p_1$}--(-0.08,-0.04);
+      \draw[thick,<-] (1.55,-0.8) node[below] {$p_2$}--(0.08,-0.04);
+      \draw[thick,dashed] (0,0)--(-1.45,0.85) node[above] {$k_1$};
+      \draw[thick,dashed] (0,0)--(1.45,0.85) node[above] {$k_2$};
+      \node[] at (0,-1.25) {Contact};
     \end{scope}
   \end{tikzpicture}
   \end{center}
@@ -232,18 +212,21 @@
   \qquad
   D_u=(p_1-k_2)^2-m^2.
   \]
-  则可取
+  例如 $t$ 道沿标量箭头的两顶点因子分别是
+$-\ii e(2p_1-k_1)_\mu$ 和 $+\ii e(2p_2-k_2)_\nu$，
+乘传播子 $\ii/D_t$ 得到 $+\ii e^2(2p_1-k_1)_\mu(2p_2-k_2)_\nu/D_t$。
+交换两个光子得到 $u$ 道，再加四点接触项。因此
   \[
   \boxed{
-  \mathcal M_{\mu\nu}=e^2\left[
-  2g_{\mu\nu}
+  \mathcal{M}_{\mu\nu}=e^2\left[
+  2\eta_{\mu\nu}
   +\frac{(2p_1-k_1)_\mu(2p_2-k_2)_\nu}{D_t}
   +\frac{(2p_2-k_1)_\mu(2p_1-k_2)_\nu}{D_u}
   \right]}.
   \]
   于是
   \[
-  \mathcal M=\mathcal M_{\mu\nu}\epsilon^{\mu,*}(k_1)\epsilon^{\nu,*}(k_2).
+  \mathcal{M}=\mathcal{M}_{\mu\nu}\epsilon^{\mu,*}(k_1)\epsilon^{\nu,*}(k_2).
   \]
   用 $p_i^2=m^2$、$k_i^2=0$ 与 $p_1+p_2=k_1+k_2$，有
   \[
@@ -253,49 +236,53 @@
   因而
   \[
   \begin{aligned}
-  k_1^\mu\mathcal M_{\mu\nu}/e^2
-  &=2k_{1\nu}-(2p_2-k_2)_\nu-(2p_1-k_2)_\nu\\
-  &=2[k_1-(p_1+p_2-k_2)]_\nu=0.
+  k_1^\mu\mathcal{M}_{\mu\nu}
+  &=e^2[2k_1-(2p_2-k_2)-(2p_1-k_2)]_\nu\\
+  &=2e^2[k_1-(p_1+p_2-k_2)]_\nu=0.
   \end{aligned}
   \]
-  同理 $k_2^\nu\mathcal M_{\mu\nu}=0$。故
+  对第二条光子线，$k_2\cdot(2p_2-k_2)=-D_t$、
+  $k_2\cdot(2p_1-k_2)=-D_u$，所以
   \[
-  \boxed{k_1^\mu\mathcal M_{\mu\nu}=0,
-  \qquad k_2^\nu\mathcal M_{\mu\nu}=0},
+  k_2^\nu\mathcal{M}_{\mu\nu}
+  =e^2[2k_2-(2p_1-k_1)-(2p_2-k_1)]_\mu=0.
   \]
-  即树图振幅满足 Ward 恒等式；seagull 图正是保证上述相消所必需的项。
+  两个收缩均为零；接触图的 $2\eta_{\mu\nu}$ 项是该相消所必需的。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[20 分]
+\begin{question}
 考虑模型
 \[
-\mathcal L=\frac12(\partial_\mu\sigma)^2
-+\ii\sum_{j=1}^{N_f}\bar\psi_j\not{\partial}\psi_j
+\mathcal{L}=\frac{1}{2}(\partial_\mu\sigma)^2
++\ii\sum_{j=1}^{N_f}\bar\psi_j\slashed{\partial}\psi_j
 -\sum_{j=1}^{N_f}g_1\sigma\bar\psi_j\psi_j
--\frac1{4!}g_2\sigma^4,
+-\frac{1}{4!}g_2\sigma^4,
 \]
-其中 $\sigma$ 为实标量场，$\psi_j$($j=1,\ldots,N_f$)为 $N_f$ 个狄拉克场。采用维数正规化 $D=4-2\epsilon$ 和 MS 方案。
+其中 $\sigma$ 为无质量实标量场，$\psi_j$（$j=1,\ldots,N_f$）为 $N_f$ 个无质量狄拉克场，
+$\bar\psi_j=\psi_j^\dagger\gamma^0$、$\slashed{\partial}=\gamma^\mu\partial_\mu$，耦合为实数，减法尺度 $\mu>0$。采用维数正规化 $D=4-2\epsilon$ 和 MS 方案，提取紫外极点时取非例外的类空外动量。物理四维中的 $\gamma^\mu$ 为满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$ 的四阶矩阵；维数延拓保持 $\Tr I_4=4$。前面各问先按正整数 $N_f$ 计算，最后一问再对圈图系数作形式延拓。
 \begin{enumerate}
   \item 定义重整化场 $\sigma=\sqrt{Z_\sigma}\sigma_r$、$\psi_j=\sqrt{Z_\psi}\psi_{r,j}$ 和重整化耦合
   \[
   g_1=\mu^\epsilon Z_1g_{r,1},\qquad
   g_2=\mu^{2\epsilon}Z_2g_{r,2}.
   \]
-  写出重整化微扰论下的拉格朗日密度及所有费曼规则(含抵消项)；
+  乘法形式用于 $g_{r,2}\ne0$；在 $g_{r,2}=0$ 处使用
+  $g_2=\mu^{2\epsilon}(g_{r,2}+\delta g_2)$ 的加性形式。
+  写出重整化微扰论下的拉格朗日密度及所有费曼规则（含抵消项）；
   \item 计算单圈场重整化常数；
-  \item 计算 $g_{r,1}^2$ 和 $g_{r,2}$ 的单圈 beta 函数；
-  \item 利用 $4-2\epsilon$ 展开，取 $N_f=1/4$，尽可能找出 $g_{r,2}>0$ 的 beta 函数零点并判断红外稳定性，在 $g_{r,1}^2-g_{r,2}$ 平面画出 RG 流。
+  \item 计算 $g_{r,1}^2$ 和 $g_{r,2}$ 的单圈 $\beta$ 函数；
+  \item 利用一圈 $4-2\epsilon$ 展开，取 $0<\epsilon\ll1$ 并将 $N_f$ 形式延拓至 $1/4$，求出 $g_{r,1}^2\ge0,g_{r,2}>0$ 的全部 $\beta$ 函数零点并判断耦合方向的红外稳定性，在 $g_{r,1}^2-g_{r,2}$ 平面画出重整化群流。
 \end{enumerate}
 \begin{solution}
-下文把 $g_{r,1},g_{r,2}$ 简记为 $g_1,g_2$。
+下文把 $g_{r,1},g_{r,2}$ 简记为 $g_1,g_2$，裸耦合另记为 $g_{1,0},g_{2,0}$；用 $Z_2g_2=g_2+\delta g_2$ 理解包含 $g_2=0$ 的加性重整化。
 \begin{enumerate}
   \item 代入场与耦合重整化后
   \[
   \begin{aligned}
-  \mathcal L={}&\frac12Z_\sigma(\partial\sigma_r)^2
-  +\ii Z_\psi\sum_{j=1}^{N_f}\bar\psi_{r,j}\not{\partial}\psi_{r,j}\\
+  \mathcal{L}={}&\frac{1}{2}Z_\sigma(\partial\sigma_r)^2
+  +\ii Z_\psi\sum_{j=1}^{N_f}\bar\psi_{r,j}\slashed{\partial}\psi_{r,j}\\
   &-\mu^\epsilon Z_1Z_\psi Z_\sigma^{1/2}g_1
   \sigma_r\sum_j\bar\psi_{r,j}\psi_{r,j}
   -\frac{\mu^{2\epsilon}}{4!}Z_2Z_\sigma^2g_2\sigma_r^4.
@@ -305,49 +292,100 @@
   \[
   \sigma:\quad \frac{\ii}{p^2+\ii0},
   \qquad
-  \psi:\quad \frac{\ii\not p}{p^2+\ii0},
+  \psi:\quad \frac{\ii\slashed{p}}{p^2+\ii0},
   \]
   \[
   \sigma\bar\psi\psi:\quad -\ii\mu^\epsilon g_1,
   \qquad
   \sigma^4:\quad -\ii\mu^{2\epsilon}g_2.
   \]
-  对应抵消项规则为
+  保留到单圈阶，抵消项规则为
   \[
   \sigma\text{ 二点}:\quad \ii\delta Z_\sigma p^2,
   \qquad
-  \psi\text{ 二点}:\quad \ii\delta Z_\psi\not p,
+  \psi\text{ 二点}:\quad \ii\delta Z_\psi\slashed{p},
   \]
   \[
   \sigma\bar\psi\psi:\quad
   -\ii\mu^\epsilon g_1
-  \left(\delta Z_1+\delta Z_\psi+\frac12\delta Z_\sigma\right),
+  \left(\delta Z_1+\delta Z_\psi+\frac{1}{2}\delta Z_\sigma\right),
   \]
   \[
   \sigma^4:\quad
-  -\ii\mu^{2\epsilon}g_2
-  \left(\delta Z_2+2\delta Z_\sigma\right).
+  -\ii\mu^{2\epsilon}\left(\delta g_2+2g_2\delta Z_\sigma\right).
   \]
 
-  \item 费米子自能的一圈图含一条 $\sigma$ 与一条费米子传播线；标量自能的一圈图为闭合费米子环。只取 $p^2$ 或 $\not p$ 的 UV 极点，得到
-  \[
-  \boxed{Z_\psi=1-\frac{g_1^2}{32\pi^2\epsilon}+\mathcal O(g^4)},
-  \]
-  \[
-  \boxed{Z_\sigma=1-\frac{N_f g_1^2}{8\pi^2\epsilon}+\mathcal O(g^4)}.
-  \]
-  第二式中的 $4N_f$ 来自四分量 Dirac 自旋迹。$\sigma^4$ tadpole 在无质量维数正规化中为无标度积分，不产生一圈波函数重整化。
+  费米线和 Yukawa 顶点均带味指标 $\delta_{ij}$。外入/出费米子取 $u,\bar u$，反费米子取 $\bar v,v$，外标量取 $1$；每个顶点保留动量守恒，每个独立圈按 $\int\dd^Dk/(2\pi)^D$ 积分，闭合费米环另乘 $-1$。
 
-  为后续 beta 函数，MS 下还可写出完整耦合重整化的单极点：
-  \[
-  Z_1=1+\frac{(2N_f+3)g_1^2}{32\pi^2\epsilon}+\mathcal O(g^4),
-  \]
-  以及更适合在 $g_2\to0$ 时使用的加性形式
-  \[
-  g_{2,0}=\mu^{2\epsilon}\left[g_2+\frac{3g_2^2+8N_fg_1^2g_2-48N_fg_1^4}{32\pi^2\epsilon}\right].
-  \]
-
-  \item 由裸耦合对 $\mu$ 不变，得到
+  \item 取 $p^2<0$ 分开紫外与红外问题。记 $\int_k=\mu^{2\epsilon}\int\dd^Dk/(2\pi)^D$，下文省略的传播子分母均带 $+\ii 0$，并定义
+\[
+ B(p)=\mu^{2\epsilon}\int\frac{\dd^Dk}{(2\pi)^D}\frac{1}{k^2(k+p)^2},
+ \qquad B(p)\big|_{\mathrm{UV}}=\frac{\ii}{16\pi^2\epsilon}.
+\]
+这里的极点可由 Feynman 参数逐步求出：
+\[
+B(p)=\frac{\ii\mu^{2\epsilon}\Gamma(\epsilon)}{(4\pi)^{2-\epsilon}}
+\int_0^1\dd x\,[-x(1-x)p^2-\ii0]^{-\epsilon}.
+\]
+因 $p^2<0$，积分内没有额外红外极点；$\Gamma(\epsilon)=1/\epsilon+O(1)$，
+而参数积分在 $\epsilon=0$ 时为 $1$，故得到所列紫外极点。
+对 $\int_k k^\mu/[k^2(p-k)^2]$ 作 $k\mapsto p-k$，两式相加得
+$2\int_k k^\mu/[k^2(p-k)^2]=p^\mu B(p)$。
+因此费米子二点图的极点为
+\[
+ \Gamma^{(2)}_{\psi,\mathrm{loop}}=g_1^2\int_k\frac{\slashed{p}-\slashed{k}}{k^2(p-k)^2}
+ \Big|_{\mathrm{UV}}=\frac{\ii g_1^2}{32\pi^2\epsilon}\slashed{p}.
+\]
+标量二点图包含闭合费米子环的负号及味数 $N_f$。
+由 $\Tr[\slashed{k}(\slashed{k}+\slashed{p})]=4k\cdot(k+p)$，二点图为
+\[
+ \Gamma^{(2)}_{\sigma,\mathrm{loop}}=-4N_fg_1^2\int_k
+ \frac{k\cdot(k+p)}{k^2(k+p)^2}.
+\]
+用 $2k\cdot(k+p)=k^2+(k+p)^2-p^2$，前两项无标度，故极点为
+$2N_fg_1^2p^2B(p)=\ii N_fg_1^2p^2/(8\pi^2\epsilon)$。
+与第 (a) 问的二点反项相消，得到
+\[
+ \boxed{Z_\psi=1-\frac{g_1^2}{32\pi^2\epsilon},\qquad
+ Z_\sigma=1-\frac{N_fg_1^2}{8\pi^2\epsilon}}
+\]
+（均只列一圈项）。$\sigma^4$ 的蝌蚪图不依赖外动量，不贡献波函数重整化。
+  \item 取入、出费米子动量 $p,p'$，Yukawa 三点图的自旋矩阵积分为
+\[
+\Gamma^{(3)}_{\mathrm{loop}}
+=g_1^3\int_k\frac{(\slashed{p}'-\slashed{k})(\slashed{p}-\slashed{k})}{k^2(p'-k)^2(p-k)^2}.
+\]
+三个顶点与三条内部传播子相乘给 $(-\ii)^3\ii^3=1$；费米子线连接外腿，没有闭合费米子环的额外负号。
+在大 $k$ 区域，分子首项为 $\slashed{k}\slashed{k}=k^2I$；含外动量的余项至少多一个逆幂，紫外收敛。
+为只提取这个对数极点而不人为引入红外发散，可用辅助质量 $M>0$ 计算
+\[
+\int_k\frac{k^2}{(k^2-M^2+\ii0)^3}\Big|_{\mathrm{UV}}
+=\int_k\frac{1}{(k^2-M^2+\ii0)^2}\Big|_{\mathrm{UV}}
+=\frac{\ii}{16\pi^2\epsilon}.
+\]
+第一步的差为 $M^2\int_k(k^2-M^2+\ii0)^{-3}$，是紫外有限的。
+所以三点图极点为 $\ii g_1^3/(16\pi^2\epsilon)$，从而
+\[
+ \delta Z_1+\delta Z_\psi+\frac{1}{2}\delta Z_\sigma=\frac{g_1^2}{16\pi^2\epsilon},
+ \qquad \delta Z_1=\frac{(2N_f+3)g_1^2}{32\pi^2\epsilon}.
+\]
+四标量顶点可将四条有标号外线分成 $12|34$、$13|24$、$14|23$ 三种配对。
+每个标量泡图的两条相同内部线可互换，故各有 $1/2$，总极点为
+$3g_2^2 B/2=3\ii g_2^2/(32\pi^2\epsilon)$。
+费米盒图沿箭头固定第一条外线后，其余三条有 $3!=6$ 种次序；
+高动量分子迹为 $\Tr(\slashed{k})^4=4(k^2)^2$，分母首项为 $(k^2)^4$。
+加上闭环负号和 $N_f$ 个味的求和，每个图极点为
+$-4\ii N_fg_1^4/(16\pi^2\epsilon)$，六图共
+$-24\ii N_fg_1^4/(16\pi^2\epsilon)$。
+因此
+\[
+ g_2(\delta Z_2+2\delta Z_\sigma)=\frac{3g_2^2-48N_fg_1^4}{32\pi^2\epsilon},
+\]
+\[
+ g_{2,0}=\mu^{2\epsilon}\left[g_2+
+ \frac{3g_2^2+8N_fg_1^2g_2-48N_fg_1^4}{32\pi^2\epsilon}\right].
+\]
+这是加性写法，在 $g_2=0$ 时也成立。由裸耦合对 $\mu$ 不变，得到
   \[
   \boxed{
   \beta_{g_1^2}\equiv\mu\frac{\dd{g_1^2}}{\dd\mu}
@@ -360,510 +398,60 @@
   =-2\epsilon g_2
   +\frac{3g_2^2+8N_fg_1^2g_2-48N_fg_1^4}{16\pi^2}}.
   \]
-  当把维数写成常见的 $d=4-\varepsilon$ 时，只需令 $\varepsilon=2\epsilon$，即得到标准 chiral-Ising Gross--Neveu--Yukawa 的一圈流方程。
 
-  \item 取
-  \[
-  x=g_1^2,\qquad y=g_2,\qquad N_f=\frac14.
-  \]
-  则
-  \[
-  \beta_x=-2\epsilon x+\frac{7}{16\pi^2}x^2,
-  \]
-  \[
-  \beta_y=-2\epsilon y+\frac{3y^2+2xy-12x^2}{16\pi^2}.
-  \]
-  第一式给
-  \[
-  x=0\quad\text{或}\quad x=\frac{32\pi^2}{7}\epsilon.
-  \]
-  当 $x=0$ 时，$\beta_y=0$ 给出
-  \[
-  (x,y)=(0,0),\qquad
-  \boxed{P_{\rm WF}=\left(0,\frac{32\pi^2}{3}\epsilon\right)}.
-  \]
-  当 $x=32\pi^2\epsilon/7$ 时，令 $y=c\pi^2\epsilon$，得到
-  \[
-  147c^2-1120c-12288=0,
-  \]
-  即
-  \[
-  c=\frac{96}{7}\quad\text{或}\quad c=-\frac{128}{21}.
-  \]
-  因此 $y>0$ 的相互作用零点为
-  \[
-  \boxed{P_{\rm GNY}=\left(
-  \frac{32\pi^2}{7}\epsilon,
-  \frac{96\pi^2}{7}\epsilon\right)}.
-  \]
-  另一个 Yukawa 零点具有 $y<0$，四次势不稳定，按题目要求舍去。
 
-  真正的红外稳定性还要检查稳定矩阵 $J_{ij}=\partial\beta_i/\partial g_j$。在 $P_{\rm GNY}$，
+  两式的来历分别是：对 $g_{1,0}=\mu^\epsilon Z_1g_1$ 取 $\mu\frac{\dd}{\dd\mu}$ 得
   \[
-  J=\epsilon\begin{pmatrix}
-  2&0\\[-1mm]
-  -36/7&26/7
-  \end{pmatrix},
+  0=\epsilon+\frac{\mu\,\dd{\left(Z_1g_1\right)}/\dd{\mu}}{Z_1g_1}
+  \;\Longrightarrow\;
+  \beta_{g_1}=-\epsilon g_1-g_1\beta_{g_1}\,\partial_{g_1}\ln Z_1 ,
   \]
-  本征值为
-  \[
-  \boxed{2\epsilon,\quad \frac{26}{7}\epsilon>0}.
-  \]
-  因为红外对应 $\ln\mu\to-\infty$，正本征值意味着扰动衰减，所以 $P_{\rm GNY}$ 是完全 IR 吸引的固定点。$P_{\rm WF}$ 虽满足 $y>0$，但沿 Yukawa 方向有
-  \[
-  \left.\frac{\partial\beta_x}{\partial x}\right|_{P_{\rm WF}}=-2\epsilon<0,
-  \]
-  因此它只是鞍点，Yukawa 耦合是其红外相关方向。
+  右端第二项为 $O(g_1^3)$，把树级的 $\beta_{g_1}\simeq-\epsilon g_1$ 代入即得
+  $\beta_{g_1}=-\epsilon g_1+(2N_f+3)g_1^3/(16\pi^2)$，乘 $2g_1$ 即框中的 $\beta_{g_1^2}$。
+  对第二个裸耦合，记 $x=g_1^2$、$y=g_2$，
+$F(x,y)=3y^2+8N_fxy-48N_fx^2$。在单圈精度内，
+\[
+0=2\epsilon y+\frac{F}{16\pi^2}+\beta_y
++\frac{\partial_xF\,\beta_x+\partial_yF\,\beta_y}{32\pi^2\epsilon}.
+\]
+最后一项只需代入树级 $\beta_x=-2\epsilon x$、$\beta_y=-2\epsilon y$。
+因为 $F$ 是二次齐次多项式，$x\partial_xF+y\partial_yF=2F$，
+上式化成 $0=2\epsilon y+\beta_y-F/(16\pi^2)$，即框中的第二式；
+这样也保留了 $y=0$ 时由 $x^2$ 生成的四标量相互作用。
+  \item 取 $N_f=1/4$，记 $x=g_1^2$、$y=g_2$。在质量已调到临界面的耦合平面上，
+\[
+ \beta_x=-2\epsilon x+\frac{7x^2}{16\pi^2},\qquad
+ \beta_y=-2\epsilon y+\frac{3y^2+2xy-12x^2}{16\pi^2}.
+\]
+由 $\beta_x=0$，$x=0$ 或 $32\pi^2\epsilon/7$。
+第一支给 $y=0,32\pi^2\epsilon/3$；第二支令 $y=c\pi^2\epsilon$，得到
+$147c^2-1120c-12288=0$，解为 $c=96/7,-128/21$。
+故满足 $x\ge0,y>0$ 的零点恰为
+\[
+ P_{\mathrm{WF}}=\left(0,\frac{32\pi^2\epsilon}{3}\right),\qquad
+ P_{\mathrm{GNY}}=\left(\frac{32\pi^2\epsilon}{7},\frac{96\pi^2\epsilon}{7}\right).
+\]
+原点是边界上的 Gaussian 固定点；负 $y$ 根不满足题设范围。
 
-  \begin{center}
-  \begin{tikzpicture}[>=stealth,x=1cm,y=1cm,scale=1.18]
-    % Coordinates: X=x/(pi^2 epsilon), Y=y/(pi^2 epsilon).
-    \draw[->,thick] (0,0)--(7.15,0) node[right,font=\small] {$x/(\pi^2\epsilon)$};
-    \draw[->,thick] (0,0)--(0,7.05) node[above,font=\small] {$y/(\pi^2\epsilon)$};
-    \foreach \X in {1,2,3,4,5,6}{
-      \draw (1.15*\X,0.07)--(1.15*\X,-0.07) node[below,font=\small] {\X};
-    }
-    \foreach \Y in {4,8,12,16}{
-      \draw (0.07,0.42*\Y)--(-0.07,0.42*\Y) node[left,font=\small] {\Y};
-    }
-  \draw[->,thick] (0.690,0.630) -- ++(0.100,0.262);
-  \draw[->,thick] (0.690,1.806) -- ++(0.056,0.274);
-  \draw[->,thick] (0.690,2.982) -- ++(0.063,0.273);
-  \draw[->,thick] (0.690,4.158) -- ++(0.207,0.189);
-  \draw[->,thick] (0.690,5.334) -- ++(0.052,-0.275);
-  \draw[->,thick] (0.690,6.384) -- ++(0.021,-0.279);
-  \draw[->,thick] (1.955,0.630) -- ++(0.122,0.252);
-  \draw[->,thick] (1.955,1.806) -- ++(0.089,0.266);
-  \draw[->,thick] (1.955,2.982) -- ++(0.103,0.260);
-  \draw[->,thick] (1.955,4.158) -- ++(0.230,0.160);
-  \draw[->,thick] (1.955,5.334) -- ++(0.103,-0.260);
-  \draw[->,thick] (1.955,6.384) -- ++(0.042,-0.277);
-  \draw[->,thick] (3.220,0.630) -- ++(0.074,0.270);
-  \draw[->,thick] (3.220,1.806) -- ++(0.062,0.273);
-  \draw[->,thick] (3.220,2.982) -- ++(0.072,0.271);
-  \draw[->,thick] (3.220,4.158) -- ++(0.138,0.244);
-  \draw[->,thick] (3.220,5.334) -- ++(0.150,-0.236);
-  \draw[->,thick] (3.220,6.384) -- ++(0.048,-0.276);
-  \draw[->,thick] (4.485,0.630) -- ++(0.024,0.279);
-  \draw[->,thick] (4.485,1.806) -- ++(0.022,0.279);
-  \draw[->,thick] (4.485,2.982) -- ++(0.025,0.279);
-  \draw[->,thick] (4.485,4.158) -- ++(0.040,0.277);
-  \draw[->,thick] (4.485,5.334) -- ++(0.266,0.087);
-  \draw[->,thick] (4.485,6.384) -- ++(0.036,-0.278);
-  \draw[->,thick] (5.750,0.630) -- ++(-0.013,0.280);
-  \draw[->,thick] (5.750,1.806) -- ++(-0.012,0.280);
-  \draw[->,thick] (5.750,2.982) -- ++(-0.014,0.280);
-  \draw[->,thick] (5.750,4.158) -- ++(-0.019,0.279);
-  \draw[->,thick] (5.750,5.334) -- ++(-0.043,0.277);
-  \draw[->,thick] (5.750,6.384) -- ++(-0.069,-0.271);
-  \draw[->,thick] (6.670,0.630) -- ++(-0.032,0.278);
-  \draw[->,thick] (6.670,1.806) -- ++(-0.032,0.278);
-  \draw[->,thick] (6.670,2.982) -- ++(-0.035,0.278);
-  \draw[->,thick] (6.670,4.158) -- ++(-0.044,0.276);
-  \draw[->,thick] (6.670,5.334) -- ++(-0.075,0.270);
-  \draw[->,thick] (6.670,6.384) -- ++(-0.259,0.107);
-    \fill (0,0) circle (2.0pt);
-    \node[below right=2pt,font=\small] at (0,0) {$G$};
-    \fill (0,{0.42*32/3}) circle (2.3pt);
-    \node[left=4pt,font=\small,fill=white,inner sep=1pt] at (0,{0.42*32/3}) {$P_{\rm WF}$};
-    \fill ({1.15*32/7},{0.42*96/7}) circle (2.3pt);
-    \node[above right=3pt,font=\small,fill=white,inner sep=1pt] at ({1.15*32/7},{0.42*96/7}) {$P_{\rm GNY}$};
-    \node[font=\small,align=center] at (4.9,0.65) {箭头指向低能\\($\mu\downarrow$)};
-  \end{tikzpicture}
-  \par\smallskip
-  {\small $N_f=1/4$ 时的红外 RG 流。固定点标签与流线分离，便于辨认。}
-  \end{center}
+线性化写为 $\mu\dd\delta\mathbf{g}/\dd\mu=J\delta\mathbf{g}$，
+$J_{ij}=\partial\beta_i/\partial g_j$。在两个零点，
+\[
+ J_{\mathrm{WF}}=\epsilon\begin{pmatrix}-2&0\\4/3&2\end{pmatrix},\qquad
+ J_{\mathrm{GNY}}=\epsilon\begin{pmatrix}2&0\\-36/7&26/7\end{pmatrix}.
+\]
+红外对应 $\mu\to0^+$，因此正本征值使扰动衰减。
+$P_{\mathrm{WF}}$ 的本征值为 $-2\epsilon,2\epsilon$，是鞍点；
+$P_{\mathrm{GNY}}$ 的本征值为 $2\epsilon,26\epsilon/7$，在两个耦合方向均红外吸引。
+
+为画流线，定义 $X=x/(\pi^2\epsilon)$、$Y=y/(\pi^2\epsilon)$，
+$\tau=-\epsilon\ln(\mu/\mu_0)$，其中 $\mu_0>0$ 为参考能标。
+沿红外方向增加 $\tau$ 时，
+\[
+ \frac{\dd X}{\dd\tau}=2X-\frac{7}{16}X^2,\qquad
+ \frac{\dd Y}{\dd\tau}=2Y-\frac{3Y^2+2XY-12X^2}{16}.
+\]
+\pyfig[0.80\linewidth]{figures/量子场论-zhx-25秋-期末-fig01.pdf}{由上述一圈方程计算的红外流。蓝线为数值积分轨道，虚线为两个分量各自为零的曲线；$G=(0,0)$，其余固定点坐标见正文。}
+
 \end{enumerate}
 \end{solution}
 \end{question}
-
-\clearpage
-\begin{center}
-{\Large\bfseries 原卷附：2025 PKU QFT-1 Cheat Sheet}
-\end{center}
-\footnotesize
-\begin{multicols}{2}
-\textbf{Free real scalar field}
-
-\[
-\mathcal L=\frac12\partial_\mu\phi\partial^\mu\phi-\frac12m^2\phi^2.
-\]
-\[
-\phi(x)=\int\frac{\dd[3]{p}}{(2\pi)^3\,2E_{\mathbf p}}
-\left(a_{\mathbf p}\ee^{-\ii p\cdot x}+a_{\mathbf p}^\dagger\ee^{\ii p\cdot x}\right).
-\]
-\[
-[a_{\mathbf p},a_{\mathbf p'}^\dagger]=(2\pi)^3 2E_{\mathbf p}\delta^{(3)}(\mathbf p-\mathbf p').
-\]
-\[
-a_{\mathbf p}|0\rangle=0,
-\qquad |\mathbf p\rangle=a_{\mathbf p}^\dagger|0\rangle.
-\]
-若无穷小变换 $\phi\to\phi+\epsilon\delta\phi$ 使
-$\mathcal L\to\mathcal L+\epsilon\partial_\mu F^\mu$，则
-\[
-j^\mu=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}\delta\phi-F^\mu.
-\]
-平移对称给出
-\[
-T^{\mu\nu}=\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)}\partial^\nu\phi-g^{\mu\nu}\mathcal L,
-\qquad
-P^\mu=\int\dd[3]{x}\,T^{0\mu}=(H,\mathbf P).
-\]
-\[
-H=\int\frac{\dd[3]{p}}{(2\pi)^3\,2E_{\mathbf p}}
-E_{\mathbf p}a_{\mathbf p}^\dagger a_{\mathbf p},
-\quad
-\mathbf P=\int\frac{\dd[3]{p}}{(2\pi)^3\,2E_{\mathbf p}}
-\mathbf p\,a_{\mathbf p}^\dagger a_{\mathbf p}.
-\]
-\[
-[P^\mu,\phi(x)]=-\ii\partial^\mu\phi(x),
-\qquad \phi(x)=\ee^{\ii P\cdot x}\phi(0)\ee^{-\ii P\cdot x}.
-\]
-Lorentz 流与荷：
-\[
-\mathcal J^{\mu,\rho\sigma}=x^\rho T^{\mu\sigma}-x^\sigma T^{\mu\rho},
-\qquad
-J^{\rho\sigma}=\int\dd[3]{x}\,\mathcal J^{0,\rho\sigma}.
-\]
-\[
-\langle0|T\phi(x)\phi(y)|0\rangle
-=\int\frac{\dd[4]{p}}{(2\pi)^4}\frac{\ii\ee^{-\ii p\cdot(x-y)}}{p^2-m^2+\ii\epsilon}.
-\]
-Wick 定理示例：四场时间序乘积等于正常序项加所有单收缩与双收缩项。
-
-\columnbreak
-\textbf{Free Dirac field}
-
-\[
-\{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}I.
-\]
-Weyl 基：
-\[
-\gamma^\mu=\begin{pmatrix}0&\sigma^\mu\\\bar\sigma^\mu&0\end{pmatrix},
-\quad
-\sigma^\mu=(I,\boldsymbol\sigma),
-\quad
-\bar\sigma^\mu=(I,-\boldsymbol\sigma).
-\]
-\[
-\mathcal L=\bar\psi(\ii\not\partial-m)\psi,
-\qquad \bar\psi=\psi^\dagger\gamma^0.
-\]
-\[
-(\ii\not\partial-m)\psi=0,
-\qquad
-\bar\psi(\ii\overleftarrow{\not\partial}+m)=0.
-\]
-\[
-\psi(x)=\int\frac{\dd[3]{p}}{(2\pi)^3\,2E_{\mathbf p}}
-\sum_s\left(a_{\mathbf p}^s u^s(p)\ee^{-\ii p\cdot x}
-+b_{\mathbf p}^{s\dagger}v^s(p)\ee^{\ii p\cdot x}\right).
-\]
-\[
-\{a_{\mathbf p}^r,a_{\mathbf q}^{s\dagger}\}
-=\{b_{\mathbf p}^r,b_{\mathbf q}^{s\dagger}\}
-=(2\pi)^3\delta^{rs}2E_{\mathbf p}\delta^{(3)}(\mathbf p-\mathbf q).
-\]
-\[
-a_{\mathbf p}^s|0\rangle=b_{\mathbf p}^s|0\rangle=0,
-\quad
-|p,a,s\rangle=a_{\mathbf p}^{s\dagger}|0\rangle,
-\quad
-|p,b,s\rangle=b_{\mathbf p}^{s\dagger}|0\rangle.
-\]
-\[
-\sum_su^s(p)\bar u^s(p)=\not p+m,
-\qquad
-\sum_sv^s(p)\bar v^s(p)=\not p-m.
-\]
-\[
-\bar u^s(p)u^r(p)=2m\delta^{sr},
-\qquad
-\bar v^s(p)v^r(p)=-2m\delta^{sr}.
-\]
-\[
-u^{s\dagger}(p)u^r(p)=v^{s\dagger}(p)v^r(p)=2E_p\delta^{sr}.
-\]
-\[
-T^{\mu\nu}=\ii\bar\psi\gamma^\mu\partial^\nu\psi-g^{\mu\nu}\mathcal L.
-\]
-\[
-H=\int\frac{\dd[3]{p}}{(2\pi)^3\,2E_p}E_p
-\sum_s(a_{\mathbf p}^{s\dagger}a_{\mathbf p}^s+b_{\mathbf p}^{s\dagger}b_{\mathbf p}^s).
-\]
-\[
-J^{\mu,\alpha\beta}=x^\alpha T^{\mu\beta}-x^\beta T^{\mu\alpha}
-+\bar\psi\gamma^\mu\Sigma^{\alpha\beta}\psi,
-\qquad
-\Sigma^{\mu\nu}=\frac\ii4[\gamma^\mu,\gamma^\nu].
-\]
-\[
-j^\mu=\bar\psi\gamma^\mu\psi,
-\qquad Q=\int\dd[3]{x}\,j^0,
-\]
-\[
-Q=\int\frac{\dd[3]{p}}{(2\pi)^3\,2E_p}\sum_s
-\left(a_{\mathbf p}^{s\dagger}a_{\mathbf p}^s
--b_{\mathbf p}^{s\dagger}b_{\mathbf p}^s\right).
-\]
-\[
-\partial_\mu T^{\mu\nu}=0,\qquad
-\partial_\mu J^{\mu,\alpha\beta}=0,\qquad
-\partial_\mu j^\mu=0.
-\]
-\[
-S_F(x-y)=\int\frac{\dd[4]{p}}{(2\pi)^4}
-\frac{\ii(\not p+m)}{p^2-m^2+\ii\epsilon}\ee^{-\ii p\cdot(x-y)}.
-\]
-
-\columnbreak
-\textbf{Free $U(1)$ gauge field, Feynman gauge}
-
-\[
-\mathcal L=-\frac14F_{\mu\nu}F^{\mu\nu}-\frac12(\partial_\mu A^\mu)^2,
-\quad
-F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu.
-\]
-\[
-\partial_\mu F^{\mu\nu}+\partial^\nu(\partial\cdot A)=0.
-\]
-\[
-A^\mu(x)=\int\frac{\dd[3]{p}}{(2\pi)^3\,2E_p}
-\sum_{\lambda=0}^3\epsilon_\lambda^\mu(p)
-\left(a_{\mathbf p}^\lambda\ee^{-\ii p\cdot x}+a_{\mathbf p}^{\lambda\dagger}\ee^{\ii p\cdot x}\right).
-\]
-\[
-[a_{\mathbf p}^\lambda,a_{\mathbf q}^{\sigma\dagger}]
-=-(2\pi)^3 2E_p\delta^{(3)}(\mathbf p-\mathbf q)g^{\lambda\sigma}.
-\]
-\[
-\sum_{\lambda=0}^3\epsilon_\lambda^\mu(p)\epsilon_\lambda^{\nu*}(p)=-g^{\mu\nu}.
-\]
-\[
-D_{\mu\nu}(p)=\frac{-\ii g_{\mu\nu}}{p^2+\ii\epsilon}.
-\]
-\[
-\langle0|T A_\mu(x)A_\nu(y)|0\rangle
-=\int\frac{\dd[4]{p}}{(2\pi)^4}D_{\mu\nu}(p)\ee^{-\ii p\cdot(x-y)}.
-\]
-\end{multicols}
-
-\begin{multicols}{2}
-\textbf{Discrete symmetry}
-
-Parity $P:(t,\mathbf x)\mapsto(t,-\mathbf x)$：
-\[
-\phi(t,\mathbf x)\to\phi(t,-\mathbf x)\quad\text{(scalar)},
-\]
-\[
-\phi(t,\mathbf x)\to-\phi(t,-\mathbf x)\quad\text{(pseudoscalar)},
-\]
-\[
-\psi(x)\to\eta_P\gamma^0\psi(Px),\qquad
-A^\mu\to(A^0,-\mathbf A)(Px).
-\]
-Time reversal $T:(t,\mathbf x)\mapsto(-t,\mathbf x)$：
-\[
-\phi(t,\mathbf x)\to\phi(-t,\mathbf x),
-\qquad
-A^\mu\to(A^0,-\mathbf A)(Tx),
-\]
-并对自旋场使用相应反幺正变换。
-
-Charge conjugation：
-\[
-\phi(x)\to\phi^\dagger(x),
-\qquad
-\psi(x)\to-\ii\gamma^2\psi^*(x),
-\qquad
-A^\mu\to-A^\mu.
-\]
-
-\textbf{Interacting real scalar field}
-
-\[
-\mathcal L=\frac12(\partial\phi_0)^2-\frac12m_0^2\phi_0^2-\frac{\lambda_0}{4!}\phi_0^4.
-\]
-\[
-\phi_0=\sqrt{Z_\phi}\phi,
-\qquad m_0^2=Z_m m^2,
-\qquad \lambda_0=Z_\lambda\lambda\mu^{2\epsilon}.
-\]
-\[
-\begin{aligned}
-\mathcal L={}&\frac12(\partial\phi)^2-\frac12m^2\phi^2-\frac{\lambda\mu^{2\epsilon}}{4!}\phi^4\\
-&+\frac12\delta_Z(\partial\phi)^2-\frac12\delta_m m^2\phi^2
--\delta_\lambda\frac{\lambda\mu^{2\epsilon}}{4!}\phi^4.
-\end{aligned}
-\]
-反项规则：外线标量 $1$；$\phi^4$ 顶点 $-\ii\lambda\mu^{2\epsilon}$；自能反项 $\ii(\delta_Zp^2-\delta_m m^2)$；顶点反项 $-\ii\delta_\lambda\lambda\mu^{2\epsilon}$。
-
-\columnbreak
-\textbf{Quantum Electrodynamics}
-
-忽略规范固定项时的裸拉氏量：
-\[
-\mathcal L=-\frac14(F_{0,\mu\nu})^2+\bar\psi_0(\ii\not\partial-m_0)\psi_0
--e_0\bar\psi_0\not A_0\psi_0.
-\]
-\[
-\psi_0=\sqrt{Z_2}\psi,\qquad
-A_0^\mu=\sqrt{Z_3}A^\mu,
-\]
-\[
-m_0=Z_m m,\qquad
-e_0=\frac{Z_1}{Z_2\sqrt{Z_3}}e.
-\]
-费曼规则：
-\begin{itemize}
-\item 入/出电子：$u(p),\bar u(p)$；
-\item 入/出正电子：$\bar v(p),v(p)$；
-\item 入/出光子：$\epsilon_\mu(p),\epsilon_\mu^*(p)$；
-\item 顶点：$-\ii e\mu^\epsilon\gamma^\mu$；
-\item 电子自能反项：$\ii(\delta_2\not p-\delta_m m)$；
-\item 光子自能反项：$-\ii(g^{\mu\nu}p^2-p^\mu p^\nu)\delta_3$；
-\item 顶点反项：$-\ii e\mu^\epsilon\gamma^\mu\delta_1$。
-\end{itemize}
-其中 $\delta_i=Z_i-1$，$\delta_m=Z_2Z_m-1$。
-
-\textbf{Spinor helicity, massless}
-
-\[
-|i^\pm\rangle\equiv|k_i^\pm\rangle
-=u_\pm(k_i)=v_\mp(k_i),
-\]
-\[
-\langle i^\pm|\equiv\langle k_i^\pm|
-=\bar u_\pm(k_i)=\bar v_\mp(k_i).
-\]
-\[
-\langle ij\rangle=\bar u_-(k_i)u_+(k_j),
-\qquad
-[ij]=\bar u_+(k_i)u_-(k_j).
-\]
-\[
-\langle ij\rangle[ij]=2k_i\cdot k_j=s_{ij},
-\qquad
-\langle ij\rangle=-\langle ji\rangle,
-\qquad [ij]=-[ji].
-\]
-\[
-\langle i^\pm|\gamma^\mu|i^\pm\rangle=2k_i^\mu,
-\qquad
-|i^\pm\rangle\langle i^\pm|=\frac12(1\pm\gamma^5)\not k_i.
-\]
-\[
-[i|\gamma^\mu|j\rangle\,[k|\gamma_\mu|l\rangle
-=2[ik]\langle lj\rangle,
-\]
-\[
-[i|\gamma^\mu|j\rangle=\langle j|\gamma^\mu|i],
-\qquad
-\langle ij\rangle\langle kl\rangle
-=\langle ik\rangle\langle jl\rangle+\langle il\rangle\langle kj\rangle.
-\]
-原卷以参考无质量动量 $r$ 给出的光子极化矢量为
-\[
-\epsilon_+^{*,\mu}(k,r)
-=-\frac{\langle r|\gamma^\mu|k]}{\sqrt2\langle rk\rangle},
-\qquad
-\epsilon_-^{*,\mu}(k,r)
-=-\frac{[r|\gamma^\mu|k\rangle}{\sqrt2[rk]}.
-\]
-
-\columnbreak
-\textbf{Useful formulae}
-
-\[
-\frac1{A_1\cdots A_n}
-=\int_0^1\dd{x_1}\cdots\dd{x_n}\,
-\frac{\delta(\sum_i x_i-1)(n-1)!}
-{(x_1A_1+\cdots+x_nA_n)^n}.
-\]
-\[
-\int\frac{\dd[d]{\ell}}{(2\pi)^d}\frac1{(\ell^2-\Delta)^n}
-=\frac{(-1)^n\ii}{(4\pi)^{d/2}}
-\frac{\Gamma(n-d/2)}{\Gamma(n)}
-\left(\frac1\Delta\right)^{n-d/2}.
-\]
-\[
-\begin{aligned}
-&\int\frac{\dd[d]{\ell}}{(2\pi)^d}
-\frac{\ell^2}{(\ell^2-\Delta)^n}\\
-&\quad=\frac{(-1)^{n-1}\ii}{(4\pi)^{d/2}}\frac d2
-\frac{\Gamma(n-d/2-1)}{\Gamma(n)}
-\left(\frac1\Delta\right)^{n-d/2-1}.
-\end{aligned}
-\]
-\[
-\begin{aligned}
-&\int\frac{\dd[d]{\ell}}{(2\pi)^d}
-\frac{\ell^\mu\ell^\nu}{(\ell^2-\Delta)^n}\\
-&\quad=\frac{(-1)^{n-1}\ii}{(4\pi)^{d/2}}\frac{g^{\mu\nu}}2
-\frac{\Gamma(n-d/2-1)}{\Gamma(n)}
-\left(\frac1\Delta\right)^{n-d/2-1}.
-\end{aligned}
-\]
-\[
-\begin{aligned}
-&\int\frac{\dd[d]{\ell}}{(2\pi)^d}
-\frac{(\ell^2)^2}{(\ell^2-\Delta)^n}\\
-&\quad=\frac{(-1)^n\ii}{(4\pi)^{d/2}}\frac{d(d+2)}4
-\frac{\Gamma(n-d/2-2)}{\Gamma(n)}
-\left(\frac1\Delta\right)^{n-d/2-2}.
-\end{aligned}
-\]
-\[
-\begin{aligned}
-&\int\frac{\dd[d]{\ell}}{(2\pi)^d}
-\frac{\ell^\mu\ell^\nu\ell^\rho\ell^\sigma}{(\ell^2-\Delta)^n}\\
-&=\frac{(-1)^n\ii}{(4\pi)^{d/2}}
-\frac{\Gamma(n-d/2-2)}{\Gamma(n)}
-\left(\frac1\Delta\right)^{n-d/2-2}\\
-&\quad\times\frac14\bigl(g^{\mu\nu}g^{\rho\sigma}
-+g^{\mu\rho}g^{\nu\sigma}+g^{\mu\sigma}g^{\nu\rho}\bigr).
-\end{aligned}
-\]
-\[
-\Gamma(\epsilon)=\frac1\epsilon-\gamma+\mathcal O(\epsilon).
-\]
-
-两体无质量散射：
-\[
-\frac{\dd\sigma}{\dd t}=\frac{|\mathcal M|^2}{16\pi s^2},
-\]
-\[
-s=(p_1+p_2)^2,\qquad t=(p_1-k_1)^2,\qquad u=(p_1-k_2)^2.
-\]
-一般衰变率：
-\[
-\dd\Gamma=\frac1{2m_A}\left(\prod_f\frac{\dd[3]{p_f}}{(2\pi)^3 2E_f}\right)
-|\mathcal M|^2(2\pi)^4\delta^{(4)}\!\left(p_A-\sum_fp_f\right).
-\]
-Gamma 矩阵：
-\[
-\operatorname{tr}(\gamma^\mu\gamma^\nu)=4g^{\mu\nu},
-\]
-\[
-\operatorname{tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma)
-=4(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\rho}g^{\nu\sigma}+g^{\mu\sigma}g^{\nu\rho}),
-\]
-\[
-\operatorname{tr}(\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma\gamma^5)
-=-4\ii\epsilon^{\mu\nu\rho\sigma},
-\]
-\[
-\gamma^\mu\gamma_\mu=4,
-\qquad
-\gamma^\mu\gamma^\nu\gamma_\mu=-2\gamma^\nu,
-\qquad
-\gamma^\mu\gamma^\nu\gamma^\rho\gamma_\mu=4g^{\nu\rho},
-\]
-\[
-\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma\gamma_\mu
-=-2\gamma^\sigma\gamma^\rho\gamma^\nu.
-\]
-\end{multicols}
-\normalsize

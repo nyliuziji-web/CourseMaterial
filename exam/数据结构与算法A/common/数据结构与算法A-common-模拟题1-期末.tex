@@ -1,0 +1,231 @@
+\heading{数据结构与算法A-common-模拟题1-期末}
+
+\begin{question}
+无向带权图的顶点为 $0,1,\ldots,5$。边及权值为 \[\begin{aligned}&(0,1,7),(0,2,9),(0,5,14),\\&(1,2,10),(1,3,15),(2,3,11),\\&(2,5,2),(3,4,6),(4,5,9).\end{aligned}\]
+三元组前两项为端点，第三项为权值，其余顶点间无边。
+\begin{enumerate}
+\item 从 $0$ 执行 Dijkstra 算法，同距离时先取编号小者，列出确定顶点的次序、最终距离和到顶点 $4$ 的最短路径。
+\item 给出使用邻接表和最小堆的完整程序，能处理不连通图及重复入堆的旧距离。
+\item 从非负边权证明每次取出的最小暂定距离已经最优，说明前驱数组的含义。
+\item 构造仅含三个顶点、无负环的有向图，说明存在负边时“已确定顶点不再更新”的实现会失败，并给出复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 确定次序为 $0,1,2,5,3,4$。最终距离按编号为 $(0,7,9,20,20,11)$。到 $4$ 的路径为 $0\to2\to5\to4$，长度 $9+2+9=20$。
+\item \begin{pycode}[samepage=true]
+import heapq
+
+def dijkstra(adj, source):
+    n = len(adj)
+    distance = [float("inf")] * n
+    parent = [None] * n
+    distance[source] = 0
+    heap = [(0, source)]
+    while heap:
+        du, u = heapq.heappop(heap)
+        if du != distance[u]:
+            continue
+        for v, weight in adj[u]:
+            if weight < 0:
+                raise ValueError("negative edge")
+            candidate = du + weight
+            if candidate < distance[v]:
+                distance[v] = candidate
+                parent[v] = u
+                heapq.heappush(heap, (candidate, v))
+    return distance, parent
+\end{pycode}
+\texttt{adj[u]} 存放所有 $(v,w)$ 出边，源点须为合法编号；无向边在两端各存一次。不可达顶点保持无穷距离、空前驱。
+\item 暂定距离始终是某条已发现路径的长度，因而不小于真实最短距离。若取出的 $u$ 仍非最优，沿一条更短路径考察首个尚未确定顶点 $v$；其前驱已确定，松弛已使 $v$ 的暂定距离不大于该路径到 $v$ 的长度。剩余边权非负，所以该长度不大于到 $u$ 的更短路径长度，严格小于被取出的最小值，矛盾。\texttt{parent[v]} 保存最后一次严格改善距离的前驱，回溯到源点即得一条最短路径。
+\item 取边 $0\to1$ 权 $2$、$0\to2$ 权 $5$、$2\to1$ 权 $-4$。先确定 $1$ 得 $2$，但真实最短距离为 $1$；错误来自负边使未确定顶点通往已确定顶点的后缀可以降低距离。非负权图中每条邻接项检查一次，每次严格改善至多入堆一次。若有 $n$ 个顶点、$m$ 条邻接项，时间 $O(n+m\log(m+1))$，空间 $O(n+m)$；简单图中可写成 $O((n+m)\log(n+1))$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+简单连通无向图的顶点为 $A,B,C,D$，边权为
+\[
+w(AB)=1,\quad w(BC)=2,\quad w(AC)=3,\quad
+w(BD)=4,\quad w(CD)=5,\quad w(AD)=6.
+\]
+\begin{enumerate}
+\item 从 $A$ 开始用 Prim 算法求最小生成树，写出选边顺序及总权。
+\item 证明割上的唯一最轻边属于所有最小生成树，进而证明本题答案唯一。
+\item 把 $w(CD)$ 改为参数 $t\ge0$，求全部参数区间内的最小生成树和最小总权，包含临界值。
+\item 给出判定某棵生成树 $T$ 是否为唯一最小生成树的路径判据，并从换边操作证明。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 依次选 $AB,BC,BD$，总权为 $1+2+4=7$。
+\item 设割把顶点分成非空两部，唯一最轻跨割边为 $e$。若最小树不含 $e$，加入它形成环；环中另有跨割边 $f$，且 $w(f)>w(e)$。删去 $f$ 仍是生成树而权值更小，矛盾。本图割 $\{A\}$ 强制 $AB$，割 $\{C\}$ 强制 $BC$，割 $\{D\}$ 强制 $BD$，三条已构成树，故唯一。
+\item $AB$ 始终由割 $\{A\}$ 强制。收缩 $AB$ 后，连接 $C,D$ 的有效边是到 $C$ 的 $BC$（权 $2$）、到 $D$ 的 $BD$（权 $4$）及 $CD$（权 $t$）；$AC,AD$ 均可由同端更轻边替代。因此
+\[
+W_{\min}(t)=\begin{cases}3+t,&0\le t<4,\\7,&t\ge4.\end{cases}
+\]
+$t<4$ 时唯一树为 $\{AB,BC,CD\}$；$t>4$ 时唯一树为 $\{AB,BC,BD\}$；$t=4$ 时这两棵都是且仅是最小树。
+\item 对任一非树边 $e=(u,v)$，记 $M_e$ 为 $T$ 中唯一 $u$--$v$ 路径上的最大边权。若某条 $w(e)<M_e$，加入 $e$ 再删一条路径最重边会降权，故 $T$ 非最小；若相等，则能得到另一棵同权树，故不唯一。若全部满足严格不等式 $w(e)>M_e$，对任一其他生成树 $T'$，选 $e\in T'\setminus T$，删 $e$ 把 $T'$ 分成两部；$T$ 中的 $u$--$v$ 路径必有一条跨此割的边 $f\in T\setminus T'$，且 $w(f)\le M_e<w(e)$。用 $f$ 替换 $e$ 严格降权，并增加与 $T$ 的公共边数；重复直至 $T$，证明所有其他树更重。非严格版本同样证明 $w(e)\ge M_e$ 是最小性的充要条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+工程活动由有向无环图表示，顶点为事件 $0,\ldots,5$，弧 $(u,v,d)$ 表示事件 $u$ 完成后才能开始、历时 $d$ 的活动，到达事件 $v$；各活动可以并行。弧为 \[\begin{aligned}&(0,1,3),(0,2,2),(1,3,4),(2,3,2),\\&(2,4,3),(3,5,2),(4,5,4).\end{aligned}\]
+工程从时刻零开始，全部活动须完成。
+\begin{enumerate}
+\item 给出一个拓扑序，并求各事件最早发生时刻 $E_v$ 和最短工期。
+\item 固定最短工期为截止时间，逆拓扑递推最迟时刻 $L_v$，求每条活动的总时差。
+\item 列出全部关键路径，证明最长路径长度决定最短工期，而不能使用最短路。
+\item 写出入度队列法求拓扑序并检测环的代码；若加弧 $5\to2$，说明检测结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 可取拓扑序 $0,1,2,3,4,5$。初值 $E_0=0$，各点按 $E_v=\max_{u\to v}(E_u+d_{uv})$ 求得 $E=(0,3,2,7,5,9)$，最短工期为 $9$。
+\item 令 $L_5=9$，逆序用 $L_u=\min_{u\to v}(L_v-d_{uv})$，得到 $L=(0,3,2,7,5,9)$。活动总时差为 $L_v-E_u-d_{uv}$，按题中弧次序为
+\[(0,0,0,3,0,0,0).
+\]
+只有 $2\to3$ 可以延迟最多 $3$ 个时间单位而不推迟工程。
+\item 关键路径为 $0\to1\to3\to5$ 和 $0\to2\to4\to5$，各长 $9$。任何可行日程都须等待某事件的全部前驱活动完成，故路径长度是工期的下界；最早时刻递推使全部前驱约束同时成立，达到最长路径下界。最短路只体现一个最快分支，无法满足其他较慢前驱。
+\item \begin{pycode}[samepage=true]
+from collections import deque
+
+def topological_order(adj):
+    indegree = [0] * len(adj)
+    for edges in adj:
+        for v in edges:
+            indegree[v] += 1
+    queue = deque(v for v, d in enumerate(indegree) if d == 0)
+    order = []
+    while queue:
+        u = queue.popleft()
+        order.append(u)
+        for v in adj[u]:
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                queue.append(v)
+    if len(order) != len(adj):
+        raise ValueError("directed cycle")
+    return order
+\end{pycode}
+\texttt{adj[u]} 在此只存终点编号。若剩余非空图每个顶点入度都正，沿前驱不断回溯必重复顶点，存在环；反之 DAG 总有零入度顶点。新增弧产生 $2\to4\to5\to2$ 等环，不能完成拓扑序。时间、空间分别为 $O(n+m)$、$O(n)$（不计邻接表）。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对数组区间 $A[l..r)$ 进行三向划分，枢轴值为区间初值 $p=A[l]$，要求划分后依次为小于、等于、大于 $p$ 的三段。数组允许大量重复关键字，交换两个位置计常数时间。
+\begin{enumerate}
+\item 给出原地三向划分算法，并逐步处理 $[4,2,4,7,1,4,6]$。
+\item 写出四段循环不变量，证明终止时划分正确，说明交换右端元素后为何不立即增加扫描指针。
+\item 据此构造快速排序，分析所有元素相等和每次枢轴为最小元素两种情况。
+\item 若每次从区间随机均匀选枢轴，说明互异元素的期望比较量级；该算法稳定吗？给出反例或修正代价。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \begin{pycode}[samepage=true]
+def partition_three(a, left, right):
+    pivot = a[left]
+    low = scan = left
+    high = right
+    while scan < high:
+        if a[scan] < pivot:
+            a[low], a[scan] = a[scan], a[low]
+            low += 1
+            scan += 1
+        elif a[scan] > pivot:
+            high -= 1
+            a[scan], a[high] = a[high], a[scan]
+        else:
+            scan += 1
+    return low, high
+\end{pycode}
+本例关键交换后依次为 $[2,4,4,7,1,4,6]$、$[2,4,4,6,1,4,7]$、$[2,4,4,4,1,6,7]$、$[2,1,4,4,4,6,7]$，返回边界 $(2,5)$。空区间不调用划分。
+\item 始终有 $[l,low)$ 小于枢轴，$[low,scan)$ 等于枢轴，$[scan,high)$ 尚未分类，$[high,r)$ 大于枢轴。每轮缩短未知区间；与右端换回的元素尚未检查，故扫描指针不能前进。未知区间为空时四段合为所求三段，扫描时间为 $\Theta(r-l)$。
+\item 长度小于 $2$ 时返回；否则划分得到 $(a,b)$，只递归 $[l,a)$ 与 $[b,r)$。等值中段无需再排。全相等时一次扫描结束，时间 $\Theta(n)$；互异且每次枢轴最小时，递推 $T(n)=T(n-1)+\Theta(n)$，求和为 $\Theta(n^2)$，递归深度可达 $n$。一次原地划分只需 $O(1)$ 辅助空间；直接递归版本的栈最坏为 $O(n)$，全相等输入时为 $O(1)$。
+\item 互异元素按排序后名次记为 $1,\ldots,n$。名次 $i<j$ 的两个关键字直接比较，当且仅当区间 $i,\ldots,j$ 中最先选出的枢轴是端点之一，概率为 $2/(j-i+1)$。因此比较对数的期望为
+\[
+\sum_{1\le i<j\le n}\frac{2}{j-i+1}
+=2(n+1)H_n-4n=\Theta(n\log n),\qquad H_n=\sum_{j=1}^n\frac{1}{j}.
+\]
+每次枢轴比较只作常数次大小测试，故期望时间同阶。原地交换不稳定：带标识输入 $[2_a,2_b,1]$ 最后成为 $[1,2_b,2_a]$。稳定三向划分可把三段按原序写入辅助数组，但需线性额外空间。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+AVL 树为二叉搜索树，规定空树高度 $0$、叶高度 $1$，每结点的左右子树高度差绝对值不超过 $1$。插入互异关键字时，沿搜索路径向上恢复高度，在最低失衡结点实施旋转。
+\begin{enumerate}
+\item 从空树依次插入 $30,10,20,40,50,25$，给出每次失衡位置、旋转类型及最终树的孩子表。
+\item 推导一次左旋时的指针更新和两个结点的高度更新次序，并证明中序次序不变。
+\item 设高度为 $h$ 的 AVL 树最少结点数为 $N_h$，建立递推并证明高度为 $O(\log n)$。
+\item 说明删除与插入在回溯修复方面的区别，并给出包含孩子平衡因子为零的删除旋转判据。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 插入 $20$ 后，结点 $30$ 左子树右重，先左旋 $10$ 再右旋 $30$，根变为 $20$。插入 $50$ 后，结点 $30$ 右右重，左旋 $30$，右子树根为 $40$。插入 $25$ 后，根 $20$ 右子树左重，先右旋 $40$ 再左旋 $20$。最终根为 $30$；其左孩子 $20$ 的孩子为 $10,25$，右孩子 $40$ 仅有右孩子 $50$。
+\item 设被左旋结点为 $x$、其非空右孩子为 $y$，$B=y.left$。更新为 $x.right=B$、$y.left=x$，以 $y$ 接替原子树入口；有父指针时须同步更新 $x,y$ 及非空 $B$ 的父指针。先由新孩子求 $h_x=1+\max(h_{x.left},h_{x.right})$，再求 $h_y$。旋前与旋后中序均为“$x$ 的原左子树、$x$、$B$、$y$、$y$ 的原右子树”，所以搜索树次序不变。
+\item 有 $N_0=0,N_1=1$，最少情形的两子树高度为 $h-1,h-2$，故 $N_h=1+N_{h-1}+N_{h-2}$。因 $N_{h-1}\ge N_{h-2}$，令 $M_h=N_h+1$ 得 $M_h\ge2M_{h-2}$，反复使用可得 $M_h\ge2^{h/2}$。于是 $n+1\ge2^{h/2}$，即 $h\le2\log_2(n+1)$。
+\item 定义平衡因子 $b=h_{left}-h_{right}$。删除后若 $b=2$，左孩子因子非负时做单右旋，负时做左--右双旋；若 $b=-2$，右孩子因子非正时做单左旋，正时做右--左双旋。等于零的孩子情形在删除时可能出现，必须归入单旋。插入的首个失衡点修复后子树高度回到插入前，通常无需再旋转；删除修复后高度可能继续下降，须向根回溯更新并检查所有祖先，最坏 $O(\log n)$ 次局部操作。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+散列表有 $11$ 个槽，地址为 $0,\ldots,10$，散列函数 $h(x)=x\bmod11$，冲突时按 $h,h+1,h+2,\ldots$ 对 $11$ 取模线性探查。槽状态有从未使用、已删除标记、有效关键字三种；关键字不重复。
+\begin{enumerate}
+\item 依次插入 $10,21,32,4,15,26$，给出表，并求等概率成功查找的平均槽检查数。
+\item 删除 $21$ 后查找 $32$，说明为什么不能把删除槽设成“从未使用”；列出经过的地址。
+\item 给出插入程序，复用最早的删除槽，但必须继续排除重复关键字；表满时正确报告。
+\item 在初次六项插入后的表中，假设失败查询的初始地址在全部 $11$ 个槽等概率，计算平均检查数；解释装填因子不足以唯一确定这个值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 地址 $10,0,1,4,5,6$ 分别存 $10,21,32,4,15,26$，其余为空。各成功查询检查数按插入次序为 $1,2,3,1,2,3$，平均 $12/6=2$。
+\item 查找 $32$ 从地址 $10$ 开始，依次检查 $10,0,1$，在 $1$ 命中。删除标记允许继续探查；若地址 $0$ 被当成从未使用，查询会提前终止并错误报告不存在。
+\item \begin{pycode}[samepage=true]
+EMPTY, DELETED = object(), object()
+
+def insert_linear(table, key):
+    m = len(table)
+    first_deleted = None
+    for step in range(m):
+        pos = (key % m + step) % m
+        value = table[pos]
+        if value is DELETED:
+            if first_deleted is None:
+                first_deleted = pos
+        elif value is EMPTY:
+            target = pos if first_deleted is None else first_deleted
+            table[target] = key
+            return True
+        elif value == key:
+            return False
+    if first_deleted is not None:
+        table[first_deleted] = key
+        return True
+    raise OverflowError("table full")
+\end{pycode}
+表初始为正长度的 \texttt{[EMPTY] * m}；上述函数对一般表长 $m$ 取余，本题 $m=11$。
+循环始终保存已探查前缀中最早的删除槽。删除槽不能证明关键字不存在，故继续检查；遇到从未使用槽或遍历一周后，才可确认没有重复并复用所存位置。至多检查 $m$ 个槽，最坏时间 $O(m)$、辅助空间 $O(1)$；报告表满时原表不变。
+\item 地址 $0,1,\ldots,10$ 为起点时，检查数依次为 $3,2,1,1,4,3,2,1,1,1,4$，计入最后确认空槽的一次，总和 $23$，平均 $23/11$。两段聚集簇分别是跨边界的 $10,0,1$ 和 $4,5,6$。即使有效元素数相同，簇长度及位置改变也会改变失败探查长度；删除标记还会延长探查，故不能只由 $6/11$ 得到这个精确均值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{40\baselineskip}\fi
+\begin{question}
+外部归并有七个已排序文件，长度依次为 $2,3,5,7,11,13,17$ 个记录块。一次最多归并三个文件，合并长度为输入长度之和；每个输入块读一次，输出块写一次，中间文件均落盘。内存能为每个输入文件保留一个缓冲块并保留一个输出缓冲块。
+\begin{enumerate}
+\item 构造总合并长度最小的三叉归并树，列出每次合并长度和总读写块数。
+\item 证明归并成本等于各初始文件长度乘叶深度之和，再证明最小权叶可以安排在同一最深父结点下。
+\item 推导三叉 Huffman 贪心归并的缩约步骤；若文件数变为偶数，应如何补齐才能使用同一规则？
+\item 若改用二叉归并，求本例最小总合并长度，比较内存缓冲数和磁盘传输量；说明优化目标不包含哪些现实因素。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 依次合并 $2,3,5$ 得 $10$，再合并 $7,10,11$ 得 $28$，最后合并 $13,17,28$ 得 $58$。总合并长度 $10+28+58=96$，读写总量 $2\times96=192$ 块。
+\item 对至多三叉的树，先删去单孩子内部结点。若有两个二孩子结点，记深度较大者为 $u$、另一者为 $v$（同深时任选）。把 $u$ 的一个孩子接到 $v$ 的第三个孩子位，再收缩 $u$ 留下的单孩子结点；所有叶深度均不增加。七个叶时二孩子结点数必为偶数，反复处理可得到满三叉树。因此只需在满三叉树中求最优。某原文件中的每块数据，在其叶结点到根的每一次合并中都参与一次，因此总合并长度为 $\sum_i w_i d_i$，$w_i$ 是文件长度、$d_i$ 是其叶深度。若 $w_a\le w_b$ 而 $d_a<d_b$，交换两叶使成本变化为 $(w_b-w_a)(d_a-d_b)\le0$，故较小权可放在更深处。选一个所有孩子均为叶的最深父结点，用交换将三个最小权放在这些同深兄弟位置，不增加成本。
+\item 把三个最小权叶缩成权为其和 $w$ 的单叶，原成本等于缩约后成本加 $w$；若缩约后树不最优，替换为更优树也会使原树更优，矛盾。归纳得每次合并三个最小权的规则。满三叉树有叶数 $L=2I+1$，其中 $I$ 为内部结点数，所以 $L$ 必须为奇数。偶数个初始文件时补一个长度零的虚叶，等价于某一步只合并两个真实文件；不产生实际读写。
+\item 二叉归并的长度为 $5,10,17,24,34,58$，总和 $148$，故读写 $296$ 块。三叉、二叉归并分别至少需 $4$、$3$ 个缓冲块；增加一个缓冲块可减少 $104$ 次整块传输。目标仅计读写块数，未计寻道、文件管理、CPU 比较、缓存命中及并行 I/O 的时序。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,32 +1,35 @@
-﻿\heading{理论物理基础（II）-wf-模拟题5-期中}
+\heading{理论物理基础（II）-wf-模拟题5-期中}
 
 \begin{question}
-考虑由 $N$ 个不可分辨、互不相互作用的经典理想气体分子组成的系统。每个分子除平动外还具有内部自由度：基态能量为 $0$，简并度为 $1$；激发态能量为 $\Delta$，简并度为 $3$。系统与温度为 $T$ 的热库接触，体积为 $V$。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+考虑由 $N$ 个不可分辨、互不相互作用的质量为 $m>0$ 的非相对论经典理想气体分子组成的三维系统。每个分子除平动外还具有内部自由度：基态能量为 $0$，简并度为 $1$；激发态能量为 $\Delta>0$，简并度为 $3$。系统与温度为 $T>0$ 的热库接触，体积为 $V>0$。
+
+\begin{enumerate}
   \item 求单粒子配分函数 $Z_1$ 与 $N$ 粒子系统的正则配分函数 $Z_N$；
   \item 求系统的内能 $U$ 与定容热容 $C_V$；
-  \item 讨论 $T\to 0$ 与 $T\to \infty$ 时 $C_V$ 的极限。
+  \item 在题给经典平动模型中求 $U$ 与 $C_V$ 在 $T\to0$ 和 $T\to\infty$ 时的形式渐近行为，并说明固定密度下真实低温气体的适用限制。
+\item 对可逆绝热过程，求局域斜率 $(\partial\ln T/\partial\ln V)_S$，并讨论内部能级热激发对降温速率的影响。
 \end{enumerate}
 
 \begin{solution}
-单粒子配分函数可分解为平动部分与内部部分之积。平动部分为
+\begin{enumerate}
+\item 单粒子配分函数可分解为平动部分与内部部分之积。平动部分为
 \[
 Z_{\mathrm{tr}}=\frac{V}{\lambda^3},
 \qquad
-\lambda=\frac{h}{\sqrt{2\pi m k_B T}}.
+\lambda=\frac{h}{\sqrt{2\pi m \kB T}}.
 \]
 内部部分为
 \[
 Z_{\mathrm{int}}=1+3\ee^{-\beta\Delta},
-\qquad \beta=\frac{1}{k_B T}.
+\qquad \beta=\frac{1}{\kB T}.
 \]
 因此
 \ansmath{Z_1=\frac{V}{\lambda^3}\left(1+3\ee^{-\beta\Delta}\right).}
 对不可分辨经典粒子，
 \ansmath{Z_N=\frac{Z_1^N}{N!}.}
 
-内能由
+\item 内能由
 \[
 U=-\frac{\partial}{\partial\beta}\ln Z_N
 \]
@@ -34,126 +37,194 @@ U=-\frac{\partial}{\partial\beta}\ln Z_N
 \[
 \ln Z_N=N\ln\frac{V}{\lambda^3}+N\ln(1+3\ee^{-\beta\Delta})-\ln N!
 \]
-可得平动部分贡献 $\tfrac32 Nk_B T$，内部部分贡献为
-\[
-N\Delta\frac{3\ee^{-\beta\Delta}}{1+3\ee^{-\beta\Delta}}.
-\]
-故
-\ansmath{U=\frac32 Nk_B T+N\Delta\frac{3\ee^{-\beta\Delta}}{1+3\ee^{-\beta\Delta}}.}
+得
+\ansmath{U=\frac{3}{2} N\kB T+N\Delta\frac{3\ee^{-\beta\Delta}}{1+3\ee^{-\beta\Delta}}.}
 
 进一步求导得
-\ansmath{C_V=\frac32 Nk_B+3Nk_B(\beta\Delta)^2\frac{\ee^{-\beta\Delta}}{(1+3\ee^{-\beta\Delta})^2}.}
+\ansmath{C_V=\frac{3}{2} N\kB+3N\kB(\beta\Delta)^2\frac{\ee^{-\beta\Delta}}{(1+3\ee^{-\beta\Delta})^2}.}
 
-当 $T\to 0$ 时，激发态几乎不被占据，内部自由度被冻结，因此
+\item 当 $T\to0^+$ 时，
 \[
-C_V\to \frac32 Nk_B.
+U=\frac{3}{2}N\kB T+3N\Delta\ee^{-\Delta/(\kB T)}
+ +O\!\left(N\Delta\ee^{-2\Delta/(\kB T)}\right)\longrightarrow0.
 \]
-当 $T\to \infty$ 时，内部两能级的占据趋于常数比 $1:3$，内部能对温度的一阶变化消失，于是同样有
+激发态几乎不被占据，内部自由度被冻结，因此
 \[
-C_V\to \frac32 Nk_B.
+C_V\to \frac{3}{2} N\kB.
 \]
-也就是说，内部自由度只在中间温区提供一个 Schottky 型附加热容峰。
+当 $T\to\infty$ 时，令 $x=\Delta/(\kB T)$，
+$3\ee^{-x}/(1+3\ee^{-x})=3/4-3x/16+O(x^2)$，故
+\[
+U=\frac{3}{2}N\kB T+\frac{3}{4}N\Delta
+-\frac{3N\Delta^2}{16\kB T}
++O\!\left(\frac{N\Delta^3}{(\kB T)^2}\right).
+\]
+内部四个微观态趋于等概率，总激发态与基态占据之比趋于 $3:1$，内部能趋于常数，所以同样有
+\[
+C_V\to \frac{3}{2} N\kB.
+\]
+上述 $T\to0$ 是经典平动模型的形式极限；固定密度的真实气体足够低温时需计入量子统计。
+
+\item 
+由 $F=-\kB T\ln Z_N$ 得 $p=N\kB T/V$。固定粒子数时 $\dd U=C_V(T)\dd T$，第一定律在可逆绝热过程中给出
+$C_V(T)\dd T=-N\kB T\dd V/V$，所以
+\[
+\left(\frac{\partial\ln T}{\partial\ln V}\right)_S=-\frac{N\kB}{C_V(T)}.
+\]
+内部热容为非负，在内部能级明显参与热激发的温区，降温斜率绝对值小于 $2/3$；冻结或高温饱和极限下返回 $2/3$。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-两只容器由一张只允许组分 $A$ 通过、但不允许组分 $B$ 通过的半透膜隔开。温度恒为 $T$。左侧体积为 $V_L$，其中装有经典理想混合气体 $A+B$，粒子数分别为 $N_A^{(L)}$ 与 $N_B$；右侧体积为 $V_R$，其中装有纯经典理想气体 $A$，粒子数为 $N_A^{(R)}$。设达到平衡后两侧压强分别为 $p_L,p_R$。
+$m_A>0$ 是 $A$ 粒子的质量。
+两只容器由一张只允许组分 $A$ 通过、但不允许组分 $B$ 通过的半透膜隔开。膜由刚性支架固定，可承受压差，温度恒为 $T>0$。左侧固定体积为 $V_L>0$，其中装有经典理想混合气体 $A+B$，粒子数分别为 $N_A^{(L)}$ 与 $N_B$；右侧固定体积为 $V_R>0$，其中装有纯经典理想气体 $A$，粒子数为 $N_A^{(R)}$。设达到平衡后两侧压强分别为 $p_L,p_R$。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 写出平衡条件；
   \item 证明两侧平衡时满足
   \[
   \frac{N_A^{(L)}}{V_L}=\frac{N_A^{(R)}}{V_R};
   \]
   \item 求渗透压差 $\Pi\equiv p_L-p_R$，并说明它只与哪一个组分有关。
+\item 给定总量 $N_A=N_A^{(L)}+N_A^{(R)}$，求平衡分配，并以自由能的二阶导数证明其稳定性。
 \end{enumerate}
 
 \begin{solution}
-由于半透膜只允许 $A$ 通过，平衡条件是两侧 $A$ 的化学势相等：
+\begin{enumerate}
+\item 两侧体积固定，因此膜或其支架可承受总压差，不必额外要求 $p_L=p_R$。由于半透膜只允许 $A$ 通过，平衡条件是两侧 $A$ 的化学势相等：
 \[
 \mu_A^{(L)}=\mu_A^{(R)}.
 \]
-对经典理想气体，化学势满足
+\item 令 $z_{A,\mathrm{int}}(T)$ 为单个 $A$ 粒子的内部配分函数。由经典配分函数及斯特林近似，
 \[
-\mu_A=k_B T\ln(n_A\lambda_A^3)+\text{const},
+F_A=-N_A\kB T\left[\ln\frac{Vz_{A,\mathrm{int}}(T)}{N_A\lambda_A^3}+1\right],\qquad
+\mu_A=\left(\frac{\partial F_A}{\partial N_A}\right)_{T,V}.
+\]
+故化学势满足
+\[
+\mu_A=\kB T\ln(n_A\lambda_A^3)+c_A(T),
 \qquad n_A=\frac{N_A}{V}.
 \]
-因此化学势相等立刻给出
+这里 $\lambda_A=h/\sqrt{2\pi m_A\kB T}$，$c_A(T)=-\kB T\ln z_{A,\mathrm{int}}(T)$ 只取决于组分的内部能级和温度，在两侧相同。因此化学势相等给出
 \[
 \frac{N_A^{(L)}}{V_L}=\frac{N_A^{(R)}}{V_R}.
 \]
 
-左侧为理想混合气体，右侧为纯 $A$ 气体，因此
+\item 左侧为理想混合气体，右侧为纯 $A$ 气体，因此
 \[
-p_L=\left(\frac{N_A^{(L)}+N_B}{V_L}\right)k_B T,
+p_L=\left(\frac{N_A^{(L)}+N_B}{V_L}\right)\kB T,
 \qquad
-p_R=\frac{N_A^{(R)}}{V_R}k_B T.
+p_R=\frac{N_A^{(R)}}{V_R}\kB T.
 \]
 利用上面的平衡关系，$A$ 组分在两侧的数密度相等，于是其分压相互抵消，得到
-\ansmath{\Pi=p_L-p_R=\frac{N_B}{V_L}k_B T.}
+\ansmath{\Pi=p_L-p_R=\frac{N_B}{V_L}\kB T.}
 
-因此渗透压只由不能通过半透膜的溶质组分 $B$ 的数密度决定，这正是经典理想稀溶液的范特霍夫定律。
+因此渗透压只由不能通过半透膜的溶质组分 $B$ 的数密度决定。
+
+\item 
+令可变分配数为 $x=N_A^{(L)}$，则 $N_A^{(R)}=N_A-x$。自由能对 $x$ 的导数为 $\mu_A^{(L)}-\mu_A^{(R)}$，
+故平衡分配为 $x_*=N_AV_L/(V_L+V_R)$、$N_A-x_*=N_AV_R/(V_L+V_R)$。
+在 $0<x<N_A$ 内
+\[
+\frac{\partial^2 F}{\partial x^2}=\kB T\left(\frac{1}{x}+\frac{1}{N_A-x}\right)>0.
+\]
+因此平衡唯一且稳定。被固定在左侧的 $B$ 组分自由能不随 $x$ 改变，不影响此导数。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑面积为 $A$ 的二维自由电子气，电子为自旋 $1/2$ 的非相对论性费米子，系统与温度为 $T$ 的热库接触。设电子总数为 $N$，且无外场。
+$\varepsilon\ge0$ 是动能，$g(\varepsilon)\dd\varepsilon$ 计数该能量区间的单粒子态。
+考虑面积为 $A>0$ 的二维自由电子气，电子质量为 $m>0$，是自旋 $1/2$ 的非相对论费米子，系统与温度为 $T>0$ 的热库接触。设电子总数为 $N>0$，且无外场；采用热力学极限，忽略边界修正。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求二维自由电子气的单粒子态密度 $g(\varepsilon)$；
   \item 由粒子数方程求化学势 $\mu(T,n)$，其中 $n=N/A$；
-  \item 设 $T\ll T_F$，求内能的低温展开与定容热容 $C_V$ 的低温主导项，其中 $k_B T_F\equiv \varepsilon_F$。
+  \item 设 $T\ll T_{\mathrm{F}}$，求内能的低温展开与定容热容 $C_V$ 的低温主导项，其中 $\kB T_{\mathrm{F}}\equiv \varepsilon_{\mathrm{F}}$。
+\item 求全部 $T>0$ 的等温压缩率 $\kappa_T=-(1/A)(\partial A/\partial p)_{T,N}$，并给出经典与简并极限。
 \end{enumerate}
 
 \begin{solution}
-二维自由粒子满足 $\varepsilon=p^2/(2m)$。计入自旋简并度 $g_s=2$ 后，二维单粒子态密度为常数：
+\begin{enumerate}
+\item 二维自由粒子满足 $\varepsilon=p^2/(2m)$。计入两个自旋态，能量不超过 $\varepsilon$ 的态数为
+\[
+\mathcal{N}(\varepsilon)=2\frac{A}{(2\pi\hbar)^2}\pi(2m\varepsilon)
+=\frac{mA}{\pi\hbar^2}\varepsilon.
+\]
+对能量求导，二维单粒子态密度为常数：
 \ansmath{g(\varepsilon)=\frac{mA}{\pi\hbar^2}.}
 
-粒子数方程为
+\item 记 $\beta=1/(\kB T)$，粒子数方程为
 \[
 N=\int_0^\infty \frac{g(\varepsilon)\,\dd{\varepsilon}}{\ee^{\beta(\varepsilon-\mu)}+1}
-=\frac{mA}{\pi\hbar^2}k_B T\ln\left(1+\ee^{\beta\mu}\right).
+=\frac{mA}{\pi\hbar^2}\kB T\ln\left(1+\ee^{\beta\mu}\right).
 \]
 因此
 \[
-\ln(1+\ee^{\beta\mu})=\frac{\pi\hbar^2 n}{m k_B T}=\frac{\varepsilon_F}{k_B T},
+\ln(1+\ee^{\beta\mu})=\frac{\pi\hbar^2 n}{m \kB T}=\frac{\varepsilon_{\mathrm{F}}}{\kB T},
 \qquad
-\varepsilon_F\equiv \frac{\pi\hbar^2 n}{m}.
+\varepsilon_{\mathrm{F}}\equiv \frac{\pi\hbar^2 n}{m}.
 \]
 解得
-\ansmath{\mu(T,n)=k_B T\ln\left(\ee^{\varepsilon_F/(k_B T)}-1\right).}
+\ansmath{\mu(T,n)=\kB T\ln\left(\ee^{\varepsilon_{\mathrm{F}}/(\kB T)}-1\right).}
 
-当 $T\ll T_F$ 时，$\mu=\varepsilon_F+O(\ee^{-\varepsilon_F/(k_B T)})$。内能可写为
+\item 当 $T\ll T_{\mathrm{F}}$ 时，$\mu=\varepsilon_{\mathrm{F}}+\kB T\ln(1-\ee^{-\varepsilon_{\mathrm{F}}/(\kB T)})$。内能可写为
 \[
 U=\int_0^\infty \frac{g(\varepsilon)\,\varepsilon\,\dd{\varepsilon}}{\ee^{\beta(\varepsilon-\mu)}+1}.
 \]
-对常数态密度应用 Sommerfeld 展开，得
+令 $D=mA/(\pi\hbar^2)$。令 $t_T=\kB T$、$\eta=\mu/t_T>0$。减去零温阶跃积分，将费米面上下两侧的修正配对，得到
 \[
-U=\frac{g(\varepsilon_F)\varepsilon_F^2}{2}+\frac{\pi^2}{6}g(\varepsilon_F)(k_B T)^2+O\!\left(\ee^{-\varepsilon_F/(k_B T)}\right).
+\frac{U}{D}-\frac{\mu^2}{2}
+=2t_T^2\int_0^\infty\frac{x\,\dd x}{\ee^x+1}
+-t_T^2\int_\eta^\infty\frac{x-\eta}{\ee^x+1}\dd x.
 \]
-而零温内能为
+第一项中展开
+$(\ee^x+1)^{-1}=\sum_{n=1}^{\infty}(-1)^{n-1}\ee^{-nx}$ 并积分，得到
 \[
-U_0=\frac{N\varepsilon_F}{2}.
+\int_0^\infty\frac{x\,\dd x}{\ee^x+1}
+=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^2}
+=\left(1-\frac{1}{2}\right)\frac{\pi^2}{6}=\frac{\pi^2}{12}.
 \]
-于是
-\ansmath{U=\frac{N\varepsilon_F}{2}+\frac{\pi^2}{6}\frac{mA}{\pi\hbar^2}(k_B T)^2+O\!\left(\ee^{-\varepsilon_F/(k_B T)}\right).}
+第二项令 $x=\eta+y$，用 $(\ee^{\eta+y}+1)^{-1}\le\ee^{-\eta-y}$，
+可界于 $t_T^2\ee^{-\eta}\int_0^\infty y\ee^{-y}\dd y$，故为 $O(t_T^2\ee^{-\eta})$。再代入粒子数确定的 $\mu$，得
+\ansmath{U=\frac{N\varepsilon_{\mathrm{F}}}{2}+\frac{\pi^2}{6}\frac{mA}{\pi\hbar^2}(\kB T)^2+O\!\left(N\kB T\ee^{-T_{\mathrm{F}}/T}\right).}
 从而
-\ansmath{C_V=\left(\frac{\partial U}{\partial T}\right)_{A,N}=\frac{\pi^2}{3}\frac{mA}{\pi\hbar^2}k_B^2 T=\frac{\pi^2}{3}Nk_B\frac{T}{T_F}.}
-这表明二维简并费米气体在低温下热容正比于 $T$。
+\ansmath{C_V=\left(\frac{\partial U}{\partial T}\right)_{A,N}\sim\frac{\pi^2}{3}\frac{mA}{\pi\hbar^2}\kB^2 T=\frac{\pi^2}{3}N\kB\frac{T}{T_{\mathrm{F}}}.}
+
+\item 
+记 $D_A=m/(\pi\hbar^2)$ 为每面积态密度，则 $n=D_A\kB T\ln(1+\ee^{\beta\mu})$。
+固定温度时 $\dd p=n\dd\mu$。对粒子数密度求导，代入 $\ee^{\beta\mu}=\ee^{\varepsilon_{\mathrm{F}}/(\kB T)}-1$，得到
+\[
+\left(\frac{\partial n}{\partial\mu}\right)_T=D_A(1-\ee^{-T_{\mathrm{F}}/T}),\qquad
+\kappa_T=\frac{1}{n^2}\left(\frac{\partial n}{\partial\mu}\right)_T
+=\frac{D_A}{n^2}(1-\ee^{-T_{\mathrm{F}}/T}).
+\]
+当 $T\gg T_{\mathrm{F}}$ 时为 $1/(n\kB T)$；当 $T\ll T_{\mathrm{F}}$ 时趋于 $D_A/n^2=1/(n\varepsilon_{\mathrm{F}})$，始终为正。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑面积为 $A$ 的二维自由、无自旋理想玻色气体，粒子质量为 $m$，总粒子数为 $N$。
+$\varepsilon\ge0$ 是动能，$g(\varepsilon)\dd\varepsilon$ 计数该能量区间的单粒子态。
+考虑面积为 $A>0$ 的二维自由、无自旋理想玻色气体，粒子质量为 $m>0$，总粒子数为 $N>0$，温度 $T>0$；取固定面密度的热力学极限，忽略有限尺寸离散谱修正。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求二维体系的粒子数方程 $N=N(T,\mu,A)$；
   \item 解出化学势 $\mu(T,n)$，其中 $n=N/A$；
-  \item 讨论二维理想玻色气体在有限温度下是否发生 Bose--Einstein 凝聚。
+  \item 讨论二维理想玻色气体在有限温度下是否发生玻色—爱因斯坦凝聚。
+\item 定义热波长 $\lambda=\sqrt{2\pi\hbar^2/(m\kB T)}$。求固定 $T>0$ 时的粒子数响应 $(\partial n/\partial\mu)_T$，并说明低温强响应与有限温凝聚之间的区别。
 \end{enumerate}
 
 \begin{solution}
-二维自由无自旋玻色子的单粒子态密度为
+\begin{enumerate}
+\item 记 $\beta=1/(\kB T)$。二维波矢圆盘内的单粒子态数为
+$\mathcal{N}(k)=A\pi k^2/(2\pi)^2$。用 $\varepsilon=\hbar^2k^2/(2m)$，
+得到 $\mathcal{N}(\varepsilon)=mA\varepsilon/(2\pi\hbar^2)$，
+所以单粒子态密度为
 \[
 g(\varepsilon)=\frac{mA}{2\pi\hbar^2}.
 \]
@@ -165,24 +236,30 @@ N=\int_0^\infty \frac{g(\varepsilon)\,\dd{\varepsilon}}{\ee^{\beta(\varepsilon-\
 \]
 令 $x=\beta\varepsilon$，可得
 \[
-N=\frac{mA}{2\pi\hbar^2}k_B T\int_0^\infty \frac{\dd{x}}{z^{-1}\ee^x-1}
-= -\frac{mA}{2\pi\hbar^2}k_B T\ln(1-z).
+N=\frac{mA}{2\pi\hbar^2}\kB T\int_0^\infty \frac{\dd{x}}{z^{-1}\ee^x-1}
+= -\frac{mA}{2\pi\hbar^2}\kB T\ln(1-z).
 \]
-故
-\ansmath{N=-\frac{mA}{2\pi\hbar^2}k_B T\ln(1-z).}
 
-用粒子数密度 $n=N/A$ 表示，得
+\item 用粒子数密度 $n=N/A$ 表示，得
 \[
-1-z=\exp\left(-\frac{2\pi\hbar^2 n}{m k_B T}\right),
+1-z=\exp\left(-\frac{2\pi\hbar^2 n}{m \kB T}\right),
 \]
 从而
-\ansmath{\mu(T,n)=k_B T\ln\left[1-\exp\left(-\frac{2\pi\hbar^2 n}{m k_B T}\right)\right]<0.}
+\ansmath{\mu(T,n)=\kB T\ln\left[1-\exp\left(-\frac{2\pi\hbar^2 n}{m \kB T}\right)\right]<0.}
 
-对任意有限的 $T>0$ 和有限的 $n$，上式都给出一个严格小于零的有限化学势，也即对应某个严格小于 $1$ 的逸度 $z$。因此二维自由理想玻色气体在有限温度下总能通过激发态容纳全部粒子，不需要出现基态的宏观占据。
+\item 任意有限 $T>0$ 和面密度 $n$ 均对应 $\mu<0$、$z<1$，激发态可容纳全部粒子。因此在题设热力学极限下无有限温度的玻色—爱因斯坦凝聚。
 
-故结论是：
-\anstext{二维自由理想玻色气体在有限温度下不发生 Bose--Einstein 凝聚。}
-只有当 $T\to 0$ 时，$\mu\to 0^{-}$，体系才逼近凝聚条件。
+\item 
+原粒子数方程为 $n=-\lambda^{-2}\ln(1-z)$，其中 $z=\ee^{\beta\mu}$，故
+\[
+\left(\frac{\partial n}{\partial\mu}\right)_T
+=\frac{z}{\kB T\lambda^2(1-z)}
+=\frac{\ee^{n\lambda^2}-1}{\kB T\lambda^2}>0.
+\]
+固定 $n>0$ 而 $T\to0^+$ 时此响应指数增大，但对每个固定 $T>0$，$z=1-\ee^{-n\lambda^2}<1$，
+化学势仍严格小于基态能量。巨大但有限的响应不等于有限温度下存在宏观基态占据。
+
+\end{enumerate}
 \end{solution}
 \end{question}
 

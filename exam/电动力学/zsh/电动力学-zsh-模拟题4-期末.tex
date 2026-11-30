@@ -1,0 +1,430 @@
+\heading{电动力学-zsh-模拟题4-期末}
+
+\begin{question}
+采用柱坐标 $(r,\varphi,z)$。$V$ 是内导体相对于外导体的电压，$I$ 为内导体沿 $+z$ 的电流。
+同轴理想金属传输线的内导体半径 $a>0$、外导体内半径 $b>a$，两者之间是真空，
+忽略端部效应，理想导体内部及外导体外侧均无场；沿 $+z$ 方向传播 TEM 波。
+\begin{enumerate}
+\item 从静电和静磁边值问题分别求单位长度电容 $C'$、电感 $L'$。
+\item 导出无耗传输线波速及特性阻抗 $Z_0$，检验 $L'C'=\mu_0\epsilon_0$。
+\item 当内导体相对外导体的传播电压为 $V(z,t)=V_0\cos(kz-\omega t)$，$V_0$ 为实常数、$k,\omega>0$ 时，求 $E_r$、$H_\phi$ 和周期平均功率，
+证明其与 $\langle VI\rangle$ 一致。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+静电问题中，单位长度自由电荷为 $\pm\lambda$ 时，
+$E_r=\lambda/(2\pi\epsilon_0r)$，故
+\[
+ V=\int_a^bE_r\dd r=\frac{\lambda}{2\pi\epsilon_0}\ln\frac{b}{a},
+ \qquad \boxed{C'=\frac{2\pi\epsilon_0}{\ln(b/a)}} .
+\]
+静磁问题中，内导体电流为 $I$、外导体回流为 $-I$，
+$H_\varphi=I/(2\pi r)$，由场能
+\[
+ U'_B=\int_a^b\frac{\mu_0H_\varphi^2}{2}\,2\pi r\dd r
+      =\frac{\mu_0I^2}{4\pi}\ln\frac{b}{a}=\frac{1}{2}L'I^2,
+\]
+得到 $\boxed{L'=\mu_0\ln(b/a)/(2\pi)}$。
+
+\item
+取长为 $\dd z$ 的线段，规定内导体电流 $I$ 沿 $+z$ 为正。
+其自由电荷为 $C'V\dd z$，电荷守恒给出
+$I(z)-I(z+\dd z)=C'\dd z\,\partial_tV$。
+该段两导体间的磁链为 $L'I\dd z$，法拉第定律给出
+$V(z)-V(z+\dd z)=L'\dd z\,\partial_tI$。
+除以 $\dd z$ 并取极限，得到
+$-\partial_zV=L'\partial_tI$、$-\partial_zI=C'\partial_tV$。
+消去电流得到 $\partial_z^2V=L'C'\partial_t^2V$，且
+\[
+ \boxed{L'C'=\mu_0\epsilon_0,\qquad v=\frac{1}{\sqrt{L'C'}}=c} .
+\]
+对沿 $+z$ 的行波，将 $V,I\propto\ee^{\ii(kz-\omega t)}$ 代入，
+得 $kV=\omega L'I$，所以
+\[
+ \boxed{Z_0=\frac{V}{I}=\sqrt{\frac{L'}{C'}}
+   =\frac{\eta_0}{2\pi}\ln\frac{b}{a}},\qquad \eta_0=\sqrt{\mu_0/\epsilon_0} .
+\]
+
+\item
+取 $k=\omega/c$，则
+\[
+ \boxed{E_r=\frac{V_0\cos(kz-\omega t)}{r\ln(b/a)},\qquad
+ H_\varphi=\frac{V_0\cos(kz-\omega t)}{\eta_0r\ln(b/a)}} .
+\]
+电流为 $I=2\pi rH_\varphi=V/Z_0$。
+横截面的平均能流积分为
+\[
+ \langle P\rangle=\int_a^b\langle E_rH_\varphi\rangle\,2\pi r\dd r
+ =\frac{\pi V_0^2}{\eta_0\ln(b/a)}
+ =\boxed{\frac{V_0^2}{2Z_0}=\langle VI\rangle} .
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\theta$ 从 $+z$ 量起，$\phi$ 为从 $+x$ 朝 $+y$ 的方位角；$\varphi$ 只表示两源的驱动相位差。
+两台完全同步的沿 $z$ 方向小电偶极天线，位置为 $\mathbf{r}_\pm=\pm(d/2)\hat{\mathbf{x}}$，
+偶极矩复振幅分别为 $p_0\hat{\mathbf{z}}$ 和 $p_0\ee^{\ii\varphi}\hat{\mathbf{z}}$，工作角频率 $\omega>0$，$p_0\ne0$、$d>0$，$\varphi$ 为固定驱动相位差，
+$d$ 不必远小于波长但天线自身尺寸远小于波长。观测点满足 $r\gg d$、$kr\gg1$ 和 $kd^2/r\ll1$，其中 $k=\omega/c$；给定振幅由外部驱动维持。
+\begin{enumerate}
+\item 在远区计算方向 $\hat n=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$
+的辐射角分布，说明阵因子与单元因子的区别。
+\item 对 $\varphi=0$，讨论 $kd\ll1$ 和 $kd\gg1$ 时的角向干涉特征。
+\item 解释为何不能简单将两天线的独立辐射功率相加来求相干系统的总辐射功率。
+\end{enumerate}
+\begin{solution}
+取时间因子 $\ee^{-\ii\omega t}$、$k=\omega/c$。
+\begin{enumerate}
+\item
+单偶极的复辐射场为
+\[
+ \widetilde{\mathbf{E}}_1=\frac{k^2\ee^{\ii kr}}{4\pi\epsilon_0r}
+   \mathbf{n}\times(\mathbf{p}\times\mathbf{n}) .
+\]
+两天线中心满足 $\mathbf{n}\cdot\mathbf{r}_\pm=\pm dn_x/2$，
+其中 $n_x=\sin\theta\cos\phi$。源位置贡献相位 $\ee^{-\ii k\mathbf{n}\cdot\mathbf{r}_\pm}$，
+所以阵列因子与角分布为
+\[
+ A=\ee^{-\ii kdn_x/2}+\ee^{\ii\varphi}\ee^{\ii kdn_x/2},\qquad
+ |A|^2=4\cos^2\frac{\varphi+kdn_x}{2},
+\]
+\[
+ \boxed{\left\langle\frac{\dd P}{\dd\Omega}\right\rangle
+  =\frac{\omega^4|p_0|^2}{32\pi^2\epsilon_0c^3}
+      \sin^2\theta\;4\cos^2\frac{\varphi+kd\sin\theta\cos\phi}{2}} .
+\]
+单元因子 $\sin^2\theta$ 来自偶极沿 $z$ 的取向；阵因子来自两个中心的间距和驱动相位。
+
+\item
+同相且 $kd\ll1$ 时，阵因子趋于 $4$，等效偶极幅度为 $2p_0$，
+角分布趋于单偶极的四倍。
+当 $kd\gg1$，相长方向满足 $kdn_x=2\pi m$，相消方向满足
+$kdn_x=(2m+1)\pi$，相邻相长方向在 $n_x$ 中相隔 $2\pi/(kd)$，形成多瓣结构。
+各瓣受 $\sin^2\theta$ 包络调制，沿 $\pm z$ 恒为零。
+
+\item
+\[
+ |\widetilde{\mathbf{E}}_1+\widetilde{\mathbf{E}}_2|^2
+  =|\widetilde{\mathbf{E}}_1|^2+|\widetilde{\mathbf{E}}_2|^2
+     +2\Re(\widetilde{\mathbf{E}}_1^*\cdot\widetilde{\mathbf{E}}_2) .
+\]
+$P_1=\omega^4|p_0|^2/(12\pi\epsilon_0c^3)$ 是单天线平均辐射功率。交叉项的角积分一般非零。因此同相小间距时总功率趋于 $4P_1$，
+不能写成两台单独天线功率之和 $2P_1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\widetilde{\mathbf{E}}$ 为电场复振幅，$\epsilon$ 为无量纲的分量幅度比，$\delta$ 为相位差。
+在真空中考虑沿 $z$ 传播的单色波，其复电场为
+$\widetilde{\mathbf{E}}(z)=E_0(\hat{\mathbf{x}}+\epsilon \ee^{\ii\delta}\hat{\mathbf{y}})\ee^{\ii kz}$，
+$E_0$ 为非零实数，$\epsilon\ge0$、$\delta\in\mathbb{R}$，$k>0$、$\omega=ck$。
+\begin{enumerate}
+\item 用实部约定 $\ee^{-\ii\omega t}$，求电场轨迹是线偏振或圆偏振的充要条件。
+\item 从麦克斯韦方程求 $\widetilde{\mathbf{B}}$ 和平均坡印廷矢量。
+\item 用斯托克斯量 $S_0,S_1,S_2,S_3$ 表示偏振，并核验完全偏振光的恒等式
+$S_0^2=S_1^2+S_2^2+S_3^2$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+令 $\xi=kz-\omega t$，物理场为
+\[
+ E_x=E_0\cos\xi,\qquad
+ E_y=\epsilon E_0(\cos\delta\cos\xi-\sin\delta\sin\xi) .
+\]
+这是单位圆参数 $(\cos\xi,\sin\xi)$ 的线性映射，行列式为
+$-\epsilon E_0^2\sin\delta$。故线偏振的充要条件为
+\[
+ \boxed{\epsilon\sin\delta=0},
+\]
+即 $\epsilon=0$ 或 $\delta=0,\pi\pmod{2\pi}$。
+圆偏振须有等幅正交分量，充要条件为
+\[
+ \boxed{\epsilon=1,\qquad \delta=\pm\pi/2\pmod{2\pi}} .
+\]
+其余非退化情形为椭圆偏振。
+
+\item
+由麦克斯韦方程，$\omega=ck$ 且
+\[
+ \boxed{\widetilde{\mathbf{B}}=\frac{1}{c}\hat{\mathbf{z}}\times\widetilde{\mathbf{E}}
+   =\frac{E_0}{c}(-\epsilon\ee^{\ii\delta}\hat{\mathbf{x}}+\hat{\mathbf{y}})\ee^{\ii kz}} .
+\]
+因此
+\[
+ \boxed{\langle\mathbf{S}\rangle
+   =\frac{1}{2\mu_0}\Re(\widetilde{\mathbf{E}}\times\widetilde{\mathbf{B}}^*)
+   =\frac{\epsilon_0cE_0^2}{2}(1+\epsilon^2)\hat{\mathbf{z}}} .
+\]
+
+\item
+采用 $S_3=2\Im(\widetilde E_x^*\widetilde E_y)$ 的旋向约定，四个斯托克斯量为
+\[
+ \boxed{(S_0,S_1,S_2,S_3)
+   =E_0^2(1+\epsilon^2,\ 1-\epsilon^2,\
+              2\epsilon\cos\delta,\ 2\epsilon\sin\delta)} .
+\]
+这里 $S_0=|\widetilde E_x|^2+|\widetilde E_y|^2$、$S_1=|\widetilde E_x|^2-|\widetilde E_y|^2$、$S_2=2\Re(\widetilde E_x^*\widetilde E_y)$。
+直接计算
+\[
+ S_1^2+S_2^2+S_3^2
+ =E_0^4[(1-\epsilon^2)^2+4\epsilon^2]=E_0^4(1+\epsilon^2)^2=S_0^2 .
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\omega>0$ 为角频率，$\omega_0,\omega_p$ 为模型的固有角频率和振子强度频率，$\gamma$ 为阻尼率，三者单位均为 $\mathrm{s^{-1}}$。$\mathbf{E},\mathbf{P},\mathbf{J}_P$ 为电场、极化强度和极化电流密度。
+均匀各向同性非磁介质满足洛伦兹色散关系
+$\varepsilon(\omega)=\epsilon_0\{1+\omega_p^2/[\omega_0^2-\omega^2-\ii\gamma\omega]\}$，
+其中 $\omega_0,\omega_p,\gamma>0$，约定时间依赖 $\ee^{-\ii\omega t}$。
+\begin{enumerate}
+\item 写出复极化率的实部与虚部，证明对 $\omega>0$ 虚部非负。
+\item 从时间平均功率 $\tfrac{1}{2}\Re(\mathbf{J}\cdot\mathbf{E}^*)$ 解释虚部的物理意义。
+\item 判断“$\gamma\to0^+$ 的透明传播频段仍存在异常色散”对本模型是否成立，比较有限阻尼的共振区，并说明群速度与信号前沿速度的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+定义无量纲电极化率 $\chi=\varepsilon/\epsilon_0-1$，
+记 $\Delta=\omega_0^2-\omega^2$、$D=\Delta^2+\gamma^2\omega^2$，则
+\[
+ \boxed{\chi'=\frac{\omega_p^2\Delta}{D},\qquad
+ \chi''=\frac{\omega_p^2\gamma\omega}{D}\ge0\quad(\omega>0)} .
+\]
+相应 $\varepsilon'=\epsilon_0(1+\chi')$、$\varepsilon''=\epsilon_0\chi''$。
+非零振子强度且 $\gamma,\omega>0$ 时虚部严格为正。
+
+\item
+极化电流为
+$\widetilde{\mathbf{J}}_P=-\ii\omega\epsilon_0\chi\widetilde{\mathbf{E}}$，所以
+\[
+ \boxed{\langle p_{\mathrm{abs}}\rangle
+   =\frac{1}{2}\Re(\widetilde{\mathbf{J}}_P\cdot\widetilde{\mathbf{E}}^*)
+   =\frac{\omega\epsilon_0\chi''}{2}|\widetilde{\mathbf{E}}|^2
+   =\frac{\omega\varepsilon''}{2}|\widetilde{\mathbf{E}}|^2\ge0} .
+\]
+实部的电流与电场相差四分之一周期，只作可逆的周期交换；
+由 $\chi''$ 给出的同相电流造成平均吸收，能量通过阻尼转移到介质。
+
+\item
+该命题在单洛伦兹振子模型中不成立。远离 $\omega_0$ 取无耗极限，
+\[
+ \varepsilon_r=1+\frac{\omega_p^2}{\omega_0^2-\omega^2},\qquad
+ \frac{\dd\varepsilon_r}{\dd\omega}
+   =\frac{2\omega\omega_p^2}{(\omega_0^2-\omega^2)^2}>0 .
+\]
+实折射率的传播频段为
+$0<\omega<\omega_0$ 和 $\omega>\omega_L=\sqrt{\omega_0^2+\omega_p^2}$。
+这些频段的 $n=\sqrt{\varepsilon_r}>0$ 满足 $\dd n/\dd\omega>0$，均为正常色散；
+$\omega_0<\omega<\omega_L$ 中 $\varepsilon_r<0$，为倏逝区，不能称为透明传播区。
+
+在有限阻尼下，介电函数实部的斜率为
+\[
+ \frac{\dd\chi'}{\dd\omega}
+ =\frac{2\omega\omega_p^2[\Delta^2-\gamma^2\omega_0^2]}{D^2} .
+\]
+负斜率只出现在共振附近 $|\Delta|<\gamma\omega_0$ 的区间，
+该区间伴随吸收，且随 $\gamma\to0^+$ 收窄；共振处不能把此极限当作均匀透明极限。
+
+低吸收、窄带且波包变形很小时，可以用
+$v_g=c/[n+\omega(\dd n/\dd\omega)]$ 描述包络传播。
+在强吸收或显著重塑的频段，峰值移动不能等同于信息前沿。
+该本构关系对应同一空间点的受迫振子方程
+$\ddot{\mathbf{P}}+\gamma\dot{\mathbf{P}}+\omega_0^2\mathbf{P}
+=\epsilon_0\omega_p^2\mathbf{E}$。
+取推迟解时，极化只依赖该点过去的电场；它与局域麦克斯韦方程耦合，不能在电磁扰动尚未到达的点提前产生新扰动。
+因此信号前沿不超出真空光锥。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+时空指标取 $0,1,2,3$，空间指标取 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，$\eta_{\mu\nu}$ 为时空度规。三维完全反对称符号满足 $\epsilon_{123}=1$。
+四维电磁张量取 $F^{0i}=-E_i/c$、$F^{ij}=-\epsilon^{ijk}B_k$（坐标 $x^0=ct$，三维反对称符号满足 $\epsilon^{123}=1$）。
+\begin{enumerate}
+\item 构造两个洛伦兹标量 $F_{\mu\nu}F^{\mu\nu}$ 与
+$F_{\mu\nu}\widetilde F^{\mu\nu}$，写成电磁场形式，注明对偶张量方向约定。
+\item 论证若某惯性系满足 $\mathbf{E}\cdot\mathbf{B}\ne0$，
+则不可能由洛伦兹变换得到纯电场或纯磁场。
+\item 对平面真空波说明两个标量为何均为零，并解释“零不变量”不代表零电磁场。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+降指标后 $F_{0i}=E_i/c$、$F_{ij}=F^{ij}$，所以
+\[
+ \boxed{F_{\mu\nu}F^{\mu\nu}
+    =2\sum_iF_{0i}F^{0i}+\sum_{i,j}F_{ij}F^{ij}
+    =2\left(B^2-\frac{E^2}{c^2}\right)} .
+\]
+取四维列维—奇维塔张量的方向为 $\epsilon^{0123}=+1$，定义
+$\widetilde F^{\mu\nu}=\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}/2$。
+直接计算得
+\[
+ \widetilde F^{0i}=-B_i,\qquad
+ \widetilde F^{ij}=\epsilon^{ijk}E_k/c,
+\]
+故
+\[
+ \boxed{F_{\mu\nu}\widetilde F^{\mu\nu}=-\frac{4}{c}\mathbf{E}\cdot\mathbf{B}} .
+\]
+反转对偶方向约定会反转第二式的号。
+第二个量在正洛伦兹变换下不变；若包括空间反演，它是赝标量。
+
+\item
+正洛伦兹变换保持 $\mathbf{E}\cdot\mathbf{B}$，
+而纯电场或纯磁场都使这一乘积为零。
+因此初始 $\mathbf{E}\cdot\mathbf{B}\ne0$ 时，两者都不可能由惯性系变换得到。
+
+\item
+真空平面波有 $\mathbf{B}=\mathbf{n}\times\mathbf{E}/c$，
+所以 $\mathbf{E}\cdot\mathbf{B}=0$、$E^2=c^2B^2$，两个缩并都为零。
+但在非节点处场可以非零，并有
+$\mathbf{S}=\epsilon_0cE^2\mathbf{n}\ne0$。
+这是非零的零型场，说明两个缩并为零并不迫使场张量为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空中采用直角坐标 $\mathbf{r}=(x,y,z)$。
+线偏振平面波为
+\[
+ \mathbf{E}=E_0\hat{\mathbf{y}}\cos(\mathbf{k}\cdot\mathbf{r}-\omega t),
+ \quad \mathbf{k}=\frac{\omega}{c}(\sin\theta,0,\cos\theta),
+\]
+$E_0>0,\omega>0,0\le\theta\le\pi$。
+惯性系 $S'$ 相对本系以 $\beta c\hat{\mathbf{z}}$ 运动，$|\beta|<1$，
+$\gamma=(1-\beta^2)^{-1/2}$，记 $D=\gamma(1-\beta\cos\theta)$。
+\begin{enumerate}
+\item 变换四波矢，求频率 $\omega'$ 和传播角 $\theta'$，给出同向、反向传播的极限。
+\item 由电磁场的洛伦兹变换求 $E'_0$，核验 $E'_0/E_0=\omega'/\omega$。
+\item 求两系的电磁不变量与周期平均能量密度之比；
+再将方向推广为任意方位角 $\varphi$，推导立体角元 $\dd\Omega'$ 与 $\dd\Omega$ 的变换。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 四波矢为 $k^\mu=(\omega/c,k_x,0,k_z)$。沿 $+z$ 的推进给
+\[
+ \omega'=\gamma(\omega-\beta ck_z)=D\omega,\qquad
+ k_x'=\frac{\omega}{c}\sin\theta,\qquad
+ k_z'=\frac{\gamma\omega}{c}(\cos\theta-\beta).
+\]
+因为 $k'^2=0$ 且 $\omega'>0$，$|\mathbf{k}'|=\omega'/c$，因此
+\[
+ \cos\theta'=\frac{\cos\theta-\beta}{1-\beta\cos\theta},
+ \qquad
+ \sin\theta'=\frac{\sin\theta}{\gamma(1-\beta\cos\theta)}.
+\]
+$\theta=0$ 时 $\omega'/\omega=\sqrt{(1-\beta)/(1+\beta)}$；
+$\theta=\pi$ 时该比值为其倒数。两种极限的传播方向仍分别为 $+z,-z$。
+
+\item 令 $\psi=\mathbf{k}\cdot\mathbf{r}-\omega t$，原系磁场为
+\[
+ \mathbf{B}=\frac{E_0}{c}(-\cos\theta\,\hat{\mathbf{x}}
+                         +\sin\theta\,\hat{\mathbf{z}})\cos\psi .
+\]
+对速度 $\mathbf{v}=\beta c\hat{\mathbf{z}}$，
+$\mathbf{E}'_\perp=\gamma(\mathbf{E}_\perp+\mathbf{v}\times\mathbf{B})$，
+$\mathbf{B}'_\perp=\gamma(\mathbf{B}_\perp-\mathbf{v}\times\mathbf{E}/c^2)$，
+平行分量不变，故
+\[
+ E_y'=DE_0\cos\psi,\quad
+ B_x'=-\frac{\gamma E_0}{c}(\cos\theta-\beta)\cos\psi,\quad
+ B_z'=\frac{E_0}{c}\sin\theta\cos\psi .
+\]
+$D>0$，所以 $E'_0=DE_0$。将第 (a) 问的角度代入可核对
+$\mathbf{B}'=\mathbf{n}'\times\mathbf{E}'/c$，其中 $\mathbf{n}'=\mathbf{k}'/|\mathbf{k}'|$。
+相位为洛伦兹标量，$\psi=\mathbf{k}'\cdot\mathbf{r}'-\omega't'$；
+
+\item 两系均满足横向波关系，因此
+$E^2-c^2B^2=E'^2-c^2B'^2=0$、
+$\mathbf{E}\cdot\mathbf{B}=\mathbf{E}'\cdot\mathbf{B}'=0$，
+但平均能量密度不为零：
+\[
+ \langle u\rangle=\epsilon_0E_0^2/2,\qquad
+ \frac{\langle u'\rangle}{\langle u\rangle}=D^2 .
+\]
+一般方位角时，推进不改变横向分量的比值，故 $\varphi'=\varphi$。
+令 $\zeta=\cos\theta$，则
+\[
+ \frac{\dd\cos\theta'}{\dd\zeta}
+ =\frac{1-\beta^2}{(1-\beta\zeta)^2}=\frac{1}{D^2},
+ \qquad
+ \dd\Omega'=\frac{\dd\Omega}{D^2}.
+\]
+这里 $\dd\Omega=\dd\varphi\,|\dd\zeta|$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\omega=2\pi c/\lambda_0$；$d_j=\lambda_0/(4n_j)$ 为材料 $j=H,L$ 的厚度。
+真空中垂直入射单色平面波，真空波长为 $\lambda_0>0$。在折射率为 $n_s>0$ 的半无限无耗非磁衬底前
+放置 $N$ 组均匀线性各向同性、无耗非磁的 $HL$ 薄膜，$N$ 为非负整数，各界面无外加面电流；入射方向依次通过高折射率 $n_H$、低折射率 $n_L$，
+满足 $n_H>n_L>0$。每层光学厚度均为 $\lambda_0/4$，取归一化光学导纳 $Y=n$。
+\begin{enumerate}
+\item 对单个四分之一波长层，从正入射电磁边界条件推导输入导纳
+$Y_{\mathrm{in}}=n_j^2/Y_{\mathrm{load}}$。
+\item 求 $N$ 对 $HL$ 层的输入导纳与总振幅反射系数。
+\item 在 $N\to\infty$ 时判断反射率的极限，
+并说明结果为何不是单层对称薄膜的半波透射条件。
+\end{enumerate}
+\begin{solution}
+取 $\ee^{-\ii\omega t}$ 约定、传播方向为 $+z$，并令
+$h=Z_{\mathrm{vac}}H$，其中 $Z_{\mathrm{vac}}=\sqrt{\mu_0/\epsilon_0}$。
+归一化导纳为 $Y=h/E$。
+\begin{enumerate}
+\item
+单层中正、反向场为
+\[
+ E(z)=E_+\ee^{\ii k_jz}+E_-\ee^{-\ii k_jz},\qquad
+ h(z)=n_j(E_+\ee^{\ii k_jz}-E_-\ee^{-\ii k_jz}) .
+\]
+以 $z=0$ 为输入面、$z=d_j$ 为输出面，消去 $E_\pm$ 得
+\[
+ \begin{pmatrix}E\\h\end{pmatrix}_{\mathrm{in}}
+ =\begin{pmatrix}\cos\delta&-\ii\sin\delta/n_j\\
+      -\ii n_j\sin\delta&\cos\delta\end{pmatrix}
+   \begin{pmatrix}E\\h\end{pmatrix}_{\mathrm{out}},\qquad
+ \delta=\frac{2\pi n_jd_j}{\lambda_0} .
+\]
+四分之一波长时 $\delta=\pi/2$，所以
+$E_{\mathrm{in}}=-\ii h_{\mathrm{out}}/n_j$、$h_{\mathrm{in}}=-\ii n_jE_{\mathrm{out}}$，从而
+\[
+ \boxed{Y_{\mathrm{in}}=\frac{n_j^2}{Y_{\mathrm{load}}}} .
+\]
+
+\item
+从衬底 $Y_s=n_s$ 向输入端递推，每对 $HL$ 先遇到 $L$ 再遇到 $H$，
+因此使输入导纳乘以 $(n_H/n_L)^2$，得到
+\[
+ \boxed{Y_N=n_s\left(\frac{n_H}{n_L}\right)^{2N}} .
+\]
+真空侧 $E=E_i+E_r$、$h=E_i-E_r$，故 $Y_N=(1-r_N)/(1+r_N)$，
+\[
+ \boxed{r_N=\frac{1-Y_N}{1+Y_N},\qquad
+ R_N=\left(\frac{1-Y_N}{1+Y_N}\right)^2} .
+\]
+
+\item
+$n_H/n_L>1$，所以 $N\to\infty$ 时 $Y_N\to\infty$，
+\[
+ \boxed{r_N\to-1,\qquad R_N\to1} .
+\]
+一对四分之一波长层的矩阵为
+\[
+ M_HM_L=-\begin{pmatrix}n_L/n_H&0\\0&n_H/n_L\end{pmatrix},
+\]
+当折射率不同，它不是单位矩阵的常数倍。
+单个半波层则有 $\delta=\pi$、$M=-\mathbf{I}$，只加整体相位而不改变负载导纳；
+两侧介质相同的对称结构因而可全透射。
+所以两层光学厚度之和为半波，并不能把不同折射率的 $HL$ 对替换成单个半波均匀层。
+\end{enumerate}
+\end{solution}
+\end{question}

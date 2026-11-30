@@ -1,8 +1,8 @@
-\heading{数学物理方法（下）-第3次作业}
+\heading{第3次作业}
 
 
 \begin{question}
-长为 \(l\)、两端固定的均匀弦，初始时被拉成图示折线：在 \(x=c\) 处位移为 \(h\)，两端位移为零。达到平衡后突然放手，求解弦的振动。
+长为 \(l>0\)、两端固定的均匀弦，初始时被拉成两段直线：在 \(x=c\) 处位移为 \(h\)，两端位移为零。在静止状态突然放手，弦的波速为 $a>0$，$0<c<l$。求弦的位移，折点按能量解理解。
 \begin{solution}
 弦满足
 \[
@@ -20,14 +20,15 @@ f(x)=
 \dfrac{h}{l-c}(l-x),&c\le x\le l.
 \end{cases}
 \]
-分离变量得
+令 $k_n=n\pi/l$，固定端与零初速度给出模态 $\sin(k_nx)\cos(ak_nt)$。
+初位移的投影系数为
 \[
-u(x,t)=\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{l}\cos\frac{n\pi at}{l}.
-\]
-由正弦级数系数
-\[
-b_n=\frac{2}{l}\int_0^l f(x)\sin\frac{n\pi x}{l}\,\dd{x}
+\begin{aligned}
+b_n&=\frac{2h}{l}\left[\frac{1}{c}\int_0^c x\sin k_nx\,\dd{x}
++\frac{1}{l-c}\int_c^l(l-x)\sin k_nx\,\dd{x}\right]\\
+&=\frac{2h\sin(k_nc)}{l k_n^2}\left(\frac{1}{c}+\frac{1}{l-c}\right)
 =\frac{2hl^2}{\pi^2n^2c(l-c)}\sin\frac{n\pi c}{l}.
+\end{aligned}
 \]
 因此
 \[
@@ -39,49 +40,51 @@ u(x,t)=\sum_{n=1}^{\infty}
 \end{question}
 
 \begin{question}
-求解细杆的导热问题。杆长为 \(l\)，\(x=0\) 端保持零度，\(x=l\) 端绝热，初始温度分布为
+求热扩散率为 $\kappa>0$ 的均匀细杆的导热问题。杆长为 $l>0$，$u$ 表示相对于参考温度的温差，\(x=0\) 端保持零温差，\(x=l\) 端绝热，初始温度分布为
 \[
 u(x,0)=\frac{b x(l-x)}{l^2}.
 \]
+其中 $b$ 为温度常数；初始条件按 $L^2(0,l)$ 意义取到。
 \begin{solution}
 方程和边界条件为
 \[
 u_t=\kappa u_{xx},\qquad u(0,t)=0,\qquad u_x(l,t)=0.
 \]
-空间本征问题
-\[X''+\lambda X=0,\qquad X(0)=0,\quad X'(l)=0
-\]
-给出
+空间本征问题 $X''+\lambda X=0$、$X(0)=X'(l)=0$ 给出
 \[
-X_n(x)=\sin\frac{(n+\frac12)\pi x}{l},\qquad
-\lambda_n=\left(\frac{(n+\frac12)\pi}{l}\right)^2,
+\alpha_n=\frac{(n+\frac{1}{2})\pi}{l},\qquad
+X_n(x)=\sin\alpha_nx,\qquad \lambda_n=\alpha_n^2,
 \quad n=0,1,2,\ldots .
 \]
-故
+连续分部积分两次，得
 \[
-u(x,t)=\sum_{n=0}^{\infty}B_n
-\sin\frac{(n+\frac12)\pi x}{l}
-\exp\left[-\kappa\left(\frac{(n+\frac12)\pi}{l}\right)^2t\right],
+\begin{aligned}
+\int_0^l x(l-x)\sin(\alpha x)\dd x
+&=\frac{1}{\alpha}\int_0^l(l-2x)\cos(\alpha x)\dd x\\
+&=-\frac{l\sin(\alpha l)}{\alpha^2}
++\frac{2[1-\cos(\alpha l)]}{\alpha^3}.
+\end{aligned}
 \]
-其中
+取 $\alpha=\alpha_n$，由 $\cos(\alpha_nl)=0$、$\sin(\alpha_nl)=(-1)^n$，初值系数为
 \[
-B_n=\frac{2b}{l^3}\int_0^l x(l-x)
-\sin\frac{(n+\frac12)\pi x}{l}\,\dd{x}
-=\frac{2b}{l^3}\frac{2-(-1)^n\alpha_nl}{\alpha_n^3},
-\qquad
-\alpha_n=\frac{(n+\frac12)\pi}{l}.
+B_n=\frac{2b}{l^3}\int_0^l x(l-x)\sin(\alpha_nx)\dd x
+=\frac{2b[2-(-1)^n\alpha_nl]}{l^3\alpha_n^3}.
+\]
+故温差为
+\[
+u(x,t)=\sum_{n=0}^{\infty}B_n\sin(\alpha_nx)\ee^{-\kappa\alpha_n^2t}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-长为 \(2l\) 的均匀杆，两端受力作用而分别压缩了 \(\varepsilon l\)。\(t=0\) 时撤去外力，求解此杆的纵振动问题。
+长为 $2l$（$l>0$）、纵波波速为 $a>0$ 的均匀杆，两端受力作用而分别向杆内移动了 $\varepsilon l$，其中 $0<\varepsilon\ll1$。杆已达到均匀压缩的静平衡状态。\(t=0\) 时撤去外力，求解此杆的纵振动问题。
 \begin{solution}
 取坐标 \(0<x<2l\)。撤去外力后两端自由，因此
 \[
 u_{tt}=a^2u_{xx},\qquad u_x(0,t)=u_x(2l,t)=0.
 \]
-若左端向右、右端向左各压缩 \(\varepsilon l\)，初始位移可取为线性函数
+两端分别向内压缩 $\varepsilon l$，初始位移为
 \[
 u(x,0)=\varepsilon(l-x),\qquad u_t(x,0)=0.
 \]
@@ -89,23 +92,20 @@ u(x,0)=\varepsilon(l-x),\qquad u_t(x,0)=0.
 \[
 1,\quad \cos\frac{n\pi x}{2l}\quad(n\ge1).
 \]
-于是
+初速度为零，时间因子为 $\cos(n\pi at/(2l))$。
+初位移关于中点反对称，故常数模系数为零，其余系数为
 \[
-u(x,t)=A_0+\sum_{n=1}^{\infty}A_n
-\cos\frac{n\pi x}{2l}\cos\frac{n\pi at}{2l}.
-\]
-由初始函数关于中点反对称可知 \(A_0=0\)，且
-\[
-A_n=\frac1l\int_0^{2l}\varepsilon(l-x)\cos\frac{n\pi x}{2l}\,\dd{x}
-=\frac{2\varepsilon l}{n^2\pi^2}\bigl(1-(-1)^n\bigr).
+A_n=\frac{1}{l}\int_0^{2l}\varepsilon(l-x)\cos\frac{n\pi x}{2l}\,\dd{x}
+=\frac{4\varepsilon l}{n^2\pi^2}\bigl(1-(-1)^n\bigr).
 \]
 即只有奇数项存在：
 \[
 u(x,t)=\sum_{m=0}^{\infty}
-\frac{4\varepsilon l}{(2m+1)^2\pi^2}
+\frac{8\varepsilon l}{(2m+1)^2\pi^2}
 \cos\frac{(2m+1)\pi x}{2l}
 \cos\frac{(2m+1)\pi at}{2l}.
 \]
+初始均匀应变 $u_x=-\varepsilon$ 与撤力后两自由端的零应力在 $t=0$ 不相容；级数给出该瞬时卸载问题的能量解。
 \end{solution}
 \end{question}
 
@@ -115,37 +115,38 @@ u(x,t)=\sum_{m=0}^{\infty}
 \begin{cases}
 u_{xx}+u_{yy}=0,&0<x<a,
 \quad 0<y<b,\\
-u_x(0,y)=u_0,
+u_x(0,y)=g_0,
 \quad u(a,y)=u_0\left(3\dfrac{y^2}{b^2}-2\dfrac{y^3}{b^3}\right),\\
 u_y(x,0)=0,
 \quad u_y(x,b)=0.
 \end{cases}
 \]
-其中 \(u_0\) 为常数。
+其中 $a,b>0$，$u_0$ 为给定的场值常数，$g_0$ 为给定的梯度常数。
 \begin{solution}
 取
 \[
-u(x,y)=u_0x+w(x,y).
+u(x,y)=g_0x+w(x,y).
 \]
 则 \(w_x(0,y)=0\)，\(w_y(x,0)=w_y(x,b)=0\)，且
 \[
-w(a,y)=u_0\left(3\frac{y^2}{b^2}-2\frac{y^3}{b^3}-a\right).
+w(a,y)=u_0\left(3\frac{y^2}{b^2}-2\frac{y^3}{b^3}\right)-g_0a.
 \]
-满足 Neumann 条件的 \(y\) 向本征函数为 \(\cos(n\pi y/b)\)。故
+$y$ 向本征函数为 $\cos(n\pi y/b)$；对应的 $x$ 向因子取
+$\cosh(n\pi x/b)/\cosh(n\pi a/b)$，使其在 $x=0$ 的导数为零、在 $x=a$ 的值为一。
+边界投影系数为
 \[
-w(x,y)=C_0+\sum_{n=1}^{\infty}C_n
-\frac{\cosh(n\pi x/b)}{\cosh(n\pi a/b)}\cos\frac{n\pi y}{b}.
-\]
-其中
-\[
-C_0=u_0\left(\frac12-a\right),
+C_0=\frac{u_0}{2}-g_0a,
 \]
 \[
-C_n=\frac{24u_0}{n^4\pi^4}\bigl((-1)^n-1\bigr),\qquad n\ge1.
+\begin{aligned}
+C_n&=2u_0\int_0^1(3s^2-2s^3)\cos(n\pi s)\,\dd{s}\\
+&=-\frac{2u_0}{n\pi}\int_0^1(6s-6s^2)\sin(n\pi s)\,\dd{s}
+=\frac{24u_0}{n^4\pi^4}\bigl((-1)^n-1\bigr),\quad n\ge1.
+\end{aligned}
 \]
 于是
 \[
-u(x,y)=u_0x+u_0\left(\frac12-a\right)
+u(x,y)=g_0(x-a)+\frac{u_0}{2}
 +\sum_{n=1}^{\infty}
 \frac{24u_0\bigl((-1)^n-1\bigr)}{n^4\pi^4}
 \frac{\cosh(n\pi x/b)}{\cosh(n\pi a/b)}
@@ -155,11 +156,11 @@ u(x,y)=u_0x+u_0\left(\frac12-a\right)
 \end{question}
 
 \begin{question}
-一均匀各向同性矩形弹性薄膜，\(0\le x\le l,\ 0\le y\le l\)，四周夹紧。初始位移为
+一均匀各向同性矩形弹性薄膜，$0\le x\le l$、$0\le y\le l$，四周固定，横波波速为 $a>0$。初始位移为
 \[
 Axy(l-x)(l-y),
 \]
-初始速度为零。求解膜的横振动。
+其中 $l>0$，$A$ 的单位为 $\mathrm{m^{-3}}$，使初始位移具有长度单位。初始速度为零。求膜横振动的能量解。
 \begin{solution}
 薄膜满足
 \[
@@ -192,7 +193,7 @@ B_{mn}=\frac{16Al^4}{m^3n^3\pi^6}
 \end{question}
 
 \begin{question}
-求解
+设 $a>0$ 为波速、$l>0$ 为长度，$u$ 为位移，常数 $b$ 的单位为 $\mathrm{m^{-1}s^{-2}}$。求解
 \[
 \begin{cases}
 u_{tt}-a^2u_{xx}=b x(l-x),&0<x<l,
@@ -204,19 +205,17 @@ u(x,0)=0,
 \end{cases}
 \]
 \begin{solution}
-采用本征函数
+令 $\alpha_n=(n+\tfrac{1}{2})\pi/l$，取本征函数
+$X_n(x)=\sin(\alpha_nx)$，频率为 $\omega_n=a\alpha_n$。
+将源投影到该基上。因为 $\int_0^lX_n^2\dd x=l/2$，
+而分部积分并用 $\cos(\alpha_nl)=0$、$\sin(\alpha_nl)=(-1)^n$ 得
 \[
-X_n(x)=\sin\frac{(n+\frac12)\pi x}{l},
-\qquad
-\omega_n=a\frac{(n+\frac12)\pi}{l}.
+\int_0^l x(l-x)\sin(\alpha_nx)\dd x
+=\frac{2-(-1)^n\alpha_nl}{\alpha_n^3},
 \]
-令
+所以源项的模态系数为
 \[
-bx(l-x)=\sum_{n=0}^{\infty}F_nX_n(x),
-\qquad
-F_n=\frac{2b}{l}\frac{2-(-1)^n\alpha_nl}{\alpha_n^3},
-\qquad
-\alpha_n=\frac{(n+\frac12)\pi}{l}.
+F_n=\frac{2b}{l}\frac{2-(-1)^n\alpha_nl}{\alpha_n^3}.
 \]
 模态方程为
 \[
@@ -231,16 +230,18 @@ q_n(t)=\frac{F_n}{\omega_n^2}(1-\cos\omega_nt).
 \[
 u(x,t)=\sum_{n=0}^{\infty}\frac{F_n}{\omega_n^2}
 (1-\cos\omega_nt)
-\sin\frac{(n+\frac12)\pi x}{l}.
+\sin\frac{(n+\frac{1}{2})\pi x}{l}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-求解具有放射性衰变的扩散问题
+设 $l,\kappa>0$、$\beta\ge0$；$u,u_0$ 为温差，$\kappa$ 为热扩散率，
+$A$ 的单位为 $\mathrm{K/s}$，$\beta$ 的单位为 $\mathrm{s^{-1}}$。
+求解含衰减源项的扩散问题，初值按 $L^2(0,l)$ 意义取到，边界条件在 $t>0$ 施加
 \[
 \begin{cases}
-u_t-\kappa u_{xx}=Ae^{-\beta t},&0<x<l,
+u_t-\kappa u_{xx}=A\ee^{-\beta t},&0<x<l,
 \quad t>0,\\
 u_x(0,t)=0,
 \quad u(l,t)=0,\\
@@ -250,9 +251,9 @@ u(x,0)=u_0.
 \begin{solution}
 使用满足边界条件的本征函数
 \[
-X_n(x)=\cos\frac{(n+\frac12)\pi x}{l},
+X_n(x)=\cos\frac{(n+\frac{1}{2})\pi x}{l},
 \qquad
-\lambda_n=\left(\frac{(n+\frac12)\pi}{l}\right)^2.
+\lambda_n=\left(\frac{(n+\frac{1}{2})\pi}{l}\right)^2.
 \]
 展开
 \[
@@ -262,26 +263,30 @@ u(x,t)=\sum_{n=0}^{\infty}q_n(t)X_n(x),
 \]
 其中
 \[
-c_n=\frac2l\int_0^l\cos\frac{(n+\frac12)\pi x}{l}\,\dd{x}
-=\frac{2(-1)^n}{(n+\frac12)\pi}.
+c_n=\frac{2}{l}\int_0^l\cos\frac{(n+\frac{1}{2})\pi x}{l}\,\dd{x}
+=\frac{2(-1)^n}{(n+\frac{1}{2})\pi}.
 \]
 模态方程为
 \[
-q_n'+\kappa\lambda_nq_n=Ac_ne^{-\beta t},
+q_n'+\kappa\lambda_nq_n=Ac_n\ee^{-\beta t},
 \qquad q_n(0)=u_0c_n.
 \]
 若 \(\beta\ne\kappa\lambda_n\)，
 \[
-q_n(t)=u_0c_ne^{-\kappa\lambda_nt}
+q_n(t)=u_0c_n\ee^{-\kappa\lambda_nt}
 +\frac{Ac_n}{\kappa\lambda_n-\beta}
 \left(\ee^{-\beta t}-\ee^{-\kappa\lambda_nt}\right).
 \]
-代回即得解。
+若 $\beta=\kappa\lambda_n$，则该模态为
+\[
+q_n(t)=c_n(u_0+At)\ee^{-\kappa\lambda_n t}.
+\]
+将相应的 $q_n$ 代入上面的本征展开即得 $u$（$0\le x\le l,t>0$）。若 $u_0\ne0$，初温在 $x=l$ 与固定零温不相容；$t\downarrow0$ 时初值在内部及 $L^2$ 意义下恢复。
 \end{solution}
 \end{question}
 
 \begin{question}
-在矩形区域 \(0\le x\le a,\ -b/2\le y\le b/2\) 中求解
+设 $a,b>0$。在矩形区域 \(0\le x\le a,\ -b/2\le y\le b/2\) 中求解
 \[
 \nabla^2u=-2,
 \]
@@ -298,15 +303,11 @@ v(0,y)=v(a,y)=0,
 \qquad
 v(x,\pm b/2)=-x(a-x).
 \]
-取正弦展开
+取调和模态
+$\sin(n\pi x/a)\cosh(n\pi y/a)/\cosh(n\pi b/(2a))$。
+它在 $x=0,a$ 为零，$y=\pm b/2$ 上的系数由正弦投影给出
 \[
-v(x,y)=\sum_{n=1}^{\infty}A_n
-\sin\frac{n\pi x}{a}
-\frac{\cosh(n\pi y/a)}{\cosh(n\pi b/(2a))}.
-\]
-边界 \(y=\pm b/2\) 给出
-\[
-A_n=-\frac2a\int_0^a x(a-x)\sin\frac{n\pi x}{a}\,\dd{x}
+A_n=-\frac{2}{a}\int_0^a x(a-x)\sin\frac{n\pi x}{a}\,\dd{x}
 =-\frac{4a^2}{n^3\pi^3}\bigl(1-(-1)^n\bigr).
 \]
 因此
@@ -320,48 +321,37 @@ u(x,y)=x(a-x)-\sum_{n=1}^{\infty}
 \end{question}
 
 \begin{question}
-求解定解问题
+设 $l>0$、$a>0$ 分别为长度和波速，$u$ 为位移，$U_0$ 为位移幅度，$V_0$ 为速度幅度。求解定解问题
 \[
 \begin{cases}
 u_{tt}-a^2u_{xx}=0,&0<x<l,
 \quad t>0,\\
-u(0,t)=\cos\dfrac{\pi at}{l},
+u(0,t)=U_0\cos\dfrac{\pi at}{l},
 \quad u_x(l,t)=0,\\
-u(x,0)=\cos\dfrac{\pi x}{l},
-\quad u_t(x,0)=\sin\dfrac{\pi x}{2l}.
+u(x,0)=U_0\cos\dfrac{\pi x}{l},
+\quad u_t(x,0)=V_0\sin\dfrac{\pi x}{2l}.
 \end{cases}
 \]
 \begin{solution}
-先取
+取 $w=U_0\cos(\pi x/l)\cos(\pi at/l)$，则 $w_{tt}=a^2w_{xx}=-(\pi a/l)^2w$；它满足给定边界和初位移，初速度为零。
+因此 $v=u-w$ 满足齐次边界 $v(0,t)=v_x(l,t)=0$，初位移为零，初速度为
+$V_0\sin(\pi x/(2l))$。空间函数 $X=\sin(\pi x/(2l))$ 满足这两端条件，
+且 $X''=-(\pi/(2l))^2X$。令 $v=q(t)X(x)$，则
 \[
-w(x,t)=\cos\frac{\pi x}{l}\cos\frac{\pi at}{l}.
+q''+\left(\frac{a\pi}{2l}\right)^2q=0,\qquad q(0)=0,\quad q'(0)=V_0,
 \]
-它满足方程、边界 \(w(0,t)=\cos(\pi at/l)\)、\(w_x(l,t)=0\)，且
+所以 $q=2lV_0\sin(a\pi t/(2l))/(a\pi)$。相加得
 \[
-w(x,0)=\cos\frac{\pi x}{l},\qquad w_t(x,0)=0.
-\]
-令 \(v=u-w\)，则 \(v(0,t)=0,
- v_x(l,t)=0\)，初值为
-\[
-v(x,0)=0,
-\qquad v_t(x,0)=\sin\frac{\pi x}{2l}.
-\]
-这正是第一本征函数，因此
-\[
-v(x,t)=\frac{2l}{a\pi}
-\sin\frac{a\pi t}{2l}
-\sin\frac{\pi x}{2l}.
-\]
-所求解为
-\[
-u(x,t)=\cos\frac{\pi x}{l}\cos\frac{\pi at}{l}
-+\frac{2l}{a\pi}\sin\frac{a\pi t}{2l}\sin\frac{\pi x}{2l}.
+\boxed{u=U_0\cos\frac{\pi x}{l}\cos\frac{\pi at}{l}
++\frac{2lV_0}{a\pi}\sin\frac{a\pi t}{2l}\sin\frac{\pi x}{2l}}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-求解热方程定解问题
+设 $l>0$、$\kappa>0$ 分别为杆长和热扩散率，$u$ 为温差；
+$A$、$B$ 的单位分别为 $\mathrm{K/m}$、$\mathrm{K}$，$\alpha,\beta\ge0$ 为逆长度参数。
+求解下述热方程，初值按 $L^2(0,l)$ 意义取到，边界条件在 $t>0$ 施加
 \[
 \begin{cases}
 u_t-\kappa u_{xx}=0,&0<x<l,
@@ -372,49 +362,41 @@ u(x,0)=0.
 \end{cases}
 \]
 \begin{solution}
-设
+记 $p=\kappa\alpha^2$、$q=\kappa\beta^2$，取边界提升函数
 \[
-u=P(x)\ee^{-\alpha^2\kappa t}+Q(x)\ee^{-\beta^2\kappa t}+v(x,t),
+w(x,t)=A(x-l)\ee^{-pt}+B\ee^{-qt},\qquad u=w+v.
 \]
-其中
+于是 $v_x(0,t)=v(l,t)=0$，且
 \[
-P''+\alpha^2P=0,
-\quad P'(0)=A,
-\quad P(l)=0,
+v_t-\kappa v_{xx}=pA(x-l)\ee^{-pt}+qB\ee^{-qt},\qquad
+v(x,0)=-A(x-l)-B.
 \]
+令 $\mu_n=(n+\tfrac{1}{2})\pi/l$、$s_n=\kappa\mu_n^2$。两个空间系数为
 \[
-Q''+\beta^2Q=0,
-\quad Q'(0)=0,
-\quad Q(l)=B.
+a_n=\frac{2A}{l}\int_0^l(x-l)\cos\mu_nx\,\dd{x}
+=-\frac{2A}{l\mu_n^2},\qquad
+b_n=\frac{2B}{l}\int_0^l\cos\mu_nx\,\dd{x}
+=\frac{2B(-1)^n}{l\mu_n}.
 \]
-可取
+定义
 \[
-P(x)=\frac{A}{\alpha}\sin\alpha x
--\frac{A\sin\alpha l}{\alpha\cos\alpha l}\cos\alpha x,
-\qquad
-Q(x)=\frac{B\cos\beta x}{\cos\beta l}.
+F(s,z;t)=\int_0^t\ee^{-s(t-\tau)}\ee^{-z\tau}\,\dd{\tau}
+=\begin{cases}
+(\ee^{-zt}-\ee^{-st})/(s-z),&s\ne z,\\
+t\ee^{-st},&s=z.
+\end{cases}
 \]
-于是 \(v\) 满足齐次边界条件
+模态方程为 $v_n'+s_nv_n=pa_n\ee^{-pt}+qb_n\ee^{-qt}$，初值为 $v_n(0)=-a_n-b_n$，故
 \[
-v_x(0,t)=0,
-\quad v(l,t)=0,
+v_n(t)=-(a_n+b_n)\ee^{-s_nt}
++pa_nF(s_n,p;t)+qb_nF(s_n,q;t).
 \]
-初值为
+温差为
 \[
-v(x,0)=-P(x)-Q(x).
+\boxed{u(x,t)=w(x,t)+\sum_{n=0}^{\infty}v_n(t)\cos\mu_nx}.
 \]
-故
-\[
-v(x,t)=\sum_{n=0}^{\infty}C_n
-\cos\frac{(n+\frac12)\pi x}{l}
-\exp\left[-\kappa\left(\frac{(n+\frac12)\pi}{l}\right)^2t\right],
-\]
-其中
-\[
-C_n=\frac2l\int_0^l[-P(x)-Q(x)]
-\cos\frac{(n+\frac12)\pi x}{l}\,\dd{x}.
-\]
-以上即为所求。
+该式包含 $\alpha=0$、$\beta=0$ 及 $p=s_n$、$q=s_n$ 的情形；
+初值在内部 $0<x<l$ 取极限，边界条件在 $t>0$ 满足。
 \end{solution}
 \end{question}
 

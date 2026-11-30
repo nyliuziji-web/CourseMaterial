@@ -1,0 +1,274 @@
+\heading{理论力学-hbs-模拟题2-期末}
+
+\begin{question}
+质量 $m>0$ 的一维粒子的哈密顿量为 $H(q,p,t)=p^2/(2m)+m\omega(t)^2q^2/2$，其中 $q$ 为位置，$p$ 为共轭动量，$\omega(t)$ 是给定的实值一阶连续可微频率。设无量纲函数 $b(t)>0$ 二阶可微，并满足
+\[
+ \ddot b+\omega(t)^2b=\frac{\omega_*^2}{b^3},\qquad \omega_*>0,
+\]
+其中 $\omega_*$ 是常频率。考虑 $Q=q/b$、$P=bp-m\dot bq$。
+\begin{enumerate}
+\item 验证该变换的正则性，构造第二类生成函数 $F_2(q,P,t)$。
+\item 求新哈密顿量，保留生成函数的显含时间导数。
+\item 构造一个精确守恒量，并通过新的时间变量将运动化为常频率谐振子。
+\item 对任意给定 $q(0)=q_0,p(0)=p_0$ 写出完整解，说明变换的定义域与是否需要缓变近似。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定 $t$ 时，泊松括号为 $\{f,g\}=f_qg_p-f_pg_q$，故 $\{Q,P\}=b^{-1}b=1$。由 $Q=\partial_PF_2$、$p=\partial_qF_2$ 可取
+\[
+ F_2=\frac{qP}{b}+\frac{m\dot b}{2b}q^2.
+\]
+逆变换为 $q=bQ$、$p=P/b+m\dot bQ$。
+\item 在固定 $q,P$ 下求时间导数：
+\[
+ \partial_tF_2=-\frac{\dot b}{b^2}qP+
+ \frac{m}{2}\frac{b\ddot b-\dot b^2}{b^2}q^2.
+\]
+将逆变换代入 $K=H+\partial_tF_2$，动能交叉项 $\dot bQP/b$ 与第一项相消，得到
+\begin{align*}
+ K&=\frac{P^2}{2mb^2}+\frac{m}{2}(b^2\omega^2+b\ddot b)Q^2\\
+ &=\frac{1}{b^2}\left(\frac{P^2}{2m}+\frac{m\omega_*^2Q^2}{2}\right).
+\end{align*}
+\item 定义能量量纲的不变量
+\[
+ I=\frac{P^2}{2m}+\frac{m\omega_*^2Q^2}{2}
+ =\frac{(bp-m\dot bq)^2}{2m}+\frac{m\omega_*^2q^2}{2b^2}.
+\]
+新方程为 $\dot Q=P/(mb^2)$、$\dot P=-m\omega_*^2Q/b^2$，因而
+$\dot I=(P/m)\dot P+m\omega_*^2Q\dot Q=0$。
+置 $\tau(t)=\int_0^t b(s)^{-2}\,\dd s$，$s$ 是时间积分变量，$\tau$ 仍具有时间量纲；由于 $b>0$，$\tau$ 严格递增。于是
+\[
+ \frac{\dd Q}{\dd\tau}=\frac{P}{m},\qquad
+ \frac{\dd P}{\dd\tau}=-m\omega_*^2Q.
+\]
+\item 记 $b_0=b(0)$、$v_0=\dot b(0)$，初始新变量为
+$Q_0=q_0/b_0$、$P_0=b_0p_0-mv_0q_0$。解为
+\begin{align*}
+ Q(t)&=Q_0\cos(\omega_*\tau)+\frac{P_0}{m\omega_*}\sin(\omega_*\tau),\\
+ P(t)&=P_0\cos(\omega_*\tau)-m\omega_*Q_0\sin(\omega_*\tau),\\
+ q(t)&=b(t)Q(t),\qquad p(t)=P(t)/b(t)+m\dot b(t)Q(t).
+\end{align*}
+这些式子在 $b(t)>0$ 且所给系数有限的整个时间区间上成立，不要求 $\dot\omega$ 小。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的自由粒子在平面直角坐标 $(x,y)$ 中运动。引入抛物坐标
+$x=(u^2-v^2)/2$、$y=uv$，限定 $u>0$、$v\in\mathbb{R}$；$u,v$ 的量纲为长度的平方根。设能量 $E>0$。
+\begin{enumerate}
+\item 求坐标变换的雅可比行列式、动能和哈密顿量，定义共轭动量 $p_u,p_v$。
+\item 用加法分离求 Hamilton--Jacobi 方程的完全积分，保留实根分支及其适用区间。
+\item 对分离常数求导，给出确定轨道和时间的两个积分关系。
+\item 将分离常数表示为直角坐标的守恒量，解释坐标转折点并重构给定初值的物理运动。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 微分为 $\dd x=u\,\dd u-v\,\dd v$、$\dd y=v\,\dd u+u\,\dd v$，故
+\[
+ \frac{\partial(x,y)}{\partial(u,v)}=u^2+v^2>0,
+ \qquad \dd x^2+\dd y^2=(u^2+v^2)(\dd u^2+\dd v^2).
+\]
+拉格朗日量和共轭动量为
+\[
+ L=\frac{m}{2}(u^2+v^2)(\dot u^2+\dot v^2),\quad
+ p_u=m(u^2+v^2)\dot u,\quad p_v=m(u^2+v^2)\dot v.
+\]
+所以 $H=(p_u^2+p_v^2)/[2m(u^2+v^2)]$。动量 $p_u,p_v$ 的单位均为 $\mathrm{kg\,m^{3/2}\,s^{-1}}$。
+\item 主函数 $S(u,v,t)$ 满足
+\[
+ (\partial_uS)^2+(\partial_vS)^2+2m(u^2+v^2)\partial_tS=0.
+\]
+设 $S=W_u(u)+W_v(v)-Et$，得到
+\[
+ (W_u')^2-2mEu^2=\alpha,\qquad
+ (W_v')^2-2mEv^2=-\alpha,
+\]
+其中分离常数 $\alpha$ 的量纲为动量平方乘长度。选定某个无转折点的区间及其中的参考点 $u_*,v_*$，完全积分为
+\begin{align*}
+ S={}&\sigma_u\int_{u_*}^{u}\sqrt{2mE\xi^2+\alpha}\,\dd\xi
+ +\sigma_v\int_{v_*}^{v}\sqrt{2mE\eta^2-\alpha}\,\dd\eta-Et,
+\end{align*}
+$\xi,\eta$ 为坐标积分变量，$\sigma_u,\sigma_v\in\{1,-1\}$ 分别是 $p_u,p_v$ 的符号。实轨道要求两个根号内非负；经过非退化转折点时须连续延拓并改变相应符号；恒定坐标的退化解由直角坐标运动另行重构。
+\item 参考点在所考察参数邻域内固定。记 $\beta_E=\partial_ES$、$\beta_\alpha=\partial_\alpha S$，这两个常数由初值确定，则
+\begin{align*}
+ \beta_E={}&\sigma_u\int_{u_*}^{u}\frac{m\xi^2\,\dd\xi}{\sqrt{2mE\xi^2+\alpha}}
+ +\sigma_v\int_{v_*}^{v}\frac{m\eta^2\,\dd\eta}{\sqrt{2mE\eta^2-\alpha}}-t,\\
+ \beta_\alpha={}&\frac{\sigma_u}{2}\int_{u_*}^{u}\frac{\dd\xi}{\sqrt{2mE\xi^2+\alpha}}
+ -\frac{\sigma_v}{2}\int_{v_*}^{v}\frac{\dd\eta}{\sqrt{2mE\eta^2-\alpha}}.
+\end{align*}
+其所以为常数，可对分离式求导验证：$\dot u=p_u/[m(u^2+v^2)]$、$\dot v=p_v/[m(u^2+v^2)]$ 使第一式右端的时间导数为 $u^2/(u^2+v^2)+v^2/(u^2+v^2)-1=0$，第二式两项导数相消。
+\item 由正则一形式 $p_x\dd x+p_y\dd y=p_u\dd u+p_v\dd v$，
+\[
+ p_u=up_x+vp_y,\quad p_v=-vp_x+up_y,\quad
+ p_x=\frac{up_u-vp_v}{u^2+v^2},\quad p_y=\frac{vp_u+up_v}{u^2+v^2}.
+\]
+用 $2mE=p_x^2+p_y^2$ 展开 $\alpha=p_u^2-2mEu^2$，得到
+\[
+ \alpha=2uvp_xp_y+(v^2-u^2)p_y^2=-2p_yL_z,
+ \qquad L_z=xp_y-yp_x.
+\]
+自由运动的 $p_x,p_y,L_z$ 恒定。对于给定 $x_0,y_0,p_{x0},p_{y0}$，
+$x=x_0+p_{x0}t/m$、$y=y_0+p_{y0}t/m$。
+$p_u=0$ 或 $p_v=0$ 表示相应坐标瞬时不变，可能是转折，也可能属于恒定坐标解，并无实际受力。该坐标图不包括负 $x$ 轴及原点；轨道越过图的边界时改用另一坐标图，直角坐标运动保持光滑。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $M>0$ 的重对称陀螺绕固定点转动。质心沿对称轴距固定点 $a>0$，垂直于对称轴的转动惯量为 $I>0$，轴向转动惯量为 $J>0$，重力加速度为 $g>0$。欧拉角 $\theta\in(0,\pi)$ 为对称轴与竖直向上的夹角，$\varphi$ 为进动角，$\psi$ 为绕自身轴的转角。固定共轭动量 $s=p_\psi$、$\ell=p_\varphi$。
+\begin{enumerate}
+\item 写出拉格朗日量，消去两个循环角，给出 $\theta$ 的有效势。
+\item 对给定倾角 $\theta_0\in(0,\pi)$，求匀速进动角速度 $\Omega$ 的全部实分支及其存在条件。
+\item 在固定 $s,\ell$ 下推导匀速进动附近的章动频率，判断稳定性。
+\item 对 $0<\theta_0<\pi/2$、$s>0$，求快自转极限的快、慢进动分支，并给出自转角速度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 轴向角速度是 $\dot\psi+\dot\varphi\cos\theta$，因此
+\[
+ L=\frac{I}{2}(\dot\theta^2+\sin^2\theta\,\dot\varphi^2)
+ +\frac{J}{2}(\dot\psi+\cos\theta\,\dot\varphi)^2-Mga\cos\theta.
+\]
+两个动量给出
+\[
+ \dot\varphi=\frac{\ell-s\cos\theta}{I\sin^2\theta},\qquad
+ \dot\psi=\frac{s}{J}-\dot\varphi\cos\theta.
+\]
+劳斯函数 $\mathcal{R}=L-\ell\dot\varphi-s\dot\psi$ 为
+\[
+ \mathcal{R}=\frac{I}{2}\dot\theta^2-U(\theta)-\frac{s^2}{2J},\qquad
+ U(\theta)=\frac{(\ell-s\cos\theta)^2}{2I\sin^2\theta}+Mga\cos\theta.
+\]
+\item 在 $\theta=\theta_0$ 处定义 $c=\cos\theta_0$。条件 $U'(\theta_0)=0$ 等价于
+\[
+ I c\Omega^2-s\Omega+Mga=0,
+ \qquad \ell=sc+I\Omega\sin^2\theta_0.
+\]
+给定 $\ell$ 时，倾角还须满足第二式。若 $c\ne0$，
+\[
+ \Omega_\pm=\frac{s\pm\sqrt{s^2-4IMga c}}{2Ic}.
+\]
+$c>0$ 时要求判别式非负，等于零时两根重合；$c<0$ 时总有两个相异实根。若 $c=0$，$s\ne0$ 时仅有 $\Omega=Mga/s$，$s=0$ 时不存在该匀速进动。
+\item 写 $\theta=\theta_0+\delta\theta$，有 $I\delta\ddot\theta+U''(\theta_0)\delta\theta=0$。求导时 $s,\ell$ 恒定。为计算二阶导数，令 $w=\ell-s\cos\theta$，则 $w'=s\sin\theta$，
+\[
+ U'=\frac{sw}{I\sin\theta}-\frac{w^2\cos\theta}{I\sin^3\theta}-Mga\sin\theta.
+\]
+再求一次导数，在平衡点代入 $w=I\Omega\sin^2\theta_0$ 以及 $Mga=s\Omega-Ic\Omega^2$，得
+\begin{align*}
+ \nu^2=\frac{U''(\theta_0)}{I}
+ &=\frac{s^2}{I^2}-\frac{4s\Omega c}{I}+\Omega^2(1+3c^2)\\
+ &=\left(\frac{s}{I}-2\Omega c\right)^2+\Omega^2\sin^2\theta_0>0.
+\end{align*}
+因 $Mga>0$，平衡进动不可能 $\Omega=0$，且 $\sin\theta_0>0$，故所有存在的分支对固定动量的倾角扰动均线性稳定。循环角的常数平移是中性方向，并非新的章动模。
+\item 设 $\varepsilon=IMga/s^2\ll1$，且 $\theta_0$ 固定。展开
+$\sqrt{1-4\varepsilon c}=1-2\varepsilon c-2\varepsilon^2c^2+O(\varepsilon^3)$，得到
+\begin{align*}
+ \Omega_{\mathrm{slow}}&=\frac{Mga}{s}[1+\varepsilon c+O(\varepsilon^2)],\\
+ \Omega_{\mathrm{fast}}&=\frac{s}{Ic}-\frac{Mga}{s}[1+\varepsilon c+O(\varepsilon^2)].
+\end{align*}
+两支对应的 $\ell$ 由前述相容条件分别确定。自转角速度均为
+$\dot\psi=s/J-\Omega c$，轴向总角速度为 $s/J$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的质点在三维势 $V(r)=\kappa/r^2$ 中运动，$\kappa>0$ 的单位为能量乘长度平方，$r=|\mathbf{r}|>0$。拉格朗日量为 $L=m|\dot{\mathbf{r}}|^2/2-V$，动量为 $\mathbf{p}=m\dot{\mathbf{r}}$。总能量记为 $E>0$，角动量为 $\boldsymbol{\ell}=\mathbf{r}\times\mathbf{p}$，其大小为 $\ell$。
+\begin{enumerate}
+\item 验证有限变换 $\mathbf{r}\mapsto\lambda\mathbf{r},t\mapsto\lambda^2t$（$\lambda>0$）保持作用量不变，并推导相应守恒量。
+\item 从该守恒量导出 $r^2(t)$ 的精确二次式及其与 $E,\ell$ 的约束。
+\item 求最近距离以及到达最近点的时刻，说明是否可能落到势心。
+\item 对 $\ell>0$ 取轨道平面内的极角沿运动递增，求 $\varphi(t)$ 和散射偏转角；单独说明 $\ell=0$ 的运动。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 变换后的速度为 $\dot{\mathbf{r}}/\lambda$，动能与势能均乘 $\lambda^{-2}$，而 $\dd t$ 乘 $\lambda^2$，故 $L\dd t$ 不变。对无穷小参数 $\epsilon$，有 $\delta\mathbf{r}=\epsilon\mathbf{r}$、$\delta t=2\epsilon t$。在运动方程成立时，作用量端点变化为
+$\mathbf{p}\cdot\delta\mathbf{r}-H\delta t$，所以守恒量为
+\[
+ D=\mathbf{r}\cdot\mathbf{p}-2Et.
+\]
+\item 记 $R(t)=r^2(t)$，有
+$\dot R=2(D+2Et)/m$，故
+\[
+ R(t)=\frac{2E}{m}t^2+\frac{2D}{m}t+R(0).
+\]
+恒等式 $|\mathbf{r}\times\mathbf{p}|^2=r^2p^2-(\mathbf{r}\cdot\mathbf{p})^2$ 与
+$p^2=2m(E-\kappa/r^2)$ 给出
+\[
+ 2mER(t)-(D+2Et)^2=\ell^2+2m\kappa.
+\]
+\item 定义 $t_0=-D/(2E)$、$A=\sqrt{\ell^2+2m\kappa}>0$，则
+\[
+ r^2(t)=\frac{2E}{m}(t-t_0)^2+\frac{A^2}{2mE},\qquad
+ r_{\min}=\frac{A}{\sqrt{2mE}}.
+\]
+最近点在 $t=t_0$。排斥势使 $r_{\min}>0$，所有有限能量轨道均不到达势心。
+\item 角动量守恒使轨道在固定平面内，且 $\dot\varphi=\ell/(mr^2)$。置
+$z=2E(t-t_0)/A$，$\dd t=A\dd z/(2E)$，积分得到
+\[
+ \varphi(t)-\varphi(t_0)=\frac{\ell}{A}\arctan\!\frac{2E(t-t_0)}{A}.
+\]
+由 $t=-\infty$ 到 $+\infty$ 的径矢转角为 $\pi\ell/A$，所以入射速度与出射速度的夹角为
+\[
+ \Theta=\pi\left(1-\frac{\ell}{\sqrt{\ell^2+2m\kappa}}\right).
+\]
+$\ell=0$ 时粒子沿同一径向直线接近、停止并反向离开，偏转角为 $\pi$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的质点被约束在半径 $a>0$ 的固定圆柱面上，以方位角 $\varphi$ 和轴向坐标 $z$ 描述。势能为
+$V(\varphi,z)=V_0[1-\cos(\varphi-kz)]$，其中 $V_0>0$，$k\ne0$ 的单位为长度的倒数。圆柱光滑，除此势之外无其他作用力。
+\begin{enumerate}
+\item 从螺旋平移对称性推导守恒量，并定义原正则动量。
+\item 令 $u=\varphi-kz,v=z$，构造第二类生成函数，求新哈密顿量。
+\item 消去循环变量，求有效转动惯量、平衡点与小振动频率。
+\item 按约化能量区分全部运动分支，并由 $u(t)$ 重构 $z(t),\varphi(t)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 拉格朗日量为
+$L=m(a^2\dot\varphi^2+\dot z^2)/2-V$，原动量为
+$p_\varphi=ma^2\dot\varphi$、$p_z=m\dot z$。变换
+$\delta\varphi=\epsilon,\delta z=\epsilon/k$ 保持 $L$ 不变，故
+$J=p_\varphi+p_z/k$ 恒定。
+\item 取 $F_2=(\varphi-kz)P+zQ$，其中 $P,Q$ 分别与 $u,v$ 共轭。于是
+$p_\varphi=P$、$p_z=Q-kP$、$Q=kJ$，且
+\[
+ H=\frac{P^2}{2ma^2}+\frac{(Q-kP)^2}{2m}+V_0(1-\cos u).
+\]
+$P,J$ 为角动量，$Q$ 为线动量，$u$ 无量纲，$v$ 为长度。
+\item 定义
+\[
+ I_{\mathrm{eff}}=\frac{ma^2}{1+k^2a^2},\quad
+ P_0=\frac{ka^2Q}{1+k^2a^2},\quad
+ E_{\mathrm{drift}}=\frac{Q^2}{2m(1+k^2a^2)}.
+\]
+完成平方得到
+$H=(P-P_0)^2/(2I_{\mathrm{eff}})+V_0(1-\cos u)+E_{\mathrm{drift}}$。
+因 $Q$ 守恒，$P_0$ 亦恒定，故
+\[
+ I_{\mathrm{eff}}\ddot u+V_0\sin u=0.
+\]
+$u=2n\pi$（$n\in\mathbb{Z}$）为稳定约化平衡点，小振动频率为
+$\nu=\sqrt{V_0/I_{\mathrm{eff}}}$；$u=(2n+1)\pi$ 为不稳定平衡点。
+\item 约化能量为
+$E_u=H-E_{\mathrm{drift}}=I_{\mathrm{eff}}\dot u^2/2+V_0(1-\cos u)\ge0$。
+$E_u=0$ 是稳定平衡；$0<E_u<2V_0$ 是势阱内往复振动；
+$E_u=2V_0$ 包含不稳定静止解和渐近到达势顶的分离轨道；$E_u>2V_0$ 是 $u$ 单调增加或减小的两支转动。各非静止分支在无转折点的区间满足
+\[
+ t-t_* =\sigma\sqrt{\frac{I_{\mathrm{eff}}}{2}}
+ \int_{u_*}^{u}\frac{\dd w}{\sqrt{E_u-V_0(1-\cos w)}},
+\]
+其中 $w$ 是无量纲积分变量，$\sigma=\sgn\dot u$，转折点处改变符号。
+由 $\dot z=(Q-kP)/m$ 和 $P=P_0+I_{\mathrm{eff}}\dot u$ 积分，给定 $z(0)=z_0,u(0)=u_0$ 后有
+\[
+ z(t)=z_0+\frac{Qt}{m(1+k^2a^2)}-\frac{ka^2[u(t)-u_0]}{1+k^2a^2},
+ \qquad \varphi(t)=u(t)+kz(t).
+\]
+角度按连续展开值重构，最终物理方位再模 $2\pi$。约化坐标静止时，原粒子可沿势能谷作匀速螺旋运动。
+\end{enumerate}
+\end{solution}
+\end{question}

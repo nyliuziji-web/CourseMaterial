@@ -1,0 +1,278 @@
+\heading{固体物理学-szy-模拟题4-期中}
+
+\begin{question}
+一维周期 $a>0$ 的原胞含两个实散射中心，其位置为 $x_1=0,x_2=d$，其中 $0<d<a$，
+散射因子为 $f_1,f_2>0$。测量只给出 Bragg 点 $G_m=2\pi m/a$ 处强度。
+\begin{enumerate}
+\item 求 $I_m$。
+\item 证明将基元反射为 $d\mapsto a-d$ 后，仅凭 $I_m$ 不能区分这两种构型。
+\item 讨论若已知 $f_1\ne f_2$，这一结论是否仍然成立。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 结构因子与强度分别为
+\[
+S_m=f_1+f_2\ee^{\ii G_md},\qquad
+\boxed{I_m=f_1^2+f_2^2+2f_1f_2\cos(2\pi md/a)}.
+\]
+
+
+\item 因 $G_ma=2\pi m$，
+\[
+S_m(a-d)=f_1+f_2\ee^{-\ii G_md}=S_m(d)^*,
+\]
+所以
+\[
+\boxed{I_m(a-d)=I_m(d)\quad\text{对所有整数 }m}.
+\]
+反射后的结构因子通常相位不同，但模方完全相同。仅凭这些强度数据无法恢复结构的左右取向。$d=a/2$ 时两种坐标本来就相同。
+
+\item 结论仍成立，上述共轭关系只用到 $f_1,f_2$ 为实数，并未要求相等。已知不等的散射因子可以确定干涉权重，却不能区分 $d$ 与 $a-d$。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+共 $N$ 个原子的固定晶格位置为 $\mathbf{R}_j$，各原子的热位移 $\mathbf{u}_j$ 相互独立、零均值，
+并服从联合高斯分布，协方差为 $\langle u_{j\alpha}u_{j\beta}\rangle=s^2\delta_{\alpha\beta}$，其中 $s\ge0$ 具有长度量纲。
+原子散射因子均为 $f$。$j=1,\ldots,N$，$\alpha,\beta\in\{x,y,z\}$；散射波矢转移为 $\mathbf{Q}$，记 $Q=|\mathbf{Q}|$。
+\begin{enumerate}
+\item 计算 $\langle \ee^{\ii\mathbf{Q}\cdot\mathbf{u}_j}\rangle$。
+\item 求相干弹性 Bragg 振幅与强度相对静态晶格的抑制因子。
+\item 说明热弥散散射为什么不能简单归入 Bragg 强度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对零均值高斯位移，$X=\mathbf{Q}\cdot\mathbf{u}_j$ 也是零均值高斯量，其方差为
+\[
+\langle X^2\rangle=\sum_{\alpha\beta}Q_\alpha Q_\beta
+\langle u_{j\alpha}u_{j\beta}\rangle=Q^2s^2.
+\]
+记 $b=Q^2s^2$。当 $b>0$ 时，直接对高斯密度积分并配方：
+\[
+ \langle\ee^{\ii X}\rangle
+ =\frac{1}{\sqrt{2\pi b}}\int_{-\infty}^{\infty}
+ \exp\left(-\frac{X^2}{2b}+\ii X\right)\dd X
+ =\ee^{-b/2}.
+\]
+$b=0$ 时 $X=0$，同一表达式由连续极限成立。因此
+\[
+\boxed{\langle\ee^{\ii\mathbf{Q}\cdot\mathbf{u}_j}\rangle=\ee^{-Q^2s^2/2}}.
+\]
+\item 记静态振幅 $F_0=f\sum_j\ee^{\ii\mathbf{Q}\cdot\mathbf{R}_j}$，则
+\[
+\boxed{\langle F\rangle=\ee^{-Q^2s^2/2}F_0},\qquad
+\boxed{I_{\mathrm{coh}}=|\langle F\rangle|^2=\ee^{-Q^2s^2}|F_0|^2}.
+\]
+相干振幅和强度的 Debye--Waller 抑制因子分别为
+$\ee^{-W}$ 和 $\ee^{-2W}$，其中 $2W=Q^2s^2$。
+
+\item 测量的总平均强度不同于平均振幅的模方。对 $j=l$，位移相位相消；对 $j\ne l$，用独立性得
+\begin{align*}
+\langle|F|^2\rangle
+&=|f|^2\left[N+\ee^{-Q^2s^2}\left(\left|\sum_j\ee^{\ii\mathbf{Q}\cdot\mathbf{R}_j}\right|^2-N\right)\right]\\
+&=\boxed{I_{\mathrm{coh}}+N|f|^2(1-\ee^{-Q^2s^2})}.
+\end{align*}
+第二项是涨落引起的弥散贡献，在本题独立位移模型中平滑地分布在动量空间。Bragg 峰在倒格点同相叠加、峰高按 $N^2$ 增长，弥散项按 $N$ 增长，二者不能混为一个相干弹性峰。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维格距 $a>0$、长度为 $L=Na$ 的环形单原子链，最近邻弹簧常数为 $K>0$，每个原子质量为 $M>0$，且 $N>2$。
+仅考虑纵向振动，允许的波矢满足周期边界条件；排除整体平移零模。
+\begin{enumerate}
+\item 求允许的 $k$ 及最小正频率在 $N\gg1$ 时的渐近形式。
+\item 用 $N$ 个简正坐标解释模式数守恒。
+\item 在 $\kB T\ll\hbar\omega_{\min}$ 下说明振动比热为何不同于无限链的低温幂律。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 周期边界要求 $\ee^{\ii kNa}=1$，因此一组不重复的波矢为
+\[
+\boxed{k_j=\frac{2\pi j}{Na},\qquad j=0,1,\ldots,N-1}
+\]
+（也可移到以零为中心的第一 BZ）。色散为
+$\omega_j=2\sqrt{K/M}|\sin(\pi j/N)|$。排除 $j=0$ 后，最小正频率在 $j=1,N-1$：
+\[
+\boxed{\omega_{\min}=2\sqrt{K/M}\sin\frac{\pi}{N}
+\sim\frac{2\pi}{N}\sqrt{K/M}=\frac{2\pi c}{L}},
+\quad c=a\sqrt{K/M}.
+\]
+
+
+\item $N$ 个实位移 $u_n$ 有 $N$ 个实自由度。离散 Fourier 变换
+\[
+u_n=\frac{1}{\sqrt N}\sum_jQ_j\ee^{2\pi\ii jn/N}
+\]
+是复坐标上的酉变换；实位移要求 $Q_{N-j}=Q_j^*$。一对非特殊 $\pm k$ 对应两个实坐标，即余弦、正弦驻波；$k=0$ 以及偶数 $N$ 时的 $k=\pi/a$ 各对应一个实坐标。总数仍为 $N$。
+
+去掉整体平移的一个坐标后，振动模式恰有 $N-1$ 个。零模没有通常谐振子的恢复力，不能将它作为频率趋零的普通振子混入本题振动热容。
+
+\item 精确振动热容为
+\[
+C_V=\kB \sum_{j\ne0}\frac{x_j^2\ee^{x_j}}{(\ee^{x_j}-1)^2},
+\qquad x_j=\frac{\hbar\omega_j}{\kB T}.
+\]
+固定有限 $N>2$，当 $T\to0$ 时最低频率的两重简并占优，所以
+\[
+\boxed{C_V\sim2\kB \left(\frac{\hbar\omega_{\min}}{\kB T}\right)^2
+\ee^{-\hbar\omega_{\min}/(\kB T)}}.
+\]
+
+
+无限链中正、负两支波矢各按 $L\dd k/(2\pi)$ 计数。长波区 $\omega=c|k|$ 因而给出每长度频率态密度 $1/(\pi c)$。热能密度为
+\[
+ \frac{U_{\mathrm{th}}}{L}\simeq\frac{1}{\pi c}\int_0^\infty
+ \frac{\hbar\omega\,\dd\omega}{\ee^{\hbar\omega/(\kB T)}-1}
+ =\frac{\pi \kB^2}{6\hbar c}T^2,
+\]
+其中换元后用 $\int_0^\infty x/(\ee^x-1)\dd x=\sum_{r\ge1}r^{-2}=\pi^2/6$。求导得
+\[
+\frac{C_V}{L}\sim\frac{\pi \kB^2}{3\hbar c}T.
+\]
+这一线性律要求 $\hbar\omega_{\min}\ll \kB T$ 且仍低于带宽能标。在固定有限长度下持续降温，最终进入指数区，说明低温渐近式对尺寸不是一致的。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $M>0$、最近邻弹簧常数为 $K>0$、格距为 $a>0$ 的无限一维单原子链，
+在 $n=0$ 格点另外以弹簧 $\kappa>0$ 连接一个质量为 $m>0$ 的侧向振子。
+主链各点只沿同一方向小振动，侧振子沿同一方向的位移为 $v(t)$；其自身无额外钉扎力。
+频率为 $\omega$ 的平面波从左侧入射，主链背景色散为 $M\omega^2=2K(1-\cos ka)$，$0<ka<\pi$。
+\begin{enumerate}
+\item 在固定频率下消去侧振子，得到作用在 $n=0$ 格点的频率依赖动态响应 $\Sigma(\omega)$。
+\item 将各位移复振幅除以入射位移振幅后，采用散射形式 $u_n=\ee^{\ii kna}+r \ee^{-\ii kna}$（$n\le0$）、
+$u_n=t \ee^{\ii kna}$（$n\ge0$），求振幅 $r,t$。
+\item 验证无耗能流守恒并判断 $\omega_0=\sqrt{\kappa/m}$ 落在声子通带内部时为何出现完全透射零点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取谐时因子 $\ee^{-\ii\omega t}$，侧振子方程为
+\[
+(\kappa-m\omega^2)v=\kappa u_0.
+\]
+当 $\omega\ne\omega_0=\sqrt{\kappa/m}$，它对主链的反作用力为
+\[
+\kappa(v-u_0)=\Sigma(\omega)u_0,\qquad
+\boxed{\Sigma(\omega)=\frac{\kappa m\omega^2}{\kappa-m\omega^2}}.
+\]
+低频 $\Sigma\simeq m\omega^2$，相当于侧质量跟随 $u_0$ 运动，增加一个惯性质量。极点处不能直接使用这个消元式，须回到两条耦合方程。
+
+\item 左右位移在 $n=0$ 处匹配，$u_0=1+r=t$。主链 $n=0$ 方程结合背景色散为
+\[
+K(u_1+u_{-1}-2\cos ka\,u_0)+\Sigma u_0=0.
+\]
+代入散射形式，括号化为 $2\ii r\sin ka$，因此
+\[
+2\ii K\sin ka\,r+\Sigma(1+r)=0,
+\]
+\[
+\boxed{r=-\frac{\Sigma}{2\ii K\sin ka+\Sigma}},\qquad
+\boxed{t=\frac{2\ii K\sin ka}{2\ii K\sin ka+\Sigma}}.
+\]
+\item 局域能量连续性给出键能流
+\[
+ J_{n,n+1}=-\frac{K}{2}(u_{n+1}-u_n)(\dot u_{n+1}+\dot u_n).
+\]
+对实位移 $u_n=\Re[A\ee^{\ii(kna-\omega t)}]$ 作一周期平均，得到右行能流 $\overline J=(K\omega/2)\sin(ka)|A|^2$，反向波能流反号。两侧介质相同，故
+\[
+R=|r|^2=\frac{\Sigma^2}{\Sigma^2+4K^2\sin^2ka},\quad
+\mathcal{T}=|t|^2=\frac{4K^2\sin^2ka}{\Sigma^2+4K^2\sin^2ka},
+\]
+\[
+\boxed{R+\mathcal{T}=1}.
+\]
+若 $0<\omega_0<2\sqrt{K/M}$，则共振位于通带内部，$\sin ka\ne0$。取极点极限得 $r\to-1$、$t\to0$，即完全反射。
+
+恰在 $\omega=\omega_0$，侧振子原方程直接要求 $u_0=0$，故 $r=-1,t=0$。再用主链方程，$u_1=0$、$u_{-1}=-2\ii\sin ka$，得到
+\[
+\boxed{v=\frac{2\ii K\sin ka}{\kappa}}.
+\]
+对于单位入射波，该侧振幅有限；消元响应发散并不意味着实际振幅必然发散。侧振子反作用使连接点恰为位移节点，从而产生透射零点。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item 量子谐振子配分函数中保留零点能后，平均占据数是否改变？
+\item 固定频率谐模的零点能对定容热容贡献多少？
+\item 为何一个经典简正谐模的热容为 $\kB$ 而非 $\kB/2$？
+\item 正频率 Einstein 模在低温下的热容领先形式是什么？
+\item 三维周期样品中每个波矢态占据多大 $k$ 空间体积？
+\item 频率态密度 $g(\omega)$ 的积分为什么不能随意归一为一？
+\item 若 $g(\omega)=\sum_s\delta(\omega-\omega_s)$，它的单位是什么？
+\item 对单调色散换元时，为什么要使用 $|\dd\omega/\dd q|$ 的绝对值？
+\item 一条 $N$ 质点固定端链与自由端链的正频率模式数各是多少？
+\item 周期链为何只能取第一布里渊区中的 $N$ 个不同波矢？
+\item 扩展区与简约区画法会改变态密度吗？
+\item 二阶振动方程的 $\pm\omega$ 两根是否表示两个独立振动自由度？
+\item 质量加权归一与量子振幅归一有何区别？
+\item 复平面波模中的 $\mathbf{q}$ 与 $-\mathbf{q}$ 如何组成实位移？
+\item 区心双原子光学模的两位移是否总是等幅反相？
+\item 带外局域振动为什么需要复波矢或实指数衰减因子？
+\item 局域模衰减长度趋无穷时，是否仍是正常可归一化的孤立模？
+\item 静态 Green 矩阵 $u_i=\sum_jG_{ij}F_j$ 的单位及对称性是什么？
+\item 对固定无序样品求热平均与对不同样品求平均是否是同一步操作？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 记 $\beta=1/(\kB T)$，$T>0$ 为温度、$\omega>0$ 为振子角频率。零点因子 $\ee^{-\beta\hbar\omega/2}$ 同时乘在全部占据权重上，归一化后相消，所以平均声子数仍为 $(\ee^{\beta\hbar\omega}-1)^{-1}$；平均总能量另含 $\hbar\omega/2$。
+\item 定容时频率不变，$\hbar\omega/2$ 的温度导数为零，故不贡献热容。
+\item 一个模有动能和势能两个独立二次项，各贡献 $\kB T/2$，总平均能量为 $\kB T$，温度导数为 $\kB$。
+\item 记 $x=\hbar\omega/(\kB T)\gg1$，单模热容为 $\kB x^2\ee^x/(\ee^x-1)^2\sim \kB x^2\ee^{-x}$，表现为有隙激发的指数冻结。
+\item 边长为 $L_i$ 的周期边界给间隔 $2\pi/L_i$，一个态占据 $(2\pi)^3/V$，其中 $V=L_xL_yL_z$。每条极化支各有这套态计数。
+\item 必须依定义区分总态密度、每体积态密度或概率密度。总振动频率态密度积分应为模式数，例如三维 $N$ 原胞、每胞 $r$ 原子时为 $3rN$。
+\item 角频率单位为时间倒数，所以 $\delta(\omega-\omega_s)$ 与 $g(\omega)$ 的单位为时间，乘以 $\dd\omega$ 才给无量纲模数；按体积定义时再除以体积。
+\item 态数必须非负；$\delta[f(q)]=\sum_i\delta(q-q_i)/|f'(q_i)|$ 在简单根处含绝对 Jacobian。若频率有多个波矢根，须把所有根相加。
+\item 只有纵向自由度时固定端一般有 $N$ 个正频率模；自由端有一个整体平移零模，其余 $N-1$ 个为正频率。总自由度数始终为 $N$。
+\item 条件 $u_{n+N}=u_n$ 给 $q=2\pi j/(Na)$，而 $q$ 相差 $2\pi/a$ 在所有格点相位相同。因此整数 $j$ 只需按模 $N$ 取代表。
+\item 不会。两种画法只改变波矢标签及带指标的分配。只要每个物理单粒子态或振动模恰计一次，按能量积分的态数完全一致。
+\item 对实位移，它们是同一实振动的共轭时间分量，不能再把模式数乘二。一个正频率简正坐标已有两个实初值，即幅度和相位。
+\item 质量加权本征矢可约定 $e_s^\dagger e_{s'}=\delta_{ss'}$，它规定模的形状。实际量子位移还含 $\sqrt{\hbar/(2m_\alpha\omega_s)}$ 等长度尺度，不能把形状系数直接当作位移。
+\item 实力常数模型可取 $e(-\mathbf{q})=e(\mathbf{q})^*$。若 $Q_{-\mathbf{q}}(t)=Q_{\mathbf{q}}(t)^*$，两项之和为 $2\Re[Q_{\mathbf{q}}(t)e(\mathbf{q})\ee^{\ii\mathbf{q}\cdot\mathbf{R}}]$，对应余弦、正弦两个实坐标。
+\item 只有两质量相等时才等幅。非零频率模与平移模质量正交，要求 $m_1u_1+m_2u_2=0$，所以 $u_1/u_2=-m_2/m_1$。
+\item 实 Bloch 波矢给传播带内频率。带外频率的差分方程根离开单位圆，为使总位移范数有限须选模长小于一的根，振幅才随离缺陷距离指数衰减。
+\item 极限处往往与连续谱带边合并，归一化常数趋零，边界阈值解本身可能不再平方可积。应在取极限前检查范数，而不能只保留一个形式频率。
+\item 其单位为长度每力，是刚度矩阵在无零模子空间的逆。若保守刚度实对称且边界约束相同，逆矩阵也对称，$G_{ij}=G_{ji}$。
+\item 不是。前者在给定无序哈密顿量下平均热涨落，后者再平均不同固定参数实现。一般不能把无序平均的振幅先平方来代替平均强度，因为涨落方差会被丢掉。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+半无限链的格点为 $n=0,1,2,\ldots$，格距为 $a>0$，每个质量为 $M>0$，相邻弹簧刚度为 $K>0$。表面原子 $n=0$ 另以刚度 $\kappa\ge0$ 的弹簧连接固定基底，其余格点无钉扎。定义 $\beta=\kappa/K$，仅考虑纵向振动，时间约定为 $\ee^{-\ii\omega t}$。
+\begin{enumerate}
+\item 写出表面与体内运动方程。
+\item 求体内传播频带与群速度，取 $0<q<\pi/a$。
+\item 对从体内向表面入射的波 $u_n=\ee^{-\ii qna}+R(q)\ee^{\ii qna}$，求反射振幅并证明 $|R|=1$。
+\item 讨论 $\kappa=0$ 与 $\kappa\to\infty$ 的反射相位，并解释自由端的有效反射位置。
+\item 寻找带外解 $u_n=A r^n$，$r$ 实且 $|r|<1$。求 $r$ 与 $\beta$ 的关系，判断局域模存在范围。
+\item 求该模频率、衰减长度与满足 $\sum_{n\ge0}|u_n|^2=1$ 的归一化系数。
+\item 分析 $\beta\to2^+$ 与 $\beta\to\infty$ 两极限，区分阈值形式解与可归一化模。
+\item 用总弹性能的二次型证明 $\kappa\ge0$ 时没有负的频率平方，说明不存在高频局域模不等于表面不稳定。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 体内满足 $M\ddot u_n=K(u_{n+1}+u_{n-1}-2u_n)$（$n\ge1$）。表面只有一条邻键且受基底力，故 $M\ddot u_0=K(u_1-u_0)-\kappa u_0$。
+\item 平面波代入给 $\omega^2=2K[1-\cos(qa)]/M$，正频率带为 $0<\omega<2\sqrt{K/M}$。群速度 $v_g=a\sqrt{K/M}\cos(qa/2)>0$；入射项使用负波矢，故向左传播。
+\item 记 $z=qa$。表面方程要求 $u_1=(\beta-1+2\cos z)u_0$，代入入、反射振幅并消去公共因子得到
+\[
+R(q)=-\frac{\beta-1+\ee^{\ii z}}{\beta-1+\ee^{-\ii z}}.
+\]
+分母为分子的复共轭，且在指定开区间内不为零，故 $|R|=1$。无耗散且只有一个传播通道，能流全部反射。
+\item 当 $\beta=0$，$R=\ee^{\ii qa}$。入射与反射在虚拟位置 $n=-1/2$ 形成零梯度，反映最后一条键外没有轴力。当 $\beta\to\infty$，$R\to-1$，表面位移 $1+R\to0$，趋向固定端。
+\item 体内给 $M\omega^2=K(2-r-r^{-1})$，表面给 $M\omega^2=K(1+\beta-r)$。相减得到 $r^{-1}=1-\beta$，即 $r=1/(1-\beta)$。在 $\beta\ge0$ 中，$|r|<1$ 当且仅当 $\beta>2$，此时 $r<0$，相邻振幅反相。
+\item 将根代回得到
+\[
+\omega^2=\frac{K}{M}\frac{\beta^2}{\beta-1}>\frac{4K}{M},\qquad
+\xi=\frac{a}{\ln(\beta-1)},\qquad A=\sqrt{1-r^2}.
+\]
+最后一式来自 $|A|^2\sum_{n\ge0}r^{2n}=|A|^2/(1-r^2)=1$。由于所有质量相同，普通范数归一与质量范数只差一个整体尺度。
+\item 若 $\beta=2+\varepsilon$、$\varepsilon\to0^+$，$r\to-1$、$\xi\sim a/\varepsilon$、频率趋于带顶。$\beta=2$ 的形式解不衰减，不能平方归一。若 $\beta\to\infty$，$r\sim-1/\beta$、$A\to1$，且 $\omega^2=(\kappa+K)/M+O(K^2/(M\kappa))$，成为主要集中在表面原子的高频振动。
+\item 对任意平方可和的模，离散分部求和给
+\[
+M\omega^2\sum_{n\ge0}|u_n|^2
+=K\sum_{n\ge0}|u_{n+1}-u_n|^2+\kappa|u_0|^2\ge0.
+\]
+所以不可能有负 $\omega^2$。$0\le\beta\le2$ 仅表示没有分离到连续频带上方的局域模，传播模仍稳定；自由端的整体常位移在无限链中不属于平方可和的孤立模。
+\end{enumerate}\end{solution}\end{question}

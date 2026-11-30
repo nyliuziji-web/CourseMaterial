@@ -1,0 +1,273 @@
+\heading{固体物理学-yjb-模拟题3-期末}
+
+\begin{question}
+一维非相互作用\emph{自旋二重简并}的电子链，原胞含两个正交局域轨道，原胞长 $a>0$；胞内及胞间跃迁矩阵元分别为 $-t_1$、$-t_2$，其中 $t_1=t+\delta$、$t_2=t-\delta$，$t>0$、$|\delta|<t$，
+在位能均为零。每原胞恰有两个电子，即下带填满而上带为空。电子在零温，取周期边界条件和热力学极限，晶格弹性形变每原胞的额外代价为 $(K/t)\delta^2$，其中 $K>0$ 无量纲。
+\begin{enumerate}
+\item 求电子下带色散，并写出\emph{计入两自旋}的每胞电子基态能量 $U_{\mathrm{el}}(\delta)$ 的精确积分表达式；不可把单粒子带隙直接当作总能量收益。
+\item 令 $\epsilon=|\delta|/t\ll1$，从 Fermi 点附近的积分奇性证明
+$U_{\mathrm{el}}(\delta)-U_{\mathrm{el}}(0)$ 的首个非解析项为 $-4\delta^2\ln(t/|\delta|)/(\pi t)$
+（允许把其余同阶非对数项记为 $O(\delta^2/t)$）。
+\item 结合弹性能讨论为何在理想一维、零温、热力学极限中任意有限 $K$ 都无法使严格 $\delta=0$ 成为局域能量最小值；说明实际有限温度及有限尺寸为什么需要重新考虑。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item Bloch 哈密顿量的非对角元可取 $-(t_1+t_2\ee^{-\ii ka})$，因而
+\[
+\boxed{E_-(k)=-\sqrt{t_1^2+t_2^2+2t_1t_2\cos ka}
+=-2t\sqrt{\cos^2\frac{ka}{2}+\epsilon^2\sin^2\frac{ka}{2}}},
+\qquad \epsilon=\frac{|\delta|}{t}.
+\]
+下带每个 $k$ 有两个自旋态。以每胞 $k$ 态密度 $a/(2\pi)$ 积分，得
+\[
+\begin{aligned}
+U_{\mathrm{el}}(\delta)
+&=2\int_{-\pi/a}^{\pi/a}\frac{a\,\dd k}{2\pi}E_-(k)\\
+&=\boxed{-\frac{8t}{\pi}\int_0^{\pi/2}
+\sqrt{\cos^2u+\epsilon^2\sin^2u}\,\dd u},
+\qquad u=\frac{ka}{2}.
+\end{aligned}
+\]
+$U_{\mathrm{el}}(0)=-8t/\pi$。
+\item 能量差为
+\[
+\Delta U_{\mathrm{el}}=-\frac{8t}{\pi}\int_0^{\pi/2}
+\left[\sqrt{\cos^2u+\epsilon^2\sin^2u}-\cos u\right]\dd u.
+\]
+取固定小量 $\Lambda$，满足 $\epsilon\ll\Lambda\ll1$。在 $q=\pi/2-u\in[0,\Lambda]$ 内，产生对数的部分可用
+$\sqrt{q^2+\epsilon^2}-q$ 代替；三角函数的更高阶修正只给 $O(\epsilon^2)$。其积分为
+\[
+\begin{aligned}
+I_\Lambda
+&=\int_0^\Lambda\left(\sqrt{q^2+\epsilon^2}-q\right)\dd q\\
+&=\frac{1}{2}\left[\Lambda\sqrt{\Lambda^2+\epsilon^2}-\Lambda^2
++\epsilon^2\ln\frac{\Lambda+\sqrt{\Lambda^2+\epsilon^2}}{\epsilon}\right]\\
+&=\frac{\epsilon^2}{2}\ln\frac{2\Lambda}{\epsilon}
++\frac{\epsilon^2}{4}+O\left(\frac{\epsilon^4}{\Lambda^2}\right).
+\end{aligned}
+\]
+远离端点的区间可对 $\epsilon^2$ 作通常展开，只贡献 $O(\epsilon^2)$。因此
+\[
+\boxed{\Delta U_{\mathrm{el}}
+=-\frac{4\delta^2}{\pi t}\ln\frac{t}{|\delta|}
++O\left(\frac{\delta^2}{t}\right)}.
+\]
+对数来自 $\epsilon\ll q\ll1$ 区间中的被积项 $\epsilon^2/(2q)$。
+\item 加入弹性能后
+\[
+\Delta U_{\mathrm{total}}=\frac{\delta^2}{t}
+\left[K-\frac{4}{\pi}\ln\frac{t}{|\delta|}+O(1)\right].
+\]
+存在常数 $C$，使足够小的 $|\delta|$ 下余项的绝对值不超过 $C$。对任意有限 $K$，再取
+\[
+\ln\frac{t}{|\delta|}>\frac{\pi}{4}(K+C),
+\]
+便有 $\Delta U_{\mathrm{total}}<0$。这样的非零 $\delta$ 可任意接近零，故 $\delta=0$ 不是局域能量最小值。
+
+有限温度下应比较自由能，Fermi 分布的热展宽引入约 $\kB T$ 的低能截止，畸变趋零时对数不再无限增长。有限长度 $L$ 的链通常有约 $ta/L$ 的能级间距，也会限制对数增长；若离散动量恰好落在原来的 Fermi 点，还需单独处理简并能级的分裂，不能仅以一个通用尺寸截止代替。故有限温度或尺寸下需重新计算占据与总自由能，结论取决于温度、边界和能级排列，并非必然恢复未畸变态的稳定性。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+温度为 $T>0$、只有施主的三维非简并半导体，其导带底为 $E_c$，有效态密度为 $N_c(T)>0$，施主能级 $E_D=E_c-\Delta$，$\Delta>0$，总施主数密度为 $N_D>0$。忽略空穴、受主和施主能级的额外简并因子，取施主占据概率 $f_D=[1+\ee^{(E_D-\mu)/\kB T}]^{-1}$。
+\begin{enumerate}
+\item 写出导带电子密度 $n$ 与电离施主密度 $N_D^+$。
+\item 由电中性给 $n$ 的正根闭式。
+\item 求施主大部分被冻结时的浓度渐近式，说明其适用条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按导带非简并近似及题设施主占据概率，
+\[
+\boxed{n=N_c(T)\ee^{(\mu-E_c)/(\kB T)}},
+\qquad
+\boxed{N_D^+=N_D(1-f_D)
+=\frac{N_D}{1+\ee^{(\mu-E_D)/(\kB T)}}}.
+\]
+
+\item 令 $A=\ee^{\Delta/(\kB T)}$，则
+$\ee^{(\mu-E_D)/(\kB T)}=An/N_c$。由电中性 $n=N_D^+$，
+\[
+\frac{A}{N_c}n^2+n-N_D=0.
+\]
+对 $N_D>0$ 两根异号，唯一正根为
+\[
+\boxed{n=\frac{N_c}{2A}\left(\sqrt{1+\frac{4AN_D}{N_c}}-1\right)
+=\frac{2N_D}{1+\sqrt{1+4AN_D/N_c}}}.
+\]
+
+\item 当 $AN_D/N_c\gg1$，二次项主导，得
+\[
+\boxed{n\simeq\sqrt{N_DN_c(T)}\,\ee^{-\Delta/(2\kB T)}}.
+\]
+此时
+\[
+\frac{N_D^+}{N_D}=\frac{n}{N_D}
+\simeq\sqrt{\frac{N_c}{AN_D}}\ll1,
+\]
+故施主大部分未电离。若 $N_c\propto T^{3/2}$，则 $n\propto T^{3/4}\ee^{-\Delta/(2\kB T)}$。
+
+除冻结条件 $AN_D/N_c\gg1$ 外，还须满足导带非简并条件
+\[
+\frac{n}{N_c}\simeq\sqrt{\frac{N_D}{AN_c}}\ll1,
+\]
+并满足题设忽略空穴、受主的条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+固定体积 $V>0$ 内有 $N>0$ 个互不耦合的自旋 $1/2$ 磁矩，处于均匀外场 $B>0$ 和温度 $T>0$，单自旋能级为 $E_\pm=\mp\mu B$（$\mu>0$）。忽略晶格热容、相互作用及退磁场，过程足够缓慢而保持热平衡。
+\begin{enumerate}
+\item 求磁化强度 $M$、内能 $U$ 和自旋熵 $S(B,T)$。
+\item 对 $0<S<N\kB \ln2$ 的等熵路径，证明 $B/T$ 恒定，并解释这种理想模型的绝热去磁制冷。
+\item 讨论 $B\to0$、$T\to0$ 极限的先后次序，并说明为什么实际制冷不可能由该理想公式保证降到绝对零度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\beta=1/(\kB T)$、$x=\beta\mu B$，有 $Z=(2\cosh x)^N$。磁化强度为
+\[
+\boxed{M=\frac{\kB T}{V}\frac{\partial\ln Z}{\partial B}
+=\frac{N\mu}{V}\tanh x}.
+\]
+内能及熵分别为
+\[
+\boxed{U=-\frac{\partial\ln Z}{\partial\beta}
+=-N\mu B\tanh x},
+\qquad
+\boxed{S=N\kB \left[\ln(2\cosh x)-x\tanh x\right]}.
+\]
+这里熵由 $S=\kB (\ln Z+\beta U)$ 得到。
+\item 对 $x>0$，
+\[
+\frac{\dd S}{\dd x}=-N\kB x\sech^2x<0.
+\]
+因此对任意 $0<S<N\kB \ln2$，熵唯一确定一个有限正 $x$，从而等熵路径满足
+\[
+\boxed{\frac{B}{T}=\text{常数}},
+\qquad T_f=T_i\frac{B_f}{B_i}.
+\]
+在与热库隔离后缓慢减小磁场，能级间距与温度同比例降低，占据概率和自旋熵保持不变。可先等温磁化并向热库放热，再隔热去磁，以实现理想制冷。
+\item 固定 $T>0$ 令 $B\to0$，有 $x\to0$、$S\to N\kB \ln2$；固定 $B>0$ 令 $T\to0$，有 $x\to\infty$、$S\to0$。
+所以
+\[
+\boxed{\lim_{T\to0^+}\lim_{B\to0^+}S=N\kB \ln2,
+\qquad
+\lim_{B\to0^+}\lim_{T\to0^+}S=0}.
+\]
+在 $B=0$ 时，所有 $2^N$ 个自旋态简并；这一简并点使零温极限不一致。它不满足把零温熵取为零所需的非简并基态条件，也不能用它直接证明通常的第三定律或绝对零度可达性。
+
+沿固定有限 $B/T$ 的路径趋向原点时，熵保持在两端值之间，能级间距也同时塌缩。理想公式没有确定该奇异终点的唯一温度和平衡过程，更没有给出达到它所需的时间。实际的自旋相互作用、晶格热容、热漏和有限热平衡时间均会改变极低温过程，故 $T_f/T_i=B_f/B_i$ 不能保证实际装置降到绝对零度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+某金属在低温时满足电子热容密度 $C_e=\gamma T$、声子热容密度 $C_{ph}=\beta T^3$（$\gamma,\beta>0$）。设电子弛豫时间为常数 $\tau_e>0$，
+费米速度为 $v_{\mathrm{F}}>0$；声子边界平均自由程为 $L>0$、群速度为 $c>0$。在各向同性动理学近似下，两组载流子热流可相加。
+\begin{enumerate}
+\item 分别给出电子与声子的热导率温标。
+\item 求两种贡献相等的形式上的交叉温度。
+\item 解释改变样品厚度 $L$ 对交叉温度的影响及其近似边界。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 各向同性动理学公式为 $\kappa=Cv^2\tau/3$。代入电子参数及声子弛豫时间 $\tau_{ph}=L/c$，得
+\[
+\boxed{\kappa_e=\frac{1}{3}\gamma v_{\mathrm{F}}^2\tau_e T},
+\qquad
+\boxed{\kappa_{ph}=\frac{1}{3}\beta cLT^3}.
+\]
+总热导率为两式之和。
+\item 对 $T>0$，令两项相等并约去 $T/3$，得形式上的交叉温度
+\[
+\boxed{T_\times=\sqrt{\frac{\gamma v_{\mathrm{F}}^2\tau_e}{\beta cL}}}.
+\]
+在同一近似有效区间内，
+\[
+\frac{\kappa_{ph}}{\kappa_e}=\left(\frac{T}{T_\times}\right)^2,
+\]
+故 $T<T_\times$ 时电子贡献较大，$T>T_\times$ 时声子贡献较大。若算出的 $T_\times$ 已超出低温近似窗口，则本模型不能据此预言真实交叉。
+\item 保持其他参数不变时，增大 $L$ 会增大声子热导率，因此
+\[
+\boxed{T_\times\propto L^{-1/2}}.
+\]
+这一结论要求两种热容幂律有效、声子输运由边界限制，并且改变厚度不改变 $\tau_e$。若声子体散射的平均自由程已小于 $L$，需用总散射率计算有效自由程，厚度依赖随之减弱。若电子也受边界限制，例如 $\tau_e\sim L/v_{\mathrm{F}}$，则上述 $L^{-1/2}$ 律不再成立；在这个简化例子中两种热导率都正比于 $L$，交叉温度的厚度因子反而抵消。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item 布里渊区边界出现两平面波简并，是否无条件打开能隙？
+\item 同一波矢的直接隙为正，能否保证全局绝缘能隙为正？
+\item 一个偶数电子原胞在非相互作用理论中是否一定是带绝缘体？
+\item 对非简并能级做二阶微扰时，分母趋零说明物理能量必发散吗？
+\item 完全电离施主区中载流子密度近似不随温度变，是否表示电导也不随温度变？
+\item 在固定总密度下讨论自旋极化，为什么不能把两个自旋费米能都固定在原值？
+\item 零磁场下的自旋基态简并是否自动表示电荷激发也无隙？
+\item 等熵去磁的理想规律 $T/B=\text{常数}$ 是否允许在一次有限操作中达到零温？
+\item 自发二聚化的负二次电子能修正能否单独确定平衡畸变大小？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 还须有连接这两波矢的非零势 Fourier 分量或其他允许耦合。相应矩阵元为零时，一阶简并微扰不打开该隙；对称性还可能使耦合在所有阶都被禁止。
+\item \begin{minipage}[t]{\linewidth}
+不能。全局隙是导带全区最低能减去价带全区最高能，两极值可位于不同波矢。两带在各波矢不交叉仍可能在能量范围上重叠。
+\end{minipage}
+
+\item 偶数填充只是可能填满自旋简并能带的计数条件。若不同能带重叠或对称性保护简并穿过费米能，偶数填充也可为金属或半金属。
+\item 不是。它说明非简并微扰的前提失效，应先在近简并子空间对角化。有限的两能级耦合给 $E_\pm=(E_1+E_2)/2\pm\sqrt{(E_1-E_2)^2/4+|V|^2}$，没有该虚假发散。
+\item 电导还含迁移率或弛豫时间，例如 $\sigma=ne^2\tau/m^*$。声子与杂质散射可改变 $\tau(T)$，因此固定浓度并不保证固定电导。
+\item 场或交换分裂改变两自旋占据，必须由总粒子数约束共同确定化学势。把两边都固定会引入与外部粒子库交换，变成不同的热力学条件。
+\item 不表示。Hubbard 原子极限在半填充时单占自旋可自由翻转，但增加并移除粒子的电荷代价组合为 $U>0$。自旋与电荷是不同激发通道。
+\item 理想独立自旋的熵仅依赖 $\mu B/(\kB T)$，给出该比例。实际低场时相互作用、晶格热容等尺度变得重要，理想模型的适用域先失效；不能把比例式当成有限过程达到零温的证明。
+\item 不能。必须把电子能与正的弹性能等全部同阶及稳定化高阶项相加，再极小化总能量。负曲率只表明原构型失稳，不给最终畸变幅度。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+二维电子质量为 $m>0$，周期势为
+\[
+V(x,y)=2U[\cos(Gx)+\cos(Gy)]+4W\cos(Gx)\cos(Gy),\qquad G=2\pi/a,
+\]
+其中 $a>0$、$U>0$、$W\ge0$，且 $U,W\ll E_0=\hbar^2G^2/(4m)$。
+在 $\mathbf{k}_0=(G/2,G/2)$ 附近只保留四个平面波 $(\pm G/2,\pm G/2)$，按 $(++),(+-),(-+),(--)$ 排列。样品面积为 $A=N_xN_ya^2$，$N_x,N_y$ 为偶数，采用周期边界，忽略自旋。
+\begin{enumerate}
+\item 写出四个归一化平面波，验证其共同自由能量。
+\item 从势的 Fourier 分量逐项写出四维哈密顿量。
+\item 用两个二态标签将矩阵写成 Pauli 矩阵的直积，并给出其共同本征矢。
+\item 求全部能量及简并度，指出哪两个态构成二重简并。
+\item 把本征矢改写为实空间的正弦、余弦驻波，并解释耦合符号与节点的关系。
+\item 对 $0\le W<U$、$W=U$、$W>U$ 给出最低能级的简并度及它与下一不同能级的间隔。
+\item 说明上述角点能隙是否足以决定在给定整数填充下为带绝缘体，还缺哪些信息。
+\item 取 $W>U$ 并沿 $\mathbf{k}=\mathbf{k}_0+(\kappa,0)$ 偏离角点。求最低二重态到 $\kappa^2$ 阶的分裂，显式写出中间态分母与适用条件。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 四个态为 $\phi_{s_xs_y}=A^{-1/2}\exp[\ii G(s_xx+s_yy)/2]$，$s_x,s_y=\pm1$。不同平面波的周期积分相互正交；$|\mathbf{k}|^2=G^2/2$，故动能均为 $E_0=\hbar^2G^2/(4m)$。
+\item 单独翻转 $x$ 或 $y$ 的波矢差对应幅值 $U$，同时翻转两个符号对应幅值 $W$，势的平均分量为零。因此
+\[
+H=E_0I_4+
+\begin{pmatrix}0&U&U&W\\U&0&W&U\\U&W&0&U\\W&U&U&0\end{pmatrix},
+\]
+其中 $I_4$ 为四阶单位矩阵。
+\item 每个波矢符号标签取有序基 $\{+,-\}$，定义作用于该二态空间的 Pauli 矩阵 $\sigma_x$，并以 $I_2$ 表示二阶单位矩阵：
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+H-E_0I_4=U(\sigma_x\otimes I_2+I_2\otimes\sigma_x)+W\sigma_x\otimes\sigma_x.
+\]
+三项可对易，本征矢可取 $\ket{\eta_x}\otimes\ket{\eta_y}$，其中 $\ket{\eta}=(1,\eta)^{\mathsf T}/\sqrt2$、$\eta=\pm1$；其归一化与正交性由两个因子的内积直接给出。
+\item 对应能量为 $E_{\eta_x\eta_y}=E_0+U(\eta_x+\eta_y)+W\eta_x\eta_y$。故
+\[
+E_{++}=E_0+2U+W,\quad E_{--}=E_0-2U+W,\quad
+E_{+-}=E_{-+}=E_0-W.
+\]
+交换 $x,y$ 将两个混合符号态联系，形成二重简并。其余两个一般各非简并。
+\item 记样品边长 $L_x=N_xa$、$L_y=N_ya$。对 $i=x,y$，单坐标偶组合为 $\sqrt{2/L_i}\cos(Gx_i/2)$，奇组合除去无关整体相位后为 $\sqrt{2/L_i}\sin(Gx_i/2)$。四态即两坐标分别选余弦或正弦的乘积，面积归一化常数为 $2/\sqrt A$。$U>0$ 时正弦态把密度移向相应余弦势较低的位置；交叉项 $W$ 再按两个奇偶标签的乘积移能，不能仅根据单方向节点判断全部排序。
+\item 对 $W<U$，最低为 $E_{--}$ 单态，下一能级 $E_0-W$ 二重，间隔为 $2(U-W)$。在 $W=U$，这三态共同简并，下一不同能级为 $E_{++}$，相距 $4U$。对 $W>U$，最低为混合符号二重态，下一为 $E_{--}$，间隔为 $2(W-U)$。最高 $E_{++}$ 始终比 $E_{--}$ 高 $4U$。
+\item 局部对角化只决定这一角点附近的谱。绝缘判定还需全部布里渊区的带极值、每带容量与指定填充，以及其他波矢处是否有能带重叠。角点两能级之间的间隔不等于全局的导带底减价带顶。
+\item 记 $b=\hbar^2G\kappa/(2m)$。共同动能增量为 $\hbar^2\kappa^2/(2m)$，线性微扰为 $b\sigma_z\otimes I_2$，其中 $\sigma_z=\diag(1,-1)$。它翻转 $\sigma_x$ 的本征标签，故在混合符号子空间的一阶投影为零。
+$\ket{+-}$ 只耦合 $\ket{--}$，分母为 $2(U-W)$；$\ket{-+}$ 只耦合 $\ket{++}$，分母为 $-2(U+W)$。因此
+\begin{align*}
+E_1&=E_0-W+\frac{\hbar^2\kappa^2}{2m}+\frac{b^2}{2(U-W)}+O\left(\frac{b^4}{(W-U)^3}\right),\\
+E_2&=E_0-W+\frac{\hbar^2\kappa^2}{2m}-\frac{b^2}{2(U+W)}+O\left(\frac{b^4}{(W+U)^3}\right).
+\end{align*}
+本问须 $|b|\ll2(W-U)$ 且 $|b|\ll2(W+U)$；$W\to U$ 时须重新在三态近简并空间对角化，不能沿用发散分母。
+\end{enumerate}\end{solution}\end{question}

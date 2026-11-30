@@ -1,0 +1,184 @@
+\heading{量子力学-tgs-模拟题3-期中}
+
+\begin{question}
+质量为 $m>0$ 的一维自由粒子初态为 $\psi(x,0)=A/(x^2+a^2)$，$a>0$，$A$ 取实正。动量波函数约定为
+$\widetilde\psi(p)=(2\pi\hbar)^{-1/2}\int_{\mathbb{R}}\ee^{-\ii px/\hbar}\psi(x)\dd x$。
+\begin{enumerate}
+\item 求 $A$ 和动量波函数，给出 $\Delta x\Delta p$。
+\item 求能量均值、能量方差及随时间的位置方差。
+\item 求返回初态的振幅的积分表达，得到短时间至二阶的返回概率与长时间首项；给出各展开的无量纲控制参数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\int\dd x/(x^2+a^2)=\pi/a$ 对 $a$ 微分可得
+$\int\dd x/(x^2+a^2)^2=\pi/(2a^3)$，故 $A=\sqrt{2a^3/\pi}$。
+对 $p>0$ 在下半平面闭合，留数极点为 $-\ii a$；对 $p<0$ 在上半平面闭合，得到
+\[
+ \int_{\mathbb{R}}\frac{\ee^{-\ii px/\hbar}}{x^2+a^2}\dd x=\frac{\pi}{a}\ee^{-a|p|/\hbar},\qquad
+ \widetilde\psi(p)=\sqrt{\frac{a}{\hbar}}\ee^{-a|p|/\hbar}.
+\]
+偶对称使两个均值为零。用 $x^2=(x^2+a^2)-a^2$ 得 $\langle x^2\rangle=a^2$；指数积分给 $\langle p^2\rangle=\hbar^2/(2a^2)$，故乘积为 $\hbar/\sqrt2$。
+\item 由 $\int_0^\infty u^n\ee^{-2u}\dd u=n!/2^{n+1}$ 得 $\langle p^4\rangle=3\hbar^4/(2a^4)$。所以
+\[
+ \langle E\rangle=\frac{\hbar^2}{4ma^2},\qquad
+ (\Delta E)^2=\frac{5\hbar^4}{16m^2a^4}.
+\]
+初态实且衰减，分部积分给 $\langle xp+px\rangle=0$。由 $x(t)=x+pt/m$，
+$\Var x(t)=a^2+\hbar^2t^2/(2m^2a^2)$。
+\item 令 $u=ap/\hbar$、$\tau=\hbar t/(2ma^2)$，则
+\[
+ \mathcal{A}(t)=2\int_0^\infty\ee^{-2u-\ii\tau u^2}\dd u,\qquad
+ P(t)=1-\frac{5}{4}\tau^2+o(\tau^2)\quad(|\tau|\ll1).
+\]
+短时系数也等于 $(\Delta E)^2t^2/\hbar^2$。对 $t>0$、$\tau\gg1$，令 $v=\sqrt\tau u$，有
+$\mathcal{A}=2\tau^{-1/2}\int_0^\infty\ee^{-2v/\sqrt\tau}\ee^{-\ii v^2}\dd v$。
+在高斯收敛因子下先算 Fresnel 积分再取因子至零，首项为
+\[
+ \mathcal{A}(t)\sim\sqrt{\frac{\pi}{\tau}}\ee^{-\ii\pi/4},\qquad P(t)\sim\frac{\pi}{\tau}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维自旋空间中 $\sigma_x=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$、$\sigma_y=\left(\begin{smallmatrix}0&-\ii\\\ii&0\end{smallmatrix}\right)$、$\sigma_z=\diag(1,-1)$。
+每一周期先施加 $H_x=\hbar\Omega_x\sigma_x/2$持续 $t_x>0$，再施加 $H_z=\hbar\Omega_z\sigma_z/2$ 持续 $t_z>0$；$\Omega_x,\Omega_z$ 为实频率。初态满足 $\sigma_z\ket{\uparrow}=\ket{\uparrow}$。
+\begin{enumerate}
+\item 求单周期演化算符，并表示成 $U=\cos\gamma I_2-\ii\sin\gamma\,\mathbf{n}\cdot\boldsymbol{\sigma}$，给出角度和单位轴。
+\item 求 $N$ 个周期后翻转概率，处理 $\sin\gamma=0$ 的退化情形。
+\item 当 $\Omega_xt_x=\Omega_zt_z=\pi/2$ 时求最短的整周期态复现，并通过矩阵乘法说明直接使用时间平均哈密顿量会遗漏什么。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $a=\Omega_xt_x/2$、$b=\Omega_zt_z/2$。用 $\sigma_z\sigma_x=\ii\sigma_y$ 直接乘得
+\[
+ U=\cos a\cos b\,I_2-\ii(\sin a\cos b\,\sigma_x+\sin a\sin b\,\sigma_y+\cos a\sin b\,\sigma_z).
+\]
+取 $\gamma\in[0,\pi]$、$\cos\gamma=\cos a\cos b$。当 $\sin\gamma\ne0$，三个泡利系数除以 $\sin\gamma$ 即为单位轴 $\mathbf{n}$。
+\item 因 $(\mathbf{n}\cdot\boldsymbol{\sigma})^2=I_2$，在同一轴上乘法给
+$U^N=\cos N\gamma I_2-\ii\sin N\gamma\,\mathbf{n}\cdot\boldsymbol{\sigma}$。故
+\[
+ P_{\downarrow}(N)=\frac{\sin^2a}{1-\cos^2a\cos^2b}\sin^2N\gamma.
+\]
+若分母为零，则 $U=\pm I_2$，翻转概率严格为零；此时旋转轴任意。
+\item 题定参数给 $a=b=\pi/4$、$\gamma=\pi/3$、$\mathbf{n}=(1,1,1)/\sqrt3$。
+$N=1,2$ 的翻转概率均为 $1/2$，$N=3$ 时 $U^3=-I_2$，故最短态复现为三个周期，整体相位为 $-1$。
+真实乘积含 $-\ii\sin a\sin b\,\sigma_y$，但时间积分平均的指数 $\exp[-\ii(a\sigma_x+b\sigma_z)]$ 只含 $x,z$ 两个方向。
+展开至 $ab$ 阶，真实乘积出现 $-\ii ab\sigma_y$；它正来自非零对易子 $[\sigma_z,\sigma_x]=2\ii\sigma_y$，因此两段演化不可合并为普通指数相加。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子在半径为 $R>0$ 的圆环上自由运动，角坐标 $\phi$ 周期为 $2\pi$。
+取正整数 $0<n_1<n_2$，初态为
+\[
+ \psi(\phi,0)=\frac{\ee^{\ii n_1\phi}+r\ee^{\ii n_2\phi}}{\sqrt{2\pi(1+r^2)}},\qquad r>0.
+\]
+角概率流定义为 $j_\phi=\hbar\Im(\psi^*\partial_\phi\psi)/(mR^2)$。
+\begin{enumerate}
+\item 求概率密度和概率流的完整时间表达，验证角坐标连续性方程。
+\item 求存在局部负概率流的全部 $r$ 范围，并求此时负流区域占圆周的比例。
+\item 在全部归一化的这两个正角动量态叠加中，求某一时空点上概率流的最小可能值，解释它与正平均角动量的相容性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $E_i=\hbar^2n_i^2/(2mR^2)$，$\vartheta=(n_2-n_1)\phi-(E_2-E_1)t/\hbar$。直接展开得
+\[
+ \rho=\frac{1+r^2+2r\cos\vartheta}{2\pi(1+r^2)},\qquad
+ j_\phi=\frac{\hbar}{2\pi mR^2}\frac{n_1+n_2r^2+(n_1+n_2)r\cos\vartheta}{1+r^2}.
+\]
+分别微分，$\partial_t\rho$ 与 $\partial_\phi j_\phi$ 的正弦项由
+$(E_2-E_1)/\hbar=\hbar(n_2-n_1)(n_1+n_2)/(2mR^2)$ 相消。
+\item 流的最小相位为 $\cos\vartheta=-1$，其分子为
+$(r-1)(n_2r-n_1)$，故严格负流要求 $n_1/n_2<r<1$。
+记 $c=(n_1+n_2r^2)/[(n_1+n_2)r]\in(0,1)$，负流条件为 $\cos\vartheta<-c$。
+每个相位周期中的长度为 $2\arccos c$，所以圆周占比为 $\arccos c/\pi$，不随时间改变。
+\item 两分量概率幅度可自由选相位，局部流除去公共正因子后是矩阵
+$K=\left(\begin{smallmatrix}n_1&(n_1+n_2)/2\\(n_1+n_2)/2&n_2\end{smallmatrix}\right)$ 的期望。
+特征方程给最低特征值
+$\lambda_-=[n_1+n_2-\sqrt{2(n_1^2+n_2^2)}]/2<0$，从而
+\[
+ j_{\min}=\frac{\hbar}{4\pi mR^2}\left[n_1+n_2-\sqrt{2(n_1^2+n_2^2)}\right].
+\]
+平均角动量始终是正数 $\hbar(n_1+n_2r^2)/(1+r^2)$；全圆积分使干涉项为零。局部流的负号来自相干项，并不意味着出现了负角动量的测量结果。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{22\baselineskip}\fi
+\begin{question}
+质量为 $m>0$ 的粒子在 $0<x<\pi a$ 上运动，$a>0$，
+\[
+ H_\nu=\frac{\hbar^2}{2ma^2}\left[-\frac{\dd^2}{\dd u^2}+\frac{\nu(\nu-1)}{\sin^2u}\right],\quad
+ u=x/a,\quad\nu\ge1.
+\]
+两端选择波函数按 $u^\nu$、$(\pi-u)^\nu$ 消失的自伴实现；$\nu=1$ 时为通常 Dirichlet 边界条件。
+\begin{enumerate}
+\item 构造一阶算符使 $H_\nu$ 因子化，求基态及其归一化常数。
+\item 用相邻参数的因子化关系递推全部能谱与归一化本征态，不预先引用特殊函数的能谱。
+\item 说明该递推为什么没有遗漏其他离散能级，并检查 $\nu=1$ 极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $E_a=\hbar^2/(2ma^2)$，取 $A_\nu=\partial_u-\nu\cot u$，在所选边界域上形式伴随为 $A_\nu^\dagger=-\partial_u-\nu\cot u$。
+逐项相乘得
+\[
+ H_\nu/E_a=A_\nu^\dagger A_\nu+\nu^2,\qquad
+ A_\nu A_\nu^\dagger=H_{\nu+1}/E_a-\nu^2.
+\]
+因此 $E\ge\nu^2E_a$。$A_\nu\psi_0=0$ 给 $\psi_{\nu,0}=C_\nu\sin^\nu u$。
+用 $z=\sin^2u$ 在半区积分，得到
+$\int_0^\pi\sin^{2\nu}u\dd u=\sqrt\pi\,\Gamma(\nu+1/2)/\Gamma(\nu+1)$，其中
+$\Gamma(s)=\int_0^\infty t^{s-1}\ee^{-t}\dd t$（$s>0$）。故
+$C_\nu=[\Gamma(\nu+1)/(a\sqrt\pi\Gamma(\nu+1/2))]^{1/2}$。
+\item 两个乘积关系给 $H_\nu A_\nu^\dagger=A_\nu^\dagger H_{\nu+1}$。
+从参数 $\nu+n$ 的基态反复下降，可得
+\[
+ E_{\nu,n}=E_a(\nu+n)^2,\quad n=0,1,\ldots,\qquad
+ \psi_{\nu,n}=\frac{A_\nu^\dagger\psi_{\nu+1,n-1}}{\sqrt{n(2\nu+n)}}\quad(n\ge1).
+\]
+分母由范数平方
+$\mel{\psi_{\nu+1,n-1}}{A_\nu A_\nu^\dagger}{\psi_{\nu+1,n-1}}=(\nu+n)^2-\nu^2$ 给出。
+\item 反向用 $A_\nu$ 作用于任一本征态，除基态外得到参数 $\nu+1$ 的同能本征态；端点主导幂的抵消使其满足新的较强消失条件。
+若一直不终止，固定的有限能量必须对任意整数 $k$ 满足 $E\ge E_a(\nu+k)^2$，矛盾。故必在某级降至核空间，只能取上述离散值。
+在有限区间该正的自伴问题谱为离散；$\nu=1$ 给 $E_n=E_a(n+1)^2$，归一函数化为 $\sqrt{2/(\pi a)}\sin[(n+1)u]$（允许各态整体符号），与自由无限深阱一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{32\baselineskip}\fi
+\begin{question}
+在角动量 $j=1$ 空间，取 $J_z\ket{m}=\hbar m\ket{m}$，$m=1,0,-1$，以及
+\[
+ J_\pm\ket{m}=\hbar\sqrt{2-m(m\pm1)}\ket{m\pm1},\qquad J_\pm=J_x\pm\ii J_y.
+\]
+不存在的态取零。
+给定实数 $\lambda>0$，研究 $(J_x+\ii\lambda J_y)\ket{\psi}=0$ 的归一化解。
+\begin{enumerate}
+\item 在 $J_z$ 基中求该态，并求三个角动量分量的期望。
+\item 求 $\Delta J_x,\Delta J_y$ 与对称协方差，验证完整的角动量不确定关系是否取等号。
+\item 讨论 $\lambda\to0$、$\lambda=1$、$\lambda\to\infty$，并判断哪些态能由最高磁量态通过空间旋转获得。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $J_x+\ii\lambda J_y=[(1+\lambda)J_++(1-\lambda)J_-]/2$，设系数为 $(a,b,c)$，得 $b=0$、$(1-\lambda)a+(1+\lambda)c=0$。
+取实正 $a$，
+\[
+ \ket{\psi}=\frac{(1+\lambda)\ket{1}+(\lambda-1)\ket{-1}}{\sqrt{2(1+\lambda^2)}},\qquad
+ \langle J_x\rangle=\langle J_y\rangle=0,\quad
+ \langle J_z\rangle=\frac{2\hbar\lambda}{1+\lambda^2}.
+\]
+\item 对上述两分量用升降算符再次作用，得
+\[
+ (\Delta J_x)^2=\frac{\hbar^2\lambda^2}{1+\lambda^2},\qquad
+ (\Delta J_y)^2=\frac{\hbar^2}{1+\lambda^2},\qquad
+ \tfrac{1}{2}\langle J_xJ_y+J_yJ_x\rangle=0.
+\]
+因此 $\Delta J_x\Delta J_y=\hbar^2\lambda/(1+\lambda^2)=\hbar|\langle J_z\rangle|/2$。
+完整关系由向量 $J_x\ket{\psi},J_y\ket{\psi}$ 的 Cauchy--Schwarz 不等式得到，其右端为对易子均值平方与协方差平方之和；本态中两向量成比例，故取等号。
+\item $\lambda\to0$ 为 $(\ket{1}-\ket{-1})/\sqrt2$，$J_x$ 方差为零；$\lambda\to\infty$ 为 $(\ket{1}+\ket{-1})/\sqrt2$，$J_y$ 方差为零；$\lambda=1$ 为 $\ket{1}$。
+空间旋转保持矢量期望的长度，而最高磁量态的 $|\langle\mathbf{J}\rangle|=\hbar$。本族中仅 $\lambda=1$ 满足该长度，故其余态不是最高磁量态的简单空间旋转。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,278 @@
+\heading{数据结构与算法A-common-模拟题2-期中}
+
+\begin{question}
+设输入规模 $n=2^k$，$k$ 为非负整数。递归过程在规模 $n>1$ 时，顺序调用两个规模 $n/2$ 的子问题，再执行恰好 $n\log_2 n$ 次基本操作；规模 $1$ 的调用执行一次基本操作。记总操作数为 $T(n)$。
+\begin{enumerate}
+\item 写出递推式，用逐层求和求出精确的 $T(n)$。
+\item 若递归使用下标区间、每层仅保存常数个变量，求最大同时存在的栈帧数及辅助空间。
+\item 若每次调用还复制两个子数组，但子数组不同时递归，求复制总量和同时存活数组所占空间。
+\item 比较把两个子调用改成四个子调用后的时间量级，用递归树证明。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 有 $T(1)=1$、$T(n)=2T(n/2)+n\log_2n$。第 $j$ 层有 $2^j$ 个规模 $n/2^j$ 的问题，非叶层成本为 $n(k-j)$，其中 $0\le j<k$；叶层有 $n$ 次基本操作。因此
+\[T(n)=n+n\sum_{r=1}^{k}r=n\left[1+\frac{k(k+1)}{2}\right]=\Theta(n\log^2n).\]
+\item 从规模 $n$ 到 $1$ 共有 $k+1$ 个栈帧。两个子调用顺序执行，同时存活的栈帧仅位于一条根叶路径上，故栈空间为 $\Theta(k+1)$。
+\item 每个非叶层共复制 $n$ 个元素，故总复制量为 $n\log_2n$，不改变主项。沿当前递归链，已申请的两个子数组总长度至多 $n+n/2+n/4+\cdots<2n$；计入原输入仍为 $\Theta(n)$。这里允许父层保留其两个子数组，子调用返回后释放临时数组。
+\item 改后的递推式为 $S(n)=4S(n/2)+n\log_2n$，$S(1)=1$。第 $j$ 层成本 $n2^j(k-j)$，令 $r=k-j$ 得
+\[S(n)=n^2+n^2\sum_{r=1}^{k}\frac{r}{2^r}.
+\]
+级数满足 $\sum_{r\ge1}r/2^r=2$。所以 $n^2\le S(n)<3n^2$，即 $\Theta(n^2)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单链结构的每个结点只有一个 \texttt{next} 引用。给定头指针 \texttt{head}，结构可能无环，也可能在有限条不重复的边之后进入一个环。若有环，记入环前的边数为 $\mu\ge0$、环长为 $\lambda\ge1$。
+\begin{enumerate}
+\item 快指针每轮走两步、慢指针每轮走一步，从头同时出发。证明存在环时它们在有限轮内相遇。
+\item 证明相遇后，把一个指针移回头部、另一个留在相遇点，两者每轮各走一步，首次相遇的位置就是环入口。
+\item 写出返回环入口和环长的完整算法，无环时返回 \texttt{(None, 0)}。
+\item 对链 $a\to b\to c\to d\to e\to c$ 给出首次相遇点、入口和环长，并分析边界情形与复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 慢指针在第 $\mu$ 轮进入环。其后两指针在环上的相对位移每轮增加 $1$（对 $\lambda$ 取模），至多再过 $\lambda$ 轮相对位移变为零，因此必相遇。快指针若提前遇到空引用，则结构无环。
+\item 设首次检测到相遇时慢指针累计走了 $t>0$ 步，快指针走了 $2t$ 步。二者都在环内且位置相同，故 $t\equiv0\pmod\lambda$。相遇点相对入口的位置是 $t-\mu\pmod\lambda$；再前进 $\mu$ 步即回到入口。头部指针也恰走 $\mu$ 步到入口。若 $\mu>0$，更早时头部指针尚在非环部分，两者不可能相同；$\mu=0$ 时重置后已在入口相遇。
+\Needspace{18\baselineskip}
+\item \begin{pycode}[samepage=true]
+def cycle_info(head):
+    slow = fast = head
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            length = 1
+            p = slow.next
+            while p is not slow:
+                length += 1
+                p = p.next
+            entry = head
+            while entry is not slow:
+                entry = entry.next
+                slow = slow.next
+            return entry, length
+    return None, 0
+\end{pycode}
+\item 三轮后慢指针为 $d$，快指针也为 $d$；重置后两步到 $c$，所以入口为 $c$、$\mu=2$、$\lambda=3$。空链和单结点无环都返回无环；自环在第一轮相遇，环长为 $1$。有环时总时间为 $O(\mu+\lambda)$，无环时为 $O(n)$，其中 $n$ 为结点数；辅助空间均为 $O(1)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+表达式使用实数常量、二元运算符 $+,-,*,/,\wedge$ 和一元取负运算符 \texttt{neg}。乘幂优先于取负，乘幂按右结合解释；除法的除数非零，本题乘幂均有实数结果。后缀表达式把运算符置于其操作数之后。
+\begin{enumerate}
+\item 把 $-2^2+3(5-1)$ 写成后缀表达式，列出每个运算符处理后的栈并求值。
+\item 写出后缀表达式求值算法，拒绝操作数不足、未知记号及最终栈长度不为 $1$ 的输入。
+\item 证明算法的正确性，并说明二元操作数弹出的次序为什么不能颠倒。
+\item 分别写出 $2^{3^2}$ 与 $(2^3)^2$ 的后缀序列，说明优先级和结合性对表达式树的不同作用。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 后缀序列为 \texttt{2 2 \^{} neg 3 5 1 - * +}。按栈底到栈顶记录，处理各运算符后依次为
+\[[4],\quad[-4],\quad[-4,3,4],\quad[-4,12],\quad[8].\]
+最终值为 $8$。
+\item \begin{pycode}[samepage=true]
+from math import isfinite
+
+def postfix_value(tokens):
+    stack = []
+    binary = {"+": lambda a, b: a + b,
+              "-": lambda a, b: a - b,
+              "*": lambda a, b: a * b,
+              "/": lambda a, b: a / b,
+              "^": lambda a, b: a ** b}
+    for token in tokens:
+        if token == "neg":
+            if not stack:
+                raise ValueError("missing operand")
+            stack[-1] = -stack[-1]
+        elif token in binary:
+            if len(stack) < 2:
+                raise ValueError("missing operands")
+            right = stack.pop()
+            left = stack.pop()
+            stack.append(binary[token](left, right))
+        else:
+            try:
+                value = float(token)
+                if not isfinite(value):
+                    raise ValueError("nonfinite constant")
+                stack.append(value)
+            except (TypeError, ValueError):
+                raise ValueError("unknown token") from None
+    if len(stack) != 1:
+        raise ValueError("incomplete expression")
+    return stack[0]
+\end{pycode}
+零除等算术错误由相应运算抛出异常。
+\item 扫描一个前缀后，栈按出现次序保存已完成且尚未与后续运算符结合的子表达式值。常量构成一个新子表达式；一元运算替换末项；二元运算把末两个已完成子表达式结合为一个。归纳可知最后唯一元素即全式值。最先弹出的是右操作数，次先是左操作数；例如 \texttt{5 1 -} 必须算成 $5-1$。若记号数为 $n$，时间与最坏空间均为 $O(n)$。
+\item 右结合的序列是 \texttt{2 3 2 \^{} \^{}}，值为 $512$；加括号后的序列是 \texttt{2 3 \^{} 2 \^{}}，值为 $64$。优先级决定不同种运算谁先组成子树，结合性决定连续同优先级运算如何嵌套；二者均需在生成后缀序列时确定，求值阶段只依后缀次序执行。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个有限、无环的嵌套表只含整数和 Python 列表，列表可以为空；同一子表若在多个位置出现，按每次出现分别展开。要求按从左到右的次序依次输出所有整数，且调用方每次只请求下一个整数。
+\begin{enumerate}
+\item 写出 \texttt{[1, [2, [], [3]], 4]} 的展开结果，并给出递归定义。
+\item 用显式栈实现生成器 \texttt{flatten}，不得先构造全部输出，也不得使用递归。
+\item 证明迭代器栈保持的次序不变量，解释空子表如何处理。
+\item 设展开时共访问 $N$ 个列表或整数出现项、最大嵌套深度为 $D$。给出总时间、辅助空间以及单次请求的最坏时间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 结果为 $1,2,3,4$。整数的展开是仅含该整数的序列；列表的展开是其各元素展开序列的顺次连接；空表展开为空序列。
+\item \begin{pycode}[samepage=true]
+def flatten(items):
+    pending = [iter(items)]
+    while pending:
+        try:
+            value = next(pending[-1])
+        except StopIteration:
+            pending.pop()
+            continue
+        if isinstance(value, list):
+            pending.append(iter(value))
+        elif isinstance(value, int):
+            yield value
+        else:
+            raise TypeError("expected integer or list")
+\end{pycode}
+\item 栈底到栈顶依次对应当前尚未处理完的祖先列表；栈顶迭代器指向最先应该展开的剩余项。遇到子表便压入其迭代器，所以先完成该子表，再恢复父表的后续项。遇到整数直接输出，符合递归连接次序；空表的迭代器立即结束，弹栈而不产生输出。
+\item 每个出现项只访问一次，每个列表迭代器只压入和弹出一次，总时间为 $\Theta(N)$；同时保存至多 $D$ 个迭代器，辅助空间为 $O(D)$，输出由调用方逐项接收。单次请求可能跨过许多空子表，最坏为 $\Theta(N)$，不能仅由总线性时间推出每次请求最坏为常数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+有 $k\ge1$ 个按非递减顺序存储的数组，总元素数为 $N$；数组编号与元素下标均从 $0$ 开始。要求输出它们的稳定归并：同值元素先按原数组编号、再按数组内下标排序。允许使用最小二叉堆。
+\begin{enumerate}
+\item 归并 $[1,4,4]$、$[1,2,6]$、$[0,4]$，用 $(\text{值},\text{数组编号},\text{下标})$ 标出输出次序。
+\item 给出完整 Python 算法，允许空数组，并说明堆中每个三元组的含义。
+\item 证明每次弹出的元素一定是尚未输出元素中按指定顺序最小的一个。
+\item 从二叉堆高度推出总时间与辅助空间；与每步扫描全部 $k$ 个数组首元素比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 输出三元组依次是
+\begin{align*}
+&(0,2,0),(1,0,0),(1,1,0),(2,1,1),\\
+&(4,0,1),(4,0,2),(4,2,1),(6,1,2).
+\end{align*}
+\item \begin{pycode}[samepage=true]
+import heapq
+
+def stable_merge(arrays):
+    heap = [(a[0], i, 0) for i, a in enumerate(arrays) if a]
+    heapq.heapify(heap)
+    while heap:
+        value, i, j = heapq.heappop(heap)
+        yield value, i, j
+        j += 1
+        if j < len(arrays[i]):
+            heapq.heappush(heap, (arrays[i][j], i, j))
+\end{pycode}
+堆中只保存每个尚未耗尽数组的第一个未输出元素。
+\item 对任一数组，它的首个未输出元素按值不大于该数组的其他剩余元素；同值时其下标最小。因此全局最小剩余元素必在这些首元素中。堆取三元组字典序最小者，恰实现题定的稳定顺序；弹出后只补入同一数组的下一项，重新建立不变量。
+\item 含至多 $k$ 项的完全二叉堆高度为 $\lfloor\log_2k\rfloor$，每次上滤或下滤至多沿一条根叶路径，故弹出与插入各为 $O(\log(k+1))$。建堆为 $O(k)$，总时间为 $O(k+N\log(k+1))$，辅助空间 $O(k)$；逐步扫描连同初始化需 $O(k+Nk)$。用 $\log(k+1)$ 可同时覆盖 $k=1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+有序根树中结点标识互异，孩子数为非负整数。按先根次序给出（结点，孩子数）：
+\[
+(A,3),\ (B,0),\ (C,2),\ (D,0),\ (E,0),\ (F,0).
+\]
+\begin{enumerate}
+\item 恢复各结点的孩子列表，并写出后根遍历序列。
+\item 设先根序列的孩子数为 $d_1,\ldots,d_n$，证明它恰表示一棵树的充要条件。
+\item 写出线性时间恢复孩子列表的算法，并拒绝不合法序列。
+\item 推广到有 $r\ge1$ 棵非空树的有序森林，给出相应条件，并区分根间顺序与子树内部顺序。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $A$ 的孩子为 $B,C,F$，$C$ 的孩子为 $D,E$，其余均无孩子。后根次序是 $B,D,E,C,F,A$。
+\item 用 $s$ 表示尚待填入结点的槽数，初始 $s=1$。读入一个结点先占一槽，再产生 $d_i$ 个有序孩子槽，所以处理前 $j$ 项后
+\[s_j=1+\sum_{i=1}^j(d_i-1).
+\]
+必要条件为 $s_j>0$（$0\le j<n$）且 $s_n=0$。反之，按先根次序总把下个结点填入最靠前的待填槽，并把其孩子槽放在该槽位置；正前缀保证不会提前耗尽槽，末值零保证无缺槽，构造出唯一有序根树。
+\item \begin{pycode}[samepage=true]
+def tree_from_predegree(records):
+    if not records:
+        raise ValueError("empty tree")
+    children, stack = {}, []
+    root = records[0][0]
+    for index, (name, degree) in enumerate(records):
+        if name in children or degree < 0 or int(degree) != degree:
+            raise ValueError("invalid record")
+        while stack and stack[-1][1] == 0:
+            stack.pop()
+        if index > 0:
+            if not stack:
+                raise ValueError("extra root")
+            parent = stack[-1][0]
+            children[parent].append(name)
+            stack[-1][1] -= 1
+        children[name] = []
+        if degree:
+            stack.append([name, degree])
+    if any(left for _, left in stack):
+        raise ValueError("missing children")
+    return root, children
+\end{pycode}
+栈保存当前祖先中尚待完成的孩子槽，逐项压弹各至多一次。字典操作按平均常数计时，总时间 $O(n)$，存储孩子表 $O(n)$，栈空间 $O(h)$，其中 $h$ 为树的高度。
+\item 初始改为 $r$ 个按森林根顺序排列的槽，所以 $s_j=r+\sum_{i=1}^j(d_i-1)$，仍要求真前缀为正、末值为零。始终先填当前树内最靠前的槽，完成一树后才用下一个根槽；因此先根序列既固定根之间的顺序，也固定每个结点孩子之间的顺序。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二叉搜索树的关键字可以重复，每结点存 \texttt{key}、正整数重数 \texttt{count}、左右孩子和子树元素总数 \texttt{size}；空子树总数为零。左右子树关键字分别严格小于、大于当前关键字。给定多重集合
+\[\{2,2,5,7,7,7,9\}.\]
+\begin{enumerate}
+\item 取根关键字为 $5$、左孩子为 $2$、右孩子为 $7$、$7$ 的右孩子为 $9$，标明各结点的 \texttt{count,size}，求第 $5$ 小元素。
+\item 给出按 $1$ 起算的名次查找 \texttt{select(root,k)}，非法名次须拒绝。
+\item 给出小于 $x$ 的元素数 \texttt{rank(root,x)} 的迭代算法，并证明两算法的分支依据。
+\item 删除一个关键字为 $7$ 的元素后如何更新？若删除的是重数为 $1$ 且有两孩子的结点，说明后继替换时如何避免重数重复，并分析复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 结点 $2,9,7,5$ 的 $(\texttt{count},\texttt{size})$ 依次为 $(2,2),(1,1),(3,4),(1,7)$。第 $5$ 小元素为 $7$。
+\Needspace{17\baselineskip}
+\item \begin{pycode}[samepage=true]
+def size(node):
+    return 0 if node is None else node.size
+
+def select(root, k):
+    if not 1 <= k <= size(root):
+        raise IndexError("rank out of range")
+    p = root
+    while p is not None:
+        left = size(p.left)
+        if k <= left:
+            p = p.left
+        elif k <= left + p.count:
+            return p.key
+        else:
+            k -= left + p.count
+            p = p.right
+\end{pycode}
+\item \begin{pycode}[samepage=true]
+def rank(root, x):
+    answer = 0
+    p = root
+    while p is not None:
+        if x <= p.key:
+            p = p.left
+        else:
+            answer += size(p.left) + p.count
+            p = p.right
+    return answer
+\end{pycode}
+按搜索树定义，左子树、当前关键字的全部副本、右子树依次构成有序序列。故 \texttt{select} 的三段长度分别为左子树总数、重数和右子树总数；进入右段时减去已越过的两段。\texttt{rank} 中 $x\le p.key$ 时当前及右侧都不能计入；否则左侧和当前副本全部计入，只需继续检查右侧。
+\item 删除一个 $7$ 后，该结点重数从 $3$ 减至 $2$、总数从 $4$ 减至 $3$，根总数从 $7$ 减至 $6$。一般沿搜索路径回溯，用 $\texttt{size}=\texttt{size(left)}+\texttt{count}+\texttt{size(right)}$ 更新。若两孩子结点重数为 $1$，找其右子树最小结点，把后继的关键字和全部重数移到目标位置，并从右子树整结点摘除该后继；只减少后继重数一次会重复保存其余副本。后继无左孩子，用其右孩子接替即可，再逐级更新总数。各操作沿有限条树高路径，时间 $O(h)$；迭代查找空间 $O(1)$，删除可用父指针实现常数辅助空间，或保存路径用 $O(h)$ 空间。未平衡树的 $h$ 最坏可为结点数。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,384 +1,274 @@
 \heading{电动力学-slj-25秋-期中}
 
 \begin{question}
-均匀线性介质中的 Maxwell 方程与电荷守恒
-\begin{solution}
-在介电常数为 $\varepsilon$、磁导率为 $\mu$ 的均匀线性介质中，
-\[
-  \mathbf D=\varepsilon\mathbf E,
-  \qquad
-  \mathbf B=\mu\mathbf H .
-\]
-若 $\rho$ 和 $\mathbf J$ 表示自由电荷密度和自由电流密度，则 Maxwell 方程可写为
-\[
-  \boxed{\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon}},
-  \qquad
-  \boxed{\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}},
-\]
-\[
-  \boxed{\nabla\cdot\mathbf B=0},
-  \qquad
-  \boxed{\nabla\times\mathbf B=\mu\mathbf J+\mu\varepsilon\frac{\partial\mathbf E}{\partial t}} .
-\]
-对 Amp\`ere--Maxwell 方程取散度：
-\[
-  0=\nabla\cdot(\nabla\times\mathbf B)
-  =\mu\nabla\cdot\mathbf J
-  +\mu\varepsilon\frac{\partial}{\partial t}(\nabla\cdot\mathbf E).
-\]
-利用 Gauss 定律 $\varepsilon\nabla\cdot\mathbf E=\rho$，得到
-\[
-  \boxed{\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf J=0}.
-\]
-这就是局域形式的电荷守恒定律。对任意固定体积 $V$ 积分，还可得
-\[
-  \frac{\dd}{\dd t}\int_V\rho\,\dd\tau
-  =-\oint_{\partial V}\mathbf J\cdot\dd\mathbf a .
-\]
-\end{solution}
-\end{question}
-
-\begin{question}
-给定球面电势的球外电势与电场
-\begin{solution}
-球外区域无电荷，故电势满足 Laplace 方程。轴对称且在无穷远处趋于零的一般解为
-\[
-  \varphi(r,\theta)=\sum_{\ell=0}^{\infty}A_\ell r^{-\ell-1}P_\ell(\cos\theta).
-\]
-球面边界条件为
-\[
-  \varphi(R,\theta)=\varphi_0(1+\cos\theta)^2.
-\]
-利用
-\[
-  \cos^2\theta=\frac13+\frac23P_2(\cos\theta),
-\]
-可将边界条件展开为
-\[
-  (1+\cos\theta)^2
-  =\frac43+2P_1(\cos\theta)+\frac23P_2(\cos\theta).
-\]
-逐项匹配得
-\[
-  \boxed{
-  \varphi(r,\theta)=\varphi_0\left[
-  \frac{4R}{3r}
-  +2\frac{R^2}{r^2}\cos\theta
-  +\frac23\frac{R^3}{r^3}P_2(\cos\theta)
-  \right]},
-  \qquad r\ge R .
-\]
-其中
-\[
-  P_2(\cos\theta)=\frac12(3\cos^2\theta-1).
-\]
-由 $\mathbf E=-\nabla\varphi$，且 $E_\phi=0$，得到
-\[
-  \boxed{
-  E_r=\varphi_0\left[
-  \frac{4R}{3r^2}
-  +\frac{4R^2}{r^3}\cos\theta
-  +\frac{2R^3}{r^4}P_2(\cos\theta)
-  \right]},
-\]
-\[
-  \boxed{
-  E_\theta=2\varphi_0\sin\theta\left(
-  \frac{R^2}{r^3}+\frac{R^3}{r^4}\cos\theta
-  \right)},
-  \qquad E_\phi=0 .
-\]
-因此
-\[
-  \boxed{\mathbf E=E_r\hat{\mathbf r}+E_\theta\hat{\boldsymbol\theta}} .
-\]
-\end{solution}
-\end{question}
-
-\begin{question}
-界面附近无限长线电流的磁场与磁化电流
-\begin{solution}
-记真空磁导率为 $\mu_0$，并定义磁化强度
-\[
-  \mathbf M=\left(\frac{\mu}{\mu_0}-1\right)\mathbf H
-\]
-（仅在磁介质中非零）。磁化电流为
-\[
-  \mathbf J_M=\nabla\times\mathbf M,
-  \qquad
-  \mathbf K_M=\mathbf M\times\hat{\mathbf n}.
-\]
-
+均匀、各向同性、无色散线性介质满足 $\mathbf{D}=\varepsilon\mathbf{E}$、$\mathbf{B}=\mu\mathbf{H}$。这里 $\mathbf{E},\mathbf{D},\mathbf{B},\mathbf{H}$ 分别为电场、电位移、磁感应强度、磁场强度；绝对介电常数 $\varepsilon>0$、磁导率 $\mu>0$ 均为常数。自由电荷密度 $\rho_f$ 和自由电流密度 $\mathbf{J}_f$ 的单位分别为 $\mathrm{C\,m^{-3}}$ 和 $\mathrm{A\,m^{-2}}$。
 \begin{enumerate}
-  \item 界面为 $x=0$，磁介质在 $x<0$，真空在 $x>0$。
+\item 写出麦克斯韦方程。
+\item 推导自由电荷守恒的局域形式。
+\item 对固定体积 $V$ 推导积分形式；以 $\partial V$ 表示边界，面元沿外法向。
 \end{enumerate}
 
-线电流位于界面上并沿 $z$ 轴。设两侧
-\[
-  \mathbf H_-=H_-\hat{\boldsymbol\phi},
-  \qquad
-  \mathbf H_+=H_+\hat{\boldsymbol\phi}.
-\]
-取以 $z$ 轴为中心、半径为 $\rho$ 的圆形 Amp\`ere 回路，左右两个半圆分别位于两种介质中，则
-\[
-  \pi\rho(H_-+H_+)=I.
-\]
-在界面上，$\mathbf B$ 的法向分量连续。由于该处 $\hat{\boldsymbol\phi}$ 垂直于界面，
-\[
-  \mu H_-=\mu_0H_+.
-\]
-联立得到
-\[
-  H_-=\frac{\mu_0I}{\pi\rho(\mu+\mu_0)},
-  \qquad
-  H_+=\frac{\mu I}{\pi\rho(\mu+\mu_0)}.
-\]
-故两侧磁感应强度恰好相同：
-\[
-  \boxed{
-  \mathbf B=\frac{\mu\mu_0I}{\pi(\mu+\mu_0)\rho}
-  \hat{\boldsymbol\phi}}.
-\]
-介质中的磁化强度为
-\[
-  \mathbf M=\frac{(\mu-\mu_0)I}{\pi(\mu+\mu_0)\rho}
-  \hat{\boldsymbol\phi},
-  \qquad x<0.
-\]
-除 $z$ 轴奇点外，$\nabla\times\mathbf M=0$；平面界面上 $\mathbf M\parallel\hat{\mathbf n}$，故 $\mathbf K_M=0$。奇点处等效为沿 $z$ 轴的束缚线电流
-\[
-  \boxed{I_M=\frac{\mu-\mu_0}{\mu+\mu_0}I},
-\]
-方向在 $\mu>\mu_0$ 时与自由电流相同。
-
+\begin{solution}
 \begin{enumerate}
-  \item 界面为 $z=0$，磁介质在 $z<0$，真空在 $z>0$。
+\item 麦克斯韦方程为
+\[
+ \boxed{\begin{aligned}
+ \nabla\cdot\mathbf{D}&=\rho_f,&\nabla\times\mathbf{H}&=\mathbf{J}_f+\partial_t\mathbf{D},\\
+ \nabla\cdot\mathbf{B}&=0,&\nabla\times\mathbf{E}&=-\partial_t\mathbf{B}.
+ \end{aligned}}
+\]
+\item 对安培--麦克斯韦方程取散度，得到
+\[
+ 0=\nabla\cdot\mathbf{J}_f+\partial_t(\nabla\cdot\mathbf{D})
+ =\nabla\cdot\mathbf{J}_f+\partial_t\rho_f.
+\]
+因此 $\partial_t\rho_f+\nabla\cdot\mathbf{J}_f=0$。
+\item 对固定体积积分，时间微分与空间积分交换；散度定理给出
+\[
+ \frac{\dd}{\dd t}\int_V\rho_f\,\dd^3r
+ =-\int_V\nabla\cdot\mathbf{J}_f\,\dd^3r
+ =-\oint_{\partial V}\mathbf{J}_f\cdot\hat{\mathbf{n}}\,\dd a.
+\]
+其中 $\mathbf{r}$ 为位置，$\hat{\mathbf{n}}$ 为边界外单位法向，$\dd a$ 为面积元。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+以球心为原点、给定轴为 $z$ 轴，球坐标为 $(r,\theta,\phi)$，$\theta$ 是极角、$\phi$ 是方位角。半径 $R>0$ 的球面由绝缘分隔的控压电极实现电势 $\varphi(R,\theta)=\varphi_0(1+\cos\theta)^2$，其中 $\varphi_0$ 为给定电压。球外为无电荷真空，$\varphi\to0$ 当 $r\to\infty$。
+\begin{enumerate}
+\item 求球外电势。
+\item 求电场的三个球坐标分量。
 \end{enumerate}
 
-圆柱对称性给出
+\begin{solution}
+\begin{enumerate}
+\item 以 $P_\ell$ 表示勒让德多项式。在球外分离变量，令每项为 $f_\ell(r)P_\ell(\cos\theta)$，其中 $f_\ell$ 为径向函数。拉普拉斯方程给出
+$(r^2f_\ell')'-\ell(\ell+1)f_\ell=0$。
+以 $f_\ell\propto r^s$ 代入得 $s=\ell$ 或 $s=-\ell-1$；无穷远衰减排除前一支。因此轴对称外域解为
 \[
-  \mathbf H=\frac{I}{2\pi\rho}\hat{\boldsymbol\phi}
+ \varphi(r,\theta)=\sum_{\ell=0}^\infty A_\ell r^{-\ell-1}P_\ell(\cos\theta).
 \]
-在两侧均成立，因此
+由 $P_0(x)=1$、$P_1(x)=x$、$P_2(x)=(3x^2-1)/2$，
 \[
-  \boxed{
-  \mathbf B=
-  \begin{cases}
-  \displaystyle \frac{\mu I}{2\pi\rho}\hat{\boldsymbol\phi},&z<0,\\[0.7em]
-  \displaystyle \frac{\mu_0 I}{2\pi\rho}\hat{\boldsymbol\phi},&z>0.
-  \end{cases}}
+ (1+\cos\theta)^2=\frac{4}{3}+2P_1(\cos\theta)+\frac{2}{3}P_2(\cos\theta).
 \]
-介质中
+逐阶匹配得 $A_0=4\varphi_0R/3$、$A_1=2\varphi_0R^2$、
+$A_2=2\varphi_0R^3/3$，其余系数为零。故
 \[
-  \mathbf M=\frac{\mu-\mu_0}{\mu_0}\frac{I}{2\pi\rho}
-  \hat{\boldsymbol\phi}.
+ \boxed{\varphi(r,\theta)=\varphi_0\left[
+ \frac{4R}{3r}+\frac{2R^2}{r^2}\cos\theta
+ +\frac{2R^3}{3r^3}P_2(\cos\theta)\right]},\qquad r\geq R.
 \]
-在 $z$ 轴上有沿 $+z$ 方向的束缚线电流
+\item 由 $\mathbf{E}=-\nabla\varphi$，
 \[
-  \boxed{I_M=\left(\frac{\mu}{\mu_0}-1\right)I},
-  \qquad z<0.
+ \boxed{E_r=\varphi_0\left[\frac{4R}{3r^2}
+ +\frac{4R^2}{r^3}\cos\theta+\frac{2R^3}{r^4}P_2(\cos\theta)\right]},
 \]
-在界面 $z=0$ 上，介质外法线为 $\hat{\mathbf n}=\hat{\mathbf z}$，故
 \[
-  \boxed{
-  \mathbf K_M=\mathbf M\times\hat{\mathbf z}
-  =\frac{\mu-\mu_0}{\mu_0}\frac{I}{2\pi\rho}
-  \hat{\boldsymbol\rho}}.
+ \boxed{E_\theta=2\varphi_0\sin\theta
+ \left(\frac{R^2}{r^3}+\frac{R^3}{r^4}\cos\theta\right),\qquad E_\phi=0}.
 \]
-当 $\mu>\mu_0$ 时，该面电流沿径向向外流动，并与轴上的束缚线电流共同满足电流连续性。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-面电荷密度为 $\sigma=kR$ 的圆盘远场多极展开
-\begin{solution}
-取圆盘位于 $z=0$ 平面，圆柱坐标中的源点记为 $(R',\phi',0)$，观察点球坐标为 $(r,\theta,\phi)$，且 $r\gg a$。电势为
-\[
-  \varphi(\mathbf r)=\frac{1}{4\pi\varepsilon_0}
-  \int\frac{\sigma(R')}{|\mathbf r-\mathbf r'|}\,\dd a'.
-\]
-采用展开
-\[
-  \frac1{|\mathbf r-\mathbf r'|}
-  =\sum_{\ell=0}^{\infty}
-  \frac{R'^\ell}{r^{\ell+1}}P_\ell(\cos\gamma).
-\]
-由于圆盘关于 $z=0$ 对称且轴对称，所有奇数阶多极矩均为零。
+无限长自由线电流 $I>0$（单位 $\mathrm{A}$）沿直角坐标系的 $z$ 轴正向流动。无其他自由电流或外加磁场，所求场远离轴线时衰减。一侧空间为磁导率 $\mu>0$ 的均匀线性介质，另一侧为真空。求下列两种配置中的磁场、介质内部束缚电流以及界面束缚面电流，并处理轴上的集中电流。
+\begin{enumerate}
+\item 界面为 $x=0$，介质占 $x<0$，自由线电流位于界面上。
+\item 界面为 $z=0$，介质占 $z<0$，自由线电流垂直穿过界面。
+\end{enumerate}
 
-总电荷为
+\begin{solution}
+以 $(\rho,\phi,z)$ 为柱坐标，$\rho=\sqrt{x^2+y^2}$，$\hat{\boldsymbol{\rho}},\hat{\boldsymbol{\phi}}$ 为径向、方位单位矢量。介质内的磁化强度 $\mathbf{M}$、束缚体电流 $\mathbf{J}_M$ 与面电流 $\mathbf{K}_M$ 满足
 \[
-  Q=\int_0^{2\pi}\dd\phi'\int_0^a kR'\,R'\dd R'
-  =\boxed{\frac{2\pi ka^3}{3}}.
+ \mathbf{M}=\left(\frac{\mu}{\mu_0}-1\right)\mathbf{H},
+ \qquad \mathbf{J}_M=\nabla\times\mathbf{M},
+ \qquad \mathbf{K}_M=\mathbf{M}\times\hat{\mathbf{n}},
 \]
-偶极矩为零：
+其中 $\hat{\mathbf{n}}$ 指向介质外。记 $\Theta$ 为介质区域的示性函数，$\delta_S$ 为界面面积上的狄拉克分布（单位 $\mathrm{m^{-1}}$）。面电流来自磁化在界面的跳变：
+$\nabla\times(\mathbf{M}\Theta)=\Theta\nabla\times\mathbf{M}+
+ (\mathbf{M}\times\hat{\mathbf{n}})\delta_S$。
+\begin{enumerate}
+\item 若界面为 $x=0$，介质占 $x<0$，线电流恰在界面上，则满足边界条件的方位场在两半空间分别为 $\mathbf{H}_\pm=H_\pm\hat{\boldsymbol{\phi}}$。
+以轴为中心的安培圆周及界面法向 $B$ 连续给出
 \[
-  \boxed{\mathbf p=0}.
+ \pi\rho(H_-+H_+)=I,\qquad \mu H_-=\mu_0H_+.
 \]
-对四极项，利用
+于是
 \[
-  \int_0^{2\pi}P_2(\cos\gamma)\,\dd\phi'
-  =2\pi P_2(0)P_2(\cos\theta)
-  =-\pi P_2(\cos\theta),
+ H_-=\frac{\mu_0I}{\pi\rho(\mu+\mu_0)},\quad
+ H_+=\frac{\mu I}{\pi\rho(\mu+\mu_0)},\qquad
+ \boxed{\mathbf{B}=\frac{\mu\mu_0I}{\pi(\mu+\mu_0)\rho}\hat{\boldsymbol{\phi}}}.
 \]
-得到
+介质内 $\mathbf{M}=C\hat{\boldsymbol{\phi}}/\rho$，其中
+$C=(\mu-\mu_0)I/[\pi(\mu+\mu_0)]$。离轴处其旋度为零；平面界面上 $\mathbf{M}$ 垂直于界面，故除轴上奇点外 $\mathbf{K}_M=0$。
+环量只有介质半圆贡献，集中在轴上的束缚线电流为
 \[
-  \int \sigma R'^2P_2(\cos\gamma)\,\dd a'
-  =-\pi P_2(\cos\theta)
-  \int_0^a kR'^4\dd R'
-  =-\frac{\pi ka^5}{5}P_2(\cos\theta).
+ \boxed{I_M=\pi C=\frac{\mu-\mu_0}{\mu+\mu_0}I}.
 \]
-因此精确到电四极矩，远场电势为
+
+\item 若界面为 $z=0$，介质占 $z<0$，线电流垂直穿过界面，则轴对称性及安培环路给出
 \[
-  \boxed{
-  \varphi(r,\theta)=\frac{1}{4\pi\varepsilon_0}
-  \left[
-  \frac{2\pi ka^3}{3r}
-  -\frac{\pi ka^5}{5r^3}P_2(\cos\theta)
-  \right]
-  +O\!\left(\frac{a^7}{r^5}\right)}.
+ \mathbf{H}=\frac{I}{2\pi\rho}\hat{\boldsymbol{\phi}},\qquad
+ \boxed{\mathbf{B}=\begin{cases}
+ \dfrac{\mu I}{2\pi\rho}\hat{\boldsymbol{\phi}},&z<0,\\[0.4em]
+ \dfrac{\mu_0I}{2\pi\rho}\hat{\boldsymbol{\phi}},&z>0.
+ \end{cases}}
 \]
-也可写为
+切向 $H$ 在界面连续。离轴且离界面处 $\mathbf{J}_M=0$；在 $z<0$ 轴上的束缚线电流为
 \[
-  \boxed{
-  \varphi(r,\theta)=
-  \frac{ka^3}{6\varepsilon_0r}
-  -\frac{ka^5}{40\varepsilon_0r^3}
-  (3\cos^2\theta-1)
-  +O\!\left(\frac{a^7}{r^5}\right)}.
+ I_M=\left(\frac{\mu}{\mu_0}-1\right)I,
+ \qquad \mathbf{J}_{M,\mathrm{line}}=I_M\delta(x)\delta(y)\mathbf{1}_{z<0}\hat{\mathbf{z}}.
 \]
+这里 $\delta(x)$ 是一维狄拉克分布，满足 $\int f(x)\delta(x)\dd x=f(0)$；$\mathbf{1}_{z<0}$ 为该半空间示性函数。
+介质外法向为 $\hat{\mathbf{z}}$，界面束缚面电流为
+\[
+ \boxed{\mathbf{K}_M=\frac{I_M}{2\pi\rho}\hat{\boldsymbol{\rho}}}.
+\]
+当 $I_M>0$ 时，它将沿轴流到界面的束缚电流径向导出：任意界面圆周的流出量
+$2\pi\rho K_{M\rho}=I_M$，与轴向流入量一致。$I_M<0$ 时两者方向同时反转。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-磁介质平面上方磁偶极子的镜像法、磁场与受力
-\begin{solution}
-上半空间 $z>0$ 为真空，磁导率 $\mu_1=\mu_0$；下半空间 $z<0$ 的磁导率为 $\mu_2=\mu$。真实磁偶极子位于
-\[
-  \mathbf r_0=d\hat{\mathbf z},
-  \qquad
-  \mathbf m=m(\sin\theta\,\hat{\mathbf x}+\cos\theta\,\hat{\mathbf z}).
-\]
-在真空区域中，介质的作用可用位于镜像点 $-d\hat{\mathbf z}$ 的镜像磁偶极子表示。令
-\[
-  \alpha=\frac{\mu_0-\mu}{\mu_0+\mu}.
-\]
-平行和垂直于界面的分量分别为
-\[
-  \boxed{
-  \mathbf m'_{\parallel}=\alpha\mathbf m_{\parallel}},
-  \qquad
-  \boxed{
-  \mathbf m'_{\perp}=-\alpha\mathbf m_{\perp}}.
-\]
-即
-\[
-  \boxed{
-  \mathbf m'=\alpha m\sin\theta\,\hat{\mathbf x}
-  -\alpha m\cos\theta\,\hat{\mathbf z}}.
-\]
-因此 $z>0$ 区域的磁标势为
-\[
-  \boxed{
-  \Phi_m(\mathbf r)=\frac{1}{4\pi}
-  \left[
-  \frac{\mathbf m\cdot(\mathbf r-d\hat{\mathbf z})}
-  {|\mathbf r-d\hat{\mathbf z}|^3}
-  +
-  \frac{\mathbf m'\cdot(\mathbf r+d\hat{\mathbf z})}
-  {|\mathbf r+d\hat{\mathbf z}|^3}
-  \right]},
-\]
-并有
-\[
-  \boxed{\mathbf B=-\mu_0\nabla\Phi_m},
-  \qquad z>0,\ \mathbf r\ne d\hat{\mathbf z}.
-\]
+真空中半径为 $a>0$ 的薄圆盘位于 $z=0$，以盘心为原点，面电荷密度为 $\sigma(R)=kR$，其中 $R$ 是盘面内距圆心的径向距离，$k$ 为常数，单位为 $\mathrm{C\,m^{-3}}$；无其他电荷，电势在无穷远取零。以 $(r,\theta,\phi)$ 为球坐标，$\theta$ 从 $+z$ 轴量起。
+\begin{enumerate}
+\item 求总电荷 $Q$。
+\item 求电偶极矩 $\mathbf{p}=\int\mathbf{r}'\sigma\dd a'$，其中 $\mathbf{r}'$ 为源点位置，$\dd a'$ 为盘面面积元。
+\item 求 $r\gg a$ 处精确到四极阶的电势。
+\end{enumerate}
 
-在真实偶极子位置，镜像偶极子产生的磁场为
+\begin{solution}
+\begin{enumerate}
+\item 以 $(R',\phi',0)$ 表示源点，$\dd a'=R'\dd R'\dd\phi'$，因此
 \[
-  \mathbf B_{\rm im}
-  =\frac{\mu_0}{4\pi(2d)^3}
-  \left[3(\mathbf m'\cdot\hat{\mathbf z})\hat{\mathbf z}-\mathbf m'\right].
+ Q=\int_0^{2\pi}\int_0^a kR'^2\dd R'\dd\phi'
+ =\frac{2\pi ka^3}{3}.
 \]
-代入 $\mathbf m'$ 得
+\item 源关于原点反演对称，而偶极积分中的 $\mathbf{r}'$ 反号，故 $\mathbf{p}=0$。
+\item 令 $\gamma$ 为 $\mathbf{r}$ 与 $\mathbf{r}'$ 的夹角。对 $R'/r<1$，二项式展开给出
 \[
-  \boxed{
-  \mathbf B_{\rm im}
-  =-\frac{\mu_0\alpha m}{32\pi d^3}
-  \left(\sin\theta\,\hat{\mathbf x}
-  +2\cos\theta\,\hat{\mathbf z}
-  \right)}.
+ \frac{1}{|\mathbf{r}-\mathbf{r}'|}
+ =\frac{1}{r}+\frac{R'\cos\gamma}{r^2}
+ +\frac{R'^2}{r^3}P_2(\cos\gamma)+\cdots,
+ \qquad P_2(u)=\frac{3u^2-1}{2}.
 \]
-由感应介质产生的相互作用能为
+这里 $\cos\gamma=\sin\theta\cos(\phi-\phi')$。方位积分利用
+$\int_0^{2\pi}\cos^2(\phi-\phi')\dd\phi'=\pi$，得到
 \[
-  U=-\frac12\mathbf m\cdot\mathbf B_{\rm im}
-  =\boxed{
-  \frac{\mu_0\alpha m^2}{64\pi d^3}
-  (1+\cos^2\theta)}.
+ \int_0^{2\pi}P_2(\cos\gamma)\dd\phi'
+ =\frac{3\pi\sin^2\theta-2\pi}{2}=-\pi P_2(\cos\theta).
 \]
-故磁偶极子所受合力仅有 $z$ 分量：
+所以四极积分为
 \[
-  \boxed{
-  \mathbf F=-\frac{\partial U}{\partial d}\hat{\mathbf z}
-  =\frac{3\mu_0\alpha m^2}{64\pi d^4}
-  (1+\cos^2\theta)\hat{\mathbf z}}.
+ \int\sigma R'^2P_2(\cos\gamma)\dd a'
+ =-\pi kP_2(\cos\theta)\int_0^aR'^4\dd R'
+ =-\frac{\pi ka^5}{5}P_2(\cos\theta).
 \]
-其力矩为
+代入库仑势积分，奇阶项由反演对称性全部消失，故
 \[
-  \boxed{
-  \boldsymbol\tau=\mathbf m\times\mathbf B_{\rm im}
-  =\frac{\mu_0\alpha m^2}{32\pi d^3}
-  \sin\theta\cos\theta\,\hat{\mathbf y}}.
+ \varphi(r,\theta)=\frac{1}{4\pi\epsilon_0}
+ \left[\frac{2\pi ka^3}{3r}-\frac{\pi ka^5}{5r^3}P_2(\cos\theta)\right]
+ +O\!\left(\frac{|k|a^7}{\epsilon_0r^5}\right).
 \]
-当 $\mu>\mu_0$ 时，$\alpha<0$，磁偶极子被吸向介质表面；当 $\mu<\mu_0$ 时，$\alpha>0$，受力方向远离表面。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-两导体系统的静电互易定理（加分）
+真空占 $z>0$，均匀线性各向同性介质占 $z<0$，磁导率为 $\mu>0$。固定磁偶极子位于 $d\hat{\mathbf{z}}$，其中 $d>0$，磁矩为
+$\mathbf{m}=m(\sin\theta\hat{\mathbf{x}}+\cos\theta\hat{\mathbf{z}})$，$m>0$、$0\le\theta\le\pi$。除固定偶极源外无自由电流，无外加磁场，远处磁场衰减。
+磁矩的单位为 $\mathrm{A\,m^2}$，界面无外加自由面电流。
+\begin{enumerate}
+\item 用镜像法求两侧磁场。
+\item 求介质对固定磁偶极子的力。
+\end{enumerate}
+
 \begin{solution}
-设两组静电状态分别为
+\begin{enumerate}
+\item 在源外无自由电流区域定义磁标势 $\Phi_m$（单位 $\mathrm{A}$），使 $\mathbf{H}=-\nabla\Phi_m$。界面条件为切向 $\mathbf{H}$ 和法向 $\mathbf{B}$ 连续。记 $\mathbf{m}_\parallel=m\sin\theta\hat{\mathbf{x}}$、$\mathbf{m}_\perp=m\cos\theta\hat{\mathbf{z}}$ 为磁矩的界面切向、法向分量。
+令
 \[
-  (\varphi,\rho),
-  \qquad
-  (\varphi',\rho').
+ \alpha=\frac{\mu_0-\mu}{\mu_0+\mu}.
 \]
-在两导体外部的真空区域 $V$ 中，两组电势都满足 Laplace 方程：
+在上半空间用镜像点 $-d\hat{\mathbf{z}}$ 的 $\mathbf{m}'$，下半空间用原位置的等效 $\mathbf{m}''$。对平行分量，边界条件给出
+$m_\parallel+m'_\parallel=m''_\parallel$、
+$\mu_0(m_\parallel-m'_\parallel)=\mu m''_\parallel$；对法向分量则为
+$m_\perp-m'_\perp=m''_\perp$、
+$\mu_0(m_\perp+m'_\perp)=\mu m''_\perp$。解得
 \[
-  \nabla^2\varphi=0,
-  \qquad
-  \nabla^2\varphi'=0.
+ \boxed{\mathbf{m}'=\alpha\mathbf{m}_\parallel-\alpha\mathbf{m}_\perp,
+ \qquad \mathbf{m}''=\frac{2\mu_0}{\mu_0+\mu}\mathbf{m}}.
 \]
-对 $\varphi$ 与 $\varphi'$ 使用 Green 第二恒等式：
+因此两侧磁标势为
 \[
-  \int_V(\varphi\nabla^2\varphi'-\varphi'\nabla^2\varphi)\,\dd\tau
-  =\oint_{\partial V}
-  \left(\varphi\frac{\partial\varphi'}{\partial n}
-  -\varphi'\frac{\partial\varphi}{\partial n}\right)\dd a.
+ \Phi_m^{(1)}=\frac{1}{4\pi}\left[
+ \frac{\mathbf{m}\cdot(\mathbf{r}-d\hat{\mathbf{z}})}{|\mathbf{r}-d\hat{\mathbf{z}}|^3}
+ +\frac{\mathbf{m}'\cdot(\mathbf{r}+d\hat{\mathbf{z}})}{|\mathbf{r}+d\hat{\mathbf{z}}|^3}\right],
 \]
-左端为零。无穷远处的积分也为零，因此只剩导体 $A,B$ 的表面。由于导体表面为等势面，
 \[
-  \varphi|_{S_A}=\varphi_A,
-  \quad
-  \varphi|_{S_B}=\varphi_B,
+ \Phi_m^{(2)}=\frac{1}{4\pi}
+ \frac{\mathbf{m}''\cdot(\mathbf{r}-d\hat{\mathbf{z}})}{|\mathbf{r}-d\hat{\mathbf{z}}|^3}.
 \]
-以及相应的带撇量。对外部区域而言，边界法线指向导体内部，并有
+以 $\mathbf{r}$ 为场点位置，定义 $\mathbf{R}_\pm=\mathbf{r}\mp d\hat{\mathbf{z}}$。对任意 $\mathbf{R}\ne0$，记 $R=|\mathbf{R}|$、$\hat{\mathbf{R}}=\mathbf{R}/R$，并定义
 \[
-  q_i=\varepsilon_0\oint_{S_i}\frac{\partial\varphi}{\partial n}\,\dd a,
-  \qquad
-  q_i'=\varepsilon_0\oint_{S_i}\frac{\partial\varphi'}{\partial n}\,\dd a.
+\mathcal{D}(\mathbf{m},\mathbf{R})=\frac{3(\mathbf{m}\cdot\hat{\mathbf{R}})\hat{\mathbf{R}}-\mathbf{m}}{4\pi R^3}.
 \]
-于是 Green 恒等式给出
+这是由 $-\nabla[(\mathbf{m}\cdot\mathbf{R})/(4\pi R^3)]$ 逐项求导得到的，故
 \[
-  \varphi_Aq_A'+\varphi_Bq_B'
-  -\varphi_A'q_A-\varphi_B'q_B=0.
+\mathbf{B}_1=\mu_0[\mathcal{D}(\mathbf{m},\mathbf{R}_+)+\mathcal{D}(\mathbf{m}',\mathbf{R}_-)],
+\qquad \mathbf{B}_2=\mu\mathcal{D}(\mathbf{m}'',\mathbf{R}_+).
 \]
-整理得
+\item 真实偶极子处排除自场，只取镜像产生的场：
 \[
-  \boxed{
-  q_A\varphi_A'+q_B\varphi_B'
-  =q_A'\varphi_A+q_B'\varphi_B}.
+ \boxed{\mathbf{B}_{\mathrm{im}}=-\frac{\mu_0\alpha m}{32\pi d^3}
+ (\sin\theta\hat{\mathbf{x}}+2\cos\theta\hat{\mathbf{z}})}.
 \]
-这就是两导体系统的静电互易定理。
+线性介质的感应相互作用能为 $U=-\tfrac{1}{2}\mathbf{m}\cdot\mathbf{B}_{\mathrm{im}}$。因子 $1/2$ 可由逐步建立磁矩得到：磁矩乘以 $\lambda$ 时感应场也乘以 $\lambda$，积分
+$-\int_0^1\lambda\,\mathbf{m}\cdot\mathbf{B}_{\mathrm{im}}\dd\lambda$
+即得。于是
+\[
+ U=\frac{\mu_0\alpha m^2}{64\pi d^3}(1+\cos^2\theta),\qquad
+ \boxed{\mathbf{F}=-\partial_dU\,\hat{\mathbf{z}}
+ =\frac{3\mu_0\alpha m^2}{64\pi d^4}(1+\cos^2\theta)\hat{\mathbf{z}}}.
+\]
+平移对称性使平行界面的合力为零。$\mu>\mu_0$ 时 $\alpha<0$，受力指向介质；$\mu<\mu_0$ 时相反，$\mu=\mu_0$ 时感应场与力均消失。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{27\baselineskip}\fi
+\begin{question}
+真空中两个有限大小、彼此不相交且几何形状固定的导体 $A,B$，在两组静电状态中的总电荷与电势分别为 $(q_i,\varphi_i)$ 和 $(q_i',\varphi_i')$，$i\in\{A,B\}$。电势均以无穷远为零，两组状态的导体外均无其他电荷。以 $q_i=\sum_{j=A,B}C_{ij}\varphi_j$ 定义电容系数 $C_{ij}$（单位 $\mathrm{F}$）。
+\begin{enumerate}
+\item 用格林第二恒等式证明互易关系
+\[
+ q_A\varphi_A'+q_B\varphi_B'=q_A'\varphi_A+q_B'\varphi_B.
+\]
+\item 由互易关系证明 $C_{AB}=C_{BA}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 导体外真空区域 $V$ 中两势满足拉普拉斯方程，$S_i$ 为导体 $i$ 的表面，$\partial V$ 包含两导体表面及无穷远球面。以 $\partial_n$ 表示沿 $V$ 外法向的导数，格林第二恒等式给出
+\[
+ 0=\int_V(\varphi\nabla^2\varphi'-\varphi'\nabla^2\varphi)\dd^3r
+ =\oint_{\partial V}(\varphi\partial_n\varphi'-\varphi'\partial_n\varphi)\dd a.
+\]
+其中 $\dd a$ 为边界面积元。无穷远面项因 $\varphi=O(r^{-1})$、$\partial_n\varphi=O(r^{-2})$ 而消失。
+对外域 $V$，导体表面的外法向指向金属内部，故由高斯定律
+\[
+ \int_{S_i}\partial_n\varphi\,\dd a=\frac{q_i}{\epsilon_0},\qquad
+ \int_{S_i}\partial_n\varphi'\,\dd a=\frac{q_i'}{\epsilon_0}.
+\]
+导体表面等势，提出 $\varphi_i,\varphi_i'$ 后即得
+\[
+ q_A\varphi_A'+q_B\varphi_B'=q_A'\varphi_A+q_B'\varphi_B.
+\]
+\item 选第一状态为 $(\varphi_A,\varphi_B)=(V_0,0)$，第二状态为 $(0,V_0)$，其中给定电压 $V_0\ne0$。互易式给出
+$C_{BA}V_0^2=C_{AB}V_0^2$，除以非零的 $V_0^2$ 即有 $C_{AB}=C_{BA}$。
+\end{enumerate}
 \end{solution}
 \end{question}

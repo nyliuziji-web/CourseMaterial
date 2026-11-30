@@ -1,0 +1,247 @@
+\heading{第8次作业}
+
+\begin{question}
+令 $\mathbf{r}\in\mathbb{R}^3$ 为位置，$r=|\mathbf{r}|$，$(\theta,\varphi)$、$(\theta_k,\varphi_k)$ 分别为位置和波矢方向的极角、方位角，$\ell$ 为非负整数，$m=-\ell,\ldots,\ell$。取实波矢 $\mathbf{k}$，$k=|\mathbf{k}|>0$，其量纲为长度的倒数，$Y_{\ell m}$ 为正交归一球谐函数，$j_\ell$ 为第一类球 Bessel 函数。证明
+\begin{equation*}
+\frac{1}{(2\pi)^{3/2}}\ee^{\ii\mathbf{k}\cdot\mathbf{r}}
+=\sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell}
+\frac{\ii^\ell}{k}Y_{\ell m}^{*}(\theta_k,\varphi_k)
+U_{k\ell m}(r,\theta,\varphi),
+\end{equation*}
+其中
+\[
+U_{k\ell m}(r,\theta,\varphi)
+=k\sqrt{\frac{2}{\pi}}\,j_\ell(kr)Y_{\ell m}(\theta,\varphi).
+\]
+
+\begin{solution}
+令 $z=kr$、$t=\widehat{\mathbf{k}}\cdot\widehat{\mathbf{r}}=\cos\gamma$。Legendre 正交展开为
+\[
+\ee^{\ii zt}=\sum_{\ell\ge0}a_\ell(z)P_\ell(t),\qquad
+ a_\ell(z)=\frac{2\ell+1}{2}I_\ell(z),\qquad
+ I_\ell(z)=\int_{-1}^1\ee^{\ii zt}P_\ell(t)\dd t.
+\]
+将 Legendre 方程 $[(1-t^2)P_\ell']'+\ell(\ell+1)P_\ell=0$ 乘以 $\ee^{\ii zt}$ 并分部积分两次，端点的 $(1-t^2)$ 因子使边界项消失，得到
+\[
+z^2I_\ell''+2zI_\ell'+[z^2-\ell(\ell+1)]I_\ell=0.
+\]
+又由 Rodrigues 公式分部积分 $\ell$ 次，
+\[
+I_\ell(z)=\frac{(\ii z)^\ell}{2^\ell\ell!}
+\int_{-1}^1\ee^{\ii zt}(1-t^2)^\ell\dd t
+=\frac{2\ii^\ell z^\ell}{(2\ell+1)!!}+O(z^{\ell+2}).
+\]
+该方程的正则解及其原点首项确定 $I_\ell(z)=2\ii^\ell j_\ell(z)$，故
+$a_\ell=(2\ell+1)\ii^\ell j_\ell$。
+
+为求角向系数，令
+$K_\ell(\widehat{\mathbf{r}},\widehat{\mathbf{k}})=\sum_mY_{\ell m}(\widehat{\mathbf{r}})Y_{\ell m}^*(\widehat{\mathbf{k}})$。
+球谐函数在同时转动两方向时按幺正矩阵变换，故 $K_\ell$ 不变。
+将 $\widehat{\mathbf{k}}$ 转至北极后只有 $m=0$ 留下，由
+$Y_{\ell0}=\sqrt{(2\ell+1)/(4\pi)}P_\ell$ 得
+\[
+P_\ell(\cos\gamma)=\frac{4\pi}{2\ell+1}
+\sum_mY_{\ell m}(\widehat{\mathbf{r}})Y_{\ell m}^*(\widehat{\mathbf{k}}).
+\]
+代回展开式，并用 $4\pi/(2\pi)^{3/2}=\sqrt{2/\pi}$，
+\[
+\frac{\ee^{\ii\mathbf{k}\cdot\mathbf{r}}}{(2\pi)^{3/2}}
+=\sqrt{\frac{2}{\pi}}\sum_{\ell m}\ii^\ell j_\ell(kr)
+Y_{\ell m}^*(\widehat{\mathbf{k}})Y_{\ell m}(\widehat{\mathbf{r}})
+=\sum_{\ell m}\frac{\ii^\ell}{k}Y_{\ell m}^*(\widehat{\mathbf{k}})U_{k\ell m}.
+\]
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设质量为 $M>0$ 的粒子在 $D$ 维空间中受到球对称方势阱
+\[
+V(r)=\begin{cases}0,&r<a,\\V_0>0,&r\ge a,\end{cases}\qquad r=|\mathbf{r}|,\quad a>0.
+\]
+对以下三种维数分别求束缚态波函数、归一化条件和束缚态存在条件，并在 $V_0\to\infty$ 时给出基态能量；原点取正则解，特别是二维零角动量通道排除对数奇异项。
+\begin{enumerate}
+\item 整数维数 $D\ge3$，同时讨论 $E=V_0$ 的阈值态能否归一化；
+\item $D=2$；
+\item $D=1$，此时阱内区域为 $|x|<a$，另求束缚态总数。
+\end{enumerate}
+\begin{solution}
+先求严格低于势垒的束缚态 $0<E<V_0$，阈值 $E=V_0$ 另行判断。设
+\[
+E_a=\frac{\hbar^2}{2Ma^2},\quad
+ g=\sqrt{V_0/E_a},\quad
+ u=\sqrt{E/E_a},\quad
+ v=\sqrt{(V_0-E)/E_a},\qquad u^2+v^2=g^2.
+\]
+以下 $J_\nu(z)$ 为 $z^2f''+zf'+(z^2-\nu^2)f=0$ 在零点正则、首项为 $(z/2)^\nu/\Gamma(\nu+1)$ 的解；
+$K_\nu(z)$ 为 $z^2f''+zf'-(z^2+\nu^2)f=0$ 在正无穷按 $\sqrt{\pi/(2z)}\ee^{-z}$ 衰减的解，$z>0$。
+阱内波数为 $u/a$，阱外衰减常数为 $v/a$。下文以 $j_{\nu,n}$ 表示 $J_\nu$ 的第 $n$ 个正零点。
+\begin{enumerate}
+\item $D\ge3$。以 $Y_{\ell\alpha}$ 表示角向正交归一的超球谐函数，
+$\ell=0,1,\ldots$，$\alpha$ 区分同一 $\ell$ 的简并态。
+它是 $D$ 维 $\ell$ 次齐次调和多项式除以 $r^\ell$ 得到的球面函数。
+由
+\[
+ \nabla^2(r^\ell Y)=r^{\ell-2}
+ [\ell(\ell+D-2)Y+\Delta_{S^{D-1}}Y]=0,
+\]
+得 $\Delta_{S^{D-1}}Y_{\ell\alpha}=-\ell(\ell+D-2)Y_{\ell\alpha}$。
+取 $\psi=R_\ell(r)Y_{\ell\alpha}(\Omega)$，径向方程为
+\[
+ R_\ell''+\frac{D-1}{r}R_\ell'
+ +\left[\frac{2M(E-V)}{\hbar^2}-\frac{\ell(\ell+D-2)}{r^2}\right]R_\ell=0.
+\]
+令 $s=(D-2)/2,\ \nu=\ell+s,\ R_\ell=r^{-s}F_\ell$，便有
+\[
+F_\ell''+\frac{1}{r}F_\ell'
++\left[\frac{2M(E-V)}{\hbar^2}-\frac{\nu^2}{r^2}\right]F_\ell=0.
+\]
+取原点正则、无穷远衰减的解，得到
+\begin{equation*}
+ \psi_{\ell\alpha}(r,\Omega)=C_{\ell\alpha}r^{-s}Y_{\ell\alpha}(\Omega)
+ \begin{cases}
+ J_\nu(ur/a),&r<a,\\[2pt]
+ \displaystyle\frac{J_\nu(u)}{K_\nu(v)}K_\nu(vr/a),&r\ge a.
+ \end{cases}
+\end{equation*}
+取 $\int|Y_{\ell\alpha}|^2\dd\Omega=1$，$C_{\ell\alpha}>0$ 的归一化常数满足
+\[
+C_{\ell\alpha}^{-2}=a^2\left[
+\int_0^1 tJ_\nu(ut)^2\,\dd t+
+\frac{J_\nu(u)^2}{K_\nu(v)^2}\int_1^\infty tK_\nu(vt)^2\,\dd t\right].
+\]
+径向测度由 $r^{D-1}|r^{-s}|^2\dd r=r\dd r$ 得到。$r=a$ 处函数及一阶导数连续，消去振幅后得到束缚态方程
+\begin{equation*}
+ u\frac{J_\nu'(u)}{J_\nu(u)}
+ =v\frac{K_\nu'(v)}{K_\nu(v)},\qquad
+ u^2+v^2=g^2,\quad u,v>0.
+\end{equation*}
+对每个 $\ell$，方程的全部根给出相应束缚能 $E=E_a u^2$。基态在 $\ell=0$ 通道。束缚态刚从连续谱出现时 $v\downarrow0$；由于 $\nu>0$，
+\[
+\lim_{v\downarrow0}vK_\nu'(v)/K_\nu(v)=-\nu,
+\quad uJ_\nu'(u)+\nu J_\nu(u)=uJ_{\nu-1}(u),
+\]
+故 $\ell=0$ 通道的最低候选阈值为
+$g_c=j_{(D-4)/2,1}$。还需验证该阈值两侧是否存在根。
+令 $\lambda=u^2$，在 $0<u<j_{\nu,1}$ 的第一分支上记
+\[
+ L_{\mathrm{in}}(\lambda)=\frac{uJ_\nu'(u)}{J_\nu(u)},\qquad
+ L_{\mathrm{out}}(\lambda)=\frac{vK_\nu'(v)}{K_\nu(v)}.
+\]
+对无量纲径向方程关于 $\lambda$ 求导，将原方程乘以导数解、导数方程乘以原解后相减并积分，得到
+\[
+\begin{aligned}
+ \frac{\dd L_{\mathrm{in}}}{\dd\lambda}
+ &=-\frac{\int_0^1tJ_\nu(ut)^2\dd t}{J_\nu(u)^2}<0,\\
+ \frac{\dd L_{\mathrm{out}}}{\dd\lambda}
+ &=\frac{\int_1^\infty tK_\nu(vt)^2\dd t}{K_\nu(v)^2}>0.
+\end{aligned}
+\]
+因此匹配差 $L_{\mathrm{in}}-L_{\mathrm{out}}$ 严格减小。
+在 $u\downarrow0$ 时差为正；若 $g<j_{\nu,1}$，其另一端的值为
+$gJ_{\nu-1}(g)/J_\nu(g)$，恰在 $g$ 越过 $j_{\nu-1,1}$ 时变负。
+若 $g\ge j_{\nu,1}$，则在 $u\uparrow j_{\nu,1}$ 时差趋于 $-\infty$，也必有根。
+角动量增大只增加非负离心势，不能使最低束缚态先于 $\ell=0$ 出现，故
+\begin{equation*}
+\exists\, E<V_0\quad\Longleftrightarrow\quad
+ V_0>E_a j_{(D-4)/2,1}^{\,2}.
+\end{equation*}
+在阈值 $E=V_0$，阱外解为 $R_\ell\propto r^{-\ell-D+2}$，
+其范数尾部为 $\int_a^\infty r^{3-D-2\ell}\dd r$。
+因此当 $D+2\ell>4$ 且 $g$ 恰为 $J_{\nu-1}$ 的零点时，还有一个位于连续谱端点的可归一化本征态；$D+2\ell\le4$ 时端点不属于点谱。
+对这个端点态，连续的径向波函数及归一化常数可写为
+\[
+\begin{aligned}
+ R_\ell(r)&=C r^{-s}
+ \begin{cases}
+ J_\nu(gr/a),&r<a,\\
+ J_\nu(g)(a/r)^\nu,&r\ge a,
+ \end{cases}\\
+ C^{-2}&=a^2\left[\int_0^1 tJ_\nu(gt)^2\dd t+
+ \frac{J_\nu(g)^2}{2\nu-2}\right],\qquad \nu>1.
+\end{aligned}
+\]
+在 $V_0\to\infty$ 时，$r=a$ 成为 Dirichlet 边界，$J_\nu(u)=0$，于是
+\[
+ E_{n\ell}=E_a j_{\ell+(D-2)/2,n}^{\,2},\qquad
+ E_0^{(D)}=E_a j_{(D-2)/2,1}^{\,2}.
+\]
+
+\item $D=2$。取 $\psi_m=R_m(r)\ee^{\ii m\varphi}/\sqrt{2\pi}$，$m\in\mathbb{Z}$，
+$n=|m|$，由 $\nabla^2=\partial_r^2+r^{-1}\partial_r+r^{-2}\partial_\varphi^2$ 得
+\[
+R_m''+\frac{1}{r}R_m'+\left[\frac{2M(E-V)}{\hbar^2}-\frac{m^2}{r^2}\right]R_m=0.
+\]
+因此
+\begin{equation*}
+\psi_m(r,\varphi)=\frac{C_m\ee^{\ii m\varphi}}{\sqrt{2\pi}}
+\begin{cases}
+J_n(ur/a),&r<a,\\[2pt]
+\displaystyle\frac{J_n(u)}{K_n(v)}K_n(vr/a),&r\ge a,
+\end{cases}
+\end{equation*}
+其中 $C_m$ 由 $\int_0^\infty r|R_m|^2\dd r=1$ 确定。本征值满足
+\begin{equation*}
+ u\frac{J_n'(u)}{J_n(u)}=v\frac{K_n'(v)}{K_n(v)},
+ \qquad u^2+v^2=g^2.
+\end{equation*}
+对 $m=0$，利用 $J_0'=-J_1,K_0'=-K_1$，得
+\[
+\frac{uJ_1(u)}{J_0(u)}=\frac{vK_1(v)}{K_0(v)}.
+\]
+记 $\gamma_{\mathrm{E}}$ 为 Euler 常数。由 $K_0(v)\sim-\ln(v/2)-\gamma_{\mathrm{E}}$，当 $v\to0$ 时右端趋于 $0$，
+在 $0<u<\min(g,j_{0,1})$ 内，两端的差
+$uJ_1(u)/J_0(u)-vK_1(v)/K_0(v)$ 从负值变为正值或 $+\infty$，
+故由连续性至少有一根。因此任意 $g>0$ 都有基态。
+无限深阱满足 $J_n(u)=0$，故
+\[
+E_0^{(2)}=E_a j_{0,1}^{\,2}.
+\]
+
+\item $D=1$。写直线坐标为 $z$，阱内 $|z|<a$。偶宇称态在阱内为余弦、奇宇称态为正弦；阱外均指数衰减。设 $n=0,1,\ldots$ 按能量递增排列，则
+\begin{equation*}
+\psi_n(z)=C_n\begin{cases}
+\cos(u_nz/a),&|z|<a,\quad n\text{ 偶},\\
+\sin(u_nz/a),&|z|<a,\quad n\text{ 奇},\\
+\cos u_n\,\ee^{-v_n(|z|/a-1)},&|z|\ge a,\quad n\text{ 偶},\\
+\sgn(z)\sin u_n\,\ee^{-v_n(|z|/a-1)},&|z|\ge a,\quad n\text{ 奇}.
+\end{cases}
+\end{equation*}
+偶态和奇态的范数分别为
+\[
+C_{n,\mathrm{e}}^{-2}=a\left(1+\frac{\sin2u_n}{2u_n}+\frac{\cos^2u_n}{v_n}\right),\qquad
+C_{n,\mathrm{o}}^{-2}=a\left(1-\frac{\sin2u_n}{2u_n}+\frac{\sin^2u_n}{v_n}\right).
+\]
+利用下列匹配条件，偶态有
+$\sin(2u_n)/(2u_n)=v_n/g^2$、$\cos^2u_n=u_n^2/g^2$；
+奇态则有 $-\sin(2u_n)/(2u_n)=v_n/g^2$、$\sin^2u_n=u_n^2/g^2$。
+所以两式括号内均为
+$1+v_n/g^2+u_n^2/(g^2v_n)=1+1/v_n$，即
+$C_n=[a(1+1/v_n)]^{-1/2}$。
+连续性及导数匹配给出
+\[
+ u_n\tan u_n=v_n\ (n\text{ 偶}),\qquad
+ -u_n\cot u_n=v_n\ (n\text{ 奇}),\qquad
+ u_n^2+v_n^2=g^2.
+\]
+第 $n$ 个分支上，偶、奇两式均给出
+$u_n-n\pi/2=\arctan(v_n/u_n)=\arccos(u_n/g)$，
+因此统一为严格单调的量子化方程
+\begin{equation}\label{eq:1dquant}
+ u_n+\arcsin\frac{u_n}{g}=\frac{(n+1)\pi}{2},
+ \qquad0<u_n<g,\quad v_n=\sqrt{g^2-u_n^2}.
+\end{equation}
+左端随 $u_n$ 严格增加，从 $0$ 变至 $g+\pi/2$，
+故第 $n$ 态存在的充要条件为 $g>n\pi/2$，束缚态总数
+\begin{equation*}
+ N_{\mathrm{b}}=\left\lceil\frac{2g}{\pi}\right\rceil.
+\end{equation*}
+基态对任意 $V_0>0$ 存在。
+无限深势阱的边界为 $\psi(\pm a)=0$，由式~\eqref{eq:1dquant} 得
+\[
+ E_n=E_a\left(\frac{(n+1)\pi}{2}\right)^2,
+\qquad E_0^{(1)}=\frac{\hbar^2\pi^2}{8Ma^2}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

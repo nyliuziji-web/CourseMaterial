@@ -1,0 +1,208 @@
+\heading{统计力学-mzs-模拟题2-期中}
+
+\begin{question}
+以下温度 $T>0$，$\beta=(\kB T)^{-1}$；$H$ 为微观能量，$N$ 为粒子数，$\mu$ 为每粒子化学势。
+\begin{enumerate}
+\item 已知状态数有限，极大化 $-\sum_i p_i\ln p_i$，约束 $\sum_i p_i=1$、$\sum_i p_iE_i=U$，导出正则概率。
+\item 若系统还与角速度固定为 $\Omega$ 的转动库交换 $z$ 轴角动量 $L_z$，写其概率权重；说明归一化是额外需要检查的条件。
+\item 正则配分函数 $Z(\beta,a)$ 含外参数 $a$。从概率求导推导 $\partial_aF=\langle\partial_aH\rangle$，其中 $F=-\kB T\ln Z$。
+\item 经典哈密顿量含 $b|p|^s$，$b,s>0$。在动量积分收敛且边界项为零时求该项的平均能量。
+\item 化学反应 $2A\rightleftharpoons D$ 的平衡条件是什么？在反应平衡时两个组分的化学势是否相等？
+\item 对巨正则配分函数 $\Xi=\sum_N\ee^{\beta\mu N}Z_N$，在固定 $T,V$ 下推导 $\partial_\mu\langle N\rangle$ 与数目涨落的关系。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 对 $p_i$ 变分给 $-\ln p_i-1-\alpha-\beta E_i=0$，常数 $\alpha$ 由归一化确定。于是 $p_i=\ee^{-\beta E_i}/Z$，$Z=\sum_i\ee^{-\beta E_i}$；能量约束决定 $\beta$，热平衡中 $\beta=1/(\kB T)$。
+\item 热库熵除以 $\kB$ 后的一阶变化为 $-\beta H+\beta\Omega L_z$，故权重为 $\ee^{-\beta(H-\Omega L_z)}$。即使 $H$ 本身有下界，$H-\Omega L_z$ 也可能无下界，不能省略配分函数的收敛检验。
+\item 对固定积分域、固定测度且允许交换积分与导数的 $Z$ 求导，$\partial_aZ=-\beta\int(\partial_aH)\ee^{-\beta H}\dd\Gamma$。除以 $Z$ 得结论；若边界随 $a$ 变化，还须包括积分域的边界贡献。
+\item 分部积分 $\int\partial_p[p\ee^{-\beta H}]\dd p=0$ 给 $\langle p\partial_pH\rangle=\kB T$。由 $p\partial_p(b|p|^s)=s b|p|^s$，该能量平均为 $\kB T/s$。
+\item 一次正向反应使 $\dd N_D=\dd\xi,\dd N_A=-2\dd\xi$，定温定压自由能变为 $(\mu_D-2\mu_A)\dd\xi$。内部平衡要求 $\mu_D=2\mu_A$，不是两者相等。
+\item 对每个归一化概率求导，$\partial_\mu P=\beta(N-\langle N\rangle)P$，所以 $\partial_\mu\langle N\rangle=\beta\Var(N)\ge0$。此式要求所求的是固定 $T,V$ 的库响应。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+$N\ge3$ 个可区分的一维局域经典自由度有正则坐标 $q_i\in\mathbb{R}$、动量 $p_i\in\mathbb{R}$，哈密顿量
+\[
+H=\sum_{i=1}^N\left(a|p_i|^3+\kappa|q_i|^6\right),\qquad a,\kappa>0.
+\]
+$a$ 的单位为能量除以动量三次方，$\kappa$ 的单位为能量除以长度六次方。相空间元为 $\prod_i\dd q_i\dd p_i/h$，取经典连续谱模型。
+伽马函数定义为 $\Gamma(s)=\int_0^\infty t^{s-1}\ee^{-t}\dd t$（$s>0$）。
+\begin{enumerate}
+\item 求正则配分函数和两个能量项的平均值。
+\item 求累计相空间体积 $\Phi_N(E)=\int_{H\le E}\dd\Gamma$ 及等能面态密度 $\omega_N(E)=\dd\Phi_N/\dd E$，$E>0$。
+\item 分别用 $S_G=\kB \ln\Phi_N$ 和 $S_B=\kB \ln(\epsilon_*\omega_N)$ 定义温度；$\epsilon_*>0$ 为固定参考能量。比较有限 $N$ 差别与热力学极限。
+\item 求正则总能量的归一化概率密度、方差和相对涨落。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 在正半轴换元 $t=\beta a p^3$ 或 $t=\beta\kappa q^6$，计入两个半轴，单自由度配分函数为
+\[
+z_1=C\beta^{-1/2},\qquad
+C=\frac{4\Gamma(4/3)\Gamma(7/6)}{h\,a^{1/3}\kappa^{1/6}}.
+\]
+$C$ 的单位为 $\mathrm{J^{-1/2}}$。因自由度可区分，$Z_N=C^N\beta^{-N/2}$。分别对 $a,\kappa$ 求导得到 $\langle a|p_i|^3\rangle=\kB T/3$、$\langle\kappa|q_i|^6\rangle=\kB T/6$，总内能为 $N\kB T/2$。
+\item 将所有 $p_i,q_i$ 按能量缩放，雅可比给 $\Phi_N\propto E^{N/2}$。利用
+$Z_N=\int_0^\infty\ee^{-\beta E}\omega_N(E)\dd E$ 及伽马积分固定系数，得到
+\[
+\Phi_N(E)=\frac{C^N E^{N/2}}{\Gamma(N/2+1)},\qquad
+\omega_N(E)=\frac{C^N E^{N/2-1}}{\Gamma(N/2)}.
+\]
+\item 由 $T^{-1}=\partial_ES$，
+\[
+\kB T_G=\frac{2E}{N},\qquad
+\kB T_B=\frac{E}{N/2-1}.
+\]
+参考量 $\epsilon_*$ 不影响导数。二者在有限 $N$ 不等，$T_B/T_G=N/(N-2)$；固定 $E/N$ 时差别为相对 $O(N^{-1})$。
+\item 正则能量概率为态密度乘玻尔兹曼权重再除以 $Z_N$，即
+\[
+P(E)=\frac{\beta^{N/2}}{\Gamma(N/2)}E^{N/2-1}\ee^{-\beta E},\quad E\ge0.
+\]
+令 $x=\beta E$ 后归一化为伽马积分；其一、二阶矩给 $\Var(E)=N/(2\beta^2)$，均方根相对涨落为 $\sqrt{2/N}$。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+体积 $V$ 内原子 $A$ 可结合为二聚体 $D$，反应 $2A\rightleftharpoons D$。原子质量为 $m>0$，二聚体平动质量取 $2m$；原子和二聚体的内部能分别为 $0,-\chi$，$\chi>0$。冻结其他内部激发，内部简并度分别为正整数 $g_A,g_D$。各组分均为经典理想气体。原子核总数 $N_0=N_A+2N_D\gg1$ 固定，温度 $T>0$。定义 $n_0=N_0/V$、$x=N_A/N_0$、$\lambda_j=h/\sqrt{2\pi m_j\kB T}$。
+\begin{enumerate}
+\item 从自由能导出解离平衡方程，保留简并度与质量因子。
+\item 给出 $x(T,n_0)$ 的唯一物理解，讨论弱、强解离的主项。
+\item 求压强和内能密度；在固定 $n_0$ 下求 $\dd x/\dd T$ 与热容密度。
+\item 解释反应产生的附加热容为何为正，列出平动经典近似和冻结内态近似需要同时满足的条件。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 组分 $j$ 的自由能为 $F_j=N_j\epsilon_j+N_j\kB T[\ln(n_j\lambda_j^3/g_j)-1]$，其中 $n_j=N_j/V$、$\epsilon_A=0,\epsilon_D=-\chi$。令 $\mu_j=\partial_{N_j}F_j$，由 $2\mu_A=\mu_D$ 得
+\[
+\frac{n_A^2}{n_D}=K(T),\quad
+K(T)=\frac{g_A^2}{g_D}\frac{\lambda_D^3}{\lambda_A^6}\ee^{-\chi/(\kB T)}.
+\]
+$K$ 为数密度，$\lambda_D=\lambda_A/\sqrt2$，故质量因子为 $2^{-3/2}$。
+\item 代入 $n_A=n_0x,n_D=n_0(1-x)/2$，令 $k=K/(2n_0)>0$，得到 $x^2/(1-x)=k$。左边在 $(0,1)$ 严格递增，故
+\[
+x=\frac{\sqrt{k^2+4k}-k}{2}.
+\]
+$k\ll1$ 时 $x=\sqrt k-k/2+O(k^{3/2})$；$k\gg1$ 时 $x=1-k^{-1}+O(k^{-2})$。
+\item 平动实体数密度为 $n_0(1+x)/2$，因此
+\[
+p=\frac{n_0(1+x)}{2} \kB T,\qquad
+u\equiv\frac{U}{V}=n_0\left[\frac{3}{4}(1+x)\kB T-\frac{1-x}{2}\chi\right].
+\]
+对平衡方程取对数求导，用 $K\propto T^{3/2}\ee^{-\chi/(\kB T)}$，得到
+\[
+\frac{\dd x}{\dd T}=\frac{x(1-x)}{2-x}\left(\frac{3}{2T}+\frac{\chi}{\kB T^2}\right),
+\quad
+\frac{C_V}{V}=\frac{3}{4}n_0\kB (1+x)+n_0\left(\frac{3}{4}\kB T+\frac{\chi}{2}\right)\frac{\dd x}{\dd T}.
+\]
+\item 升温使 $x$ 增加，能量既用于破坏束缚，又增加一个分子解离后新增的平动自由度，故第二项严格非负。必须有 $n_j\lambda_j^3/g_j\ll1$；其他内部能隙须远大于 $\kB T$，组分间相互作用的维里修正须小，且反应时间远短于准静态测热时间。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+$N$ 个质量 $m>0$ 的经典理想粒子在半径 $R$、高度 $L$ 的圆柱内，与温度 $T>0$、角速度 $\Omega\ge0$ 的转动热库平衡。圆柱轴为 $z$，硬壁反射，粒子非相对论且无内态。定义 $H=\sum_i|\mathbf{p}_i|^2/(2m)$、$L_z=\sum_i(x_ip_{yi}-y_ip_{xi})$，概率正比于 $\ee^{-\beta(H-\Omega L_z)}$。$\beta=(\kB T)^{-1}$，$\lambda=h/\sqrt{2\pi m\kB T}$，$s=\beta m\Omega^2R^2/2$。
+\begin{enumerate}
+\item 完成动量平方并求配分函数，给出 $\Omega=0$ 的连续极限。
+\item 求径向归一化概率密度及平均角动量。
+\item 求实验室系平均能量，并用涨落关系给出角动量响应；不可把 $-\partial_\beta\ln Z$ 误认作实验室内能。
+\item 若撤去径向硬壁，改用横向谐势 $m\omega_r^2(x^2+y^2)/2$，$\omega_r>0$，轴向仍限制在长度 $L$ 内，求配分函数存在的全部 $\Omega$ 范围及临界处的行为。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 令 $\mathbf{r}_\perp=(x,y,0)$、$r=|\mathbf{r}_\perp|$，单粒子角动量为 $\ell_z=xp_y-yp_x$。动量平移的雅可比为一，且
+\[
+\frac{|\mathbf{p}|^2}{2m}-\Omega\ell_z
+=\frac{|\mathbf{p}-m\Omega\mathbf{e}_z\mathbin\times\mathbf{r}_\perp|^2}{2m}-\frac{1}{2}m\Omega^2r^2.
+\]
+所以单粒子位置积分为 $2\pi L\int_0^R r\ee^{s r^2/R^2}\dd r=\pi R^2L(\ee^s-1)/s$，
+\[
+Z_N=\frac{1}{N!}\left[\frac{\pi R^2L}{\lambda^3}\frac{\ee^s-1}{s}\right]^N.
+\]
+$s\to0$ 时比值趋一，恢复静止圆柱气体。
+\item 径向概率 $P_r(r)=2sr\ee^{sr^2/R^2}/[R^2(\ee^s-1)]$，$0\le r\le R$。令 $w=r^2/R^2$ 后积分范围为 $[0,1]$，故
+\[
+\langle r^2\rangle=R^2 A(s),\quad A(s)=\frac{\ee^s}{\ee^s-1}-\frac{1}{s},
+\qquad \langle L_z\rangle=Nm\Omega R^2 A(s).
+\]
+$A(0)=1/2$，强转动时趋一。
+\item 条件平均动量为 $m\Omega\mathbf{e}_z\times\mathbf{r}_\perp$，热运动的三维动能为 $3\kB T/2$。因此
+\[
+\langle H\rangle=\frac{3}{2}N\kB T+\frac{1}{2}Nm\Omega^2R^2 A(s),
+\quad -\partial_\beta\ln Z_N=\langle H-\Omega L_z\rangle.
+\]
+$A'(s)=s^{-2}-\ee^s/(\ee^s-1)^2$ 是 $w$ 的方差，故
+\[
+\Var(L_z)=Nm \kB T R^2 A(s)+N m^2\Omega^2R^4 A'(s),
+\quad \partial_\Omega\langle L_z\rangle=\beta\Var(L_z).
+\]
+两项分别来自固定位置的热动量和位置涨落。
+\item 平方完成后有效横向势为 $m(\omega_r^2-\Omega^2)r^2/2$。高斯位置积分给 $z_1=2\pi L \kB T/[m\lambda^3(\omega_r^2-\Omega^2)]$，存在当且仅当 $0\le\Omega<\omega_r$。在临界点横向位置积分是无限平面面积，发散；超过临界点有效势无下界，也无归一化热平衡。有限硬壁模型没有这一发散，但仍须满足非相对论及局部非简并条件。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+三维经典理想气体在体积 $V$ 的周期盒内，与温度 $T>0$、化学势 $\mu$ 的库平衡。粒子质量 $m>0$、无内态，单粒子能量 $|\mathbf{p}|^2/(2m)$。定义 $\lambda=h/\sqrt{2\pi m\kB T}$、$\nu=\ee^{\beta\mu}V/\lambda^3$、$\beta=(\kB T)^{-1}$；取 $\nu\lambda^3/V\ll1$。总能量记为随机变量 $E$。
+伽马函数定义为 $\Gamma(s)=\int_0^\infty t^{s-1}\ee^{-t}\dd t$（$s>0$）。
+\begin{enumerate}
+\item 求 $N$ 的概率分布以及给定 $N$ 时 $E$ 的分布，包含 $N=0$ 的情形。
+\item 求联合生成函数 $G(s,t)=\langle\ee^{-sE+tN}\rangle$，明确 $s,t$ 的单位和收敛范围。
+\item 求 $\Var(E)$、$\Var(N)$、$\Cov(E,N)$。
+\item 将总能量方差分解为定数目内部能量涨落和数目改变导致的涨落。说明为何总能量方差不能直接代入固定 $N$ 的热容公式。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item $\Xi=\sum_N\nu^N/N!=\ee^\nu$，故 $P(N)=\ee^{-\nu}\nu^N/N!$。给定 $N\ge1$，各动量平方和给伽马密度
+\[
+P(E\mid N)=\frac{\beta^{3N/2}}{\Gamma(3N/2)}E^{3N/2-1}\ee^{-\beta E},\quad E\ge0.
+\]
+$N=0$ 时 $E=0$，为狄拉克点质量。
+\item $s$ 的单位为能量倒数，$t$ 无量纲。条件拉普拉斯变换为 $(1+s/\beta)^{-3N/2}$，再求泊松和，得到
+\[
+G(s,t)=\exp\left\{\nu\left[\ee^t(1+s/\beta)^{-3/2}-1\right]\right\}.
+\]
+对实参数须 $s> -\beta$，$t$ 可为任意有限实数；在 $s=-\beta$ 非空粒子的动量积分发散。
+\item 对 $\ln G$ 在 $s=t=0$ 求导，注意能量对应 $-\partial_s$，得到
+\[
+\langle E\rangle=\frac{3\nu}{2\beta},\quad
+\Var(E)=\frac{15\nu}{4\beta^2},\quad
+\Var(N)=\nu,\quad
+\Cov(E,N)=\frac{3\nu}{2\beta}.
+\]
+\item 条件均值、方差分别为 $3N/(2\beta)$、$3N/(2\beta^2)$。由全方差公式，
+\[
+\Var(E)=\underbrace{\frac{3\nu}{2\beta^2}}_{\langle\Var(E\mid N)\rangle}
++\underbrace{\frac{9\nu}{4\beta^2}}_{\Var(\langle E\mid N\rangle)}.
+\]
+固定 $N$ 的热容为 $3N\kB/2$，它只对应第一类涨落。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一摩尔纯物质在液气共存线上可逆变化。温度区间内液体摩尔体积忽略，蒸气为理想气体，摩尔气体常数为 $R_g$。液、气摩尔定压热容 $c_l>0,c_v>R_g$ 为常数，$\Delta c=c_v-c_l$。汽化摩尔潜热为 $\ell(T)=\ell_0+\Delta c(T-T_0)>0$，$T_0>0$、$\ell_0>0$；饱和压满足 $p(T_0)=p_0>0$。令蒸气摩尔分数为 $y\in[0,1]$，忽略界面能。
+\begin{enumerate}
+\item 从两相化学势相等推导克拉珀龙方程，并在题设近似下化为 $\dd\ln p/\dd T$ 的表达式。
+\item 求 $p(T)$，保留潜热的温度依赖。
+\item 以液体在 $T_0$ 的摩尔熵为零，求混合物熵。在绝热可逆过程中由 $(T_0,y_0)$ 出发，求 $y(T)$ 并给出该解适用的相区约束。
+\item 取液体在 $T_0$ 的摩尔焓为零。求混合物内能和体积，并给出沿上述绝热线从 $T_0$ 到 $T_f$ 对外做功的端点表达式。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 每摩尔化学势的微分为 $\dd\mu=-s\dd T+v\dd p$。两相共存要求其微分相等，故
+\[
+\frac{\dd p}{\dd T}=\frac{s_v-s_l}{v_v-v_l}=\frac{\ell(T)}{T(v_v-v_l)}.
+\]
+用 $v_v=R_gT/p$、$v_l\simeq0$，得 $\dd\ln p/\dd T=\ell(T)/(R_gT^2)$。近似要求蒸气足够稀薄且远离临界点。
+\item 将 $\ell(T)=\ell_0-\Delta cT_0+\Delta cT$ 分成两项积分，得到
+\[
+\ln\frac{p(T)}{p_0}
+=\frac{\ell_0-\Delta cT_0}{R_g}\left(\frac{1}{T_0}-\frac{1}{T}\right)
++\frac{\Delta c}{R_g}\ln\frac{T}{T_0}.
+\]
+\item 液体摩尔熵为 $s_l=c_l\ln(T/T_0)$，气液熵差为 $\ell/T$，故混合物的每摩尔熵
+\[
+s(T,y)=c_l\ln(T/T_0)+y\ell(T)/T.
+\]
+同一纯物质的两宏观相没有额外的理想组分混合熵。令熵等于初值 $y_0\ell_0/T_0$，得到
+\[
+y(T)=\frac{T}{\ell(T)}\left[\frac{y_0\ell_0}{T_0}-c_l\ln\frac{T}{T_0}\right].
+\]
+须同时满足 $T>0$、$\ell(T)>0$ 和 $0\le y(T)\le1$；到达端点即离开两相共存区，不能继续外推该式。
+\item 液体焓为 $h_l=c_l(T-T_0)$，混合物焓 $h=h_l+y\ell$，体积为 $v=yR_gT/p(T)$。因此
+\[
+u(T,y)=h-pv=c_l(T-T_0)+y[\ell(T)-R_gT].
+\]
+可逆绝热时 $\dd u=-p\dd v$，所以每摩尔对外功为
+\[
+W=u(T_0,y_0)-u(T_f,y_f)
+=y_0(\ell_0-R_gT_0)-c_l(T_f-T_0)-y_f[\ell(T_f)-R_gT_f],
+\]
+其中 $y_f$ 由上一问给出。
+\end{enumerate}\end{solution}\end{question}

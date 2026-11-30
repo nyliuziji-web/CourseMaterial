@@ -1,0 +1,169 @@
+\heading{量子力学-zsl-模拟题6-期末}
+
+\begin{question}
+两个全同自旋 $1/2$ 费米子在三维各向同性谐振势中运动，质量 $m>0$、角频率 $\omega>0$，$\ell=\sqrt{\hbar/(m\omega)}$。自旋无关的弱接触相互作用只按一阶矩阵元使用，$W=g\delta^3(\mathbf{r}_1-\mathbf{r}_2)$，$g>0$、$[g]=\mathrm{J\,m^3}$，且 $g/\ell^3\ll\hbar\omega$。给定
+$\phi_0=\pi^{-3/4}\ell^{-3/2}\ee^{-r^2/(2\ell^2)}$、$\phi_i=\sqrt2(r_i/\ell)\phi_0$，$i=x,y,z$。
+\begin{enumerate}
+\item 构造未扰动基态和总轨道激发量为一的完整反对称态空间，说明各自的自旋和简并度。
+\item 计算基态与该第一激发壳层的一阶能移，完整检查不同 $p$ 轨道间的非对角接触矩阵元。
+\item 比较单态、三重态的接触概率及激发能隙；判断能否在本题微扰范围内由排斥相互作用推出全局基态变为三重态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 基态空间波函数为 $\phi_0(1)\phi_0(2)$，故自旋只能是单态，未扰动能量 $3\hbar\omega$。
+第一激发壳层每个方向 $i$ 有空间对称态
+$\Phi_i^+=[\phi_0(1)\phi_i(2)+\phi_i(1)\phi_0(2)]/\sqrt2$ 配自旋单态，及空间反对称态 $\Phi_i^-$ 配三个自旋三重态。
+因此共 $3+9=12$ 态，未扰动能量 $4\hbar\omega$。
+\item 定义
+$I_0=\int|\phi_0|^4\dd^3r=1/[(2\pi)^{3/2}\ell^3]$。
+在权重 $|\phi_0|^4$ 下，各坐标方差为 $\ell^2/4$，故
+$\int|\phi_0|^2\phi_i^*\phi_j\dd^3r=I_0\delta_{ij}/2$；$i\ne j$ 时积分因奇宇称为零。
+基态能移为 $gI_0$。对称空间态在重合点为 $\sqrt2\phi_0\phi_i$，所以单态块矩阵元为 $gI_0\delta_{ij}$；反对称空间态在重合点恒零，三重态能移为零。
+故第一壳层分为 $4\hbar\omega+gI_0$（三重轨道简并）和 $4\hbar\omega$（九重）。
+\item 三重态的空间反对称性严格消除接触概率；单态的同位概率使其能量升高。
+相对于含一阶修正的基态，第一壳层单态能隙为 $\hbar\omega$，三重态能隙为 $\hbar\omega-gI_0$。
+本题要求 $gI_0\ll\hbar\omega$，后者仍为正，所以全局基态仍是双占最低轨道的单态。
+$gI_0=\hbar\omega$ 超出本题一阶近似；更高阶的三维接触模型须先指定短程正则化，不能据线性外推判定基态交叉。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个自旋 $1/2$ 与一个振动模耦合，
+\[
+ H=\hbar\omega a^\dagger a+\frac{\Delta}{2}\sigma_z+\lambda\sigma_z(a+a^\dagger),
+ \quad \omega>0,\quad\lambda,\Delta\in\mathbb{R},
+\]
+$\omega$ 为振动模角频率，$a,a^\dagger$ 为该模的湮灭、产生算符，满足 $[a,a^\dagger]=1$；$\lambda,\Delta$ 为能量，$\sigma_z\ket{\pm}=\pm\ket{\pm}$。初态为 $(\ket{+}+\ket{-}\!)\ket{0}/\sqrt2$，$\ket{0}$ 为振子真空。
+\begin{enumerate}
+\item 以条件位移精确求任意时刻的总态，保留两个分支的相对相位。
+\item 求自旋约化密度矩阵、纯度和完全恢复相干的时刻。
+\item 若在 $t=T/2$ 瞬时施加一次 $\sigma_x$，推导末态两个振子分支的分离和自旋相干模。比较短时间和 $T=2\pi/\omega$ 时有、无脉冲的效果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\eta=\lambda/(\hbar\omega)$。固定自旋 $s=\pm1$ 时
+$H_s=\hbar\omega(a^\dagger+s\eta)(a+s\eta)-\hbar\omega\eta^2+s\Delta/2$。
+位移 $D(\alpha)=\exp(\alpha a^\dagger-\alpha^*a)$ 满足 $D^\dagger aD=a+\alpha$。
+利用 $\ee^{-\ii\omega Nt}\ket{\alpha}=\ket{\alpha\ee^{-\ii\omega t}}$ 及位移乘法相位，得到
+\[
+ \ket{\psi(t)}=\frac{\ee^{\ii\eta^2(\omega t-\sin\omega t)}}{\sqrt2}
+ \sum_{s=\pm1}\ee^{-\ii s\Delta t/(2\hbar)}\ket{s}
+ \ket{\alpha_s(t)},\qquad
+ \alpha_s=-s\eta(1-\ee^{-\ii\omega t}).
+\]
+\item 相干态重叠满足 $\braket{-\alpha}{\alpha}=\ee^{-2|\alpha|^2}$。
+令 $L(t)=\exp[-4\eta^2(1-\cos\omega t)]$，则
+\[
+ \rho_S=\frac{1}{2}\begin{pmatrix}1&\ee^{-\ii\Delta t/\hbar}L(t)\\
+ \ee^{\ii\Delta t/\hbar}L(t)&1\end{pmatrix},\qquad
+ \Tr\rho_S^2=\frac{1+L(t)^2}{2}.
+\]
+若 $\lambda\ne0$，相干模在 $t=2\pi n/\omega$ 完全恢复；此时振子回真空，自旋仍可保有确定的动力学相位。$\lambda=0$ 时始终纯。
+\item 翻转脉冲使条件力在后半段反号。对初始分支 $s$，直接积分强迫振子方程
+$\dot\alpha=-\ii\omega\alpha-\ii s\lambda y(t)/\hbar$，其中前半段 $y=1$、后半段 $y=-1$，得到
+\[
+ \alpha_s(T)=s\eta(1-\ee^{-\ii\omega T/2})^2,
+ \quad |\alpha_s|^2=16\eta^2\sin^4(\omega T/4).
+\]
+静态 $\Delta$ 两半的相位相消，两个分支的受力相位因 $s^2=1$ 相同。因此相干模为
+$L_{\mathrm{echo}}=\exp[-32\eta^2\sin^4(\omega T/4)]$。
+短时无脉冲的指数为 $-2\eta^2\omega^2T^2+O(T^4)$，有脉冲为 $-\eta^2\omega^4T^4/8+O(T^6)$，故短时回波抑制失相干。
+但 $T=2\pi/\omega$ 时无脉冲已完全复现，有脉冲却给 $\ee^{-32\eta^2}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三能级体系有固定正交基 $\ket{1},\ket{2},\ket{3}$，在选定旋转表象中
+\[
+ H(t)=\frac{\hbar}{2}\begin{pmatrix}
+ 0&\Omega_p(t)&0\\\Omega_p(t)&2\Delta&\Omega_s(t)\\0&\Omega_s(t)&0
+ \end{pmatrix},
+\]
+$\Delta$ 为实角频率，$\Omega_p,\Omega_s$ 为实、光滑角频率，$\Omega=\sqrt{\Omega_p^2+\Omega_s^2}>0$。
+令 $\Omega_p=\Omega\sin\theta$、$\Omega_s=\Omega\cos\theta$，$\theta$ 从 $0$ 平滑增加到 $\pi/2$。
+\begin{enumerate}
+\item 求零能态及另两个瞬时能级，说明零能态为何不占据中间能级。
+\item 从瞬时基中的薛定谔方程求零能态向其他态的导数耦合，写出绝热转移条件，并讨论大 $|\Delta|$ 是否总改善绝热性。
+\item 构造仅作用于 $\ket{1},\ket{3}$ 之间、能使零能态在任意光滑 $\theta(t)$ 下精确跟随的最简附加厄米哈密顿量，直接作用验证。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取
+$\ket{D}=\cos\theta\ket{1}-\sin\theta\ket{3}$、
+$\ket{B}=\sin\theta\ket{1}+\cos\theta\ket{3}$，则 $H\ket{D}=0$。
+在 $(B,2)$ 中余下块为 $\hbar\left(\begin{smallmatrix}0&\Omega/2\\\Omega/2&\Delta\end{smallmatrix}\right)$，所以
+\[
+ E_\pm=\frac{\hbar}{2}(\Delta\pm\sqrt{\Delta^2+\Omega^2}).
+\]
+$D$ 对中间态的两条耦合正好相消；在两端分别为 $\ket{1},-\ket{3}$，提供不占中间态的转移路径。
+\item $\partial_t\ket{D}=-\dot\theta\ket{B}$，$\partial_t\ket{B}=\dot\theta\ket{D}$。
+对 $\ket{\psi}=\sum_nc_n\ee^{-\ii\int E_n\dd t/\hbar}\ket{n}$ 投影，
+$\dot c_m=-\sum_n\braket{m}{\dot n}\ee^{\ii\int(E_m-E_n)\dd t/\hbar}c_n$。
+若 $\ket{\pm}=b_\pm\ket{B}+c_\pm\ket{2}$ 为归一本征态，则导数耦合为
+$\braket{\pm}{\dot D}=-\dot\theta b_\pm^*$，且
+$|b_\pm|=[1+(2E_\pm/(\hbar\Omega))^2]^{-1/2}$。
+因此要求 $\hbar|\dot\theta b_\pm|\ll|E_\pm|$，并平滑开关。
+全过程的控制可取固定 $C^2$ 路径 $\theta(t)=\Theta(t/\tau)$、$\Omega(t)=\Omega_*(t/\tau)\ge\Omega_{\min}>0$，再增大 $\tau$。固定路径的暗态能隙有正下界，对导数耦合的振荡积分分部积分，得到 $O(1/\tau)$ 的逸出振幅；界的常数取决于最小能隙和路径前两阶导数。
+$|\Delta|\gg\Omega$ 时有一个小能隙约 $\hbar\Omega^2/(4|\Delta|)$，其态接近 $B$，反而更严格要求
+$|\dot\theta|\ll\Omega^2/(4|\Delta|)$；大失谐并不自动改善绝热性。
+\item 取
+\[
+ H_{\mathrm{add}}=\ii\hbar\dot\theta
+ (\ket{1}\bra{3}-\ket{3}\bra{1}).
+\]
+括号为反厄米，乘 $\ii$ 后为厄米。直接作用得
+$H_{\mathrm{add}}\ket{D}=-\ii\hbar\dot\theta(\sin\theta\ket{1}+\cos\theta\ket{3})
+=\ii\hbar\partial_t\ket{D}$。
+原哈密顿量又湮灭 $D$，所以 $\ket{\psi(t)}=\ket{D(t)}$ 精确满足总方程。
+附加的 $1\leftrightarrow3$ 耦合相位为纯虚。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+有限三维空间中的哈密顿量为
+\[
+ H(\lambda)=\begin{pmatrix}0&\lambda v&\lambda v\\
+ \lambda v&\Delta&0\\\lambda v&0&3\Delta\end{pmatrix},
+ \qquad \Delta>0,\quad v>0,
+\]
+$\Delta,v$ 为能量，$\lambda\in\mathbb{R}$ 无量纲，基矢记为 $\ket{0},\ket{1},\ket{2}$。记最低能量为 $E_0(\lambda)$，连续取 $\lambda=0$ 时基态为 $\ket{0}$。
+\begin{enumerate}
+\item 消去激发分量，推导最低能量的单一实方程及归一化本征态，并证明 $\lambda\ne0$ 时恰有一个负能量根。
+\item 求 $E_0$ 至 $\lambda^4$ 以及基态与 $\ket{0}$ 的保真度至 $\lambda^2$。
+\item 给出对任意 $\lambda$ 有效的明确上下界，分别用精确方程和二维变分子空间证明；比较这些界与微扰结果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 若零分量为 $c_0$，其余分量为
+$c_1=\lambda vc_0/(E-\Delta)$、$c_2=\lambda vc_0/(E-3\Delta)$。
+代回首行得
+\[
+ E=\lambda^2v^2\left(\frac{1}{E-\Delta}+\frac{1}{E-3\Delta}\right),\qquad
+ |c_0|^{-2}=1+\lambda^2v^2\left[\frac{1}{(E-\Delta)^2}+\frac{1}{(E-3\Delta)^2}\right].
+\]
+令左边减右边为 $F(E)$，则 $F'(E)>0$；$F(-\infty)<0$、$F(0)>0$，故负根唯一。
+该唯一负根即基态能量；$\lambda=0$ 时 $E_0=0$。
+\item 令 $E=e_2\lambda^2+e_4\lambda^4+\cdots$。展开分母得
+$e_2=-4v^2/(3\Delta)$、$e_4=-(10v^2/(9\Delta^2))e_2$，所以
+\[
+ E_0=-\frac{4\lambda^2v^2}{3\Delta}+\frac{40\lambda^4v^4}{27\Delta^3}+O(\lambda^6v^6/\Delta^5),
+\quad
+ |\braket{0}{\psi_0}|^2=1-\frac{10\lambda^2v^2}{9\Delta^2}+O(\lambda^4v^4/\Delta^4).
+\]
+\item 因 $E_0<0$，精确方程每个负分母的绝对值都大于在 $E=0$ 时的值，因此
+$E_0\ge-4\lambda^2v^2/(3\Delta)$。
+在 $\ket{0}$ 与 $\ket{w}=(\ket{1}+\ket{2})/\sqrt2$ 的子空间中，投影矩阵为
+$\left(\begin{smallmatrix}0&\sqrt2\lambda v\\\sqrt2\lambda v&2\Delta\end{smallmatrix}\right)$。
+限制试探空间只能提高最小 Rayleigh 商，故
+\[
+ -\frac{4\lambda^2v^2}{3\Delta}\le E_0
+ \le\Delta-\sqrt{\Delta^2+2\lambda^2v^2}\le0.
+\]
+这些是全参数界；微扰级数则要求 $|\lambda v|/\Delta\ll1$。
+下界与二阶近似相同；上界的小参数展开为 $-\lambda^2v^2/\Delta+O(\lambda^4v^4/\Delta^3)$，比二阶能量略高。
+\end{enumerate}
+\end{solution}
+\end{question}

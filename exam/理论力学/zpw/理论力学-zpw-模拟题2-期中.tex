@@ -1,0 +1,282 @@
+\heading{理论力学-zpw-模拟题2-期中}
+
+\begin{question}
+采用实验室平面极坐标 $(r,\varphi)$，$\varphi$ 逆时针为正。
+一个质量为 $m>0$ 的质点在水平面内被限制在半径为给定光滑函数 $a(t)>0$ 的圆环上运动。
+圆环中心固定，无切向摩擦，质点极角为 $\varphi$；在实验室系中不考虑重力势。
+设初值为 $a(0)=a_0$、$\dot\varphi(0)=\omega_0$。
+\begin{enumerate}
+\item 将 $r=a(t)$ 代入笛卡尔动能，写出约化拉格朗日量、正则动量及角运动方程。
+\item 求 $\dot\varphi(t)$ 与角位移的积分表达式，明确 $a(t)$ 可为任意已知函数。
+\item 计算真实机械能 $E$ 的时间导数，以及约化哈密顿能量函数 $H$ 的时间导数，
+说明两者为何不同，并在 $a(t)=a_0$ 时检验。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $x=a\cos\varphi$、$y=a\sin\varphi$，
+$\dot x^2+\dot y^2=\dot a^2+a^2\dot\varphi^2$，故约化拉氏量为
+\[
+L=\frac{m}{2}(\dot a^2+a^2\dot\varphi^2),\qquad
+p_\varphi=ma^2\dot\varphi.
+\]
+$a(t)$ 是外部给定参数，唯一动力学坐标为 $\varphi$。其方程为
+\[
+\frac{\dd}{\dd t}(ma^2\dot\varphi)=0,
+\qquad a^2\ddot\varphi+2a\dot a\dot\varphi=0.
+\]
+\item 记 $J=ma_0^2\omega_0$，则
+\[
+\dot\varphi(t)=\frac{J}{ma(t)^2},\qquad
+\varphi(t)-\varphi_0=\frac{J}{m}\int_0^t\frac{\dd s}{a(s)^2}.
+\]
+该求积适用于任意题给的光滑正函数 $a(t)$。
+\item 实验室机械能及变化率为
+\[
+E=\frac{m}{2}\dot a^2+\frac{J^2}{2ma^2},\qquad
+\dot E=m\dot a\ddot a-\frac{J^2\dot a}{ma^3}.
+\]
+径向反力为 $N=m(\ddot a-a\dot\varphi^2)$，功率 $N\dot a$ 正好等于 $\dot E$。
+对 $\varphi$ 作勒让德变换得到
+\[
+H(\varphi,p_\varphi,t)=\frac{p_\varphi^2}{2ma^2}-\frac{m}{2}\dot a^2,
+\qquad
+\dot H=-\frac{J^2\dot a}{ma^3}-m\dot a\ddot a.
+\]
+两者相差 $E-H=m\dot a^2$，原因是径向速度是外界指定的运动，并非参与此勒让德变换的独立广义速度。
+当 $a=a_0$ 时，$E=H=J^2/(2ma_0^2)$，且两者导数均为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+采用实验室平面直角坐标 $(x,y)$，$\epsilon$ 为无穷小长度。
+质量为 $m>0$ 的平面粒子满足
+\[
+L=\frac{m}{2}(\dot x^2+\dot y^2)+\kappa(x\dot y-y\dot x)+F(t)x,
+\]
+其中 $\kappa$ 为量纲 $\mathrm{kg/s}$ 的实常量，$F(t)$ 为已知连续外力。考虑一参数变换 $y\mapsto y+\epsilon$，$x,t$ 不变。
+\begin{enumerate}
+\item 判断 $L$ 是否严格不变，并用含全时间导数的诺特定理求其守恒量。
+\item 直接由运动方程验证该守恒量；当 $F=0$ 时，再构造另一个独立的平移守恒量。
+\item 检查两个守恒量的量纲，并解释为什么正则动量 $p_y$ 本身未必守恒。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $y\mapsto y+\epsilon$，有
+\[
+\delta L=-\kappa\epsilon\dot x
+=\epsilon\frac{\dd}{\dd t}(-\kappa x).
+\]
+因此 $L$ 一般不严格不变，而是改变一个全导数。
+含全导数的诺特荷为 $C=p_y-B$。本题 $B=-\kappa x$、$p_y=m\dot y+\kappa x$，故守恒量为
+\[
+C_y=p_y-(-\kappa x)=m\dot y+2\kappa x.
+\]
+\item 欧拉--拉格朗日方程给出
+\[
+m\ddot x=2\kappa\dot y+F(t),\qquad m\ddot y=-2\kappa\dot x.
+\]
+所以 $\dot C_y=m\ddot y+2\kappa\dot x=0$。
+当 $F=0$ 时，$x\mapsto x+\epsilon$ 使
+$\delta L=\epsilon\dd(\kappa y)/\dd t$，另一个独立平移守恒量为
+\[
+C_x=p_x-\kappa y=m\dot x-2\kappa y,
+\qquad \dot C_x=0.
+\]
+\item 由 $\kappa x\dot y$ 的能量量纲，$[\kappa]=\mathrm{kg/s}$，故
+$[\kappa x]=[m\dot y]=\mathrm{kg\,m/s}$；$C_x,C_y$ 均有动量量纲。
+但 $L$ 显含 $y$，所以 $y$ 不是循环坐标，
+\[
+\dot p_y=L_y=-\kappa\dot x
+\]
+一般非零。平移对称在全导数意义下成立，守恒的是含补偿项的 $C_y$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+柱坐标 $(r,\varphi,z)$ 的 $z$ 轴向上，$\varphi$ 逆时针为正；质点始终与曲面接触。
+质量为 $m>0$ 的质点无摩擦地在固定抛物面 $z=\alpha r^2$ 上受重力运动，其中 $\alpha>0$ 的量纲为长度的倒数、柱坐标 $r>0$，重力加速度为 $g>0$。
+设绕对称轴的守恒角动量为 $\ell\ne0$。
+\begin{enumerate}
+\item 从诱导的动能度量导出径向一维能量积分。
+\item 证明存在唯一半径为 $r_0$ 的匀速圆轨道，求其角频率。
+\item 求近圆轨道的小振动频率 $\omega_r$ 及 $\omega_r/\omega_\varphi$，并指出这里的有效径向质量何以不同于 $m$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 曲面上 $\dot z=2\alpha r\dot r$，故
+\[
+L=\frac{m}{2}[(1+4\alpha^2r^2)\dot r^2+r^2\dot\varphi^2]
+-mg\alpha r^2,
+\qquad \ell=mr^2\dot\varphi.
+\]
+利用循环动量及能量守恒，径向积分为
+\[
+E=\frac{m}{2}(1+4\alpha^2r^2)\dot r^2+U_{\mathrm{eff}}(r),
+\qquad U_{\mathrm{eff}}=\frac{\ell^2}{2mr^2}+mg\alpha r^2.
+\]
+\item 圆轨道满足
+\[
+U_{\mathrm{eff}}'=-\frac{\ell^2}{mr^3}+2mg\alpha r=0,
+\qquad r_0^4=\frac{\ell^2}{2m^2g\alpha}.
+\]
+因 $r_0>0$，解唯一；又 $U_{\mathrm{eff}}''=3\ell^2/(mr^4)+2mg\alpha>0$，故为稳定极小点。
+角频率大小为
+\[
+\omega_\varphi=\frac{|\ell|}{mr_0^2}=\sqrt{2g\alpha}.
+\]
+\item 在圆轨道处 $U_{\mathrm{eff}}''(r_0)=8mg\alpha$。
+令 $r=r_0+\xi$，线性方程为
+\[
+m(1+4\alpha^2r_0^2)\ddot\xi+8mg\alpha\xi=0,
+\]
+所以
+\[
+\omega_r^2=\frac{8g\alpha}{1+4\alpha^2r_0^2},\qquad
+\frac{\omega_r}{\omega_\varphi}=\frac{2}{\sqrt{1+4\alpha^2r_0^2}}.
+\]
+有效径向质量为 $m(1+4\alpha^2r_0^2)$，因为径向运动也带来竖直速度。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\omega$ 为轮沿下滚方向的角速度，$s\ge0$ 为从释放点起的沿面路程。
+质量 $M>0$、半径 $R>0$、绕质心对称轴转动惯量 $I=\beta MR^2$（$\beta>0$）的轴对称轮沿倾角 $0<\theta<\pi/2$ 的固定粗糙斜面
+自静止纯滚动，滚动阻力忽略。取沿斜面向下为正，静摩擦系数为 $\mu_s\ge0$，重力加速度为 $g>0$。
+\begin{enumerate}
+\item 由牛顿—欧拉方程和无滑动约束求加速度及摩擦力的方向和大小。
+\item 给出从静止滚过斜面距离 $s$ 后的平动速度，以机械能独立检验。
+\item 求纯滚动能够维持的静摩擦条件，并解释不能仅使用 $Mg\sin\theta$ 作为净力。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设摩擦力大小为 $f$、方向向上，正转动方向与下滚相容。牛顿—欧拉方程和无滑动约束为
+\[
+Ma=Mg\sin\theta-f,\qquad I\dot\omega=fR,
+\qquad a=R\dot\omega.
+\]
+用 $I=\beta MR^2$ 消去角加速度，得到
+\[
+a=\frac{g\sin\theta}{1+\beta},\qquad
+f=\frac{\beta}{1+\beta}Mg\sin\theta>0.
+\]
+因此静摩擦确实沿斜面向上，提供使轮加速转动的力矩。
+\item 自静止下滚距离 $s$ 后，由 $v^2=2as$ 得
+\[
+v=\sqrt{\frac{2gs\sin\theta}{1+\beta}}.
+\]
+独立地，接触点瞬时静止，静摩擦不做功，故
+\[
+Mgs\sin\theta=\frac{1}{2}Mv^2+\frac{1}{2}I(v/R)^2
+=\frac{1}{2}M(1+\beta)v^2,
+\]
+给出同一结果。
+\item 法向力为 $N=Mg\cos\theta$。所需摩擦不超过静摩擦上限的条件是
+\[
+\mu_s\ge\frac{\beta}{1+\beta}\tan\theta.
+\]
+若只用 $Mg\sin\theta$ 作为净力，就相当于令 $f=0$，没有力矩使轮从静止转起来，与纯滚动约束不相容。
+不满足上述条件时会发生滑动，须另用动摩擦模型求解。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{24\baselineskip}\fi
+\begin{question}
+质量 $m>0$ 的三维粒子有拉格朗日量
+$L=m|\dot{\mathbf{r}}|^2/2-\kappa/r^2$，其中 $\mathbf{r}$ 是位置，$r=|\mathbf{r}|>0$，$\kappa\in\mathbb{R}$ 的单位为 $\mathrm{J\,m^2}$。
+令 $\mathbf{p}=m\dot{\mathbf{r}}$、$H=\mathbf{p}^2/(2m)+\kappa/r^2$，初值为 $\mathbf{r}_0\ne0,\mathbf{p}_0$。只讨论首次碰撞前的轨道。
+\begin{enumerate}
+\item 对同时变换 $t\mapsto\ee^{2\epsilon}t$、$\mathbf{r}\mapsto\ee^\epsilon\mathbf{r}$，证明作用量不变并导出守恒量 $D=\mathbf{r}\cdot\mathbf{p}-2tH$，$\epsilon$ 为无量纲常量。
+\item 进一步证明 $K=mr^2/2-t\mathbf{r}\cdot\mathbf{p}+t^2H$ 守恒，求 $r^2(t)$。
+\item 令 $E=H(0)$、$J=|\mathbf{r}_0\times\mathbf{p}_0|$，建立 $D^2-4EK$ 与 $J,\kappa$ 的关系，并按 $E<0,E=0,E>0$ 给出未来有限时间碰撞的条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 变换后速度乘 $\ee^{-\epsilon}$，动能、势能均乘 $\ee^{-2\epsilon}$，而时间元乘 $\ee^{2\epsilon}$，所以 $L\dd t$ 不变。
+不等时变分的端点荷为 $\mathbf{p}\cdot\Delta\mathbf{r}-H\Delta t$；取一阶 $\Delta\mathbf{r}=\epsilon\mathbf{r}$、$\Delta t=2\epsilon t$，得到 $\epsilon D$。
+直接推导也给出
+\[
+\frac{\dd}{\dd t}(\mathbf{r}\cdot\mathbf{p})
+=\frac{\mathbf{p}^2}{m}+\mathbf{r}\cdot\frac{2\kappa\mathbf{r}}{r^4}=2H,
+\qquad \dot H=0,
+\]
+故 $D$ 守恒。
+\item 使用上式，
+\[
+\dot K=\mathbf{r}\cdot\mathbf{p}-\mathbf{r}\cdot\mathbf{p}-2tH+2tH=0.
+\]
+以 $t=0$ 取常数 $K=mr_0^2/2>0$、$D=\mathbf{r}_0\cdot\mathbf{p}_0$，由定义消去 $\mathbf{r}\cdot\mathbf{p}=D+2Et$ 得
+\[
+r^2(t)=\frac{2}{m}(K+Dt+Et^2).
+\]
+此式用于括号为正的连续区间；首次零点是模型的碰撞奇点。
+\item 用 $|\mathbf{r}\times\mathbf{p}|^2=r^2\mathbf{p}^2-(\mathbf{r}\cdot\mathbf{p})^2$，在初始时刻算得
+\[
+D^2-4EK=-J^2-2m\kappa.
+\]
+设 $\Delta=D^2-4EK$。$E<0$ 时抛物式 $K+Dt+Et^2$ 必有一个正根，故必碰撞。
+$E=0$ 时仅当 $D<0$ 碰撞，时间为 $t_c=-K/D$。
+$E>0$ 时正根存在当且仅当 $D<0$ 且 $\Delta\ge0$；$\Delta=0$ 的重根也在有限时间到达中心。
+对于 $E\ne0$ 且满足碰撞条件者，首次正根统一为
+\[
+t_c=\frac{-D-\sqrt\Delta}{2E}.
+\]
+例如 $\kappa\ge0$ 时 $\Delta\le0$，除 $J=\kappa=0$ 的自由径向穿越原点外，无吸引坠落。
+当 $\kappa\ne0$ 时中心力在 $r=0$ 发散，以上径向公式不规定碰撞后的延拓。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+水平面内的刚体质量为 $m>0$，绕质心 $C$ 的转动惯量为 $I>0$。唯一冰刀接触点 $A$ 位于 $C-a\mathbf{e}$，$a>0$，
+$\mathbf{e}=(\cos\phi,\sin\phi)$ 为刀刃方向，$\mathbf{e}_\perp=(-\sin\phi,\cos\phi)$。
+接触反力为 $N\mathbf{e}_\perp$，沿刃无摩擦；无其他水平外力。$\omega=\dot\phi$，接触点速度为 $u\mathbf{e}$，其中 $u$ 为有符号速率。
+给定 $u(0)=u_0$、$\omega(0)=\omega_0$。
+\begin{enumerate}
+\item 写出质心速度，利用牛顿—欧拉方程求 $u,\omega$ 的闭合方程与反力 $N$。
+\item 证明机械能守恒，说明约束反力不做功的原因；判断该约束是否为完整约束。
+\item 对 $\omega_0\ne0$ 求 $u(t),\omega(t)$，讨论 $t\to+\infty$ 的极限；另列出 $\omega_0=0$ 的运动。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 $\mathbf{r}_C=\mathbf{r}_A+a\mathbf{e}$，有
+$\mathbf{v}_C=u\mathbf{e}+a\omega\mathbf{e}_\perp$。
+对时间求导并使用 $\dot{\mathbf{e}}=\omega\mathbf{e}_\perp$、$\dot{\mathbf{e}}_\perp=-\omega\mathbf{e}$，得到
+\[
+m(\dot u-a\omega^2)=0,
+\qquad m(a\dot\omega+u\omega)=N,
+\qquad I\dot\omega=-aN.
+\]
+定义 $J=I+ma^2>0$，消去 $N$ 后为
+\[
+\dot u=a\omega^2,\qquad
+\dot\omega=-\frac{ma}{J}u\omega,
+\qquad N=\frac{mI}{J}u\omega.
+\]
+\item 动能是 $E=mu^2/2+J\omega^2/2$。代入两式得
+$\dot E=ma u\omega^2-ma u\omega^2=0$。
+约束作用点的速度始终为 $u\mathbf{e}$，与 $N\mathbf{e}_\perp$ 正交，所以真实功率为零。
+若 $(x_A,y_A)$ 是接触点坐标，约束为 $-\sin\phi\dot x_A+\cos\phi\dot y_A=0$。
+允许方向的对易子为 $[\partial_\phi,\mathbf{e}\cdot\nabla_A]=\mathbf{e}_\perp\cdot\nabla_A$，不属于原允许方向平面；若两者均切于某一构型约束面，其对易子也应切于该面。因此不存在等价的局部构型约束，属于非完整约束。
+\item 令
+\[
+U=\sqrt{u_0^2+\frac{J}{m}\omega_0^2}>0,
+\qquad c=\artanh(u_0/U),\qquad
+\gamma=\frac{maU}{J}>0.
+\]
+$\omega_0\ne0$ 保证 $|u_0|<U$。能量守恒使 $\dot u=(ma/J)(U^2-u^2)$，分离变量得到
+\[
+u(t)=U\tanh(\gamma t+c),\qquad
+\omega(t)=\sgn(\omega_0)\sqrt{\frac{m}{J}}\,U\sech(\gamma t+c).
+\]
+其中 $\sgn$ 为符号函数。
+因此 $u\to U>0$、$\omega\to0$，能量最终全转为平动，转角的剩余积分有限，刀刃趋向固定方向。
+系统没有耗散；这种定向来自非完整约束中平动与转动能的交换。
+若 $\omega_0=0$，则 $\omega=0,u=u_0,N=0$，保持初始朝向匀速直线运动，含 $u_0=0$ 的静止情形。
+\end{enumerate}
+\end{solution}
+\end{question}

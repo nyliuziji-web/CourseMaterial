@@ -1,0 +1,133 @@
+\heading{第7次作业}
+
+\begin{question}
+$(r,\theta,\phi)$ 为球坐标，$\theta$ 从 $+z$ 量起；$\ell$ 为非负整数阶数，带撇号的坐标表示源点积分变量。
+真空中的定域轴对称稳恒电流只沿方位角方向流动：
+\[
+ \mathbf{J}(\mathbf{r})=J(r,\theta)\hat{\mathbf{e}}_\phi,
+ \qquad \hat{\mathbf{e}}_\phi=-\sin\phi\hat{\mathbf{e}}_x+\cos\phi\hat{\mathbf{e}}_y.
+\]
+电流支集位于 $0<r_{\min}\le r\le r_{\max}<\infty$，电流分布可积且在极轴正则。记 $P_\ell$ 为勒让德多项式，连带函数取
+\[
+ P_\ell^1(u)=-\sqrt{1-u^2}\,\frac{\dd P_\ell(u)}{\dd u}.
+\]
+\begin{enumerate}
+\item 从 $\mathbf{A}=\mu_0(4\pi)^{-1}\int\mathbf{J}(\mathbf{r}')/|\mathbf{r}-\mathbf{r}'|\,\dd^3r'$ 出发，证明
+$\mathbf{A}=A_\phi(r,\theta)\hat{\mathbf{e}}_\phi$，并推导
+\[
+ A_\phi=\frac{\mu_0}{4\pi}\sum_{\ell\ge1}A_\ell r^\ell P_\ell^1(\cos\theta)
+ \quad(r<r_{\min}),\qquad
+ A_\phi=\frac{\mu_0}{4\pi}\sum_{\ell\ge1}B_\ell r^{-\ell-1}P_\ell^1(\cos\theta)
+ \quad(r>r_{\max}).
+\]
+\item 用球谐加法定理求系数 $A_\ell,B_\ell$ 的源积分表达式。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 在场点柱坐标基底中，源点方位基矢满足
+\[
+ \hat{\mathbf{e}}_\rho(\phi)\cdot\hat{\mathbf{e}}_{\phi'}=\sin(\phi-\phi'),\quad
+ \hat{\mathbf{e}}_\phi(\phi)\cdot\hat{\mathbf{e}}_{\phi'}=\cos(\phi-\phi'),\quad
+ \hat{\mathbf{e}}_z\cdot\hat{\mathbf{e}}_{\phi'}=0.
+\]
+核 $|\mathbf{r}-\mathbf{r}'|^{-1}$ 关于 $\phi-\phi'$ 为偶函数，故径向分量积分为零，而 $z$ 分量恒为零。因此
+\[
+ \mathbf{A}=A_\phi\hat{\mathbf{e}}_\phi,\qquad
+ A_\phi=\frac{\mu_0}{4\pi}\int
+ \frac{J(r',\theta')\cos(\phi-\phi')}{|\mathbf{r}-\mathbf{r}'|}\,\dd^3r'.
+\]
+平移方位角积分变量可知 $A_\phi$ 不依赖 $\phi$。
+在无源区将直角坐标分量 $A_x=-A_\phi\sin\phi$、$A_y=A_\phi\cos\phi$ 代入拉普拉斯方程，得
+\[
+ \left(\nabla^2-\frac{1}{r^2\sin^2\theta}\right)A_\phi=0.
+\]
+分离变量后的极轴正则角函数为 $P_\ell^1(\cos\theta)$，$\ell\ge1$；径向方程
+$r^2R''+2rR'-\ell(\ell+1)R=0$ 的解为 $r^\ell,r^{-\ell-1}$。
+原点正则性与无穷远衰减分别选出
+\[
+ A_\phi=\frac{\mu_0}{4\pi}\sum_{\ell\ge1}A_\ell r^\ell P_\ell^1(\cos\theta)
+ \quad(r<r_{\min}),
+\]
+\[
+ A_\phi=\frac{\mu_0}{4\pi}\sum_{\ell\ge1}B_\ell r^{-\ell-1}P_\ell^1(\cos\theta)
+ \quad(r>r_{\max}).
+\]
+\item 令 $\gamma$ 为源、场径向的夹角，$r_< =\min(r,r')$、$r_> =\max(r,r')$。核展开为
+\[
+ \frac{1}{|\mathbf{r}-\mathbf{r}'|}
+ =\sum_{\ell\ge0}\frac{r_<^\ell}{r_>^{\ell+1}}P_\ell(\cos\gamma).
+\]
+取 $P_\ell^m(u)=(-1)^m(1-u^2)^{m/2}\dd^mP_\ell/\dd u^m$，球谐加法定理的实形式为
+\begin{align*}
+ P_\ell(\cos\gamma)
+ &=P_\ell(\cos\theta)P_\ell(\cos\theta')\\
+ &\quad+2\sum_{m=1}^\ell\frac{(\ell-m)!}{(\ell+m)!}
+ P_\ell^m(\cos\theta)P_\ell^m(\cos\theta')\cos[m(\phi-\phi')].
+\end{align*}
+乘以 $\cos(\phi-\phi')$ 后对 $\phi'$ 积分，只有 $m=1$ 项保留：
+\[
+ \int_0^{2\pi}\cos(\phi-\phi')P_\ell(\cos\gamma)\,\dd\phi'
+ =\frac{2\pi}{\ell(\ell+1)}P_\ell^1(\cos\theta)P_\ell^1(\cos\theta').
+\]
+将 $2\pi r'^2\dd r'\sin\theta'\dd\theta'$ 恢复为 $\dd^3r'$，再分别取 $r<r'$、$r>r'$，得
+\[
+ \boxed{A_\ell=\frac{1}{\ell(\ell+1)}
+ \int\frac{J(r',\theta')P_\ell^1(\cos\theta')}{r'^{\ell+1}}\,\dd^3r',}
+\]
+\[
+ \boxed{B_\ell=\frac{1}{\ell(\ell+1)}
+ \int r'^\ell J(r',\theta')P_\ell^1(\cos\theta')\,\dd^3r'.}
+\]
+内、外区域分别有 $r/r_{\min}<1$、$r_{\max}/r<1$；核级数在电流支集上一致收敛，结合电流可积性，可逐项积分。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$(r,\theta,\phi)$ 为球坐标，$\theta$ 从转轴 $+z$ 量起，外部无其他电流或外加场。
+真空中半径为 $a>0$ 的薄球壳上均匀分布总电荷 $Q$，球壳绕 $z$ 轴以恒定角速度 $\omega$ 转动。
+电荷密度按实验室系定义，且 $|\omega|a<c$。
+\begin{enumerate}
+\item 求表面电流密度 $\mathbf{K}(\theta)$。
+\item 求球壳内部磁场。
+\item 求球壳外部磁场，并给出等效磁偶极矩。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 均匀面电荷密度为 $\sigma=Q/(4\pi a^2)$，表面速度为 $\mathbf{v}=\omega a\sin\theta\,\hat{\boldsymbol{\phi}}$，所以
+\[
+ \mathbf{K}=\sigma\mathbf{v}
+ =\frac{Q\omega}{4\pi a}\sin\theta\,\hat{\boldsymbol{\phi}}.
+\]
+\item 对称性允许取库仑规范矢势 $\mathbf{A}=f(r)\sin\theta\,\hat{\boldsymbol{\phi}}$。在球壳两侧无源，固定笛卡尔分量满足拉普拉斯方程，代入角函数可得
+\[
+ f''+\frac{2}{r} f'-\frac{2}{r^2}f=0.
+\]
+径向解为 $r,r^{-2}$ 的线性组合。原点正则、无穷远衰减要求 $f_{\mathrm{in}}=Cr$、$f_{\mathrm{out}}=D/r^2$。矢势连续给出 $D=Ca^3$；泊松方程 $\nabla^2\mathbf{A}=-\mu_0\mathbf{K}\delta(r-a)$ 跨壳积分给出
+\[
+ f'(a^+)-f'(a^-)=-\frac{\mu_0Q\omega}{4\pi a}.
+\]
+这里 $\delta(r-a)$ 为径向一维狄拉克分布。于是 $-3C=-\mu_0Q\omega/(4\pi a)$，即 $C=\mu_0Q\omega/(12\pi a)$。旋度为
+\[
+ B_r=\frac{2f}{r}\cos\theta,\qquad
+ B_\theta=-\frac{f+rf'}{r}\sin\theta.
+\]
+球内因此有
+\[
+ \mathbf{B}_{\mathrm{in}}=2C(\cos\theta\,\hat{\mathbf{r}}-\sin\theta\,\hat{\boldsymbol{\theta}})
+ =\frac{\mu_0Q\omega}{6\pi a}\hat{\mathbf{z}}.
+\]
+\item 球外 $D=\mu_0Q\omega a^2/(12\pi)$，所以
+\[
+ \mathbf{B}_{\mathrm{out}}=\frac{\mu_0Q\omega a^2}{12\pi r^3}
+ (2\cos\theta\,\hat{\mathbf{r}}+\sin\theta\,\hat{\boldsymbol{\theta}}).
+\]
+与偶极场 $\mathbf{B}=\mu_0[3(\mathbf{m}\cdot\hat{\mathbf{r}})\hat{\mathbf{r}}-\mathbf{m}]/(4\pi r^3)$ 比较，得到
+\[
+ \boxed{\mathbf{m}=\frac{Q\omega a^2}{3}\hat{\mathbf{z}}}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

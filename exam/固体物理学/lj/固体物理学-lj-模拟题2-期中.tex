@@ -1,0 +1,347 @@
+\heading{固体物理学-lj-模拟题2-期中}
+
+\begin{question}
+三维单原子晶体在 Debye 模型下有三条线性色散声学支，声速分别为 $v_L,v_T,v_T$，样品体积 $V>0$、原子数 $N\gg1$，声速均为正。
+\begin{enumerate}
+\item 由周期性边界条件推导模式态密度 $g(\omega)$，显式保留三支不同声速。
+\item 采用三支共同的频率截止，由总振动模式数 $3N$ 定义 Debye 截止频率，解释该截止只是模型中的等态数要求。
+\item 计算低温 $C_V$ 的主导项，说明与 Einstein 模型低温行为的差别。
+\item 先求题设两种方向无关声速的有效组合，再推广到三支声速 $v_s(\hat{\mathbf{k}})>0$ 随传播方向变化的各向异性情形，并说明为什么低温热容对小声速模格外敏感。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 周期边界条件使每支每个 $k$ 态占据倒空间体积 $(2\pi)^3/V$。对 $\omega=v_sk$ 的一支，
+\[
+ g_s(\omega)\dd\omega=\frac{V}{(2\pi)^3}4\pi k^2\dd k
+ =\frac{V\omega^2}{2\pi^2v_s^3}\dd\omega.
+\]
+故三支的总态密度为
+\[
+ \boxed{g(\omega)=\frac{V\omega^2}{2\pi^2}
+ (v_L^{-3}+2v_T^{-3})}.
+\]
+\item 在题目采用的共同频率截止约定中，
+\[
+ 3N=\int_0^{\omega_{\mathrm{D}}}g(\omega)\dd\omega
+   =\frac{V\omega_{\mathrm{D}}^3}{6\pi^2}(v_L^{-3}+2v_T^{-3}),
+\]
+因此
+\[
+ \boxed{\omega_{\mathrm{D}}^3=\frac{18\pi^2N}{V(v_L^{-3}+2v_T^{-3})}}.
+\]
+它保证总态数为 $3N$，不代表真实各支的最高频率相同。
+\item 记 $\Sigma=v_L^{-3}+2v_T^{-3}$。在低温下延长积分上限，热激发能为
+\[
+ U_T\simeq\frac{V\Sigma}{2\pi^2}\frac{(\kB T)^4}{\hbar^3}
+ \int_0^\infty\frac{x^3}{\ee^x-1}\dd x.
+\]
+用 $1/(\ee^x-1)=\sum_{n\ge1}\ee^{-nx}$ 逐项积分，得积分为
+$6\sum_{n\ge1}n^{-4}=\pi^4/15$，于是
+\[
+ \boxed{C_V\simeq\frac{2\pi^2V\kB^4T^3}{15\hbar^3}
+ (v_L^{-3}+2v_T^{-3})}.
+\]
+令 $\Theta_E=\hbar\omega_E/\kB$，其中 $\omega_E>0$ 是 Einstein 模型的共同振动频率。该模型的低温热容为 $3N\kB (\Theta_E/T)^2\ee^{-\Theta_E/T}$，因全部模式有有限激发能而指数抑制；Debye 模型的无隙线性声学模给出 $T^3$ 律。
+\item 在题给方向无关的两种声速近似中，有效速度须满足
+\[
+ \boxed{\frac{3}{v_{\mathrm{D}}^3}=\frac{1}{v_L^3}+\frac{2}{v_T^3}}.
+\]
+当声速随传播方向变化时，在每个方向上仍有 $k^2\dd k=\omega^2\dd\omega/v_s(\hat{\mathbf{k}})^3$，再保留角积分：
+\[
+ g(\omega)=\frac{V\omega^2}{(2\pi)^3}
+  \sum_{s=1}^3\int\frac{\dd\Omega}{v_s(\hat{\mathbf{k}})^3},\qquad
+ \boxed{\frac{1}{v_{\mathrm{D}}^3}=\frac{1}{12\pi}
+  \sum_s\int\frac{\dd\Omega}{v_s(\hat{\mathbf{k}})^3}}.
+\]
+慢声速方向在给定频率下占据更大的 $k$ 空间体积，因此以 $v^{-3}$ 的强权重贡献低温热容，不能用速度的算术平均代替。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+\begin{enumerate}
+\item 含 $N$ 个相同质量 $M>0$、格距 $a>0$ 的一维周期谐链，仅考虑沿链位移 $u_n$ 与相应动量 $p_n$，二者满足 $[u_n,p_m]=\ii\hbar\delta_{nm}$。
+对正常模 Fourier 变换后说明为什么 $k$ 与 $-k$ 的算符不能完全当作独立的实坐标，并写出其量子化模式计数。
+\item 另规定最近邻弹簧刚度 $K>0$。把 $H=\sum_np_n^2/(2M)+(K/2)\sum_n(u_{n+1}-u_n)^2$ 化为 Fourier 模形式，求 $\omega_k$，并说明零模动能与总质量的关系。
+\item 固定质心后，求温度 $T>0$ 的等时相关 $\langle u_nu_{n+l}\rangle$，用离散模式和表示，并给出每一项的量纲。
+\item 在经典极限求 $\langle(u_{n+l}-u_n)^2\rangle$，$0\le l\le N$。说明热力学极限下长程位置有序的困难。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $k=2\pi j/(Na)$ 并在一个 BZ 内计数，定义
+\[
+ u_k=\frac{1}{\sqrt N}\sum_nu_n\ee^{-\ii kna},\qquad
+ p_k=\frac{1}{\sqrt N}\sum_np_n\ee^{-\ii kna}.
+\]
+原位移和动量厄米，故 $u_k^\dagger=u_{-k}$、$p_k^\dagger=p_{-k}$；正则关系变成
+\[
+ [u_k,p_{k'}]=\frac{\ii\hbar}{N}\sum_n\ee^{-\ii(k+k')na}
+ =\ii\hbar\delta_{k,-k'}.
+\]
+因此 $u_k$ 不是一个独立的实坐标，而与 $u_{-k}$ 互为共轭。对非自共轭的一对波矢，可改用两个厄米坐标
+\[
+ Q_c=\frac{u_k+u_{-k}}{\sqrt2},\qquad
+ Q_s=\frac{u_k-u_{-k}}{\sqrt2\ii},
+\]
+并对 $p_k$ 作同样变换，得到两对独立正则变量。$k=0$ 及偶数 $N$ 时的 $k=\pi/a$ 各自只给一个实坐标，所以总实模数为
+\[
+ N=\begin{cases}1+2(N-1)/2,&N\text{ 奇},\\
+ 2+2(N-2)/2,&N\text{ 偶}.
+ \end{cases}
+\]
+对质量 $M$、$\omega_k=\omega_{-k}>0$ 的谐模，可定义
+\[
+ a_k=\sqrt{\frac{M\omega_k}{2\hbar}}u_k
+    +\frac{\ii p_k}{\sqrt{2M\hbar\omega_k}}.
+\]
+两个交叉对易项各贡献 $\delta_{kk'}/2$，所以 $[a_k,a_{k'}^\dagger]=\delta_{kk'}$，而
+\[
+ u_k=\sqrt{\frac{\hbar}{2M\omega_k}}(a_k+a_{-k}^\dagger).
+\]
+$\pm k$ 的湮灭算符是两个独立行波模式，不能令 $a_{-k}=a_k^\dagger$。量子化哈密顿量为
+$H=\sum_{k:\omega_k>0}\hbar\omega_k(a_k^\dagger a_k+1/2)+H_0$；若链可自由整体平移，$k=0$ 是自由质心模，$H_0$ 为其动能，不能代入含 $1/\sqrt{\omega_0}$ 的振子公式。
+\item Fourier 正交性给
+\[
+H=\sum_k\left[\frac{p_kp_{-k}}{2M}+2K\sin^2\frac{ka}{2}\,u_ku_{-k}\right],\qquad
+\omega_k=2\sqrt{K/M}\left|\sin\frac{ka}{2}\right|.
+\]
+$u_0=\sqrt N\,u_{\mathrm{cm}}$、$p_0=P_{\mathrm{tot}}/\sqrt N$，故零模动能 $p_0^2/(2M)=P_{\mathrm{tot}}^2/(2NM)$，质量为整条链的总质量。
+\item 对正频模，Bose 占据给 $\langle u_ku_{-k}\rangle=\hbar[2M\omega_k]^{-1}\coth[\hbar\omega_k/(2\kB T)]$。逆变换并配对 $\pm k$，得到
+\[
+\langle u_nu_{n+l}\rangle=\frac{\hbar}{2MN}\sum_{k\ne0}\frac{\cos(kla)}{\omega_k}\coth\frac{\hbar\omega_k}{2\kB T}.
+\]
+$\hbar/(M\omega_k)$ 为长度平方，余弦和双曲余切参数均无量纲。
+\item 令键伸长 $x_j=u_{j+1}-u_j$，周期边界强制 $\sum_jx_j=0$。Gaussian 弹性能为 $K\sum_jx_j^2/2$，投影到零和子空间后协方差为 $\langle x_ix_j\rangle=(\kB T/K)(\delta_{ij}-1/N)$。把 $u_{n+l}-u_n$ 写成连续 $l$ 条键伸长之和，得到
+\[
+\langle(u_{n+l}-u_n)^2\rangle=\frac{\kB T}{K}l\left(1-\frac{l}{N}\right).
+\]
+先取无限链再令 $l$ 增大时方差线性发散，说明一维短程谐模型有限温度下不存在有界的长程相对位移涨落。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在三维单原子 Bravais 晶格上，每个原子质量为 $M>0$，格点位移 $\mathbf{u}_{\mathbf{R}}$ 只含谐相互作用。
+\begin{enumerate}
+\item 由平移不变性证明动力学矩阵在 $\mathbf{k}=0$ 至少有三个零本征值。
+\item 解释当系统具有长程库仑作用和多原子基元时为何光学模仍可能有有限频率。
+\item 若额外加入固定基底钉扎 $U_p=(\kappa/2)\sum_{\mathbf{R}}|\mathbf{u}_{\mathbf{R}}|^2$，$\kappa>0$，求区心三频率并指出声学求和规则的哪一步失效。
+\item 对各向同性双离子原胞，定义相对位移 $w=u_+-u_-$、约化质量 $\mu_r=M_+M_-/(M_++M_-)$、标量有效电荷 $\pm Ze$ 和原胞体积 $\Omega$。短程横向频率为 $\omega_T$，电子相对介电率为 $\epsilon_\infty>0$。推导长波纵横频率平方差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写谐势能为
+\[
+ U=\frac{1}{2}\sum_{\mathbf{R},\mathbf{R}'}u_i(\mathbf{R})
+ \Phi_{ij}(\mathbf{R},\mathbf{R}')u_j(\mathbf{R}').
+\]
+整体平移 $u_j(\mathbf{R}')\mapsto u_j(\mathbf{R}')+c_j$ 不改变势能及各原子的力。对任意 $\mathbf{c}$，力的变化为
+$-\sum_{\mathbf{R}',j}\Phi_{ij}(\mathbf{R},\mathbf{R}')c_j=0$，故逐行有声学求和规则
+\[
+ \sum_{\mathbf{R}'}\Phi_{ij}(\mathbf{R},\mathbf{R}')=0.
+\]
+单原子 Bravais 晶格平移对称，质量归一化动力学矩阵为
+\[
+ D_{ij}(\mathbf{k})=\frac{1}{M}\sum_{\mathbf{R}'}\Phi_{ij}(\mathbf{R},\mathbf{R}')
+ \ee^{\ii\mathbf{k}\cdot(\mathbf{R}'-\mathbf{R})},\qquad
+ \omega^2 e_i=\sum_jD_{ij}e_j.
+\]
+因此 $D(\mathbf{0})=0$，三个独立刚体平移方向都为零频本征矢。
+\item 若原胞含 $s$ 个原子，则质量加权矩阵有 $3s$ 个本征值。整体平移的三个本征矢满足
+\[
+ e_{\kappa i}=\sqrt{M_\kappa}\,c_i,
+\]
+也就是物理位移 $e_{\kappa i}/\sqrt{M_\kappa}$ 对各原子相同。其余原胞内部相对位移通常有恢复力，在 $\mathbf{k}=0$ 仍可有有限频率，构成光学支。
+
+中性极性晶体的子格相对位移还产生极化及宏观电场，为纵向光学模增加恢复力。整体平移不改变中性原胞的偶极矩，故仍保留三个刚体零模；短程相对位移恢复力本身也足以产生有限光学频率。
+\item 附加 Hessian 为 $\kappa\delta_{\mathbf{R}\mathbf{R}'}\delta_{ij}$，其行和不为零；动力学矩阵增加 $(\kappa/M)I_3$。于是三条原平移模都变为 $\omega(0)=\sqrt{\kappa/M}$。基底固定，晶体相对基底整体位移会增加势能，故原来“任意整体平移不改力”的前提不成立。
+\item 极化为 $P=Zew/\Omega$，无自由电荷的纵向静电条件给 $E=-P/(\epsilon_0\epsilon_\infty)$。两离子的电场力方向相反，消去质心后相对运动满足 $\mu_r\ddot w=-\mu_r\omega_T^2w+ZeE$，因此
+\[
+\omega_L^2-\omega_T^2=\frac{(Ze)^2}{\epsilon_0\epsilon_\infty\Omega\mu_r}>0.
+\]
+横向位移不产生同方向宏观纵场，故没有这项恢复力。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维含两个子格点 $A,B$ 的 SSH 链，胞内、胞间跃迁分别为实数 $t_1,t_2>0$，晶格常数 $a>0$，在位能为零、跃迁矩阵元为 $-t_1,-t_2$。$N$ 为周期样品原胞数，$\sigma_z=\diag(1,-1)$ 为 $(A,B)$ 基中的 Pauli 矩阵。
+\begin{enumerate}
+\item 写出 Bloch 哈密顿量，推导两条能带及带隙闭合条件。
+\item 说明手征对称性并将非对角元 $q(k)=t_1+t_2\ee^{-\ii ka}$ 在复平面上的轨迹与绕数联系。
+\item 对从 $A_1$ 开始、向右延伸至无穷的开边界链，给出零能边缘态递推关系与可归一化条件。
+\item 在 Bloch 基中作 $U(k)=\diag(1,\ee^{\ii ka})$ 的周期变换，$H'=U^\dagger HU$。求新非对角因子的绕数，并解释为什么仅改变原胞标记不应被误认为改变实际开链边界态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以胞坐标定义 Bloch 基
+$\ket{A,k}=N^{-1/2}\sum_n\ee^{\ii kna}\ket{A_n}$、
+$\ket{B,k}=N^{-1/2}\sum_n\ee^{\ii kna}\ket{B_n}$。$A_n$ 分别耦合 $B_n$ 与 $B_{n-1}$，后者相位为 $\ee^{-\ii ka}$；采用实际跃迁矩阵元 $-t_1,-t_2$，得到
+\[
+ H(k)=-\begin{pmatrix}0&q(k)\\q(k)^*&0\end{pmatrix},\qquad
+ q(k)=t_1+t_2\ee^{-\ii ka}.
+\]
+由 $E^2=|q|^2$ 得
+\[
+ \boxed{E_\pm(k)=\pm\sqrt{t_1^2+t_2^2+2t_1t_2\cos ka}},\qquad
+ \boxed{E_g=2|t_1-t_2|}.
+\]
+正跃迁参数下，只有 $t_1=t_2$、$ka=\pi\pmod{2\pi}$ 时闭隙。
+\item $\sigma_zH\sigma_z=-H$ 给出手征对称，故非零能量成 $\pm E$ 对。$k$ 从 $-\pi/a$ 增至 $\pi/a$ 时，$q(k)$ 绕圆心 $t_1$、半径 $t_2$ 的圆顺时针一周，因而
+\[
+ \nu=\frac{1}{2\pi\ii}\oint\frac{\dd q}{q}
+ =\begin{cases}-1,&t_2>t_1,\\0,&t_2<t_1.\end{cases}
+\]
+$t_1=t_2$ 时圆经过原点，$q=0$，能隙闭合且绕数无定义。绕数及边界的对应必须使用相同原胞和终止约定。
+\item 对题定左端的半无限链，取 $B_n=0$，$E=0$ 时 $B_n$ 方程给
+\[
+ A_{n+1}=-\frac{t_1}{t_2}A_n,
+ \qquad A_n=A_1(-t_1/t_2)^{n-1}.
+\]
+左边界 $B_0=0$ 自动满足。几何级数收敛当且仅当 $t_1<t_2$，此时
+\[
+ A_1=\sqrt{1-(t_1/t_2)^2},\qquad
+ \xi=\frac{a}{\ln(t_2/t_1)}.
+\]
+\item 新因子为 $q'=\ee^{\ii ka}q$，所以 $\dd\ln q'=\ii a\dd k+\dd\ln q$，整个区积分给 $\nu'=1+\nu$。这相当于重新分配 B 轨道的胞标签；若保持同一物理样品，轨道位置与切断哪些键也须同时重写。仅比较两个不同原胞定义下的整数而不固定终止方式，不能据此宣布物理相变或边界态消失。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{15\baselineskip}
+\begin{question}
+弹性 Bragg 衍射实验中入射波长为 $\lambda>0$，晶面间距为 $d>0$，$\theta$ 是入射束与晶面的掠射角。
+\begin{enumerate}
+\item 解释 $2d\sin\theta=n\lambda$ 与 Laue 条件 $\mathbf{k}_{\mathrm{out}}-\mathbf{k}_{\mathrm{in}}=\mathbf{G}$ 的等价关系。
+\item 说明高阶 Bragg 峰是否意味着独立的新晶面族。
+\item 在固定波长下，某晶面间距产生小相对伸长 $\varepsilon$。求散射角 $2\theta$ 的一阶变化，并计算 $\theta=30^\circ$、$\varepsilon=2.00\times10^{-3}$ 时的变化。
+\item 若样品未变形而光源有两条邻近波长 $\lambda,\lambda+\delta\lambda$，求峰角间距。对一般小均匀应变张量 $\varepsilon_{ij}$，又应如何把峰移与晶面方向联系？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设弹性散射 $|\mathbf{k}_{\mathrm{out}}|=|\mathbf{k}_{\mathrm{in}}|=k=2\pi/\lambda$。Laue 条件为 $\mathbf{k}_{\mathrm{out}}-\mathbf{k}_{\mathrm{in}}=\mathbf{G}$，取模方得
+\[
+ 2\mathbf{k}_{\mathrm{in}}\cdot\mathbf{G}+G^2=0.
+\]
+$\mathbf{G}$ 垂直于散射所对应的晶面。入射束与晶面的掠射角为 $\theta$，由上式取投影大小，
+\[
+ |\mathbf{k}_{\mathrm{in}}\cdot\mathbf{G}|=kG\sin\theta=G^2/2,
+ \qquad G=2k\sin\theta.
+\]
+同一法向的第 $n$ 阶反射取 $\mathbf{G}=n\mathbf{G}_0$、$|\mathbf{G}_0|=2\pi/d$，于是
+\[
+ \boxed{2d\sin\theta=n\lambda}.
+\]
+
+\item 高阶反射 $n\mathbf{G}_0$ 不引入新的法向，只表示沿同一晶面法向的更高空间 Fourier 分量。可以把它称为间距 $d$ 的面族的第 $n$ 阶，也可按衍射索引记为间距 $d/n$ 的 $(nh,nk,nl)$ 反射；这两种标记给出相同散射矢量。
+
+几何 Laue 条件只决定允许的峰位，是否真正出现还取决于结构因子；高阶与低阶结构因子可以不同甚至一个消光。
+\item 对 $2d\sin\theta=n\lambda$ 求微分，固定波长给 $\dd d/d+\cot\theta\,\dd\theta=0$。故 $\delta(2\theta)=-2\varepsilon\tan\theta$，弧度值为 $-2.31\times10^{-3}$，即 $-0.132^\circ$。伸长减小衍射角，与倒格矢缩短一致。
+\item 固定 $d$ 时，微分给 $\delta(2\theta)=2\tan\theta\,\delta\lambda/\lambda$。对对称小应变，倒格矢变为 $(I-\varepsilon^{\mathsf T})\mathbf{G}$，所以 $\delta d/d=\hat{\mathbf{G}}^{\mathsf T}\varepsilon\hat{\mathbf{G}}$，从而 $\delta(2\theta)=-2\tan\theta\,\hat{\mathbf{G}}^{\mathsf T}\varepsilon\hat{\mathbf{G}}$。多个取向的峰可区分应变张量分量；单条峰移不足以唯一确定全部分量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+采用运动学单次散射近似，设三维晶格中含 $N$ 个等价格点，各点散射因子相同且在所考察的一个倒格原胞内视为常数，散射振幅 $A(\mathbf{q})\propto\sum_R \ee^{\ii\mathbf{q}\cdot R}$。
+\begin{enumerate}
+\item 证明倒格矢处存在相干增强并比较峰强随 $N$ 的标度。
+\item 解释为什么不能把总衍射积分强度也简单当作 $N^2$。
+\item 令每格点独立以概率 $p\in[0,1]$ 被散射原子占据、空位振幅为零。求平均强度，区分相干峰与弥散背景，并检验一个倒格原胞内的积分。
+\item 将同样的 $N$ 个原子分为 $K$ 个相同取向、每个含 $N/K$ 原子的晶域，域间相对相位独立均匀，且 $K$ 整除 $N$。求平均共同峰顶强度的标度，比较总积分。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在倒格矢 $\mathbf{G}$ 处，每个相位 $\ee^{\ii\mathbf{G}\cdot\mathbf{R}}=1$，因此
+\[
+ \boxed{A(\mathbf{G})\propto N},\qquad
+ \boxed{I(\mathbf{G})\propto N^2}.
+\]
+相较不相干散射的强度 $\propto N$，峰顶有额外相干增强。以 $N_1\times N_2\times N_3$ 的平行六面体样品为例，令 $\theta_i=\mathbf{q}\cdot\mathbf{a}_i$，
+\[
+ |A(\mathbf{q})|^2\propto\prod_i
+ \frac{\sin^2(N_i\theta_i/2)}{\sin^2(\theta_i/2)}.
+\]
+每个方向主峰宽度为 $O(1/N_i)$。
+\item 对任一倒格原胞 $\mathcal{C}^*$，格点相位满足正交性
+\[
+ \frac{\Omega}{(2\pi)^3}\int_{\mathcal{C}^*}
+ \ee^{\ii\mathbf{q}\cdot(\mathbf{R}-\mathbf{R}')}\dd^3q
+ =\delta_{\mathbf{R}\mathbf{R}'},
+\]
+其中 $\Omega$ 为正格原胞体积。这可在倒格平行六面体中令
+$\mathbf{q}=\sum_i\theta_i\mathbf{b}_i/(2\pi)$ 直接验证：归一化测度为
+$\prod_i\dd\theta_i/(2\pi)$，若 $\mathbf{R}-\mathbf{R}'=\sum_i n_i\mathbf{a}_i$，积分分解为
+$\prod_i\int_0^{2\pi}\ee^{\ii n_i\theta_i}\dd\theta_i/(2\pi)=\prod_i\delta_{n_i0}$。被积函数倒格周期，改选其他倒格原胞不改变积分。展开模方得到
+\[
+ \boxed{\frac{\Omega}{(2\pi)^3}\int_{\mathcal{C}^*}
+ \left|\sum_{\mathbf{R}}\ee^{\ii\mathbf{q}\cdot\mathbf{R}}\right|^2\dd^3q=N}.
+\]
+因此倒空间全峰积分按 $N$ 而非 $N^2$ 增长：三维峰高 $N^2$ 与峰体积 $\propto1/N$ 相乘即为 $N$。
+\item 以 $\eta_R=0,1$ 表示占据，$\langle\eta_R\eta_{R'}\rangle=p^2+p(1-p)\delta_{RR'}$。去掉共同原子振幅因子后
+\[
+\langle I(\mathbf{q})\rangle=p^2\left|\sum_R\ee^{\ii\mathbf{q}\cdot R}\right|^2+Np(1-p).
+\]
+第一项是占据平均的相干峰，第二项是无关联空位的弥散散射。按前述倒格胞归一测度积分得到 $Np^2+Np(1-p)=Np$，等于平均散射原子数，而非只取 $|\langle A\rangle|^2$ 所给的 $Np^2$。
+\item 总振幅为 $A=\sum_{j=1}^{K}\ee^{\ii\phi_j}A_j$。独立均匀相位满足 $\langle\ee^{\ii(\phi_j-\phi_l)}\rangle=\delta_{jl}$，因此强度为各域强度之和，共同峰顶为 $K(N/K)^2=N^2/K$，只差共同散射因子。每域峰宽按其尺寸增大，而倒格胞积分为 $K(N/K)=N$；失去域间相干降低峰顶，不减少总单次散射权重。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维正方晶格的晶格常数为 $a>0$，每个胞的散射中心位于 $\mathbf{r}_A=(0,0)$、$\mathbf{r}_B=(a/2,0)$，复散射因子分别为 $f_A,f_B$，在本题比较的反射间视为常数。
+\begin{enumerate}
+\item 对倒格矢 $\mathbf{G}_{hk}=(2\pi/a)(h,k)$ 求基元结构因子 $S_{hk}$。
+\item 若两原子散射因子相同，确定哪些 Bragg 点系统消光；讨论两原子不同时消光怎样被解除。
+\item 在已扣除几何和热振动因素、且 $f_A,f_B$ 为实正数时，求奇 $h$ 与偶 $h$ 的结构因子强度比，并说明它是否依赖 $k$。
+\item 把 B 位置推广为 $(\eta a,0)$，$0<\eta<1$，仍允许复散射因子。推导 $|S_{hk}|^2-|S_{-h,-k}|^2$，并说明为何 $\eta=1/2$ 时即使散射因子为复数也没有此强度差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\mathbf{G}_{hk}\cdot\mathbf{r}_B=\pi h$，所以
+\[
+ \boxed{S_{hk}=f_A+(-1)^hf_B},\qquad
+ |S_{hk}|^2=|f_A|^2+|f_B|^2
+ +2(-1)^h\Re(f_Af_B^*).
+\]
+
+\item 若 $f_A=f_B=f\ne0$，奇 $h$ 时 $S=0$、偶 $h$ 时 $|S|^2=4|f|^2$，消光条件与 $k$ 无关。若 $f_A\ne f_B$，原奇 $h$ 反射恢复为 $|f_A-f_B|^2$；对一般复因子，偶 $h$ 也可能在 $f_A=-f_B$ 时相消。
+
+若两站点在所有物理属性上完全相同，实际最小平移还可缩为 $(a/2,0)$，此时原来的奇 $h$ 点本来就不属于真正的倒格子；若只是给定散射条件下因子偶然相同，则不能据此推断晶格平移周期改变。
+\item 对题给实正且视为固定的散射因子，结构因子部分的强度比为
+\[
+ \boxed{\frac{I_{\mathrm{odd}}}{I_{\mathrm{even}}}
+ =\frac{(f_A-f_B)^2}{(f_A+f_B)^2}}.
+\]
+这个模型表达式不含 $k$。
+\item 记 $\phi=2\pi h\eta$，则 $S_{hk}=f_A+f_B\ee^{\ii\phi}$。展开交叉项得到
+\[
+|S_{hk}|^2-|S_{-h,-k}|^2=4\Im(f_Af_B^*)\sin\phi.
+\]
+差异需散射对比有相对复相位且基元几何给非零正弦。$\eta=1/2$ 时 $\sin(\pi h)=0$，故这组反射强度仍相等。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{26\baselineskip}\else\Needspace{14\baselineskip}\fi
+\begin{question}
+二维正方晶格的格距为 $a>0$、每点质量为 $M>0$，允许面内二维位移。水平、竖直最近邻为无预应力中心弹簧，刚度 $K_1>0$；两条对角方向最近邻的刚度均为 $K_2\ge0$。每根键能量为其相对位移在键方向投影的平方乘刚度的一半。只考虑谐近似。
+\begin{enumerate}
+\item 写出质量归一化的完整 $2\times2$ 动力学矩阵，明确每类独立键的方向。
+\item 沿 $\mathbf{q}=(q,0)$ 求纵、横两支完整色散。解释 $K_2=0$ 的横支为何不是普通稳定声学支。
+\item 在一般方向展开到 $q^2$，给出各向同性长波条件及该条件下两声速，并由弹性能说明 $K_2>0$ 如何消除剪切软模。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 独立正向键为 $a\hat{\mathbf{x}},a\hat{\mathbf{y}},a(\hat{\mathbf{x}}+\hat{\mathbf{y}}),a(\hat{\mathbf{x}}-\hat{\mathbf{y}})$，后两单位方向各含 $1/\sqrt2$。每对正反键贡献 $2K[1-\cos(\mathbf{q}\cdot\delta)]\hat\delta\hat\delta^{\mathsf T}/M$，所以
+\begin{align*}
+MD_{xx}&=2K_1(1-\cos q_xa)+2K_2(1-\cos q_xa\cos q_ya),\\
+MD_{yy}&=2K_1(1-\cos q_ya)+2K_2(1-\cos q_xa\cos q_ya),\\
+MD_{xy}&=MD_{yx}=2K_2\sin q_xa\sin q_ya.
+\end{align*}
+矩阵实对称，$\omega^2$ 是其两个本征值。
+\item 令 $q_y=0$，非对角项为零，得到 $\omega_L^2=4(K_1+K_2)\sin^2(qa/2)/M$、$\omega_T^2=4K_2\sin^2(qa/2)/M$。若 $K_2=0$，沿 $x$ 的波可令整列沿 $y$ 平移，所有水平键在一阶无纵向伸长，竖直列内部也无相对位移，因此横支在整条方向上为零，而非只有 $q=0$ 的平移零模。
+\item 二阶矩阵为
+\[
+D\simeq\frac{a^2}{M}\begin{pmatrix}(K_1+K_2)q_x^2+K_2q_y^2&2K_2q_xq_y\\2K_2q_xq_y&K_2q_x^2+(K_1+K_2)q_y^2\end{pmatrix}.
+\]
+要写成 $c_T^2q^2I+(c_L^2-c_T^2)\mathbf{q}\mathbf{q}^{\mathsf T}$，须 $K_1=2K_2$。此时 $c_L=a\sqrt{3K_2/M}$、$c_T=a\sqrt{K_2/M}$。对均匀剪切 $u_y=\gamma x$，对角键各有非零投影伸长，单位面积弹性能为 $K_2\gamma^2/2$；因此 $K_2>0$ 赋予有限剪切刚度。
+\end{enumerate}\end{solution}\end{question}

@@ -1,0 +1,136 @@
+\heading{量子场论-tsn-模拟题3-期中}
+
+\begin{question}
+四维时空中令 $x^0=t$，粒子的四动量为 $p^\mu=(E,p_x,p_y,p_z)$，静质量 $m>0$，满足 $p^2=m^2$、$E>0$。考察沿 $z$ 方向、速度 $v$（$|v|<1$）的被动 Lorentz 变换。
+\begin{enumerate}
+\item 由保持 $t^2-z^2$ 不变并要求 $v=0$ 时为恒等变换，推导标准推动矩阵及快速度参数。
+\item 求四动量的变换关系及粒子静止系相对于原系的速度（限 $p_x=p_y=0$）。
+\item 证明正能量质量壳测度 $\dd^3p/(2E)$ 不变，并在原系各向同性发射能量固定为 $E_0>0$ 的无质量粒子，求新系能量和传播方向与原系发射角的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 新系原点满足 $z=vt$，故 $z'=A(z-vt)$，其中 $A>0$。设 $t'=Bt+Cz$，逐项比较 $t'^2-z'^2=t^2-z^2$ 得 $B^2-A^2v^2=1$、$BC+A^2v=0$、$C^2-A^2=-1$。选择连续连接恒等元的分支 $B=A=(1-v^2)^{-1/2}\equiv\gamma$、$C=-\gamma v$，即
+\[
+ \begin{pmatrix}t'\\z'\end{pmatrix}=\begin{pmatrix}\gamma&-\gamma v\\-\gamma v&\gamma\end{pmatrix}\begin{pmatrix}t\\z\end{pmatrix}.
+\]
+定义快速度 $\xi=\artanh v$，则 $\gamma=\cosh\xi$、$\gamma v=\sinh\xi$，双曲函数加法公式给出同向推动的快速度相加。横向坐标不变。
+\item 四动量按同一矩阵变换：$E'=\gamma(E-vp_z)$、$p_z'=\gamma(p_z-vE)$，$p_x,p_y$ 不变。若横向动量为零，令 $v=p_z/E$，质量壳关系保证 $|v|<1$；此时 $p_z'=0$、$E'=\gamma(E-p_z^2/E)=m$。
+\item 固定横向动量，$E=\sqrt{m^2+\mathbf{p}^2}$，故 $\partial E/\partial p_z=p_z/E$。于是 $\partial p_z'/\partial p_z=\gamma(1-vp_z/E)=E'/E$。横向变量恒等变换，Jacobian 为 $E'/E$，因而
+\[
+ \frac{\dd^3p'}{2E'}=\frac{\dd^3p}{2E}.
+\]
+对无质量粒子令原发射系能量为 $E_0$、与 $+z$ 夹角为 $\theta_0$，则 $p_z=E_0\cos\theta_0$，推动后的能量为 $E'=\gamma E_0(1-v\cos\theta_0)$。其角度满足 $\cos\theta'=(\cos\theta_0-v)/(1-v\cos\theta_0)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维自由 Dirac 场质量为 $m>0$，其方程为 $(\ii\gamma^\mu\partial_\mu-m)\psi=0$，四阶 Dirac 矩阵满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4$、$(\gamma^\mu)^\dagger=\gamma^0\gamma^\mu\gamma^0$，其中 $I_4$ 为四阶单位矩阵。记 $\bar\psi=\psi^\dagger\gamma^0$。
+\begin{enumerate}
+\item 导出每个分量的 Klein--Gordon 方程，并求平面波的质量壳条件。
+\item 由原方程及其厄米共轭证明 $j^\mu=\bar\psi\gamma^\mu\psi$ 守恒，并说明经典单粒子旋量的 $j^0$ 的非负性。
+\item 求满足 $(\ii\gamma^\mu\partial_\mu-m)S_{\mathrm{F}}(x)=\ii\delta^4(x)I_4$ 的 Feynman 格林函数，明确极点处方。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 左乘 $\ii\gamma^\nu\partial_\nu+m$，混合质量项抵消。因 $\partial_\nu\partial_\mu$ 对称，矩阵乘积中的反对称部分不贡献，故
+\[
+ (\ii\gamma^\nu\partial_\nu+m)(\ii\gamma^\mu\partial_\mu-m)=-\partial_\mu\partial^\mu-m^2.
+\]
+各分量满足 $(\Box+m^2)\psi=0$。代入 $\psi=u(p)\ee^{-\ii p\cdot x}$ 得 $(\slashed{p}-m)u=0$，其中 $\slashed{p}=\gamma^\mu p_\mu$。再乘 $\slashed{p}+m$ 得 $(p^2-m^2)u=0$；非零振幅要求 $p^2=m^2$。
+\item 原方程给 $\gamma^\mu\partial_\mu\psi=-\ii m\psi$；取厄米共轭后右乘 $\gamma^0$，得 $(\partial_\mu\bar\psi)\gamma^\mu=\ii m\bar\psi$。因此
+\[
+ \partial_\mu j^\mu=\ii m\bar\psi\psi-\ii m\bar\psi\psi=0.
+\]
+因 $(\gamma^0)^2=I_4$，经典旋量或单粒子波函数的 $j^0=\psi^\dagger\psi=\sum_a|\psi_a|^2\ge0$。
+\Needspace{11\baselineskip}
+\item 写 $S_{\mathrm{F}}(x)=\int\dd^4p\,\ee^{-\ii p\cdot x}\widetilde S_{\mathrm{F}}(p)/(2\pi)^4$，方程成为 $(\slashed{p}-m)\widetilde S_{\mathrm{F}}=\ii I_4$。利用 $(\slashed{p}-m)(\slashed{p}+m)=(p^2-m^2)I_4$，取正频极点位于下半平面、负频极点位于上半平面的处方，得到
+\[
+ S_{\mathrm{F}}(x)=\int\frac{\dd^4p}{(2\pi)^4}\frac{\ii(\slashed{p}+m)\ee^{-\ii p\cdot x}}{p^2-m^2+\ii0}.
+\]
+能量极点趋于 $p^0=+\sqrt{\mathbf{p}^2+m^2}-\ii0$ 与 $p^0=-\sqrt{\mathbf{p}^2+m^2}+\ii0$。作用微分算符后分子约去分母（在分布极限下），恢复给定 delta 源。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑无量纲实变量 $q$ 的欧氏作用量 $S(q)=aq^2/2+\lambda q^4/4!$，$a>0$、$\lambda\ge0$。归一化生成函数为
+\[
+ Z(J)=\frac{\int_{\mathbb{R}}\dd q\,\ee^{-S(q)+Jq}}{\int_{\mathbb{R}}\dd q\,\ee^{-S(q)}},
+\]
+其中 $a,\lambda,J$ 均无量纲，$J$ 是实源。把 $\lambda$ 视为小参数，保留到一阶。
+\begin{enumerate}
+\item 求自由矩 $\langle q^{2n}\rangle_0$ 的递推式及闭式。
+\item 求相互作用下的 $\langle q^2\rangle$ 到一阶，并解释归一化分母的作用。
+\item 求四阶连通累积量 $\kappa_4=\langle q^4\rangle-3\langle q^2\rangle^2$ 到一阶，并比较与四价顶点缩并的组合系数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $n\ge1$，边界项 $[q^{2n-1}\ee^{-aq^2/2}]_{-\infty}^{\infty}=0$。展开导数并积分，得 $(2n-1)\langle q^{2n-2}\rangle_0=a\langle q^{2n}\rangle_0$。从 $\langle1\rangle_0=1$ 递推得
+\[
+ \langle q^{2n}\rangle_0=(2n-1)!!/a^n,
+\]
+其中 $(-1)!!=1$；奇数矩由宇称为零。
+\item 对任意多项式 $F$，展开指数和归一化分母：
+\[
+ \langle F\rangle=\langle F\rangle_0-\frac{\lambda}{24}(\langle Fq^4\rangle_0-\langle F\rangle_0\langle q^4\rangle_0)+O(\lambda^2).
+\]
+代 $F=q^2$ 及上一问的矩，得
+\[
+ \langle q^2\rangle=\frac{1}{a}-\frac{\lambda}{24}\left(\frac{15}{a^3}-\frac{3}{a^3}\right)+O(\lambda^2)=\frac{1}{a}-\frac{\lambda}{2a^3}+O(\lambda^2).
+\]
+分母抵消与外部插入无关的真空因子，确保 $\langle1\rangle=1$。
+\item 同理
+\[
+ \langle q^4\rangle=\frac{3}{a^2}-\frac{\lambda}{24}\left(\frac{105}{a^4}-\frac{9}{a^4}\right)+O(\lambda^2)=\frac{3}{a^2}-\frac{4\lambda}{a^4}+O(\lambda^2).
+\]
+而 $3\langle q^2\rangle^2=3/a^2-3\lambda/a^4+O(\lambda^2)$，故 $\kappa_4=-\lambda/a^4+O(\lambda^2)$。四个外部因子必须分别连至四价顶点，有 $4!$ 种缩并，抵消作用量中的 $1/4!$，每条连接给自由二点函数 $1/a$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+在 $1+1$ 维全直线上，实标量场 $\phi(t,x)$ 的作用量含一个静止点缺陷：
+\[
+ S=\frac{1}{2}\int\dd t\int_{-\infty}^{\infty}\dd x\,
+ [\dot\phi^2-(\partial_x\phi)^2-m^2\phi^2]
+ -\frac{\kappa}{2}\int\dd t\,\phi(t,0)^2,
+\]
+其中 $m>0$ 为场的质量，$\kappa\in\mathbb{R}$ 为质量维数为 $1$ 的点缺陷耦合；$t$ 为时间，$x$ 为沿直线的位置。场在 $x=0$ 连续，空间导数允许跃变；无穷远取散射态或平方可积态，时间端点变分为零。
+\begin{enumerate}
+\item 分别在 $x<0,x>0$ 变分，导出体方程和缺陷处连接条件。
+\item 对从左侧入射的正频波，写 $\phi=\Re[\ee^{-\ii\omega t}f(x)]$，其中 $f(x<0)=\ee^{\ii kx}+r\ee^{-\ii kx}$、$f(x>0)=t_k\ee^{\ii kx}$、$k>0$。求 $r,t_k$，证明反射率与透射率之和为一。
+\item 求所有局域模及其归一化，按 $\kappa$ 分类讨论稳定、零频与指数增长情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两半轴分部积分后，$x=0$ 处的变分系数为
+$[\partial_x\phi(0^+)-\partial_x\phi(0^-)-\kappa\phi(0)]\delta\phi(0)$。故
+\[
+ (\partial_t^2-\partial_x^2+m^2)\phi=0\quad(x\ne0),\qquad
+ \partial_x\phi(0^+)-\partial_x\phi(0^-)=\kappa\phi(0).
+\]
+连续性消去 $\partial_x^2\phi$ 中可能的 $\delta'$ 项；等价的分布方程为
+$(\partial_t^2-\partial_x^2+m^2+\kappa\delta(x))\phi=0$。
+\item 体方程给 $\omega=\sqrt{k^2+m^2}$。连续性给 $t_k=1+r$，导数跃变给 $2\ii kr=\kappa(1+r)$，因而
+\[
+ r=\frac{\kappa}{2\ii k-\kappa},\qquad
+ t_k=\frac{2\ii k}{2\ii k-\kappa}.
+\]
+两侧波数和频率相同，平面波平均能流的绝对值正比于 $\omega k$ 乘振幅模方，故
+\[
+ R=|r|^2=\frac{\kappa^2}{4k^2+\kappa^2},\qquad
+ \mathcal{T}=|t_k|^2=\frac{4k^2}{4k^2+\kappa^2},\qquad R+\mathcal{T}=1.
+\]
+
+\item 平方可积解的两端必须衰减，连续性使 $f_b(x)=A\ee^{-a|x|}$，$a>0$。跃变条件为 $-2a=\kappa$，所以仅 $\kappa<0$ 有一个局域模：
+\[
+ f_b(x)=\sqrt{-\kappa/2}\,\ee^{\kappa|x|/2},\qquad
+ \int_{-\infty}^{\infty}|f_b|^2\dd x=1,\qquad
+ \omega_b^2=m^2-\kappa^2/4.
+\]
+$-2m<\kappa<0$ 时它是稳定振子；$\kappa=-2m$ 时模坐标为 $A_0+B_0t$，其中 $A_0,B_0$ 是实初值常数；$\kappa<-2m$ 时含 $\ee^{t\sqrt{\kappa^2/4-m^2}}$ 的增长支。$\kappa\ge0$ 时无局域模。连续谱均有 $\omega^2=k^2+m^2>0$，对应稳定传播模；两端衰减解与连接条件已穷尽全部局域谱。
+\end{enumerate}
+\end{solution}
+\end{question}

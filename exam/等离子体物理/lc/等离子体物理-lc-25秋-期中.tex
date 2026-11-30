@@ -1,0 +1,343 @@
+\heading{等离子体物理-lc-25秋-期中}
+
+\begin{question}
+以下 $s$ 在粒子下标中表示组分，$m_s,q_s,n_s,T_s$ 分别为质量、电荷、数密度和绝对温度，$\mathbf{u}_s$ 为平均速度；$e>0$ 为元电荷。离子电荷为 $Ze$，$Z>0$ 为电荷数。稳定性小问中的 $s$ 另指复增长率，其单位为 $\mathrm{s^{-1}}$。
+考虑由电子和一种离子组成的弱耦合聚变等离子体，粒子间主要发生库仑碰撞。
+\begin{enumerate}
+\item 说明速度分布可近似为局域麦克斯韦分布的条件，并写出数密度为 $n_s$、平均速度为 $\mathbf{u}_s$、温度为 $T_s$ 的第 $s$ 种粒子的速度分布。
+\item 说明趋于该分布的物理机制，并区分同种粒子的热化与电子、离子之间的温度平衡。
+\item 托卡马克用环向电流进行欧姆加热。比较相同电流密度下的加热功率，解释当 $\kB T_e$ 达到 $1.6\times10^{-16}\,\mathrm{J}$ 量级时，加热能力随温度升高而减弱的原因。
+\item 线性扰动按 $\ee^{st}$ 演化，其特征多项式为 $P(s)=s^3+a_1s^2+a_2s+a_3$，其中 $a_j$ 为实数，单位为 $\mathrm{s^{-j}}$，$j=1,2,3$。说明劳斯判据，并用它求所有根均满足 $\Re s<0$ 的充要条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 若同种粒子弛豫时间 $\tau_{ss}$ 远小于宏观加热、输运及损失时间，且分布在所考察的空间尺度上变化缓慢，则碰撞能使每种粒子分别接近局域热平衡。以 $f_s(\mathbf{v})\dd^3v$ 表示单位体积内、速度落入 $\dd^3v$ 的组分 $s$ 粒子数，则
+\[
+\boxed{f_s(\mathbf{v})=n_s\left(\frac{m_s}{2\pi \kB T_s}\right)^{3/2}
+\exp\left[-\frac{m_s|\mathbf{v}-\mathbf{u}_s|^2}{2\kB T_s}\right].}
+\]
+持续注入的快粒子或过慢的碰撞弛豫可能留下非热尾部。
+
+\item 库仑作用主要产生大量小角度散射，累积改变粒子的速度方向和能量。碰撞守恒粒子数、动量和能量，并使熵增加，最终趋于上述麦克斯韦分布。
+
+电子--电子及离子--离子碰撞分别建立各自的温度；电子--离子碰撞才能使两种温度趋同。由于 $m_i\gg m_e$，一次电子--离子散射中电子可交换的能量份额通常仅为 $m_e/m_i$ 量级，温度平衡比电子的方向散射慢。因此两种分布都近似麦克斯韦分布时仍可有 $T_e\ne T_i$。
+
+\item 电子平均动量方程中的电场力与碰撞阻力平衡给出
+\[
+-en_e\mathbf{E}-m_en_e\nu_{ei}(\mathbf{u}_e-\mathbf{u}_i)=0,
+\qquad
+\mathbf{J}=en_e(\mathbf{u}_i-\mathbf{u}_e),
+\]
+从而电阻率为 $\eta=m_e\nu_{ei}/(n_e e^2)$。热电子速率 $v_{Te}\sim\sqrt{\kB T_e/m_e}$，库仑大角散射尺度 $b_{90}\sim Ze^2/(4\pi\epsilon_0m_ev_{Te}^2)$，故包含小角散射累积的碰撞频率具有尺度关系
+\[
+\nu_{ei}\sim n_i v_{Te}b_{90}^2\ln\Lambda\propto n_i Z^2T_e^{-3/2}\ln\Lambda.
+\]
+由 $n_e=Zn_i$，得 $\eta\propto ZT_e^{-3/2}\ln\Lambda$。其中 $\ln\Lambda$ 为库仑对数。库仑对数的变化较慢，而温度升高使电阻率迅速降低。在给定电流密度下，单位体积欧姆加热功率
+\[
+P_{\Omega}=\mathbf{J}\cdot\mathbf{E}=\eta J^2
+\]
+随之下降。题给温度约为 $1\,\mathrm{keV}$，升温后欧姆加热逐渐变弱。
+
+\item 对无虚轴根且劳斯表首列无零项的实系数多项式，首列符号变化次数等于右半平面根数。三次多项式的表为
+\[
+\begin{array}{c|cc}
+s^3&1&a_2\\
+s^2&a_1&a_3\\
+s^1&(a_1a_2-a_3)/a_1&0\\
+s^0&a_3&0
+\end{array}
+\]
+最高次项系数为正，严格稳定要求首列全为正。因此
+\[
+\boxed{a_1>0,\qquad a_2>0,\qquad a_3>0,\qquad a_1a_2>a_3.}
+\]
+边界不能纳入严格稳定区：$a_3=0$ 时有零根；当 $a_1,a_2>0$ 且 $a_3=a_1a_2$ 时，$P(s)=(s+a_1)(s^2+a_2)$，含一对纯虚根。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$e>0$ 为元电荷；$m_e,m_i$ 分别为电子、离子质量，$\omega$ 为驱动角频率。
+面积为 $A$ 的两块平行导体板位于 $x=\pm L$，电势固定为 $V(\pm L)=\pm V_0$，其中 $L>0$、$V_0>0$。忽略边缘效应和极板外侧电场。充入等离子体时，未加电压的电子和单价离子数密度均为 $n_0$，两种粒子都与温度 $T$ 的热库达到平衡，且 $m_i\gg m_e$。极板不吸收或发射粒子，只保留 $eV_0/(\kB T)\ll1$ 的一阶响应。
+\begin{enumerate}
+\item 极板间为真空时，求电势分布。
+\item 极板间充满上述等离子体时，求电势与空间电荷密度。
+\item 求电容 $C=Q/(2V_0)$，其中 $Q$ 为正极板内表面的电荷。
+\item 若边界电势变为 $V(\pm L,t)=\pm V_0\cos\omega t$，说明(c)中的电容何时仍适用；若电子能跟随而离子来不及响应，电容如何改变？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 真空中 $V''=0$。由两端边值确定两个积分常数，得
+\[
+V(x)=V_0x/L,\qquad -L\le x\le L.
+\]
+\item 线性化力平衡 $\kB T\,n_s'=-q_s n_s V'$，并用粒子数约束确定常数，得
+\[
+n_e=n_0\left(1+\frac{eV}{\kB T}\right),\qquad
+n_i=n_0\left(1-\frac{eV}{\kB T}\right).
+\]
+一阶近似下 $\rho=e(n_i-n_e)=-2n_0e^2V/(\kB T)$。电势为奇函数，因此该阶数下两种粒子的总数均不变。泊松方程化为
+\[
+V''=\frac{V}{\lambda_{\mathrm{D}}^2},\qquad
+\lambda_{\mathrm{D}}=\sqrt{\frac{\epsilon_0\kB T}{2n_0e^2}}.
+\]
+通解 $C_1\sinh(x/\lambda_{\mathrm{D}})+C_2\cosh(x/\lambda_{\mathrm{D}})$ 满足边值时 $C_2=0$，故
+\[
+\boxed{V(x)=V_0\frac{\sinh(x/\lambda_{\mathrm{D}})}{\sinh(L/\lambda_{\mathrm{D}})},\qquad
+\rho(x)=-\frac{\epsilon_0V_0}{\lambda_{\mathrm{D}}^2}
+\frac{\sinh(x/\lambda_{\mathrm{D}})}{\sinh(L/\lambda_{\mathrm{D}})}.}
+\]
+
+\item 正极板朝向等离子体的法向为 $-\hat{\mathbf{x}}$，而 $\mathbf{E}(L^-)=-V'(L)\hat{\mathbf{x}}$，故 $Q=\epsilon_0A V'(L)$。于是
+\[
+\boxed{C=\frac{\epsilon_0A}{2\lambda_{\mathrm{D}}}\coth\frac{L}{\lambda_{\mathrm{D}}}.}
+\]
+当 $L\ll\lambda_{\mathrm{D}}$ 时，$\coth(L/\lambda_{\mathrm{D}})\simeq\lambda_{\mathrm{D}}/L$，得到真空电容；当 $L\gg\lambda_{\mathrm{D}}$ 时，电势主要降落在两侧屏蔽层中，$C\simeq\epsilon_0A/(2\lambda_{\mathrm{D}})$。
+
+\item 设 $\tau_e,\tau_i$ 分别为电子、离子建立上述等温密度响应所需的最长弛豫时间，包括粒子重新分布和热平衡的时间。若
+\[
+\omega\tau_e\ll1,\qquad\omega\tau_i\ll1,
+\]
+并满足 $\omega L/c\ll1$（$c$ 为光速）及小电势条件，则可在(b)中以 $V_0\cos\omega t$ 代替 $V_0$，因而 $Q(t)=2CV_0\cos\omega t$。这里不能仅用电子等离子体频率判断准静态性；离子重新分布及热化也须足够快。
+
+若离子密度在振荡期间保持 $n_i=n_0$，而电子仍能建立等温响应，则
+\[
+\rho=-\frac{n_0e^2}{\kB T}V,\qquad
+\lambda_{\mathrm{D}e}=\sqrt{\frac{\epsilon_0\kB T}{n_0e^2}}=\sqrt2\lambda_{\mathrm{D}}.
+\]
+故此频率区间内的准静态电容为
+\[
+C_e=\frac{\epsilon_0A}{2\lambda_{\mathrm{D}e}}\coth\frac{L}{\lambda_{\mathrm{D}e}}.
+\]
+定义 $\omega_{ps}=\sqrt{n_0e^2/(\epsilon_0m_s)}$。典型的惯性分离区间为 $\omega_{pi}\ll\omega\ll\omega_{pe}$，还需满足电子的重新分布和等温条件。更高频率或显著碰撞滞后下，电荷与电压不再同相，必须求动态响应。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\hat{\mathbf{r}},\hat{\boldsymbol{\theta}},\hat{\mathbf{z}}$ 是右手柱坐标单位矢量；$t=0$ 为给定初始时刻，$U,W$ 为有符号初速度分量。
+无限长直导线沿 $z$ 轴通有恒定电流 $I>0$。导线外的磁场为
+\[
+\mathbf{B}=\frac{K}{r}\hat{\boldsymbol{\theta}},\qquad K=\frac{\mu_0I}{2\pi},
+\]
+其中 $(r,\theta,z)$ 为柱坐标。质量为 $m>0$、电荷为 $q\ne0$ 的粒子初始位于 $(r_0,0,z_0)$，初速度为 $\mathbf{v}_0=U\hat{\mathbf{r}}+W\hat{\boldsymbol{\theta}}$。假设 $m\max(|U|,|W|)/(|q|K)\ll1$，保留最低非零阶导心漂移。
+\begin{enumerate}
+\item 求导心运动方程及其轨道。
+\item 列出粒子精确运动的能量和两个对称性守恒量，并说明导心方程是否保持动能不变。
+\item 缓慢加入弱恒定电场 $\mathbf{E}=E_0\hat{\mathbf{z}}$，使磁矩仍可作为绝热不变量。以相对于电漂移的回旋速度定义垂直动能，判断垂直、平行动能是否分别为常数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $B=K/r$、$\mathbf{b}=\hat{\boldsymbol{\theta}}$、$\mu=mv_\perp^2/(2B)$。磁场梯度和磁力线曲率分别为
+\[
+\nabla B=-\frac{B}{r}\hat{\mathbf{r}},\qquad
+\boldsymbol{\kappa}=(\mathbf{b}\cdot\nabla)\mathbf{b}=-\frac{1}{r}\hat{\mathbf{r}}.
+\]
+回旋平均的磁矩力为 $-\mu\nabla B$。横向力 $\mathbf{F}$ 由 $q\mathbf{v}_D\times\mathbf{B}+\mathbf{F}=0$ 平衡，给出 $\mathbf{v}_D=\mathbf{F}\times\mathbf{B}/(qB^2)$，故
+\[
+\mathbf{v}_{\nabla B}=\frac{\mu}{qB}\mathbf{b}\times\nabla B
+=\frac{\mu}{qr}\hat{\mathbf{z}}.
+\]
+平行运动需要向心力 $mv_\parallel^2\boldsymbol{\kappa}$，由 $q\mathbf{v}_c\times\mathbf{B}=mv_\parallel^2\boldsymbol{\kappa}$ 得
+\[
+\mathbf{v}_c=\frac{mv_\parallel^2}{qB}\mathbf{b}\times\boldsymbol{\kappa}
+=\frac{mv_\parallel^2}{qBr}\hat{\mathbf{z}}.
+\]
+又因 $\mathbf{b}\cdot\nabla B=0$，平行动量方程给出 $\dot v_\parallel=0$。于是
+\[
+\boxed{\dot R=0,\qquad \dot\Theta=\frac{v_\parallel}{R},\qquad
+\dot Z=\frac{m}{qK}\left(v_\parallel^2+\frac{v_\perp^2}{2}\right).}
+\]
+该阶数下 $v_\parallel=W$、$v_\perp^2=U^2$。导心与粒子位置的最低阶关系为 $\mathbf{R}=\mathbf{r}+\mathbf{v}_\perp\times\mathbf{b}/\Omega$，其中有符号回旋频率 $\Omega=qB/m$。因此
+\[
+R=r_0,\qquad \Theta=\frac{W}{r_0}t,\qquad
+Z=z_0+\frac{mU}{qB(r_0)}+\frac{m(W^2+U^2/2)}{qK}t.
+\]
+
+\item 磁力不做功，精确守恒的动能为 $\mathcal{E}=m(v_r^2+v_\theta^2+v_z^2)/2$。可选矢势
+\[
+\mathbf{A}=-K\ln(r/r_*)\hat{\mathbf{z}},\qquad r_*>0,
+\]
+其旋度正是 $\mathbf{B}$。拉格朗日量不显含 $\theta,z$，故
+\[
+\boxed{P_\theta=mr^2\dot\theta=mr v_\theta,\qquad
+P_z=m\dot z-qK\ln(r/r_*)}
+\]
+也精确守恒。磁矩 $\mu$ 是导心近似中的绝热不变量，并非一般精确轨道的额外严格守恒量。
+
+导心方程给出 $R=r_0$，所以 $B(R)$ 不变；同时 $v_\parallel$ 与 $\mu$ 不变。因此所保留阶数的动能
+\[
+\mathcal{E}_{\mathrm{gc}}=\frac{1}{2}mv_\parallel^2+\mu B(R)
+\]
+保持不变。漂移速度平方对动能的贡献属于更高阶。
+
+\item 电漂移为
+\[
+\mathbf{v}_E=\frac{\mathbf{E}\times\mathbf{B}}{B^2}=-\frac{E_0R}{K}\hat{\mathbf{r}},
+\qquad \frac{\dot R}{R}=-\alpha,\quad \alpha=E_0/K.
+\]
+虽然 $\mathbf{E}\cdot\mathbf{B}=0$，导心沿径向移动时所经过的磁场强度会变。由 $B=K/R$ 和 $\dot\mu=0$，
+\[
+\dot{\mathcal{E}}_\perp=\mu\dot B=\alpha\mathcal{E}_\perp.
+\]
+轴对称性仍使 $P_\theta=mR v_\parallel$ 守恒，故 $\dot v_\parallel=\alpha v_\parallel$，从而
+\[
+\boxed{\dot{\mathcal{E}}_\parallel=2\alpha\mathcal{E}_\parallel,
+\qquad \dot{\mathcal{E}}_\perp=\alpha\mathcal{E}_\perp.}
+\]
+除 $E_0=0$ 或相应初始动能为零外，两者均非常数。$E_0>0$ 时粒子向强磁场区域漂移，两者增加；$E_0<0$ 时两者减少。电场通过轴向梯度与曲率漂移做功，
+\[
+q\mathbf{E}\cdot(\mathbf{v}_{\nabla B}+\mathbf{v}_c)
+=\alpha(\mathcal{E}_\perp+2\mathcal{E}_\parallel),
+\]
+与上述总能量变化相符。结论限于 $|\alpha|\ll|\Omega|$、电漂移和曲率漂移仍满足导心展开的时间区间。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$e>0$ 为元电荷；$n_{e1},\mathbf{u}_1,p_{e1}$ 为电子密度、速度、压强的一阶扰动，$\omega$ 可取复数。
+均匀等离子体中离子固定为数密度 $n_0$ 的正背景，电子电荷为 $-e$、质量为 $m_e$。平衡电场和电子流速为零，$\mathbf{B}_0=B_0\hat{\mathbf{z}}$，其中 $B_0>0$。考虑波矢 $\mathbf{k}=k\hat{\mathbf{x}}$、$k>0$ 的小振幅静电扰动，$\mathbf{E}_1=E_x\hat{\mathbf{x}}$，各扰动按 $\ee^{\ii(kx-\omega t)}$ 变化；采用 $kc\gg|\omega|$ 的静电近似。
+\begin{enumerate}
+\item 忽略电子压强及碰撞，推导非零频率波支的色散关系，并给出名称。
+\item 判断该波的纵横性质，说明静电近似下的磁场扰动。
+\item 电子温度为 $T_e>0$，采用线性压强闭合 $p_{e1}=\Gamma_e \kB T_e n_{e1}$，其中 $\Gamma_e>0$ 为给定常数。求该流体模型的色散关系。
+\item 在(c)中加入电子动量损失项 $-m_e\nu\mathbf{u}_1$，其中 $\nu>0$。推导含碰撞的色散关系，并给出弱碰撞时波幅的阻尼率。
+\end{enumerate}
+\begin{solution}
+记 $\Omega_e=eB_0/m_e>0$、$\omega_{pe}^2=n_0e^2/(\epsilon_0m_e)$。
+\begin{enumerate}
+\item 线性连续方程、动量方程和泊松方程为
+\begin{align*}
+-\ii\omega n_1+\ii k n_0u_x&=0,\\
+-\ii\omega u_x&=-eE_x/m_e-\Omega_e u_y,\\
+-\ii\omega u_y&=\Omega_e u_x,\\
+\ii kE_x&=-en_1/\epsilon_0.
+\end{align*}
+对 $\omega\ne0$，前后两式给出 $n_1=kn_0u_x/\omega$、$E_x=\ii en_0u_x/(\epsilon_0\omega)$；横向动量方程给出 $u_y=\ii\Omega_e u_x/\omega$。代入 $x$ 分量，得到
+\[
+-\ii\omega u_x=-\frac{\ii}{\omega}(\omega_{pe}^2+\Omega_e^2)u_x,
+\qquad
+\boxed{\omega^2=\omega_{pe}^2+\Omega_e^2.}
+\]
+这是上混杂振荡；冷流体极限的频率与 $k$ 无关。
+
+\item 电场平行于波矢，故它是纵波。法拉第定律给出
+\[
+\mathbf{B}_1=\frac{\mathbf{k}\times\mathbf{E}_1}{\omega}=0
+\]
+到所保留的静电阶数。电子速度仍有 $u_y$ 分量，因此“纵波”指电场极化，不表示所有粒子速度都平行于 $\mathbf{k}$。完整麦克斯韦系统中横向电流会产生较小的横向场；纯纵向电场是所给 $kc\gg|\omega|$ 极限中的近似。
+
+\item 定义 $c_e^2=\Gamma_e \kB T_e/m_e$。压强力在 $x$ 方程中增加 $-\ii k c_e^2n_1/n_0$，代入连续方程后为 $-\ii k^2c_e^2u_x/\omega$。因此
+\[
+\boxed{\omega^2=\omega_{pe}^2+\Omega_e^2+k^2c_e^2.}
+\]
+该结果采用题给压强闭合，不含有限回旋半径的动理学谐波。
+
+\item 令 $s=-\ii\omega$、$A=\omega_{pe}^2+k^2c_e^2$。线性方程可写成
+\[
+s n_1+\ii k n_0u_x=0,\qquad
+(s+\nu)u_x+\Omega_eu_y+\frac{\ii A}{kn_0}n_1=0,
+\qquad(s+\nu)u_y-\Omega_eu_x=0.
+\]
+其系数行列式为零给出
+\[
+\boxed{s\bigl[(s+\nu)^2+\Omega_e^2\bigr]+A(s+\nu)=0,}
+\]
+即
+\[
+\omega\bigl[(\omega+\ii\nu)^2-\Omega_e^2\bigr]-A(\omega+\ii\nu)=0.
+\]
+该三次式也保留了非振荡弛豫支。令 $\omega_0=\sqrt{A+\Omega_e^2}$；当 $\nu\ll\omega_0$ 时，在正频率波根附近置 $\omega=\omega_0+\delta\omega$，保留一阶项，
+\[
+2\omega_0^2\delta\omega+\ii\nu(2\omega_0^2-A)=0.
+\]
+因而振幅按 $\ee^{-\gamma t}$ 衰减，阻尼率为
+\[
+\boxed{\gamma=\frac{\nu(A+2\Omega_e^2)}{2(A+\Omega_e^2)}+O(\nu^2/\omega_0).}
+\]
+负频率根有相同阻尼率，非振荡根为 $s=-\nu A/(A+\Omega_e^2)+O(\nu^2/\omega_0)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\rho,p,\mathbf{u},\mathbf{B},\mathbf{J}$ 分别为质量密度、压强、流速、磁感应强度和电流密度，$\hat{\mathbf{n}}$ 为边界外法向单位矢量；体积元 $\dd^3x$ 对固定区域的笛卡尔坐标积分。
+固定的有界区域 $V$ 内，理想磁流体满足
+\begin{align*}
+\partial_t\rho+\nabla\cdot(\rho\mathbf{u})&=0,\\
+\rho(\partial_t+\mathbf{u}\cdot\nabla)\mathbf{u}&=-\nabla p+\mathbf{J}\times\mathbf{B},\\
+\partial_t\mathbf{B}&=\nabla\times(\mathbf{u}\times\mathbf{B}),\\
+\mathbf{J}&=\mu_0^{-1}\nabla\times\mathbf{B},\qquad\nabla\cdot\mathbf{B}=0.
+\end{align*}
+取 $\rho>0$，状态方程为 $p=K_s\rho^\gamma$，其中 $K_s>0$ 为全区域相同且不随时间变化的常数，$\gamma>1$。边界始终满足 $\mathbf{u}|_{\partial V}=0$、$\mathbf{B}\cdot\hat{\mathbf{n}}|_{\partial V}=0$；假设所有场光滑，且区域内存在光滑矢势 $\mathbf{A}$，满足 $\mathbf{B}=\nabla\times\mathbf{A}$。分别证明下列积分守恒：
+\begin{enumerate}
+\item 总能量 $E=\int_V\varepsilon\dd^3x$，其中 $\varepsilon=\rho u^2/2+B^2/(2\mu_0)+p/(\gamma-1)$。
+\item 磁螺旋度 $H=\int_V\mathbf{A}\cdot\mathbf{B}\dd^3x$，并说明其规范不变性。
+\item 交叉螺旋度 $H_c=\int_V\mathbf{u}\cdot\mathbf{B}\dd^3x$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $D_t=\partial_t+\mathbf{u}\cdot\nabla$、$K=\rho u^2/2$、$e_{\mathrm{int}}=p/(\gamma-1)$。由连续方程与动量方程，
+\[
+\partial_tK+\nabla\cdot(K\mathbf{u})
+=-\mathbf{u}\cdot\nabla p+\mathbf{u}\cdot(\mathbf{J}\times\mathbf{B}).
+\]
+状态方程给出 $D_tp=-\gamma p\nabla\cdot\mathbf{u}$，因而
+\[
+\partial_te_{\mathrm{int}}+\nabla\cdot(e_{\mathrm{int}}\mathbf{u})
+=-p\nabla\cdot\mathbf{u}.
+\]
+令 $\mathbf{E}=-\mathbf{u}\times\mathbf{B}$。将法拉第定律与 $\mathbf{B}/\mu_0$ 点乘，并用
+$\nabla\cdot(\mathbf{E}\times\mathbf{B})=\mathbf{B}\cdot\nabla\times\mathbf{E}-\mathbf{E}\cdot\nabla\times\mathbf{B}$，得
+\[
+\partial_t\frac{B^2}{2\mu_0}
++\nabla\cdot\frac{\mathbf{E}\times\mathbf{B}}{\mu_0}
+=-\mathbf{J}\cdot\mathbf{E}=-\mathbf{u}\cdot(\mathbf{J}\times\mathbf{B}).
+\]
+三式相加，压强项合为 $-\nabla\cdot(p\mathbf{u})$，得到
+\[
+\partial_t\varepsilon+\nabla\cdot\left[
+\left(\varepsilon+p+\frac{B^2}{2\mu_0}\right)\mathbf{u}
+-\frac{\mathbf{u}\cdot\mathbf{B}}{\mu_0}\mathbf{B}\right]=0.
+\]
+边界速度为零，通量为零；对 $V$ 积分即有 $\dd E/\dd t=0$。
+
+\item 由法拉第定律可写 $\partial_t\mathbf{A}=-\mathbf{E}-\nabla\Phi$。利用 $\nabla\cdot\mathbf{B}=0$，
+\begin{align*}
+\partial_t(\mathbf{A}\cdot\mathbf{B})
+&=(-\mathbf{E}-\nabla\Phi)\cdot\mathbf{B}-\mathbf{A}\cdot\nabla\times\mathbf{E}\\
+&=-2\mathbf{E}\cdot\mathbf{B}-\nabla\cdot(\Phi\mathbf{B}+\mathbf{E}\times\mathbf{A}).
+\end{align*}
+理想欧姆定律使 $\mathbf{E}\cdot\mathbf{B}=0$。边界上 $\mathbf{u}=0$ 使 $\mathbf{E}=0$，又有 $\mathbf{B}\cdot\hat{\mathbf{n}}=0$，故所有表面通量消失，$\dd H/\dd t=0$。在 $\mathbf{A}\mapsto\mathbf{A}+\nabla\chi$ 下，
+\[
+\Delta H=\int_V\nabla\chi\cdot\mathbf{B}\dd^3x
+=\int_{\partial V}\chi\mathbf{B}\cdot\hat{\mathbf{n}}\dd S=0,
+\]
+所以该积分与所选光滑规范无关。
+
+\item 正压状态方程允许定义比焓
+\[
+w(\rho)=\int_0^\rho\frac{p'(\varrho)}{\varrho}\,\dd\varrho
+=\frac{\gamma K_s}{\gamma-1}\rho^{\gamma-1},\qquad
+\nabla w=\frac{\nabla p}{\rho}.
+\]
+于是 $D_t\mathbf{u}=-\nabla w+(\mathbf{J}\times\mathbf{B})/\rho$，而感应方程给出
+\[
+D_t\mathbf{B}=(\mathbf{B}\cdot\nabla)\mathbf{u}-\mathbf{B}\nabla\cdot\mathbf{u}.
+\]
+两式分别与 $\mathbf{B},\mathbf{u}$ 点乘再相加，磁力项因垂直于 $\mathbf{B}$ 而消失，故
+\[
+D_t(\mathbf{u}\cdot\mathbf{B})
+=\mathbf{B}\cdot\nabla\left(\frac{u^2}{2}-w\right)
+-(\mathbf{u}\cdot\mathbf{B})\nabla\cdot\mathbf{u}.
+\]
+由 $\nabla\cdot\mathbf{B}=0$，化为局域守恒律
+\[
+\partial_t(\mathbf{u}\cdot\mathbf{B})+\nabla\cdot\left[
+\mathbf{u}(\mathbf{u}\cdot\mathbf{B})+\mathbf{B}\left(w-\frac{u^2}{2}\right)\right]=0.
+\]
+边界上两项法向通量均为零，故 $\dd H_c/\dd t=0$。
+\end{enumerate}
+\end{solution}
+\end{question}

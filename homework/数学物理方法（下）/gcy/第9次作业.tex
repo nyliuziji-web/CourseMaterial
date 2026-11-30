@@ -1,11 +1,11 @@
-﻿\heading{数学物理方法（下）-第9次作业}
+\heading{第9次作业}
 
 
 \begin{question}
-判断 \(\lambda=0\) 是否为本征值问题
+设 $0<a<b$，径向区间为 $a<\rho<b$。判断 \(\lambda=0\) 是否为本征值问题
 \[
 \begin{cases}
-\dfrac1\rho\dfrac d{d\rho}\left(\rho R'\right)+\left(\lambda-\dfrac1{\rho^2}\right)R=0,\\
+\dfrac{1}{\rho}\dfrac{\dd}{\dd\rho}\left(\rho R'\right)+\left(\lambda-\dfrac{1}{\rho^2}\right)R=0,\\
 R(a)=0,\qquad R'(b)=0
 \end{cases}
 \]
@@ -17,87 +17,101 @@ R(a)=0,\qquad R'(b)=0
 \]
 故
 \[
-R=C\rho+\frac D\rho.
+R=C\rho+\frac{D}{\rho}.
 \]
 由 \(R(a)=0\) 得 \(D=-Ca^2\)，再由
 \[
-R'(b)=C-\frac D{b^2}=C\left(1+\frac{a^2}{b^2}\right)=0
+R'(b)=C-\frac{D}{b^2}=C\left(1+\frac{a^2}{b^2}\right)=0
 \]
 得 \(C=0\)，从而 \(D=0\)。只有零解，所以 \(\lambda=0\) 不是本征值。
 \end{solution}
 \end{question}
 
 \begin{question}
-将
+固定 $x>0$，记 $N_\nu=Y_\nu$ 为第二类 Bessel 函数。将
 \[
 \left.\frac{\partial N_\nu(x)}{\partial\nu}\right|_{\nu=0}
 \]
 表示为柱函数的线性组合。
 \begin{solution}
-利用
+固定 $x>0$，记 $A=\partial_\nu J_\nu(x)|_0$、$B=\partial_\nu^2J_\nu(x)|_0$。
+由 $N_\nu=(J_\nu\cos\pi\nu-J_{-\nu})/\sin\pi\nu$ 及
+$J_{\pm\nu}=J_0\pm\nu A+\nu^2B/2+O(\nu^3)$，得
 \[
-N_\nu(x)=\frac{J_\nu(x)\cos\nu\pi-J_{-\nu}(x)}{\sin\nu\pi}
+N_\nu=\frac{2\nu A-(\pi^2/2)\nu^2J_0+O(\nu^3)}{\pi\nu+O(\nu^3)}
+=\frac{2A}{\pi}-\frac{\pi}{2}\nu J_0+O(\nu^2).
 \]
-并在 \(\nu=0\) 附近展开。由于分子和分母在 \(\nu=0\) 同时为零，先由一阶项得到
+比较一次项即得
 \[
-\left.\frac{\partial J_\nu(x)}{\partial\nu}\right|_{\nu=0}=\frac\pi2N_0(x)
-\]
-这是 \(N_0\) 的定义式。再比较二阶项，或者对上式作关于 \(\nu\) 的 Laurent 展开并消去奇异项，可得
-\[
-\left.\frac{\partial N_\nu(x)}{\partial\nu}\right|_{\nu=0}
-=-\frac\pi2J_0(x).
+\boxed{\left.\partial_\nu N_\nu(x)\right|_{\nu=0}=-\frac{\pi}{2}J_0(x)}.
 \]
 \end{solution}
 \end{question}
 
+\Needspace{22\baselineskip}
 \begin{question}
-计算若干 Bessel 函数积分。
+计算以下 Bessel 函数积分，其中 $a,k,s>0$，$\nu\ge0$，$j_{\nu,n}$ 是 $J_\nu$ 的第 $n$ 个正零点：
+\begin{enumerate}
+\item $\displaystyle I_1=\int_0^a xJ_0(kx)\dd x$。
+\item $\displaystyle I_2=\int_0^a x^3J_0(kx)\dd x$。
+\item $\displaystyle I_3=\int_0^a xJ_\nu^2(j_{\nu,n}x/a)\dd x$。
+\item $\displaystyle I_4=\int_0^\infty\ee^{-sx}J_0(kx)\dd x$。
+\end{enumerate}
 \begin{solution}
-常用递推关系为
+\begin{enumerate}
+\item 由 $[zJ_1(z)]'=zJ_0(z)$，令 $z=kx$，得
 \[
-\frac{\dd}{\dd{x}}\left[x^\nu J_\nu(x)\right]=x^\nu J_{\nu-1}(x),\qquad
-\frac{\dd}{\dd{x}}\left[x^{-\nu}J_\nu(x)\right]=-x^{-\nu}J_{\nu+1}(x),
+I_1=\frac{1}{k^2}[zJ_1(z)]_0^{ka}=\frac{aJ_1(ka)}{k}.
 \]
-对 \(N_\nu\) 也成立。这两式可由
+\item 将 $x^3J_0(kx)$ 写成 $x^2[xJ_1(kx)]'/k$，分部积分，并用 $[z^2J_2(z)]'=z^2J_1(z)$，得
 \[
-J_\nu'=\frac12(J_{\nu-1}-J_{\nu+1}),\qquad
-\frac{\nu}{x}J_\nu=\frac12(J_{\nu-1}+J_{\nu+1})
+\begin{aligned}
+I_2&=\frac{a^3J_1(ka)}{k}-\frac{2}{k}\int_0^a x^2J_1(kx)\dd x\\
+&=\frac{a^3J_1(ka)}{k}-\frac{2a^2J_2(ka)}{k^2}.
+\end{aligned}
 \]
-相加、相减得到。于是
+\item Bessel 方程给出恒等式
 \[
-\int_0^x t^{n+1}J_n(t)\,\dd{t}=x^{n+1}J_{n+1}(x)
+\frac{\dd}{\dd z}\left\{\frac{1}{2}[(z^2-\nu^2)J_\nu^2+z^2(J_\nu')^2]\right\}=zJ_\nu^2.
 \]
-由第一条递推式直接得到。其余题目通过分部积分把多余的 \(t\) 次幂降下去，再反复用上面的递推式化为相邻阶柱函数。例如
+下端极限为零，上端 $J_\nu(j_{\nu,n})=0$，故
 \[
-\int_0^x t^3J_0(t)\,\dd{t}
+I_3=\frac{a^2}{2}[J_\nu'(j_{\nu,n})]^2
+=\frac{a^2}{2}J_{\nu+1}^2(j_{\nu,n}).
 \]
-令 \(dv=tJ_0(t)\,\dd{t}=\dd[tJ_1(t)]\)，则
+最后一步用 $J_\nu'=(\nu/z)J_\nu-J_{\nu+1}$。
+\item 利用 $J_0(kx)=\pi^{-1}\int_0^\pi\cos(kx\cos\theta)\dd\theta$。因 $s>0$，积分绝对可交换，故
 \[
-\int_0^x t^3J_0(t)\,\dd{t}
-=x^3J_1(x)-2\int_0^x t^2J_1(t)\,\dd{t}.
+I_4=\frac{1}{\pi}\int_0^\pi\frac{s\,\dd\theta}{s^2+k^2\cos^2\theta}.
 \]
-再由 \(\dd[t^2J_2(t)]=t^2J_1(t)\,\dd{t}\)，得
+取对称区间 $[0,\pi/2]$，再令 $t=\tan\theta$，得
 \[
-\int_0^x t^3J_0(t)\,\dd{t}
-=x^3J_1(x)-2x^2J_2(x).
+I_4=\frac{2s}{\pi}\int_0^\infty\frac{\dd t}{s^2t^2+s^2+k^2}
+=\frac{1}{\sqrt{s^2+k^2}}.
 \]
-
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\Needspace{18\baselineskip}
 \begin{question}
-若 \(m\ne n\)，证明
+设 $m,n$ 为不同的非负整数，$x>0$，$J_n$ 为第一类 Bessel 函数。
+\begin{enumerate}
+\item 证明
 \[
-\int \frac1xJ_n(x)J_m(x)\,dx
+\int \frac{1}{x}J_n(x)J_m(x)\,\dd{x}
 =\frac{x}{m^2-n^2}\left[J_mJ_{n+1}-J_{m+1}J_n\right]
-+\frac1{m+n}J_mJ_n,
++\frac{1}{m+n}J_mJ_n+C,
 \]
-并求
+其中 $C$ 为积分常数。
+\item 计算
 \[
-\int_0^\infty\frac{J_1^2(x)}{x^2}\,dx.
+\int_0^\infty\frac{J_1^2(x)}{x^2}\,\dd x.
 \]
+\end{enumerate}
 \begin{solution}
-证明从 Bessel 方程
+\begin{enumerate}
+\item 从 Bessel 方程
 \[
 x^2J_\nu''+xJ_\nu'+(x^2-\nu^2)J_\nu=0
 \]
@@ -106,36 +120,34 @@ x^2J_\nu''+xJ_\nu'+(x^2-\nu^2)J_\nu=0
 \frac{\dd}{\dd{x}}\left[x(J_m'J_n-J_n'J_m)\right]
 =\frac{m^2-n^2}{x}J_mJ_n.
 \]
+利用递推关系 $J_\nu'=\nu J_\nu/x-J_{\nu+1}$ 并积分，得
+\[
+\boxed{\int\frac{J_nJ_m}{x}\,\dd{x}
+=\frac{x(J_mJ_{n+1}-J_{m+1}J_n)}{m^2-n^2}
++\frac{J_mJ_n}{m+n}+C}.
+\]
+\item 定积分在零点的被积函数趋于 $1/4$，在无穷远为 $O(x^{-3})$，故收敛。
+为直接计算该积分，取 $f(s)=\sqrt{1-s^2}$（$|s|<1$），区间外为零，并定义
+$\widehat f(x)=\int_{\mathbb{R}}f(s)\ee^{\ii xs}\dd s$。令 $s=\cos\theta$，由
+$\pi J_0(x)=\int_0^\pi\ee^{\ii x\cos\theta}\dd\theta$ 及零阶 Bessel 方程得
+\[
+\widehat f(x)=\int_0^\pi\ee^{\ii x\cos\theta}\sin^2\theta\dd\theta
+=\pi[J_0(x)+J_0''(x)]
+=-\frac{\pi}{x}J_0'(x)=\frac{\pi}{x}J_1(x).
+\]
+原点处按连续极限取值。在本题 Fourier 约定下，$\int\ee^{\ii x(s-t)}\dd x=2\pi\delta(s-t)$，
+因此先将 $|\widehat f|^2$ 展开成 $s,t$ 双积分再积分 $x$，得到
+$\int|\widehat f|^2\dd x=2\pi\int|f|^2\dd s$。对本题平方可积的 $f$ 可用光滑逼近取极限。
 因此
 \[
-\int\frac1xJ_nJ_m\,\dd{x}
-=\frac{x(J_m'J_n-J_n'J_m)}{m^2-n^2}.
+\int_0^\infty\frac{J_1^2(x)}{x^2}\dd x
+=\frac{1}{2\pi^2}\int_{\mathbb{R}}|\widehat f(x)|^2\dd x
+=\frac{1}{\pi}\int_{-1}^{1}(1-s^2)\dd s
+=\frac{4}{3\pi}.
 \]
-再用递推式
-\[
-J_\nu'=\frac12(J_{\nu-1}-J_{\nu+1}),\qquad
-\frac{\nu}{x}J_\nu=\frac12(J_{\nu-1}+J_{\nu+1})
-\]
-把导数和 \(J_{\nu-1}\) 改写成 \(J_\nu,J_{\nu+1}\)，即得到题设不定积分公式。
-
-为求定积分，不能把
-\[
-\frac{J_1(x)}x=\frac{J_0(x)+J_2(x)}2
-\]
-代入后逐项积分，因为单个平方积分并不绝对收敛。应直接使用收敛的 Weber--Schafheitlin 积分
-\[
-\int_0^\infty x^{-\lambda}J_\nu^2(x)\,\dd{x}
-=\frac{\Gamma(\lambda)\Gamma\left(\nu+\frac{1-\lambda}{2}\right)}
-{2^\lambda\Gamma^2\left(\frac{\lambda+1}{2}\right)
-\Gamma\left(\nu+\frac{1+\lambda}{2}\right)},
-\qquad 0<\lambda<2\nu+1.
-\]
-取 \(\nu=1,\lambda=2\)，得到
-\[
-\int_0^\infty\frac{J_1^2(x)}{x^2}\,\dd{x}=\frac{4}{3\pi}.
-\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\setcounter{section}{10}
+
 

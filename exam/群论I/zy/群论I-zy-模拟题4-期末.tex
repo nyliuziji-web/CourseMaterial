@@ -1,0 +1,367 @@
+\heading{群论I-zy-模拟题4-期末}
+
+\begin{question}
+四面体正旋转群同构于 $A_4$，含单位元、三个二阶双换位和八个三阶元素。
+\begin{enumerate}
+\item 证明三阶元素在 $A_4$ 中分裂为两个大小为 $4$ 的共轭类。
+\item 由 Abel 化和维数平方和得到不可约表示维数，并构造完整的复特征标表。
+\item 计算三维不可约表示的对称平方 $\operatorname{Sym}^2V$ 的分解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 若置换与 \(g=(123)\) 交换，它必须固定唯一不动点4，并在前三点上为 \(g\) 的幂，
+所以 \(C_{S_4}(g)=\langle g\rangle\)，全在 \(A_4\) 内。
+故 \(A_4\) 中该共轭类大小为 \(12/3=4\)，八个三轮换分为两类。
+\((12)\) 将 \(g\) 共轭为 \(g^{-1}\)；任何另一个完成此共轭的元素与 \((12)\) 相差一个中心化子元素，
+后者为偶置换，所以所有这类共轭元都为奇置换，\(g,g^{-1}\) 不在同一个 \(A_4\) 类中。
+记两类为 \(C,C^{-1}\)，分别是商群 \(A_4/V_4\cong C_3\) 中两个非平凡陪集。
+\item 令 \(A=(12)(34),B=(13)(24),C_0=(14)(23)\)，三者及单位元构成正规子群 \(V_4\)。
+商群 \(A_4/V_4\cong C_3\) 交换，故 \(A_4'\subseteq V_4\)。
+对 \(g=(123)\)，有 \(gAg^{-1}=C_0\)，故 \([g,A]=C_0A=B\)；
+交换子群正规，包含 \(B\) 的所有共轭，即全部三个双换位。因此 \(A_4'=V_4\)。
+
+一维表示经过 \(C_3\) 商群，恰有三个，取 \(\omega=\ee^{2\pi\ii/3}\) 后在 \(gV_4\) 上分别取 \(1,\omega,\omega^2\)。
+共有四个共轭类，故还剩一个不可约表示，其维数满足 \(3+d^2=12\)，即 \(d=3\)。
+它可由四顶点置换空间的零和子空间构造：固定顶点数为 \((4,0,1,1)\)，
+减去常数线后为 \((3,-1,0,0)\)，范数 \((9+3)/12=1\)，确实不可约。于是完整表为
+\[
+\begin{array}{c|rrrr}
+&\{e\}&3C_2&4C_3\ (C)&4C_3^{-1}\ (C^{-1})\\\hline
+\chi_0&1&1&1&1\\
+\chi_1&1&1&\omega&\omega^2\\
+\chi_2&1&1&\omega^2&\omega\\
+V&3&-1&0&0
+\end{array}.
+\]
+\item 若 \(D_V(g)\) 的本征值为 \(\mu_1,\mu_2,\mu_3\)，则对称平方上的本征值为 \(\mu_i\mu_j\)（\(i\le j\)），
+所以
+\[
+\chi_{\operatorname{Sym}^2V}(g)
+=\sum_{i\le j}\mu_i\mu_j
+=\frac{(\sum_i\mu_i)^2+\sum_i\mu_i^2}{2}
+=\frac{\chi_V(g)^2+\chi_V(g^2)}{2}.
+\]
+二阶元素平方为单位，三阶元素平方在另一三阶类，所以 \(\chi_V(g^2)=(3,3,0,0)\)，
+得到 \(\chi_{\operatorname{Sym}^2V}=(6,2,0,0)\)。
+对三个一维表示，重数均为 \((6+3\cdot2)/12=1\)；对三维表示，重数为
+\((6\cdot3+3\cdot2(-1))/12=1\)。故
+\[
+\operatorname{Sym}^2V=\chi_0\oplus\chi_1\oplus\chi_2\oplus V.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+将 $D_3\cong S_3$ 视为正三角形在平面上的对称群，二维实标准表示作用于 $(x,y)$。
+令 $z=x+\ii y$，旋转 $z\mapsto\omega z$，反射 $z\mapsto\bar z$，
+$\omega=\ee^{2\pi\ii/3}$。
+\begin{enumerate}
+\item 写出六个群元在二维表示下的本征值类型；用 Molien 公式求全部不变多项式的 Hilbert 级数；
+\item 构造次数 $2$、$3$ 的两个代数独立的实不变多项式；
+\item 从 Hilbert 级数说明所有 $D_3$-不变多项式都可由这两个基本不变量生成，
+求总次数不超过 $5$ 的独立不变量个数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单位元本征值为 \((1,1)\)，两个非平凡转动为 \((\omega,\omega^2)\)，三个反射为 \((1,-1)\)。由 Molien 公式
+\(M(t)=|G|^{-1}\sum_{g\in G}\det[I-t\rho(g)]^{-1}\)，得
+\[
+M(t)=\frac{1}{6}\left[\frac{1}{(1-t)^2}+\frac{2}{1+t+t^2}+\frac{3}{1-t^2}\right]
+=\frac{1}{(1-t^2)(1-t^3)}.
+\]
+\[
+M(t)=\sum_{a,b\ge0}t^{2a+3b}=1+t^2+t^3+t^4+t^5+2t^6+\cdots.
+\]
+\item 取 \(u=x^2+y^2=z\bar z\)、\(v=x^3-3xy^2=\Re z^3\)，在 \(z\mapsto\omega z\)、\(z\mapsto\bar z\) 下均不变。Jacobian 为
+\[
+\det\frac{\partial(u,v)}{\partial(x,y)}
+=(2x)(-6xy)-(2y)(3x^2-3y^2)=6y(y^2-3x^2),
+\]
+在 \((0,1)\) 处非零。由逆函数定理，\((u,v)\) 的像包含开集；若有多项式关系 \(F(u,v)=0\)，则 \(F\) 在开集为零，只能恒为零，所以二者代数独立。
+\item 由代数独立性，\(\mathbb{R}[u,v]\) 的 Hilbert 级数为 \([(1-t^2)(1-t^3)]^{-1}\)，与完整不变量环相同。它已包含于不变量环，逐次齐次维数又相等，故两者相等。次数不超过5的基为 \(1,u,v,u^2,uv\)，共5个独立不变量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取 $H=\langle(123)\rangle\cong C_3$ 为 $S_4$ 子群，$\lambda((123))=\omega$，
+$\omega=\ee^{2\pi\ii/3}$。
+\begin{enumerate}
+\item 求诱导表示 $\operatorname{Ind}_H^{S_4}\lambda$ 的维数。
+\item 用 Frobenius 互反求 $S_4$ 的五个不可约复表示在此诱导表示中的重数。
+共轭类按以下顺序排列：
+
+\[1,\quad(12),\quad(12)(34),\quad(123),\quad(1234).\]
+
+按此顺序，五个特征标向量分别为
+
+\[
+\begin{gathered}
+(1,1,1,1,1),\quad(1,-1,1,1,-1),\quad(2,0,2,-1,0),\\
+(3,1,-1,0,-1),\quad(3,-1,-1,0,1).
+\end{gathered}
+\]
+
+\item 验证总维数，并解释一维表示为什么都不出现。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 诱导空间可取基 \(t_i\otimes1\)，其中 \(t_i\) 为八个左陪集的代表，
+并规定 \(th\otimes1=t\otimes\lambda(h)\)。因此维数为
+\([S_4:H]\dim\lambda=(24/3)\cdot1=8\)。
+作用 \(D(g)(t_i\otimes1)=t_j\otimes\lambda(h)\) 来自唯一分解 \(gt_i=t_jh\)，不要求 \(H\) 正规。
+\item 由 Frobenius 互反律，$V_\rho$ 的重数为 $\langle\lambda,V_\rho|_H\rangle_H$，即
+\[
+m_\rho=\frac{1}{3}[\chi_\rho(e)+\omega^2\chi_\rho((123))+\omega\chi_\rho((132))]
+=\frac{\chi_\rho(e)-\chi_\rho((123))}{3}.
+\]
+这里使用两个三轮换在 \(S_4\) 中共轭及 \(\omega+\omega^2=-1\)。代入五条特征标，依次为
+\((1-1)/3,(1-1)/3,(2+1)/3,(3-0)/3,(3-0)/3\)，即 \(0,0,1,1,1\)。
+故 \(\operatorname{Ind}_H^{S_4}\lambda=V_2\oplus V_3\oplus V_3'\)。
+\item 总维数为 \(2+3+3=8\)，与陪集基计数相符。
+两个一维表示在三轮换上都取1，其限制没有 \(\omega\) 本征向量，因此与 \(\lambda\) 不相交，重数均为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设群 $D_4=\langle r,s\mid r^4=s^2=e,\ srs=r^{-1}\rangle$ 的二维表示 $E$
+为平面坐标作用，其中 $r$ 是90度转动，$s:(x,y)\mapsto(x,-y)$。令 $V=\Span_{\mathbb{C}}\{x,y\}$。
+\begin{enumerate}
+\item 分解二次齐次多项式空间 $\operatorname{Sym}^2V$，
+写出每个一维不可约成分的基函数。
+\item 计算 $\Lambda^2V$ 并判断 $xy$ 与 $x^2-y^2$ 是否可属于同一不可约表示。
+\item 设微扰 $W$ 在 $D_4$ 下为全对称标量，推导不同一维不可约态间的矩阵元选择定则。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \(x^2+y^2\) 在 \(r,s\) 下均不变，属于 \(A_1\)；\(x^2-y^2\) 在 \(r\) 下变号、\(s\) 下不变，属于 \(B_1\)；\(xy\) 在两者下均变号，属于 \(B_2\)。三者独立并张成二次齐次空间，故 \(\operatorname{Sym}^2V=A_1\oplus B_1\oplus B_2\)。
+\item \(\Lambda^2V\) 由 \(x\wedge y\) 张成，若生成元在 \((x,y)\) 上的矩阵为 \(D\)，则 \(U(g)x\wedge U(g)y=(D_{11}D_{22}-D_{12}D_{21})x\wedge y\)，所以按行列式变换，转动取1、反射取−1，因此为 \(A_2\)。\(xy\) 与 \(x^2-y^2\) 在 \(s\) 下本征值不同，分别属于 \(B_2,B_1\)，不是同一不可约表示的基。
+\item 令 \(M=\mel{f}{W}{i}\)。由 \(U(g)\ket{i}=\chi_i(g)\ket{i}\)、\(U(g)\ket{f}=\chi_f(g)\ket{f}\) 且 \(U(g)^{-1}WU(g)=W\)，每个群元都给 \(M=\chi_f(g)^*\chi_i(g)M\)。群平均与一维特征标正交性遂给
+\[
+M=\frac{1}{8}\sum_{g\in D_4}\chi_f(g)^*\chi_i(g)M
+=\delta_{\Gamma_f,\Gamma_i}M.
+\]
+所以不等价的一维不可约态之间矩阵元为零；同型之间为对称性允许。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在总角动量 $SU(2)$ 的自旋空间上取 $V_{1/2}\otimes V_{1/2}\otimes V_{1/2}$，
+置换三个张量因子产生群 $S_3$ 作用。
+\begin{enumerate}
+\item 使用两两角动量耦合，求总自旋量子数 $J$ 的可能值及重数。
+\item 分析每个总自旋扇区承载的 $S_3$ 不可约类型，并验证维数。
+\item 解释为何不存在完全反对称的三自旋 $1/2$ 纯自旋态；
+给出一个完全对称的磁量子数 $M=1/2$ 态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两个自旋 \(1/2\) 的三重态为 \(V_1\)、单态为 \(V_0\)，故先得
+\((V_0\oplus V_1)\otimes V_{1/2}\)。第一项为一个 \(V_{1/2}\)。
+在 \(V_1\otimes V_{1/2}\) 中，权重 \(M=\pm3/2\) 各出现一次，\(M=\pm1/2\) 各出现两次；
+取去最高权重 \(3/2\) 生成的一个四维 \(V_{3/2}\)，剩余 \(\pm1/2\) 各一次，形成一个 \(V_{1/2}\)。
+因此
+\[
+V_{1/2}^{\otimes3}=V_{3/2}\oplus2V_{1/2},
+\]
+\(J=3/2\) 重数1、\(J=1/2\) 重数2，总维数为 \(4+2\cdot2=8\)。
+\item 整体旋转对三个因子作用同一矩阵，所以与任何因子置换对易，置换只作用于各自旋扇区的重数空间。
+一个乘积基态被置换固定，当且仅当每条轮换内的自旋都相同；每条轮换可独立选 \(\uparrow\) 或 \(\downarrow\)，
+所以置换表示特征标为 \(2^{\text{轮换数}}\)。按类 \((e,3(12),2(123))\) 得 \((8,4,2)\)。
+与平凡、符号、二维特征标 \((1,1,1),(1,-1,1),(2,0,-1)\) 求内积，重数为
+\[
+\frac{8+12+4}{6}=4,\qquad
+\frac{8-12+4}{6}=0,\qquad
+\frac{16-4}{6}=2.
+\]
+完全对称子空间在每个 \(M=3/2,1/2,-1/2,-3/2\) 上各有一个态，
+从全向上态连续施加总降算符即可生成它们，故这四维空间正是 \(V_{3/2}\)，其置换类型为平凡型。
+其余四维空间承载两份二维 \(S_3\) 表示；对应两个磁量子数 \(M=\pm1/2\)，
+所以 \(SU(2)\) 的二维 \(V_{1/2}\) 的重数空间承载一份 \(E\)。因此
+\[
+V_{1/2}^{\otimes3}\cong (V_{3/2}\otimes\mathbf{1})\oplus(V_{1/2}\otimes E).
+\]
+
+\item 每个三自旋乘积基态都至少有两个相同的单自旋指标。
+交换这两个指标不改变该基态，但完全反对称化又要求变号，所以反对称投影中相应两项相消。
+所有基态都如此，故 \(\Lambda^3\mathbb{C}^2=0\)，不存在全反对称纯自旋态。
+完全对称且归一化的 \(M=1/2\) 态为
+\[
+\frac{\ket{\uparrow\uparrow\downarrow}+\ket{\uparrow\downarrow\uparrow}+\ket{\downarrow\uparrow\uparrow}}{\sqrt3}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半整数自旋 $j=\tfrac{1}{2}$ 的空间旋转算符为
+$U(\theta,\hat n)=\exp(-\ii\theta\hat n\cdot\boldsymbol{\sigma}/2)$，其中 $\hat n$ 为实单位向量，
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+\begin{enumerate}
+\item 证明 $U(2\pi)=-I$、$U(4\pi)=I$，解释与 $SO(3)$ 单值线性表示的差异。
+\item 设空间四分之一转 $r$ 满足 $r^4=e$，验证其自旋升举
+$R=\exp(-\ii\pi\sigma_z/4)$ 满足 $R^4=-I$。
+\item 解释如何用双群消除“表面上违反群关系”的矛盾，并求 $R$ 的两个本征值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由题给矩阵相乘可得 $\sigma_i^2=I$，且 $i\ne j$ 时 $\sigma_i\sigma_j+\sigma_j\sigma_i=0$。因此
+\[
+(\hat n\cdot\boldsymbol{\sigma})^2=\sum_i n_i^2I+
+\sum_{i<j}n_in_j(\sigma_i\sigma_j+\sigma_j\sigma_i)=I.
+\]
+把指数级数的偶数次幂、奇数次幂分别求和，得到
+\(U(\theta,\hat n)=I\cos(\theta/2)-\ii\hat n\cdot\boldsymbol{\sigma}\sin(\theta/2)\)，从而 \(U(2\pi)=-I\)、\(U(4\pi)=I\)。\(SO(3)\) 中2\(\pi\) 转动与单位元相同，因此这些自旋矩阵不能构成 \(SO(3)\) 的单值线性表示，而构成其双覆盖 \(SU(2)\) 的线性表示。
+\item \(R=\diag(\ee^{-\ii\pi/4},\ee^{\ii\pi/4})\)，所以 \(R^4=\diag(-1,-1)=-I\)。
+\item 仅由该四重轴生成的普通群为 \(C_4\)，其自旋提升群为 \(\langle R\rangle\cong C_8\)。引入中心元 \(\bar e\)，满足 \(\bar e^2=e\)、\(\widetilde r^4=\bar e\)，并取 \(D(\bar e)=-I\)，群关系便严格成立。\(R\) 的两个本征值为 \(\ee^{-\ii\pi/4},\ee^{\ii\pi/4}\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $S_4$ 中 $H=S_3$ 固定字母 $4$，令 $U$ 为 $H$ 的二维不可约复表示，
+考虑 $\operatorname{Ind}_H^{S_4}U$。
+\begin{enumerate}
+\item 利用 Frobenius 互反计算诱导表示的维数及其不可约分解。
+\item 比较将 $S_4$ 的标准三维表示 $V$ 限制到 $H$ 与将其符号扭曲
+$V\otimes\sgn$ 限制到 $H$，解释重数。
+\item 独立计算诱导特征标，校验不可约重数平方和及表示总维数，并区分它们与群的不可约维数平方和。
+\end{enumerate}
+\begin{solution}
+$S_4$ 在类 $e,(12),(12)(34),(123),(1234)$ 上的不可约特征标为：
+\[
+\begin{array}{c|rrrrr}
+&e&(12)&(12)(34)&(123)&(1234)\\\hline
+\mathbf{1}&1&1&1&1&1\\
+\sgn&1&-1&1&1&-1\\
+V_2&2&0&2&-1&0\\
+V_3&3&1&-1&0&-1\\
+V_3'&3&-1&-1&0&1
+\end{array}.
+\]
+\begin{enumerate}
+\item 选 \(S_4/H\) 的四个左陪集代表，诱导空间是四份 \(U\) 的直和，故维数 \(4\cdot2=8\)。
+在 \(H\) 的类 \((e,3(12),2(123))\) 上，\(U\) 的特征标为 \((2,0,-1)\)。
+由 Frobenius 互反律，重数为 $\langle\chi_U,\chi_\rho|_H\rangle_H$，即
+\[
+m_\rho=\frac{1}{6}[2\chi_\rho(e)+3\cdot0\cdot\chi_\rho((12))-2\chi_\rho((123))].
+\]
+代入五行得到 \(0,0,1,1,1\)，所以
+\(\operatorname{Ind}_H^{S_4}U=V_2\oplus V_3\oplus V_3'\)。
+\item 在四顶点零和空间 \(V_3\) 中，\(H\) 固定向量
+\(e_1+e_2+e_3-3e_4\)；其余子空间
+\(\{v_1e_1+v_2e_2+v_3e_3:v_1+v_2+v_3=0\}\) 承载三点标准表示 \(U\)。
+因此 \(V_3|_H=\mathbf{1}\oplus U\)，对应特征标
+\((3,1,0)=(1,1,1)+(2,0,-1)\)。
+符号扭曲后第一条线变为 \(\sgn_H\)，而 \(U\) 的特征标
+\((2,0,-1)\) 与 \((1,-1,1)\) 逐项相乘不变，故 \(U\otimes\sgn_H\cong U\)。
+于是 \(V_3'|_H=\sgn_H\oplus U\)。两者均含 \(U\) 一次，解释相同的诱导重数。
+\item 陪集可用 \(gH\mapsto g(4)\) 标为四个顶点。作用若把一个陪集送到不同陪集，
+对应诱导矩阵块在迹中无贡献；若固定，则贡献该陪集内 \(U\) 矩阵的迹。
+单位元固定四个陪集，各贡献2，总计8；换位固定两个陪集，但内部作用仍是换位，特征标为0；
+双换位及四轮换没有固定顶点，贡献0；三轮换固定一个顶点，内部为三轮换，贡献 \(-1\)。
+故独立得到
+\(\chi_{\mathrm{ind}}=(8,0,0,-1,0)\)。
+其带权范数为 \((64+8)/24=3=1^2+1^2+1^2\)，检验三种不可约成分的重数各为1。
+总维数为 \(\sum_\rho m_\rho d_\rho=2+3+3=8\)。
+另一个量 \(\sum_\rho d_\rho^2=1+1+4+9+9=24\) 属于群的全部不可约表，检验该表完备，
+不能与本表示的总维数或重数平方和混同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四个可区分自旋 $1/2$ 的算符为 $\mathbf{S}_i$（$i=1,2,3,4$），只考察总自旋量子数 $J=0$ 的二维子空间。
+单粒子正交归一态 $\ket{\uparrow_i},\ket{\downarrow_i}$ 的 $S_{iz}$ 本征值分别为 $\hbar/2,-\hbar/2$。定义两粒子态
+\[
+\begin{aligned}
+\ket{s_{ij}}&=\frac{\ket{\uparrow_i\downarrow_j}-\ket{\downarrow_i\uparrow_j}}{\sqrt2},&
+\ket{t_{ij,0}}&=\frac{\ket{\uparrow_i\downarrow_j}+\ket{\downarrow_i\uparrow_j}}{\sqrt2},\\
+\ket{t_{ij,1}}&=\ket{\uparrow_i\uparrow_j},&
+\ket{t_{ij,-1}}&=\ket{\downarrow_i\downarrow_j}.
+\end{aligned}
+\]
+所有自旋积态均按粒子 $1,2,3,4$ 排序。
+取 $\ket{A_0}=\ket{s_{12}s_{34}}$，并定义
+\[
+\ket{A_1}=\frac{\ket{t_{12,1}t_{34,-1}}-\ket{t_{12,0}t_{34,0}}+\ket{t_{12,-1}t_{34,1}}}{\sqrt3}.
+\]
+把配对 $(12),(34)$ 分别改为 $(13),(24)$，同样定义 $\ket{B_0},\ket{B_1}$。
+\begin{enumerate}
+\item 将四个态展开为积态，求 $U_{ab}=\braket{A_a}{B_b}$（$a,b=0,1$）。
+\item 以重耦合定义
+\[
+U_{ab}=(2a+1)(2b+1)
+\begin{Bmatrix}\frac{1}{2}&\frac{1}{2}&a\\\frac{1}{2}&\frac{1}{2}&a\\b&b&0\end{Bmatrix},
+\]
+计算这四个 Wigner $9j$ 值，并说明平方根维数因子的来源。
+\item 对实能量参数 $K$，将
+$H=K(\mathbf{S}_1\cdot\mathbf{S}_3+\mathbf{S}_2\cdot\mathbf{S}_4)/\hbar^2$
+限制到此单态空间，求其在 $A$ 基中的矩阵、全部本征能量与归一化本征态，并讨论 $K=0$ 和 $K$ 的正负号。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 依次记六个总磁量子数为零的积态为
+\[
+\ket{1}=\ket{\uparrow\uparrow\downarrow\downarrow},\quad
+\ket{2}=\ket{\uparrow\downarrow\uparrow\downarrow},\quad
+\ket{3}=\ket{\uparrow\downarrow\downarrow\uparrow},
+\]
+\[
+\ket{4}=\ket{\downarrow\uparrow\uparrow\downarrow},\quad
+\ket{5}=\ket{\downarrow\uparrow\downarrow\uparrow},\quad
+\ket{6}=\ket{\downarrow\downarrow\uparrow\uparrow}.
+\]
+展开题给二体态的乘积，得到其在此正交归一积态基中的系数列：
+\[
+\begin{aligned}
+A_0&=\tfrac{1}{2}(0,1,-1,-1,1,0)^{\mathsf T},&
+B_0&=\tfrac{1}{2}(1,0,-1,-1,0,1)^{\mathsf T},\\
+A_1&=\tfrac{1}{2\sqrt3}(2,-1,-1,-1,-1,2)^{\mathsf T},&
+B_1&=\tfrac{1}{2\sqrt3}(-1,2,-1,-1,2,-1)^{\mathsf T}.
+\end{aligned}
+\]
+它们各自范数为一，且 $A_0^{\mathsf T}A_1=B_0^{\mathsf T}B_1=0$。交叉内积给
+\[
+U_{00}=\frac{2}{4}=\frac{1}{2},\quad
+U_{01}=U_{10}=\frac{6}{4\sqrt3}=\frac{\sqrt3}{2},\quad
+U_{11}=-\frac{6}{12}=-\frac{1}{2}.
+\]
+所以 $U=\bigl(\begin{smallmatrix}1/2&\sqrt3/2\\\sqrt3/2&-1/2\end{smallmatrix}\bigr)$，且 $U^{\mathsf T}U=I_2$。
+\item 一般两种四角动量耦合次序之间的重叠，定义为
+$\sqrt{(2j_{12}+1)(2j_{34}+1)(2j_{13}+1)(2j_{24}+1)}$ 乘相应 $9j$ 符号；它将归一化耦合态的重叠与中间表示的维数分离。本题总自旋为零，要求 $j_{12}=j_{34}=a$、$j_{13}=j_{24}=b$，因子因此化为 $(2a+1)(2b+1)$。由已求重叠逐项得到
+\[
+\begin{array}{c|cc}
+\displaystyle\begin{Bmatrix}\frac{1}{2}&\frac{1}{2}&a\\\frac{1}{2}&\frac{1}{2}&a\\b&b&0\end{Bmatrix}&b=0&b=1\\\hline
+a=0&1/2&\sqrt3/6\\
+a=1&\sqrt3/6&-1/18
+\end{array}.
+\]
+\item 由 $\mathbf{S}_i^2=3\hbar^2/4$ 及平方展开，
+\[
+\mathbf{S}_i\cdot\mathbf{S}_j
+=\tfrac{1}{2}[(\mathbf{S}_i+\mathbf{S}_j)^2-\mathbf{S}_i^2-\mathbf{S}_j^2]
+=\frac{\hbar^2}{2}\left[b(b+1)-\frac{3}{2}\right]
+\]
+在自旋为 $b$ 的一对上成立。因此 $B_0$、$B_1$ 已是本征态，分别有能量 $-3K/2,K/2$。在 $A$ 基中
+\[
+H_A=U\begin{pmatrix}-3K/2&0\\0&K/2\end{pmatrix}U^{\mathsf T}
+=K\begin{pmatrix}0&-\sqrt3/2\\-\sqrt3/2&-1\end{pmatrix}.
+\]
+其归一化本征态为
+\[
+\ket{B_0}=\tfrac{1}{2}\ket{A_0}+\tfrac{\sqrt3}{2}\ket{A_1},
+\qquad
+\ket{B_1}=\tfrac{\sqrt3}{2}\ket{A_0}-\tfrac{1}{2}\ket{A_1}.
+\]
+$K\ne0$ 时两能量不同，在所限单态空间中各为单重；$K>0$ 时 $B_0$ 较低，$K<0$ 时 $B_1$ 较低。$K=0$ 时 $H_A=0$，任意归一化线性组合都是零能态，简并度为二。
+\end{enumerate}
+\end{solution}
+\end{question}

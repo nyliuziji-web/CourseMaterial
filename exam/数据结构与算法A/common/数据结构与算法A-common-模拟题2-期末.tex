@@ -1,0 +1,283 @@
+\heading{数据结构与算法A-common-模拟题2-期末}
+
+\begin{question}
+有向图顶点为 $0,\ldots,5$，弧为 \[0\to1,\quad1\to2,\quad2\to0,\quad2\to3,\quad3\to4,\quad4\to3,\quad4\to5.\]
+强连通分量指关于“相互可达”关系的等价类；允许长度零的路径。
+\begin{enumerate}
+\item 求全部强连通分量及压缩图，指出哪些顶点能够到达全部顶点。
+\item 写出两遍深度优先搜索求强连通分量的算法，第一遍须记录退出次序，第二遍在反向图上处理。
+\item 证明该处理次序不会把两个不同强连通分量误合并。
+\item 若新增弧 $5\to1$，求新分量；对一般图说明“能到达全部顶点”的点与压缩图源点之间的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 分量为 $C_0=\{0,1,2\}$、$C_1=\{3,4\}$、$C_2=\{5\}$；压缩图是 $C_0\to C_1\to C_2$。恰有 $0,1,2$ 可到达全部顶点。
+\item \begin{pycode}[samepage=true]
+def strongly_connected(adj):
+    n = len(adj)
+    reverse = [[] for _ in range(n)]
+    for u, edges in enumerate(adj):
+        for v in edges:
+            reverse[v].append(u)
+    seen = [False] * n
+    finish = []
+    def first(u):
+        seen[u] = True
+        for v in adj[u]:
+            if not seen[v]:
+                first(v)
+        finish.append(u)
+    for u in range(n):
+        if not seen[u]:
+            first(u)
+    label = [-1] * n
+    def second(u, number):
+        label[u] = number
+        for v in reverse[u]:
+            if label[v] == -1:
+                second(v, number)
+    number = 0
+    for u in reversed(finish):
+        if label[u] == -1:
+            second(u, number)
+            number += 1
+    return label
+\end{pycode}
+实现假定递归栈足够；可用保存邻接扫描位置的显式栈等价替代。时间为 $O(n+m)$，辅助空间含反向图为 $O(n+m)$。
+\item 压缩图无环，否则环上各分量相互可达，应属于同一分量。若分量间有弧 $C\to D$，第一遍中两者最大退出时刻满足 $f(C)>f(D)$：若先搜到 $C$，则它可继续搜到 $D$ 并在 $D$ 完成后退出；若先搜到 $D$，由于 $D$ 不能返回 $C$，$D$ 必在以后搜索 $C$ 之前完成。因而按退出时刻逆序选中的未标记分量，是剩余压缩图的源点；反向图中它没有通往其他未标记分量的弧，而内部仍强连通，所以第二遍恰取出该分量。逐次删去已标记分量即得全部结果。
+\item 新增弧把压缩链闭成环，六个顶点变为一个强连通分量。一般压缩 DAG 若有唯一源点，则任何顶点沿入边逆向回溯都必终止于该源点，所以源点可达全图，其内部全部顶点都是所求点。若有两个以上源点，它们互不可达，便不存在可达全图的顶点。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+有向无环图的顶点为 $0,\ldots,5$，按此编号已是拓扑序。带权弧为 \[\begin{aligned}&(0,1,2),(0,2,1),(1,3,-2),\\&(2,3,-1),(1,4,2),(2,4,3),\\&(3,4,1),(3,5,4),(4,5,2).\end{aligned}\]
+不同顶点序列视为不同路径。
+\begin{enumerate}
+\item 从 $0$ 求各点最短距离，并列出到 $5$ 的全部最短路径。
+\item 给出按拓扑序计算距离和最短路径条数的递推，说明相等距离时为何要累加。
+\item 写出完整程序，并证明即使边权为负也正确。
+\item 讨论不可达顶点、源点到自身的路径，以及整数条数可能很大时的计算代价。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 距离为 $(0,2,1,0,1,3)$。到 $5$ 的最短路径恰为 $0\to1\to3\to4\to5$ 与 $0\to2\to3\to4\to5$，都长 $3$。
+\item 以 $d_v$、$c_v$ 表示当前最短距离与相应路径数，初始 $d_0=0,c_0=1$，其他为 $+\infty,0$。对边 $(u,v,w)$ 令 $z=d_u+w$。若 $z<d_v$，把 $(d_v,c_v)$ 改为 $(z,c_u)$；若 $z=d_v$，令 $c_v\gets c_v+c_u$。到 $v$ 的路径按最后一条入边分成互不相交的集合，所以同长候选必须相加。本例 $c=(1,1,1,2,2,2)$。
+\item \begin{pycode}[samepage=true]
+def dag_shortest_count(adj, order, source):
+    n = len(adj)
+    distance = [float("inf")] * n
+    count = [0] * n
+    distance[source], count[source] = 0, 1
+    for u in order:
+        if count[u] == 0:
+            continue
+        for v, weight in adj[u]:
+            candidate = distance[u] + weight
+            if candidate < distance[v]:
+                distance[v] = candidate
+                count[v] = count[u]
+            elif candidate == distance[v]:
+                count[v] += count[u]
+    return distance, count
+\end{pycode}
+\texttt{order} 必须是覆盖所有顶点的合法拓扑序，邻接表不含平行弧；否则程序按边序列计数，与本题按顶点序列区分路径的约定不同。输入为整数权，因此相等比较为精确比较。处理 $v$ 前，其全部入边起点都已完成；按路径最后一条边分解并归纳，即得最终最小值及条数。不存在回到已处理顶点的有向环，所以不依赖边权非负。
+\item 不可达点保持无穷距离、零条路径；跳过零计数顶点也避免把“无穷加权值等于无穷”当作有效候选。源点到自身的空路径计一条，DAG 中不可能另有非空返回路径。按单位代价整数运算，时间 $O(n+m)$、辅助数组 $O(n)$；若按位计成本，路径数可指数增长，每次整数加法的成本与其位数成正比。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+B 树的最小度数为 $2$：每个结点至多 $3$ 个关键字；除根外至少 $1$ 个关键字，所有叶在同一层，非叶结点的孩子数比关键字数多一。插入时遇到满子结点便先分裂，再向未满结点下降；根满时先分裂根。
+\begin{enumerate}
+\item 从空树插入 $10,20,5,6,12,30,7,17$，画出结果或用逐层孩子表准确表示，并列出分裂过程。
+\item 在所得树中先删 $6$、再删 $10$；删除内部关键字时若左孩子至少含两个关键字，采用前驱替换。给出两步结果。
+\item 每个结点占一个盘块，各次操作开始无缓存，读到的页在本次操作内保留，修改或新建的页在结束时各写一次。统计插入 $17$、删除 $6$、再删除 $10$ 各自的读写次数。
+\item 设树有 $n$ 个关键字、根到叶共有 $h$ 层，推导 $n$ 的上下界与查找读盘上界。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 插入 $6$ 前根 $[5,10,20]$ 分裂，中间关键字 $10$ 升为新根，两个孩子为 $[5]$、$[20]$。插入 $17$ 前，右孩子 $[12,20,30]$ 分裂，$20$ 升入根，再把 $17$ 插入中间孩子。最终根为 $[10,20]$，从左到右三个叶分别为 $[5,6,7]$、$[12,17]$、$[30]$。
+\item 删 $6$ 后左叶为 $[5,7]$，根和其他叶不变。再删根中的 $10$，其左叶有两个关键字，取前驱 $7$ 替换 $10$ 并从左叶删去 $7$。最终根为 $[7,20]$，孩子为 $[5]$、$[12,17]$、$[30]$；各叶仍同层。
+\item 插入 $17$：读根及满右叶，共 $2$ 次读；根写入提升的 $20$，原右叶改为 $[12,17]$，新建右叶 $[30]$，共 $3$ 次写。删除 $6$：读根、左叶各一次，只有左叶修改，故 $2$ 读、$1$ 写。接着删除 $10$：重新读根和左叶，根被替换、左叶删项，故 $2$ 读、$2$ 写。新页申请不算读盘，根也未预缓存。
+\item 每层最少按二叉分支、每结点至少一个关键字，故 $n\ge1+2+\cdots+2^{h-1}=2^h-1$；每层最多四叉分支、每结点至多三个关键字，故 $n\le3(1+4+\cdots+4^{h-1})=4^h-1$。因此
+\[\log_4(n+1)\le h\le\log_2(n+1).
+\]
+一次搜索沿一条根叶路径，至多读 $\lfloor\log_2(n+1)\rfloor$ 个结点页，不包括另行读取数据文件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个非递减数组 $A,B$ 的长度分别为 $n,m$，下标均从 $0$ 开始，允许重复关键字。不给数组复制或归并，要求返回它们合并后的第 $k$ 小值，名次从 $1$ 起，$1\le k\le n+m$。
+\begin{enumerate}
+\item 对 $A=[1,4,8,10]$、$B=[2,3,9,11,12]$ 及 $k=5$，用分割位置求答案。
+\item 设从 $A$ 的左段取 $i$ 项、从 $B$ 的左段取 $j=k-i$ 项。写出合法分割的两个不等式及 $i$ 的搜索区间。
+\item 写出二分算法，覆盖一个数组为空、重复关键字和边界名次。
+\item 证明二分方向正确，给出复杂度，并解释为何不能分别取两个数组的第 $k/2$ 项后简单平均。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $i=3,j=2$，左段合计为 $1,4,8$ 与 $2,3$，右段为 $10$ 与 $9,11,12$；全部左段值不大于全部右段值，故第 $5$ 小为 $\max(8,3)=8$。例如先试 $i=2,j=3$ 时有 $B[j-1]=9>A[i]=8$，必须增大 $i$。
+\item 须满足 $A[i-1]\le B[j]$、$B[j-1]\le A[i]$，不存在的左边界取 $-\infty$、右边界取 $+\infty$。合法下标要求
+\[\max(0,k-m)\le i\le\min(k,n),\qquad j=k-i.
+\]
+两个不等式保证两数组内部排序及跨数组排序同时成立。
+\item \begin{pycode}[samepage=true]
+def kth_two_sorted(a, b, k):
+    if not 1 <= k <= len(a) + len(b):
+        raise IndexError("rank out of range")
+    if len(a) > len(b):
+        a, b = b, a
+    n, m = len(a), len(b)
+    low, high = max(0, k - m), min(k, n)
+    while low <= high:
+        i = (low + high) // 2
+        j = k - i
+        if i > 0 and j < m and a[i - 1] > b[j]:
+            high = i - 1
+        elif j > 0 and i < n and b[j - 1] > a[i]:
+            low = i + 1
+        elif i == 0:
+            return b[j - 1]
+        elif j == 0:
+            return a[i - 1]
+        else:
+            return max(a[i - 1], b[j - 1])
+\end{pycode}
+代码直接处理空侧边界，适用于具有共同全序的关键字；输入有序是前提。
+\item 若 $A[i-1]>B[j]$，增大 $i$ 会使左边界不减、$j$ 减小又使 $B$ 的右边界不增，所以所有更大 $i$ 也失败，应左移；另一不等式失败时同理右移。合法分割存在，因为实际归并的前 $k$ 项必给出某个 $i,j$。搜索区间长度至多 $\min(n,m)+1$，时间 $O(\log(\min(n,m)+2))$，仅保存固定变量，空间 $O(1)$。名次并不在两数组中等分，例如本例取左段数为 $3,2$；平均两个独立名次既可能不是输入值，也不保证正确总名次。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无环单链表结点有 \texttt{key,next} 属性，要求按非递减关键字稳定排序，不交换结点数据。构造函数 \texttt{Node(key)} 令 \texttt{next=None}。采用自底向上二路归并，每轮段长 $w$ 从 $1$ 依次加倍。
+\begin{enumerate}
+\item 对带标识序列 $3_a,1_b,2_c,1_d,4_e$，写出段长 $1,2,4$ 三轮后的序列。
+\item 说明如何截取至多 $w$ 个结点的有序段，并给出完整排序程序。
+\item 证明每轮后的有序段长度加倍且排序稳定，处理尾段不足 $w$ 的情形。
+\item 推导时间和辅助空间；比较把链表先转为数组排序再重建的实现成本。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 三轮结果依次为 $1_b,3_a,1_d,2_c,4_e$；$1_b,1_d,2_c,3_a,4_e$；最后一轮结果不变。
+\item \begin{pycode}[samepage=true]
+def cut(head, width):
+    if head is None:
+        return None
+    p = head
+    for _ in range(width - 1):
+        if p.next is None:
+            break
+        p = p.next
+    following = p.next
+    p.next = None
+    return following
+
+def merge_sort_list(head):
+    n, p = 0, head
+    while p is not None:
+        n, p = n + 1, p.next
+    dummy = Node(0)
+    dummy.next = head
+    width = 1
+    while width < n:
+        tail, current = dummy, dummy.next
+        while current is not None:
+            a = current
+            b = cut(a, width)
+            current = cut(b, width)
+            while a is not None or b is not None:
+                if b is None or (a is not None and a.key <= b.key):
+                    node, a = a, a.next
+                else:
+                    node, b = b, b.next
+                tail.next = node
+                tail = node
+            tail.next = current
+        width *= 2
+    return dummy.next
+\end{pycode}
+\item 首轮的单结点段天然有序。归并两个有序段时，每次选当前两首较小者；相等时优先左段，其结点在原链中本来就更早，故稳定性保持。每轮归并后段长至多 $2w$，除末段外恰为 $2w$。空右段等价于只输出左段，末段不足不影响不变量。段长超过总长时，整表只有一个有序段。
+\item 每轮截断与归并都只遍历常数次全部结点，耗时 $O(n)$；段长加倍，共 $\lceil\log_2n\rceil$ 轮，所以时间 $O(n\log(n+1))$。没有递归栈，只有一个哑结点和固定指针，辅助空间 $O(1)$。转数组需保存 $n$ 个引用或值，增加 $O(n)$ 空间；重建新结点还会改变结点身份。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+开放寻址的双重散列探查地址为 $(h_1(x)+j h_2(x))\bmod M$，$j=0,1,\ldots$。查询最迟在探查 $M$ 个位置后停止。散列表含 $n<M$ 个有效元素，装填因子为 $\alpha=n/M$。
+\begin{enumerate}
+\item 证明一个关键字能够遍历全部 $M$ 个槽的充要条件是 $\gcd(h_2(x),M)=1$。给出 $M=8,h_2=2$ 的失败例。
+\item 取 $M=13,h_1(x)=x\bmod13,h_2(x)=1+x\bmod12$，从空表插入 $18,31,44,57$，列出位置和平均成功探查次数。
+\item 构造许多具有相同两重散列值的关键字，说明双重散列仍可能有线性最坏探查时间。
+\item 在表中没有删除标记、且“每个失败查询的探查次序是均匀随机排列”这一额外模型下，证明失败查询期望探查次数不超过 $1/(1-\alpha)$，并指出不能把该结论无条件用于给定输入。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 首次返回起点要求 $qh_2\equiv0\pmod M$，最小正 $q=M/\gcd(h_2,M)$。因此探查周期恰为此值，遍历全部槽当且仅当最大公约数为 $1$。模 $8$、步长 $2$ 时从 $0$ 只访问 $0,2,4,6$；即使奇数槽全空，仍可能无法插入。
+\item 四者初始地址均为 $5$，步长分别为 $7,8,9,10$；实际位置依次为 $5,0,1,2$。探查次数为 $1,2,2,2$，平均 $7/4$。因 $13$ 为素数，步长 $1,\ldots,12$ 都与表长互素。
+\item 关键字 $18+156q$（$q$ 为非负整数）在模 $13$ 和模 $12$ 下的余数均不变，故均从 $5$ 开始按步长 $7$ 探查。连续插入 $1\le s<M$ 个这样的关键字，末项要检查 $s$ 个槽，总成本 $1+\cdots+s=\Theta(s^2)$；循环覆盖全部槽只保证存在空位时能找到，不保证快速。
+\item 设 $X$ 为失败查询的检查数，包括最后一个空槽。随机排列中前 $j$ 个位置全被占据的概率为
+\[\Pr(X>j)=\frac{n(n-1)\cdots(n-j+1)}{M(M-1)\cdots(M-j+1)}\le\alpha^j\quad(0\le j\le n).
+\]
+因为 $(n-q)/(M-q)\le n/M$。利用整数非负变量的尾和恒等式（每次检查贡献一次尚未终止的概率），
+\[\E X=\sum_{j=0}^{n}\Pr(X>j)\le\sum_{j=0}^{\infty}\alpha^j=\frac{1}{1-\alpha}.
+\]
+固定散列函数与相关关键字不一定满足此随机排列模型。若有删除标记，探查不能在该处停止；即使探查次序仍均匀随机，也应把有效元素与删除标记合计的槽数代入占用率，而不能只用 $n/M$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+数据流依次到达 $N$ 个有限实数，位置从 $0$ 编号，要求保留最小的 $k$ 项，其中 $1\le k\le N$；同值时优先保留到达更早者。只能用 $O(k)$ 额外存储，最后按值、位置的字典序输出。
+\begin{enumerate}
+\item 对 $[9,1,4,4,8,2,7]$、$k=3$，逐步给出保留集合。
+\item 用容量为 $k$ 的堆实现算法，明确 Python 最小堆如何表示“当前最差保留项”。
+\item 证明丢弃规则不会错过最终答案，给出时间、空间及必须读取全部输入的理由。
+\item 若任务改为输出每个长度 $k$ 窗口的最小值，给出单调双端队列算法，并证明总时间线性；相同值须保留最新位置。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按 $(\text{值},\text{位置})$ 记录，第一项后为 $\{(9,0)\}$，第二项后为 $\{(1,1),(9,0)\}$；第三项后为 $\{(1,1),(4,2),(9,0)\}$；第四项后为 $\{(1,1),(4,2),(4,3)\}$；第五项不变；第六项后为 $\{(1,1),(2,5),(4,2)\}$；第七项不变。最终较早的 $4$ 被保留。
+\item \begin{pycode}[samepage=true]
+import heapq
+
+def smallest_k(stream, k):
+    if k <= 0:
+        raise ValueError("nonpositive capacity")
+    heap = []
+    count = 0
+    for index, value in enumerate(stream):
+        count += 1
+        item = (-value, -index)
+        if len(heap) < k:
+            heapq.heappush(heap, item)
+        elif item > heap[0]:
+            heapq.heapreplace(heap, item)
+    if count < k:
+        raise ValueError("insufficient data")
+    return sorted((-v, -i) for v, i in heap)
+\end{pycode}
+取负使最大值、同值下最晚位置成为最小堆顶，即当前最差项。
+\item 扫描前 $t$ 项后，堆始终保存其最小 $\min(k,t)$ 项。堆未满时全部保留；堆满后，新项若不优于最差项，则已有 $k$ 项不劣于它，后续到达不可能使其进入前 $k$；若更优，替换最差项恰恢复不变量。扫描成本 $O(N\log(k+1))$，最后排序 $O(k\log(k+1))$，空间 $O(k)$。任一未读项都可能比此前全部值更小，所以任何正确算法最坏至少读取 $N$ 项。
+\item \begin{pycode}[samepage=true]
+from collections import deque
+
+def window_minimum(values, k):
+    if not 1 <= k <= len(values):
+        raise ValueError("invalid window")
+    queue = deque()
+    for i, value in enumerate(values):
+        while queue and queue[0] <= i - k:
+            queue.popleft()
+        while queue and values[queue[-1]] >= value:
+            queue.pop()
+        queue.append(i)
+        if i >= k - 1:
+            yield values[queue[0]]
+\end{pycode}
+队列下标递增、对应值严格递增。尾部旧值若不小于新值，则旧位置更早过期，在所有仍含旧位置的未来窗口内，新值都不劣，因此可删去；相等时同样删旧留新。头部删除过期下标，剩余最小值必在队首。每位置入队一次、最多从一端出队一次，总时间 $O(N)$，队列空间 $O(k)$。
+\end{enumerate}
+\end{solution}
+\end{question}

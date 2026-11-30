@@ -1,0 +1,653 @@
+\heading{第4次作业}
+
+\begin{question}
+考虑四维自由实标量场。设 \(S\) 为非负整数，\(c_k\in\mathbb{C}\)，定义局域算符
+\[
+\mathcal{O}_S=\sum_{k=0}^S c_k\,:\!(D_+)^k\phi\,(D_+)^{S-k}\phi\!:,
+ \qquad D_+=D_1+\ii D_2.
+\]
+乘积按正规序定义，\(D_i=\partial_i\)。原点插入产生的态按算符值分布理解；需取有限范数时可用旋转不变测试函数涂抹。以下讨论非零插入。
+
+\begin{enumerate}
+\item 定义 $\mathcal{O}_S$ 作用于真空产生的态
+\[
+\ket{\Psi}=\mathcal{O}_S(0)\ket{0}.
+\]
+令 $\mathbf{J}$ 为总角动量算符，其中 $J_3$ 是 $z$ 方向角动量。证明
+\[
+J_3\ket{\Psi}=S\ket{\Psi}.
+\]
+
+\item 记 $J_+=J_1+\ii J_2$。证明对易关系：
+\[
+[J_3,\mathcal{O}_S(0)]=S\mathcal{O}_S(0),
+\qquad
+[J_+,\mathcal{O}_S(0)]=0,
+\]
+\[
+\sum_{i=1}^3[J_i,[J_i,\mathcal{O}_S(0)]]
+=S(S+1)\mathcal{O}_S(0).
+\]
+
+\item 记绕 $z$ 轴旋转 $\theta$ 角的幺正变换为 $U_3(\theta)$，采用约定
+\[
+U_3(\theta)=\ee^{-\ii\theta J_3}.
+\]
+计算
+\[
+U_3^{-1}(\theta)\mathcal{O}_S(0)U_3(\theta).
+\]
+\end{enumerate}
+
+\begin{solution}
+标量场没有内禀自旋，空间转动对它的作用为
+$[J_i,\phi(\mathbf{x})]=\ii\epsilon_{ijk}x_j\partial_k\phi(\mathbf{x})$。
+在原点右边为零；先对 $x_j$ 求导再取原点，则场的空间导数满足
+\[
+[J_i,\partial_j\phi(0)]=\ii\epsilon_{ijk}\partial_k\phi(0).
+\]
+故 $[J_3,D_+\phi]=D_+\phi$、$[J_+,D_+\phi]=0$。对上述坐标式连续求 $k$ 次导数，只有某一次导数击中 $x_j$ 的项能在原点留下。因此
+\[
+[J_i,\partial_{j_1}\cdots\partial_{j_k}\phi(0)]
+=\ii\sum_{r=1}^k\epsilon_{ij_r a}
+\partial_{j_1}\cdots\partial_{j_{r-1}}\partial_a
+\partial_{j_{r+1}}\cdots\partial_{j_k}\phi(0).
+\]
+每个 $D_+$ 指标对 $J_3$ 都贡献 $+1$，且被 $J_+$ 湮灭，便有
+\[
+[J_3,D_+^k\phi]=kD_+^k\phi,\qquad [J_+,D_+^k\phi]=0.
+\]
+\begin{enumerate}
+\item 由乘积的对易关系，
+\[
+[J_3,\mathcal{O}_S]=\sum_{k=0}^Sc_k[k+(S-k)]
+:\!D_+^k\phi D_+^{S-k}\phi\!:=S\mathcal{O}_S.
+\]
+真空满足 $J_3\ket{0}=0$，因此
+\[
+\boxed{J_3\ket{\Psi}=[J_3,\mathcal{O}_S(0)]\ket{0}=S\ket{\Psi}.}
+\]
+\item 第一式已在上问得到；每个因子都被 $\operatorname{ad}_{J_+}$ 湮灭，故 $[J_+,\mathcal{O}_S]=0$。定义算符空间上的作用
+$\mathcal{J}_i\mathcal{O}=[J_i,\mathcal{O}]$。展开两个嵌套对易子，交叉项抵消，得到
+\[
+(\mathcal{J}_i\mathcal{J}_j-\mathcal{J}_j\mathcal{J}_i)\mathcal{O}
+=[[J_i,J_j],\mathcal{O}]=\ii\epsilon_{ijk}\mathcal{J}_k\mathcal{O}.
+\]
+所以这些作用本身也满足角动量代数。由
+$\mathcal{J}_-\mathcal{J}_+=\mathcal{J}_1^2+\mathcal{J}_2^2-\mathcal{J}_3$，有
+\[
+\mathcal{J}^2\mathcal{O}_S
+=(\mathcal{J}_3^2+\mathcal{J}_3+\mathcal{J}_-\mathcal{J}_+)\mathcal{O}_S
+=S(S+1)\mathcal{O}_S,
+\]
+即
+\[
+\boxed{\sum_i[J_i,[J_i,\mathcal{O}_S(0)]]=S(S+1)\mathcal{O}_S(0).}
+\]
+\item 令 $F(\theta)=U_3^{-1}(\theta)\mathcal{O}_S(0)U_3(\theta)$，则
+$F'(\theta)=\ii U_3^{-1}[J_3,\mathcal{O}_S]U_3=\ii S F(\theta)$，
+而 $F(0)=\mathcal{O}_S(0)$。解此一阶方程得到
+\[
+\boxed{U_3^{-1}(\theta)\mathcal{O}_S(0)U_3(\theta)
+=\ee^{\ii\theta\operatorname{ad}_{J_3}}\mathcal{O}_S(0)
+=\ee^{\ii S\theta}\mathcal{O}_S(0).}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+考虑四维自由、实、无质量标量场。通过坐标变换和场的重标度，研究局域算符在单位球面 $S^3$ 上产生的两个全同粒子态。
+
+将时间延拓为 $t=-\ii t_E$，其中 $t_E$ 为欧氏时间，演化算符相应由 $\ee^{-\ii Ht}$ 变为 $\ee^{-Ht_E}$。
+
+自由无质量标量场的欧氏作用量与传播子为
+\[
+I_E=\frac{1}{2}\int_{\mathbb{R}^4}\dd^4x\,(\partial_\mu\phi)^2,
+\qquad
+\langle\phi(x)\phi(y)\rangle_E=\frac{1}{4\pi^2|x-y|^2}.
+\]
+这里四个坐标均为欧氏坐标：$x=(x^1,x^2,x^3,x^4)$，$x^4=t_E$。
+取固定参考长度 $R>0$，本题的坐标与场分别定义为
+$x^\mu=x^\mu_{\mathrm{phys}}/R$、$\phi(x)=R\phi_{\mathrm{phys}}(Rx)$，
+所以 $r=|x|$ 无量纲，圆柱的物理空间半径为 $R$。
+圆柱能量记为 $E=R E_{\mathrm{phys}}$，以圆柱真空为零点。
+计算高阶关联函数时使用 Wick 定理；同一正规乘积内部的两个场不作收缩。
+
+\begin{enumerate}
+\item 在四维欧氏空间中引入极坐标，并定义新的欧氏时间 $\tau_E$：
+\[
+x^\mu=rn^\mu,\qquad \sum_{\mu=1}^4(n^\mu)^2=1,
+\qquad r=\ee^{\tau_E}.
+\]
+\begin{enumerate}
+\item 证明
+\[
+\dd{s}_{\mathbb{R}^4}^2=\dd{r}^2+r^2\dd\Omega_3^2
+=\ee^{2\tau_E}(\dd\tau_E^2+\dd\Omega_3^2).
+\]
+哪些曲面对应于等 $\tau_E$ 面？$r=0$ 对应何处？证明尺度变换 $r\mapsto\lambda r$（$\lambda>0$）成为 $\tau_E$ 的平移。
+\item 重定义场
+\[
+\Phi_E(\tau_E,\mathbf{n})=r\,\phi(r\mathbf{n}).
+\]
+将欧氏作用量用 $\Phi_E$ 改写。略去关于 $\tau_E$ 的全导数项，证明
+\[
+I_{\mathrm{cyl},E}=\frac{1}{2}\int\dd\tau_E\,\dd\Omega_3
+\left[(\partial_{\tau_E}\Phi_E)^2+|\nabla_{S^3}\Phi_E|^2+\Phi_E^2\right].
+\]
+\item 为什么仅作坐标变换还不足以得到上述圆柱上的理论？场的重标度起什么作用？
+\end{enumerate}
+
+\item 将新的欧氏时间延拓为 $\tau_E=\ii\tau$，得到洛伦兹号差的圆柱作用量
+\[
+I_{\mathrm{cyl}}=\frac{1}{2}\int\dd\tau\,\dd\Omega_3
+\left[(\partial_\tau\Phi)^2-|\nabla_{S^3}\Phi|^2-\Phi^2\right].
+\]
+以 $\tau$ 为时间，进行通常的正则量子化。
+\begin{enumerate}
+\item 推导场方程，并证明角量子数为 $\ell$ 的模式具有频率 $\omega_\ell=\ell+1$。
+\item 用满足
+\[
+[a_{\ell m},a^\dagger_{\ell'm'}]=\delta_{\ell\ell'}\delta_{mm'}
+\]
+的产生、湮灭算符写出场的正则模式展开，并证明正规序哈密顿量为
+\[
+H_{\mathrm{cyl}}=\sum_{\ell,m}(\ell+1)a^\dagger_{\ell m}a_{\ell m}.
+\]
+计算中须保留场重标度得到的 $\Phi^2$ 项。
+\end{enumerate}
+
+\item 将模式展开延拓回欧氏圆柱时间，并使用
+\[
+\phi(r\mathbf{n})=r^{-1}\Phi_E(\log r,\mathbf{n}).
+\]
+以下的 $\ket{0}$ 和产生算符均指第 (b) 问建立的圆柱量子化。
+\begin{enumerate}
+\item 证明
+\[
+\phi(r\mathbf{n})\ket{0}=\sum_{\ell,m}
+\frac{r^\ell Y_{\ell m}(\mathbf{n})}{\sqrt{2(\ell+1)}}
+ a^\dagger_{\ell m}\ket{0}.
+\]
+完整场算符中含有 $r$ 的负幂项，为什么作用于真空后这些项消失？
+\item 定义 $\partial_+=\partial_1+\ii\partial_2$。证明在原点计算
+\[
+(\partial_+^k\phi)(0)\ket{0}
+\]
+只选出 $\ell=k$ 的模式，并由此说明它是圆柱能量为 $k+1$ 的单粒子态。
+\item 说明由两个场和总共 $S$ 个 $\partial_+$ 导数组成的非零正规乘积，为什么产生能量为 $S+2$ 的两粒子态。
+\end{enumerate}
+称欧氏原点处的算符插入与圆柱希尔伯特空间中所产生态之间的关系为算符—态对应。
+
+\item 考虑非负整数 $S$，定义
+\[
+\mathcal{O}_S(0)=\sum_{k=0}^S(-1)^k\binom Sk^{\!2}
+:\!(\partial_+^k\phi)(0)(\partial_+^{S-k}\phi)(0)\!:.
+\]
+这些系数作为已知条件给出，无须推导。虽然 $\partial_+$ 是导数的复线性组合，理论中仍只有一个实标量场。
+\begin{enumerate}
+\item 交换正规乘积中的两个因子，并将求和指标替换为 $k\mapsto S-k$，证明 $\mathcal{O}_S=(-1)^S\mathcal{O}_S$。奇数 $S$ 时有何结论？以下均取 $S$ 为偶数。
+\item 写出 $\mathcal{O}_0$ 和 $\mathcal{O}_2$。
+\item 定义态（暂不归一化）
+\[
+\ket{S}=\mathcal{O}_S(0)\ket{0}.
+\]
+利用第 (c) 问确定它的粒子数和圆柱能量。再独立计算 $\mathcal{O}_S$ 的工程标度量纲，并与圆柱能量比较。
+\end{enumerate}
+
+\item 用真空到两粒子态的场振幅研究空间轮廓：
+\[
+\mathcal{A}_S(\tau_E;\mathbf{n}_1,\mathbf{n}_2)
+=\mel{0}{\Phi_E(\tau_E,\mathbf{n}_1)\Phi_E(\tau_E,\mathbf{n}_2)}{S}.
+\]
+由场的重标度关系，
+\[
+\mathcal{A}_S=r^2\langle\phi(r\mathbf{n}_1)\phi(r\mathbf{n}_2)\mathcal{O}_S(0)\rangle_E,
+\qquad r=\ee^{\tau_E}.
+\]
+记 $z_i=n_i^1+\ii n_i^2$。
+\begin{enumerate}
+\item 证明导数恒等式（$x\ne0$）
+\[
+\left.(\partial_{y^1}+\ii\partial_{y^2})^k
+\frac{1}{|x-y|^2}\right|_{y=0}
+=\frac{2^k k!(x^1+\ii x^2)^k}{|x|^{2k+2}}.
+\]
+\item 用 Wick 定理计算 $\mathcal{A}_S$，求出它对 $\tau_E,z_1,z_2$ 的依赖。整体归一化常数可不确定。
+\item 在 $12$ 平面同时将两个点旋转角度 $\alpha$，使 $z_i\mapsto \ee^{\ii\alpha}z_i$。振幅如何变换？态的角动量 $J_{12}$ 为多少？
+\end{enumerate}
+
+\item 用以下坐标参数化单位球面：
+\[
+n^1+\ii n^2=\cos\theta\,\ee^{\ii\varphi},
+\qquad n^3+\ii n^4=\sin\theta\,\ee^{\ii\psi},
+\]
+其中 $0\le\theta\le\pi/2$，$\varphi,\psi$ 的周期均为 $2\pi$。在大偶数 $S$ 的极限下，求振幅模的极大值构型，说明两粒子为何集中在一条大圆附近，并确定它们在大圆上的相对位置。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item 由 $x^\mu=rn^\mu$ 及 $n_\mu n_\mu=1$，有
+$\dd x^\mu=n^\mu\dd r+r\dd n^\mu$，且
+$n_\mu\dd n_\mu=0$。因此交叉项消失：
+\[
+\begin{aligned}
+\dd s^2&=\dd x_\mu\dd x_\mu
+=(n_\mu n_\mu)\dd r^2+r^2\dd n_\mu\dd n_\mu\\
+&=\dd r^2+r^2\dd\Omega_3^2
+=\ee^{2\tau_E}(\dd\tau_E^2+\dd\Omega_3^2),
+\end{aligned}
+\]
+其中使用 $r=\ee^{\tau_E}$ 与 $\dd r=r\dd\tau_E$。
+等 $\tau_E$ 面为半径 $r=\ee^{\tau_E}$ 的三球面；$r=0$ 对应 $\tau_E\to-\infty$。由 $\tau_E=\log r$，尺度变换给出 $\tau_E\mapsto\tau_E+\log\lambda$。
+\item 利用 $\phi=r^{-1}\Phi_E$、$\dd^4x=r^4\dd\tau_E\dd\Omega_3$，得
+\[
+I_E=\frac{1}{2}\int\dd\tau_E\dd\Omega_3
+\left[(\partial_{\tau_E}\Phi_E-\Phi_E)^2
++|\nabla_{S^3}\Phi_E|^2\right].
+\]
+其中 $-2\Phi_E\partial_{\tau_E}\Phi_E=-\partial_{\tau_E}(\Phi_E^2)$ 为全导数，故
+\[
+\boxed{I_{\mathrm{cyl},E}=\frac{1}{2}\int\dd\tau_E\dd\Omega_3
+\left[(\partial_{\tau_E}\Phi_E)^2+|\nabla_{S^3}\Phi_E|^2+\Phi_E^2\right]}.
+\]
+\item 仅变坐标后，体积元与逆度规分别带有 $r^4$ 和 $r^{-2}$ 因子，作用量仍含 $r^2(\partial\phi)^2$。重定义 $\Phi_E=r\phi$ 后，角向项中的径向因子相消，径向项变成 $(\partial_{\tau_E}\Phi_E-\Phi_E)^2$，因此作用量不再显含 $\tau_E$。去掉交叉项对应的全导数后，仍留下 $+\Phi_E^2$，即圆柱哈密顿量中的有效质量项。
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item 变分得
+\[
+(\partial_\tau^2-\Delta_{S^3}+1)\Phi=0.
+\]
+这里 $\Delta_{S^3}$ 是单位三球面上的 Laplace 算符。
+其本征值可从四维调和多项式求得：四维极坐标的体积元为 $r^3\dd r\dd\Omega_3$，故
+\[
+\Delta_{\mathbb{R}^4}=r^{-3}\partial_r(r^3\partial_r)+r^{-2}\Delta_{S^3}.
+\]
+把 $\ell$ 次齐次调和多项式写成 $P_\ell(x)=r^\ell Y_{\ell m}(\mathbf{n})$，代入
+$\Delta_{\mathbb{R}^4}P_\ell=0$，便有
+\[
+0=r^{\ell-2}[\ell(\ell+2)Y_{\ell m}+\Delta_{S^3}Y_{\ell m}].
+\]
+因此 $-\Delta_{S^3}Y_{\ell m}=\ell(\ell+2)Y_{\ell m}$；$m$ 只用来区分同一 $\ell$ 下的独立谐函数。
+再以 $\Phi\propto\ee^{-\ii\omega_\ell\tau}Y_{\ell m}$ 代入场方程，得到
+\[
+\boxed{\omega_\ell^2=\ell(\ell+2)+1=(\ell+1)^2,
+\qquad\omega_\ell=\ell+1}.
+\]
+\item 取实的归一正交三球谐函数，满足
+\[
+\int_{S^3}\dd\Omega_3\,Y_{\ell m}Y_{\ell'm'}
+=\delta_{\ell\ell'}\delta_{mm'}.
+\]
+这些函数构成 $L^2(S^3)$ 的完备基。将场展开为
+$\Phi=\sum_{\ell m}q_{\ell m}(\tau)Y_{\ell m}$，作用量化为独立振子的和：
+\[
+I_{\mathrm{cyl}}=\frac{1}{2}\sum_{\ell,m}\int\dd\tau
+\left[\dot q_{\ell m}^{\,2}-\omega_\ell^2q_{\ell m}^2\right],
+\qquad \omega_\ell=\ell+1.
+\]
+正则动量为 $p_{\ell m}=\dot q_{\ell m}$，施加
+$[q_{\ell m},p_{\ell'm'}]=\ii\delta_{\ell\ell'}\delta_{mm'}$。
+故每个模式是频率 $\omega_\ell$ 的谐振子，模式展开为
+\[
+\Phi(\tau,\mathbf{n})=\sum_{\ell,m}\frac{Y_{\ell m}(\mathbf{n})}{\sqrt{2\omega_\ell}}
+\left(a_{\ell m}\ee^{-\ii\omega_\ell\tau}
++a^\dagger_{\ell m}\ee^{\ii\omega_\ell\tau}\right),
+\qquad \Pi=\partial_\tau\Phi,
+\]
+其中 $[a_{\ell m},a^\dagger_{\ell'm'}]=\delta_{\ell\ell'}\delta_{mm'}$。利用球谐函数的正交性，
+\[
+H=\frac{1}{2}\int\dd\Omega_3\,[\Pi^2+|\nabla_{S^3}\Phi|^2+\Phi^2]
+=\frac{1}{2}\sum_{\ell,m}(p_{\ell m}^2+\omega_\ell^2q_{\ell m}^2)
+=\sum_{\ell,m}\omega_\ell\left(a^\dagger_{\ell m}a_{\ell m}+\frac{1}{2}\right).
+\]
+按题设减去真空能，正规序后
+\[
+\boxed{H_{\mathrm{cyl}}=\sum_{\ell,m}(\ell+1)a^\dagger_{\ell m}a_{\ell m}}.
+\]
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item 解析延拓 $\tau=-\ii\tau_E$ 后，
+\[
+\Phi_E(\tau_E,\mathbf{n})=\sum_{\ell,m}\frac{Y_{\ell m}(\mathbf{n})}{\sqrt{2\omega_\ell}}
+\left(a_{\ell m}\ee^{-\omega_\ell\tau_E}+a^\dagger_{\ell m}\ee^{\omega_\ell\tau_E}\right).
+\]
+因为 $a_{\ell m}\ket{0}=0$，代入 $r=\ee^{\tau_E}$ 即得
+\[
+\boxed{\phi(r\mathbf{n})\ket{0}
+=\sum_{\ell,m}\frac{r^\ell Y_{\ell m}(\mathbf{n})}{\sqrt{2(\ell+1)}}a^\dagger_{\ell m}\ket{0}}.
+\]
+负幂项含湮灭算符，作用于真空为零。
+\item $r^\ell Y_{\ell m}(\mathbf{n})$ 是 $x$ 的 $\ell$ 次齐次调和多项式。对齐次次数为 $\ell$ 的多项式，$k$ 阶导数在原点只有 $k=\ell$ 时才可能非零：$k<\ell$ 时仍留下正次数的齐次多项式，$k>\ell$ 时导数恒为零。并且该导数确实非零，因为谐多项式 $(x^1-\ii x^2)^k$ 满足
+\[
+(\partial_1+\ii\partial_2)^k(x^1-\ii x^2)^k
+=2^k k!\ne0.
+\]
+故该插入只投影到 $\ell=k$ 的单粒子子空间，对应圆柱能量为
+\[
+\boxed{E=k+1}.
+\]
+\item 正规序把产生算符置于左边；作用于真空时，含任何湮灭算符的项均为零，只剩两个产生算符的乘积。若导数阶数为 $k,S-k$，则
+\[
+\boxed{N=2,\qquad E=(k+1)+(S-k+1)=S+2}.
+\]
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item 两个玻色场在正规乘积内可交换。令 $k\mapsto S-k$，利用
+$(-1)^{S-k}=(-1)^S(-1)^k$ 与 $\binom S{S-k}=\binom Sk$，得到
+\[
+\boxed{\mathcal{O}_S=(-1)^S\mathcal{O}_S}.
+\]
+故奇数 $S$ 时 $\mathcal{O}_S=0$。
+\item 直接展开：
+\[
+\boxed{\mathcal{O}_0=:\!\phi^2\!:,
+\qquad \mathcal{O}_2=2:\!\phi\partial_+^2\phi\!:
+-4:\!(\partial_+\phi)^2\!:}.
+\]
+\item 由前面单粒子模式的能量，$\ket{S}$ 为两个粒子的态，能量 $E=S+2$。恢复物理坐标与物理场时，作用量无量纲，而 $\dd^4x_{\mathrm{phys}}$ 的质量量纲为 $-4$，动能项有两个导数，故 $2+2[\phi_{\mathrm{phys}}]-4=0$，即 $[\phi_{\mathrm{phys}}]=1$。因此场的工程标度维数为 $1$，每个空间导数再贡献 $1$，得到
+\[
+\boxed{\Delta_{\mathcal{O}_S}=2+S=E}.
+\]
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item 令 $u=y^1+\ii y^2$、$v=y^1-\ii y^2$，则
+$\partial_{y^1}+\ii\partial_{y^2}=2\partial_v$，且
+\[
+|x-y|^2=(x^1+\ii x^2-u)(x^1-\ii x^2-v)
++\sum_{j=3}^4(x^j-y^j)^2.
+\]
+所以
+\[
+\partial_v^k|x-y|^{-2}
+=k!\frac{(x^1+\ii x^2-u)^k}{|x-y|^{2k+2}}.
+\]
+令 $y=0$ 得
+\[
+\boxed{\left.\partial_{y,+}^k|x-y|^{-2}\right|_{y=0}
+=\frac{2^k k!(x^1+\ii x^2)^k}{|x|^{2k+2}}}.
+\]
+\item 正规序禁止两个原点场之间的收缩，Wick 定理只留下每个外场各与一个原点场收缩的两项。由上一问的导数恒等式，
+\begin{align*}
+\mathcal{A}_S
+&=\frac{2^S r^{-S-2}}{(4\pi^2)^2}
+\sum_{k=0}^S(-1)^k\binom Sk^2 k!(S-k)!
+\left(z_1^k z_2^{S-k}+z_2^k z_1^{S-k}\right)\\
+&=\frac{2^S S!\,r^{-S-2}}{(4\pi^2)^2}
+\left[(z_2-z_1)^S+(z_1-z_2)^S\right].
+\end{align*}
+对偶数 $S$，
+\[
+\boxed{\mathcal{A}_S
+=\frac{2^{S+1}S!}{(4\pi^2)^2}\ee^{-(S+2)\tau_E}(z_1-z_2)^S}.
+\]
+\item $z_i\mapsto \ee^{\ii\alpha}z_i$ 时，
+\[
+\boxed{\mathcal{A}_S\mapsto \ee^{\ii S\alpha}\mathcal{A}_S,
+\qquad J_{12}=S}.
+\]
+\end{enumerate}
+
+\item 由上面的 Wick 收缩结果，$|\mathcal{A}_S|\propto|z_1-z_2|^S$，而
+\[
+|z_1-z_2|\le|z_1|+|z_2|=\cos\theta_1+\cos\theta_2\le 2.
+\]
+取等号要求 $\theta_1=\theta_2=0$，且
+$\varphi_2=\varphi_1+\pi\pmod{2\pi}$。故
+\[
+\boxed{\theta_1=\theta_2=0,\qquad
+\varphi_2-\varphi_1=\pi\pmod{2\pi}}.
+\]
+为看出集中宽度，令 $\theta_i\ll1$，并写
+$\varphi_2-\varphi_1=\pi+\delta$、$|\delta|\ll1$。展开得
+\[
+|z_1-z_2|^2
+=4-2(\theta_1^2+\theta_2^2)-\delta^2
++O(\theta^4,\theta^2\delta^2,\delta^4),
+\]
+从而
+\[
+\left(\frac{|z_1-z_2|}{2}\right)^S
+\simeq
+\ee^{-\frac{S}{4}(\theta_1^2+\theta_2^2)-\frac{S}{8}\delta^2}.
+\]
+因此离开大圆的角向宽度以及偏离对径构型的相对方位角宽度均按 $S^{-1/2}$ 缩小。两粒子集中于 $n^3=n^4=0$ 的大圆，并位于其对径点。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取厄米的欧氏矩阵 $\Gamma^\mu$，满足克利弗代数
+\[
+\{\Gamma^\mu,\Gamma^\nu\}=2\delta^{\mu\nu}\mathds{1},
+\qquad(\Gamma^\mu)^\dagger=\Gamma^\mu.
+\]
+这里 $\{A,B\}=AB+BA$，$\mathds{1}$ 为单位矩阵。先从二维时空开始，再推广到四维。
+
+\begin{enumerate}
+\item 取 $\mu=0,1$，定义
+\[
+a=\frac{\Gamma^0-\ii\Gamma^1}{2},\qquad
+a^\dagger=\frac{\Gamma^0+\ii\Gamma^1}{2}.
+\]
+由克利弗代数证明
+\[
+a^2=0,\qquad(a^\dagger)^2=0,\qquad
+aa^\dagger=\mathds{1}-a^\dagger a.
+\]
+
+\item 定义 $N=a^\dagger a$，证明
+\[
+[N,a]=-a,\qquad [N,a^\dagger]=a^\dagger.
+\]
+这说明 $a^\dagger$ 和 $a$ 分别是费米型产生、湮灭算符，最简单的表示可由一个量子比特实现。取归一化真空和单粒子态
+\[
+a\ket{0}=0,\qquad \ket{1}=a^\dagger\ket{0}.
+\]
+按有序基底 $(\ket{1},\ket{0})$，用列向量表示这两个态，求出 $a,a^\dagger$ 以及 $\Gamma^0,\Gamma^1$ 的矩阵。
+
+\item 由欧氏矩阵构造 $\gamma^0,\gamma^1$，写出其矩阵形式，使其满足
+\[
+\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}\mathds{1}.
+\]
+
+\item 现在取 $\mu=0,1,2,3$，定义
+\[
+a_1=\frac{\Gamma^0-\ii\Gamma^3}{2},\qquad
+a_1^\dagger=\frac{\Gamma^0+\ii\Gamma^3}{2},
+\]
+\[
+a_2=\frac{\Gamma^2-\ii\Gamma^1}{2},\qquad
+a_2^\dagger=\frac{\Gamma^2+\ii\Gamma^1}{2}.
+\]
+由四维欧氏克利弗代数求出所有反对易关系：
+\[
+\{a_r,a_s\},\qquad\{a_r^\dagger,a_s^\dagger\},\qquad
+\{a_r,a_s^\dagger\},\qquad r,s=1,2.
+\]
+
+\item 定义费米子数算符
+\[
+N_1=a_1^\dagger a_1,\qquad N_2=a_2^\dagger a_2,
+\qquad N=N_1+N_2.
+\]
+计算
+\[
+[N_r,a_s],\qquad[N_r,a_s^\dagger],\qquad[N_r,N_s],
+\qquad r,s=1,2,
+\]
+并求出 $[N,a_s]$ 与 $[N,a_s^\dagger]$。说明两个费米模式的占有态可用两个量子比特表示。
+
+从满足 $a_1\ket{00}=a_2\ket{00}=0$ 的归一化真空出发，构造四个占有态及其张成的希尔伯特空间。固定相位和产生算符的顺序为
+\[
+\ket{10}=a_1^\dagger\ket{00},\qquad
+\ket{01}=a_2^\dagger\ket{00},\qquad
+\ket{11}=a_1^\dagger a_2^\dagger\ket{00}.
+\]
+按有序基底
+\[
+\bigl(\ket{10},\ket{01},\ket{00},\ket{11}\bigr),
+\]
+用列向量表示四个态，并求出 $a_1,a_1^\dagger,a_2,a_2^\dagger$ 的矩阵。
+
+\item 在第 (e) 问的基底下，求出四个欧氏矩阵 $\Gamma^\mu$。定义
+\[
+\gamma^0=\Gamma^0,\qquad \gamma^j=\ii\Gamma^j,
+\qquad j=1,2,3.
+\]
+求出四个 $\gamma^\mu$。最终结果：
+\[
+\gamma^\mu=\begin{pmatrix}0&\sigma^\mu\\\bar\sigma^\mu&0\end{pmatrix},
+\]
+\[
+\sigma^\mu=(\mathds{1}_2,\sigma^1,\sigma^2,\sigma^3),
+\qquad
+\bar\sigma^\mu=(\mathds{1}_2,-\sigma^1,-\sigma^2,-\sigma^3).
+\]
+其中 $\sigma^j$ 为泡利矩阵：
+\[
+\sigma^1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\sigma^2=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
+\sigma^3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+这样求出的狄拉克矩阵称作外尔（手征）基下的狄拉克矩阵。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 由 $(\Gamma^0)^2=(\Gamma^1)^2=\mathds{1}$、$\{\Gamma^0,\Gamma^1\}=0$，
+\[
+a^2=\tfrac{1}{4}\left[(\Gamma^0)^2-(\Gamma^1)^2-
+\ii\{\Gamma^0,\Gamma^1\}\right]=0,
+\qquad(a^\dagger)^2=0,
+\]
+\[
+\{a,a^\dagger\}=\tfrac{1}{2}\left[(\Gamma^0)^2+(\Gamma^1)^2\right]=\mathds{1}.
+\]
+因此 $\boxed{aa^\dagger=\mathds{1}-a^\dagger a}$。
+
+\item 用 $a^2=(a^\dagger)^2=0$ 和 $aa^\dagger=1-N$ 得
+\[
+Na=0,\quad aN=a,\quad Na^\dagger=a^\dagger,
+\quad a^\dagger N=0,
+\]
+所以 $\boxed{[N,a]=-a,\quad[N,a^\dagger]=a^\dagger}$。
+基底 $(\ket{1},\ket{0})$ 下，
+\[
+\ket{1}=\begin{pmatrix}1\\0\end{pmatrix},\quad
+\ket{0}=\begin{pmatrix}0\\1\end{pmatrix},\quad
+a=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad
+a^\dagger=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+于是
+\[
+\boxed{\Gamma^0=a+a^\dagger=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad
+\Gamma^1=\ii(a-a^\dagger)=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}}.
+\]
+
+\item 取 $\gamma^0=\Gamma^0$、$\gamma^1=\ii\Gamma^1$，即
+\[
+\boxed{\gamma^0=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad \gamma^1=\begin{pmatrix}0&1\\-1&0\end{pmatrix}}.
+\]
+直接有 $(\gamma^0)^2=\mathds{1}$、$(\gamma^1)^2=-\mathds{1}$、$\{\gamma^0,\gamma^1\}=0$。
+
+\item 同一模式的计算与第 (a) 问相同，给出 $a_r^2=(a_r^\dagger)^2=0$、
+$\{a_r,a_r^\dagger\}=\mathds{1}$。不同模式分别只含指标组 $\{0,3\}$ 和 $\{2,1\}$，
+任意跨组反对易子都为零。例如
+\[
+\{a_1,a_2^\dagger\}
+=\tfrac{1}{4}\bigl(\{\Gamma^0,\Gamma^2\}+\ii\{\Gamma^0,\Gamma^1\}
+-\ii\{\Gamma^3,\Gamma^2\}+\{\Gamma^3,\Gamma^1\}\bigr)=0.
+\]
+其余跨组组合仅改变这些零项的系数，故
+\[
+\boxed{\{a_r,a_s\}=0,\qquad
+\{a_r^\dagger,a_s^\dagger\}=0,\qquad
+\{a_r,a_s^\dagger\}=\delta_{rs}\mathds{1}}.
+\]
+
+\item 对任意 $r,s$，由费米反对易关系，
+\[
+[N_r,a_s]=a_r^\dagger\{a_r,a_s\}-\{a_r^\dagger,a_s\}a_r
+=-\delta_{rs}a_s,
+\]
+\[
+[N_r,a_s^\dagger]=a_r^\dagger\{a_r,a_s^\dagger\}
+-\{a_r^\dagger,a_s^\dagger\}a_r
+=\delta_{rs}a_s^\dagger.
+\]
+从而
+\[
+\boxed{[N_r,N_s]=0,\qquad [N,a_s]=-a_s,
+\qquad[N,a_s^\dagger]=a_s^\dagger}.
+\]
+$N_r^2=N_r$，故 $n_r=0,1$，希尔伯特空间由
+$\ket{00},\ket{10},\ket{01},\ket{11}$ 张成，维数为 $2^2=4$。
+按题设有序基底，
+\[
+\ket{10}=\begin{pmatrix}1\\0\\0\\0\end{pmatrix},\quad
+\ket{01}=\begin{pmatrix}0\\1\\0\\0\end{pmatrix},\quad
+\ket{00}=\begin{pmatrix}0\\0\\1\\0\end{pmatrix},\quad
+\ket{11}=\begin{pmatrix}0\\0\\0\\1\end{pmatrix}.
+\]
+由真空定义，$a_1\ket{10}=\ket{00}$、$a_2\ket{01}=\ket{00}$；
+两粒子态的符号由题设产生算符顺序固定：
+\[
+a_1\ket{11}=(1-N_1)a_2^\dagger\ket{00}=\ket{01},
+\qquad a_2\ket{11}=-a_1^\dagger(1-N_2)\ket{00}=-\ket{10}.
+\]
+把每个基矢的像放入矩阵的对应列，得
+\[
+\boxed{a_1=\begin{pmatrix}
+0&0&0&0\\0&0&0&1\\1&0&0&0\\0&0&0&0
+\end{pmatrix},\quad
+ a_1^\dagger=\begin{pmatrix}
+0&0&1&0\\0&0&0&0\\0&0&0&0\\0&1&0&0
+\end{pmatrix}},
+\]
+\[
+\boxed{a_2=\begin{pmatrix}
+0&0&0&-1\\0&0&0&0\\0&1&0&0\\0&0&0&0
+\end{pmatrix},\quad
+ a_2^\dagger=\begin{pmatrix}
+0&0&0&0\\0&0&1&0\\0&0&0&0\\-1&0&0&0
+\end{pmatrix}}.
+\]
+
+\item 反解定义式得
+\[
+\Gamma^0=a_1+a_1^\dagger,\quad
+\Gamma^3=\ii(a_1-a_1^\dagger),\quad
+\Gamma^2=a_2+a_2^\dagger,\quad
+\Gamma^1=\ii(a_2-a_2^\dagger).
+\]
+代入上述矩阵，四个欧氏矩阵可写成
+\[
+\boxed{\Gamma^0=\begin{pmatrix}0&\mathds{1}_2\\\mathds{1}_2&0\end{pmatrix},
+\qquad
+\Gamma^j=\begin{pmatrix}0&-\ii\sigma^j\\
+\ii\sigma^j&0\end{pmatrix}\quad(j=1,2,3)}.
+\]
+依题意作闵氏延拓，得到
+\[
+\boxed{\gamma^0=\begin{pmatrix}0&\mathds{1}_2\\\mathds{1}_2&0\end{pmatrix},
+\qquad
+\gamma^j=\begin{pmatrix}0&\sigma^j\\-\sigma^j&0\end{pmatrix}\quad(j=1,2,3)}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,556 +1,287 @@
-\heading{理论力学-第5次作业}
-
-
+\heading{第5次作业}
 
 \begin{question}
-单自由度系统，相变量 \(q,\;p\)；第一类生成函数
+记初值为 $q_0=q(0)$、$p_0=p(0)$。
+质量为 $m>0$ 的单自由度自由粒子，相变量为 \(q,p\)。在 $t\ne0$ 时取第一类生成函数
 \[
 F_1(q,Q,t)=\frac{m(q-Q)^2}{2t}.
 \]
-\begin{itemize}
-  \item[\textup{(i)}] 求正则变换的具体形式；
-  \item[\textup{(ii)}] 求 \(H=p^2/2m\) 在此变换后的 Hamilton 量 \(K(Q,P,t)\)；
-  \item[\textup{(iii)}] 求解 \(Q(t),\;P(t)\)；
-  \item[\textup{(iv)}] 根据逆变换求 \(q(t),\;p(t)\)。
-\end{itemize}
+\begin{enumerate}
+  \item 求正则变换的具体形式；
+  \item 求 \(H=p^2/2m\) 在此变换后的哈密顿量 \(K(Q,P,t)\)；
+  \item 求解 \(Q(t),\;P(t)\)；
+  \item 根据逆变换求 \(q(t),\;p(t)\)。
+\end{enumerate}
 \begin{solution}
-\noindent\textbf{(i)} 生成函数为第一类，故
+\begin{enumerate}
+\item 第一类生成函数在 $t\ne0$ 时给出
 \[
-p=\frac{\partial F_1}{\partial q}= \frac{m(q-Q)}{t},\qquad
-P=-\frac{\partial F_1}{\partial Q}= \frac{m(q-Q)}{t}=p .
+p=\frac{\partial F_1}{\partial q}=\frac{m(q-Q)}{t},
+\qquad P=-\frac{\partial F_1}{\partial Q}=\frac{m(q-Q)}{t}.
 \]
-因此变换的关系为
+故 $\boxed{P=p,\ Q=q-pt/m}$，逆变换为 $q=Q+Pt/m$、$p=P$。
+\item 固定 $q,Q$ 求显时偏导，
 \[
-\boxed{\;P=p,\qquad q=Q+\frac{P}{m}\,t\;}.
+K=H+\partial_tF_1=\frac{p^2}{2m}-\frac{m(q-Q)^2}{2t^2}=\boxed{0}.
 \]
-
-\noindent\textbf{(ii)} 新 Hamilton 量为
+\item 新正则方程给出 $\dot Q=\dot P=0$，所以 $Q=Q_0$、$P=P_0$。
+\item 由逆变换，$q(t)=Q_0+P_0t/m$、$p(t)=P_0$。
+变换本身可光滑延拓到 $t=0$，因而初值给出 $Q_0=q_0$、$P_0=p_0$，得到
 \[
-K=H+\frac{\partial F_1}{\partial t}
-=\frac{p^2}{2m}-\frac{m(q-Q)^2}{2t^2}.
+\boxed{q(t)=q_0+\frac{p_0}{m}t,\qquad p(t)=p_0}.
 \]
-代入变换关系 \(p=P\) 及 \(q-Q=Pt/m\)：
-\[
-K=\frac{P^2}{2m}-\frac{m}{2t^2}\Bigl(\frac{Pt}{m}\Bigr)^2
-=\frac{P^2}{2m}-\frac{P^2}{2m}=0 .
-\]
-故
-\[
-\boxed{\;K=0\;}.
-\]
-
-\noindent\textbf{(iii)} 因 \(K=0\)，新正则方程给出
-\[
-\dot Q=\frac{\partial K}{\partial P}=0,\qquad
-\dot P=-\frac{\partial K}{\partial Q}=0,
-\]
-故 \(Q\) 和 \(P\) 均为常数：
-\[
-\boxed{\;Q(t)=Q_0,\qquad P(t)=P_0\;}.
-\]
-
-\noindent\textbf{(iv)} 由逆变换
-\[
-q(t)=Q_0+\frac{P_0}{m}t,\qquad p(t)=P_0 .
-\]
-设初始条件 \(q(0)=q_0,\;p(0)=p_0\)。当 \(t\to0\) 时，\(F_1\) 的表达式要求 \(q-Q\) 与 \(t\) 同阶以保证 \(p\) 有限，故 \(Q_0=0\)；而 \(P_0=p_0\)。因此
-\[
-\boxed{\;q(t)=q_0+\frac{p_0}{m}t,\qquad p(t)=p_0\;},
-\]
-即自由粒子的匀速直线运动。
+仅生成函数的这张坐标图在 $t=0$ 失效。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-二维相空间上函数 \(G(q,p)=qp\)，求 \(G\) 的 Hamilton 矢量场、\(G\) 生成的无穷小正则变换和该变换对应的第二类生成函数。
+采用哈密顿矢量场约定 $X_Ff=\{f,F\}$，$\varepsilon$ 为无量纲的无穷小变换参数。
+二维相空间上函数 \(G(q,p)=qp\)，求 \(G\) 的哈密顿矢量场、\(G\) 生成的无穷小正则变换和该变换对应的第二类生成函数。
 \begin{solution}
-\noindent\textbf{Hamilton 矢量场：} 对任意函数 \(F\)，
+对任意相空间函数 $f$，
 \[
-X_G(F)=\{\,F,G\,\}
-=\frac{\partial F}{\partial q}\frac{\partial G}{\partial p}
--\frac{\partial F}{\partial p}\frac{\partial G}{\partial q}
-=\frac{\partial F}{\partial q}\,q-\frac{\partial F}{\partial p}\,p .
+X_Gf=\{f,qp\}=q\partial_qf-p\partial_pf,
+\qquad\boxed{X_G=q\partial_q-p\partial_p}.
 \]
-故 Hamilton 矢量场为
+以 $\varepsilon$ 为流参数，生成的无穷小变换是
 \[
-\boxed{\;X_G=\Bigl(\frac{\partial G}{\partial p},\,-\frac{\partial G}{\partial q}\Bigr)=(q,-p)\;}.
+Q=q+\varepsilon q+O(\varepsilon^2),\qquad
+P=p-\varepsilon p+O(\varepsilon^2).
 \]
+第二类生成函数可取
+\[
+\boxed{F_2(q,P;\varepsilon)=qP+\varepsilon qP+O(\varepsilon^2)},
+\]
+因为 $p=\partial_qF_2=(1+\varepsilon)P+O(\varepsilon^2)$、
+$Q=\partial_PF_2=(1+\varepsilon)q+O(\varepsilon^2)$。
+\end{solution}
+\end{question}
 
-\noindent\textbf{无穷小正则变换：} 在 \(G\) 的作用下，无穷小正则变换为
+\begin{question}
+质量为 $m>0$ 的粒子在球坐标下的势能 \(V(r,\theta)=a(r)+\dfrac{b(\theta)}{r^2}\)。其中 $a,b$ 为实光滑函数，先在 $r>0,\ 0<\theta<\pi$ 的球坐标图内讨论。用分离变量法求解哈密顿--雅可比方程，并用积分形式给出 \(r,\;\theta,\;\varphi,\;p_r,\;p_\theta,\;p_\varphi\) 的解。
+\begin{solution}
+哈密顿函数为
 \[
-q\;\longrightarrow\; q+\varepsilon\{q,G\}=q+\varepsilon\frac{\partial G}{\partial p}=q+\varepsilon q,
+H=\frac{1}{2m}\left(p_r^2+\frac{p_\theta^2}{r^2}
++\frac{p_\varphi^2}{r^2\sin^2\theta}\right)+a(r)+\frac{b(\theta)}{r^2}.
+\]
+取 $S=-Et+\ell\varphi+W_r(r)+W_\theta(\theta)$。
+将哈密顿--雅可比方程乘 $2mr^2$，以常数 $\beta$ 分离，
+\[
+W_\theta'^2+\frac{\ell^2}{\sin^2\theta}+2mb(\theta)=\beta,
 \qquad
-p\;\longrightarrow\; p+\varepsilon\{p,G\}=p-\varepsilon\frac{\partial G}{\partial q}=p-\varepsilon p .
+W_r'^2=2m[E-a(r)]-\frac{\beta}{r^2}.
 \]
-迭代此变换（或直接解 \(G\) 生成的 Hamilton 流）得到有限变换
+定义
 \[
-\boxed{\;(q,p)\;\longrightarrow\;(\ee^{\varepsilon}q,\;\ee^{-\varepsilon}p)\;},
+R(r)=2m[E-a(r)]-\beta/r^2,
+\qquad\Theta(\theta)=\beta-\ell^2/\sin^2\theta-2mb(\theta).
 \]
-即相平面上的伸缩变换。
-
-\noindent\textbf{第二类生成函数：} 伸缩变换 \((q,p)\to(Q,P)=(q \ee^\varepsilon,\;p \ee^{-\varepsilon})\) 等价于
+在每一不经过转折点的运动段，分别选择 $\sigma_r,\sigma_\theta=\pm1$，则完整积分为
 \[
-Q=q\,\ee^{\varepsilon},\qquad P=p\,\ee^{-\varepsilon}.
+S=-Et+\ell\varphi+\sigma_r\int^r\sqrt{R(u)}\dd u
++\sigma_\theta\int^\theta\sqrt{\Theta(v)}\dd v.
 \]
-第二类生成函数 \(F_2(q,P,t)\) 满足
+动量为
 \[
-p=\frac{\partial F_2}{\partial q},\qquad Q=\frac{\partial F_2}{\partial P}.
+\boxed{p_r=\sigma_r\sqrt{R(r)},\qquad
+p_\theta=\sigma_\theta\sqrt{\Theta(\theta)},\qquad p_\varphi=\ell}.
 \]
-由 \(p=P\,\ee^{\varepsilon}\) 积分得 \(F_2(q,P)=P\,\ee^{\varepsilon}q\)；但需验证 \(Q\)：
+将 $\partial_ES,\partial_\beta S,\partial_\ell S$ 分别置为常数，得三条确定坐标的积分关系
 \[
-Q=\frac{\partial F_2}{\partial P}=q\,\ee^{\varepsilon},
+\boxed{t-t_0=\int^r\frac{m\dd u}{p_r(u)}},
 \]
-与变换一致。因此
 \[
-\boxed{\;F_2(q,P)=qP \ee^{\varepsilon}\;}.
-\]
-（若取 \(\varepsilon\) 为无穷小，保留至一阶得 \(F_2\approx qP(1+\varepsilon)\)，相应的无穷小变换即为 \(q\to q+\varepsilon q,\;p\to p-\varepsilon p\)。）
-\end{solution}
-\end{question}
-
-\begin{question}
-球坐标下粒子势能 \(V(r,\theta)=a(r)+\dfrac{b(\theta)}{r^2}\)。用分离变量法求解 Hamilton--Jacobi 方程，并用积分形式给出 \(r,\;\theta,\;\varphi,\;p_r,\;p_\theta,\;p_\varphi\) 的解。
-\begin{solution}
-球坐标下自由粒子的动能项为
-\[
-T=\frac{1}{2m}\Bigl(p_r^2+\frac{p_\theta^2}{r^2}+\frac{p_\varphi^2}{r^2\sin^2\theta}\Bigr),
-\]
-故 Hamilton 量为
-\[
-H=\frac{1}{2m}\Bigl(p_r^2+\frac{p_\theta^2}{r^2}+\frac{p_\varphi^2}{r^2\sin^2\theta}\Bigr)
-+a(r)+\frac{b(\theta)}{r^2}.
-\]
-
-Hamilton--Jacobi 方程 \(\displaystyle\frac{\partial S}{\partial t}+H\Bigl(q_i,\frac{\partial S}{\partial q_i},t\Bigr)=0\) 给出
-\[
-\frac{\partial S}{\partial t}
-+\frac{1}{2m}\Bigl[(\partial_r S)^2+\frac{(\partial_\theta S)^2}{r^2}
-+\frac{(\partial_\varphi S)^2}{r^2\sin^2\theta}\Bigr]
-+a(r)+\frac{b(\theta)}{r^2}=0 .
-\]
-
-因 \(H\) 不显含 \(t\) 且 \(\varphi\) 为循环坐标，设主函数为
-\[
-S=-Et+W_r(r)+W_\theta(\theta)+p_\varphi\varphi .
-\]
-代入方程得
-\[
-\frac{1}{2m}\Bigl[W_r'^2+\frac{W_\theta'^2}{r^2}
-+\frac{p_\varphi^2}{r^2\sin^2\theta}\Bigr]
-+a(r)+\frac{b(\theta)}{r^2}=E .
-\]
-
-乘以 \(2m r^2\) 分离变量：
-\[
-r^2 W_r'^2+W_\theta'^2+\frac{p_\varphi^2}{\sin^2\theta}
-+2m r^2 a(r)+2m\,b(\theta)-2m E r^2=0 .
-\]
-
-令含 \(\theta\) 的部分等于分离常数 \(\beta\)：
-\[
-W_\theta'^2+\frac{p_\varphi^2}{\sin^2\theta}+2m\,b(\theta)=\beta,
+\boxed{-\int^r\frac{\dd u}{2u^2p_r(u)}
++\int^\theta\frac{\dd v}{2p_\theta(v)}=C},
 \qquad
-r^2 W_r'^2+2m r^2 a(r)-2m E r^2=-\beta .
+\boxed{\varphi-\varphi_0=\int^\theta
+\frac{\ell\dd v}{\sin^2v\,p_\theta(v)}}.
 \]
+积分下限固定，其取法吸收进 $t_0,C,\varphi_0$。需在 $R,\Theta\ge0$ 的允许区间使用，
+在普通转折点按轨道连续性换根。
 
-因此
+若 $r=r_0>0$ 恒定，则 $p_r=0$，径向哈密顿方程要求
 \[
-\begin{aligned}
-W_r(r)&=\int\sqrt{2mE-2m a(r)-\frac{\beta}{r^2}}\;\mathrm dr,\\[4pt]
-W_\theta(\theta)&=\int\sqrt{\beta-\frac{p_\varphi^2}{\sin^2\theta}-2m\,b(\theta)}\;\mathrm d\theta .
-\end{aligned}
+ a'(r_0)=\frac{\beta}{mr_0^3},\qquad
+ E=a(r_0)+\frac{\beta}{2mr_0^2}.
 \]
-
-主函数为
+此时由 $\dot\theta=p_\theta/(mr_0^2)$ 重构运动：
 \[
-S=-Et+p_\varphi\varphi
-+\int\sqrt{2mE-2m a(r)-\frac{\beta}{r^2}}\;\mathrm dr
-+\int\sqrt{\beta-\frac{p_\varphi^2}{\sin^2\theta}-2m\,b(\theta)}\;\mathrm d\theta .
+ t-t_0=mr_0^2\int_{\theta_0}^{\theta}
+                 \frac{\dd v}{p_\theta(v)},\qquad
+ \varphi-\varphi_0=\int_{\theta_0}^{\theta}
+           \frac{\ell\dd v}{\sin^2v\,p_\theta(v)}.
 \]
-
-由 Hamilton--Jacobi 理论的逆方程
+若 $0<\theta=\theta_0<\pi$ 恒定，则 $p_\theta=0$，角向哈密顿方程要求
 \[
-\frac{\partial S}{\partial E}=\text{常数}= -t_0,\qquad
-\frac{\partial S}{\partial\beta}=\text{常数},\qquad
-\frac{\partial S}{\partial p_\varphi}=\text{常数},
+ b'(\theta_0)=\frac{\ell^2\cos\theta_0}{m\sin^3\theta_0},\qquad
+ \beta=\frac{\ell^2}{\sin^2\theta_0}+2mb(\theta_0).
 \]
-可得运动方程的积分形式。具体而言：
-\begin{align*}
-\frac{\partial S}{\partial E}&=-t+\int\frac{m\,\mathrm dr}
-{\sqrt{2mE-2m a(r)-\beta/r^2}}=-t_0,\\[4pt]
-\frac{\partial S}{\partial\beta}&=\int\frac{\mathrm dr}{2\sqrt{2mE-2m a(r)-\beta/r^2}}
-\Bigl(-\frac{1}{r^2}\Bigr)
-+\int\frac{\mathrm d\theta}{2\sqrt{\beta-p_\varphi^2/\sin^2\theta-2m\,b(\theta)}}
-=\text{常数},\\[4pt]
-\frac{\partial S}{\partial p_\varphi}&=\varphi
-+\int\frac{(-p_\varphi/\sin^2\theta)\,\mathrm d\theta}
-{\sqrt{\beta-p_\varphi^2/\sin^2\theta-2m\,b(\theta)}}
-=\text{常数}.
-\end{align*}
-
-各相变量的积分表达式整理如下：
+径向运动仍由 $p_r^2=R(r)$ 和上面的时间积分确定，方位角为
 \[
-\boxed{\;
-\begin{aligned}
-t-t_0&=\int\frac{m\,\mathrm dr}
-{\sqrt{2mE-2m a(r)-\beta/r^2}},\\[6pt]
-p_r&=\sqrt{2mE-2m a(r)-\frac{\beta}{r^2}},\\[6pt]
-p_\theta&=\sqrt{\beta-\frac{p_\varphi^2}{\sin^2\theta}-2m\,b(\theta)},\\[6pt]
-\varphi&=\varphi_0-\int\frac{p_\varphi\,\mathrm d\theta/\sin^2\theta}
-{\sqrt{\beta-p_\varphi^2/\sin^2\theta-2m\,b(\theta)}},\\[6pt]
-\int\frac{\mathrm dr}{2r^2\sqrt{2mE-2m a(r)-\beta/r^2}}
-&+\int\frac{\mathrm d\theta}{2\sqrt{\beta-p_\varphi^2/\sin^2\theta-2m\,b(\theta)}}
-=\text{常数}.
-\end{aligned}
-\;}
+ \varphi(t)=\varphi_0+
+       \frac{\ell}{m\sin^2\theta_0}\int_{t_0}^t\frac{\dd u}{r(u)^2}.
 \]
-其中 \(E,\beta,p_\varphi\) 为积分常数，\(t_0,\varphi_0\) 由初始条件确定。
+若两坐标均恒定，代入 $r(u)=r_0$ 即为匀速的方位运动。
+在势于极轴正则且轨道经过极轴的情形，有限动能要求 $\ell=0$；
+可沿该子午面连续延拓有符号极角，避免把球坐标的极点当作物理终点。
 \end{solution}
 \end{question}
 
 \begin{question}
-一维阻尼谐振子的有效 Lagrange 量
+一维阻尼谐振子的有效拉格朗日量
 \[
-L=\ee^{2\lambda t}\Bigl(\frac12 m\dot q^2-\frac12 m\omega^2 q^2\Bigr),
+L=\ee^{2\lambda t}\Bigl(\frac{1}{2} m\dot q^2-\frac{1}{2} m\omega^2 q^2\Bigr),
 \qquad\lambda,m,\omega\ \text{正常数}.
 \]
-\begin{itemize}
-  \item[\textup{(i)}] 求系统的 Hamilton 量；
-  \item[\textup{(ii)}] 考虑第二类生成函数 \(F_2(q,P,t)=\ee^{\lambda t}qP\)，求变换后的 Hamilton 量 \(K(Q,P,t)\)；
-  \item[\textup{(iii)}] 用分离变量法求解 \(K\) 的 Hamilton--Jacobi 方程；
-  \item[\textup{(iv)}] 求 \(q(t),\;p(t)\)。
-\end{itemize}
+\begin{enumerate}
+  \item 求系统的哈密顿量；
+  \item 考虑第二类生成函数 \(F_2(q,P,t)=\ee^{\lambda t}qP\)，求变换后的哈密顿量 \(K(Q,P,t)\)；
+  \item 用分离变量法求解 \(K\) 的哈密顿--雅可比方程；
+  \item 求 \(q(t),\;p(t)\)。
+\end{enumerate}
 \begin{solution}
-\noindent\textbf{(i)} 正则动量
+\begin{enumerate}
+\item $p=m\ee^{2\lambda t}\dot q$，所以
 \[
-p=\frac{\partial L}{\partial\dot q}=m \ee^{2\lambda t}\dot q .
+\boxed{H=\frac{\ee^{-2\lambda t}p^2}{2m}
++\frac{m\omega^2\ee^{2\lambda t}q^2}{2}}.
 \]
-Hamilton 量
+\item 由生成函数得 $p=\ee^{\lambda t}P$、$Q=\ee^{\lambda t}q$，于是
 \[
-H=p\dot q-L=\frac{p^2}{2m}\ee^{-2\lambda t}+\frac12 m\omega^2 \ee^{2\lambda t}q^2 .
+\boxed{K=H+\partial_tF_2=\frac{P^2}{2m}+\lambda QP+\frac{m\omega^2Q^2}{2}}.
 \]
-故
+\item 令 $d=\omega^2-\lambda^2$，分离 $S=W(Q;E)-Et$。哈密顿--雅可比方程等价于
 \[
-\boxed{\;H=\frac{p^2}{2m}\ee^{-2\lambda t}+\frac12 m\omega^2 \ee^{2\lambda t}q^2\;}.
+(W'+m\lambda Q)^2=2mE-m^2dQ^2.
 \]
-
-\noindent\textbf{(ii)} 第二类生成函数 \(F_2(q,P,t)=\ee^{\lambda t}qP\)，变换关系为
+因此在根号非负的局部运动段，
 \[
-p=\frac{\partial F_2}{\partial q}=\ee^{\lambda t}P,\qquad
-Q=\frac{\partial F_2}{\partial P}=\ee^{\lambda t}q .
+\boxed{S(Q,E,t)=-Et-\frac{m\lambda Q^2}{2}
++\sigma\int^Q\sqrt{2mE-m^2du^2}\dd u},\qquad \sigma=\pm1.
 \]
-故
+其第二个积分常数由
 \[
-\boxed{\;P=p\,\ee^{-\lambda t},\qquad Q=q\,\ee^{\lambda t}\;}.
+\partial_ES=-t+\sigma\int^Q\frac{m\dd u}{\sqrt{2mE-m^2du^2}}=-t_0
 \]
-
-新 Hamilton 量
+给出。若 $d>0,E>0$，根号积分可写为
 \[
-K=H+\frac{\partial F_2}{\partial t}
-=\Bigl(\frac{p^2}{2m}\ee^{-2\lambda t}+\frac12 m\omega^2 \ee^{2\lambda t}q^2\Bigr)
-+\lambda \ee^{\lambda t}qP .
+\frac{Q}{2}\sqrt{2mE-m^2dQ^2}
++\frac{E}{\sqrt d}\arcsin\left(\sqrt{\frac{md}{2E}}Q\right).
 \]
-以新变量表示：\(p=P \ee^{\lambda t},\; q=Q \ee^{-\lambda t}\)，代入得
+根号恒为零的退化轨道不能用含其倒数的积分参数化；
+它们由下面的正则方程和通解直接覆盖。
+\item 由 $P=m(\dot Q-\lambda Q)$，可得 $\ddot Q+dQ=0$。
+定义
 \[
-K=\frac{P^2}{2m}+\frac12 m\omega^2 Q^2+\lambda QP .
+C_d(t)=\begin{cases}\cos(\sqrt d\,t),&d>0,\\1,&d=0,\\\cosh(\sqrt{-d}\,t),&d<0,\end{cases}
+\quad
+S_d(t)=\begin{cases}\sin(\sqrt d\,t)/\sqrt d,&d>0,\\t,&d=0,\\\sinh(\sqrt{-d}\,t)/\sqrt{-d},&d<0.\end{cases}
 \]
-因此
+取 $q(0)=q_0$、$\dot q(0)=v_0=p(0)/m$，则
 \[
-\boxed{\;K(Q,P,t)=\frac{P^2}{2m}+\frac12 m\omega^2 Q^2+\lambda QP\;}.
+\boxed{q(t)=\ee^{-\lambda t}[q_0C_d(t)+(v_0+\lambda q_0)S_d(t)]},
 \]
-
-\noindent\textbf{(iii)} \(K\) 不显含时间，故可设 Hamilton 主函数
 \[
-S(Q,P_0,t)=-Et+W(Q),
-\]
-其中 \(P_0\) 为积分常数。Hamilton--Jacobi 方程为
-\[
-\frac{\partial S}{\partial t}+K\!\left(Q,\frac{\partial S}{\partial Q}\right)=0
-\;\Longrightarrow\;
--E+\frac{1}{2m}\Bigl(\frac{\mathrm dW}{\mathrm dQ}\Bigr)^2
-+\frac12 m\omega^2 Q^2+\lambda Q\,\frac{\mathrm dW}{\mathrm dQ}=0 .
+\boxed{p(t)=m\ee^{\lambda t}[v_0C_d(t)-(\omega^2q_0+\lambda v_0)S_d(t)]}.
 \]
 
-这是关于 \(W'(Q)\) 的二次方程：
-\[
-\frac{1}{2m}W'^2+\lambda Q\,W'+\frac12 m\omega^2 Q^2-E=0 .
-\]
-
-解出
-\[
-W'(Q)=-m\lambda Q\pm\sqrt{m^2\lambda^2 Q^2-m^2\omega^2 Q^2+2mE}
-=-m\lambda Q\pm\sqrt{2mE-m^2(\omega^2-\lambda^2)Q^2}.
-\]
-
-取物理上合理的符号（对应正向运动），积分得
-\[
-W(Q)=\int\!\Bigl[-m\lambda Q\pm\sqrt{2mE-m^2\Omega^2 Q^2}\Bigr]\mathrm dQ,
-\qquad\Omega\equiv\sqrt{\omega^2-\lambda^2}\;(<\omega).
-\]
-其中第一项积分给出 \(-\dfrac12 m\lambda Q^2\)，第二项为标准积分：
-\[
-\int\sqrt{2mE-m^2\Omega^2 Q^2}\,\mathrm dQ
-=\frac{Q}{2}\sqrt{2mE-m^2\Omega^2 Q^2}
-+\frac{E}{\Omega}\arcsin\!\Bigl(\sqrt{\frac{m\Omega^2}{2E}}\,Q\Bigr).
-\]
-
-因此
-\[
-\boxed{\;
-S=-Et\mp\frac12 m\lambda Q^2
-+\frac{Q}{2}\sqrt{2mE-m^2\Omega^2 Q^2}
-+\frac{E}{\Omega}\arcsin\!\Bigl(\sqrt{\frac{m\Omega^2}{2E}}\,Q\Bigr)
-\;}
-\]
-（符号对应 \(W'\) 的符号选择）。
-
-\noindent\textbf{(iv)} 由 \(K\) 的正则方程可更简洁地得到 \(Q,P\) 的运动方程。\(K\) 正比于 \(Q,P\) 的二次型，其正则方程为线性方程组：
-\[
-\dot Q=\frac{\partial K}{\partial P}=\frac{P}{m}+\lambda Q,\qquad
-\dot P=-\frac{\partial K}{\partial Q}=-m\omega^2 Q-\lambda P .
-\]
-
-合并为二阶方程。对 \(\dot Q\) 求导：
-\[
-\ddot Q=\frac{\dot P}{m}+\lambda\dot Q
-=\frac{1}{m}(-m\omega^2 Q-\lambda P)+\lambda\dot Q
-=-\omega^2 Q-\lambda\Bigl(\frac{P}{m}\Bigr)+\lambda\dot Q .
-\]
-由 \(\dot Q=P/m+\lambda Q\) 得 \(P/m=\dot Q-\lambda Q\)，代入：
-\[
-\ddot Q=-\omega^2 Q-\lambda(\dot Q-\lambda Q)+\lambda\dot Q
-=-\omega^2 Q+\lambda^2 Q = -(\omega^2-\lambda^2)Q .
-\]
-
-因此
-\[
-\ddot Q+\Omega^2 Q=0,\qquad\Omega=\sqrt{\omega^2-\lambda^2}.
-\]
-故
-\[
-Q(t)=A\cos(\Omega t+\delta),\qquad
-P(t)=m(\dot Q-\lambda Q)=-m\bigl[A\Omega\sin(\Omega t+\delta)+\lambda A\cos(\Omega t+\delta)\bigr].
-\]
-
-变换回原变量：
-\[
-\boxed{\;
-\begin{aligned}
-q(t)&=\ee^{-\lambda t}Q(t)=A \ee^{-\lambda t}\cos(\Omega t+\delta),\\[4pt]
-p(t)&=\ee^{\lambda t}P(t)=m \ee^{\lambda t}\bigl[\dot Q(t)-\lambda Q(t)\bigr]
-=-m A \ee^{\lambda t}\bigl[\Omega\sin(\Omega t+\delta)+\lambda\cos(\Omega t+\delta)\bigr].
-\end{aligned}
-\;}
-\]
-这正是阻尼谐振子的标准解（设 \(\lambda<\omega\)，弱阻尼情形），振幅随时间指数衰减。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-粒子在势场 \(V=\lambda|x|\) 中做一维运动，\(\lambda>0\)。求 action--angle 变量，并求周期运动的角频率。
+取能量 $E>0$，作用变量 $I=(2\pi)^{-1}\oint p\,\dd x$ 的共轭角以 $2\pi$ 为周期。
+质量为 $m>0$ 的粒子在势场 \(V=\lambda|x|\) 中做一维运动，\(\lambda>0\) 为恒力尺度。求作用角变量，并求周期运动的角频率。
 
 \begin{solution}
-\noindent\textbf{相轨迹：} 系统的 Hamilton 量为
+对 $E>0$，转折点为 $x_\pm=\pm E/\lambda$。作用量为
 \[
-H=\frac{p^2}{2m}+\lambda|x|=E\quad(E>0).
+I=\frac{1}{2\pi}\oint p\dd x
+=\frac{2}{\pi}\int_0^{E/\lambda}\sqrt{2m(E-\lambda x)}\dd x
+=\boxed{\frac{4\sqrt{2m}}{3\pi\lambda}E^{3/2}}.
 \]
-转折点由 \(E=\lambda|x|\) 给出，即
+故
 \[
-|x_{\pm}|=\frac{E}{\lambda}.
+H(I)=\left(\frac{3\pi\lambda I}{4\sqrt{2m}}\right)^{2/3},\qquad
+\boxed{\omega=\frac{\partial H}{\partial I}
+=\frac{\pi\lambda}{2\sqrt{2mE}}}.
 \]
-
-\noindent\textbf{作用量变量：}
+为显式给出角变量，记 $p_*=\sqrt{2mE}$，选择从 $x=0,p=p_*$ 向右运动时 $\theta=0$。
+在一个完整周期内可取
 \[
-J=\oint p\,\mathrm dq
-=2\int_{-E/\lambda}^{E/\lambda}\sqrt{2m(E-\lambda|x|)}\,\mathrm dx
-=4\int_{0}^{E/\lambda}\sqrt{2m(E-\lambda x)}\,\mathrm dx .
+\boxed{\theta(x,p)=
+\begin{cases}
+\dfrac{\pi}{2}\left(1-\dfrac{p}{p_*}\right),&x\ge0,\\[4pt]
+\dfrac{3\pi}{2}+\dfrac{\pi p}{2p_*},&x\le0,
+\end{cases}\quad \pmod{2\pi}}.
 \]
-
-令 \(u=E-\lambda x\)，则 \(\mathrm du=-\lambda\,\mathrm dx\)，积分限 \(u=E\to0\)：
-\[
-\begin{aligned}
-J&=4\int_{E}^{0}\sqrt{2m\,u}\;\Bigl(-\frac{\mathrm du}{\lambda}\Bigr)
-=\frac{4}{\lambda}\int_{0}^{E}\sqrt{2m\,u}\;\mathrm du \\[4pt]
-&=\frac{4}{\lambda}\sqrt{2m}\cdot\frac{2}{3}E^{3/2}
-=\frac{8\sqrt{2m}}{3\lambda}\,E^{3/2}.
-\end{aligned}
-\]
-因此
-\[
-\boxed{\;J=\frac{8\sqrt{2m}}{3\lambda}\,E^{3/2}\;}.
-\]
-
-\noindent\textbf{反解能量：}
-\[
-E=\Bigl(\frac{3\lambda J}{8\sqrt{2m}}\Bigr)^{2/3}.
-\]
-
-\noindent\textbf{角频率：}
-\[
-\frac{1}{T}=\frac{\partial E}{\partial J}
-=\frac{2}{3}\Bigl(\frac{3\lambda}{8\sqrt{2m}}\Bigr)^{2/3}J^{-1/3}.
-\]
-
-用能量 \(E\) 表示更为简洁。利用周期公式：
-\[
-\omega=\frac{2\pi}{T},\qquad
-T=\oint\frac{\mathrm dq}{\dot q}
-=2\int_{-E/\lambda}^{E/\lambda}\frac{\mathrm dx}{\sqrt{2(E-\lambda|x|)/m}}
-=4\int_0^{E/\lambda}\frac{\mathrm dx}{\sqrt{2(E-\lambda x)/m}} .
-\]
-
-计算周期：
-\[
-\begin{aligned}
-T&=4\sqrt{\frac{m}{2}}\int_0^{E/\lambda}\frac{\mathrm dx}{\sqrt{E-\lambda x}}
-=4\sqrt{\frac{m}{2}}\cdot\frac{2}{\lambda}\sqrt{E}
-=\frac{4}{\lambda}\sqrt{2mE}.
-\end{aligned}
-\]
-
-因此
-\[
-\omega=\frac{2\pi}{T}=2\pi\cdot\frac{\lambda}{4\sqrt{2mE}}
-=\frac{\pi\lambda}{2\sqrt{2mE}} .
-\]
-
-用作用量变量表示亦可：
-\[
-\omega=2\pi\frac{\partial E}{\partial J}
-=\frac{4\pi}{3}\Bigl(\frac{3\lambda}{8\sqrt{2m}}\Bigr)^{2/3}J^{-1/3}.
-\]
-
-综上所述：
-\[
-\boxed{\;
-J=\frac{8\sqrt{2m}}{3\lambda}E^{3/2},\qquad
-E=\Bigl(\frac{3\lambda J}{8\sqrt{2m}}\Bigr)^{2/3},\qquad
-\omega=\frac{\pi\lambda}{2\sqrt{2mE}}
-=\frac{4\pi}{3}\Bigl(\frac{3\lambda}{8\sqrt{2m}}\Bigr)^{2/3}J^{-1/3}.
-\;}
-\]
-
+正半轴上 $\dot p=-\lambda$，负半轴上 $\dot p=+\lambda$，两段均给出
+$\dot\theta=\pi\lambda/(2p_*)=\omega$，并在过原点时连续拼接（模 $2\pi$）。
+在 $x\ne0$ 的每一光滑分支上，因 $\dd I/\dd E=1/\omega$，有 $\{\theta,I\}=(\dd I/\dd E)\{\theta,H\}=1$，
+故这确是作用角变量。
+四分之一周期是动量从 $p_*$ 减至零所需时间 $p_*/\lambda$，因而
+$T=4\sqrt{2mE}/\lambda$，与上述频率一致。零能量处周期轨道退化，角变量不定义。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{45\baselineskip}\fi
 \begin{question}
-粒子在势场
+质量为 $m>0$ 的粒子在势场
 \[
-V(x,t)=-\frac{V_0(t)}{\cosh^2(\lambda x)},\qquad\lambda>0,\;V_0>0,\;E<0,
+V(x,t)=-\frac{V_0(t)}{\cosh^2(\lambda x)},\qquad\lambda>0,\;V_0>0,\;-V_0<E<0,
 \]
-中做一维运动。若 \(V_0(t)\) 缓慢变化，证明 \(\sqrt{V_0}-\sqrt{-E}\) 是绝热不变量。
+中做一维运动。若 \(V_0(t)\) 相对于瞬时轨道周期缓慢变化，且轨道始终留在非平凡束缚周期运动区域，证明 \(\sqrt{V_0}-\sqrt{-E}\) 是绝热不变量。
 \begin{solution}
-\noindent\textbf{束缚态周期运动：} 系统的 Hamilton 量为
+冻结 $V_0$，记 $\varepsilon=-E>0$。
+转折点满足 $\cosh^2(\lambda x_+)=V_0/\varepsilon$。取作用变量 $J=(2\pi)^{-1}\oint p\,\dd x$，有
 \[
-H=\frac{p^2}{2m}-\frac{V_0}{\cosh^2(\lambda x)}=E<0.
+J=\frac{2\sqrt{2m}}{\pi}\int_0^{x_+}
+\sqrt{\frac{V_0}{\cosh^2(\lambda x)}-\varepsilon}\dd x.
 \]
-转折点由 \(E=-V_0/\cosh^2(\lambda x)\) 给出：
+令 $y=\sinh(\lambda x)$、$a^2=V_0/\varepsilon-1$，则
 \[
-\cosh(\lambda x_{\pm})=\sqrt{-\frac{V_0}{E}}\quad\Longrightarrow\quad
-x_{\pm}=\pm\frac{1}{\lambda}\operatorname{arccosh}\!\Bigl(\sqrt{-\frac{V_0}{E}}\Bigr).
+J=\frac{2\sqrt{2m\varepsilon}}{\pi\lambda}
+\int_0^a\frac{\sqrt{a^2-y^2}}{1+y^2}\dd y.
 \]
+再令 $y=a\sin u$，利用
+\[
+\frac{a^2\cos^2u}{1+a^2\sin^2u}
+=\frac{1+a^2}{1+a^2\sin^2u}-1,
+\qquad
+\int_0^{\pi/2}\frac{\dd u}{1+a^2\sin^2u}
+=\frac{\pi}{2\sqrt{1+a^2}},
+\]
+得到
+\[
+J=\frac{2\sqrt{2m\varepsilon}}{\pi\lambda}\cdot
+\frac{\pi}{2}(\sqrt{1+a^2}-1)
+=\boxed{\frac{\sqrt{2m}}{\lambda}(\sqrt{V_0}-\sqrt{-E})}.
+\]
+中间的三角积分可用 $z=\tan u$ 化为 $\int_0^\infty\dd z/[1+(1+a^2)z^2]$。
 
-\noindent\textbf{作用量变量：}
+由 $p^2=2m(E-V)$，在固定参数下
 \[
-J=\oint p\,\mathrm dx
-=2\int_{x_-}^{x_+}\sqrt{2m\Bigl(E+\frac{V_0}{\cosh^2(\lambda x)}\Bigr)}\,\mathrm dx .
+J_E=\frac{1}{2\pi}\oint\frac{m\,\dd x}{p}=\frac{T}{2\pi},\qquad
+J_{V_0}=-\frac{1}{2\pi}\oint\frac{m}{p}\frac{\partial V}{\partial V_0}\dd x
+=-\frac{T}{2\pi}\left\langle\frac{\partial V}{\partial V_0}\right\rangle.
 \]
-
-由对称性，\(x_{-}=-x_{+}\)，积分限关于原点对称：
+转折点处 $p=0$，因此求作用积分的参数导数时，移动端点不贡献额外项。
+实际运动满足 $\dot E=H_t=\dot V_0\,\partial V/\partial V_0$。
+在一个周期内将慢变量 $E,V_0,\dot V_0$ 视为常数至领先阶，得到
 \[
-J=4\int_0^{x_+}\sqrt{2m\Bigl(E+\frac{V_0}{\cosh^2(\lambda x)}\Bigr)}\,\mathrm dx .
+\langle\dot J\rangle
+=J_E\langle\dot E\rangle+J_{V_0}\dot V_0
+=\frac{T\dot V_0}{2\pi}\left\langle\frac{\partial V}{\partial V_0}\right\rangle
+-\frac{T\dot V_0}{2\pi}\left\langle\frac{\partial V}{\partial V_0}\right\rangle=0.
 \]
-
-令
+所以 $J$ 在绝热近似下不发生领先阶的周期平均漂移，由其显式表达式有
 \[
-u=\cosh(\lambda x),\quad \mathrm dx=\frac{\mathrm du}{\lambda\sqrt{u^2-1}} .
+\boxed{\sqrt{V_0(t)}-\sqrt{-E(t)}\ \text{是绝热不变量}}.
 \]
-当 \(x=0\) 时 \(u=1\)；当 \(x=x_{+}\) 时 \(u=\cosh(\lambda x_{+})=\sqrt{-V_0/E}\equiv u_0\)。于是
-\[
-J=4\int_1^{u_0}\sqrt{2m\Bigl(E+\frac{V_0}{u^2}\Bigr)}\,
-\frac{\mathrm du}{\lambda\sqrt{u^2-1}} .
-\]
-
-提取因子 \(\sqrt{2m}\,\)，并代入 \(V_0= -E u_0^2\) (因 \(u_0^2=-V_0/E\))：
-\[
-\begin{aligned}
-J&=\frac{4\sqrt{2m}}{\lambda}\int_1^{u_0}
-\sqrt{E+\frac{V_0}{u^2}}\,\frac{\mathrm du}{\sqrt{u^2-1}} \\[4pt]
-&=\frac{4\sqrt{2m}}{\lambda}\int_1^{u_0}
-\sqrt{E-\frac{E u_0^2}{u^2}}\,\frac{\mathrm du}{\sqrt{u^2-1}} \\[4pt]
-&=\frac{4\sqrt{2m|E|}}{\lambda}\int_1^{u_0}
-\sqrt{\frac{u_0^2}{u^2}-1}\,\frac{\mathrm du}{\sqrt{u^2-1}} .
-\end{aligned}
-\]
-
-令 \(u=u_0\sin\xi\)，则当 \(u=1\) 时 \(\xi=\arcsin(1/u_0)\)；当 \(u=u_0\) 时 \(\xi=\pi/2\)。
-\[
-\mathrm du=u_0\cos\xi\,\mathrm d\xi,\qquad
-\sqrt{u^2-1}=\sqrt{u_0^2\sin^2\xi-1},\qquad
-\sqrt{\frac{u_0^2}{u^2}-1}=\cot\xi .
-\]
-
-代入：
-\[
-\begin{aligned}
-J&=\frac{4\sqrt{2m|E|}}{\lambda}\int_{\arcsin(1/u_0)}^{\pi/2}
-\cot\xi\cdot\frac{u_0\cos\xi\,\mathrm d\xi}{\sqrt{u_0^2\sin^2\xi-1}} \\[4pt]
-&=\frac{4\sqrt{2m|E|}\,u_0}{\lambda}\int_{\arcsin(1/u_0)}^{\pi/2}
-\frac{\cos^2\xi}{\sin\xi\,\sqrt{u_0^2\sin^2\xi-1}}\,\mathrm d\xi .
-\end{aligned}
-\]
-
-这个积分可以解析计算。更简单的途径是利用 P\"oschl--Teller 势的已知结果。对于势
-\(V=-V_0/\cosh^2(\lambda x)\)，量子力学中已知其反射系数为零且能级为
-\(E_n=-\frac{\lambda^2\hbar^2}{2m}\bigl(\sqrt{1+8mV_0/(\lambda^2\hbar^2)}-1-2n\bigr)^2/4\)。
-在半经典近似（WKB）下，作用量 \(J\) 与能量的关系为
-\[
-J=2\pi\hbar\,n\;\Longrightarrow\;
-\sqrt{V_0}-\sqrt{-E}=\text{常数}\times\frac{\lambda\hbar}{\sqrt{2m}}\,n .
-\]
-
-若进行精确的经典计算，可直接积分。注意到该积分为
-\[
-J=\frac{4\sqrt{2m}}{\lambda}\int_0^{x_+}\sqrt{E+\frac{V_0}{\cosh^2(\lambda x)}}\,\mathrm dx .
-\]
-
-利用代换 \(y=\sinh(\lambda x)\)，则 \(\cosh^2(\lambda x)=1+y^2\)，\(\mathrm dx=\mathrm dy/(\lambda\sqrt{1+y^2})\)：
-\[
-\begin{aligned}
-J&=\frac{4\sqrt{2m}}{\lambda}\int_0^{y_+}
-\sqrt{E+\frac{V_0}{1+y^2}}\,
-\frac{\mathrm dy}{\lambda\sqrt{1+y^2}} \\[4pt]
-&=\frac{4\sqrt{2m}}{\lambda^2}\int_0^{y_+}
-\sqrt{\frac{E(1+y^2)+V_0}{1+y^2}}\,
-\frac{\mathrm dy}{\sqrt{1+y^2}} \\[4pt]
-&=\frac{4\sqrt{2m}}{\lambda^2}\int_0^{y_+}
-\frac{\sqrt{V_0-(|E|)(1+y^2)}}{1+y^2}\,\mathrm dy,
-\end{aligned}
-\]
-其中 \(y_+=\sqrt{u_0^2-1}\)。
-
-该积分是标准的椭圆积分，但可以验证其结果为
-\[
-\boxed{\;J=\frac{2\pi\sqrt{2m}}{\lambda}\bigl(\sqrt{V_0}-\sqrt{-E}\bigr)\;}.
-\]
-
-事实上，令 \(\alpha=\sqrt{-E},\;\beta=\sqrt{V_0}\)，有
-\[
-J=\frac{4\sqrt{2m}}{\lambda^2}\int_0^{\sqrt{(\beta/\alpha)^2-1}}
-\frac{\sqrt{\beta^2-\alpha^2(1+y^2)}}{1+y^2}\,\mathrm dy .
-\]
-
-令 \(y=\sqrt{(\beta/\alpha)^2-1}\,\sin\theta\) 可化为初等积分，最终的确得到上述线性关系。
-
-\noindent\textbf{绝热不变量：} 当 \(V_0(t)\) 缓慢变化时（即满足绝热条件 \(\dot V_0/V_0\ll\omega\)），作用量变量 \(J\) 是绝热不变量：
-\[
-J=\frac{2\pi\sqrt{2m}}{\lambda}\bigl(\sqrt{V_0(t)}-\sqrt{-E(t)}\bigr)=\text{const}.
-\]
-
-因此组合量
-\[
-\boxed{\;\sqrt{V_0(t)}-\sqrt{-E(t)}=\text{const}\;},
-\]
-证毕。该结果表明，当势阱深度 \(V_0\) 缓慢变化时，束缚态能量 \(E\) 也随之调整，以保持 \(\sqrt{V_0}-\sqrt{-E}\) 不变。
+由 $T=2\pi\,\partial J/\partial E=\pi\sqrt{2m}/(\lambda\sqrt{-E})$ 可见，$E\to0^-$ 时周期发散；
+接近逃逸阈值时必须重新检验尺度分离，不能直接延用绝热结论。
 \end{solution}
 \end{question}

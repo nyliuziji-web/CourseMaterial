@@ -1,0 +1,335 @@
+\heading{量子场论-zhx-模拟题3-期末}
+
+
+\begin{question}
+考虑具有稳定真空的相对论性、厄米实标量场 $\phi$，假设谱条件、平移不变性和正定希尔伯特空间，并已将场平移为 $\mel{0}{\phi}{0}=0$。
+其时间有序二点函数的动量表示采用
+\[
+\widetilde G_F(p)=\int_0^\infty\!\dd{s}\,\rho(s)\frac{\ii }{p^2-s+\ii 0}.
+\]
+\begin{enumerate}
+\item 用完整能量--动量本征态说明为何谱密度 $\rho(s)$ 非负。
+\item 若存在稳定的单粒子态，其质量为 $m_{\mathrm{phys}}$，写出单粒子极点与连续谱的分解，并说明阈值 $s_0$ 的作用。
+\item 当场被正则归一化且等时对易关系取标准形式时，给出 $\int\rho(s)\,\dd{s}$ 的求和规则，解释留数 $Z$ 的范围。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由于 $\mel{0}{\phi}{0}=0$，插入完整态时真空项为零，得到
+\[
+W(x)=\mel{0}{\phi(x)\phi(0)}{0}
+=\sum_n \ee^{-\ii p_nx}|\mel{0}{\phi(0)}{n}|^2,
+\]
+其中求和包含各多粒子态的不变相空间积分。Fourier 变换为
+\[
+\widetilde W(p)=(2\pi)^4\sum_n\delta^4(p-p_n)
+|\mel{0}{\phi(0)}{n}|^2=2\pi\theta(p^0)\rho(p^2).
+\]
+第一式对任意非负试验函数的积分均非负；Lorentz 不变性与谱条件把它分解为未来质量壳的非负权重，
+所以 $\rho$ 是非负测度。
+\item 对协变归一化的标量单粒子态，令
+$\mel{0}{\phi(0)}{\mathbf{p}}=\sqrt Z$；Lorentz 不变性使该矩阵元在同一质量壳上不依赖 $\mathbf{p}$。
+它对二点函数的贡献为
+\[
+W_1(x)=Z\int\frac{\dd^3p}{(2\pi)^3 2E_{\mathbf{p}}}\ee^{-\ii px},
+\qquad \widetilde W_1(p)=2\pi Z\theta(p^0)\delta(p^2-m_{\mathrm{phys}}^2).
+\]
+与谱密度的定义比较，得到 $Z\delta(s-m_{\mathrm{phys}}^2)$。
+只有这一单粒子极点时可写成
+\[
+\rho(s)=Z\delta(s-m_{\mathrm{phys}}^2)+\theta(s-s_0)\rho_c(s),\qquad
+\widetilde G_F(p)=\frac{\ii Z}{p^2-m_{\mathrm{phys}}^2+\ii 0}
++\int_{s_0}^\infty\dd s\frac{\ii\rho_c(s)}{p^2-s+\ii 0}.
+\]
+若有其他稳定态，还应另加相应的 $\delta$ 峰。$s_0$ 是能由 $\phi$ 从真空产生的最轻连续中间态阈值，
+受运动学及选择定则共同限制，例如允许的两粒子态给 $(m_1+m_2)^2$；离散束缚态本身是极点。
+$m_{\mathrm{phys}}^2<s_0$ 时，该单粒子极点与连续谱隔离；允许衰变的不稳定态不对应谱 $\delta$ 峰。
+\item 在题设标准正则归一化下，对真空对易子的谱表示在等时处求导。对每个质量平方 $s$，记 $E_s=\sqrt{\mathbf{p}^2+s}$。从自由对易函数的两个频率项直接求导得
+\[
+\begin{aligned}
+&\left.\partial_{y^0}\mel{0}{[\phi_s(x),\phi_s(y)]}{0}\right|_{x^0=y^0}\\
+&\quad=\frac{\ii}{2}\int\frac{\dd^3p}{(2\pi)^3}
+\left[\ee^{\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}
++\ee^{-\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}\right]
+=\ii\delta^3(\mathbf{x}-\mathbf{y}).
+\end{aligned}
+\]
+因此与 $\langle[\phi,\dot\phi]\rangle=\ii \delta^3$ 比较得
+\[
+\int_0^\infty\rho(s)\dd s=1,\qquad
+Z+\int_{s_0}^\infty\rho_c(s)\dd s=1,
+\qquad 0\le Z\le1.
+\]
+实际出现在二点函数中的极点有 $Z>0$；$Z=1$ 表示此场的谱权重全在该极点。
+若改用极点留数为一的场 $\phi_R=\phi/\sqrt Z$，其谱积分相应为 $1/Z$，不能仍套用原归一化的求和规则。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+实自由标量场的某个非零动量模在 $t<0$ 时满足 $\ddot q_{\mathbf{k}}+\omega_i^2 q_{\mathbf{k}}=0$，在 $t>0$
+时满足 $\ddot q_{\mathbf{k}}+\omega_f^2 q_{\mathbf{k}}=0$，其中
+$\omega_i=\sqrt{|\mathbf{k}|^2+m_i^2}$、$\omega_f=\sqrt{|\mathbf{k}|^2+m_f^2}$，$m_i,m_f>0$ 且
+外部质量参数在 $t=0$ 瞬间改变，作用量没有 $\delta(t)$ 相互作用。
+\begin{enumerate}
+\item 由场模函数及正则动量在 $t=0$ 连续，求初始正频归一化模在 $t>0$ 的 Bogoliubov 系数
+$\alpha_{\mathbf{k}},\beta_{\mathbf{k}}$；
+\item 验证 $|\alpha|^2-|\beta|^2=1$，解释它与正则对易关系的关联；
+\item 计算初始真空对末态粒子的占据数，并讨论 $m_f\to m_i$ 与大动量极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 初始正频模为 $f_i=\ee^{-\ii \omega_it}/\sqrt{2\omega_i}$。在 $t>0$ 写为
+\[
+f_i(t)=\frac{\alpha \ee^{-\ii \omega_ft}+\beta \ee^{\ii \omega_ft}}{\sqrt{2\omega_f}}.
+\]
+作用量没有冲量项，积分运动方程给 $\dot f$ 连续；$f$ 也须连续以避免分布导数源。
+在 $t=0$ 匹配得到
+\[
+\alpha+\beta=\sqrt{\frac{\omega_f}{\omega_i}},\qquad
+\alpha-\beta=\sqrt{\frac{\omega_i}{\omega_f}},
+\]
+故
+\[
+\alpha=\frac{1}{2}\left(\sqrt{\frac{\omega_f}{\omega_i}}+\sqrt{\frac{\omega_i}{\omega_f}}\right),\qquad
+\beta=\frac{1}{2}\left(\sqrt{\frac{\omega_f}{\omega_i}}-\sqrt{\frac{\omega_i}{\omega_f}}\right).
+\]
+\item 系数在此相位约定下为实，
+\[
+|\alpha|^2-|\beta|^2
+=\frac{1}{4}[(r+r^{-1})^2-(r-r^{-1})^2]=1,
+\qquad r=\sqrt{\omega_f/\omega_i}.
+\]
+实场的算符变换为
+$b_{\mathbf{k}}=\alpha_{\mathbf{k}}a_{\mathbf{k}}+\beta_{\mathbf{k}}^*a_{-\mathbf{k}}^\dagger$，
+所以 $[b_{\mathbf{k}},b_{\mathbf{q}}^\dagger]
+=(|\alpha|^2-|\beta|^2)[a_{\mathbf{k}},a_{\mathbf{q}}^\dagger]$，恰保持正则对易关系。
+\item 以盒归一化写每个动量模的占据数，初始真空中仅 $aa^\dagger$ 收缩非零，故
+\[
+\boxed{n_{\mathbf{k}}=\mel{0_i}{b_{\mathbf{k}}^\dagger b_{\mathbf{k}}}{0_i}
+=|\beta_{\mathbf{k}}|^2=\frac{(\omega_f-\omega_i)^2}{4\omega_i\omega_f}}.
+\]
+$m_f\to m_i$ 时 $\omega_f\to\omega_i$，于是 $n_{\mathbf{k}}\to0$。
+大 $k$ 时 $\omega_f-\omega_i=(m_f^2-m_i^2)/(2k)+O(k^{-3})$，因此
+\[
+n_{\mathbf{k}}=\frac{(m_f^2-m_i^2)^2}{16k^4}+O(k^{-6}).
+\]
+在三维中，产生的粒子数密度紫外尾部为 $\int^\infty k^2n_k\dd k\sim\int^\infty\dd k/k^2$，收敛；
+相对于末态真空的能量密度则为 $\int^\infty k^2\omega_fn_k\dd k\sim\int^\infty\dd k/k$，对数发散。
+能量的紫外发散反映了瞬时突变的理想化。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空极化张量 $\Pi^{\mu\nu}(q)$ 是规范场二点函数的自能核，其中已剔除能由切断一条内部线拆开的重复传播部分。它在 Lorentz 不变真空中可写为
+$A(q^2)\eta^{\mu\nu}+B(q^2)q^\mu q^\nu$。
+\begin{enumerate}
+\item 由 Ward 恒等式 $q_\mu\Pi^{\mu\nu}=0$ 推导允许的张量结构。
+\item 讨论 $q^2=0$ 附近可能的非解析性为何需要额外小心。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 收缩题设的一般形式，
+\[
+q_\mu\Pi^{\mu\nu}=[A(q^2)+q^2B(q^2)]q^\nu=0.
+\]
+对非零 $q$，$A=-q^2B$，所以
+\[
+\boxed{\Pi^{\mu\nu}(q)=(q^\mu q^\nu-q^2\eta^{\mu\nu})\Pi(q^2)},\qquad \Pi=B.
+\]
+$q^2\ne0$ 时可改写为 $-q^2\Pi(q^2)(\eta^{\mu\nu}-q^\mu q^\nu/q^2)$。
+横向投影写法需要除以 $q^2$；原始张量分解本身不因非零类光 $q$ 而失去意义。
+\item Ward 恒等式不保证 $\Pi(q^2)$ 在零点解析。存在无质量中间态时，连续谱阈值可位于零，
+例如以 $\mu>0$ 为参考能标时，参数积分产生
+\[
+\int_0^1\dd x\,\ln\frac{-x(1-x)q^2-\ii 0}{\mu^2}
+=\ln\frac{-q^2-\ii 0}{\mu^2}-2.
+\]
+对 $q^2>0$，$\ln[(-q^2-\ii0)/\mu^2]=\ln(q^2/\mu^2)-\ii\pi$；割线两侧的值相差 $2\pi \ii $（符号由取差顺序决定），
+故不能在零点作普通 Taylor 展开。若只含有质量中间态且最小阈值严格为正，原点附近则可解析。
+还需排除更强的奇性：若 $\Pi(q^2)\sim C/q^2$，横向张量仍满足 Ward 恒等式，
+却不能由外面的 $q^2$ 推断整个自能趋零。因此应在非奇异动量处求标量函数，再按指定的 $\ii 0$ 取极限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+给定耦合 $g(\mu)$ 满足一圈重整化群方程 $\mu\dd g/\dd\mu=-b g^3$，其中 $b>0$。有一质量参数
+$m(\mu)>0$ 满足 $(\mu/m)\dd m/\dd\mu=-c g^2$，$c>0$。讨论 $\mu>0$，给定正参考能标 $\mu_0$ 处的实初值 $g_0=g(\mu_0)$ 和 $m_0=m(\mu_0)>0$。
+\begin{enumerate}
+\item 积分求 $g(\mu)$，并定义一圈标度 $\Lambda$，使结果只依赖 $\ln(\mu/\Lambda)$。
+\item 在同一阶解出 $m(\mu)/m(\mu_0)$，计算随能标变化的幂指数。
+\item 解释渐近自由、微扰失效区域与“截断一圈公式在所有尺度都精确”之间的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对非零初值 $g_0=g(\mu_0)$，
+\[
+\mu\frac{\dd g^{-2}}{\dd\mu}=2b,
+\qquad
+\frac{1}{g^2(\mu)}=\frac{1}{g_0^2}+2b\ln\frac{\mu}{\mu_0}.
+\]
+定义一圈标度
+\[
+\Lambda=\mu_0\ee^{-1/(2bg_0^2)},\qquad
+\boxed{g^2(\mu)=\frac{1}{2b\ln(\mu/\Lambda)}}.
+\]
+$g$ 的符号由初值确定，含参考点的实解为
+\[
+g(\mu)=\frac{g_0}{\sqrt{1+2bg_0^2\ln(\mu/\mu_0)}},
+\qquad \mu>\Lambda.
+\]
+沿同一一圈重整化群轨道改变参考点，$\Lambda$ 保持不变。
+当 $g_0=0$ 时，另有固定点解 $g\equiv0$，此解不确定一个非零的动力学生成标度。
+\item 将两方程相除得
+\[
+\frac{\dd\ln(m/m_0)}{\dd\ln|g/g_0|}=\frac{c}{b}.
+\]
+所以
+\[
+\boxed{\frac{m(\mu)}{m(\mu_0)}
+=\left[\frac{g^2(\mu)}{g_0^2}\right]^{c/(2b)}
+=\left[\frac{\ln(\mu_0/\Lambda)}{\ln(\mu/\Lambda)}\right]^{c/(2b)}}.
+\]
+因此质量按 $[\ln(\mu/\Lambda)]^{-c/(2b)}$ 运行；$g\equiv0$ 时 $m$ 为常数。
+\item $\mu/\Lambda\to\infty$ 时 $g\to0$，这就是渐近自由。
+上述积分是截断后微分方程的精确解，已重求和一类大对数；它不要求任意两参考尺度之间的
+$g_0^2\ln(\mu/\mu_0)$ 都很小，而要求演化所涉及尺度的运行耦合仍使高圈修正受控。
+例如若 $\beta=-bg^3-b_2g^5+\cdots$，需检查 $|(b_2/b)g^2|\ll1$ 等条件。
+当 $\mu$ 接近 $\Lambda$，耦合变大，一圈极点只能标记近似失效，不能预测真实理论必在该点发散。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\newpage\fi
+\begin{question}
+考虑单个实 $\phi^4$ 耦合在一圈近似满足 $\mu\,\dd{\lambda}/\dd{\mu}=3\lambda^2/(16\pi^2)$。
+取 $\mu,\mu_0>0$，以给定参考值 $\lambda(\mu_0)=\lambda_0>0$ 积分该重整化群方程。
+\begin{enumerate}
+\item 求运行耦合及 Landau 极点。
+\item 讨论为什么一圈极点不能当作新粒子质量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $b=3/(16\pi^2)$，分离变量积分，
+\[
+\int_{\lambda_0}^{\lambda(\mu)}\frac{\dd\lambda}{\lambda^2}
+=b\ln\frac{\mu}{\mu_0},\qquad
+\boxed{\lambda(\mu)=\frac{\lambda_0}{1-b\lambda_0\ln(\mu/\mu_0)}}.
+\]
+其一圈 Landau 极点为
+\[
+\mu_L=\mu_0\ee^{1/(b\lambda_0)}
+=\mu_0\ee^{16\pi^2/(3\lambda_0)}.
+\]
+$\lambda_0>0$ 时它在紫外方向，且在到达极点以前运行耦合就已进入强耦合区。
+\item 该极点属于耦合随重整化尺度的截断解，不是二点函数关于物理四动量的单粒子极点，
+没有由此对应的在壳态或谱 $\delta$ 峰。因 $\lambda$ 变大，高圈项不能忽略，
+仅凭一圈方程不能判定精确紫外理论，也不能计算新粒子的质量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+\par\noindent
+质量 $m>0$、电荷 $q\ne0$
+的复标量满足
+\[
+\left(D_\mu D^\mu+m^2\right)\Phi=0,\qquad D_\mu=\partial_\mu+\ii qA_\mu.
+\]
+均匀静磁场为
+$\mathbf{B}=B\hat{\mathbf{z}}$（$B>0$），取空间三矢势 $\mathbf{A}=Bx\,\hat{\mathbf{y}}$（故下指标四势 $A_y=-Bx$、
+$A_0=A_x=A_z=0$）。
+\begin{enumerate}
+\item 用 $\Phi=\ee^{-\ii Et+\ii k_y y+\ii k_z z}f(x)$ 导出一维谐振子本征问题，给出正频能谱。
+\item 用宽为 $L_x$、长为 $L_y$ 的大矩形盒子及 $y$ 向周期边界条件求每级单位面积简并度，解释规范选择与
+可观测简并的区别。
+\item 与非相对论带电\emph{无自旋}粒子的 Landau 能级比较；解释为什么本题没有自旋 Zeeman 分裂。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由下指标 $A_y=-Bx$，$D_y=\partial_y-\ii qBx$。代入平面波后，
+\[
+\left[-\frac{\dd^2}{\dd x^2}+(k_y-qBx)^2\right]f
+=(E^2-m^2-k_z^2)f.
+\]
+令 $x_c=k_y/(qB)$、$\xi=\sqrt{|qB|}(x-x_c)$，左边变为
+$|qB|(-\partial_\xi^2+\xi^2)$。定义
+\[
+a=\frac{\xi+\partial_\xi}{\sqrt2},\qquad
+a^\dagger=\frac{\xi-\partial_\xi}{\sqrt2},\qquad
+[a,a^\dagger]=1,\qquad -\partial_\xi^2+\xi^2=2a^\dagger a+1.
+\]
+方程 $af_0=0$ 给出可归一化基态 $f_0\propto\ee^{-\xi^2/2}$，
+每作用一次 $a^\dagger$ 使 $-\partial_\xi^2+\xi^2$ 的本征值增加 $2$，故原算符的本征值为 $(2n+1)|qB|$。
+故正频能谱为
+\[
+\boxed{E_{n,k_z}=\sqrt{m^2+k_z^2+(2n+1)|qB|}},\qquad n=0,1,\ldots.
+\]
+\item \begin{minipage}[t]{\linewidth}
+$y$ 向周期边界给 $k_y=2\pi\ell/L_y$。相邻导引中心的间距为
+$\Delta x_c=2\pi/(|qB|L_y)$，落在样品内部的中心数在大面积极限为
+\[
+N_n\simeq\frac{L_x}{\Delta x_c}=\frac{|qB|L_xL_y}{2\pi},\qquad
+\boxed{\frac{N_n}{L_xL_y}\longrightarrow\frac{|qB|}{2\pi}}.
+\]
+这里在固定 $n$ 下忽略轨道宽度附近的边缘态修正。
+换规范改变波函数和标签，但不改变磁通 $BL_xL_y$，因此不改变体内每级的单位面积简并度。
+\end{minipage}
+\item 若 $k_z^2,(2n+1)|qB|\ll m^2$，展开平方根得
+\[
+E-m=\frac{k_z^2}{2m}+\left(n+\frac{1}{2}\right)\frac{|qB|}{m}
++O\!\left(\frac{[k_z^2+(2n+1)|qB|]^2}{m^3}\right).
+\]
+这就是无自旋粒子的 Landau 能级，回旋频率为 $\omega_c=|qB|/m$。
+复标量没有内禀自旋，不能产生自旋磁矩的 Zeeman 双支；每个轨道态的自旋重数为一，
+但第 (b) 问的轨道简并仍然存在。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+阿贝尔 Higgs 模型的规范粒子质量为 $m_A>0$。在 $R_\xi$ 规范中取实参数 $\xi>0$，树级动量空间传播子为
+\[
+D_{\mu\nu}(k)=\frac{-\ii}{k^2-m_A^2+\ii 0}
+\left[\eta_{\mu\nu}-\frac{(1-\xi)k_\mu k_\nu}{k^2-\xi m_A^2+\ii 0}\right].
+\]
+\begin{enumerate}
+\item 对两个守恒外部电流 $k_\mu J^\mu=k_\nu J'^\nu=0$，计算它们经一个规范玻色子交换的振幅核。
+\item 解释为什么物理电流之间的结果不应依赖参数 $\xi$。
+\item 如果外流不守恒，说明仅使用此传播子计算一般不构成规范不变的可观测量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 直接缩并得
+\[
+J^\mu D_{\mu\nu}J'^\nu
+=\frac{-\ii}{k^2-m_A^2+\ii 0}\left[J\cdot J'
+-\frac{(1-\xi)(k\cdot J)(k\cdot J')}{k^2-\xi m_A^2+\ii 0}\right]
+=\boxed{\frac{-\ii J\cdot J'}{k^2-m_A^2+\ii 0}}.
+\]
+\item $\xi$ 只改变规范描述，其依赖在本核中完全乘在 $k\cdot J$ 与 $k\cdot J'$ 上，
+由守恒条件消失。需要区分沿四动量 $k^\mu$ 的非物理方向与有质量矢量的物理纵向极化：
+后者同样满足 $k\cdot\epsilon_L=0$，并不因流守恒就严格解耦。
+因此这里消除规范依赖后仍包含三个物理极化的交换。
+\item 对非守恒源，第一式通常显含 $\xi$。可将传播子分解为
+\[
+D_{\mu\nu}=\frac{-\ii (\eta_{\mu\nu}-k_\mu k_\nu/m_A^2)}{k^2-m_A^2+\ii 0}
+-\frac{\ii k_\mu k_\nu}{m_A^2(k^2-\xi m_A^2+\ii 0)}.
+\]
+在二次近似中可直接看出需要的补偿。将规范不变组合写成
+$B_\mu=A_\mu+\partial_\mu\pi/m_A$，耦合 $J^\mu B_\mu$ 经分部积分为
+\[
+J^\mu A_\mu-\frac{\pi}{m_A}\partial_\mu J^\mu.
+\]
+因此非守恒的电流同时耦合角场 $\pi$。它在此规范中的传播子为
+$\ii/(k^2-\xi m_A^2+\ii0)$；两端源的 Fourier 因子为
+$-\ii k\cdot J/m_A$ 和 $+\ii k\cdot J'/m_A$，所以交换核额外给出
+\[
+\frac{\ii(k\cdot J)(k\cdot J')}{m_A^2(k^2-\xi m_A^2+\ii0)},
+\]
+恰好抵消规范场传播子第二项留下的非物理极点。
+完整理论中的规范对称性同时约束这些耦合与同阶其他图；仅保留规范场传播子，一般会遗漏消除 $\xi$ 依赖所需的贡献。
+\end{enumerate}
+\end{solution}
+\end{question}

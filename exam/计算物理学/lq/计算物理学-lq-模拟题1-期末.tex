@@ -1,0 +1,182 @@
+\heading{计算物理学-lq-模拟题1-期末}
+
+\begin{question}
+边界问题为 $-u''+q^2u=(\pi^2+q^2)\sin(\pi x)$，$0<x<1$，$u(0)=u(1)=0$，$q\ge0$；所有变量均无量纲。取 $N\ge2$ 个等长网格区间，$h=1/N$。
+\begin{enumerate}
+\item 推导内点中心差分线性系统，并从离散能量证明解唯一。
+\item 求离散矩阵全部本征值与本征向量，写出本题数值解的闭式。
+\item 与精确解比较，推导误差主项并给出一个有明确常数的残差误差界。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $U_i\simeq u(ih)$，$i=1,\ldots,N-1$，并置 $U_0=U_N=0$。系统为
+\[
+ (2/h^2+q^2)U_i-(U_{i-1}+U_{i+1})/h^2=(\pi^2+q^2)\sin(\pi i/N).
+\]
+对任何非零向量 $\mathbf{v}$，补 $v_0=v_N=0$ 后有
+$\mathbf{v}^{\mathsf T}A_h\mathbf{v}=h^{-2}\sum_{i=0}^{N-1}(v_{i+1}-v_i)^2+q^2\sum_{i=1}^{N-1}v_i^2>0$，故矩阵正定可逆。
+\item 利用 $\sin((i+1)\theta)+\sin((i-1)\theta)=2\cos\theta\sin(i\theta)$，单位本征向量为
+$v_i^{(j)}=\sqrt{2/N}\sin(j\pi i/N)$，$j=1,\ldots,N-1$，对应
+\[
+ \lambda_j=q^2+\frac{4}{h^2}\sin^2\frac{j\pi}{2N}.
+\]
+右端只含第一模态，故
+\[
+ U_i=\frac{\pi^2+q^2}{q^2+4h^{-2}\sin^2(\pi h/2)}\sin(\pi ih).
+\]
+\item 精确解为 $u(x)=\sin\pi x$。展开离散波数平方为 $\pi^2-\pi^4h^2/12+O(h^4)$，于是
+\[
+ U_i-u(ih)=\frac{\pi^4h^2}{12(\pi^2+q^2)}\sin(\pi ih)+O(h^4).
+\]
+若近似线性解 $\widetilde{\mathbf{U}}$ 的残差为 $\mathbf{r}=\mathbf{f}-A_h\widetilde{\mathbf{U}}$，则
+$\|\mathbf{U}-\widetilde{\mathbf{U}}\|_2\le\|\mathbf{r}\|_2/\lambda_1$。
+该界控制线性求解误差，须与上式的离散误差分别累计。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+长度为 $L>0$ 的周期区域内，温度 $T(x,t)$ 满足 $\partial_tT=\kappa\partial_x^2T$，$\kappa>0$ 为热扩散率。以偶数 $N\ge4$ 个网格点、步长 $\Delta x=L/N$ 离散，时间步长为 $\Delta t>0$。取 $0\le\theta\le1$ 的时间加权格式。
+\begin{enumerate}
+\item 写出格式及 Fourier 放大因子，明确所有无量纲参数。
+\item 给出对任意网格波数稳定的充要条件，并单独讨论平均模态。
+\item 给出保持非负初值的充分条件；解释线性稳定与非负保持为何不同。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $r=\kappa\Delta t/(\Delta x)^2$，以及周期二阶差分 $D T_j=T_{j+1}-2T_j+T_{j-1}$。格式为
+\[
+ (I-\theta rD)\mathbf{T}^{n+1}=(I+(1-\theta)rD)\mathbf{T}^n.
+\]
+对模态 $\ee^{\ii j\xi}$，$D$ 的本征值为 $-4\sin^2(\xi/2)$。令 $a=4r\sin^2(\xi/2)\ge0$，则
+$G=(1-(1-\theta)a)/(1+\theta a)$。
+\item 分母为正，$G\le1$ 自动成立；$G\ge-1$ 等价于 $(1-2\theta)a\le2$。偶数网格允许 $\xi=\pi$，故
+\[
+ \theta\ge\frac{1}{2}\!:\ \text{任意 }r;\qquad
+ 0\le\theta<\frac{1}{2}\!:\ r\le\frac{1}{2(1-2\theta)}.
+\]
+零波数有 $a=0,G=1$，所以离散平均温度严格守恒。
+\item 右端矩阵的邻点系数为 $(1-\theta)r$、中心系数为 $1-2(1-\theta)r$，故当
+$2(1-\theta)r\le1$ 时它保持非负。
+左端矩阵逆也保持非负：若右端非负而解在某点取负的最小值，该点
+$(1+2\theta r)T_j-\theta r(T_{j-1}+T_{j+1})\le T_j<0$，矛盾。
+因此上述条件充分；$\theta=1$ 时无此限制。
+例如 $\theta=1/2$ 无条件模态稳定，但较大 $r$ 时高频 $G$ 可为负，产生交替振荡；模态不放大并不保证每个温度值非负。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+积分 $I=\int_0^1\sqrt{x}\dd x$ 采用重要性抽样。候选概率密度为 $p_\alpha(x)=(\alpha+1)x^\alpha$，$\alpha>-1$。独立样本数为 $M\ge1$，估计量为 $\widehat I=M^{-1}\sum_{j=1}^M\sqrt{X_j}/p_\alpha(X_j)$。
+\begin{enumerate}
+\item 给出从均匀随机数生成 $X_j$ 的变换，并证明估计无偏。
+\item 计算方差，确定有限方差的全部参数区间及最优参数。
+\item 比较均匀抽样与最优抽样的标准误差；说明零方差构造在一般积分中为何未必能直接使用。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 累积分布为 $P(X\le x)=x^{\alpha+1}$。若 $U$ 在 $(0,1)$ 上均匀，则 $X=U^{1/(\alpha+1)}$ 具有该密度。
+期望积分为 $\int_0^1 p_\alpha(x)\sqrt{x}/p_\alpha(x)\dd x=2/3$，所以估计无偏；端点 $0$ 的取值是零概率事件。
+\item 单样本权重的二阶矩为
+\[
+ \int_0^1\frac{x}{(\alpha+1)x^\alpha}\dd x
+ =\frac{1}{(\alpha+1)(2-\alpha)},\quad -1<\alpha<2.
+\]
+当 $\alpha\ge2$ 时积分在零端发散，虽然一阶矩仍有限。于是
+\[
+ \Var\widehat I=\frac{1}{M}\left[\frac{1}{(\alpha+1)(2-\alpha)}-\frac{4}{9}\right].
+\]
+分母 $2+\alpha-\alpha^2$ 在 $\alpha=1/2$ 达到最大 $9/4$，故该参数使方差为零。
+\item 均匀抽样 $\alpha=0$ 的标准误差为 $1/\sqrt{18M}$。最优密度为 $3\sqrt{x}/2$，每个样本权重都等于 $2/3$，标准误差严格为零。
+对一般非负函数 $f$，零方差密度应为 $f/I$，其中归一化常数正是待求积分；此外还须能够有效抽样。本题的可解析形式同时满足这两项条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+非线性边界问题为
+\[
+ u''(x)+\lambda\ee^{u(x)}=0,\quad 0<x<1,\qquad u(0)=u(1)=0,\quad\lambda>0,
+\]
+其中 $u,x,\lambda$ 均无量纲。
+\begin{enumerate}
+\item 由微分方程与两端条件建立全部解的单参数表示，不预先假定解关于中点对称。
+\item 求允许的参数范围、折叠点及两支解；临界参数保留六位有效数字。
+\item 写出离散 Newton 线性化，说明临界点附近直接把 $\lambda$ 当延续参数为何会失效。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 $u''<0$，解严格凹且在内部为正，有唯一极大值 $M$、位置 $x_c$。乘 $u'$ 积分得
+$(u')^2=2\lambda(\ee^M-\ee^u)$。
+从 $u=0$ 上升到 $M$ 与从 $M$ 下降到零所需的积分距离相同，故 $x_c=1/2$。
+令 $a=\sqrt{\lambda\ee^M/2}>0$。满足中心初值的显式解为
+$u=M-2\ln\cosh[a(x-1/2)]$；其二阶导为 $-2a^2\sech^2[a(x-1/2)]$，代入验证并由初值唯一性确定。端点给
+\[
+ u_a(x)=2\ln\frac{\cosh(a/2)}{\cosh[a(x-1/2)]},\qquad
+ \lambda(a)=\frac{2a^2}{\cosh^2(a/2)}.
+\]
+\item 对数求导得 $\lambda'/\lambda=2/a-\tanh(a/2)$。函数 $a\tanh(a/2)$ 严格递增，从零趋无穷，因此仅有一个驻点 $a_c$，满足
+$a_c\tanh(a_c/2)=2$。
+又 $\lambda(a)$ 在两端 $a\downarrow0$ 与 $a\to\infty$ 都趋零，故驻点为最大值。数值为
+\[
+ a_c\simeq2.39936,\qquad\lambda_c\simeq3.51383.
+\]
+$0<\lambda<\lambda_c$ 有两支不同解，等号时一支，大于临界值无解。
+\item 取整数 $N\ge1$、$h=1/(N+1)$，内点为 $x_i=ih$（$i=1,\ldots,N$），端值为 $U_0=U_{N+1}=0$。定义 $N\times N$ 矩阵 $D_h$ 的主对角元为 $-2/h^2$、相邻元为 $1/h^2$，其余为零。残差为
+$F_i(\mathbf{U},\lambda)=(U_{i-1}-2U_i+U_{i+1})/h^2+\lambda\ee^{U_i}$。
+Newton 修正满足
+\[
+ \left(D_h+\lambda\diag(\ee^{U_i})\right)\delta\mathbf{U}=-\mathbf{F},
+ \qquad \mathbf{U}\leftarrow\mathbf{U}+\delta\mathbf{U}.
+\]
+连续线性化算符为 $\mathcal{L}=\dd^2/\dd x^2+\lambda\ee^u$，其作用在满足齐次端点条件的二阶连续可微函数上。
+对参数解求导得 $\mathcal{L}\partial_a u=-\lambda'(a)\ee^u$。在折叠点，$\partial_a u$ 非零且满足齐次方程，故连续线性化算符有零模，解对 $\lambda$ 的导数无界。有限 $h$ 的离散体系有自己的折叠点；不能断言它在连续的 $\lambda_c$ 处精确奇异，应逐次细化网格检验离散折叠参数趋于 $\lambda_c$。可将 $a$ 或弧长作为局部延续参数，并联立一个切线约束，避免强行求逆该奇异方向。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的粒子位于长度 $L>0$、区域 $0<x<L$ 的 Dirichlet 势阱，并有 $g\delta(x-x_*)$，其中 $g\in\mathbb{R}$ 的单位为 $\mathrm{J\,m}$。用正整数 $N$ 个内点，$h=L/(N+1)$，令 $x_*=j_*h$，其中 $j_*\in\{1,\ldots,N\}$。离散哈密顿量为 $H=H_0+\mu\mathbf{e}\mathbf{e}^{\mathsf T}$，$\mu=g/h$，$\mathbf{e}$ 是第 $j_*$ 个标准单位向量。
+\begin{enumerate}
+\item 写出 $H_0$、其归一化本征向量和本征值，解释离散接触项中的 $1/h$。
+\item 推导秩一扰动的世俗方程与归一化本征向量，保留不受扰动的零重叠模态。
+\item 讨论 $g$ 正负时能级的交错关系，用残差估计近似本征值的误差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $t=\hbar^2/(2mh^2)$，则 $H_0$ 的主对角元为 $2t$、相邻元为 $-t$。其欧氏单位本征向量和能量为
+\[
+ w_s(j)=\sqrt{\frac{2}{N+1}}\sin\frac{s\pi j}{N+1},\qquad
+ \epsilon_s=4t\sin^2\frac{s\pi}{2(N+1)},\quad s,j=1,\ldots,N.
+\]
+若物理网格波函数为 $\psi_j=v_j/\sqrt h$，则 $h\sum_j|\psi_j|^2=1$；接触能应为 $g|\psi_{j_*}|^2=(g/h)|v_{j_*}|^2$，从而确定 $\mu$。
+\item 设 $c_s=w_s(j_*)$，令 $S=\{s\in\{1,\ldots,N\}:c_s\ne0\}$，$I_N$ 为 $N$ 阶单位矩阵。先对不等于原能级的 $E$，方程给
+$\mathbf{v}=-\mu(\mathbf{e}^{\mathsf T}\mathbf{v})(H_0-EI_N)^{-1}\mathbf{e}$。左乘 $\mathbf{e}^{\mathsf T}$，并只在有重叠的子空间中求和，得
+\[
+ 1+\mu\sum_{s\in S}\frac{c_s^2}{\epsilon_s-E}=0,\qquad
+ \mathbf{v}=C\sum_{s\in S}\frac{c_s}{\epsilon_s-E}\mathbf{w}_s,
+ \quad C^{-2}=\sum_{s\in S}\frac{c_s^2}{(\epsilon_s-E)^2}.
+\]
+这些式子在 $\mu\ne0$ 且 $E\notin\{\epsilon_s:s\in S\}$ 时有效。若 $c_s=0$，原态 $\mathbf{w}_s$ 保持能量 $\epsilon_s$，不能通过除以 $\epsilon_s-E$ 把它删除；仅在 $S$ 中求和也避免了形式上的 $0/0$。$g=0$ 则直接恢复全部原谱。
+\item 在所有非零 $c_s$ 对应的极点之间，世俗函数导数为
+$\mu\sum_{s\in S}c_s^2/(\epsilon_s-E)^2$。
+$\mu>0$ 时严格递增，每两个相邻有效极点间各有一根，最高极点上方再有一根，最低极点下方没有根；$\mu<0$ 时方向反转，最低极点下方有一根而最高上方无根。零重叠模态另行保留。按升序记完整新谱为 $E_1,\ldots,E_N$，则
+\[
+ \begin{cases}
+ \epsilon_1\le E_1\le\epsilon_2\le\cdots\le\epsilon_N\le E_N,&g>0,\\
+ E_1\le\epsilon_1\le E_2\le\cdots\le E_N\le\epsilon_N,&g<0.
+ \end{cases}
+\]
+等号容纳所有零重叠模态。
+对欧氏单位近似态 $\widetilde{\mathbf{v}}$，计算 $\mathbf{r}=H\widetilde{\mathbf{v}}-\widetilde E\widetilde{\mathbf{v}}$。以 $\mathbf{z}_s$ 表示 $H$ 的正交单位本征向量，写 $\widetilde{\mathbf{v}}=\sum_s a_s\mathbf{z}_s$，则
+\[
+ \|\mathbf{r}\|_2^2=\sum_s|a_s|^2(E_s-\widetilde E)^2
+ \ge\min_s|E_s-\widetilde E|^2\sum_s|a_s|^2
+ =\min_s|E_s-\widetilde E|^2.
+\]
+所以
+$\min_s|E_s-\widetilde E|\le\|\mathbf{r}\|_2$。该误差界针对离散谱；连续极限还需比较 $h$ 与 $h/2$ 的结果。
+\end{enumerate}
+\end{solution}
+\end{question}
+

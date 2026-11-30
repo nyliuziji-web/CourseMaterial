@@ -1,0 +1,109 @@
+\heading{固体物理学-dlj-模拟题3-期中}
+
+\begin{question}
+无限一维链电荷 $(-1)^ne$ 位于 $x_n=nr$，$n\in\mathbb{Z}$，$r>0$，$e>0$。以原点左右对称求和；每离子对另有排斥能 $C/r^p$，$C>0,p>1$。真空介电常数为 $\epsilon_0$。
+\begin{enumerate}
+\item 求每离子对的库仑能，明确避免重复计数的因子。
+\item 用偶数项截断给出 Madelung 常数的误差上界。
+\item 求平衡距离与每离子对结合能，证明该极值稳定。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 原点离子与其余离子的作用和为 $2e^2(4\pi\epsilon_0r)^{-1}\sum_{n\ge1}(-1)^n/n$。每离子分摊的一半再乘一对的两个离子，得到
+\[
+U_C=-\frac{\alpha e^2}{4\pi\epsilon_0r},\qquad
+\alpha=2\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n}=2\ln2.
+\]
+最后等式可由 $1/(1+x)=\sum_{n\ge0}(-x)^n$ 在 $[0,1)$ 上积分并取端点极限得到。
+\item 令 $\alpha_{2J}=2\sum_{n=1}^{2J}(-1)^{n+1}/n$。交错项模单调趋零，余项落在首个遗漏项与零之间，故 $0<\alpha-\alpha_{2J}<2/(2J+1)$。对称截断固定了求和次序，不能任意重排正、负项。
+\item 记 $A=\alpha e^2/(4\pi\epsilon_0)>0$。$U=-A/r+C/r^p$ 给出 $r_0^{p-1}=pC/A$。于是
+\[
+U(r_0)=-\frac{A}{r_0}\left(1-\frac{1}{p}\right),\qquad
+U''(r_0)=\frac{(p-1)A}{r_0^3}>0.
+\]
+结合能为 $A(p-1)/(pr_0)$；$p>1$ 同时保证小距离排斥占优。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+无磁场晶体保持绕 $z$ 的四重旋转和 $xz$ 镜面。局域线性响应写作 $j_i=\sigma_{ij}E_j$，$\boldsymbol{\sigma}$ 为实三阶方阵。另有晶体在 $xy$ 平面内的主轴相对实验 $x$ 轴转过角 $\theta$，其主轴电导为 $\sigma_1,\sigma_2>0$。
+\begin{enumerate}
+\item 由旋转矩阵直接求四重旋转不变的最一般 $\boldsymbol{\sigma}$。
+\item 加入镜面对称后进一步约束它，说明此结论是否依赖假设张量对称。
+\item 对第二种晶体求实验坐标下的二维电导，判断非零 $\sigma_{xy}$ 是否等同于 Hall 响应。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 四重转动的矩阵为 $R$。响应不变要求 $R\sigma R^{\mathsf T}=\sigma$，逐一比较九个元素得到
+\[
+R=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad
+\sigma=\begin{pmatrix}s&h&0\\-h&s&0\\0&0&s_z\end{pmatrix},
+\]
+其中 $s,h,s_z$ 为尚未受到进一步约束的三个实电导系数。
+例如 $xz$、$yz$ 元在四重转动后相互交换并有一项变号，故均为零。
+\item 镜面矩阵 $M=\diag(1,-1,1)$ 使 $xy$ 元变号。$M\sigma M^{\mathsf T}=\sigma$ 要求 $h=0$，所以 $\sigma=\diag(s,s,s_z)$。张量的对称性由镜面对称推出。
+\item 在面内取旋转矩阵 $(R_\theta)_{11}=(R_\theta)_{22}=\cos\theta$、$(R_\theta)_{21}=-(R_\theta)_{12}=\sin\theta$，则
+\[
+\sigma=R_\theta\begin{pmatrix}\sigma_1&0\\0&\sigma_2\end{pmatrix}R_\theta^{\mathsf T}
+=\begin{pmatrix}
+\sigma_1\cos^2\theta+\sigma_2\sin^2\theta&(\sigma_1-\sigma_2)\sin\theta\cos\theta\\
+(\sigma_1-\sigma_2)\sin\theta\cos\theta&\sigma_1\sin^2\theta+\sigma_2\cos^2\theta
+\end{pmatrix}.
+\]
+两个非对角元相等。Hall 响应取反对称部分 $(\sigma_{xy}-\sigma_{yx})/2$，因此这里的横向分量来自主轴旋转，不是 Hall 电导。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一维周期链格距 $a$、原子质量 $m>0$，势能为
+$U=\frac{1}{2}\sum_n[K_1(u_{n+1}-u_n)^2+K_2(u_{n+2}-u_n)^2]$，其中 $K_1>0$ 而 $K_2$ 可正可负。
+\begin{enumerate}
+\item 推导色散及所有非零波矢模式稳定的条件，取热力学极限。
+\item 在临界 $K_2=-K_1/4$ 时求低波矢的主导色散，判断该模型是否存在负的频率平方。
+\item 在临界点求低频单极化模式密度 $g(\omega)$ 和低温热容的温度幂次，给出系数积分。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 由 $m\ddot u_n=-\partial U/\partial u_n$ 得运动方程
+\[
+m\ddot u_n=K_1(u_{n+1}+u_{n-1}-2u_n)+K_2(u_{n+2}+u_{n-2}-2u_n).
+\]
+令 $u_n=A\ee^{\ii(qna-\omega t)}$，$A$ 为振幅，$q\in[-\pi/a,\pi/a)$ 为波矢、$\omega$ 为角频率，代入得到
+\[
+m\omega^2=4K_1\sin^2(qa/2)+4K_2\sin^2(qa)
+=4\sin^2(qa/2)[K_1+4K_2\cos^2(qa/2)].
+\]
+所有 $q\ne0$ 的频率平方严格为正要求 $K_2\ge-K_1/4$。等号下非零 $q$ 仍稳定，但长波声速为零；非零声速要求 $K_2>-K_1/4$。
+\item 临界时 $m\omega^2=4K_1\sin^4(qa/2)$，从而
+\[
+\omega=2\sqrt{K_1/m}\sin^2(qa/2)
+=\alpha q^2+O(q^4),\qquad \alpha=\frac{a^2}{2}\sqrt{K_1/m}.
+\]
+全区间 $\omega^2\ge0$，仅 $q=0$ 是平移零模。
+\item 长度 $L=Na$，计入 $\pm q$ 两方向，$g(\omega)=L\pi^{-1}\dd q/\dd\omega=L/(2\pi\sqrt{\alpha\omega})$。去掉零点能并令 $x=\hbar\omega/(\kB T)$，
+\[
+U_T\simeq\frac{L(\kB T)^{3/2}}{2\pi\sqrt{\alpha\hbar}}
+\int_0^\infty\frac{x^{1/2}}{\ee^x-1}\dd x,
+\quad
+C_V\simeq\frac{3L\kB}{4\pi}\sqrt{\frac{\kB T}{\alpha\hbar}}
+\int_0^\infty\frac{x^{1/2}}{\ee^x-1}\dd x.
+\]
+积分在零点如 $x^{-1/2}$ 可积，故 $C_V\propto T^{1/2}$。连续近似还要求 $\kB T$ 大于有限链的最低非零模能量。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+无限一维最近邻链的格距为 $a$、弹簧劲度为 $K>0$。除 $n=0$ 的质量为 $M>0$ 外，各原子质量均为 $m>0$。寻找关于缺陷对称、频率高于均匀链带顶的局域模，令 $u_n(t)=A r^{|n|}\ee^{-\ii\omega t}$，$|r|<1$。
+\begin{enumerate}
+\item 由体内方程与缺陷方程导出 $r$ 的方程。
+\item 求允许的质量范围、频率及局域长度。
+\item 讨论 $M\to m^-$ 与 $M\to0^+$ 两端，说明均匀平移解为何不是所求局域模。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 对 $n\ge1$，$m\omega^2=K(2-r-r^{-1})$。在 $n=0$，$M\omega^2=2K(1-r)$。消去频率，
+\[
+2m(1-r)=M(2-r-r^{-1}),\qquad
+(1-r)[(2m-M)r+M]=0.
+\]
+\item $r=1$ 不衰减，须取 $r=-M/(2m-M)$。$|r|<1$ 与 $M>0$ 合用恰要求 $0<M<m$。代回得
+\[
+\omega^2=\frac{4Km}{M(2m-M)}>\frac{4K}{m},\qquad
+\xi=\frac{a}{\ln[(2m-M)/M]}.
+\]
+位移包络按 $\ee^{-|n|a/\xi}$ 衰减，相邻原子反相；频率位于均匀链的 $[0,2\sqrt{K/m}]$ 带外。
+\item 当 $M\to m^-$，$r\to-1$、$\xi\to\infty$，频率趋近带顶，局域模并入连续谱。当 $M\to0^+$，$r\to0^-$，$\omega^2\sim2K/M$，缺陷主要在两侧近乎不动的原子之间振动。$r=1$ 对应所有位移相同、$\omega=0$，无限链上不能平方归一，故不是局域模。
+\end{enumerate}\end{solution}\end{question}

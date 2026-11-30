@@ -1,0 +1,329 @@
+\heading{量子力学-zsl-模拟题3-期末}
+
+\begin{question}
+质量 $m>0$、电荷 $q\ne0$ 的无自旋粒子被限制在半径 $R>0$ 的圆环上。穿环磁通为 $\Phi$，环上磁场为零，角波函数及其一阶导数均满足 $2\pi$ 周期边界。定义
+\[
+ H=\varepsilon(-\ii\partial_\varphi-\alpha)^2+V\cos\varphi,
+ \quad\varepsilon=\frac{\hbar^2}{2mR^2},\quad\alpha=\frac{q\Phi}{2\pi\hbar},
+ \quad |V|\ll\varepsilon,
+\]
+$V$ 为实能量参数。
+\begin{enumerate}
+\item 当 $V=0$ 时求能谱和基态电流 $I=-\partial E/\partial\Phi$，解释磁通周期性。
+\item 在 $\alpha=1/2+\delta$、$|\delta|\ll1$ 附近，保留两个近简并态，求避免交叉的能级、最小间隙和有效近似的条件。
+\item 求近交叉处基态电流，比较 $V\to0$ 与 $\delta\to0$ 的极限。说明半个磁通量子处的简并是否由自旋式 Kramers 定理保护。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $u_n=\ee^{\ii n\varphi}/\sqrt{2\pi}$，$n\in\mathbb{Z}$，能量
+$E_n=\varepsilon(n-\alpha)^2$。基态取距 $\alpha$ 最近的整数 $n$，非交叉处
+\[
+ I_n=\frac{q\varepsilon}{\pi\hbar}(n-\alpha).
+\]
+$\alpha\to\alpha+1$ 可由 $n\to n+1$ 重标记，故磁通周期绝对值为 $2\pi\hbar/|q|$。
+\item $\cos\varphi=(\ee^{\ii\varphi}+\ee^{-\ii\varphi})/2$ 只连接相邻整数。在基 $(u_0,u_1)$ 中
+\[
+ H_{\mathrm{eff}}=\varepsilon(1/4+\delta^2)I_2
+ +\begin{pmatrix}\varepsilon\delta&V/2\\V/2&-\varepsilon\delta\end{pmatrix},
+\]
+\[
+ E_\pm=\varepsilon(1/4+\delta^2)\pm\sqrt{\varepsilon^2\delta^2+V^2/4}.
+\]
+此近似下最小间隙为 $|V|$。
+例如 $u_0$ 与外部态 $u_{-1}$ 相连，$u_1$ 与 $u_2$ 相连，二阶能量修正分别为
+\[
+ \Delta H_{00}^{(2)}=-\frac{V^2}{8\varepsilon(1+\delta)},\qquad
+ \Delta H_{11}^{(2)}=-\frac{V^2}{8\varepsilon(1-\delta)}.
+\]
+因此要求 $|V|/\varepsilon\ll1$、$|\delta|\ll1$，能量中舍去的项为 $O(V^2/\varepsilon)$。
+在 $\delta=0$ 两个二阶修正相同，只平移两条能级；最小间隙的首个修正为 $O(|V|^3/\varepsilon^2)$。
+\item 对低支求导得到
+\[
+ I_-=-\frac{q}{2\pi\hbar}
+ \left[2\varepsilon\delta-
+ \frac{\varepsilon^2\delta}{\sqrt{\varepsilon^2\delta^2+V^2/4}}\right].
+\]
+固定 $V\ne0$ 时 $\delta\to0$ 给零电流；固定 $\delta\ne0$ 再取 $V\to0$ 恢复两侧相反的分支电流。在 $V=0,\delta=0$，简并空间中的态可以有不同电流，不能由非简并导数赋予唯一值。
+在 $\alpha=1/2$，令 $K$ 表示角波函数的复共轭，取反酉算符 $\Theta=\ee^{\ii\varphi}K$。
+记 $D=-\ii\partial_\varphi$，则
+\[
+ KDK^{-1}=-D,\qquad
+ \ee^{\ii\varphi}D\ee^{-\ii\varphi}=D-1,
+ \qquad \Theta(D-1/2)\Theta^{-1}=-(D-1/2).
+\]
+实函数 $V\cos\varphi$ 也被 $\Theta$ 保持，所以 $[H,\Theta]=0$；但
+$\Theta^2=\ee^{\ii\varphi}\ee^{-\ii\varphi}=I$。
+它交换 $u_0,u_1$，却不满足 Kramers 定理所需的 $\Theta^2=-I$，因此不禁止该微扰打开间隙。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维带电粒子质量 $m>0$、电荷 $q\ne0$，受各向同性谐振势 $m\omega_0^2r^2/2$，其中 $\omega_0>0$ 为束缚角频率；另有均匀磁场 $B\mathbf{e}_z$，$B>0$。取对称规范 $\mathbf{A}=B(-y,x,0)/2$，哈密顿量为 $H=(\mathbf{p}-q\mathbf{A})^2/(2m)+m\omega_0^2r^2/2$。
+\begin{enumerate}
+\item 展开最小耦合哈密顿量，求精确能谱，包含角动量的正负分支。
+\item 求归一化基态、概率流和轨道磁矩，并以能量对 $B$ 的导数独立复核磁矩。
+\item 取 $\omega_0\to0^+$，说明 Landau 能级如何由该谱产生；区分能量极限和简并度极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\nabla\cdot\mathbf{A}=0$，交叉项为 $-qBL_z/(2m)$。定义有符号频率 $\omega_B=qB/m$ 和
+$\Omega=\sqrt{\omega_0^2+\omega_B^2/4}$，得到
+\[
+ H=\frac{p^2}{2m}+\frac{m\Omega^2r^2}{2}-\frac{\omega_B}{2}L_z.
+\]
+定义两个直角坐标振子算符
+\[
+ a_j=\sqrt{\frac{m\Omega}{2\hbar}}x_j+
+ \frac{\ii p_j}{\sqrt{2m\hbar\Omega}},\qquad j=x,y,
+ \qquad a_\pm=\frac{a_x\mp\ii a_y}{\sqrt2},
+\]
+它们满足 $[a_\pm,a_\pm^\dagger]=1$，两个模式相互对易。
+代入 $L_z=xp_y-yp_x$ 得
+\[
+ L_z=\ii\hbar(a_y^\dagger a_x-a_x^\dagger a_y)
+ =\hbar(a_+^\dagger a_+-a_-^\dagger a_-).
+\]
+因此
+\[
+ H=\hbar(\Omega-\omega_B/2)(a_+^\dagger a_++1/2)
+  +\hbar(\Omega+\omega_B/2)(a_-^\dagger a_-+1/2),
+\]
+对非负整数 $n_+,n_-$，能量即为这两个数算符本征值的线性组合。
+等价地，令整数 $l=n_+-n_-$、$n_r=\min(n_+,n_-)$，
+\[
+ E_{n_r,l}=\hbar\Omega(2n_r+|l|+1)-\frac{\hbar\omega_B l}{2}.
+\]
+\item 两圆频率均正，基态 $n_+=n_-=0$，$E_0=\hbar\Omega$，
+$\psi_0=(m\Omega/(\pi\hbar))^{1/2}\ee^{-m\Omega r^2/(2\hbar)}$。
+规范不变概率流为
+$\mathbf{j}=(\hbar/m)\Im(\psi^*\nabla\psi)-(q/m)\mathbf{A}|\psi|^2$，故
+$j_\varphi=-qBr|\psi_0|^2/(2m)$。
+用 $\langle r^2\rangle=\hbar/(m\Omega)$，轨道磁矩为
+\[
+ \mu_z=\frac{q}{2}\int(\mathbf{r}\times\mathbf{j})_z\dd^2r
+ =-\frac{q^2B\hbar}{4m^2\Omega}
+ =-\frac{\partial E_0}{\partial B}.
+\]
+基态的正则角动量虽为零，机械角动量和概率流不为零。
+\item $\Omega\to|\omega_B|/2$，于是
+\[
+ E\to\hbar|\omega_B|\left[n_r+
+ \frac{|l|-\sgn(q)l}{2}+\frac{1}{2}\right].
+\]
+方括号中前两项组成非负整数 Landau 指标。与 $q$ 同号且任意大的 $l$ 都可在固定指标下出现，给出无限平面上的无限简并。
+$\omega_0>0$ 时两圆频率均正，每个能级至多有限简并；只有取极限使一个圆模式频率趋零，才恢复 Landau 的无限简并。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的粒子以波数 $k>0$ 从 $z$ 方向散射，实中心势为 $V(r)=V_0\exp[-r^2/(2a^2)]$，$a>0$、$V_0\in\mathbb{R}$。取渐近约定 $\psi\sim\ee^{\ii kz}+f(\theta)\ee^{\ii kr}/r$，$\theta$ 为散射角；假定 $m|V_0|a^2/\hbar^2\ll1$。
+\begin{enumerate}
+\item 从一阶 Born 积分求 $f^{(1)}(\theta)$，明确动量转移波矢。
+\item 求该阶总截面及 $ka\ll1,ka\gg1$ 极限。
+\item 一阶振幅为实数，为什么不能因此否定光学定理？从弹性分波的通量守恒推出二阶前向振幅必须具有的虚部，并与总截面的阶数对应。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 自由出射 Green 函数给一阶振幅
+$f^{(1)}=-m(2\pi\hbar^2)^{-1}\int\ee^{-\ii\mathbf{Q}\cdot\mathbf{r}}V(r)\dd^3r$，其中
+$\mathbf{Q}=\mathbf{k}_f-\mathbf{k}_i$、$Q=2k\sin(\theta/2)$。
+三个一维高斯积分相乘得到
+\[
+ f^{(1)}(\theta)=-C\exp[-2k^2a^2\sin^2(\theta/2)],\qquad
+ C=\sqrt{2\pi}\frac{mV_0a^3}{\hbar^2}.
+\]
+\item 令 $u=\cos\theta$，$\dd\Omega=2\pi\dd u$，积分得
+\[
+ \sigma^{(2)}=2\pi C^2\int_{-1}^1\ee^{-2k^2a^2(1-u)}\dd u
+ =\frac{\pi C^2}{k^2a^2}(1-\ee^{-4k^2a^2}).
+\]
+$ka\ll1$ 时为 $4\pi C^2[1-2k^2a^2+O(k^4a^4)]$；$ka\gg1$ 时为 $\pi C^2/(k^2a^2)$，散射集中在小角区域。
+\item 实势且没有非弹性通道时，每个分波的入、出径向通量相等，故其比 $S_l$ 模为一，可写 $S_l=\ee^{2\ii\delta_l}$，$\delta_l$ 为实相移。
+因此
+\[
+ f(\theta)=\frac{1}{k}\sum_{l=0}^\infty(2l+1)\ee^{\ii\delta_l}\sin\delta_l\,P_l(\cos\theta).
+\]
+$P_l(1)=1$，而角正交性给
+$\sigma=4\pi k^{-2}\sum_l(2l+1)\sin^2\delta_l$，故
+$\Im f(0)=k\sigma/(4\pi)$。
+若 $\delta_l=\delta_l^{(1)}+\delta_l^{(2)}+\cdots$，其中上标表示 $V_0$ 的阶数，则
+$\ee^{\ii\delta_l}\sin\delta_l=\delta_l^{(1)}+\delta_l^{(2)}+\ii(\delta_l^{(1)})^2+O(V_0^3)$。
+所以一致的二阶结果必须有
+\[
+ \Im f^{(2)}(0)=\frac{k\sigma^{(2)}}{4\pi}
+ =\frac{C^2}{4ka^2}(1-\ee^{-4k^2a^2}).
+\]
+把一阶振幅的虚部与二阶概率直接比较，会混用不同微扰阶数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维动量表象采用 $\braket{\mathbf{r}}{\mathbf{p}}=(2\pi\hbar)^{-1}\ee^{\ii\mathbf{p}\cdot\mathbf{r}/\hbar}$。质量为 $m>0$ 的粒子具有带动量截断的吸引相互作用
+\[
+ \mel{\mathbf{p}}{V_\Lambda}{\mathbf{p}'}
+ =-\frac{g_\Lambda}{(2\pi\hbar)^2}
+ \Theta(\Lambda-p)\Theta(\Lambda-p'),\quad g_\Lambda>0,
+\]
+其中 $\Lambda>0$ 为动量，$g_\Lambda$ 的单位为 $\mathrm{J\,m^2}$，$\Theta$ 为阶跃函数。
+\begin{enumerate}
+\item 若束缚能为 $-E_{\mathrm{B}}$、$E_{\mathrm{B}}>0$，推导 $g_\Lambda,E_{\mathrm{B}},\Lambda$ 的关系及归一化动量波函数。
+\item 固定可观测的 $E_{\mathrm{B}}$，取 $\Lambda\to\infty$，求耦合随截断的变化和归一化位置波函数；说明为何不能固定非零 $g_\Lambda$ 再去掉截断。
+\item 定义可分离的散射系数
+$t_\Lambda(E)^{-1}=-g_\Lambda^{-1}-\int_{p<\Lambda}\dd^2p/[(2\pi\hbar)^2(E-p^2/(2m)+\ii0)]$。
+对 $E>0$ 求去截断后的 $t(E)$，验证 $\Im t=-m|t|^2/(2\hbar^2)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $A=\int_{p<\Lambda}\psi(\mathbf{p})\dd^2p$，定态方程逐点写为
+\[
+ \left(\frac{p^2}{2m}+E_{\mathrm{B}}\right)\psi(\mathbf{p})
+ =\frac{g_\Lambda A}{(2\pi\hbar)^2}\Theta(\Lambda-p).
+\]
+故 $\psi(\mathbf{p})=C\Theta(\Lambda-p)/(p^2/(2m)+E_{\mathrm{B}})$，$C=g_\Lambda A/(2\pi\hbar)^2\ne0$。代回 $A$ 的定义，令 $u=p^2/(2m)$、
+$U=\Lambda^2/(2m)$，有 $p\dd p=m\dd u$，于是
+\[
+ \frac{1}{g_\Lambda}=\frac{m}{2\pi\hbar^2}\int_0^U\frac{\dd u}{u+E_{\mathrm{B}}}
+ =\frac{m}{2\pi\hbar^2}\ln\left(1+\frac{U}{E_{\mathrm{B}}}\right).
+\]
+归一化取 $C>0$，由
+\[
+ 1=2\pi mC^2\int_0^U\frac{\dd u}{(u+E_{\mathrm{B}})^2}
+\]
+得到
+\[
+ C^{-2}=2\pi m\left(\frac{1}{E_{\mathrm{B}}}-\frac{1}{E_{\mathrm{B}}+U}\right).
+\]
+对 $E_{\mathrm{B}}>0$，束缚态方程右端连续严格递减，从 $+\infty$ 降到 $0$，故每个 $g_\Lambda>0$ 恰有一个束缚能。
+\item 固定 $E_{\mathrm{B}}$ 时
+$g_\Lambda\sim2\pi\hbar^2/[m\ln(\Lambda^2/(2mE_{\mathrm{B}}))]\to0$，且
+$C\to\sqrt{E_{\mathrm{B}}/(2\pi m)}$。
+定义 $\kappa=\sqrt{2mE_{\mathrm{B}}}/\hbar$。由
+$J_0(z)=(2\pi)^{-1}\int_0^{2\pi}\ee^{\ii z\cos\varphi}\dd\varphi$，角积分给
+\[
+ \psi(\mathbf{r})=\frac{2mC}{\hbar}
+ \int_0^\infty\frac{pJ_0(pr/\hbar)}{p^2+\hbar^2\kappa^2}\dd p.
+\]
+对 $r>0$，插入 $1/(p^2+\hbar^2\kappa^2)=\int_0^\infty
+\ee^{-t(p^2+\hbar^2\kappa^2)}\dd t$。
+二维高斯 Fourier 积分的极坐标形式给
+\[
+ \int_0^\infty p\ee^{-tp^2}J_0(pr/\hbar)\dd p
+ =\frac{1}{2t}\exp\!\left(-\frac{r^2}{4\hbar^2t}\right).
+\]
+可先加 $\ee^{-\epsilon p^2}$（$\epsilon>0$）保证换序，再取 $\epsilon\downarrow0$。
+随后令 $s=\hbar^2\kappa^2t$，径向积分化为
+\[
+ \frac{1}{2}\int_0^\infty\frac{\dd s}{s}
+ \exp\!\left[-s-\frac{(\kappa r)^2}{4s}\right]
+ =K_0(\kappa r),
+\]
+最后一式定义所用的衰减修正 Bessel 函数。代入 $C$ 的极限，得到
+\[
+ \psi(\mathbf{r})=\frac{\kappa}{\sqrt\pi}K_0(\kappa r).
+\]
+Fourier 变换的幺正性保证其范数仍为一；原点的对数奇异性在二维测度 $r\dd r$ 下平方可积。
+若固定 $g_\Lambda>0$，则 $E_{\mathrm{B}}=U/[\exp(2\pi\hbar^2/(mg_\Lambda))-1]$ 随 $U$ 发散，没有有限束缚能的极限。
+\item 以 $u=p^2/(2m)$ 积分，$\dd^2p=2\pi m\dd u$，并用
+$(x+\ii0)^{-1}=\PV(1/x)-\ii\pi\delta(x)$，得到（$0<E<U$）
+\[
+ \int_{p<\Lambda}\frac{\dd^2p}{(2\pi\hbar)^2(E-p^2/(2m)+\ii0)}
+ =\frac{m}{2\pi\hbar^2}\left[\ln\frac{E}{U-E}-\ii\pi\right].
+\]
+减去由 $E_{\mathrm{B}}$ 固定的耦合项后，截断对数抵消：
+\[
+ t(E)=\frac{2\pi\hbar^2/m}{\ln(E_{\mathrm{B}}/E)+\ii\pi}.
+\]
+其分母虚部为正，直接取实虚部分得到
+$\Im t=-m|t|^2/(2\hbar^2)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{24\baselineskip}
+\begin{question}
+二维态空间的哈密顿量为
+\[
+H=R\mathbf{n}\cdot\boldsymbol{\sigma},\qquad
+\mathbf{n}=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta).
+\]
+$R>0$ 为能量，$\boldsymbol{\sigma}=(\sigma_x,\sigma_y,\sigma_z)$ 为 $2\times2$ Pauli 矩阵，分别为
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+取低能归一化态 $\ket{u}=(-\ee^{-\ii\phi}\sin(\theta/2),\cos(\theta/2))^{\mathsf T}$。
+定义 Berry 联络和量子几何张量为
+\[
+ \mathcal{A}_a=\ii\braket{u}{\partial_a u},\qquad
+ Q_{ab}=\mel{\partial_a u}{(I_2-\ket{u}\bra{u})}{\partial_bu},
+\]
+其中 $a,b\in\{\theta,\phi\}$。
+\begin{enumerate}
+\item 计算全部 $\mathcal{A}_a,Q_{ab}$，明确几何张量实部与 Berry 曲率的符号关系。
+\item 求固定 $\theta$ 闭合回路的几何相位及全参数球面的曲率通量。说明为何无法在球面处处选取同一光滑相位规范。
+\item 推导相邻两基态保真度 $|\braket{u(\mathbf{n})}{u(\mathbf{n}+\dd\mathbf{n})}|^2$ 至二阶，给出变化方向导致的非绝热耦合大小及定量慢变条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对题给态逐分量微分，
+\[
+ \partial_\theta u=\frac{1}{2}\begin{pmatrix}-\ee^{-\ii\phi}\cos(\theta/2)\\-\sin(\theta/2)\end{pmatrix},
+ \qquad
+ \partial_\phi u=\begin{pmatrix}\ii\ee^{-\ii\phi}\sin(\theta/2)\\0\end{pmatrix}.
+\]
+于是 $\braket{u}{\partial_\theta u}=0$、
+$\braket{u}{\partial_\phi u}=-\ii\sin^2(\theta/2)$，且
+\[
+ \begin{aligned}
+ Q_{\theta\theta}&=1/4,&
+ Q_{\theta\phi}&=-\ii\sin\theta/4,\\
+ Q_{\phi\phi}&=\sin^2(\theta/2)-\sin^4(\theta/2)
+ =\sin^2\theta/4,& Q_{\phi\theta}&=Q_{\theta\phi}^*.
+ \end{aligned}
+\]
+因此 $\mathcal{A}_\theta=0$、$\mathcal{A}_\phi=(1-\cos\theta)/2$。
+实部 $g_{ab}=\Re Q_{ab}$ 给球面度量的四分之一；题定 $\mathcal{A}=\ii\braket{u}{\dd u}$ 下
+$F_{\theta\phi}=\partial_\theta\mathcal{A}_\phi-\partial_\phi\mathcal{A}_\theta
+=-2\Im Q_{\theta\phi}=\sin\theta/2$。
+\item 按 $\phi$ 增大的定向，$\gamma=\int_0^{2\pi}\mathcal{A}_\phi\dd\phi
+=\pi(1-\cos\theta)$；球面通量为
+$\int_0^{2\pi}\int_0^\pi F_{\theta\phi}\dd\theta\dd\phi=2\pi$。
+当前态在北极光滑而南极依赖 $\phi$；改取 $\ket{u_S}=\ee^{\ii\phi}\ket{u}$，则
+$\mathcal{A}_{S,\phi}=\mathcal{A}_\phi-1$，在南极光滑而北极不光滑。
+重叠区域的相位有一次绕转；若有全局光滑联络，闭球面上的全微分通量应为零，与 $2\pi$ 矛盾。
+\item 投影 $P=(I_2-\mathbf{n}\cdot\boldsymbol{\sigma})/2$ 满足
+$\Tr(PP')=(1+\mathbf{n}\cdot\mathbf{n}')/2$。利用单位向量约束展开，得到
+\[
+ |\braket{u}{u'}|^2
+ =1-\frac{1}{4}[(\dd\theta)^2+\sin^2\theta(\dd\phi)^2]+O(|\dd\mathbf{n}|^3).
+\]
+高能态 $\ket{v}$ 的投影为 $I_2-P$，所以
+$|\braket{v}{\dot u}|^2=Q_{ab}\dot\lambda^a\dot\lambda^b
+=(\dot\theta^2+\sin^2\theta\dot\phi^2)/4$。
+能隙为 $2R$，故局部绝热参数为
+\[
+ \epsilon_{\mathrm{ad}}(t)=\frac{\hbar|\braket{v}{\dot u}|}{2R}
+ =\frac{\hbar\sqrt{\dot\theta^2+\sin^2\theta\dot\phi^2}}{4R},
+\]
+小的瞬时比值不能排除长时间的共振积累。
+为同时控制整个过程，分别将两本征态取平行移动相位，记
+$a(t)=\braket{v(t)}{\dot u(t)}$、$\omega_{+-}=2R/\hbar$。
+从初始低能态出发，一阶跃迁系数及其分部积分界为
+\[
+ \begin{aligned}
+ b_+^{(1)}(t)&=-\int_0^t a(t')\ee^{\ii\omega_{+-}t'}\dd t',\\
+ |b_+^{(1)}(t)|&\le
+ \frac{|a(t)|+|a(0)|}{\omega_{+-}}
+ +\frac{1}{\omega_{+-}}\int_0^t|\dot a(t')|\dd t'.
+ \end{aligned}
+\]
+固定一条二次连续可微的参数路径，以 $t/T$ 缓慢走过它时，
+$a=O(T^{-1})$、$\dot a=O(T^{-2})$，上界随 $T^{-1}$ 衰减。
+在能隙始终非零的平滑路径上，取 $T$ 使整个区间内该上界及 $\epsilon_{\mathrm{ad}}$ 均远小于一。
+\end{enumerate}
+\end{solution}
+\end{question}

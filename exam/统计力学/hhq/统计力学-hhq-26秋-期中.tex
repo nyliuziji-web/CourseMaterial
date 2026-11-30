@@ -1,0 +1,361 @@
+\heading{统计力学-hhq-26秋-期中}
+
+\begin{question}
+\begin{enumerate}
+  \item 简述什么是系综？什么是等概率假设？
+  \item 什么是刘维尔定理？它对平衡态系统的分布提出什么要求？
+  \item 在热力学极限下，考虑熵和体积均发生有限跃变的一级相变。证明两相共存时，等压热容 $c_p$、热膨胀系数 $\alpha$ 和等温压缩系数 $\kappa_T$ 具有奇异性。
+  \item 某份物质在固定压强下的固态、液态总等压热容分别为 $C_p(T)$、$C_p'(T)$，熔点为 $T_0>0$，熔化潜热为 $L$。设固态在绝对零度时的熵为零，求 $T\ge T_0$ 时液态的绝对熵。
+  \item 考虑自由能仅含表面贡献 $F(T,A)=\sigma(T)A$ 的表面系统，$A$ 为面积，$\sigma$ 为表面张力。证明其单位面积内能为 $u=\sigma-T\sigma'$。
+  \item 对上一小问的表面系统，用热力学第三定律证明 $T\to0$ 时 $\sigma'(T)\to0$。
+  \item 该表面模型在所考虑的 $T>0$ 温区满足 $\sigma'<0$、$\sigma''\ne0$。求其定面积热容；分别讨论两种曲率符号下，可逆绝热增加面积时温度的变化，并判断哪一支能作为可独立处于稳定热平衡的系统。
+
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 系综是满足同一宏观约束的微观状态的统计集合。设第 $i$ 个微观态的概率为 $p_i$，则物理量 $A$ 的系综平均为
+  \[
+    \langle A\rangle=\sum_i p_i A_i,\qquad \sum_i p_i=1.
+  \]
+  等概率假设规定孤立平衡系统的 $\Omega$ 个可及态各以 $1/\Omega$ 的概率出现，其余态概率为零。
+
+  \item 设系统有 $s$ 个正则自由度，$q=(q_1,\ldots,q_s)$、$p=(p_1,\ldots,p_s)$ 为正则坐标和动量，$t$ 为时间，$H(q,p)$ 为二次连续可微的哈密顿量，$f(q,p,t)$ 为归一化相空间概率密度。哈密顿流的相空间散度为零，概率连续性方程因而给出刘维尔定理
+  \[
+    \boxed{\frac{\dd f}{\dd t}=\frac{\partial f}{\partial t}+\{f,H\}=0,}\qquad
+    \{f,H\}:=\sum_{i=1}^{s}\left(\partial_{q_i}f\,\partial_{p_i}H-\partial_{p_i}f\,\partial_{q_i}H\right).
+  \]
+  即相体积在哈密顿演化中保持不变，概率密度沿相轨迹不变。平衡分布还须满足 $\partial_t f=0$，故 $\{f,H\}=0$。对于不显含时间的哈密顿量，任何仅依赖运动积分的分布均满足此条件，特别是 $f=f(H)$；但刘维尔定理本身不能推出唯一的平衡分布或等概率假设。
+
+  \item 令 $s,v,g$ 分别为摩尔熵、摩尔体积和摩尔吉布斯自由能，$c_p=T(\partial s/\partial T)_p$ 为摩尔等压热容。先沿固定压强的路径穿过共存温度 $T_c$。将高温稳定相记为 2，低温稳定相记为 1；两相摩尔吉布斯自由能相等，且 $\partial_T(g_2-g_1)=-\Delta s$，故稳定性要求 $\Delta s=s_2-s_1>0$。忽略两侧平滑背景，写成
+  \[
+    s(T)=s_1+\Delta s\,\Theta(T-T_c),\qquad
+    \ln v(T)=\ln v_1+\ln\frac{v_2}{v_1}\,\Theta(T-T_c).
+  \]
+  $\Theta$ 为阶跃函数，$\delta$ 为狄拉克分布。利用 $\Theta'(x)=\delta(x)$ 及 $c_p=T(\partial s/\partial T)_p$、$\alpha=(\partial\ln v/\partial T)_p$，有
+  \[
+    (c_p)_{\mathrm{sing}}=T_c\Delta s\,\delta(T-T_c),\qquad
+    \alpha_{\mathrm{sing}}=\ln\frac{v_2}{v_1}\,\delta(T-T_c).
+  \]
+  第一个式子积分后给出吸收的潜热 $T_c\Delta s$；第二个式子积分后给出体积的有限对数跃变，符号可以为正或负。
+
+  再沿固定温度路径增加压强，记共存压强为 $p_c$，设低压相、高压相在共存点的摩尔体积分别为 $v_-,v_+$。平衡吉布斯自由能取两相自由能的较小者，其关于压强的斜率从 $v_-$ 跳到 $v_+$；稳定性给出 $v_+<v_-$。因此
+  \[
+    \kappa_T=-\left(\frac{\partial \ln v}{\partial p}\right)_T,
+    \qquad (\kappa_T)_{\mathrm{sing}}=\ln\frac{v_-}{v_+}\,\delta(p-p_c)>0.
+  \]
+  这里的奇异性指跨越共存线时的分布型响应。共存点可通过改变两相比例吸热或改变体积，单个均匀相的响应系数不能描述整个过程；两侧纯相的常规热容、压缩系数仍可有限。
+
+  \item 在固定压强下，可逆加热满足 $\dd S=C_p(T)\dd T/T$。从零温固态加热到熔点，再熔化并加热液体，得
+  \[
+    \boxed{S_l(T)=\int_0^{T_0}\frac{C_p(t)}{t}\dd t
+      +\frac{L}{T_0}+\int_{T_0}^{T}\frac{C_p'(t)}{t}\dd t.}
+  \]
+  其中零温端的积分必须收敛，不能将非零常热容外推至绝对零度。
+
+  \item 由 $\dd F=-S\dd T+\sigma\dd A$，得 $S=-A\sigma'(T)$。再用 $U=F+TS$，得到
+  \[
+    U=A[\sigma(T)-T\sigma'(T)],\qquad u=\sigma-T\sigma'.
+  \]
+  \item 任取两个有限面积 $A_1\ne A_2$，第三定律要求可逆等温熵变在零温极限消失：
+  \[
+    S(T,A_2)-S(T,A_1)=-(A_2-A_1)\sigma'(T)\longrightarrow0.
+  \]
+  面积差不随温度变，故 $\lim_{T\to0}\sigma'(T)=0$。
+  \item 定面积热容为
+  \[
+    C_A=T\left(\frac{\partial S}{\partial T}\right)_A=-AT\sigma''.
+  \]
+  可逆绝热时 $\dd S=0$，于是
+  \[
+    0=-\sigma'\dd A-A\sigma''\dd T,
+    \qquad \left(\frac{\partial T}{\partial A}\right)_S=-\frac{\sigma'}{A\sigma''}.
+  \]
+  若 $\sigma''>0$，面积增加时升温，但 $C_A<0$ 与正则系综的 $C_A=\Var(E)/(\kB T^2)\ge0$ 矛盾，故该分支不能独立与热库保持稳定平衡。
+
+  若 $\sigma''<0$，则 $C_A>0$ 且 $(\partial T/\partial A)_S<0$，面积增加时降温。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+\begin{enumerate}
+  \item 总定压热容为常数 $C_p>0$ 的物体初温为 $T_i>0$，在恒压下与温度为 $T_f>0$ 的热源接触，直至平衡。求物体与热源的总熵增，证明其非负。
+  \item 两个物体的总定压热容均为常数 $C_p>0$，初温均为 $T_i$，外压相同且固定。两物体与循环制冷机组成绝热系统，仅从外界接受非体积功。使其中一个物体冷却至 $0<T_f<T_i$，求最小输入功。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 物体吸热 $Q=C_p(T_f-T_i)$，其熵变及热源熵变为
+  \[
+    \Delta S_1=\int_{T_i}^{T_f}\frac{C_p}{T}\dd T=C_p\ln\frac{T_f}{T_i},
+    \qquad \Delta S_2=-\frac{Q}{T_f}.
+  \]
+  令 $x=T_i/T_f>0$，函数 $f(x)=x-1-\ln x$ 满足
+  \[
+    f'(x)=\frac{x-1}{x},\qquad f(1)=0.
+  \]
+  故 $x=1$ 是其全局最小点，总熵增为
+  \[
+    \boxed{\Delta S=C_p\left(\frac{T_i}{T_f}-1-\ln\frac{T_i}{T_f}\right)\ge0.}
+  \]
+  等号当且仅当 $T_i=T_f$。
+
+  \item 设热端物体末温为 $T_h$。恒压下物体的焓变分别为 $C_p(T_f-T_i)$、$C_p(T_h-T_i)$，制冷机完成循环，故外界输入的非体积功为
+  \[
+    W=C_p(T_f+T_h-2T_i).
+  \]
+  由熵增原理，
+  \[
+    \Delta S=C_p\ln\frac{T_fT_h}{T_i^2}\ge0
+    \quad\Longrightarrow\quad T_h\ge\frac{T_i^2}{T_f}.
+  \]
+  $W$ 随 $T_h$ 单调增加，故可逆制冷时取等号，得到
+  \[
+    \boxed{W_{\min}=C_p\left(T_f+\frac{T_i^2}{T_f}-2T_i\right)
+    =\frac{C_p(T_i-T_f)^2}{T_f}.}
+  \]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\clearpage
+\begin{question}
+考虑体积固定的磁系统，$T>0$ 为温度，$S$ 为熵，$U$ 为内能。设 $M$ 为沿外磁场方向的总磁矩，单位 $\mathrm{A\,m^2}$；$H$ 为外磁场强度，单位 $\mathrm{A\,m^{-1}}$，满足
+\begin{align*}
+  \dd U&=T\dd S+\mu_0H\dd M,\\
+  \dd\mathcal{M}&=T\dd S-\mu_0M\dd H,\qquad
+  \mathcal{M}=U-\mu_0HM.
+\end{align*}
+在题设有限温区和弱磁化范围内，系统服从居里定律 $M=CH/T$，其中 $C>0$ 为居里常数，单位 $\mathrm{m^3\,K}$。定磁矩热容满足 $C_M=aT^3$，$a>0$ 的单位为 $\mathrm{J\,K^{-4}}$。定义 $C_M=T(\partial S/\partial T)_M$，$C_H=T(\partial S/\partial T)_H$。
+\begin{enumerate}
+  \item 计算自由能 $F=U-TS$、$G=\mathcal{M}-TS$ 的全微分。
+  \item 证明 $(\partial S/\partial M)_T=-\mu_0(\partial H/\partial T)_M$，并计算 $(\partial S/\partial M)_T$ 和 $(\partial M/\partial H)_S$。
+  \Needspace{19\baselineskip}
+  \item 如图，系统由 $A$ 点 $(0,T_0)$ 等温磁化至 $B$ 点 $(H,T_0)$（$H>0$），再绝热去磁至 $C$ 点 $(0,T_1)$。求 $A\to B$ 的吸热量。
+  \pyfig[0.78\linewidth]{figures/统计力学-hhq-26秋-期中-fig01.pdf}{等温磁化与可逆绝热去磁的一条计算路径。横轴 $h=H'/H$，$H'$ 为过程中磁场；纵轴 $t=T/T_0$。取 $r=3\mu_0CH^2/(2aT_0^5)=1/2$，等熵曲线满足 $t^3-rh^2/t^2=1-r$。}
+  \item 求 $T_1(T_0,H)$ 及其正温解存在的条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 代入 $\dd U$、$\dd\mathcal{M}$，得到
+  \begin{align*}
+    \dd F&=\dd U-T\dd S-S\dd T=\boxed{-S\dd T+\mu_0H\dd M},\\
+    \dd G&=\dd\mathcal{M}-T\dd S-S\dd T=\boxed{-S\dd T-\mu_0M\dd H}.
+  \end{align*}
+  \item 由 $S=-F_T$、$\mu_0 H=F_M$ 及混合偏导可交换，
+  \[
+    \left(\frac{\partial S}{\partial M}\right)_T=-\mu_0\left(\frac{\partial H}{\partial T}\right)_M
+    =\boxed{-\frac{\mu_0M}{C}},
+  \]
+  最后一步使用 $H=MT/C$。于是
+  \[
+    \dd S=\frac{C_M}{T}\dd T-\frac{\mu_0M}{C}\dd M.
+  \]
+  对 $M=CH/T$ 求全微分，
+  \[
+    \dd M=\frac{C}{T}\dd H-\frac{M}{T}\dd T.
+  \]
+  代入熵的全微分得
+  \[
+    \dd S=\frac{1}{T}\left(C_M+\frac{\mu_0M^2}{C}\right)\dd T
+          -\frac{\mu_0M}{T}\dd H.
+  \]
+  比较固定 $H$ 时的系数，$C_H=C_M+\mu_0M^2/C$。当 $\dd S=0$ 时，$\dd T/\dd H=\mu_0M/C_H$，从而
+  \[
+    \boxed{\left(\frac{\partial M}{\partial H}\right)_S=\frac{C}{T}-\frac{\mu_0M^2}{TC_H}
+    =\frac{C C_M}{T C_H}.}
+  \]
+  \item 等温磁化过程满足 $\dd S=-\mu_0M\dd M/C$，故
+  \begin{align*}
+    Q_{AB}&=T_0\int_0^{CH/T_0}-\frac{\mu_0M}{C}\dd M\\
+    &=\boxed{-\frac{\mu_0CH^2}{2T_0}}.
+  \end{align*}
+  负号表示系统放热。
+  \item 积分所得熵差与路径无关，记与 $T,M$ 无关的积分常数为 $S_*$，则
+  \[
+    S(T,M)=S_*+\frac{aT^3}{3}-\frac{\mu_0M^2}{2C}.
+  \]
+  由 $S(T_0,CH/T_0)=S(T_1,0)$，得
+  \[
+    \frac{aT_1^3}{3}=\frac{aT_0^3}{3}-\frac{\mu_0CH^2}{2T_0^2},
+  \]
+  因此
+  \[
+    \boxed{T_1=\left(T_0^3-\frac{3\mu_0CH^2}{2aT_0^2}\right)^{1/3},
+    \quad H^2<\frac{2aT_0^5}{3\mu_0C}.}
+  \]
+  在 $H\ne0$ 且满足上述条件时，$0<T_1<T_0$。这个条件只保证形式上的正温解；全过程还须留在居里定律和 $C_M=aT^3$ 的共同适用温区，不能据此把该近似模型外推到零温。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考察 $N$ 个可分辨、互不相互作用的三维经典粒子，每个粒子的质量为 $m>0$，温度为 $T>0$。粒子处于势场
+\[
+  V_{\mathrm{trap}}(x,y,z)=\frac{g}{2V^{2/3}}(x^2+y^2+z^2),
+  \qquad g>0,
+\]
+其中 $g$ 具有能量量纲，$V>0$ 具有体积量纲，粒子坐标遍及整个三维空间。
+\begin{enumerate}
+  \item 求配分函数。
+  \item 求内能与熵。
+  \item 将 $V$ 视为广义体积，求对应的广义力 $P$，并与理想气体对比。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 令 $\beta=1/(\kB T)$，$\omega^2=g/(mV^{2/3})$；$x_j,p_j$ 为单粒子第 $j=1,2,3$ 个笛卡尔坐标与共轭动量。单粒子配分函数为
+  \begin{align*}
+    Z_1&=\frac{1}{h^3}\prod_{j=1}^3\left[
+      \int_{-\infty}^{\infty}\ee^{-\beta p_j^2/(2m)}\dd p_j
+      \int_{-\infty}^{\infty}\ee^{-\beta m\omega^2 x_j^2/2}\dd x_j\right]\\
+    &=\frac{1}{h^3}\left(\sqrt{\frac{2\pi m}{\beta}}
+      \sqrt{\frac{2\pi}{\beta m\omega^2}}\right)^3
+    =\frac{1}{(\beta\hbar\omega)^3}.
+  \end{align*}
+  粒子可分辨且相互独立，不除以 $N!$，故
+  \[
+    \boxed{Z=Z_1^N=\left(\frac{\kB T}{\hbar\omega}\right)^{3N}.}
+  \]
+  \item 因 $\ln Z=-3N\ln(\beta\hbar\omega)$，
+  \[
+    \boxed{U=-\frac{\partial \ln Z}{\partial \beta}=3N\kB T.}
+  \]
+  由 $F=-\kB T\ln Z$ 和 $S=(U-F)/T$，
+  \[
+    \boxed{S=3N\kB \left[1+\ln\frac{\kB T}{\hbar\omega}\right].}
+  \]
+  \item 由 $\partial_V\ln\omega=-1/(3V)$，
+  \[
+    P=-\left(\frac{\partial F}{\partial V}\right)_T
+      =-3N\kB T\frac{\partial \ln\omega}{\partial V}=\frac{N\kB T}{V}.
+  \]
+  因此 $\boxed{PV=N\kB T}$，与理想气体的状态方程相同；但本题的内能为单原子理想气体的两倍，因为三个坐标自由度各有一项二次势能。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{22\baselineskip}\fi
+\begin{question}
+考虑 $N\gg1$ 个质量 $m>0$、不可分辨的经典单原子自由粒子，温度 $T>0$，容积 $V$；$h,\kB$ 分别为普朗克、玻尔兹曼常数。采用排除体积模型：以 $w=2b>0$ 表示每增加一个粒子所引入的排除体积参数，逐个放入容器时，可占据的体积依次为 $V,V-w,\ldots,V-(N-1)w$。设 $Nw/V\ll1$。
+\begin{enumerate}
+  \item 求配分函数，并将每粒子自由能中的排除体积修正保留到 $Nw/V$ 的一阶。
+  \item 在上述低密度近似下求状态方程。
+  \item 在保留的低密度一阶精度内，证明准静态可逆绝热过程中 $P(V-Nb)^\gamma$ 为常数，其中 $\gamma=C_p/C_V$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 令 $\Lambda=h/\sqrt{2\pi m \kB T}$。积分掉全部动量，得到
+  \[
+    Z=\frac{1}{N!\Lambda^{3N}}\prod_{i=0}^{N-1}(V-iw).
+  \]
+  展开对数并用 $\sum_{i=0}^{N-1}i=N(N-1)/2$，
+  \[
+    \ln\prod_i(V-iw)=N\ln V-\frac{N(N-1)w}{2V}
+    +O\bigl(N(Nw/V)^2\bigr).
+  \]
+  代入 $w=2b$，保留密度的一阶贡献并忽略 $1/N$ 修正，可紧凑地写为
+  \[
+    \boxed{Z\simeq\frac{(V-Nb)^N}{N!\Lambda^{3N}}.}
+  \]
+  令数密度 $n=N/V$。利用 $\ln N!=N\ln N-N+O(\ln N)$ 和 $-\ln(1-nb)=nb+O((nb)^2)$，每粒子自由能明确为
+  \[
+    \frac{F}{N}=\kB T\left[\ln(n\Lambda^3)-1+nb\right]
+      +O\!\left(\kB T\left[(nb)^2+\frac{\ln N}{N}\right]\right).
+  \]
+  因而排除体积的一阶修正是正的 $\kB Tnb$。紧凑写法 $(V-Nb)^N$ 重求和了一部分高阶项，不能据此将模型外推到 $V\to Nb$。
+  \item 对上式求导，得
+  \[
+    P=n\kB T\,[1+nb+O((nb)^2)]
+    \simeq\frac{N\kB T}{V-Nb}.
+  \]
+  因而在所保留精度内，
+  \[
+    \boxed{P(V-Nb)\simeq N\kB T.}
+  \]
+  \item 在上述近似内，排除体积与温度无关，$U=-\partial_\beta\ln Z=3N/(2\beta)$，故 $C_V=3N\kB/2$。由状态方程，焓为
+  \[
+    U+PV=\frac{5}{2}N\kB T+PNb,
+  \]
+  所以固定 $P$ 时 $C_p=5N\kB/2$，且 $\gamma-1=N\kB/C_V$。绝热过程中 $\dd U+P\dd V=0$，于是
+  \begin{align*}
+    C_V\dd T+\frac{N\kB T}{V-Nb}\dd V&=0,\\
+    \frac{\dd T}{T}+(\gamma-1)\frac{\dd(V-Nb)}{V-Nb}&=0.
+  \end{align*}
+  积分得到 $T(V-Nb)^{\gamma-1}=\mathrm{const}$。消去 $T$，即
+  \[
+    \boxed{P(V-Nb)^\gamma=\mathrm{const},\qquad \gamma=5/3.}
+  \]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考察粒子数 $N\ge1$ 固定、与温度 $T>0$ 和压强 $P>0$ 的大环境达到平衡的系统。$\beta=1/(\kB T)$；$E_i(V)$ 为容积 $V$ 时第 $i$ 个微观态的能量。后两问取质量为 $m>0$ 的单原子粒子，热波长 $\Lambda=h/\sqrt{2\pi m \kB T}$。连续体积的统计测度取 $\dd V/V_*$，其中 $V_*>0$ 是与温度、压强无关的固定参考体积。
+\begin{enumerate}
+  \item 仿照巨正则系综推导等温等压系综，求体积为 $V$ 时微观态 $i$ 的概率密度及配分函数 $Y(N,P,T)$。
+  \item 说明 $Y$ 对应的热力学势，并写出其与 $Y$ 的关系。
+  \item 利用等温等压系综求经典单原子理想气体的状态方程。
+  \item 求理想气体的吉布斯自由能与焓。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 设总能量、总体积为 $E_{\mathrm{tot}},V_{\mathrm{tot}}$。系统处于状态 $(i,V)$ 时，环境的状态数正比于
+  \[
+    \exp\left[\frac{S_{\mathrm{env}}(E_{\mathrm{tot}}-E_i(V),V_{\mathrm{tot}}-V)}{\kB}\right].
+  \]
+  大环境的温度、压强不因交换能量、体积而改变。由 $\dd S_{\mathrm{env}}=(\dd E_{\mathrm{env}}+P\dd V_{\mathrm{env}})/T$，展开环境熵为
+  \[
+    S_{\mathrm{env}}=S_0-\frac{E_i(V)+PV}{T}.
+  \]
+  相对于测度 $\dd V/V_*$ 的概率密度与归一化条件为
+  \[
+    p_i(V)=\frac{\ee^{-\beta(E_i(V)+PV)}}{Y},\qquad
+    \sum_i\int_0^\infty p_i(V)\frac{\dd V}{V_*}=1.
+  \]
+  记 $Z(N,V,T)=\sum_i\ee^{-\beta E_i(V)}$，故
+  \[
+    \boxed{Y(N,P,T)=\int_0^\infty\frac{\dd V}{V_*}\,
+    \ee^{-\beta PV}Z(N,V,T).}
+  \]
+  \item 对上述联合分布求熵，
+  \begin{align*}
+    S&=-\kB \sum_i\int_0^\infty\frac{\dd V}{V_*}\,p_i\ln p_i\\
+     &=\kB \ln Y+\frac{\langle E\rangle+P\langle V\rangle}{T}.
+  \end{align*}
+  因此对应的热力学势为吉布斯自由能，
+  \[
+    \boxed{G=\langle E\rangle+P\langle V\rangle-TS=-\kB T\ln Y.}
+  \]
+  \item 将 $Z=V^N/(N!\Lambda^{3N})$ 代入 $Y$。令 $x=\beta PV$，则
+  \begin{align*}
+    Y&=\frac{1}{V_*N!\Lambda^{3N}(\beta P)^{N+1}}
+      \int_0^\infty x^N\ee^{-x}\dd x\\
+     &=\frac{1}{V_*\Lambda^{3N}(\beta P)^{N+1}},
+  \end{align*}
+  其中 $\int_0^\infty x^N\ee^{-x}\dd x=N!$。由归一化积分求导，
+  \[
+    \langle V\rangle=-\frac{1}{\beta}\frac{\partial \ln Y}{\partial P}
+      =\frac{(N+1)\kB T}{P}.
+  \]
+  体积分布正比于 $V^N\ee^{-\beta PV}$，其最概然值满足
+  \[
+    \frac{N}{V_{\mathrm{mp}}}-\beta P=0\quad\Longrightarrow\quad PV_{\mathrm{mp}}=N\kB T.
+  \]
+  因此有限 $N$ 的平均体积与最概然体积相差 $\kB T/P$，在热力学极限下 $\boxed{PV=N\kB T}$。
+  \item 由 (b)、(c)，
+  \[
+    \boxed{G=N\kB T\ln(\beta P\Lambda^3)+\kB T\ln(\beta PV_*).}
+  \]
+  第二项是所选体积测度下的非广延修正。在热力学极限下仅保留第一项。又因为 $\Lambda=h\sqrt{\beta/(2\pi m)}$，固定 $P$ 时
+  \[
+    \ln Y=-\ln V_*-3N\ln\Lambda-(N+1)\ln(\beta P),
+  \]
+  从而焓为
+  \[
+    \boxed{\mathcal{H}=-\frac{\partial \ln Y}{\partial \beta}
+    =\frac{3N}{2\beta}+\frac{N+1}{\beta}
+    =\left(\frac{5}{2}N+1\right)\kB T.}
+  \]
+  在热力学极限下 $\mathcal{H}\simeq 5N\kB T/2$。
+\end{enumerate}
+\end{solution}
+\end{question}

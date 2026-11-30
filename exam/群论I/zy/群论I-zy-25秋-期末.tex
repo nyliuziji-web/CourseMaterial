@@ -1,10 +1,9 @@
 \heading{群论I-zy-25秋-期末}
 
-\begin{question}[8 分]
-证明：魔方(右图玩具)的所有可行操作(可多步)构成一个群，并判断其是否为 Abel 群。
+\begin{question}
+证明：固定整体朝向的三阶魔方，其所有由面转动组成的有限步可行操作构成一个群，并判断其是否为 Abel 群。
 \begin{center}
 \begin{tikzpicture}[scale=0.72,line join=round,line cap=round]
-  % Isometric 3x3 cube: three faces share only boundary vertices; all grid lines are clipped to a face.
   \coordinate (O) at (0,0);
   \coordinate (X) at (3,0);
   \coordinate (Y) at (0,3);
@@ -13,18 +12,14 @@
   \coordinate (YT) at (1.35,4.15);
   \coordinate (XY) at (3,3);
   \coordinate (XYT) at (4.35,4.15);
-  % front, right, top outlines
   \draw[very thick] (O)--(X)--(XY)--(Y)--cycle;
   \draw[very thick] (X)--(XT)--(XYT)--(XY)--cycle;
   \draw[very thick] (Y)--(XY)--(XYT)--(YT)--cycle;
-  % front grid
   \foreach \a in {1,2}{\draw[thick] (\a,0)--(\a,3); \draw[thick] (0,\a)--(3,\a);}
-  % right face: affine interpolation
   \foreach \a in {1,2}{
     \draw[thick] ({3+0.45*\a},{0+1.15*\a/3})--({3+0.45*\a},{3+1.15*\a/3});
-    \draw[thick] ({3+0.45*\a/3},{\a+1.15*\a/3})--({4.35},{\a+1.15});
+    \draw[thick] (3,\a)--(4.35,{\a+1.15});
   }
-  % top face
   \foreach \a in {1,2}{
     \draw[thick] ({0+0.45*\a},{3+1.15*\a/3})--({3+0.45*\a},{3+1.15*\a/3});
     \draw[thick] (\a,3)--({\a+1.35},4.15);
@@ -32,21 +27,20 @@
 \end{tikzpicture}
 \end{center}
 \begin{solution}
-把每个可行操作看作对魔方所有可动小块(连同其朝向)的一个置换。若 $g,h$ 都是可行操作，则先作 $h$ 再作 $g$ 的复合 $gh$ 仍是有限步转动，因而仍可行，故封闭。操作复合继承函数复合的结合律。什么也不做给出单位元 $e$。任一基本转动都可反向转回，因此任意有限步操作的逆操作按相反次序逐步撤销，仍是可行操作。故所有可行操作构成群。
+把操作视为对54个可区分面片位置的置换，并把作用相同的操作序列视为同一群元。可行操作的复合仍可由有限步转动实现；复合满足结合律；零步操作是单位元；序列 \(g_1\cdots g_m\) 的逆可由 \(g_m^{-1}\cdots g_1^{-1}\) 实现。因此可行操作构成 \(S_{54}\) 的子群。
 
-它不是 Abel 群。例如记 $R$ 为右面顺时针转 $90^\circ$，$U$ 为上面顺时针转 $90^\circ$。角块 $URF$ 在 $RU$ 与 $UR$ 下最终位置(以及朝向)不同，因此
+为判定交换性，选上面、右面的四分之一转动，使它们在角块位置上分别作用为
 \[
-RU\neq UR.
+U=(URF\ UFL\ ULB\ UBR),\qquad
+R=(URF\ UBR\ DRB\ DFR).
 \]
-所以
-\[
-\boxed{\text{魔方群是非 Abel 群}}.
-\]
+字母表示上、下、左、右、前、后相应的位置，乘积从右向左作用。于是
+\(RU:URF\mapsto UFL\)，而 \(UR:URF\mapsto URF\)。两者作用不同，故 \(RU\ne UR\)，魔方群非 Abel。
 \end{solution}
 \end{question}
 
-\begin{question}[9 分]
-求六阶置换群 $S_6$ 中群元 $g$ 的轮换结构、杨图和 $g$ 的阶数：
+\begin{question}
+求六次置换群 $S_6$ 中群元 $g$ 的轮换结构、杨图和 $g$ 的阶数：
 \[
 g=\begin{pmatrix}
 1&2&3&4&5&6\\
@@ -54,62 +48,55 @@ g=\begin{pmatrix}
 \end{pmatrix}.
 \]
 \begin{solution}
-从 $1$ 开始追踪：
+由 \(1\mapsto3\mapsto6\mapsto5\mapsto1\)、\(2\mapsto4\mapsto2\)，得
 \[
-1\to3\to6\to5\to1,
+g=(1\,3\,6\,5)(2\,4).
 \]
-得到四轮换 $(1\,3\,6\,5)$；余下
-\[
-2\to4\to2,
-\]
-得到二轮换 $(2\,4)$。故
-\[
-\boxed{g=(1\,3\,6\,5)(2\,4)}.
-\]
-轮换型为分拆
-\[
-\boxed{6=4+2},
-\]
-其杨图为两行，行长分别为 $4$ 与 $2$：
-\[
-\boxed{[4,2]}
-\]
-群元阶为各互不相交轮换长度的最小公倍数：
-\[
-\boxed{\operatorname{ord}(g)=\operatorname{lcm}(4,2)=4}.
-\]
+轮换型为 \((4,2)\)，以该轮换型分拆标记的杨图为
+\begin{center}
+\begin{tikzpicture}[x=0.38cm,y=0.38cm]
+\foreach \x in {0,1,2,3}{\draw (\x,0) rectangle +(1,1);}
+\foreach \x in {0,1}{\draw (\x,-1) rectangle +(1,1);}
+\end{tikzpicture}
+\end{center}
+故 \(\operatorname{ord}(g)=\operatorname{lcm}(4,2)=4\)。
 \end{solution}
 \end{question}
 
-\begin{question}[8 分]
-求以下分子的点群(Schoenflies 符号)和其各共轭类下包含的对称性操作：
+\begin{question}
+求以下分子的点群(Schoenflies 符号)和各共轭类中包含的对称操作。该离子取理想正方形平面构型：
 \[
 [\mathrm{PdCl_4}]^{2-}.
 \]
 \begin{center}
-\begin{tikzpicture}[line cap=round,line join=round]
-  \begin{scope}[xshift=-2.5cm]
-    \node[font=\small\bfseries] at (0,2.15) {正面};
-    \draw[thick] (-1.15,0)--(1.15,0) (0,-1.15)--(0,1.15);
-    \node[draw,circle,minimum size=8mm] at (0,0) {Pd};
-    \foreach \x/\y in {1.35/0,-1.35/0,0/1.35,0/-1.35}{\node[draw,circle,minimum size=7mm] at (\x,\y) {Cl};}
-  \end{scope}
-  \begin{scope}[xshift=2.5cm]
-    \node[font=\small\bfseries] at (0,2.15) {侧面};
-    \draw[thick] (0,-1.15)--(0,1.15);
-    \node[draw,circle,minimum size=8mm] at (0,0) {Pd};
-    \node[draw,circle,minimum size=7mm] at (0,1.35) {Cl};
-    \node[draw,circle,minimum size=7mm] at (0,-1.35) {Cl};
-    \node[font=\scriptsize,align=center] at (0,-2.05) {其余两只 Cl 沿视线方向重合};
-  \end{scope}
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}[xshift=-3cm]
+  \node[font=\FigureFont\bfseries] at (0,2.35) {Front view};
+  \node[draw,circle,minimum size=10mm] (Pd) at (0,0) {Pd};
+  \foreach \p/\x/\y in {r/1.65/0,l/-1.65/0,u/0/1.65,d/0/-1.65}{
+    \node[draw,circle,minimum size=9mm] (Cl\p) at (\x,\y) {Cl};
+    \draw (Pd)--(Cl\p);
+  }
+\end{scope}
+\begin{scope}[xshift=3cm]
+  \node[font=\FigureFont\bfseries] at (0,2.35) {Side view};
+  \node[draw,circle,minimum size=10mm] (Pd) at (0,0) {Pd};
+  \node[draw,circle,minimum size=9mm] (Clu) at (0,1.65) {Cl};
+  \node[draw,circle,minimum size=9mm] (Cld) at (0,-1.65) {Cl};
+  \draw (Pd)--(Clu) (Pd)--(Cld);
+  \node[font=\FigureFont] at (0,-2.45) {Two Cl sites project onto Pd};
+\end{scope}
 \end{tikzpicture}
 \end{center}
 \begin{solution}
-该离子为方平面构型。取分子平面为 $xy$ 平面，$z$ 轴垂直分子平面，则主轴为 $C_4$，并有分子平面 $\sigma_h$、反演中心 $i$、两类面内二重轴以及两类竖直镜面，故
+取分子平面为 $xy$ 平面，$z$ 轴垂直分子平面，则主轴为 $C_4$，并有分子平面 $\sigma_h$、反演中心 $i$、两类面内二重轴以及两类竖直镜面，故
+
 \[
 \boxed{[\mathrm{PdCl_4}]^{2-}:D_{4h}}.
 \]
+
 $D_{4h}$ 的十个共轭类及其元素可列为
+
 \[
 \begin{array}{c|l}
 \text{共轭类}&\text{对称操作}\\\hline
@@ -125,11 +112,12 @@ i&\{i\}\\
 2\sigma_d&\{\sigma_{x=y},\sigma_{x=-y}\}
 \end{array}
 \]
-总元素数 $1+2+1+2+2+1+2+1+2+2=16$，与 $|D_{4h}|=16$ 一致。
+
+反演 $i$ 与所有纯转动对易，且 $i\notin D_4$，所以 $D_{4h}=D_4\times\{E,i\}$。共轭保持第二因子，每个 $D_4$ 类及其乘 $i$ 的集合各成为一个类；例如 $iC_2=\sigma_h$，$i\{C_4,C_4^3\}=\{S_4,S_4^3\}$，这说明以上十类完整且互不混合。
 \end{solution}
 \end{question}
 
-\begin{question}[9 分]
+\begin{question}
 求下列 $D_3$ 群特征标表中特征标第一、二正交定理和 Burnside 定理的体现：
 \[
 \begin{array}{c|ccc}
@@ -140,198 +128,160 @@ A_3&2&-1&0
 \end{array}
 \]
 \begin{solution}
-$D_3$ 的阶为 $6$，三类大小分别为 $1,2,3$。
+类大小依次为 \((1,2,3)\)，令题给特征标表为矩阵 \(X\)。直接相乘可得
+\[
+X\diag(1,2,3)X^{\mathsf T}=6I_3,
+\qquad X^{\mathsf T}X=\diag(6,3,2).
+\]
+第一式即行正交关系 \(\frac{1}{6}\sum_C|C|\chi_\alpha(C)^*\chi_\beta(C)=\delta_{\alpha\beta}\)；第二式即列正交关系，同列平方和为 \(|G|/|C|\)，异列内积为零。
 
-第一正交定理(不同行正交)为
-\[
-\frac1{6}\left[
-\chi_\alpha(E)^*\chi_\beta(E)
-+2\chi_\alpha(C_3)^*\chi_\beta(C_3)
-+3\chi_\alpha(C_2)^*\chi_\beta(C_2)
-\right]=\delta_{\alpha\beta}.
-\]
-例如
-\[
-\frac16[1\cdot2+2(1)(-1)+3(1)(0)]=0,
-\]
-说明 $A_1$ 与 $A_3$ 正交；每一行的自内积都等于 $1$。
-
-第二正交定理(不同类的列正交)给出
-\[
-\sum_\alpha \chi_\alpha(C)^*\chi_\alpha(C')=0\qquad(C\neq C'),
-\]
-而同一类满足
-\[
-\sum_\alpha|\chi_\alpha(C)|^2=\frac{|G|}{|C|}.
-\]
-在表中分别为
-\[
-1^2+1^2+2^2=6,\qquad
-1^2+1^2+(-1)^2=3,\qquad
-1^2+(-1)^2+0^2=2,
-\]
-恰好等于 $6/1,6/2,6/3$。
-
-Burnside 完备性关系表现为不可约表示维数平方和等于群阶：
-\[
-\boxed{1^2+1^2+2^2=6=|D_3|}.
-\]
+Burnside 维数平方和关系在单位元列给出
+\(1^2+1^2+2^2=6=|D_3|\)，三个不可约表示的数目也等于三个共轭类的数目。
 \end{solution}
 \end{question}
 
-\begin{question}[8 分]
-求六阶循环群 $Z_6$ 同态于 $Z_2$ 群的同态核，并给出可依此得到的 $Z_6$ 群的不可约表示。
+\begin{question}
+设 $Z_6=\langle a\rangle$、$Z_2$ 为二阶循环群。\begin{enumerate}\item 列出所有同态 $Z_6\to Z_2$ 及其核。\item 通过其中的满同态拉回 $Z_2$ 的不可约复表示，说明所得表示在 $Z_6$ 全部不可约表示中属于哪些。\end{enumerate}
 \begin{solution}
-设 $Z_6=\langle a\rangle$，$Z_2=\{\bar0,\bar1\}$。非平凡同态由
+\begin{enumerate}\item
+写 \(Z_2\) 为加法群 \(\{\bar0,\bar1\}\)。同态由生成元的像决定：\(\varphi(a)=\bar0\) 给平凡同态，核为整个 \(Z_6\)；唯一满同态满足 \(\varphi(a^k)=\bar k\)，其核为
 \[
-\varphi(a)=\bar1
+K=\{e,a^2,a^4\}=\langle a^2\rangle\cong Z_3,
+\qquad Z_6/K\cong Z_2.
 \]
-唯一确定，于是
-\[
-\varphi(a^k)=\bar k\pmod2.
-\]
-其核为偶次幂：
-\[
-\boxed{\ker\varphi=\{e,a^2,a^4\}=\langle a^2\rangle\cong Z_3}.
-\]
-第一同构定理给出
-\[
-Z_6/\ker\varphi\cong Z_2,
-\]
-从而得到一个非平凡一维表示
-\[
-\chi_{\mathrm{par}}(a^k)=(-1)^k.
-\]
-再结合核 $Z_3$ 的三个一维特征标，就得到 $Z_6\cong Z_2\times Z_3$ 的全部六个不可约表示：
-\[
-\boxed{\chi_\ell(a^k)=\exp\!\left(\frac{2\pi\ii\ell k}{6}\right)},
-\qquad \ell=0,1,\ldots,5.
-\]
+\item 将 \(Z_2\) 的两个不可约表示沿此满同态拉回，得到
+\(\chi_+(a^k)=1\)、\(\chi_-(a^k)=(-1)^k\)。若将 $Z_6$ 的全部特征标写为 $\chi_\ell(a^k)=\ee^{2\pi\ii\ell k/6}$，它们分别是 $\ell=0,3$。二者恰是在 \(K\) 上平凡的特征标。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[8 分]
-三个($i=1,2,3$)两能级($p_i=+,-$)粒子的波函数
+\begin{question}
+三个全同玻色粒子各有正交归一的两能级态 $p_i=+,-$，其余自由度固定且关于置换对称。在两能级直积波函数
 $\psi_{p_1}^{(1)}\psi_{p_2}^{(2)}\psi_{p_3}^{(3)}$ 空间中，求玻色统计全同粒子所允许(承载置换群 $S_3$ 的一维恒等表示 $\Gamma_1^s$)的基函数，并给出推理过程。
 \begin{solution}
-单粒子内部空间为二维，三粒子空间为 $(\mathbb C^2)^{\otimes3}$。玻色子要求对任意置换 $P\in S_3$ 都满足
+将正交归一的单粒子态积记为 \(\ket{p_1p_2p_3}\)，置换作用定义为 $U(\pi)\ket{p_1p_2p_3}=\ket{p_{\pi^{-1}(1)}p_{\pi^{-1}(2)}p_{\pi^{-1}(3)}}$。对所有置换取平均即得玻色全对称投影
+\(P_s=\frac{1}{6}\sum_{\pi\in S_3}U(\pi)\)。左乘任意 $U(\sigma)$ 只将求和项重新排列，所以 $U(\sigma)P_s=P_s$；再对 $\sigma$ 求平均得 $P_s^2=P_s$，且所有不变态均被 $P_s$ 保持。置换保持 \(+\) 态的粒子数，因此按该数为3、2、1、0分成四个轨道；每个轨道上的等权和给出一个不变态。归一化基可取
 \[
-P\Psi=\Psi,
+\begin{aligned}
+&\ket{+++},\qquad \ket{---},\\
+&\frac{\ket{++-}+\ket{+-+}+\ket{-++}}{\sqrt3},\\
+&\frac{\ket{+--}+\ket{-+-}+\ket{--+}}{\sqrt3}.
+\end{aligned}
 \]
-即取完全对称子空间 $\operatorname{Sym}^3(\mathbb C^2)$。其维数为
-\[
-\binom{2+3-1}{3}=4.
-\]
-一组规范正交基为
-\[
-\boxed{|+++\rangle},
-\qquad
-\boxed{|---\rangle},
-\]
-\[
-\boxed{\frac1{\sqrt3}\bigl(|-++\rangle+|+-+\rangle+|++-\rangle\bigr)},
-\]
-\[
-\boxed{\frac1{\sqrt3}\bigl(|+--\rangle+|-+-\rangle+|--+\rangle\bigr)}.
-\]
-每个态都在 $S_3$ 的全部置换下不变，因此承载恒等表示 $\Gamma_1^s$。
+四个态支撑于不同轨道，互相正交；每个置换不变函数在每条轨道上必须为常数，所以它们张成全部允许子空间。
 \end{solution}
 \end{question}
 
-\begin{question}[10 分]
-空间群的点群为 $C_{4h}$ 群的简单四方晶体，求第一布里渊区中的不可约布里渊区(可画图)，以及承载一维恒等表示的初态电偶极跃迁所允许末态的不可约表示。
+\begin{question}
+某简单四方晶体的晶格常数为 $a,a,c$，空间群点群为 $C_{4h}$，忽略自旋。
+\begin{enumerate}
+\item 给出第一布里渊区及在 $C_{4h}$ 作用下的一个不可约基本域。
+\item 在布里渊区中心 $\mathbf{k}=0$，初态属于全对称表示 $A_g$。在电偶极近似下，求各偏振允许到达的末态表示；请区分复不可约表示和实的二维配对记号。
+\end{enumerate}
 \begin{solution}
-简单四方倒格子仍为简单四方格子。若实空间晶格常数为 $a,a,c$，第一布里渊区可写成
+\begin{enumerate}
+\item 倒格子由 \((2\pi/a,0,0),(0,2\pi/a,0),(0,0,2\pi/c)\) 生成，
+其原点的 Wigner--Seitz 原胞为
 \[
--\frac{\pi}{a}\le k_x,k_y\le\frac{\pi}{a},
-\qquad
+-\frac{\pi}{a}\le k_x,k_y\le\frac{\pi}{a},\qquad
 -\frac{\pi}{c}\le k_z\le\frac{\pi}{c}.
 \]
-$C_{4h}=\langle C_{4z},\sigma_h\rangle$ 的作用包括绕 $z$ 轴的四重转动以及 $k_z\mapsto-k_z$。因此一个方便的基本域可取
+\(C_{4h}=\langle C_{4z},\sigma_h\rangle\) 中的四次转动可把任意面内波矢转入第一象限，
+\(\sigma_h\) 又可使 \(k_z\ge0\)，所以一个基本域为
 \[
-\boxed{0\le k_x\le\frac{\pi}{a},\quad
-0\le k_y\le\frac{\pi}{a},\quad
-0\le k_z\le\frac{\pi}{c}}.
+0\le k_x\le\frac{\pi}{a},\qquad 0\le k_y\le\frac{\pi}{a},\qquad
+0\le k_z\le\frac{\pi}{c}.
 \]
-它占整个第一布里渊区体积的 $1/8$。由于 $C_{4h}$ 本身没有竖直镜面，不能再用 $k_x\leftrightarrow k_y$ 把底面缩成三角形。
+一般内部点的八个群像分属八个这样的区域，故其体积占第一布里渊区的 \(1/8\)；
+边界上的重复代表可按边界等价关系识别。
+\(C_{4h}\) 没有竖直镜面，不能再使用 \(k_x\leftrightarrow k_y\) 把底面减半。
+\item 取函数作用 \((U(g)f)(\mathbf{r})=f(g^{-1}\mathbf{r})\)。
+\(C_{4h}\) 也可由 \(r=C_{4z}\) 与中心反演 \(i\) 生成，因为 \(\sigma_h=ir^2\)。
+这两个生成元对易，所以全部复不可约表示均为一维，可记为
+\[
+\chi_{\ell,p}(r)=\ee^{\ii\pi\ell/2},\qquad
+\chi_{\ell,p}(i)=p,\quad \ell=0,1,2,3,\quad p=\pm1.
+\]
+电偶极三个坐标因子在反演下均为奇。又有
+\[
+U(r)z=z,\quad U(r)(x-\ii y)=\ii(x-\ii y),\quad
+U(r)(x+\ii y)=-\ii(x+\ii y),
+\]
+所以 \(z\sim\chi_{0,-}\)，\(x-\ii y\sim\chi_{1,-}\)，\(x+\ii y\sim\chi_{3,-}\)。
 
-电偶极算符按极向量变换。对 $C_{4h}$ 的通常实表示记号，
-\[
-z\sim A_u,\qquad (x,y)\sim E_u.
-\]
-初态为全对称的一维恒等表示 $A_g$。电偶极矩阵元非零要求
-\[
-\Gamma_f\subset \Gamma_{\mathbf r}\otimes\Gamma_i=\Gamma_{\mathbf r},
-\]
-因此允许的末态为
-\[
-\boxed{A_u\ \text{($z$ 偏振)}},\qquad
-\boxed{E_u\ \text{($x,y$ 偏振)}}.
-\]
-若坚持在复数域把 Abel 群 $C_{4h}$ 的表示完全拆成一维表示，则 $E_u$ 等价于一对互为复共轭、$C_4$ 本征值为 $\pm\ii$ 的一维表示。
+初态为 \(A_g=\chi_{0,+}\)。若某算符分量属于 \(\chi_{\mathcal{O}}\)，
+群变换使矩阵元满足
+\(M=\chi_f(g)^*\chi_{\mathcal{O}}(g)M\)；要允许 \(M\ne0\)，必须
+\(\chi_f=\chi_{\mathcal{O}}\)。因此 \(z\) 偏振允许 \(\chi_{0,-}=A_u\) 末态；
+面内线偏振 \(x\) 或 \(y\) 含两个共轭复分量，允许 \(\chi_{1,-}\) 与 \(\chi_{3,-}\)。
+若分别使用算符分量 \(x-\ii y\)、\(x+\ii y\)，则分别选择这两种末态。
+实记号把它们配成二维 \(E_u=\chi_{1,-}\oplus\chi_{3,-}\)，所以常写作
+\(z\) 偏振允许 \(A_u\)、面内偏振允许 \(E_u\)；该二维记号并非复数域上的不可约表示。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[10 分]
-求 $SO(3)$ 群中转轴为 $z$ 方向、转角为 $\phi$ 的群元 $C_{\hat z}(\phi)$ 在三维实空间 $\mathbb R^3$ 和二次齐次函数 $x^2,y^2,z^2,xy,xz,yz$ 的线性空间上的表示矩阵和特征标。
+\begin{question}
+设 $R=C_{\hat{\mathbf{z}}}(\phi)$ 为绕正 $z$ 轴转角 $\phi$ 的主动旋转。函数空间上的作用为 $(T(R)f)(\mathbf{r})=f(R^{-1}\mathbf{r})$，矩阵第 $j$ 列为第 $j$ 个基函数变换后的展开系数。\begin{enumerate}\item 求 $R$ 在三维实向量空间上的矩阵和特征标。\item 求 $T(R)$ 在有序基 $(x^2,y^2,z^2,xy,xz,yz)$ 上的矩阵和特征标。\end{enumerate}
 \begin{solution}
-记 $c=\cos\phi$，$s=\sin\phi$。在基 $(x,y,z)$ 上，
+\begin{enumerate}\item
+记 \(c=\cos\phi,s=\sin\phi\)。实空间的主动旋转矩阵为
 \[
-D^{(1)}(C_{\hat z}(\phi))=
-\begin{pmatrix}
-c&-s&0\\
-s&c&0\\
-0&0&1
-\end{pmatrix},
-\qquad
-\boxed{\chi^{(1)}(\phi)=1+2\cos\phi}.
+R_z(\phi)=\begin{pmatrix}c&-s&0\\s&c&0\\0&0&1\end{pmatrix},
+\qquad \chi_{\mathbb{R}^3}=1+2\cos\phi.
 \]
-
-在基
+\item 由题定作用，
+\(T(R)x=cx+sy\)、\(T(R)y=-sx+cy\)、\(T(R)z=z\)。具体展开为
 \[
-\mathcal B=(x^2,y^2,z^2,xy,xz,yz)
+\begin{aligned}
+T(R)x^2&=c^2x^2+2csxy+s^2y^2,&T(R)y^2&=s^2x^2-2csxy+c^2y^2,\\
+T(R)z^2&=z^2,&T(R)xy&=-csx^2+(c^2-s^2)xy+csy^2,\\
+T(R)xz&=cxz+syz,&T(R)yz&=-sxz+cyz.
+\end{aligned}
 \]
-上用
+按题定基序逐列填入系数，得
 \[
-x\mapsto cx-sy,\qquad y\mapsto sx+cy,\qquad z\mapsto z
-\]
-逐项展开，得到
-\[
-D^{(2)}(\phi)=
-\begin{pmatrix}
-c^2&s^2&0&cs&0&0\\
-s^2&c^2&0&-cs&0&0\\
+D_{\mathrm{quad}}(\phi)=\begin{pmatrix}
+c^2&s^2&0&-cs&0&0\\
+s^2&c^2&0&cs&0&0\\
 0&0&1&0&0&0\\
--2cs&2cs&0&c^2-s^2&0&0\\
-0&0&0&0&c&s\\
-0&0&0&0&-s&c
+2cs&-2cs&0&c^2-s^2&0&0\\
+0&0&0&0&c&-s\\
+0&0&0&0&s&c
 \end{pmatrix}.
 \]
-取迹：
-\[
-\chi^{(2)}=2c^2+1+(c^2-s^2)+2c
-=\boxed{2+2\cos\phi+2\cos2\phi}.
-\]
+故 \(\chi_{\mathrm{quad}}=2c^2+1+(c^2-s^2)+2c=2+2\cos\phi+2\cos2\phi\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[10 分]
-求 $D_2$ 群在其群代数上的左正则表示，并通过特征标投影算符构造其群代数上承载各不等价不可约表示的对称化基函数(如需特征标表可自行推导)。
+\begin{question}
+设 $D_2$ 是四阶纯转动群，群代数取复数域，并使群元基正交归一。\begin{enumerate}\item 求左正则表示的全部矩阵。\item 推导特征标表，用投影算符构造各不可约表示的归一化对称基。\end{enumerate}
 \begin{solution}
+\begin{enumerate}\item
 写成 Klein 四元群
+
 \[
 D_2=\{e,a,b,c\},\qquad a^2=b^2=c^2=e,\qquad ab=c.
 \]
-在群代数基 $(|e\rangle,|a\rangle,|b\rangle,|c\rangle)$ 上，左乘给出
+
+在群代数基 $(\ket{e},\ket{a},\ket{b},\ket{c})$ 上，左乘给出
+
 \[
 L_e=I_4,
 \]
+
+
 \[
-L_a=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\quad
-L_b=\begin{pmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{pmatrix},\quad
+L_a=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad
+L_b=\begin{pmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{pmatrix}.
+\]
+\[
 L_c=\begin{pmatrix}0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{pmatrix}.
 \]
-$D_2$ 为 Abel 群，因此有四个一维不可约表示。可取特征标
+
+\item $D_2$ 的生成元 $a,b$ 对易且平方为单位，任一复不可约表示可在两者的共同本征线上约化，故必为一维。令 $a\mapsto\varepsilon,b\mapsto\eta$，其中 $\varepsilon,\eta=\pm1$，则 $c=ab\mapsto\varepsilon\eta$，四种选择给出全部特征标
+
 \[
 \begin{array}{c|rrrr}
 &e&a&b&c\\\hline
@@ -341,79 +291,70 @@ B_2&1&-1&1&-1\\
 B_3&1&-1&-1&1
 \end{array}
 \]
-特征标投影算符为
+
+对 $a,b$ 的共同本征值 $(\varepsilon,\eta)$，先取两个交换的谱投影 $(I+\varepsilon L_a)/2$ 与 $(I+\eta L_b)/2$，其乘积为
 \[
-P_\alpha=\frac14\sum_{g\in D_2}\chi_\alpha(g)^*L_g.
+P_{\varepsilon,\eta}=\frac{1}{4}(I+\varepsilon L_a)(I+\eta L_b)
+=\frac{1}{4}(I+\varepsilon L_a+\eta L_b+\varepsilon\eta L_c).
 \]
-作用于 $|e\rangle$ 并归一化，得到
+其像为相应共同本征空间；按表中标号即为特征标投影算符
+
 \[
-\boxed{|A\rangle=\frac12(|e\rangle+|a\rangle+|b\rangle+|c\rangle)},
+P_\alpha=\frac{1}{4}\sum_{g\in D_2}\chi_\alpha(g)^*L_g.
 \]
+
+由于 $L_g\ket{e}=\ket{g}$，有 $P_\alpha\ket{e}=\tfrac{1}{4}\sum_g\chi_\alpha(g)^*\ket{g}$，其范数为 $1/2$。重排群和可验 $L_hP_\alpha=\chi_\alpha(h)P_\alpha$，所以像承载所需一维表示；归一化后得到
 \[
-\boxed{|B_1\rangle=\frac12(|e\rangle+|a\rangle-|b\rangle-|c\rangle)},
+\begin{aligned}
+\ket{A}&=\tfrac{1}{2}(\ket{e}+\ket{a}+\ket{b}+\ket{c}),\\
+\ket{B_1}&=\tfrac{1}{2}(\ket{e}+\ket{a}-\ket{b}-\ket{c}),\\
+\ket{B_2}&=\tfrac{1}{2}(\ket{e}-\ket{a}+\ket{b}-\ket{c}),\\
+\ket{B_3}&=\tfrac{1}{2}(\ket{e}-\ket{a}-\ket{b}+\ket{c}).
+\end{aligned}
 \]
-\[
-\boxed{|B_2\rangle=\frac12(|e\rangle-|a\rangle+|b\rangle-|c\rangle)},
-\]
-\[
-\boxed{|B_3\rangle=\frac12(|e\rangle-|a\rangle-|b\rangle+|c\rangle)}.
-\]
-四个对称化基函数互相正交，并恰好分解四维左正则表示。
+四态正交归一，张成群代数。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[10 分]
+\begin{question}
 由 $C_4$ 群的一维非恒等表示
 \[
 A(C_4^k)=\ee^{2\pi\ii k/4}
 \]
 诱导出 $D_4$ 群的某表示，并展示此表示不可约且满足 Frobenius 定理。
 \begin{solution}
-令
+写 \(D_4=\langle r,s\mid r^4=s^2=e,\ srs=r^{-1}\rangle\)，
+\(H=\langle r\rangle\)。题给一维特征标为 \(\chi(r^k)=\ii^k\)。
+诱导空间使用关系 \(gh\otimes1=g\otimes\chi(h)\)，选两左陪集代表 \(e,s\)，
+取基 \(v_e=e\otimes1,v_s=s\otimes1\)。
+因为 \(re=er\)、\(rs=sr^{-1}\)，左乘 \(r\) 在两基向量上分别给 \(\ii,-\ii\)；
+左乘 \(s\) 则交换二者。因此
 \[
-D_4=\langle r,s\mid r^4=e,\ s^2=e,\ srs=r^{-1}\rangle,
-\qquad H=\langle r\rangle=C_4.
-\]
-给定 $H$ 上的特征标 $\chi(r^k)=\ii^k$。因为 $[D_4:H]=2$，诱导表示为二维。取陪集代表 $\{e,s\}$，可选基使
-\[
-\Gamma(r)=\begin{pmatrix}\ii&0\\0&-\ii\end{pmatrix},
-\qquad
+\Gamma(r)=\begin{pmatrix}\ii&0\\0&-\ii\end{pmatrix},\qquad
 \Gamma(s)=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
 \]
-因此
-\[
-\chi_\Gamma(e)=2,\quad
-\chi_\Gamma(r^2)=-2,\quad
-\chi_\Gamma(r)=\chi_\Gamma(r^3)=0,
-\]
-并且四个反射元的特征标均为 $0$。这是 $D_4$ 的标准二维不可约表示 $E$。
+直接相乘可验全部生成关系。\(\Gamma(r)\) 的两条本征线被 \(\Gamma(s)\) 交换，
+所以没有共同不变直线，诱导表示不可约。
+其特征标在 \(e,r^2\) 上分别为 \(2,-2\)，其他旋转及四个反射上均为零，
+即 \(D_4\) 的二维不可约表示 \(E\)。
 
-用特征标内积检验：
+Frobenius 互反律要求 $\langle W,\operatorname{Ind}_H^{D_4}\chi\rangle_{D_4}=\langle W|_H,\chi\rangle_H$。限制 \(E\) 到 \(C_4\) 后，两个本征向量分别承载 \(\chi,\chi^*\)，所以
+\(E|_{C_4}=\chi\oplus\chi^*\)，\(\chi\) 出现一次。直接求内积为
 \[
-\langle\chi_\Gamma,\chi_\Gamma\rangle
-=\frac18\left(|2|^2+|-2|^2\right)=1,
+\langle\chi,E|_{C_4}\rangle
+=\frac{1}{4}\sum_{k=0}^3\ii^{-k}(\ii^k+(-\ii)^k)
+=\frac{1}{4}\sum_{k=0}^3[1+(-1)^k]=1.
 \]
-所以诱导表示不可约。
+这与诱导表示就是一份 \(E\) 相符。
+其余四个一维不可约表示的 \(r\) 像只能为 \(\pm1\)，不含本征值 \(\ii\)，
+故限制中 \(\chi\) 的重数为零，诱导分解中也均不出现。
 
-Frobenius 互反律为
-\[
-\left\langle\operatorname{Ind}_{C_4}^{D_4}\chi,\ E\right\rangle_{D_4}
-=\left\langle\chi,\operatorname{Res}_{C_4}^{D_4}E\right\rangle_{C_4}.
-\]
-限制 $E$ 到 $C_4$ 后
-\[
-\Gamma(r)=\operatorname{diag}(\ii,-\ii),
-\]
-故
-\[
-\operatorname{Res}_{C_4}^{D_4}E=\chi\oplus\chi^*,
-\]
-右边内积为 $1$；左边也为 $1$，与诱导结果一致。
 \end{solution}
 \end{question}
 
-\begin{question}[10 分]
-引入自旋轨道耦合后，系统对称性从轨道的 $D_3$ 群(特征标表见第 4 题)与自旋的 $SU(2)$ 群直积群降低到双群 $D_3^D$。其特征标表如下，求由此导致的能级劈裂。请考虑承载 $D_3$ 群各不可约表示的初始态。
+\begin{question}
+考虑自旋为 $1/2$ 的电子。无自旋轨道耦合时，轨道对称群为 $D_3$，三个轨道不可约表示为 $A_1,A_2,E$；它们分别对应下表双群中的单值表示 $\Gamma_1,\Gamma_2,\Gamma_3$。各轨道能级彼此充分分离，弱自旋轨道耦合只在各自的轨道能级与自旋直积空间内约化。双群 $D_3^D$ 的特征标表如下。其中 $E$ 为单位元，$\bar E$ 为 $2\pi$ 旋转的中心提升；$C_3$ 类来自绕主轴旋转 $\pm2\pi/3$ 的两个提升，$C_2^{(1)}$ 类来自绕三个面内二重轴旋转 $\pi$ 的三个提升，带 $\bar E$ 的类由中心元相乘得到。列标题前的整数为共轭类的大小。$\Gamma_1,\ldots,\Gamma_6$ 为表列不可约表示
 \[
 \begin{array}{c|rrrrrr}
 D_3^D&E&\bar E&2C_3&2\bar E C_3&3C_2^{(1)}&3\bar E C_2^{(1)}\\\hline
@@ -425,42 +366,58 @@ D_3^D&E&\bar E&2C_3&2\bar E C_3&3C_2^{(1)}&3\bar E C_2^{(1)}\\\hline
 \Gamma_6&1&-1&-1&1&-\ii&\ii
 \end{array}
 \]
+\begin{enumerate}
+\item 按双群的酉表示，对原来三类轨道能级分别求自旋轨道耦合后的约化及对称性允许的简并度。
+\item 若还保持时间反演对称，$\Theta^2=-1$，且 $\Theta$ 与这些空间对称操作可交换，上述结果如何成对？
+\end{enumerate}
 \begin{solution}
-$D_3$ 的单值轨道不可约表示分别对应双群表中的
+\begin{enumerate}
+\item 绕 $z$ 轴转角 $\theta$ 时，自旋 \(1/2\) 的旋转在 \(J_z=\pm\hbar/2\) 基上为
+\(\diag(\ee^{-\ii\theta/2},\ee^{\ii\theta/2})\)，特征标为 \(2\cos(\theta/2)\)。
+\(2\pi\) 转动对应中心元 \(\bar E\)，其矩阵为 \(-I\)。因此按题给六类，
 \[
-A_1\leftrightarrow\Gamma_1,\qquad
-A_2\leftrightarrow\Gamma_2,\qquad
-E\leftrightarrow\Gamma_3.
+\chi_{1/2}=(2,-2,1,-1,0,0)=\chi_{\Gamma_4}.
 \]
-原卷第 4 题把二维表示记作 $A_3$；按常用 Schoenflies 记号它就是这里的二维表示 $E$。
-自旋 $1/2$ 在转角 $\theta$ 下的特征标为 $2\cos(\theta/2)$，而 $2\pi$ 转动作用为 $-I$。因此其限制到 $D_3^D$ 的特征标为
+张量积的迹等于两因子迹的乘积，所以 \(\Gamma_1,\Gamma_2\) 分别与自旋相乘后都得到同一特征标：
 \[
-(2,-2,1,-1,0,0),
-\]
-即
-\[
-\boxed{\Gamma_{1/2}=\Gamma_4}.
-\]
-于是逐个作直积：
-\[
-\Gamma_1\otimes\Gamma_4=\Gamma_4,
-\qquad
+\Gamma_1\otimes\Gamma_4=\Gamma_4,\qquad
 \Gamma_2\otimes\Gamma_4=\Gamma_4.
 \]
-对二维轨道态，特征标逐类相乘得到
+对 \(E\sim\Gamma_3\)，逐类相乘给
+\(\chi_{\Gamma_3\otimes\Gamma_4}=(4,-4,-1,1,0,0)\)。
+按类大小 \((1,1,2,2,3,3)\)，双值不可约表示的重数为
 \[
-\chi_{\Gamma_3\otimes\Gamma_4}=(4,-4,-1,1,0,0).
+m_4=\frac{8+8-2-2}{12}=1,\qquad
+m_5=m_6=\frac{4+4+2+2}{12}=1.
 \]
-与表中各行比较可得
+单值三行在 \(E,\bar E\) 上符号相同，而待分解特征标符号相反；
+在 \(2C_3,2\bar E C_3\) 上也同样相消，故其重数全部为零。因此
 \[
-\boxed{\Gamma_3\otimes\Gamma_4
-=\Gamma_4\oplus\Gamma_5\oplus\Gamma_6}.
+\Gamma_3\otimes\Gamma_4=\Gamma_4\oplus\Gamma_5\oplus\Gamma_6.
 \]
-因此：
-\begin{itemize}
-  \item 原来轨道 $A_1$ 或 $A_2$ 的非简并能级，乘上自旋二重简并后都形成一个 $\Gamma_4$ 双群二重态；
-  \item 原来轨道 $E$ 的二重简并态连同自旋共有四维，SOC 后分裂为一个二维 $\Gamma_4$ 与两个一维双值表示 $\Gamma_5,\Gamma_6$。
-\end{itemize}
-若系统还保持时间反演对称且无磁场，Kramers 定理要求 $\Gamma_5$ 与 $\Gamma_6$ 互为共轭并成对简并，因此物理能谱通常表现为两个 Kramers 双重能级。
+在只要求双群酉对称性的层面，原 \(A_1,A_2\) 轨道能级连同自旋均为一个二维 \(\Gamma_4\)；
+原二维 \(E\) 轨道连同自旋为四维，可以分裂为一个二维 \(\Gamma_4\) 和两个一维 \(\Gamma_5,\Gamma_6\)。
+这些是对称性保障的简并度。
+\item 时间反演保持能量：若 \(H\ket{\psi}=E\ket{\psi}\)，
+则 \([H,\Theta]=0\) 给 \(H\Theta\ket{\psi}=E\Theta\ket{\psi}\)。
+反酉性意味着 \(\braket{\Theta\alpha}{\Theta\beta}=\braket{\beta}{\alpha}\)。
+令 \(\alpha=\psi,\beta=\Theta\psi\)，再用 \(\Theta^2=-I\)，得到
+\[
+-\braket{\Theta\psi}{\psi}
+=\braket{\Theta\psi}{\Theta^2\psi}
+=\braket{\Theta\psi}{\psi},
+\]
+所以两态正交，构成一个 Kramers 对。
+
+\(\Theta\) 与空间操作对易，但对数系数复共轭。
+若 \(D(g)\ket{\psi}=\chi_5(g)\ket{\psi}\)，则
+\(D(g)\Theta\ket{\psi}=\chi_5(g)^*\Theta\ket{\psi}\)。
+表中 \(\chi_5^*=\chi_6\)，所以两个一维表示必须以同能量成对出现。
+\(\Gamma_4\) 自身可容纳一个 Kramers 对：在自旋基中可取
+\(\Theta=\ii\sigma_y K\)，其中 \(K\) 为复共轭、
+\(\ii\sigma_y=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}\)，直接有 \(\Theta^2=-I\)。
+因此 \(A_1,A_2\) 各自保持一个二重态，\(E\) 的四维空间可分为
+\(\Gamma_4\) 和 \(\Gamma_5\oplus\Gamma_6\) 两个 Kramers 二重能级；这两对之间允许有不同能量。
+\end{enumerate}
 \end{solution}
 \end{question}

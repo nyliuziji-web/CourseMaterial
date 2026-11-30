@@ -1,0 +1,33 @@
+\documentclass[border=8pt]{standalone}
+\def\CourseFigureStandalone{1}
+\input{../../../../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[line join=round,line cap=round]
+% Natural bounds include every large label.
+\fill[CourseBlue!4] (0:2.20) -- (60:2.20) -- (120:2.20) -- (180:2.20) -- (240:2.20) -- (300:2.20) -- cycle;
+\draw[black!70,line width=.9pt] (0:2.20) -- (60:2.20) -- (120:2.20) -- (180:2.20) -- (240:2.20) -- (300:2.20) -- cycle;
+\draw[black!35,dashed,line width=.6pt] (0,0)--(0:2.20);
+\draw[black!35,dashed,line width=.6pt] (0,0)--(30:1.905);
+\foreach \angle in {0,120,240}{
+  \fill[CourseOrange] (\angle:2.20) circle (2.2pt);
+  \node[font=\FigureFont,text=black] at (\angle:2.66) {$K$};
+}
+\foreach \angle in {60,180,300}{
+  \fill[CourseOrange] (\angle:2.20) circle (2.2pt);
+  \node[font=\FigureFont,text=black] at (\angle:2.66) {$K'$};
+}
+\foreach \angle in {30,90,150,210,270,330}{
+  \fill[CourseBlue] (\angle:1.905) circle (2.05pt);
+  \ifnum\angle=30
+    \node[font=\FigureFont,text=black,xshift=-7pt,yshift=12pt] at (\angle:1.42) {$M$};
+  \else
+    \node[font=\FigureFont,text=black] at (\angle:1.42) {$M$};
+  \fi
+}
+\fill (0,0) circle (2.0pt);
+\node[font=\FigureFont,anchor=north east] at (-.07,-.08) {$\Gamma$};
+\draw[->,black!60,thin] (-2.95,-2.27)--(-2.23,-2.27) node[anchor=north west,font=\FigureFont] {$k_x$};
+\draw[->,black!60,thin] (-2.95,-2.27)--(-2.95,-1.63) node[anchor=south,font=\FigureFont] {$k_y$};
+\node[font=\FigureFont] at (.20,-3.15) {$|\Gamma K|=4\pi/(3a),\quad |\Gamma M|=2\pi/(\sqrt3a)$};
+\end{tikzpicture}
+\end{document}

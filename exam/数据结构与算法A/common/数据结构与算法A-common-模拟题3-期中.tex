@@ -1,0 +1,248 @@
+\heading{数据结构与算法A-common-模拟题3-期中}
+
+\begin{question}
+元素 $1,2,\ldots,n$ 按次序进入一个栈，每个元素恰入栈、出栈一次，允许交错操作。栈容量为非负整数 $H$；输入不允许改序。计数整数的加法及读写按单位代价计。
+\begin{enumerate}
+\item 对 $n=3,H=2$，列出全部合法出栈排列，并给出被容量限制排除的排列。
+\item 把入栈、出栈分别编码为上、下步，建立计算合法操作序列数的状态转移和边界条件。
+\item 给出时间 $O(1+n\min\{H,n\})$、空间 $O(1+\min\{H,n\})$ 的动态规划，说明 $n=0$ 或 $H=0$ 的结果。
+\item 当 $H\ge n$ 时，用反射计数推导总数 $\binom{2n}{n}/(n+1)$，并说明操作序列与出栈排列为何一一对应。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 合法排列为 $123,132,213,231$。不限制容量时还有 $321$，它要求先压入三个元素，故被容量 $2$ 排除。排列 $312$ 甚至在无限容量下也不合法：输出 $3$ 后，$2$ 位于 $1$ 上方。
+\item 记 $F_t(h)$ 为完成 $t$ 次操作、栈高为 $h$ 的合法前缀数。初值为 $F_0(0)=1$，其他为零；此时已入栈数为 $p=(t+h)/2$。若 $p<n$ 且 $h<H$，可转移到 $F_{t+1}(h+1)$；若 $h>0$，可转移到 $F_{t+1}(h-1)$。只有 $t+h$ 为偶数的状态有意义，答案为 $F_{2n}(0)$。
+\item \begin{pycode}[samepage=true]
+def bounded_stack_count(n, capacity):
+    if n < 0 or capacity < 0:
+        raise ValueError("negative parameter")
+    if n == 0:
+        return 1
+    H = min(capacity, n)
+    if H == 0:
+        return 0
+    current = [0] * (H + 1)
+    current[0] = 1
+    for t in range(2 * n):
+        following = [0] * (H + 1)
+        for h, count in enumerate(current):
+            if not count or (t + h) % 2:
+                continue
+            pushes = (t + h) // 2
+            if h < H and pushes < n:
+                following[h + 1] += count
+            if h > 0:
+                following[h - 1] += count
+        current = following
+    return current[0]
+\end{pycode}
+每层至多 $H+1$ 个状态，且只保存相邻两层，得到所要求的量级；计数整数的加法按题设单位代价计算。
+\item 不加非负限制时，含 $n$ 上步和 $n$ 下步的序列有 $\binom{2n}{n}$ 个。对首次下降到高度 $-1$ 的路径，把此前全部步的上下方向互换，得到含 $n+1$ 上步、$n-1$ 下步的路径；反向操作在首次到达高度 $1$ 处执行，构成双射。因此不合法数为 $\binom{2n}{n-1}$，相减得
+\[\binom{2n}{n}-\binom{2n}{n-1}=\frac{1}{n+1}\binom{2n}{n}.
+\]
+给定出栈排列，若下个待输出值尚未入栈，就必须按次序一直压入至它；若已在栈中，就必须位于栈顶并立即弹出。不能先压入更后元素再输出它，故每个可行排列唯一确定操作序列。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+字符串 $S$ 长度为 $n>0$。称整数 $p$ 为其周期，若 $1\le p\le n$ 且 $S[i]=S[i-p]$ 对 $p\le i<n$ 成立。称长度为 $b<n$ 的相同前缀、后缀为一个边界。定义 $\pi[i]$ 为 $S[0..i]$ 的最长真边界长度。
+\begin{enumerate}
+\item 求 \texttt{abcabcab} 的全部周期，并判断它是否由一个更短字符串整次重复组成。
+\item 从边界定义证明最短周期为 $p_0=n-\pi[n-1]$，并写出线性计算 $\pi$ 的代码。
+\item 证明字符串可整次重复的充要条件是 $p_0<n$ 且 $p_0\mid n$，给出最短重复块。
+\item 设计判定两个等长字符串是否互为循环旋转的线性时间算法，证明判据并说明空字符串情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 最长边界为 \texttt{abcab}，长度 $5$；较短的非空边界为 \texttt{ab}，长度 $2$，再加空边界。周期依次为 $8-5=3,8-2=6,8$。最短周期 $3$ 不整除 $8$，所以不能整次重复。
+\item 周期条件逐项等价于 $S[p..n-1]=S[0..n-p-1]$，所以周期 $p$ 与边界长度 $n-p$ 一一对应；最长边界给出最短周期。
+\begin{pycode}[samepage=true]
+def prefix_lengths(s):
+    pi = [0] * len(s)
+    for i in range(1, len(s)):
+        j = pi[i - 1]
+        while j and s[i] != s[j]:
+            j = pi[j - 1]
+        if s[i] == s[j]:
+            j += 1
+        pi[i] = j
+    return pi
+\end{pycode}
+每轮只能使候选长度增加 $1$，回退总量不超过此前的增加总量，故时间 $O(n)$、空间 $O(n)$。
+\item 若 $p_0\mid n$，周期关系逐块给出 $S=S[0..p_0-1]^{n/p_0}$，且 $p_0<n$ 保证至少两次。反之设 $S=U^q$，$q\ge2$，选择长度最小的重复块 $U$，长度记为 $d$。若存在周期 $p<d$，因 $n\ge2d$，在连续的两个 $U$ 内可知对所有余数 $i$ 都有 $U_i=U_{i+p\bmod d}$；理由是 $i+p<2d\le n$，可用周期 $p$ 再用 $d$ 周期折回。反复平移得到 $U_i$ 只依赖于 $i\bmod\gcd(p,d)$，从而 $U$ 也是更短块的整次重复，矛盾。因此最短周期正是 $d$，必整除 $n$。
+\item 长度不同直接否。两者都空则是。非空时，在 $S+S$ 中用 KMP 查找另一串 $T$，仅接受起点小于 $n$ 的匹配。若 $T$ 是把 $S$ 的前 $j$ 个字符移到末尾，恰等于 $(S+S)[j..j+n-1]$；反之这种长度 $n$ 的窗口正是该旋转。模式前缀表为 $O(n)$，扫描长度 $2n$，总时间与空间均为 $O(n)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+稀疏矩阵 $A$ 有 $r$ 行、$c$ 列，用非零三元组 $(i,j,v)$ 存储，按行号再按列号严格递增；下标从零起，无重复位置。现要构造 $A^{\mathsf T}$ 的同行序三元组，要求避免扫描全部 $rc$ 个位置。
+\begin{enumerate}
+\item 对 $r=3,c=4$ 及 $(0,1,2),(0,3,5),(1,0,-1),(2,1,7),(2,2,4)$，写出转置结果。
+\item 用列计数和前缀和求出每列在输出数组中的起始位置，并给出通用公式。
+\item 写出完整转置程序，说明为何同一输出行中的列号仍有序。
+\item 分析时间和空间，讨论零矩阵、空维度及原三元组未按行排序时哪些结论失效。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 结果按行排序为
+\[(0,1,-1),(1,0,2),(1,2,7),(2,2,4),(3,0,5).\]
+\item 记 $m_j$ 为原矩阵第 $j$ 列的非零项数，输出中该行的起点为 $b_0=0$、$b_j=\sum_{q=0}^{j-1}m_q$。本例 $m=(1,2,1,1)$，起点为 $b=(0,1,3,4)$。为每行保存一个可递增的写指针，初值为相应起点。
+\item \begin{pycode}[samepage=true]
+def sparse_transpose(rows, cols, triples):
+    if rows < 0 or cols < 0:
+        raise ValueError("negative dimension")
+    count = [0] * cols
+    previous = (-1, -1)
+    for i, j, value in triples:
+        if not (0 <= i < rows and 0 <= j < cols):
+            raise ValueError("index out of range")
+        if (i, j) <= previous or value == 0:
+            raise ValueError("invalid sparse order")
+        previous = i, j
+        count[j] += 1
+    start = [0] * cols
+    for j in range(1, cols):
+        start[j] = start[j - 1] + count[j - 1]
+    out = [None] * len(triples)
+    for i, j, value in triples:
+        out[start[j]] = (j, i, value)
+        start[j] += 1
+    return cols, rows, out
+\end{pycode}
+原表按 $i$ 递增扫描，因此落入同一原列 $j$ 的项按 $i$ 递增写入；转置后 $i$ 成为列号，故每一输出行自动有序。
+\item 设非零项数为 $s$，两次扫描及计数数组前缀和共耗时 $O(1+c+s)$，除输出外辅助空间 $O(c+1)$，输出空间 $O(s)$。零矩阵输出空表；任一维为零时合法输入只能为空。若原表未排序，按列分配仍得到正确位置和值，但同一输出行内的列号未必有序；程序将这种输入判为无效。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个多项式分别由无环单链表存储，结点含整数指数 \texttt{exp}、非零整数系数 \texttt{coef} 和 \texttt{next}。每个表的指数严格递减，指数非负。计算多项式和，允许复用并重新连接原结点，最终不保留零系数项。 两输入链表互不共享结点，原表允许被破坏；整数加法、比较及引用读写均按单位代价计。
+\begin{enumerate}
+\item 求 $P(x)=3x^5-2x^2+7$ 与 $Q(x)=-3x^5+4x^3+2x^2-1$ 的和及其链表表示。
+\item 给出原地合并算法；用 \texttt{Node(exp,coef)} 创建一个哑结点，构造时令 \texttt{next=None}；除此之外不得新建结点。
+\item 证明输出指数有序、系数正确，说明为何相同指数系数相加为零时可以删除两结点。
+\item 分析复杂度，并说明在输入含重复指数、两个输入表共享结点或要求保留原输入时如何调整前提或实现。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $P+Q=4x^3+6$，输出为 $(3,4)\to(0,6)$。指数 $5$ 和 $2$ 的项分别相消。
+\item \begin{pycode}[samepage=true]
+def add_polynomials(a, b):
+    dummy = Node(0, 0)
+    tail = dummy
+    while a is not None or b is not None:
+        if b is None or (a is not None and a.exp > b.exp):
+            node, a = a, a.next
+        elif a is None or b.exp > a.exp:
+            node, b = b, b.next
+        else:
+            node = a
+            coefficient = a.coef + b.coef
+            a, b = a.next, b.next
+            if coefficient == 0:
+                continue
+            node.coef = coefficient
+        node.next = None
+        tail.next = node
+        tail = node
+    return dummy.next
+\end{pycode}
+
+\item 每轮取尚未处理项中的最大指数。只有一个表具有该指数时，其系数直接保留；两表首项指数相同时，按同次幂加法相加。以后不再出现该指数，故系数为零时舍去不会影响任何后续项。归纳可知输出始终严格降序且为已处理部分的准确和。
+\item 每轮至少前进一个输入指针，故时间 $O(m+n)$，其中 $m,n$ 为两个输入长度；除哑结点和固定指针外空间 $O(1)$。算法要求两个输入表互不共享结点；共享时原地改链可能破坏另一个未处理部分。若有重复指数，应先在每个有序输入内合并同指数项；若必须保留原表，则为每个输出项新建结点，输出空间改为 $O(m+n)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二叉树有限且无环，各结点标识互异，并保存左右孩子引用。根为 $A$，$A$ 的左右孩子为 $B,C$；$B$ 仅有右孩子 $D$；$C$ 的左右孩子为 $E,F$。
+\begin{enumerate}
+\item 写出后序遍历次序。
+\item 只用一个显式栈，写出非递归后序遍历，不能在结点上附加访问标记。
+\item 为“上一次输出结点”的引用给出不变量，说明如何判断右子树已经处理完。
+\item 分析时间与空间，说明为什么仅在入栈时输出会变成另一种遍历，以及空树如何处理。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 后序为 $D,B,E,F,C,A$。
+\item \begin{pycode}[samepage=true]
+def postorder(root):
+    stack = []
+    p = root
+    last = None
+    while p is not None or stack:
+        if p is not None:
+            stack.append(p)
+            p = p.left
+        else:
+            node = stack[-1]
+            if node.right is not None and last is not node.right:
+                p = node.right
+            else:
+                yield node.key
+                last = stack.pop()
+\end{pycode}
+\item 栈保存尚未输出的根到当前子树的祖先链。沿左孩子入栈直到空，说明栈顶的左子树已处理完；若右孩子存在且不是上次输出的结点，就进入右子树。后序中一棵子树最后输出其根，所以从右子树返回时 \texttt{last} 恰为该右孩子，这时可输出栈顶。树无共享结点，因此别处刚输出的结点不可能被误认作当前右孩子。
+\item 每结点入栈、出栈各一次，且每条孩子边检查常数次，总时间 $\Theta(n)$。栈长度至多树高加一，空间 $O(h+1)$。若在首次入栈时输出，则顺序为根、左、右，成为先序；后序必须延迟到两子树都完成。空树不进入循环，输出空序列。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{16\baselineskip}\else\Needspace{14\baselineskip}\fi
+\begin{question}
+给定一棵非空二叉树，结点保存父指针，根的父指针为空。树中已知结点 $u,v$ 的最近公共祖先定义为同时为二者祖先且深度最大的结点；结点本身也算自己的祖先，根深度为零。
+\begin{enumerate}
+\item 利用父指针求两结点深度，给出最近公共祖先的完整算法。
+\item 证明先把较深结点上移至同层不会跳过答案，再证明同时上移会首次相遇于答案。
+\item 若输入可能来自两棵不同的树，如何在不建立集合的条件下识别并返回空？
+\item 若无父指针且只提供根，给出递归算法，并说明它怎样确认两个目标确实都存在；比较空间成本。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \begin{pycode}[samepage=true]
+def root_and_depth(p):
+    depth = 0
+    while p.parent is not None:
+        p = p.parent
+        depth += 1
+    return p, depth
+
+def lca_parent(u, v):
+    ru, du = root_and_depth(u)
+    rv, dv = root_and_depth(v)
+    if ru is not rv:
+        return None
+    while du > dv:
+        u, du = u.parent, du - 1
+    while dv > du:
+        v, dv = v.parent, dv - 1
+    while u is not v:
+        u, v = u.parent, v.parent
+    return u
+\end{pycode}
+\item 公共祖先的深度不可能大于两者较小的深度，故把较深者移到较浅者所在层不会越过公共祖先。同层后，两条祖先链每次同步上移一层；在最近公共祖先以下它们分处不同分支，尚不相交，首次相交处正是最深的共同结点。时间为 $O(h+1)$、空间 $O(1)$。
+\item 各自沿父指针走到的根若不是同一对象，则不存在公共祖先；程序已在同步上移前进行此项检查。若 $u=v$，返回自身，无需移动。要求输入均为非空结点，否则应先拒绝空参数。
+\item 每个递归调用返回三元组 $(a,b,w)$，其中 $a,b$ 分别表示本子树是否包含 $u,v$，$w$ 为已在本子树确定的最近公共祖先。合并左右结果，令 $a=a_L\lor a_R\lor(p=u)$、$b=b_L\lor b_R\lor(p=v)$；若某一孩子已返回非空 $w$，直接保留它；否则在 $a\land b$ 首次成立处令 $w=p$。空子树返回 $(0,0,\texttt{None})$。根处仅在两个标志都真时接受答案；这样也覆盖 $u=v$，而不能仅凭找到一个目标就报告公共祖先。每个结点处理一次，时间 $O(n)$，递归栈 $O(h+1)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+给定 $n\ge2$ 个互异实数，仅允许用二元比较获得大小关系，要求同时找出最小值和最大值。一次比较只返回两个数的先后次序。
+\begin{enumerate}
+\item 给出成对比较算法，分别计算 $n$ 为偶数、奇数时的比较次数。
+\item 对序列 $[8,3,6,1,9,2]$ 列出分组及当前最小、最大值的变化。
+\item 证明最坏情况下任何比较算法都至少需要 $\lceil3n/2\rceil-2$ 次比较。
+\item 若还要找次小元素，在已完成的最小值锦标赛树中给出追加算法，并说明为何不能只取原数组中第二个被比较的元素。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 偶数时先比较第一对，建立最小、最大值；其余每对先内部比较一次，再把小者与当前最小比较、大者与当前最大比较，每对三次。总次数为 $1+3(n-2)/2=3n/2-2$。奇数时以首元素同时初始化两端，其余 $(n-1)/2$ 对各三次，共 $3(n-1)/2=\lceil3n/2\rceil-2$。算法只保留两个当前极值和一对临时变量，空间 $O(1)$。
+\item 先比较 $(8,3)$ 得当前 $(\min,\max)=(3,8)$；比较 $(6,1)$ 后，$1$ 与 $3$、$6$ 与 $8$ 比较，得到 $(1,8)$；比较 $(9,2)$ 后，$2$ 与 $1$、$9$ 与 $8$ 比较，得到 $(1,9)$。总计 $7$ 次。
+\item 一个元素若仍可能为最大，必须尚未输过；若仍可能为最小，必须尚未赢过。最后除最大外各元素须至少输一次，除最小外各元素须至少赢一次，共需 $2n-2$ 个“首次失去候选资格”。对抗者把元素分为未比较、只赢过、只输过、两者都有四类；只赢过者与只输过者比较时始终让前者赢，未比较者与已有类别比较时让结果至多消除一个新资格，其余情况也至多消除一个。只有两个均未比较元素的首次比较可以同时消除两个资格，这类比较至多 $\lfloor n/2\rfloor$ 次。因此若总比较数为 $C$，必有 $C+\lfloor n/2\rfloor\ge2n-2$，即 $C\ge\lceil3n/2\rceil-2$。这些回答始终与一组“只赢过者大于两者都有者大于只输过者”的大小次序相容，故是有效最坏情形。
+\item 在求最小值的比较树中，次小元素只能是直接输给最终最小值的某个元素；若它输给过其他元素，该元素也比它小，就不可能为次小。保留最小值每次直接击败的元素列表，再在该列表中取最小即可。若最小值经历 $d$ 场比较，追加 $d-1$ 次；平衡锦标赛有 $d\le\lceil\log_2n\rceil$。原数组位置和早期比较次序与数值排名无关，不能代替这组候选。此结论针对另外建立的最小值锦标赛；第 (a) 问的两端扫描并不自动具有对数长的获胜路径。
+\end{enumerate}
+\end{solution}
+\end{question}

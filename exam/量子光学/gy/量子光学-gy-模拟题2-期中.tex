@@ -1,0 +1,173 @@
+\heading{量子光学-gy-模拟题2-期中}
+
+\begin{question}
+单模场满足 $[a,a^\dagger]=1$，正交归一数态为 $\ket{n}$。制备
+$\ket{\psi}=\sqrt{1-p}\ket{0}+\ee^{\ii\phi}\sqrt p\ket{2}$，$0\leq p\leq1$、$\phi\in\mathbb{R}$。
+定义 $X_\theta=(a\ee^{-\ii\theta}+a^\dagger\ee^{\ii\theta})/\sqrt2$。
+\begin{enumerate}
+\item 求 $\langle a\rangle,\langle a^2\rangle,\langle a^\dagger a\rangle$。
+\item 求任意 $\theta$ 的正交分量方差及其最小方向。
+\item 求出现低于真空方差 $1/2$ 的全部 $p$ 范围，并求在该族中可达到的最小方差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $a$ 改变光子数一，态中只有偶数分量，故 $\langle a\rangle=0$。由 $a^2\ket{2}=\sqrt2\ket{0}$，得 $\langle a^2\rangle=\sqrt{2p(1-p)}\ee^{\ii\phi}$，$\langle a^\dagger a\rangle=2p$。
+\item 展开平方并将 $aa^\dagger$ 正规序化，
+\[
+\Var X_\theta=\frac{1}{2}+2p+\sqrt{2p(1-p)}\cos(\phi-2\theta).
+\]
+当 $0<p<1$ 时，最小方向满足 $\phi-2\theta=\pi\pmod{2\pi}$，最小值 $V_-(p)=1/2+2p-\sqrt{2p(1-p)}$；$p=0,1$ 时方差与方向无关。正交方向为加号，两个方差之积为 $1/4+6p^2\geq1/4$。
+\item $V_-<1/2$ 等价于 $\sqrt{2p(1-p)}>2p$。端点 $p=0$ 取等号，$p>0$ 时平方得 $p<1/3$。求导 $2-(1-2p)/\sqrt{2p(1-p)}=0$，要求 $p<1/2$，解得 $p_*=(3-\sqrt6)/6$。代入得 $V_-(p_*)=(3-\sqrt6)/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+归一化数态 $\ket{N}$ 中有整数 $N\geq1$ 个光子，每个光子独立地以效率 $0<\eta\leq1$ 被无暗计数探测器登记。一次门宽内登记数为随机变量 $M$，门宽覆盖整个脉冲。
+\begin{enumerate}
+\item 构造概率生成函数 $G(z)=\langle z^M\rangle$ 并求 $P(M=m)$。
+\item 用 $G$ 的导数求平均值、方差和登记计数的阶乘矩比。
+\item 若输入具有任意数分布 $p_N$，平均数 $\mu>0$、方差 $V$，求输出的平均数和法诺因子 $F_{\mathrm{det}}=\Var M/\langle M\rangle$，判断损耗是否会使低于泊松的计数变成高于泊松。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 每个光子的登记生成函数为 $(1-\eta)+\eta z$，独立试验相乘，$G(z)=(1-\eta+\eta z)^N$。二项式展开得 $P(M=m)=\binom Nm\eta^m(1-\eta)^{N-m}$，$m=0,\ldots,N$。
+\item $\langle M\rangle=G'(1)=N\eta$，$\langle M(M-1)\rangle=G''(1)=N(N-1)\eta^2$，因此 $\Var M=N\eta(1-\eta)$，$\langle M(M-1)\rangle/\langle M\rangle^2=1-1/N$。
+\item 先在固定 $N$ 下取条件平均，再对 $p_N$ 求和，$\langle M\rangle=\eta\mu$。全方差公式给出
+\[
+\Var M=\langle N\eta(1-\eta)\rangle+\Var(\eta N)
+=\eta(1-\eta)\mu+\eta^2V.
+\]
+因此 $F_{\mathrm{det}}=1-\eta+\eta V/\mu$。若 $V/\mu<1$，任意非零效率仍有 $F_{\mathrm{det}}<1$，只是趋近一；本结论依赖独立损耗且无暗计数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+探测器不能区分两个相互正交的模式，登记总光子数 $N=n_1+n_2$。两模式处于独立热态，平均数为 $\nu_1,\nu_2\geq0$ 且 $\nu_1+\nu_2>0$。各模式数分布为 $p_j(n)=\nu_j^n/(1+\nu_j)^{n+1}$，$n=0,1,\ldots$。
+\begin{enumerate}
+\item 求 $\langle N\rangle,\Var N$ 及总数的 $g^{(2)}=\langle N(N-1)\rangle/\langle N\rangle^2$。
+\item 固定总平均数，求 $g^{(2)}$ 的上下界和取等条件。
+\item 推广到 $M$ 个独立热模式；定义一个由二阶统计推断的有效模式数，说明为何不能仅凭该数唯一恢复各模式强度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 几何分布给出 $\langle n_j(n_j-1)\rangle=2\nu_j^2$、$\Var n_j=\nu_j+\nu_j^2$。独立性使 $\langle n_1n_2\rangle=\nu_1\nu_2$，故
+\[
+\langle N\rangle=\nu_1+\nu_2,\quad
+\Var N=\nu_1+\nu_2+\nu_1^2+\nu_2^2,\quad
+ g^{(2)}=1+\frac{\nu_1^2+\nu_2^2}{(\nu_1+\nu_2)^2}.
+\]
+其中交叉项使用独立性 $\langle n_1n_2\rangle=\nu_1\nu_2$。
+\item 写 $S=\nu_1+\nu_2$，则 $\nu_1^2+\nu_2^2=S^2/2+(\nu_1-\nu_2)^2/2$。因 $0\leq\nu_j\leq S$，$3/2\leq g^{(2)}\leq2$。下界在等强时达到，上界在只有一个模式有光时达到。
+\item 同样展开各不同模式的乘积，得
+\[
+g^{(2)}=1+\frac{\sum_{j=1}^{M}\nu_j^2}{(\sum_j\nu_j)^2}
+=1+\frac{1}{M_{\mathrm{eff}}},\qquad
+M_{\mathrm{eff}}=\frac{(\sum_j\nu_j)^2}{\sum_j\nu_j^2}.
+\]
+柯西不等式 $ (\sum_j\nu_j)^2\leq M\sum_j\nu_j^2$ 给出 $1\leq M_{\mathrm{eff}}\leq M$。只有等强时 $M_{\mathrm{eff}}=M$；总强度和平方和不能唯一指定多于两个模式的整组强度，且交换模式标签也不改变统计。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+共振二能级原子与单模腔的相互作用哈密顿算符为 $H_I=\hbar g(a\sigma_++a^\dagger\sigma_-)$，$g>0$ 为耦合角频率。$[a,a^\dagger]=1$，$\sigma_+=\ket{e}\bra{g}$、$\sigma_-=\sigma_+^\dagger$，$\ket{e},\ket{g}$ 正交归一。忽略所有衰减，初态 $\ket{e,n}$ 含整数 $n\geq0$ 个光子。
+场数态正交归一；纠缠熵取 $S=-\Tr(\rho\ln\rho)$，约定 $0\ln0=0$。
+\begin{enumerate}
+\item 证明总激发数 $\mathcal{N}=a^\dagger a+\ket{e}\bra{e}$ 守恒，并写出本题闭合的二维子空间。
+\item 求精确相互作用系态矢量及两个约化密度矩阵。
+\item 求原子与场的纠缠熵及首次最大纠缠时刻，并比较原子平均电偶极与激发态布居。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $[a^\dagger a,a]=-a$，而 $[\ket{e}\bra{e},\sigma_+]=\sigma_+$，两项在 $[\mathcal{N},a\sigma_+]$ 中抵消；伴随项亦然。因此 $[\mathcal{N},H_I]=0$。固定本征值 $n+1$ 的空间由 $\ket{e,n},\ket{g,n+1}$ 张成，矩阵为 $\hbar g\sqrt{n+1}\begin{pmatrix}0&1\\1&0\end{pmatrix}$。
+\item 令 $\vartheta=g\sqrt{n+1}\,t$，由矩阵平方等于 $\hbar^2g^2(n+1)I_2$，
+\[
+\ket{\psi(t)}=\cos\vartheta\ket{e,n}-\ii\sin\vartheta\ket{g,n+1}.
+\]
+对场取迹时 $\braket{n}{n+1}=0$，故 $\rho_A=\cos^2\vartheta\ket{e}\bra{e}+\sin^2\vartheta\ket{g}\bra{g}$。对原子取迹得到 $\rho_F=\cos^2\vartheta\ket{n}\bra{n}+\sin^2\vartheta\ket{n+1}\bra{n+1}$。
+\item 纯联合态的纠缠熵为任一约化态的熵，
+\[
+S=-\cos^2\vartheta\ln(\cos^2\vartheta)-\sin^2\vartheta\ln(\sin^2\vartheta).
+\]
+二概率等于 $1/2$ 时最大 $S=\ln2$，首次时刻为 $\pi/[4g\sqrt{n+1}]$。若偶极算符为实常数 $d$ 乘 $\sigma_++\sigma_-$，其平均为零，因为 $\rho_A$ 对角；激发态概率却为 $\cos^2\vartheta$，发生相干交换。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+角动量 $\mathbf{J}_1,\mathbf{J}_2$ 独立，量子数分别为 $j_1=1,j_2=1/2$，$\mathbf{J}=\mathbf{J}_1+\mathbf{J}_2$。在总磁量子数 $M=1/2$ 子空间取正交基
+\[
+\ket{A}=\ket{1,0}\ket{1/2,1/2},\qquad
+\ket{B}=\ket{1,1}\ket{1/2,-1/2}.
+\]
+\begin{enumerate}
+\item 计算 $\mathbf{J}^2$ 的完整二阶矩阵。
+\item 对矩阵求本征值和归一化本征矢；用最高权态下降固定 $J=3/2$ 态的相位。
+\item 若制备 $\ket{A}$，求测得 $J=3/2,1/2$ 的概率，以及 $\langle\mathbf{J}_1\cdot\mathbf{J}_2\rangle$，并由两种表象互相核对。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\mathbf{J}^2=\mathbf{J}_1^2+\mathbf{J}_2^2+2J_{1z}J_{2z}+J_{1+}J_{2-}+J_{1-}J_{2+}$，对角元分别为 $(2+3/4)\hbar^2$ 与 $(2+3/4-1)\hbar^2$；两个交叉阶梯项各给出对应方向的 $\sqrt2\hbar^2$。所以
+\[
+\mathbf{J}^2=\hbar^2\begin{pmatrix}11/4&\sqrt2\\\sqrt2&7/4\end{pmatrix}.
+\]
+\item 矩阵的本征值为 $15\hbar^2/4,3\hbar^2/4$，分别对应 $J=3/2,1/2$。取
+\[
+\ket{3/2,1/2}=\sqrt{2/3}\ket{A}+\sqrt{1/3}\ket{B},\quad
+\ket{1/2,1/2}=\sqrt{1/3}\ket{A}-\sqrt{2/3}\ket{B}.
+\]
+由最高态 $\ket{3/2,3/2}=\ket{1,1}\ket{1/2,1/2}$ 作用 $J_-=J_{1-}+J_{2-}$ 得 $\hbar(\sqrt2\ket{A}+\ket{B})$，与 $\sqrt3\hbar\ket{3/2,1/2}$ 相等，固定了第一态的相位。
+\item 反变换给出两概率 $2/3,1/3$。利用 $2\mathbf{J}_1\cdot\mathbf{J}_2=\mathbf{J}^2-\mathbf{J}_1^2-\mathbf{J}_2^2$，两个耦合态的点积本征值分别为 $\hbar^2/2,-\hbar^2$，平均为零。在 $\ket{A}$ 中 $\langle J_{1z}\rangle=0$，阶梯项连到正交态，直接计算也得零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{42\baselineskip}\fi
+\begin{question}
+单光子路径与标记的联合态为 $\ket{\Psi}=\sqrt p\,\ket{u}\ket{D_u}+\ee^{\ii\varphi}\sqrt{1-p}\,\ket{v}\ket{D_v}$，$0\leq p\leq1$。路径态 $\ket{u},\ket{v}$ 正交，标记态归一化且 $\chi=\braket{D_v}{D_u}$。平衡合束端口投影到 $\ket{+}=(\ket{u}+\ket{v})/\sqrt2$，不读取标记。
+\begin{enumerate}
+\item 求约化路径密度矩阵和该端口的概率。
+\item 扫描 $\varphi$，求条纹可见度 $\mathcal{V}=(P_{\max}-P_{\min})/(P_{\max}+P_{\min})$ 与约化态纯度。
+\item 在 $p=1/2$、$\chi=0$ 情形，改测标记基 $\ket{D_\pm}=(\ket{D_u}\pm\ket{D_v})/\sqrt2$。求两种条件干涉图和不分类统计的图，说明条件选择改变了什么。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 迹运算保留交叉内积，
+\[
+\rho_{\mathrm{path}}=\begin{pmatrix}p&\sqrt{p(1-p)}\ee^{-\ii\varphi}\chi\\
+\sqrt{p(1-p)}\ee^{\ii\varphi}\chi^*&1-p\end{pmatrix}.
+\]
+因此 $P_+=1/2+\sqrt{p(1-p)}\Re(\ee^{-\ii\varphi}\chi)$。
+\item 最大、最小概率为 $1/2\pm\sqrt{p(1-p)}|\chi|$，所以 $\mathcal{V}=2\sqrt{p(1-p)}|\chi|$。直接对二阶矩阵平方取迹，
+\[
+\Tr\rho_{\mathrm{path}}^2=p^2+(1-p)^2+2p(1-p)|\chi|^2
+=1-2p(1-p)(1-|\chi|^2).
+\]
+不等强的路径即使无标记也可能降低可见度，故可见度低不能单独证明退相干。
+\item 两个标记结果各以概率 $1/2$ 出现，条件路径态为 $(\ket{u}\pm\ee^{\ii\varphi}\ket{v})/\sqrt2$。条件端口概率为 $P_{+|D_+}=(1+\cos\varphi)/2$、$P_{+|D_-}=(1-\cos\varphi)/2$，各有完整条纹但相位相差 $\pi$。不分类时平均为 $1/2$。条件选择按标记结果分开相反条纹，并未改变原来的无条件探测概率。
+\begin{center}
+\begin{minipage}{0.83\linewidth}
+\centering
+\begin{tikzpicture}[x=1.25cm,y=3.0cm,>=Stealth]
+\draw[->] (0,0)--(6.65,0) node[right] {$\varphi$};
+\draw[->] (0,0)--(0,1.12);
+\node[rotate=90] at (-1.15,0.6) {Probability};
+\foreach \y/\label in {0/0,0.5/0.5,1/1}{
+  \draw (0,\y)--(-0.08,\y) node[left] {$\label$};}
+\foreach \x/\label in {1.570796/{\pi/2},3.141593/{\pi},4.712389/{3\pi/2},6.283185/{2\pi}}{
+  \draw (\x,0)--(\x,-0.025) node[below] {$\label$};}
+\draw[CourseBlue,thick,domain=0:6.283185,samples=181] plot (\x,{0.5*(1+cos(\x r))});
+\draw[CourseOrange,thick,domain=0:6.283185,samples=181] plot (\x,{0.5*(1-cos(\x r))});
+\draw[black,dashed] (0,0.5)--(6.283185,0.5);
+\draw[CourseBlue,thick] (0.8,1.23)--(1.25,1.23) node[right,text=black] {$P_{+|D_+}$};
+\draw[CourseOrange,thick] (2.8,1.23)--(3.25,1.23) node[right,text=black] {$P_{+|D_-}$};
+\draw[black,dashed] (4.8,1.23)--(5.25,1.23) node[right] {$P_+$};
+\end{tikzpicture}
+\par 条件端口概率与不分类端口概率。
+\end{minipage}
+\end{center}
+\end{enumerate}
+\end{solution}
+\end{question}

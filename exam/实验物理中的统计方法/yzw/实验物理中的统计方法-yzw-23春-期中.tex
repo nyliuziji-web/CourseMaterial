@@ -1,48 +1,77 @@
-﻿\heading{实验物理中的统计方法-yzw-23春-期中}
+\heading{实验物理中的统计方法-yzw-23春-期中}
 
 \begin{question}
-从 $\{1,2,3,4,5\}$ 中随机抽一个数 $X$，再从 $\{1,2,\cdots,X\}$ 中随机抽一个数 $Y$，给出 $P(Y=2)$。
+从 $\{1,2,3,4,5\}$ 中等概率抽一个数 $X$，再从 $\{1,2,\cdots,X\}$ 中等概率抽一个数 $Y$，给出 $P(Y=2)$。
 \begin{solution}
+给定 $X=x\ge2$，有 $P(Y=2\mid X=x)=1/x$；$x=1$ 时该概率为零。由全概率公式，
 \[
-P(Y=2)=\sum_{x=2}^{5}P(X=x)P(Y=2\mid X=x)
-=\frac15\sum_{x=2}^{5}\frac1x
-=\frac{77}{300}.
+\begin{aligned}
+P(Y=2)
+&=\sum_{x=1}^{5}P(Y=2\mid X=x)P(X=x)\\
+&=\frac{1}{5}\left(\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}\right)
+=\boxed{\frac{77}{300}}.
+\end{aligned}
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-忘了，不过既然忘了那题应该挺简单的。
+一次测量的误差 $\varepsilon$ 在 $(-a,a)$ 上均匀分布，其中 $a>0$。令 $U=|\varepsilon|$，求 $U$ 的概率密度、期望和方差。
 \begin{solution}
-上传稿中仅注明“应该较简单”，此处保留空位。
-\anstext{题面缺失，答案从略。}
+对 $0<u<a$，
+\[
+F_U(u)=P(-u\le\varepsilon\le u)=\frac{2u}{2a}=\frac{u}{a},
+\]
+故
+\[
+f_U(u)=\begin{cases}1/a,&0<u<a,\\0,&\text{其他}.
+\end{cases}
+\]
+由密度直接计算
+\[
+\E[U]=\frac{1}{a}\int_0^a u\,\dd u=\frac{a}{2},
+\qquad
+\E[U^2]=\frac{1}{a}\int_0^a u^2\,\dd u=\frac{a^2}{3}.
+\]
+因此
+\[
+\boxed{\Var(U)=\frac{a^2}{3}-\frac{a^2}{4}=\frac{a^2}{12}.}
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
 圆的半径在 $(a,b)$（$0<a<b$）上均匀分布，求圆面积的概率密度。
 \begin{solution}
-由 $R=\sqrt{S/\pi}$，
+记随机半径为 $R$、面积为 $S$。变换 $S=\pi R^2$ 在 $R>0$ 上严格递增，反变换为 $R=\sqrt{S/\pi}$，且
 \[
- f_S(s)=f_R\!\left(\sqrt{\frac{s}{\pi}}\right)\left|\frac{d}{ds}\sqrt{\frac{s}{\pi}}\right|
- =\frac{1}{2(b-a)\sqrt{\pi s}},
-\quad \pi a^2<s<\pi b^2.
+\frac{\dd R}{\dd S}=\frac{1}{2\sqrt{\pi S}}.
 \]
-其余处为 $0$。
+由于 $R\sim U(a,b)$，$f_R(r)=1/(b-a)$，变量变换公式给出
+\[
+\boxed{f_S(s)=\begin{cases}
+\displaystyle\frac{1}{2(b-a)\sqrt{\pi s}},&\pi a^2<s<\pi b^2,\\[4pt]
+0,&\text{其他}.
+\end{cases}}
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-某电路中有两个同种元件，只有两个元件都正常工作时电路才正常工作。设元件正常工作时间 $\tau$ 的（累积）分布函数为 $F(\tau)$，给出整个电路的正常工作时间 $T$ 的累积分布函数。
+两个同种元件的寿命 $T_1,T_2\ge0$ 相互独立，具有相同的累积分布函数 $F(t)$。两个元件失效后不修复，电路只有在两个元件都正常时才能工作。求电路寿命 $T$ 的累积分布函数。
 \begin{solution}
-串联电路在两个元件都未坏时才正常，因此
+系统寿命为 $T=\min(T_1,T_2)$。由独立性，对 $t\ge0$，
 \[
-T=\min(T_1,T_2),\qquad
-P(T>t)=P(T_1>t,T_2>t)=[1-F(t)]^2.
+\begin{aligned}
+P(T>t)&=P(T_1>t,T_2>t)\\
+&=P(T_1>t)P(T_2>t)=[1-F(t)]^2.
+\end{aligned}
 \]
 故
-\ansmath{F_T(t)=1-[1-F(t)]^2=2F(t)-F(t)^2}
-
+\[
+\boxed{F_T(t)=1-[1-F(t)]^2,\quad t\ge0.}
+\]
+对 $t<0$， $F_T(t)=0$。
 \end{solution}
 \end{question}
 
@@ -55,120 +84,158 @@ f(x)=\begin{cases}
 0,&\text{其他},
 \end{cases}
 \]
-求 $\operatorname{Var}[X]$。
+求 $\Var[X]$。
 \begin{solution}
-该分布关于 $0$ 对称，故 $\operatorname{E}[X]=0$。再算
+密度为 $f_X(x)=1-|x|$，$-1<x<1$。该密度关于原点对称，所以
 \[
-\operatorname{E}[X^2]=2\int_0^1 x^2(1-x)\,\dd{x}
-=2\left(\frac13-\frac14\right)=\frac16.
+\E[X]=\int_{-1}^{1}x(1-|x|)\dd x=0.
 \]
-所以
+二阶矩为
 \[
-\operatorname{Var}(X)=\operatorname{E}[X^2]-\operatorname{E}[X]^2=\frac16.
+\begin{aligned}
+\E[X^2]
+&=2\int_0^1x^2(1-x)\dd x\\
+&=2\left(\frac{1}{3}-\frac{1}{4}\right)=\frac{1}{6}.
+\end{aligned}
+\]
+因此
+\[
+\boxed{\Var(X)=\E[X^2]-\E[X]^2=\frac{1}{6}.}
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-（大意）在粒子探测实验中，可以用宇宙射线来标定闪烁体的探测效率：把两个闪烁体中间夹上待测闪烁体，放着计数，仅当顶上的闪烁体和底下的闪烁体都计数了才记录这次计数。以下是探测结果：
-\begin{itemize}[leftmargin=2em,itemsep=0.2em,topsep=0.2em]
-\item 顶上的闪烁体的计数：2000
-\item 中间的闪烁体的计数：1800
-\item 底下的闪烁体的计数：2000
-\end{itemize}
-求待测闪烁体的探测效率以及其不确定度。
+用上下两块闪烁体的符合信号标定中间一块闪烁体的探测效率。触发样本包含 $N=2000$ 条确实穿过中间闪烁体的独立粒子轨迹，其中 $k=1800$ 条在中间闪烁体产生计数。忽略偶然符合和本底，设每条轨迹的探测效率相同。估计该效率及其标准不确定度。
 \begin{solution}
-把“顶底同时击中”视为 $N=2000$ 次有效穿过，中间层记数 $k=1800$，则效率估计
+记共同探测效率为 $p\in[0,1]$，令 $K$ 为 $N$ 条独立轨迹中成功探测的计数，则 $K\sim\Bin(N,p)$。似然函数及对数导数为
 \[
-\hat\varepsilon=\frac{k}{N}=0.9.
+L(p)=\binom Nk p^k(1-p)^{N-k},\qquad
+\frac{\partial\log L}{\partial p}=\frac{k}{p}-\frac{N-k}{1-p}.
 \]
-若按二项分布处理，则
+导数为零给出 $\hat p=k/N$，且 $0<k<N$ 时对数似然二阶导数为负。因此
 \[
-\sigma_{\hat\varepsilon}=\sqrt{\frac{\hat\varepsilon(1-\hat\varepsilon)}{N}}
-=\sqrt{\frac{0.9\times 0.1}{2000}}\approx 6.7\times 10^{-3}.
+\boxed{\hat p=\frac{1800}{2000}=0.900.}
 \]
-故结果可写作 $\hat\varepsilon=0.900\pm 0.007$。
+由 $\Var(K)=Np(1-p)$，频率估计量的标准差为 $\sqrt{p(1-p)/N}$。以 $\hat p$ 代替 $p$，得
+\[
+\boxed{u(\hat p)=\sqrt{\frac{\hat p(1-\hat p)}{N}}
+=\sqrt{\frac{0.900\times0.100}{2000}}=0.00671.}
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-抛硬币，但是我们对这个硬币是不是“公平的”一无所知。设硬币正面朝上的概率 $\theta$，那么不妨先验地设 $\theta$ 在 $(0,1)$ 上均匀分布。现在抛了一次，是正面。又抛了一次，是反面。
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+设某硬币每次正面朝上的概率为 $\theta$，先验模型取 $\theta\sim U(0,1)$。给定 $\theta$ 时，各次抛掷相互独立。依次观察到第一次为正面、第二次为反面。
+\begin{enumerate}
 \item 求抛一次以后 $\theta$ 的后验分布。
 \item 求抛两次以后 $\theta$ 的后验分布。
 \end{enumerate}
 \begin{solution}
-均匀先验即 $\theta\sim \mathrm{Beta}(1,1)$。
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 抛一次得正面后，后验为
+以 $H,T$ 分别表示正面与反面。
+\begin{enumerate}
+\item 先验密度为 $f(\theta)=1$，$0<\theta<1$。由贝叶斯公式，
 \[
-\theta\mid H\sim \mathrm{Beta}(2,1),\qquad f(\theta\mid H)=2\theta,\ 0<\theta<1.
+f(\theta\mid H)=\frac{\theta f(\theta)}{\int_0^1u\,\dd u}
+=\boxed{2\theta},\qquad0<\theta<1.
 \]
-\item 再抛一次得反面后，后验为
+\item 给定 $\theta$ 时两次结果独立，故第二次更新为
 \[
-\theta\mid H,T\sim \mathrm{Beta}(2,2),\qquad f(\theta\mid H,T)=6\theta(1-\theta),\ 0<\theta<1.
+f(\theta\mid H,T)
+=\frac{(1-\theta)f(\theta\mid H)}{\int_0^1(1-u)f(u\mid H)\,\dd u}
+=\frac{2\theta(1-\theta)}{1/3}
+=\boxed{6\theta(1-\theta)},\qquad0<\theta<1.
 \]
 \end{enumerate}
+两个后验密度在 $[0,1]$ 外均为零。
 \end{solution}
 \end{question}
 
 \begin{question}
-有个概率密度分布
+随机变量 $(X,Y)$ 的联合概率密度为
 \[
 f(x,y)=\begin{cases}
-x^2+\dfrac{xy}{t},&0<x<1\ \text{and}\ 0<y<2,\\
-0,&\text{else},
+x^2+\dfrac{xy}{t},&0<x<1\ \text{且}\ 0<y<2,\\
+0,&\text{其他},
 \end{cases}
 \]
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
-\item 求 $t$。
-\item 求 $P(x+y>1)$。
-\item 求 $P(y>1\mid x<\frac12)$。
+\begin{enumerate}
+\item 常数 $t\ne0$，求使 $f$ 成为概率密度的 $t$。
+\item 求 $P(X+Y>1)$。
+\item 求 $P(Y>1\mid X<\frac{1}{2})$。
 \end{enumerate}
 \begin{solution}
-由归一化条件
+\begin{enumerate}
+\item 密度的归一化要求
 \[
-1=\int_0^1\int_0^2\left(x^2+\frac{xy}{t}\right)\dd{y}\dd{x}
-=\frac23+\frac1t,
+1=\int_0^1\int_0^2\left(x^2+\frac{xy}{t}\right)\dd y\dd x
+=\frac{2}{3}+\frac{1}{t},
 \]
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item \ansmath{t=3}
-\item
-\ansmath{P(x+y>1)=1-\int_0^1\int_0^{1-x}\left(x^2+\frac{xy}{3}\right)\dd{y}\dd{x}
-=1-\frac{7}{72}=\frac{65}{72}}
-\item
-\ansmath{P(y>1\mid x<1/2)=
-\frac{\int_0^{1/2}\int_1^2\left(x^2+\frac{xy}{3}\right)\dd{y}\dd{x}}
-{\int_0^{1/2}\int_0^2\left(x^2+\frac{xy}{3}\right)\dd{y}\dd{x}}
-=\frac58}
+故 $\boxed{t=3}$。此时 $x^2+xy/3\ge0$，满足密度的非负性。
+\item 事件 $X+Y>1$ 的补集为 $0<x<1$、$0<y\le1-x$，故
+\[
+\begin{aligned}
+P(X+Y>1)
+&=1-\int_0^1\int_0^{1-x}\left(x^2+\frac{xy}{3}\right)\dd y\dd x\\
+&=1-\int_0^1\left[x^2(1-x)+\frac{x(1-x)^2}{6}\right]\dd x\\
+&=1-\left(\frac{1}{12}+\frac{1}{72}\right)
+=\boxed{\frac{65}{72}}.
+\end{aligned}
+\]
+\item 条件概率的分母为
+\[
+P(X<1/2)=\int_0^{1/2}\left(2x^2+\frac{2x}{3}\right)\dd x=\frac{1}{6}.
+\]
+分子为
+\[
+\begin{aligned}
+P(X<1/2,Y>1)
+&=\int_0^{1/2}\int_1^2\left(x^2+\frac{xy}{3}\right)\dd y\dd x\\
+&=\int_0^{1/2}\left(x^2+\frac{x}{2}\right)\dd x=\frac{5}{48}.
+\end{aligned}
+\]
+因此
+\[
+\boxed{P(Y>1\mid X<1/2)=\frac{5/48}{1/6}=\frac{5}{8}.}
+\]
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-探测器探测稀有事件。认为本底计数满足泊松分布，本底平均计数 4 个信号，现在探测到了 8 个疑似信号，给出这一结果的显著性水平。
+探测器在一个固定观测窗口内记录到总计数 $8$。无信号原假设下，该窗口的计数仅来自本底，服从已知均值为 $4$ 的泊松分布。以计数过多为拒绝方向，求这次观测对应的单侧 $p$ 值。
 \begin{solution}
-显著性水平（$p$ 值）取右尾概率
-\ansmath{p=P(N\ge 8\mid \lambda=4)
-=1-\sum_{k=0}^{7}\ee^{-4}\frac{4^k}{k!}
-\approx 0.0511}
+在原假设 $N\sim\Pois(4)$ 下，单侧上尾 $p$ 值为
+\[
+\begin{aligned}
+p&=P(N\ge8\mid\lambda=4)\\
+&=1-\sum_{k=0}^{7}\ee^{-4}\frac{4^k}{k!}\\
+&\approx\boxed{0.0511}.
+\end{aligned}
+\]
 \end{solution}
 \end{question}
 
 \begin{question}
-小明搭车。平均每分钟过 1 辆车。每个司机拒绝小明搭车的概率为 1\%，且每个司机是否拒绝相互独立。
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+车辆按强度 $\lambda=1/60\,\mathrm{s}^{-1}$ 的齐次泊松过程到达。每个司机拒绝小明搭车的概率为 $0.01$，各司机的决定相互独立，并与车辆到达过程独立。
+\begin{enumerate}
 \item 求过了 60 辆车的时候小明没搭上车的概率。
-\item 求一个小时内小明没搭上车的概率。
+\item 求 $3600\,\mathrm{s}$ 内小明没搭上车的概率。
 \end{enumerate}
 \begin{solution}
-\begin{enumerate}[label=(\arabic*),leftmargin=2.8em,itemsep=0.2em]
-\item 过了 $60$ 辆车仍没搭上车，等价于 $60$ 人全拒绝：
-\ansmath{P=(0.01)^{60}}
-\item 一小时内车辆数 $N\sim \mathrm{Poisson}(60)$。条件于 $N=n$ 时，没搭上车概率为 $(0.01)^n$，故
-\ansmath{P=\operatorname{E}[(0.01)^N]
-=\sum_{n=0}^{\infty}(0.01)^n \ee^{-60}\frac{60^n}{n!}
-=\ee^{-60(1-0.01)}=\ee^{-59.4}}
+\begin{enumerate}
+\item 前 $60$ 位司机全部拒绝搭车，其概率由独立性给出
+\[
+\boxed{P(\text{前60辆车均未搭上})=(0.01)^{60}=10^{-120}.}
+\]
+\item 记一小时内到达的车辆数为 $N$，则 $N\sim\Pois(60)$。给定 $N=n$，没有搭上车的条件概率为 $0.01^n$。对车辆数求和，
+\[
+\begin{aligned}
+P(\text{一小时内未搭上})
+&=\sum_{n=0}^{\infty}\ee^{-60}\frac{60^n}{n!}(0.01)^n\\
+&=\ee^{-60}\ee^{0.6}=\boxed{\ee^{-59.4}}.
+\end{aligned}
+\]
 \end{enumerate}
 \end{solution}
 \end{question}

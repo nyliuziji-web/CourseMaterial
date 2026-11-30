@@ -1,0 +1,160 @@
+\heading{量子力学-griffiths-模拟题3-期中}
+
+\begin{question}
+全实轴上的粒子质量为 $m>0$，势能为
+$V(x)=-\hbar^2\sech^2(x/a)/(ma^2)$，$a>0$。
+其中 $\sech u=1/\cosh u$。
+\begin{enumerate}
+\item 令 $u=x/a$，用一阶算符 $B=\dd/\dd u+\tanh u$ 将无量纲哈密顿算符因子分解，求归一化束缚态。
+\item 将自由平面波经伴随一阶算符映射为散射态，求左入射反射和透射振幅。
+\item 证明束缚态只有一个，并核对正能散射的通量守恒与高能极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义 $E_*=\hbar^2/(2ma^2)$、$h=H/E_*$。分部积分给出
+$B^\dagger=-\dd/\dd u+\tanh u$，相乘得到
+$h=B^\dagger B-1$、$BB^\dagger-1=-\dd^2/\dd u^2$。
+方程 $B\psi=0$ 给出 $\psi\propto\sech u$，因此
+$E_b=-E_*$、$\psi_b(x)=\sech(x/a)/\sqrt{2a}$；归一化用 $\int\sech^2u\dd u=2$。
+\item 对无量纲正波数 $k>0$，关系 $hB^\dagger=B^\dagger(-\partial_u^2)$ 给出
+\[
+ \psi_k(u)=\frac{\ii k-\tanh u}{\ii k+1}\ee^{\ii ku},\qquad E=E_*k^2.
+\]
+左无穷只有振幅一的入射波，没有反向指数项；右无穷振幅为
+$t=(\ii k-1)/(\ii k+1)=(k+\ii)/(k-\ii)$，故 $r=0$。
+\item 因 $B^\dagger B\ge0$，能量不能低于 $-E_*$。
+若另有 $-E_*<E<0$ 的归一化态，则 $B\psi\ne0$，且它是全轴自由算符的负能平方可积本征态，这不可能：自由二次型为 $\int|f'|^2\dd u\ge0$。
+$E=-E_*$ 时一阶方程的解空间一维，所以只有已求出的束缚态。
+散射中 $|t|=1$，故 $R+T=1$；$k\to\infty$ 时 $t\to1$，相移趋零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子初始位于无限深阱 $0<x<L$ 的基态。$t=0$ 时右壁瞬间移至 $2L$，之后固定；初始波函数在 $L<x<2L$ 延拓为零。
+\begin{enumerate}
+\item 求初态在新阱所有能量本征态中的展开系数，单独处理一个可去奇点。
+\item 求猝变后的平均能量，判断能量方差是否有限，并解释其与界面光滑性的关系。
+\item 求长时间平均的粒子仍在 $0<x<L$ 内的概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 新函数 $v_n=L^{-1/2}\sin(n\pi x/(2L))$，能量
+$E_n'=n^2\pi^2\hbar^2/(8mL^2)$。将正弦乘积化为差角余弦后积分，得
+\[
+ c_n=\frac{4\sqrt2\sin(n\pi/2)}{\pi(4-n^2)}\ (n\ne2),\qquad c_2=1/\sqrt2.
+\]
+偶数 $n\ne2$ 的系数为零；$c_2$ 由积分或可去奇点的极限得到。
+\item 初态连续且在新阱端点为零，具有平方可积的一阶导数；能量二次型为
+\[
+ \langle H\rangle=\frac{\hbar^2}{2m}\int_0^{2L}|\psi'(x,0)|^2\dd x
+ =\frac{\pi^2\hbar^2}{2mL^2}.
+\]
+但 $x=L$ 处一阶导数跳跃，因此该初态不属于新哈密顿量的二阶算符定义域。
+奇数 $n$ 上 $|c_n|^2\sim32/(\pi^2n^4)$，从而
+$\sum_n(E_n')^2|c_n|^2$ 发散，能量方差无限。
+\item 不同新能级非简并，长时间平均使非对角的 $\ee^{-\ii(E_n'-E_j')t/\hbar}$ 项消失。
+而 $\int_0^L|v_n|^2\dd x=1/2$ 对每个 $n$ 都成立，故
+$\overline P=\sum_n|c_n|^2/2=1/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在正交基 $\ket{0},\ket{1}$ 中，二能级状态为
+$\rho=\left(\begin{smallmatrix}p&c\\c^*&1-p\end{smallmatrix}\right)$，$p$ 为实数、$c$ 为复数。
+泡利矩阵定义为 $\sigma_z=\diag(1,-1)$、
+$\sigma_x=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$、
+$\sigma_y=\left(\begin{smallmatrix}0&-\ii\\\ii&0\end{smallmatrix}\right)$。
+\begin{enumerate}
+\item 求它是物理密度矩阵的充要条件、谱和纯度。
+\item 施加 $H=\hbar\Omega\sigma_x/2$，$\Omega>0$，求时刻 $t$ 测量 $\sigma_z=1$ 的概率。
+\item 设计三个独立概率测量确定 $p,\Re c,\Im c$，并说明只测量初始 $\sigma_z$ 为什么不能区分纯态与混合态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 厄米性和迹为一已满足；正半定的充要条件为
+$0\le p\le1$、$|c|^2\le p(1-p)$。
+令 $r=\sqrt{(2p-1)^2+4|c|^2}$，谱为 $(1\pm r)/2$，纯度为 $(1+r^2)/2$；纯态对应 $r=1$。
+\item 初始 Bloch 向量为 $(2\Re c,-2\Im c,2p-1)$。
+由 $U=\cos(\Omega t/2)I_2-\ii\sin(\Omega t/2)\sigma_x$ 直接相乘，得到
+\[
+ P_z^+(t)=\frac{1}{2}\left[1+(2p-1)\cos\Omega t-2\Im c\sin\Omega t\right].
+\]
+\item 初始的 $\sigma_z=1$ 概率给出 $p$；初始 $\sigma_x=1$ 的概率为
+$1/2+\Re c$；演化至 $t=\pi/(2\Omega)$ 后的 $\sigma_z=1$ 概率为
+$1/2-\Im c$。三者确定整个矩阵。
+仅初始 $\sigma_z$ 只确定对角元；例如 $p=1/2,c=0$ 是完全混合态，而 $p=1/2,c=1/2$ 是纯态，但该测量统计完全相同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+全轴上一粒子的初始实高斯波函数为
+\[
+g(x)=(2\pi\sigma^2)^{-1/4}\exp[-x^2/(4\sigma^2)].
+\]
+施加瞬时幺正相位操作 $U=\exp(\ii\lambda x^3)$，其中 $\lambda$ 为实数，单位为 $\mathrm{m}^{-3}$，$\sigma>0$ 为长度，粒子质量为 $m>0$。
+\begin{enumerate}
+\item 求操作后的概率流及平均动量，证明位置密度保持不变。
+\item 求动量方差和对称协方差，核对不确定关系。
+\item 求操作造成的平均动能增量，将其分成平均漂移动能与动量涨落增加两部分。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 $|U|=1$，密度仍为 $|g|^2$。微分给出
+$p(Ug)=U[p+3\hbar\lambda x^2]g$，故
+$j(x)=3\hbar\lambda x^2|g(x)|^2/m$，$\langle p\rangle=3\hbar\lambda\sigma^2$。
+位置均值仍为零、方差仍为 $\sigma^2$。
+\item 高斯矩为 $\langle x^2\rangle=\sigma^2$、$\langle x^4\rangle=3\sigma^4$。
+在实 $g$ 上对称的 $p$ 与 $x^2$ 交叉项均值为零，因此
+\[
+ \langle p^2\rangle=\frac{\hbar^2}{4\sigma^2}+27\hbar^2\lambda^2\sigma^4,
+ \quad(\Delta p)^2=\frac{\hbar^2}{4\sigma^2}+18\hbar^2\lambda^2\sigma^4.
+\]
+对称协方差的新增项为 $3\hbar\lambda\langle x^3\rangle=0$，原高斯项也为零。
+所以 $\Delta x\Delta p=(\hbar/2)\sqrt{1+72\lambda^2\sigma^6}\ge\hbar/2$。
+\item 总动能增加 $27\hbar^2\lambda^2\sigma^4/(2m)$。
+其中平均漂移贡献 $\langle p\rangle^2/(2m)=9\hbar^2\lambda^2\sigma^4/(2m)$，
+涨落增加贡献为 $18\hbar^2\lambda^2\sigma^4/(2m)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{25\baselineskip}\fi
+\begin{question}
+二维各向同性谐振子质量为 $m>0$、角频率为 $\omega>0$，长度 $\ell=\sqrt{\hbar/(m\omega)}$。
+第一激发空间的实基取
+$\psi_x=\sqrt2x\exp[-(x^2+y^2)/(2\ell^2)]/(\sqrt\pi\ell^2)$、
+$\psi_y=\sqrt2y\exp[-(x^2+y^2)/(2\ell^2)]/(\sqrt\pi\ell^2)$。
+\begin{enumerate}
+\item 在此基中求 $L_z=-\ii\hbar(x\partial_y-y\partial_x)$ 的矩阵与归一化本征态。
+\item 求正角动量态的二维概率密度和环向概率流，核对原点的行为。
+\item 加入弱各向异性 $V=\varepsilon m\omega^2(x^2-y^2)/2$，$|\varepsilon|\ll1$，求此简并空间的一阶矩阵，并求从正角动量态出发的 $\langle L_z(t)\rangle$，说明近似的时间限制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 直接求导得 $L_z\psi_x=\ii\hbar\psi_y$、$L_z\psi_y=-\ii\hbar\psi_x$，
+矩阵为 $\hbar\left(\begin{smallmatrix}0&-\ii\\\ii&0\end{smallmatrix}\right)$。
+本征态 $\psi_\pm=(\psi_x\pm\ii\psi_y)/\sqrt2$，本征值为 $\pm\hbar$。
+\item 极坐标 $x=r\cos\varphi,y=r\sin\varphi$ 下
+$\psi_+=r\ee^{\ii\varphi}\ee^{-r^2/(2\ell^2)}/(\sqrt\pi\ell^2)$，故
+\[
+ \rho=\frac{r^2}{\pi\ell^4}\ee^{-r^2/\ell^2},\qquad
+ j_r=0,\qquad j_\varphi=\frac{\hbar}{mr}\rho.
+\]
+
+虽然形式上的流速为 $\hbar/(mr)$，密度为 $O(r^2)$，概率流为 $O(r)$，原点没有发散通量。
+\item 谐振子矩给出 $\langle x^2-y^2\rangle_{\psi_x}=\ell^2$、在 $\psi_y$ 中为 $-\ell^2$，非对角元由宇称为零。
+所以 $V$ 在此基中为 $(\varepsilon\hbar\omega/2)\diag(1,-1)$。
+两系数分别积累相反相位，得到
+$\langle L_z(t)\rangle\simeq\hbar\cos(\varepsilon\omega t)$。
+完整振子的频率为 $\omega_x=\omega\sqrt{1+\varepsilon}$、$\omega_y=\omega\sqrt{1-\varepsilon}$，故两支的精确能差满足
+\[
+\frac{E_{10}-E_{01}}{\hbar}=\omega_x-\omega_y
+=\varepsilon\omega+\frac{\varepsilon^3\omega}{8}+O(\varepsilon^5\omega).
+\]
+二阶能移相同，只贡献整体相位。对所求拍频，需 $|\varepsilon|\ll1$ 且 $|\varepsilon|^3\omega t\ll1$；一个领先阶拍频周期满足此条件。
+\end{enumerate}
+\end{solution}
+\end{question}

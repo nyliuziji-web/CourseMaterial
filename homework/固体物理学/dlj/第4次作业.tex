@@ -1,0 +1,423 @@
+\heading{第4次作业}
+
+\begin{question}
+考虑仅含纵向位移、最近邻弹簧劲度为 $K>0$ 的一维谐链，采用周期边界。
+\begin{enumerate}
+\item 单原子链有 $N$ 个原胞，胞长 $a>0$、质量 $m>0$，求全部允许波矢与格波频率。
+\item 双原子链有 $N$ 个原胞，胞长 $a>0$，质量为 $M,m>0$ 的原子交替位于 $na,na+a/2$，求两支格波频率及模数。
+\item 当 $M=m$ 且两类原子的其余物理属性也相同时，说明它与有 $2N$ 个原子、间距为 $a/2$ 的单原子链如何一一对应。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 位移 $u_n$ 满足
+\[
+ m\ddot u_n=K(u_{n+1}+u_{n-1}-2u_n).
+\]
+令 $u_n=u\ee^{\ii(qna-\omega t)}$，代入得
+\[
+ m\omega^2=K(2-\ee^{\ii qa}-\ee^{-\ii qa})
+ =4K\sin^2\frac{qa}{2},\qquad
+ \omega(q)=2\sqrt{\frac{K}{m}}\left|\sin\frac{qa}{2}\right|.
+\]
+周期条件 \(u_{n+N}=u_n\) 给出 \(\ee^{\ii qNa}=1\)，而相差 \(2\pi/a\) 的波矢描述同一格波。因此可选
+\[
+q=\frac{2\pi j}{Na},\qquad
+j=-\lfloor N/2\rfloor,\ldots,\lceil N/2\rceil-1,
+\]
+恰好 \(N\) 个互不等价值，均在半开区间 \([-\pi/a,\pi/a)\) 内。每个 \(q\) 对应一个声学格波，共 \(N\) 个解。
+
+\item 双原子链的运动方程为
+\[
+\begin{aligned}
+ M\ddot u_n&=K(v_n+v_{n-1}-2u_n),\\
+ m\ddot v_n&=K(u_n+u_{n+1}-2v_n).
+\end{aligned}
+\]
+取 $u_n=U\ee^{\ii(qna-\omega t)}$、$v_n=V\ee^{\ii(qna-\omega t)}$，得到
+\[
+\begin{pmatrix}
+2K-M\omega^2&-K(1+\ee^{-\ii qa})\\
+-K(1+\ee^{\ii qa})&2K-m\omega^2
+\end{pmatrix}
+\begin{pmatrix}U\\V\end{pmatrix}=0.
+\]
+非零解要求行列式为零，即
+\[
+ Mm\omega^4-2K(M+m)\omega^2+4K^2\sin^2\frac{qa}{2}=0.
+\]
+因此每个允许的 $q$ 有两支解
+\[
+\omega_\pm^2(q)=K\left(\frac{1}{M}+\frac{1}{m}\right)
+\pm K\sqrt{\left(\frac{1}{M}+\frac{1}{m}\right)^2-\frac{4}{Mm}\sin^2\frac{qa}{2}}.
+\]
+其中 $\omega_-$ 为声学支，$\omega_+$ 为光学支；允许波矢与 (a) 的同胞长、同周期条件完全相同。每支有 $N$ 个允许波矢，合计 $2N$ 个格波解。
+
+\item 在 (c) 所给两类原子完全相同的条件下，上式化为
+\[
+\omega_-^2=\frac{4K}{m}\sin^2\frac{qa}{4},\qquad
+\omega_+^2=\frac{4K}{m}\cos^2\frac{qa}{4},\qquad -\frac{\pi}{a}\le q<\frac{\pi}{a}.
+\]
+此时实际最小平移周期为 $a/2$。相应单原子链的色散关系为
+\[
+\omega^2(k)=\frac{4K}{m}\sin^2\frac{ka}{4},\qquad -\frac{2\pi}{a}\le k<\frac{2\pi}{a}.
+\]
+将该区折回 \([-\pi/a,\pi/a)\)，\(k=q\) 给出声学支，另一个同余代表 \(k=q\pm2\pi/a\) 给出光学支，因为 \(\sin^2(ka/4)=\cos^2(qa/4)\)。位移也逐点一致：单原子平面波在两子格上的振幅满足
+\[
+\frac{V}{U}=\ee^{\ii ka/2}
+=\begin{cases}\ee^{\ii qa/2},&k=q,\\-\ee^{\ii qa/2},&k=q\pm2\pi/a.\end{cases}
+\]
+两种符号正是折叠后两个独立本征矢。区边界处两频率虽相等，本征矢仍独立；半开区间又避免重复计算边界。因此原单原子链的 \(2N\) 个模式与两支各 \(N\) 个模式一一对应。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维周期谐链含 $N$ 个质量为 $m>0$ 的原子，格距为 $a>0$、最近邻劲度为 $K>0$。以 $\xi_l=\sqrt m\,u_l$ 为质量加权坐标，给出它与简正坐标之间的变换矩阵，并把哈密顿量写成独立实简正坐标及其时间导数的平方和，注意整体平移零模。
+
+\begin{solution}
+哈密顿量为
+\[
+H=\frac{1}{2}\sum_l\left[m\dot u_l^{\,2}+K(u_{l+1}-u_l)^2\right]
+=\frac{1}{2}\sum_l\left[\dot\xi_l^{\,2}+\frac{K}{m}(\xi_{l+1}-\xi_l)^2\right].
+\]
+记 \(R_l=la\)，周期边界条件下取互不等价的 \(N\) 个波矢 $q=2\pi j/(Na)$，定义变换矩阵与简正坐标
+\[
+U_{lq}=\frac{1}{\sqrt N}\ee^{\ii qR_l},\qquad
+Q_q=\sum_l U_{lq}^*\xi_l,\qquad
+\xi_l=\sum_q U_{lq}Q_q.
+\]
+由允许波矢的正交性，$\sum_l\ee^{\ii(q-q')R_l}=N\delta_{q,q'}$，故 $U^\dagger U=I$。将变换代入动能项并利用正交性，得
+\[
+\sum_l\dot\xi_l^{\,2}=\sum_q|\dot Q_q|^2.
+\]
+对势能项，先写出
+\[
+\xi_{l+1}-\xi_l=\frac{1}{\sqrt N}\sum_q Q_q\ee^{\ii qR_l}(\ee^{\ii qa}-1).
+\]
+再利用同一正交关系，有
+\[
+\sum_l(\xi_{l+1}-\xi_l)^2
+=\sum_q|Q_q|^2|\ee^{\ii qa}-1|^2
+=4\sum_q\sin^2\frac{qa}{2}|Q_q|^2.
+\]
+因此
+\[
+\boxed{H=\frac{1}{2}\sum_q\left(|\dot Q_q|^2+\omega_q^2|Q_q|^2\right)},\qquad
+\omega_q^2=\frac{4K}{m}\sin^2\frac{qa}{2}.
+\]
+由于实位移满足 $Q_{-q}=Q_q^*$，对每对互异的 $q,-q$ 定义
+\[
+Q_q=(Q_{c,q}+\ii Q_{s,q})/\sqrt2,\qquad
+Q_{-q}=(Q_{c,q}-\ii Q_{s,q})/\sqrt2.
+\]
+它们在位移中的贡献为
+\[
+\xi_l^{(q,-q)}=\sqrt{\frac{2}{N}}\,[Q_{c,q}\cos(qR_l)-Q_{s,q}\sin(qR_l)],
+\]
+因而对应实正交变换矩阵的两列分别是 \(\sqrt{2/N}\cos(qR_l)\) 和 \(-\sqrt{2/N}\sin(qR_l)\)。这对模式对哈密顿量的贡献为
+\[
+H_{q,-q}=\frac{1}{2}\left(\dot Q_{c,q}^{\,2}+\dot Q_{s,q}^{\,2}
++\omega_q^2Q_{c,q}^{\,2}+\omega_q^2Q_{s,q}^{\,2}\right).
+\]
+$q=0$ 及偶数 $N$ 时的区边界自共轭模式各只取一个实坐标，独立实坐标总数仍为 $N$；其中 \(Q_0=N^{-1/2}\sum_l\xi_l=\sqrt{Nm}\,X_{\mathrm{cm}}\)，故零模项为 \(\tfrac{1}{2}\dot Q_0^2=\tfrac{1}{2}Nm\dot X_{\mathrm{cm}}^2\)，是整体自由平移的动能，没有谐振势能。
+\end{solution}
+\end{question}
+
+\begin{question}
+在周期谐晶体中，$u_{l\kappa\alpha}$ 表示原胞 $l$ 内第 $\kappa$ 个原子沿 $\alpha$ 方向的位移，质量为 $m_\kappa>0$。力常数定义为平衡点的势能二阶导数 $\Phi_{l\kappa\alpha,l\prime\kappa\prime\beta}=\partial^2U/(\partial u_{l\kappa\alpha}\partial u_{l\prime\kappa\prime\beta})$。其中 $\alpha,\beta\in\{x,y,z\}$ 为直角坐标分量，$\kappa$ 遍历每胞原子；\(\mathbf{R}_l\) 是第 \(l\) 个原胞的平移矢量。采用相位 $\ee^{\ii\mathbf{q}\cdot\mathbf{R}_l}$，证明质量加权动力学矩阵与力常数的 Fourier 变换关系。
+
+\begin{solution}
+谐近似下，原子位移满足力常数矩阵给出的运动方程
+\[
+m_\kappa\ddot u_{l\kappa\alpha}
+=-\sum_{l'\kappa'\beta}\Phi_{l\kappa\alpha,l'\kappa'\beta}
+ u_{l'\kappa'\beta}.
+\]
+取格波形式
+\[
+u_{l\kappa\alpha}=\frac{e_{\kappa\alpha}(\mathbf{q})}{\sqrt{m_\kappa}}
+\ee^{\ii(\mathbf{q}\cdot\mathbf{R}_l-\omega t)}.
+\]
+代入运动方程，约去公共相位并移项，得到
+\[
+\omega^2 e_{\kappa\alpha}(\mathbf{q})
+=\sum_{l'\kappa'\beta}
+\frac{\Phi_{l\kappa\alpha,l'\kappa'\beta}}{\sqrt{m_\kappa m_{\kappa'}}}
+\ee^{\ii\mathbf{q}\cdot(\mathbf{R}_{l'}-\mathbf{R}_l)}e_{\kappa'\beta}(\mathbf{q}).
+\]
+由晶格平移对称性，力常数只依赖两个原胞的相对位移；故可将参考原胞取为 $l=0$，并把对原胞指标的求和写成傅里叶变换。于是
+\[
+\omega^2e_{\kappa\alpha}(\mathbf{q})
+=\sum_{\kappa'\beta}D_{\kappa\alpha,\kappa'\beta}(\mathbf{q})
+ e_{\kappa'\beta}(\mathbf{q}),
+\]
+其中
+\[
+\boxed{D_{\kappa\alpha,\kappa'\beta}(\mathbf{q})
+=\frac{1}{\sqrt{m_\kappa m_{\kappa'}}}
+\sum_l\Phi_{0\kappa\alpha,l\kappa'\beta}
+\ee^{\ii\mathbf{q}\cdot(\mathbf{R}_l-\mathbf{R}_0)}}.
+\]
+
+\end{solution}
+\end{question}
+
+\begin{question}
+在零温、自旋简并为 $2$、质量为 \(m>0\) 的各向同性非相互作用电子模型中，$\varepsilon_{\mathbf{k}}=\hbar^2k^2/(2m)$、$k_{\mathrm{F}}>0$ 为费米波数。
+\begin{enumerate}
+\item 求三维粒子--空穴激发在给定波矢转移模长 $q$ 下的能量上下界（取 \(q>0\)，边界按可达激发的闭包理解），分别讨论 $q\le2k_{\mathrm{F}}$ 和 $q>2k_{\mathrm{F}}$，画出连续谱区域。
+\item 通过静态电子密度响应比较一维和三维在 $q=2k_{\mathrm{F}}$ 处的非解析性，并解释相应声子 Kohn 异常强弱的差别。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 动量转移为 $\hbar\mathbf{q}$ 的粒子--空穴激发满足
+\[
+\hbar\omega=\varepsilon_{\mathbf{k}+\mathbf{q}}-\varepsilon_{\mathbf{k}}
+=\frac{\hbar^2q^2}{2m}+\frac{\hbar^2}{m}\mathbf{k}\cdot\mathbf{q},
+\]
+并受泡利原理约束
+\[
+|\mathbf{k}|\le k_{\mathrm{F}},\qquad |\mathbf{k}+\mathbf{q}|\ge k_{\mathrm{F}}.
+\]
+固定 $q$ 后，能量差随 $\mathbf{k}\cdot\mathbf{q}$ 增大而增大。其最大值在 $\mathbf{k}$ 位于费米球表面且平行于 $\mathbf{q}$ 时取得，即
+\[
+\boxed{\hbar\omega_{\max}=\frac{\hbar^2}{2m}(q^2+2k_{\mathrm{F}}q)}.
+\]
+当 $q>2k_{\mathrm{F}}$ 时，初态费米球与平移后的末态费米球不相交，最小能量差在 $\mathbf{k}=-k_{\mathrm{F}}\hat{\mathbf{q}}$ 处取得，故
+\[
+\hbar\omega_{\min}=\frac{\hbar^2}{2m}(q^2-2k_{\mathrm{F}}q).
+\]
+当 $q\le2k_{\mathrm{F}}$ 时，两费米球相交，可以选择初末态都在费米面上，使能量差趋于零，故 $\omega_{\min}=0$。
+
+令 $x=q/(2k_{\mathrm{F}})$、$y=\hbar\omega/(4E_{\mathrm{F}})$，其中 $E_{\mathrm{F}}=\hbar^2k_{\mathrm{F}}^2/(2m)$，则色散区域的上下界为
+\[
+y_{\max}=x^2+x,\qquad
+y_{\min}=\begin{cases}0,&x\le1,\\x^2-x,&x\ge1.\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.45cm,y=0.56cm,>=Stealth,font=\FigureFont]
+  \path[fill=black!8]
+    (0,0)
+    plot[domain=0:2,samples=100,variable=\t] ({\t},{\t*\t+\t})
+    -- plot[domain=2:1,samples=80,variable=\t] ({\t},{\t*\t-\t})
+    -- cycle;
+  \draw[->] (0,0)--(2.42,0);
+  \draw[->] (0,0)--(0,6.65);
+  \node[above left=2pt] at (0,6.65) {$\hbar\omega/(4E_{\mathrm{F}})$};
+  \node[right=3pt] at (2.42,0) {$q/(2k_{\mathrm{F}})$};
+  \draw[thick,domain=0:2,samples=100,variable=\t] plot ({\t},{\t*\t+\t});
+  \draw[thick] (0,0)--(1,0);
+  \draw[thick,domain=1:2,samples=80,variable=\t] plot ({\t},{\t*\t-\t});
+  \draw[densely dashed,thin] (1,0)--(1,2.15);
+  \foreach \x/\lab in {1/1,2/2} {
+    \draw (\x,0.10)--(\x,-0.10) node[below=2pt] {\lab};
+  }
+  \node at (1.32,4.5) {$\omega_{\max}$};
+  \node at (2.0,3.35) {$\omega_{\min}$};\draw[CourseGray] (2.0,3.05)--(1.91,1.78);
+  \node[anchor=west] at (2.55,5.7) {Continuum};\draw[CourseGray] (2.48,5.45)--(1.67,3.9);
+\end{tikzpicture}
+\end{center}
+\item 以 \(\delta n(\mathbf{q})=\chi_0(q)\delta V(\mathbf{q})\) 定义对单粒子势能的响应，其中 \(n\) 为对应维数中单位长度或单位体积的粒子数。以 $d=1,3$ 表示空间维数，零温静态响应为
+\[
+\chi_0(q)=2\int\frac{\dd^dk}{(2\pi)^d}
+\frac{\Theta(k_{\mathrm{F}}-|\mathbf{k}|)-\Theta(k_{\mathrm{F}}-|\mathbf{k}+\mathbf{q}|)}{\varepsilon_{\mathbf{k}}-\varepsilon_{\mathbf{k}+\mathbf{q}}},
+\]
+其中 $\Theta$ 为阶跃函数，因子 $2$ 计入自旋；实轴分母按 Cauchy 主值（$\mathrm{PV}$）积分。对第二项令 \(\mathbf{k}+\mathbf{q}\mapsto\mathbf{k}\)，再用费米球关于原点的对称性合并两项。取 \(\mathbf{q}\) 为极轴，对 \(q>0\) 有
+\[
+\chi_0(q)=-\frac{8m}{\hbar^2}
+\mathop{\mathrm{PV}}\int_{|\mathbf{k}|<k_{\mathrm{F}}}\frac{\dd^dk}{(2\pi)^d}
+\frac{1}{q^2+2qk_\parallel}.
+\]
+一维的原函数为 \(\ln|q+2k|/(2q)\)，故
+\[
+\chi_{1D}(q)=-\frac{4m}{\pi\hbar^2}
+\mathop{\mathrm{PV}}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}}\frac{\dd k}{q^2+2qk}
+=-\frac{2m}{\pi\hbar^2q}\ln\left|\frac{q+2k_{\mathrm{F}}}{q-2k_{\mathrm{F}}}\right|.
+\]
+三维先积分方位角，再令 \(u=\cos\theta\)：
+\[
+\begin{aligned}
+\chi_{3D}(q)
+&=-\frac{2m}{\pi^2\hbar^2}\int_0^{k_{\mathrm{F}}}k^2\dd k\,
+\mathop{\mathrm{PV}}\int_{-1}^1\frac{\dd u}{q^2+2qku}\\
+&=-\frac{m}{\pi^2\hbar^2q}\int_0^{k_{\mathrm{F}}}k
+\ln\left|\frac{q+2k}{q-2k}\right|\dd k.
+\end{aligned}
+\]
+分部积分得到
+\[
+\chi_{3D}(q)=-\frac{mk_{\mathrm{F}}}{\pi^2\hbar^2}
+\left[\frac{1}{2}+\frac{1-x^2}{4x}\ln\left|\frac{1+x}{1-x}\right|\right],
+\qquad x=\frac{q}{2k_{\mathrm{F}}}.
+\]
+因此一维在 $q\to2k_{\mathrm{F}}$ 时响应本身对数发散；三维括号中的 $(1-x^2)\ln|1-x|$ 趋于零，响应有限，但其一阶导数含对数奇性。电子对离子位移的密度响应修正声子恢复力；在非零、平滑的电子--声子耦合下，一维的强嵌套响应造成更显著的软化，三维通常表现为较弱的斜率异常。有限温度、无序或非理想色散可使理想奇性变钝。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在长波极限讨论立方晶体的光学振动。对极性双原子模型，原胞体积为 $\Omega>0$、约化质量为 $\mu>0$、各向同性短程力常数为 $K>0$，有效电荷为 $\pm Z^*e$，$e>0$ 为元电荷，真空介电率为 $\epsilon_0$，高频相对介电常数为 $\epsilon_\infty>0$。
+\begin{enumerate}
+\item 从对称性和宏观电场恢复力说明 Si 的长波纵、横光学频率为何相等。
+\item 在其余参数固定时，证明极性晶体中 $|Z^*|$ 增大使 LO--TO 频率差增大。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 令 $u$ 为两子格的相对位移。横光学振动不产生沿传播方向的宏观纵向电场，故
+\[
+\mu\ddot u_{TO}=-Ku_{TO},\qquad \omega_{TO}^2=\frac{K}{\mu}.
+\]
+在 Si 的 \(\Gamma\) 点，相对位移的三个分量由立方转动互相联系。绕坐标轴的二重旋转迫使短程恢复力矩阵的非对角元为零，绕 \([111]\) 的三重旋转又使三个对角元相等，因而为 \(K I\)。有效电荷定义为子格位移所产生的极化导数；整体刚性平移一个电中性原胞不改变极化，故两个子格满足 \(Z_1^*+Z_2^*=0\)。Si 两子格等价，其各向同性有效电荷又有 \(Z_1^*=Z_2^*\)，两式合用得到各自为零。因此长波时没有非解析的纵向库仑恢复力，纵、横光学频率相同，即 $\omega_{LO}=\omega_{TO}$。
+
+\item 对于极性晶体，纵光学振动产生极化
+\[
+P=\frac{Z^*e}{\Omega}u.
+\]
+纵向条件 $\mathbf{q}\cdot\mathbf{D}=0$ 且 $\mathbf{D}=\epsilon_0\epsilon_\infty\mathbf{E}+\mathbf{P}$ 给出
+\[
+E_L=-\frac{P}{\epsilon_0\epsilon_\infty}
+=-\frac{Z^*e}{\epsilon_0\epsilon_\infty\Omega}u.
+\]
+有效电荷受到的附加力为 $Z^*eE_L$，故纵向运动方程为
+\[
+\mu\ddot u_{LO}=-\left(K+\frac{(Z^*e)^2}{\epsilon_0\epsilon_\infty\Omega}\right)u_{LO}.
+\]
+因此
+\[
+\boxed{\omega_{LO}^2-\omega_{TO}^2
+=\frac{(Z^*e)^2}{\epsilon_0\epsilon_\infty\mu\Omega}}.
+\]
+在其他参数固定时，$|Z^*|$ 越大，纵向附加回复力越强，$\omega_{LO}=\sqrt{\omega_{TO}^2+(Z^*e)^2/(\epsilon_0\epsilon_\infty\mu\Omega)}$ 越大，故 $\omega_{LO}-\omega_{TO}$ 也越大。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑无自由电荷、无自由电流、无耗散、非磁性且各向同性的离子晶体。只保留一个红外活性光学振子，原胞体积 \(\Omega>0\)、约化质量 \(\mu>0\)、非零有效电荷 \(Z^*e\)、横光学频率 \(\omega_{TO}>0\)，电子高频相对介电常数为 \(\epsilon_\infty>0\)，真空光速 \(c=1/\sqrt{\epsilon_0\mu_0}\)。
+\begin{enumerate}
+\item 从 Maxwell 方程和振子方程推导介电函数及横向声子--极化激元的两支色散。
+\item 写出纵光学模式的本征条件，说明它与横向传播电磁波及纵向库仑场的关系。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 取横向平面电磁波 $\mathbf{E},\mathbf{B}\propto\ee^{\ii(\mathbf{q}\cdot\mathbf{r}-\omega t)}$。麦克斯韦方程给出
+\[
+\mathbf{q}\times\mathbf{E}=\omega\mathbf{B},\qquad
+\mathbf{q}\times\mathbf{B}=-\frac{\omega}{c^2}\epsilon(\omega)\mathbf{E}.
+\]
+对第一式再取 $\mathbf{q}$ 的叉积，并利用 $\mathbf{q}\cdot\mathbf{E}=0$，得到
+\[
+- q^2\mathbf{E}=\omega\mathbf{q}\times\mathbf{B}
+=-\frac{\omega^2}{c^2}\epsilon(\omega)\mathbf{E},
+\]
+即
+\[
+c^2q^2=\omega^2\epsilon(\omega).
+\]
+振子方程及离子极化为
+\[
+\mu(\omega_{TO}^2-\omega^2)u=Z^*eE,\qquad
+P_{\mathrm{ion}}=\frac{Z^*e}{\Omega}u.
+\]
+由 $D=\epsilon_0\epsilon_\infty E+P_{\mathrm{ion}}$，得到
+\[
+\epsilon(\omega)=\epsilon_\infty+
+\frac{(Z^*e)^2}{\epsilon_0\mu\Omega(\omega_{TO}^2-\omega^2)}.
+\]
+定义介电函数正零点为 \(\omega_{LO}\)，由上式直接解得
+\[
+\omega_{LO}^2=\omega_{TO}^2+\frac{(Z^*e)^2}{\epsilon_0\epsilon_\infty\mu\Omega}>\omega_{TO}^2.
+\]
+于是介电函数写成
+\[
+\epsilon(\omega)=\epsilon_\infty
+\frac{\omega_{LO}^2-\omega^2}{\omega_{TO}^2-\omega^2}.
+\]
+代入波矢关系得
+\[
+\boxed{c^2q^2(\omega_{TO}^2-\omega^2)
+=\epsilon_\infty\omega^2(\omega_{LO}^2-\omega^2)}.
+\]
+令 $x=\omega^2$，整理为
+\[
+\epsilon_\infty x^2-(c^2q^2+\epsilon_\infty\omega_{LO}^2)x
++c^2q^2\omega_{TO}^2=0,
+\]
+故声子--极化激元的两支色散为
+\[
+\boxed{\omega_\pm^2(q)=\frac{\epsilon_\infty\omega_{LO}^2+c^2q^2
+\pm\sqrt{(\epsilon_\infty\omega_{LO}^2+c^2q^2)^2
+-4\epsilon_\infty c^2q^2\omega_{TO}^2}}{2\epsilon_\infty}}.
+\]
+\item 纵光学波满足 $\mathbf{E}\parallel\mathbf{q}$。由 $\mathbf{q}\cdot\mathbf{D}=0$ 可知非零纵向电场要求 $\epsilon(\omega)=0$，即 $\omega=\omega_{LO}$。此时 \(\mathbf{q}\times\mathbf{E}=0\) 给出 \(\mathbf{B}=0\)，而 \(\mathbf{D}=0\) 意味着电子背景与离子极化所产生的纵向电场相互自洽。它不属于横向传播波，其频率却包含纵向库仑恢复力。横向两支在 \(q\to0\) 时分别趋于 \(0\) 和 \(\omega_{LO}\)；
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取一个声子极化支，线性色散为 $\omega=v_s|\mathbf{q}|$，$v_s>0$。采用周期边界，并在大体系的连续波矢近似及线性色散适用频段内，分别求下列体系的总模式密度 $g_d(\omega)$：
+\begin{enumerate}
+\item 体积为 $V$ 的三维体系。
+\item 面积为 $A$ 的二维体系。
+\item 长度为 $L$ 的一维体系。
+\end{enumerate}
+
+\begin{solution}
+在边长为 $L_i$ 的周期性 $d$ 维盒中，允许波矢分量为 $q_i=2\pi n_i/L_i$，每个波矢态在 $q$ 空间占据体积 $(2\pi)^d/V_d$，其中 $V_d$ 为相应的 $d$ 维体积（$V_3=V$、$V_2=A$、$V_1=L$）。因此，波矢模长不超过 $q$ 的累计态数为
+\[
+N_d(q)=\frac{V_d}{(2\pi)^d}\frac{S_{d-1}}{d}q^d,
+\]
+其中 $S_{d-1}$ 是单位 $(d-1)$ 维球面的面积。对线性色散 $\omega=v_sq$，代入 $q=\omega/v_s$，模式密度为
+\[
+g_d(\omega)=\frac{\dd N_d}{\dd\omega}
+=\frac{V_dS_{d-1}}{(2\pi)^d v_s^d}\omega^{d-1}.
+\]
+分别代入对应的球面面积：
+\begin{enumerate}
+\item 三维 $S_2=4\pi$，故 $\boxed{g_3(\omega)=V\omega^2/(2\pi^2v_s^3)}$。
+\item 二维 $S_1=2\pi$，故 $\boxed{g_2(\omega)=A\omega/(2\pi v_s^2)}$。
+\item 一维 $S_0=2$，计入左右传播方向，故 $\boxed{g_1(\omega)=L/(\pi v_s)}$。
+\end{enumerate}
+
+\end{solution}
+\end{question}
+
+\Needspace{28\baselineskip}
+\begin{question}
+下图给出金刚石结构中硅原子的键伸缩--键角谐模型的振动模式密度及第一布里渊区。惯用立方胞边长为 $a=5.43\times10^{-10}\,\mathrm{m}$，每原子质量为 $M=4.6637\times10^{-26}\,\mathrm{kg}$，每原胞有两个原子。取每条最近邻键一次，谐势能定义为
+\[
+\begin{aligned}
+U={}&\frac{K_r}{2}\sum_{\langle ij\rangle}
+[\hat{\mathbf{n}}_{ij}\cdot(\mathbf{u}_j-\mathbf{u}_i)]^2\\
+&+\frac{K_b}{2}\sum_i\sum_{j<k\in\mathcal{N}_i}
+[\hat{\mathbf{n}}_{ik}\cdot(\mathbf{u}_j-\mathbf{u}_i)
++\hat{\mathbf{n}}_{ij}\cdot(\mathbf{u}_k-\mathbf{u}_i)]^2,
+\end{aligned}
+\]
+其中 $\mathbf{u}_i$ 为第 $i$ 个原子的位移，$\mathcal{N}_i$ 为其四个最近邻的集合，$\hat{\mathbf{n}}_{ij}$ 为由 $i$ 指向 $j$ 的平衡键单位矢量；模型参数为 $K_r=50\,\mathrm{N/m}$、$K_b=10\,\mathrm{N/m}$。令 $g_{\mathrm{cell}}(\omega)$ 为每原胞相对角频率的模式密度，图中纵轴 $g_{\mathrm{cell}}(\omega)\omega_0$ 为每原胞对无量纲频率 $\omega/\omega_0$ 的模式密度，$\omega_0=10^{13}\,\mathrm{s^{-1}}$，面积归一为 $6$；数值谱采用标准差为最高模频率 $2\%$ 的高斯展宽。此图对应所给简化谐模型。
+\begin{enumerate}
+\item 模式密度中的尖峰和非解析特征有什么物理意义？说明波矢积分与等频面积分之间的关系。
+\item 若该金刚石周期结构变为局域四面体成键的非晶硅，其振动谱相对于晶体有何变化？说明原因。
+\end{enumerate}
+\begin{center}
+\includegraphics[width=.98\linewidth]{figures/第4次作业-fig01.pdf}
+\end{center}
+
+\begin{solution}
+\begin{enumerate}
+\item 原胞体积为 $\Omega=a^3/4$。在连续近似下，每原胞模式密度为
+\[
+g_{\mathrm{cell}}(\omega)=\sum_s\frac{\Omega}{(2\pi)^3}\int_{\mathrm{BZ}}
+\dd^3q\,\delta\!\left(\omega-\omega_s(\mathbf{q})\right)
+=\sum_s\frac{\Omega}{(2\pi)^3}\int_{\omega_s=\omega}
+\frac{\dd S}{|\nabla_{\mathbf{q}}\omega_s|}.
+\]
+每原胞六支，故 $\int g_{\mathrm{cell}}(\omega)\dd\omega=6$。第二式由薄等频层得到：沿等频面法向移动距离 \(\dd q_\perp\) 时，\(\dd\omega=|\nabla_{\mathbf{q}}\omega_s|\dd q_\perp\)，所以 \(\dd^3q=\dd S\,\dd\omega/|\nabla_{\mathbf{q}}\omega_s|\)。群速度较小的平坦色散区域在窄频率范围内容纳较多模式，形成峰。驻点 $\nabla_{\mathbf{q}}\omega_s=0$ 还会产生 van Hove 非解析性；三维中模式密度本身不必发散，可能只有斜率或更高阶导数不连续。图中给定的数值展宽把尖锐特征平滑成有限峰。
+\item 非晶硅失去长程平移周期性，波矢不再是严格的好量子数，也没有晶体意义上的第一布里渊区。局域键长、键角和力常数呈分布，使晶体的窄峰通常展宽、平滑；局域四面体成键仍可保留，使低频集体振动和较高频局域伸缩振动的总体频率范围不至于全部消失。无序还可能引入局域振动及低频额外态，不能将非晶谱简单等同于对晶体曲线作固定宽度卷积。
+\end{enumerate}
+\end{solution}
+\end{question}

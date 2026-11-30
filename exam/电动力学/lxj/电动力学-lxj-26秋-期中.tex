@@ -1,0 +1,321 @@
+\heading{电动力学-lxj-26秋-期中}
+
+\begin{question}
+时空指标遍历 $0,1,2,3$，空间指标遍历 $1,2,3$，重复上下指标求和；$\partial_\mu=\partial/\partial x^\mu$，$\eta_{\mu\nu}$ 为时空度规，$\delta$ 为相应克罗内克符号。
+真空中的电场、磁感应强度、电荷密度和电流密度分别记为 $\mathbf{E},\mathbf{B},\rho,\mathbf{J}$。
+\begin{enumerate}
+  \item 写出麦克斯韦方程组的微分形式与积分形式，并由这些方程推导局域电荷守恒定律。积分曲面的法向与其边界曲线的正向按右手规则关联。
+  \item 无源空间中有一沿 $+z$ 方向传播的单色平面波，磁场为
+  \[
+    \mathbf{B}=B_0\cos(kz-\omega t)\hat{\mathbf{y}},\qquad \omega=ck.
+  \]
+  其中 $B_0$ 为磁场幅值，$k>0$ 为波数，$\omega$ 为角频率。求该波的电场 $\mathbf{E}$，不考虑叠加的恒定场。
+  \item 计算该平面波的能动量张量 $T^{\mu\nu}$。其分量满足
+  \begin{align*}
+    T^{00}&=\frac{1}{2}\left(\epsilon_0 E^2+\frac{B^2}{\mu_0}\right)=u,\\
+    T^{0i}=T^{i0}&=\frac{S_i}{c}=\frac{(\mathbf{E}\times\mathbf{B})_i}{\mu_0 c},\\
+    T^{ij}&=u\delta_{ij}-\epsilon_0E_iE_j-\frac{B_iB_j}{\mu_0},
+  \end{align*}
+  其中 $x^\mu=(ct,x,y,z)$，$\mathbf{S}$ 为能流密度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 微分形式为
+  \begin{align*}
+    \nabla\cdot\mathbf{E}&=\rho/\epsilon_0,& \nabla\cdot\mathbf{B}&=0,\\
+    \nabla\times\mathbf{E}&=-\partial_t\mathbf{B},&
+    \nabla\times\mathbf{B}&=\mu_0\mathbf{J}+\mu_0\epsilon_0\partial_t\mathbf{E}.
+  \end{align*}
+  对前两式用散度定理，对后两式用斯托克斯定理，得到固定体积 $V$ 和固定曲面 $S$ 上的积分形式
+  \begin{align*}
+    \oint_{\partial V}\mathbf{E}\cdot\dd\mathbf{S}
+    &=\frac{1}{\epsilon_0}\int_V\rho\dd V,\\
+    \oint_{\partial V}\mathbf{B}\cdot\dd\mathbf{S}&=0,\\
+    \oint_{\partial S}\mathbf{E}\cdot\dd\mathbf{l}
+    &=-\frac{\dd}{\dd t}\int_S\mathbf{B}\cdot\dd\mathbf{S},\\
+    \oint_{\partial S}\mathbf{B}\cdot\dd\mathbf{l}
+    &=\mu_0\int_S\mathbf{J}\cdot\dd\mathbf{S}
+      +\mu_0\epsilon_0\frac{\dd}{\dd t}\int_S\mathbf{E}\cdot\dd\mathbf{S}.
+  \end{align*}
+  对磁场旋度方程取散度，利用旋度的散度恒为零及电场散度方程，
+  \[
+    0=\mu_0\nabla\cdot\mathbf{J}
+      +\mu_0\epsilon_0\partial_t(\nabla\cdot\mathbf{E})
+      =\mu_0(\nabla\cdot\mathbf{J}+\partial_t\rho).
+  \]
+  因而
+  \[
+    \boxed{\partial_t\rho+\nabla\cdot\mathbf{J}=0.}
+  \]
+  \item 记 $\xi=kz-\omega t$，则平面波的场量仅依赖 $\xi$。由 $\nabla\cdot\mathbf{E}=kE_z'=0$，且不含恒定场，得 $E_z=0$。法拉第定律给出
+  \[
+    k\hat{\mathbf{z}}\times\mathbf{E}'(\xi)=\omega\mathbf{B}'(\xi).
+  \]
+  积分并去掉恒定场，得 $\hat{\mathbf{z}}\times\mathbf{E}=c\mathbf{B}$。再左乘 $-\hat{\mathbf{z}}\times$，得到
+  \[
+    \boxed{\mathbf{E}=cB_0\cos(kz-\omega t)\hat{\mathbf{x}}.}
+  \]
+  \item 令 $b=B_0\cos\xi$，则 $E_x=cb$、$B_y=b$，其余场分量为零。故
+  \begin{align*}
+    u&=\tfrac{1}{2}(\epsilon_0c^2b^2+b^2/\mu_0)=b^2/\mu_0,\\
+    S_z/c&=E_xB_y/(\mu_0c)=b^2/\mu_0,\\
+    T^{11}&=u-\epsilon_0c^2b^2=0,\quad T^{22}=u-b^2/\mu_0=0,\\
+    T^{33}&=u,
+  \end{align*}
+  其余空间非对角分量为零。因此
+  \[
+    \boxed{T^{\mu\nu}=\frac{B_0^2}{\mu_0}\cos^2\xi
+      \begin{pmatrix}1&0&0&1\\0&0&0&0\\0&0&0&0\\1&0&0&1\end{pmatrix}.}
+  \]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$V$ 为三维区域，$S=\partial V$ 分片光滑，$\phi,\psi$ 为足以进行分部积分的标量函数，$\partial_n$ 表示外法向导数；$\rho$ 为体电荷密度，$\delta^3$ 为三维单位积分狄拉克分布。
+记 $\langle\phi\rangle_S=A^{-1}\int_S\phi\dd S$，$A$ 为边界面积。
+\begin{enumerate}
+  \item 有界区域的诺伊曼格林函数 $G_N(\mathbf{r},\mathbf{r}')$ 满足
+  \[
+    \nabla'^2 G_N=-4\pi\delta^3(\mathbf{r}-\mathbf{r}'),\qquad
+    \left.\frac{\partial G_N}{\partial n'}\right|_S=-\frac{4\pi}{A},
+  \]
+  其中 $A$ 为边界面积。对满足 $\nabla^2\phi=-\rho/\epsilon_0$ 的电势，证明
+  \[
+    \phi(\mathbf{r})=\langle\phi\rangle_S+\frac{1}{4\pi\epsilon_0}\int_V\rho G_N\dd V'
+      +\frac{1}{4\pi}\int_SG_N\frac{\partial \phi}{\partial n'}\dd S'.
+  \]
+  \item 考虑无限平行平面 $z=0$、$z=d$，其中 $d>0$ 为板间距离，两平面上均有 $\partial_n\phi=0$。用镜像法求 $0<z<d$ 中的诺伊曼格林函数，并求一般局域电荷分布 $\rho(\mathbf{r})$ 对应的电势（允许任意加性常数，不叠加无源外场）。
+  \item 采用球坐标 $(r,\theta,\phi)$，$\theta$ 从 $+z$ 量起，方位角在本问势的轴对称解中不出现。上半空间的边界由半径为 $a>0$ 的接地导体半球面 $r=a,z\ge0$ 与平面部分 $z=0,\varpi>a$ 组成。区域 $z>0,r>a$ 无电荷，电势在无穷远趋于零。平面部分给定法向导数，满足 $\partial_z\phi=g/\varpi^3$，其中 $\varpi=\sqrt{x^2+y^2}$，$g>0$ 的量纲为 $\mathrm{V\,m^2}$；半球面满足 $\phi=0$。求 $z$ 轴上 $z>a$ 的电势。
+  \begin{center}
+  \begin{tikzpicture}[>=Stealth,line cap=round,line join=round,x=1cm,y=1cm,every node/.append style={font=\FigureFont}]
+    \fill[CourseGray!17] (0,0)--(1.23,0) arc(0:180:1.23)--cycle;
+    \draw[line width=.85pt] (-3.6,0)--(-1.23,0) arc(180:0:1.23)--(3.6,0);
+    \draw[->,line width=.55pt] (0,0)--(0,2.35) node[above] {$z$};
+    \draw[->,line width=.55pt] (0,0)--(.87,.87) node[midway,below right] {$a$};
+    \draw[->,line width=.55pt] (3.6,0)--(4.0,0) node[right] {$\varpi$};
+    \foreach \x in {-3.0,-2.2,2.2,3.0}{\draw[CourseBlue,->,line width=.7pt] (\x,.12)--(\x,.58);}
+    \node at (-2.55,.95) {$\partial_z\phi=g/\varpi^3$};
+    \node at (1.95,1.48) {$\phi=0$};
+    \draw[CourseGray,line width=.45pt] (1.55,1.35)--(.95,.78);
+    \node[fill=none] at (0,-.46) {$O$};
+  \end{tikzpicture}
+  \end{center}
+  \item 利用 (c) 的结果，求整个上半空间导体外部的电势。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 对 $\nabla\cdot(\phi\nabla G_N-G_N\nabla\phi)=\phi\nabla^2G_N-G_N\nabla^2\phi$ 积分并用散度定理，以 $\mathbf{r}'$ 为积分变量，得
+  \begin{align*}
+    -4\pi\phi(\mathbf{r})+\frac{1}{\epsilon_0}\int_V\rho G_N\dd V'
+    &=\int_S\left(\phi\frac{\partial G_N}{\partial n'}-G_N\frac{\partial \phi}{\partial n'}\right)\dd S'\\
+    &=-\frac{4\pi}{A}\int_S\phi\dd S'-\int_SG_N\frac{\partial \phi}{\partial n'}\dd S'.
+  \end{align*}
+  移项并除以 $-4\pi$，即得
+  \[
+    \boxed{\phi(\mathbf{r})=\langle\phi\rangle_S+\frac{1}{4\pi\epsilon_0}\int_V\rho G_N\dd V'
+      +\frac{1}{4\pi}\int_SG_N\frac{\partial \phi}{\partial n'}\dd S'.}
+  \]
+  给定法向导数时，电荷与边界数据须满足 $\int_S\partial_n\phi\dd S=-\epsilon_0^{-1}\int_V\rho\dd V$。
+
+  \item 写 $\mathbf{r}=(\mathbf{R},z)$、$\mathbf{r}'=(\mathbf{R}',z')$，$s=|\mathbf{R}-\mathbf{R}'|$。对 $z=0,d$ 反复作同号镜像，得到两列源点 $z'+2nd$、$-z'+2nd$（$n\in\mathbb{Z}$）。记
+  \[
+    f_n^{\pm}=\frac{1}{\sqrt{s^2+(z\pm z'-2nd)^2}}.
+  \]
+  当 $|n|\to\infty$ 时，$f_n^-+f_n^+=1/(|n|d)+O(n^{-2})$，故须减去与空间位置无关的发散常数。取格林函数为
+  \[
+    \boxed{G_N=f_0^-+f_0^++\sum_{n\ne0}\left(f_n^-+f_n^+-\frac{1}{|n|d}\right).}
+  \]
+  减常数后级数局部绝对收敛（源点除外），其导数级数也绝对收敛。源点位于区域内的仅有 $f_0^-$，故 $\nabla^2 G_N=-4\pi\delta^3(\mathbf{r}-\mathbf{r}')$。在 $z=0$ 时，$f_n^-$ 与 $f_{-n}^+$ 的 $z$ 导数相消；在 $z=d$ 时，$f_n^-$ 与 $f_{1-n}^+$ 的 $z$ 导数相消。因此两平面均满足 $\partial_zG_N=0$。电势为
+  \[
+    \boxed{\phi(\mathbf{r})=\phi_*+\frac{1}{4\pi\epsilon_0}
+      \int_0^d\dd z'\int_{\mathbb{R}^2}\rho(\mathbf{R}',z')G_N(\mathbf{r},\mathbf{r}')\dd^2R'.}
+  \]
+  若总电荷 $Q\ne0$，不能再令电势在横向无穷远趋于零。对半径 $R$ 的大圆柱积分泊松方程，因上下底面的法向导数为零，侧面平均径向导数满足 $2\pi Rd\,\overline{\partial_R\phi}=-Q/\epsilon_0$，故远处平均电势含 $-Q\ln(R/d)/(2\pi\epsilon_0d)$ 项。若 $Q=0$，局域源可取无穷远电势为零以固定 $\phi_*$。
+
+  \item 取调和函数 $\phi_d=gz/r^3$，它在平面 $z=0$ 上满足 $\partial_z\phi_d=g/\varpi^3$。令 $\phi=\phi_d+h$，则
+  \[
+    \nabla^2h=0,\qquad \partial_zh|_{z=0}=0,\qquad h(a,\theta)=-g\cos\theta/a^2.
+  \]
+  将 $h$ 关于 $z=0$ 偶延拓，问题化为完整球外的狄利克雷问题，球面边界值为 $h(a,\theta)=-g|\cos\theta|/a^2$。球外格林函数可写成
+  \[
+    G_D(\mathbf{r},\mathbf{r}')=\frac{1}{|\mathbf{r}-\mathbf{r}'|}
+      -\frac{a}{r'}\frac{1}{|\mathbf{r}-a^2\mathbf{r}'/r'^2|}.
+  \]
+  固定 $\hat{\mathbf{r}}'$，令 $b=\mathbf{r}\cdot\hat{\mathbf{r}}'$、$s=r'$，则第二项也可写为 $a(r^2s^2-2a^2bs+a^4)^{-1/2}$。记 $L=|\mathbf{r}-a\hat{\mathbf{r}}'|$，在 $s=a$ 处有
+  \begin{align*}
+    \left.\frac{\partial G_D}{\partial s}\right|_{s=a}
+    &=-\frac{a-b}{L^3}+\frac{a(ar^2-a^2b)}{a^3L^3}\\
+    &=\frac{r^2-a^2}{aL^3}.
+  \end{align*}
+  球外区域的边界外法向为 $-\hat{\mathbf{r}}'$，故 $\partial_{n'}G_D=-\partial_sG_D$。利用格林第二恒等式及 $G_D|_{s=a}=0$，
+  \begin{align*}
+    h(\mathbf{r})&=-\frac{1}{4\pi}\int_{r'=a}h(a,\theta')\partial_{n'}G_D\dd S'\\
+    &=-\frac{g(r^2-a^2)}{4\pi a}\int_{4\pi}
+      \frac{|\cos\theta'|}{|\mathbf{r}-a\hat{\mathbf{r}}'|^3}\dd\Omega'.
+  \end{align*}
+  在轴线上令 $A=z^2+a^2$、$B=2az$，$x=\cos\theta'$，得到
+  \[
+    h(z)=-\frac{g(z^2-a^2)}{2a}\int_0^1x\left[(A-Bx)^{-3/2}+(A+Bx)^{-3/2}\right]\dd x.
+  \]
+  通过换元 $u=A\pm Bx$，两个被积项均有原函数
+  \[
+    \int\frac{x\dd x}{(A\pm Bx)^{3/2}}
+    =\frac{2}{B^2}\left(\frac{A}{\sqrt{A\pm Bx}}+\sqrt{A\pm Bx}\right).
+  \]
+  因为 $z>a$，$\sqrt{A\pm B}=z\pm a$，所以
+  \begin{align*}
+    \int_0^1x\left[(A-Bx)^{-3/2}+(A+Bx)^{-3/2}\right]\dd x
+    &=\frac{2}{B^2}\left[\frac{A}{z-a}+\frac{A}{z+a}+2z-4\sqrt A\right]\\
+    &=\frac{2}{a^2z^2}\left(\frac{z^3}{z^2-a^2}-\sqrt{z^2+a^2}\right).
+  \end{align*}
+  加上 $\phi_d=g/z^2$，得
+  \[
+    \boxed{\phi(0,0,z)=g\left[\frac{1}{z^2}-\frac{z}{a^3}
+     +\frac{(z^2-a^2)\sqrt{z^2+a^2}}{a^3z^2}\right],\quad z>a.}
+  \]
+
+  \item 记 $P_l$ 为满足 $P_l(1)=1$ 的 $l$ 阶勒让德多项式，$l$ 遍历非负整数。轴对称且在无穷远消失的球外调和函数具有展开 $\sum_{l\ge0}A_l r^{-l-1}P_l(\cos\theta)$。由于 $P_l(1)=1$，轴线展开中 $z^{-l-1}$ 的系数即为 $A_l$。令 $t=a/z$，(c) 的结果给出
+  \begin{align*}
+    \frac{\phi(0,0,z)}{g}&=\frac{1}{z^2}+\frac{z}{a^3}\left[(1-t^2)\sqrt{1+t^2}-1\right]\\
+    &=\frac{1}{z^2}+\frac{z}{a^3}\sum_{j=1}^\infty
+      \left[\binom{1/2}{j}-\binom{1/2}{j-1}\right]t^{2j}\\
+    &=\frac{1}{z^2}-\frac{1}{2az}-\frac{5a}{8z^3}+\frac{3a^3}{16z^5}
+      -\frac{13a^5}{128z^7}+\cdots.
+  \end{align*}
+  对于 $r>a,\ 0\le\theta\le\pi/2$，将各项还原为球谐函数，得到
+  \[
+    \boxed{\begin{aligned}
+    \phi(r,\theta)&=\frac{g\cos\theta}{r^2}
+      +\frac{g}{a^2}\sum_{j=1}^\infty c_j\left(\frac{a}{r}\right)^{2j-1}P_{2j-2}(\cos\theta),\\
+    c_j&=\binom{1/2}{j}-\binom{1/2}{j-1}.
+    \end{aligned}}
+  \]
+  此处 $j$ 为正整数，广义二项式系数按 $\binom{1/2}{0}=1$、$\binom{1/2}{j}=\prod_{s=0}^{j-1}(1/2-s)/j!$ 定义。级数在 $r>a$ 收敛。偶数阶项构成 (c) 中的偶延拓修正 $h$，故不改变平面上的法向导数，球面值由该狄利克雷问题固定。导体内电势为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{20\baselineskip}
+\begin{question}
+在 $3\times3$ 的正方格点上摆放九个原子，最近邻间距为 $a>0$，九个位置为 $(ia,ja,0)$、$i,j=0,1,2$。每个原子可处于基态 $\ket{g}$ 或里德伯态 $\ket{n_r}$，基态能量取零，激发能为 $\Delta_0>0$；忽略改变原子内态的相干耦合。最近邻阻塞禁止相距 $a$ 的两个原子同时处于里德伯态；其余里德伯原子对之间的相互作用为
+\[
+  V(R)=-\frac{\hbar C_6}{R^6},\qquad C_6>0,
+\]
+其中 $[C_6]=\mathrm{m^6\,s^{-1}}$。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,line cap=round,x=.82cm,y=.82cm,every node/.append style={font=\FigureFont}]
+  \foreach \i in {0,1,2}{\draw[CourseGray!50,line width=.45pt] (\i,0)--(\i,2);\draw[CourseGray!50,line width=.45pt] (0,\i)--(2,\i);}
+  \foreach \x in {0,1,2}{\foreach \y in {0,1,2}{\fill (\x,\y) circle(2pt);}}
+  \draw[<->,line width=.55pt] (0,-.45)--(1,-.45) node[midway,below] {$a$};
+  \draw[CourseGray,line width=.4pt] (0,-.12)--(0,-.56) (1,-.12)--(1,-.56);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item 对各个可能的里德伯原子数，枚举使能量最低的构型。
+  \item 对不同的 $\Delta_0$ 分类讨论整个体系的基态。
+  \item 推广到具有开放边界的 $3\times m$ 阵列（$m$ 为正整数），仅保留次近邻（相距 $\sqrt2a$）相互作用。求有限 $m$ 时的基态及 $m\to\infty$ 时的行为。
+\end{enumerate}
+\begin{solution}
+对九个格点任选固定编号 $i=1,\ldots,9$，$R_{ij}$ 为第 $i,j$ 点之间的欧氏距离，$\mathbf{1}$ 为条件成立时取 $1$、否则取 $0$ 的指示函数。令 $n_i=0,1$ 分别表示基态和里德伯态，$n=\sum_i n_i$，$J_6=\hbar C_6/a^6$，$\delta=\Delta_0/J_6$。能量及阻塞条件为
+\[
+  E=J_6(n\delta-S),\quad S=\sum_{i<j}\frac{n_in_j}{(R_{ij}/a)^6},
+  \qquad n_in_j=0\quad(R_{ij}=a).
+\]
+\begin{enumerate}
+  \item 每行最多占据两个位置，只有两边位置同时占据才能达到两个；相邻行不能在同一列同时占据，故三行中最多有五个里德伯原子。用二进制行掩码 $u_j$ 表示第 $j$ 行的三个格点，则
+  \[
+    u_j\in\{0,1,2,4,5\},\qquad u_0\mathbin{\&}u_1=u_1\mathbin{\&}u_2=0,
+  \]
+  其中 $\&$ 表示按位与。设 $b_{jk}\in\{0,1\}$ 为 $u_j$ 的第 $k$ 位（$j,k=0,1,2$），则计算每种允许构型的 $S$ 时，只需按格点对的距离分类：
+  \[
+    S=\frac{N_2}{8}+\frac{N_4}{64}+\frac{N_5}{125}+\frac{N_8}{512},
+  \]
+  \[
+    N_D=\sum_{(j,k)<(l,h)}b_{jk}b_{lh}\,\mathbf{1}_{(j-l)^2+(k-h)^2=D}.
+  \]
+  用五种行掩码逐行取值，保留相邻两行按位与为零的组合，再按 $n$ 分组比较上式，得到下表。$N_{\mathrm{all}}$ 为允许构型数，$N_{\mathrm{min}}$ 为达到该 $S_{\max}$ 的构型数。
+  \begin{center}
+  \begin{tabular}{c|rrrrrr}
+    $n$&0&1&2&3&4&5\\\hline
+    $N_{\mathrm{all}}$&1&9&24&22&6&1\\
+    $(N_2,N_4,N_5,N_8)$&(0,0,0,0)&(0,0,0,0)&(1,0,0,0)&(2,1,0,0)&(4,2,0,0)&(4,4,0,2)\\
+    $S_{\max}$&0&0&$1/8$&$17/64$&$17/32$&$145/256$\\
+    $N_{\mathrm{min}}$&1&9&8&8&1&1
+  \end{tabular}
+  \end{center}
+  例如 $n=5$ 时，唯一构型为四角及中心，故 $S=4/8+4/64+2/512=145/256$；$n=4$ 的最优构型为四个边中点，$S=4/8+2/64=17/32$。$n=3$ 的最优构型含两个次近邻键与一个距离 $2a$ 的键，可取任意一个次近邻链的三个点（两端相距 $2a$）；$n=2$ 为任意次近邻对。$n=1$ 为任意单点，$n=0$ 为空态。各组代表构型如下（实心表示激发态）。
+  \begin{center}
+  \begin{tikzpicture}[x=.70cm,y=.70cm,line cap=round,every node/.append style={font=\FigureFont}]
+    \foreach \k in {0,...,5}{
+      \begin{scope}[shift={({4.7*mod(\k,3)},{-4.8*floor(\k/3)})}]
+        \foreach \x in {0,1,2}{\foreach \y in {0,1,2}{\draw[line width=.55pt,fill=white] (\x,\y) circle(2.05pt);}}
+        \node at (1,-.65) {$n=\k$};
+      \end{scope}}
+    \foreach \k/\x/\y in {1/1/1,2/0/0,2/1/1,3/0/0,3/2/0,3/1/1,4/1/0,4/0/1,4/2/1,4/1/2,5/0/0,5/2/0,5/1/1,5/0/2,5/2/2}{\fill ({4.7*mod(\k,3)+\x},{-4.8*floor(\k/3)+\y}) circle(2.05pt);}
+  \end{tikzpicture}
+  \end{center}
+
+  \item 各粒子数对应的最低能量为 $E_n/J_6=n\delta-S_n$，其中 $S_n=S_{\max}(n)$。对于 $n=1,2,3$，有 $S_n<nS_4/4$，从而
+  \[
+    E_n>\frac{n}{4} E_4+\left(1-\frac{n}{4}\right)E_0\ge\min(E_0,E_4).
+  \]
+  故只需比较
+  \[
+    E_0=0,\qquad E_4=J_6(4\delta-17/32),\qquad E_5=J_6(5\delta-145/256).
+  \]
+  解 $E_5=E_4$ 和 $E_4=E_0$，依次得到 $\delta_1=9/256$、$\delta_2=17/128$。由于 $0<\delta_1<\delta_2$，基态为
+  \[
+    \boxed{\begin{cases}
+      n=5,\ \text{四角与中心},&0<\delta<9/256,\\
+      n=4,\ \text{四边中点},&9/256<\delta<17/128,\\
+      n=0,\ \text{全基态},&\delta>17/128.
+    \end{cases}}
+  \]
+  在两个临界值处，相邻两类构型分别简并。
+  \pyfig[0.86\linewidth]{figures/电动力学-lxj-26秋-期中-fig04.pdf}{按全部允许构型直接枚举所得的粒子数分支与基态能量；横轴为 $\delta=\Delta_0/J_6$，纵轴为 $E/J_6$。}
+
+  \item 记每对次近邻的吸引能绝对值为 $\varepsilon=J_6/8$，并设 $d_0=\Delta_0/\varepsilon>0$。若激发数为 $n$、占据的次近邻键数为 $e$，则 $E/\varepsilon=d_0n-e$。
+
+  每列的允许非空占据只有三种单点与上下两点同时占据；中间点不能和同列其他点共存。因此每个非空列仅属于一个棋盘子晶格。两个相邻列之间的次近邻键只连接一列的中间点和另一列的上下点。将有次近邻键连接的连续列划成若干连通段，每段内中间点列与外侧点列交替出现。无键的孤立点对 $d_0>0$ 只会增大能量，故基态中没有孤立点。
+
+  \begin{center}
+  \begin{tikzpicture}[>=Stealth,x=.78cm,y=.78cm,line cap=round,every node/.append style={font=\FigureFont}]
+    \foreach \x in {0,...,5}{\foreach \y in {0,1,2}{\pgfmathtruncatemacro{\parity}{mod(\x+\y,2)}\ifnum\parity=0\fill (\x,\y) circle(2.3pt);\else\draw[fill=white,line width=.55pt] (\x,\y) circle(2.3pt);\fi}}
+    \foreach \x in {0,2,4}{\draw[CourseBlue,line width=.75pt,shorten >=3pt,shorten <=3pt] (\x,0)--({\x+1},1) (\x,2)--({\x+1},1);}
+    \foreach \x in {1,3}{\draw[CourseBlue,line width=.75pt,shorten >=3pt,shorten <=3pt] (\x,1)--({\x+1},0) (\x,1)--({\x+1},2);}
+    \draw[<->,line width=.55pt] (0,2.5)--(1,2.5) node[midway,above] {$a$};
+    \node[below] at (2.5,-.3) {Checkerboard ($m=6$)};
+  \end{tikzpicture}
+  \end{center}
+  对 $0<d_0<1$，先将每段单独考虑，暂时放宽段外的阻塞条件以求能量下界。若某外侧点列已有一个占据点，补上另一个点至少增加一条次近邻键，能量变化不超过 $\varepsilon(d_0-1)<0$。故孤立考察时各段的最低能量均由完整占据该子晶格达到。长度为 $L\ge2$ 的段有 $2(L-1)$ 条键；两种子晶格中取粒子数较少者，为 $\lfloor3L/2\rfloor$。其最低能量为
+  \[
+    E_L/\varepsilon=d_0\lfloor3L/2\rfloor-2(L-1).
+  \]
+  设有两个连通段，长度 $L_1,L_2$。利用 $\lfloor3(L_1+L_2)/2\rfloor-\lfloor3L_1/2\rfloor-\lfloor3L_2/2\rfloor\le1$，合并成一个段使能量至少降低 $\varepsilon(2-d_0)$。再将单段延伸至全部 $m$ 列，每增加一列至多增加两个粒子，却增加两条键，故能量严格下降。整条带的单一棋盘占据满足所有阻塞条件并达到上述下界，因此非空基态若存在，必为完整棋盘占据。
+
+  对 $1<d_0<2$，端部外侧点至多有一条键，删除该点能量降低 $\Delta_0-\varepsilon>0$；内部外侧点有两条键，补齐另一点能量降低 $2\varepsilon-\Delta_0>0$。因此每一非空连通段两端均为中间点列，内部外侧点列完整占据。设该段含 $\ell$ 个外侧点列，则其长度、占据数及键数分别为 $2\ell+1,3\ell+1,4\ell$，能量为
+  \[
+    E_\ell/\varepsilon=d_0+\ell(3d_0-4),\qquad \ell\ge1.
+  \]
+  若有多个段，将它们合并为含 $\sum\ell$ 个外侧点列的单段，所需列数不增加，能量却因减少端部中间点而下降。因此至多有一个非空段。若 $3d_0-4\ge0$，所有段能量为正；否则取 $\ell=\lfloor(m-1)/2\rfloor$ 才能使能量最低。若 $d_0\ge2$，由每个占据点的次近邻度数至多为四，$e\le2n$，从而 $E\ge0$；有限开放条带的非空连通段不可能使每个点度数均为四，故空态能量最低。
+
+  令 $m\ge2$，$L_*=\lfloor(m-1)/2\rfloor$。由以上讨论，完整占据、两端为中间点的最长段以及空态三个候选的能量分别为
+  \[
+    \boxed{\begin{aligned}
+    E_{\mathrm{full}}&=\Delta_0\lfloor3m/2\rfloor-2(m-1)\varepsilon,\\
+    E_{\mathrm{trim}}&=(3L_*+1)\Delta_0-4L_*\varepsilon,\\
+    E_{\min}&=\min(0,E_{\mathrm{full}},E_{\mathrm{trim}}).
+    \end{aligned}}
+  \]
+  当 $m$ 为奇数时，两个非空候选相同，选择粒子数较少的子晶格；当 $m$ 为偶数时，$E_{\mathrm{full}}-E_{\mathrm{trim}}=2(\Delta_0-\varepsilon)$。故低于 $\varepsilon$ 时完整占据有利，高于 $\varepsilon$ 时删除含两个外侧点的端列有利（均须再与空态比较）。在 $\Delta_0=\varepsilon$ 时，可任意保留或删除这些端部外侧点而不改变能量；候选与空态能量相等时，空态也为基态。$m=1$ 时无次近邻键，基态为空态。
+
+  在 $m\to\infty$ 时，非空候选的粒子数均为 $3m/2+O(1)$，键数为 $2m+O(1)$，因此每个格点的基态能量趋于
+  \[
+    \boxed{\lim_{m\to\infty}\frac{E_{\min}}{3m}
+     =\min\left(0,\frac{\Delta_0}{2}-\frac{2\varepsilon}{3}\right).}
+  \]
+  临界激发能为 $\Delta_c=4\varepsilon/3=\hbar C_6/(6a^6)$。在 $\Delta_0<\Delta_c$ 时，激发密度 $n/(3m)\to1/2$，形成棋盘格有序态；在 $\Delta_0>\Delta_c$ 时，密度为零。基态能量密度对 $\Delta_0$ 的一阶导数在临界点从 $1/2$ 跳至零，故为一级相变。两个棋盘子晶格在无限条带中具有相同的能量密度。 在 $\Delta_0=\Delta_c$ 时，任何有限开放条带的非空候选仍有正的边界能，故有限系统的基态为空态；无限系统中空态与棋盘态的体能量密度相同，可出现宏观相共存，临界点的体能量密度不唯一决定激发密度。
+\end{enumerate}
+\end{solution}
+\end{question}

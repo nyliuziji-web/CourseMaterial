@@ -1,0 +1,169 @@
+\heading{量子力学-tgs-模拟题2-期中}
+
+\begin{question}
+质量 $m>0$ 的粒子在半径 $R>0$ 的圆环上自由运动。角坐标 $\phi\in[0,2\pi)$，波函数及其一阶导数周期，$H=-E_R\partial_\phi^2$，$E_R=\hbar^2/(2mR^2)$。
+初态为任意归一化周期函数 $f(\phi)=\sum_{n\in\mathbb{Z}}c_n\ee^{\ii n\phi}/\sqrt{2\pi}$。
+\begin{enumerate}
+\item 求所有初态共同具有的最小完整复现时间 $T_{\mathrm{rev}}$，及半个复现时间后的波函数。
+\item 在 $T_{\mathrm{rev}}/3$ 时，将波函数写成 $f(\phi)$、$f(\phi-2\pi/3)$、$f(\phi-4\pi/3)$ 的线性组合，逐项求复系数。
+\item 若初态在圆环上一段宽度远小于 $2\pi/3$ 的弧内局域，求三份波包的相对概率；说明一般有重叠时为何不能直接把概率密度相加，并验证演化保持归一性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 各角动量态能量为 $E_Rn^2$，所以 $T_{\mathrm{rev}}=2\pi\hbar/E_R$。对 $n=0,1$ 的任意叠加，完整复现已要求 $E_R T/\hbar\in2\pi\mathbb{Z}$，故这是共同最小正时间。半周期有 $\ee^{-\ii\pi n^2}=(-1)^n$，从而 $\psi(\phi,T_{\mathrm{rev}}/2)=f(\phi-\pi)$。
+\item 三分之一周期的相位仅依赖 $n\bmod3$。令 $\zeta=\ee^{2\pi\ii/3}$，设系数为 $a_j$，要求
+$\sum_{j=0}^2a_j\zeta^{-nj}=\zeta^{-n^2}$。
+利用 $\sum_{r=0}^2\zeta^{r(j-k)}=3\delta_{jk}$ 反演，得
+\[
+ a_j=\frac{1}{3}\sum_{r=0}^2\zeta^{-r^2+rj},\qquad
+ a_0=-\frac{\ii}{\sqrt3},\quad a_1=a_2=\frac{\ee^{\ii\pi/6}}{\sqrt3}.
+\]
+因此 $\psi(\phi,T_{\mathrm{rev}}/3)=\sum_{j=0}^2a_j f(\phi-2\pi j/3)$。
+\item 若三份移位波包的支集互不交叠，每份范数为 $|a_j|^2=1/3$。有重叠时还须保留 $a_j^*a_k f_j^*f_k$ 干涉项，不能把三项当成经典混合。
+归一性可在 Fourier 基底直接确认：每个 $c_n$ 仅乘单位模相位，故 $\sum_n|c_n|^2=1$ 不变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维对称异质势阱中 $V(x)=0$（$|x|<a$）、$V(x)=V_0>0$（$|x|>a$），$a>0$。
+有效质量为 $m_i>0$（阱内）及 $m_o>0$（阱外），哈密顿量定义为
+$H=-\frac{\hbar^2}{2}\partial_x[m(x)^{-1}\partial_x]+V(x)$，界面无额外点势。
+\begin{enumerate}
+\item 从局部方程与边界型推出正确的界面条件和守恒概率流。
+\item 求偶、奇束缚态的量子化方程及归一化波函数，定义所用波数。
+\item 求束缚态总数及每个新能级出现的阈值；说明计数为何只由阱内质量决定，而具体能量依赖两种质量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 有限二次型要求波函数连续，否则导数含不可平方积分的奇异项。跨界面积分方程得 $m^{-1}\psi'$ 连续。于是
+$j=(\hbar/m)\Im(\psi^*\psi')$ 连续；这些条件使分部积分的边界型在每一界面相消，并使伴随域具有同样匹配条件。
+\item 动能二次型与势非负，束缚能满足 $0<E<V_0$。令
+$k=\sqrt{2m_iE}/\hbar$、$\kappa=\sqrt{2m_o(V_0-E)}/\hbar$。
+偶态阱内为 $A_e\cos kx$，阱外为 $A_e\cos(ka)\ee^{-\kappa(|x|-a)}$；奇态阱内为 $A_o\sin kx$，阱外为 $A_o\sgn(x)\sin(ka)\ee^{-\kappa(|x|-a)}$。
+匹配质量加权导数给
+\[
+ k\tan ka=\frac{m_i}{m_o}\kappa\quad\text{（偶）},\qquad
+ -k\cot ka=\frac{m_i}{m_o}\kappa\quad\text{（奇）}.
+\]
+取实正归一常数，则
+\[
+ A_e^{-2}=a+\frac{\sin2ka}{2k}+\frac{\cos^2ka}{\kappa},\qquad
+ A_o^{-2}=a-\frac{\sin2ka}{2k}+\frac{\sin^2ka}{\kappa}.
+\]
+\item 记 $u_0=a\sqrt{2m_iV_0}/\hbar>0$。基态总存在；随后各态的阈值依次为 $u_0=n\pi/2$，$n=1,2,\ldots$，须严格越过阈值才有可归一化态。
+理由是在每个允许的正切或负余切单调正分支，左端从零升至无穷，右端随 $E$ 从正数降至零，恰有一个交点。新分支进入时 $\kappa=0$，阱外为常数而不能归一化。因此
+\[
+ N=1+\#\{n\in\mathbb{N}:n<2u_0/\pi\}=\left\lceil\frac{2u_0}{\pi}\right\rceil.
+\]
+阈值的外部衰减率为零，故不含 $m_o$；离开阈值后匹配条件中的 $m_i\kappa/m_o$ 会改变每个能级。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的粒子初在角频率 $\omega>0$ 的一维谐振子第 $1$ 激发态。$t=0$ 后势能突然变为 $-m\Omega^2x^2/2$，其中 $\Omega>0$，并保持不变。
+\begin{enumerate}
+\item 求 $x(t),p(t)$ 的海森堡解以及位置、动量方差，检查不稳定增长与能量守恒是否矛盾。
+\item 构造含尺度参数 $b(t)>0$ 的精确波函数，给出 $b(t)$ 和相位，并求概率密度。
+\item 求返回初始第 $1$ 态的概率，给出长时间渐近衰减率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 方程为 $\dot x=p/m$、$\dot p=m\Omega^2x$，从而
+\[
+ x(t)=x(0)\cosh\Omega t+\frac{p(0)}{m\Omega}\sinh\Omega t,\quad
+ p(t)=m\Omega x(0)\sinh\Omega t+p(0)\cosh\Omega t.
+\]
+初态 $\langle x^2\rangle=3\hbar/(2m\omega)$、$\langle p^2\rangle=3m\hbar\omega/2$、对称协方差零，故
+\begin{align*}
+ \langle x^2(t)\rangle&=\frac{3\hbar}{2m\omega}\left(\cosh^2\Omega t+\frac{\omega^2}{\Omega^2}\sinh^2\Omega t\right),\\
+ \langle p^2(t)\rangle&=\frac{3m\hbar\omega}{2}\left(\cosh^2\Omega t+\frac{\Omega^2}{\omega^2}\sinh^2\Omega t\right).
+\end{align*}
+二者增长，但 $\langle p^2\rangle/(2m)-m\Omega^2\langle x^2\rangle/2=3\hbar(\omega-\Omega^2/\omega)/4$ 恒定；正动能与负势能的增长抵消。
+\item 令 $\ell=\sqrt{\hbar/(m\omega)}$，初始归一波函数为
+$\varphi_1(x)=\sqrt2\,x\exp[-x^2/(2\ell^2)]/(\pi^{1/4}\ell^{3/2})$。
+代入含时方程可逐项比较 $x^2$ 与常数项，得
+\[
+ \psi(x,t)=b^{-1/2}\exp\left[\frac{\ii m\dot b x^2}{2\hbar b}-\frac{3\ii\omega}{2}\int_0^t\frac{\dd s}{b(s)^2}\right]\varphi_1(x/b),
+ \quad \ddot b-\Omega^2b=\frac{\omega^2}{b^3}.
+\]
+满足 $b(0)=1,\dot b(0)=0$ 的解为
+$b^2=\cosh^2\Omega t+(\omega^2/\Omega^2)\sinh^2\Omega t$。
+其中 $\omega\int_0^t b(s)^{-2}\dd s=\arctan[(\omega/\Omega)\tanh\Omega t]$；概率密度为 $b^{-1}|\varphi_1(x/b)|^2$。
+\item 重叠积分的被积函数为 $x^2$ 乘复高斯，利用
+$\int_{-\infty}^{\infty}x^2\ee^{-Ax^2}\dd x=\sqrt\pi/(2A^{3/2})$（$\Re A>0$），得
+\[
+ P_1(t)=\left[1+\frac{(\omega^2+\Omega^2)^2}{4\omega^2\Omega^2}\sinh^2\Omega t\right]^{-3/2}.
+\]
+因此长时间按 $\ee^{-3\Omega t}$ 衰减。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+三个可区分自旋 $1/2$ 的粒子，$S_z=(\hbar/2)\sum_{i=1}^3\sigma_{iz}$，$H=\chi S_z^2/\hbar^2$，$\chi>0$ 为能量。
+$\sigma_z\ket{\uparrow}=\ket{\uparrow}$、$\sigma_z\ket{\downarrow}=-\ket{\downarrow}$，$\ket{+x}=(\ket{\uparrow}+\ket{\downarrow})/\sqrt2$；初态为 $\ket{+x}^{\otimes3}$。
+\begin{enumerate}
+\item 在全部 $8$ 个积态中给出时间演化系数，并求能量分布。
+\item 求任一单自旋的约化密度矩阵、纯度及总 $S_x$ 的期望，定义使用的无量纲时间。
+\item 在最早出现单自旋完全混合态的时刻，判断整个三自旋态是否为混合态，以及它是否能沿任一单自旋与其余两自旋的分割写成乘积态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $n$ 为积态中的向下自旋数，$n=0,1,2,3$，相应磁量为 $m_z=3/2-n$。
+每个积态的振幅为 $2^{-3/2}\exp[-\ii\tau(3/2-n)^2]$，其中 $\tau=\chi t/\hbar$。
+两个全平行积态的能量为 $9\chi/4$，总概率 $1/4$；其余六态能量为 $\chi/4$，总概率 $3/4$。
+\item 对第一个自旋求偏迹，两个对角元均为 $1/2$。其他两自旋磁量和为 $-1,0,1$，概率分别 $1/4,1/2,1/4$；上下振幅的相位差为该磁量和乘 $-2\tau$，所以
+\[
+ (\rho_1)_{\uparrow\downarrow}=\frac{1}{2}\left(\frac{1}{4}\ee^{-2\ii\tau}+\frac{1}{2}+\frac{1}{4}\ee^{2\ii\tau}\right)=\frac{1}{2}\cos^2\tau.
+\]
+故 $\rho_1=\tfrac{1}{2}\left(\begin{smallmatrix}1&\cos^2\tau\\\cos^2\tau&1\end{smallmatrix}\right)$，
+$\Tr\rho_1^2=(1+\cos^4\tau)/2$，且
+$\langle S_x\rangle=3\hbar\cos^2\tau/2$。
+\item 最早时刻为 $t=\pi\hbar/(2\chi)$，此时 $\rho_1=I_2/2$。
+整体仍为单一归一波函数，整体密度矩阵平方等于自身，纯度为一。若能沿 $1|23$ 分割写成乘积，单自旋偏迹必为秩一投影，与秩二的 $I_2/2$ 矛盾。
+由置换对称性，其他两种分割也不能写成乘积态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半无限离散链的正交位置基为 $\ket{n}$，$n=1,2,\ldots$。单粒子哈密顿量
+\[
+ H=-J\sum_{n=1}^{\infty}(\ket{n+1}\bra{n}+\ket{n}\bra{n+1})+V\ket{1}\bra{1},
+ \qquad J>0,\quad V\in\mathbb{R}
+\]
+中 $J,V$ 均为能量，格点间距 $a>0$。
+\begin{enumerate}
+\item 求扩展态能带与从链内射向端点的反射幅度，明确使用的无量纲波数。
+\item 求端点局域态的全部存在区间、能量和归一化波函数，包括带上方分支。
+\item 求局域长度及临界点附近的束缚能标度，讨论临界点本身是否存在归一化局域态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 体差分方程为 $E\psi_n=-J(\psi_{n+1}+\psi_{n-1})$（$n\ge2$）。取 $0<k<\pi$ 为无量纲晶格波数，得 $E=-2J\cos k$，物理波数为 $k/a$。
+令 $\psi_n=\ee^{-\ii k(n-1)}+r\ee^{\ii k(n-1)}$，第一项群速度指向端点。端点满足 $(E-V)\psi_1=-J\psi_2$，故
+\[
+ r=-\frac{V+J\ee^{\ii k}}{V+J\ee^{-\ii k}},\qquad |r|^2=1.
+\]
+反射概率为一，因为半无限链端点没有另一个传播通道。
+\item 设 $\psi_n=Az^{n-1}$、$|z|<1$，体方程与端点分别给
+$E=-J(z+z^{-1})$、$E=V-Jz$，所以 $z=-J/V$，
+\[
+ |V|>J,\qquad E=V+\frac{J^2}{V},\qquad
+ \psi_n=\sqrt{1-\frac{J^2}{V^2}}\left(-\frac{J}{V}\right)^{n-1}.
+\]
+归一性由几何级数直接得到。$V<-J$ 时在带下方、振幅同号；$V>J$ 时在带上方、振幅交替变号。
+\item 振幅按 $\exp[-(n-1)a/\xi]$ 衰减，故 $\xi=a/\log(|V|/J)$。
+令 $|V|=J(1+\epsilon)$、$\epsilon\downarrow0$，则
+$\xi\sim a/\epsilon$，离最近带边的能量距离为
+\[
+ |E|-2J=J\left(1+\epsilon+\frac{1}{1+\epsilon}-2\right)
+ =\frac{J\epsilon^2}{1+\epsilon}.
+\]
+临界点 $|V|=J$ 时 $|z|=1$，序列不在平方可和空间 $\ell^2(\mathbb{N})$，故没有归一化端点态。
+\end{enumerate}
+\end{solution}
+\end{question}

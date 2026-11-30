@@ -1,0 +1,217 @@
+\heading{计算物理学-cj-模拟题3-期末}
+
+\begin{question}
+同一体系在两个逆温度 $\beta_1<\beta_2$ 下分别具有构型 $X_1,X_2$，能量分别为 $E_1,E_2$。联合目标分布正比于 $\exp[-\beta_1E(X_1)-\beta_2E(X_2)]$。其中 $\beta_a=1/(\kB T_a)$，$T_a>0$ 为第 $a=1,2$ 个副本的温度。交换提议以相同概率交换与交换回来。
+\begin{enumerate}
+\item 推导副本交换接受率，检查其符号。
+\item 证明局部正则更新与交换交替进行仍保持联合目标分布。
+\item 解释低温构型如何借助交换越过势垒，以及交换成功率为何受能量分布重叠控制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 交换后权重除以交换前权重为
+$R=\ee^{(\beta_1-\beta_2)(E_1-E_2)}$，所以接受率为 $\min(1,R)$。
+典型情况下高温副本能量 $E_1$ 较高，两个括号一负一正，$R<1$，符合把高能构型送入低温副本受到抑制的要求。
+\item 两个温度各自的局部核保持各自正则密度，因此其乘积核保持联合密度。交换核按上述比率逐对满足详细平衡，也保持联合密度。
+若 $\pi P=\pi$、$\pi Q=\pi$，则 $\pi PQ=(\pi P)Q=\pi$，故按固定次序交替也保持目标；复合核未必整体可逆，但平稳性仍成立。
+\item 构型标签可沿温度梯度移动，在高温处更容易访问势垒另一侧，再返回低温。统计量必须按当前温度槽记录，不能按固定构型标签误记温度。
+交换对数比的绝对值随 $|\beta_2-\beta_1|\,|E_1-E_2|$ 增大。温度间隔过大、能量分布几乎不重叠时，典型交换受指数压低。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对无量纲变量 $x$ 最小化 $F(x)=\kappa x^2/2$，$\kappa>0$。随机梯度为 $\kappa x+\xi_n$，噪声独立、均值零、方差 $s_g^2$，迭代为 $x_{n+1}=x_n-\eta(\kappa x_n+\xi_n)$，$\eta>0$。
+\begin{enumerate}
+\item 求均值收敛与有限平稳方差的条件。
+\item 求平稳方差及目标函数的平均残余误差。
+\item 求平稳自相关并讨论把独立样本批量增大为 $B$ 时的效果。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $a=1-\eta\kappa$，则 $\E x_n=a^n\E x_0$。对一般初态均值收敛到零要求 $|a|<1$，即 $0<\eta\kappa<2$。
+同一条件使噪声卷积的方差级数 $\eta^2s_g^2\sum_{j\ge0}a^{2j}$ 收敛；当噪声方差非零时，端点不具有有限吸引平稳方差。
+\item 方差满足 $S=a^2S+\eta^2s_g^2$，故
+$S=\eta s_g^2/[\kappa(2-\eta\kappa)]$。
+平稳均值为零，因此 $\E F=\kappa S/2=\eta s_g^2/[2(2-\eta\kappa)]$。
+\item 当 $s_g^2>0$ 且满足上述稳定条件时，反复条件化给 $\rho_k=a^k$。若 $s_g^2=0$，吸引平稳态为 $x=0$ 的点质量，方差为零，归一化相关系数因分母为零而无定义。若每步平均 $B$ 个独立且同方差的梯度噪声，噪声方差变为 $s_g^2/B$，所以 $S$ 与平均残余误差均缩小 $B$ 倍，但每步评价成本增大 $B$ 倍。
+保持步长时相关系数不变；若批内样本相关，方差缩减不能直接按 $1/B$ 计算。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维库仑哈密顿量为 $H=-\hbar^2\nabla^2/(2m)-C/r$，$m,C>0$，$r=|\mathbf{r}|$。取试探态 $\psi_\alpha(r)=\sqrt{\alpha^3/\pi}\ee^{-\alpha r}$，$\alpha>0$。
+\begin{enumerate}
+\item 验证归一化并求局域能量 $E_L=(H\psi_\alpha)/\psi_\alpha$。
+\item 在 $|\psi_\alpha|^2$ 分布下求能量均值、方差及最优参数。
+\item 构造无需拒绝的半径和方向采样，说明 Jacobian。
+\item 解释零方差条件与能量极小值之间的关系，以及数值实现仍应检查什么。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 球坐标测度为 $\dd^3r=r^2\sin\theta\dd r\dd\theta\dd\varphi$。径向归一化积分为
+$4\alpha^3\int_0^\infty r^2\ee^{-2\alpha r}\dd r=4\alpha^3[2/(2\alpha)^3]=1$。
+径向 Laplacian 给 $\nabla^2\ee^{-\alpha r}=(\alpha^2-2\alpha/r)\ee^{-\alpha r}$（$r>0$），故
+\[
+ E_L=-\frac{\hbar^2\alpha^2}{2m}+\frac{\hbar^2\alpha/m-C}{r}.
+\]
+\item 同一径向积分给 $\langle r^{-1}\rangle=\alpha$、$\langle r^{-2}\rangle=2\alpha^2$。
+所以
+\[
+ E(\alpha)=\frac{\hbar^2\alpha^2}{2m}-C\alpha,\qquad
+ \Var E_L=\alpha^2\left(\frac{\hbar^2\alpha}{m}-C\right)^2.
+\]
+能量的二阶导数为 $\hbar^2/m>0$，极小值在 $\alpha_*=mC/\hbar^2$，此时 $E_*=-mC^2/(2\hbar^2)$ 且方差为零。
+\item 径向密度为 $4\alpha^3r^2\ee^{-2\alpha r}$，是三个速率 $2\alpha$ 的独立指数变量之和的密度。用独立均匀随机数 $U_1,U_2,U_3\in(0,1)$，可取
+$r=-[\ln U_1+\ln U_2+\ln U_3]/(2\alpha)$。
+再取独立均匀随机数 $U_4,U_5\in(0,1)$，令 $\cos\theta=2U_4-1$、$\varphi=2\pi U_5$；均匀的是立体角 $\sin\theta\dd\theta\dd\varphi$，不是极角本身。使用对数之和可避免小随机数乘积下溢。
+\item 当系数 $\hbar^2\alpha/m-C$ 为零时，局域能量处处为同一常数，因而试探态满足本征方程，随机采样不再引入能量涨落。
+一般试探族中的能量极小点不必恰为本征态，也不一定零方差；本题恰含精确无节点本征函数。
+数值核验包括半径矩、方向各向同性、离开最优点时的方差，以及本征方程残量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个质量 $m_1,m_2>0$ 的一维粒子由弹簧连接，势能为 $\kappa(q_1-q_2)^2/2$，$\kappa>0$ 为弹簧常数，没有固定墙。质量矩阵为 $M=\diag(m_1,m_2)$，刚度矩阵为 $K=\kappa\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$。
+\begin{enumerate}
+\item 求广义本征值 $K\mathbf{v}=\omega^2M\mathbf{v}$ 及质量归一化本征向量。
+\item 推导化为实对称普通本征问题的变换，说明不能只对 $M^{-1}K$ 使用普通欧氏正交性。
+\item 对质量归一化近似本征向量给出频率平方的残差误差界。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 平移向量 $(1,1)^{\mathsf T}$ 给 $\omega_0^2=0$。另一特征值可由行列式求得 $\omega_1^2=\kappa(1/m_1+1/m_2)$。
+令 $m_T=m_1+m_2$，质量归一化的向量为
+\[
+ \mathbf{v}_0=\frac{(1,1)^{\mathsf T}}{\sqrt{m_T}},\qquad
+ \mathbf{v}_1=\frac{(m_2,-m_1)^{\mathsf T}}{\sqrt{m_1m_2m_T}},
+ \quad\mathbf{v}_i^{\mathsf T}M\mathbf{v}_j=\delta_{ij}.
+\]
+零模对应自由质心运动。
+\item 令 $\mathbf{z}=M^{1/2}\mathbf{v}$，则
+$D\mathbf{z}=\omega^2\mathbf{z}$，其中 $D=M^{-1/2}KM^{-1/2}=D^{\mathsf T}$。
+因此 $\mathbf{z}$ 可按欧氏内积正交归一，而原位移向量按 $M$ 内积正交。$M^{-1}K$ 一般不对称，直接强制其右本征向量欧氏正交会改变物理模态。
+\item 设 $\widetilde{\mathbf{v}}^{\mathsf T}M\widetilde{\mathbf{v}}=1$，残差为 $\mathbf{r}=K\widetilde{\mathbf{v}}-\widetilde\omega^2M\widetilde{\mathbf{v}}$。
+质量加权残差是 $M^{-1/2}\mathbf{r}=D\widetilde{\mathbf{z}}-\widetilde\omega^2\widetilde{\mathbf{z}}$。
+在 $D$ 的单位本征基展开，范数平方为 $\sum_j|c_j|^2(\omega_j^2-\widetilde\omega^2)^2$，且 $\sum_j|c_j|^2=1$。所以
+$\min_j|\omega_j^2-\widetilde\omega^2|\le\|M^{-1/2}\mathbf{r}\|_2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{32\baselineskip}\fi
+\begin{question}
+一维保守相互作用用 $U(r)=ar^2+br^4$ 拟合，$r$ 为长度，$a,b$ 的单位分别为能量除以长度平方、能量除以长度四次方。数据包含能量 $E_i$ 与力 $F_i$，测量误差独立 Gaussian，标准差分别为 $\sigma_{E,i},\sigma_{F,i}>0$，且力规定为 $-\dd U/\dd r$。
+\begin{enumerate}
+\item 构造量纲一致的联合最小二乘设计矩阵。
+\item 只有一个非零距离 $r_0$ 的一对无误差能量、力时，求 $a,b$ 并判断可辨识性。
+\item 在多点含噪情形推导系数估计及其协方差。
+\item 说明如何加入不依赖单位选择的正则化，并检验能量与力的一致性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 每个能量数据行是 $(r_i^2,r_i^4)/\sigma_{E,i}$，右端为 $E_i/\sigma_{E,i}$；每个力行是 $(-2r_i,-4r_i^3)/\sigma_{F,i}$，右端为 $F_i/\sigma_{F,i}$。
+将各行组成矩阵 $A$、右端 $\mathbf{y}$，目标为 $\|A(a,b)^{\mathsf T}-\mathbf{y}\|^2$，每一残差都无量纲。
+\item 定义 $X=ar_0^2$、$Y=br_0^4$，则 $E_0=X+Y$、$r_0F_0=-2X-4Y$。
+解得
+\[
+ a=\frac{2E_0+r_0F_0/2}{r_0^2},\qquad
+ b=\frac{-E_0-r_0F_0/2}{r_0^4}.
+\]
+原两行矩阵的行列式为 $-2r_0^5\ne0$，所以一对能量和力足以确定两个系数；只有一个能量值则不够。
+\item 若 $A$ 满列秩，正规方程给 $\widehat{\boldsymbol{\theta}}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf{y}$，$\boldsymbol{\theta}=(a,b)^{\mathsf T}$。
+因数据已除以各自已知标准差，噪声协方差为单位阵，因此
+$\Cov\widehat{\boldsymbol{\theta}}=(A^{\mathsf T}A)^{-1}$。
+可用 QR 或 SVD 直接求解最小二乘问题。若 $A$ 秩不足，其零空间给出不可辨识的参数方向，上式中的逆矩阵不存在。
+\item 选定长度 $r_*$ 与能量 $E_*$，定义无量纲系数 $\widetilde a=ar_*^2/E_*$、$\widetilde b=br_*^4/E_*$，再惩罚 $\lambda(\widetilde a^2+\widetilde b^2)$。
+由同一拟合势解析微分生成力，可确保模型保守；再用中心差分独立检查负导数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+有限能级体系具有能量 $E_j$、简并度 $g_j\in\mathbb{N}$，$j=1,\ldots,n$。$n\ge1$ 为能级数，温度为 $T>0$，逆温度 $\beta=1/(\kB T)$，能量不显含温度。要求稳定地计算配分函数、自由能、内能与热容。
+\begin{enumerate}
+\item 构造避免指数上溢或整体下溢的对数求和流程。
+\item 推导内能和热容的概率公式，检查量纲。
+\item 讨论整体能量平移和低温简并基态对自由能与熵的影响。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $a_j=\ln g_j-\beta E_j$，$a_* =\max_ja_j$，则
+$\ln Z=a_*+\ln\sum_j\ee^{a_j-a_*}$。
+所有指数不大于一，至少一项等于一。能级概率为 $p_j=\ee^{a_j-a_*}/\sum_k\ee^{a_k-a_*}$，自由能为 $F=-\kB T\ln Z$。
+\item 对 $\ln Z$ 求 $\beta$ 导数，得 $U=\sum_jp_jE_j$，再求导给 $\partial_\beta U=-\sum_jp_j(E_j-U)^2$。
+因此 $C=\sum_jp_j(E_j-U)^2/(\kB T^2)\ge0$，单位为能量每 kelvin。数值上直接对中心化能量求平方，可减少 $\langle E^2\rangle-U^2$ 的相消。
+\item 若所有 $E_j$ 加常数 $E_c$，则 $Z$ 乘 $\ee^{-\beta E_c}$，$F,U$ 都加 $E_c$，概率、热容和熵 $S=(U-F)/T$ 不变。
+若最低能量为 $E_0$、总简并度为 $g_0$ 且与其余能级有正间隙，则低温 $Z\sim g_0\ee^{-\beta E_0}$，$F\sim E_0-\kB T\ln g_0$、$S\to \kB\ln g_0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+长度为 $L$ 的周期环只保留 $N=3$ 个等距点 $x_j=jL/3$，$j=0,1,2$。离散态内积取欧氏内积，位置矩阵为 $X=\diag(0,L/3,2L/3)$。Fourier 模波数为 $0,2\pi/L,-2\pi/L$，动量本征值为对应波数乘约化普朗克常数 $\hbar$，动量矩阵由这些本征值酉变换回位置基得到。粒子质量为 $m>0$，$I=I_3$ 为单位矩阵。
+\begin{enumerate}
+\item 写出单位化 Fourier 基和动量矩阵 $P$，验证 Hermitian 性。
+\item 计算对易子 $[X,P]$ 的对角元，并用迹证明任何有限维矩阵都不能严格满足 $[X,P]=\ii\hbar I$。
+\item 对离散动量本征态计算对易子期望，解释这与连续实直线上的正则对易关系不矛盾。
+\item 对自由 Hamiltonian $H=P^2/(2m)$ 说明哪些守恒量能在此谱截断中精确保持，哪些物理量仍需增大网格和盒长检查。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \begin{minipage}[t]{\linewidth}
+第 $k$ 个 Fourier 向量分量为 $f_k(j)=3^{-1/2}\ee^{2\pi\ii kj/3}$，$k=0,1,-1$。有限几何级数给 $\mathbf{f}_k^\dagger\mathbf{f}_l=\delta_{kl}$。
+令 $c=2\pi\hbar/(\sqrt3L)$，由 $P_{jl}=\sum_k(2\pi\hbar k/L)f_k(j)f_k(l)^*$ 得
+\[
+ P=\ii c\begin{pmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{pmatrix}.
+\]
+实反对称矩阵乘 $\ii$ 为 Hermitian，所以动量期望为实数。
+\end{minipage}
+\item 对角位置矩阵给 $[X,P]_{jl}=(x_j-x_l)P_{jl}$，所有对角元为零，迹为零。
+更一般地，有限矩阵满足 $\Tr(XP)=\Tr(PX)$，故任意对易子的迹为零；而 $\Tr(\ii\hbar I_N)=\ii\hbar N\ne0$。因此不能把连续算符恒等式不加条件地强加到有限矩阵上。
+\item 若 $P\mathbf{f}_k=p_k\mathbf{f}_k$，则
+$\mathbf{f}_k^\dagger XP\mathbf{f}_k-\mathbf{f}_k^\dagger PX\mathbf{f}_k=p_k\langle X\rangle-p_k\langle X\rangle=0$。
+环上的坐标代表 $x$ 在接缝处不连续，乘以它不保持周期动量算符的定义域。连续实线关系作用于适当的共同定义域，不能套在周期平面波和这个锯齿坐标上；有限谱截断也改变了算符乘积。
+\item 精确时间推进 $\ee^{-\ii P^2t/(2m\hbar)}$ 与 $P$ 及 $H$ 对易且酉，因此范数、动量期望和能量都保持。它只精确求解保留的三个模态。
+局域波包需要更宽波数带，且在有限环中会绕回。应提高 $N$ 检查高频截断，增大 $L$ 检查周期绕回。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+求高频振荡积分 $I(\Omega)=\int_0^1f(x)\ee^{\ii\Omega x}\dd x$，其中 $x,\Omega$ 无量纲、$f\in C^2[0,1]$ 为实函数。使用端点线性插值 $p(x)=f(0)+[f(1)-f(0)]x$ 精确积分振荡因子。
+\begin{enumerate}
+\item 计算 $A(\Omega)=\int_0^1\ee^{\ii\Omega x}\dd x$ 与 $B(\Omega)=\int_0^1x\ee^{\ii\Omega x}\dd x$，写出近似。
+\item 给出 $\Omega\to0$ 时避免相消的级数，并恢复梯形公式。
+\item 设 $|\dd^2f/\dd x^2|\le M_2$，推导同时适用于低频和高频的误差界。
+\item 构造均匀网格梯形求积被振荡混叠完全误导的例子。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 当 $\Omega\ne0$ 时，直接积分和分部积分分别给
+\[
+ A=\frac{\ee^{\ii\Omega}-1}{\ii\Omega},\qquad
+ B=\frac{\ee^{\ii\Omega}}{\ii\Omega}+\frac{\ee^{\ii\Omega}-1}{\Omega^2}.
+\]
+因此 $I_{\mathrm{lin}}=f(0)A+[f(1)-f(0)]B$。
+\item 先展开指数再逐项积分，得到收敛级数
+\[
+ A=\sum_{n=0}^\infty\frac{(\ii\Omega)^n}{n!(n+1)},\qquad
+ B=\sum_{n=0}^\infty\frac{(\ii\Omega)^n}{n!(n+2)}.
+\]
+故 $A(0)=1,B(0)=1/2$，近似退化为 $[f(0)+f(1)]/2$。小 $|\Omega|$ 时用上述级数；$A$ 也可用稳定的指数差函数计算分子。仅把 $B$ 的指数差替换为稳定函数，仍未消除两个 $O(1/\Omega)$ 项的相消，因此其小频率分支仍用级数。
+\item 记 $g=f-p$，则 $g(0)=g(1)=0$，线性插值余项给 $|g(x)|\le M_2x(1-x)/2$，所以 $|I-I_{\mathrm{lin}}|\le M_2/12$。
+又因 $\dd g/\dd x$ 的端点值满足绝对值不超过 $M_2/2$，两次分部积分给
+\[
+ |I-I_{\mathrm{lin}}|\le\frac{|g'(0)|+|g'(1)|+\int_0^1|g''(x)|\dd x}{\Omega^2}
+ \le\frac{2M_2}{\Omega^2}.
+\]
+端点导数界可由 $g'(0)=-\int_0^1(1-t)g''(t)\dd t$ 及对应右端式得到。最终取两界较小者；高频界要求 $\Omega\ne0$。
+\item 取 $f=1$、$\Omega=2\pi N$，其中 $N$ 为正整数，网格 $x_j=j/N$。所有样本振荡因子都等于一，复化梯形公式给出 $1$；但精确积分为 $A(2\pi N)=0$。
+解析积分振荡因子后，常数幅度下的结果精确。
+\end{enumerate}
+\end{solution}
+\end{question}
+

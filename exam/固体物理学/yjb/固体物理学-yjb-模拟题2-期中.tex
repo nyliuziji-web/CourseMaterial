@@ -1,0 +1,236 @@
+\heading{固体物理学-yjb-模拟题2-期中}
+
+\begin{question}
+一维模型中每一周期 $a>0$ 有三张相同散射面，分别位于 $z=0,a/3,2a/3$，每张散射面在给定散射波矢 $Q$（动量转移为 $\hbar Q$） 下的振幅为 $f\ne0$。设整个样品有正整数 $N$ 个周期。
+\begin{enumerate}
+\item 求一个周期的结构因子以及整数级 Bragg 反射 $Q_m=2\pi m/a$ 的选择规则。
+\item 对 $m$ 不被 $3$ 整除，解释为何局部散射面并未消失而总振幅却为零。
+\item 若每个周期的第三张散射面的振幅均改为 $f+\delta f$，求原消光峰在最低非零阶的强度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单周期结构因子为
+\[
+\boxed{S(Q)=f[1+\ee^{\ii Qa/3}+\ee^{2\ii Qa/3}]}.
+\]
+在 $Q_m=2\pi m/a$，令 $z=\ee^{2\pi\ii m/3}$，有 $z^3=1$。若 $3\mid m$，$z=1$；否则 $z\ne1$ 且 $1+z+z^2=(1-z^3)/(1-z)=0$。故
+\[
+\boxed{S(Q_m)=\begin{cases}3f,&3\mid m,\\0,&3\nmid m.\end{cases}}
+\]
+$N$ 个周期同相叠加，允许峰强为 $9N^2|f|^2$，其余整数级峰消光。
+
+\item 对非三倍数级次，三张面仍各自具有非零散射振幅，只是三个相位为相隔 $2\pi/3$ 的单位根。例如
+\[
+1+\left(-\frac{1}{2}+\frac{\sqrt3}{2}\ii\right)
++\left(-\frac{1}{2}-\frac{\sqrt3}{2}\ii\right)=0.
+\]
+这是一组等幅相干散射的相消；对强度直接相加会漏掉干涉项，不能给出消光。
+
+\item 若每个周期的第三面均改为 $f+\delta f$，在原消光点
+\[
+S'_m=\delta f\ee^{4\pi\ii m/3},\qquad F_m=NS'_m.
+\]
+因此
+\[
+\boxed{I_m=N^2|\delta f|^2\quad(3\nmid m)}.
+\]
+原振幅为零，强度展开中的线性交叉项也为零，最低非零阶为二阶；对于题设严格线性改变振幅的模型，此二次式本身就是该反射处的精确结果。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个反号离子的距离为 $r$，将有效成对相互作用写成 $U(r)=-C/r+B/r^n$，其中 $C,B>0$、$n>1$；$C,B$ 的单位分别为 $\mathrm{J\,m}$、$\mathrm{J\,m^n}$。前两问中 $C,B,n$ 固定；不讨论长程多离子求和。
+\begin{enumerate}
+\item 求平衡间距和结合能。
+\item 在平衡点求力常数并给出小振动的稳定性判据。
+\item 讨论 $n\downarrow1$ 为什么不能再由此公式保证有限间距的稳定束缚。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+\[
+U'(r)=\frac{C}{r^2}-\frac{nB}{r^{n+1}},
+\qquad\boxed{r_0=(nB/C)^{1/(n-1)}}.
+\]
+$n>1$ 时这是唯一有限正驻点。由 $B/r_0^n=C/(nr_0)$，
+\[
+\boxed{U(r_0)=-\frac{C}{r_0}\left(1-\frac{1}{n}\right)<0}.
+\]
+以拆散到无穷远的正能量定义结合能，则为 $-U(r_0)$。
+
+\item
+\[
+U''(r_0)=-\frac{2C}{r_0^3}+\frac{n(n+1)B}{r_0^{n+2}}
+=\boxed{K=\frac{(n-1)C}{r_0^3}}>0.
+\]
+故平衡对径向小位移稳定。
+
+\item 恰在 $n=1$ 时，$U=(B-C)/r$：$B>C$ 时单调排斥；$B<C$ 时向 $r=0$ 坍缩；$B=C$ 时处处平坦。三者都没有孤立的有限间距稳定极小值。
+
+对 $n\downarrow1$ 的极限也不能普遍说 $r_0\to\infty$ 或结合能趋零，因为 $r_0$ 本身可能趋零。改变指数时 $B$ 的量纲也改变，须先指定一个可比较的参数族。例如引入固定参考长度 $r_*$，令 $x=r/r_*$、$b=B/(Cr_*^{n-1})$，则
+\[
+U=\frac{C}{r_*}(-x^{-1}+b x^{-n}),\qquad x_0=(nb)^{1/(n-1)}.
+\]
+保持无量纲 $b$ 不变时：$b>1$ 给 $r_0\to\infty$，$b<1$ 给 $r_0\to0$；$b=1$ 时 $r_0\to\ee r_*$，但曲率和结合能均趋零，极限势平坦，仍不保留稳定束缚。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量均为 $M>0$、最近邻弹簧常数均为 $K>0$ 的 $N$ 个节点组成链，两端固定 $u_0=u_{N+1}=0$。现不求自由振动谱，而是在编号 $j\in\{1,\ldots,N\}$ 的节点施加静力 $F$，其余节点没有外力。令 $u_i=F G_{ij}$。
+\begin{enumerate}
+\item 从平衡方程求 Green 矩阵 $G_{ij}$ 的显式闭式。
+\item 证明它对称且正定，解释固定边界为何排除了平移零模。
+\item 以 $e_i^{(\ell)}$ 表示第 $\ell$ 个实、正交归一振动模的第 $i$ 个分量，$\omega_\ell>0$ 为其角频率。从模态展开说明 $G_{ij}=\sum_{\ell=1}^N e_i^{(\ell)}e_j^{(\ell)}/(M\omega_\ell^2)$，并求加载至静态平衡后整条链储存的总弹性能。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $L$ 为对角元 2、邻对角元 $-1$ 的 $N$ 阶矩阵。静平衡为
+$KLu=F\mathbf{e}_j$，即 $G=(KL)^{-1}$。
+远离施力点，$2G_{ij}-G_{i-1,j}-G_{i+1,j}=0$，故分段线性，并由固定端写成
+\[
+G_{ij}=A i\ (i\le j),\qquad G_{ij}=B(N+1-i)\ (i\ge j).
+\]
+连续与施力点的差分跳跃给出
+\[
+Aj=B(N+1-j),\qquad K(A+B)=1.
+\]
+解得 $A=(N+1-j)/[K(N+1)]$、$B=j/[K(N+1)]$，所以
+\[
+\boxed{G_{ij}=\frac{\min(i,j)[N+1-\max(i,j)]}{K(N+1)}}.
+\]
+\item 闭式对 $i,j$ 互换不变，故 $G$ 对称。又对任意实向量 $u$，补上 $u_0=u_{N+1}=0$，有
+\[
+u^{\mathsf T}KLu=K\sum_{i=0}^{N}(u_{i+1}-u_i)^2.
+\]
+若此式为零，所有位移相同，结合端点只能是全零向量。因此 $KL$ 严格正定，其逆 $G$ 也严格正定。
+自由或周期边界下的非零常数位移是整体平移零模，固定边界将它排除，故本题静态响应唯一可逆。
+
+\item 由 $KL\mathbf{e}^{(\ell)}=M\omega_\ell^2\mathbf{e}^{(\ell)}$，在题给正交归一模基中取逆，即有
+\[
+\boxed{G_{ij}=\sum_{\ell=1}^N\frac{e_i^{(\ell)}e_j^{(\ell)}}{M\omega_\ell^2}}.
+\]
+静态平衡时整条链储存的弹性能为
+\[
+E_{\mathrm{el}}=\frac{1}{2}u^{\mathsf T}KLu
+=\frac{1}{2}Fu_j=\boxed{\frac{F^2j(N+1-j)}{2K(N+1)}}.
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+晶体体积为 $V>0$，参考体积 $V_0>0$，其正频率谐振动模式随体积按 $\omega_s(V)=\omega_s(V_0)(V/V_0)^{-\gamma_s}$ 变化。假定小膨胀条件下体积模量为 $B_T>0$，声子可由准谐自由能描述，静态晶格能不显含温度，忽略其他热激发的贡献。这里 $B_T$ 为总等温体积模量。
+\begin{enumerate}
+\item 从单模自由能求振动压强 $P_{\mathrm{ph}}=-\partial_VF_{\mathrm{ph}}$。
+\item 推导准谐晶体的体膨胀系数公式 $\alpha_V$（保持外压不变，并忽略 $B_T$ 的温度变化）。
+\item 解释为何可能出现负热膨胀。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\beta=1/(\kB T)$，单模自由能为
+\[
+F_s=\frac{\hbar\omega_s}{2}+\kB T\log(1-\ee^{-\beta\hbar\omega_s}).
+\]
+记 $n_s=(\ee^{\beta\hbar\omega_s}-1)^{-1}$，则
+$\partial_{\omega_s}F_s=\hbar(n_s+\tfrac{1}{2})$。题给体积依赖意味着
+$\partial_V\omega_s=-\gamma_s\omega_s/V$，因此
+\[
+\boxed{P_{\mathrm{ph}}=\frac{1}{V}\sum_s\gamma_s\hbar\omega_s(n_s+\tfrac{1}{2})}.
+\]
+零点能也贡献振动压强。
+
+\item 总压强满足 $P(V,T)=P_{\mathrm{ext}}$。定外压微分并用
+$B_T=-V(\partial_VP)_T$，
+\[
+\alpha_V=\frac{1}{B_T}\left(\frac{\partial P}{\partial T}\right)_V.
+\]
+静态晶格势不显含温度，且定容时 $\omega_s,\gamma_s$ 不变，故
+\[
+\left(\frac{\partial P}{\partial T}\right)_V
+=\frac{1}{V}\sum_s\gamma_s C_s,
+\quad C_s=\left(\frac{\partial U_s}{\partial T}\right)_V,
+\]
+\[
+\boxed{\alpha_V=\frac{1}{B_TV}\sum_s\gamma_s C_s
+=\frac{\bar\gamma C_V}{B_TV}}.
+\]
+其中 $C_V=\sum_sC_s$、$\bar\gamma=\sum_s\gamma_sC_s/C_V$。零点能定容温度导数为零，虽影响平衡体积与模量，却不直接出现在 $C_s$ 中。
+
+\item 因 $C_s\ge0$、$B_T>0$，负热膨胀的条件为
+\[
+\boxed{\sum_s\gamma_s C_s<0}.
+\]
+某些模式可有 $\gamma_s<0$，即膨胀使其频率升高；当这些模式的热容权重占优时，材料随升温收缩。这与正体积模量的力学稳定不矛盾。
+
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item 同一种元素的不同同位素晶体可有相同静态晶格却不同声子频率吗？
+\item 倒格矢 $\mathbf{G}$ 的单位是什么？电子散射中真正的动量转移与它如何联系？
+\item 零点振动能是否必然不影响平衡晶格常数？
+\item “简谐近似”是否意味着原子间只有最近邻相互作用？
+\item 一个严格谐晶体中的声子是否能相互散射并自动建立局域热平衡？
+\item 正常声子散射过程为什么不一定有效松弛晶体总准动量？
+\item 自由边界与固定边界可给出相同的宏观态密度，是否说明有限尺寸最低频率也相同？
+\item 给出晶体热膨胀为负而热容为正的一种准谐机制。
+\item 有限链的刚度矩阵出现一个负本征值，是否可仅把相应频率取绝对值来描述稳定振动？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 可以。在 Born--Oppenheimer 静态势面近似中电子结合主要由电荷与位置决定，而振动动力学矩阵含质量。若全部质量同乘因子 $\lambda>0$ 而力常数不变，所有谐频率变为原来的 $\lambda^{-1/2}$。
+\item $\mathbf{G}$ 的单位为长度倒数。相干弹性 Bragg 散射的波矢变化为 $\mathbf{G}$，动量变化为 $\hbar\mathbf{G}$。
+\item 不必然。若 $\omega_s(V)$ 随体积变化，零点自由能 $\frac{1}{2}\sum_s\hbar\omega_s(V)$ 有非零体积导数，会产生零点压力。只有固定频率或显式忽略该项时才无影响。
+\item 不是。简谐近似仅将势能展开截断到位移二次阶，远邻力常数仍可保留。最近邻截断是另一项独立的空间范围近似。
+\item 严格谐哈密顿量在简正模中是独立振子之和，各模占据不互相交换。建立共同温度的局域平衡需要非谐等非弹性能量交换，或与热环境耦合。用谐谱计算平衡热容并不等于谐模型本身提供了热化机制。
+\item 正常过程满足初末波矢和相等，不涉及非零倒格矢，因此保持声子总准动量。Umklapp 过程允许相差倒格矢，在适当条件下可把准动量转移给晶格背景；散射率与输运弛豫率必须区分。
+\item 不能。宏观态密度的领先体积项对边界不敏感，但边界决定允许驻波、零模与有限尺寸修正。自由端保留平移零模，固定端没有该零模。
+\item 模式 Gr\"uneisen 参数为 $\gamma_s=-\partial\ln\omega_s/\partial\ln V$。若热容加权和 $\sum_s\gamma_s C_{V,s}$ 为负，而体积模量为正，则 $\alpha_V=(BV)^{-1}\sum_s\gamma_sC_{V,s}<0$；各模热容仍可全为正。
+\item 不可。质量加权后负的 $\omega^2$ 对应指数增长与衰减解，表示所选平衡位置不稳定。取绝对值会改动动力学模型而掩盖真实不稳定性。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+两段理想无耗散细杆沿 $x$ 轴连接，界面在 $x=0$。左段 $x<0$ 的线质量密度与轴向弹性系数为 $\rho_1,C_1>0$，右段为 $\rho_2,C_2>0$，单位分别是 $\mathrm{kg\,m^{-1}}$ 与 $\mathrm{N}$。纵向位移 $u$ 的单位长度能量为 $\rho_j(\partial_tu)^2/2+C_j(\partial_xu)^2/2$。界面质量可忽略且无滑移，位移与轴力 $F=C_j\partial_xu$ 连续。取时间因子 $\ee^{-\ii\omega t}$，$\omega>0$，左入射位移振幅为 $A$。
+\begin{enumerate}
+\item 由能量或变分原理求波动方程及两段波速。
+\item 写出左右两段的入射、反射、透射波，定义波数及位移反射率 $r$、透射率 $t$。
+\item 由两个界面条件求 $r,t$，用 $Z_j=\sqrt{C_j\rho_j}$ 表示结果并说明其单位。
+\item 从局域能量守恒求瞬时能流，并对右行单频波作时间平均。
+\item 求反射与透射的能流比 $R,T$，验证无耗散的能量守恒。
+\item 比较阻抗匹配、$Z_2/Z_1\to\infty$、$Z_2/Z_1\to0$ 三种情况的反射相位。
+\item 改为一层厚度 $d>0$ 的介质 2 夹在两侧相同介质 1 之间。推导介质 2 内将 $(u,F)$ 从 $x=0$ 传到 $x=d$ 的矩阵，并核验其行列式。
+\item 由该矩阵求夹层的能量透射率，给出完全透射的频率及其物理解释。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 对作用量密度 $\rho_j u_t^2/2-C_j u_x^2/2$ 变分并分部积分，体内方程为 $\rho_j\partial_t^2u=C_j\partial_x^2u$，边界项要求所给轴力连续。波速为 $c_j=\sqrt{C_j/\rho_j}$。
+\item 令 $k_j=\omega/c_j>0$，位移复振幅写为 $u_1(x)=A(\ee^{\ii k_1x}+r\ee^{-\ii k_1x})$、$u_2(x)=At\ee^{\ii k_2x}$。物理位移取 $u_j(x)\ee^{-\ii\omega t}$ 的实部。
+\item 在 $0$ 处，$1+r=t$ 与 $C_1k_1(1-r)=C_2k_2t$。由于 $C_jk_j=\omega Z_j$，
+\[
+r=\frac{Z_1-Z_2}{Z_1+Z_2},\qquad t=\frac{2Z_1}{Z_1+Z_2}.
+\]
+$Z_j$ 的单位为 $\mathrm{kg\,s^{-1}}$，表示力幅值与质点速度幅值之比。
+\item 记能量密度为 $w$，用波动方程得 $\partial_tw=\partial_x(C_ju_tu_x)$，故能流为 $J=-C_ju_tu_x$。右行谐波时间平均为 $\overline J=\frac{1}{2}C_j\omega k_j|A|^2=\frac{1}{2}\omega^2Z_j|A|^2$；左行波符号相反。
+\item 能流比为 $R=|r|^2$、$T=(Z_2/Z_1)|t|^2$，因此
+\[
+R=\frac{(Z_1-Z_2)^2}{(Z_1+Z_2)^2},\qquad
+T=\frac{4Z_1Z_2}{(Z_1+Z_2)^2},\qquad R+T=1.
+\]
+位移透射振幅可以大于一，但能流还含阻抗因子，并不违反能量守恒。
+\item 若 $Z_2=Z_1$，$r=0$，无反射，即使波速不等也可匹配。若 $Z_2/Z_1\to\infty$，$r\to-1$，位移反相，接近固定端。若 $Z_2/Z_1\to0$，$r\to+1$，同相反射，接近自由端。
+\item 在均匀段写 $u(x)=u(0)\cos k_2x+F(0)\sin k_2x/(C_2k_2)$，求导得到
+\[
+\begin{pmatrix}u(d)\\F(d)\end{pmatrix}=
+\begin{pmatrix}\cos\delta&\sin\delta/(\omega Z_2)\\-\omega Z_2\sin\delta&\cos\delta\end{pmatrix}
+\begin{pmatrix}u(0)\\F(0)\end{pmatrix},\qquad \delta=k_2d.
+\]
+行列式为 $\cos^2\delta+\sin^2\delta=1$，与可逆的无耗散传播一致。
+\item 令 $u(0)=A(1+r)$、$F(0)=\ii\omega Z_1A(1-r)$，而 $u(d)=At$、$F(d)=\ii\omega Z_1At$。把这四式代入传播矩阵并消去 $r$，得
+\[
+t=\frac{2}{2\cos\delta-\ii(Z_2/Z_1+Z_1/Z_2)\sin\delta},\qquad
+T=\frac{1}{1+\tfrac{1}{4}(Z_2/Z_1-Z_1/Z_2)^2\sin^2\delta}.
+\]
+两端介质相同，故 $T=|t|^2$。当 $\delta=l\pi$、$l$ 为正整数时，$T=1$，即 $\omega=l\pi c_2/d$；多次反射的相位干涉使净反射相消。阻抗本就匹配时所有频率都全透射。
+\end{enumerate}\end{solution}\end{question}

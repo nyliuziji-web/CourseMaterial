@@ -1,0 +1,141 @@
+\heading{量子光学-gy-模拟题1-期末}
+
+\begin{question}
+单模场仅取正交归一数态 $\ket{0},\ket{1}$ 张成的子空间，初态密度矩阵为 $\rho(0)$。零温损耗由
+$\dot\rho=\kappa(a\rho a^\dagger-\{a^\dagger a,\rho\}/2)$ 给出，$\kappa>0$ 为光子数衰减率，$a\ket{1}=\ket{0}$、$a\ket{0}=0$，$\{A,B\}=AB+BA$。
+\begin{enumerate}
+\item 逐个矩阵元求解并核对迹守恒。
+\item 构造两个克劳斯算符 $K_0,K_1$ 使 $\rho(t)=\sum_jK_j\rho(0)K_j^\dagger$，核对完全概率守恒。
+\item 对初态 $(\ket{0}+\ket{1})/\sqrt2$ 求纯度、场振幅和数衰减，比较两个衰减时间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $\ket{0},\ket{1}$ 次序下，$\dot\rho_{11}=-\kappa\rho_{11}$、$\dot\rho_{00}=\kappa\rho_{11}$、$\dot\rho_{01}=-\kappa\rho_{01}/2$。令 $\eta=\ee^{-\kappa t}$，解为 $\rho_{11}(t)=\eta\rho_{11}(0)$、$\rho_{00}(t)=\rho_{00}(0)+(1-\eta)\rho_{11}(0)$、$\rho_{01}(t)=\sqrt\eta\rho_{01}(0)$。两对角元之和不变。
+\item 取 $K_0=\ket{0}\bra{0}+\sqrt\eta\ket{1}\bra{1}$、$K_1=\sqrt{1-\eta}\ket{0}\bra{1}$。直接矩阵相乘重现上一问，且 $K_0^\dagger K_0+K_1^\dagger K_1=I_2$。对任意联合态，$K_j\otimes I$ 的同一算符和表示仍保正，故映射完全正。
+\item 该初态给出 $\rho_{11}=\eta/2$、$\rho_{00}=1-\eta/2$、$\rho_{01}=\sqrt\eta/2$，所以
+\[
+\Tr\rho^2=1-\frac{\eta}{2}+\frac{\eta^2}{2},\qquad
+\langle a\rangle=\frac{\sqrt\eta}{2},\qquad\langle n\rangle=\frac{\eta}{2}.
+\]
+数衰减时间为 $1/\kappa$，场振幅为 $2/\kappa$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+角频率为 $\omega>0$ 的完整玻色模式满足 $[a,a^\dagger]=1$，与平均占据数 $\nu\geq0$ 的热库弱耦合。在相互作用系
+\[
+\dot\rho=\kappa(\nu+1)\mathcal{D}[a]\rho+\kappa\nu\mathcal{D}[a^\dagger]\rho,
+\quad\mathcal{D}[L]\rho=L\rho L^\dagger-\tfrac{1}{2}\{L^\dagger L,\rho\},\quad\kappa>0.
+\]
+初态具有有限平均数，$\ket{n}$ 为正交归一数态，$p_n=\mel{n}{\rho}{n}$。
+\begin{enumerate}
+\item 从矩阵元推导 $p_n$ 的出生死亡方程，并核对总概率守恒。
+\item 求归一化稳态分布，说明 $\nu=0$ 极限。
+\item 由概率方程推导平均光子数的演化；给出平衡能量及能流方向。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用 $a\ket{n}=\sqrt n\ket{n-1}$、$a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$，得
+\[
+\dot p_n=\kappa(\nu+1)[(n+1)p_{n+1}-np_n]
++\kappa\nu[np_{n-1}-(n+1)p_n],
+\]
+其中 $p_{-1}=0$。对 $n\geq0$ 求和，各相邻转移的流出与流入逐项抵消，$\sum_n\dot p_n=0$。
+\item 稳态中相邻概率流为常数；在 $n=0$ 边界无负数态流，常数必须为零。因此 $(\nu+1)(n+1)p_{n+1}=\nu(n+1)p_n$。令 $q=\nu/(1+\nu)<1$，得到 $p_n=(1-q)q^n$。$\nu=0$ 时仅 $p_0=1$，为真空。
+\item 将概率方程乘 $n$ 求和并移动求和下标：向下跃迁平均每次减少一，速率 $\kappa(\nu+1)\langle n\rangle$；向上增加一，速率 $\kappa\nu(\langle n\rangle+1)$。所以
+\[
+\frac{\dd\langle n\rangle}{\dd t}=-\kappa(\langle n\rangle-\nu),\qquad
+\langle n(t)\rangle=\nu+[\langle n(0)\rangle-\nu]\ee^{-\kappa t}.
+\]
+平衡能量为 $E_{\mathrm{eq}}=\hbar\omega(\nu+1/2)$。流入系统的功率为 $-\kappa\hbar\omega(\langle n\rangle-\nu)$，从高占据向低占据方向流动。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单模腔在驱动旋转系的哈密顿算符为
+$H=-\hbar\Delta a^\dagger a+\ii\hbar(\varepsilon a^\dagger-\varepsilon^*a)$，其中 $\Delta=\omega_L-\omega_c$ 为激光相对腔的失谐，$\varepsilon$ 为单位 $\mathrm{s^{-1}}$ 的复驱动振幅。腔与真空库耦合，$\dot\rho=-\ii[H,\rho]/\hbar+\kappa\mathcal{D}[a]\rho$，$\kappa>0$；$\mathcal{D}$ 定义为 $L\rho L^\dagger-\{L^\dagger L,\rho\}/2$。
+\begin{enumerate}
+\item 由迹的循环性导出 $\alpha(t)=\langle a\rangle$ 的闭合方程及稳态。
+\item 初态为真空，求 $\alpha(t)$，用随时间位移证明态始终为相干态。
+\item 求稳态数分布、平均数、数方差及驱动失谐曲线半高全宽，说明 $\kappa$ 与振幅线宽的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对任意算符 $O$，耗散平均为 $\kappa\langle a^\dagger Oa-\{a^\dagger a,O\}/2\rangle$。取 $O=a$ 并使用对易关系，耗散项为 $-\kappa\langle a\rangle/2$，哈密顿项为 $\ii\Delta\langle a\rangle+\varepsilon$。所以 $\dot\alpha=(\ii\Delta-\kappa/2)\alpha+\varepsilon$，稳态为 $\alpha_s=\varepsilon/(\kappa/2-\ii\Delta)$。
+\item 常系数一阶方程给出 $\alpha(t)=\alpha_s[1-\ee^{(\ii\Delta-\kappa/2)t}]$。写 $\rho=D(\alpha)\widetilde\rho D^\dagger(\alpha)$，其中 $D(\alpha)=\exp(\alpha a^\dagger-\alpha^*a)$。以 $D^\dagger aD=a+\alpha$ 代入主方程，线性于 $a,a^\dagger$ 的系数正是 $\dot\alpha-(\ii\Delta-\kappa/2)\alpha-\varepsilon$，因此全部消去。剩下的是无驱动的真空损耗与数旋转，它们都湮灭 $\ket{0}\bra{0}$；故 $\widetilde\rho$ 保持真空，$\rho(t)=\ket{\alpha(t)}\bra{\alpha(t)}$。
+\item 稳态泊松分布为 $p_n=\ee^{-\mu}\mu^n/n!$，$\mu=|\varepsilon|^2/[(\kappa/2)^2+\Delta^2]$，均值和方差均为 $\mu$。强度半高发生在 $|\Delta|=\kappa/2$，所以角频率半高全宽为 $\kappa$。自由振幅的衰减率为 $\kappa/2$，对应强度曲线的半宽。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单模压缩真空为 $\ket{r}=S(r)\ket{0}$，$S(r)=\exp[r(a^2-a^{\dagger2})/2]$，$r\geq0$，$[a,a^\dagger]=1$。定义 $X=(a+a^\dagger)/\sqrt2$、$Y=(a-a^\dagger)/(\ii\sqrt2)$。
+$\ket{0}$ 为归一化真空。
+\begin{enumerate}
+\item 对 $r$ 求导推导 $S^\dagger aS$，进而求两个正交分量方差。
+\item 直接计算平均光子数及数方差；不得仅以“高斯态”略过四阶矩。
+\item 求 $g^{(2)}(0)$，比较正交分量压缩与光子数涨落，讨论 $r\to0^+$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $b(r)=S^\dagger aS$。由生成元与 $a$ 的交换子，$\partial_rb=-b^\dagger$、$\partial_rb^\dagger=-b$，初值为 $a,a^\dagger$。所以 $b=a\cosh r-a^\dagger\sinh r$。于是 $S^\dagger XS=\ee^{-r}X$、$S^\dagger YS=\ee^rY$，真空方差 $1/2$ 给出 $V_X=\ee^{-2r}/2,V_Y=\ee^{2r}/2$，乘积为 $1/4$。
+\item 记 $c=\cosh r,s=\sinh r$。变换后的数算符为 $b^\dagger b=(c^2+s^2)n+s^2-cs(a^{\dagger2}+a^2)$，故均值 $\nu=s^2$。其作用于真空为 $s^2\ket{0}-\sqrt2cs\ket{2}$，因此二阶矩等于该向量的范数平方：$\langle n^2\rangle=s^4+2c^2s^2$。得到 $\Var n=2\nu(\nu+1)$，以及 $\langle n(n-1)\rangle=3\nu^2+\nu$。
+\item $r>0$ 时 $g^{(2)}=3+1/\nu$，数方差大于泊松值 $\nu$，尽管一个正交分量的方差小于真空。两种统计涉及不同观测量。$r\to0^+$ 时成对光子事件越来越稀少，归一化比值发散；在 $r=0$ 的严格真空点，分母为零而未定义。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+共振原子与腔模的相互作用为 $H_I=\hbar g(a\sigma_++a^\dagger\sigma_-)$，$g>0$，$[a,a^\dagger]=1$，$\sigma_+=\ket{e}\bra{g}$。初态为 $\ket{e}\ket{\alpha}$，$\bar n=|\alpha|^2\gg1$，无损耗。定义原子反转 $W(t)=P_e(t)-P_g(t)$。
+\begin{enumerate}
+\item 由固定总激发数的二维演化推导 $W(t)$ 的精确级数。
+\item 在 $n=\bar n$ 附近展开振荡角频率，推导初期塌缩包络与第一复苏时间尺度，写明近似有效区间。
+\item 取 $\bar n=25$，以 $\tau=gt$ 为横轴计算 $0\leq\tau\leq40$ 的反转；说明截断误差如何控制，并由数据比较复苏与初始振幅。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 每个 $\ket{e,n}$ 演化为 $\cos(g\sqrt{n+1}t)\ket{e,n}-\ii\sin(g\sqrt{n+1}t)\ket{g,n+1}$。对场取迹后不同 $n$ 正交，故
+\[
+W(t)=\sum_{n=0}^{\infty}\ee^{-\bar n}\frac{\bar n^n}{n!}\cos(2g\sqrt{n+1}\,t).
+\]
+\item 在泊松分布宽度 $|n-\bar n|\sim\sqrt{\bar n}$ 内，
+\[
+2g\sqrt{n+1}=2g\sqrt{\bar n+1}+\frac{g(n-\bar n)}{\sqrt{\bar n+1}}
+-\frac{g(n-\bar n)^2}{4(\bar n+1)^{3/2}}+\cdots.
+\]
+初期以方差为 $\bar n$ 的高斯近似泊松分布，仅保留线性相位，积分得
+\[
+W(t)\simeq\cos(2g\sqrt{\bar n+1}t)
+\exp\left[-\frac{\bar n g^2t^2}{2(\bar n+1)}\right].
+\]
+该初期式取 $gt=O(1)$、$\bar n\gg1$，并要求二次相位 $gt\bar n/[4(\bar n+1)^{3/2}]\ll1$。相邻 $n$ 项重新相差 $2\pi$ 的尺度为 $t_{\mathrm{rev}}\simeq2\pi\sqrt{\bar n+1}/g$，但在此时二次相位已不可忽略。
+\item 取截断 $n\leq70$，泊松上尾概率约为 $4.47\times10^{-14}$，遗漏项对任意 $t$ 的误差不超过该尾概率。$\bar n=25$ 给出 $gt_{\mathrm{rev}}\simeq2\pi\sqrt{26}\simeq32.04$，图中该区域出现复苏；因二次及更高阶频率差仍然失相，在 $27<gt<37$ 区间的数值峰值约为 $0.558$，小于一。
+\pyfig[0.88\linewidth]{exam/量子光学/gy/figures/量子光学-gy-模拟题1-期末-fig01.pdf}{共振相干场驱动的精确反转；虚线为仅适用于初期的塌缩包络。$\tau=gt$、$\bar n=25$。}
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二能级发射体以速率 $R>0$ 被非相干泵浦，以速率 $\gamma>0$ 自发辐射；所有辐射光子均可被计数。无相干驱动，主方程为
+$\dot\rho=R\mathcal{D}[\sigma_+]\rho+\gamma\mathcal{D}[\sigma_-]\rho$，
+$\sigma_+=\ket{e}\bra{g}$、$\sigma_-=\sigma_+^\dagger$，$\mathcal{D}[L]\rho=L\rho L^\dagger-\{L^\dagger L,\rho\}/2$。
+\begin{enumerate}
+\item 推导激发态布居方程、稳态和平均发射速率。
+\item 在稳态于 $t=0$ 检测到一个光子后，写出归一化条件原子态，并求随后激发态布居。
+\item 用条件发射率定义 $g^{(2)}(\tau)$，求全部延迟的表达式及小延迟、长延迟极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $p_e=\mel{e}{\rho}{e}$，泵浦增加 $R(1-p_e)$，发射减少 $\gamma p_e$，所以 $\dot p_e=R-(R+\gamma)p_e$。稳态为 $p_{e,s}=R/(R+\gamma)$，平均发射率 $\mathcal{R}=\gamma R/(R+\gamma)$。
+\item 探测跃迁使未归一化态变为 $\sigma_-\rho_s\sigma_+=p_{e,s}\ket{g}\bra{g}$。归一化后是基态，故条件初值 $p_e(0^+)=0$。解上一问的一阶方程得 $p_e(\tau|0)=p_{e,s}[1-\ee^{-(R+\gamma)\tau}]$，$\tau\geq0$。
+\item 条件发射率为 $\gamma p_e(\tau|0)$，除以稳态率即得
+\[
+g^{(2)}(\tau)=1-\ee^{-(R+\gamma)|\tau|}.
+\]
+平稳自关联对延迟反演对称。零延迟为零，小正延迟为 $(R+\gamma)\tau+O(\tau^2)$；长延迟趋于一。一次发射后必须重新泵浦才能再次发射，这给出反聚束。
+\end{enumerate}
+\end{solution}
+\end{question}

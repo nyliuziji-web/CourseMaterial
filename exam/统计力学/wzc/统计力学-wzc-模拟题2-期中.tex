@@ -1,0 +1,171 @@
+\heading{统计力学-wzc-模拟题2-期中}
+
+\begin{question}
+\begin{enumerate}
+\item 在固定温度 $T>0$、压强 $p$ 下，理想二元溶液含 $n_A,n_B$ 摩尔组分。由混合自由能 $G_{\mathrm{mix}}=RT[n_A\ln x_A+n_B\ln x_B]$ 求组分 $A$ 的混合化学势，其中 $x_i=n_i/(n_A+n_B)$。
+\item 单组分体系同时存在气、液、固三相，忽略重力、曲率和外场。由热、力、化学平衡条件数出强度自由度。
+\item 一根两端维持不同温度的导热棒达到稳态。用局域熵平衡说明稳态为何不等于热力学平衡。
+\item 两个标量热力学力 $X_1,X_2$ 驱动通量 $J_i=\sum_jL_{ij}X_j$。在微观时间反演对称、两通量同宇称时，写互易关系和熵产生非负对系数的约束。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 保持 $n_B$ 固定，$\partial_{n_A}[(n_A+n_B)\ln(n_A+n_B)]=\ln(n_A+n_B)+1$；相应 $+1$ 项抵消，故 $\mu_{A,\mathrm{mix}}=RT\ln x_A$。求偏摩尔量时不能把组分分数也当作独立常数。
+\item 三相的温度、压强相等后只剩共同 $T,p$ 两个强度变量；$\mu_g(T,p)=\mu_l(T,p)$ 和 $\mu_l(T,p)=\mu_s(T,p)$ 给两个独立条件，一般没有可任意改变的强度变量，即自由度为零。
+\item 以 $s$ 为单位体积熵、$\mathbf{J}_q$ 为热流密度，局域式为 $\partial_t s+\nabla\cdot(\mathbf{J}_q/T)=\sigma$。傅里叶关系 $\mathbf{J}_q=-\kappa\nabla T$、$\kappa>0$ 给 $\sigma=\kappa|\nabla T|^2/T^2>0$。稳态仅使 $\partial_t s=0$，内部熵产生持续经边界输出。
+\item 互易关系为 $L_{12}=L_{21}$。熵产生 $\sigma=L_{11}X_1^2+2L_{12}X_1X_2+L_{22}X_2^2\ge0$ 对任意力成立，当且仅当 $L_{11},L_{22}\ge0$ 且 $L_{11}L_{22}-L_{12}^2\ge0$。行列式为零时可有无耗散方向。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+固定压强下，二元规则溶液的摩尔吉布斯势为
+\[
+g(x,T)=(1-x)g_A^0(T)+xg_B^0(T)
++RT[x\ln x+(1-x)\ln(1-x)]+\Omega x(1-x),
+\]
+$0<x<1$ 为组分 $B$ 的摩尔分数，$T>0$，$\Omega>0$ 为与温度无关的摩尔混合能，单位 $\mathrm{J/mol}$。忽略界面能，取热力学极限。
+\begin{enumerate}
+\item 从 $G=ng$ 对两组分摩尔数求导，得到两个化学势及均匀混合稳定条件。
+\item 求临界温度与失稳边界；从相平衡推出两相共存组分满足的方程。
+\item 在临界温度下方求共存组分和失稳边界的最低阶展开，并区分稳定均匀态、亚稳态和不稳定均匀态。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item $n=n_A+n_B$、$x=n_B/n$，所以 $\mu_A=g-xg_x$、$\mu_B=g+(1-x)g_x$。直接求导得到
+\[
+\mu_A=g_A^0+RT\ln(1-x)+\Omega x^2,
+\qquad
+\mu_B=g_B^0+RT\ln x+\Omega(1-x)^2.
+\]
+固定总组分的长波分离涨落由 $g_{xx}=RT/[x(1-x)]-2\Omega$ 控制，二阶严格局部稳定要求其为正；曲率为零时须检查更高阶项。
+\item $x(1-x)\le1/4$，故临界点为 $x_c=1/2$、$T_c=\Omega/(2R)$。$T<T_c$ 的失稳边界是
+\[
+x_s^\pm=\frac{1}{2}\left(1\pm\sqrt{1-T/T_c}\right).
+\]
+两相化学势分别相等，等价于自由能曲线具有公切线。减去不影响共存组分的线性函数 $(1-x)g_A^0+xg_B^0$ 后，曲线关于 $x=1/2$ 对称，公切线水平，因而共存组分为 $x_b^-=x_b$、$x_b^+=1-x_b$，其中 $0<x_b<1/2$ 满足
+\[
+\ln\frac{x_b}{1-x_b}+\frac{\Omega}{RT}(1-2x_b)=0.
+\]
+中间根 $x=1/2$ 在 $T<T_c$ 是极大点，不是共存组分。
+\item 定义 $m=2x-1$、$\epsilon=1-T/T_c\downarrow0$。共存方程化为 $\artanh m=(T_c/T)m$；用 $\artanh m=m+m^3/3+O(m^5)$，得到
+\[
+m_b=\pm\sqrt{3\epsilon}\,[1+O(\epsilon)],\qquad m_s=\pm\sqrt{\epsilon}.
+\]
+共存组分之外均匀态是全局稳定态；共存组分与各自失稳边界之间均匀态曲率正但自由能高于公切线，为亚稳态；两失稳边界之间曲率负，为不稳定态。在整个共存区间，全局平衡由杠杆定则混合两相实现。$T<T_c$ 的两失稳边界上二阶项为零、三阶项非零，仍不是局部极小。$T>T_c$ 曲线严格凸，不分相；$T=T_c$ 的中心二次项消失但四次项正。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+温度 $T>0$ 的理想蒸气中有球形液滴，半径 $r>0$。液体不可压缩，摩尔体积 $v_l>0$；表面张力 $\gamma>0$ 与温度、曲率无关。平面界面的饱和蒸气压为 $p_s(T)$，曲面外蒸气压为 $p_v$，液滴内压强为 $p_l$。忽略重力，液滴半径远大于分子尺度。
+\begin{enumerate}
+\item 对液滴半径变分求机械平衡，再由两相化学势相等给出 $p_v,r$ 的隐式关系。
+\item 在 $v_lp_v\ll RT$ 的稀薄蒸气条件下导出开尔文公式，说明所忽略项。
+\item 两个等温液滴可经同一稀薄蒸气交换液体物质，总液体摩尔数固定。判断等半径状态对微小物质转移是否稳定，并给出自由能二阶导数的符号。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 令体积增量为 $\dd V_l=4\pi r^2\dd r$，面积增量为 $\dd A=8\pi r\dd r$。可逆虚变分给 $-(p_l-p_v)\dd V_l+\gamma\dd A=0$，因此 $p_l-p_v=2\gamma/r$。以平面饱和态为参考，液体与蒸气的化学势分别增量为 $v_l(p_l-p_s)$、$RT\ln(p_v/p_s)$，故
+\[
+RT\ln\frac{p_v}{p_s}=v_l\left(p_v-p_s+\frac{2\gamma}{r}\right).
+\]
+\item 忽略右侧压力差贡献 $v_l(p_v-p_s)$，得到
+\[
+p_v\simeq p_s\exp\left(\frac{2\gamma v_l}{RTr}\right).
+\]
+因 $p_v\ge p_s$，$p_v-p_s\le p_v\ln(p_v/p_s)$，故 $v_lp_v/(RT)\ll1$ 保证所删项相对左侧小。半径越小，所需平衡蒸气压越高。
+\item 液滴含 $n=4\pi r^3/(3v_l)$ 摩尔，其表面自由能为 $G_s=4\pi\gamma r^2$。由 $\dd r/\dd n=v_l/(4\pi r^2)$ 得
+\[
+\mu_s=\frac{\dd G_s}{\dd n}=\frac{2\gamma v_l}{r},
+\qquad
+\frac{\dd\mu_s}{\dd n}=-\frac{\gamma v_l^2}{2\pi r^4}<0.
+\]
+令两滴物质变化为 $\delta n$、$-\delta n$，相等半径处一阶变分为零，而二阶项为 $[G_s''(n_1)+G_s''(n_2)](\delta n)^2/2<0$，所以不稳定。较小滴具有较高化学势，向较大滴转移物质会降低自由能。
+\end{enumerate}\end{solution}\end{question}
+
+\ifShowSolutions\else\clearpage\fi
+\begin{question}
+封闭理想混合物有 $n$ 摩尔可相互转化的异构分子，反应为 $A\rightleftharpoons B$。温度 $T>0$、压强固定，组分 $B$ 的摩尔分数为 $x$。两纯组分的摩尔焓差、熵差为常数 $\Delta h,\Delta s$，并有相同的摩尔定压热容 $c>0$；标准吉布斯势差为 $\Delta g=\Delta h-T\Delta s$。忽略分子间相关。
+$N_{\mathrm{A}}=R/\kB$ 为阿伏伽德罗常数。
+\begin{enumerate}
+\item 由吉布斯势极小求唯一平衡组分 $x(T)$，并证明其稳定性。
+\item 求允许反应充分平衡时的总定压热容，与冻结组分时比较。
+\item 将每个分子的异构状态作为独立随机变量，求 $B$ 分子数 $N_B$ 的分布、方差；用涨落解释反应热容的正号。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 每摩尔自由能中依赖 $x$ 的项为 $x\Delta g+RT[x\ln x+(1-x)\ln(1-x)]$。驻点和曲率为
+\[
+\Delta g+RT\ln\frac{x}{1-x}=0,\qquad g_{xx}=\frac{RT}{x(1-x)}>0,
+\quad
+x(T)=\frac{1}{1+\exp[\Delta h/(RT)-\Delta s/R]}.
+\]
+端点处导数发散且曲线严格凸，故在有限温度有唯一内部极小值。
+\item 总焓 $H=n[h_A(T)+x\Delta h]$，其中 $h_A'=c$。由
+\[
+\frac{\dd x}{\dd T}=\frac{\Delta h}{RT^2}x(1-x)
+\]
+得到
+\[
+C_p=nc+\frac{n(\Delta h)^2}{RT^2}x(1-x).
+\]
+冻结组分时只有 $nc$；充分反应时新增项非负，对吸热、放热反应均如此。
+\item 令总分子数 $N=nN_{\mathrm{A}}$ 为整数、单分子异构焓差 $\delta h=\Delta h/N_{\mathrm{A}}$。独立状态计数给
+\[
+P(N_B=j)=\binom Nj x^j(1-x)^{N-j},\quad 0\le j\le N,
+\qquad \Var(N_B)=Nx(1-x).
+\]
+反应焓涨落为 $(\delta h)^2\Var(N_B)$，除以 $\kB T^2$ 得 $n(\Delta h)^2x(1-x)/(RT^2)$，正是反应热容。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+以 $z$ 为一维空间坐标，局部线性输运有物质通量 $J_1$（$\mathrm{mol/(m^2s)}$）、热通量 $J_2$（$\mathrm{W/m^2}$），共轭力为 $X_1=-\partial_z\mu/T$、$X_2=\partial_z(1/T)$，其中 $\mu$ 为摩尔化学势。熵产生密度 $\sigma=J_1X_1+J_2X_2$。设 $J_i=\sum_jL_{ij}X_j$，$L_{12}=L_{21}>0$，$L_{11},L_{22}>0$。定义无量纲耦合度 $q=L_{12}/\sqrt{L_{11}L_{22}}$，$0<q\le1$。固定 $X_2>0$，以 $X_1<0$ 为可调负载。
+\begin{enumerate}
+\item 定义 $x=\sqrt{L_{11}/L_{22}}X_1/X_2$。求输出熵流率密度 $P_S=-J_1X_1$ 和输入 $J_2X_2$，确定 $P_S>0$ 的工作区间。
+\item 求效率 $\eta=P_S/(J_2X_2)$ 的最大值及相应负载，讨论 $q=1$ 的端点。
+\item 求最大 $P_S$ 的负载和该点效率。若参考温度为 $T_0>0$，对应输出功率密度为 $T_0P_S$，核对量纲。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 代入定义，
+\[
+P_S=-L_{22}X_2^2x(x+q),\qquad
+J_2X_2=L_{22}X_2^2(1+qx).
+\]
+因此工作区间为 $-q<x<0$，输入在其内部严格正。总熵产生为 $L_{22}X_2^2(x^2+2qx+1)$，非负性与 $q\le1$ 一致。
+\item 效率 $\eta=-x(x+q)/(1+qx)$。求导分子为 $-(qx^2+2x+q)$，区间内的驻点为
+\[
+x_*=-\frac{q}{1+\sqrt{1-q^2}},\qquad
+\eta_{\max}=\frac{1-\sqrt{1-q^2}}{1+\sqrt{1-q^2}}\quad(0<q<1).
+\]
+两端效率均为零，唯一内部驻点为最大值。$q=1$ 时 $\eta=-x$ 在 $-1<x<0$，上确界1只在 $x\to-1^+$ 达到；该极限输入、输出同时趋零，不能声称有单位效率的有限功率。
+\item $P_S$ 是开口向下的二次函数，最大点为 $x=-q/2$，所以
+\[
+P_{S,\max}=\frac{L_{22}X_2^2q^2}{4},
+\qquad
+\eta_{P_{\max}}=\frac{q^2}{4-2q^2}\le\frac{1}{2}.
+\]
+$J_1X_1$ 和 $J_2X_2$ 的单位均为 $\mathrm{W/(m^3K)}$，乘 $T_0$ 后是 $\mathrm{W/m^3}$。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+长度 $L>0$、截面积 $A>0$ 的棒以 $0\le x\le L$ 为轴向坐标，侧面绝热，无内部热源；两端温度固定为 $T(0)=T_L>T_R=T(L)>0$。导热系数为 $\kappa(T)=\kappa_0T/T_0$，$\kappa_0>0$ 的单位为 $\mathrm{W/(mK)}$，$T_0>0$ 为参考温度。取局域平衡及傅里叶导热成立。
+\begin{enumerate}
+\item 求稳态温度场与沿正 $x$ 方向的热流密度 $J$。
+\item 对局域熵产生积分求总熵产生率，并与两个恒温热库的熵变率核对。
+\item 有人对所有满足端点条件的温度场极小化总熵产生泛函。求该变分问题的驻点，判断它是否等于物理稳态；解释近恒温线性范围和有限温差的差别。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 无热源稳态要求 $\dd J/\dd x=0$，且 $J=-\kappa_0TT'/T_0$。积分一次并使用两个端点，得到
+\[
+T(x)^2=T_L^2-\frac{x}{L}(T_L^2-T_R^2),\qquad
+J=\frac{\kappa_0(T_L^2-T_R^2)}{2LT_0}>0.
+\]
+取正平方根保证绝对温度为正。
+\item 局域熵产生为 $\sigma=\kappa(T)T'^2/T^2=J(1/T)'$。于是
+\[
+\dot S_{\mathrm{prod}}=A\int_0^L\sigma\dd x
+=AJ\left(\frac{1}{T_R}-\frac{1}{T_L}\right)>0.
+\]
+高温库以速率 $-AJ/T_L$ 失熵，低温库以 $AJ/T_R$ 得熵，棒内总熵在稳态不变，三者一致。
+\item 对任意试探场定义
+\[
+\mathcal{I}[T]=\frac{A\kappa_0}{T_0}\int_0^L\frac{T'^2}{T}\dd x.
+\]
+固定端点使变分边界项为零。欧拉方程为 $2TT''-T'^2=0$；也可令 $y=\sqrt T$，则 $\mathcal{I}=4A\kappa_0T_0^{-1}\int y'^2\dd x$，唯一极小值由线性 $y$ 给出：
+\[
+T_{\mathrm{var}}(x)=\left[\left(1-\frac{x}{L}\right)\sqrt{T_L}+\frac{x}{L}\sqrt{T_R}\right]^2.
+\]
+它一般不同于物理稳态的线性 $T^2$。在 $|T_L-T_R|/T_0\ll1$ 且两端都接近 $T_0$ 时，二者的一阶温差项均为线性温度分布，差异从二阶出现；有限温差下不能脱离能量连续性方程，把熵产生极小当作普遍稳态原理。
+\end{enumerate}\end{solution}\end{question}

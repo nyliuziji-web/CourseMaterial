@@ -1,0 +1,82 @@
+\heading{数学物理方法（下）-gcy-模拟题3-期中}
+
+\begin{question}
+长为 $L>0$ 的均匀弦两端固定，线密度为 $\rho>0$、张力为 $\mathcal{T}>0$，波速 $c=\sqrt{\mathcal{T}/\rho}$。小横位移 $u(x,t)$ 满足
+\[u_{tt}=c^2u_{xx}+F_0\cos(\Omega t)\sin(\pi x/L),\quad0<x<L,\ t>0,\]
+$u(0,t)=u(L,t)=0$、$u(x,0)=u_t(x,0)=0$。其中 $F_0$ 为单位质量横向驱动力，量纲为加速度；$\Omega\ge0$ 为外力角频率。
+\begin{enumerate}
+\item 用正交模态求全部参数下的解，必须单列共振情形并从非共振式取极限。
+\item 在共振时计算弦的总机械能 $E(t)=\tfrac{1}{2}\int_0^L[\rho u_t^2+\mathcal{T} u_x^2]\dd x$，并求 $\lim_{t\to\infty}E(t)/t^2$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定端空间本征函数为 $\sin(n\pi x/L)$，$n=1,2,\ldots$，模方为 $L/2$。外力仅有第一模态，零初值使其余模态恒为零。令 $\omega_1=\pi c/L$、$u=A(t)\sin(\pi x/L)$，则 $A''+\omega_1^2A=F_0\cos\Omega t$，$A(0)=A'(0)=0$。因此
+\[A(t)=\frac{F_0(\cos\Omega t-\cos\omega_1t)}{\omega_1^2-\Omega^2}\quad(\Omega\ne\omega_1).\]
+对分子分母同时就 $\Omega$ 求导后令 $\Omega\to\omega_1$，得到共振响应 $A(t)=F_0t\sin(\omega_1t)/(2\omega_1)$。
+\item 两种空间平方积分均为 $L/2$，且 $\mathcal{T}(\pi/L)^2=\rho\omega_1^2$，所以 $E=\rho L(A'^2+\omega_1^2A^2)/4$。代入共振式得
+\[E(t)=\frac{\rho L F_0^2}{16\omega_1^2}
+\left[\sin^2\omega_1t+2\omega_1t\sin\omega_1t\cos\omega_1t+\omega_1^2t^2\right].\]
+前两项除以 $t^2$ 后分别趋于零，因此 $\lim E/t^2=\rho L F_0^2/16$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+隔热细杆的温度差 $u(x,t)$ 满足 $u_t=\chi u_{xx}+s_0$，$0<x<L$、$t>0$，$u_x(0,t)=u_x(L,t)=0$，初值为 $u(x,0)=\theta_0+A\cos(\pi x/L)+B\cos(2\pi x/L)$。其中 $L>0$ 是杆长，$\chi>0$ 是热扩散率；$u,\theta_0,A,B$ 的单位为开尔文，常数 $s_0$ 的单位为开尔文每秒。
+\begin{enumerate}
+\item 求解并明确处理 Neumann 空间算符的零模。
+\item 计算空间平均温度差和温度不均匀部分的均方量，讨论何时存在有限的稳态极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item Neumann 本征函数为常数 $1$ 和 $\cos(n\pi x/L)$，$n\ge1$；常数的本征值为零。展开后零模系数满足 $a_0'=s_0$，其余系数满足 $a_n'=-\chi(n\pi/L)^2a_n$。故
+\[u=\theta_0+s_0t+A\ee^{-\chi\pi^2t/L^2}\cos\frac{\pi x}{L}+B\ee^{-4\chi\pi^2t/L^2}\cos\frac{2\pi x}{L}.\]
+\item 令 $\overline u=L^{-1}\int_0^Lu\dd x$，余弦的平均为零，故 $\overline u=\theta_0+s_0t$。正交性又给出
+\[\frac{1}{L}\int_0^L(u-\overline u)^2\dd x=\frac{A^2}{2}\ee^{-2\chi\pi^2t/L^2}+\frac{B^2}{2}\ee^{-8\chi\pi^2t/L^2}.\]
+不均匀部分总会衰减。只有 $s_0=0$ 时温度趋于有限常数 $\theta_0$；若 $s_0\ne0$，平均温度持续变化。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维圆环域 $R_1<r<R_2$ 上的势函数 $u$ 满足 $\nabla^2u=0$，对角坐标 $\theta$ 以 $2\pi$ 为周期。边界给定为 $u(R_1,\theta)=V_0$、$u(R_2,\theta)=V_1+V_2\cos(m\theta)$，其中 $0<R_1<R_2$，$m$ 为正整数，$V_0,V_1,V_2$ 为同量纲实常数。
+\begin{enumerate}
+\item 从极坐标方程分离变量，求 $u(r,\theta)$，写明角向零模与非零模的区别。
+\item 求任意同心圆上的径向导数通量 $\int_0^{2\pi}r u_r\dd\theta$，并讨论 $R_1\to0$ 时固定 $0<r<R_2$ 处的极限及原点的正则值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 角向零模的径向方程为 $(rU')'=0$，解为常数与 $\ln(r/R_1)$；第 $m$ 模的径向方程为 $r^2U''+rU'-m^2U=0$，解为 $r^{\pm m}$。用两边界系数得
+\[
+u(r,\theta)=V_0+(V_1-V_0)\frac{\ln(r/R_1)}{\ln(R_2/R_1)}
++V_2\frac{(r/R_1)^m-(R_1/r)^m}{(R_2/R_1)^m-(R_1/R_2)^m}\cos(m\theta).
+\]
+正弦及其他角模的两端数据均为零，唯一性使其系数为零。
+\item 非零角模积分为零，故通量为 $2\pi(V_1-V_0)/\ln(R_2/R_1)$，与 $r$ 无关。固定 $r>0$ 后令 $R_1\to0$，得到
+\[u\longrightarrow V_1+V_2(r/R_2)^m\cos(m\theta).\]
+这是圆盘内正则解，其原点值为 $V_1$。若 $V_0\ne V_1$，内边界值不能在缩成一点后仍作为这个正则极限的原点值，极限在收缩的内边界附近不一致；若 $V_0=V_1$，零模不存在这项不一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $L>0$ 为无量纲实数，考察区间 $1<x<\ee^L$ 上的 Sturm--Liouville 问题
+\[-(xy')'=\lambda x^{-1}y,\qquad y(1)=0,\quad y'(\ee^L)=0,\]
+内积定义为 $\langle f,g\rangle=\int_1^{\ee^L}\overline f(x)g(x)\dd x/x$。
+\begin{enumerate}
+\item 作 $t=\ln x$ 变换，求全部本征值和归一化本征函数，说明权函数在变换中如何处理。
+\item 把 $g(x)=\ln x$ 作本征函数展开，给出系数并由 Parseval 等式求 $\sum_{n=1}^\infty(n-1/2)^{-4}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写 $Y(t)=y(\ee^t)$，则 $xy'=Y'$、$(xy')'=Y''/x$，方程成为 $-Y''=\lambda Y$，边界为 $Y(0)=0$、$Y'(L)=0$。权测度 $\dd x/x=\dd t$，内积没有额外因子。分部积分给出 $\lambda\int|Y|^2=\int|Y'|^2$，零值又会迫使 $Y=0$，因此全部本征值为正。令 $k_n=(n-1/2)\pi/L$，得到
+\[\lambda_n=k_n^2,\qquad \phi_n(x)=\sqrt{2/L}\sin(k_n\ln x),\quad n=1,2,\ldots.\]
+\item 在未归一化的正弦基写 $\ln x=\sum a_n\sin(k_n\ln x)$，按均方收敛理解。系数为
+\[a_n=\frac{2}{L}\int_0^Lt\sin(k_nt)\dd t
+=\frac{2}{L}\left[-\frac{t\cos(k_nt)}{k_n}+\frac{\sin(k_nt)}{k_n^2}\right]_0^L
+=\frac{2(-1)^{n-1}}{Lk_n^2}.\]
+Parseval 等式给出 $L^3/3=(L/2)\sum a_n^2=(2L^3/\pi^4)\sum(n-1/2)^{-4}$，故所求和为 $\pi^4/6$。
+\end{enumerate}
+\end{solution}
+\end{question}
+

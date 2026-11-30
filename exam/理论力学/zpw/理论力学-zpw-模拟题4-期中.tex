@@ -1,0 +1,290 @@
+\heading{理论力学-zpw-模拟题4-期中}
+
+\begin{question}
+$f$ 为无量纲实函数，$\epsilon$ 为无穷小长度。
+质量 $m>0$、角频率 $\omega>0$ 的一维简谐振子有 $L=m(\dot q^2-\omega^2q^2)/2$。
+令 $f(t)$ 为给定的满足 $\ddot f+\omega^2f=0$ 的函数，考虑无穷小变换 $q\mapsto q+\epsilon f(t)$。
+\begin{enumerate}
+\item 判断作用量是否严格不变，写出边界全导数；
+\item 求诺特积分，并选取两种独立的 $f$ 构造两个独立积分；
+\item 在 $q(0)=q_0,\ \dot q(0)=v_0$ 下，由这些守恒量重构轨道。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $\delta q=\epsilon f$ 下，一阶变化为
+\[
+\delta L=\epsilon m(\dot q\dot f-\omega^2qf)
+=\epsilon\frac{\dd}{\dd t}(mq\dot f),
+\]
+其中用了 $\ddot f=-\omega^2f$。因此作用量一般有边界变化
+$\delta S=\epsilon[mq\dot f]_{t_1}^{t_2}$，是差一个全导数的对称性。
+\item 取边界函数 $B=mq\dot f$，诺特积分为
+\[
+\boxed{C_f=pf-B=m(\dot q f-q\dot f)}.
+\]
+沿解 $\dot C_f=m(\ddot qf-q\ddot f)=0$。选 $f_c=\cos\omega t$、$f_s=\sin\omega t$，得
+\[
+C_c=m(\dot q\cos\omega t+\omega q\sin\omega t),\qquad
+C_s=m(\dot q\sin\omega t-\omega q\cos\omega t).
+\]
+在固定 $t$ 时二者对 $(q,p)$ 的雅可比行列式为 $m\omega\ne0$，故函数独立。
+它们显含时间，满足的是 $\partial_tC+\{C,H\}=0$。
+\item 初值给出 $C_c=mv_0$、$C_s=-m\omega q_0$。将二式分别乘 $\sin\omega t$ 和
+$\cos\omega t$ 后相减，消去速度，得到
+\[
+q(t)=\frac{C_c\sin\omega t-C_s\cos\omega t}{m\omega}
+=\boxed{q_0\cos\omega t+\frac{v_0}{\omega}\sin\omega t}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+取惯性系平面坐标 $(x,y)$，$y$ 竖直向上。
+质量为 $m>0$ 的质点通过长度为 $\ell>0$ 的刚性轻杆连接支点，形成平面摆。支点由外部驱动沿竖直向上的坐标 $Y(t)=a\cos\Omega t$ 振动，其中 $a,\Omega>0$，重力加速度为 $g>0$。
+设 $\theta$ 自铅直向下量起；$a/\ell\ll1$，且 $\Omega$ 远大于所讨论慢摆动的频率。
+\begin{enumerate}
+\item 在惯性系写出精确的 $\theta$ 方程。
+\item 令 $\theta(t)=\Theta(t)+\xi(t)$，取 $\xi=O(a/\ell)$ 为平均值为零的高频快变量，
+求其一阶近似，并用快慢平均得到慢变量有效势。
+\item 求倒立位置 $\Theta=\pi$ 在该阶近似下稳定的必要条件，并解释高频近似的使用范围。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在惯性系取 $x=\ell\sin\theta$、$y=Y-\ell\cos\theta$，则
+\[
+L=\frac{m}{2}\left(\ell^2\dot\theta^2+\dot Y^2+2\ell\dot Y\dot\theta\sin\theta\right)
+-mgY+mg\ell\cos\theta.
+\]
+欧拉--拉格朗日方程中含 $\dot Y\dot\theta\cos\theta$ 的两项抵消，得到
+\[
+\ell\ddot\theta+(g+\ddot Y)\sin\theta=0,
+\qquad\boxed{\ddot\theta+\frac{g-a\Omega^2\cos\Omega t}{\ell}\sin\theta=0}.
+\]
+\item 在一个驱动周期内把 $\Theta$ 视为不变，快方程的首阶为
+\[
+\ddot\xi=\frac{a\Omega^2}{\ell}\sin\Theta\cos\Omega t,
+\qquad\boxed{\xi=-\frac{a}{\ell}\sin\Theta\cos\Omega t}.
+\]
+快解中的常数和慢线性项已归入 $\Theta$，所以 $\langle\xi\rangle=0$。
+将 $\sin(\Theta+\xi)=\sin\Theta+\xi\cos\Theta+\cdots$ 代回，使用
+$\langle\xi\cos\Omega t\rangle=-a\sin\Theta/(2\ell)$，得到保留的慢方程
+\[
+\ddot\Theta+\frac{g}{\ell}\sin\Theta
++\frac{a^2\Omega^2}{2\ell^2}\sin\Theta\cos\Theta=0.
+\]
+由 $m\ell^2\ddot\Theta=-U'_{\mathrm{eff}}$ 可取
+\[
+\boxed{U_{\mathrm{eff}}(\Theta)=-mg\ell\cos\Theta+\frac{ma^2\Omega^2}{4}\sin^2\Theta}.
+\]
+\item 倒立位置的曲率为
+\[
+U''_{\mathrm{eff}}(\pi)=-mg\ell+\frac{ma^2\Omega^2}{2}.
+\]
+因此该阶有效理论的稳定条件为
+\[
+\boxed{a^2\Omega^2>2g\ell},\qquad
+\omega_{\mathrm{slow}}^2=\frac{a^2\Omega^2}{2\ell^2}-\frac{g}{\ell}.
+\]
+等号时线性频率为零，不能据此判稳；令 $\delta=\Theta-\pi$，有效势的首个非零变化为
+$U_{\mathrm{eff}}(\pi+\delta)-U_{\mathrm{eff}}(\pi)=-mg\ell\delta^4/8+O(\delta^6)$，
+故在该截断理论中仍不稳定。
+
+平均法要求 $a/\ell\ll1$，驱动周期内慢变量变化很小，并要求 $\Omega\gg\sqrt{g/\ell}$
+及 $\Omega\gg\omega_{\mathrm{slow}}$。强驱动稳定区远离阈值时
+$\omega_{\mathrm{slow}}\simeq a\Omega/(\sqrt2\ell)$，这与小振幅条件相容；接近阈值时不能使用这一渐近等式。
+实际稳定边界还会受到所舍高阶项修正，特别在阈值附近应由完整周期系数方程判断。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维振子满足 $m\ddot q+\gamma m\dot q+kq=0$，其中 $m,k,\gamma>0$。考虑候选拉格朗日量
+\[L(t,q,\dot q)=\ee^{\gamma t}\left(\frac{m}{2}\dot q^2-\frac{k}{2}q^2\right).\]
+\begin{enumerate}
+\item 验证它确实产生阻尼运动方程，计算正则动量及哈密顿函数。
+\item 求物理机械能 $E$ 的导数，证明其单调不增。
+\item 验证 $H$ 不是 $E$，并求 $\dot H$ 的确切表达式；解释哈密顿形式与真实耗散可以同时成立的原因。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 欧拉--拉格朗日方程为
+\[
+\frac{\dd}{\dd t}(m\ee^{\gamma t}\dot q)+k\ee^{\gamma t}q=0.
+\]
+约去 $\ee^{\gamma t}$ 后正是 $m\ddot q+\gamma m\dot q+kq=0$。
+正则动量和哈密顿函数分别为
+\[
+\boxed{p=m\ee^{\gamma t}\dot q},\qquad
+\boxed{H(q,p,t)=\frac{\ee^{-\gamma t}p^2}{2m}+\frac{k\ee^{\gamma t}q^2}{2}}.
+\]
+\item 真实机械能 $E=m\dot q^2/2+kq^2/2$ 满足
+\[
+\boxed{\dot E=\dot q(m\ddot q+kq)=-\gamma m\dot q^2\le0}.
+\]
+此不等式对任意阻尼强度成立。
+\item 换回速度后 $H=\ee^{\gamma t}E$，故两者一般不同。沿运动
+\[
+\dot H=\ee^{\gamma t}(\gamma E+\dot E)
+=\boxed{\frac{\gamma\ee^{\gamma t}}{2}(kq^2-m\dot q^2)}
+=\left.\frac{\partial H}{\partial t}\right|_{q,p}.
+\]
+$H$ 可以增加也可以减小，不能由因子 $\ee^{\gamma t}$ 单独断言它指数增长。
+这里正则动量 $p$ 与物理动量 $\pi=m\dot q$ 相差时间因子。哈密顿流保持的是
+$(q,p)$ 的相面积；物理变量满足 $\dot q=\pi/m$、$\dot\pi=-kq-\gamma\pi$，
+其散度为 $-\gamma$。因而物理相面积的收缩及机械能耗散，与显含时间的正则哈密顿表述相容。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+采用以固定势心为原点的平面极坐标 $(r,\varphi)$。
+质量为 $m>0$、无穷远入射速率为 $v>0$ 的粒子在平面中受排斥中心势 $V(r)=\lambda/r^2$（$\lambda>0$），
+碰撞参数为 $b>0$，$r\to\infty$ 时势能为零。设散射角 $\chi\in[0,\pi)$ 为入射与出射速度之间的偏转角。
+\begin{enumerate}
+\item 写出径向能量积分及最近接距离。
+\item 从比内轨道方程求入射和出射无穷远的方位角差，从而求 $\chi$ 的闭式表达式。
+\item 检查 $\lambda\to0$、$b\to0^+$ 的极限，解释 $b=0$ 为什么需要单独处理。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 入射直线到中心的垂距为 $b$，故角动量大小 $L=mvb$，能量 $E=mv^2/2$。
+径向能量积分为
+\[
+\frac{m}{2}\dot r^2+\frac{L^2+2m\lambda}{2mr^2}=E.
+\]
+有效势从无穷远的零单调升至原点的无穷大，只有一个最近接点。令 $\dot r=0$，得
+\[
+\boxed{r_{\min}=\sqrt{b^2+\frac{2\lambda}{mv^2}}}.
+\]
+\item 选取正角动量方向，令 $u=1/r$，本问撇号表示对 $\varphi$ 求导。由 $\dot r=-(L/m)u'$ 及
+$F_r=-V'(r)=2\lambda/r^3$，
+\[
+\ddot r=-\frac{L^2}{m^2}u^2u'',\qquad
+r\dot\varphi^2=\frac{L^2}{m^2}u^3.
+\]
+代入径向牛顿方程 $m(\ddot r-r\dot\varphi^2)=F_r$，得到比内方程
+\[
+u''+u=-\frac{mF_r}{L^2u^2}
+=-\frac{2m\lambda}{L^2}u.
+\]
+定义 $\kappa=\sqrt{1+2m\lambda/L^2}>1$，取近心点为 $\varphi=0$，则
+\[
+u(\varphi)=\frac{1}{r_{\min}}\cos\kappa\varphi.
+\]
+入射和出射无穷远的径向方位分别为 $\varphi=\mp\pi/(2\kappa)$，方位角差为 $\pi/\kappa$。
+入射速度与其远处径向反向，出射速度与径向同向，所以
+\[
+\boxed{\chi=\pi-\frac{\pi}{\kappa}
+=\pi\left(1-\frac{1}{\sqrt{1+2\lambda/(mv^2b^2)}}\right)}.
+\]
+\item 固定 $b>0$ 时，$\lambda\to0$ 给出 $\chi\to0$、$r_{\min}\to b$。
+固定 $\lambda>0$ 时，$b\to0^+$ 给出 $\chi\to\pi$，而
+$r_{\min}\to\sqrt{2\lambda/(mv^2)}>0$。
+
+在 $b=0$ 时 $L=0$，方位角不能用作单调运动参数，含 $L^{-2}$ 的比内推导失效。
+应直接用 $m\dot r^2/2+\lambda/r^2=mv^2/2$；粒子到上述有限转折点后沿原路返回，
+所以该独立情形的散射角为 $\pi$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{24\baselineskip}\fi
+\begin{question}
+均匀细杆质量 $M>0$、长度 $\ell>0$，上端由固定无摩擦铰链支承，初始竖直向下静止。
+质量 $m>0$ 的小球以水平速度 $v>0$ 撞击杆下端并粘住；碰撞时间极短，可忽略重力冲量，铰链位置不变。
+随后杆与球在同一竖直平面内运动，重力加速度为 $g>0$。$\theta$ 从竖直向下朝入射速度方向量起。
+\begin{enumerate}
+\item 求碰撞后的角速度、铰链对系统的水平冲量与机械能损失。
+\item 求碰撞后的运动能量积分，以及能够越过倒立位置完成整周转动的入射速度条件。
+\item 当速度恰等于临界值时，判断是否在有限时间达到顶点，并求接近顶点时的渐近衰减率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 绕铰链的转动惯量为 $I=\ell^2(M/3+m)$。
+碰撞期间铰链冲量对自身力矩为零，所以角动量守恒给出
+\[
+I\omega_0=mv\ell,\qquad \omega_0=\frac{mv\ell}{I}.
+\]
+碰后总水平动量为 $\omega_0\ell(M/2+m)$，故铰链水平冲量（沿入射方向为正）为
+\[
+J_x=\omega_0\ell(M/2+m)-mv
+=\frac{mMv}{6(M/3+m)}.
+\]
+竖直速度在该瞬间仍为零，故竖直冲量为零。
+动能损失是
+\[
+\Delta E=\frac{1}{2}mv^2-\frac{1}{2}I\omega_0^2
+=\frac{1}{2}mv^2\frac{M}{M+3m}>0.
+\]
+\item 以最低点为势能零点，令 $C=g\ell(M/2+m)>0$，单位为能量，能量积分为
+\[
+\frac{1}{2}I\dot\theta^2+C(1-\cos\theta)=\frac{m^2v^2\ell^2}{2I}.
+\]
+刚杆可承受拉力和压力，完整转动只需能量严格超过顶点势垒 $2C$，故
+\[
+v>v_c,\qquad v_c=\frac{2\sqrt{IC}}{m\ell}.
+\]
+$0<v<v_c$ 时在 $\theta_{\max}<\pi$ 转向，其中
+$\cos\theta_{\max}=1-m^2v^2\ell^2/(2IC)$。
+\item 当 $v=v_c$，令 $\delta=\pi-\theta>0$。能量积分给出
+\[
+\dot\theta^2=\frac{2C}{I}(1+\cos\theta)
+=\frac{C}{I}\delta^2+O(\delta^4).
+\]
+上升分支满足 $\dot\delta\sim-\sqrt{C/I}\,\delta$，所以
+$\delta\propto\ee^{-\sqrt{C/I}\,t}$，只在无限时间趋近顶点。
+故完成整周转动的速度条件须为严格不等式。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+粒子从平面中的 $(0,0)$ 静止出发，沿固定光滑理想导轨到达 $(X,Y)$，其中 $X,Y>0$。
+$x$ 水平向右，$y$ 竖直向下，重力加速度为 $g>0$，无摩擦；导轨可从两侧提供约束力。
+考虑 $x$ 单调增加、内部 $y>0$、可有竖直初始切线的单弧轨道。$T[y]$ 为总经过时间，$y'=\dd y/\dd x$。
+\begin{enumerate}
+\item 从能量守恒写出 $T[y]$，用变分的第一积分求单弧驻时轨道的参数式。
+\item 证明对每个 $X/Y>0$，第一拱 $0<\theta_f<2\pi$ 中恰有一个满足终点条件的参数；判断何时轨道先降到终点以下再上升。
+\item 对 $X=Y$，数值求参数与经过时间，保留四位有效数字；画出归一化轨道并与直线导轨的时间比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 速率为 $v=\sqrt{2gy}$，故
+\[
+T[y]=\int_0^X\frac{\sqrt{1+y'^2}}{\sqrt{2gy}}\dd x.
+\]
+令被积函数为 $f(y,y')$，因不显含 $x$，沿驻时轨道有
+$f-y'f_{y'}=1/[\sqrt{2gy}\sqrt{1+y'^2}]$ 为常数。
+把正常数写成 $1/\sqrt{4ga}$，$a>0$ 为长度，得到 $y(1+y'^2)=2a$。
+取无量纲参数 $\theta$，令 $y=a(1-\cos\theta)$；则 $y'=\cot(\theta/2)$，所以
+$\dd x=a(1-\cos\theta)\dd\theta$。
+用起点条件积分得到
+\[
+x=a(\theta-\sin\theta),\qquad y=a(1-\cos\theta),\qquad
+0\le\theta\le\theta_f<2\pi.
+\]
+并且 $\dd s=2a\sin(\theta/2)\dd\theta$、$v=2\sqrt{ga}\sin(\theta/2)$，故
+$T=\sqrt{a/g}\,\theta_f$；起点的可积极限为有限 $\dd T/\dd\theta$。
+\item 终点条件化为
+\[
+\frac{X}{Y}=F(\theta_f):=\frac{\theta_f-\sin\theta_f}{1-\cos\theta_f},
+\qquad a=\frac{Y}{1-\cos\theta_f}.
+\]
+$F(0^+)=0$、$F(2\pi^-)=+\infty$，且
+\[
+F'(\theta)=\frac{2(1-\cos\theta)-\theta\sin\theta}{(1-\cos\theta)^2}>0.
+\]
+在 $0<\theta<\pi$，分子正性等价于 $\tan(\theta/2)>\theta/2$，可对两边之差求导得证；在 $\pi\le\theta<2\pi$，$\sin\theta\le0$，正性直接成立。
+所以第一拱解唯一。$F(\pi)=\pi/2$，故 $X/Y>\pi/2$ 时 $\theta_f>\pi$，轨道先到 $y=2a>Y$ 再上升到终点。
+\item 对 $X/Y=1$，在 $(0,\pi)$ 对 $F(\theta)-1$ 作有界区间求根，得到
+\[
+\theta_f\simeq2.412,\qquad a/Y\simeq0.5729,\qquad
+T\simeq1.826\sqrt{Y/g}.
+\]
+直线长度为 $\sqrt2Y$、沿线重力加速度为 $g/\sqrt2$，由静止匀加速运动得
+$T_{\mathrm{line}}=2\sqrt{Y/g}$，故本驻时轨道约用其 $0.9128$ 倍时间。
+\pyfig[0.62\linewidth]{figures/理论力学-zpw-模拟题4-期中-fig01.pdf}{$X=Y$ 时的驻时轨道；坐标以 $Y$ 归一化，纵轴向下为正，虚线为直线导轨。}
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,24 +1,22 @@
-﻿\heading{数学物理方法（下）-gcy-25春-期末}
+\heading{数学物理方法（下）-gcy-25春-期末}
 
-\begin{question}[伴算符与斜自伴]
-
+\begin{question}
 给定算符
 \[
-\hat L=-\frac{d}{dx},
+\hat L=-\frac{\dd}{\dd x},
 \qquad
-D(\hat L)=\{u(x):0<x<\pi,\ u\in L^2[0,\pi],\ u(\pi)=\gamma u(0)\}.
+D(\hat L)=\{u(x):0<x<\pi,\ u\in H^1(0,\pi),\ u(\pi)=\gamma u(0)\}.
 \]
-求 $\hat L$ 的伴算符 $\hat L^\dagger$;并问复数 $\gamma$ 满足什么条件时有 $\hat L^\dagger=-\hat L$，并求此条件下 $\hat L^\dagger$ 的所有本征值和相应本征函数。
+这里 $H^1(0,\pi)$ 表示绝对连续且自身及一阶导数平方可积的函数，$\gamma\in\mathbb{C}$。求 $\hat L$ 的伴算符 $\hat L^\dagger$;并问复数 $\gamma$ 满足什么条件时有 $\hat L^\dagger=-\hat L$，并求此条件下 $\hat L^\dagger$ 的所有本征值和相应本征函数。
 
 \begin{solution}
-
 对任意 $u\in D(\hat L)$、$v\in D(\hat L^\dagger)$，有
 \[
 \langle \hat Lu,v\rangle
 =-\int_0^{\pi}u'(x)\overline{v(x)}\dd{x}
 =\int_0^{\pi}u(x)\overline{v'(x)}\dd{x}-u(\pi)\overline{v(\pi)}+u(0)\overline{v(0)}.
 \]
-由 $u(\pi)=\gamma u(0)$ 可得边界项为
+由 $u(\pi)=\gamma u(0)$，边界项化为
 \[
  u(0)\bigl(\overline{v(0)}-\gamma\overline{v(\pi)}\bigr).
 \]
@@ -27,11 +25,12 @@ D(\hat L)=\{u(x):0<x<\pi,\ u\in L^2[0,\pi],\ u(\pi)=\gamma u(0)\}.
  v(0)=\overline{\gamma}\,v(\pi).
 \]
 于是
-\ansmath{\hat L^\dagger=\frac{d}{dx}},
-\qquad
-\boxed{D(\hat L^\dagger)=\{v:0<x<\pi,\ v\in L^2[0,\pi],\ v(0)=\overline\gamma\,v(\pi)\}.}
+\[
+\boxed{\hat L^\dagger=\frac{\dd}{\dd x}},\qquad
+D(\hat L^\dagger)=\{v\in H^1(0,\pi):v(0)=\overline\gamma\,v(\pi)\}.
+\]
 
-因为 $-\hat L=d/dx$，要使 $\hat L^\dagger=-\hat L$，只需两个定义域一致，即
+因为 $-\hat L=\dd/\dd x$，要使 $\hat L^\dagger=-\hat L$，只需两个定义域一致，即
 \[
  v(\pi)=\gamma v(0)
 \quad\Longleftrightarrow\quad
@@ -40,65 +39,62 @@ D(\hat L)=\{u(x):0<x<\pi,\ u\in L^2[0,\pi],\ u(\pi)=\gamma u(0)\}.
 这当且仅当
 \ansmath{|\gamma|=1.}
 
-令 $\gamma=\ee^{\ii\theta}$（$\theta\in\mathbb R$），求 $\hat L^\dagger$ 的本征值：
+令 $\gamma=\ee^{\ii\theta}$（$\theta\in\mathbb{R}$），求 $\hat L^\dagger$ 的本征值：
 \[
   v'=\lambda v
  \Longrightarrow v(x)=C\ee^{\lambda x}.
 \]
 代入边界条件 $v(0)=\overline\gamma v(\pi)=\ee^{-\ii\theta}v(\pi)$ 得
 \[
- 1=\ee^{-\ii\theta}\ee^{\lambda\pi}
- \Longrightarrow
-  \ee^{\lambda\pi}=\ee^{\ii\theta}.
+ \ee^{\lambda\pi}=\ee^{\ii\theta}.
 \]
 故
-\ansmath{\lambda_n=\frac{\ii(\theta+2\pi n)}{\pi},\qquad n\in\mathbb Z,}
-对应本征函数可取
-\ansmath{v_n(x)=\ee^{\lambda_n x}.}
-
+\ansmath{\lambda_n=\frac{\ii(\theta+2\pi n)}{\pi},\qquad v_n(x)=\ee^{\lambda_n x},\qquad n\in\mathbb{Z}.}
 \end{solution}
 \end{question}
 
-\begin{question}[一维无限长杆上的热传导]
-
+\begin{question}
 求解
 \[
 \begin{cases}
-\dfrac{\partial u}{\partial t}-\kappa\dfrac{\partial^2u}{\partial x^2}=\ee^{-\alpha t},
+\dfrac{\partial u}{\partial t}-\kappa\dfrac{\partial^2u}{\partial x^2}=S_0\ee^{-\alpha t},
 &-\infty<x<+\infty,\ t>0,\\
-u|_{t=0}=\delta(x).
+u|_{t=0}=C_0\delta(x).
 \end{cases}
 \]
 
+其中 $u$ 为温差，$\kappa>0$ 为热扩散率，$\alpha\ge0$ 为衰减率，$S_0$ 的单位为 $\mathrm{K/s}$，$C_0$ 的单位为 $\mathrm{K\,m}$。初值按分布意义取到，并要求每个 $t>0$ 时
+$u(x,t)-S_0\int_0^t\ee^{-\alpha s}\dd s\to0$（$|x|\to\infty$）。
+
 \begin{solution}
-
-把解分成两部分：
+将解分成初值响应和源项响应 $u=u_1+u_2$。取
+$\widehat u_1(k,t)=\int_{\mathbb{R}}u_1(x,t)\ee^{-\ii kx}\dd{x}$，则
 \[
- u=u_1+u_2.
+ \partial_t\widehat u_1=-\kappa k^2\widehat u_1,
+ \qquad \widehat u_1(k,0)=C_0,
+ \qquad \widehat u_1(k,t)=C_0\ee^{-\kappa k^2t}.
 \]
-其中 $u_1$ 为热核对应于初值 $\delta(x)$ 的解：
+利用 Gaussian 积分完成逆变换，
 \[
- u_1(x,t)=\frac{1}{\sqrt{4\pi\kappa t}}\exp\!\left(-\frac{x^2}{4\kappa t}\right).
+ u_1(x,t)=\frac{C_0}{2\pi}\int_{\mathbb{R}}
+ \exp(-\kappa tk^2+\ii kx)\dd{k}
+ =\frac{C_0}{\sqrt{4\pi\kappa t}}\exp\left(-\frac{x^2}{4\kappa t}\right).
 \]
-
-对强迫项，由于右端仅依赖于 $t$，可令 $u_2=u_2(t)$，则
+均匀源只激发与 $x$ 无关的响应，故
 \[
- u_2'(t)=\ee^{-\alpha t},\qquad u_2(0)=0.
+ u_2'(t)=S_0\ee^{-\alpha t},\quad u_2(0)=0,
+ \qquad u_2(t)=S_0\int_0^t\ee^{-\alpha s}\dd{s}.
 \]
-故
+所求温度为
 \[
- u_2(t)=\frac{1-\ee^{-\alpha t}}{\alpha}.
+\boxed{u(x,t)=\frac{C_0\ee^{-x^2/(4\kappa t)}}{\sqrt{4\pi\kappa t}}
+ +\begin{cases}S_0(1-\ee^{-\alpha t})/\alpha,&\alpha>0,\\S_0t,&\alpha=0.\end{cases}}
 \]
-所以
-\ansmath{u(x,t)=\frac{1}{\sqrt{4\pi\kappa t}}\exp\!\left(-\frac{x^2}{4\kappa t}\right)
- +\frac{1-\ee^{-\alpha t}}{\alpha}.}
-
 \end{solution}
 \end{question}
 
-\begin{question}[二维半圆形薄膜振动的 Green 函数]
-
-求半圆域
+\begin{question}
+设 $R,a>0$，下述已知数据满足相应边界及初始相容条件。求半圆域
 \[
  y>0,\qquad x^2+y^2<R^2
 \]
@@ -110,30 +106,24 @@ u|_{y=0}=g(x,y,t),\qquad u|_{x^2+y^2=R^2}=h(x,y,t),\\
 u|_{t=0}=\phi(x,y),\qquad \left.\dfrac{\partial u}{\partial t}\right|_{t=0}=\psi(x,y)
 \end{cases}
 \]
-的 Green 函数。提示：
-\[
-\delta(x-x')\delta(y-y')=\frac1\rho\delta(\rho-\rho')\delta(\varphi-\varphi').
-\]
+的齐次 Dirichlet 迟滞 Green 函数，归一化为
+$(\partial_t^2-a^2\Delta)G=\delta(t-t')\delta(x-x')\delta(y-y')$。
+若 $u$ 为位移，则 $f$ 为加速度，$g,h,\phi$ 为位移，$\psi$ 为速度。
 
 \begin{solution}
-
-在极坐标下，半圆域对应于
+在 $0<\rho<R$、$0<\varphi<\pi$ 上，齐次 Dirichlet 空间本征函数为
 \[
- 0<\rho<R,\qquad 0<\varphi<\pi.
+\Phi_{nm}(\rho,\varphi)=J_n(j_{n,m}\rho/R)\sin(n\varphi),\qquad
+\lambda_{n,m}=j_{n,m}/R,\qquad n,m\ge1,
 \]
-若按齐次 Dirichlet 边界讨论 Green 函数，则角向本征函数为
+其中 $j_{n,m}$ 为 $J_n$ 的第 $m$ 个正零点，且
+$-\Delta\Phi_{nm}=\lambda_{n,m}^2\Phi_{nm}$。
+由 Bessel 方程得到
 \[
- \sin(n\varphi),\qquad n=1,2,\dots
+\left\{\frac{z^2}{2}\left[J_n'(z)^2+
+(1-n^2/z^2)J_n(z)^2\right]\right\}'=zJ_n(z)^2.
 \]
-径向本征函数为
-\[
- J_n\!\Bigl(\frac{j_{n,m}}{R}\rho\Bigr),
-\qquad m=1,2,\dots,
-\]
-其中 $j_{n,m}$ 是 $J_n$ 的第 $m$ 个正零点。对应特征值
-\[
- \lambda_{n,m}=\frac{j_{n,m}}{R}.
-\]
+在 $z=j_{n,m}$ 处 $J_n'=-J_{n+1}$，结合角向积分 $\pi/2$，
 归一化模方为
 \[
 N_{n,m}=
@@ -141,85 +131,70 @@ N_{n,m}=
 \int_0^R \rho J_n^2\!\Bigl(\frac{j_{n,m}}{R}\rho\Bigr)\dd{\rho}
 =\frac{\pi R^2}{4}J_{n+1}(j_{n,m})^2.
 \]
-因此 Green 函数可写成
-\ansmath{G(\rho,\varphi,t;\rho',\varphi',t')
-=H(t-t')
-\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
-\frac{\sin\bigl(a\lambda_{n,m}(t-t')\bigr)}{a\lambda_{n,m}N_{n,m}}
-J_n\!\Bigl(\frac{j_{n,m}}{R}\rho\Bigr)
-J_n\!\Bigl(\frac{j_{n,m}}{R}\rho'\Bigr)
-\sin(n\varphi)\sin(n\varphi').}
-将 $N_{n,m}$ 代入，可进一步写成
+展开 $G=\sum_{n,m}g_{nm}(t,t')\Phi_{nm}(\rho,\varphi)
+\Phi_{nm}(\rho',\varphi')/N_{nm}$ 后，空间完备性给出
 \[
-G=H(t-t')\sum_{n,m}
-\frac{4}{\pi a R j_{n,m}J_{n+1}(j_{n,m})^2}
-\sin\Bigl(\frac{a j_{n,m}}{R}(t-t')\Bigr)
-J_n\!\Bigl(\frac{j_{n,m}}{R}\rho\Bigr)
-J_n\!\Bigl(\frac{j_{n,m}}{R}\rho'\Bigr)
-\sin(n\varphi)\sin(n\varphi').
+ [\partial_t^2+a^2\lambda_{n,m}^2]g_{nm}=\delta(t-t'),\qquad
+ g_{nm}=0\quad(t<t').
 \]
-
+跨过 $t=t'$ 积分要求 $g_{nm}$ 连续且 $\partial_tg_{nm}(t'^+,t')=1$，故
+\[
+\boxed{G=H(t-t')\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
+ \frac{\sin[a\lambda_{n,m}(t-t')]}{a\lambda_{n,m}N_{n,m}}
+ \Phi_{nm}(\rho,\varphi)\Phi_{nm}(\rho',\varphi')}.
+\]
 \end{solution}
 \end{question}
 
-\begin{question}[泛函极值曲线]
-
-求泛函
+\begin{question}
+设 $\Omega=\{(x,y,z):z>0,\ x^2+y^2+z^2<a^2\}$，$a>0$。
+在实函数空间 $H_0^1(\Omega)$ 中求泛函；这里函数及一阶弱导数平方可积，边界值为零，即为内部紧支撑光滑函数在相应范数下的闭包：
 \[
-J[u]=\iiint_{z>0,\ x^2+y^2+z^2<a^2}\bigl((\nabla u)^2-k^2u^2-zu\bigr)\,dxdydz
+J[u]=\iiint_\Omega\bigl(|\nabla u|^2-k^2u^2-zu\bigr)\,\dd^3r
 \]
-的极值曲线 $u(x,y,z)$，其中
-\[
- u|_{z=0}=0,
- \qquad u|_{x^2+y^2+z^2=a^2}=0,
-\]
-且 $a,k>0$ 并满足 $ka\ne \tan ka$。
+的极小函数。已知 $0<ka<\alpha_1$，其中 $\alpha_1$ 是球 Bessel 函数 $j_1$ 的最小正零点。
 
 \begin{solution}
-
-Euler--Lagrange 方程为
+对任意 $\eta\in H_0^1(\Omega)$ 取 $u+\epsilon\eta$，有
 \[
-\frac{\partial L}{\partial u}-\nabla\cdot\frac{\partial L}{\partial (\nabla u)}=0
-\quad\Longrightarrow\quad
+\begin{aligned}
+\delta J[u;\eta]
+&=\int_\Omega[2\nabla u\cdot\nabla\eta-(2k^2u+z)\eta]\,\dd^3r\\
+&=2\int_{\partial\Omega}\eta\,\partial_nu\,\dd S
+-\int_\Omega(2\Delta u+2k^2u+z)\eta\,\dd^3r.
+\end{aligned}
+\]
+边界项为零，内部变分任意，故驻值方程为
+\[
 \Delta u+k^2u=-\frac{z}{2}.
 \]
-右端与区域都关于 $z$ 轴对称，且源项正比于 $z=r\cos\theta$，因此设
+源项 $z=r\cos\theta$ 属于 $\ell=1$ 角向模。径向齐次方程为
 \[
- u(r,\theta)=v(r)\cos\theta.
+R''+\frac{2}{r}R'+\left(k^2-\frac{2}{r^2}\right)R=0,
 \]
-一个显然的特解是
-\[
- u_p=-\frac{z}{2k^2}.
-\]
-齐次方程
-\[
-(\Delta+k^2)u_h=0
-\]
-中，与 $\cos\theta$ 相应的正则解为球 Bessel 函数
-\[
- u_h=A j_1(kr)\cos\theta.
-\]
-故总解为
-\[
- u=\Bigl(Aj_1(kr)-\frac{r}{2k^2}\Bigr)\cos\theta.
-\]
-由球面边界 $u(a,\theta)=0$ 得
-\[
- A=\frac{a}{2k^2j_1(ka)}.
-\]
-于是
+其原点正则解为 $j_1(kr)$；特解为 $-z/(2k^2)$。故取
+$u=[A j_1(kr)-r/(2k^2)]\cos\theta$，它在平面边界 $z=0$ 为零。
+球面边界给 $A=a/[2k^2j_1(ka)]$，从而
 \ansmath{u(r,\theta)=\left[\frac{a}{2k^2j_1(ka)}j_1(kr)-\frac{r}{2k^2}\right]\cos\theta.}
-因 $z=r\cos\theta$，也可写成
-\ansmath{u(x,y,z)=\frac{z}{2k^2}\left[\frac{a}{r}\frac{j_1(kr)}{j_1(ka)}-1\right],
- \qquad r=\sqrt{x^2+y^2+z^2}.}
-其中
-\[
- j_1(x)=\frac{\sin x-x\cos x}{x^2}.
-\]
-条件 $ka\ne \tan ka$ 恰好保证 $j_1(ka)\ne 0$。
 
+取
+$\varphi_1=j_1(\alpha_1r/a)\cos\theta$，它在半球内部为正，在边界为零，且
+$-\Delta\varphi_1=\lambda_1\varphi_1$，$\lambda_1=\alpha_1^2/a^2$。
+对内部紧支撑的光滑 $\eta$，写 $\eta=\varphi_1w$。展开平方并对交叉项分部积分：
+\[
+\begin{aligned}
+\int_\Omega|\nabla\eta|^2
+&=\int_\Omega\left[\varphi_1^2|\nabla w|^2+
+\nabla\varphi_1\cdot\nabla(\varphi_1w^2)\right]\\
+&=\int_\Omega\varphi_1^2|\nabla w|^2+\lambda_1\int_\Omega\eta^2.
+\end{aligned}
+\]
+因此 $\int|\nabla\eta|^2\ge\lambda_1\int\eta^2$；由 $H_0^1$ 的闭包定义，
+该不等式延续到全部 $\eta\in H_0^1$。该泛函为二次型加线性项，驻值条件使展开中的交叉项消失，故对任意非零 $\eta$，
+\[
+ J[u+\eta]-J[u]=\int_\Omega(|\nabla\eta|^2-k^2\eta^2)\dd^3r
+ \ge(\lambda_1-k^2)\int_\Omega\eta^2\dd^3r>0.
+\]
+故所得 $u$ 是 $H_0^1(\Omega)$ 中唯一的全局极小函数。
 \end{solution}
 \end{question}
-
-\clearpage
-

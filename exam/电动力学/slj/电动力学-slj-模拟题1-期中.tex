@@ -1,0 +1,337 @@
+\heading{电动力学-slj-模拟题1-期中}
+
+\begin{question}
+两块无限接地理想导体平面分别占 $x=0$ 与 $y=0$，其交线为 $z$ 轴。考虑真空中的直角楔形区域
+$x>0,y>0$，一个点电荷 $q\ne0$ 位于 $(a,b,0)$，$a,b>0$，并设远处电势趋于零。
+$\Phi$ 表示静电势。
+\begin{enumerate}
+\item 利用镜像法列出使该区域的电势满足两块导体均接地的全部像电荷及其位置，说明为什么需要三个像电荷。
+\item 求真实电荷受到导体的 $x,y$ 两个力分量，并证明它们均指向邻近导体平面。
+\item 以 $\Phi_{\mathrm{image}}$ 表示三个像电荷在物理区域产生的电势，用 $U=\tfrac{1}{2}q\Phi_{\mathrm{image}}(a,b,0)$ 求静电组装能，核对 $F_x=-\partial_aU$、$F_y=-\partial_bU$，解释为什么这一能量不是像电荷之间的真实库仑总能。
+\item 求 $x=0,y>0$ 上的感应面电荷密度及其总量，再由对称性给出另一接地面的总感应电荷。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 三个像电荷为
+\[
+ \boxed{q_1=-q\text{ 位于 }(-a,b,0),\quad
+ q_2=-q\text{ 位于 }(a,-b,0),\quad
+ q_3=q\text{ 位于 }(-a,-b,0)}.
+\]
+分别反射真实电荷可满足一个接地面，但这两个负像又会影响另一面的势，因此还须对两个坐标同时反射，加入正像。该四点集合在任一平面反射下电量反号，反射过程至此闭合。
+在任意 $(0,y,z)$ 上，真实电荷与 $q_1$ 距离相等且电量相反，$q_2$ 与 $q_3$ 也成对抵消；$y=0$ 面同理。四源的势在无穷远趋零，而物理区域中只有真实源，故由唯一性定理得到所求解。
+
+\item 真实电荷的受力只需叠加三个像产生的场。记 $s=\sqrt{a^2+b^2}$，像源到真实电荷的位移分别为 $2a\hat{\mathbf{x}}$、$2b\hat{\mathbf{y}}$ 和 $2a\hat{\mathbf{x}}+2b\hat{\mathbf{y}}$，于是
+\[
+ \boxed{F_x=\frac{q^2}{16\pi\epsilon_0}\left(-\frac{1}{a^2}+\frac{a}{s^3}\right),\qquad
+ F_y=\frac{q^2}{16\pi\epsilon_0}\left(-\frac{1}{b^2}+\frac{b}{s^3}\right),\qquad F_z=0}.
+\]
+由于 $s^3>a^3$ 且 $s^3>b^3$，非零 $q$ 时两括号严格为负，故两力分量分别指向 $x=0$、$y=0$ 平面。
+
+\item 像源势为
+\[
+ \Phi_{\mathrm{image}}(a,b,0)=\frac{q}{8\pi\epsilon_0}
+ \left(-\frac{1}{a}-\frac{1}{b}+\frac{1}{s}\right).
+\]
+因此，去掉点电荷的固定自能后，
+\[
+ \boxed{U=\frac{1}{2}q\Phi_{\mathrm{image}}
+ =\frac{q^2}{16\pi\epsilon_0}
+ \left(-\frac{1}{a}-\frac{1}{b}+\frac{1}{\sqrt{a^2+b^2}}\right)}.
+\]
+利用 $\partial_a(s^{-1})=-a/s^3$，得
+\[
+ -\partial_aU=\frac{q^2}{16\pi\epsilon_0}\left(-a^{-2}+a/s^3\right)=F_x,
+ \qquad -\partial_bU=F_y.
+\]
+因子 $1/2$ 可由固定位置逐步充电解释：电量从 $0$ 增到 $q$ 时，感应势与瞬时电量 $q'$ 成正比，故
+$U=\int_0^q\Phi_{\mathrm{image}}(q')\dd q'=q\Phi_{\mathrm{image}}(q)/2$。
+像电荷的位置和电量受边界与真实电荷共同约束，不是可独立组装的真实电荷；把四个点源的所有两两库仑能相加会额外计算物理区域外的虚构相互作用。
+\item 导体指向物理区域的法向为 $+\hat{\mathbf{x}}$。用 $\sigma_x=-\epsilon_0\partial_x\Phi|_{x=0^+}$，四个源逐项求导得
+\[
+ \sigma_x(y,z)=-\frac{qa}{2\pi}
+ \left[\frac{1}{(a^2+(y-b)^2+z^2)^{3/2}}
+       -\frac{1}{(a^2+(y+b)^2+z^2)^{3/2}}\right].
+\]
+先积分 $z$，利用 $\int_{-\infty}^\infty\dd z/(A^2+z^2)^{3/2}=2/A^2$（$A>0$），再积分 $y>0$，得到
+\[
+ Q_x=-\frac{qa}{\pi}\int_0^\infty
+ \left[\frac{1}{a^2+(y-b)^2}-\frac{1}{a^2+(y+b)^2}\right]\dd y
+ =-\frac{2q}{\pi}\arctan\frac{b}{a}.
+\]
+交换 $a,b$，$Q_y=-2q\arctan(a/b)/\pi$。因 $a,b>0$，两反正切之和为 $\pi/2$，所以 $Q_x+Q_y=-q$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无外加磁场时，半径 $R>0$ 的无限长非磁圆柱带轴向均匀稳恒体电流 $\mathbf{J}=J_0\hat{\mathbf{z}}$。
+圆柱内外的磁导率均为 $\mu_0$。
+取圆柱轴为 $z$ 轴，柱坐标为 $(r,\phi,z)$，$J_0$ 为实常数、单位 $\mathrm{A/m^2}$。
+\begin{enumerate}
+\item 求内外磁场并检验边界连接条件。
+\item 求圆柱内部的单位长度磁能。
+\item 令总电流 $I=\pi R^2J_0$。在半径 $b>R$ 处增加同轴薄回流壳，总轴向回流为 $-I$、均匀面电流密度为 $K_z=-I/(2\pi b)$，壳内外均为真空。求整个回路单位长度的电感，并解释远区能量为何变得有限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 轴向均匀电流产生方位磁场，安培环路给出
+\[
+ 2\pi rB_\phi(r)=\mu_0I_{\mathrm{enc}},\qquad
+ I_{\mathrm{enc}}=\begin{cases}J_0\pi r^2,&r<R,\\J_0\pi R^2,&r>R.\end{cases}
+\]
+所以
+\[
+ \boxed{\mathbf{B}(r)=\begin{cases}
+ \dfrac{\mu_0J_0r}{2}\hat{\boldsymbol{\phi}},&r<R,\\[0.4em]
+ \dfrac{\mu_0J_0R^2}{2r}\hat{\boldsymbol{\phi}},&r>R.
+ \end{cases}}
+\]
+边界上无自由面电流且内外磁导率相同，故切向 $H$ 及 $B$ 连续，
+\[
+ B_\phi(R^-)=B_\phi(R^+)=\frac{\mu_0J_0R}{2}.
+\]
+法向 $B$ 在两侧均为零。
+
+\item 内部每单位长度的磁能为
+\[
+ \boxed{U'=\int_0^R\frac{B^2}{2\mu_0}\,2\pi r\dd r
+ =\frac{\pi\mu_0J_0^2}{4}\int_0^Rr^3\dd r
+ =\frac{\pi\mu_0J_0^2R^4}{16}}.
+\]
+
+\item 由 $I=\pi R^2J_0$，原内部磁能为 $U'_{\mathrm{int}}=\mu_0I^2/(16\pi)$。在 $R<r<b$，安培环路仍给 $B_\phi=\mu_0I/(2\pi r)$；$r>b$ 所围总电流为零，磁场为零。因此
+\[
+ U'_{\mathrm{ext}}=\int_R^b\frac{\mu_0I^2}{8\pi^2r^2}2\pi r\dd r
+ =\frac{\mu_0I^2}{4\pi}\ln\frac{b}{R},
+ \qquad L'=\frac{2(U'_{\mathrm{int}}+U'_{\mathrm{ext}})}{I^2}
+ =\frac{\mu_0}{8\pi}+\frac{\mu_0}{2\pi}\ln\frac{b}{R}.
+\]
+理想零厚度回流壳没有需要另积分的内部体积。回流把外磁场截断在 $r=b$，消除了无限远的对数发散。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+点自由电荷 $q$ 位于原点。球面 $r=R>0$ 以外的绝对介电常数为 $\varepsilon_2>0$、以内为 $\varepsilon_1>0$。两区均为均匀线性各向同性介质，界面上无自由面电荷，也无外加电场。
+$r$ 是距原点的距离，$\Phi$ 表示静电势。
+\begin{enumerate}
+\item 求两区电场和边界上的极化束缚面电荷。
+\item 解释总自由通量为何不变。
+\item 取 $\Phi(\infty)=0$，求两区电势，说明界面处势的连接。
+\item 与全空间均为 $\varepsilon_1$ 的同一中心点电荷比较，求相同短程正则化下的有限场能差，并与中心电荷的感应势核对。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 无界面自由电荷，球对称性与 $\oint\mathbf{D}\cdot\dd\mathbf{a}=q$ 给出
+\[
+ \mathbf{D}=\frac{q}{4\pi r^2}\hat{\mathbf{r}},\qquad
+ \boxed{\mathbf{E}=\begin{cases}
+ \dfrac{q}{4\pi\varepsilon_1r^2}\hat{\mathbf{r}},&0<r<R,\\[0.4em]
+ \dfrac{q}{4\pi\varepsilon_2r^2}\hat{\mathbf{r}},&r>R.
+ \end{cases}}
+\]
+在 $r=R$，$D_r$ 连续，电场满足 $\varepsilon_1E_{1r}=\varepsilon_2E_{2r}$。
+以 $\hat{\mathbf{r}}$ 为从介质 1 指向介质 2 的法向，
+$\mathbf{P}_i=(\varepsilon_i-\epsilon_0)\mathbf{E}_i$，所以
+\[
+ \boxed{\sigma_b=(\mathbf{P}_1-\mathbf{P}_2)\cdot\hat{\mathbf{r}}
+ =\frac{q\epsilon_0}{4\pi R^2}
+ \left(\frac{1}{\varepsilon_2}-\frac{1}{\varepsilon_1}\right)}.
+\]
+该式也可由 $\epsilon_0(E_{2r}-E_{1r})=\sigma_b$ 核对。若 $\varepsilon_1>\varepsilon_2$，束缚面电荷与 $q$ 同号。
+
+\item $\mathbf{D}$ 的高斯定律只含自由电荷，因此任意包围原点的闭曲面都有
+\[
+ \boxed{\oint\mathbf{D}\cdot\dd\mathbf{a}=q}.
+\]
+介电常数改变 $\mathbf{E}$ 及束缚电荷，却不改变所包围的自由电荷，因而不改变 $\mathbf{D}$ 的通量。
+\item 由 $E_r=-\partial_r\Phi$，先从无穷远积分外区，再在 $r=R$ 连续接续，得
+\[
+ \Phi(r)=\begin{cases}
+ \displaystyle\frac{q}{4\pi\varepsilon_1r}
+ +\frac{q}{4\pi R}\left(\frac{1}{\varepsilon_2}-\frac{1}{\varepsilon_1}\right),&0<r<R,\\[0.5em]
+ \displaystyle\frac{q}{4\pi\varepsilon_2r},&r>R.
+ \end{cases}
+\]
+没有电偶极面层，电势连续，而法向电场一般跳跃。
+\item 以同一个半径 $r_0<R$ 的小球截去两模型的源奇点，内区能量完全相消。场能差只来自外区：
+\[
+ \Delta U=\int_R^\infty\frac{1}{2}
+ \left(\frac{D_r^2}{\varepsilon_2}-\frac{D_r^2}{\varepsilon_1}\right)4\pi r^2\dd r
+ =\frac{q^2}{8\pi R}\left(\frac{1}{\varepsilon_2}-\frac{1}{\varepsilon_1}\right).
+\]
+它不依赖 $r_0$。中心的有限感应势是第 (c) 问内区的常数项 $\Phi_{\mathrm{ind}}$，因此 $\Delta U=q\Phi_{\mathrm{ind}}/2$，与线性极化的充电积分一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+半径 $a>0$ 的均匀线性各向同性介质球置于真空，绝对介电常数为 $\varepsilon>0$，球面无自由电荷。远处给定静电场 $\mathbf{E}_0=E_0\hat{\mathbf{z}}$，$E_0>0$。以球心为原点，球坐标为 $(r,\theta,\phi)$，$\theta$ 从 $+z$ 轴量起，远处电势满足 $\Phi+E_0r\cos\theta\to0$。
+\begin{enumerate}
+\item 从拉普拉斯方程与界面条件求内、外电势和球内电场。
+\item 求外部感应电偶极矩 $\mathbf{p}$，定义并计算静电极化率 $\alpha_e$，使 $\mathbf{p}=\alpha_e\mathbf{E}_0$。
+\item 求束缚面电荷密度，直接积分核对总束缚电荷与偶极矩。
+\item 若外场在长度尺度 $L\gg a$ 上缓慢变化，忽略高于电偶极的响应，求球的有效相互作用能和力；说明均匀场及 $\varepsilon=\epsilon_0$ 的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 轴对称边界只含一次角函数 $\cos\theta$。在原点有限、在远处满足给定渐近式的候选势为
+\[
+ \Phi_{\mathrm{in}}=-Ar\cos\theta,\qquad
+ \Phi_{\mathrm{out}}=-E_0r\cos\theta+\frac{B\cos\theta}{r^2},
+\]
+其中 $A$ 的单位为 $\mathrm{V/m}$，$B$ 的单位为 $\mathrm{V\,m^2}$。它们分别满足拉普拉斯方程。界面上电势连续、法向电位移连续，给出
+\[
+ A=E_0-\frac{B}{a^3},\qquad
+ \varepsilon A=\epsilon_0\left(E_0+\frac{2B}{a^3}\right).
+\]
+因此
+\[
+ A=\frac{3\epsilon_0E_0}{\varepsilon+2\epsilon_0},\qquad
+ B=\frac{\varepsilon-\epsilon_0}{\varepsilon+2\epsilon_0}a^3E_0,
+ \qquad \mathbf{E}_{\mathrm{in}}=A\hat{\mathbf{z}}.
+\]
+\item 真空点偶极势为 $\mathbf{p}\cdot\hat{\mathbf{r}}/(4\pi\epsilon_0r^2)$，与上式比较得
+\[
+ \mathbf{p}=4\pi\epsilon_0 B\hat{\mathbf{z}},\qquad
+ \alpha_e=4\pi\epsilon_0a^3\frac{\varepsilon-\epsilon_0}{\varepsilon+2\epsilon_0}.
+\]
+$\alpha_e$ 的单位为 $\mathrm{F\,m^2}$；介电常数小于环境值时可为负。
+\item 球内极化强度为 $\mathbf{P}=(\varepsilon-\epsilon_0)A\hat{\mathbf{z}}$，体束缚电荷 $-\nabla\cdot\mathbf{P}=0$。向外法向为 $\hat{\mathbf{r}}$，故
+\[
+ \sigma_b=(\varepsilon-\epsilon_0)A\cos\theta.
+\]
+利用 $\dd a=a^2\sin\theta\dd\theta\dd\phi$，总量为零；横向偶极积分由方位对称性相消，而
+\[
+ p_z=2\pi a^3(\varepsilon-\epsilon_0)A
+ \int_0^\pi\cos^2\theta\sin\theta\dd\theta
+ =\frac{4\pi a^3}{3}(\varepsilon-\epsilon_0)A,
+\]
+与第 (b) 问相同。
+\item 令 $\mathbf{R}$ 为球心位置，$\mathbf{E}_0(\mathbf{R})$ 为没有球时的外场。建立外场时感应偶极与场成正比，故有效势能为
+\[
+ U_{\mathrm{eff}}=-\int_0^{\mathbf{E}_0}\mathbf{p}\cdot\dd\mathbf{E}
+ =-\frac{1}{2}\alpha_e|\mathbf{E}_0|^2,
+ \qquad
+ \mathbf{F}=-\nabla_{\mathbf{R}}U_{\mathrm{eff}}
+ =\frac{1}{2}\alpha_e\nabla_{\mathbf{R}}|\mathbf{E}_0|^2.
+\]
+均匀场中合力为零；$\varepsilon=\epsilon_0$ 时没有感应偶极或此阶受力。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{22\baselineskip}
+\begin{question}
+真空球域 $r<a$（$a>0$）无电荷。球面北、南半球电极分别保持电势 $+V_0$、$-V_0$，$V_0>0$，赤道为理想零宽绝缘缝。以球心为原点，$\theta$ 从北极轴 $+z$ 量起；边界值在赤道之外为 $\Phi(a,\theta)=V_0\sgn(\cos\theta)$，赤道线上取零；$\sgn x$ 在 $x>0$、$x<0$ 时分别为 $+1$、$-1$。
+\begin{enumerate}
+\item 求球内电势的收敛级数及所有展开系数。
+\item 令 $u=z/a$，求轴线上 $|u|<1$ 的电势闭式，并给出 $u=0$ 的连续值。
+\item 求中心电场及电势的三次齐次修正项，说明中心场的方向。
+\item 将角展开截断至 $\ell=2N+1$，$N$ 为非负整数。用场能或边界积分求截断能量 $U_N$，判断 $N\to\infty$ 时是否有限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $P_\ell$ 为满足 $P_\ell(1)=1$ 的勒让德多项式。原点有限的轴对称调和函数写成
+\[
+ \Phi(r,\theta)=\sum_{\ell=0}^\infty A_\ell(r/a)^\ell P_\ell(\cos\theta).
+\]
+由正交关系 $\int_{-1}^1P_\ell P_m\dd x=2\delta_{\ell m}/(2\ell+1)$ 及边界的奇性，偶数阶系数为零。对 $\ell=2j+1$，用 $(2\ell+1)P_\ell=P'_{\ell+1}-P'_{\ell-1}$ 积分得
+\[
+ A_{2j+1}=(4j+3)V_0\int_0^1P_{2j+1}(x)\dd x
+ =V_0[P_{2j}(0)-P_{2j+2}(0)].
+\]
+由 Rodrigues 表示在 $x=0$ 取值，$c_j=P_{2j}(0)=(-1)^j(2j)!/[2^{2j}(j!)^2]$，故
+$A_{2j+1}=V_0(4j+3)c_j/(2j+2)$。任意闭球 $r\le\rho a$、$0<\rho<1$ 上，幂因子使级数及其导数绝对收敛；边界跳跃处不能逐项假定电场有限。
+\item 轴线上 $r^\ell P_\ell(\cos\theta)=z^\ell$。由二项式级数
+$\sum_{j\ge0}c_ju^{2j}=(1+u^2)^{-1/2}$，以及逐项积分
+\[
+ \sum_{j\ge0}\frac{c_ju^{2j}}{2j+2}
+ =\frac{1}{u^2}\int_0^u\frac{t\dd t}{\sqrt{1+t^2}}
+ =\frac{\sqrt{1+u^2}-1}{u^2},
+\]
+得到
+\[
+ \Phi(0,0,z)=V_0\left[
+ \frac{2u}{\sqrt{1+u^2}}-\frac{\sqrt{1+u^2}-1}{u}\right].
+\]
+第二项在 $u=0$ 取连续极限，故中心电势为零；当 $u\to\pm1$ 时回到两极电势。
+\item 前两项系数为 $A_1=3V_0/2$、$A_3=-7V_0/8$，于是
+\[
+ \Phi=\frac{3V_0z}{2a}
+ -\frac{7V_0}{16a^3}(5z^3-3zr^2)+O(V_0r^5/a^5),
+ \qquad \mathbf{E}(0)=-\frac{3V_0}{2a}\hat{\mathbf{z}}.
+\]
+中心场由北侧高电势指向南侧低电势。
+\item 以 $\Phi_N$ 表示截断势、$\dd\Omega=\sin\theta\dd\theta\dd\phi$ 表示立体角元，其中 $\phi$ 为方位角。分部积分利用 $\nabla^2\Phi_N=0$ 给出
+\[
+ U_N=\frac{\epsilon_0}{2}\int_{r<a}|\nabla\Phi_N|^2\dd^3r
+ =\frac{\epsilon_0a^2}{2}\int\Phi_N(a,\theta)\partial_r\Phi_N(a,\theta)\dd\Omega
+ =2\pi\epsilon_0a\sum_{j=0}^N\frac{2j+1}{4j+3}A_{2j+1}^2.
+\]
+将 $j!\sim\sqrt{2\pi j}(j/\ee)^j$ 代入 $c_j$，得 $c_j^2\sim1/(\pi j)$，故每个大 $j$ 项为
+$4\epsilon_0aV_0^2/j+O(j^{-2})$。于是
+\[
+ U_N=4\epsilon_0aV_0^2\ln N+O(\epsilon_0aV_0^2).
+\]
+理想零宽缝附近的场能对数发散；球内任意严格远离边界的区域，其场和能量仍有限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两条真空中无限长直圆导线半径同为 $a$、轴间距为 $d$，$d\gg a>0$，轴平行于 $z$。第一根沿 $+z$ 载电流 $I$，第二根载回流 $-I$，$I>0$；各截面内电流均匀且磁导率为 $\mu_0$。只保留细线近似的领先项，$L'$ 表示整个双线回路单位长度的电感，单位为 $\mathrm{H/m}$。
+\begin{enumerate}
+\item 求两轴之间外部磁场，并由回路磁通求外部电感 $L'_{\mathrm{ext}}$。
+\item 由两根导线内部的场能求内部电感，给出 $L'$。
+\item 在电源保持 $I$ 不变时，求单位长度的分离力，并核对电源供能、场能变化和机械功的关系。
+\item 若回路与电源断开并理想保持单位长度磁链 $\Psi'=L'I$ 不变，求电流随 $d$ 的变化及此时的分离力。比较对场能求导时所固定的量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取两轴为 $x=0,d$，在 $a<x<d-a$ 上两线磁场同向，大小为
+\[
+ B_y(x)=\frac{\mu_0I}{2\pi}\left(\frac{1}{x}+\frac{1}{d-x}\right).
+\]
+穿过两导线间单位长度带状曲面的磁通为
+\[
+ \Psi'_{\mathrm{ext}}=\int_a^{d-a}B_y\dd x
+ =\frac{\mu_0I}{\pi}\ln\frac{d-a}{a}
+ =\frac{\mu_0I}{\pi}\ln\frac{d}{a}+O(\mu_0Ia/d).
+\]
+在所保留的细线近似下，$L'_{\mathrm{ext}}=\mu_0\ln(d/a)/\pi$。
+\item 每根导线内 $B_\phi(r)=\mu_0Ir/(2\pi a^2)$，故两根的内部场能之和为
+\[
+ U'_{\mathrm{int}}=2\int_0^a\frac{B_\phi^2}{2\mu_0}2\pi r\dd r
+ =\frac{\mu_0I^2}{8\pi}.
+\]
+用 $U'=L'I^2/2$ 定义电感，得
+\[
+ L'_{\mathrm{int}}=\frac{\mu_0}{4\pi},\qquad
+ L'=\frac{\mu_0}{\pi}\ln\frac{d}{a}+\frac{\mu_0}{4\pi}.
+\]
+回流使远处合场按距离平方衰减，外部总能量不再具有单根无回流导线的远区对数发散。
+\item 相反电流相互排斥，单位长度力的大小为
+\[
+ f_d=I\frac{\mu_0I}{2\pi d}=\frac{\mu_0I^2}{2\pi d}.
+\]
+令 $d$ 增加 $\dd d$，电源供给的电功为
+$\dd W'_{\mathrm{src}}=I\dd\Psi'=I^2\dd L'$，场能增加
+$\dd U'=I^2\dd L'/2$。剩余为机械功
+\[
+ f_d\dd d=\dd W'_{\mathrm{src}}-\dd U'
+ =\frac{1}{2}I^2\frac{\dd L'}{\dd d}\dd d,
+\]
+与直接磁力一致。固定电流时场能本身不包含电源的能量，不能把 $-\partial_dU'|_I$ 当作机械力。
+\item 固定磁链时 $I(d)=\Psi'/L'(d)$、$U'=\Psi'^2/(2L')$，无外部电源做功，故
+\[
+ f_d=-\left.\frac{\partial U'}{\partial d}\right|_{\Psi'}
+ =\frac{\Psi'^2}{2L'^2}\frac{\dd L'}{\dd d}
+ =\frac{\mu_0I(d)^2}{2\pi d}.
+\]
+力仍为排斥力；增大间距使电感增大、电流减小，磁场能的减少供给机械功。
+\end{enumerate}
+\end{solution}
+\end{question}

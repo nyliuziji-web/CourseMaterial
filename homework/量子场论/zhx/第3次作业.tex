@@ -1,0 +1,262 @@
+\heading{第3次作业}
+
+\begin{question}
+设 $\theta_{\alpha\beta}$ 为实反对称参数，定义有限变换
+\[
+\Lambda(\theta_{\alpha\beta})^\mu{}_{\nu}
+=
+\left[\exp\left(-\frac{\ii}{2}\theta_{\alpha\beta}M^{\alpha\beta}\right)\right]^\mu{}_{\nu}.
+\]
+其中 \(M^{\alpha\beta}\) 是生成元矩阵，六个独立生成元的具体形式为：
+\[
+M^{01}=\ii\begin{pmatrix}
+0&1&0&0\\
+1&0&0&0\\
+0&0&0&0\\
+0&0&0&0
+\end{pmatrix},
+\qquad
+M^{02}=\ii\begin{pmatrix}
+0&0&1&0\\
+0&0&0&0\\
+1&0&0&0\\
+0&0&0&0
+\end{pmatrix},
+\]
+\[
+M^{03}=\ii\begin{pmatrix}
+0&0&0&1\\
+0&0&0&0\\
+0&0&0&0\\
+1&0&0&0
+\end{pmatrix},
+\qquad
+M^{12}=\ii\begin{pmatrix}
+0&0&0&0\\
+0&0&-1&0\\
+0&1&0&0\\
+0&0&0&0
+\end{pmatrix},
+\]
+\[
+M^{23}=\ii\begin{pmatrix}
+0&0&0&0\\
+0&0&0&0\\
+0&0&0&-1\\
+0&0&1&0
+\end{pmatrix},
+\qquad
+M^{31}=\ii\begin{pmatrix}
+0&0&0&0\\
+0&0&0&1\\
+0&0&0&0\\
+0&-1&0&0
+\end{pmatrix}.
+\]
+其余生成元由 $M^{\beta\alpha}=-M^{\alpha\beta}$、$M^{\alpha\alpha}=0$ 确定。
+通过具体计算验证生成元矩阵满足对易关系
+\[
+[M^{\alpha\beta},M^{\gamma\sigma}]
+=\ii\left(
+\eta^{\beta\gamma}M^{\alpha\sigma}
+-\eta^{\alpha\gamma}M^{\beta\sigma}
+-\eta^{\beta\sigma}M^{\alpha\gamma}
++\eta^{\alpha\sigma}M^{\beta\gamma}
+\right).
+\]
+
+\begin{solution}
+由题给矩阵可读出
+\[
+(M^{\alpha\beta})^\mu{}_{\nu}
+=\ii(\eta^{\alpha\mu}\delta^\beta{}_{\nu}
+-\eta^{\beta\mu}\delta^\alpha{}_{\nu}).
+\]
+直接相乘得
+\begin{align*}
+(M^{\alpha\beta}M^{\gamma\sigma})^\mu{}_{\nu}
+={}&-\eta^{\alpha\mu}\eta^{\gamma\beta}\delta^\sigma{}_{\nu}
++\eta^{\alpha\mu}\eta^{\sigma\beta}\delta^\gamma{}_{\nu}\\
+&+\eta^{\beta\mu}\eta^{\gamma\alpha}\delta^\sigma{}_{\nu}
+-\eta^{\beta\mu}\eta^{\sigma\alpha}\delta^\gamma{}_{\nu}.
+\end{align*}
+交换 $(\alpha,\beta)$ 与 $(\gamma,\sigma)$ 后相减，再按指标配对：
+\begin{align*}
+[M^{\alpha\beta},M^{\gamma\sigma}]^\mu{}_{\nu}
+={}&-\eta^{\beta\gamma}
+ (\eta^{\alpha\mu}\delta^\sigma{}_{\nu}-\eta^{\sigma\mu}\delta^\alpha{}_{\nu})\\
+&+\eta^{\alpha\gamma}
+ (\eta^{\beta\mu}\delta^\sigma{}_{\nu}-\eta^{\sigma\mu}\delta^\beta{}_{\nu})\\
+&+\eta^{\beta\sigma}
+ (\eta^{\alpha\mu}\delta^\gamma{}_{\nu}-\eta^{\gamma\mu}\delta^\alpha{}_{\nu})\\
+&-\eta^{\alpha\sigma}
+ (\eta^{\beta\mu}\delta^\gamma{}_{\nu}-\eta^{\gamma\mu}\delta^\beta{}_{\nu}).
+\end{align*}
+各括号均为相应生成元的 $1/\ii$ 倍，故
+\[
+\boxed{
+[M^{\alpha\beta},M^{\gamma\sigma}]
+=\ii(\eta^{\beta\gamma}M^{\alpha\sigma}
+-\eta^{\alpha\gamma}M^{\beta\sigma}
+-\eta^{\beta\sigma}M^{\alpha\gamma}
++\eta^{\alpha\sigma}M^{\beta\gamma}).}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+设 \(\theta_{\alpha\beta}\) 为实反对称参数，定义
+\[
+(M^{\alpha\beta})^\mu{}_{\nu}=\ii\bigl(\eta^{\alpha\mu}\delta^\beta{}_{\nu}-\eta^{\beta\mu}\delta^\alpha{}_{\nu}\bigr),\qquad
+\Lambda=\exp[-\ii\theta_{\alpha\beta}M^{\alpha\beta}/2].
+\]
+证明 \(\Lambda^{\mathsf T}\eta\Lambda=\eta\)，并说明它与恒等变换连续相连。
+\begin{solution}
+生成元满足
+\begin{align*}
+[(M^{\alpha\beta})^{\mathsf T}\eta]_{\mu\nu}
+&=\ii(\delta^\alpha{}_{\nu}\delta^\beta{}_{\mu}
+-\delta^\beta{}_{\nu}\delta^\alpha{}_{\mu}),\\
+(\eta M^{\alpha\beta})_{\mu\nu}
+&=\ii(\delta^\alpha{}_{\mu}\delta^\beta{}_{\nu}
+-\delta^\beta{}_{\mu}\delta^\alpha{}_{\nu}),
+\end{align*}
+故 $(M^{\alpha\beta})^{\mathsf T}\eta+\eta M^{\alpha\beta}=0$。
+令 $A=-\ii\theta_{\alpha\beta}M^{\alpha\beta}/2$，则 $A$ 为实矩阵且
+$A^{\mathsf T}\eta+\eta A=0$。沿连续路径 $\Lambda(s)=\ee^{sA}$，
+\[
+\frac{\dd}{\dd s}[\Lambda(s)^{\mathsf T}\eta\Lambda(s)]
+=\ee^{sA^{\mathsf T}}(A^{\mathsf T}\eta+\eta A)\ee^{sA}=0.
+\]
+由 $\Lambda(0)=I$ 得 $\Lambda(s)^{\mathsf T}\eta\Lambda(s)=\eta$，特别地
+\[
+\boxed{\Lambda^{\mathsf T}\eta\Lambda=\eta.}
+\]
+这条路径全在洛伦兹群内，并由 $\Lambda(0)=I$ 连到 $\Lambda(1)=\Lambda$，因而 $\Lambda$ 属于恒等元所在的连通分支。
+\end{solution}
+\end{question}
+
+\begin{question}
+令 $M^{01},M^{02}$ 为沿 $x,y$ 方向的推动生成元，$M^{12}$ 为绕 $z$ 轴的转动生成元，满足
+\[
+[M^{01},M^{02}]=-\ii M^{12},\qquad
+[M^{12},M^{01}]=\ii M^{02},\qquad
+[M^{12},M^{02}]=-\ii M^{01}.
+\]
+分别以小快度 $\beta_1,\beta_2\in\mathbb{R}$ 定义
+$\Lambda(\beta_1)=\ee^{-\ii\beta_1M^{01}}$、
+$\Lambda(\beta_2)=\ee^{-\ii\beta_2M^{02}}$。
+通过具体计算证明，先沿 $x$、再沿 $y$ 方向的叠加变换可以写为
+\[
+\Lambda(\beta_2)\Lambda(\beta_1)
+=
+\exp\left[
+-\ii\beta_1M^{01}
+-\ii\beta_2M^{02}
++\frac{1}{2}\beta_1\beta_2[M^{01},M^{02}]
++\cdots
+\right].
+\]
+其中 $\cdots$ 代表关于 $\beta_1,\beta_2$ 总次数为三阶及以上的小量。
+从指数与对数的幂级数求出三阶项，并用嵌套对易子表示；
+说明该复合转动与托马斯进动的联系。
+
+\begin{solution}
+记 $X=-\ii\beta_1M^{01}$、$Y=-\ii\beta_2M^{02}$。按 $X,Y$ 的总次数展开，
+\[
+\ee^Y\ee^X=I+C_1+C_2+C_3+O(\beta^4),
+\]
+其中
+\[
+C_1=X+Y,\qquad C_2=\frac{X^2}{2}+YX+\frac{Y^2}{2},
+\qquad C_3=\frac{X^3}{6}+\frac{YX^2}{2}+\frac{Y^2X}{2}+\frac{Y^3}{6}.
+\]
+代入 $\log(I+U)=U-U^2/2+U^3/3+\cdots$ 得
+\begin{align*}
+\log(\ee^Y\ee^X)
+={}&C_1+\left(C_2-\frac{1}{2}C_1^2\right)\\
+&+\left[C_3-\frac{1}{2}(C_1C_2+C_2C_1)+\frac{1}{3}C_1^3\right]+O(\beta^4).
+\end{align*}
+二阶项为 $[Y,X]/2$；三阶项中 $X^3,Y^3$ 相消，余下
+\[
+\frac{1}{12}(Y^2X-2YXY+XY^2+X^2Y-2XYX+YX^2).
+\]
+因此
+\[
+\log(\ee^Y\ee^X)=X+Y+\frac{1}{2}[Y,X]
++\frac{1}{12}\bigl([Y,[Y,X]]+[X,[X,Y]]\bigr)+O(\beta^4).
+\]
+这里 $O(\beta^4)$ 表示 $\beta_1^m\beta_2^n$ 中 $m+n\ge4$ 的项。
+由 $[Y,X]=\beta_1\beta_2[M^{01},M^{02}]$ 即得题给二阶项，三阶项为
+\[
+\boxed{
+Z^{(3)}=\frac{\ii\beta_1^2\beta_2}{12}[M^{01},[M^{01},M^{02}]]
+-\frac{\ii\beta_1\beta_2^2}{12}[M^{02},[M^{01},M^{02}]].}
+\]
+再利用题给对易关系，
+\[
+[M^{01},[M^{01},M^{02}]]=-M^{02},\qquad
+[M^{02},[M^{01},M^{02}]]=M^{01},
+\]
+于是
+\[
+\Lambda(\beta_2)\Lambda(\beta_1)
+=\exp\left\{-\ii\left[
+\left(\beta_1+\frac{\beta_1\beta_2^2}{12}\right)M^{01}
++\left(\beta_2+\frac{\beta_1^2\beta_2}{12}\right)M^{02}
++\frac{\beta_1\beta_2}{2}M^{12}
+\right]+O(\beta^4)\right\}.
+\]
+二阶项含转动生成元 $M^{12}$：先沿 $x$、后沿 $y$ 的非共线推动，伴随角度
+$\delta\theta_{\mathrm{W}}=\beta_1\beta_2/2+O(\beta^3)$ 的维格纳转动。
+连续改变速度时，标准无旋推动定义的瞬时标架在低速下相对转过
+$\mathbf{v}\times\dd\mathbf{v}/2$；无外力矩自旋相对于这些标架的转动方向相反，故托马斯进动为
+\[
+\dd\boldsymbol{\theta}_{\mathrm{T}}
+=\frac{1}{2}\dd\mathbf{v}\times\mathbf{v}+O(v^3|\dd\mathbf{v}|),\qquad
+\boldsymbol{\Omega}_{\mathrm{T}}
+=\frac{1}{2}\mathbf{a}\times\mathbf{v}+O(v^2|\mathbf{a}\times\mathbf{v}|),
+\quad \mathbf{a}=\frac{\dd\mathbf{v}}{\dd t}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑正整数 $N$ 个质量均为 $m>0$ 的实标量场
+$\phi_a(x)$（$a=1,\ldots,N$），其自由拉格朗日密度为
+\[
+\mathcal{L}
+=
+\frac{1}{2}\sum_{a=1}^{N}\left[
+\partial_\mu\phi_a\,\partial^\mu\phi_a
+-m^2\phi_a^2
+\right].
+\]
+各场及其导数在空间无穷远充分衰减。在不依赖时空坐标的实线性内部变换中，求完整对称群、与恒等变换相连的连续部分以及相应诺特守恒流。
+
+\begin{solution}
+令 $\Phi=(\phi_1,\ldots,\phi_N)^{\mathsf T}$。常实矩阵变换 $\Phi'=R\Phi$ 给出
+\[
+\mathcal{L}'=\frac{1}{2}(\partial_\mu\Phi)^{\mathsf T}R^{\mathsf T}R\partial^\mu\Phi
+-\frac{m^2}{2}\Phi^{\mathsf T}R^{\mathsf T}R\Phi.
+\]
+对任意场构型均有 $\mathcal{L}'=\mathcal{L}$，当且仅当 $R^{\mathsf T}R=I_N$，故完整群为 $O(N)$。
+行列式的正、负号区分两个连通分支。任意 $\det R=1$ 的正交矩阵均可由坐标平面旋转逐列化为单位阵，各转角又可连续减至零，因此恒等连通分支为 $SO(N)$。
+
+无穷小变换 $R=I+\epsilon A+O(\epsilon^2)$ 要求 $A^{\mathsf T}=-A$，独立参数共有 $N(N-1)/2$ 个。
+对每一对 $a<b$，取 $\delta\phi_a=-\epsilon\phi_b$、$\delta\phi_b=\epsilon\phi_a$，其余场不变，诺特流为
+\[
+\boxed{J_{ab}^{\mu}
+=\frac{1}{\epsilon}\sum_c\partial^\mu\phi_c\,\delta\phi_c
+=\phi_a\partial^\mu\phi_b-\phi_b\partial^\mu\phi_a,
+\qquad 1\le a<b\le N.}
+\]
+由场方程 $(\Box+m^2)\phi_a=0$，
+\[
+\partial_\mu J_{ab}^{\mu}
+=\phi_a\Box\phi_b-\phi_b\Box\phi_a=0.
+\]
+空间无穷远的流量消失，故 $Q_{ab}=\int\dd^{3}{x}\,J_{ab}^0$ 守恒。
+当 $N=1$ 时，$O(1)=\{1,-1\}\cong\mathbb{Z}_2$，$SO(1)=\{1\}$，没有非平凡连续内部对称性及相应诺特流。
+\end{solution}
+\end{question}

@@ -1,0 +1,212 @@
+\heading{计算物理学-lq-24秋-期末}
+
+\begin{question}
+对初值问题 $y'=f(t,y)$、$y(t_0)=y_0$，考虑两级显式龙格--库塔公式
+\[
+ k_1=f(t_n,y_n),\quad k_2=f(t_n+ah,y_n+bhk_1),\quad
+ y_{n+1}=y_n+h(c_1k_1+c_2k_2).
+\]
+假定所需偏导连续。
+\begin{enumerate}
+\item 推导该公式对一般 $f(t,y)$ 达到二阶的全部条件。
+\item 取 $a=b=2/3$、$c_1=1/4$、$c_2=3/4$。证明当右端与 $y$ 无关时，该公式具有三阶全局精度；说明为什么一般非线性方程不能据此获得三阶精度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 所有函数与偏导先在 $(t_n,y_n)$ 取值。由 $y''=f_t+f_yf$，精确一步为
+\[
+ y(t_n+h)=y_n+hf+\frac{h^2}{2}(f_t+f_yf)+O(h^3).
+\]
+第二级斜率展开为 $k_2=f+ahf_t+bhf_yf+O(h^2)$，故数值一步为
+\[
+ y_{n+1}=y_n+h(c_1+c_2)f+h^2c_2(af_t+bf_yf)+O(h^3).
+\]
+$f$、$f_t$、$f_yf$ 对一般方程可独立改变，逐项比较得到
+\[
+ c_1+c_2=1,\qquad c_2a=\frac{1}{2},\qquad c_2b=\frac{1}{2}.
+\]
+因此 $a=b\ne0$、$c_2=1/(2a)$、$c_1=1-1/(2a)$。在通常的有限时间区间及局部 Lipschitz 条件下，每步局部误差 $O(h^3)$ 累积为全局 $O(h^2)$。
+\item 当 $f=f(t)$ 时，这一步只是求积：
+\[
+ y_{n+1}-y_n=h\left[\frac{1}{4}f(t_n)+\frac{3}{4}f(t_n+2h/3)\right].
+\]
+将第二项展开到三阶，得
+\[
+ y_{n+1}-y_n=hf+\frac{h^2}{2}f'+\frac{h^3}{6}f''+\frac{h^4}{27}f'''+O(h^5).
+\]
+精确积分的对应系数为 $1,1/2,1/6,1/24$，所以局部误差
+$y(t_n+h)-y_{n+1}=h^4f'''/216+O(h^5)$，在固定总时间内累积为 $O(h^3)$。
+
+如果取 $y'=y$，两级公式却只给出
+$y_{n+1}=(1+h+h^2/2)y_n$，精确值还含 $h^3y_n/6$。由 $y$ 的变化产生的这些三阶项不能由仅考察 $f(t)$ 的求积条件控制，故一般情况下仍是二阶法。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+用豪斯霍尔德反射对实矩阵
+\[
+ A=\begin{pmatrix}1&1&0\\1&0&1\\1&0&0\\1&0&0\end{pmatrix}
+\]
+作 $A=QR$ 分解，其中 $Q$ 为 $4\times4$ 正交矩阵，$R$ 为 $4\times3$ 上梯形矩阵，要求 $R$ 的前三个对角元为正。给出各次反射的构造和最终的 $R$。
+\begin{solution}
+对非零向量 $x$，取 $\alpha=\|x\|_2$、$v=x-\alpha e_1$，则
+\[
+ H(v)=I-\frac{2vv^{\mathsf T}}{v^{\mathsf T}v},\qquad
+ H(v)^{\mathsf T}=H(v),\qquad H(v)^2=I.
+\]
+因为 $v^{\mathsf T}x=\|x\|^2-\alpha x_1$，而
+$v^{\mathsf T}v=2\alpha(\alpha-x_1)$，故 $H(v)x=\alpha e_1$。若 $v=0$，直接取单位矩阵。每次只对尚未消元的尾部使用这个反射。
+
+第一列的范数为 2，取 $v_1=(-1,1,1,1)^{\mathsf T}$，于是
+\[
+ H_1=I_4-\frac{1}{2}v_1v_1^{\mathsf T},\qquad
+ H_1A=\begin{pmatrix}2&1/2&1/2\\0&1/2&1/2\\0&1/2&-1/2\\0&1/2&-1/2\end{pmatrix}.
+\]
+第二列的下三维向量为 $x_2=(1,1,1)^{\mathsf T}/2$，范数为 $\sqrt3/2$。取
+$v_2=(1-\sqrt3,1,1)^{\mathsf T}/2$，令
+$H_2=\diag(1,H(v_2))$，直接乘得
+\[
+ H_2H_1A=\begin{pmatrix}
+ 2&1/2&1/2\\0&\sqrt3/2&-1/(2\sqrt3)\\0&0&1/\sqrt3\\0&0&1/\sqrt3
+ \end{pmatrix}.
+\]
+第三列剩下 $x_3=(1,1)^{\mathsf T}/\sqrt3$，范数为 $\sqrt{2/3}$。取
+$v_3=(1-\sqrt2,1)^{\mathsf T}/\sqrt3$、
+$H_3=\diag(I_2,H(v_3))$。因此
+\[
+ R=H_3H_2H_1A=
+ \begin{pmatrix}2&1/2&1/2\\0&\sqrt3/2&-1/(2\sqrt3)\\0&0&\sqrt{2/3}\\0&0&0\end{pmatrix},
+ \qquad Q=H_1H_2H_3.
+\]
+各 $H_i$ 正交且 $H_i^2=I$，故 $Q$ 正交且 $QR=A$。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $f(x)=\sum_{k=0}^{\infty}a_kx^k$ 在原点附近解析。构造其 $[n/n]$ 帕德近似
+\[
+ r(x)=\frac{P_n(x)}{Q_n(x)},\qquad
+ P_n(x)=\sum_{k=0}^n c_kx^k,\qquad Q_n(x)=1+\sum_{k=1}^n b_kx^k,
+\]
+要求 $Q_n(x)f(x)-P_n(x)=O(x^{2n+1})$。推导确定 $b_k,c_k$ 的方程组，并求 $f(x)=\ee^x$ 的 $[2/2]$ 近似。
+\begin{solution}
+令 $b_0=1$，并约定 $a_j=0$ 对 $j<0$。乘积的 $x^k$ 系数为
+\[
+ [x^k](Q_nf)=\sum_{j=0}^{\min(k,n)}b_ja_{k-j}.
+\]
+从 $k=0$ 到 $2n$ 逐项比较：低阶系数给出分子，高阶系数必须消失，故
+\[
+ c_k=\sum_{j=0}^{k}b_ja_{k-j}\quad(0\le k\le n),\qquad
+ \sum_{j=1}^n a_{k-j}b_j=-a_k\quad(n+1\le k\le2n).
+\]
+先解后面 $n$ 个关于 $b_1,\ldots,b_n$ 的线性方程，再代入前式求 $c_k$。系数矩阵奇异时须另查相容性及是否降次。
+
+对 $\ee^x$ 有 $a_k=1/k!$。当 $n=2$ 时，高阶条件为
+\[
+ \frac{1}{6}+\frac{b_1}{2}+b_2=0,\qquad
+ \frac{1}{24}+\frac{b_1}{6}+\frac{b_2}{2}=0.
+\]
+第一式乘 $1/2$ 后减去第二式，得 $b_1/12=-1/24$，所以
+$b_1=-1/2$、$b_2=1/12$。低阶条件依次给出
+$c_0=1$、$c_1=1/2$、$c_2=1/12$，从而
+\[
+ r(x)=\frac{1+x/2+x^2/12}{1-x/2+x^2/12}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+\begin{enumerate}
+\item 写出参数 $\lambda>0$ 的泊松分布，证明其均值和方差均为 $\lambda$。
+\item 写出一维高斯分布 $\N(\mu,\sigma^2)$（$\sigma>0$），证明其均值为 $\mu$、方差为 $\sigma^2$。
+\item 仅使用相互独立的 $(0,1)$ 上均匀随机数，构造一维高斯样本，并说明变换为何正确。
+\item 写出均值向量 $\boldsymbol{\mu}\in\mathbb{R}^2$、正定协方差矩阵 $\Sigma$ 的二维高斯密度，给出包括相关情形的采样方法。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\Pr(X=k)=\ee^{-\lambda}\lambda^k/k!$，$k=0,1,\ldots$。把求和指标平移，
+\[
+ \langle X\rangle=\ee^{-\lambda}\sum_{k=1}^\infty\frac{k\lambda^k}{k!}
+ =\lambda\ee^{-\lambda}\sum_{j=0}^\infty\frac{\lambda^j}{j!}=\lambda.
+\]
+同样，$\langle X(X-1)\rangle=\lambda^2$，所以
+$\Var X=\langle X(X-1)\rangle+\langle X\rangle-\langle X\rangle^2=\lambda$。
+\item 密度为
+\[
+ p(x)=\frac{1}{\sqrt{2\pi}\sigma}\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right].
+\]
+令 $z=(x-\mu)/\sigma$。奇函数积分给出 $\langle z\rangle=0$；再分部积分，
+\[
+ \langle z^2\rangle=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}z^2\ee^{-z^2/2}\dd z
+ =\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\ee^{-z^2/2}\dd z=1,
+\]
+边界项 $-z\ee^{-z^2/2}$ 消失。因此 $\langle x\rangle=\mu$，方差为 $\sigma^2$。
+\item 取独立 $U_1,U_2\sim\mathrm{Unif}(0,1)$，令
+\[
+ R=\sqrt{-2\ln U_1},\quad \Phi=2\pi U_2,\quad
+ Z_1=R\cos\Phi,\quad Z_2=R\sin\Phi.
+\]
+$R$ 的密度由 $U_1=\ee^{-R^2/2}$ 得 $p_R(r)=r\ee^{-r^2/2}$，角度密度为 $1/(2\pi)$。极坐标雅可比为 $r$，故
+\[
+ p_{Z_1,Z_2}(z_1,z_2)=\frac{1}{2\pi}\ee^{-(z_1^2+z_2^2)/2},
+\]
+恰好分解成两个标准高斯密度。于是 $X=\mu+\sigma Z_1$ 是所需样本。
+\item 二维密度是
+\[
+ p(\mathbf{x})=\frac{\exp[-(\mathbf{x}-\boldsymbol{\mu})^{\mathsf T}\Sigma^{-1}(\mathbf{x}-\boldsymbol{\mu})/2]}{2\pi\sqrt{\det\Sigma}}.
+\]
+取乔列斯基分解 $\Sigma=LL^{\mathsf T}$，令 $\mathbf{X}=\boldsymbol{\mu}+L(Z_1,Z_2)^{\mathsf T}$。
+其均值为 $\boldsymbol{\mu}$、协方差为 $L I L^{\mathsf T}=\Sigma$；线性变换雅可比 $|\det L|=\sqrt{\det\Sigma}$ 也直接给出上面的密度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在周期区间 $0\le x<L$ 上求解一维对流方程
+\[
+ u_t+a u_x=0,\qquad a>0,\qquad u(x,0)=u_0(x),\qquad u(x+L,t)=u(x,t),
+\]
+其中 $u_0$ 足够光滑。令 $x_j=j\Delta x$、$t_n=n\Delta t$、$\nu=a\Delta t/\Delta x$。
+\begin{enumerate}
+\item 写出前向时间、迎风空间差分格式，并用傅里叶模判断其稳定条件。再比较前向时间、中心空间格式。
+\item 对中心空间离散使用克兰克--尼科尔森时间格式，推导放大因子并讨论精度、稳定性及大时间步的局限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 信息向 $+x$ 方向传播，迎风点为左邻点：
+\[
+ u_j^{n+1}=u_j^n-\nu(u_j^n-u_{j-1}^n).
+\]
+代入单个模 $u_j^n=G^n\ee^{\ii j\theta}$，得到
+\[
+ G=1-\nu+\nu\ee^{-\ii\theta},\qquad
+ |G|^2=1-4\nu(1-\nu)\sin^2(\theta/2).
+\]
+所有模都不增长当且仅当 $0\le\nu\le1$。
+
+前向时间、中心空间格式为
+\[
+ u_j^{n+1}=u_j^n-\frac{\nu}{2}(u_{j+1}^n-u_{j-1}^n),\qquad
+ G=1-\ii\nu\sin\theta.
+\]
+因 $|G|^2=1+\nu^2\sin^2\theta>1$ 对一般模成立，只要 $\nu\ne0$ 就不能在固定网格比下稳定推进。
+\item 时间两端取平均，得到
+\[
+ \frac{u_j^{n+1}-u_j^n}{\Delta t}
+ +\frac{a}{4\Delta x}
+ (u_{j+1}^{n+1}-u_{j-1}^{n+1}+u_{j+1}^n-u_{j-1}^n)=0.
+\]
+代入傅里叶模后，
+\[
+ G-1=-\frac{\ii\nu\sin\theta}{2}(G+1),\qquad
+ G=\frac{1-\ii\nu\sin\theta/2}{1+\ii\nu\sin\theta/2}.
+\]
+分子、分母互为共轭，故任意实 $\nu$ 都有 $|G|=1$；离散傅里叶变换保持二范数，所以该周期问题在离散 $L^2$ 范数下无条件稳定。时间和空间的对称展开均从二阶误差开始，整体精度为 $O(\Delta t^2+\Delta x^2)$。
+
+一步数值相位为
+$-2\arctan(\nu\sin\theta/2)$，精确相位为 $-\nu\theta$；大时间步或接近网格尺度的模会出现明显相位误差。
+\end{enumerate}
+\end{solution}
+\end{question}
+

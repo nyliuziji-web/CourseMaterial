@@ -1,0 +1,139 @@
+\heading{等离子体物理-lc-模拟题3-期中}
+
+\begin{question}
+半径为 $a>0$ 的球形导体放在无限等温等离子体内，导体内部不含等离子体。外部线性屏蔽长度为 $\lambda_{\mathrm{D}}>0$，电势满足 $(\nabla^2-\lambda_{\mathrm{D}}^{-2})\phi=0$（$r>a$）、$\phi(a)=V_0$、$\phi(\infty)=0$。电势足够小，取线性响应。
+
+\begin{enumerate}
+\item 求外部电势与径向电场。
+\item 由边界高斯定律求导体电荷和电容。
+\item 计算外部诱导电荷总量，核对整体中性。
+\item 讨论 $a\ll\lambda_{\mathrm{D}}$ 与 $a\gg\lambda_{\mathrm{D}}$ 两极限，并说明电势和导体电荷固定分别对应不同实验控制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 球对称通解为 $(C\ee^{-r/\lambda_{\mathrm{D}}}+D\ee^{r/\lambda_{\mathrm{D}}})/r$，远端边界令 $D=0$，内边界确定
+\[
+\phi(r)=V_0\frac{a}{r}\ee^{-(r-a)/\lambda_{\mathrm{D}}},\qquad
+E_r=V_0a\ee^{-(r-a)/\lambda_{\mathrm{D}}}\left(\frac{1}{r^2}+\frac{1}{\lambda_{\mathrm{D}}r}\right).
+\]
+\item 导体表面外法向为径向，$Q=4\pi a^2\epsilon_0E_r(a)=4\pi\epsilon_0aV_0(1+a/\lambda_{\mathrm{D}})$，由线性关系 $Q=CV_0$，电容为 $C=4\pi\epsilon_0a(1+a/\lambda_{\mathrm{D}})$。
+\item 外部诱导密度 $\rho_{\mathrm{ind}}=-\epsilon_0\phi/\lambda_{\mathrm{D}}^2$。径向积分
+\[
+Q_{\mathrm{ind}}=-\frac{4\pi\epsilon_0V_0a}{\lambda_{\mathrm{D}}^2}
+\int_a^\infty r\ee^{-(r-a)/\lambda_{\mathrm{D}}}\dd r
+=-4\pi\epsilon_0V_0a(1+a/\lambda_{\mathrm{D}})=-Q.
+\]
+换元 $u=r-a$ 后积分为 $a\lambda_{\mathrm{D}}+\lambda_{\mathrm{D}}^2$。
+\item 小球极限 $C\simeq4\pi\epsilon_0a$ 接近孤立真空球；大球极限 $C\simeq4\pi\epsilon_0a^2/\lambda_{\mathrm{D}}$，相当于单位面积 $\epsilon_0/\lambda_{\mathrm{D}}$ 的屏蔽层电容。若固定电荷，则 $V_0=Q/C$ 随屏蔽增强而下降；若固定电势，则外电路须补入更多电荷，不能混用比较条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+均匀电子气处于 $\mathbf{B}=B_0\hat{\mathbf{z}}$，$B_0>0$，离子背景固定。稳态电子动量方程为 $0=-e(\mathbf{E}+\mathbf{u}\times\mathbf{B})-m_e\nu\mathbf{u}$，$\nu>0$。定义 $\Omega=eB_0/m_e>0$、$\mathbf{J}=-en_0\mathbf{u}$，$n_0>0$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 求 $xy$ 平面电导矩阵与沿磁场电导。
+\item 将电流分为平行于横向电场和垂直于横向电场的两部分，明确霍尔项方向。
+\item 计算单位体积欧姆热，证明霍尔部分不耗散。
+\item 取 $\nu\ll\Omega$ 与 $\nu\gg\Omega$ 两极限，解释强磁场中横向电导为何减小。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 电子方程为 $\nu u_x+\Omega u_y=-eE_x/m_e$、$-\Omega u_x+\nu u_y=-eE_y/m_e$。逆二阶矩阵得
+\[
+\begin{pmatrix}J_x\\J_y\end{pmatrix}
+=\frac{n_0e^2}{m_e(\nu^2+\Omega^2)}
+\begin{pmatrix}\nu&-\Omega\\\Omega&\nu\end{pmatrix}
+\begin{pmatrix}E_x\\E_y\end{pmatrix},\quad
+J_z=\frac{n_0e^2}{m_e\nu}E_z.
+\]
+\item 令 $\sigma_P=n_0e^2\nu/[m_e(\nu^2+\Omega^2)]$、$\sigma_H=n_0e^2\Omega/[m_e(\nu^2+\Omega^2)]$，则 $\mathbf{J}_\perp=\sigma_P\mathbf{E}_\perp+\sigma_H\hat{\mathbf{z}}\times\mathbf{E}_\perp$。例如 $E_x>0$ 时霍尔电流沿 $+y$，电子电漂移速度则沿 $-y$。
+\item $\mathbf{E}\cdot(\hat{\mathbf{z}}\times\mathbf{E}_\perp)=0$，因此 $Q=\mathbf{J}\cdot\mathbf{E}=\sigma_PE_\perp^2+\sigma_\parallel E_z^2\geq0$，$\sigma_\parallel=n_0e^2/(m_e\nu)$。把电子动量方程点乘 $n_0\mathbf{u}$ 也给 $Q=m_en_0\nu u^2$，磁力项不做功。
+\item 强磁化时 $\sigma_P\simeq n_0e^2\nu/(m_e\Omega^2)$、$\sigma_H\simeq n_0e/B_0$；弱磁化时 $\sigma_P\simeq\sigma_\parallel$、$\sigma_H/\sigma_P\simeq\Omega/\nu\ll1$。回旋使电子主要沿等势方向漂移，只有碰撞打断轨道才产生沿横向电场的耗散迁移。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+轴对称长螺线管内的磁场为 $\mathbf{B}=B(t)\hat{\mathbf{z}}$，$B(t)>0$ 缓慢变化。忽略端部与辐射效应，局域感生电场由法拉第定律确定，且轴上电场正则。粒子质量 $m$、电荷 $q\ne0$，回旋半径远小于导心半径 $R$，$|\dot B/B|\ll|qB/m|$。
+\begin{enumerate}
+\item 求半径 $r$ 处的感生环向电场。
+\item 求导心径向电漂移，证明 $R^2B$ 在本阶数守恒。
+\item 利用磁矩不变量求垂直动能与回旋半径的变化。
+\item 说明电场如何向回旋运动做功，核对回旋平均功率；区分导心电漂移与回旋加热。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对半径 $r$ 的圆周，$2\pi rE_\theta=-\pi r^2\dot B$，因此 $E_\theta=-r\dot B/2$。它在轴上连续趋零。
+\item $\mathbf{v}_E=\mathbf{E}\times\mathbf{B}/B^2=-(R\dot B/2B)\hat{\mathbf{r}}$，所以 $\dot R/R=-\dot B/(2B)$。求导 $\partial_t(R^2B)=2R\dot RB+R^2\dot B=0$，导心包围的磁通保持不变。
+\item $\mu=mv_\perp^2/(2B)$ 恒定给 $\mathcal{E}_\perp=\mu B\propto B$、$v_\perp\propto\sqrt B$。回旋半径 $\rho=mv_\perp/(|q|B)\propto B^{-1/2}$。因此 $\rho/R$ 在该阶也保持不变，只要初始几何层次足够小，缓变缩放不会立即破坏它。
+\item 导心电漂移垂直于局域电场，本身 $q\mathbf{E}\cdot\mathbf{v}_E=0$。但电场在回旋轨道上有梯度。围绕导心的回旋电流形成磁矩，回旋平均感应做功为 $\mu\dot B$：可由一圈电场环量 $-\pi\rho^2\dot B$ 乘以有符号环流 $-q\Omega/(2\pi)$ 得 $q\Omega\rho^2\dot B/2=mv_\perp^2\dot B/(2B)$，其中 $\Omega=qB/m$。恰等于 $\dot{\mathcal{E}}_\perp$，符号与电荷正负无关。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两束冷电子沿 $x$ 方向以速度 $\pm V$ 运动，$V>0$，每束平衡密度为 $n_0/2$；固定单价离子背景密度为 $n_0$，净平衡电流为零。只考虑纵向静电扰动 $\exp[\ii(kx-\omega t)]$，$k>0$，无碰撞。记 $\omega_p^2=n_0e^2/(\epsilon_0m_e)$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 线性化每束流的连续与动量方程，求介电色散式。
+\item 将方程化成 $\omega^2$ 的二次方程并求两支。
+\item 求不稳定波数区间与增长率。
+\item 求最大增长率与对应波数，讨论 $k=0$ 和区间端点，不将清分母产生的根误作物理模态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对平衡速度 $V_s=\pm V$，$-\ii(\omega-kV_s)n_{s1}+\ii k(n_0/2)u_{s1}=0$，$-\ii(\omega-kV_s)m_eu_{s1}=-eE_1$。代入泊松式得
+\[
+1-\frac{\omega_p^2/2}{(\omega-kV)^2}-\frac{\omega_p^2/2}{(\omega+kV)^2}=0.
+\]
+频率极点 $\omega=\pm kV$ 不在这一推导的普通根范围内。
+\item 令 $K=k^2V^2$、$X=\omega^2$。合并分式为 $(X-K)^2-\omega_p^2(X+K)=0$，所以
+\[
+X_\pm=K+\frac{\omega_p^2}{2}\pm\frac{1}{2}\sqrt{\omega_p^4+8\omega_p^2K}.
+\]
+上支正；下支可变号。
+\item $X_-<0$ 等价于 $(2K+\omega_p^2)^2<\omega_p^4+8\omega_p^2K$，即 $0<K<\omega_p^2$。因此 $0<kV<\omega_p$ 时有 $\omega=\ii\gamma$ 的增长根，
+\[
+\gamma^2=\frac{1}{2}\sqrt{\omega_p^4+8\omega_p^2k^2V^2}-k^2V^2-\frac{\omega_p^2}{2}.
+\]
+\item 令 $x=K/\omega_p^2$，$\gamma^2/\omega_p^2=[\sqrt{1+8x}-1]/2-x$。导数为 $2/\sqrt{1+8x}-1$，极大在 $x=3/8$，$\gamma_{\max}=\omega_p/(2\sqrt2)$。$kV=\omega_p$ 是零增长边界；$k=0$ 时原介电式只有 $\omega^2=\omega_p^2$ 的非零频根，乘分母出现的 $X=0$ 不能直接当作该式的新根，应回到两束流原方程讨论静态相对位移。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无限长柱形等离子体半径为 $a$，轴向电流密度为 $J_z(r)=j_0(1-r^2/a^2)$（$0\leq r\leq a$），$j_0>0$。柱外至半径 $b>a$ 为真空，$r=b$ 的薄导体承担全部反向回流，使外部 $r>b$ 磁场为零。没有轴向磁场，边界压强 $p(a)=0$。
+
+\begin{enumerate}
+\item 求总电流及柱内、真空隙中的磁场。
+\item 由径向平衡求柱内压强，给出轴心压强。
+\item 计算真空隙每单位轴长的磁能，说明回流半径的重要性。
+\item 若叠加内外相同的均匀轴向场 $B_z$，当前压强平衡是否改变？它是否意味着所有扰动都稳定？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 包围电流 $I(r)=2\pi j_0\int_0^r(1-s^2/a^2)s\dd s=\pi j_0(r^2-r^4/(2a^2))$。总电流 $I_a=\pi j_0a^2/2$，故
+\[
+B_\theta(r)=\mu_0j_0\left(\frac{r}{2}-\frac{r^3}{4a^2}\right)\ (r\leq a),\qquad
+B_\theta(r)=\frac{\mu_0I_a}{2\pi r}\ (a<r<b).
+\]
+两侧在 $a$ 连续，$b$ 处由表面回流产生跳变。
+\item $p'=-J_zB_\theta$。乘开后从 $r$ 积分到 $a$，
+\[
+p(r)=\mu_0j_0^2\left[\frac{5a^2}{48}-\frac{r^2}{4}
++\frac{3r^4}{16a^2}-\frac{r^6}{24a^4}\right],\qquad
+p(0)=\frac{5\mu_0j_0^2a^2}{48}.
+\]
+边界代入为零，导数在内部非正，压强处处非负。
+\item 每单位长度磁能为
+\[
+\frac{U_{\mathrm{vac}}}{\ell}=\int_a^b\frac{B_\theta^2}{2\mu_0}2\pi r\dd r
+=\frac{\mu_0I_a^2}{4\pi}\ln\frac{b}{a}.
+\]
+没有回流截断而令 $b\to\infty$，理想无限直电流的外磁能按对数发散。
+\item 均匀附加 $B_z$ 无额外电流，且 $J_z\hat{\mathbf{z}}\times B_z\hat{\mathbf{z}}=0$；内外相同轴向磁压也不增加界面压差，所以所求 $p(r)$ 不变。但弯曲扰动可弯折轴向磁力线并获得张力恢复，稳定性依赖 $B_z$、波数及壁边界，不能由平衡方程本身判断所有模态稳定。
+\end{enumerate}
+\end{solution}
+\end{question}

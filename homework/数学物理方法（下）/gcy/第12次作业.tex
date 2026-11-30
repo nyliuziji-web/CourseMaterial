@@ -1,8 +1,9 @@
-﻿\heading{数学物理方法（下）-第12次作业}
+\heading{第12次作业}
 
 
 \begin{question}
-设本征值问题
+设 $\Omega$ 为有界连通区域，边界 $\Sigma=\partial\Omega$ 足够光滑，$f\in L^2(\Omega)$。
+下面的 Dirichlet 本征函数构成 $L^2(\Omega)$ 的完备正交归一基。设本征值问题
 \[
 \nabla^2\Phi+\lambda\Phi=0,\qquad \Phi|_\Sigma=0
 \]
@@ -16,33 +17,32 @@ u=\sum_k\frac{A_k}{\lambda_k}\Phi_k,\qquad
 f=\sum_kA_k\Phi_k.
 \]
 \begin{solution}
-设
+在 Dirichlet Laplacian 的完备正交归一基中，对方程与 $\overline{\Phi_k}$ 作内积。
+用齐次边界两次分部积分，得
 \[
-u=\sum_ku_k\Phi_k.
+\langle\Phi_k,\nabla^2u\rangle=\langle\nabla^2\Phi_k,u\rangle
+=-\lambda_k\langle\Phi_k,u\rangle=-A_k.
 \]
-这里使用的是 Dirichlet Laplacian 的本征函数完备性：满足同一齐次边界条件的函数可以按 \(\{\Phi_k\}\) 展开。由于题设中
+因 $\lambda_k\ne0$，第 $k$ 个系数为 $A_k/\lambda_k$，故
 \[
-f=\sum_kA_k\Phi_k,
+\boxed{u=\sum_k\frac{A_k}{\lambda_k}\Phi_k}.
 \]
-代入 Poisson 方程并逐项比较系数即可。
-由
+把区域包含在边长 $L$ 的立方体中，对零边界函数作零延拓。
+沿一个坐标方向用 $v(x)=\int v'(s)\,\dd s$ 和 Cauchy--Schwarz 不等式，得到
+$\|v\|_2^2\le L^2\|\nabla v\|_2^2$。每个归一化本征函数满足
+$\lambda_k=\|\nabla\Phi_k\|_2^2$，所以 $\lambda_k\ge L^{-2}>0$。
+由 $f\in L^2$ 及正交归一性，$\sum_k|A_k|^2=\|f\|_2^2$，从而
 \[
-\nabla^2\Phi_k=-\lambda_k\Phi_k
+\sum_k\lambda_k\left|\frac{A_k}{\lambda_k}\right|^2
+\le L^2\|f\|_2^2<\infty.
 \]
-得
-\[
-\nabla^2u=-\sum_k\lambda_ku_k\Phi_k.
-\]
-与 \(-f=-\sum_kA_k\Phi_k\) 比较，得
-\[
-u_k=\frac{A_k}{\lambda_k}.
-\]
-若 \(\lambda=0\) 不是本征值，则不存在除零问题，公式成立。
+故部分和在零边界能量范数中收敛，且其拉普拉斯算符像 $-\sum_kA_k\Phi_k$ 在 $L^2$ 中收敛到 $-f$。因此得到弱解；数据和边界足够光滑时为经典解。
+两个解之差的各展开系数均为零，故解唯一。
 \end{solution}
 \end{question}
 
 \begin{question}
-利用“同时用两组本征函数展开”的方法，求矩形区域 \(0\le x\le a,\ 0\le y\le b\) 内 Poisson 方程
+设 $a,b>0$、$f\in L^2((0,a)\times(0,b))$。利用“同时用两组本征函数展开”的方法，求矩形区域 \(0\le x\le a,\ 0\le y\le b\) 内 Poisson 方程
 \[
 u_{xx}+u_{yy}=-f(x,y)
 \]
@@ -53,161 +53,192 @@ u_y|_{y=0}=u_y|_{y=b}=0
 \]
 下的解。
 \begin{solution}
-取
+取 $X_m=\sin(m\pi x/a)$、$Y_n=\cos(n\pi y/b)$，其中 $m\ge1$、$n\ge0$。
+每个乘积满足边界条件，且
 \[
-X_m=\sin\frac{m\pi x}{a},\qquad
-Y_n=\cos\frac{n\pi y}{b},
+-\Delta(X_mY_n)=\left[\left(\frac{m\pi}{a}\right)^2+
+\left(\frac{n\pi}{b}\right)^2\right]X_mY_n,
+\qquad
+\|X_mY_n\|_2^2=\frac{ab}{4}(1+\delta_{n0}).
 \]
-其中 \(m=1,2,\ldots\)，\(n=0,1,2,\ldots\)。展开
-\[
-f(x,y)=\sum_{m=1}^{\infty}\sum_{n=0}^{\infty}F_{mn}X_mY_n.
-\]
-则
-\[
-u(x,y)=\sum_{m=1}^{\infty}\sum_{n=0}^{\infty}
-\frac{F_{mn}}{(m\pi/a)^2+(n\pi/b)^2}
-\sin\frac{m\pi x}{a}\cos\frac{n\pi y}{b}.
-\]
-其中
+将 $f=\sum_{m\ge1,n\ge0}F_{mn}X_mY_n$ 展开，投影系数为
 \[
 F_{mn}=\frac{4}{ab(1+\delta_{n0})}
 \int_0^a\int_0^b f(x,y)
-\sin\frac{m\pi x}{a}\cos\frac{n\pi y}{b}\,\dd{y}\,\dd{x}.
+\sin\frac{m\pi x}{a}\cos\frac{n\pi y}{b}\dd y\dd x.
+\]
+逐模求解得到
+\[
+u(x,y)=\sum_{m=1}^{\infty}\sum_{n=0}^{\infty}
+\frac{F_{mn}\sin(m\pi x/a)\cos(n\pi y/b)}{(m\pi/a)^2+(n\pi/b)^2}.
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-单位球内定解问题
+
+设 $f\in C[-1,1]$。对下述纯数学的单位球内 Dirichlet 问题求有界解：
 \[
 \nabla^2u=0,\qquad x^2+y^2+z^2<1,\qquad
 u|_{r=1}=f(z).
 \]
 在球坐标中选择合适的积分核，对 \(\theta\) 作积分变换，求 \(u\) 的像函数。能否对 \(r\) 作积分变换？
 \begin{solution}
-因边界只依赖 \(z=\cos\theta\)，问题轴对称。取 Legendre 变换
+边界在球面上为 $f(\cos\theta)$，故取轴对称的 Legendre 变换
 \[
-f(\cos\theta)=\sum_{l=0}^{\infty}a_lP_l(\cos\theta),
+\widehat u_l(r)=\frac{2l+1}{2}\int_0^\pi
+u(r,\theta)P_l(\cos\theta)\sin\theta\dd\theta,
 \qquad
-a_l=\frac{2l+1}{2}\int_{-1}^{1}f(\mu)P_l(\mu)\,\dd{\mu}.
+ a_l=\frac{2l+1}{2}\int_{-1}^{1}f(\mu)P_l(\mu)\dd\mu.
 \]
-球内有界解为
+对角向算符分部积分，并用 Legendre 方程，得到
 \[
+(r^2\widehat u_l')'-l(l+1)\widehat u_l=0,
+\qquad \widehat u_l(1)=a_l.
+\]
+通解为 $c_lr^l+d_lr^{-l-1}$。原点有界排除后一项，故像函数及解分别为
+\[
+\widehat u_l(r)=a_lr^l,
+\qquad
 u(r,\theta)=\sum_{l=0}^{\infty}a_lr^lP_l(\cos\theta).
 \]
-因此像函数为
-\[
-\hat u_l(r)=a_lr^l.
-\]
-\(r\) 方向不是有限区间上的自伴本征问题，且 \(r=0\) 是奇点；通常不对 \(r\) 作同类积分变换，而是用有界性选出 \(r^l\)。
+因 $|a_l|\le(2l+1)\|f\|_\infty$、$|P_l|\le1$，级数在闭子球内一致绝对收敛。
+为证明连续取到边界，用多项式一致逼近 $f$：各多项式的 Legendre 展开有限，其调和延拓连续至闭球。
+最大值原理使两延拓的差不超过相应边界多项式的差，故延拓序列在闭球上一致收敛。
+其极限边界值为 $f$，内部投影系数为 $a_lr^l$，因而就是上式；最大值原理也给出唯一性。
+
+也能对 $r$ 作有限区间本征函数变换。固定角向阶数 $l$，可用权 $r^2$ 的基
+$j_l(\alpha_{ln}r)$，其中 $\alpha_{ln}$ 是 $j_l$ 的第 $n$ 个正零点。
+由于 $\widehat u_l(1)=a_l$ 一般非零，须先提升边界，或在分部积分时保留边界项。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{28\baselineskip}\fi
 \begin{question}
 求下列常微分方程边值问题相应的 Green 函数：
 \[
-\frac d{dx}\left[(1-x^2)y'\right]=-\phi(x),\qquad
+\frac{\dd}{\dd x}\left[(1-x^2)y'\right]=-\phi(x),\qquad
 y(-1),y(1)\text{ 有界}.
 \]
+方程在 $-1<x<1$ 上成立，其中 $\phi\in C[-1,1]$。若普通逆核不存在，应给出相容条件、零均值广义 Green 函数及全部有界解。
 \begin{solution}
-算子
+由方程积分，通量 $(1-x^2)y'$ 在两端都有有限极限。
+若任一极限非零，则 $y'$ 在该端点附近含 $1/(1\mp x)$ 项，积分后产生对数发散，
+与有界性矛盾。因此两端通量均趋零，再积分原方程得到相容条件
+$\int_{-1}^1\phi(x)\,\dd{x}=0$。常数为零模，故不存在通常的逆核。
+定义 $L_x=\dd/\dd x\,[(1-x^2)\dd/\dd x]$，Dirac 分布 $\delta$ 满足 $\int\delta(x-\xi)v(x)\dd x=v(\xi)$。对 $-1<\xi<1$，取广义 Green 函数满足
 \[
-L=\frac{\dd}{\dd{x}}\left[(1-x^2)\frac{\dd}{\dd{x}}\right]
+L_xG=-\delta(x-\xi)+\frac{1}{2},\qquad\int_{-1}^1G(x,\xi)\,\dd{x}=0.
 \]
-有零模常数函数，因此 Green 函数需在零均值子空间上理解。令
+源点两侧积分并排除端点对数发散，得
 \[
-L_xG(x,\xi)=-\delta(x-\xi)+\frac12.
-\]
-加入 \(1/2\) 是为了使右端在 \([-1,1]\) 上积分为零，从而满足 Neumann 型问题的相容条件。对 \(x\ne\xi\)，方程化为
-\[
-\frac{\dd}{\dd{x}}\left[(1-x^2)G_x\right]=\frac12.
-\]
-在 \(\xi\) 的左右两侧分别积分，并要求端点 \(x=\pm1\) 处 \((1-x^2)G_x\) 不产生不可积奇性，可得
-\[
-G_x(x,\xi)=
-\begin{cases}
-\dfrac{x+1}{2(1-x^2)},&x<\xi,\\
-\dfrac{x-1}{2(1-x^2)},&x>\xi.
+(1-x^2)G_x=\begin{cases}(x+1)/2,&x<\xi,\\(x-1)/2,&x>\xi.
 \end{cases}
 \]
-同时在 \(x=\xi\) 处有跳跃条件
+通量跳跃为 $-1$。两侧再积分后，由源点连续性可合写为
 \[
-\left[(1-x^2)G_x\right]_{\xi-}^{\xi+}=-1,
+ G(x,\xi)=-\frac{1}{2}\ln[(1-x_<)(1+x_>)]+C,
+ \qquad x_<=\min(x,\xi),\quad x_>=\max(x,\xi).
 \]
-这正对应右端的 \(-\delta(x-\xi)\)。
-积分并取对称规范，可写为
+其对数部分的积分为
 \[
-G(x,\xi)=\frac12\ln\frac{1-x_<}{1+x_<}
-+C(\xi),
+ -\frac{1}{2}\left[\int_{-1}^\xi\ln[(1-x)(1+\xi)]\dd x
+ +\int_\xi^1\ln[(1-\xi)(1+x)]\dd x\right]=1-2\ln2.
 \]
-其中 \(x_<=\min(x,\xi)\)，常数由所取零均值条件确定。解存在的相容条件为
+故零均值要求 $2C=2\ln2-1$，得到
 \[
-\int_{-1}^{1}\phi(x)\,\dd{x}=0.
+\boxed{G(x,\xi)=-\frac{1}{2}\ln[(1-x_<)(1+x_>)]+\ln2-\frac{1}{2}}.
 \]
+相容条件成立时全部有界解为
+$y(x)=C+\int_{-1}^1G(x,\xi)\phi(\xi)\,\dd{\xi}$；否则无有界解。
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{32\baselineskip}\fi
 \begin{question}
-求一维和二维无界空间 Helmholtz 方程散射问题的 Green 函数，时间因子取 \(e^{-i\omega t}\)。
+记 $\delta^{(d)}$ 为相对于 $d$ 维笛卡尔体积元的单位点源分布，$\mathbf{r},\mathbf{r}'$ 分别为观测点和源点，$\omega$ 为角频率，$k$ 为波数。零阶第一类 Hankel 函数定义为 $H_0^{(1)}=J_0+\ii Y_0$，其中 $J_0,Y_0$ 分别为方程 $z^2v''+zv'+z^2v=0$ 的正则解和对数解，取 $J_0(0)=1$、$Y_0(z)\sim(2/\pi)[\ln(z/2)+\gamma_{\mathrm{E}}]$；$\gamma_{\mathrm{E}}=\lim_{N\to\infty}(\sum_{n=1}^Nn^{-1}-\ln N)$。
+求一维和二维无界空间的出射 Helmholtz Green 函数，分别规定
+$(\nabla^2+k^2)G=-\delta^{(d)}(\mathbf{r}-\mathbf{r}')$，$d=1,2$、$k>0$，时间因子为 $\ee^{-\ii\omega t}$。
 \begin{solution}
-取出射波条件。方程
+一维出射条件给出
+$G=C\ee^{\ii k|x-x'|}$，在源点积分得 $G_x|_+-G_x|_-=-1$，即 $2\ii kC=-1$。故
 \[
-(\nabla^2+k^2)G=-\delta
+\boxed{G_1(x,x')=\frac{\ii}{2k}\ee^{\ii k|x-x'|}}.
 \]
-在一维中的 Green 函数为
+二维令 $R=|\mathbf{r}-\mathbf{r}'|$，源点外的径向方程是 $G''+G'/R+k^2G=0$。
+由于 $H_0^{(1)}(kR)\sim\sqrt{2/(\pi kR)}\ee^{\ii(kR-\pi/4)}$，
+与题给时间因子结合后向外传播，故取 $G=CH_0^{(1)}(kR)$。
+由 $\partial_RH_0^{(1)}(kR)\sim2\ii/(\pi R)$，小圆盘积分给出
+$2\pi R G_R\to4\ii C=-1$，故
 \[
-G_1(x,x')=\frac{\ii}{2k}\ee^{\ii k|x-x'|}.
+\boxed{G_2(\mathbf{r},\mathbf{r}')=\frac{\ii}{4} H_0^{(1)}(kR)}.
 \]
-二维中
-\[
-G_2(\bm r,\bm r')=\frac{\ii}{4}H_0^{(1)}(k|\bm r-\bm r'|).
-\]
-其中 \(H_0^{(1)}\) 的远场渐近正对应出射圆柱波。
 \end{solution}
 \end{question}
 
 \begin{question}
+记 $\mathbf{r}=(x,y)$、$\mathbf{r}'=(x',y')$，$\delta$ 为一维 Dirac 分布，满足 $\int\delta(x-x')v(x)\dd x=v(x')$。
 求二维 Poisson 方程
 \[
 \nabla^2G(x,y;x',y')=-4\pi\delta(x-x')\delta(y-y')
 \]
 的通解。
 \begin{solution}
-二维基本解满足
+记 $R=|\mathbf{r}-\mathbf{r}'|$。在 $R>0$ 时，
+$\Delta\ln R=R^{-1}(R/R)'=0$；包围源点的半径为 $\epsilon$ 的圆周上，
+$\oint\partial_n\ln R\dd s=(1/\epsilon)2\pi\epsilon=2\pi$。
+因此在分布意义下有
+
 \[
-\nabla^2\ln|\bm r-\bm r'|=2\pi\delta(\bm r-\bm r').
+\nabla^2\ln|\mathbf{r}-\mathbf{r}'|=2\pi\delta(\mathbf{r}-\mathbf{r}').
 \]
-因此一个特解为
+故通解为
 \[
-G_0(\bm r,\bm r')=-2\ln|\bm r-\bm r'|.
+G(\mathbf{r},\mathbf{r}')=-2\ln\frac{|\mathbf{r}-\mathbf{r}'|}{\ell_0}+H(\mathbf{r},\mathbf{r}'),
 \]
-通解为
-\[
-G(\bm r,\bm r')=-2\ln|\bm r-\bm r'|+H(\bm r,\bm r'),
-\]
-其中 \(H\) 对 \(\bm r\) 是任意调和函数，由具体边界条件确定。
+其中 $\ell_0>0$ 为任一参考长度，其改变可吸收入调和项；$H$ 对 \(\mathbf{r}\) 是任意调和函数，须在整个平面上调和且无额外奇点。
 \end{solution}
 \end{question}
 
 \begin{question}
-求无界空间二维波动问题
+记 $\mathbf{r}=(x,y)$、$\mathbf{r}'=(x',y')$ 为观测点与源点；$\delta^{(2)}$ 和 $\delta$ 分别是对面积元、时间元归一化的单位点源分布。$f$ 是给定源，$\psi,\xi$ 分别是初位移、初速度，取光滑且足够快衰减的数据以保证下述卷积存在。
+设波速 $a>0$。求无界空间二维波动问题
 \[
 u_{tt}-a^2\nabla^2u=f(x,y,t),\qquad
 u|_{t=0}=\psi(x,y),\qquad u_t|_{t=0}=\xi(x,y)
 \]
-相应的 Green 函数。
+相应的迟滞 Green 函数，归一化为
+$(\partial_t^2-a^2\Delta)G=\delta(t-t')\delta^{(2)}(\mathbf{r}-\mathbf{r}')$，且 $t<t'$ 时为零。
 \begin{solution}
-迟滞 Green 函数满足
+记 $\tau=t-t'$、$R=|\mathbf{r}-\mathbf{r}'|$。记 $H(s)$ 在 $s<0$ 取零、$s>0$ 取一，$\mathbf{k}$ 为二维波矢、$k=|\mathbf{k}|$；$J_0(z)=\pi^{-1}\int_0^\pi\cos(z\cos\phi)\dd\phi$ 为零阶 Bessel 函数。采用空间变换 $\widehat G(\mathbf{k},\tau)=\int_{\mathbb{R}^2}G(\mathbf{R},\tau)\ee^{-\ii\mathbf{k}\cdot\mathbf{R}}\dd^2R$，逆变换系数为 $(2\pi)^{-2}$。方程化为
 \[
-G_{tt}-a^2\nabla^2G=\delta(x-x')\delta(y-y')\delta(t-t'),\qquad G=0\quad(t<t').
+\widehat G_{\tau\tau}+a^2k^2\widehat G=\delta(\tau),\qquad
+\widehat G=H(\tau)\frac{\sin(ak\tau)}{ak}.
 \]
-二维波动方程的迟滞 Green 函数为
+对波矢方位角积分得
 \[
-G=\frac{H(\tau-R/a)}{2\pi a^2\sqrt{\tau^2-R^2/a^2}},
-\qquad
-\tau=t-t',\quad R=|\bm r-\bm r'|.
+G=\frac{H(\tau)}{2\pi a}\int_0^\infty J_0(kR)\sin(ak\tau)\,\dd{k}.
 \]
-故解可由 Duhamel 原理写成源项卷积加初值贡献。
+对实数 $s>0$，用 $J_0$ 的上述积分表示并交换绝对可积积分，得
+\[
+\begin{aligned}
+\int_0^\infty\ee^{-sk}J_0(kR)\,\dd k
+&=\frac{2}{\pi}\int_0^{\pi/2}\frac{s\,\dd\phi}{s^2+R^2\cos^2\phi}\\
+&=\frac{2}{\pi}\int_0^\infty\frac{s\,\dd u}{s^2(1+u^2)+R^2}
+=\frac{1}{\sqrt{s^2+R^2}},
+\end{aligned}
+\]
+其中 $u=\tan\phi$。两侧在 $\Re s>0$ 解析，所以该式延拓到这一半平面。
+在原振荡积分中加 $\ee^{-\epsilon k}$，再取 $s=\epsilon-\ii a\tau$ 的虚部。平方根采用从 $\Re s>0$ 连续延拓的支。
+当 $\tau>0$ 且 $R<a\tau$ 时，$s^2+R^2$ 趋于负实轴下侧，
+其平方根趋于 $-\ii\sqrt{a^2\tau^2-R^2}$，倒数的虚部为正；
+在 $R>a\tau$ 时平方根为实数，虚部为零。因此令 $\epsilon\downarrow0$ 得
+\[
+\boxed{G(\mathbf{r},t;\mathbf{r}',t')=\frac{H(\tau-R/a)}{2\pi a\sqrt{a^2\tau^2-R^2}}}.
+\]
+此式在 $\tau>R/a$ 内取实值，在光锥外为零，锥面奇性按局部可积核理解。
+初值贡献为 $\partial_t(G*\psi)+G*\xi$，源项贡献为
+$\int_0^tG(t-s)*f(s)\,\dd{s}$，这里 $*$ 为空间卷积。
 \end{solution}
 \end{question}
 

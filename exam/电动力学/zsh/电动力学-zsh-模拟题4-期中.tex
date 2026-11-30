@@ -1,0 +1,435 @@
+\heading{电动力学-zsh-模拟题4-期中}
+
+\begin{question}
+以球心为原点，$\mathbf{r}$ 为观察位置、$r=|\mathbf{r}|$；$\Phi$ 表示电势。
+半径为 $a>0$ 的接地理想金属球外放一点电荷 $q$，其到球心距离 $d>a$，环境为真空，空间无穷远处电势为零，无其他电荷。
+\begin{enumerate}
+\item 用像电荷构造球外电势并明确像电荷位置、大小。
+\item 由无穷远通量或高斯定律求球上总感应电荷。
+\item 求外点电荷所受静电力，以及准静态把它从无穷远移至 $d$ 所需的外力功。
+解释为什么不能把结果直接取成 $q\Phi_{\mathrm{image}}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+取真实电荷在 $d\hat{\mathbf{z}}$，设像点为 $d'\hat{\mathbf{z}}$。
+选择 $d'=a^2/d<a$ 后，球面上有
+\[
+ |\mathbf{r}-d\hat{\mathbf{z}}|=\frac{d}{a}
+       |\mathbf{r}-d'\hat{\mathbf{z}}| .
+\]
+因此若 $q'=-qa/d$，两项在球面恰好抵消，外区势为
+\[
+ \boxed{\Phi(\mathbf{r})=\frac{1}{4\pi\epsilon_0}
+   \left[\frac{q}{|\mathbf{r}-d\hat{\mathbf{z}}|}
+       -\frac{qa/d}{|\mathbf{r}-(a^2/d)\hat{\mathbf{z}}|}\right],\qquad r\ge a} .
+\]
+它具有题设点源奇性、球面零电势及无穷远零电势，
+由泊松问题的狄利克雷唯一性定理确定。
+
+\item
+取紧贴球面外侧、但不包围真实点电荷的闭曲面。
+像解与真实外场在该曲面上相同，像解的通量为 $q'/\epsilon_0$，故
+\[
+ \boxed{Q_{\mathrm{ind}}=q'=-\frac{qa}{d}} .
+\]
+
+\item
+真实电荷到像点的距离为 $(d^2-a^2)/d$，故
+\[
+ \boxed{F_z=-\frac{q^2ad}{4\pi\epsilon_0(d^2-a^2)^2}} .
+\]
+准静态移动时外力为 $-F_z$，于是
+\[
+ W_{\mathrm{ext}}=\int_\infty^d
+   \frac{q^2as}{4\pi\epsilon_0(s^2-a^2)^2}\dd s
+  =-\frac{q^2a}{8\pi\epsilon_0}
+    \left[\frac{1}{s^2-a^2}\right]_\infty^d
+  =\boxed{-\frac{q^2a}{8\pi\epsilon_0(d^2-a^2)}} .
+\]
+这是负的外力功，电场对外电荷做正功。
+像势为 $\Phi_{\mathrm{im}}(d)=-qa/[4\pi\epsilon_0(d^2-a^2)]$，
+故 $W_{\mathrm{ext}}=q\Phi_{\mathrm{im}}/2$。
+其 $1/2$ 来自固定位置逐渐建立电荷时感应势随电荷线性增长的组装积分，
+不能使用两个独立真实电荷的全额相互作用能 $q\Phi_{\mathrm{im}}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{14\baselineskip}
+\begin{question}
+$\mathbf{p}_\parallel$ 是平行于界面的分量，$p_\parallel=|\mathbf{p}_\parallel|$；$\mathbf{E}_{\mathrm{im}}$ 是真实偶极处的感应场。
+无限平面界面 $z=0$ 两侧均为均匀线性各向同性介质，绝对介电常数为 $\varepsilon_1,\varepsilon_2>0$，上半空间为介质 1。
+在 $\mathbf{r}_0=(0,0,h)$、$h>0$ 固定一个理想点电偶极
+$\mathbf{p}=\mathbf{p}_\parallel+p_z\hat{\mathbf{z}}\ne\mathbf{0}$，其矩不随感应场改变。界面不含自由面电荷，且无外加电场。
+令 $\alpha=(\varepsilon_1-\varepsilon_2)/(\varepsilon_1+\varepsilon_2)$。
+\begin{enumerate}
+\item 从点电荷像法的 $q'=\alpha q$ 出发，以相反电荷相距无穷小的极限，
+证明像偶极矩的平行、垂直分量如何变换。
+\item 求真实偶极与界面的极化相互作用能 $U(h,\mathbf{p})$ 和垂直方向受力；
+解释能量中为什么有 $1/2$ 因子。
+\item 对导体极限 $\varepsilon_2\to\infty$ 判断固定偶极大小时平行或垂直取向哪个更有利。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+每个电荷的像量为其 $\alpha$ 倍，而位置映射为
+$(x,y,z)\mapsto(x,y,-z)$。
+将一对 $\pm q$ 电荷的间隔向量记为 $\boldsymbol{\delta}$，
+真实偶极矩为 $q\boldsymbol{\delta}$；像间隔的横向分量不变、竖直分量反号，故
+\[
+ \boxed{\mathbf{p}'_\parallel=\alpha\mathbf{p}_\parallel,\qquad
+ p'_z=-\alpha p_z} .
+\]
+两像电荷的几何中心位于 $(0,0,-h)$，极限中即为像偶极位置。
+
+\item
+真实偶极处的像场为
+\[
+ \mathbf{E}_{\mathrm{im}}=\frac{3(\mathbf{p}'\cdot\hat{\mathbf{z}})\hat{\mathbf{z}}-\mathbf{p}'}{4\pi\varepsilon_1(2h)^3},
+ \qquad
+ \mathbf{p}\cdot\mathbf{E}_{\mathrm{im}}
+   =-\frac{\alpha(p_\parallel^2+2p_z^2)}{32\pi\varepsilon_1h^3} .
+\]
+将真实源从零按比例增至终值，像场也按同比例增长，
+所以去除自由偶极自能后的相互作用能为
+\[
+ \boxed{U=-\frac{1}{2}\mathbf{p}\cdot\mathbf{E}_{\mathrm{im}}
+   =\frac{\alpha(p_\parallel^2+2p_z^2)}{64\pi\varepsilon_1h^3}} .
+\]
+固定偶极矩取导数，得到
+\[
+ \boxed{F_z=-\partial_hU=\frac{3U}{h}
+       =\frac{3\alpha(p_\parallel^2+2p_z^2)}{64\pi\varepsilon_1h^4}} .
+\]
+
+\item
+导体极限为 $\alpha\to-1$。固定 $p=|\mathbf{p}|$，令偶极与法向夹角为 $\psi$，
+\[
+ U(\psi)=-\frac{p^2}{64\pi\varepsilon_1h^3}(1+\cos^2\psi) .
+\]
+因此垂直界面的 $\psi=0,\pi$ 能量最低，是稳定取向；
+平行取向能量较高，两者相差 $p^2/(64\pi\varepsilon_1h^3)$。
+对非零偶极，力在所有取向下都指向导体。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$r$ 为到球心的距离。
+真空中半径 $a>0$ 的均匀带电球体，总电荷 $Q$；
+再在球心挖去半径 $0<b<a$ 的同心空腔，保持原剩余材料的体电荷密度 $\rho$ 固定。
+\begin{enumerate}
+\item 先求完整实心球的电场与电势（以无穷远为零）。
+\item 由叠加法求空心厚球的分段电场，计算总静电场能。
+\item 求空腔内的电势，并分别判断腔内局部场能密度与系统总场能是否为零。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+原完整球的密度为 $\rho=3Q/(4\pi a^3)$。由球对称的高斯定律，
+\[
+ \boxed{\mathbf{E}(r)=
+ \begin{cases}\rho r\hat{\mathbf{r}}/(3\epsilon_0),&r<a,\\
+ Q\hat{\mathbf{r}}/(4\pi\epsilon_0r^2),&r>a.\end{cases}}
+\]
+以无穷远势为零，径向积分并在 $r=a$ 匹配，得
+\[
+ \boxed{\Phi(r)=
+ \begin{cases}\rho(3a^2-r^2)/(6\epsilon_0),&r<a,\\
+ Q/(4\pi\epsilon_0r),&r>a.\end{cases}}
+\]
+
+\item
+挖去小球等于叠加一个半径 $b$、密度 $-\rho$ 的同心球。
+剩余总电荷为 $Q_{\mathrm{rem}}=4\pi\rho(a^3-b^3)/3$。
+分段径向场为
+\[
+ \boxed{E_r(r)=\begin{cases}
+ 0,&r<b,\\
+ \dfrac{\rho(r^3-b^3)}{3\epsilon_0r^2},&b<r<a,\\
+ \dfrac{\rho(a^3-b^3)}{3\epsilon_0r^2},&r>a.
+ \end{cases}}
+\]
+能量积分为
+\[
+ U=\frac{2\pi\rho^2}{9\epsilon_0}
+   \left[\int_b^a\frac{(r^3-b^3)^2}{r^2}\dd r
+         +\frac{(a^3-b^3)^2}{a}\right] .
+\]
+第一项的原函数为 $r^5/5-b^3r^2-b^6/r$，代入并整理得
+\[
+ \boxed{U=\frac{2\pi\rho^2}{15\epsilon_0}
+          (2a^5-5a^2b^3+3b^5)} .
+\]
+
+\item
+腔内常量电势为
+\[
+ \Phi(r<b)=\frac{\rho(a^2-b^2)}{2\epsilon_0} .
+\]
+它的梯度为零，因此腔内的局部场能密度确实为零。
+但带电层和球外仍有非零场，系统总场能是第 (b) 问得到的正值
+（$\rho\ne0$、$b<a$）。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+采用柱坐标 $(r,\varphi,z)$。$J_0$ 为实常数，单位为 $\mathrm{A/m^2}$；撇号表示每单位轴向长度的量。
+无限长直圆柱半径 $R>0$，其内部有均匀沿轴向的自由电流密度 $\mathbf{J}=J_0\hat{\mathbf{z}}$，
+圆柱材料为均匀线性、无磁滞的各向同性介质，磁导率为正常数 $\mu$，外界为真空磁导率 $\mu_0$；不叠加外加磁场。
+\begin{enumerate}
+\item 用 $\nabla\times\mathbf{H}=\mathbf{J}$ 计算内外 $H_\phi(r),B_\phi(r)$。
+\item 证明界面处切向 $H$ 连续；解释为什么 $B_\phi$ 一般不连续。
+\item 计算单位长度圆柱内部的磁场能，说明外部能量积分随系统截断半径的行为。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+只考虑题设电流的自场。柱对称下由 $\nabla\cdot\mathbf{B}=0$ 得
+$rB_r=\text{常数}$，轴上正则性及界面法向连续性使 $B_r=0$。
+由 $(\nabla\times\mathbf{H})_\varphi=-\partial_rH_z=0$，
+$H_z$ 在各区为常量；界面连续及远处场趋零使其为零。
+余下环向分量用与轴同心的圆形回路求得
+\[
+ 2\pi rH_\varphi=I_{\mathrm{enc}}(r),\qquad
+ I_{\mathrm{enc}}=\begin{cases}\pi J_0r^2,&r<R,\\\pi J_0R^2,&r>R.\end{cases}
+\]
+所以
+\[
+ \boxed{H_\varphi=\begin{cases}J_0r/2,&r<R,\\J_0R^2/(2r),&r>R,\end{cases}
+ \qquad B_\varphi=\begin{cases}\mu J_0r/2,&r<R,\\\mu_0J_0R^2/(2r),&r>R.\end{cases}}
+\]
+
+\item
+体电流密度在界面有限，没有自由面电流，故
+$\hat{\mathbf{r}}\times(\mathbf{H}_{\mathrm{out}}-\mathbf{H}_{\mathrm{in}})=0$。
+两侧 $H_\varphi(R)=J_0R/2$，确实连续。但
+\[
+ B_\varphi(R^+)-B_\varphi(R^-)=\frac{(\mu_0-\mu)J_0R}{2} .
+\]
+磁化为 $\mathbf{M}=(\mu/\mu_0-1)\mathbf{H}$，真空侧为零，
+所以束缚面电流
+$\mathbf{K}_b=\mathbf{M}_{\mathrm{in}}\times\hat{\mathbf{r}}=-M_\varphi\hat{\mathbf{z}}$
+恰好给出 $\hat{\mathbf{r}}\times(\mathbf{B}_{\mathrm{out}}-\mathbf{B}_{\mathrm{in}})=\mu_0\mathbf{K}_b$。
+$\nabla\cdot\mathbf{B}=0$ 只要求法向磁感应强度连续，与此切向跳变相容。
+
+\item
+令总自由电流 $I=\pi R^2J_0$，用线性介质能量密度 $u=\mathbf{B}\cdot\mathbf{H}/2$，
+\[
+ \boxed{U'_{\mathrm{in}}=\int_0^R\frac{\mu J_0^2r^2}{8}\,2\pi r\dd r
+   =\frac{\pi\mu J_0^2R^4}{16}=\frac{\mu I^2}{16\pi}} .
+\]
+外部截断到 $R_{\mathrm{out}}$ 时，
+\[
+ \boxed{U'_{\mathrm{out}}=\frac{\mu_0I^2}{4\pi}\ln\frac{R_{\mathrm{out}}}{R}} .
+\]
+当截断半径趋于无穷，非零净电流的 $1/r$ 外场导致磁能按对数发散。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\rho$ 为电荷密度，$\mathbf{r}'$ 为源位置，$\mathbf{r}$ 为观察位置、$r=|\mathbf{r}|$、$\mathbf{n}=\mathbf{r}/r$；$i,j,k=1,2,3$ 重复时求和。$Q_0$ 的单位为 $\mathrm{C\,m^2}$。
+真空静电场的多极展开中，局域电荷分布的总电荷与偶极矩均为零。定义无迹四极矩
+\[Q_{ij}=\int\rho(\mathbf{r}')(3x_i'x_j'-r'^2\delta_{ij})\,\dd^{3}{r}'.\]
+\begin{enumerate}
+\item 由 $1/|\mathbf{r}-\mathbf{r}'|$ 的泰勒展开推得远区四极电势，写成张量形式。
+\item 若 $Q_{zz}=2Q_0$、$Q_{xx}=Q_{yy}=-Q_0$，其余分量均为零，求电势的角度依赖。
+\item 判断 $Q_{ij}$ 在平移原点后是否不变，并明确需要的前提。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+记 $\theta$ 为观察方向与 $+z$ 轴的夹角，$\Phi$ 为电势。令源支集尺度为 $L$，在 $r>L$ 展开，并以 $L/r\ll1$ 保证低阶截断有效。
+令 $\xi=-2\mathbf{n}\cdot\mathbf{r}'/r+r'^2/r^2$，用
+$(1+\xi)^{-1/2}=1-\xi/2+3\xi^2/8+\cdots$ 并收集至源坐标二次项，得
+\[
+ \frac{1}{|\mathbf{r}-\mathbf{r}'|}
+ =\frac{1}{r}+\frac{\mathbf{n}\cdot\mathbf{r}'}{r^2}
+ +\frac{3(\mathbf{n}\cdot\mathbf{r}')^2-r'^2}{2r^3}
+ +O\left(\frac{r'^3}{r^4}\right) .
+\]
+前两项因总电荷与偶极矩为零而消失；将第三项与定义对照，得到
+\[
+ \boxed{\Phi_2(\mathbf{r})=\frac{n_iQ_{ij}n_j}{8\pi\epsilon_0r^3}} .
+\]
+
+\item
+$Q_{ij}=Q_0\diag(-1,-1,2)$，故
+\[
+ n_iQ_{ij}n_j=Q_0(3\cos^2\theta-1),\qquad
+ \boxed{\Phi_2=\frac{Q_0}{8\pi\epsilon_0r^3}(3\cos^2\theta-1)} .
+\]
+其角分布正比于 $P_2(\cos\theta)$。
+
+\item
+设新坐标为 $\mathbf{r}_{\mathrm{new}}=\mathbf{r}_{\mathrm{old}}-\mathbf{a}$。
+记 $Q_{\mathrm{tot}}=\int\rho\dd V$、$p_i=\int\rho x_i\dd V$、$M_{ij}=\int\rho x_ix_j\dd V$，则
+\[
+ M'_{ij}=M_{ij}-a_ip_j-a_jp_i+Q_{\mathrm{tot}}a_ia_j,
+ \quad M'_{kk}=M_{kk}-2\mathbf{a}\cdot\mathbf{p}+Q_{\mathrm{tot}}a^2 .
+\]
+由 $Q_{ij}=3M_{ij}-M_{kk}\delta_{ij}$，
+\[
+ \boxed{Q'_{ij}=Q_{ij}-3(a_ip_j+a_jp_i)
+   +2(\mathbf{a}\cdot\mathbf{p})\delta_{ij}
+   +Q_{\mathrm{tot}}(3a_ia_j-a^2\delta_{ij})} .
+\]
+题设 $Q_{\mathrm{tot}}=0$ 且 $\mathbf{p}=0$，所以 $Q'_{ij}=Q_{ij}$。
+若要对任意平移均不变，须总电荷及偶极矩都为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$r$ 为到球心的距离，$\mathbf{D},\mathbf{E}$ 为电位移和电场，$V$ 为电势，$\alpha$ 为无量纲参数。
+真空中半径 $a>0$ 的薄球壳表面固定均匀自由电荷 $Q$，壳内为真空。在 $a<r<b$（$b>a$）的球对称区域填充线性各向同性介质，其径向介电函数为
+$\varepsilon(r)=\epsilon_0[1+\alpha (a/r)^2]$，$\alpha>0$；外侧 $r>b$ 为真空。无其他自由电荷或外加场，电势在无穷远趋于零。
+\begin{enumerate}
+\item 利用自由电荷的高斯定律求整个外部的 $D_r,E_r$。
+\item 求从球面到无穷远的电势差 $V(a)-V(\infty)$，给出可计算的定积分或闭式。
+\item 说明材料界面没有自由面电荷时 $D_n$ 与 $E_n$ 分别应满足的条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+对任意 $r>a$，自由电荷的高斯定律给出
+\[
+ \boxed{D_r=\frac{Q}{4\pi r^2},\qquad
+ E_r=\begin{cases}
+ \dfrac{Q}{4\pi\epsilon_0(r^2+\alpha a^2)},&a<r<b,\\
+ \dfrac{Q}{4\pi\epsilon_0r^2},&r>b.
+ \end{cases}}
+\]
+球壳内部由球对称性和零包围电荷得到 $\mathbf{D}=\mathbf{E}=0$。
+
+\item
+\[
+ V(a)-V(\infty)=\frac{Q}{4\pi\epsilon_0}
+   \left[\int_a^b\frac{\dd r}{r^2+\alpha a^2}+\frac{1}{b}\right] .
+\]
+令 $u=r/(a\sqrt\alpha)$，积分上下限为
+$1/\sqrt\alpha$ 与 $b/(a\sqrt\alpha)$，所以
+\[
+ \boxed{V(a)-V(\infty)=\frac{Q}{4\pi\epsilon_0}
+  \left[\frac{\arctan[b/(a\sqrt\alpha)]-\arctan(1/\sqrt\alpha)}{a\sqrt\alpha}
+       +\frac{1}{b}\right]} .
+\]
+
+\item
+在 $r=b$ 没有自由面电荷，法向电位移连续：
+$D_r(b^-)=D_r(b^+)=Q/(4\pi b^2)$。
+法向电场由本构关系决定，
+\[
+ E_r(b^-)=\frac{Q}{4\pi\epsilon_0(b^2+\alpha a^2)},\qquad
+ E_r(b^+)=\frac{Q}{4\pi\epsilon_0b^2} .
+\]
+两者一般不等；对应的束缚面电荷满足
+$\epsilon_0[E_r(b^+)-E_r(b^-)]=\sigma_b$。
+切向电场仍连续，且本题两侧均为零。$r=a$ 处则存在题设的自由球壳电荷，
+应使用 $D_r(a^+)-D_r(a^-)=Q/(4\pi a^2)$，不能套用无自由面电荷条件。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+采用柱坐标 $(r,\varphi,z)$，半径 $a>0$ 的无限长圆柱内有稳恒电流
+\[
+ \mathbf{J}=(r/a)^2(J_0+J_2\cos2\varphi)\hat{\mathbf{z}}\quad(r<a),
+\]
+外部无电流。实常数 $J_0,J_2$ 的单位为 $\mathrm{A/m^2}$；所有区域磁导率均为真空磁导率 $\mu_0$，
+界面无面电流，不加外磁场，要求磁感应强度 $\mathbf{B}$ 在轴上有界、远处趋零。
+\begin{enumerate}
+\item 从麦克斯韦方程构造矢势 $\mathbf{A}=A_z(r,\varphi)\hat{\mathbf{z}}$，
+求内外磁场，给出 $J_2=0$ 时的轴对称极限。
+\item 求总电流 $I$ 与柱内单位长度磁能 $U'_{<}$。
+\item 分别讨论 $J_0\ne0$ 与 $J_0=0$ 的远场和柱外磁能；
+在 $J_0=0,J_2\ne0$ 时求全空间单位长度磁能，并画出横截面的磁场方向。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 平移对称性允许 $\partial_z=0$，取 $\nabla\cdot\mathbf{A}=0$ 自动满足。
+由 $\mathbf{B}=\nabla\times\mathbf{A}$ 与 $\nabla\times\mathbf{B}=\mu_0\mathbf{J}$，
+\[
+ \nabla_\perp^2 A_z=-\mu_0J_z,\qquad
+ B_r=r^{-1}\partial_\varphi A_z,\quad B_\varphi=-\partial_r A_z,\quad B_z=0 .
+\]
+任何额外的恒定 $B_z$ 都被远处条件排除。
+分离角谐波 $A_z=A_0(r)+f(r)\cos2\varphi$，内区方程为
+\[
+ A_0''+r^{-1}A_0'=-\mu_0J_0r^2/a^2,\qquad
+ f''+r^{-1}f'-4r^{-2}f=-\mu_0J_2r^2/a^2.
+\]
+内区齐次解分别为常数、$\ln r$ 及 $r^2,r^{-2}$；轴上有界性排除奇异项。
+外区的增长场被远处条件排除，但 $A_0$ 可以含 $\ln r$，因为只要求磁场趋零。
+取规范 $A_0(a)=0$，内外解为
+\[
+ A_0(r)=
+ \begin{cases}
+ \dfrac{\mu_0J_0a^2}{16}\big[1-(r/a)^4\big],&r<a,\\
+ -\dfrac{\mu_0J_0a^2}{4}\ln(r/a),&r>a,
+ \end{cases}
+\]
+\[
+ f(r)=
+ \begin{cases}
+ \mu_0J_2\left(\dfrac{r^2}{8}-\dfrac{r^4}{12a^2}\right),&r<a,\\
+ \dfrac{\mu_0J_2a^4}{24r^2},&r>a .
+ \end{cases}
+\]
+具体地，若内区写成 $cr^2-\mu_0J_2r^4/(12a^2)$，外区写成 $d/r^2$，
+$f,f'$ 在 $r=a$ 连续给
+$ca^2-\mu_0J_2a^2/12=d/a^2$、
+$2ca-\mu_0J_2a/3=-2d/a^3$，
+解得 $c=\mu_0J_2/8$、$d=\mu_0J_2a^4/24$。
+因此
+\[
+ B_r=-\frac{2f(r)}{r}\sin2\varphi,\qquad
+ B_\varphi=B_{\varphi0}(r)-f'(r)\cos2\varphi,
+\quad
+ B_{\varphi0}=
+ \begin{cases}
+ \mu_0J_0r^3/(4a^2),&r<a,\\
+ \mu_0J_0a^2/(4r),&r>a .
+ \end{cases}
+\]
+当 $J_2=0$ 时只余环向场。上述连续条件分别保证法向磁场及切向磁场连续。
+
+\item 角向项积分为零，故
+$I=\int_0^a\int_0^{2\pi}J_zr\dd\varphi\dd r=\pi J_0a^2/2$。
+利用 $\int_0^{2\pi}\sin^22\varphi\dd\varphi
+=\int_0^{2\pi}\cos^22\varphi\dd\varphi=\pi$，与轴对称项的交叉项消失，得到
+\[
+ U'_{<}=\frac{\pi}{\mu_0}\int_0^a B_{\varphi0}^2r\dd r
+ +\frac{\pi}{2\mu_0}\int_0^a\left(f'^2+\frac{4f^2}{r^2}\right)r\dd r.
+\]
+将内区 $f$ 代入，角向部分被积函数为
+$\mu_0^2J_2^2(r^3/8-r^5/(4a^2)+5r^7/(36a^4))$。
+逐项积分给
+\[
+ U'_{<}=\frac{\pi\mu_0J_0^2a^4}{128}
+        +\frac{\pi\mu_0J_2^2a^4}{288}.
+\]
+
+\item 若 $J_0\ne0$，远处的 $r^{-1}$ 轴对称场占优。积分至外半径 $R>a$，
+\[
+ U'_{>,0}(R)=\frac{\mu_0I^2}{4\pi}\ln(R/a),
+\]
+因此全空间单位长度磁能发散。
+若 $J_0=0$，总电流为零但磁场不为零，外场按 $r^{-3}$ 衰减。由于
+$f=d/r^2$、$f'^2+4f^2/r^2=8d^2/r^6$，
+\[
+ U'_{>,2}=\frac{\pi}{2\mu_0}\int_a^\infty\frac{8d^2}{r^5}\dd r
+ =\frac{\pi\mu_0J_2^2a^4}{576},
+ \qquad
+ U'_{\mathrm{all}}=\frac{\pi\mu_0J_2^2a^4}{192}.
+\]
+取 $X=x/a,Y=y/a$，图中画出 $J_0=0,J_2>0$ 时的无量纲磁场
+$\mathbf{B}/(\mu_0J_2a)$，箭头给方向，圆为材料边界。
+$J_2<0$ 时全部箭头反向。
+\pyfig[0.72\linewidth]{figures/电动力学-zsh-模拟题4-期中-fig01.pdf}{净电流为零的非轴对称轴向电流圆柱。背景曲线为 $A_z/(\mu_0J_2a^2)$ 的等值线，箭头由计算的横向磁场给出。}
+\end{enumerate}
+\end{solution}
+\end{question}

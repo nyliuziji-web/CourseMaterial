@@ -1,0 +1,118 @@
+\heading{数学物理方法（上）-gcy-模拟题1-期末}
+
+\begin{question}
+定义有理函数 $f(z)=1/[z(z-1)(z-2)]$，$z$ 为复变量。
+\begin{enumerate}
+\item 以原点为中心，在三个最大圆环域分别写出完整 Laurent 级数。
+\item 列出有限奇点的阶数与留数，并使用局部坐标 $w=1/z$ 判断无穷远处函数的性质。
+\item 分别计算沿逆时针圆 $|z|=1/2,3/2,3$ 的积分 $\oint f(z)\dd z$，由级数和留数两种表述说明结果一致。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 部分分式分解为 $f=1/(2z)-1/(z-1)+1/[2(z-2)]$。展开各几何级数得
+\[
+\begin{aligned}
+0<|z|<1:\quad f(z)&=\frac{1}{2z}+\sum_{n=0}^\infty(1-2^{-n-2})z^n,\\
+1<|z|<2:\quad f(z)&=\frac{1}{2z}-\sum_{n=0}^\infty z^{-n-1}-\sum_{n=0}^\infty\frac{z^n}{2^{n+2}},\\
+2<|z|:\quad f(z)&=\frac{1}{2z}+\sum_{n=0}^\infty(2^{n-1}-1)z^{-n-1}.
+\end{aligned}
+\]
+各边界圆上有奇点，故这些圆环域均不能扩大。最后一式的 $z^{-1}$、$z^{-2}$ 系数相消，首项为 $z^{-3}$。
+\item 有限奇点 $0,1,2$ 均为简单极点，相应留数为 $1/2,-1,1/2$。在无穷远局部坐标中
+\[f(1/w)=\frac{w^3}{(1-w)(1-2w)}=w^3+O(w^4).\]
+因此无穷远是可去点，补值为零，并且该补值是三阶零点。
+\item 三个圆内的留数和依次是 $1/2,-1/2,0$，故积分依次为 $\pi\ii,-\pi\ii,0$。在各相应圆环域内逐项积分 Laurent 级数，只有 $z^{-1}$ 项留下 $2\pi\ii$ 倍系数，上面三式给出完全相同的数值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对实参数 $a$，考虑普通广义积分 $\displaystyle I(a)=\int_0^\infty\frac{\dd x}{x^4+2ax^2+1}$。
+\begin{enumerate}
+\item 确定积分存在且有限的全部实参数范围。
+\item 在收敛范围内先用 $x\mapsto1/x$ 对称化，再令 $u=x-1/x$，求积分；须写出 Jacobian，并用围道积分算出所得有理积分。
+\item 求 $I(0)$、$a\to-1^+$ 时的主导发散项及 $a\to+\infty$ 时的主导项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 分母可写为 $(x^2-1)^2+2(a+1)x^2$。$a>-1$ 时它在正实轴严格为正，端点附近分别为 $O(1)$、$O(x^{-4})$，故积分收敛。$a=-1$ 时在 $x=1$ 有二阶不可积奇点。$a<-1$ 时 $x^2=-a\pm\sqrt{a^2-1}$ 给出两个正的简单零点，普通广义积分也不存在。
+\item 倒数替换给出 $I=\int_0^\infty x^2\dd x/(x^4+2ax^2+1)$。两式相加，令 $b=\sqrt{2(a+1)}>0$，得到
+\[2I=\int_0^\infty\frac{(1+x^2)\dd x}{x^2[(x-x^{-1})^2+b^2]}
+=\int_{-\infty}^{\infty}\frac{\dd u}{u^2+b^2},\]
+其中 $\dd u=(1+x^{-2})\dd x$，且该替换单调覆盖整个实轴。上半平面半圆围道仅包含极点 $u=\ii b$，留数为 $1/(2\ii b)$；圆弧贡献为 $O(R^{-1})\to0$。故 $2I=\pi/b$，即
+\[I(a)=\frac{\pi}{2\sqrt{2(a+1)}}\quad(a>-1).\]
+\item 直接代入得 $I(0)=\pi/(2\sqrt2)$。当 $a\to-1^+$ 时，$I(a)=\pi[2\sqrt{2(a+1)}]^{-1}$ 给出平方根型发散；当 $a\to+\infty$ 时，$I(a)\sim\pi/(2\sqrt{2a})$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $x\in\mathbb{R}$，$a>0$，函数 $f_a(x)=\ee^{-a|x|}$。采用 $\widehat f(k)=\int_{\mathbb{R}}f(x)\ee^{-\ii kx}\dd x$ 和逆变换 $f(x)=(2\pi)^{-1}\int_{\mathbb{R}}\widehat f(k)\ee^{\ii kx}\dd k$。
+\begin{enumerate}
+\item 求 $\widehat f_a(k)$，写出两条半轴积分。
+\item 构造在两端衰减的 Green 函数 $G_a$，满足 $(-\dd^2/\dd x^2+a^2)G_a=\delta(x)$，并由导数跃变确定归一化。
+\item 设连续函数 $s$ 具有紧支集，求同一微分算符方程 $-y''+a^2y=s(x)$ 的两端衰减解，并证明唯一。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $x<0$ 与 $x>0$ 分开积分，
+\[\widehat f_a(k)=\int_{-\infty}^0\ee^{(a-\ii k)x}\dd x+\int_0^\infty\ee^{-(a+\ii k)x}\dd x
+=\frac{1}{a-\ii k}+\frac{1}{a+\ii k}=\frac{2a}{a^2+k^2}.\]
+\item 离开原点，衰减且连续的解为 $G_a=C\ee^{-a|x|}$。将方程从 $-\epsilon$ 积到 $\epsilon$ 后令 $\epsilon\to0$，得 $-[G_a']_{0^-}^{0^+}=1$，即 $2aC=1$。因此
+\[G_a(x)=\frac{\ee^{-a|x|}}{2a}.\]
+\item 由平移不变性，
+\[y(x)=\int_{\mathbb{R}}\frac{\ee^{-a|x-\xi|}}{2a}s(\xi)\dd\xi.\]
+紧支集使积分收敛并在两端衰减，对分段积分求导及使用上述跃变得 $-y''+a^2y=s$。两个解之差满足齐次方程，形如 $A\ee^{ax}+B\ee^{-ax}$；两端衰减分别迫使 $A=B=0$，故解唯一。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+位移 $y(t)$ 满足 $y''+2\gamma y'+\omega_0^2y=F\Theta(t-\tau)$，$y(0)=y'(0)=0$。其中时间 $t,\tau$ 的单位为秒，$\tau\ge0$；$\gamma\ge0$、$\omega_0>0$ 的单位为 $\mathrm{s}^{-1}$；$F$ 的单位为 $\mathrm{m\,s}^{-2}$，$\Theta$ 为阶跃函数，点值不影响解。
+\begin{enumerate}
+\item 定义单边 Laplace 变换 $Y(p)$ 并求其表达式，说明 $t<\tau$ 时的响应。
+\item 分别求欠阻尼、临界阻尼、过阻尼三种情形的实函数解。
+\item 讨论接通时刻位移及速度的连续性，并分别给出 $\gamma>0$ 与 $\gamma=0$ 的长时间行为。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $Y(p)=\int_0^\infty y(t)\ee^{-pt}\dd t$，先取 $\Re p>0$。零初值给出
+\[(p^2+2\gamma p+\omega_0^2)Y(p)=\frac{F\ee^{-p\tau}}{p}.\]
+所以 $Y(p)=F\ee^{-p\tau}/[p(p^2+2\gamma p+\omega_0^2)]$。延迟因子对应时间平移，故 $t<\tau$ 时 $y=0$。
+\item 令 $s=t-\tau\ge0$，先取平衡特解 $F/\omega_0^2$，齐次部分满足在 $s=0$ 的值为 $-F/\omega_0^2$、导数为零。其特征根为 $-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$，从这两个初始条件得到
+\[
+y(t)=\frac{F}{\omega_0^2}
+\begin{cases}
+1-\ee^{-\gamma s}[\cos(\Omega s)+(\gamma/\Omega)\sin(\Omega s)],&\gamma<\omega_0,\\
+1-\ee^{-\omega_0s}(1+\omega_0s),&\gamma=\omega_0,\\
+1-\ee^{-\gamma s}[\cosh(\alpha s)+(\gamma/\alpha)\sinh(\alpha s)],&\gamma>\omega_0,
+\end{cases}
+\]
+其中 $\Omega=\sqrt{\omega_0^2-\gamma^2}$、$\alpha=\sqrt{\gamma^2-\omega_0^2}$。上述分段式只用于 $s\ge0$；$s<0$ 时解为零。
+\item 每支在 $s=0$ 均有 $y=0$、$y'=0$，故位移和速度连续；加速度从零跳到 $F$。$\gamma>0$ 时两特征根实部均为负，因而 $y\to F/\omega_0^2$、$y'\to0$。$\gamma=0$ 时 $y=F[1-\cos(\omega_0s)]/\omega_0^2$，除 $F=0$ 外没有长时间极限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $L>0$、$\kappa\ge0$，对给定 $f\in L^2(0,L)$ 求 $-y''-\kappa^2y=f(x)$，$y(0)=y(L)=0$。解取 $H^2(0,L)\cap H_0^1(0,L)$，即平方可积二阶弱导数且两端为零的函数。
+\begin{enumerate}
+\item 当 $\kappa>0$ 且 $\sin(\kappa L)\ne0$ 时构造 Green 函数，给出连续条件和导数跃变。
+\item 求 $\kappa=0$ 时的极限，并证明非共振解唯一。
+\item 当 $\kappa=n\pi/L$、$n$ 为正整数时，求有解的充要条件，并用正弦展开表示全部解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取左端齐次解 $u(x)=\sin(\kappa x)$、右端解 $v(x)=\sin[\kappa(L-x)]$。Wronskian 为 $uv'-u'v=-\kappa\sin(\kappa L)$。记 $x_< =\min(x,\xi)$、$x_> =\max(x,\xi)$，连续且满足 $\partial_xG(\xi^+,\xi)-\partial_xG(\xi^-,\xi)=-1$ 的核是
+\[G_\kappa(x,\xi)=\frac{\sin(\kappa x_<)\sin[\kappa(L-x_>)]}{\kappa\sin(\kappa L)}.\]
+于是 $y(x)=\int_0^LG_\kappa(x,\xi)f(\xi)\dd\xi$。
+\item 将三个正弦同时展开到最低阶，得 $G_0=x_<(L-x_>)/L$。非共振时齐次解满足两端零条件，必须为零：$\kappa>0$ 时系数乘 $\sin(\kappa L)$ 为零，$\kappa=0$ 时仿射函数两端为零。故两种情形的解均唯一。
+\item 乘以 $\sin(n\pi x/L)$ 并分部积分两次，边界项因两函数端点为零而消失，左端为零，因此必须有
+\[f_n=\frac{2}{L}\int_0^Lf(x)\sin\frac{n\pi x}{L}\dd x=0.\]
+定义 $f_m$ 为同式中 $n$ 换成正整数 $m$ 的系数。若 $f_n=0$，则
+\[y(x)=A\sin\frac{n\pi x}{L}+\sum_{m\ne n}\frac{f_m}{(m\pi/L)^2-(n\pi/L)^2}\sin\frac{m\pi x}{L},\quad A\in\mathbb{C}.\]
+分母按 $m^2$ 增长，$f\in L^2$ 保证该级数在所要求的弱导数空间内收敛并满足方程，故条件充分；任意两解之差正是所列零模。
+\end{enumerate}
+\end{solution}
+\end{question}
+

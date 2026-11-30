@@ -1,0 +1,173 @@
+\heading{量子力学-tgs-模拟题1-期中}
+
+\begin{question}
+一维谐振子质量为 $m>0$、角频率为 $\omega>0$，初态为归一化基态，位置方差 $s^2=\hbar/(2m\omega)$。
+一次有限精度位置测量得到实数读数 $X$，其测量算符为
+\[
+ M_X=(2\pi\sigma^2)^{-1/4}\exp[-(\hat x-X)^2/(4\sigma^2)],\qquad\sigma>0.
+\]
+读数测度为 $\dd X$，测后态为 $M_X\ket{0}/\sqrt{p(X)}$。
+\begin{enumerate}
+\item 验证 $\int M_X^\dagger M_X\dd X=I$，求读数概率密度 $p(X)$ 及条件态的位置均值和方差。
+\item 求条件态的动量方差、能量期望和位置动量不确定度乘积。
+\item 对所有读数平均，求测量前后能量的变化；再对给定读数 $X$ 的条件态，求其在原谐振势中演化的位置均值及方差，并说明何时回复测后瞬间的值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在位置表象，$M_X^\dagger M_X$ 是方差 $\sigma^2$ 的归一高斯核，故对 $X$ 积分为单位算符。将其与初态密度相乘并完成平方，得
+\[
+ v=\frac{s^2\sigma^2}{s^2+\sigma^2},\qquad \mu_X=\frac{s^2X}{s^2+\sigma^2},\qquad
+ p(X)=\frac{\exp[-X^2/(2(s^2+\sigma^2))]}{\sqrt{2\pi(s^2+\sigma^2)}}.
+\]
+条件波函数为 $(2\pi v)^{-1/4}\exp[-(x-\mu_X)^2/(4v)]$，其均值为 $\mu_X$、方差为 $v$。
+\item 直接微分波函数可得 $\langle p\rangle=0$、$\langle p^2\rangle=\hbar^2/(4v)$，故
+\[
+ \Delta x\Delta p=\frac{\hbar}{2},\qquad
+ E_X=\frac{\hbar^2}{8mv}+\frac{m\omega^2}{2}(v+\mu_X^2).
+\]
+位置与动量的对称协方差为零。
+\item 由 $\overline{X^2}=s^2+\sigma^2$ 得 $v+\overline{\mu_X^2}=s^2$；位置势能的平均不变，而
+\[
+ \overline E-\frac{\hbar\omega}{2}=\frac{\hbar^2}{8m\sigma^2}.
+\]
+用海森堡方程 $\dot x=p/m$、$\dot p=-m\omega^2x$ 积分，
+\[
+ \langle x(t)\rangle_X=\mu_X\cos\omega t,\qquad
+ \Var_X x(t)=v\cos^2\omega t+\frac{\hbar^2}{4m^2\omega^2v}\sin^2\omega t.
+\]
+方差每 $\pi/\omega$ 回复，非零中心及整个条件态在 $2\pi/\omega$ 后回复（允许整体相位）。读数 $X=0$ 时中心不动，态在 $\pi/\omega$ 已回复。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{18\baselineskip}\fi
+\begin{question}
+质量为 $m>0$ 的粒子初在 $0<x<L$ 的无限深势阱第 $2$ 定态
+$\psi(x)=\sqrt{2/L}\sin(2\pi x/L)$。在 $t=0$ 于 $x=L/2$ 插入无限高、零宽的隔板，左右两半互不连通。
+\begin{enumerate}
+\item 求插板后能量分布和左右位置概率。解释该理想操作在此初态中是否注入能量。
+\item 随后在右半区施加恒定势能 $V_0$，持续时间 $\tau>0$ 后撤去势能及隔板。令 $\phi=V_0\tau/\hbar$，求撤板瞬间在原阱全部定态中的展开系数。
+\item 求返回第 $2$ 态的概率及能量期望，讨论能量方差是否有限，并说明隔板处相位不连续与波函数连续的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 初态在隔板处为零，左右限制分别为半阱基态，且能量同为
+$E_2=2\pi^2\hbar^2/(mL^2)$。半区范数各为 $1/2$。插入隔板不改变此态和能量，因此理想极限的注入能量为零；这依赖于隔板位于节点。
+\item 忽略公共动力学相位，撤板态在左半等于原态、在右半多乘 $\ee^{-\ii\phi}$。原基底为
+$\psi_n=\sqrt{2/L}\sin(n\pi x/L)$，$E_n=n^2\pi^2\hbar^2/(2mL^2)$。
+于是 $c_2=(1+\ee^{-\ii\phi})/2$，其他偶数 $n$ 的系数为零。奇数 $n$ 用积化和差得
+\[
+ I_n=\frac{2}{L}\int_0^{L/2}\sin\frac{n\pi x}{L}\sin\frac{2\pi x}{L}\dd x
+ =\frac{4\sin(n\pi/2)}{\pi(4-n^2)},\qquad
+ c_n=(1-\ee^{-\ii\phi})I_n.
+\]
+右半积分为 $-I_n$。
+\item 返回概率为 $\cos^2(\phi/2)$。波函数仍连续并在两端为零，且分段导数的模不变，因此二次型
+\[
+ \langle H\rangle=\frac{\hbar^2}{2m}\int_0^L|\psi'(x)|^2\dd x=E_2.
+\]
+当 $\phi\notin2\pi\mathbb{Z}$，奇数系数按 $n^{-2}$ 衰减，故 $\sum E_n|c_n|^2$ 收敛而 $\sum E_n^2|c_n|^2$ 发散，能量方差无穷大。该态属于能量二次型定义域，却因节点处导数跳跃而不属于 $H$ 的算符定义域。相位跳变发生在零振幅处，故波函数本身连续。$\phi\in2\pi\mathbb{Z}$ 时恢复原定态，能量方差为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+全直线上质量为 $m>0$ 的粒子在 $x\ne0$ 处自由，其相互作用由边界条件
+\[
+ \psi'(0^+)=\psi'(0^-),\qquad
+ \psi(0^+)-\psi(0^-)=b\psi'(0),\qquad b\in\mathbb{R}
+\]
+定义，$b$ 为长度。态在两个半轴分段具有平方可积的二阶导数。
+\begin{enumerate}
+\item 由分部积分的边界型说明该边界条件保持概率流，并验证其给出自伴定义域。
+\item 对从左入射、能量 $E=\hbar^2k^2/(2m)>0$的波求反射、透射幅度及概率，检查 $b=0$ 和大 $k$ 极限。
+\item 求所有束缚态、归一化常数及存在条件，并说明零能阈值是否为可归一化态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 端点边界型正比于
+$[f^*g'-f'^*g]_{0^-}-[f^*g'-f'^*g]_{0^+}$。
+记共同导数为 $f'_0,g'_0$，用两波函数的跳跃关系代入，差为
+$-bf_0'^*g'_0+bf_0'^*g'_0=0$，也使 $j=(\hbar/m)\Im(\psi^*\psi')$ 在原点连续。
+反过来，让满足条件的 $g(0^-),g'_0$ 独立取值，要求边界型对一切 $g$ 为零，会迫使伴随域中的 $f$ 满足同样两条条件。因此算符域与伴随域相同，不仅是形式对称。
+\item 写左侧 $\ee^{\ii kx}+r\ee^{-\ii kx}$、右侧 $t\ee^{\ii kx}$。导数连续给 $t=1-r$；跳跃条件给 $-2r=\ii kb\,t$，从而
+\[
+ r=\frac{-\ii kb}{2-\ii kb},\qquad t=\frac{2}{2-\ii kb},\qquad
+ R=\frac{k^2b^2}{4+k^2b^2},\quad T=\frac{4}{4+k^2b^2}.
+\]
+$R+T=1$；$b=0$ 完全透射，固定非零 $b$ 的高能极限完全反射。
+\item \begin{minipage}[t]{\linewidth}负能令 $E=-\hbar^2\kappa^2/(2m)$，$\kappa>0$。衰减解为左侧 $A\ee^{\kappa x}$、右侧 $B\ee^{-\kappa x}$。导数连续给 $B=-A$，跳跃给 $-2A=b\kappa A$，故仅 $b<0$ 时有一态：
+\[
+ \kappa=-2/b,\qquad E=-\frac{2\hbar^2}{mb^2},\qquad
+ \psi=\sqrt\kappa\begin{cases}\ee^{\kappa x},&x<0,\\-\ee^{-\kappa x},&x>0.\end{cases}
+\]
+\end{minipage}
+两半轴范数各为 $1/2$。零能时解分段线性，任何非零解均不能在全直线归一化，所以没有零能束缚态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维谐振子质量为 $m>0$、角频率为 $\omega>0$。每隔 $T>0$ 施加一次瞬时势能脉冲，使波函数乘以
+$U_k=\exp[-\ii m\kappa x^2/(2\hbar)]$，其中 $\kappa$ 为实频率。每周期先自由振荡 $T$ 再施加脉冲；初始为振子基态。
+\begin{enumerate}
+\item 从算符对易关系求一个周期中列向量 $(x,p/(m\omega))^{\mathsf T}$ 的线性变换矩阵 $S$。
+\item 求稳定、指数增长和边界情形的参数条件。说明行列式为一与稳定性之间的区别。
+\item 写出第 $N$ 周期后协方差矩阵和平均能量的精确表达式，推导可用于计算 $S^N$ 的递推式；讨论边界上可能出现的多项式增长。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对易展开在一阶截断，$U_k^\dagger pU_k=p-m\kappa x$。令 $\theta=\omega T$、$q=\kappa/\omega$，自由演化矩阵为旋转，故
+\[
+ S=\begin{pmatrix}1&0\\-q&1\end{pmatrix}
+ \begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix},\quad
+ \det S=1,\quad h=\tfrac{1}{2}\Tr S=\cos\theta-\tfrac{q}{2}\sin\theta.
+\]
+\item 特征方程为 $\lambda^2-2h\lambda+1=0$。$|h|<1$ 时本征值是互为共轭的单位复数且不同，$S^N$ 有界；$|h|>1$ 时有模大于一的实本征值，产生指数增长。$|h|=1$ 是边界，需看是否可对角化。保面积只要求两本征值乘积为一，不能排除一增一减。
+\item 对称协方差定义为 $\Sigma_{ij}=\langle X_iX_j+X_jX_i\rangle/2-\langle X_i\rangle\langle X_j\rangle$。初值 $\Sigma_0=\hbar I_2/(2m\omega)$，因而
+\[
+ \Sigma_N=\frac{\hbar}{2m\omega}S^N(S^N)^{\mathsf T},\qquad
+ E_N=\frac{\hbar\omega}{4}\Tr[S^N(S^N)^{\mathsf T}].
+\]
+由特征方程，定义 $U_{-1}=0,U_0=1,U_n(h)=2hU_{n-1}(h)-U_{n-2}(h)$，可归纳得
+$S^N=U_{N-1}(h)S-U_{N-2}(h)I_2$（$N\ge1$），并取 $S^0=I_2$。
+边界 $h=\pm1$ 时若 $S=\pm I_2$ 则完全有界；否则 $S=\pm(I_2+A)$ 且 $A^2=0,A\ne0$，有 $S^N=(\pm1)^N(I_2+NA)$，协方差及能量至多按 $N^2$ 增长。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{32\baselineskip}\fi
+\begin{question}
+固定轨道量子数 $\ell=1$，$\theta,\phi$ 是球坐标极角与方位角，取归一实角函数
+\begin{align*}
+ \braket{\theta,\phi}{X}&=\sqrt{3/(4\pi)}\sin\theta\cos\phi,\\
+ \braket{\theta,\phi}{Y}&=\sqrt{3/(4\pi)}\sin\theta\sin\phi,\\
+ \braket{\theta,\phi}{Z}&=\sqrt{3/(4\pi)}\cos\theta.
+\end{align*}
+初态 $\ket{\psi}=(\ket{X}+\ii\ket{Y}+\ket{Z})/\sqrt3$，角动量 $\mathbf{L}=-\ii\hbar\mathbf{r}\times\nabla$。
+\begin{enumerate}
+\item 直接作用于三实角函数，求 $L_x,L_y,L_z$ 的 $3\times3$ 矩阵，验证 $L^2=2\hbar^2 I_3$。
+\item 求初态中 $L_z$ 的完整测量分布和 $\langle\mathbf{L}\rangle$。
+\item 对绕单位矢量 $\mathbf{n}$ 转过角 $\alpha$ 的旋转 $U=\exp[-\ii\alpha\mathbf{n}\cdot\mathbf{L}/\hbar]$，证明其在此基底中的矩阵为实空间旋转矩阵，并求绕 $y$ 轴旋转后测得 $L_z=0$ 的概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 例如 $L_zX=\ii\hbar Y$、$L_zY=-\ii\hbar X$、$L_zZ=0$。其余循环置换，得
+\[
+ L_x=\hbar\begin{pmatrix}0&0&0\\0&0&-\ii\\0&\ii&0\end{pmatrix},\quad
+ L_y=\hbar\begin{pmatrix}0&0&\ii\\0&0&0\\-\ii&0&0\end{pmatrix},\quad
+ L_z=\hbar\begin{pmatrix}0&-\ii&0\\\ii&0&0\\0&0&0\end{pmatrix}.
+\]
+平方分别为 $\hbar^2\diag(0,1,1)$、$\hbar^2\diag(1,0,1)$、$\hbar^2\diag(1,1,0)$，和为所求。
+\item $L_z$ 的归一态为 $(X+\ii Y)/\sqrt2$、$Z$、$(X-\ii Y)/\sqrt2$，本征值分别 $\hbar,0,-\hbar$。
+初态概率为 $2/3,1/3,0$。直接矩阵乘法得
+$\langle\mathbf{L}\rangle=(-2\hbar/3,0,2\hbar/3)$。
+\item 对任意系数列向量 $\mathbf{v}$，$\mathbf{n}\cdot\mathbf{L}\,\mathbf{v}=\ii\hbar\mathbf{n}\times\mathbf{v}$。
+故指数的生成元为叉乘矩阵 $N\mathbf{v}=\mathbf{n}\times\mathbf{v}$，满足 $N^3=-N$；展开指数得到
+$U=I_3+\sin\alpha\,N+(1-\cos\alpha)N^2$，即实正交旋转矩阵。绕 $y$ 轴后 $Z$ 系数为 $(-\sin\alpha+\cos\alpha)/\sqrt3$，所以
+\[
+ P(L_z=0)=\frac{1-\sin2\alpha}{3}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,196 @@
+\heading{量子力学-zsl-24秋-期末}
+
+\begin{question}
+考虑粒子的轨道角动量与自旋角动量测量。
+\begin{enumerate}
+  \item 设归一化空间波函数 $\psi=C\ee^{-r/a}(x+\ii y+2z)$，其中 $a>0$ 为长度尺度、$C>0$。写出测量 $L^2$、$L_z$ 的可能取值，并求 $\bar L_z$。
+  \item 若再乘以归一化自旋态 $(2\alpha+\beta)/\sqrt5$ 得到总态，其中 $\alpha,\beta$ 分别表示自旋上、下态，写出测量 $J^2$ 与 $J_z$ 的可能取值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item $x+\ii y$ 与 $z$ 都属于 $\ell=1$ 球谐函数组合，所以
+  \[
+    L^2=\hbar^2\ell(\ell+1)=2\hbar^2.
+  \]
+  其中 $x+\ii y$ 对应 $m=1$，$z$ 对应 $m=0$。由球面对称积分，$x^2+y^2$ 与 $4z^2$ 的权重之比为 $2:4$，故
+  \[
+    P(m=1)={\frac{1}{3}},\quad P(m=0)={\frac{2}{3}},\qquad
+    \bar L_z={\frac{\hbar}{3}}.
+  \]
+  \item 轨道部分有 $\ell=1$，与 $s=1/2$ 耦合后
+  \[
+    j={\frac{3}{2}},{\frac{1}{2}},\qquad J^2=\hbar^2j(j+1)=15\hbar^2/4\text{ 或 }3\hbar^2/4.
+  \]
+  由于轨道部分含 $m_\ell=1,0$，自旋部分含 $m_s=\pm 1/2$，故 $J_z=\hbar(m_\ell+m_s)$ 的可能值为
+  \[
+    {\frac{3\hbar}{2}},\quad {\frac{\hbar}{2}},\quad -{\frac{\hbar}{2}}.
+  \]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设无自旋相关项的中心势哈密顿量具有正交归一轨道基 $R_{n\ell}(r)Y_{\ell m}$。第 (c) 问将同一径向基与电子自旋 $s=1/2$ 耦合成 $\ket{n\ell;jm}$。写出下列矩阵元非零所需的必要选择定则：
+\begin{enumerate}
+  \item $\mel{n'\ell'm'}{\hat p_z}{n\ell m}$；
+  \item $\mel{n'\ell'm'}{xz}{n\ell m}$；
+  \item $\mel{n'j'\ell'm'}{\hat S_z}{nj\ell m}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 在球坐标中
+  \[
+   p_z=-\ii\hbar\left(\cos\theta\,\partial_r-\frac{\sin\theta}{r}\partial_\theta\right).
+  \]
+  记 $c_{\ell m}=\sqrt{(\ell^2-m^2)/(4\ell^2-1)}$，不存在的 $\ell-1$ 项取零。球谐函数的递推式为
+  \[
+  \begin{aligned}
+   \cos\theta\,Y_{\ell m}&=c_{\ell+1,m}Y_{\ell+1,m}+c_{\ell m}Y_{\ell-1,m},\\
+   \sin\theta\,\partial_\theta Y_{\ell m}
+   &=\ell c_{\ell+1,m}Y_{\ell+1,m}-(\ell+1)c_{\ell m}Y_{\ell-1,m}.
+  \end{aligned}
+  \]
+  利用球谐函数正交性，非零矩阵元必须满足
+  \[
+    m'=m,\qquad \ell'=\ell\pm1.
+  \]
+  \item $xz=r^2\sin\theta\cos\theta\cos\phi$，而 $\sin\theta\cos\theta\cos\phi$ 是 $Y_{2,\pm1}$ 的组合，
+  故 $xz$ 为二阶张量的 $q=\pm1$ 分量。角积分中 $\phi$ 的指数因子要求
+  $m'=m\pm1$；宇称为偶要求 $\ell+\ell'$ 为偶。
+  结合角动量耦合条件，得
+  \[
+    \Delta m=\pm1,
+    \qquad \ell'=\ell,\ell\pm2
+  \]
+  并需满足三角条件 $|\ell-\ell'|\le2\le\ell+\ell'$ ；不满足宇称或三角条件的项为零。
+  \item 将耦合态展开为
+  \[
+   \ket{n\ell;jm}=\sum_{m_s=\pm1/2}
+   C^{jm}_{\ell,m-m_s;1/2,m_s}\ket{n\ell,m-m_s}\ket{m_s}.
+  \]
+  这里 $C$ 为把轨道角动量与自旋耦合到总角动量的归一化系数。
+  $S_z\ket{m_s}=\hbar m_s\ket{m_s}$，径向及轨道基正交，故
+  \[
+   \begin{aligned}
+   &\mel{n'\ell';j'm'}{S_z}{n\ell;jm}\\
+   &\quad=\hbar\delta_{n'n}\delta_{\ell'\ell}\delta_{m'm}
+   \sum_{m_s=\pm1/2}m_s
+   \bigl(C^{j'm}_{\ell,m-m_s;1/2,m_s}\bigr)^*
+   C^{jm}_{\ell,m-m_s;1/2,m_s}.
+   \end{aligned}
+  \]
+  非零矩阵元因此要求 $n'=n,\ell'=\ell,m'=m$。
+  在耦合表象中 $S_z$ 在固定 $\ell$ 内可混合 $j=\ell\pm{\frac{1}{2}}$，
+  这两个允许值之差为 $1$，所以 $|j-j'|\le1$，即
+  \[
+    j'=j,j\pm1
+  \]
+  中满足三角条件的项可能非零。上述选择定则只是非零矩阵元的必要条件；径向积分或具体角动量系数仍可能使允许项为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维氢原子中取两个主量子数不同的能量本征态，记为 $\ket{N_1\ell m}$ 与 $\ket{N_2\ell' m'}$，且 $N_1\ne N_2$。求角动量算符 $L_x$ 在二者之间的矩阵元。
+\begin{solution}
+氢原子的中心势哈密顿量满足 $[H,L_x]=0$。因此
+\[
+ (E_{N_1}-E_{N_2})\mel{N_1\ell m}{L_x}{N_2\ell'm'}
+ =\mel{N_1\ell m}{[H,L_x]}{N_2\ell'm'}=0.
+\]
+$E_N$ 只依赖 $N$，且不同 $N$ 的能量不同，所以
+\[
+ \boxed{\mel{N_1\ell m}{L_x}{N_2\ell'm'}=0\qquad(N_1\ne N_2).}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+电子初始处于 $S_z=+\hbar/2$ 的态。施加恒定磁场 $\mathbf{B}=B_0(1,1,0)$，其中 $B_0=1\,\mathrm{T}$。忽略轨道运动，电子磁矩为 $\boldsymbol{\mu}=-g_e\mu_{\mathrm{B}}\mathbf{S}/\hbar$，其中 $g_e>0$ 为无量纲电子 $g$ 因子，$\mu_{\mathrm{B}}=e\hbar/(2m_e)$ 为玻尔磁子，$e>0$ 为元电荷、$m_e$ 为电子质量。因此
+\[
+ H=-\boldsymbol{\mu}\cdot\mathbf{B}
+ =\frac{g_e\mu_{\mathrm{B}}B_0}{2}(\sigma_x+\sigma_y).
+\]
+求任意 $t$ 的自旋态。
+\begin{solution}
+记 $\mathbf{n}=(1,1,0)/\sqrt2$，则 $(\mathbf{n}\cdot\boldsymbol{\sigma})^2=I$。令
+\[
+ \vartheta(t)=\frac{g_e\mu_{\mathrm{B}}B_0t}{\sqrt2\hbar},
+\]
+时间演化算符为
+\[
+ U(t)=\ee^{-\ii Ht/\hbar}
+ =\cos\vartheta\,I-\ii\sin\vartheta\,
+ \frac{\sigma_x+\sigma_y}{\sqrt2}.
+\]
+由 $(\sigma_x+\sigma_y)\ket{\uparrow}=(1+\ii)\ket{\downarrow}$，得到
+\[
+ \boxed{\ket{\psi(t)}=\cos\vartheta(t)\ket{\uparrow}
+ +\frac{1-\ii}{\sqrt2}\sin\vartheta(t)\ket{\downarrow}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+两个自旋 $1/2$ 粒子耦合，哈密顿量为
+\[
+  \hat H=a\sigma_{1z}+b\sigma_{2z}+c\,\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2.
+\]
+其中 $a,b,c$ 为实能量参数，两个粒子可分辨。求全部能级。
+\begin{solution}
+在 $\{\ket{\uparrow\uparrow},\ket{\uparrow\downarrow},\ket{\downarrow\uparrow},\ket{\downarrow\downarrow}\}$ 中，
+$\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2$ 对 $\ket{\uparrow\uparrow}$、$\ket{\downarrow\downarrow}$ 给出 $+1$，故
+\[
+  E_{\uparrow\uparrow}=a+b+c,
+  \qquad E_{\downarrow\downarrow}=-a-b+c.
+\]
+余下两态中，$\sigma_{1z}\sigma_{2z}=-I$，而
+$2(\sigma_{1+}\sigma_{2-}+\sigma_{1-}\sigma_{2+})$ 交换两态，故该块为
+\[
+ H_0=-cI_2+(a-b)\sigma_z+2c\sigma_x.
+\]
+利用 $[(a-b)\sigma_z+2c\sigma_x]^2=[(a-b)^2+4c^2]I_2$，
+给出另外两个能级
+\[
+  E_{\pm}=-c\pm\sqrt{(a-b)^2+4c^2}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+三维各向同性谐振子满足 $H_0=\mathbf{p}^2/(2m)+m\omega^2r^2/2$，$m>0$ 为质量、$\omega>0$ 为角频率。以下两个微扰分别施加。
+\begin{enumerate}
+\item 施加 $H_1=\sqrt2\alpha x$，其中 $\alpha$ 为实力参数。求基态能量修正至 $\alpha^2$，并用势能配方检查结果。
+\item 施加 $H_2=2bxy$，其中 $b$ 为实参数，量纲为能量除以长度平方，且 $|b|\ll m\omega^2$。在总激发数 $n_x+n_y+n_z=2$ 的简并子空间中求一阶能量修正及其简并度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $x=\sqrt{\hbar/(2m\omega)}(a_x+a_x^\dagger)$，有 $H_1=\alpha\sqrt{\hbar/(m\omega)}(a_x+a_x^\dagger)$。基态的一阶修正为零，二阶仅由 $\ket{100}$ 贡献：
+\[
+ \Delta E_0^{(2)}=\frac{\alpha^2\hbar/(m\omega)}{-\hbar\omega}
+ =-\frac{\alpha^2}{m\omega^2}.
+\]
+事实上
+\[
+ \frac{1}{2}m\omega^2x^2+\sqrt2\alpha x
+ =\frac{1}{2}m\omega^2\left(x+\frac{\sqrt2\alpha}{m\omega^2}\right)^2
+ -\frac{\alpha^2}{m\omega^2},
+\]
+因此 $E_0=3\hbar\omega/2-\alpha^2/(m\omega^2)$ 在此模型中是精确结果。
+\item 投影到固定总激发数后，微扰只保留守恒量子数的项：
+\[
+ W=\frac{b\hbar}{m\omega}(a_x^\dagger a_y+a_y^\dagger a_x).
+\]
+令 $a_\pm=(a_x\pm a_y)/\sqrt2$，则
+$W=b\hbar(N_+-N_-)/(m\omega)$。在 $N_++N_-+N_z=2$ 的六个数态中，
+$N_+-N_-$ 分别为 $2,-2,1,-1,0,0$，故
+\[
+ \Delta E^{(1)}=\frac{b\hbar}{m\omega}\{2,-2,1,-1,0,0\}.
+\]
+各总能量为
+$7\hbar\omega/2+\Delta E^{(1)}+O\!\left(\hbar\omega[b/(m\omega^2)]^2\right)$；
+非零 $b$ 时零修正为二重，其余四个修正各一重；$b=0$ 时六态仍然简并。
+\end{enumerate}
+\end{solution}
+\end{question}
+

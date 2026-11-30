@@ -1,0 +1,180 @@
+\heading{量子光学-gy-模拟题1-期中}
+
+\begin{question}
+单个玻色模式满足 $[a,a^\dagger]=1$。相干态定义为归一化本征态 $a\ket{\alpha}=\alpha\ket{\alpha}$，$\alpha\in\mathbb{C}$。
+数态 $\ket{n}$（$n=0,1,\ldots$）正交归一。
+\begin{enumerate}
+\item 从本征方程递推数态展开系数，并求光子数分布。证明
+\[
+\frac{1}{\pi}\int_{\mathbb{C}}\ket{\alpha}\bra{\alpha}\dd^2\alpha=I,
+\]
+其中 $\dd^2\alpha=\dd\Re\alpha\dd\Im\alpha$，$I$ 为单模空间的恒等算符。
+\item 求光子数 $\hat n=a^\dagger a$ 的均值、方差和二阶归一化阶乘矩 $g^{(2)}=\langle a^{\dagger2}a^2\rangle/\langle\hat n\rangle^2$。
+\item 定义无量纲正交分量 $X=(a+a^\dagger)/\sqrt2$、$Y=(a-a^\dagger)/(\ii\sqrt2)$，求其均值和协方差矩阵，并判断是否达到不确定度下界。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写 $\ket{\alpha}=\sum_{n\geq0}c_n\ket{n}$。由 $a\ket{n}=\sqrt n\ket{n-1}$ 得 $\sqrt{n+1}c_{n+1}=\alpha c_n$，故 $c_n=c_0\alpha^n/\sqrt{n!}$。归一化给出 $1=|c_0|^2\sum_n|\alpha|^{2n}/n!=|c_0|^2\ee^{|\alpha|^2}$。选 $c_0>0$，
+\[
+\ket{\alpha}=\ee^{-|\alpha|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\ket{n},
+\qquad p_n=\ee^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}.
+\]
+验证完备关系时，在数态间取矩阵元，并令 $\alpha=r\ee^{\ii\varphi}$，面积元为 $r\dd r\dd\varphi$：
+\[
+\begin{aligned}
+\frac{1}{\pi}\int\braket{m}{\alpha}\braket{\alpha}{n}\dd^2\alpha
+&=\frac{1}{\pi\sqrt{m!n!}}\int_0^{2\pi}\ee^{\ii(m-n)\varphi}\dd\varphi\\
+&\quad\times\int_0^\infty\ee^{-r^2}r^{m+n+1}\dd r.
+\end{aligned}
+\]
+角积分为 $2\pi\delta_{mn}$。径向积分在 $m=n$ 时以 $u=r^2$ 换元成为 $\tfrac{1}{2}\int_0^\infty u^n\ee^{-u}\dd u=n!/2$，所以结果为 $\delta_{mn}$。
+
+\item 令 $\mu=|\alpha|^2$。对归一化级数求导得到 $\sum_nnp_n=\mu$、$\sum_nn(n-1)p_n=\mu^2$，而 $n^2=n(n-1)+n$，因此 $\Var\hat n=\mu$，$g^{(2)}=1$（$\mu>0$）。真空的分母为零，不能给它指定这个比值。
+\item 本征关系给出 $\langle X\rangle=\sqrt2\Re\alpha$、$\langle Y\rangle=\sqrt2\Im\alpha$。令 $\Delta X=X-\langle X\rangle$、$\Delta Y=Y-\langle Y\rangle$。展开 $X^2,Y^2$ 并使用 $aa^\dagger=a^\dagger a+1$，得到 $\Var X=\Var Y=1/2$、$\langle\{\Delta X,\Delta Y\}\rangle/2=0$。所以协方差矩阵为 $I_2/2$。由 $[X,Y]=\ii$，不确定度关系为 $\Var X\Var Y\geq1/4$，这里恰取等号。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个正交轨道上的无自旋费米子满足 $\{c_i,c_j^\dagger\}=\delta_{ij}$、$\{c_i,c_j\}=0$，$i,j=1,2$。真空 $\ket{0}$ 被两个 $c_i$ 湮灭。哈密顿算符为
+\[
+H=\epsilon(c_1^\dagger c_1+c_2^\dagger c_2)-J(c_1^\dagger c_2+c_2^\dagger c_1),\qquad J>0,
+\]
+其中 $\epsilon,J$ 均为能量，模式次序固定为 $1<2$。
+\begin{enumerate}
+\item 求单粒子子空间中的能量和归一化本征态。
+\item 求两粒子子空间的维数、能量，直接用反对易关系说明跃迁项的作用。
+\item 若初态为 $c_1^\dagger\ket{0}$，求 $t\geq0$ 时第二轨道的占据概率及首次完全转移时间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $\ket{1}=c_1^\dagger\ket{0}$、$\ket{2}=c_2^\dagger\ket{0}$ 基中，$H_1=\begin{pmatrix}\epsilon&-J\\-J&\epsilon\end{pmatrix}$。对角化得 $E_+=\epsilon-J$、$E_-=\epsilon+J$，对应 $\ket{\pm}=(\ket{1}\pm\ket{2})/\sqrt2$。
+\item 只能有 $\ket{12}=c_1^\dagger c_2^\dagger\ket{0}$，其范数为一，故维数为一。例如 $c_1^\dagger c_2\ket{12}=-c_1^\dagger c_1^\dagger\ket{0}=0$；另一项同理。每个数算符的本征值为一，所以 $H\ket{12}=2\epsilon\ket{12}$。
+\item 将初态写成 $(\ket{+}+\ket{-})/\sqrt2$ 并逐项演化，
+\[
+\ket{\psi(t)}=\ee^{-\ii\epsilon t/\hbar}
+\left[\cos(Jt/\hbar)\ket{1}+\ii\sin(Jt/\hbar)\ket{2}\right].
+\]
+于是 $\langle c_2^\dagger c_2\rangle=\sin^2(Jt/\hbar)$，首次完全转移发生在 $t=\pi\hbar/(2J)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空环形腔周长为 $L$、横截面积为 $A$，取横向均匀、沿正 $z$ 方向传播的一个模式，$k=2\pi j/L$，$j$ 为正整数，$\omega=ck$。真空光速、介电常数、磁导率为 $c,\epsilon_0,\mu_0$。忽略另一传播方向的模式。令
+\[
+E_x^{(+)}=\ii\mathcal{E} a\ee^{\ii(kz-\omega t)},\qquad
+E_x=E_x^{(+)}+(E_x^{(+)})^\dagger,\qquad [a,a^\dagger]=1,
+\]
+其中 $\mathcal{E}>0$，$\ket{n}$ 为该模式的正交归一数态。
+\begin{enumerate}
+\item 由麦克斯韦方程求对应的 $B_y$，并从场能确定 $\mathcal{E}$。
+\item 求 $\langle E_x\rangle_n$、$\langle E_x^2\rangle_n$ 和 $\mel{n-1}{E_x^{(+)}}{n}$。
+\item 若腔处于相干态 $\ket{\alpha}$，比较平均电场的经典能量与完整平均场能，说明其差值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 正向平面波满足 $B_y=E_x/c$，可由 $\partial_tB_y=-\partial_zE_x$ 逐项验证。记 $V=AL$ 为腔体积。积分时 $\int_0^L\ee^{\pm2\ii kz}\dd z=0$，而 $aa^\dagger+a^\dagger a=2a^\dagger a+1$，所以
+\[
+H=\frac{A}{2}\int_0^L\left(\epsilon_0E_x^2+\frac{B_y^2}{\mu_0}\right)\dd z
+=\epsilon_0V\mathcal{E}^2(2a^\dagger a+1).
+\]
+与 $\hbar\omega(a^\dagger a+1/2)$ 比较得 $\mathcal{E}=\sqrt{\hbar\omega/(2\epsilon_0V)}$。
+\item 数态中 $\langle a\rangle=\langle a^2\rangle=0$，因此
+\[
+\langle E_x\rangle_n=0,\quad
+\langle E_x^2\rangle_n=\mathcal{E}^2(2n+1),\quad
+\mel{n-1}{E_x^{(+)}}{n}=\ii\mathcal{E}\sqrt n\,\ee^{\ii(kz-\omega t)}.
+\]
+\item 以 $a$ 的本征值 $\alpha$ 代入给出平均实电场。其沿环积分的经典能量为 $2\epsilon_0V\mathcal{E}^2|\alpha|^2=\hbar\omega|\alpha|^2$，完整平均能量为 $\hbar\omega(|\alpha|^2+1/2)$。相差 $\hbar\omega/2$，来自两个正交分量中的真空涨落。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无损分束器的输入模式 $a,b$ 和输出模式 $c,d$ 满足玻色对易关系，输入输出变换为
+\[
+\begin{pmatrix}c\\d\end{pmatrix}
+=\begin{pmatrix}\sqrt T&\ii\sqrt R\\\ii\sqrt R&\sqrt T\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix},\qquad T+R=1,\quad0\leq T\leq1.
+\]
+两个输入光子具有相同的频谱、偏振和到达时间。
+共同真空 $\ket{0}$ 归一化。
+\begin{enumerate}
+\item 验证变换保持对易关系和总光子数。
+\item 对输入态 $a^\dagger b^\dagger\ket{0}$，求三种输出占据 $(2,0),(1,1),(0,2)$ 的振幅和概率。
+\item 对平衡分束器 $T=R=1/2$，将结果与两个光子可由正交偏振完全区分时比较，并解释符合计数的差异。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 矩阵两行的内积为 $\sqrt T(-\ii\sqrt R)+\ii\sqrt R\sqrt T=0$，范数平方为 $T+R=1$，故矩阵酉。于是 $[c,c^\dagger]=[d,d^\dagger]=1$、$[c,d^\dagger]=0$。直接展开交叉项相消，得 $c^\dagger c+d^\dagger d=a^\dagger a+b^\dagger b$。
+\item 反解产生算符得 $a^\dagger=\sqrt T c^\dagger+\ii\sqrt R d^\dagger$、$b^\dagger=\ii\sqrt R c^\dagger+\sqrt T d^\dagger$。相乘后
+\[
+\ket{\psi_{\mathrm{out}}}=
+\ii\sqrt{2TR}\ket{2,0}+(T-R)\ket{1,1}
++\ii\sqrt{2TR}\ket{0,2}.
+\]
+其中 $\ket{2,0}=c^{\dagger2}\ket{0}/\sqrt2$。概率依次为 $2TR,(T-R)^2,2TR$。
+\item 不可区分时输出为 $\ii(\ket{2,0}+\ket{0,2})/\sqrt2$，符合概率为零；一透一透与一反一反对符合事件的振幅相反。可区分时这两个过程留下正交偏振记录，只能相加概率：$P_{11}=T^2+R^2=1/2$，两个同端输出的概率各为 $TR=1/4$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二能级原子的激发态、基态为 $\ket{e},\ket{g}$，能级间隔为 $\hbar\omega_0$。线偏振单色场角频率为 $\omega_L$，实拉比角频率为 $\Omega>0$，失谐为 $\Delta=\omega_0-\omega_L$。忽略衰减，在旋转系和旋波近似中
+\[
+H_{\mathrm{r}}=\frac{\hbar}{2}\begin{pmatrix}\Delta&\Omega\\\Omega&-\Delta\end{pmatrix}_{(\ket{e},\ket{g})}.
+\]
+$t=0$ 时原子处于 $\ket{g}$。
+\begin{enumerate}
+\item 说明丢弃反旋项的频率尺度条件，求 $H_{\mathrm{r}}$ 的本征值。
+\item 不引用拉比公式，利用矩阵平方计算演化算符和激发态概率。
+\item 求单矩形脉冲的最大激发概率。再依次施加两段同长 $t_p$、相位相反的脉冲，使第二段耦合 $\Omega\mapsto-\Omega$ 而失谐不变。求最终激发概率，判断非零失谐下能否完全翻转。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 要求 $\Omega,|\Delta|\ll\omega_0+\omega_L$，且只考察比反旋周期长的响应。反旋项在相互作用系以 $\omega_0+\omega_L$ 快速振荡，其一阶时间积分有该大频率作分母。令 $\Omega_R=\sqrt{\Delta^2+\Omega^2}$，则 $H_{\mathrm{r}}^2=(\hbar^2\Omega_R^2/4)I_2$，本征值为 $\pm\hbar\Omega_R/2$。
+\item 指数级数中的偶次幂、奇次幂分别相加，得到
+\[
+U(t)=I_2\cos\frac{\Omega_Rt}{2}
+-\frac{2\ii H_{\mathrm{r}}}{\hbar\Omega_R}\sin\frac{\Omega_Rt}{2}.
+\]
+作用于 $\ket{g}$ 后，激发态振幅为 $-\ii(\Omega/\Omega_R)\sin(\Omega_Rt/2)$，所以 $P_e(t)=\Omega^2\sin^2(\Omega_Rt/2)/\Omega_R^2$。
+\item 首次最大值位于 $t=\pi/\Omega_R$，其值为 $\Omega^2/(\Omega^2+\Delta^2)$。完全翻转只在共振 $\Delta=0$ 时发生，最短脉冲长 $t_\pi=\pi/\Omega$，面积 $\int_0^{t_\pi}\Omega\dd t=\pi$。两段脉冲的演化算符为 $U_\pm=cI_2-\ii s(\Delta\sigma_z\pm\Omega\sigma_x)/\Omega_R$，这里 $c=\cos(\Omega_Rt_p/2)$、$s=\sin(\Omega_Rt_p/2)$，$\sigma_x=\ket{e}\bra{g}+\ket{g}\bra{e}$。利用 $[\sigma_z,\sigma_x]=2\ii\sigma_y$，相乘 $U_-U_+$ 后非对角系数为 $-2\Delta\Omega s^2/\Omega_R^2$，故
+\[
+P_e^{(2)}=\frac{4\Delta^2\Omega^2}{(\Delta^2+\Omega^2)^2}
+\sin^4\frac{\sqrt{\Delta^2+\Omega^2}\,t_p}{2}.
+\]
+因 $(\Delta^2-\Omega^2)^2\geq0$，前因子不超过一，且只在 $|\Delta|=\Omega$ 时取一。取 $t_p=\pi/(\sqrt2\Omega)$ 可在这两个非零失谐分支实现完全翻转；$\Delta=0$ 时两反相等长脉冲恰相互抵消。这里 $\sigma_y=-\ii\ket{e}\bra{g}+\ii\ket{g}\bra{e}$。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+角频率为 $\omega>0$ 的单模场与温度 $T>0$ 的热库平衡。忽略不影响概率的零点能，$H=\hbar\omega\hat n$，$\hat n=a^\dagger a$、$[a,a^\dagger]=1$。$\beta=(\kB T)^{-1}$。
+数态 $\ket{n}$（$n=0,1,\ldots$）正交归一。
+\begin{enumerate}
+\item 求配分函数、数分布及平均光子数 $\bar n$。
+\item 由几何级数求方差和 $g^{(2)}(0)$，并证明热态可写成相干态高斯混合 $\rho_T=\int P_T(\alpha)\ket{\alpha}\bra{\alpha}\dd^2\alpha$，求 $P_T$；给出低温与高温的平均能量极限。
+\item 另一光源的态为 $\rho_p=(1-p)\ket{0}\bra{0}+p\ket{1}\bra{1}$，$0<p\leq1$。比较同一平均光子数时它与热态的方差、$g^{(2)}$，说明平均强度是否足以判别统计。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $q=\ee^{-\beta\hbar\omega}\in(0,1)$，则 $Z=\sum_{n=0}^{\infty}q^n=(1-q)^{-1}$，$p_n=(1-q)q^n$。由 $q\partial_q\sum_nq^n=q/(1-q)^2$，得 $\bar n=q/(1-q)=(\ee^{\beta\hbar\omega}-1)^{-1}$。
+\item 二次导数给出 $\langle n(n-1)\rangle=2q^2/(1-q)^2=2\bar n^2$，从而 $\Var n=\bar n(1+\bar n)$，$g^{(2)}(0)=2$。$T\to0$ 时 $\hbar\omega\bar n\to0$；若 $\kB T\gg\hbar\omega$，用 $\ee^x-1=x+O(x^2)$ 得 $\hbar\omega\bar n\simeq \kB T$。严格真空没有非零计数率，归一化 $g^{(2)}$ 的分母为零。
+对 $\bar n>0$，取 $P_T(\alpha)=\ee^{-|\alpha|^2/\bar n}/(\pi\bar n)$，它在复平面面积元 $\dd^2\alpha$ 下积分为一。相干态 $\ket{\alpha}=\ee^{-|\alpha|^2/2}\sum_m\alpha^m\ket{m}/\sqrt{m!}$ 的混合在数态基的非对角元因角积分为零；对角元以 $u=|\alpha|^2$ 换元，得到
+\[
+\begin{aligned}
+\mel{n}{\rho_T}{n}&=\frac{1}{\bar n\,n!}\int_0^\infty
+u^n\ee^{-(1+1/\bar n)u}\dd u\\
+&=\frac{\bar n^n}{(1+\bar n)^{n+1}}=(1-q)q^n.
+\end{aligned}
+\]
+此处使用 $\int_0^\infty u^n\ee^{-au}\dd u=n!/a^{n+1}$（$a>0$）。
+
+\item $\rho_p$ 的均值为 $p$，$\langle n^2\rangle=p$，故方差为 $p(1-p)$，且 $\langle n(n-1)\rangle=0$。所以 $g^{(2)}=0$。相同均值 $\bar n=p$ 的热态方差为 $p(1+p)$、$g^{(2)}=2$；两者单端平均强度相等，二阶统计却相反。
+\end{enumerate}
+\end{solution}
+\end{question}

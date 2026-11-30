@@ -1,83 +1,67 @@
-﻿\heading{实验物理中的统计方法-yzw-模拟题1-期中}
+\heading{实验物理中的统计方法-yzw-模拟题1-期中}
 
 \begin{question}
-从 $\{1,2,3,4,5,6\}$ 中随机取一个数 $X$，再从 $\{1,2,\cdots,X\}$ 中随机取一个数 $Y$。求 $\operatorname{E}[Y]$。
+从 $\{1,2,3,4,5,6\}$ 中等概率取一个数 $X$，再从 $\{1,2,\cdots,X\}$ 中等概率取一个数 $Y$。求 $\E[Y]$。
 \begin{solution}
-由条件期望公式，
+条件均值为 $\E[Y\mid X=x]=(x+1)/2$，且 $\E[X]=7/2$。由全期望公式，
 \[
-\operatorname{E}[Y\mid X=x]=\frac{1+x}{2}.
+\E[Y]=\E\!\left[\frac{X+1}{2}\right]
+=\frac{7/2+1}{2}=\boxed{\frac{9}{4}}.
 \]
-于是
-\[
-\operatorname{E}[Y]=\operatorname{E}\bigl(\operatorname{E}[Y\mid X]\bigr)=\frac{1+\operatorname{E}[X]}{2}.
-\]
-而
-\[
-\operatorname{E}[X]=\frac{1+2+3+4+5+6}{6}=\frac72.
-\]
-故
-\ansmath{\operatorname{E}[Y]=\frac{1+\frac72}{2}=\frac94}
 \end{solution}
 \end{question}
 
 \begin{question}
-$X,Y$ 相互独立，且都服从参数为 $\lambda$ 的指数分布。令
+$X,Y$ 相互独立，且都服从率参数为 $\lambda>0$ 的指数分布。令
 \[
-U=\min(X,Y),\qquad I=\mathbf 1\{X<Y\}.
+U=\min(X,Y),\qquad I=\mathbf{1}\{X<Y\}.
 \]
 求 $U$ 的分布，并说明 $U$ 与 $I$ 是否独立。
 \begin{solution}
-对 $u>0$，
+由独立性，对 $u>0$，
 \[
-P(U>u)=P(X>u,Y>u)=\ee^{-\lambda u}\ee^{-\lambda u}=\ee^{-2\lambda u}.
+P(U>u)=P(X>u)P(Y>u)=\ee^{-2\lambda u}.
 \]
-故
+故 $U\sim\Exp(2\lambda)$，密度为 $2\lambda\ee^{-2\lambda u}$（$u>0$），其余处为零。
+由交换对称性及 $P(X=Y)=0$，$P(I=1)=P(I=0)=1/2$。又
 \[
-F_U(u)=1-\ee^{-2\lambda u},\qquad
-f_U(u)=2\lambda \ee^{-2\lambda u},\quad u>0.
+\begin{aligned}
+P(U>u,I=1)
+&=\int_u^\infty\lambda\ee^{-\lambda x}P(Y>x)\dd x\\
+&=\int_u^\infty\lambda\ee^{-2\lambda x}\dd x
+=\tfrac{1}{2}\ee^{-2\lambda u}=P(U>u)P(I=1).
+\end{aligned}
 \]
-再看 $I$，有
-\[
-P(I=1)=P(X<Y)=\frac12,\qquad P(I=0)=\frac12.
-\]
-并且对任意 $u>0$，
-\[
-P(U>u,I=1)=P(X>u,X<Y).
-\]
-由无记忆性或直接积分可得
-\[
-P(U>u,I=1)=\frac12 \ee^{-2\lambda u}=P(U>u)P(I=1).
-\]
-同理对 $I=0$ 也成立，所以
-\anstext{$U$ 与 $I$ 独立，且 $U\sim \mathrm{Exp}(2\lambda)$。}
+$I=0$ 同理，故 $U$ 与 $I$ 独立。
 \end{solution}
 \end{question}
 
 \begin{question}
-有 $n$ 个编号为 $1$ 到 $n$ 的球，$n$ 个编号为 $1$ 到 $n$ 的盒子，将球随机放入盒子，每个盒子放且仅放一个球。称“球号与盒号相同”为一次配对。设配对数为 $K$，求 $\operatorname{E}[K(K-1)]$ 及 $\operatorname{Var}(K)$。
+设 $n\ge1$ 为整数。有 $n$ 个编号为 $1$ 到 $n$ 的球，$n$ 个编号为 $1$ 到 $n$ 的盒子，将球按等概率随机排列放入盒子，每个盒子放且仅放一个球。称“球号与盒号相同”为一次配对。设配对数为 $K$，求 $\E[K(K-1)]$ 及 $\Var(K)$。
 \begin{solution}
-记
+当 $n\ge2$ 时，记 $\pi(i)$ 为第 $i$ 个球所在盒子的编号，并令
 \[
-I_i=\mathbf 1\{\pi(i)=i\},
+I_i=\mathbf{1}\{\pi(i)=i\},
 \qquad K=\sum_{i=1}^n I_i.
 \]
 则
 \[
-\operatorname{E}[I_i]=\frac1n,\qquad \operatorname{E}[I_iI_j]=\frac{(n-2)!}{n!}=\frac{1}{n(n-1)}\quad(i\ne j).
+\E[I_i]=\frac{1}{n},\qquad \E[I_iI_j]=\frac{(n-2)!}{n!}=\frac{1}{n(n-1)}\quad(i\ne j).
 \]
 于是
 \[
-\operatorname{E}[K(K-1)]=\sum_{i\ne j}\operatorname{E}[I_iI_j]
+\E[K(K-1)]=\sum_{i\ne j}\E[I_iI_j]
 =n(n-1)\cdot \frac{1}{n(n-1)}=1.
 \]
 又
 \[
-\operatorname{E}[K]=\sum_i \operatorname{E}[I_i]=1,
+\E[K]=\sum_i \E[I_i]=1,
 \qquad
-\operatorname{E}[K^2]=\operatorname{E}[K(K-1)]+\operatorname{E}[K]=2.
+\E[K^2]=\E[K(K-1)]+\E[K]=2.
 \]
 故
-\ansmath{\operatorname{Var}(K)=\operatorname{E}[K^2]-\operatorname{E}[K]^2=2-1=1}
+\ansmath{\Var(K)=\E[K^2]-\E[K]^2=2-1=1}
+若 \(n=1\)，则 \(K=1\)，故 \(\E[K(K-1)]=\Var(K)=0\)。
 \end{solution}
 \end{question}
 
@@ -90,42 +74,34 @@ f_R(r)=\frac{1}{b-a},\qquad a<r<b.
 \]
 对圆周长 $C=2\pi R$，有
 \[
-r=\frac{c}{2\pi},\qquad \frac{dr}{dc}=\frac{1}{2\pi},
+r=\frac{c}{2\pi},\qquad \frac{\dd r}{\dd c}=\frac{1}{2\pi},
 \]
 故
 \ansmath{f_C(c)=\frac{1}{2\pi(b-a)},\qquad 2\pi a<c<2\pi b}
 对面积 $S=\pi R^2$，有
 \[
 r=\sqrt{\frac{s}{\pi}},\qquad
-\left|\frac{dr}{ds}\right|=\frac{1}{2\sqrt{\pi s}}.
+\left|\frac{\dd r}{\dd s}\right|=\frac{1}{2\sqrt{\pi s}}.
 \]
 因此
 \ansmath{f_S(s)=\frac{1}{2(b-a)\sqrt{\pi s}},\qquad \pi a^2<s<\pi b^2}
+两种密度在各自上述支持区间外均为零。
 \end{solution}
 \end{question}
 
 \begin{question}
-一个仪器在时间轴上发生故障的次数服从参数为 $\lambda t$ 的泊松过程。记第一次故障时刻为 $T_1$，第二次故障时刻为 $T_2$。求条件密度 $f_{T_1\mid T_2=t}(u)$。
+某仪器从时刻 $0$ 开始运行，故障到达构成率为 $\lambda>0$ 的齐次泊松过程。记第一次故障时刻为 $T_1$，第二次故障时刻为 $T_2$。对 $t>0$，求条件密度 $f_{T_1\mid T_2=t}(u)$。
 \begin{solution}
-已知在区间 $(0,t)$ 内恰有两次到达，两个到达时刻的顺序统计量与两个独立均匀点在 $(0,t)$ 上的顺序统计量等价。因此
+相邻等待时间独立且均为 \(\Exp(\lambda)\)，所以
 \[
-T_1\mid T_2=t
+f_{T_1,T_2}(u,t)=\lambda\ee^{-\lambda u}\lambda\ee^{-\lambda(t-u)}
+=\lambda^2\ee^{-\lambda t}\quad(0<u<t).
 \]
-就是两个均匀点中较小者的分布。也可直接由联合密度写出
+对 \(u\) 积分得 \(f_{T_2}(t)=\lambda^2t\ee^{-\lambda t}\)。因此
 \[
-f_{T_1,T_2}(u,t)=\lambda^2 \ee^{-\lambda t},\qquad 0<u<t.
+f_{T_1\mid T_2=t}(u)=\frac{1}{t}\quad(0<u<t),
 \]
-而
-\[
-f_{T_2}(t)=\lambda^2 t \ee^{-\lambda t},\qquad t>0.
-\]
-故
-\[
-f_{T_1\mid T_2=t}(u)=\frac{f_{T_1,T_2}(u,t)}{f_{T_2}(t)}
-=\frac{1}{t},\qquad 0<u<t.
-\]
-所以
-\ansmath{T_1\mid T_2=t\sim U(0,t)}
+区间外为零，即条件分布为 \(U(0,t)\)。
 \end{solution}
 \end{question}
 
@@ -137,63 +113,36 @@ c(x+y),&0<x<1,\ 0<y<1-x,\\
 0,&\text{其他}.
 \end{cases}
 \]
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+\begin{enumerate}
 \item 求常数 $c$；
 \item 求边缘密度 $f_X(x)$；
 \item 求 $P(Y>X)$。
 \end{enumerate}
 \begin{solution}
-由归一化条件，
-\[
-1=c\int_0^1\int_0^{1-x}(x+y)\dd{y}\dd{x}
-=c\cdot \frac13,
-\]
-所以 $c=3$。
-再算边缘密度：
-\[
-f_X(x)=\int_0^{1-x}3(x+y)\dd{y}
-=3x(1-x)+\frac32(1-x)^2
-=\frac32(1-x^2),\qquad 0<x<1.
-\]
-
-由于区域与密度都关于直线 $x=y$ 对称，而三角区域被 $x=y$ 平分，因此
-\ansmath{P(Y>X)=\frac12}
+\begin{enumerate}
+\item 归一化给出 \(1=c\int_0^1\int_0^{1-x}(x+y)\dd y\dd x=c/3\)，故 \(c=3\)。
+\item \(f_X(x)=\int_0^{1-x}3(x+y)\dd y=3(1-x^2)/2\)，\(0<x<1\)，区间外为零。
+\item 区域及密度都在交换 \(x,y\) 下不变，且 \(P(X=Y)=0\)，故 \(P(Y>X)=P(X>Y)=1/2\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-用宇宙射线标定一块闪烁体的探测效率：把待测闪烁体夹在上下两个闪烁体中间，只有上下两块都计数时才认为有一次有效穿过。现测得上下两块同时计数 $2500$ 次，其中中间闪烁体计数 $2310$ 次。
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+用宇宙射线标定一块闪烁体的探测效率：把待测闪烁体夹在上下两个闪烁体中间，只有上下两块都计数时才认为有一次有效穿过。几何接受度保证每次符合对应的粒子轨迹确实穿过中间闪烁体，忽略偶然符合与本底。各次有效穿过相互独立，中间闪烁体以同一概率响应。现测得上下两块同时计数 $2500$ 次，其中中间闪烁体计数 $2310$ 次。
+\begin{enumerate}
 \item 求待测闪烁体效率的估计值及其统计不确定度；
-\item 若现在串联放两块完全相同且相互独立的待测闪烁体，要求两块都计数才算通过，求系统效率及其统计不确定度。
+\item 若现在串联放两块完全相同且相互独立的待测闪烁体，要求两块都计数才算通过，仍用上述标定估计两块的共同效率参数，求系统效率及其统计不确定度。
 \end{enumerate}
 \begin{solution}
-把有效穿过次数视为 $N=2500$，中间层记数 $k=2310$，则效率估计
+\begin{enumerate}
+\item 二项模型的效率估计为 \(\hat\varepsilon=2310/2500=0.924\)，估计标准差为
+\(\hat\sigma_\varepsilon=\sqrt{0.924(1-0.924)/2500}=0.00529996\)。
+\item 独立响应使系统效率为 \(\varepsilon^2\)。利用同一次标定估计共同参数 \(\varepsilon\)，得到
 \[
-\hat\varepsilon=\frac{k}{N}=0.924.
+\hat\varepsilon_{\mathrm{sys}}=0.924^2=0.853776,\qquad
+\hat\sigma_{\mathrm{sys}}\simeq2\hat\varepsilon\hat\sigma_\varepsilon=0.00979433.
 \]
-按二项分布近似，
-\[
-\sigma_{\hat\varepsilon}
-=\sqrt{\frac{\hat\varepsilon(1-\hat\varepsilon)}{N}}
-=\sqrt{\frac{0.924\times 0.076}{2500}}
-\approx 5.30\times 10^{-3}.
-\]
-故
-\ansmath{\hat\varepsilon=0.924\pm 0.0053}
-若两块相同且独立，则系统效率
-\[
-\hat\varepsilon_{\rm sys}=\hat\varepsilon^2=0.8538.
-\]
-由误差传播，
-\[
-\sigma_{\hat\varepsilon_{\rm sys}}
-\approx \left|2\hat\varepsilon\right|\sigma_{\hat\varepsilon}
-\approx 2\times 0.924\times 0.00530
-\approx 9.79\times 10^{-3}.
-\]
-因此
-\ansmath{\hat\varepsilon_{\rm sys}=0.8538\pm 0.0098}
+\end{enumerate}
 \end{solution}
 \end{question}
 
@@ -202,65 +151,43 @@ f_X(x)=\int_0^{1-x}3(x+y)\dd{y}
 \[
 \pi(\theta)\propto \theta(1-\theta),\qquad 0<\theta<1.
 \]
-现观测到 6 次抛掷结果，其中 4 次正面、2 次反面。
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
+给定 $\theta$ 时，各次抛掷相互独立。现观测到 6 次抛掷结果，其中 4 次正面、2 次反面。
+\begin{enumerate}
 \item 求 $\theta$ 的后验分布；
 \item 求下一次仍为正面的后验预测概率；
 \item 求后面两次都为正面的后验预测概率。
 \end{enumerate}
 \begin{solution}
-给定先验
-\[
-\theta\sim \mathrm{Beta}(2,2).
-\]
-观测到 4 正 2 反后，
-\[
-\theta\mid D\sim \mathrm{Beta}(2+4,2+2)=\mathrm{Beta}(6,4).
-\]
-故
-\ansmath{\theta\mid D\sim \mathrm{Beta}(6,4)}
-后验均值为
-\[
-\operatorname{E}[\theta\mid D]=\frac{6}{10}=\frac35,
-\]
-所以下一次为正面的预测概率为
-\ansmath{P(H_{\rm next}\mid D)=\frac35}
-再由
-\[
-P(HH\mid D)=\operatorname{E}[\theta^2\mid D]
-=\frac{6\cdot 7}{10\cdot 11},
-\]
-得
-\ansmath{P(HH\mid D)=\frac{21}{55}}
+\begin{enumerate}
+\item 记 $D$ 为题给六次抛掷的观测数据。后验密度正比于 \(\theta^4(1-\theta)^2\theta(1-\theta)\)。
+记 $B(a,4)=\int_0^1\theta^{a-1}(1-\theta)^3\dd\theta$，分部积分三次得
+$B(a,4)=6/[a(a+1)(a+2)(a+3)]$。故
+\(\theta\mid D\sim\operatorname{Beta}(6,4)\)，密度为 \(504\theta^5(1-\theta)^3\)，\(0<\theta<1\)。
+\item \(P(\text{下次为正面}\mid D)=\E[\theta\mid D]=B(7,4)/B(6,4)=6/10=3/5\)。
+\item \(P(\text{随后两次均为正面}\mid D)=\E[\theta^2\mid D]=B(8,4)/B(6,4)=6\cdot7/(10\cdot11)=21/55\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-将一个电子打到第一级倍增极，产生的电子数 $N$ 服从均值为 $\nu_1$ 的泊松分布。每一个电子再打到第二级倍增极，各自产生的电子数 $X_i$ 独立同分布，且都服从均值为 $\nu_2$ 的泊松分布。求
+将一个电子打到第一级倍增极，产生的电子数 $N$ 服从均值为 $\nu_1$ 的泊松分布。每一个电子再打到第二级倍增极，各自产生的电子数 $X_i$ 独立同分布，且都服从均值为 $\nu_2$ 的泊松分布。序列 $\{X_i\}$ 与 $N$ 独立，且 $\nu_1,\nu_2\ge0$。求
 \[
 Y=\sum_{i=1}^{N}X_i
 \]
-的期望和方差。
+的期望和方差，空和取为零。
 \begin{solution}
-给定 $N$ 后，有
+给定 $N$ 时，$Y\mid N\sim\Pois(N\nu_2)$，故
+$\E[Y\mid N]=\Var(Y\mid N)=N\nu_2$。由全期望与全方差公式，
 \[
-Y\mid N\sim \mathrm{Poisson}(N\nu_2),
+\begin{aligned}
+\E[Y]&=\nu_2\E[N]=\nu_1\nu_2,\\
+\Var(Y)
+&=\E[\Var(Y\mid N)]
++\Var(\E[Y\mid N])\\
+&=\nu_2\E[N]+\nu_2^2\Var(N)
+=\nu_1\nu_2(1+\nu_2).
+\end{aligned}
 \]
-因此
-\[
-\operatorname{E}[Y\mid N]=N\nu_2,\qquad \operatorname{Var}(Y\mid N)=N\nu_2.
-\]
-由全期望公式，
-\[
-\operatorname{E}[Y]=\operatorname{E}(\operatorname{E}[Y\mid N])=\nu_2\operatorname{E}[N]=\nu_1\nu_2.
-\]
-由全方差公式，
-\[
-\operatorname{Var}(Y)=\operatorname{E}(\operatorname{Var}(Y\mid N))+\operatorname{Var}(\operatorname{E}[Y\mid N])
-=\nu_2\operatorname{E}[N]+\nu_2^2\operatorname{Var}(N).
-\]
-由于 $N\sim \mathrm{Poisson}(\nu_1)$，故 $\operatorname{E}[N]=\operatorname{Var}(N)=\nu_1$，从而
-\ansmath{\operatorname{E}[Y]=\nu_1\nu_2,\qquad \operatorname{Var}(Y)=\nu_1\nu_2+\nu_1\nu_2^2}
 \end{solution}
 \end{question}
 
@@ -270,18 +197,17 @@ Y\mid N\sim \mathrm{Poisson}(N\nu_2),
 按面积均匀分布，半径 $r$ 的密度与环带面积元成正比，因此
 
 \ansmath{f_R(r)=\frac{2r}{b^2-a^2},\qquad a<r<b}
+区间外密度为零。
 期望为
 \[
-\operatorname{E}[R]=\int_a^b r\frac{2r}{b^2-a^2}\dd{r}
-=\frac{2}{b^2-a^2}\cdot \frac{b^3-a^3}{3}.
+\E[R]=\int_a^b r\frac{2r}{b^2-a^2}\dd{r}
+=\boxed{\frac{2(b^3-a^3)}{3(b^2-a^2)}}.
 \]
-即
-\ansmath{\operatorname{E}[R]=\frac{2(b^3-a^3)}{3(b^2-a^2)}}
 \end{solution}
 \end{question}
 
 \begin{question}
-三个元件相互独立，单个元件在时刻 $t$ 以前失效的概率为 $F(t)$。若系统只有在至少两个元件仍正常工作时才正常工作，求系统正常工作时间 $T$ 的累积分布函数。
+三个元件寿命非负、相互独立同分布，投入使用后不修复；单个元件的寿命分布函数为 $F(t)$。若系统只有在至少两个元件仍正常工作时才正常工作，求系统正常工作时间 $T$ 的累积分布函数。
 \begin{solution}
 记
 \[
@@ -292,25 +218,63 @@ q(t)=P(\text{单个元件在 }t\text{ 时仍正常})=1-F(t).
 P(T>t)=\binom32 q(t)^2(1-q(t))+\binom33 q(t)^3
 =3q(t)^2-2q(t)^3.
 \]
-所以
-\[
-F_T(t)=1-P(T>t).
-\]
-即
+由 $F_T(t)=1-P(T>t)$，
 \ansmath{F_T(t)=1-3[1-F(t)]^2+2[1-F(t)]^3}
 \end{solution}
 \end{question}
 
 \begin{question}
-某稀有事例实验中，本底事例数服从均值为 $2.5$ 的泊松分布。现观测到 $7$ 个疑似信号，求这一结果对应的显著性水平（$p$ 值）。
+某稀有事例实验在固定观测窗口内记录到总计数 $7$。仅有本底时该计数服从已知均值为 $2.5$ 的泊松分布。以事件过量为备择方向，求单侧 $p$ 值。
 \begin{solution}
-显著性水平取右尾概率：
+观测的单侧 $p$ 值取右尾概率：
 \[
 p=P(N\ge 7\mid \lambda=2.5)
 =1-\sum_{k=0}^{6}\ee^{-2.5}\frac{2.5^k}{k!}.
 \]
 数值上
-\ansmath{p\approx 0.0142}
+\ansmath{p\approx 0.0141873}
 \end{solution}
 \end{question}
 
+\begin{question}
+点源位于原点，粒子在 $z>0$ 的半球内各向同性发射，方向概率为 $\dd\Omega/(2\pi)$。平面探测器位于 $z=L$，$L>0$ 为距离，仅接收距轴线不超过 $a>0$ 的圆孔内粒子，忽略吸收和散射。极角为 $\theta\in[0,\pi/2)$，方位角为 $\varphi\in[0,2\pi)$，交点到轴线的距离为 $R=L\tan\theta$。
+\begin{enumerate}
+\item 求 $U=\cos\theta$ 与 $\varphi$ 的联合密度，证明二者独立。
+\item 求 $R$ 的完整密度及圆孔的接收概率 $p_a$。
+\item 求 $\E[R^2\mid R\le a]$，并判断无限大平面上的 $\E[R]$ 是否有限。
+\item 用两个独立的 $(0,1)$ 均匀随机数直接生成已被圆孔接收的交点。给出其面积概率密度，说明为什么不能在圆盘面积内均匀抽样。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 球面面积元为 $\dd\Omega=\sin\theta\dd\theta\dd\varphi=-\dd U\dd\varphi$；反向积分消去负号，故
+\[
+ f_{U,\varphi}(u,\phi)=\frac{1}{2\pi},\quad0<u<1,\quad0<\phi<2\pi.
+\]
+该式等于两个边缘密度的乘积，因而 $U\sim U(0,1)$、$\varphi\sim U(0,2\pi)$ 独立。
+\item 对 $r\ge0$，
+\[
+ F_R(r)=P\!\left(U\ge\frac{L}{\sqrt{L^2+r^2}}\right)
+ =1-\frac{L}{\sqrt{L^2+r^2}},\qquad
+ f_R(r)=\frac{Lr}{(L^2+r^2)^{3/2}}\quad(r>0).
+\]
+负半轴密度为零。记 $c_a=L/\sqrt{L^2+a^2}$，则 $p_a=1-c_a$。
+\item 给定接收事件后 $U$ 在 $(c_a,1)$ 均匀，故
+\[
+ \E[R^2\mid R\le a]
+ =\frac{L^2}{1-c_a}\int_{c_a}^1(u^{-2}-1)\dd u
+ =L^2\left(\frac{1}{c_a}-1\right).
+\]
+当 $r\to\infty$ 时 $rf_R(r)\sim L/r$，所以无限平面的平均半径积分按对数发散。
+\item 令 $W_1,W_2$ 独立且均匀于 $(0,1)$，取
+\[
+ u=c_a+(1-c_a)W_1,\quad\phi=2\pi W_2,\quad
+ r=L\sqrt{u^{-2}-1},\quad(x,y)=(r\cos\phi,r\sin\phi).
+\]
+由于 $\dd x\dd y=r\dd r\dd\phi$，接收后的面积密度为
+\[
+ f_{x,y}(x,y)=\frac{L}{2\pi p_a(L^2+x^2+y^2)^{3/2}},\quad x^2+y^2<a^2,
+\]
+圆外为零。该密度随半径增大而减小，面积均匀抽样的常数密度 $1/(\pi a^2)$ 对应不同的方向分布。
+\end{enumerate}
+\end{solution}
+\end{question}

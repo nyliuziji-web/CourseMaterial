@@ -1,0 +1,270 @@
+\heading{固体物理学-szy-模拟题1-期末}
+
+\begin{question}
+三维电子导带在所研究能区内各向同性，色散为 $E(\mathbf{k})=E_c+\hbar^2k^2/(2m^*)$，$m^*>0$。采用周期边界条件和宏观极限，无额外谷简并。
+\begin{enumerate}
+\item 从波矢计数推导三维每单位体积的态密度（计入自旋简并度 $2$）。
+\item 分析 $E\to E_c^+$ 极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设体积为 $V$，周期边界下每个单自旋态占 $k$ 空间体积 $(2\pi)^3/V$，计入两重自旋简并后，单位体积的累计态数为
+\[
+\mathcal{N}(E)=\frac{2}{(2\pi)^3}\frac{4\pi k^3}{3}
+=\frac{1}{3\pi^2}\left[\frac{2m^*(E-E_c)}{\hbar^2}\right]^{3/2}
+\quad(E\ge E_c).
+\]
+对能量求导，得到
+\[
+\boxed{g(E)=\frac{1}{2\pi^2}\left(\frac{2m^*}{\hbar^2}\right)^{3/2}
+\sqrt{E-E_c}\,\Theta(E-E_c)}.
+\]
+其单位是每体积、每能量；$E<E_c$ 时该导带没有态。
+
+\item 令 $\epsilon=E-E_c\to0^+$，则
+\[
+\mathcal{N}(E)\propto\epsilon^{3/2},\qquad g(E)\propto\sqrt\epsilon\to0.
+\]
+虽然带底 $|\nabla_{\mathbf{k}}E|\propto k$ 趋于零，但等能球面积也按 $k^2$ 缩小，
+\[
+g(E)=\frac{2}{(2\pi)^3}\frac{4\pi k^2}{\hbar^2k/m^*}
+=\frac{m^*k}{\pi^2\hbar^2},
+\]
+所以 DOS 本身不发散。它在带边连续为零，但右导数正比 $\epsilon^{-1/2}$，带边仍具有非解析性。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在晶格振动的 Einstein 模型中，$N$ 个原子有 $3N$ 个同频率为 $\omega_E>0$ 的独立量子谐振子，固定体积时 $\omega_E$ 不随温度变化。
+\begin{enumerate}
+\item 由配分函数推导热容和低温指数衰减。
+\item 说明为什么不能由 Einstein 模型得到真实三维晶体的 $T^3$ 定律。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\beta=1/(\kB T)$，单个振子的配分函数为
+\[
+Z_1=\sum_{n=0}^\infty\ee^{-\beta\hbar\omega_E(n+1/2)}
+=\frac{\ee^{-\beta\hbar\omega_E/2}}{1-\ee^{-\beta\hbar\omega_E}}.
+\]
+各振子独立，$Z=Z_1^{3N}$，因此
+\[
+U=-\frac{\partial\log Z}{\partial\beta}
+=3N\hbar\omega_E\left(\frac{1}{2}+\frac{1}{\ee^x-1}\right),
+\qquad x=\frac{\hbar\omega_E}{\kB T}.
+\]
+对 $T$ 求导得
+\[
+\boxed{C_V=3N\kB \frac{x^2\ee^x}{(\ee^x-1)^2}}.
+\]
+零点能不贡献热容。低温 $x\gg1$ 时
+\[
+\boxed{C_V\sim3N\kB \left(\frac{\hbar\omega_E}{\kB T}\right)^2
+\ee^{-\hbar\omega_E/(\kB T)}}.
+\]
+\item Einstein 模型的谱为 $g_E(\omega)=3N\delta(\omega-\omega_E)$，只要 $\omega_E>0$，激发任意振子都需有限能量，所以低温热激发受指数抑制。
+
+普通三维晶体的声学支则在长波处满足 $\omega_s\simeq v_s q$。由三维波矢计数，低频 $g(\omega)\propto\omega^2$，从而
+\[
+U_{\mathrm{th}}\propto\int_0^\infty\frac{\hbar\omega^3\dd\omega}{\ee^{\hbar\omega/(\kB T)}-1}
+\propto T^4,
+\qquad C_V\propto T^3.
+\]
+Einstein 谱缺少这一连续低频部分，调整单一非零频率无法产生 $T^3$ 渐近律。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的一维电子在周期为 $a>0$ 的势
+\[
+V(x)=g\sum_{n\in\mathbb{Z}}\delta(x-na),\qquad g>0
+\]
+中运动，其中 $g$ 的单位为 $\mathrm{J\,m}$。设单胞内波数为 $q=\sqrt{2mE}/\hbar$，$E>0$，Bloch 准波数为 $k$。
+\begin{enumerate}
+\item 由跨越单个 $\delta$ 势处波函数连续、导数跳跃
+$\psi'(0^+)-\psi'(0^-)=2mg\psi(0)/\hbar^2$ 构造一周期传输矩阵。
+\item 推导 Kronig--Penney 色散方程，并说明哪些能量属于允许带。
+\item 检查 $g\to0$ 的自由电子极限，并解释强排斥势使能带趋窄的机制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用列向量 $\mathbf{y}=(\psi,\psi')^{\mathsf T}$ 表示边界值。自由传播一段 $a$ 给出
+\[
+P(a)=\begin{pmatrix}\cos qa&\sin(qa)/q\\-q\sin qa&\cos qa\end{pmatrix},
+\]
+跨过一个排斥 $\delta$ 势时，由连续性和导数跳跃条件得
+\[
+D=\begin{pmatrix}1&0\\2mg/\hbar^2&1\end{pmatrix}.
+\]
+从 $0^+$ 到 $a^+$ 先自由传播再跨势，故
+\[
+M=DP(a)=\begin{pmatrix}
+\cos qa&\sin(qa)/q\\
+(2mg/\hbar^2)\cos qa-q\sin qa&\cos qa+(2mg/\hbar^2q)\sin qa
+\end{pmatrix}.
+\]
+$\det M=1$，两个本征值互为倒数。
+
+\item Bloch 条件要求 $M\mathbf{y}=\ee^{\ii ka}\mathbf{y}$，故本征值之和给出
+\[
+\boxed{\cos ka=\tfrac{1}{2}\Tr M
+=\cos qa+\frac{mg}{\hbar^2q}\sin qa\equiv F(E)}.
+\]
+允许带满足 $|F(E)|\le1$，因为此时存在实 Bloch 波数；$|F(E)|>1$ 时本征值为实倒数对，对应复波数及禁带中的指数解。等号给出能带边缘。
+
+令 $P=mga/\hbar^2>0$，当 $E\to0^+$ 时 $F\to1+P>1$，所以排斥势使第一带底高于零。又因动能和势能均非负，不会有负能带。
+
+\item $g\to0$ 时 $F(E)\to\cos qa$，所以 $k=\pm q+2\pi n/a$，恢复折叠到第一 Brillouin 区的自由电子能谱，带隙闭合。
+
+强排斥极限 $P\gg1$ 把相邻 $\delta$ 势之间的长度 $a$ 区间近似隔离；其极限能级为无限深盒能级
+\[
+E_n^{\mathrm{box}}=\frac{\hbar^2n^2\pi^2}{2ma^2},\qquad n=1,2,\ldots.
+\]
+强排斥势使跨越相邻区间的透射耦合减弱，能带趋窄。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设面积为 $A_s>0$ 的理想、自由悬挂二维晶体薄膜，在所研究的极低温尺度有两支各向同性面内声学声子
+$\omega_{L,T}(q)=v_{L,T}q$，以及一支不受张力影响的面外弯曲声子 $\omega_f(q)=\alpha q^2$，
+其中 $v_L,v_T>0$ 为声速，$\alpha>0$ 的单位为 $\mathrm{m^2\,s^{-1}}$。假设三个模互不耦合、每个波矢仅有一个对应模式，周期边界条件成立，
+有限尺寸低频截止低于 $\kB T/\hbar$，而热波矢仍远小于布里渊区尺寸。
+\begin{enumerate}
+\item 从二维 $\mathbf{q}$ 空间计数求每单位面积的三支能量态密度 $g_j(E)$。
+\item 利用 Bose 分布计算各支低温定容热容密度的首项，并给出积分的计算过程。
+\item 判断哪一支在严格的上述连续近似低温极限占优，说明为什么面外张力、非谐耦合或有限尺寸会改变这一结论的适用范围。
+\end{enumerate}
+\begin{solution}
+以下 $g_j,u_j,c_j$ 均按单位面积定义。
+\begin{enumerate}
+\item 每支每个波矢只有一个模式，因此单位面积的累计模式数为
+\[
+\mathcal{N}(q)=\frac{\pi q^2}{(2\pi)^2}=\frac{q^2}{4\pi},
+\qquad g_j(E)=\frac{q}{2\pi}\left|\frac{\dd q}{\dd E}\right|.
+\]
+面内支 $E=\hbar v_jq$，弯曲支 $E=\hbar\alpha q^2$，故对 $E>0$，
+\[
+\boxed{g_{L,T}(E)=\frac{E}{2\pi\hbar^2v_{L,T}^2}},\qquad
+\boxed{g_f(E)=\frac{1}{4\pi\hbar\alpha}}.
+\]
+\item 零点能与温度无关，热能密度为
+\[
+u_j=\int_0^\infty\frac{E g_j(E)}{\ee^{E/(\kB T)}-1}\dd E,
+\qquad c_j=\frac{\partial u_j}{\partial T}.
+\]
+题设温区允许将积分上限延到无穷。展开 $1/(\ee^x-1)=\sum_{r\ge1}\ee^{-rx}$ 并逐项积分：
+\[
+ \int_0^\infty\frac{x^2\dd x}{\ee^x-1}=2\sum_{r=1}^\infty r^{-3}=2\zeta(3),\qquad
+ \int_0^\infty\frac{x\dd x}{\ee^x-1}=\sum_{r=1}^\infty r^{-2}=\frac{\pi^2}{6}.
+\]
+其中 $\zeta(3)=\sum_{r\ge1}r^{-3}$，故
+\begin{align*}
+u_{L,T}&\simeq\frac{\zeta(3)(\kB T)^3}{\pi\hbar^2v_{L,T}^2},
+&\boxed{c_{L,T}\simeq\frac{3\zeta(3)\kB^3}{\pi\hbar^2v_{L,T}^2}T^2},\\
+u_f&\simeq\frac{\pi(\kB T)^2}{24\hbar\alpha},
+&\boxed{c_f\simeq\frac{\pi \kB^2}{12\hbar\alpha}T}.
+\end{align*}
+总热容为 $C_V=A_s(c_L+c_T+c_f)$。
+
+\item 在题设连续、无张力谐模型中，弯曲支的 $T$ 项比面内支的 $T^2$ 项占优。若有张力 $\sigma>0$，弯曲刚度为 $\kappa_b$、面密度为 $\rho_{2D}$，则
+\[
+\omega_f^2(q)=\frac{\kappa_b}{\rho_{2D}}q^4
++\frac{\sigma}{\rho_{2D}}q^2,
+\qquad q_*\sim\sqrt{\frac{\sigma}{\kappa_b}}.
+\]
+在 $q\ll q_*$ 处色散变为线性，弯曲支热容转为 $T^2$；非谐耦合也会重整化色散及其系数。有限尺寸给出 $q_{\min}\sim2\pi/L$；当 $\kB T\ll\hbar\alpha q_{\min}^2$ 时，最低非零模式冻结，连续积分失效，振动热容指数衰减。因此线性 $T$ 律须在最低有限尺寸能量以上使用，或先取热力学极限再令 $T\to0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 写出无外场晶体哈密顿量的五类基本能量项，不必展开所有粒子指标。
+\item 绝热近似与单电子近似处理的是同一个困难吗？
+\item Hartree 势为什么依赖电子密度并要求自洽？
+\item Hartree--Fock 中交换项为何一般是非局域算符？
+\item Kohn--Sham 轨道能量与真实全部多体激发能是否一般相同？
+\item 推导 Bloch 定理需要的平移对称条件是什么？
+\item 周期部分 $u_{n\mathbf{k}}$ 满足什么单胞算符方程？
+\item 为什么 Bloch 态的真实动量一般不唯一？
+\item 实标量周期势且无磁场时，如何证明 $E_n(\mathbf{k})$ 与 $E_n(-\mathbf{k})$ 的谱相同？
+\item Bloch 周期性是否要求选中的能带指标在任意交叉点都光滑可微？
+\item 近自由电子近似的“小量”是什么？
+\item 紧束缚近似是否等于轨道完全不重叠？
+\item 广义本征方程中的重叠矩阵须满足什么条件才是合法基？
+\item 跃迁矩阵元在复共轭下须满足什么关系？
+\item 一个原胞有 $r$ 个正交空间轨道、含两重自旋时，一共形成多少单粒子带？
+\item 如何用态密度确定固定粒子数的化学势？
+\item 能带边缘的态密度奇性为何与空间维数有关？
+\item 电子能带与声子色散的“填充”问题有何根本不同？
+\item 移去一个价带波矢 $\mathbf{k}$ 的电子后，空穴的电荷和波矢如何定义？
+\item 局域标量势模型中，群速度与速度算符期望如何联系？
+\item 总能带宽度能否只由一个带边曲率唯一确定？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 包括核动能、电子动能、核--核 Coulomb 排斥、电子--电子 Coulomb 排斥、核--电子 Coulomb 吸引。SI 中每个电荷对的势为 $q_iq_j/(4\pi\epsilon_0r_{ij})$，同类对求和须每对只计一次。
+\item 不是。绝热近似利用核与电子的运动尺度分离；单电子近似把多电子相互作用化为有效单粒子方程。即使核固定，电子间的多体关联问题仍存在。
+\item 一个电子感受其他电子密度产生的平均 Coulomb 势，而占据轨道又由这个势决定。必须反复求轨道、密度与势直到一致。
+\item 交换作用于试探轨道时含其他占据轨道与积分核 $1/|\mathbf{r}-\mathbf{r}'|$，将不同位置的波函数联系。它来自 Slater 行列式的反对称性，不能一般等同为仅依赖当前位置的标量势。
+\item 不一般相同。Kohn--Sham 构造以复现基态密度为目标，多体加减电子与光学激发还涉及不同响应信息。把辅助本征谱作能带近似时须明确模型适用范围。
+\item 单粒子算符必须与所有晶格平移算符对易。可在共同本征空间选平移本征态，群乘法要求本征值为 $\ee^{\ii\mathbf{k}\cdot\mathbf{R}}$，于是 $\psi_{n\mathbf{k}}(\mathbf{r})=\ee^{\ii\mathbf{k}\cdot\mathbf{r}}u_{n\mathbf{k}}(\mathbf{r})$，$u$ 为格子周期函数。
+\item 对局域势 $V$，把 Bloch 形式代入得到 $[(\mathbf{p}+\hbar\mathbf{k})^2/(2m)+V]u_{n\mathbf{k}}=E_n(\mathbf{k})u_{n\mathbf{k}}$，并对 $u$ 施加单胞周期边界。这里 $\mathbf{p}=-\ii\hbar\nabla$。
+\item 将周期部分展开为倒格 Fourier 级数，$\psi=\sum_{\mathbf{G}}c_{\mathbf{G}}\ee^{\ii(\mathbf{k}+\mathbf{G})\cdot\mathbf{r}}$。各项对应不同真实动量 $\hbar(\mathbf{k}+\mathbf{G})$，而共同的准动量只按倒格矢标记平移相位。
+\item 复共轭将 Schrödinger 方程保持不变，并把 Bloch 相位变为其共轭，即波矢 $-\mathbf{k}$。因此两波矢的能谱相同。
+\item 不要求。平移对称确定整个能谱的周期结构，但在简并或交叉处可出现基的选择自由与单带导数不连续。用单带群速度或 Berry 联络时须说明光滑、隔离能带的范围。
+\item 是连接相关平面波的周期势 Fourier 分量相对于远处自由能量差很小。接近简并的波必须先放入同一小矩阵精确对角化，不能仅以势绝对数值小为理由使用非简并公式。
+\item 不等于。它以局域轨道为基，通常保留有限范围跃迁；轨道重叠可显式进入广义本征方程 $Hc=ESc$。取 $S=I$ 是另一项正交化或忽略重叠近似。
+\item 有限线性无关轨道给厄米正定的 $S$。此时范数为 $c^\dagger Sc$，可用 $S^{-1/2}HS^{-1/2}$ 化成普通厄米问题；若 $S$ 有零本征值，则原基线性相关。
+\item 哈密顿量厄米性要求 $t_{ij}=t_{ji}^*$。平移不变时写为 $t(\mathbf{R})=t(-\mathbf{R})^*$，这保证 Fourier 能谱为实数。
+\item 若自旋不混合，形成 $r$ 条每条二重自旋简并的带；若把自旋也列入矩阵，则每波矢矩阵维数为 $2r$。总单粒子态数为 $2rN$，不因表示方式改变。
+\item 给定归一化和简并定义后，解 $N=\int D(E)[\ee^{(E-\mu)/(\kB T)}+1]^{-1}\dd E$。零温化为对 $E<\mu$ 的累计态数约束。
+\item 对抛物极值，累计态数按半径的 $d$ 次方即 $(E-E_c)^{d/2}$ 增长，求导得到 $D(E)\propto(E-E_c)^{d/2-1}$。因此一、二、三维分别发散、常数、趋零。
+\item 电子数通常守恒，Fermi 统计与化学势决定占据。声子数不守恒且为 Bose 激发，平衡化学势为零。
+\item 相对满带，缺少电荷 $-e$ 等价于空穴电荷 $+e$。为使总准动量变化一致，可定义空穴波矢 $\mathbf{k}_h=-\mathbf{k}$。
+\item 对孤立可微能带，对单胞本征方程关于 $\mathbf{k}$ 求导并利用归一化，可得 $\nabla_kE_n=\hbar\langle(\mathbf{p}+\hbar\mathbf{k})/m\rangle$。因此群速度等于该 Bloch 态的速度期望。
+\item 不能。曲率是局部二阶信息，带宽是全区间能量极差。不同远邻跃迁可使带底曲率相同而高波矢能量不同，必须明确完整色散才能求带宽。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+单原子 BCC 晶体的惯用立方胞边长为 $a>0$，有 $N$ 个平移原胞。每格点保留一个正交 $s$ 轨道，在位能为 $\varepsilon_s$，八个最近邻跃迁均为 $-t$，$t>0$，更远跃迁忽略。周期边界下保留两重自旋简并，忽略电子间相互作用。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 列出八个最近邻矢量，写出归一化 Bloch 轨道及原胞体积。
+\item 逐项求和推导能带。
+\item 求带宽及可实现上下带边的波矢，区分等价倒格点。
+\item 在区中心 $\Gamma=(0,0,0)$ 展开到二阶，求曲率质量。
+\item 求靠近带底的每原胞、含自旋的态密度首项，并给出整条带的总容量。
+\item 零温每原胞电子数为 $\nu\ll1$ 时，求化学势及每原胞基态能量的领先项。
+\item 证明 $\mathbf{Q}=(2\pi/a,0,0)$ 将能量相对带中心反号，并据此求半填充化学势。
+\item 在稀疏填充、常数弛豫时间 $\tau>0$ 下求三维电导率。比较接近满带时改用空穴后的质量与 Hall 电荷符号。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 八邻矢量为 $\boldsymbol{\delta}=(a/2)(\pm1,\pm1,\pm1)$，符号独立选取。对每自旋，$\ket{\mathbf{k}}=N^{-1/2}\sum_{\mathbf{R}}\ee^{\ii\mathbf{k}\cdot\mathbf{R}}\ket{\mathbf{R}}$。BCC 每惯用胞含两格点，故原胞体积 $v_c=a^3/2$。
+\item 每个邻居贡献 $-t\ee^{\ii\mathbf{k}\cdot\delta}$，三个符号求和因子相乘，得到
+\[
+E(\mathbf{k})=\varepsilon_s-t\prod_{j=x,y,z}(\ee^{\ii k_ja/2}+\ee^{-\ii k_ja/2})
+=\varepsilon_s-8t\cos\frac{k_xa}{2}\cos\frac{k_ya}{2}\cos\frac{k_za}{2}.
+\]
+该式按 BCC 的真实倒格矢周期重复。
+\item 三个余弦乘积处于 $[-1,1]$，因此 $E_{\min}=\varepsilon_s-8t$、$E_{\max}=\varepsilon_s+8t$，带宽 $16t$。最低可在 $\Gamma=(0,0,0)$ 取到，最高可在 $H=(2\pi/a,0,0)$ 取到。$H$ 不是 BCC 的倒格点；其两倍才满足惯用整数指标和为偶数的倒格条件。
+\item 逐个余弦展开后，$E=E_{\min}+ta^2(k_x^2+k_y^2+k_z^2)+O(ta^4k^4)$。比较 $\hbar^2k^2/(2m^*)$，得到各向同性 $m^*=\hbar^2/(2ta^2)>0$。
+\item 对能量 $\epsilon=E-E_{\min}>0$，计入自旋的单位体积态密度为 $(2\pi^2)^{-1}(2m^*/\hbar^2)^{3/2}\sqrt\epsilon$。乘以 $v_c$ 得
+\[
+D_{\mathrm{cell}}(E)\simeq\frac{\sqrt{E-E_{\min}}}{4\pi^2t^{3/2}}.
+\]
+整条带容量由 $N$ 个波矢和两自旋确定为每原胞两个电子。
+\item 电子体密度为 $n=\nu/v_c=2\nu/a^3$，因此 $k_{\mathrm{F}}=(3\pi^2n)^{1/3}$，
+\[
+\mu-E_{\min}\simeq t(6\pi^2\nu)^{2/3},\qquad
+\frac{U_0}{N}\simeq\nu E_{\min}+\frac{3}{5}\nu\,t(6\pi^2\nu)^{2/3}.
+\]
+第二式由球内 $k^2$ 能量积分给出。严格带边条件是 $k_{\mathrm{F}}a=(6\pi^2\nu)^{1/3}\ll1$。
+\item 波矢加 $\mathbf{Q}$ 只令 $x$ 余弦变号，故 $E(\mathbf{k}+\mathbf{Q})-\varepsilon_s=-[E(\mathbf{k})-\varepsilon_s]$。平移波矢保持布里渊区环面测度，因此上下能量态一一配对。每原胞一个电子的半填充在零温给 $\mu=\varepsilon_s$。
+\item 稀疏填充中 $\sigma=ne^2\tau/m^*$，代入 $n=2\nu/a^3$ 与质量后
+\[
+\sigma=\frac{4\nu e^2\tau t}{a\hbar^2}.
+\]
+在 $H$ 点附近能量为 $E_{\max}-ta^2|\delta\mathbf{k}|^2$，电子曲率负，空穴取相同正质量 $\hbar^2/(2ta^2)$，密度为 $2(2-\nu)/a^3$。单一各向同性载流子的普通 Hall 系数因空穴电荷为 $+e$ 而为正，稀疏电子则为负。
+\end{enumerate}\end{solution}\end{question}

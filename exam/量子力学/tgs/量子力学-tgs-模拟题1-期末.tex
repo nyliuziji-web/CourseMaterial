@@ -1,0 +1,238 @@
+\heading{量子力学-tgs-模拟题1-期末}
+
+\begin{question}
+忽略自旋的氢原子取 $H_0=p^2/(2m)-C/r$，$m,C>0$，$a=\hbar^2/(mC)$。
+$n=2$ 子空间的径向函数为
+\[
+ R_{20}=\frac{(2-r/a)\ee^{-r/(2a)}}{2\sqrt2a^{3/2}},\qquad
+ R_{21}=\frac{(r/a)\ee^{-r/(2a)}}{2\sqrt6a^{3/2}}.
+\]
+角函数为归一球谐函数 $Y_{00}=1/\sqrt{4\pi}$、$Y_{10}=\sqrt{3/(4\pi)}\cos\theta$、$Y_{1,\pm1}=\mp\sqrt{3/(8\pi)}\sin\theta\ee^{\pm\ii\phi}$。
+外场微扰为 $H'=\lambda r^2(3\cos^2\theta-1)\chi(r/R_c)/2$，其中 $\lambda$ 为实参数，单位为 $\mathrm{J\,m^{-2}}$，$R_c\gg a$。
+$\chi(u)$ 是取值于 $[0,1]$ 的光滑函数，在 $u\le1$ 时为一、$u\ge2$ 时为零。
+计算中忽略截断区波函数尾导致的指数小修正。
+\begin{enumerate}
+\item 在完整的 $n=2$ 简并空间中求微扰矩阵，逐项说明为零的矩阵元。
+\item 求一阶能量修正及对应本征态，给出 $\lambda$ 两种符号下的能级次序。
+\item 给出一阶近似的定量小参数，并说明径向平均与角平均为何必须同时计入。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 微扰偶宇称，故 $2s$ 与 $2p$ 的矩阵元为零；绕 $z$ 轴不变，故不同磁量子数之间也为零。
+$2s$ 的角平均 $\frac{1}{2}\int_{-1}^1(3u^2-1)\dd u/2=0$。
+对 $2p,m=0$，角平均为
+$\frac{3}{2}\int_{-1}^1u^2(3u^2-1)\dd u/2=2/5$；对 $m=\pm1$，用权重 $3(1-u^2)/4$ 积分得 $-1/5$。
+径向积分给
+\[
+ \langle r^2\rangle_{21}=\frac{1}{24a^5}\int_0^\infty r^6\ee^{-r/a}\dd r=30a^2.
+\]
+在 $(2s,2p_0,2p_1,2p_{-1})$ 中，$H'=\lambda a^2\diag(0,12,-6,-6)$。
+\item 一阶能量为 $E_2$ 加上述四个对角元，本征态就是所列基。
+$\lambda>0$ 时 $m=\pm1$ 双重态最低，其次 $2s$，最后 $2p_0$；$\lambda<0$ 时次序逆转；$\lambda=0$ 时全部保持简并。
+\item 原子尺度的必要小参数为 $|\lambda|a^3/C\ll1$；更精确地，各非零矩阵元应远小于被耦合的相邻能隙。
+若同时要求整个截断外场的有界算符范数都小于 $n=2$ 与其余谱的间隙，可采用充分条件
+\[
+ \|H'\|\le4|\lambda|R_c^2\ll E_3-E_2=\frac{5C}{72a}.
+\]
+这也控制了截断区对低能本征态的非微扰影响。
+角平均无量纲，但 $\lambda$ 不是能量，必须乘径向矩 $a^2$ 才有正确能量量纲。由于微扰会把不同主量子数耦合起来，上述态仅是一阶简并微扰中选定的零阶态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维粒子质量为 $m>0$，限制在 $0<x<L$，两端 Dirichlet 边界条件，阱内实势能 $V(x)$ 光滑且不随 $L$ 改变。
+取归一化定态 $\psi_n$，能量 $E_n$，动能期望 $T_n$。
+\begin{enumerate}
+\item 对定态方程乘以 $x\psi_n'^*$ 后积分，保留所有边界项，推导含壁面力的维里关系。
+\item 对边界位置 $L$ 求导，证明右壁所受力 $F_n=-\partial E_n/\partial L$，并求其与 $|\psi_n'(L)|^2$ 的关系。
+\item 对 $V=0$ 验证结果；对 $V=gx$、$g>0$ 为力，写出正确维里关系，解释为什么不能直接使用无边界形式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 一维非简并定态可取实函数。令 $c=\hbar^2/(2m)$，方程为 $-c\psi''+(V-E)\psi=0$。
+乘 $x\psi'$ 后积分，使用 $\psi(0)=\psi(L)=0$ 得
+\[
+ -\frac{cL}{2}|\psi'(L)|^2+\frac{c}{2}\int_0^L|\psi'|^2\dd x
+ -\frac{1}{2}\int_0^L[V-E+xV']|\psi|^2\dd x=0.
+\]
+由 $E=T+\langle V\rangle$，整理为
+$2T-\langle xV'\rangle=cL|\psi'(L)|^2$。
+\item 记 $\chi=\partial_L\psi$，对 $\psi(L;L)=0$ 求全导数得 $\chi(L)=-\psi'(L)$，且 $\chi(0)=0$。
+微分本征方程后与原方程作 Green 恒等式，
+\[
+ \partial_LE=\braket{\psi}{(H-E)\chi}
+ =-c[\psi^*\chi'-\psi'^*\chi]_0^L=-c|\psi'(L)|^2.
+\]
+因此 $F=c|\psi'(L)|^2\ge0$，维里关系为 $2T-\langle xV'\rangle=LF$。
+\item 自由阱 $E_n=c(n\pi/L)^2$、$\psi_n=\sqrt{2/L}\sin(n\pi x/L)$，故 $F_n=2E_n/L$，满足 $2T_n=LF_n$。
+线性势时 $2T-g\langle x\rangle=LF$。壁面条件使伸缩生成元不能把算符定义域映回自身，忽略积分的边界项就会漏去壁面对粒子的作用。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维中心势 $V(r)=-C/r+gr$ 中 $m,C,g>0$，$[C]=\mathrm{J\,m}$、$[g]=\mathrm{J/m}$。
+以 $\psi_b(\mathbf{r})=(\pi b^3)^{-1/2}\ee^{-r/b}$、$b>0$ 估计基态。
+\begin{enumerate}
+\item 逐项求能量泛函，并证明最优尺度唯一。
+\item 令 $a=\hbar^2/(mC)$、$\epsilon=ga^2/C\ll1$，求最优能量至 $\epsilon^2$，并判断哪一阶系数可由普通一阶微扰独立核对。
+\item 求 $g\to\infty$ 的最优尺度和能量首项，说明变分结果与真实能量之间的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 径向测度 $4\pi r^2\dd r$ 给归一性；指数积分给
+$\langle1/r\rangle=1/b$、$\langle r\rangle=3b/2$。动能用梯度平方积分得 $\hbar^2/(2mb^2)$，故
+\[
+ E(b)=\frac{\hbar^2}{2mb^2}-\frac{C}{b}+\frac{3gb}{2},\qquad
+ \frac{3}{2}gb^3+Cb-\frac{\hbar^2}{m}=0.
+\]
+驻点方程左侧严格递增，从负值到正无穷，只有一根；能量在 $b\to0,\infty$ 均趋正无穷，所以该根是全局最小。
+\item 置 $y=b/a$，方程为 $y+3\epsilon y^3/2=1$，逐阶解得
+$y=1-3\epsilon/2+27\epsilon^2/4+O(\epsilon^3)$。代回泛函，
+\[
+ E_{\mathrm{var}}=\frac{C}{a}\left[-\frac{1}{2}+\frac{3}{2}\epsilon-\frac{9}{8}\epsilon^2+O(\epsilon^3)\right].
+\]
+零阶恰为库仑基态；一阶 $g\langle r\rangle_{1s}=3ga/2$ 与精确一阶微扰相同。二阶系数仅为此一参数试探族给出的上界展开，不能视作已计算完整中间态求和。
+\item 强 $g$ 时 $Cb$ 相对 $gb^3$ 可略，得
+\[
+ b\sim\left(\frac{2\hbar^2}{3mg}\right)^{1/3},\qquad
+ E_{\mathrm{var}}\sim\frac{9}{4}g\left(\frac{2\hbar^2}{3mg}\right)^{1/3}.
+\]
+两项主要正能量按 $g^{2/3}$ 增长，库仑项只按 $g^{1/3}$ 修正。最优值仍为真实基态能量的上界；首项系数是此试探族的估计。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+自旋 $1$ 的哈密顿量为
+\[
+ H=D J_z^2/\hbar^2+E(J_x^2-J_y^2)/\hbar^2+B J_x/\hbar,
+ \qquad D\ge0,\ E\ge0,\ B\in\mathbb{R},
+\]
+$D,E,B$ 均为能量。$J_z\ket{m}=\hbar m\ket{m}$，$m=1,0,-1$，升降算符矩阵元取实正。
+\begin{enumerate}
+\item 写出矩阵并利用 $m\leftrightarrow-m$ 对称性分块，求全部归一化本征态及能量。
+\item 确定基态的完整参数分区和交叉条件，包括 $B=0$ 的退化情形。
+\item 求各非简并基态分支的 $\langle J_x\rangle$，比较交叉两侧的磁化响应。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $(\ket{1},\ket{0},\ket{-1})$ 中矩阵为
+$\left(\begin{smallmatrix}D&B/\sqrt2&E\\B/\sqrt2&0&B/\sqrt2\\E&B/\sqrt2&D\end{smallmatrix}\right)$。
+定义 $\ket{s}=(\ket{1}+\ket{-1})/\sqrt2$、$\ket{a}=(\ket{1}-\ket{-1})/\sqrt2$，则反对称态能量为 $D-E$；$(s,0)$ 块为
+$\left(\begin{smallmatrix}D+E&B\\B&0\end{smallmatrix}\right)$，本征值
+\[
+ \lambda_\pm=\frac{D+E\pm\sqrt{(D+E)^2+4B^2}}{2}.
+\]
+$B\ne0$ 时归一态可写为 $(\lambda_\pm\ket{s}+B\ket{0})/\sqrt{\lambda_\pm^2+B^2}$。$B=0$ 时直接取 $s,0$ 基，避免零分母。
+\item 若 $E<D$，$D-E>0$ 而 $\lambda_-\le0$，基态总属对称块；$B=0$ 时为 $\ket{0}$。
+若 $E>D$，交叉发生于 $B^2=2E(E-D)$：较小 $B^2$ 时为 $a$，较大时为 $\lambda_-$ 态，等号处两重简并。
+若 $E=D>0$，$B=0$ 时 $a,0$ 两重简并，非零 $B$ 时为 $\lambda_-$；$D=E=B=0$ 时三重简并。$D=E=0,B\ne0$ 时能量为 $-|B|,0,|B|$，基态仍非简并。
+\item 微分归一化本征方程并投影可得 $\partial_BE=\langle\partial_BH\rangle=\langle J_x\rangle/\hbar$。
+因此反对称基态的 $\langle J_x\rangle=0$，对称低支为
+\[
+ \langle J_x\rangle=-\frac{2\hbar B}{\sqrt{(D+E)^2+4B^2}}.
+\]
+在 $E>D$ 的有限场交叉处响应发生跳变；交叉点的期望取决于所选简并基态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三维有限球阱 $V(r)=-V_0$（$r<R$）、$V(r)=0$（$r>R$）中 $m,R,V_0>0$。
+只考虑轨道角动量 $\ell=1$，约化径向函数 $u=r\mathcal{R}$ 取 $\int_0^\infty|u|^2\dd r=1$。
+\begin{enumerate}
+\item 在零能求正则内解和可平方积分外解，给出最低阈值深度。
+\item 求阈值处归一化径向函数及阱内概率，判断阈值是否包含在束缚态存在范围。
+\item 当 $V_0=V_c+\delta V$、$0<\delta V\ll V_c$ 时求束缚能首项，并说明它与 $s$ 波阈值的关键差别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 零能外方程为 $u''-2u/r^2=0$，解为 $r^2$ 和 $1/r$，只有后者在无穷远可平方积分。内解为 $u=C_0rj_1(qr)$，$q=\sqrt{2mV_0}/\hbar$。
+导数连续要求 $qRj_1'(qR)+2j_1(qR)=0$；代入 $j_1(z)=\sin z/z^2-\cos z/z$，左端等于 $\sin(qR)$。最低正根为 $qR=\pi$，故
+$V_c=\pi^2\hbar^2/(2mR^2)$。
+\item 阈值态为
+\[
+ u(r)=C_0\begin{cases}rj_1(\pi r/R),&r<R,\\R^2/(\pi r),&r>R.\end{cases}
+\]
+由三角函数积分，或微分 $r^3[j_1(qr)^2-j_0(qr)j_2(qr)]/2$ 验证其导数为 $r^2j_1(qr)^2$，得内区范数 $C_0^2R^3/(2\pi^2)$；此处 $j_0(z)=\sin z/z$、$j_2(z)=3j_1(z)/z-j_0(z)$。
+外区范数为 $C_0^2R^3/\pi^2$，所以
+$C_0=\sqrt{2\pi^2/(3R^3)}$，阱内概率为 $1/3$。该零能态可归一化，故最低束缚态范围包含 $V_0=V_c$。
+\item 对负能支使用本征方程的参数导数，得
+$\dd E/\dd V_0=-\int_0^R|u|^2\dd r$。由匹配解在阈值的归一化极限，导数趋于 $-1/3$，故
+\[
+ E=-\frac{\delta V}{3}+o(\delta V).
+\]
+$s$ 波零能外解是常数，约化径向范数发散；本题 $p$ 波的离心项允许 $u\propto1/r$，其范数有限，因此既有可取到的零能束缚态，也有非零的一侧斜率。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+三个相同自旋 $1/2$ 费米子在一维频率 $\omega>0$ 的谐振阱中，质量 $m>0$，相互作用为 $g\sum_{i<j}\delta(x_i-x_j)$，$g$ 为实参数，$[g]=\mathrm{J\,m}$，$|g|\ll\hbar\omega\ell$，$\ell=\sqrt{\hbar/(m\omega)}$。
+\begin{enumerate}
+\item 给出无相互作用基态空间的正交 Slater 行列式基、能量和总自旋。
+\item 在完整基态简并空间中计算一阶能量修正，说明同自旋接触项的消失。
+\item 求零阶总粒子密度与接触概率积分，检查归一化及能量修正的量纲。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\varphi_0=\pi^{-1/4}\ell^{-1/2}\ee^{-x^2/(2\ell^2)}$、$\varphi_1=\sqrt2(x/\ell)\varphi_0$，自旋态为 $\uparrow,\downarrow$。
+两态分别占据 $(0\uparrow,0\downarrow,1\uparrow)$ 与 $(0\uparrow,0\downarrow,1\downarrow)$，各波函数为对应三个自旋轨道组成的 $3\times3$ 行列式除以 $\sqrt{3!}$。
+能量为 $5\hbar\omega/2$，同轨道的两粒子形成自旋单态，余下一粒子使总自旋为 $1/2$，简并度二。
+\item 对同自旋两轨道，接触处反对称空间组合为零。对异自旋，交换自旋内积为零，只留直接积分。
+高斯积分给
+\[
+ I_{00}=\int|\varphi_0|^4\dd x=\frac{1}{\sqrt{2\pi}\ell},\qquad
+ I_{01}=\int|\varphi_0|^2|\varphi_1|^2\dd x=\frac{I_{00}}{2}.
+\]
+两态各有一对 $00$ 和一对 $01$ 异自旋接触，故微扰矩阵为
+$3gI_{00}I_2/2$。非对角元因守恒总 $S_z$ 为零，二重简并保留。
+\item 总密度为
+$n(x)=2|\varphi_0|^2+|\varphi_1|^2$，积分为 $3$。
+在向上支中，异自旋密度乘积为
+$[|\varphi_0|^2+|\varphi_1|^2]|\varphi_0|^2$，积分为 $3/(2\sqrt{2\pi}\ell)$；向下支相同。因此
+\[
+ E=\frac{5}{2}\hbar\omega+\frac{3g}{2\sqrt{2\pi}\ell}
+ +O\!\left(\frac{g^2}{\hbar\omega\ell^2}\right).
+\]
+接触积分的单位是长度倒数，乘 $g$ 后为能量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+忽略自旋的单电子氢原子 $H=p^2/(2m)-C/r$，$m,C>0$，$a=\hbar^2/(mC)$。
+对基态 $\ket{0}=\ket{1s}$，定义到能量 $E_\nu$ 的态的无量纲振子强度
+$f_{0\nu}=2m(E_\nu-E_0)\sum_{i=x,y,z}|\mel{\nu}{r_i}{0}|^2/(3\hbar^2)$，连续谱用相应积分代替求和。
+\begin{enumerate}
+\item 从 $[x,[H,x]]$ 的算符恒等式推导完整振子强度求和规则，说明连续谱的必要性。
+\item 用 $R_{10}=2a^{-3/2}\ee^{-r/a}$、$R_{21}=r\ee^{-r/(2a)}/(2\sqrt6a^{5/2})$ 及归一球谐函数，计算整个 $1s\to2p$ 三重态的振子强度。
+\item 判断保留这三态是否满足完整求和规则，并说明其余强度的归属和非负性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $[H,x]=-\ii\hbar p_x/m$，故 $[x,[H,x]]=\hbar^2/m$。
+在基态取期望并两次插入包含束缚谱与连续谱的单位分解，得
+$2\sum_\nu(E_\nu-E_0)|\mel{\nu}{x}{0}|^2=\hbar^2/m$。
+三个方向相加后除以 $3\hbar^2/m$，得到 $\sum_\nu f_{0\nu}=1$。只用离散束缚态不是全空间的单位分解，因此不能省去电离连续谱。
+\item 径向积分为
+\[
+ I=\int_0^\infty r^3R_{21}R_{10}\dd r
+ =\frac{1}{\sqrt6a^4}\int_0^\infty r^4\ee^{-3r/(2a)}\dd r
+ =\frac{256a}{81\sqrt6}.
+\]
+$z/r=\cos\theta$ 与 $Y_{00}$ 乘积在 $Y_{10}$ 上的投影为 $1/\sqrt3$，故 $d=I/\sqrt3=256a/(243\sqrt2)$。
+旋转对称性保证三个方向各自对完整 $2p$ 空间的矩阵元平方和为 $d^2$。
+由 $E_2-E_1=3\hbar^2/(8ma^2)$，得到
+\[
+ f_{1s\to2p}=\frac{2m}{3\hbar^2}\frac{3\hbar^2}{8ma^2}\,3d^2
+ =\frac{8192}{19683}\simeq0.41620.
+\]
+\item 剩余强度为 $1-8192/19683\simeq0.58380$，由更高的 $np$ 束缚态及 $p$ 波连续谱共同承担。
+从 $s$ 态出发，位置算符的角依赖只含 $\ell=1$，所以其他角动量态不贡献；各项的能差与矩阵元模方均非负，故振子强度非负。
+\end{enumerate}
+\end{solution}
+\end{question}

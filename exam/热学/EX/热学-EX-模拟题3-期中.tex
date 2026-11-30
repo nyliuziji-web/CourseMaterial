@@ -1,0 +1,279 @@
+\heading{热学-EX-模拟题3-期中}
+
+\begin{question}
+
+\begin{enumerate}
+\item 某公式写成 $\ln T$。若 $T$ 是以开尔文计的绝对温度，应怎样使该表达式具有明确的数学意义？
+\item 经典气体撞击壁面的计数为何会偏重高速分子？
+\item 绝热压缩是否一定使系统熵保持不变？给出判别条件。
+\item 在扩散方程中，反射边界与固定浓度边界分别表示什么物理约束？
+\item 声波应采用等温压缩系数还是绝热压缩系数？说明时间尺度的作用。
+\item 物体在与环境同温时能否持续输出功？若初始存在浓度差或外场储能，应怎样限定这个结论？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 必须指定参考温度 $T_*>0$，写成 $\ln(T/T_*)$。更换参考温度只改变一个加法常数，但该常数在熵、自由能等表达式中仍须由所选参考态或物理归一化固定。
+\item 法向速度为 $v_n>0$ 的分子在时间 $\dd t$ 内能从距离壁面 $v_n\dd t$ 的薄层到达，所以事件计数权重多一个 $v_n$。它与任意时刻体相中按粒子数抽样的速度分布不同。
+\item 不一定。绝热只排除熵流中的热交换项；若压缩有有限压差、摩擦等耗散，系统熵仍增加。只有绝热且全过程可逆时熵不变。
+\item 以浓度 $n$、扩散系数 $D>0$ 和外法线导数 $\partial_\perp$ 表示，反射边界为 $-D\partial_\perp n=0$，没有粒子穿出；固定浓度边界由储库维持浓度，通常允许非零粒子通量。
+\item 热扩散远慢于一个振动周期时，微小流体元近似绝热，应使用绝热响应；热交换足够快、扰动温度被钳定时才用等温响应。中间频率通常还伴随衰减，不能简单选一个静态极限。
+\item 若物体与环境处于完全热力学平衡，且无其他可消耗的不平衡资源，不能循环持续取功。仅仅温度相等不等于完全平衡；浓度差、机械应力或外场能仍可提供有限可用功，直到对应不平衡消失。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+理想气体大气的温度剖面为 $T(z)=T_0-\Gamma z$，$T_0>0$；$\Gamma\ge0$ 为恒定温度递减率，单位为 $\mathrm{K\,m^{-1}}$；$z$ 为向上高度，重力加速度 $g>0$ 恒定。摩尔质量为 $M$、定压摩尔热容为常量 $C_p>R$，底部压强为 $p_0$。限于 $T(z)>0$。
+\begin{enumerate}
+\item 求静力平衡压强剖面，并给出 $\Gamma=0$ 的极限。
+\item 把一小团气体从高度 $z_*$ 缓慢移到 $z_*+\delta z$，使其始终与周围压强相同但不换热。求气团相对环境的一阶温度差。
+\item 线性化浮力加速度，求稳定层结的振动频率平方，并讨论稳定、临界和不稳定三个分支。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 质量密度为 $\rho=Mp/(RT)$，静力平衡给出 $\dd\ln p/\dd z=-Mg/[R(T_0-\Gamma z)]$。因此
+\[
+p(z)=p_0\left(1-\frac{\Gamma z}{T_0}\right)^{Mg/(R\Gamma)},\qquad \Gamma>0.
+\]
+当 $\Gamma\to0$ 且固定 $z$，用对数的一阶展开得 $p=p_0\ee^{-Mgz/(RT_0)}$。
+\item 气团的摩尔熵微分为 $\dd s=C_p\dd T/T-R\dd p/p$。在起点气团与环境同温同压；由等熵条件，气团在该点的温度梯度为
+$\dd T/\dd z=(RT/C_pp)(\dd p/\dd z)=-Mg/C_p$。
+定义干绝热递减率 $\Gamma_{\mathrm{ad}}=Mg/C_p$，则
+\[
+T_{\mathrm{parcel}}-T_{\mathrm{env}}=(\Gamma-\Gamma_{\mathrm{ad}})\delta z+O(\delta z^2).
+\]
+这里两温度都在扰动后位置比较。
+\item 同压时密度相对差为 $\delta\rho/\rho=-\delta T/T(z_*)$。故向上加速度为
+\[
+\delta\ddot z=-g\frac{\delta\rho}{\rho}
+=-N_B^2\delta z,\qquad
+N_B^2=\frac{g(\Gamma_{\mathrm{ad}}-\Gamma)}{T(z_*)}.
+\]
+$\Gamma<\Gamma_{\mathrm{ad}}$ 时 $N_B^2>0$，小气团作浮力振动；相等时线性中性；$\Gamma>\Gamma_{\mathrm{ad}}$ 时扰动指数增长。此判据忽略黏性、热扩散和水汽相变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+分子质量为 $m$、温度为 $T>0$、数密度为 $n$ 的经典气体撞击静止平壁。只计总速率在 $v_1\le v\le v_2$ 内的入射分子，其中 $0\le v_1<v_2\le\infty$。
+\begin{enumerate}
+\item 求所选粒子的撞壁通量，并将结果写成两个无量纲能量阈值的函数。
+\item 求这些撞击事件中的条件平均动能。
+\item 取 $mv_1^2/(2\kB T)=1$、$mv_2^2/(2\kB T)=3$，求被选中的通量比例和平均动能，以 $\kB T$ 为能量单位。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $\bar v=\sqrt{8\kB T/(\pi m)}$ 为平均速率，$x_i=mv_i^2/(2\kB T)$。入射角积分给出半球因子，速率权重为 $v^3\ee^{-mv^2/(2\kB T)}\dd v$。令 $x=mv^2/(2\kB T)$，得到
+\[
+\Gamma_{12}=\frac{n\bar v}{4}\int_{x_1}^{x_2}x\ee^{-x}\dd x
+=\frac{n\bar v}{4}\bigl[(1+x_1)\ee^{-x_1}-(1+x_2)\ee^{-x_2}\bigr].
+\]
+上限为无穷时对应项取零。
+\item 用 $E=\kB Tx$ 表示动能，按事件计数归一化，得到
+\[
+\frac{\langle E\rangle_{12}}{\kB T}
+=\frac{(x_1^2+2x_1+2)\ee^{-x_1}-(x_2^2+2x_2+2)\ee^{-x_2}}{(1+x_1)\ee^{-x_1}-(1+x_2)\ee^{-x_2}}.
+\]
+分子来自对 $x^2\ee^{-x}$ 的两次分部积分，分母为上一问的非零选中概率。
+\item 代入阈值，通量比例为 $P=2/\ee-4/\ee^3\simeq0.537$，平均动能为
+\[
+\frac{\langle E\rangle_{12}}{\kB T}
+=\frac{5/\ee-17/\ee^3}{2/\ee-4/\ee^3}\simeq1.85.
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个大储库装有相同的单原子稀薄气体，分子质量为 $m$，温度分别为 $T_1>T_2>0$，压强分别为 $p_1,p_2$。两者由面积为 $A$ 的薄小孔连通，孔径远小于平均自由程。储库维持各自平衡状态。
+\begin{enumerate}
+\item 求净粒子流率，给出零净粒子流的压强关系。
+\item 在零净粒子流条件下求从热库向冷库的净能流率。
+\item 计算两储库的总熵产生率，并说明零粒子流是否意味着完整热力学平衡。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 储库 $i$ 的数密度为 $n_i=p_i/(\kB T_i)$，单向穿孔率为
+\[
+\dot N_i=An_i\sqrt{\frac{\kB T_i}{2\pi m}}
+=\frac{Ap_i}{\sqrt{2\pi m\kB T_i}}.
+\]
+从 1 向 2 的净流率为 $\dot N_1-\dot N_2$，零流条件为 $p_1/\sqrt{T_1}=p_2/\sqrt{T_2}$。
+\item 记相等的单向粒子流率为 $J_N>0$。穿孔事件中的平均单粒子能量为 $2\kB T_i$，因此
+\[
+J_E=2\kB J_N(T_1-T_2)>0.
+\]
+两边总粒子数均无净变化，但热量仍从高温侧传到低温侧。
+\item 储库 1 每秒失能 $J_E$、储库 2 每秒得能 $J_E$，粒子净交换为零，所以
+\[
+\dot S_{\mathrm{tot}}=J_E\left(\frac{1}{T_2}-\frac{1}{T_1}\right)
+=\frac{2\kB J_N(T_1-T_2)^2}{T_1T_2}>0.
+\]
+完整平衡还要求两温度相等；此时零粒子流关系进一步给出两压强相等。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个内部始终近似等温的小球，其温度记为 $T(t)>0$，表面积为 $A$、总热容为常量 $C>0$，表面灰体发射率为常量 $\epsilon\in(0,1]$。它只与温度为 $T_e\ge0$ 的巨大辐射环境换热，初温为 $T_i>0$。斯特藩--玻尔兹曼常数为 $\sigma_{\mathrm{SB}}$，单位为 $\mathrm{W\,m^{-2}K^{-4}}$，时间为 $t$。
+\begin{enumerate}
+\item 写出能量方程，并求理想极限 $T_e=0$ 下的 $T(t)$。
+\item 对 $T_e>0$ 且 $|T-T_e|\ll T_e$，求线性松弛时间。
+\item 对正温环境，计算球与环境的总熵产生率，并说明均匀温度假设的尺度条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 净向外辐射功率为 $P=\epsilon\sigma_{\mathrm{SB}}A(T^4-T_e^4)$，因此
+$C\dot T=-\epsilon\sigma_{\mathrm{SB}}A(T^4-T_e^4)$。
+当 $T_e=0$，分离变量积分给出
+\[
+T(t)=T_i\left(1+\frac{3\epsilon\sigma_{\mathrm{SB}}AT_i^3}{C}t\right)^{-1/3}.
+\]
+该零温环境仅作为辐射冷却能量方程的理想极限。
+\item 记 $\vartheta=T-T_e$。四次方展开为 $T^4-T_e^4=4T_e^3\vartheta+O(T_e^2\vartheta^2)$，所以
+\[
+\dot\vartheta=-\frac{\vartheta}{\tau},\qquad
+\tau=\frac{C}{4\epsilon\sigma_{\mathrm{SB}}AT_e^3}.
+\]
+冷却和从低温侧加热都按同一线性时间常数趋近平衡。
+\item 球的熵变化率为 $C\dot T/T=-P/T$，环境熵变化率为 $P/T_e$，故
+\[
+\dot S_{\mathrm{tot}}
+=\epsilon\sigma_{\mathrm{SB}}A(T^4-T_e^4)
+\left(\frac{1}{T_e}-\frac{1}{T}\right)\ge0.
+\]
+仅在 $T=T_e$ 时为零。球内部的热扩散时间应远小于温度显著变化的辐射松弛时间，否则需解内部导热问题，不能只用一个温度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+以 $p,T$ 表示压强和温度。某流体在一连通单相域内的体膨胀系数为 $\alpha=a(T-T_m)$，等温压缩系数为常量 $\kappa>0$；$a>0$ 的单位为 $\mathrm{K^{-2}}$，$T_m>0$ 为常量。以摩尔体积 $v$ 定义 $\alpha=v^{-1}(\partial v/\partial T)_p$、$\kappa=-v^{-1}(\partial v/\partial p)_T$。已知参考态 $(T_0,p_0,v_0)$，摩尔定压热容 $C_p>0$。
+\begin{enumerate}
+\item 求摩尔体积的状态方程，并指出定压密度最大时的温度。
+\item 从熵微分推导 $C_p-C_v$，其中 $C_v$ 是摩尔定容热容。
+\item 求可逆绝热压缩的温度响应，并分别讨论 $T<T_m$、$T=T_m$、$T>T_m$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 全微分为 $\dd\ln v=a(T-T_m)\dd T-\kappa\dd p$，积分得
+\[
+v=v_0\exp\!\left\{\frac{a}{2}[(T-T_m)^2-(T_0-T_m)^2]-\kappa(p-p_0)\right\}.
+\]
+固定摩尔质量下密度与 $1/v$ 成正比；$v$ 在 $T=T_m$ 最小，所以该温度处密度最大。
+\item 摩尔熵 $s$ 满足 $\dd s=(C_p/T)\dd T-(\partial v/\partial T)_p\dd p$，其中第二项由 $\dd g=-s\dd T+v\dd p$ 的混合偏导得到。定容时 $\dd p/\dd T=\alpha/\kappa$，故
+\[
+C_v=C_p-\frac{Tv\alpha^2}{\kappa},\qquad
+C_p-C_v=\frac{Tv\,a^2(T-T_m)^2}{\kappa}.
+\]
+该差非负；严格热稳定还须 $C_p>Tv\alpha^2/\kappa$。
+\item 令熵微分为零，得到
+\[
+\left(\frac{\partial T}{\partial p}\right)_s=\frac{Tv\alpha}{C_p}
+=\frac{Tv\,a(T-T_m)}{C_p}.
+\]
+压缩时 $\dd p>0$，$T<T_m$ 时降温，$T>T_m$ 时升温，在 $T=T_m$ 的一阶温变为零。判据只应用于题设稳定单相域。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+固定 $\nu$ 摩尔理想气体装在绝热活塞容器中，定容摩尔热容 $C_v>0$ 恒定。初态处于平衡，压强、体积、温度分别为 $p_i,V_i,T_i>0$。外压突然提高并保持为 $p_e>p_i$，经耗散后活塞停止，末态重新均匀平衡；忽略活塞末态动能，全部耗散能留在气体内。$\gamma=1+R/C_v$。
+\begin{enumerate}
+\item 由能量守恒与末态力学平衡求末温、末体积。
+\item 求气体熵增，并证明它对任何有限压强跃增严格为正。
+\item 与压缩到同一末压的可逆绝热过程比较末温；给出严格不等式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 环境输入功为 $p_e(V_i-V_f)$，故
+$\nu C_v(T_f-T_i)=p_e(V_i-V_f)$；末态满足 $p_eV_f=\nu RT_f$。
+定义 $r=p_e/p_i>1$、$\theta=T_f/T_i$，消元得
+\[
+\theta=\frac{1+(\gamma-1)r}{\gamma},\qquad
+\frac{V_f}{V_i}=\frac{\theta}{r}.
+\]
+题设能量记账已把活塞耗散计入气体，不能以气体瞬时平衡压强代替整个过程的外压功。
+\item 理想气体的状态函数熵差为
+\[
+\Delta S=\nu C_v\ln\theta+\nu R\ln(\theta/r)
+=\nu C_p\ln\theta-\nu R\ln r,\qquad C_p=C_v+R.
+\]
+在 $r=1$ 时为零，而
+$\dd(\Delta S)/\dd r=\nu R(1/\theta-1/r)>0$，因为 $1<\theta<r$。
+因此任意 $r>1$ 都有严格正熵增。
+\item 可逆绝热末温为 $T_{\mathrm{rev}}=T_ir^{(\gamma-1)/\gamma}$。
+令 $w=(\gamma-1)/\gamma\in(0,1)$，实际温比为 $\theta=(1-w)+wr$。
+由对数的严格凹性，$\ln[(1-w)+wr]>w\ln r$（$r\ne1$），所以
+\[
+T_f>T_{\mathrm{rev}}.
+\]
+二者在无穷小压强变化的可逆极限趋于一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维过阻尼布朗粒子在温度 $T>0$ 的液体中运动，位置为 $x$、摩擦系数为 $\zeta>0$，其单位为 $\mathrm{kg\,s^{-1}}$。初始在刚度为 $k_i>0$ 的谐势 $U_i=k_ix^2/2$ 中平衡。$t=0$ 瞬间将刚度变为 $k_f>0$，以后保持不变；$k_i,k_f$ 的单位为 $\mathrm{N\,m^{-1}}$。概率密度 $f(x,t)$ 满足 $\partial_tf=\zeta^{-1}\partial_x[k_fx f+\kB T\,\partial_xf]$，无穷远密度及通量衰减。
+\begin{enumerate}
+\item 推导 $\langle x\rangle$ 和 $\langle x^2\rangle$ 的演化方程。
+\item 求方差随时间的变化，并验证初末态的归一化高斯分布。
+\item 求瞬间改变势阱所作的平均输入功、随后弛豫吸热及自由能变化，验证耗散功非负。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 把方程分别乘以 $x,x^2$ 后积分，利用边界项消失，两次分部积分得
+\[
+\frac{\dd\langle x\rangle}{\dd t}=-\frac{k_f}{\zeta}\langle x\rangle,\qquad
+\frac{\dd\langle x^2\rangle}{\dd t}
+=-\frac{2k_f}{\zeta}\langle x^2\rangle+\frac{2\kB T}{\zeta}.
+\]
+初态对称，均值始终为零。
+\item 记方差为 $s(t)=\langle x^2\rangle$，初值 $s(0)=\kB T/k_i$，因此
+\[
+s(t)=\frac{\kB T}{k_f}
++\left(\frac{\kB T}{k_i}-\frac{\kB T}{k_f}\right)\ee^{-2k_ft/\zeta}.
+\]
+线性漂移与高斯扩散保持高斯形状，$f(x,t)=[2\pi s(t)]^{-1/2}\ee^{-x^2/[2s(t)]}$；其积分为一，且 $s(t)>0$。初末态分别为对应势阱的平衡分布。
+\item 瞬间位置不变，故输入功为 $W=(k_f-k_i)\langle x^2(0)\rangle/2=\kB T(k_f/k_i-1)/2$。初末平衡平均势能都是 $\kB T/2$，所以随后吸热为 $Q=-W$。
+配分函数的位置积分正比于 $k^{-1/2}$，故 $\Delta F=(\kB T/2)\ln(k_f/k_i)$。令 $r=k_f/k_i>0$，
+\[
+W-\Delta F=\frac{\kB T}{2}(r-1-\ln r)\ge0.
+\]
+不等式由 $\ln r\le r-1$ 得到，且只在未改变刚度时取等号。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个恒温热库温度为 $T_h>T_c>0$。一台与两热库可逆换热的内可逆循环热机在两者间输出功率 $P>0$，同时有一条与热机并联的被动导热通道，总热导为 $K\ge0$，单位为 $\mathrm{W\,K^{-1}}$，漏热率为 $J_\ell=K(T_h-T_c)$。定义整个装置的效率为输出功率除以从高温库取得的总热流率。
+\begin{enumerate}
+\item 求热机本体的吸热、放热率。
+\item 求整个装置效率，并讨论 $K=0$、固定 $K>0$ 下 $P\to0$ 的极限。
+\item 求两热库总熵产生率，以及相对于同样总吸热率的可逆装置损失的功率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记本体吸热、放热率为 $J_h,J_c>0$。循环能量和熵平衡给出 $J_h-J_c=P$、$J_h/T_h=J_c/T_c$，所以
+\[
+J_h=\frac{PT_h}{T_h-T_c},\qquad
+J_c=\frac{PT_c}{T_h-T_c}.
+\]
+\item 高温库总供热为 $J_h+J_\ell$，因此
+\[
+\eta_{\mathrm{tot}}=\frac{P}{P/\eta_C+K(T_h-T_c)},\qquad
+\eta_C=1-\frac{T_c}{T_h}.
+\]
+$K=0$ 时为卡诺效率；固定 $K>0$ 而 $P\to0$ 时效率趋零，因漏热仍持续存在。
+\item 热机本体熵产生为零，漏热导致
+\[
+\dot S_{\mathrm{gen}}=J_\ell\left(\frac{1}{T_c}-\frac{1}{T_h}\right)
+=\frac{K(T_h-T_c)^2}{T_hT_c}.
+\]
+若把同样总吸热率都交给可逆装置，可得功率 $\eta_C(J_h+J_\ell)$，相对实际输出的差为
+$\eta_CJ_\ell=T_c\dot S_{\mathrm{gen}}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+

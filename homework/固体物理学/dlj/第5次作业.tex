@@ -1,0 +1,367 @@
+\heading{第5次作业}
+
+\begin{question}
+质量为 $m>0$ 的电子受一维弱周期势作用，$a>0$，$V_1,V_2$ 为实数，并满足 $|V_1|,|V_2|\ll\hbar^2\pi^2/(2ma^2)$：
+\[
+V(x)=2V_1\cos\frac{2\pi x}{a}+2V_2\cos\frac{4\pi x}{a}.
+\]
+\begin{enumerate}
+\item 求非零的 Fourier 分量 $V_G$。
+\item 利用近自由电子近似，在第一、第二布里渊区边界附近，分别求出相互耦合的两个自由电子平面波组成的近似能量本征波函数，以及相应能量色散和能隙的一阶微扰结果。可分别考虑 $k\approx\pi/a$ 和 $k\approx2\pi/a$ 附近的两个近简并平面波。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 取倒格矢 $G=2\pi n/a$（$n\in\mathbb{Z}$）。由 Euler 公式，
+\begin{align*}
+V(x)
+&=V_1\left(\ee^{\ii 2\pi x/a}+\ee^{-\ii 2\pi x/a}\right)
+ +V_2\left(\ee^{\ii 4\pi x/a}+\ee^{-\ii 4\pi x/a}\right)\\
+&=\sum_G V_G\ee^{\ii Gx}.
+\end{align*}
+比较系数，得到
+\[
+\boxed{V_{\pm2\pi/a}=V_1,\qquad
+V_{\pm4\pi/a}=V_2,\qquad V_G=0\ \text{（其余）}.}
+\]
+
+\item 自由电子的能量记为 $\varepsilon_k=\hbar^2k^2/(2m)$，归一化平面波记为
+$\ket{k}=L^{-1/2}\ee^{\ii kx}$，其中 \(L=Na\)，\(N\) 为偶数，以使两处边界波矢均属于周期边界允许的波矢网格。周期势矩阵元为
+\begin{align*}
+\mel{k}{V}{k'}
+&=\frac{1}{L}\int_0^L\dd x\,
+\ee^{-\ii kx}\left(\sum_GV_G\ee^{\ii Gx}\right)\ee^{\ii k'x}
+=\sum_GV_G\,\delta_{k',\,k-G}.
+\end{align*}
+因此，两个自由电子态只有在波矢相差相应倒格矢时才发生一阶耦合。对于第 $j$ 个边界（$j=1,2$），令
+\[
+K_j=\frac{j\pi}{a},\qquad G_j=2K_j,\qquad
+k=K_j+q,\qquad |q|\ll\frac{\pi}{a},
+\]
+并记 $W_1=V_1$、$W_2=V_2$。在近简并态
+$\ket{k}$ 和 $\ket{k-G_j}$ 张成的子空间中，保留周期势的一阶矩阵元，有
+\[
+H_j(k)=
+\begin{pmatrix}
+\varepsilon_k&W_j\\
+W_j&\varepsilon_{k-G_j}
+\end{pmatrix}.
+\]
+因为 $k-G_j=-K_j+q$，故
+\begin{align*}
+\frac{\varepsilon_k+\varepsilon_{k-G_j}}{2}
+&=\frac{\hbar^2}{2m}(K_j^2+q^2)=:\bar\varepsilon_j(q),\\
+\frac{\varepsilon_k-\varepsilon_{k-G_j}}{2}
+&=\frac{\hbar^2K_jq}{m}=:\Delta_j(q).
+\end{align*}
+由二阶矩阵的久期方程 $(\bar\varepsilon_j-E)^2=\Delta_j^2+W_j^2$，令 $\Omega_j=\sqrt{\Delta_j^2+W_j^2}$，则两条近似能带为
+\[
+\boxed{E_{j,\pm}(q)=\frac{\hbar^2}{2m}(K_j^2+q^2)
+\pm\sqrt{\left(\frac{\hbar^2K_jq}{m}\right)^2+W_j^2}.}
+\]
+
+为求波函数，设 $\ket{\psi_{j,\pm}}=
+ c_{1,\pm}\ket{k}+c_{2,\pm}\ket{k-G_j}$。其系数满足
+\[
+\begin{pmatrix}
+\Delta_j&W_j\\ W_j&-\Delta_j
+\end{pmatrix}
+\begin{pmatrix}c_{1,\pm}\\c_{2,\pm}\end{pmatrix}
+=\pm\Omega_j\begin{pmatrix}c_{1,\pm}\\c_{2,\pm}\end{pmatrix}.
+\]
+当 $W_j\ne0$ 时，取 $s_j=\sgn(W_j)$，一组归一化解为
+\begin{align*}
+\psi_{j,+}(x)&=\frac{1}{\sqrt L}\left[
+\sqrt{\frac{\Omega_j+\Delta_j}{2\Omega_j}}\,\ee^{\ii(K_j+q)x}
++s_j\sqrt{\frac{\Omega_j-\Delta_j}{2\Omega_j}}\,\ee^{\ii(-K_j+q)x}
+\right],\\
+\psi_{j,-}(x)&=\frac{1}{\sqrt L}\left[
+-s_j\sqrt{\frac{\Omega_j-\Delta_j}{2\Omega_j}}\,\ee^{\ii(K_j+q)x}
++\sqrt{\frac{\Omega_j+\Delta_j}{2\Omega_j}}\,\ee^{\ii(-K_j+q)x}
+\right].
+\end{align*}
+特别地，在边界 $q=0$ 处，两种驻波可取为
+\[
+\psi_{j,\pm}(x)=\frac{\ee^{\ii K_jx}\pm s_j\ee^{-\ii K_jx}}{\sqrt{2L}}
+\quad\text{（分别对应上、下能带，整体相位不影响结果）}.
+\]
+此时 $\Delta_j=0$，上下能量分别为
+$\hbar^2K_j^2/(2m)\pm|W_j|$，所以能隙为
+\[
+\boxed{\Delta E_1=2|V_1|\quad(k\approx\pi/a),\qquad
+\Delta E_2=2|V_2|\quad(k\approx2\pi/a).}
+\]
+两态截断要求 $|V_1|,|V_2|$ 远小于该近简并子空间与其余自由态的能量间隔。若 $W_j=0$，一阶能隙为零，本征波函数可直接取 $\ket{k},\ket{k-G_j}$；在 $q=0$ 的简并点，其任意归一化线性组合也成立。一阶能隙为零只描述本阶近似，不能排除经其余平面波间接耦合产生的更高阶开隙。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑质量为 $m>0$ 的单电子在实、有界的局域周期势 $V(\mathbf{r})$ 中运动，其傅里叶展开为
+\[
+V(\mathbf{r})=\sum_{\mathbf{G}}V_{\mathbf{G}}\ee^{\ii\mathbf{G}\cdot\mathbf{r}},
+\]
+其中 $\mathbf{G}$ 为倒格矢。以 $n$ 为能带序号、$\mathbf{k}$ 为第一布里渊区波矢，$c_{n,\mathbf{k}+\mathbf{G}}$ 为平面波展开系数。根据 Bloch 定理，电子波函数可写为
+\[
+\psi_{n\mathbf{k}}(\mathbf{r})=\sum_{\mathbf{G}}
+ c_{n,\mathbf{k}+\mathbf{G}}\ee^{\ii(\mathbf{k}+\mathbf{G})\cdot\mathbf{r}}.
+\]
+\begin{enumerate}
+\item 将波函数展开式代入 Schr\"odinger 方程，分别计算动能项和势能项作用于波函数后的结果。
+\item 利用平面波的正交性，证明 Schr\"odinger 方程可化为矩阵本征值方程
+\[
+\sum_{\mathbf{G}'}H_{\mathbf{G},\mathbf{G}'}(\mathbf{k})
+ c_{n,\mathbf{k}+\mathbf{G}'}=E_{n\mathbf{k}}c_{n,\mathbf{k}+\mathbf{G}},
+\qquad
+H_{\mathbf{G},\mathbf{G}'}(\mathbf{k})=
+\frac{\hbar^2|\mathbf{k}+\mathbf{G}|^2}{2m}\delta_{\mathbf{G},\mathbf{G}'}
++V_{\mathbf{G}-\mathbf{G}'}.
+\]
+\item 说明实际计算中如何截断平面波基，将无限维本征值问题化为有限维矩阵对角化，并解释增加平面波数通常可以提高计算精度的原因。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 单电子哈密顿算符为
+\[
+H=-\frac{\hbar^2}{2m}\nabla^2+V(\mathbf{r}),\qquad
+H\psi_{n\mathbf{k}}=E_{n\mathbf{k}}\psi_{n\mathbf{k}}.
+\]
+对每个平面波，有
+\[
+\nabla^2\ee^{\ii(\mathbf{k}+\mathbf{G})\cdot\mathbf{r}}
+=-|\mathbf{k}+\mathbf{G}|^2\ee^{\ii(\mathbf{k}+\mathbf{G})\cdot\mathbf{r}},
+\]
+所以动能项是
+\[
+-\frac{\hbar^2}{2m}\nabla^2\psi_{n\mathbf{k}}
+=\sum_{\mathbf{G}}\frac{\hbar^2|\mathbf{k}+\mathbf{G}|^2}{2m}
+ c_{n,\mathbf{k}+\mathbf{G}}\ee^{\ii(\mathbf{k}+\mathbf{G})\cdot\mathbf{r}}.
+\]
+势能项包含两个傅里叶级数之积：
+\begin{align*}
+V\psi_{n\mathbf{k}}
+&=\left(\sum_{\mathbf{Q}}V_{\mathbf{Q}}\ee^{\ii\mathbf{Q}\cdot\mathbf{r}}\right)
+\left(\sum_{\mathbf{G}'}c_{n,\mathbf{k}+\mathbf{G}'}
+\ee^{\ii(\mathbf{k}+\mathbf{G}')\cdot\mathbf{r}}\right)\\
+&=\sum_{\mathbf{Q},\mathbf{G}'}V_{\mathbf{Q}}c_{n,\mathbf{k}+\mathbf{G}'}
+\ee^{\ii(\mathbf{k}+\mathbf{G}'+\mathbf{Q})\cdot\mathbf{r}}.
+\end{align*}
+令 $\mathbf{G}=\mathbf{G}'+\mathbf{Q}$，即 $\mathbf{Q}=\mathbf{G}-\mathbf{G}'$，便有
+\[
+\boxed{V\psi_{n\mathbf{k}}
+=\sum_{\mathbf{G}}\left(\sum_{\mathbf{G}'}
+V_{\mathbf{G}-\mathbf{G}'}c_{n,\mathbf{k}+\mathbf{G}'}\right)
+\ee^{\ii(\mathbf{k}+\mathbf{G})\cdot\mathbf{r}}.}
+\]
+
+\item 设 $\Omega$ 为原胞体积。对等式两侧乘以
+$\Omega^{-1}\ee^{-\ii(\mathbf{k}+\mathbf{G}_0)\cdot\mathbf{r}}$ 并在原胞积分，利用
+\[
+\frac{1}{\Omega}\int_{\Omega}\dd^3r\,
+\ee^{\ii(\mathbf{G}-\mathbf{G}_0)\cdot\mathbf{r}}
+=\delta_{\mathbf{G},\mathbf{G}_0},
+\]
+得到对任意倒格矢 $\mathbf{G}_0$ 成立的关系
+\[
+\frac{\hbar^2|\mathbf{k}+\mathbf{G}_0|^2}{2m}
+ c_{n,\mathbf{k}+\mathbf{G}_0}
++\sum_{\mathbf{G}'}V_{\mathbf{G}_0-\mathbf{G}'}c_{n,\mathbf{k}+\mathbf{G}'}
+=E_{n\mathbf{k}}c_{n,\mathbf{k}+\mathbf{G}_0}.
+\]
+将第一项写入求和，并把 $\mathbf{G}_0$ 重新记为 $\mathbf{G}$，便得
+\[
+\boxed{\sum_{\mathbf{G}'}H_{\mathbf{G},\mathbf{G}'}(\mathbf{k})
+ c_{n,\mathbf{k}+\mathbf{G}'}=E_{n\mathbf{k}}c_{n,\mathbf{k}+\mathbf{G}},}
+\]
+其中
+\[
+\boxed{H_{\mathbf{G},\mathbf{G}'}(\mathbf{k})
+=\frac{\hbar^2|\mathbf{k}+\mathbf{G}|^2}{2m}\delta_{\mathbf{G},\mathbf{G}'}
++V_{\mathbf{G}-\mathbf{G}'}.}
+\]
+对实周期势，$V_{-\mathbf{Q}}=V_{\mathbf{Q}}^*$，因而
+$H_{\mathbf{G}',\mathbf{G}}^*=H_{\mathbf{G},\mathbf{G}'}$，矩阵是厄米矩阵。
+
+\item 取动能截断 $E_{\mathrm{cut}}$，只保留满足
+\[
+\frac{\hbar^2|\mathbf{k}+\mathbf{G}|^2}{2m}\le E_{\mathrm{cut}}
+\]
+的 $M$ 个倒格矢，记作 $\mathbf{G}_1,\ldots,\mathbf{G}_M$。于是令
+\[
+\mathbf{c}_n=
+\begin{pmatrix}
+c_{n,\mathbf{k}+\mathbf{G}_1}\\\vdots\\c_{n,\mathbf{k}+\mathbf{G}_M}
+\end{pmatrix},\qquad
+H^{(M)}_{ij}=
+\frac{\hbar^2|\mathbf{k}+\mathbf{G}_i|^2}{2m}\delta_{ij}
++V_{\mathbf{G}_i-\mathbf{G}_j},
+\]
+求解有限维方程
+\[
+\boxed{H^{(M)}(\mathbf{k})\mathbf{c}_n=E^{(M)}_{n\mathbf{k}}\mathbf{c}_n.}
+\]
+当 \(E_{\mathrm{cut}}\) 提高时，试探空间扩大，原来截去的高动量分量及其与低动量态的耦合被纳入。在固定 $\mathbf{k}$ 的嵌套基组中，Rayleigh--Ritz 极小极大原理给出
+\[
+E_n\le E_n^{(M')}\le E_n^{(M)},\qquad M'\ge M\ge n.
+\]
+所以每个固定序号的能量从上方改进；带隙等能量差不必单调。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑二维正方晶格，每个格点只有一个 $s$ 轨道，晶格常数为 $a>0$，在位能为 $\varepsilon_0$。忽略不同格点轨道间的重叠积分，最近邻跃迁矩阵元为 $-t$（$t>0$）。只考虑最近邻跃迁，推导能带色散关系 $E(k_x,k_y)$。
+
+\begin{solution}
+用 $\ket{\mathbf{R}}$ 表示以格点 $\mathbf{R}=n_xa\hat{\mathbf{e}}_x+n_ya\hat{\mathbf{e}}_y$ 为中心的归一化原子轨道。忽略轨道重叠时，
+\[
+\braket{\mathbf{R}}{\mathbf{R}'}=\delta_{\mathbf{R},\mathbf{R}'},\qquad
+\mel{\mathbf{R}}{H}{\mathbf{R}'}=
+\begin{cases}
+\varepsilon_0,&\mathbf{R}'=\mathbf{R},\\
+-t,&\mathbf{R}'-\mathbf{R}\in\{\pm a\hat{\mathbf{e}}_x,\pm a\hat{\mathbf{e}}_y\},\\
+0,&\text{其余}.
+\end{cases}
+\]
+取归一化 Bloch 和
+\[
+\ket{\psi_{\mathbf{k}}}=\frac{1}{\sqrt N}
+\sum_{\mathbf{R}}\ee^{\ii\mathbf{k}\cdot\mathbf{R}}\ket{\mathbf{R}},
+\]
+其中 $N$ 为晶格点数。记四个最近邻位移组成集合
+$\mathcal{N}=\{\pm a\hat{\mathbf{e}}_x,\pm a\hat{\mathbf{e}}_y\}$，则
+\begin{align*}
+H\ket{\psi_{\mathbf{k}}}
+&=\frac{1}{\sqrt N}\sum_{\mathbf{R}}\ee^{\ii\mathbf{k}\cdot\mathbf{R}}
+\left(\varepsilon_0\ket{\mathbf{R}}-t\sum_{\boldsymbol{\delta}\in\mathcal{N}}\ket{\mathbf{R}+\boldsymbol{\delta}}\right)\\
+&=\frac{1}{\sqrt N}\sum_{\mathbf{R}'}\ee^{\ii\mathbf{k}\cdot\mathbf{R}'}
+\left(\varepsilon_0-t\sum_{\boldsymbol{\delta}\in\mathcal{N}}
+\ee^{-\ii\mathbf{k}\cdot\boldsymbol{\delta}}\right)\ket{\mathbf{R}'}.
+\end{align*}
+由于
+\[
+\sum_{\boldsymbol{\delta}\in\mathcal{N}}\ee^{-\ii\mathbf{k}\cdot\boldsymbol{\delta}}
+=\ee^{\ii k_xa}+\ee^{-\ii k_xa}
++\ee^{\ii k_ya}+\ee^{-\ii k_ya}
+=2\cos(k_xa)+2\cos(k_ya),
+\]
+故能带为
+\[
+\boxed{E(k_x,k_y)=\varepsilon_0-2t\bigl[\cos(k_xa)+\cos(k_ya)\bigr].}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑一维单原子链，晶格常数为 $a>0$，每个原子只有一个 $s$ 轨道，在位能为 $\varepsilon_0$，最近邻跃迁矩阵元为 $-t$（$t>0$）。忽略不同原子轨道间的重叠积分，取 $N$ 个原胞并施加周期边界。
+\begin{enumerate}
+\item 利用紧束缚近似求出色散关系 $E(k)$，并确定能带宽度。
+\item 将能带在 $k=0$ 附近展开到 $k^2$ 阶，与自由电子的抛物线色散比较，求出带底的有效质量 $m^*$，并讨论 $t$ 增大时有效质量的变化。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 设第 $n$ 个格点的轨道为 $\ket{n}$，格点位置 $R_n=na$。在仅保留最近邻的近似下，
+\[
+H\ket{n}=\varepsilon_0\ket{n}-t\ket{n+1}-t\ket{n-1}.
+\]
+构造 Bloch 和
+\[
+\ket{\psi_k}=\frac{1}{\sqrt N}\sum_n\ee^{\ii kna}\ket{n}.
+\]
+令上式中 $n+1\mapsto n'$、$n-1\mapsto n'$，得
+\begin{align*}
+H\ket{\psi_k}
+&=\frac{1}{\sqrt N}\sum_n\ee^{\ii kna}
+\left(\varepsilon_0\ket{n}-t\ket{n+1}-t\ket{n-1}\right)\\
+&=\left[\varepsilon_0-t\ee^{\ii ka}-t\ee^{-\ii ka}\right]\ket{\psi_k}.
+\end{align*}
+因此
+\[
+\boxed{E(k)=\varepsilon_0-2t\cos(ka),\qquad
+-\frac{\pi}{a}\le k<\frac{\pi}{a}.}
+\]
+有限周期链只取 $k=2\pi j/(Na)$ 的 $N$ 个不等价波矢。连续色散满足 $-1\le\cos(ka)\le1$ 且 $t>0$，
+\[
+E_{\min}=\varepsilon_0-2t,\qquad E_{\max}=\varepsilon_0+2t,
+\]
+从而
+\[
+\boxed{W=E_{\max}-E_{\min}=4t.}
+\]
+这是连续能带的带宽。对有限链，偶数 $N$ 包含区边界态，谱宽仍为 $4t$；奇数 $N$ 的最大允许 $|k|$ 为 $(N-1)\pi/(Na)$，离散谱宽为 $2t[1+\cos(\pi/N)]$，在 $N\to\infty$ 时趋于 $4t$。
+
+\item 在带底 $k=0$ 附近，利用 $\cos(ka)=1-(ka)^2/2+O((ka)^4)$，得到
+\[
+E(k)=\varepsilon_0-2t+t a^2k^2+O(t(ka)^4)
+=E_{\min}+\frac{\hbar^2k^2}{2m^*}+O(t(ka)^4).
+\]
+比较 $k^2$ 的系数，得
+\[
+\boxed{m^*=\frac{\hbar^2}{2ta^2}.}
+\]
+在 $a$ 固定时，$m^*\propto t^{-1}$；跃迁越强，能带曲率越大，带底有效质量越小。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑一维单原子链，晶格常数为 $a>0$，每个原子有一个 $s$ 轨道，最近邻跃迁矩阵元为 $-t$（$t>0$）。作正交紧束缚近似，共同在位能为 $\varepsilon_0$。取偶数 \(N\) 个原胞并施加周期边界。写出 $k=0$ 和 $k=\pi/a$ 处的 Bloch 和，比较两个波函数中相邻原子轨道的相对相位，并结合成键态与反键态的物理图像，解释为何 $k=0$ 处的能量低于 $k=\pi/a$ 处。
+
+\begin{solution}
+设 $\varphi_n(x)=\varphi_s(x-na)$ 是格点 $n$ 上的实 $s$ 轨道。Bloch 和为
+\[
+\psi_k(x)=\frac{1}{\sqrt N}\sum_n\ee^{\ii kna}\varphi_n(x).
+\]
+在两个指定波矢处，
+\begin{align*}
+\psi_0(x)&=\frac{1}{\sqrt N}\sum_n\varphi_n(x),\\
+\psi_{\pi/a}(x)&=\frac{1}{\sqrt N}\sum_n(-1)^n\varphi_n(x).
+\end{align*}
+前者相邻原子轨道的系数相位差为 $0$，后者相位差为 $\pi$：
+\[
+\frac{c_{n+1}}{c_n}=\ee^{\ii ka}
+=\begin{cases}
++1,&k=0,\\-1,&k=\pi/a.
+\end{cases}
+\]
+由于相邻格点的跃迁矩阵元为 $-t$，每对最近邻之间对能量的贡献为
+\[
+(-t)c_n^*c_{n+1}+(-t)c_{n+1}^*c_n
+=-2t\Re(c_n^*c_{n+1}).
+\]
+相邻轨道同相时，这一贡献为负，对应成键组合；反相时则为正，对应反键组合。对整个周期链，
+\[
+E(k)=\varepsilon_0-2t\cos(ka),
+\]
+所以
+\[
+\boxed{E(0)=\varepsilon_0-2t
+< E(\pi/a)=\varepsilon_0+2t,\qquad
+E(\pi/a)-E(0)=4t.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+说明近自由电子近似与紧束缚近似各自采用的电子波函数、对周期势或轨道间相互作用的假设，以及适用的晶体电子状态。随着原子间距增大，哪一种近似通常更适用？说明原因。
+
+\begin{solution}
+近自由电子近似以自由电子平面波
+$\psi_{\mathbf{k}}^{(0)}\propto\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$
+为零级态，将晶体周期势
+$V(\mathbf{r})=\sum_{\mathbf{G}}V_{\mathbf{G}}\ee^{\ii\mathbf{G}\cdot\mathbf{r}}$
+视为弱微扰。远离简并点时，平面波之间的混合较弱；在布里渊区边界附近，非零布拉格耦合可使近简并平面波开隙。该近似适合电子波函数较为延展、周期势相对于电子动能较弱的情形。
+
+紧束缚近似以各原子附近的局域轨道 $\varphi(\mathbf{r}-\mathbf{R})$ 为基；在含 $N$ 个格点的周期样品中，忽略异位轨道重叠的零级近似并构造归一化 Bloch 和
+\[
+\psi_{\mathbf{k}}(\mathbf{r})
+=\frac{1}{\sqrt N}\sum_{\mathbf{R}}
+\ee^{\ii\mathbf{k}\cdot\mathbf{R}}\varphi(\mathbf{r}-\mathbf{R}).
+\]
+它假设轨道主要局域在各自原子附近，不同格点间的重叠较小；原子间的耦合由跃迁矩阵元描述，最简单时只保留最近邻跃迁。该近似适合局域性较强、能带较窄的电子态。
+
+当原子间距增大时，相邻原子轨道的空间重叠和跃迁积分通常减小，电子逐渐趋于孤立原子的局域态，因而紧束缚近似通常更适用。
+\end{solution}
+\end{question}

@@ -1,131 +1,91 @@
-﻿\heading{实验物理中的统计方法-yzw-模拟题4-期末}
+\heading{实验物理中的统计方法-yzw-模拟题4-期末}
 
 \begin{question}
 设物理量
 \[
 R=\frac{X}{X+Y},
 \]
-其中 $X,Y$ 的标准差分别为 $\sigma_X,\sigma_Y$，协方差为 $c=\cov(X,Y)$。写出小误差近似下 $R$ 的不确定度公式。
+其中 $X,Y$ 同量纲，展开点处 $X+Y\ne0$，且 $\sigma_X,\sigma_Y\ll|X+Y|$。$X,Y$ 的标准差分别为 $\sigma_X,\sigma_Y$，协方差为 $c=\Cov(X,Y)$。写出小误差近似下 $R$ 的不确定度公式。
 \begin{solution}
-由误差传播公式，
+在均值或测量中心值处，$R_X=Y/(X+Y)^2$、$R_Y=-X/(X+Y)^2$。一阶误差传播给出
 \[
-\sigma_R^2\approx
-\left(\frac{\partial R}{\partial X}\right)^2\sigma_X^2+
-\left(\frac{\partial R}{\partial Y}\right)^2\sigma_Y^2+
-2\frac{\partial R}{\partial X}\frac{\partial R}{\partial Y}c.
+\sigma_R\approx\frac{\sqrt{Y^2\sigma_X^2+X^2\sigma_Y^2-2XYc}}{(X+Y)^2}.
 \]
-而
-\[
-\frac{\partial R}{\partial X}=\frac{Y}{(X+Y)^2},
-\qquad
-\frac{\partial R}{\partial Y}=-\frac{X}{(X+Y)^2}.
-\]
-故
-\ansmath{\sigma_R^2\approx \frac{Y^2\sigma_X^2+X^2\sigma_Y^2-2XYc}{(X+Y)^4}}
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X_1,\cdots,X_n$ 独立同分布于 Bernoulli$(p)$。
+设 $n\ge1$，$X_1,\cdots,X_n$ 独立服从成功概率为 $p$ 的伯努利分布，即 $P(X_i=1)=p$、$P(X_i=0)=1-p$，其中 $0\le p\le1$。
 \begin{enumerate}
 \item 求 $p$ 的极大似然估计量；
-\item 求 Fisher 信息；
+\item 求费舍尔信息；
 \item 写出大样本下 $\hat p$ 的近似方差；
 \item 若 $n=100$，观测到成功 $37$ 次，给出 $p$ 的近似 $95\%$ 置信区间。
 \end{enumerate}
 \begin{solution}
-设 $\sum_{i=1}^n X_i=k$，则似然函数为
+\begin{enumerate}
+\item 记 \(k=\sum_iX_i\)。内点得分方程为 $\ell'(p)=k/p-(n-k)/(1-p)=0$，故 $\hat p=k/n$；\(k=0,n\) 时分别取边界0、1。
+\item 对 $0<p<1$，
 \[
-L(p)=p^k(1-p)^{n-k}.
+-\E[\ell''(p)]
+=\frac{\E k}{p^2}
+ +\frac{n-\E k}{(1-p)^2}
+=\frac{n}{p(1-p)}.
 \]
-求导并令零得
-\[
-\hat p=\frac{k}{n}=\bar X.
-\]
-单个样本的 Fisher 信息为
-\[
-I_1(p)=\frac{1}{p(1-p)}.
-\]
-由极大似然估计的渐近正态性，
-\[
-\operatorname{Var}(\hat p)\approx \frac{p(1-p)}{n}.
-\]
-当 $n=100,k=37$ 时，
-\[
-\hat p=0.37,
-\qquad
-\sigma_{\hat p}\approx \sqrt{\frac{0.37\times 0.63}{100}}\approx 0.0483.
-\]
-用正态近似给出 $95\%$ 置信区间：
-\[
-0.37\pm 1.96\times 0.0483
-\approx 0.37\pm 0.0947.
-\]
+故单次信息 \(I_1(p)=1/[p(1-p)]\)，全样本信息 \(I_n(p)=n/[p(1-p)]\)。
+\item 因 \(k\sim\Bin(n,p)\)，\(\Var(\hat p)=p(1-p)/n\) 实际上精确成立；当 $0<p<1$ 且样本足够大时，可用正态分布近似 \(\hat p\)。
+\item \(\hat p=0.37\)，估计标准误为 \(\sqrt{0.37(0.63)/100}=0.04828\)。瓦尔德近似95\%区间为
+\(0.37\pm1.96(0.04828)\approx[0.2754,0.4646]\)。
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-从正态总体中抽取 $n=12$ 个样本，得到
+从正态总体中独立抽取 $n=12$ 个样本，得到
 \[
 \sum_{i=1}^{12}(X_i-\bar X)^2=26.4.
 \]
-假设总体均值未知，求总体方差 $\sigma^2$ 的 $95\%$ 置信区间。已知
+假设总体均值未知，求总体方差 $\sigma^2$ 的 $95\%$ 等尾置信区间。以下记号表示下侧分位数：
 \[
-\chi^2_{0.975}(11)=21.920,
+\chi^2_{11,0.975}=21.920,
 \qquad
-\chi^2_{0.025}(11)=3.816.
+\chi^2_{11,0.025}=3.816.
 \]
 \begin{solution}
-对正态总体，有
+正态样本残差在均值方向的正交补上有 $n-1=11$ 个独立标准正态分量，故
 \[
-\frac{(n-1)S^2}{\sigma^2}=\frac{\sum (X_i-\bar X)^2}{\sigma^2}\sim \chi^2(n-1).
+Q=\frac{\sum_i(X_i-\bar X)^2}{\sigma^2}\sim\chi^2_{11}.
 \]
-故
+反解 $3.816\le26.4/\sigma^2\le21.920$，得到所求区间
 \[
-P\left(\chi^2_{0.025}(11)\le \frac{26.4}{\sigma^2}\le \chi^2_{0.975}(11)\right)=0.95.
-\]
-解得
-\[
-\frac{26.4}{21.920}\le \sigma^2\le \frac{26.4}{3.816}.
-\]
-数值为
-\[
-1.204\lesssim \sigma^2\lesssim 6.918.
+\sigma^2\in\left[\frac{26.4}{21.920},\frac{26.4}{3.816}\right]
+\approx[1.204,6.918].
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-某物理量有两次测量：
+某无量纲物理量有两次无偏测量：
 \[
-A_1=10.2\pm 0.3_{\rm stat}\pm 0.2_{\rm sys},
+A_1=10.2\pm 0.3_{\mathrm{stat}}\pm 0.2_{\mathrm{sys}},
 \qquad
-A_2=9.8\pm 0.4_{\rm stat}\pm 0.2_{\rm sys}.
+A_2=9.8\pm 0.4_{\mathrm{stat}}\pm 0.2_{\mathrm{sys}}.
 \]
-统计误差彼此独立，系统误差完全相关。求合并测量结果。
+统计误差彼此独立，系统误差来自同一外部输入且完全正相关，统计分量与系统分量不相关。求方差最小的线性无偏合并结果。
 \begin{solution}
-由于系统误差完全相关，合并中心值时只按统计误差做加权平均。权重为
+令第一项权重为 $w$，则第二项为 $1-w$。总方差为
 \[
-w_1=\frac{1/0.3^2}{1/0.3^2+1/0.4^2}=\frac{16}{25}=0.64,
-\qquad w_2=0.36.
+V(w)=0.3^2w^2+0.4^2(1-w)^2+0.2^2.
 \]
-故合并中心值为
+由 $V'(w)=0$ 得 $w_1=0.16/0.25=0.64$、$w_2=0.36$。因此
 \[
-\bar A=0.64\times 10.2+0.36\times 9.8=10.056.
+\hat A=0.64(10.2)+0.36(9.8)=10.056,\qquad
+\sigma_{\mathrm{stat}}=\sqrt{0.64^2(0.3)^2+0.36^2(0.4)^2}=0.24.
 \]
-统计不确定度为
+共同系统标准差保持 $0.20$，合并结果为
 \[
-\sigma_{\rm stat}=\left(\frac1{0.3^2}+\frac1{0.4^2}\right)^{-1/2}=0.24.
-\]
-系统不确定度因完全相关而保持不变：
-\[
-\sigma_{\rm sys}=0.2.
-\]
-因此
-\ansmath{\bar A=10.06\pm 0.24_{\rm stat}\pm 0.20_{\rm sys}}
-若合成为单个不确定度，则
-\[
-\sigma_{\rm tot}=\sqrt{0.24^2+0.2^2}\approx 0.312.
+\hat A=10.06\pm0.24_{\mathrm{stat}}\pm0.20_{\mathrm{sys}},\qquad
+\sigma_{\mathrm{tot}}=\sqrt{0.24^2+0.20^2}=0.312410.
 \]
 \end{solution}
 \end{question}
@@ -137,80 +97,39 @@ H_0:p=0.2,
 \qquad
 H_1:p=0.6.
 \]
-现做 $10$ 次独立伯努利试验，记成功次数为 $X$。要求显著性水平不超过 $\alpha=0.05$。试用 Neyman--Pearson 原理给出最强检验的拒绝域，并求该检验在 $H_1$ 下的功效。
+现做 $10$ 次独立伯努利试验，记成功次数为 $X$。要求显著性水平不超过 $\alpha=0.05$。允许临界计数处随机化，试用奈曼—皮尔逊原理给出最强检验的拒绝规则，并求该检验在 $H_1$ 下的功效。
 \begin{solution}
-二项分布关于成功次数 $X$ 具有单调似然比，因此最强检验应取“大成功次数拒绝 $H_0$”。找最小整数 $k$ 使
+似然比 \(L_1(x)/L_0(x)=(0.4/0.8)^{10}(0.6\cdot0.8/(0.2\cdot0.4))^x=2^{-10}6^x\) 随 \(x\) 递增。由
 \[
-P_{p=0.2}(X\ge k)\le 0.05.
+P_{0.2}(X\ge5)=0.0327935,\qquad P_{0.2}(X\ge4)=0.120874,
 \]
-计算得
+水平恰为0.05的最强检验为：\(X\ge5\) 时拒绝，\(X\le3\) 时不拒绝，\(X=4\) 时以概率
 \[
-P_{0.2}(X\ge 4)\approx 0.1209,
-\qquad
-P_{0.2}(X\ge 5)\approx 0.0328.
+r=\frac{0.05-P_{0.2}(X\ge5)}{P_{0.2}(X=4)}=0.195350
 \]
-因此拒绝域应取
-\ansmath{X\ge 5}
-该检验在 $H_1:p=0.6$ 下的功效为
-\[
-P_{0.6}(X\ge 5)=\sum_{x=5}^{10}\binom{10}{x}0.6^x0.4^{10-x}.
-\]
-数值上
-\[
-P_{0.6}(X\ge 5)\approx 0.8338.
-\]
+拒绝。其功效为 \(P_{0.6}(X\ge5)+rP_{0.6}(X=4)=0.855538\)。
 \end{solution}
 \end{question}
 
 \begin{question}
-某模型预言 5 个箱中的期望计数之比为
+5 个箱的计数相互独立且服从泊松分布，某模型预言其均值之比为
 \[
 1:1:2:2:4.
 \]
-总归一化未知。现观测到的计数分别为
+归一化系数 $A\ge0$ 未知。现观测到的计数分别为
 \[
 9,\ 12,\ 18,\ 17,\ 44.
 \]
 试作 $\chi^2$ 拟合优度检验，并判断是否需要拒绝该模型。可取自由度为 4 时 $5\%$ 显著性水平的临界值
 \[
-\chi^2_{0.95}(4)=9.488.
+\chi^2_{4,0.95}=9.488.
 \]
 \begin{solution}
-设期望计数为
+设五箱独立泊松均值为 \((A,A,2A,2A,4A)\)。由 \(\ell(A)=100\ln A-10A+\text{常数}\)，得 \(\hat A=10\)。在此拟合值处，
 \[
-(A,A,2A,2A,4A).
+Q=\frac{(9-10)^2}{10}+\frac{(12-10)^2}{10}+\frac{(18-20)^2}{20}+\frac{(17-20)^2}{20}+\frac{(44-40)^2}{40}=1.55.
 \]
-总计数为
-\[
-9+12+18+17+44=100,
-\]
-故
-\[
-10A=100,
-\qquad A=10.
-\]
-于是期望计数为
-\[
-(10,10,20,20,40).
-\]
-统计量为
-\[
-\chi^2=\frac{(9-10)^2}{10}+\frac{(12-10)^2}{10}+\frac{(18-20)^2}{20}+\frac{(17-20)^2}{20}+\frac{(44-40)^2}{40}.
-\]
-计算得
-\[
-\chi^2=0.1+0.4+0.2+0.45+0.4=1.55.
-\]
-因为拟合了 1 个归一化参数，所以自由度为
-\[
-5-1=4.
-\]
-显然
-\[
-1.55<9.488.
-\]
-故
-\anstext{在 $5\%$ 显著性水平下，不拒绝该模型。}
+拟合一个归一化参数后自由度为4，因 \(1.55<9.488\)，在5\%水平下不拒绝模型。
 \end{solution}
 \end{question}
 
@@ -223,13 +142,17 @@ y=a+bx.
 \[
 (0,0.9),\ (1,2.2),\ (2,2.9),\ (3,4.1),
 \]
-并认为各点 $y$ 的测量标准差都为 $0.2$，彼此独立。用最小二乘法求 $a,b$，并给出 $\chi^2_{\min}$。
+刻度变量均为无量纲量，$x$ 无误差，各点 $y$ 的误差均值为零，已知标准差均为 $0.2$，彼此独立。用最小二乘法求 $a,b$，并给出 $\chi^2_{\min}$。
 \begin{solution}
-由于各点误差相同，普通最小二乘即可。先算均值：
+令 $Q(a,b)=\sum_i(y_i-a-bx_i)^2/0.2^2$。
+由 $\partial_a Q=\partial_b Q=0$ 得
+$4a+b\sum x_i=\sum y_i$、
+$a\sum x_i+b\sum x_i^2=\sum x_i y_i$。
+先算均值：
 \[
-\bar x=\frac{0+1+2+3}{4}=1.5,
+\bar x=1.5,
 \qquad
-\bar y=\frac{0.9+2.2+2.9+4.1}{4}=2.525.
+\bar y=2.525.
 \]
 斜率为
 \[
@@ -240,11 +163,7 @@ y=a+bx.
 \[
 \hat a=\bar y-\hat b\bar x=2.525-1.03\times1.5=0.98.
 \]
-再算
-\[
-\chi^2_{\min}=\sum_{i=1}^4\frac{(y_i-\hat a-\hat b x_i)^2}{0.2^2}.
-\]
-代入得到（残差依次为 $-0.08,\ 0.19,\ -0.14,\ 0.03$，平方和 $0.063$）
+残差为 $(-0.08,0.19,-0.14,0.03)$，平方和为 $0.063$，故
 \[
 \chi^2_{\min}=\frac{0.063}{0.04}=1.575.
 \]
@@ -252,45 +171,109 @@ y=a+bx.
 \end{question}
 
 \begin{question}
-一次稀有信号搜索中观测到 $n=1$ 个事例，已知本底均值为 $b=1$，信号均值记为 $s$。若采用平坦先验
+某稀有信号搜索的计数服从均值为 $s+b$ 的泊松分布。现观测到 $n=1$ 个事例，已知本底均值为 $b=1$，信号均值记为 $s$。若采用平坦先验
 \[
 \pi(s)\propto 1,
 \qquad s\ge 0,
 \]
 求 $s$ 的后验分布，并给出 $90\%$ 的后验上限。
 \begin{solution}
-似然函数为
+似然乘以平坦先验正比于 \(\ee^{-s}(s+1)\mathbf{1}_{s\ge0}\)，而 \(\int_0^\infty\ee^{-s}(s+1)\dd s=2\)，故
 \[
-L(s)\propto \ee^{-(s+b)}(s+b).
+p(s\mid n=1)=\tfrac{1}{2}\ee^{-s}(s+1)\mathbf{1}_{s\ge0}.
 \]
-代入 $b=1$ 并乘以平坦先验后，得
-\[
-p(s\mid n=1)\propto \ee^{-s}(s+1),
-\qquad s\ge 0.
-\]
-归一化常数为
-\[
-\int_0^{\infty} \ee^{-s}(s+1)\dd{s}=2.
-\]
-故后验密度为
-\ansmath{p(s\mid n=1)=\frac12 \ee^{-s}(s+1),
-\qquad s\ge 0}
-设 $s_{90}$ 满足
-\[
-\int_0^{s_{90}}\frac12 \ee^{-s}(s+1)\dd{s}=0.9.
-\]
-即
-\[
-1-\frac12 \ee^{-s_{90}}(s_{90}+2)=0.9.
-\]
-因此需解
-\[
-\ee^{-s_{90}}(s_{90}+2)=0.2.
-\]
-数值上
-\[
-s_{90}\approx 3.27.
-\]
+分部积分得到尾概率 $P(s>u\mid n=1)=\tfrac{1}{2}\ee^{-u}(u+2)$（$u\ge0$）。它由 $1$ 严格递减至 $0$，所以90\%上限是下式的唯一非负解：\(\tfrac{1}{2}\ee^{-s_{90}}(s_{90}+2)=0.1\)，数值解为 \(s_{90}=3.27181\)。
 \end{solution}
 \end{question}
 
+\begin{question}
+同一物理量的 $n\ge2$ 次观测组成正态向量 $Y\in\mathbb{R}^n$，其均值为 $\mu\mathbf{1}$，$\mathbf{1}=(1,\ldots,1)^{\mathsf T}$，已知协方差
+\[
+ \Sigma_{ij}=\sigma^2\rho^{|i-j|},\qquad \sigma>0,\quad-1<\rho<1,
+ \quad i,j=1,\ldots,n.
+\]
+这里 $\mu,\sigma,Y_i$ 同量纲，$\rho$ 无量纲。
+\begin{enumerate}
+\item 求 $\Sigma^{-1}$，并用矩阵乘法验证所得结果。
+\item 求 $\mu$ 的最大似然估计，给出首尾及内部观测的显式权重，并求其方差。
+\item 构造均值的精确 $95\%$ 置信区间，并推导最小残差二次型的分布。
+\item 固定 $n$，讨论 $\rho\to1$ 与 $\rho\to-1$ 的极限；说明把所有样本当作独立时遗漏了什么。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $J$ 为 $n$ 阶对称三对角矩阵，其首尾对角元为 $1$，内部对角元为 $1+\rho^2$，相邻副对角元为 $-\rho$，其余为零。对内部列，乘积中的三项为
+\[
+ -\rho\rho^{|i-j+1|}+(1+\rho^2)\rho^{|i-j|}
+ -\rho\rho^{|i-j-1|}=(1-\rho^2)\delta_{ij}.
+\]
+首尾两列由两项相消得到同一结果，故
+$\Sigma^{-1}=J/[\sigma^2(1-\rho^2)]$。$n=2$ 时只有首尾对角元，没有内部项。
+\item 最小化 $(Y-\mu\mathbf{1})^{\mathsf T}\Sigma^{-1}(Y-\mu\mathbf{1})$，得
+$\hat\mu=\mathbf{1}^{\mathsf T}\Sigma^{-1}Y/(\mathbf{1}^{\mathsf T}\Sigma^{-1}\mathbf{1})$。
+记 $d=n(1-\rho)+2\rho>0$，矩阵行和给出
+\[
+ w_1=w_n=\frac{1}{d},\qquad
+ w_i=\frac{1-\rho}{d}\quad(2\le i\le n-1),\qquad
+ \Var(\hat\mu)=\frac{\sigma^2(1+\rho)}{d}.
+\]
+权重之和为一，故估计无偏。
+\item 线性组合仍为正态，因协方差已知，区间为
+$\hat\mu\pm z_{0.975}\sigma\sqrt{(1+\rho)/d}$，其中 $z_{0.975}=1.959964$。
+令 $I_n$ 为 $n$ 阶单位矩阵。取 $\Sigma=LL^{\mathsf T}$ 的可逆下三角分解（乔列斯基分解），则
+$Z=L^{-1}(Y-\mu\mathbf{1})\sim \N(0,I_n)$。
+拟合均值是在方向 $v=L^{-1}\mathbf{1}$ 上的正交投影，所以
+\[
+ Q_{\min}=Z^{\mathsf T}\left(I_n-\frac{vv^{\mathsf T}}{v^{\mathsf T}v}\right)Z\sim\chi^2_{n-1}.
+\]
+括号中为秩 $n-1$ 的对称投影矩阵，可由正交变换化成 $n-1$ 个 $1$ 和一个 $0$，由此得到平方和分布。
+\item 当 $\rho\to1$ 时，$d\to2$、方差趋于 $\sigma^2$；重复观测趋于同一个共同误差，不能按 $1/n$ 降低方差。
+当 $\rho\to-1$ 时，方差趋于零；极限噪声方向交替变号，与常数均值方向不同，可通过线性组合消除。两端的协方差都退化，以上表达式在端点按极限理解。忽略相关性会将估计方差误写为 $\sigma^2/n$；按独立模型计算的残差二次型一般也不再服从 $\chi^2_{n-1}$ 分布。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $X_1,\ldots,X_n$ 独立服从 $\Pois(\lambda)$，$n\ge1$、$\lambda\ge0$，记 $S=\sum_iX_i$。待估参数是零计数概率 $p_0=\ee^{-\lambda}$。
+\begin{enumerate}
+\item 对代入估计 $A=\ee^{-S/n}$ 求精确均值、偏差方向和方差。
+\item 构造 $B=(1-1/n)^S$，证明它无偏并求精确方差；$n=1$ 时按 $0^0=1$ 解释。
+\item 从 $\mathbf{1}\{X_1=0\}$ 的条件期望出发证明 $B$ 在所有对任意 $\lambda$ 均无偏且方差有限的估计量中具有最小方差。
+\item 比较两估计量的大样本首阶方差，说明无偏最优与所有估计量的均方误差最优有何区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $S\sim\Pois(n\lambda)$，其概率生成函数由指数级数得
+$\E[t^S]=\exp[n\lambda(t-1)]$。因此
+\[
+ \E A=\exp[n\lambda(\ee^{-1/n}-1)],
+\]
+\[
+ \Var A=
+ \exp[n\lambda(\ee^{-2/n}-1)]
+ -\exp[2n\lambda(\ee^{-1/n}-1)].
+\]
+因 $\ee^{-1/n}>1-1/n$，$\lambda>0$ 时 $A$ 向上偏；$\lambda=0$ 时它恒为一。
+\item 代入 $t=1-1/n$，得 $\E B=\ee^{-\lambda}$，且
+\[
+ \Var B=
+ \exp(-2\lambda+\lambda/n)-\exp(-2\lambda).
+\]
+当 $n=1$ 时 $B=\mathbf{1}\{X_1=0\}$，方差为 $p_0(1-p_0)$，与该式一致。
+\item 条件于 $S=s$，独立泊松概率之比给出
+$(X_1,\ldots,X_n)\mid S=s\sim\operatorname{Multinomial}(s;1/n,\ldots,1/n)$，不依赖 $\lambda$。故
+\[
+ \E[\mathbf{1}\{X_1=0\}\mid S]=(1-1/n)^S=B.
+\]
+对任意无偏估计 $T$，$g(S)=\E[T\mid S]$ 也是不含未知参数的无偏估计，并有
+$\Var T=\Var g(S)+\E[\Var(T\mid S)]$。
+还需证明 $g$ 必等于 $B$：由所有 $\lambda>0$ 下的无偏性，
+\[
+ \sum_{s=0}^\infty[g(s)-(1-1/n)^s]\frac{(n\lambda)^s}{s!}=0.
+\]
+有限期望保证该幂级数在每个正实点绝对收敛，因而它在原点的所有系数为零。于是 $g(s)=(1-1/n)^s$，所以 $\Var T\ge\Var B$。
+\item 展开指数，固定 $\lambda$ 下两者均有首阶方差
+$\lambda\ee^{-2\lambda}/n$；$A$ 的偏差首项为 $\lambda\ee^{-\lambda}/(2n)$。
+第 (c) 问仅保证无偏估计类内的最小方差；有偏估计的均方误差还包含偏差平方，其最优性需另行比较。
+\end{enumerate}
+\end{solution}
+\end{question}

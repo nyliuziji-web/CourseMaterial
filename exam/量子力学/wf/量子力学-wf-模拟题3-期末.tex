@@ -1,0 +1,211 @@
+\heading{量子力学-wf-模拟题3-期末}
+
+\begin{question}
+含 $N\ge2$ 个格点的开边界自旋 $1/2$ 链满足
+\[
+ H=-\frac{J}{2}\sum_{j=1}^{N-1}(\sigma_{jx}\sigma_{j+1,x}+\sigma_{jy}\sigma_{j+1,y})
+ -h\sum_{j=1}^N\sigma_{jz},\quad J>0,
+\]
+$J,h$ 为能量，$\boldsymbol{\sigma}_j$ 为第 $j$ 个自旋的 Pauli 矩阵。
+定义 $\sigma_j^+=(\sigma_{jx}+\ii\sigma_{jy})/2$ 及
+$c_j=(\prod_{r<j}\sigma_{rz})\sigma_j^+$，以全向上态为费米真空。
+\begin{enumerate}
+\item 证明 $c_j$ 的正则反对易关系，逐项把 $H$ 变成数守恒的费米哈密顿量。
+\item 对有限开链对角化，给出全部单粒子轨道、能量和多体基态填充规则，包含零能轨道。
+\item 求 $N\to\infty$ 的每格点平均 $\sigma_z$，以及有隙与无隙的参数区间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 同格点用 $\sigma^+\sigma^-+\sigma^-\sigma^+=I_2$，得到 $\{c_j,c_j^\dagger\}=1$。
+不同格点 $i<j$ 时，$c_j$ 的字符串包含 $\sigma_{iz}$，其与 $\sigma_i^\pm$ 反对易，交换两个费米算符恰产生一个负号；其余格点算符对易。因此 $\{c_i,c_j^\dagger\}=\delta_{ij}$、$\{c_i,c_j\}=0$。
+$n_j=c_j^\dagger c_j=(1-\sigma_{jz})/2$，最近邻字符串相消给
+$c_j^\dagger c_{j+1}=\sigma_j^-\sigma_{j+1}^+$。所以
+\[
+ H=-hN+2h\sum_jn_j-J\sum_{j=1}^{N-1}(c_j^\dagger c_{j+1}+c_{j+1}^\dagger c_j).
+\]
+\item 开链差分方程的端点为 $u(0)=u(N+1)=0$，归一轨道
+$u_r(j)=\sqrt{2/(N+1)}\sin[\pi rj/(N+1)]$，$r=1,\ldots,N$。
+定义 $d_r=\sum_ju_r(j)c_j$，正交性保反对易关系，
+\[
+ H=-hN+\sum_{r=1}^N\epsilon_r d_r^\dagger d_r,
+ \qquad\epsilon_r=2h-2J\cos\frac{\pi r}{N+1}.
+\]
+基态填满全部负能轨道、空出正能轨道；若有零能轨道，其占据与否等能，每个独立零模增加二倍简并。
+\item 当 $|h|<J$，负能占据比例为 $n_f=\arccos(h/J)/\pi$，故
+\[
+ \langle\sigma_z\rangle=
+ \begin{cases}-1,&h\le-J,\\(2/\pi)\arcsin(h/J),&|h|<J,\\1,&h\ge J.\end{cases}
+\]
+$|h|>J$ 时添加或移除最低费米激发的能隙为 $2(|h|-J)$；$|h|<J$ 时费米点附近轨道间距随 $1/N$ 消失，无隙。
+$h=\pm J$ 时带边接触零，仍为无隙临界点，色散在带边为二次而非一般费米点的线性形式。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{question}
+$N\ge2$ 个质量 $m>0$ 的无自旋硬核玻色子在周长 $L>0$ 的环上运动。各坐标分别周期，接触处波函数为零，非接触区域内为自由动能。定义
+$A(\mathbf{x})=\prod_{i<j}\sgn\sin[\pi(x_i-x_j)/L]$。
+\begin{enumerate}
+\item 用 $\Psi_{\mathrm{B}}=A\Psi_{\mathrm{F}}$ 建立与自由费米态的对应，推导费米边界条件对 $N$ 奇偶的依赖。
+\item 求玻色基态能量及归一化波函数表示，允许以明确轨道组成的 Slater 行列式书写。
+\item 求基态的归一化二体密度关联 $g_2(x)$ 和静态结构因子 $S(q_l)$，$q_l=2\pi l/L$、非零整数 $l$；说明这两种密度观测为何可由费米态计算。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 交换两个坐标时 $A$ 变号，乘反对称费米态后得到对称玻色态。
+在任一无接触排序区 $A$ 为常数，所以动能方程不变；接触处费米态为零，正好满足硬核条件，且 $|A|=1$ 保持范数。
+单独平移一个坐标 $L$，它涉及的 $N-1$ 个正弦各变号，故
+$\Psi_{\mathrm{F}}(\ldots,x_i+L,\ldots)=(-1)^{N-1}\Psi_{\mathrm{F}}(\ldots,x_i,\ldots)$。
+奇数 $N$ 取周期费米态，偶数 $N$ 取反周期费米态。
+\item 填入以零为中心的 $N$ 个轨道
+\[
+ \varphi_j(x)=L^{-1/2}\ee^{\ii k_jx},\qquad
+ k_j=\frac{2\pi}{L}\left(j-\frac{N-1}{2}\right),\quad j=0,\ldots,N-1.
+\]
+取 $\Psi_{\mathrm{B}}=A\det[\varphi_j(x_i)]/\sqrt{N!}$，其整体相位可选为实非负的基态形式。
+由等差数列平方和
+$\sum_{j=0}^{N-1}[j-(N-1)/2]^2=N(N^2-1)/12$，
+\[
+ E_0=\frac{\pi^2\hbar^2}{6mL^2}N(N^2-1).
+\]
+\item 因模平方不变，所有只依赖位置密度的观测一致。
+Slater 行列式展开并积分 $N-2$ 个坐标，得到
+$\rho_2(0,x)=\rho^2-|C(x)|^2$，$\rho=N/L$、
+$C(x)=L^{-1}\sum_j\ee^{\ii k_jx}=\sin(N\pi x/L)/[L\sin(\pi x/L)]$。
+所以
+\[
+ g_2(x)=1-\left[\frac{\sin(N\pi x/L)}{N\sin(\pi x/L)}\right]^2.
+\]
+对非零 $q_l$，定义 $S(q_l)=1+\rho\int_0^L\ee^{-\ii q_lx}[g_2(x)-1]\dd x$。
+$|C|^2$ 中波数差为 $q_l$ 的有序轨道对数为 $N-|l|$（$|l|<N$），否则为零，故
+$S(q_l)=\min(|l|,N)/N$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维谐振陷阱以恒定角速度 $\Omega\ge0$ 绕 $z$ 轴旋转，沿随陷阱旋转的两轴，频率为 $0<\omega_x<\omega_y$，粒子质量 $m>0$。实验室势能为
+$m[\omega_x^2x'(t)^2+\omega_y^2y'(t)^2]/2$，$(x',y')$ 是实验室坐标绕 $z$ 轴被动旋转 $\Omega t$ 后的分量。
+\begin{enumerate}
+\item 推导旋转表象中的时间不变哈密顿量，并用平方配方判定其下有界条件。
+\item 由经典线性运动方程求两个正常模频率，区分线性动力学稳定与哈密顿量下有界的条件。
+\item 在下有界区间，用一般复高斯求归一化基态及能量，说明为什么不能把高转速稳定区直接解释为有量子基态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 旋转态的时间导数产生 $-\Omega L_z$，因此
+\[
+ H_R=\frac{p_x^2+p_y^2}{2m}+\frac{m}{2}(\omega_x^2x^2+\omega_y^2y^2)-\Omega(xp_y-yp_x)
+ =\frac{(\mathbf{p}-m\Omega\mathbf{e}_z\times\mathbf{r})^2}{2m}
+ +\frac{m}{2}[(\omega_x^2-\Omega^2)x^2+(\omega_y^2-\Omega^2)y^2].
+\]
+$H_R$ 在 $0\le\Omega\le\omega_x$ 下有界；其中 $\Omega<\omega_x$ 严格束缚，在等号处出现自由零频方向，无归一化基态。若 $\Omega>\omega_x$，取沿负系数方向的相空间大位移使平方项中心抵消，能量可任意负。
+\item Hamilton 方程消去动量后为
+$\ddot x-2\Omega\dot y+ (\omega_x^2-\Omega^2)x=0$、
+$\ddot y+2\Omega\dot x+(\omega_y^2-\Omega^2)y=0$。
+代入 $\ee^{\ii\nu t}$ 并令行列式为零，得到
+\[
+ \nu_\pm^2=\frac{\omega_x^2+\omega_y^2+2\Omega^2
+ \pm\sqrt{(\omega_x^2-\omega_y^2)^2+8\Omega^2(\omega_x^2+\omega_y^2)}}{2}.
+\]
+两根乘积为 $(\omega_x^2-\Omega^2)(\omega_y^2-\Omega^2)$。
+因此 $0\le\Omega<\omega_x$ 与 $\Omega>\omega_y$ 均有实非零正常频率，线性运动稳定；$\omega_x<\Omega<\omega_y$ 时一个频率平方为负。两个临界转速含零频模，一般有随时间线性增长的解。
+\item 令
+$\psi=N\exp[-m(a x^2+b y^2+2\ii cxy)/(2\hbar)]$，$a,b>0$、$c$ 实数，三者均为频率。
+代入方程，二次项要求
+$a^2=\omega_x^2+c^2+2\Omega c$、$b^2=\omega_y^2+c^2-2\Omega c$、$c(a+b)=\Omega(a-b)$。
+在 $\Omega<\omega_x$，令
+\[
+ s=\nu_++\nu_-,\quad d=\frac{(\omega_x^2-\omega_y^2)s}{s^2-4\Omega^2},\quad
+ a=(s+d)/2,\quad b=(s-d)/2,\quad c=\Omega d/s.
+\]
+这些量满足上式且 $a,b>0$，归一化为 $N=(m/\hbar)^{1/2}(ab)^{1/4}/\sqrt\pi$，常数项给
+$E_0=\hbar(a+b)/2=\hbar(\nu_++\nu_-)/2$。
+高速区虽有稳定经典轨道，但二次型有负能方向；不存在最低能态，不能沿用两个正频率零点能之和的基态解释。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四个正交态为低能端点 $\ket{L},\ket{R}$ 与高能中间态 $\ket{u},\ket{d}$，哈密顿矩阵为
+\[
+ H=\begin{pmatrix}
+ 0&0&g&g\\0&0&g&g\ee^{\ii\phi}\\
+ g&g&\Delta&0\\g&g\ee^{-\ii\phi}&0&\Delta
+ \end{pmatrix},\qquad\Delta>0,\quad g>0,
+\]
+$g,\Delta$ 为能量，$\phi$ 为实相位。初态为 $\ket{L}$。
+\begin{enumerate}
+\item 消去中间态，推导端点的精确能量依赖方程，并求全部四个能级。
+\item 当 $g\ll\Delta$，求端点二阶有效哈密顿量和近似转移概率，保留两条路径的相位。
+\item 分别讨论 $\phi=\pi$ 与 $\phi=0$：前者证明端点间转移在任意时间严格为零，后者求首次近似完全转移时间及中间态泄漏的上界。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写 $H=\left(\begin{smallmatrix}0&B\\B^\dagger&\Delta I_2\end{smallmatrix}\right)$，
+$B=g\left(\begin{smallmatrix}1&1\\1&\ee^{\ii\phi}\end{smallmatrix}\right)$。
+对端点分量 $v$ 和中间分量 $w$，$Ev=Bw$、$(E-\Delta)w=B^\dagger v$，从而
+$E(E-\Delta)v=BB^\dagger v$。
+\[
+ BB^\dagger=g^2\begin{pmatrix}2&1+\ee^{-\ii\phi}\\1+\ee^{\ii\phi}&2\end{pmatrix},\quad
+ \eta_\pm=2g^2[1\pm|\cos(\phi/2)|].
+\]
+四个能量为 $(\Delta\pm\sqrt{\Delta^2+4\eta_+})/2$ 及把 $\eta_+$ 换为 $\eta_-$ 的两根，零奇异值时也由连续极限得到正确的暗态与中间态。
+\item 低能 $E=O(g^2/\Delta)$，以 $E-\Delta\simeq-\Delta$ 消去中间态，得
+$H_{\mathrm{eff}}=-BB^\dagger/\Delta$。
+去掉共同对角位移 $-2g^2/\Delta$ 后，两端耦合模为
+$2g^2|\cos(\phi/2)|/\Delta$，所以
+\[
+ P_{L\to R}(t)\simeq
+ \sin^2\left[\frac{2g^2|\cos(\phi/2)|}{\hbar\Delta}t\right].
+\]
+近似要求 $g/\Delta\ll1$，并在所需时间上控制高阶能移累积；对于 $t=O(\hbar\Delta/g^2)$，相位误差为 $O(g^2/\Delta^2)$。
+\item $\phi=\pi$ 时，$L$ 只耦合 $(u+d)/\sqrt2$，$R$ 只耦合 $(u-d)/\sqrt2$，两个二维子空间严格不相通，所以任意时间转移概率为零。
+$\phi=0$ 时端点暗态 $(L-R)/\sqrt2$ 不动，亮态 $(L+R)/\sqrt2$ 以 $2g$ 耦合中间亮态。
+相对低能位移约为 $-4g^2/\Delta$，首次近完全转移在
+$t_*\simeq\pi\hbar\Delta/(4g^2)$。
+初态的亮态权重为 $1/2$，精确二态振荡给中间态概率上界
+$8g^2/(\Delta^2+16g^2)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{25\baselineskip}\fi
+\begin{question}
+质量 $m>0$、角频率 $\omega>0$ 的谐振子初处任意温度的平衡态，受到实外力脉冲 $F(t)$，其支撑在有限时间区间，哈密顿量 $H=H_0-F(t)x$。取 Fourier 约定
+$\widetilde F(\nu)=\int_{-\infty}^\infty F(t)\ee^{\ii\nu t}\dd t$。
+\begin{enumerate}
+\item 从相互作用表象的一阶展开推导迟滞响应核，并利用振子对易子说明该结果对平均位置事实上是精确的。
+\item 求响应函数的频率表达及虚部，写明收敛处方并核对因果性。
+\item 求脉冲结束后的平均激发能，证明它非负且与初始温度无关，给出完全不留下激发的条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $V_I(t)=-F(t)x_I(t)$，演化算符展开给
+$\delta\langle x(t)\rangle=(\ii/\hbar)\int_{-\infty}^tF(s)\langle[x(t),x(s)]\rangle\dd s$。
+定义阶跃函数 $\Theta(t)=1$（$t>0$）、$0$（$t<0$），原点取值不影响响应积分。由 $x(t)=x(0)\cos\omega t+p(0)\sin\omega t/(m\omega)$，
+$[x(t),x(s)]=-\ii\hbar\sin[\omega(t-s)]/(m\omega)$，所以
+\[
+ \chi_R(t)=\Theta(t)\frac{\sin\omega t}{m\omega},\qquad
+ \langle x(t)\rangle=\int\chi_R(t-s)F(s)\dd s.
+\]
+对易子为常数算符，后续嵌套对易子为零，故平均响应无高阶修正。
+\item 先加入 $\ee^{-\epsilon t}$、$\epsilon>0$ 再积分，最后取 $\epsilon\to0^+$，得到
+\[
+ \chi_R(\nu)=\frac{1}{m[\omega^2-(\nu+\ii0)^2]},\qquad
+ \Im\chi_R(\nu)=\frac{\pi}{2m\omega}[\delta(\nu-\omega)-\delta(\nu+\omega)].
+\]
+两个频率极点都从实轴下方逼近，与逆变换在 $t<0$ 闭合上半平面得零相容；正频吸收峰权重为正。
+\item 脉冲结束后，平均位移和动量组成一个经典振子轨道，初始热涨落的协方差保持不变。
+令 $A_c=\int F(s)\cos\omega s\dd s$、$A_s=\int F(s)\sin\omega s\dd s$，则
+$m^2\omega^2\langle x\rangle^2+\langle p\rangle^2=A_c^2+A_s^2$。
+故增加的能量为
+\[
+ \Delta E=\frac{A_c^2+A_s^2}{2m}=\frac{|\widetilde F(\omega)|^2}{2m}\ge0.
+\]
+它只由平移中心的轨道决定，与初始温度无关。
+精确无残余激发当且仅当 $\widetilde F(\omega)=0$，即余弦、正弦两个积分都为零。
+\end{enumerate}
+\end{solution}
+\end{question}

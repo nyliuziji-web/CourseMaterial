@@ -1,0 +1,271 @@
+\heading{电动力学-lxj-模拟题3-期中}
+
+\begin{question}
+$\hat{\mathbf{z}}$ 从下半空间指向上半空间。
+真空 $z=0$ 面上分布自由面电荷 $\sigma(x,y,t)$ 与切向面电流 $\mathbf{K}(x,y,t)$，
+两侧场有有限单侧极限，无磁面电荷或磁面电流，也无法向体电流流入或流出该面。
+\begin{enumerate}
+\item 从积分麦克斯韦方程求四种连接条件。
+\item 考虑 $\sigma=\sigma_0\cos(kx-\omega t)$，其中 $k>0$、$\omega>0$、$\sigma_0$ 为实常数，以表面连续性方程决定一个沿 $x$ 的
+满足条件的 $K_x$，不叠加任何与 $x$ 无关的电流分量。
+\item 取上一问的行波面源，且 $\omega\ne ck$。无外来场，
+当 $\omega<ck$ 时要求两侧场在 $|z|\to\infty$ 衰减，
+当 $\omega>ck$ 时要求向两侧出射。解出两侧完整场，并求各侧的法向周期平均辐射能流。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\mathbf{n}=\hat{\mathbf{z}}$ 由下侧指向上侧。跨界面的薄药盒在高度趋零时只有两个底面保留通量，高斯定律给出
+\[
+ \boxed{\mathbf{n}\cdot(\mathbf{E}_+-\mathbf{E}_-)=\frac{\sigma}{\epsilon_0},\qquad
+ \mathbf{n}\cdot(\mathbf{B}_+-\mathbf{B}_-)=0}.
+\]
+跨界面的窄矩形环路在宽度趋零时，有限场的磁通变化和位移电流通量均趋零，而穿过环路的面电流不消失。由法拉第和 Ampere--麦克斯韦定律，
+\[
+ \boxed{\mathbf{n}\times(\mathbf{E}_+-\mathbf{E}_-)=0,\qquad
+ \mathbf{n}\times(\mathbf{B}_+-\mathbf{B}_-)=\mu_0\mathbf{K}}.
+\]
+例如对任意界面切向单位矢量 $\hat{\mathbf{t}}$，安培环路给出
+$(\mathbf{B}_+-\mathbf{B}_-)\cdot\hat{\mathbf{t}}
+=\mu_0\mathbf{K}\cdot(\mathbf{n}\times\hat{\mathbf{t}})$，故其矢量形式的符号如上。
+
+\item 无法向电流流入或流出表面时，表面电荷守恒为
+\[
+ \partial_t\sigma+\nabla_\parallel\cdot\mathbf{K}=0.
+\]
+取 $K_y=0$，于是
+\[
+ \partial_xK_x=-\omega\sigma_0\sin(kx-\omega t),\qquad
+ K_x=\frac{\omega}{k}\sigma_0\cos(kx-\omega t)+C(t).
+\]
+按题意去掉与 $x$ 无关的流，
+\[
+ \boxed{K_x=\frac{\omega}{k}\sigma_0\cos(kx-\omega t)}.
+\]
+
+\item 采用复时间因子 $\ee^{-\ii\omega t}$，面源振幅为
+$\sigma_0\ee^{\ii kx}$ 与 $K_0\ee^{\ii kx}\hat{\mathbf{x}}$，
+其中 $K_0=\omega\sigma_0/k$。定义
+\[
+ \kappa=\begin{cases}
+ \sqrt{k^2-\omega^2/c^2},&\omega<ck,\\
+ -\ii\sqrt{\omega^2/c^2-k^2},&\omega>ck.
+ \end{cases}
+\]
+洛伦茨规范势的约化方程为
+$(\partial_z^2-\kappa^2)\Phi=-\sigma_0\delta(z)\ee^{\ii kx}/\epsilon_0$，
+对 $A_x$ 将右端换为 $-\mu_0K_0\delta(z)\ee^{\ii kx}$；
+$\delta(z)$ 是一维单位积分狄拉克分布。
+连续性与导数跃变 $[\partial_z\Phi]=-\sigma_0\ee^{\ii kx}/\epsilon_0$ 给出
+\[
+ \Phi=\frac{\sigma_0}{2\epsilon_0\kappa}
+       \ee^{\ii kx-\kappa|z|},\qquad
+ A_x=\frac{\mu_0K_0}{2\kappa}\ee^{\ii kx-\kappa|z|},\quad A_y=A_z=0.
+\]
+由 $kK_0=\omega\sigma_0$，$\ii kA_x-\ii\omega\Phi/c^2=0$。
+取梯度、旋度后，去掉公共因子 $\ee^{\ii(kx-\omega t)-\kappa|z|}$，场振幅为
+\[
+ E_x=-\frac{\ii\sigma_0\kappa}{2\epsilon_0k},\qquad
+ E_z=\sgn(z)\frac{\sigma_0}{2\epsilon_0},\qquad
+ B_y=-\sgn(z)\frac{\mu_0K_0}{2},
+\]
+其余分量为零。两侧 $\Delta E_z=\sigma_0/\epsilon_0$、
+$\Delta B_y=-\mu_0K_0$ 正好重现边界条件。
+在衰减支，$E_x$ 与 $B_y$ 相差 $\pi/2$，故
+$\langle S_z\rangle=\Re(E_xB_y^*)/(2\mu_0)=0$。
+在传播支，记 $q_z=\sqrt{\omega^2/c^2-k^2}>0$，
+\[
+ \langle S_z\rangle
+ =\sgn(z)\frac{\sigma_0^2\omega q_z}{8\epsilon_0 k^2}.
+\]
+能量确实向上、下两侧流出，来源是维持行波面源的外部装置。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\sigma_H$ 为面霍尔电导，单位为西门子；$\mathbf{H}=\mathbf{B}/\mu_0$。
+真空 $z=0$ 放置无厚度的各向同性二维霍尔层。假定在给定频率上没有纵向耗散，
+表面电流与切向电场满足
+\[
+\begin{pmatrix}K_x\\K_y\end{pmatrix}
+=\begin{pmatrix}0&\sigma_H\\-\sigma_H&0\end{pmatrix}
+\begin{pmatrix}E_x\\E_y\end{pmatrix},\qquad \sigma_H\in\mathbb{R}.
+\]
+一束角频率为 $\omega>0$ 的线偏振真空平面波从 $z<0$ 沿 $+z$ 法向入射，
+$\mathbf{E}_i=E_0\hat{\mathbf{x}}$，$E_0>0$；这里的场和电流均指复振幅。两边真空阻抗均为 $Z_0=\sqrt{\mu_0/\epsilon_0}$。
+\begin{enumerate}
+\item 用圆偏振基 $\mathbf{e}_\pm=(\hat{\mathbf{x}}\pm\ii\hat{\mathbf{y}})/\sqrt2$ 对表面电导张量对角化，
+求两种圆偏振的透射振幅 $t_\pm$；
+\item 从复振幅求透射线偏振方向的法拉第旋转角，给出透射能流比 $T$；
+\item 计算反射率 $R$，验证 $R+T=1$，解释纯霍尔响应为何没有焦耳吸收。
+\end{enumerate}
+\begin{solution}
+取时间因子 $\ee^{-\ii\omega t}$，旋转角以从 $+x$ 朝 $+y$ 为正，记 $g=Z_0\sigma_H$。
+\begin{enumerate}
+\item 电导矩阵作用在 $\mathbf{e}_\pm$ 上给出
+\[
+ \boldsymbol{\sigma}\mathbf{e}_\pm=\pm\ii\sigma_H\mathbf{e}_\pm,
+ \qquad \sigma_\pm=\pm\ii\sigma_H.
+\]
+对任一圆偏振分量，电场连续性为 $1+r_\pm=t_\pm$。用
+$\mathbf{H}_i=\hat{\mathbf{z}}\times\mathbf{E}_i/Z_0$、
+$\mathbf{H}_r=-\hat{\mathbf{z}}\times\mathbf{E}_r/Z_0$，磁场跳变条件成为
+\[
+ -\frac{2r_\pm}{Z_0}=\sigma_\pm t_\pm.
+\]
+解得
+\[
+ \boxed{t_\pm=\frac{2}{2\pm\ii g},\qquad
+ r_\pm=\frac{\mp\ii g}{2\pm\ii g}}.
+\]
+
+\item 入射 $x$ 偏振在两圆偏振上的振幅相等，故
+\[
+ \frac{\mathbf{E}_t}{E_0}
+ =\frac{t_++t_-}{2}\hat{\mathbf{x}}
+ +\frac{\ii(t_+-t_-)}{2}\hat{\mathbf{y}}
+ =\frac{4}{4+g^2}\hat{\mathbf{x}}+\frac{2g}{4+g^2}\hat{\mathbf{y}}.
+\]
+两分量同相，透射波仍为线偏振，其方向和能流比为
+\[
+ \boxed{\theta_{\mathrm{F}}=\arctan\frac{g}{2}\pmod\pi,\qquad
+ T=\frac{|\mathbf{E}_t|^2}{E_0^2}=\frac{4}{4+g^2}=\cos^2\theta_{\mathrm{F}}}.
+\]
+
+\item 反射两圆偏振的模方相等，因而
+\[
+ \boxed{R=\frac{g^2}{4+g^2},\qquad R+T=1}.
+\]
+实霍尔电导矩阵反对称，故瞬时功率为
+\[
+ \mathbf{K}(t)\cdot\mathbf{E}(t)
+ =\sigma_H[E_y(t)E_x(t)-E_x(t)E_y(t)]=0.
+\]
+故无焦耳吸收。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$E_0,B_0$ 为实场常数，$t,x,y,z$ 是实验室直角坐标。
+实验室系有均匀恒定场 $\mathbf{E}=E_0\hat{\mathbf{z}},\mathbf{B}=B_0\hat{\mathbf{z}}$。另一个惯性系相对实验室以速度 $v\hat{\mathbf{x}}$ 运动，$|v|<c$。
+\begin{enumerate}
+\item 写出新系 $\mathbf{E}',\mathbf{B}'$。
+\item 直接验证 $\mathbf{E}\cdot\mathbf{B}$ 与 $E^2-c^2B^2$ 是不变量。
+\item 计算新系能量密度 $u'$ 与能流 $\mathbf{S}'$，并用应力能张量的变换复核。
+\end{enumerate}
+\begin{solution}
+令 $\beta=v/c$、$\gamma=(1-\beta^2)^{-1/2}$。
+\begin{enumerate}
+\item 两场均垂直于推进方向，用
+$\mathbf{E}'_\perp=\gamma(\mathbf{E}+\mathbf{v}\times\mathbf{B})$、
+$\mathbf{B}'_\perp=\gamma(\mathbf{B}-\mathbf{v}\times\mathbf{E}/c^2)$ 及
+$\hat{\mathbf{x}}\times\hat{\mathbf{z}}=-\hat{\mathbf{y}}$，得到
+\[
+ \boxed{\mathbf{E}'=\gamma(E_0\hat{\mathbf{z}}-vB_0\hat{\mathbf{y}}),\qquad
+ \mathbf{B}'=\gamma(B_0\hat{\mathbf{z}}+vE_0\hat{\mathbf{y}}/c^2)}.
+\]
+\item 直接缩并两场，
+\[
+ \mathbf{E}'\cdot\mathbf{B}'
+ =\gamma^2(1-\beta^2)E_0B_0=E_0B_0,
+\]
+\[
+ E'^2-c^2B'^2
+ =\gamma^2\left[E_0^2+v^2B_0^2-c^2B_0^2-v^2E_0^2/c^2\right]
+ =E_0^2-c^2B_0^2.
+\]
+
+\item 原系能量密度为
+$u_0=(\epsilon_0E_0^2+B_0^2/\mu_0)/2$，能流为零。
+由第 (a) 问各分量直接计算，
+\[
+ u'=\gamma^2(1+\beta^2)u_0,\qquad
+ \mathbf{S}'=-2\gamma^2vu_0\,\hat{\mathbf{x}}.
+\]
+例如 $\mathbf{E}'\times\mathbf{B}'$ 的 $x$ 分量为
+$-\gamma^2v(B_0^2+E_0^2/c^2)$，故能流符号为负。
+以 $T^{00}=u$、$T^{0i}=S_i/c$、$T^{ij}=-\sigma_{ij}$ 定义应力能张量，
+$\sigma_{ij}$ 为麦克斯韦机械应力；原系
+$T^{\mu\nu}=\diag(u_0,u_0,u_0,-u_0)$。
+$x$ 向变换的非平凡矩阵元为
+$\Lambda^0{}_0=\Lambda^1{}_1=\gamma$、
+$\Lambda^0{}_1=\Lambda^1{}_0=-\gamma\beta$。
+代入 $T'^{\mu\nu}=\Lambda^\mu{}_\alpha\Lambda^\nu{}_\beta T^{\alpha\beta}$，
+得 $T'^{00}=\gamma^2(1+\beta^2)u_0$、
+$T'^{01}=-2\gamma^2\beta u_0$，与场计算一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$i,j=1,2,3$ 为空间指标并对重复指标求和，$\rho,\mathbf{J}$ 为电荷与电流密度。
+采用真空电磁动量密度 $\mathbf{g}=\epsilon_0\mathbf{E}\times\mathbf{B}$ 和应力张量
+$\sigma_{ij}=\epsilon_0(E_iE_j-\delta_{ij}E^2/2)+(B_iB_j-\delta_{ij}B^2/2)/\mu_0$。
+\begin{enumerate}
+\item 从麦克斯韦方程推导有源场的局域动量平衡，明确洛伦兹力密度
+$\mathbf{f}=\rho\mathbf{E}+\mathbf{J}\times\mathbf{B}$ 的符号。
+\item 说明静电下封闭曲面的应力积分。
+\item 真空中一个孤立导体球半径为 $R>0$、总电荷固定为 $Q$。
+用应力张量求球面的向外压力；若球壳缓慢膨胀，验证该电力作功与场能变化相符。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由麦克斯韦方程，
+\[
+ \epsilon_0\partial_t\mathbf{E}=\frac{1}{\mu_0}\nabla\times\mathbf{B}-\mathbf{J},
+ \qquad \partial_t\mathbf{B}=-\nabla\times\mathbf{E},
+\]
+所以
+\[
+ \partial_t\mathbf{g}
+ =-\frac{1}{\mu_0}\mathbf{B}\times(\nabla\times\mathbf{B})
+ -\epsilon_0\mathbf{E}\times(\nabla\times\mathbf{E})-\mathbf{J}\times\mathbf{B}.
+\]
+对任意光滑矢量场，用双 Levi-Civita 符号收缩，
+\[
+-[\mathbf{V}\times(\nabla\times\mathbf{V})]_i
+=V_j\partial_jV_i-V_j\partial_iV_j
+=\partial_j(V_iV_j)-V_i\partial_jV_j-\frac{1}{2}\partial_i(V_jV_j).
+\]
+故
+\[
+ -[\mathbf{V}\times(\nabla\times\mathbf{V})]_i
+ =\partial_j\left(V_iV_j-\tfrac{1}{2}\delta_{ij}V^2\right)-V_i\nabla\cdot\mathbf{V}.
+\]
+分别用 $\nabla\cdot\mathbf{E}=\rho/\epsilon_0$、$\nabla\cdot\mathbf{B}=0$，得到
+\[
+ \partial_tg_i=\partial_j\sigma_{ij}-\rho E_i-(\mathbf{J}\times\mathbf{B})_i.
+\]
+故题给麦克斯韦应力张量约定下，
+\[
+ \boxed{\partial_t\mathbf{g}-\nabla\cdot\boldsymbol{\sigma}=-\mathbf{f},\qquad
+ \mathbf{f}=\rho\mathbf{E}+\mathbf{J}\times\mathbf{B}}.
+\]
+$\mathbf{f}$ 是场施于物质的力；相应的场动量流张量是 $-\boldsymbol{\sigma}$，须与应力的符号区分。
+
+\item 对固定体积积分，
+\[
+ \mathbf{F}_{\mathrm{matter}}=
+ \oint_{\partial V}\boldsymbol{\sigma}\cdot\mathbf{n}\,\dd A
+ -\frac{\dd}{\dd t}\int_V\mathbf{g}\,\dd V.
+\]
+静电下 $\mathbf{B}=0$、$\partial_t\mathbf{g}=0$，因此
+\[
+ \boxed{\mathbf{F}_{\mathrm{matter}}=\oint_{\partial V}\boldsymbol{\sigma}\cdot\mathbf{n}\,\dd A}.
+\]
+这里 $\mathbf{n}$ 是体积的外法向，曲面上的场应取全部电荷产生的总场，曲面本身宜选在没有电荷奇点的真空中。积分给出体积内物质所受合力。
+\item 球外径向场为 $E_r=Q/(4\pi\epsilon_0r^2)$，球内为零。
+取球外侧法向 $\hat{\mathbf{r}}$，应力牵引为
+$\sigma_{rr}=\epsilon_0E_r^2/2$，故
+\[
+ p=\frac{Q^2}{32\pi^2\epsilon_0R^4}.
+\]
+场能由径向积分得到
+$U=(\epsilon_0/2)4\pi\int_R^\infty E_r^2r^2\dd r
+ =Q^2/(8\pi\epsilon_0R)$。
+球面外移 $\dd R$ 时电力作功为
+$4\pi R^2p\,\dd R=Q^2\dd R/(8\pi\epsilon_0R^2)=-\dd U$。
+\end{enumerate}
+\end{solution}
+\end{question}

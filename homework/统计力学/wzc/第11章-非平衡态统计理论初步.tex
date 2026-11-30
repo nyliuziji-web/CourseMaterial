@@ -1,0 +1,398 @@
+\heading{第11章-非平衡态统计理论初步}
+
+\begin{question}\label{prob:collision-free-survival-probability}
+$t\ge0$ 为从观测开始计的时间，$\omega$ 的单位为 $\mathrm{s^{-1}}$，初始没有碰撞，$P(0)=1$。
+设分子的条件碰撞率 $\omega\ge0$ 恒定且与历史无关，即已存活至 $t$ 的分子在下一时间段 $\dd t$ 内碰撞的概率为 $\omega\dd t+o(\dd t)$。证明分子在时间 $t$ 内未受碰撞的概率为
+\begin{equation*}
+  P(t)=\ee^{-\omega t}.
+\end{equation*}
+\begin{solution}
+由条件碰撞率，
+\[
+P(t+\dd t)=P(t)[1-\omega\dd t+o(\dd t)].
+\]
+减去 $P(t)$、除以 $\dd t$ 后取极限，得 $\dot P=-\omega P$。结合 $P(0)=1$，
+\[
+\boxed{P(t)=\ee^{-\omega t}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:collision-time-probability-density}
+$t\ge0$ 为从上次碰撞起算的时间，$\omega$ 的单位为 $\mathrm{s^{-1}}$，$P(t)$ 为时间概率密度，单位也是 $\mathrm{s^{-1}}$。
+设恒定条件碰撞率 $\omega>0$。以 $P(t)\,\dd{t}$ 表示分子在 $t$ 时间内未受碰撞而在 $t$ 到 $t+\dd{t}$ 内被碰撞的概率。证明
+\begin{equation*}
+  P(t)\,\dd{t}=\ee^{-\omega t}\omega\,\dd{t},
+\end{equation*}
+及
+\begin{equation*}
+  \int_0^\infty P(t)\,\dd{t}=1.
+\end{equation*}
+\begin{solution}
+在 $t$ 以前未发生碰撞的概率为 $\ee^{-\omega t}$，而随后 $\dd t$ 内碰撞的条件概率为 $\omega\dd t+o(\dd t)$，故概率密度满足
+\[
+P(t)\dd{t}=\ee^{-\omega t}\omega\dd{t}.
+\]
+其归一化为
+\[
+\int_0^\infty P(t)\dd{t}
+=\int_0^\infty\omega\ee^{-\omega t}\dd{t}
+=\left[-\ee^{-\omega t}\right]_0^\infty=1.
+\]
+
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:mean-free-time}
+$t\ge0$ 为碰撞后的等待时间，$\omega$ 的单位为 $\mathrm{s^{-1}}$；积分变量 $t$ 以秒计。
+设碰撞是条件碰撞率为常量 $\omega>0$ 的无记忆过程，等待时间密度为 $P(t)=\omega\ee^{-\omega t}$。以 $\tau$ 表示分子在两次碰撞之间所经历的平均时间，称为碰撞自由时间。证明
+\begin{equation*}
+  \tau=\int_0^\infty P(t)t\,\dd{t}=\frac{1}{\omega}.
+\end{equation*}
+\begin{solution}
+代入等待时间密度并分部积分，
+\[
+\tau=\int_0^\infty t\omega\ee^{-\omega t}\dd t
+=\left[-t\ee^{-\omega t}\right]_0^\infty
++\int_0^\infty\ee^{-\omega t}\dd t
+=\boxed{\frac{1}{\omega}}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:drude-conductivity-relaxation-time}
+$\mathbf{p}=m\mathbf{v}$ 为动量，$v=|\mathbf{v}|$，$\mathbf{E}$ 为均匀电场，$\mathbf{j}=\sigma\mathbf{E}$ 定义电导率；$i,j=1,2,3$ 为笛卡尔分量，重复指标求和。
+设粒子的质量为 $m>0$，带有电荷量 $e$，在温度 $T>0$ 的平衡状态下遵从各向同性麦克斯韦分布，$f_0$ 按 $\int f_0\dd^3p=n$ 归一化。弛豫时间 $\tau(v)>0$ 只依赖速率，且麦克斯韦加权平均 $\langle\tau(v)v^2\rangle$ 有限。根据定常均匀玻尔兹曼方程的弛豫时间近似，证明在弱电场下的电导率可以表示为
+\begin{equation*}
+  \sigma=\frac{ne^2}{m}\bar\tau_0,
+\end{equation*}
+其中 $n$ 是粒子数密度，$\bar\tau_0$ 是弛豫时间的某种平均值。
+\begin{solution}
+在均匀弱电场中，玻尔兹曼方程在线性近似下给出
+\[
+e\mathbf{E}\cdot\frac{\partial f_0}{\partial\mathbf{p}}
+=-\frac{\delta f}{\tau(v)}.
+\]
+记 $\beta=1/(\kB T)$。对经典麦克斯韦分布
+\[
+\frac{\partial f_0}{\partial\mathbf{p}}
+=-\beta\mathbf{v} f_0,
+\]
+故
+\[
+\delta f=e\beta\tau(v)(\mathbf{E}\cdot\mathbf{v})f_0
+\]
+电流密度为
+\begin{align*}
+j_i
+&=e\int v_i\delta f\,\dd^3p\\
+&=e^2\beta E_j\int\tau(v)v_iv_jf_0\,\dd^3p.
+\end{align*}
+平衡分布各向同性，因此
+\[
+\int\tau(v)v_iv_jf_0\,\dd^3p
+=\frac{\delta_{ij}}{3}n\left\langle\tau(v)v^2\right\rangle.
+\]
+于是
+\[
+\sigma=\frac{ne^2}{3\kB T}
+\left\langle\tau(v)v^2\right\rangle
+=\frac{ne^2}{m}\,\bar\tau_0,
+\]
+其中定义速度加权的有效弛豫时间
+\[
+\bar\tau_0
+=\frac{\langle\tau(v)v^2\rangle}{\langle v^2\rangle}
+=\frac{m}{3\kB T}\left\langle\tau(v)v^2\right\rangle.
+\]
+
+\end{solution}
+\end{question}
+
+\Needspace{22\baselineskip}
+\begin{question}\label{prob:binary-collision-frequency-two-species}
+
+两种稀薄硬球气体处于同一温度 $T>0$，碰撞前速度相互独立，数密度分别为 $n_1,n_2$，$\bar v_1$ 为第一种分子的平均速率。两种硬球分子的有效直径分别为 $d_1,d_2$，接触距离为 $d_{12}=(d_1+d_2)/2$，$\mathbf{v}_i$ 为第 $i=1,2$ 种分子的速度，$v_i=|\mathbf{v}_i|$，$v_r=|\mathbf{v}_1-\mathbf{v}_2|$，$\dd\omega_i=\dd^3v_i$ 为速度空间体积元，$\dd\Omega$ 为接触法线的立体角元，$\theta$ 为入射相对速度与所选接触法线的夹角，法线方向取使入射时 $\cos\theta\ge0$，角积分限于 $0\le\theta\le\pi/2$ 的入射半球。由相对通量乘碰撞投影面积证明，单位时间内，一个质量为 $m_1$ 的分子被质量为 $m_2$ 的分子碰撞的平均次数 $\overline{\Theta}_{12}$ 为
+\begin{equation*}
+  \overline{\Theta}_{12}
+  =\frac{1}{n_1}\iint f_1f_2\,d_{12}^2v_r\cos\theta\,
+  \dd\omega_1\dd\omega_2\dd\Omega.
+\end{equation*}
+以 $f_i$ 表示单位体积、单位速度空间体积的分子数。在平衡态下
+\begin{equation*}
+  f_1=n_1\left(\frac{m_1}{2\pi \kB T}\right)^{3/2}\ee^{-m_1v_1^2/(2\kB T)},\qquad
+  f_2=n_2\left(\frac{m_2}{2\pi \kB T}\right)^{3/2}\ee^{-m_2v_2^2/(2\kB T)},
+\end{equation*}
+证明
+\begin{equation*}
+  \overline{\Theta}_{12}
+  =\left(1+\frac{m_1}{m_2}\right)^{1/2}\pi n_2d_{12}^2\bar v_1.
+\end{equation*}
+\begin{solution}
+速度区间中的分子数密度为 $f_1\dd\omega_1$、$f_2\dd\omega_2$；每对相对通量乘投影面积 $d_{12}^2\cos\theta\dd\Omega$，积分后除以 $n_1$，即得题给单个第一类分子的碰撞率。
+入射半球的角积分为
+\[
+\int\cos\theta\dd\Omega
+=2\pi\int_0^{\pi/2}\cos\theta\sin\theta\dd\theta=\pi.
+\]
+令 $M=m_1+m_2$、$\mu=m_1m_2/M$，作变量变换
+\[
+\mathbf{V}=\frac{m_1\mathbf{v}_1+m_2\mathbf{v}_2}{M},\qquad
+\mathbf{g}=\mathbf{v}_1-\mathbf{v}_2.
+\]
+该变换的雅可比绝对值为 $1$，且
+$m_1v_1^2+m_2v_2^2=MV^2+\mu g^2$。
+质心高斯积分归一化后，相对速率的均值为
+\[
+\bar g=4\pi\left(\frac{\mu}{2\pi \kB T}\right)^{3/2}
+\int_0^\infty g^3\ee^{-\mu g^2/(2\kB T)}\dd g
+=\sqrt{\frac{8\kB T}{\pi\mu}}.
+\]
+因此
+\[
+\boxed{\overline\Theta_{12}=\pi n_2d_{12}^2\bar g
+=\sqrt{1+\frac{m_1}{m_2}}\,\pi n_2d_{12}^2\bar v_1}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:gas-one-species-collision-frequency}
+同温平衡的稀薄硬球气体只有一种分子，数密度、碰撞直径及平均速率分别为 $n,d,\bar v$。证明一个分子在单位时间内的平均碰撞数为
+\begin{equation*}
+  \overline\Theta=\sqrt2\,\pi nd^2\bar v,
+\end{equation*}
+并计算在 $273.15\,\mathrm{K}$ 及 $101325\,\mathrm{Pa}$ 下一个氧分子的平均碰撞数。已知氧分子的 $d=3.62\times10^{-10}\,\mathrm{m}$、$m=5.3137\times10^{-26}\,\mathrm{kg}$，取 $\kB =1.380649\times10^{-23}\,\mathrm{J\,K^{-1}}$。
+\begin{solution}
+两粒子独立的麦克斯韦速度之差 $\mathbf{g}=\mathbf{v}_1-\mathbf{v}_2$ 服从高斯分布，每个分量的方差为 $2\kB T/m$。其平均模长为 $\langle g\rangle=4\sqrt{\kB T/(\pi m)}=\sqrt2\bar v$。碰撞截面为 $\pi d^2$，乘相对通量 $n\langle g\rangle$，得到
+\[
+\overline\Theta=\sqrt2\,\pi nd^2\bar v.
+\]
+在 $273.15\,\mathrm{K}$、$101325\,\mathrm{Pa}$ 下，$n=p/(\kB T)\approx2.69\times10^{25}\,\mathrm{m^{-3}}$，氧分子 $\bar v=\sqrt{8\kB T/(\pi m)}\approx4.25\times10^2\,\mathrm{m\,s^{-1}}$。代入 $d=3.62\times10^{-10}\,\mathrm{m}$，得
+\[
+\overline\Theta\approx6.65\times10^9\ \mathrm{s^{-1}}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:electron-collision-frequency-in-mixture}
+
+同温 $T$ 的稀薄硬球混合气体含两种分子，其数密度、质量、直径分别为 $n_i,m_i,d_i$，$i=1,2$，异类接触距离 $d_{12}=(d_1+d_2)/2$。证明一个第一种分子每秒平均碰撞数为
+\begin{equation*}
+  \overline\Theta_1
+  =\overline\Theta_{11}+\overline\Theta_{12}
+  =4n_1d_1^2\sqrt{\frac{\pi \kB T}{m_1}}
+  +2n_2d_{12}^2\left(\frac{2\pi \kB T}{m_1}\right)^{1/2}
+  \left(1+\frac{m_1}{m_2}\right)^{1/2}.
+\end{equation*}
+在以几何截面模拟电子与重分子碰撞的硬球模型中（所给直径仅是该模型的参数），设 $n_1d_1^2\ll n_2d_2^2$，取$d_1\sim10^{-15}\,\mathrm{m}$、$d_2\sim10^{-10}\,\mathrm{m}$，故 $\overline\Theta_{11}\ll\overline\Theta_{12}$，同时 $m_1\ll m_2$。证明
+\begin{equation*}
+  \overline\Theta_1\sim\overline\Theta_{12}
+  \sim n_2d_2^2\sqrt{\frac{\pi \kB T}{2m_1}}.
+\end{equation*}
+\begin{solution}
+令约化质量 $\mu_{1j}=m_1m_j/(m_1+m_j)$，独立同温高斯速度相减使相对速度每分量方差为 $\kB T/\mu_{1j}$，球角积分给 $\langle g_{1j}\rangle=\sqrt{8\kB T/(\pi\mu_{1j})}$。乘以几何截面 $\pi d_{1j}^2$ 和数密度 $n_j$，对 $j=1,2$ 相加即得
+\[
+\overline\Theta_1=4n_1d_1^2\sqrt{\frac{\pi \kB T}{m_1}}
++2n_2d_{12}^2\left(\frac{2\pi \kB T}{m_1}\right)^{1/2}
+\left(1+\frac{m_1}{m_2}\right)^{1/2}.
+\]
+在题给极限下，同类碰撞项可忽略，且 $\mu_{12}\simeq m_1$、$d_{12}\simeq d_2/2$，因此
+\[
+\overline\Theta_1\simeq\overline\Theta_{12}
+\simeq n_2d_2^2\sqrt{\frac{\pi \kB T}{2m_1}}.
+\]
+
+
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:mean-free-path-single-species}
+稀薄单组分硬球气体的碰撞直径为 $d$、数密度为 $n$、平均速率为 $\bar v$，平均碰撞率为 $\overline\Theta=\sqrt2\pi nd^2\bar v$。其平均自由程定义为 $\bar l=\bar v/\overline\Theta$。证明
+\begin{equation*}
+  \bar l=\frac{1}{\sqrt2\,\pi nd^2},
+\end{equation*}
+取氧分子碰撞直径 $d=3.62\times10^{-10}\,\mathrm{m}$、$\kB =1.380649\times10^{-23}\,\mathrm{J\,K^{-1}}$，计算 $273.15\,\mathrm{K}$ 和 $101325\,\mathrm{Pa}$ 下氧分子的平均自由程。
+\begin{solution}
+由定义及题给碰撞率，
+\[
+\boxed{\bar l=\frac{\bar v}{\sqrt2\pi nd^2\bar v}
+=\frac{1}{\sqrt2\pi nd^2}.}
+\]
+用 $n=p/(\kB T)$ 代入题给数据，
+\[
+\bar l=\frac{\kB T}{\sqrt2\pi pd^2}
+\simeq6.39\times10^{-8}\ \mathrm{m}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:two-dimensional-boltzmann-equation}
+被吸附的气体分子在平面上作二维运动。采用质量相同、碰撞直径为 $d$ 的稀薄硬圆模型，碰撞为弹性二体碰撞，并假定分子混沌。以 $f(\mathbf{r},\mathbf{v},t)$ 表示速度相空间数密度，按 $\int f\dd^2v=n_{2\mathrm{D}}(\mathbf{r},t)$ 归一化，其中 $n_{2\mathrm{D}}$ 是单位面积内的粒子数，外加速度为 $(X,Y)$。写出二维气体的玻尔兹曼积分微分方程，定义碰撞积分中的各变量。
+\begin{solution}
+取 $\mathbf{r}=(x,y)$、$\mathbf{v}=(v_x,v_y)$，方程为
+\[
+\frac{\partial f}{\partial t}
++v_x\frac{\partial f}{\partial x}
++v_y\frac{\partial f}{\partial y}
++X\frac{\partial f}{\partial v_x}
++Y\frac{\partial f}{\partial v_y}
+=C_{2\mathrm{D}}[f],
+\]
+相对速度为
+\[
+\mathbf{g}=\mathbf{v}-\mathbf{v}_1,
+\qquad g=|\mathbf{g}|,
+\]
+碰撞项为
+\[
+C_{2\mathrm{D}}[f]
+=d\int_{\mathbb{R}^2}\dd^2v_1
+\int_{-\pi/2}^{\pi/2}\dd\theta\,
+ g\cos\theta\,
+\bigl(f'f_1'-ff_1\bigr).
+\]
+这里 $f=f(\mathbf{r},\mathbf{v},t)$、$f_1=f(\mathbf{r},\mathbf{v}_1,t)$，撇号表示弹性碰撞对应的速度：若接触法线为 $\hat{\mathbf{n}}$，则
+\[
+\mathbf{v}'=\mathbf{v}-(\mathbf{g}\cdot\hat{\mathbf{n}})\hat{\mathbf{n}},\qquad
+\mathbf{v}_1'=\mathbf{v}_1+(\mathbf{g}\cdot\hat{\mathbf{n}})\hat{\mathbf{n}}.
+\]
+$\theta$ 是 $\mathbf{g}$ 与所取法线的夹角，积分选取 $\mathbf{g}\cdot\hat{\mathbf{n}}>0$ 的半圆。该变换的雅可比绝对值为 $1$，交换碰前后速度并令 $\hat{\mathbf{n}}\mapsto-\hat{\mathbf{n}}$ 后，仍采用同一入射半圆测度。角积分给出总几何截面 $d\int_{-\pi/2}^{\pi/2}\cos\theta\dd\theta=2d$，其量纲为长度。
+
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:h-function-equilibrium-ideal-gas}
+
+质量为 $m$ 的经典单原子理想气体具有速度相空间数密度 $f(\mathbf{r},\mathbf{v})$，满足 $\int f\dd^3r\dd^3v=N$。定义
+\[
+H_* =\int f\ln\left(\frac{h^3f}{m^3}\right)\dd^3r\dd^3v.
+\]
+取 $N,V\to\infty$ 且 $n=N/V$ 固定，$n\lambda_T^3\ll1$，其中 $\lambda_T=h/\sqrt{2\pi m\kB T}$。求均匀热平衡时的 $H_*$，并在热力学主阶与萨库尔--特特罗德熵比较，证明 $S=-\kB H_*+N\kB$。
+\begin{solution}
+麦克斯韦分布为
+\[
+f=n\left(\frac{m}{2\pi \kB T}\right)^{3/2}\ee^{-mv^2/(2\kB T)}.
+\]
+因此
+$\ln(h^3f/m^3)=\ln(n\lambda_T^3)-mv^2/(2\kB T)$。利用
+$\int f=N$ 和 $\langle mv^2/2\rangle=3\kB T/2$，得到
+\[
+\boxed{H_*=N\left[\ln(n\lambda_T^3)-\frac{3}{2}\right].}
+\]
+热力学主阶的萨库尔--特特罗德熵为
+$S=N\kB [\ln(1/(n\lambda_T^3))+5/2]$，故
+\[
+\boxed{S=-\kB H_*+N\kB.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:detailed-balance-fermi-distribution}
+$i,j,k,l$ 标记单粒子量子态，$f_i$ 为态 $i$ 的平均占据数，$\varepsilon_i,\mathbf{p}_i$ 分别为该态的能量、动量；$0\le f_i\le1$。
+
+考虑无整体流动、温度 $T>0$ 的费米气体，二体碰撞满足微观可逆性，充分连接可及态，且只有粒子数、动量和能量是碰撞不变量。由含泡利阻塞的细致平衡原理导出费米分布。
+\begin{solution}
+对费米子，二体散射 $i,j\to k,l$ 的跃迁率含末态泡利阻塞因子：
+\[
+W_{ij\to kl}\propto f_if_j(1-f_k)(1-f_l).
+\]
+细致平衡要求正、逆过程相等，且微观可逆性给出相同矩阵元，于是
+\[
+\frac{f_i}{1-f_i}\frac{f_j}{1-f_j}
+=\frac{f_k}{1-f_k}\frac{f_l}{1-f_l}.
+\]
+令 $\psi=\ln[f/(1-f)]$，上式表明 $\psi_i+\psi_j=\psi_k+\psi_l$。在碰撞充分连接可及态且只有粒子数、动量、能量为碰撞不变量的假设下，$\psi=A+\mathbf{B}\cdot\mathbf{p}+C\varepsilon$。在无整体流动的平衡系中 $\mathbf{B}=0$，故
+\[
+\ln\frac{f}{1-f}=-\alpha-\beta\varepsilon.
+\]
+因此
+\[
+f(\varepsilon)=\frac{1}{\ee^{\alpha+\beta\varepsilon}+1},
+\]
+即费米分布。取对数的推导用于 $T>0$、$0<f<1$ 的状态；零温阶跃分布由其极限得到。
+由 $G$ 个单粒子态分配 $N$ 个费米子的计数 $G!/[N!(G-N)!]$，取 Stirling 主阶得到
+$S=-\kB \sum_i[f_i\ln f_i+(1-f_i)\ln(1-f_i)]$。其一阶变化为
+\[
+\delta S=-\kB \sum_i\psi_i\,\delta f_i
+=\kB \alpha\,\delta N+\kB \beta\,\delta E.
+\]
+与固定体积时 $\delta S=\delta E/T-\mu\,\delta N/T$ 比较，即得
+$\beta=1/(\kB T)$、$\alpha=-\mu/(\kB T)$，其中 $\mu$ 是每粒子化学势。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:detailed-balance-bose-distribution}
+$i,j,k,l$ 标记单粒子量子态，$f_i$ 为态 $i$ 的平均占据数，$\varepsilon_i,\mathbf{p}_i$ 分别为该态的能量、动量；$f_i\ge0$。
+
+考虑无整体流动、温度 $T>0$ 的玻色气体，二体碰撞满足微观可逆性，充分连接可及态，且只有粒子数、动量和能量是碰撞不变量。由含受激跃迁因子的细致平衡原理导出有限占据激发态的玻色分布。
+\begin{solution}
+玻色子的受激跃迁使末态因子变为 $1+f$。细致平衡给出
+\[
+f_if_j(1+f_k)(1+f_l)
+=f_kf_l(1+f_i)(1+f_j).
+\]
+令 $\psi=\ln[f/(1+f)]$，则 $\psi_i+\psi_j=\psi_k+\psi_l$。在只有粒子数、动量、能量为碰撞不变量且碰撞充分混合的条件下，$\psi=A+\mathbf{B}\cdot\mathbf{p}+C\varepsilon$；无整体流动时 $\mathbf{B}=0$，因此
+\[
+\ln\frac{f}{1+f}=-\alpha-\beta\varepsilon,
+\]
+从而
+\[
+f(\varepsilon)=\frac{1}{\ee^{\alpha+\beta\varepsilon}-1},
+\]
+即玻色分布。有限占据的激发态要求 $\alpha+\beta\varepsilon>0$；化学势逼近基态能量时须另行处理凝聚粒子。
+由 $G$ 个单粒子态分配 $N$ 个玻色子的计数 $(N+G-1)!/[N!(G-1)!]$，取 Stirling 主阶得到
+$S=\kB \sum_i[(1+f_i)\ln(1+f_i)-f_i\ln f_i]$。其一阶变化为
+\[
+\delta S=-\kB \sum_i\psi_i\,\delta f_i
+=\kB \alpha\,\delta N+\kB \beta\,\delta E.
+\]
+与固定体积时 $\delta S=\delta E/T-\mu\,\delta N/T$ 比较，即得
+$\beta=1/(\kB T)$、$\alpha=-\mu/(\kB T)$，其中 $\mu$ 是每粒子化学势。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:derive-boltzmann-equation-component}
+给定可微速度场 $\mathbf{v}_0(\mathbf{r})$，已知 $\mathbf{v}\cdot\nabla(\mathbf{v}\cdot\mathbf{v}_0)=0$ 对每个位置及所有常矢量 $\mathbf{v}\in\mathbb{R}^3$ 成立。求 $\mathbf{v}_0$ 必须满足的分量微分方程。
+\begin{solution}
+展开恒等式得 $v_iv_j\partial_i v_{0j}=0$，它是 $v_x,v_y,v_z$ 的二次齐次多项式。各独立单项式 $v_x^2,v_y^2,v_z^2,v_xv_y,v_yv_z,v_zv_x$ 的系数必须分别为零，因此
+\[
+\frac{\partial v_{0x}}{\partial x}=
+\frac{\partial v_{0y}}{\partial y}=
+\frac{\partial v_{0z}}{\partial z}=0,
+\]
+\[
+\frac{\partial v_{0y}}{\partial z}+\frac{\partial v_{0z}}{\partial y}=0,
+\quad
+\frac{\partial v_{0z}}{\partial x}+\frac{\partial v_{0x}}{\partial z}=0,
+\quad
+\frac{\partial v_{0x}}{\partial y}+\frac{\partial v_{0y}}{\partial x}=0,
+\]
+
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:verify-boltzmann-equation-rigid-motion-solution}
+$\mathbf{r}=(x_1,x_2,x_3)$ 是位置，$i,j,k=1,2,3$ 为笛卡尔指标，$\partial_i=\partial/\partial x_i$；$\mathbf{a}$ 为平移速度，$\boldsymbol{\omega}$ 为角速度。
+在三维欧氏空间的连通开区域上，时间无关的 $C^2$ 速度场满足 $\partial_i v_{0j}+\partial_j v_{0i}=0$。证明其一般解为 $\mathbf{v}_0(\mathbf{r})=\mathbf{a}+\boldsymbol{\omega}\times\mathbf{r}$，其中 $\mathbf{a},\boldsymbol{\omega}$ 为常矢量。
+\begin{solution}
+对题设一阶方程循环置换指标，再求导：
+\begin{align*}
+\partial_k\partial_jv_{0i}+\partial_k\partial_iv_{0j}&=0,\\
+\partial_j\partial_kv_{0i}+\partial_j\partial_iv_{0k}&=0,\\
+\partial_i\partial_kv_{0j}+\partial_i\partial_jv_{0k}&=0.
+\end{align*}
+前两式相加减去第三式，利用 $C^2$ 条件交换混合偏导，得到
+$2\partial_j\partial_kv_{0i}=0$。因此每个分量的梯度在连通区域上为常量，速度场必为
+\[
+\mathbf{v}_0(\mathbf{r})=\mathbf{a}+\mathbf{A}\mathbf{r},
+\qquad A_{ij}+A_{ji}=0,
+\]
+其中 $\mathbf{A}$ 是与位置无关的 $3\times3$ 反对称矩阵，第二式由代回题设条件得到。
+令 $\boldsymbol{\omega}=(A_{32},A_{13},A_{21})$，则反对称性给出
+$\mathbf{A}\mathbf{r}=\boldsymbol{\omega}\times\mathbf{r}$，故
+\[
+\boxed{\mathbf{v}_0=\mathbf{a}+\boldsymbol{\omega}\times\mathbf{r}.}
+\]
+反过来，常量平移与转动的梯度确实反对称，因而该形式也充分满足原方程。
+\end{solution}
+\end{question}

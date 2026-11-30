@@ -1,0 +1,163 @@
+\heading{高等数学A（II）-common-模拟题3-期末}
+
+\begin{question}
+对实参数 $p$，定义普通广义积分 $I(p)=\int_0^\infty x^{p-1}(1+x)^{-2}\dd x$。
+\begin{enumerate}
+\item 确定全部收敛参数范围，并证明 $I(p)=I(2-p)$。
+\item 用实变量换元计算 $I(1/2)$，并求 $I'(1)$；说明求导与积分交换的条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 原点处被积函数与 $x^{p-1}$ 同阶，要求 $p>0$；无穷远与 $x^{p-3}$ 同阶，要求 $p<2$。因此恰在 $0<p<2$ 收敛。换元 $x=1/t$、$|\dd x|=t^{-2}\dd t$ 后，积分变为 $\int_0^\infty t^{1-p}(1+t)^{-2}\dd t=I(2-p)$。
+\item 在 $p=1/2$ 令 $x=t^2$，再令 $t=\tan\theta$，得到
+\[I(1/2)=2\int_0^\infty\frac{\dd t}{(1+t^2)^2}=2\int_0^{\pi/2}\cos^2\theta\dd\theta=\frac{\pi}{2}.\]
+在任意紧子区间 $\epsilon\le p\le2-\epsilon$ 内，求导产生的 $|\ln x|$ 可分别被端点可积函数 $x^{\epsilon-1}|\ln x|$ 和 $x^{-1-\epsilon}\ln x$ 控制，故可求导。由 $I(p)=I(2-p)$ 得 $I'(1)=-I'(1)=0$，即 $\int_0^\infty\ln x/(1+x)^2\dd x=0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考察实幂级数 $S(x)=\sum_{n=1}^\infty n^2x^n$，$n$ 为正整数。
+\begin{enumerate}
+\item 求收敛区间及和函数，并说明两次逐项求导何时合法。
+\item 证明它在每个 $[-a,a]$（$0<a<1$）上一致收敛，而在 $(-1,1)$ 上不一致收敛；计算 $S(1/2)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 比值判别给出 $|x|<1$，在 $x=\pm1$ 处通项不趋零，故收敛区间为 $(-1,1)$。从几何级数 $\sum_{n=0}^\infty x^n=(1-x)^{-1}$ 出发，两次施加 $x\,\dd/\dd x$，得到
+\[S(x)=x\frac{\dd}{\dd x}\frac{x}{(1-x)^2}=\frac{x(1+x)}{(1-x)^3}.\]
+幂级数在收敛半径内部的任意闭子区间上导数级数一致收敛，因此这些逐项求导成立。
+\item 有 $|n^2x^n|\le n^2a^n$，右侧数项级数由比值极限 $a<1$ 收敛，故原级数一致收敛。在 $(-1,1)$ 上，$\sup n^2|x|^n=n^2$ 不趋零，违反一致收敛级数的通项一致趋零必要条件，所以不一致收敛。代入和函数得 $S(1/2)=6$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在 $[0,1]$ 上定义函数列 $f_n(x)=nx/(1+n^2x^2)$，$n=1,2,\ldots$。
+\begin{enumerate}
+\item 求逐点极限，判断一致收敛，并在不一致时给出峰值位置与高度。
+\item 计算 $\int_0^1f_n(x)\dd x$ 及其极限；比较 $f_n'(0)$ 与极限函数在原点的右导数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定 $x=0$ 时函数为零，固定 $x>0$ 时 $f_n(x)\to0$，故逐点极限恒为零。求导得 $f_n'=n(1-n^2x^2)/(1+n^2x^2)^2$，最大值在 $x=1/n$，高度为 $1/2$。因此 $\sup|f_n|=1/2$，不一致收敛。
+\item 换元 $u=nx$ 得
+\[\int_0^1f_n(x)\dd x=\frac{1}{n}\int_0^n\frac{u}{1+u^2}\dd u=\frac{\ln(1+n^2)}{2n}\longrightarrow0.\]
+积分极限等于极限函数的积分；但 $f_n'(0)=n\to\infty$，而极限函数的右导数为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+定义 $2\pi$ 周期函数 $f$，在 $[-\pi,\pi]$ 上取 $f(x)=\ee^{-|x|}$。
+\begin{enumerate}
+\item 求 Fourier 系数，写出积分的边界项，并证明所得级数在实轴上一致收敛到 $f$。
+\item 仅用 $x=0,\pi$ 两处的级数值求
+\[
+S=\sum_{n=1}^\infty\frac{1}{1+n^2},\qquad
+T=\sum_{n=1}^\infty\frac{(-1)^n}{1+n^2}.
+\]
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 偶性给出正弦系数 $b_n=0$。记 $q=\ee^{-\pi}$，常数系数为 $a_0=2(1-q)/\pi$。对正整数 $n$，分部积分或直接求导验证原函数，得到
+\[
+\int_0^\pi\ee^{-x}\cos nx\dd x
+=\left[\frac{\ee^{-x}(-\cos nx+n\sin nx)}{1+n^2}\right]_0^\pi
+=\frac{1-(-1)^nq}{1+n^2}.
+\]
+故
+\[
+f(x)=\frac{1-q}{\pi}+\frac{2}{\pi}\sum_{n=1}^\infty
+\frac{1-(-1)^nq}{1+n^2}\cos nx.
+\]
+系数绝对值的和由 $2(1+q)\pi^{-1}\sum n^{-2}$ 控制，因而一致收敛。周期延拓连续且分段一阶连续可微，Fourier 收敛定理给出每一点的和为 $f(x)$；在接缝处左右值同为 $q$，在原点左右值同为 $1$。
+\item 两处分别给出线性方程
+\[
+2S-2qT=\pi-1+q,\qquad 2T-2qS=\pi q-1+q.
+\]
+因为 $0<q<1$，行列式 $4(1-q^2)$ 非零。将第一式加上第二式的 $q$ 倍，以及第二式加上第一式的 $q$ 倍，分别得到
+\[
+S=\frac{1}{2}\left[\pi\frac{1+q^2}{1-q^2}-1\right],\qquad
+T=\frac{1}{2}\left[\frac{2\pi q}{1-q^2}-1\right],\qquad q=\ee^{-\pi}.
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对无量纲自变量 $t\ge0$，考察初值问题 $y'=y-y^2$、$y(0)=a$，其中 $a\in\mathbb{R}$。
+\begin{enumerate}
+\item 求所有初值对应的解及向前最大存在区间。
+\item 讨论所有初值的长时间或有限时间行为，并判定两个平衡点的稳定性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 平衡解为 $y=0$ 与 $y=1$。非平衡支分离变量得 $\ln|y/(1-y)|=t+C$，由初值解出
+\[y(t)=\frac{a\ee^t}{1+a(\ee^t-1)}.
+\]
+该式也包含 $a=0,1$。$a\ge0$ 时分母对全部 $t\ge0$ 为正，向前全局存在。$a<0$ 时分母首次为零于 $t_* =\ln(1-1/a)>0$，故最大向前区间为 $[0,t_*)$。
+\item $a>0$ 时 $y\to1$，其中 $0<a<1$ 单调上升、$a>1$ 单调下降；$a=0$ 恒为零。$a<0$ 时在 $t\uparrow t_*$ 有 $y\to-\infty$。平衡点 $1$ 邻近初值均趋于 $1$，故渐近稳定；平衡点 $0$ 的任意小正扰动趋于 $1$，负扰动则远离，故不稳定。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在 $x>0$ 上求初值问题 $x^2y''+xy'+y=\sin(\ln x)$、$y(1)=0$、$y'(1)=1$。
+\begin{enumerate}
+\item 令 $t=\ln x$ 化为常系数方程，求满足初值的解，显式处理共振特解。
+\item 求齐次方程两基解的 Wronskian，并说明为何初值问题在全部 $x>0$ 唯一，而不能直接把 $x=0$ 作为同类常点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $Y(t)=y(\ee^t)$，则 $xy'=Y'$、$x^2y''=Y''-Y'$，从而 $Y''+Y=\sin t$，$Y(0)=0$、$Y'(0)=1$。因右侧与齐次正弦共振，取特解 $Y_p=-t\cos t/2$，直接求导得 $Y_p''+Y_p=\sin t$。于是 $Y=A\cos t+B\sin t-t\cos t/2$，初值给出 $A=0,B=3/2$，即
+\[y(x)=\frac{3}{2}\sin(\ln x)-\frac{1}{2}\ln x\cos(\ln x).\]
+\item 齐次基解为 $y_1=\cos\ln x$、$y_2=\sin\ln x$，因此
+\[W=y_1y_2'-y_1'y_2=\frac{\cos^2\ln x+\sin^2\ln x}{x}=\frac{1}{x}\ne0.
+\]
+标准化方程的系数 $1/x$、$1/x^2$ 与强迫项在 $x>0$ 连续，且两齐次解线性独立，所以给定初值在此区间唯一。$x=0$ 处最高阶系数消失，标准化系数发散，是奇点，常点初值定理不适用。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对实参数 $a>-1$，定义 $F(a)=\int_0^{\pi/2}\ln(1+a\sin^2x)\dd x$。
+\begin{enumerate}
+\item 在积分号下求导并求出 $F(a)$，处理导数公式在 $a=0$ 的可去形式。
+\item 判断单调性与凹凸性，计算 $a\to-1^+$ 的极限，并说明该端点积分是否收敛。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 紧参数子区间内 $1+a\sin^2x$ 有统一正下界，故可求导。对 $a\ne0$，
+\[F'(a)=\frac{1}{a}\left[\frac{\pi}{2}-\int_0^{\pi/2}\frac{\dd x}{1+a\sin^2x}\right].\]
+令 $t=\tan x$，末积分为 $\int_0^\infty\dd t/[1+(1+a)t^2]=\pi/(2\sqrt{1+a})$。约去可去因子后，
+\[
+F'(a)=\frac{\pi}{2\sqrt{1+a}(1+\sqrt{1+a})},
+\]
+该式在 $a=0$ 也成立，值为 $\pi/4$。令 $u=\sqrt{1+a}$，由 $F(0)=0$ 得
+\[
+F(a)=\pi\int_1^{\sqrt{1+a}}\frac{\dd u}{1+u}
+=\pi\ln\frac{1+\sqrt{1+a}}{2}.
+\]
+\item 从被积函数求导可见 $F'>0$，且 $F''=-\int_0^{\pi/2}\sin^4x/(1+a\sin^2x)^2\dd x<0$，故严格递增、严格凹。由闭式得端点极限为 $-\pi\ln2$。端点被积函数是 $\ln\cos^2x$，在 $x\uparrow\pi/2$ 时为 $2\ln(\pi/2-x)+O(1)$，对数奇点可积；取参数趋近时可用这一可积负函数及零作控制，故该极限等于端点广义积分。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对实参数 $\lambda$，定义 $f_\lambda(x,y)=x^4+y^4-2\lambda xy$，$(x,y)\in\mathbb{R}^2$。
+\begin{enumerate}
+\item 求全部驻点并分类，单列 $\lambda=0$ 的退化情形。
+\item 给出全局最小值与全部最小点，并判断是否存在全局最大值；须给出不依赖局部 Hessian 判别的依据。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 驻点满足 $2x^3=\lambda y$、$2y^3=\lambda x$。$\lambda=0$ 时仅原点；$\lambda\ne0$ 时若一坐标为零则另一也为零，否则相乘与相除给出 $x^2=y^2=|\lambda|/2$，且 $\sgn(xy)=\sgn\lambda$。原点的 Hessian 本征值为 $\pm2|\lambda|$，故为鞍点。两个非零驻点的 Hessian 对角元为 $6|\lambda|$，非对角元为 $-2\lambda$，本征值为 $4|\lambda|,8|\lambda|>0$，所以均为严格局部极小点。$\lambda=0$ 时 Hessian 为零，但 $x^4+y^4>0$（离开原点），原点仍为严格极小点。
+\item 恒等分解为
+\[f_\lambda=(x^2-y^2)^2+2(xy-\lambda/2)^2-\lambda^2/2.\]
+因此最小值是 $-\lambda^2/2$，等号当且仅当 $x^2=y^2$ 且 $xy=\lambda/2$。$\lambda\ne0$ 时给出第 (a) 问的两个非零点，$\lambda=0$ 时仅原点。沿 $y=0$、$|x|\to\infty$ 有 $f=x^4\to\infty$，所以没有全局最大值。
+\end{enumerate}
+\end{solution}
+\end{question}
+

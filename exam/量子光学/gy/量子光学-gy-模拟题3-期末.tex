@@ -1,0 +1,154 @@
+\heading{量子光学-gy-模拟题3-期末}
+
+\begin{question}
+压缩真空输入的最小正交分量方差为 $V_{\mathrm{in}}=\ee^{-2r}/2$，$r>0$。经过强度透过率 $0<\eta<1$ 的通道，输出模式 $b=\sqrt\eta a+\sqrt{1-\eta}v$，环境 $v$ 与输入独立、处于平均占据 $\nu_T\geq0$ 的热态。正交分量均以真空方差 $1/2$ 归一化。
+\begin{enumerate}
+\item 从独立模式的二阶矩推导最小和最大输出方差。
+\item 求输出仍低于真空的完整参数条件，给出对 $\eta$ 的阈值。
+\item 求输出协方差行列式与纯度，判断环境真空且输入压缩时非平凡损耗是否仍保持纯态。可使用单模高斯态纯度 $1/(2\sqrt{\det V})$，并说明该式中的 $V$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 环境无相位偏置，两个分量方差均为 $\nu_T+1/2$，跨系统协方差为零。因此
+\[
+V_- =\frac{\eta}{2}\ee^{-2r}+(1-\eta)(\nu_T+1/2),\qquad
+V_+ =\frac{\eta}{2}\ee^{2r}+(1-\eta)(\nu_T+1/2).
+\]
+原压缩轴保持为主轴，因为环境协方差正比于单位阵。
+\item $V_-<1/2$ 等价于 $\eta(1-\ee^{-2r})>2(1-\eta)\nu_T$，即
+\[
+\eta>\frac{2\nu_T}{2\nu_T+1-\ee^{-2r}}.
+\]
+若环境真空，任意非零透过率保留严格压缩；若 $\nu_T>0$，无限加大 $r$ 也要求 $\eta>2\nu_T/(2\nu_T+1)$。等号只达到真空方差。
+\item $V$ 是由 $V_{jk}=\langle\{\Delta X_j,\Delta X_k\}\rangle/2$ 定义的二阶协方差矩阵，$X_1=X,X_2=Y$，这里 $V=\diag(V_-,V_+)$。故 $\det V=V_-V_+$，纯度为 $1/(2\sqrt{V_-V_+})$。当 $\nu_T=0$，
+\[
+\det V=\frac{1}{4}[1+4\eta(1-\eta)\sinh^2r] >\frac{1}{4}
+\]
+对 $r>0$、$0<\eta<1$ 严格成立，输出混合。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单模简并参量腔在旋转系中由 $H=\ii\hbar\epsilon(a^{\dagger2}-a^2)/2$ 驱动，$\epsilon\geq0$ 为实泵浦耦合角频率。零温腔损耗为 $\kappa\mathcal{D}[a]$，$\kappa>0$，$[a,a^\dagger]=1$，$\mathcal{D}[L]\rho=L\rho L^\dagger-\{L^\dagger L,\rho\}/2$。定义 $X=(a+a^\dagger)/\sqrt2,Y=(a-a^\dagger)/(\ii\sqrt2)$，初态真空。
+\begin{enumerate}
+\item 推导平均正交分量的增长率，并确定线性稳态存在的泵浦范围。
+\item 由主方程求 $\langle X^2\rangle,\langle Y^2\rangle$ 的方程，保留真空扩散项，求稳态方差。
+\item 求稳态平均光子数和阈值附近行为；判断腔内被压缩的方差能否趋于零。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 哈密顿交换子给出 $\dot{\langle a\rangle}=\epsilon\langle a^\dagger\rangle-\kappa\langle a\rangle/2$。取实、虚组合，$\dot{\langle X\rangle}=(\epsilon-\kappa/2)\langle X\rangle$、$\dot{\langle Y\rangle}=-(\epsilon+\kappa/2)\langle Y\rangle$。两率均负的条件为 $0\leq\epsilon<\kappa/2$；阈值上至少一个方向不再衰减。
+\item 将伴随耗散算符作用于 $X^2$，用 $[a,a^\dagger]=1$ 得 $-\kappa X^2+\kappa/2$；哈密顿项为 $2\epsilon X^2$。同理，
+\[
+\frac{\dd\langle X^2\rangle}{\dd t}=-(\kappa-2\epsilon)\langle X^2\rangle+\kappa/2,
+\quad
+\frac{\dd\langle Y^2\rangle}{\dd t}=-(\kappa+2\epsilon)\langle Y^2\rangle+\kappa/2.
+\]
+均值始终为零，故稳态方差为 $V_X=\kappa/[2(\kappa-2\epsilon)]$、$V_Y=\kappa/[2(\kappa+2\epsilon)]$。
+\item 由 $n=(X^2+Y^2-1)/2$，
+\[
+\bar n=\frac{2\epsilon^2}{\kappa^2-4\epsilon^2}.
+\]
+$\epsilon\to(\kappa/2)^-$ 时 $V_X,\bar n$ 发散，而 $V_Y\to1/4$，只有真空方差的一半。阈值点 $\dd\langle X^2\rangle/\dd t=\kappa/2$，不存在有限稳态；线性未耗尽泵浦模型越过阈值后须加入饱和机制。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+热态 $\rho_T=\sum_{n\geq0}(1-q)q^n\ket{n}\bra{n}$，$0<q<1$，平均数 $\nu=q/(1-q)$。低概率条件操作分别制备减光子态 $\rho_-=a\rho_Ta^\dagger/\Tr(a\rho_Ta^\dagger)$ 与加光子态 $\rho_+=a^\dagger\rho_Ta/\Tr(a^\dagger\rho_Ta)$，$[a,a^\dagger]=1$。
+数态 $\ket{n}$（$n=0,1,\ldots$）正交归一。
+\begin{enumerate}
+\item 写出两种归一化数分布，并解释分母不是操作必定成功的概率。
+\item 用生成函数或级数导数求两态的均值与方差。
+\item 求两态的 $g^{(2)}$，判断加光子态何时具有低于泊松的数方差，以及“减去一个光子”为何可使条件平均数上升。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对输出数 $m\geq0$，$p_m^-=(m+1)(1-q)q^{m+1}/\nu=(m+1)(1-q)^2q^m$。加光子态有 $p_0^+=0$，$p_m^+=m(1-q)q^{m-1}/(1+\nu)=m(1-q)^2q^{m-1}$，$m\geq1$。分母分别为 $\nu$ 和 $1+\nu$，只用于归一化；实际成功概率还含弱耦合系数。无界的 $a,a^\dagger$ 本身不是全空间上合法的单个克劳斯算符。
+\item 减光子态生成函数为 $G_-(z)=(1-q)^2/(1-qz)^2$，加光子为 $G_+(z)=zG_-(z)$。因此 $\langle n\rangle_-=2q/(1-q)=2\nu$，$\Var_-n=2q/(1-q)^2=2\nu(1+\nu)$。加光子分布是前者整体平移一，均值 $2\nu+1$，方差仍为 $2\nu(1+\nu)$。
+\item $G_-''(1)=6\nu^2$，故 $g_-^{(2)}=3/2$；$G_+''(1)=6\nu^2+4\nu$，故
+\[
+g_+^{(2)}=\frac{6\nu^2+4\nu}{(2\nu+1)^2}.
+\]
+加光子态低于泊松当且仅当 $2\nu(1+\nu)<2\nu+1$，即 $0<\nu<1/\sqrt2$。减光子条件的成功权重正比于原来的 $n$，优先选中高占据事件，条件选择增加平均数的效应超过随后的单量子减少。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三能级原子按 $\ket{2}\to\ket{1}\to\ket{0}$ 级联辐射，无其它跃迁。两个自发跃迁速率为 $\Gamma_2,\Gamma_1>0$，初始为 $\ket{2}$。发射等待时间服从相应马尔可夫跃迁率，两个光子可由频率区分。
+\begin{enumerate}
+\item 解三能级布居方程，包含 $\Gamma_1=\Gamma_2$ 的退化情形。
+\item 求第一个和第二个光子的联合发射时间密度 $p(t_1,t_2)$，其中 $0<t_1<t_2$，并核对归一化。
+\item 求第二光子的发射时间 $t_2$ 的均值、方差及密度；比较等速率极限与两个布居。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 方程为 $\dot p_2=-\Gamma_2p_2$、$\dot p_1=\Gamma_2p_2-\Gamma_1p_1$、$p_0=1-p_1-p_2$。积分因子给出
+\[
+p_2=\ee^{-\Gamma_2t},\qquad
+p_1=\frac{\Gamma_2}{\Gamma_1-\Gamma_2}
+(\ee^{-\Gamma_2t}-\ee^{-\Gamma_1t}).
+\]
+若两率同为 $\Gamma$，极限为 $p_1=\Gamma t\ee^{-\Gamma t}$、$p_0=1-(1+\Gamma t)\ee^{-\Gamma t}$。
+\item 首次等待密度为 $\Gamma_2\ee^{-\Gamma_2t_1}$，第二次在第一次后等待 $t_2-t_1$，密度为 $\Gamma_1\ee^{-\Gamma_1(t_2-t_1)}$。故
+\[
+p(t_1,t_2)=\Gamma_1\Gamma_2\ee^{-\Gamma_2t_1-\Gamma_1(t_2-t_1)}
+\quad(0<t_1<t_2),
+\]
+其余区域为零。换变量 $u=t_1,v=t_2-t_1$ 的雅可比行列式为一，积分域变为两个正半轴，两个指数密度积分各为一。
+\item $t_2=u+v$ 是两个独立指数等待时间之和，故均值为 $1/\Gamma_2+1/\Gamma_1$，方差为 $1/\Gamma_2^2+1/\Gamma_1^2$。边缘密度为
+\[
+f_2(t)=\int_0^t p(t_1,t)\dd t_1
+=\frac{\Gamma_1\Gamma_2}{\Gamma_1-\Gamma_2}
+(\ee^{-\Gamma_2t}-\ee^{-\Gamma_1t})=\Gamma_1p_1(t).
+\]
+等速率时 $f_2=\Gamma^2t\ee^{-\Gamma t}$；它等于中间态布居乘跃迁率 $\Gamma$，也等于 $\dot p_0(t)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+原子两个正交态 $\ket{e},\ket{g}$ 与单模光子数 $n=a^\dagger a$ 通过 $H_I=\hbar\chi n\sigma_z$ 耦合，$\chi\ne0$ 为角频率，$\sigma_z=\ket{e}\bra{e}-\ket{g}\bra{g}$。初始原子为 $(\ket{e}+\ket{g})/\sqrt2$，场为任意 $\rho_F$，演化无损耗。
+\begin{enumerate}
+\item 求原子约化密度矩阵，以光子数分布的特征函数表示相干项。
+\item 分别对数态 $\ket{N}$、平均数为 $\mu$ 的相干态和平均数为 $\nu$ 的热态求相干因子及其模。
+\item 在第二个拉姆齐脉冲前引入可控相位 $\varphi$，测量态 $(\ket{e}+\ee^{\ii\varphi}\ket{g})/\sqrt2$ 的投影概率。说明何种时间点仅测可见度无法区分上述光源。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 演化算符按原子本征投影分解为 $\ket{e}\bra{e}\ee^{-\ii\chi nt}+\ket{g}\bra{g}\ee^{\ii\chi nt}$。取场迹，$\rho_{eg}=C(t)/2$，其中
+\[
+C(t)=\Tr(\rho_F\ee^{-2\ii\chi nt})
+=\sum_{n=0}^{\infty}p_n\ee^{-2\ii\chi nt},\qquad
+p_n=\mel{n}{\rho_F}{n}.
+\]
+两布居各为 $1/2$；本耦合不对场的数态间相干敏感。
+\item 数态 $C_N=\ee^{-2\ii\chi Nt}$、$|C_N|=1$。泊松分布求和得 $C_{\mathrm{coh}}=\exp[\mu(\ee^{-2\ii\chi t}-1)]$，其模为 $\ee^{-2\mu\sin^2\chi t}$。热态几何级数给出
+\[
+C_T=\frac{1}{1+\nu(1-\ee^{-2\ii\chi t})},\qquad
+|C_T|=[1+4\nu(1+\nu)\sin^2\chi t]^{-1/2}.
+\]
+同一平均数不能使后两个函数在一般时间相同。
+\item 与所给投影态作矩阵乘积，$P_\varphi=[1+\Re(\ee^{\ii\varphi}C)]/2$，扫描相位的可见度为 $|C|$。当 $\chi t$ 为整数倍 $\pi$ 时，所有整数光子数的相位均为一，因此三类光源的可见度都为一。数态的可见度始终为一，条纹相位携带 $N$ 信息。若 $\mu=\nu=0$，三类可见度在所有时刻均为一；一般情况下，相干态与热态还可能在非复现时刻偶然同模，其条件为 $4\mu z=\ln[1+4\nu(1+\nu)z]$，$z=\sin^2\chi t$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两条光路 $a,b$ 的相位差编码为 $U_\varphi=\exp(-\ii\varphi n_b)$，$n_b=b^\dagger b$，$\varphi$ 无量纲。比较两种固定总光子数 $N\geq1$ 的探测：一是 $N$ 个独立光子各处于 $(\ket{1,0}+\ket{0,1})/\sqrt2$；二是路径叠加态 $(\ket{N,0}+\ket{0,N})/\sqrt2$。两个输出测量均在相应对称、反对称叠加基中进行。
+两模数态正交归一。
+\begin{enumerate}
+\item 求独立光子端口计数分布及局部费舍尔信息 $F=\sum_m P_m(\partial_\varphi\ln P_m)^2$。
+\item 求路径叠加态二元测量概率与局部费舍尔信息，说明全局相位歧义。
+\item 若每个光子独立以概率 $\eta\in(0,1)$ 存活，丢失任意一个光子都毁掉路径叠加态的路径相干；损失事件被识别且不含相位信息。求按每次输入束计的有效信息，并与独立光子比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 单光子对称端口概率为 $p=|1+\ee^{-\ii\varphi}|^2/4=(1+\cos\varphi)/2$。独立性给出 $P_m=\binom Nm p^m(1-p)^{N-m}$。对数导数为 $(m-Np)p'/[p(1-p)]$，用二项方差 $Np(1-p)$，得 $F=N(p')^2/[p(1-p)]=N$，在端点以局部连续极限理解。
+\item 路径叠加态的相对相位为 $N\varphi$，二元概率 $P_\pm=(1\pm\cos N\varphi)/2$。代入定义得 $F=N^2$。但概率以 $2\pi/N$ 为周期，只给局部灵敏度；若先验相位范围大于该周期，必须有额外测量辨别不同条纹。
+\item 全部 $N$ 个光子存活的概率为 $\eta^N$，该概率与相位无关；其余已识别结果不贡献信息，故每次输入束的信息为 $F_{\mathrm{bundle}}=\eta^NN^2$。独立光子各以概率 $\eta$ 保留一单位信息，$F_{\mathrm{ind}}=\eta N$。路径叠加态在这一资源口径下优于独立输入当且仅当 $N\eta^{N-1}>1$；固定 $\eta<1$ 时大 $N$ 受指数损耗压制。
+\end{enumerate}
+\end{solution}
+\end{question}

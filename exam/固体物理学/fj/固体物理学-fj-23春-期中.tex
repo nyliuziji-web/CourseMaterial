@@ -1,0 +1,258 @@
+\heading{固体物理学-fj-23春-期中}
+
+\begin{question}
+
+\begin{enumerate}
+\item 考虑 $d=2$ 或 $3$ 维的单带电子，电荷为 $-e$，$e>0$。Bloch 周期部分的 Berry 联络与曲率为
+\[
+\mathcal{A}_i(\mathbf{k})=\ii\braket{u_{\mathbf{k}}}{\partial_{k_i}u_{\mathbf{k}}},
+\qquad \Omega(\mathbf{k})=\partial_{k_x}\mathcal{A}_y-\partial_{k_y}\mathcal{A}_x.
+\]
+在均匀静态弱磁场 $\mathbf{B}=B\hat{\mathbf{z}}$ 下，采用只保留态计数修正的半经典模型：能量 $\varepsilon_{\mathbf{k}}$ 不随 $B$ 改变，不计轨道磁矩、Zeeman 能量及 Landau 量子化，单位实空间体积内的态计数为
+\[
+\left[1+\frac{eB}{\hbar}\Omega(\mathbf{k})\right]
+\frac{\dd^{d}{k}}{(2\pi)^d},\qquad
+\left|\frac{eB\Omega(\mathbf{k})}{\hbar}\right|\ll1.
+\]
+给定内禀反常 Hall 电导率
+\[
+\sigma_{xy}=-\frac{e^2}{\hbar}\int\frac{\dd^{d}{k}}{(2\pi)^d}
+f(\varepsilon_{\mathbf{k}})\Omega(\mathbf{k}),
+\]
+其中 $f(\varepsilon)$ 为温度 $T$、化学势 $\mu$ 下的 Fermi 分布。用静态电子密度 $n(B)$ 证明本模型中的 St\v reda 关系
+\[
+\sigma_{xy}=-e\left.\left(\frac{\partial n}{\partial B}\right)_{\mu,T}\right|_{B=0}.
+\]
+\item 二维无质量 Dirac 电子的哈密顿量为
+\[
+H(\mathbf{k})=\hbar v(k_x\sigma_x+k_y\sigma_y),\qquad
+\varepsilon_s(\mathbf{k})=s\hbar v|\mathbf{k}|,\qquad s=\pm1,
+\]
+其中 $v>0$ 为速度，$\sigma_x,\sigma_y$ 是作用于两分量轨道基的 $2\times2$ Pauli 矩阵；该轨道指标不表示真实自旋。零温下 $E_{\mathrm{F}}=\hbar vk_{\mathrm{F}}>0$，价带填满，导带占据 $|\mathbf{k}|<k_{\mathrm{F}}$。密度扰动在两分量空间中正比于单位矩阵。求非相互作用密度响应 $\chi_0(q,\omega)$ 的粒子--空穴连续区边界，并在 $q>0,\omega>0$ 平面画出带内和带间连续区；$\omega$ 为角频率。
+\item 对无磁场、含非磁性杂质且保持时间反演对称性的金属，假设自旋不参与散射。用实空间或动量空间的物理图像说明弱局域化如何产生，以及它对扩散和电导率的影响。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 固定 $\mu,T$ 后，各态占据 $f(\varepsilon_{\mathbf{k}})$ 在此模型中不随 $B$ 改变，故
+\begin{align*}
+n(B)&=\int\frac{\dd^{d}{k}}{(2\pi)^d}
+\left[1+\frac{eB}{\hbar}\Omega(\mathbf{k})\right]f(\varepsilon_{\mathbf{k}})+O(B^2),\\
+-e\left.\frac{\partial n}{\partial B}\right|_{\mu,T,B=0}
+&=-\frac{e^2}{\hbar}\int\frac{\dd^{d}{k}}{(2\pi)^d}
+f(\varepsilon_{\mathbf{k}})\Omega(\mathbf{k})=\sigma_{xy}.
+\end{align*}
+
+
+\item 取 $\mathbf{q}=q\hat{\mathbf{x}}$，设跃迁前后动量大小为 $k$、$p=|\mathbf{k}+\mathbf{q}|$。Dirac 本征旋量可取
+\[
+u_s(\phi)=\frac{1}{\sqrt2}\begin{pmatrix}1\\s\ee^{\ii\phi}\end{pmatrix},
+\qquad
+\left|u_{s'}^\dagger(\phi')u_s(\phi)\right|^2
+=\frac{1+ss'\cos(\phi'-\phi)}{2}.
+\]
+该因子在一般夹角下非零，因此连续区内部由能量守恒和占据条件确定。
+
+带内跃迁满足 $k\leq k_{\mathrm{F}}$、$p\geq k_{\mathrm{F}}$ 和 $\omega=v(p-k)$。三角不等式给出 $p-k\leq q$。当 $q\leq2k_{\mathrm{F}}$，两个费米圆相交，可令 $p-k\to0$；当 $q>2k_{\mathrm{F}}$，最小能差由 $k=k_{\mathrm{F}}$、初动量与 $\mathbf{q}$ 反向取得，$p=q-k_{\mathrm{F}}$。故带内区的闭包为
+\[
+\boxed{\max(0,vq-2vk_{\mathrm{F}})\leq\omega\leq vq.}
+\]
+带间跃迁满足 $p\geq k_{\mathrm{F}}$、$k\geq0$，能差为 $\omega=v(p+k)$。固定 $p$ 时有 $k\geq|p-q|$，于是
+\[
+\min_{p\geq k_{\mathrm{F}}}(p+k)
+=\min_{p\geq k_{\mathrm{F}}}\bigl(p+|p-q|\bigr)
+=\begin{cases}2k_{\mathrm{F}}-q,&0<q<k_{\mathrm{F}},\\q,&q\geq k_{\mathrm{F}}.
+\end{cases}
+\]
+因此带间区的闭包为
+\[
+\boxed{\omega\geq\max(vq,\,2vk_{\mathrm{F}}-vq).}
+\]
+边界上的谱权重还取决于矩阵元；上式表示连续区的位置，不要求每条边界都有非零权重。
+\begin{center}
+\includegraphics[width=0.82\linewidth]{figures/固体物理学-fj-23春-期中-fig01.pdf}
+\end{center}
+
+\item 多次弹性散射可使电子沿闭合路径 $\gamma$ 返回出发点。时间反演对称性使同一几何回路的反向路径 $\bar\gamma$ 具有相同传播相位。杂质平均会消去一般不同路径之间的随机相位，却保留这对路径的干涉。若两条路径振幅均为 $A$，返回概率由不相干相加时的 $2|A|^2$ 增为 $|A+A|^2=4|A|^2$。
+
+返回概率增强意味着电子更难扩散到远处，故扩散系数减小。由 Einstein 关系 $\sigma=e^2(\partial n/\partial\mu)D$，电导率受到负修正。这种由时间反演路径相长干涉造成的弱修正即弱局域化；非弹性失相干会截断足够长的回路。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二维自由电子气具有两重自旋简并，面密度为 $n$，色散为 $\varepsilon_{\mathbf{k}}=\hbar^2k^2/(2m)$，$m>0$。零温时 $n=k_{\mathrm{F}}^2/(2\pi)$，$v_{\mathrm{F}}=\hbar k_{\mathrm{F}}/m$。定义推迟密度响应
+\[
+\chi_0(\mathbf{q},\omega)=2\int\frac{\dd^{2}{k}}{(2\pi)^2}
+\frac{f_{\mathbf{k}}-f_{\mathbf{k}+\mathbf{q}}}{\hbar\omega+\varepsilon_{\mathbf{k}}-\varepsilon_{\mathbf{k}+\mathbf{q}}+\ii0^+},
+\qquad f_{\mathbf{k}}=\Theta(k_{\mathrm{F}}-k),
+\]
+其中 $\omega>0$ 为角频率，$q=|\mathbf{q}|$。
+\begin{enumerate}
+\item 将积分写为 $\mathbf{k}\cdot\mathbf{q}=kq\cos\phi$，在 $q\ll k_{\mathrm{F}}$、$v_{\mathrm{F}}q\ll\omega$ 下显式进行角积分和径向积分，证明
+\[
+\chi_0(q,\omega)=\frac{nq^2}{m\omega^2}
+\left[1+\frac{3}{4}\left(\frac{v_{\mathrm{F}}q}{\omega}\right)^2
++O\!\left(\frac{v_{\mathrm{F}}^4q^4}{\omega^4}
++\frac{\hbar^2q^4}{m^2\omega^2}\right)\right].
+\]
+\item 电子气嵌在均匀介质中，介电常数为 $\epsilon=\epsilon_0\epsilon_r>0$。实空间两电子相互作用为 $e^2/(4\pi\epsilon r)$，其二维 Fourier 核为 $v_c(q)=e^2/(2\epsilon q)$。随机相位近似给出
+\[
+\chi_{\mathrm{RPA}}(q,\omega)=\frac{\chi_0(q,\omega)}{1-v_c(q)\chi_0(q,\omega)}.
+\]
+求长波等离激元频率 $\Omega(q)$ 至 $\Omega^2$ 的 $q^2$ 阶，写出最低阶频率 $\Omega_p(q)$，并给出该展开与(a)条件相容的长波范围。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对第二项换元 $\mathbf{k}+\mathbf{q}\mapsto\mathbf{k}$，将两个积分统一到费米圆盘。记
+\[
+a=\hbar(\omega+\ii0^+),\qquad
+b=\frac{\hbar^2kq}{m}\cos\phi,\qquad c=\frac{\hbar^2q^2}{2m},
+\]
+则
+\begin{align*}
+\chi_0&=2\int_{k<k_{\mathrm{F}}}\frac{k\,\dd{k}\,\dd{\phi}}{(2\pi)^2}
+\left(\frac{1}{a-b-c}-\frac{1}{a-b+c}\right)\\
+&=2\int_{k<k_{\mathrm{F}}}\frac{k\,\dd{k}\,\dd{\phi}}{(2\pi)^2}
+\frac{2c}{(a-b)^2-c^2}.
+\end{align*}
+在 $|b|,c\ll|a|$ 时展开；角积分使奇次 $b$ 项消失，保留所需偶次项为
+\[
+\frac{2c}{(a-b)^2-c^2}
+\longmapsto\frac{2c}{a^2}\left[1+\frac{3b^2+c^2}{a^2}
++O\!\left(\frac{b^4+b^2c^2+c^4}{a^4}\right)\right].
+\]
+所用角积分及圆盘矩为
+\begin{align*}
+&\int_0^{2\pi}\dd{\phi}=2\pi,\qquad
+\int_0^{2\pi}\cos^2\phi\,\dd{\phi}=\pi,\\
+&2\int_0^{k_{\mathrm{F}}}\frac{k\,\dd{k}}{(2\pi)^2}\int_0^{2\pi}\dd{\phi}
+=\frac{k_{\mathrm{F}}^2}{2\pi}=n,\\
+&\frac{2}{n}\int_0^{k_{\mathrm{F}}}\frac{k^3\,\dd{k}}{(2\pi)^2}
+\int_0^{2\pi}\cos^2\phi\,\dd{\phi}=\frac{k_{\mathrm{F}}^2}{4}.
+\end{align*}
+因此 $2c/a^2=q^2/(m\omega^2)$，$3\langle b^2\rangle/a^2=3v_{\mathrm{F}}^2q^2/(4\omega^2)$，从而
+\[
+\boxed{\chi_0=\frac{nq^2}{m\omega^2}
+\left[1+\frac{3v_{\mathrm{F}}^2q^2}{4\omega^2}
++O\!\left(\frac{v_{\mathrm{F}}^4q^4}{\omega^4}
++\frac{\hbar^2q^4}{m^2\omega^2}\right)\right].}
+\]
+这里 $c/a=\hbar q^2/(2m\omega)$ 的反冲修正比保留项高阶。
+
+\item 极点条件 $1-v_c\chi_0=0$ 给出
+\[
+\Omega^2=\Omega_p^2\left(1+\frac{3v_{\mathrm{F}}^2q^2}{4\Omega^2}+\cdots\right),
+\qquad \boxed{\Omega_p(q)=\sqrt{\frac{ne^2q}{2m\epsilon}}.}
+\]
+令 $\Omega^2=\Omega_p^2+\delta$。由于 $\Omega_p^2\propto q$，$\delta=O(q^2)$，在修正项分母代入最低阶值得到
+\[
+\boxed{\Omega^2(q)=\frac{ne^2}{2m\epsilon}q+\frac{3}{4}v_{\mathrm{F}}^2q^2+O(q^3).}
+\]
+要求 $v_{\mathrm{F}}q\ll\Omega_p$，故可取
+\[
+q\ll k_{\mathrm{F}},\qquad
+q\ll\frac{ne^2}{2m\epsilon v_{\mathrm{F}}^2}.
+\]
+此时等离激元位于长波粒子--空穴连续区上方。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{27\baselineskip}
+\begin{question}
+考虑边长为 $L$ 的二维无磁场无序金属，电子有效质量为 $m>0$、电荷为 $-e$（$e>0$）。电子具有两重自旋简并、抛物色散 $\varepsilon_k=\hbar^2k^2/(2m)$，面密度 $n=k_{\mathrm{F}}^2/(2\pi)$。记
+\[
+v=\frac{\hbar k_{\mathrm{F}}}{m},\quad \lambda=\frac{1}{k_{\mathrm{F}}},\quad
+\ell=v\tau,\quad D=\frac{v^2\tau}{2},\quad
+\sigma_0=\frac{ne^2\tau}{m},
+\]
+其中 $\tau$ 为输运弛豫时间，$k_{\mathrm{F}}\ell\gg1$。扩散长度为 $l_D(t)=\sqrt{2Dt}$，样品边界给出相干时间截止 $\tau_\phi=L^2/(2D)\gg\tau$。无自旋--轨道散射时，给定弱局域化修正
+\[
+\frac{\delta\sigma}{\sigma_0}
+=-\int_\tau^{\tau_\phi}\frac{\lambda v\,\dd{t}}{\pi l_D(t)^2}.
+\]
+定义 $G_0=2e^2/h$、$g=\sigma/G_0$ 及单参数标度函数
+\[
+\beta(g)=\frac{\dd\ln g}{\dd\ln L}.
+\]
+讨论强局域极限时，采用 $g(L)\sim C\ee^{-L/\xi}$，其中 $C>0$、局域化长度 $\xi>0$ 不随 $L$ 变化。
+\begin{enumerate}
+\item 从给定积分求大 $g$ 时 $\beta(g)\simeq-a/g$ 的常数 $a$。在 $\beta$--$\ln g$ 平面画出与大、小 $g$ 渐近式相符的连续示意曲线，标明 $L$ 增大时的流向，并说明两端的变化趋势。
+\item 自旋--轨道散射引入时间 $\tau_{\mathrm{so}}$，修正变为
+\[
+\frac{\delta\sigma}{\sigma_0}
+=-\int_\tau^{\tau_\phi}\frac{\lambda v\,\dd{t}}{\pi l_D(t)^2}
+\left(\frac{3}{2}\ee^{-t/\tau_{\mathrm{so}}}-\frac{1}{2}\right).
+\]
+说明短、长时间干涉修正的符号；在 $\tau_{\mathrm{so}}\sim\tau\ll\tau_\phi$ 时证明大 $g$ 下 $\beta(g)\simeq a/(2g)$。画出两端渐近式之间只有一个零点时的标度曲线与流向，说明金属、局域化两端以及临界点的稳定性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $2D=v^2\tau$、$\lambda v=\hbar/m$ 和 $\tau_\phi/\tau=L^2/\ell^2$，有
+\[
+\frac{\delta\sigma}{\sigma_0}
+=-\frac{1}{\pi k_{\mathrm{F}}\ell}\ln\frac{\tau_\phi}{\tau}
+=-\frac{2}{\pi k_{\mathrm{F}}\ell}\ln\frac{L}{\ell}.
+\]
+两重自旋计数给出
+\[
+g_0=\frac{\sigma_0}{G_0}
+=\frac{nh\tau}{2m}=\frac{k_{\mathrm{F}}\ell}{2},
+\qquad
+g(L)=g_0-\frac{1}{\pi}\ln\frac{L}{\ell}.
+\]
+故在 $g\gg1$、对数修正仍受控时，
+\[
+\boxed{\beta(g)\simeq-\frac{1}{\pi g},\qquad a=\frac{1}{\pi}.}
+\]
+$L$ 增大使大 $g$ 缓慢减小。弱修正在 $g=O(1)$ 时失效；强局域端由所给模型得到
+\[
+\beta(g)=\frac{\dd(-L/\xi)}{\dd\ln L}
+=-\frac{L}{\xi}=\ln\frac{g}{C}\longrightarrow-\infty.
+\]
+小 $g$ 因而继续流向 $0$。图示采用两端之间没有零点的连续插值；中间区域的具体曲线不由弱局域化积分确定。
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.1cm,>=Stealth]
+\draw[->] (-2.5,0)--(3.8,0) node[right] {$\ln g$};
+\draw[->] (-2.3,-2.2)--(-2.3,.5) node[above] {$\beta$};
+\draw[thick,CourseBlue] (-2.05,-2)..controls(-1.1,-1) and(-.3,-.45)..(.8,-.2)
+..controls(1.8,-.08) and(2.8,-.04)..(3.4,-.02);
+\draw[->,thick] (-.9,.2)--(-1.8,.2);
+\draw[->,thick] (2.8,.2)--(1.9,.2);
+\node[above] at (.45,.2) {Increasing $L$};
+\node[below] at (2.15,-.25) {$-a/g$};
+\node[right] at (-.70,-1.70) {$\ln(g/C)$};
+\end{tikzpicture}
+\end{center}
+
+\item 当 $t\ll\tau_{\mathrm{so}}$，括号趋于 $1$，返回路径给出负电导修正；当 $t\gg\tau_{\mathrm{so}}$，括号趋于 $-1/2$，长回路给出正电导修正，即弱反局域化。令
+\[
+I(\tau_\phi)=\int_\tau^{\tau_\phi}\frac{\dd{t}}{t}
+\left(\frac{3}{2}\ee^{-t/\tau_{\mathrm{so}}}-\frac{1}{2}\right).
+\]
+由(a)中的系数，$g=g_0-I/(2\pi)$。对积分上限求导，得到
+\[
+\frac{\dd g}{\dd\ln L}
+=-\frac{1}{\pi}\left(\frac{3}{2}\ee^{-\tau_\phi/\tau_{\mathrm{so}}}-\frac{1}{2}\right),
+\qquad
+\boxed{\beta(g)\simeq\frac{1}{2\pi g}=\frac{a}{2g}.}
+\]
+因此大 $g$ 随 $L$ 增大而增大；强局域端仍有 $\beta\simeq\ln(g/C)<0$，小 $g$ 流向 $0$。连续曲线必在两端之间经过零点。在题定的单零点情形，$g<g_c$ 流向局域化端，$g>g_c$ 流向金属端，$g_c$ 是不稳定临界点；$g_c$ 的数值不能由大 $g$ 展开确定。
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.1cm,>=Stealth]
+\draw[->] (-2.5,0)--(3.8,0) node[right] {$\ln g$};
+\draw[->] (-2.3,-2.1)--(-2.3,1.25) node[above] {$\beta$};
+\draw[thick,CourseBlue] (-2.05,-1.9)..controls(-1.2,-1) and(-.3,-.4)..(0,0)
+..controls(.45,.75) and(.9,.8)..(1.4,.45)
+..controls(2.1,.12) and(2.8,.06)..(3.4,.025);
+\fill (0,0) circle (1.8pt);
+\node[below right] at (0,0) {$\ln g_c$};
+\draw[->,thick] (-.5,.2)--(-1.5,.2);
+\draw[->,thick] (1.6,.95)--(2.6,.95) node[right] {Increasing $L$};
+\node[above] at (2.65,.22) {$a/(2g)$};
+\node[right] at (-.65,-1.65) {$\ln(g/C)$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{solution}
+\end{question}

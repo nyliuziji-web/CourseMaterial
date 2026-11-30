@@ -1,0 +1,362 @@
+\heading{电动力学-slj-模拟题2-期末}
+
+\begin{question}
+折射率 $n_1>n_2>0$ 的均匀、线性、各向同性、无耗非磁介质分别占据 $z<0$、$z>0$，界面无自由面源，一束窄角谱 $s$ 偏振光束从介质 1 入射，
+中心入射角满足 $\arcsin(n_2/n_1)<\theta<\pi/2$，角频率 $\omega>0$，真空波数为 $k_0=\omega/c$。定义
+$k_x=k_0n_1\sin\theta$、$k_{z1}=\sqrt{k_0^2n_1^2-k_x^2}>0$、$\kappa=\sqrt{k_x^2-k_0^2n_2^2}>0$。
+入射面为 $xz$ 平面，$s$ 偏振的电场沿 $y$；$E_r$ 表示反射电场复振幅，取时间因子 $\ee^{-\ii\omega t}$。
+\begin{enumerate}
+\item 由切向场边界条件求中心平面波的复反射系数 $r_s=\ee^{\ii\varphi(k_x)}$，写出连续的反射相位。
+\item 假设波束角谱足够窄，驻相近似成立，证明反射光束相对于几何镜面反射位置的横向位移
+$D=-\partial_{k_x}\varphi$。
+\item 求 $D$ 的显式表达式，并解释中心角无限接近临界角时为什么不能将理想平面波计算发散直接
+视为真实有限光束的无限横移。
+\item 不作窄谱近似。设界面入射角谱 $A(k_x)$ 为实、光滑函数，紧支撑于 $0<k_x<n_1k_0$，可跨越临界波数 $n_2k_0$。以 $|E_r(x,0)|^2$ 定义反射电场强度重心，推导其精确角谱积分式，并证明临界点的相位导数奇性可积。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用电场振幅 $1,r_s,t_s$，切向 $E,H$ 连续给出
+\[
+ 1+r_s=t_s,\qquad k_{z1}(1-r_s)=\ii\kappa t_s.
+\]
+因此
+\[
+ \boxed{r_s=\frac{k_{z1}-\ii\kappa}{k_{z1}+\ii\kappa},\qquad |r_s|=1}.
+\]
+在 $k_0n_2<k_x<k_0n_1$ 区间可连续取
+\[
+ \boxed{\varphi(k_x)=-2\arctan\frac{\kappa}{k_{z1}}}.
+\]
+由临界点向掠入射方向变化时，$\varphi$ 从 $0$ 连续趋于 $-\pi$。
+
+\item 令入射束在界面的几何中心为 $x=0$，窄角谱为 $A(k_x)$。反射波的法向波矢反号，所以
+\[
+ E_r(x,z)\propto\int A(k_x)
+ \ee^{\ii[k_xx-k_{z1}(k_x)z+\varphi(k_x)]}\dd k_x.
+\]
+在中心 $\bar k_x$ 附近将反射相位线性化，驻相条件为
+\[
+ 0=x-z\frac{\partial k_{z1}}{\partial k_x}+\varphi'
+ =x+\frac{\bar k_x}{\bar k_{z1}}z+\varphi'(\bar k_x).
+\]
+几何反射轨迹是 $x_0=-\bar k_xz/\bar k_{z1}$，故
+\[
+ \boxed{D=x-x_0=-\left.\frac{\partial\varphi}{\partial k_x}\right|_{\bar k_x}}.
+\]
+这要求反射系数在谱宽内可由常振幅和线性相位近似，例如
+$|\varphi''|(\Delta k_x)^2\ll1$，且主要角谱位于全反射区；$\Delta k_x$ 表示角谱特征宽度。
+
+\item 记 $p=k_{z1}$、$q=\kappa$，则 $p'=-k_x/p$、$q'=k_x/q$。所以
+\[
+ \varphi'=-2\frac{q'p-qp'}{p^2+q^2}
+ =-2\frac{k_xp/q+k_xq/p}{p^2+q^2}
+ =-\frac{2k_x}{pq}.
+\]
+因此
+\[
+ \boxed{D=\frac{2k_x}{k_{z1}\kappa}
+ =\frac{2\tan\theta}{k_0\sqrt{n_1^2\sin^2\theta-n_2^2}}}.
+\]
+当中心角趋近临界角，$\kappa\to0$，相位导数快速变化。有限束宽对应非零 $\Delta k_x$，此时相位线性化先失效，角谱还可能跨入部分透射区，使反射振幅也随 $k_x$ 改变。
+真实束峰或能流重心须由完整角谱积分求得，数值依赖束宽与束形；不能将中心平面波的相位导数发散直接解释为有限光束的无限横移，不再由单个中心波数决定。
+\item 写 $f(k_x)=A(k_x)r_s(k_x)$，并取
+$E_r(x,0)=\int f(k_x)\ee^{\ii k_xx}\dd k_x$。
+谱端点上 $f$ 为零。跨临界点时分别在两侧分部积分；$f$ 连续，使内部端点项相消，其平方根型导数奇性可积。于是 $xE_r=\ii\int f'(k_x)\ee^{\ii k_xx}\dd k_x$。
+傅里叶正交积分为 $\int\ee^{\ii(k-k')x}\dd x=2\pi\delta(k-k')$，故
+\[
+ \bar x=\frac{\int x|E_r|^2\dd x}{\int|E_r|^2\dd x}
+ =-\frac{\int\Im(f^*f')\dd k_x}{\int|f|^2\dd k_x}
+ =-\frac{\int |A|^2\Im(r_s^*r_s')\dd k_x}{\int |Ar_s|^2\dd k_x}.
+\]
+实的 $A$ 使 $AA'|r_s|^2$ 不贡献虚部。全反射部分有
+$\Im(r_s^*r_s')=\varphi'$；部分透射区的 $s$ 偏振反射系数为正实数，因此该虚部为零。
+令 $k_c=n_2k_0$，临界点右侧
+$\kappa\sim\sqrt{2k_c(k_x-k_c)}$，$k_{z1}$ 趋于正数，故
+$-\varphi'\propto(k_x-k_c)^{-1/2}$。由于 $\int_0^\epsilon s^{-1/2}\dd s=2\sqrt\epsilon$，有限平滑角谱的重心有限。只有当角谱进一步收缩且相位在谱宽内近似线性时，积分商才约化为第 (b) 问的中心相位导数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空理想金属长方体谐振腔边长 $a=b=L>0$、$d=2L$。先考虑满足六壁狄利克雷零边界条件的辅助标量亥姆霍兹模式，其频率为
+$\omega_{mnp}=\pi c\sqrt{(m/a)^2+(n/b)^2+(p/d)^2}$，$m,n,p$ 为正整数。
+坐标区域为 $0<x<a$、$0<y<b$、$0<z<d$；TE、TM 分别表示相对于 $z$ 的横电（$E_z=0$）和横磁（$B_z=0$）模。
+\begin{enumerate}
+\item 计算 $(1,2,1)$ 与 $(2,1,1)$ 的频率并说明它们为何简并。
+\item 当 $a=L(1+\eta),b=L(1-\eta)$、$|\eta|\ll1$ 时求简并劈裂到一阶。
+\item 说明真实麦克斯韦模还需检查哪些额外条件。
+\item 对三个指标均正的模式构造两组归一化的电场振幅向量，并求相应单一矢量模的周期平均总场能。用 $E_a$ 表示向量振幅的复标量系数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 直接代入给定频率，
+\[
+ \boxed{\omega_{121}=\omega_{211}=\frac{\pi c}{L}\sqrt{\frac{21}{4}}\equiv\omega_0}.
+\]
+$a=b$ 时交换 $x,y$ 是腔体的对称操作，把两个不同本征函数互相映射而不改变频率。
+在题给正整数标量族内，$4m^2+4n^2+p^2=21$ 只有 $(1,2,1)$、$(2,1,1)$ 两解，因此这一标量频率为二重简并。
+
+\item 由 $(1\pm\eta)^{-2}=1\mp2\eta+O(\eta^2)$，
+\[
+ \omega_{121}^2=\left(\frac{\pi c}{L}\right)^2
+ \left(\frac{21}{4}+6\eta+O(\eta^2)\right),
+ \quad
+ \omega_{211}^2=\left(\frac{\pi c}{L}\right)^2
+ \left(\frac{21}{4}-6\eta+O(\eta^2)\right).
+\]
+开方得到
+\[
+ \omega_{121}=\omega_0\left(1+\frac{4}{7}\eta+O(\eta^2)\right),\qquad
+ \omega_{211}=\omega_0\left(1-\frac{4}{7}\eta+O(\eta^2)\right).
+\]
+故有符号频差为
+\[
+ \boxed{\omega_{121}-\omega_{211}
+ =\frac{12\pi c}{L\sqrt{21}}\eta+O(\eta^2)}.
+\]
+劈裂的正大小取该一阶式的绝对值；扰动破坏了原先保护简并的 $x,y$ 交换对称性。
+
+\item 麦克斯韦模必须同时满足无源散度、两条旋度方程，以及金属壁上的切向 $E=0$、法向 $B=0$。一个标量狄利克雷本征函数不能直接作为任意场分量。
+定义 $k_x=m\pi/a$、$k_y=n\pi/b$、$k_z=p\pi/d$ 为分离波数，$A_x,A_y,A_z$ 为复振幅。取时间因子 $\ee^{-\ii\omega t}$，对三个非零指标，可取
+\[
+ \begin{aligned}
+ E_x&=A_x\cos k_xx\sin k_yy\sin k_zz,\\
+ E_y&=A_y\sin k_xx\cos k_yy\sin k_zz,\\
+ E_z&=A_z\sin k_xx\sin k_yy\cos k_zz,
+ \end{aligned}
+\]
+其壁面条件成立，而 $\nabla\cdot\mathbf{E}=0$ 要求
+$k_xA_x+k_yA_y+k_zA_z=0$。于是每组三个正指标有两个独立矢量模，磁场由 $\mathbf{B}=(\ii\omega)^{-1}\nabla\times\mathbf{E}$ 得出。
+相对 $z$ 分类，TE 要求 $p\geq1$、$m,n\geq0$ 且不同时为零；TM 要求 $m,n\geq1$、$p\geq0$。零指标时须重新核对非零场与独立模数，不能一律乘二。本题两组指标均为正，各允许 TE、TM 两种模式；理想麦克斯韦腔中相应频率共有四个独立模式。
+\item 定义 $k_t=\sqrt{k_x^2+k_y^2}$ 和 $k=\sqrt{k_t^2+k_z^2}=\omega/c$。可取
+\[
+ \mathbf{e}_1=\frac{1}{k_t}(k_y,-k_x,0),\qquad
+ \mathbf{e}_2=\frac{1}{k_tk}(k_xk_z,k_yk_z,-k_t^2).
+\]
+直接点乘可得 $\mathbf{e}_i\cdot\mathbf{k}=0$、$\mathbf{e}_i\cdot\mathbf{e}_j=\delta_{ij}$，$i,j=1,2$，其中 $\delta_{ij}$ 为克罗内克符号。令第 (c) 问振幅向量为 $\mathbf{A}=E_a\mathbf{e}_i$，腔体体积为 $\mathcal{V}=abd$。每个非零正弦或余弦平方的单方向积分均为相应边长的一半，故
+\[
+ \int_{\mathcal{V}}|\mathbf{E}|^2\dd^3r=\frac{\mathcal{V}|E_a|^2}{8},\qquad
+ \overline U_E=\frac{\epsilon_0\mathcal{V}|E_a|^2}{32}.
+\]
+由 $\mathbf{B}=(\ii\omega)^{-1}\nabla\times\mathbf{E}$、$\nabla\times\nabla\times\mathbf{E}=k^2\mathbf{E}$，分部积分的边界项因切向电场为零消失，得到
+$\int|\mathbf{B}|^2\dd^3r=c^{-2}\int|\mathbf{E}|^2\dd^3r$。
+因此 $\overline U_B=\overline U_E$，总能量为
+$\overline U=\epsilon_0\mathcal{V}|E_a|^2/16$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+电荷 $q$、恒定静质量 $m>0$ 的粒子在瞬时速度 $\mathbf{v}=v\hat{\mathbf{x}}$ 下受到垂直于速度的外力，实验室瞬时加速度为
+$\mathbf{a}=a\hat{\mathbf{y}}$，$0<v<c$、$\gamma=(1-v^2/c^2)^{-1/2}$。用外力确定轨道，忽略辐射反作用对该瞬时运动的修正。$q\ne0$；$P$ 为按实验室源时间计量的全方向总辐射功率，$F_\perp$ 为横向外力大小。
+\begin{enumerate}
+\item 求总辐射功率，并改写为横向外力的函数。
+\item 比较 $v\ll c$ 的极限。
+\item 从粒子瞬时静止系的拉莫尔功率、加速度变换和辐射四动量变换推导第 (a) 问的功率。
+\item 令外力来自均匀磁场，粒子始终垂直于 $\mathbf{B}$ 运动，$B=|\mathbf{B}|>0$。在每圈辐射损失远小于粒子动能的缓变近似下，给定 $\gamma(0)=\gamma_0>1$，求辐射冷却的 $\gamma(t)$ 与瞬时回旋半径。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 李纳总发射功率为
+\[
+P=\frac{q^2\gamma^6}{6\pi\epsilon_0c^3}
+\left(a^2-\frac{|\mathbf{v}\times\mathbf{a}|^2}{c^2}\right).
+\]
+因 $\mathbf{a}\perp\mathbf{v}$，括号中
+\[
+ a^2-\frac{|\mathbf{v}\times\mathbf{a}|^2}{c^2}
+ =a^2(1-v^2/c^2)=\frac{a^2}{\gamma^2}.
+\]
+代入李纳公式得到
+\[
+ \boxed{P=\frac{q^2\gamma^4a^2}{6\pi\epsilon_0c^3}}.
+\]
+此瞬时 $\dot\gamma=\gamma^3\mathbf{v}\cdot\mathbf{a}/c^2=0$，故
+$\mathbf{F}=\dd(\gamma m\mathbf{v})/\dd t=\gamma m\mathbf{a}$。于是等价的力表示为
+\[
+ \boxed{P=\frac{q^2\gamma^2F_\perp^2}{6\pi\epsilon_0m^2c^3}}.
+\]
+
+\item $v\ll c$ 时 $\gamma\to1$、$F_\perp\to ma$，所以
+\[
+ \boxed{P\longrightarrow\frac{q^2a^2}{6\pi\epsilon_0c^3}
+ =\frac{q^2F_\perp^2}{6\pi\epsilon_0m^2c^3}},
+\]
+即拉莫尔结果。
+\item 以星号表示瞬时静止系。沿瞬时速度作洛伦兹变换，$\dd t^*=\dd t/\gamma$，横向速度变换为 $v_y^*=v_y/[\gamma(1-vv_x/c^2)]$。在指定事件 $v_x=v,v_y=0$，所以 $a_y^*=\gamma^2a$。拉莫尔功率为
+$P^*=q^2\gamma^4a^2/(6\pi\epsilon_0c^3)$。
+其角分布前后对称，故小固有时段 $\dd\tau$ 内辐射四动量为 $(P^*\dd\tau/c,\mathbf{0})$。变到实验室后辐射能量增为 $\gamma P^*\dd\tau$，而时间段为 $\dd t=\gamma\dd\tau$，因而 $P=P^*$，即第 (a) 问结果。
+\item 洛伦兹力大小为 $|q|vB$。代入力形式并用 $v^2=c^2(1-\gamma^{-2})$，得到
+\[
+ P=\frac{q^4B^2}{6\pi\epsilon_0m^2c}(\gamma^2-1),\qquad
+ \frac{\dd\gamma}{\dd t}=-\kappa(\gamma^2-1),\qquad
+ \kappa=\frac{q^4B^2}{6\pi\epsilon_0m^3c^3}.
+\]
+分离变量积分，$\operatorname{arccoth}\gamma=\tfrac{1}{2}\ln[(\gamma+1)/(\gamma-1)]$ 的导数为 $-1/(\gamma^2-1)$，故
+\[
+ \gamma(t)=\coth\left(\kappa t+\operatorname{arccoth}\gamma_0\right),\qquad
+ R(t)=\frac{mc}{|q|B}\sqrt{\gamma(t)^2-1}.
+\]
+解保持 $\gamma>1$ 并渐近趋于 $1$。瞬时圆轨道近似的充分缓变条件为
+$P(2\pi\gamma m/|q|B)\ll(\gamma-1)mc^2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+实验室系有两束光子，能量分别 $E_1,E_2>0$，沿 $+x$、$-x$ 相向传播。
+$V_x$ 表示质心速度的 $x$ 分量。
+\begin{enumerate}
+\item 求总系统的不变质量、质心速度。
+\item 说明哪种情形质心静止以及当 $E_2\to0^+$ 时不变质量的极限。
+\item 求质心系中两束光子的能量，并用快度 $y$ 表示质心速度，其中 $V_x=c\tanh y$。
+\item 固定实验室总能量 $E_{\mathrm{tot}}=E_1+E_2$，求系统不变质量的最大值。以相对能量不平衡 $\delta=(E_1-E_2)/E_{\mathrm{tot}}$ 表示结果并给出小不平衡展开。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 总能量和总动量为
+\[
+ E=E_1+E_2,\qquad \mathbf{P}=\frac{E_1-E_2}{c}\hat{\mathbf{x}}.
+\]
+由 $M^2c^4=E^2-c^2P^2$，
+\[
+ \boxed{M=\frac{2\sqrt{E_1E_2}}{c^2}}.
+\]
+因 $E_1,E_2>0$，总四动量为类时，存在零总动量系。沿 $x$ 以速度 $V$ 变换，$P_x'=\gamma_V(P_x-VE/c^2)$；令 $P_x'=0$，得到该系相对实验室的速度
+\[
+ \boxed{\mathbf{V}=\frac{c^2\mathbf{P}}{E}
+ =c\frac{E_1-E_2}{E_1+E_2}\hat{\mathbf{x}}},\qquad |\mathbf{V}|<c.
+\]
+
+\item 质心静止当且仅当 $E_1=E_2$，此时实验室就是质心系，$M=2E_1/c^2$。
+若固定 $E_1>0$，令 $E_2\to0^+$，
+\[
+ \boxed{M\to0,\qquad \mathbf{V}\to c\hat{\mathbf{x}}}.
+\]
+对每个非零 $E_2$ 仍有亚光速的质心系；恰到 $E_2=0$ 时只剩单束光，总四动量变为类光，便不存在静止惯性系。
+\item 令 $\beta_V=V_x/c=(E_1-E_2)/(E_1+E_2)$，则
+\[
+ \gamma_V=\frac{E_1+E_2}{2\sqrt{E_1E_2}},\quad
+ E_1'=\gamma_VE_1(1-\beta_V)=\sqrt{E_1E_2},\quad
+ E_2'=\gamma_VE_2(1+\beta_V)=\sqrt{E_1E_2}.
+\]
+由 $\tanh y=\beta_V$，$\ee^{2y}=(1+\beta_V)/(1-\beta_V)=E_1/E_2$，所以 $y=\tfrac{1}{2}\ln(E_1/E_2)$。
+\item 用 $4E_1E_2=(E_1+E_2)^2-(E_1-E_2)^2$，
+\[
+ M=\frac{E_{\mathrm{tot}}}{c^2}\sqrt{1-\delta^2}
+ \le\frac{E_{\mathrm{tot}}}{c^2},\qquad -1<\delta<1.
+\]
+最大值仅在 $\delta=0$、两束等能时取到。小不平衡下
+$M=(E_{\mathrm{tot}}/c^2)[1-\delta^2/2+O(\delta^4)]$；一阶项消失与交换两束不改变不变质量一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+真空占 $z<0$，均匀线性导电介质占 $z>0$，其绝对介电常数为 $\varepsilon>0$、磁导率为 $\mu_0$、电导率为 $\sigma>0$，在所论频段可视为常数。角频率 $\omega>0$ 的平面波从真空正入射，入射电场沿 $x$，复振幅为 $E_0$，时间因子为 $\ee^{-\ii\omega t}$。界面无额外理想面电流，远处无入射波。
+\begin{enumerate}
+\item 从麦克斯韦方程推导介质波数 $k=k_r+\ii k_i$ 的方程，并选择物理支求 $k_r,k_i$。
+\item 求复波阻抗、振幅反射系数和透射系数，写出介质内电场与磁场。
+\item 对整个半空间积分平均焦耳热，证明它恰等于进入介质的平均能流。
+\item 给出良导体 $\sigma\gg\varepsilon\omega$ 的趋肤深度和阻抗。讨论 $\sigma\to0^+$ 与先把吸收层厚度取为无穷大这两个极限是否可交换。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\mathbf{E}=E_t\ee^{\ii kz}\hat{\mathbf{x}}$。由
+$\nabla\times\mathbf{E}=\ii\omega\mu_0\mathbf{H}$、
+$\nabla\times\mathbf{H}=(\sigma-\ii\omega\varepsilon)\mathbf{E}$，消去磁场，得到
+\[
+ k^2=\mu_0\varepsilon\omega^2+\ii\mu_0\sigma\omega.
+\]
+被动半空间选择 $k_r,k_i>0$，故
+\begin{align*}
+ k_r&=\omega\sqrt{\frac{\mu_0\varepsilon}{2}}
+ \left[\sqrt{1+\left(\frac{\sigma}{\varepsilon\omega}\right)^2}+1\right]^{1/2},\\
+ k_i&=\omega\sqrt{\frac{\mu_0\varepsilon}{2}}
+ \left[\sqrt{1+\left(\frac{\sigma}{\varepsilon\omega}\right)^2}-1\right]^{1/2}.
+\end{align*}
+两式满足 $k_r^2-k_i^2=\mu_0\varepsilon\omega^2$、$2k_rk_i=\mu_0\sigma\omega$，$k_i$ 使场向内衰减。
+\item 波阻抗为 $Z=\omega\mu_0/k$，真空阻抗为 $Z_0=\sqrt{\mu_0/\epsilon_0}$。令反射、透射振幅比分别为 $r,t$，界面连续性给
+$1+r=t$、$(1-r)/Z_0=t/Z$。因此
+\[
+ r=\frac{Z-Z_0}{Z+Z_0},\qquad t=\frac{2Z}{Z+Z_0},
+ \qquad \mathbf{E}=tE_0\ee^{\ii kz}\hat{\mathbf{x}},\quad
+ \mathbf{H}=\frac{k}{\omega\mu_0}tE_0\ee^{\ii kz}\hat{\mathbf{y}}.
+\]
+\item 平均体热功率密度为 $\sigma|\mathbf{E}|^2/2$，单位面积总吸收为
+\[
+ P_A=\int_0^\infty\frac{\sigma|tE_0|^2}{2}\ee^{-2k_i z}\dd z
+ =\frac{\sigma|tE_0|^2}{4k_i}
+ =\frac{k_r|tE_0|^2}{2\omega\mu_0}.
+\]
+最后一式用了 $2k_rk_i=\mu_0\sigma\omega$，恰等于界面的介质侧
+$\langle S_z(0^+)\rangle=\Re(E_xH_y^*)/2$。由两条界面方程也得
+$\langle S_z(0^+)\rangle=|E_0|^2(1-|r|^2)/(2Z_0)$，从而反射与吸收功率之和等于入射功率。
+\item 良导体中
+\[
+ k_r\simeq k_i\simeq\sqrt{\frac{\mu_0\sigma\omega}{2}},\qquad
+ \delta=\frac{1}{k_i}\simeq\sqrt{\frac{2}{\mu_0\sigma\omega}},\qquad
+ Z\simeq(1-\ii)\sqrt{\frac{\mu_0\omega}{2\sigma}}.
+\]
+若先把积分深度取为无穷大，任意 $\sigma>0$ 下进入介质的能量最终全部变为热；令 $\sigma\to0^+$，吸收长度发散，但积分热功率趋于无损介质的透射功率。若先令 $\sigma=0$，焦耳热严格为零，透射功率流到无穷远。因此这两个极限不能交换。对固定有限厚度，$\sigma\to0$ 时吸收趋零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+静质量 $m>0$、电荷 $q\ne0$ 的粒子置于外加均匀恒定场
+$\mathbf{E}=E_0\hat{\mathbf{z}}$、$\mathbf{B}=B_0\hat{\mathbf{z}}$，$E_0>0$、$B_0\ge0$。初始位置为原点，初始动量为 $p_\perp\hat{\mathbf{x}}$，$p_\perp\ge0$。忽略辐射反作用和外场反馈。$t$ 为实验室时间，$\tau$ 为固有时，初值为 $t=\tau=0$。定义有符号频率 $\omega_E=qE_0/(mc)$、$\omega_B=qB_0/m$，以及 $\gamma_\perp=\sqrt{1+p_\perp^2/(m^2c^2)}$。
+\begin{enumerate}
+\item 将洛伦兹方程改写为固有时方程，求能量和三个动量分量。
+\item 积分求 $t(\tau)$ 和完整空间轨迹，给出 $B_0=0$ 的连续极限。
+\item 消去固有时，求 $p_z(t)$、洛伦兹因子及实验室瞬时回旋角频率，讨论长时间速度极限。
+\item 核对质量壳条件和电场做功关系，说明磁场为何能改变轨迹而不改变粒子能量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记能量为 $\mathcal{E}=\gamma mc^2$，动量为 $\mathbf{p}=\gamma m\mathbf{v}$，且 $\dd t/\dd\tau=\gamma$。洛伦兹方程给
+\[
+ \frac{\dd p_x}{\dd\tau}=\omega_Bp_y,\quad
+ \frac{\dd p_y}{\dd\tau}=-\omega_Bp_x,\quad
+ \frac{\dd p_z}{\dd\tau}=\omega_E\frac{\mathcal{E}}{c},\quad
+ \frac{\dd(\mathcal{E}/c)}{\dd\tau}=\omega_Ep_z.
+\]
+前两个方程作复数组合，后两个方程分别再求导，并用初值，得到
+\begin{align*}
+ p_x&=p_\perp\cos\omega_B\tau,&p_y&=-p_\perp\sin\omega_B\tau,\\
+ p_z&=mc\gamma_\perp\sinh\omega_E\tau,&
+ \mathcal{E}&=mc^2\gamma_\perp\cosh\omega_E\tau.
+\end{align*}
+\item 因 $\dd\mathbf{r}/\dd\tau=\mathbf{p}/m$，积分给
+\begin{align*}
+ t(\tau)&=\frac{\gamma_\perp}{\omega_E}\sinh\omega_E\tau,
+ &z(\tau)&=\frac{c\gamma_\perp}{\omega_E}(\cosh\omega_E\tau-1),\\
+ x(\tau)&=\frac{p_\perp}{m\omega_B}\sin\omega_B\tau,
+ &y(\tau)&=\frac{p_\perp}{m\omega_B}(\cos\omega_B\tau-1).
+\end{align*}
+当 $B_0=0$，后两式按连续极限取 $x=p_\perp\tau/m$、$y=0$；$\omega_E\ne0$，前两式对正负 $q$ 均成立，且 $\dd t/\dd\tau>0$。
+\item 反解
+$\tau=\arsinh(\omega_Et/\gamma_\perp)/\omega_E$，其中 $\arsinh$ 为双曲正弦的实反函数。因此
+\[
+ p_z=qE_0t,\qquad
+ \gamma(t)=\sqrt{\gamma_\perp^2+(\omega_Et)^2}.
+\]
+以从 $+x$ 朝 $+y$ 的动量方位角为正，则 $\varphi=-\omega_B\tau$，
+故有符号旋转率为 $\dot\varphi=-\omega_B/\gamma(t)$，回旋角频率大小为 $|\omega_B|/\gamma(t)$。
+横向动量大小保持 $p_\perp$，但横向速度大小 $p_\perp/(m\gamma)$ 趋零；纵向速度趋于 $\sgn(q)c$。$B_0>0$ 时横向轨迹半径为 $p_\perp/(|q|B_0)$，实验室回旋频率逐渐降低。
+\item 双曲恒等式给
+\[
+ \mathcal{E}^2/c^2-p_z^2=m^2c^2\gamma_\perp^2
+ =m^2c^2+p_\perp^2,
+\]
+再减 $p_x^2+p_y^2=p_\perp^2$，即得恒定质量壳 $\mathcal{E}^2/c^2-|\mathbf{p}|^2=m^2c^2$。
+由轨迹表达式，
+\[
+ qE_0z=mc^2\gamma_\perp(\cosh\omega_E\tau-1)
+ =\mathcal{E}(t)-\mathcal{E}(0).
+\]
+磁力始终与速度垂直，故不做功；电场提供能量增长。
+\end{enumerate}
+\end{solution}
+\end{question}

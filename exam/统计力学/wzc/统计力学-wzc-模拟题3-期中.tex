@@ -1,0 +1,185 @@
+\heading{统计力学-wzc-模拟题3-期中}
+
+\begin{question}
+\begin{enumerate}
+\item 一个正则系统的微观能量为 $H$、温度为 $T>0$，外参固定且 $H$ 不显含温度。由归一化概率导出 $C=\Var(H)/(\kB T^2)$，说明负正则热容是否可能。
+\item 两孤立子系统仅交换能量。若共同平衡温度为 $T$，热容分别为 $C_1,C_2$，允许其中一个为负，写二阶严格局部稳定条件。
+\item 一经典相空间变换 $(q,p)\mapsto(Q,P)$ 若是正则变换，其雅可比绝对值为何为1？写对一个自由度的推导。
+\item 在严格固定总粒子数 $N_1+N_2=N$ 时，求 $\Cov(N_1,N_2)$ 与 $\Var(N_1)$ 的关系。两个空间区域无相互作用是否足以使粒子数独立？
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 以 $\beta=(\kB T)^{-1}$，正则概率 $P_i=\ee^{-\beta H_i}/Z$ 给 $\partial_\beta P_i=-(H_i-\langle H\rangle)P_i$。故 $\partial_\beta\langle H\rangle=-\Var(H)$，再用 $\dd\beta/\dd T=-1/(\kB T^2)$ 得所求。只要配分函数和二阶矩存在，外参及哈密顿量本身不随温度变，热容非负。
+\item 令第一子系统获得能量 $\delta E$，总熵二阶变化为 $-(\delta E)^2(C_1^{-1}+C_2^{-1})/(2T^2)$，故二阶严格稳定要求 $C_1^{-1}+C_2^{-1}>0$；等于零时须检查熵的更高阶变化。例如 $C_1<0<C_2$ 时必须 $C_2<|C_1|$；无穷热容热库不能稳定这样的负热容分支。
+\item 正则条件 $\{Q,P\}_{q,p}=Q_qP_p-Q_pP_q=1$ 正是二维雅可比行列式，因此 $\dd Q\dd P=\dd q\dd p$。
+\item 恒等式 $\delta N_2=-\delta N_1$ 给 $\Cov(N_1,N_2)=-\Var(N_1)$。除非涨落完全为零，否则它们不独立；全局守恒约束本身就产生统计关联。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+两个经典一维振子有坐标 $x_1,x_2\in\mathbb{R}$、动量 $p_1,p_2\in\mathbb{R}$，哈密顿量为
+\[
+H=\frac{p_1^2+p_2^2}{2m}+\frac{k}{2}(x_1^2+x_2^2)+g x_1x_2,
+\]
+$m>0$ 为质量，$k>0$ 和 $g\in\mathbb{R}$ 的单位为 $\mathrm{N/m}$。系统在温度 $T>0$ 的热库中平衡，以 $\dd x_1\dd p_1\dd x_2\dd p_2/h^2$ 计数；不含其他约束。
+\begin{enumerate}
+\item 作正交正常坐标变换，给出雅可比、正常频率和正则配分函数的存在范围。
+\item 在存在范围内求配分函数、平均能量和位置协方差矩阵。
+\item 求外参 $g$ 的广义响应 $-\partial F/\partial g$，并讨论临界及越界情形、经典近似条件。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 令 $q_\pm=(x_1\pm x_2)/\sqrt2$、$P_\pm=(p_1\pm p_2)/\sqrt2$。位置和动量各有雅可比绝对值1，故总测度不变。哈密顿量化为
+\[
+H=\sum_{\sigma=\pm}\left[\frac{P_\sigma^2}{2m}+\frac{k+\sigma g}{2}q_\sigma^2\right],
+\qquad \omega_\pm=\sqrt{\frac{k\pm g}{m}}.
+\]
+两位置高斯积分均收敛当且仅当 $|g|<k$。
+\item 每一对高斯积分为 $2\pi/\bigl[\beta\omega_\sigma\bigr]$，$\beta=(\kB T)^{-1}$，所以
+\[
+Z=\frac{(2\pi)^2m}{\beta^2h^2\sqrt{k^2-g^2}},\qquad U=-\partial_\beta\ln Z=2\kB T.
+\]
+正常坐标均值为零，$\langle q_\pm^2\rangle=\kB T/(k\pm g)$，$\langle q_+q_-\rangle=0$。变回原基底得到
+\[
+\begin{pmatrix}\langle x_1^2\rangle&\langle x_1x_2\rangle\\
+\langle x_2x_1\rangle&\langle x_2^2\rangle\end{pmatrix}
+=\frac{\kB T}{k^2-g^2}
+\begin{pmatrix}k&-g\\-g&k\end{pmatrix}.
+\]
+\item 定义 $F=-\kB T\ln Z$，则 $\partial_gF=\langle\partial_gH\rangle=\langle x_1x_2\rangle$，因此
+\[
+-\partial_gF=\frac{\kB Tg}{k^2-g^2}.
+\]
+其单位为面积，是与 $g$ 共轭的广义量。$|g|=k$ 出现无界平坦方向，位置积分发散；$|g|>k$ 有负刚度，能量向下无界，均无平衡配分函数。量子振子的经典近似要求 $\kB T\gg\hbar\max(\omega_+,\omega_-)$；接近软模时若真实物体存在非线性项，还须确认涨落未超出二次势有效范围。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一个系统与有限热库弱耦合，复合体系总能量为 $E>0$。系统及热库能态密度分别为
+\[
+\rho_s(e)=C_se^{s-1},\qquad \rho_b(e_b)=C_be_b^{\alpha-1},\qquad e,e_b>0,
+\]
+$s,\alpha>0$，$C_s,C_b>0$ 的单位分别为 $\mathrm{J}^{-s}$、$\mathrm{J}^{-\alpha}$。微正则权重由总能量壳测度给出，耦合能忽略。
+伽马函数定义为 $\Gamma(s)=\int_0^\infty t^{s-1}\ee^{-t}\dd t$（$s>0$）。
+\begin{enumerate}
+\item 推导系统能量 $e\in(0,E)$ 的归一化概率密度，给出所用贝塔积分与伽马函数的关系。
+\item 求 $\langle e\rangle$、$\Var(e)$ 以及系统与热库能量协方差。
+\item 在 $\alpha\to\infty$、$E/\alpha=\kB T$ 固定时求极限概率密度及其热容，解释有限热库怎样抑制能量涨落。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 固定系统能量后的态数正比于 $\rho_s(e)\rho_b(E-e)\dd e$。置 $y=e/E$，雅可比 $\dd e=E\dd y$，得到
+\[
+P(e)=\frac{e^{s-1}(E-e)^{\alpha-1}}{E^{s+\alpha-1}B(s,\alpha)},\qquad
+B(s,\alpha)=\int_0^1y^{s-1}(1-y)^{\alpha-1}\dd y.
+\]
+两个端点均可积。将 $\Gamma(s)\Gamma(\alpha)$ 的双积分改为 $u=t+v$、$y=t/(t+v)$，雅可比为 $u$，即可因式分解为 $\Gamma(s+\alpha)B(s,\alpha)$，故 $B=\Gamma(s)\Gamma(\alpha)/\Gamma(s+\alpha)$。
+\item 同一积分提高系统指数给
+\[
+\langle e^j\rangle=E^j\frac{B(s+j,\alpha)}{B(s,\alpha)}.
+\]
+由 $\Gamma(z+1)=z\Gamma(z)$，
+\[
+\langle e\rangle=\frac{sE}{s+\alpha},\qquad
+\Var(e)=\frac{s\alpha E^2}{(s+\alpha)^2(s+\alpha+1)},
+\quad \Cov(e,e_b)=-\Var(e).
+\]
+最后一式来自 $e_b=E-e$。
+\item 对固定有限 $e$，$(1-e/E)^{\alpha-1}\to\ee^{-e/(\kB T)}$；由伽马比值或归一化积分，得到
+\[
+P(e)\longrightarrow\frac{\beta^s}{\Gamma(s)}e^{s-1}\ee^{-\beta e},
+\quad \beta=(\kB T)^{-1},
+\quad \langle e\rangle=s\kB T,\quad C=s\kB.
+\]
+该极限方差为 $s(\kB T)^2$。在保持 $E/\alpha$ 固定的比较中，有限库方差与此值之比为 $\alpha^3/[(s+\alpha)^2(s+\alpha+1)]<1$；库吸收能量后温度会变化，不能提供无限库那样的能量涨落。
+\end{enumerate}\end{solution}\end{question}
+
+\ifShowSolutions\else\clearpage\fi
+\begin{question}
+$N\gg1$ 个质量 $m>0$、无内态的经典理想粒子在两个连通腔室中运动，腔体体积为 $V_1,V_2>0$，温度 $T>0$。单粒子动能为 $|\mathbf{p}|^2/(2m)$；腔1势能为0，腔2势能为可调常数 $\Delta\ge0$。壁面反射，粒子可通过不贡献额外能量的小通道交换，取经典稀薄区。定义 $\beta=(\kB T)^{-1}$、$\lambda=h/\sqrt{2\pi m\kB T}$。
+\begin{enumerate}
+\item 求正则配分函数及腔2粒子数 $N_2$ 的完整分布。
+\item 求内能 $U$ 和固定 $V_1,V_2,N,\Delta$ 时的热容；比较两腔压强及共同化学平衡。
+\item 从初始平衡 $\Delta_i$ 瞬间改为 $\Delta_f$，求平均外界做功；与同温可逆改变的功比较，证明两者的差非负。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 单粒子动量积分给 $\lambda^{-3}$，位置权重和为 $V_1+V_2\ee^{-\beta\Delta}$，故
+\[
+Z_N=\frac{1}{N!}\left(\frac{V_1+V_2\ee^{-\beta\Delta}}{\lambda^3}\right)^N,
+\quad r=\frac{V_2\ee^{-\beta\Delta}}{V_1+V_2\ee^{-\beta\Delta}},
+\quad P(N_2=j)=\binom Njr^j(1-r)^{N-j}.
+\]
+这里 $r$ 是单粒子处于腔2的概率，$0\le j\le N$。
+\item 对 $\beta$ 求导，
+\[
+U=\frac{3}{2}N\kB T+N\Delta r,\qquad
+C=\frac{3}{2}N\kB +\frac{N\Delta^2}{\kB T^2}r(1-r).
+\]
+第二项由 $T\partial_T r=\beta\Delta r(1-r)$ 得到。局域压强为 $p_1=N(1-r)\kB T/V_1$、$p_2=Nr\kB T/V_2$，故 $p_2/p_1=\ee^{-\beta\Delta}$。两腔局域理想气体化学势相差势能项；$\kB T\ln(n_1\lambda^3)=\Delta+\kB T\ln(n_2\lambda^3)$，$n_i=\langle N_i\rangle/V_i$。共同的是包含势能的总化学势。
+\item 瞬间改变时位置占据尚未变化，故 $W_{\mathrm{sud}}=Nr_i(\Delta_f-\Delta_i)$，$r_i=r(\Delta_i)$。令 $F=-\kB T\ln Z_N$ 为亥姆霍兹自由能，可逆同温功为
+\[
+W_{\mathrm{rev}}=F(\Delta_f)-F(\Delta_i)
+=-N\kB T\ln\frac{V_1+V_2\ee^{-\beta\Delta_f}}{V_1+V_2\ee^{-\beta\Delta_i}}.
+\]
+由 $F'=Nr$、$F''=-\beta Nr(1-r)<0$，凹函数位于任一切线下方，故 $W_{\mathrm{rev}}\le F'(\Delta_i)(\Delta_f-\Delta_i)=W_{\mathrm{sud}}$。随后的固定能级弛豫不再做功，差额以不可逆耗散出现。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一根水平圆筒长度 $L>0$、截面积 $A>0$，被无外势、可自由移动且不漏气的活塞分为两腔。左、右分别有固定整数 $N_1,N_2\ge1$ 个经典理想点粒子，整个系统与温度 $T>0$ 的热库平衡。活塞坐标 $x\in(0,L)$，其动能配分因子与 $x$ 无关。忽略相互作用及端部修正，所考虑的主要概率区域内气体非简并。
+\begin{enumerate}
+\item 对气体自由度积分，求活塞位置的归一化概率密度及最概然位置。
+\item 求平均位置与方差，说明有限粒子数下平均位置为何一般不等于最概然位置。
+\item 求平均左右压强，证明平均净力为零；在 $N=N_1+N_2\gg1$、两组分比例非零时，用有效势曲率复得位置方差的首项。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 给定 $x$ 的位置计数正比于 $(Ax)^{N_1}[A(L-x)]^{N_2}$，其余因子约去。因此
+\[
+P(x)=\frac{x^{N_1}(L-x)^{N_2}}{L^{N+1}B(N_1+1,N_2+1)},
+\quad N=N_1+N_2,
+\quad x_{\mathrm{mode}}=\frac{N_1}{N}L.
+\]
+$B(a,b)=\int_0^1y^{a-1}(1-y)^{b-1}\dd y$。对 $\ln P$ 求导为 $N_1/x-N_2/(L-x)$，唯一驻点是最大值。
+\item 用贝塔积分的指数递推，
+\[
+\langle x\rangle=\frac{N_1+1}{N+2}L,
+\qquad
+\Var(x)=\frac{L^2(N_1+1)(N_2+1)}{(N+2)^2(N+3)}.
+\]
+不对称组分使分布偏斜，均值和峰值相差有限粒子数修正；$N_1=N_2$ 时二者均为 $L/2$。
+\item 给定活塞位置时，气体的条件平均压强为 $p_1=N_1\kB T/(Ax)$、$p_2=N_2\kB T/[A(L-x)]$。积分给
+\[
+\left\langle\frac{1}{x}\right\rangle=\frac{N+1}{LN_1},\qquad
+\left\langle\frac{1}{L-x}\right\rangle=\frac{N+1}{LN_2},
+\quad \langle p_1\rangle=\langle p_2\rangle=\frac{(N+1)\kB T}{AL}.
+\]
+不能将 $\langle1/x\rangle$ 换成 $1/\langle x\rangle$。有效势为 $\Phi(x)=-\kB T[N_1\ln(x/L)+N_2\ln(1-x/L)]$，峰值处曲率
+\[
+K=\Phi''(x_{\mathrm{mode}})=\frac{\kB TN^3}{L^2N_1N_2}.
+\]
+二次展开给高斯方差 $\kB T/K=L^2N_1N_2/N^3$，与精确式在两组分均宏观的首项一致。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一个理想奥托循环的工作气体有固定总定容热容 $C>0$ 和绝热指数 $\gamma>1$。体积压缩比 $r=V_{\max}/V_{\min}>1$，记 $a=r^{\gamma-1}$。两条绝热支无耗散，合计耗时 $\tau_a>0$，在优化中视为与 $a$ 无关。两个等容接触分别连接温度 $T_h>T_c>0$ 的热库，各耗时 $\tau>0$，均满足 $\dd T/\dd t=-\kappa(T-T_b)$，$\kappa>0$ 为弛豫率、$T_b$ 为对应热库温度。忽略其他损失，要求达到周期稳态且 $1<a<T_h/T_c$。
+\begin{enumerate}
+\item 以 $T_1$ 为压缩前温度、$T_3$ 为膨胀前温度，求周期稳态的四端温度以及热端吸热量。
+\item 求每周输出功和效率，并在固定接触时间时求输出功最大的压缩参数 $a$。
+\item 求平均功率对接触时间的最优条件，证明最优正时间唯一；说明所获效率适用的动力学假设。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 令 $q=\ee^{-\kappa\tau}\in(0,1)$。绝热支给 $T_2=aT_1$、$T_4=T_3/a$；接触积分给
+$T_3=T_h+q(T_2-T_h)$、$T_1=T_c+q(T_4-T_c)$。解两个线性方程，
+\[
+T_1=\frac{T_c+qT_h/a}{1+q},\qquad
+T_3=\frac{T_h+qaT_c}{1+q},\qquad
+Q_h=C(T_3-aT_1)=C(T_h-aT_c)\frac{1-q}{1+q}>0.
+\]
+其余两端由绝热比确定。
+\item 冷端放热量的正值为 $Q_c=C(T_4-T_1)=Q_h/a$，所以
+\[
+W=C\left(1-\frac{1}{a}\right)(T_h-aT_c)\tanh\frac{\kappa\tau}{2},
+\qquad \eta=\frac{W}{Q_h}=1-\frac{1}{a}.
+\]
+$a$ 相关部分为 $T_h+T_c-T_ca-T_h/a$；一阶导数 $-T_c+T_h/a^2$ 在 $a_* =\sqrt{T_h/T_c}$ 为零，二阶导数 $-2T_h/a^3<0$。于是该点效率为 $1-\sqrt{T_c/T_h}$，且严格位于发动机区间。
+\item 周期为 $2\tau+\tau_a$，功率 $P=W/(2\tau+\tau_a)$。对正 $\tau$ 求对数导数，利用
+$\dd\ln\tanh(\kappa\tau/2)/\dd\tau=\kappa/\sinh(\kappa\tau)$，得到
+\[
+\kappa(2\tau+\tau_a)=2\sinh(\kappa\tau).
+\]
+右减左在 $\tau=0$ 为 $-\kappa\tau_a<0$，导数为 $2\kappa[\cosh(\kappa\tau)-1]>0$，无穷远为正，故唯一正根。功率在两端 $\tau\to0,\infty$ 均趋零，该根是最大值。上述效率来自相同弛豫率、相同接触时间、固定无耗散绝热耗时的模型；若传热律、时间代价或内耗改变，最大功率条件和效率也会改变。
+\end{enumerate}\end{solution}\end{question}

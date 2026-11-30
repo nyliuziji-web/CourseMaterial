@@ -1,0 +1,276 @@
+\heading{固体物理学-yjb-模拟题2-期末}
+
+\begin{question}
+二维正方晶格的单轨道最近邻紧束缚能带为 $\varepsilon(\mathbf{k})=-2t[\cos(k_xa)+\cos(k_ya)]$，$t>0$、$a>0$。每格点、每自旋的态密度定义为
+\[
+D(E)=\frac{a^2}{(2\pi)^2}\int_{\mathrm{BZ}}\dd^{2}{k}\,\delta[E-\varepsilon(\mathbf{k})].
+\]
+\begin{enumerate}
+\item 求带宽并找出 $E=0$ 的一类驻点。
+\item 在 $\mathbf{k}=(\pi/a,0)$ 处二阶展开，判定驻点性质。
+\item 证明 $E\to0$ 时 $D(E)$ 具有对数发散，并给出发散项系数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两个余弦的和在 $[-2,2]$ 内，因此
+\[
+\boxed{E_{\min}=-4t,\quad E_{\max}=4t,\quad W=8t}.
+\]
+群速度为
+\[
+\mathbf{v}=\frac{2ta}{\hbar}(\sin k_xa,\sin k_ya).
+\]
+$E=0$ 的两类不等价驻点为 $X=(\pi/a,0)$、$Y=(0,\pi/a)$；BZ 对边上的负号点与它们等价，不应重复计数。
+
+\item 置 $k_x=\pi/a+q_x$、$k_y=q_y$，展开余弦得
+\[
+\boxed{\varepsilon=-ta^2(q_x^2-q_y^2)+O(ta^4|\mathbf{q}|^4)}.
+\]
+Hessian 为 $\diag(-2ta^2,2ta^2)$，本征值异号，故是鞍点。$Y$ 点交换两方向得到同样结论。
+
+\item 对一个鞍点令 $u=q_x+q_y$、$v=q_x-q_y$，有
+$q_x^2-q_y^2=uv$、$\dd q_x\dd q_y=\tfrac{1}{2}\dd u\dd v$。
+取局部截断 $|u|,|v|<\Lambda$，对 $v$ 积分后，根位于截断内要求
+$|u|>|E|/(ta^2\Lambda)$，所以
+\begin{align*}
+\int\dd^{2}{q}\,\delta(E+ta^2uv)
+&=\frac{1}{2ta^2}\int_{|E|/(ta^2\Lambda)<|u|<\Lambda}\frac{\dd u}{|u|}\\
+&=\frac{1}{ta^2}\log\frac{ta^2\Lambda^2}{|E|}.
+\end{align*}
+乘上定义中的 $a^2/(2\pi)^2$，每个鞍点给出系数 $1/(4\pi^2t)$。两个不等价鞍点的完整邻域相加，得到
+\[
+\boxed{D(E)=\frac{1}{2\pi^2t}\log\frac{E_*}{|E|}+O(t^{-1}),\qquad E\to0}.
+\]
+$E_*$ 是量级为 $t$ 的匹配尺度，局部二次近似不能单独确定对数内的完整常数；对数发散项系数已由两处鞍点固定。这一奇点位于带内，并且可积。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{15\baselineskip}
+\begin{question}
+一个晶体每个原胞只有一个空间轨道，每个 $\mathbf{k}$ 态有自旋二重简并，考虑一个完整单电子能带，其最大能量低于全部高能轨道形成的空带最小能量，二者有正全局能隙；其色散 $\varepsilon(\mathbf{k})$ 在布里渊区连续可微且非恒定。共有 $N$ 个原胞，忽略电子相互作用。
+\begin{enumerate}
+\item 证明该带至多容纳 $2N$ 个电子。
+\item 说明 $T=0$ 时每胞电子数为 $1$ 和 $2$ 的填充性质有何区别。
+\item 论证“整数电子数每胞”是否必然意味着绝缘，明确额外需要的条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 若各方向含 $N_i$ 个原胞，Born--von Karman 条件给出
+\[
+\mathbf{k}=\sum_i\frac{m_i}{N_i}\mathbf{b}_i,
+\quad m_i=0,1,\ldots,N_i-1.
+\]
+一个 BZ 内有 $\prod_iN_i=N$ 个不重复波矢，每个有两个自旋态。单个空间轨道产生一条自旋简并带，故
+\[
+\boxed{N_{e,\max}=2N}.
+\]
+\item 每胞一个电子时有 $N$ 个电子，只占该带容量的一半，属于半满带。连续单带在 BZ 上的能量取值形成一个区间，所以部分填充的化学势处没有将占据态与未占据态分开的正单粒子能隙。对通常具有非零费米速度的规则费米面，表现为金属。
+
+题设只要求色散连续可微且非恒定，严格说尚不足以保证普通金属的有限 Drude 权重。例如一维 $\varepsilon(k)=-2t\cos^3(ka)$ 在半填充的费米点速度为零；它仍无隙，但低能输运不同于通常的线性交叉。确定的是半填充与无带隙，普通金属结论还需要相应低能色散条件。
+
+每胞两个电子时该带全满。满带的平衡电流为零，设空间维数为 $d$，因为周期色散在成对相对边界上的贡献抵消，满足
+\[
+\int_{\mathrm{BZ}}\nabla_{\mathbf{k}}\varepsilon(\mathbf{k})\dd^d k=0,
+\]
+这一论证不必假定 $\varepsilon(\mathbf{k})=\varepsilon(-\mathbf{k})$。题设保证它与所有高能空带之间存在正全局能隙，因此此填充为带绝缘体。
+
+\item 整数电子数每胞并不保证满带：本题每胞一个电子就是半满，因为每条自旋简并带每胞容量为 2。普通非相互作用带绝缘要求所有占据能带填满，并与所有空带有正全局能隙：
+\[
+\boxed{E_g=\min_{\mathbf{k}}E_{\mathrm{empty}}(\mathbf{k})
+-\max_{\mathbf{k}}E_{\mathrm{occupied}}(\mathbf{k})>0}.
+\]
+同一 $\mathbf{k}$ 处的直接分离不能排除不同波矢处的能带重叠；$E_g=0$ 的接触也不能一概称为普通金属。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+单个自旋 $1/2$ 在静态 $B_0\hat{\mathbf{z}}$ 与垂直的近共振圆偏振微波磁场中运动。在自旋 $z$ 分量本征基 $\{\ket{\uparrow},\ket{\downarrow}\}$ 中，$\sigma_{x,y,z}$ 为二阶 Pauli 矩阵，$I$ 为单位矩阵。规定旋转坐标下的有效哈密顿量为
+\[
+H_{\mathrm{rot}}=\frac{\hbar}{2}\left(\Delta\sigma_z+\Omega\sigma_x\right),\qquad
+\Delta=\omega_0-\omega_d,\quad\Omega>0,
+\]
+其中 $\omega_0$ 为 Larmor 角频率，$\omega_d$ 为驱动角频率，$\Omega$ 为共振耦合频率，其归一化完全由上式定义。初态为 $\sigma_z=-1$ 的本征态 $\ket{\downarrow}$。
+\begin{enumerate}
+\item 用 Pauli 代数求时间演化算符与跃迁概率 $P_{\uparrow}(t)$。
+\item 分别求共振与失谐时的最大翻转概率、首次达到最大概率的时间，并判断能否完全翻转。
+\item 说明理想圆偏振的旋转坐标变换是否需要旋转波近似；若驱动另含耦合角频率为 $\Omega_{\mathrm{cr}}$ 的反向旋转分量，给出忽略该分量的频率条件。比较共振概率与平衡态 Pauli 顺磁率的物理含义。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\Omega_R=\sqrt{\Omega^2+\Delta^2}$。利用 Pauli 反对易关系，
+\[
+(\Delta\sigma_z+\Omega\sigma_x)^2=\Omega_R^2I.
+\]
+指数的偶、奇次幂分别求和，得到
+\[
+\boxed{U(t)=\cos\frac{\Omega_Rt}{2}I
+-\ii\frac{\Delta\sigma_z+\Omega\sigma_x}{\Omega_R}
+\sin\frac{\Omega_Rt}{2}}.
+\]
+只有 $\sigma_x$ 项将 $\ket{\downarrow}$ 变为 $\ket{\uparrow}$，因此
+\[
+\boxed{P_\uparrow(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}
+\sin^2\frac{\sqrt{\Omega^2+\Delta^2}\,t}{2}}.
+\]
+\item 共振 $\Delta=0$ 时，最大概率为 1，首次完全翻转时间为
+\[
+\boxed{P_{\max}=1,\qquad t_\pi=\pi/\Omega}.
+\]
+失谐 $\Delta\ne0$ 时，
+\[
+\boxed{P_{\max}=\frac{\Omega^2}{\Omega^2+\Delta^2}<1},\qquad
+\boxed{t_{\mathrm{first\ max}}=\frac{\pi}{\sqrt{\Omega^2+\Delta^2}}}.
+\]
+
+
+\item 当实验驱动还含反向旋转分量、需要用旋转波近似删去它时，通常要求
+\[
+\Omega,|\Delta|,|\Omega_{\mathrm{cr}}|\ll\omega_0,\omega_d,
+\]
+使快速项相对慢包络可以平均。
+
+只含共转分量的圆偏振磁场对应实验室哈密顿量
+\[
+ H_{\mathrm{lab}}=\frac{\hbar}{2}\left\{\omega_0\sigma_z
+ +\Omega[\cos(\omega_dt)\sigma_x+\sin(\omega_dt)\sigma_y]\right\}.
+\]
+取 $R(t)=\ee^{-\ii\omega_dt\sigma_z/2}$、$\ket{\psi_{\mathrm{lab}}}=R\ket{\psi_{\mathrm{rot}}}$，
+并用 $R\sigma_xR^\dagger=\cos(\omega_dt)\sigma_x+\sin(\omega_dt)\sigma_y$，得
+\[
+ R^\dagger H_{\mathrm{lab}}R-\ii\hbar R^\dagger\dot R
+ =\frac{\hbar}{2}[(\omega_0-\omega_d)\sigma_z+\Omega\sigma_x].
+\]
+圆偏振驱动的 $H_{\mathrm{rot}}$ 因而精确成立；额外反向旋转分量在该坐标系中以约 $2\omega_d$ 转动，其平均消去才对应旋转波近似。
+
+$P_\uparrow(t)$ 描述给定纯初态的单自旋相干演化；平衡 Pauli 顺磁率则是巡游费米电子的静态磁化响应，包含占据统计与费米面态密度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{22\baselineskip}\fi
+\begin{question}
+一维导电材料在没有磁场和时间反演破缺的线性响应区，用电流密度 $j$、热流密度 $j_Q$ 描述输运。温度为 $T>0$，以 $E$ 表示单位电荷的有效电化学驱动力（单位 $\mathrm{V\,m^{-1}}$）。把力取为 $X_1=E/T$、$X_2=-\partial_xT/T^2$，规定
+\[
+\begin{pmatrix}j\\j_Q\end{pmatrix}
+=\begin{pmatrix}L_{11}&L_{12}\\L_{21}&L_{22}\end{pmatrix}
+\begin{pmatrix}X_1\\X_2\end{pmatrix},\qquad L_{12}=L_{21}.
+\]
+定义电导率 $\sigma>0$、Seebeck 系数 $S$（开路时 $E=S\partial_xT$）、Peltier 系数 $\Pi$（等温时 $j_Q=\Pi j$）和开路热导率 $\kappa>0$。
+\begin{enumerate}
+\item 由互反关系证明 Kelvin 等式 $\Pi=ST$。
+\item 将本构式改写成 $j=\sigma(E-S\partial_xT)$、$j_Q=STj-\kappa\partial_xT$。
+\item 计算熵产生率，说明交叉项为何抵消以及何种条件保证非负性。
+\end{enumerate}
+\begin{solution}
+
+\begin{enumerate}
+\item 等温时 $j=L_{11}E/T$、$j_Q=L_{21}E/T$，所以
+\[
+\sigma=\frac{L_{11}}{T},\qquad\Pi=\frac{L_{21}}{L_{11}}.
+\]
+开路时 $j=0$ 给出
+\[
+E=\frac{L_{12}}{TL_{11}}\partial_xT,
+\qquad S=\frac{L_{12}}{TL_{11}}.
+\]
+由 $L_{12}=L_{21}$，
+\[
+\boxed{\Pi=ST}.
+\]
+\item 代入 $L_{11}=\sigma T$、$L_{12}=\sigma ST^2$，得
+\[
+\boxed{j=\sigma(E-S\partial_xT)}.
+\]
+再以 $E=j/\sigma+S\partial_xT$ 消去热流式中的 $E$，
+\[
+\boxed{j_Q=STj-\kappa\partial_xT},\qquad
+\boxed{\kappa=\frac{1}{T^2}\left(L_{22}-\frac{L_{12}^2}{L_{11}}\right)}.
+\]
+
+
+\item 热熵流为 $j_Q/T$，热流沿温度梯度产生的局部熵为
+$j_Q\partial_x(1/T)$；电化学功率密度 $jE$ 对应的熵产生为 $jE/T$。
+因而按题设热流与驱动力的定义，局部熵产生率为
+\begin{align*}
+\dot s_{\mathrm{prod}}
+&=\frac{jE}{T}-\frac{j_Q\partial_xT}{T^2}\\
+&=\frac{j^2}{\sigma T}+\frac{Sj\partial_xT}{T}
+-\frac{Sj\partial_xT}{T}
++\frac{\kappa(\partial_xT)^2}{T^2}\\
+&=\boxed{\frac{j^2}{\sigma T}+\frac{\kappa}{T^2}(\partial_xT)^2\ge0}.
+\end{align*}
+交叉项符号相反，因 Kelvin 关系而精确抵消。题设 $T>0,\sigma>0,\kappa>0$ 保证正定；允许 $\kappa=0$ 时为半正定。等价地，对称 Onsager 矩阵满足 $L_{11}>0$、$\det L=\sigma\kappa T^3\ge0$。
+
+互反关系只规定矩阵的对称性；非负熵产生还要求该矩阵半正定。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+\begin{enumerate}
+\item 直接带隙与间接带隙的区别是否仅由带隙数值大小决定？
+\item 价带满、导带空是否足以保证任意光子能量都可被吸收？
+\item 把激子视为中性的电子--空穴束缚态时，它是否像自由电子一样直接携带直流电荷？
+\item 有效质量氢型模型中的介电常数能否不加区分地使用任意频率下的介电函数？
+\item 温度远低于费米温度的金属自旋磁化率为何通常不服从 $1/T$？
+\item 一个非简并非磁基态的线性磁化率是否必为零？
+\item 测得电导率与 Hall 系数，能否总唯一确定电子与空穴两类载流子的密度？
+\item 由两能级自旋的 Rabi 频率可否直接判断静态热平衡磁化率？
+\item 热电输运中热流为什么用单粒子能量减去化学势加权？
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 不是。直接带隙的价带顶与导带底位于同一波矢，间接带隙则位于不同波矢。光子波矢通常很小，间接带边跃迁还需声子等提供波矢差。
+\item 不充分。还须满足能量守恒、晶体动量选择及非零跃迁矩阵元。低于最小允许跃迁能量的光子在理想独立电子模型中不能发生对应带间吸收。
+\item 束缚电子与空穴总电荷为零，整体运动不直接产生同样形式的电荷输运。激子仍可输运能量、被电场极化，并在电离后贡献自由载流子。
+\item 不能。模型把屏蔽近似为局域、静态且均匀的实介电率，须与束缚过程的时间和长度尺度相容。若屏蔽强烈色散或非局域，简单 $1/(\epsilon r)$ 势不再成立。
+\item 大多数深层电子两个自旋态同时占满而相消，净响应由费米面附近的占据变化给出，与费米面态密度有关。独立局域磁矩的 Curie 因子来自另一种统计问题。
+\item 不必。磁矩算符若与激发态有非零矩阵元，二阶能量修正可含 $-B^2|M_{ge}|^2/(E_e-E_g)$，对磁场求导会产生虚跃迁磁化响应。
+\item 一般不能。两类模型还含各自迁移率，纵向和 Hall 两个数不足以唯一确定四个未知参数。额外的场依赖、温度依赖或独立浓度信息才可能解除歧义。
+\item 不能。Rabi 频率描述相干驱动下的动力学，依赖驱动场幅度和失谐。静态热平衡磁化率取自平衡自由能对弱静场的导数，还依赖能级占据与温度。
+\item 能量流中随粒子流携带的化学功部分为 $\mu\mathbf{j}_N$，热流定义为 $\mathbf{j}_Q=\mathbf{j}_E-\mu\mathbf{j}_N$。忽略这一扣除会把化学功误算为导热。
+\end{enumerate}\end{solution}\end{question}
+\begin{question}
+三维半导体有一个固定的正电施主，忽略中心胞修正、电子间相互作用及带间耦合。导带底取零，电子各向同性有效质量为 $m^*>0$，均匀绝对介电率为 $\epsilon=\epsilon_r\epsilon_0$，$\epsilon_r>0$。有效哈密顿量
+\[
+H=-\frac{\hbar^2}{2m^*}\nabla^2-\frac{e^2}{4\pi\epsilon r},\qquad r=|\mathbf{r}|,
+\]
+作用于平方可积波函数。取试探态 $\psi_a(\mathbf{r})=C_a\ee^{-r/a}$，$a>0$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 从三维积分求 $C_a$，并求 $\langle r\rangle$ 与 $\langle r^{-1}\rangle$。
+\item 通过分部积分求动能期望，说明无穷远与原点的边界项。
+\item 求总能量期望 $E(a)$，核对每一项的量纲。
+\item 求能量最小的长度 $a^*$ 及正的电离能 $E_b=-E(a^*)$。
+\item 在最优态中比较动能和势能，解释平衡尺度所满足的比例。
+\item 直接作用 $H\psi_{a^*}$，证明本题的试探最优态实际是该 Coulomb 模型的本征态。
+\item 已知 $a_H=5.29177\times10^{-11}\,\mathrm{m}$、$E_H=2.17987\times10^{-18}\,\mathrm{J}$，分别为真空电子氢模型的 Bohr 半径和电离能。$m_0$ 为自由电子质量。若 $m^*=0.12m_0$、$\epsilon_r=10$，计算 $a^*,E_b$，保留三位有效数字。
+\item 用晶格尺度 $a_{\mathrm{lat}}$、施主密度 $N_D$ 和自由载流子屏蔽长度 $\lambda_s$ 写出该孤立浅施主模型的必要尺度条件，说明哪些失效不能靠继续调整 $m^*$ 来补救。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 三维测度为 $4\pi r^2\dd r$，而 $\int_0^\infty r^n\ee^{-br}\dd r=n!/b^{n+1}$。因此 $C_a=(\pi a^3)^{-1/2}$，并有 $\langle r\rangle=3a/2$、$\langle r^{-1}\rangle=1/a$。
+\item 由 $\langle T\rangle=(\hbar^2/2m^*)\int|\nabla\psi_a|^2\dd^3r$，以及 $|\nabla\psi_a|^2=|\psi_a|^2/a^2$，得 $\langle T\rangle=\hbar^2/(2m^*a^2)$。分部积分的表面积因子为 $r^2$：原点处 $r^2\psi_a^*\partial_r\psi_a\to0$，无穷远按指数衰减，两边界项均消失。
+\item 记 $A=e^2/(4\pi\epsilon)>0$，其量纲为能量乘长度。于是
+\[
+E(a)=\frac{\hbar^2}{2m^*a^2}-\frac{A}{a}.
+\]
+第一项由动量尺度 $\hbar/a$ 给出能量，第二项也是能量；$a\to0$ 时正的 $a^{-2}$ 项阻止无界塌缩。
+\item 由 $E'(a)=-\hbar^2/(m^*a^3)+A/a^2=0$ 得
+\[
+a^*=\frac{\hbar^2}{m^*A}=\frac{4\pi\epsilon\hbar^2}{m^*e^2},\qquad
+E_b=\frac{m^*A^2}{2\hbar^2}=\frac{\hbar^2}{2m^*(a^*)^2}.
+\]
+$E''(a^*)=\hbar^2/[m^*(a^*)^4]>0$，且该驻点的能量为负，是此单参数族的唯一极小。
+\item 最优条件为 $A/a^*=\hbar^2/[m^*(a^*)^2]$，所以 $\langle V\rangle=-2\langle T\rangle$，总能量为 $-\langle T\rangle$。这也可由将归一化波函数整体缩放时能量应驻定推得，是 $1/r$ 势的维里比例。
+\item 球对称拉普拉斯给 $\nabla^2\ee^{-r/a}=(a^{-2}-2/(ar))\ee^{-r/a}$。故
+\[
+H\psi_a=\left[-\frac{\hbar^2}{2m^*a^2}+\frac{1}{r}\left(\frac{\hbar^2}{m^*a}-A\right)\right]\psi_a.
+\]
+在 $a=a^*$ 时 $1/r$ 系数恰消失，余项为常数 $-E_b$。把波函数替换为其模不增大动能，故基态可取非负；本态处处为正，不能与另一更低能基态正交，因此它就是基态。
+\item 尺度比为 $a^*/a_H=\epsilon_r m_0/m^*=10/0.12$、$E_b/E_H=(m^*/m_0)/\epsilon_r^2=0.0012$。数值为
+\[
+a^*=4.41\times10^{-9}\,\mathrm{m},\qquad E_b=2.62\times10^{-21}\,\mathrm{J}.
+\]
+
+\item 须有 $a_{\mathrm{lat}}\ll a^*$ 使包络缓变、$N_D(a^*)^3\ll1$ 使不同施主波函数弱重叠，以及 $a^*\ll\lambda_s$ 使整个束缚区内屏蔽仍近似为常数介电率的 Coulomb 势。中心胞效应、杂质带形成和强自由载流子屏蔽分别改变势与态空间，不能用一个常数有效质量同时修补。
+\end{enumerate}\end{solution}\end{question}

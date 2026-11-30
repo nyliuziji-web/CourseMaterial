@@ -1,0 +1,400 @@
+\heading{电动力学-zsh-模拟题1-期中}
+
+\begin{question}
+以球心为原点、$+z$ 为极轴，采用球坐标 $(r,\theta,\phi)$。$E_0$ 为给定电场强度。
+半径 $a>0$ 的均匀线性各向同性介电球，介电常数 $\varepsilon_1>0$，嵌在介电常数 $\varepsilon_2>0$ 的无限均匀线性各向同性介质中，
+远处静电场 $\mathbf{E}_0=E_0\hat{\mathbf{z}}$，无自由电荷。
+\begin{enumerate}
+\item 用轴对称拉普拉斯方程与界面条件求球内外电势，明确无穷远条件。
+\item 求球内场与诱导偶极矩；特别检查 $\varepsilon_1=\varepsilon_2$ 和 $\varepsilon_1\gg\varepsilon_2$ 两极限。
+\item 给出球外远场的首个非零修正，并解释球内场是否均匀。
+\item 从球体诱导偶极矩推导球的静态极化率，并说明何种介电常数关系下球在弱非均匀外场中
+趋向强场或弱场区域；外场变化尺度远大于球半径，且介质参数不随球位置改变。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+电势零点取为 $\Phi_{\mathrm{out}}+E_0r\cos\theta\to0$（$r\to\infty$）；
+均匀外场的势本身并不在无穷远趋零。两区满足拉普拉斯方程，
+球内要求原点正则。按勒让德多项式展开，均匀外场只有 $l=1$，故设
+\[
+ \Phi_{\mathrm{in}}=-Cr\cos\theta,\qquad
+ \Phi_{\mathrm{out}}=-E_0r\cos\theta+\frac{A\cos\theta}{r^2} .
+\]
+在 $r=a$，电势及法向电位移连续，给出
+\[
+ -Ca=-E_0a+\frac{A}{a^2},\qquad
+ \varepsilon_1C=\varepsilon_2\left(E_0+\frac{2A}{a^3}\right) .
+\]
+解得
+\[
+ \boxed{C=\frac{3\varepsilon_2}{\varepsilon_1+2\varepsilon_2}E_0,
+ \qquad A=\frac{\varepsilon_1-\varepsilon_2}{\varepsilon_1+2\varepsilon_2}E_0a^3} .
+\]
+代回即为所求球内、外电势。
+
+\item
+\[
+ \boxed{\mathbf{E}_{\mathrm{in}}=\frac{3\varepsilon_2}{\varepsilon_1+2\varepsilon_2}\mathbf{E}_0,
+ \qquad\mathbf{p}_{\mathrm{eff}}=4\pi\varepsilon_2a^3
+ \frac{\varepsilon_1-\varepsilon_2}{\varepsilon_1+2\varepsilon_2}\mathbf{E}_0} .
+\]
+这里 $\mathbf{p}_{\mathrm{eff}}$ 由外部介质中的偶极势
+$\mathbf{p}_{\mathrm{eff}}\cdot\hat{\mathbf{r}}/(4\pi\varepsilon_2r^2)$ 定义，
+表示球相对于原来均匀介质造成的偶极响应。
+$\varepsilon_1=\varepsilon_2$ 时，$\mathbf{p}_{\mathrm{eff}}=0$、$\mathbf{E}_{\mathrm{in}}=\mathbf{E}_0$；
+$\varepsilon_1/\varepsilon_2\to\infty$ 时，内场趋零，
+$\mathbf{p}_{\mathrm{eff}}\to4\pi\varepsilon_2a^3\mathbf{E}_0$，恢复导体球的外场极限。
+
+\item
+外场修正仅含偶极项，电势按 $r^{-2}$、电场按 $r^{-3}$ 衰减。球外分量是
+\[
+ \boxed{E_r=E_0\cos\theta+\frac{2A\cos\theta}{r^3},\qquad
+ E_\theta=-E_0\sin\theta+\frac{A\sin\theta}{r^3}} .
+\]
+若 $\varepsilon_1=\varepsilon_2$，该修正也消失。
+内势正比于 $r\cos\theta=z$，故任意球半径下的内场均匀。
+
+\item
+由 $\mathbf{p}_{\mathrm{eff}}=\alpha_{\mathrm{el}}\mathbf{E}_0$，
+\[
+ \boxed{\alpha_{\mathrm{el}}=4\pi\varepsilon_2a^3
+   \frac{\varepsilon_1-\varepsilon_2}{\varepsilon_1+2\varepsilon_2}} .
+\]
+以 $U$ 表示含外场源能量交换的机械势，$\mathbf{F}$ 表示球的机械受力。在球尺度内外场变化很小、介质参数固定的静态近似中，
+外场从零缓慢增至 $\mathbf{E}$ 时，诱导矩随之为 $\mathbf{p}=\alpha_{\mathrm{el}}\mathbf{E}$。
+外场源保持相应边界条件时，机械势能的微分是 $\dd U=-\mathbf{p}\cdot\dd\mathbf{E}$，所以
+\[
+U(E)-U(0)=-\int_0^E\alpha_{\mathrm{el}}E'\dd E'
+=-\frac{1}{2}\alpha_{\mathrm{el}}E^2.
+\]
+再对球的位置求负梯度，得
+\[
+ \boxed{\mathbf{F}\simeq\frac{1}{2}\alpha_{\mathrm{el}}\nabla E^2} .
+\]
+对 $\varepsilon_1,\varepsilon_2>0$，$\varepsilon_1>\varepsilon_2$ 时趋向强场，
+$\varepsilon_1<\varepsilon_2$ 时趋向弱场，相等时此阶力为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+以球心为原点、$+z$ 为极轴，采用球坐标 $(r,\theta,\phi)$。$V_0$ 为给定电压，$P_l$ 是 $l$ 阶勒让德多项式。
+半径为 $R>0$ 的球面电势被指定为 $\Phi(R,\theta)=V_0\cos^2\theta$，球内、球外均为真空且无体电荷，
+球外势在无穷远消失，球内势在原点有限；球面允许有维持该边界电势的电荷层。
+\begin{enumerate}
+\item 求两区域的电势。
+\item 写出球面电荷面密度。
+\item 说明为什么不能把边界值简单视为纯偶极。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+由 $P_2(x)=(3x^2-1)/2$，边界值为
+$V_0\cos^2\theta=V_0[1+2P_2(\cos\theta)]/3$，只有 $l=0,2$。
+球内取原点有限的 $r^l$ 项，球外取无穷远消失的 $r^{-l-1}$ 项，逐阶匹配得
+\[
+ \boxed{\Phi_<=V_0\left[\frac{1}{3}+\frac{2}{3}\left(\frac{r}{R}\right)^2P_2(\cos\theta)\right],}
+\]
+\[
+ \boxed{\Phi_>=V_0\left[\frac{R}{3r}+\frac{2R^3}{3r^3}P_2(\cos\theta)\right].}
+\]
+
+\item
+在球面两侧，径向场分别为
+\[
+ E_{r>}(R)=\frac{V_0}{R}\left(\frac{1}{3}+2P_2\right),\qquad
+ E_{r<}(R)=-\frac{4V_0}{3R}P_2 .
+\]
+以径向向外为正，
+\[
+ \boxed{\sigma=\epsilon_0(E_{r>}-E_{r<})
+    =\frac{\epsilon_0V_0}{3R}(1+10P_2)} .
+\]
+
+\item
+$\cos^2\theta$ 在 $z\mapsto-z$ 下为偶函数，而偶极项
+$P_1(\cos\theta)=\cos\theta$ 是奇函数，故其投影系数为零。
+非零边界值由单极和四极组成，远势依次按 $r^{-1}$ 和 $r^{-3}$ 衰减，
+没有 $r^{-2}$ 的偶极项。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\boldsymbol{\rho}=(x,y)$ 为界面内位置，$\mathbf{k}_\parallel$ 为对应二维波矢，$\mathbf{D}$ 为电位移。
+平面 $z=0$ 将两种静电介质分开：上方 $z>0$ 为介电常数 $\varepsilon_1>0$ 的均匀各向同性介质，
+下方 $z<0$ 为均匀单轴各向异性介质，其介电张量为
+$\diag(\varepsilon_t,\varepsilon_t,\varepsilon_n)$，且 $\varepsilon_t,\varepsilon_n>0$。
+点状自由电荷 $q\ne0$ 在上半空间 $(0,0,d)$，$d>0$，界面不带自由面电荷。无其他自由电荷或外加场，电势在无穷远趋于零。
+\begin{enumerate}
+\item 对下方无源傅里叶分量 $\ee^{\ii\mathbf{k}_\parallel\cdot\boldsymbol{\rho}}f(z)$，
+从 $\nabla\cdot(\boldsymbol{\varepsilon}\nabla\Phi)=0$ 求衰减指数。
+\item 从电势和法向位移连续求上半空间的像电荷系数 $q'/q$。
+\item 求真实电荷的法向受力和准静态组装能，指出材料的哪两个分量以几何平均数进入结果，
+并检查各向同性极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+记 $k=|\mathbf{k}_\parallel|>0$，将横向傅里叶分量代入方程，得
+\[
+ \varepsilon_nf''-\varepsilon_tk^2f=0 .
+\]
+因 $z<0$ 且场需在 $z\to-\infty$ 衰减，
+\[
+ \boxed{f(z)\propto\ee^{\gamma kz},\qquad
+   \gamma=\sqrt{\varepsilon_t/\varepsilon_n}} .
+\]
+法向位移为 $D_z=-\varepsilon_n\partial_z\Phi$，故边界响应中出现
+$\varepsilon_n\gamma=\sqrt{\varepsilon_t\varepsilon_n}\equiv\varepsilon_{\mathrm{eff}}$。
+
+\item
+采用变换
+\[
+\Phi_j(\boldsymbol{\rho},z)=\int\frac{\dd^2 k_\parallel}{(2\pi)^2}
+ \ee^{\ii\mathbf{k}_\parallel\cdot\boldsymbol{\rho}}\Phi_j(\mathbf{k}_\parallel,z).
+\]
+点源在均匀上方介质中的方程为
+$(\partial_z^2-k^2)\Phi_1=-q\delta(z-d)/\varepsilon_1$，$\delta$ 为单位积分狄拉克分布。
+跨过 $z=d$ 积分，导数跳跃为 $-q/\varepsilon_1$，所以衰减解的幅度
+$C(k)=q/(2\varepsilon_1k)$，单位为 $\mathrm{V\,m^2}$。上半空间写为
+\[
+ \Phi_1(\mathbf{k}_\parallel,z)
+ =C(k)\left[\ee^{-k|z-d|}+\mathcal{R}\ee^{-k(z+d)}\right],
+\]
+下半空间写为
+$\Phi_2=C(k)\mathcal{T}\ee^{-kd}\ee^{\gamma kz}$。
+在 $z=0$，电势连续给出 $\mathcal{T}=1+\mathcal{R}$；
+法向位移连续给出
+\[
+ -\varepsilon_1kC\ee^{-kd}(1-\mathcal{R})
+  =-\varepsilon_n\gamma kC\ee^{-kd}\mathcal{T} .
+\]
+因此
+\[
+ \boxed{\frac{q'}{q}=\mathcal{R}
+   =\frac{\varepsilon_1-\sqrt{\varepsilon_t\varepsilon_n}}{\varepsilon_1+\sqrt{\varepsilon_t\varepsilon_n}}} .
+\]
+该系数与 $k$ 无关，所以上方反射势确实等于位于 $(0,0,-d)$ 的点像电荷势。
+
+\item
+上方电荷到像电荷的距离为 $2d$，故
+\[
+ \boxed{F_z=\frac{q^2\mathcal{R}}{16\pi\varepsilon_1d^2},\qquad
+   U(d)=\frac{1}{2}q\Phi_{\mathrm{ind}}(d)
+       =\frac{q^2\mathcal{R}}{16\pi\varepsilon_1d}} .
+\]
+能量已去掉与位置无关的点电荷自能，并取 $U(\infty)=0$；
+因感应势随组装电荷线性增长，组装积分带因子 $1/2$。
+可核验 $F_z=-\partial_dU$。
+$\varepsilon_{\mathrm{eff}}>\varepsilon_1$ 时吸向界面，小于时排斥，相等时无此作用。
+两个材料分量以 $\sqrt{\varepsilon_t\varepsilon_n}$ 进入上方的力和能量。
+若 $\varepsilon_t=\varepsilon_n=\varepsilon_2$，则 $\gamma=1$，
+$\mathcal{R}=(\varepsilon_1-\varepsilon_2)/(\varepsilon_1+\varepsilon_2)$，恢复各向同性结果。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\rho=\sqrt{x^2+y^2}$ 为到 $z$ 轴的距离。
+无限接地理想导体占据 $z\le0$，上方为真空。点电荷 $q$ 位于 $(0,0,h)$，$h>0$；无其他电荷或外加场，电势在无穷远趋于零。
+\begin{enumerate}
+\item 用镜像法构造上半空间的电势并用唯一性定理说明答案。
+\item 求表面感应电荷密度及总感应电荷，分析积分收敛性。
+\item 计算点电荷所受力及将其从 $h$ 缓慢移至无穷远的外力做功；
+说明不能把镜像电荷当作真实独立电荷计算能量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+在 $(0,0,-h)$ 放像电荷 $-q$，则上半空间电势为
+\[
+ \boxed{\Phi(\rho,z)=\frac{q}{4\pi\epsilon_0}
+ \left[\frac{1}{\sqrt{\rho^2+(z-h)^2}}-
+       \frac{1}{\sqrt{\rho^2+(z+h)^2}}\right]} .
+\]
+它在 $z=0$ 为零，在无穷远趋零；$z>0$ 内仅有真实电荷的泊松奇点。
+因此由狄利克雷唯一性定理，该式是上半空间的解。下方的像源不是真实电荷。
+
+\item
+导体指向真空的法向为 $+\hat{\mathbf{z}}$，故
+\[
+ \boxed{\sigma(\rho)=-\epsilon_0\partial_z\Phi(\rho,0^+)
+   =-\frac{qh}{2\pi(\rho^2+h^2)^{3/2}}} .
+\]
+当 $q\ne0$ 时，感应电荷与 $q$ 反号。积分得
+\[
+ Q_{\mathrm{ind}}=-qh\int_0^\infty\frac{\rho\,\dd\rho}{(\rho^2+h^2)^{3/2}}
+ =-qh\left[-\frac{1}{\sqrt{\rho^2+h^2}}\right]_0^\infty=-q .
+\]
+因 $h>0$，原点附近被积函数正比于 $\rho$，远处正比于 $\rho^{-2}$，两端均收敛。
+
+\item
+只取像电荷在真实电荷处产生的场，得到
+\[
+ \boxed{F_z=-\frac{q^2}{16\pi\epsilon_0h^2}} .
+\]
+缓慢移向无穷远时外力与此力相反，故
+\[
+ \boxed{W_{\mathrm{ext}}=\int_h^\infty\frac{q^2}{16\pi\epsilon_0z^2}\dd z
+   =\frac{q^2}{16\pi\epsilon_0h}} .
+\]
+相应位置相关能量为
+$U(h)=\frac{1}{2}q\Phi_{\mathrm{image}}(h)=-q^2/(16\pi\epsilon_0h)$。
+其因子 $1/2$ 可由固定位置逐渐组装电荷得到：
+$\Phi_{\mathrm{ind}}(\lambda q)=\lambda\Phi_{\mathrm{ind}}(q)$，
+$U=\int_0^1q\Phi_{\mathrm{ind}}(\lambda q)\dd\lambda$。
+镜像电荷随真实电荷及边界条件变化，不是可独立移动的第二个真实粒子；
+直接使用两独立点电荷的相互作用能会多算一倍。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{r}$ 为宏观位置，$\delta^{(3)}$ 为单位积分的三维狄拉克分布；下文在三维密度中将其简记为 $\delta$。
+极化强度 $\mathbf{P}$ 定义为单位体积的电偶极矩；有限极化体外部为真空，$\hat{\mathbf{n}}$ 为体表面向外的法向。
+\begin{enumerate}
+\item 从微观电荷分布定义 $\mathbf{P}(\mathbf{r})$ 的束缚电荷 $\rho_b=-\nabla\cdot\mathbf{P}$、$\sigma_b=\mathbf{P}\cdot\hat n$。
+\item 对轴向为 $z$、截面积为 $S$、长度有限的均匀极化圆柱，令 $\mathbf{P}=P_z\hat{\mathbf{z}}+\mathbf{P}_\perp$。求体内、端面和侧面的束缚电荷，并核验总电荷为零。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+在宏观偶极近似中，位于 $\mathbf{r}_a$ 的中性微观电荷组，其偶极矩为 $\mathbf{p}_a$，
+可先用相距 $\mathbf{s}_a$ 的 $\pm q_a$ 电荷对说明其密度：
+\[
+q_a\left[\delta(\mathbf{r}-\mathbf{r}_a-\mathbf{s}_a/2)
+-\delta(\mathbf{r}-\mathbf{r}_a+\mathbf{s}_a/2)\right]
+=-q_a\mathbf{s}_a\cdot\nabla\delta(\mathbf{r}-\mathbf{r}_a)+\cdots.
+\]
+其中 $\mathbf{p}_a=q_a\mathbf{s}_a$。对一般中性微观电荷组逐个展开并相加，首个非零项同样为 $-\mathbf{p}_a\cdot\nabla\delta(\mathbf{r}-\mathbf{r}_a)$。
+将 $\sum_a\mathbf{p}_a\delta(\mathbf{r}-\mathbf{r}_a)$ 粗粒化为极化强度 $\mathbf{P}$，
+便得到体内束缚电荷密度
+\[
+ \boxed{\rho_b=-\nabla\cdot\mathbf{P}} .
+\]
+令 $1_V$ 为区域 $V$ 的示性函数，$\delta_{\partial V}$ 为满足 $\int f\delta_{\partial V}\dd V=\oint_{\partial V}f\dd S$ 的面分布。若极化体占据 $V$、外部极化为零，将全空间极化写成 $\mathbf{P}\,1_V$。
+由于 $\nabla1_V=-\hat{\mathbf{n}}\delta_{\partial V}$，
+\[
+ -\nabla\cdot(\mathbf{P}1_V)
+  =-(\nabla\cdot\mathbf{P})1_V+(\mathbf{P}\cdot\hat{\mathbf{n}})\delta_{\partial V} .
+\]
+因此
+\[
+ \boxed{\sigma_b=\mathbf{P}\cdot\hat{\mathbf{n}}} .
+\]
+
+\item
+均匀极化使 $\nabla\cdot\mathbf{P}=0$，所以圆柱体内无束缚电荷。
+上下端面电荷密度为 $\pm P_z$，总量 $P_zS-P_zS=0$；
+侧面电荷密度为 $\mathbf{P}_\perp\cdot\hat{\boldsymbol{\rho}}$，其周向积分也为零。
+对任何有限极化体，散度定理直接保证
+\[
+ Q_b=-\int_V\nabla\cdot\mathbf{P}\,\dd V
+       +\oint_{\partial V}\mathbf{P}\cdot\hat{\mathbf{n}}\,\dd S=0 .
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\rho$ 为电荷密度，$\mathbf{r}=(x_1,x_2,x_3)$ 为相对于展开原点的坐标；$i,j,k=1,2,3$ 重复时求和。
+在真空中一个电中性的局域化、形状固定的静态电荷分布具有电偶极矩 $\mathbf{p}$，置于缓变外电势
+$\Phi_{\mathrm{ext}}(\mathbf{r})$ 中。电荷分布的尺寸远小于外势的变化尺度，且外势在其邻域光滑。
+\begin{enumerate}
+\item 由相互作用能的泰勒展开推导单极、偶极和二阶能量项。
+\item 用无迹四极矩重写二阶项，并说明完全省去迹项所需的外场条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将分布局限于原点附近，外电势在这一邻域足够光滑。其泰勒展开为
+\[
+ \Phi_{\mathrm{ext}}(\mathbf{r})=\Phi_0+x_i\partial_i\Phi_0
+    +\frac{1}{2}x_ix_j\partial_i\partial_j\Phi_0+\cdots .
+\]
+记 $\Phi_0=\Phi_{\mathrm{ext}}(\mathbf{0})$、$\mathbf{E}_0=-\nabla\Phi_{\mathrm{ext}}|_{\mathbf{0}}$；下标 $0$ 的各阶导数都在该展开原点取值。定义
+\[
+ Q=\int\rho\,\dd V,\qquad p_i=\int\rho x_i\,\dd V,\qquad
+ M_{ij}=\int\rho x_ix_j\,\dd V .
+\]
+由相互作用能 $U=\int\rho\Phi_{\mathrm{ext}}\dd V$，逐阶得到
+\[
+ U_0=Q\Phi_0,\qquad U_1=p_i\partial_i\Phi_0=-\mathbf{p}\cdot\mathbf{E}_0,
+ \qquad U_2=\frac{1}{2}M_{ij}\partial_i\partial_j\Phi_0 .
+\]
+本题电中性，故 $U_0=0$。
+
+\item 无迹四极矩定义为
+\[
+ Q_{ij}=3M_{ij}-M_{kk}\delta_{ij},\qquad Q_{ii}=0 .
+\]
+代入二阶能量，严格地有
+\[
+ U_2=\frac{1}{6}Q_{ij}\partial_i\partial_j\Phi_0
+      +\frac{1}{6}M_{kk}\nabla^2\Phi_0 .
+\]
+若展开点满足 $\nabla^2\Phi_0=0$，二阶迹项消失；外场在分布邻域无源是充分条件。此时
+\[
+ \boxed{U=Q\Phi_0-\mathbf{p}\cdot\mathbf{E}_0
+       -\frac{1}{6}Q_{ij}\partial_iE_j\big|_0+\cdots} .
+\]
+若 $\nabla^2\Phi_0=-\rho_{\mathrm{ext}}(0)/\epsilon_0\ne0$，
+通常还须保留迹项 $-M_{kk}\rho_{\mathrm{ext}}(0)/(6\epsilon_0)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{12\baselineskip}\fi
+\Needspace{15\baselineskip}
+\begin{question}
+以球心为原点，$r=|\mathbf{r}|$，$\hat{\mathbf{z}}$ 指向点电荷；$\theta$ 为与该轴的夹角，$\Phi$ 表示电势。
+内半径为 $a>0$ 的理想导体球壳接地，其内部真空球腔有点电荷 $q$，位于 $\mathbf{r}_0=d\hat{\mathbf{z}}$，
+$0<d<a$。球壳足够厚，外界不存在额外电荷或外加场，电势在无穷远趋于零。使用拉普拉斯方程唯一性与球面像电荷法。
+\begin{enumerate}
+\item 构造腔内电势，给出位于球腔外的形式像电荷 $q'$ 和位置 $d'$。
+\item 求腔内壁总感应电荷及点电荷受到的力与方向。
+\item 给出电荷从球心准静态移动至 $d$ 的静电能变化，
+说明导体球面恒电势零为什么不意味着腔内处处为零场。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在球面 $r=a$ 上，令像点为 $d'\hat{\mathbf{z}}$，要求距离比与 $\theta$ 无关。
+比较 $a^2+d'^2-2ad'\cos\theta=k^2(a^2+d^2-2ad\cos\theta)$ 的系数，
+排除像源与真实源重合的分支，得到
+\[
+ d'=\frac{a^2}{d}>a,\qquad k=\frac{a}{d},\qquad q'=-\frac{qa}{d}.
+\]
+因此腔内电势为
+\[
+ \boxed{\Phi(\mathbf{r})=\frac{1}{4\pi\epsilon_0}
+ \left[\frac{q}{|\mathbf{r}-d\hat{\mathbf{z}}|}
+ -\frac{qa/d}{|\mathbf{r}-(a^2/d)\hat{\mathbf{z}}|}\right]}.
+\]
+球面距离关系使两项精确相消；像源位于腔外，腔内仅有真实点源。
+由泊松方程的狄利克雷唯一性，该式即所求解。
+\item 在金属内部取包围空腔的闭合面，其电通量为零，故
+\[
+ \boxed{Q_{\mathrm{inner}}=-q}.
+\]
+像源与真实源间距为 $(a^2-d^2)/d$，真实电荷受力为
+\[
+ \boxed{F_z=\frac{qq'(d-d')}{4\pi\epsilon_0|d-d'|^3}
+ =\frac{q^2ad}{4\pi\epsilon_0(a^2-d^2)^2}}.
+\]
+对 $q\ne0$，力沿 $+z$ 指向最近腔壁；$d\to0$ 时趋零，$d\to a^-$ 时在理想点源模型中发散。
+\item 去掉与位置无关的自能，线性感应场的组装能为
+\[
+ U(d)=\frac{1}{2}q\Phi_{\mathrm{image}}(d)
+ =-\frac{q^2a}{8\pi\epsilon_0(a^2-d^2)}.
+\]
+因此从球心移至 $d$ 的能量变化是
+\[
+ \boxed{U(d)-U(0)=-\frac{q^2}{8\pi\epsilon_0}
+ \left[\frac{a}{a^2-d^2}-\frac{1}{a}\right]}.
+\]
+其负导数等于上一问的力。虽然 $d\to0$ 时像点移向无穷远，腔内像势仍趋于有限常量
+$-q/(4\pi\epsilon_0a)$。球面零势只约束边界；腔内存在点电荷，泊松方程有非零源，不能推出内部零场。
+\end{enumerate}
+\end{solution}
+\end{question}

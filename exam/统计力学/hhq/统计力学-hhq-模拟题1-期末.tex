@@ -1,0 +1,214 @@
+\heading{统计力学-hhq-模拟题1-期末}
+
+\begin{question}
+一个能量为 $\varepsilon$ 的单粒子轨道与温度 $T>0$、化学势 $\mu$ 的环境平衡，$\beta=(\kB T)^{-1}$，$y=\exp[-\beta(\varepsilon-\mu)]$。费米子在此轨道的占据数 $n=0,1$；玻色子允许 $n=0,1,2,\ldots$。轨道不含额外内部简并。
+\begin{enumerate}
+\item 分别求单轨道巨配分函数与完整占据概率，明确归一化条件。
+\item 从配分函数求平均占据数 $\bar n$。
+\item 推导占据方差，并写成 $\bar n$ 的函数。
+\item 解释 $y\ll1$ 时两种统计的共同极限，以及为何单轨道费米涨落小于同均值的泊松涨落。
+\item 若玻色轨道为能量零点 $\varepsilon=0$ 的非简并基态，求 $\bar n=N_0$ 时的 $\mu$，并判断 $N_0\to\infty$ 时相对均方根涨落是否趋零。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 费米情形 $\Xi_{\mathrm{F}}=1+y$、$P_{\mathrm{F}}(0)=1/(1+y)$、$P_{\mathrm{F}}(1)=y/(1+y)$，任意 $y>0$ 均可归一化。玻色情形 $\Xi_B=\sum_{n\ge0}y^n=(1-y)^{-1}$、$P_B(n)=(1-y)y^n$，要求 $0<y<1$，即 $\mu<\varepsilon$。
+\item 由 $\bar n=y\partial_y\ln\Xi$，$\bar n_{\mathrm{F}}=y/(1+y)$、$\bar n_B=y/(1-y)$。用 $\eta=+1$ 表示玻色、$\eta=-1$ 表示费米，可合写为 $\bar n=[\ee^{\beta(\varepsilon-\mu)}-\eta]^{-1}$。
+\item 归一化概率满足 $y\partial_yP(n)=(n-\bar n)P(n)$，乘以 $n$ 求和得
+\[
+\Var n=y\partial_y\bar n
+=\bar n(1+\eta\bar n).
+\]
+玻色增强项为 $+\bar n^2$，费米排斥项为 $-\bar n^2$。
+\item $y\ll1$ 时两者均有 $\bar n\simeq y$、方差 $\simeq y$，高占据概率受到抑制，趋于经典稀占据结果。费米轨道禁止两个粒子同时占据，精确方差 $\bar n(1-\bar n)$ 比同均值泊松方差 $\bar n$ 小。
+\item 基态 $N_0=(\ee^{-\beta\mu}-1)^{-1}$，所以 $\mu=-\kB T\ln(1+1/N_0)$。巨正则方差为 $N_0(1+N_0)$，相对均方根涨落 $\sqrt{1+1/N_0}\to1$。故相对涨落不趋于零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+面积为 $A$ 的二维理想费米气体具有色散 $\varepsilon=\hbar^2k^2/(2m)$，$m>0$，周期边界，两个自旋分支简并，$N/A=n$ 固定。温度为 $T>0$，能量零点取带底。记每单位面积、计入两个自旋的态密度为 $D_0$、零温费米能为 $\varepsilon_{\mathrm{F}}$。
+\begin{enumerate}
+\item 从波矢空间计数求 $D_0$ 和 $\varepsilon_{\mathrm{F}}(n)$。
+\item 积分粒子数方程，求任意温度的化学势 $\mu(T)$，讨论低温修正的阶数。
+\item 在 $\kB T\ll\varepsilon_{\mathrm{F}}$ 求内能与热容的首个温度修正，推导所用费米积分展开。
+\item 零温时加磁感应强度 $B\ge0$，两自旋能量偏移为 $\mp\mu_mB$，$\mu_m>0$ 为磁矩。求总磁矩，必须包括完全极化分支。
+\item 在 $B=0$、平均粒子数取为 $N$ 的巨正则系综中求粒子数方差，并给出简并极限与经典极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 波数不超过 $k$ 的态数为 $2A\pi k^2/(2\pi)^2=Ak^2/(2\pi)$。用 $\dd\varepsilon/\dd k=\hbar^2k/m$，
+\[
+D_0=\frac{m}{\pi\hbar^2},\qquad n=D_0\varepsilon_{\mathrm{F}},\qquad \varepsilon_{\mathrm{F}}=\frac{\pi\hbar^2n}{m}.
+\]
+\item 费米占据函数 $f(\varepsilon)=1/[\ee^{\beta(\varepsilon-\mu)}+1]$ 给出
+\[
+n=D_0\int_0^\infty f(\varepsilon)\dd\varepsilon
+=D_0\kB T\ln(1+\ee^{\beta\mu}),
+\qquad
+\mu=\kB T\ln(\ee^{\beta\varepsilon_{\mathrm{F}}}-1).
+\]
+因此 $\mu=\varepsilon_{\mathrm{F}}+\kB T\ln(1-\ee^{-\beta\varepsilon_{\mathrm{F}}})$，低温修正为指数小量，没有 $T^2$ 项。
+\item 将积分在 $\varepsilon=\mu$ 两侧配对并令 $x=|\varepsilon-\mu|/(\kB T)$，能量积分相对零温阶跃的主修正为
+\[
+\int_0^\infty\varepsilon f(\varepsilon)\dd\varepsilon
+=\frac{\mu^2}{2}+2(\kB T)^2\int_0^\infty\frac{x\dd x}{\ee^x+1}
++\text{指数小项}.
+\]
+展开为交错指数级数，积分给出 $\sum_{j\ge1}(-1)^{j+1}/j^2=\pi^2/12$。故
+\[
+U=\frac{N\varepsilon_{\mathrm{F}}}{2}+\frac{N\pi^2(\kB T)^2}{6\varepsilon_{\mathrm{F}}}
++\text{指数小项},\qquad C_V\simeq\frac{N\pi^2\kB^2T}{3\varepsilon_{\mathrm{F}}}.
+\]
+\item 每个自旋的态密度为 $D_0/2$。若两分支均占据，$n_\pm=(D_0/2)(\mu\pm\mu_mB)$，总密度使 $\mu=\varepsilon_{\mathrm{F}}$，适用 $\mu_mB<\varepsilon_{\mathrm{F}}$。此时总磁矩为 $\mathcal{M}=A\mu_m(n_+-n_-)=N\mu_m^2B/\varepsilon_{\mathrm{F}}$。当 $\mu_mB\ge\varepsilon_{\mathrm{F}}$，高能分支空置，$\mathcal{M}=N\mu_m$，$\mu=2\varepsilon_{\mathrm{F}}-\mu_mB$，两支在阈值处连续。
+\item 由 $\Var N=\kB T\,\partial_\mu\bar N$，
+\[
+\Var N=AD_0\kB T\frac{1}{1+\ee^{-\beta\mu}}
+=AD_0\kB T(1-\ee^{-\beta\varepsilon_{\mathrm{F}}}).
+\]
+简并极限为 $N \kB T/\varepsilon_{\mathrm{F}}$，经典极限 $\beta\varepsilon_{\mathrm{F}}\ll1$ 为 $N$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+体积 $V$ 的三维周期盒内有 $N$ 个质量为 $m>0$、无内部简并的理想玻色子，色散 $\varepsilon=\hbar^2k^2/(2m)$。取热力学极限，数密度 $n=N/V$ 固定。定义 $\beta=(\kB T)^{-1}$、$\lambda_T=h/\sqrt{2\pi m \kB T}$、$z=\ee^{\beta\mu}$，以及 $g_s(z)=\sum_{\ell=1}^{\infty}z^\ell/\ell^s$、$\zeta(s)=g_s(1)$（$s>1$）。
+\begin{enumerate}
+\item 从波矢积分求激发态数和激发态内能，给出求和与高斯积分的步骤。
+\item 求临界温度和凝聚分数，说明基态为何必须独立处理。
+\item 求 $T<T_c$ 的热容，并推导 $T>T_c$ 的热容表达式。
+\item 在正常相求等温压缩系数 $\kappa_T$，讨论 $T\downarrow T_c$ 时的行为和凝聚相的体相压强。
+\item 比较固定 $N$ 与固定 $\mu$ 条件下基态涨落的约束。能否把巨正则的 $N_0^2$ 量级方差直接用于严格固定总粒子数的凝聚体？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $z<1$，$[z^{-1}\ee^{\beta\varepsilon}-1]^{-1}=\sum_{\ell\ge1}z^\ell\ee^{-\ell\beta\varepsilon}$。每个波矢方向的高斯积分给出 $\int\dd^3k\,\ee^{-\ell\beta\hbar^2k^2/(2m)}/(2\pi)^3=\lambda_T^{-3}\ell^{-3/2}$。因此
+\[
+N_{\mathrm{ex}}=\frac{V}{\lambda_T^3}g_{3/2}(z),\qquad
+U=\frac{3V\kB T}{2\lambda_T^3}g_{5/2}(z).
+\]
+能量式由每项对 $\ell\beta$ 求负导数得到；基态能量为零。
+\item 激发态在 $z\uparrow1$ 时饱和，$n=\lambda_{T_c}^{-3}\zeta(3/2)$，所以
+\[
+\kB T_c=\frac{2\pi\hbar^2}{m}\left[\frac{n}{\zeta(3/2)}\right]^{2/3},\qquad
+\frac{N_0}{N}=1-(T/T_c)^{3/2}\quad(T<T_c).
+\]
+单个零波矢态在连续积分中测度为零，却可容纳 $O(N)$ 粒子，故必须把 $N_0$ 加回粒子数方程。
+\item 凝聚相 $z=1$，固定 $N,V$ 时 $U\propto T^{5/2}$，
+\[
+\frac{C_V}{N\kB}=\frac{15}{4}\frac{\zeta(5/2)}{\zeta(3/2)}(T/T_c)^{3/2}.
+\]
+正常相由级数逐项求导有 $z\partial_zg_s=g_{s-1}$，固定密度给出 $\dd\ln z/\dd\ln T=-(3/2)g_{3/2}/g_{1/2}$。代入 $U/N=(3/2)\kB Tg_{5/2}/g_{3/2}$ 的导数，得到
+\[
+\frac{C_V}{N\kB}=\frac{15}{4}\frac{g_{5/2}}{g_{3/2}}
+-\frac{9}{4}\frac{g_{3/2}}{g_{1/2}}.
+\]
+各函数取同一个 $z(T)$；$g_{1/2}(z)\to\infty$ 使热容在临界点连续。
+\item 巨势为 $-V\kB T\lambda_T^{-3}g_{5/2}$，故 $p=\kB T\lambda_T^{-3}g_{5/2}$。固定 $T$ 时 $\partial_\mu p=n$，$\partial_\mu n=\beta\lambda_T^{-3}g_{1/2}$，因此
+\[
+\kappa_T=\frac{1}{n}\left(\frac{\partial n}{\partial p}\right)_T
+=\frac{g_{1/2}(z)}{n\kB Tg_{3/2}(z)}.
+\]
+它在 $z\uparrow1$ 时发散。凝聚相压强仅为 $\kB T\lambda_T^{-3}\zeta(5/2)$，不依赖总密度；理想气体额外粒子进入零能基态，没有压强增量。
+\item 巨正则独立基态有方差 $N_0(1+N_0)$；严格固定总数时恒有 $N_0=N-N_{\mathrm{ex}}$，所以 $\Var N_0=\Var N_{\mathrm{ex}}$，并且各模式受到总数约束。因此不能直接使用独立基态的巨正则方差。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+偶数 $N=2M$ 个无量纲伊辛自旋 $s_i=\pm1$ 位于间距 $a>0$ 的周期链上，$s_{N+1}=s_1$。哈密顿量为 $H=-\sum_{i=1}^NJ_i s_i s_{i+1}$，其中 $J_{2j-1}=J_1>0$、$J_{2j}=J_2>0$ 为交替键能，$j=1,\ldots,M$。温度 $T>0$，$\beta=(\kB T)^{-1}$。定义 $t_j=\tanh(\beta J_j)$，$j=1,2$。
+\begin{enumerate}
+\item 用 $\ee^{\beta Jss'}=\cosh(\beta J)(1+ss'\tanh\beta J)$ 展开，求有限周期链的精确配分函数。
+\item 取热力学极限求每自旋自由能和内能。
+\item 求无限链上相隔 $2r$ 个格点的自旋关联，导出关联长度。
+\item 加上弱场能 $-\mu_mB\sum_i s_i$，其中 $B$ 为磁感应强度、$\mu_m$ 为磁矩。由零场关联求每自旋磁化率，须同时计入奇偶距离。
+\item 判断是否存在有限温自发磁化，并说明 $T\to0$ 极限与有限温的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对所有自旋求和时，每个 $s_i$ 必须出现偶数次。单环链中仅空图和全环图保留，故
+\[
+Z=2^N[\cosh(\beta J_1)\cosh(\beta J_2)]^M[1+(t_1t_2)^M].
+\]
+前因子来自每个格点两种自旋取值，全环的边权相乘为 $(t_1t_2)^M$。
+\item $0<t_1t_2<1$，最后一括号对每自旋自由能的贡献趋零。于是
+\[
+f=-\kB T\left[\ln2+\frac{1}{2}\ln\cosh(\beta J_1)+\frac{1}{2}\ln\cosh(\beta J_2)\right],\quad
+u=-\frac{1}{2}(J_1t_1+J_2t_2).
+\]
+\item 插入两个自旋后，展开中仅连接这两个端点的路径保留。无限链中相隔 $2r$ 格点的路径有 $r$ 条每种键，故 $\langle s_i s_{i+2r}\rangle=(t_1t_2)^r$。定义其衰减为 $\exp[-2ra/\xi]$，得到 $\xi=-2a/\ln(t_1t_2)$。
+\item 总磁矩为 $\mathcal{M}=\mu_m\sum_i s_i$。零场均值为零，$\chi_B/N=\beta\mu_m^2\sum_j\langle s_i s_j\rangle$。左右两个方向的偶距离贡献为 $2\sum_{r\ge1}(t_1t_2)^r$，奇距离合计为 $(t_1+t_2)\sum_{r\ge0}(t_1t_2)^r$，故
+\[
+\frac{\chi_B}{N}=\beta\mu_m^2\frac{(1+t_1)(1+t_2)}{1-t_1t_2}.
+\]
+\item 有限 $T$ 时关联长度、磁化率有限，零场长程关联趋零，无自发磁化。$T\to0$ 时 $t_1t_2\to1$、$\xi$ 发散，两个全同向基态具有长程有序。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{28\baselineskip}\fi
+\begin{question}
+$N$ 根相同经典硬杆的长度为 $a>0$、质量为 $m>0$，全部位于长度 $L>Na$ 的一维盒内，杆不能重叠，杆体不得越过壁面。温度为 $T>0$，$\beta=(\kB T)^{-1}$、$\lambda_T=h/\sqrt{2\pi m \kB T}$。令自由长度 $X=L-Na$。
+\begin{enumerate}
+\item 按左端位置排序并平移坐标，求正则配分函数和有限 $N$ 压强。
+\item 在固定 $L$ 下，将左右壁隙和杆间空隙记为 $y_0,\ldots,y_N\ge0$，总和为 $X$。求任一个空隙 $y$ 的概率密度。
+\item 求空隙的均值、方差及两个不同空隙的协方差。
+\item 把长度与外力 $P>0$ 相联系，定义 $Y=\int_{Na}^\infty Z_N(L)\ee^{-\beta PL}\dd L/L_*$，其中 $L_*>0$ 为固定参考长度。求 $Y$ 与平均长度。
+\item 在等温等压系综中证明各空隙独立且服从指数分布，比较两系综的长度或间隙涨落约束。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设排序后的左端为 $x_1<\cdots<x_N$，令 $q_i=x_i-(i-1)a$，则 $0\le q_1\le\cdots\le q_N\le X$，雅可比为一。允许区域体积为 $X^N/N!$，动量积分为 $\lambda_T^{-N}$，故 $Z_N=X^N/(N!\lambda_T^N)$，$p=\kB T\partial_L\ln Z_N=N\kB T/X$。
+\item 空隙在 $\sum_{j=0}^Ny_j=X$ 的非负单纯形上均匀。固定一个为 $y$ 后，剩余单纯形体积正比于 $(X-y)^{N-1}$。归一化得
+\[
+P(y)=\frac{N}{X}(1-y/X)^{N-1},\qquad 0\le y\le X.
+\]
+\item 以 $u=y/X$ 换元并分部积分，得到
+\[
+\langle y\rangle=\frac{X}{N+1},\qquad
+\Var y=\frac{NX^2}{(N+1)^2(N+2)}.
+\]
+所有空隙置换对称且总和固定，故 $0=(N+1)\Var y+N(N+1)\Cov(y_i,y_j)$，从而不同空隙的协方差为 $-X^2/[(N+1)^2(N+2)]$。
+\item 令 $L=Na+X$，积分 $\int_0^\infty X^N\ee^{-sX}\dd X=N!/s^{N+1}$（$s=\beta P$）由分部积分递推得到。因此
+\[
+Y=\frac{\ee^{-\beta PNa}}{L_*\lambda_T^N(\beta P)^{N+1}},\qquad
+\langle L\rangle=Na+\frac{N+1}{\beta P}.
+\]
+与正则状态方程的有限差别为一个空隙的平均长度，在热力学极限中相对为 $O(N^{-1})$。
+\item 对 $L$ 积分解除总空隙和的约束，联合概率正比于 $\prod_{j=0}^N\ee^{-\beta Py_j}\dd y_j$，归一化后每个密度为 $\beta P\ee^{-\beta Py}$。各空隙独立，方差为 $(\beta P)^{-2}$，故 $\Var L=(N+1)(\beta P)^{-2}$。固定 $L$ 时总空隙和无涨落，负协方差正是这一约束的结果。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{20\baselineskip}\fi
+\ifShowSolutions\Needspace{40\baselineskip}\fi
+\begin{question}
+三维经典稀薄气体具有纯排斥对势 $u(r)=\epsilon(a/r)^s$，$\epsilon>0$ 为能量尺度，$a>0$ 为长度，指数 $s>3$。温度为 $T>0$，粒子数密度为 $n=N/V$，$\beta=(\kB T)^{-1}$。取 $nB_2(T)\ll1$ 并满足经典非简并条件。定义 $\Gamma(q)=\int_0^\infty x^{q-1}\ee^{-x}\dd x$（$q>0$）。
+\begin{enumerate}
+\item 精确计算第二维里系数 $B_2=2\pi\int_0^\infty[1-\ee^{-\beta u(r)}]r^2\dd r$。
+\item 说明为何不能先在所有 $r$ 上以 $\beta u\ll1$ 展开再积分，解释 $s>3$ 的作用。
+\item 求第二维里精度的相互作用自由能和内能。
+\item 求热容修正及其符号。
+\item 利用最低密度阶 $g(r)=\ee^{-\beta u(r)}$，验证机械维里压强满足 $pV-N\kB T=(s/3)U_{\mathrm{ex}}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $x=\beta\epsilon(a/r)^s$，则 $r^2\dd r=-(a^3/s)(\beta\epsilon)^{3/s}x^{-1-3/s}\dd x$。记 $q=3/s\in(0,1)$，分部积分给出
+\[
+\int_0^\infty(1-\ee^{-x})x^{-1-q}\dd x
+=\frac{1}{q}\int_0^\infty x^{-q}\ee^{-x}\dd x=\frac{\Gamma(1-q)}{q}.
+\]
+两端边界项均为零。因此 $B_2=(2\pi a^3/3)\Gamma(1-3/s)(\beta\epsilon)^{3/s}$。
+\item 任意非零 $\beta$ 下，足够小的 $r$ 都使 $\beta u(r)\gg1$；若先线性化，$\int_0r^{2-s}\dd r$ 发散。精确指数使小距离积分有限，而大距离收敛要求 $s>3$。故高温结果呈 $T^{-3/s}$ 的非整数幂，不是简单的逐项势能展开。
+\item 从 $p=n\kB T(1+nB_2)$ 积分得到 $F_{\mathrm{ex}}=N\kB TnB_2$。固定密度时 $T\dd B_2/\dd T=-qB_2$，所以
+\[
+U_{\mathrm{ex}}=F_{\mathrm{ex}}-T\partial_TF_{\mathrm{ex}}=qN\kB TnB_2.
+\]
+\item 再对温度求导，$C_{V,\mathrm{ex}}=q(1-q)N\kB nB_2>0$。热容的总值还须加上平动理想部分 $3N\kB/2$。
+\item 两体能量密度为 $U_{\mathrm{ex}}/V=2\pi n^2\int_0^\infty u(r)g(r)r^2\dd r$。机械维里式用每单位体积的对数密度 $n^2g(r)/2$ 写成
+\[
+p-n\kB T=-\frac{2\pi n^2}{3}\int_0^\infty r^3u'(r)g(r)\dd r.
+\]
+因 $ru'(r)=-su(r)$，右端等于 $(s/3)U_{\mathrm{ex}}/V$；再用 $q=3/s$，与第二维里压强 $N\kB TnB_2$ 一致。
+\end{enumerate}
+\end{solution}
+\end{question}

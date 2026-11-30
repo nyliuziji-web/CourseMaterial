@@ -1,114 +1,142 @@
 \heading{固体物理学-lj-17春-期末}
 
-\begin{question}[15 分]
-立方金刚石与六方金刚石的结构示意如下。
+\begin{question}
+立方金刚石与理想六方金刚石的结构示意如下。六方结构的基矢夹角为 $120^\circ$，理想轴比为 $c/a_{\mathrm{hex}}=\sqrt{8/3}$，其中 $a_{\mathrm{hex}}>0$ 为面内格距、$c>0$ 为轴向周期；立方惯用胞边长为 $a>0$。
 \begin{center}
-\begin{tikzpicture}[scale=0.70]
-  % Cubic diamond conventional cell.
-  \begin{scope}[xshift=0cm]
-    \node at (0.35,2.70) {立方金刚石};
-    \coordinate (f1) at (-1.15,-1.00); \coordinate (f2) at (0.95,-1.00);
-    \coordinate (f3) at (0.95,1.10);   \coordinate (f4) at (-1.15,1.10);
-    \coordinate (b1) at (-0.30,-0.25); \coordinate (b2) at (1.80,-0.25);
-    \coordinate (b3) at (1.80,1.85);   \coordinate (b4) at (-0.30,1.85);
-    \draw[thick] (f1)--(f2)--(f3)--(f4)--cycle;
-    \draw[thick] (b1)--(b2)--(b3)--(b4)--cycle;
-    \draw[thick] (f1)--(b1) (f2)--(b2) (f3)--(b3) (f4)--(b4);
-    \draw[densely dashed] (f4)--(b4) (b4)--(b3) (b4)--(b1);
-    \foreach \p in {f1,f2,f3,f4,b1,b2,b3,b4}{\fill (\p) circle (2.5pt);}
-    \coordinate (d1) at (-0.34,-0.18);
-    \coordinate (d2) at (0.18,0.35);
-    \coordinate (d3) at (0.70,0.87);
-    \coordinate (d4) at (1.22,1.40);
-    \foreach \p in {d1,d2,d3,d4}{\fill (\p) circle (2.8pt);}
-    \draw[thick] (d1)--(f1) (d1)--(f3) (d1)--(b1) (d1)--(d2);
-    \draw[thick] (d2)--(f2) (d2)--(f4) (d2)--(d3);
-    \draw[thick] (d3)--(b2) (d3)--(b4) (d3)--(d4);
-    \draw[<->,thick] (-1.15,-1.45)--(0.95,-1.45)
-      node[midway,below=3pt] {$a$};
+\begin{tikzpicture}[scale=0.85]
+  \begin{scope}[x={(2.2cm,0cm)},y={(0.85cm,0.65cm)},z={(0cm,2.2cm)}]
+    \foreach \z in {0,1}{\draw[CourseGray] (0,0,\z)--(1,0,\z)--(1,1,\z)--(0,1,\z)--cycle;}
+    \foreach \x/\y in {0/0,1/0,1/1,0/1}{\draw[CourseGray] (\x,\y,0)--(\x,\y,1);}
+    \draw[thick] (0.25,0.25,0.25)--(0,0,0)
+      (0.25,0.25,0.25)--(0.5,0.5,0)
+      (0.25,0.25,0.25)--(0.5,0,0.5)
+      (0.25,0.25,0.25)--(0,0.5,0.5);
+    \foreach \x in {0,1}{\foreach \y in {0,1}{\foreach \z in {0,1}{\draw[thick,fill=black] (\x,\y,\z) circle (2.5pt);}}}
+    \foreach \x/\y/\z in {0/0.5/0.5,1/0.5/0.5,0.5/0/0.5,0.5/1/0.5,0.5/0.5/0,0.5/0.5/1}{\draw[thick,fill=black] (\x,\y,\z) circle (2.5pt);}
+    \foreach \x/\y/\z in {0.25/0.25/0.25,0.25/0.75/0.75,0.75/0.25/0.75,0.75/0.75/0.25}{\fill (\x,\y,\z) circle (3pt);}
+    \draw[<->] (0,0,-0.17)--(1,0,-0.17) node[midway,below] {$a$};
+    \draw[->] (1.2,1,0)--(1.2,1,1.1) node[above] {$z$};
+    \node at (0.5,0.5,1.85) {Cubic diamond};
   \end{scope}
-
-  % Hexagonal diamond (lonsdaleite) conventional hexagonal cell.
-  \begin{scope}[xshift=5.55cm]
-    \node at (0,2.70) {六方金刚石};
-    \foreach \a in {0,60,...,300}{
-      \coordinate (lb\a) at ({1.18*cos(\a)},{0.72*sin(\a)-0.72});
-      \coordinate (lt\a) at ({1.18*cos(\a)},{0.72*sin(\a)+1.22});
-    }
-    \draw[thick] (lb0)--(lb60)--(lb120)--(lb180)--(lb240)--(lb300)--cycle;
-    \draw[thick] (lt0)--(lt60)--(lt120)--(lt180)--(lt240)--(lt300)--cycle;
-    \foreach \a in {0,60,...,300}{\draw[thick] (lb\a)--(lt\a);}
-    \foreach \a in {0,60,...,300}{\fill (lb\a) circle (2.4pt); \fill (lt\a) circle (2.4pt);}
-    \coordinate (h1) at (0,-0.32); \coordinate (h2) at (0,0.22);
-    \coordinate (h3) at (-0.62,0.66); \coordinate (h4) at (0.62,0.66);
-    \coordinate (h5) at (0,1.02);
-    \foreach \p in {h1,h2,h3,h4,h5}{\fill (\p) circle (2.8pt);}
-    \draw[thick] (h1)--(lb0) (h1)--(lb120) (h1)--(h2);
-    \draw[thick] (h2)--(h3) (h2)--(h4) (h2)--(h5);
-    \draw[thick] (h3)--(lt180) (h4)--(lt0) (h5)--(lt60) (h5)--(lt120);
-    \draw[<->,thick] (-1.18,-1.35)--(1.18,-1.35)
-      node[midway,below=3pt] {$a$};
-    \draw[<->,thick] (1.66,-0.72)--(1.66,1.22)
-      node[midway,right=3pt] {$c$};
+  \begin{scope}[shift={(5.5,0)},x={(2.3cm,0cm)},y={(-1.15cm,0.75cm)},z={(0cm,2.7cm)}]
+    \foreach \z in {0,1}{\draw[CourseGray] (0,0,\z)--(1,0,\z)--(1,1,\z)--(0,1,\z)--cycle;}
+    \foreach \x/\y in {0/0,1/0,1/1,0/1}{\draw[CourseGray] (\x,\y,0)--(\x,\y,1);}
+    \foreach \x/\y/\z in {0.3333/0.6667/0.0625,0.6667/0.3333/0.5625,0.6667/0.3333/0.9375,0.3333/0.6667/0.4375}{\fill (\x,\y,\z) circle (3pt);}
+    \draw[thick] (0.3333,0.6667,0.0625)--(0.3333,0.6667,0.4375)
+      (0.6667,0.3333,0.5625)--(0.6667,0.3333,0.9375)
+      (0.3333,0.6667,0.4375)--(0.6667,0.3333,0.5625);
+    \draw[->] (0,0,0)--(1.15,0,0) node[below right] {$\mathbf{a}_1$};
+    \draw[->] (0,0,0)--(0,1.15,0) node[left] {$\mathbf{a}_2$};
+    \draw[->] (1.15,0,0)--(1.15,0,1.15) node[above] {$c\parallel z$};
+    \node at (0.5,0.5,1.48) {Hexagonal diamond};
   \end{scope}
+  \node[font=\FigureFont] at (3.1,-1.35) {Left: cubic conventional cell; right: hexagonal primitive cell};
 \end{tikzpicture}
 \end{center}
 \begin{enumerate}
-  \item 分别画出两种金刚石的晶体原胞，并指出每个原胞所含原子数。（4 分）
-  \item 分别画出其布拉伐格子的原胞；再画出六方金刚石布拉伐格子的维格纳--塞茨原胞。（4 分）
-  \item 立方金刚石晶体单胞所属的点群是什么？可从 $C_3$、$D_{3d}$、$D_{3h}$、$D_{6h}$、$T_d$、$O_h$ 中选择。（2 分）
-  \item 若允许对称操作中包含适当平移，整个立方金刚石晶体对应的宏观点群是什么？（2 分）
-  \item 立方金刚石的第一布里渊区是截角八面体还是菱形十二面体？（2 分）
-  \item 六方金刚石单胞所属点群是什么？可从 $D_{3d}$、$D_{3h}$、$C_3$、$D_6$、$D_{6h}$、$C_{3v}$ 中选择。（1 分）
+  \item 分别画出两种金刚石的晶体原胞，并指出每个原胞所含原子数。
+  \item 分别画出其布拉伐格子的原胞；再画出六方金刚石布拉伐格子的维格纳--塞茨原胞。
+  \item 把图中立方惯用胞按边界完整截取为有限原子集合，以其几何中心为不动点，且操作后不再补平移；该有限集合的点群是什么？可从 $C_3$、$D_{3d}$、$D_{3h}$、$D_{6h}$、$T_d$、$O_h$ 中选择。
+  \item 若允许对称操作中包含适当平移，整个立方金刚石晶体对应的宏观点群是什么？
+  \item 立方金刚石的第一布里渊区是截角八面体还是菱形十二面体？
+  \item 对无限六方金刚石的全部空间群操作取其正交部分，所得宏观点群是什么？可从 $D_{3d}$、$D_{3h}$、$C_3$、$D_6$、$D_{6h}$、$C_{3v}$ 中选择。
 \end{enumerate}
 
 
 \begin{solution}
 \begin{enumerate}
-  \item 立方金刚石的 Bravais 格子为 FCC，基元位于
-  $\vb0$ 与 $a(1,1,1)/4$，故\textbf{原胞含 2 个原子}；其立方惯用单胞含 8 个原子。六方金刚石（lonsdaleite）的 Bravais 格子为简单六方，最小六方原胞的基元含\textbf{4 个原子}。
-  \item 立方金刚石的 Bravais 原胞可取 FCC 菱面体原胞；六方金刚石取由
-  $\vb a_1,\vb a_2$ 夹角 $120^\circ$ 与 $\vb c$ 张成的六方原胞。简单六方格子的维格纳--塞茨胞是正六棱柱：上下底面垂直 $c$ 轴，六个侧面由面内六个最近邻的垂直平分面构成。
-  \item 单个 C 原子的四面体最近邻配位具有
-  \[
-    \boxed{T_d}
-  \]
-  对称性。
-  \item 整个金刚石晶体的空间群为 $Fd\bar3m$；把含分数平移的空间群操作只取其旋转部分，宏观点群为
-  \[
-    \boxed{O_h.}
-  \]
-  这说明局域四面体点群与整个周期晶体的宏观点群可以不同。
-  \item 立方金刚石的 Bravais 格子为 FCC，倒格子为 BCC。第一布里渊区是 BCC 倒格点的 Wigner--Seitz 胞，即
-  \[
-    \boxed{\text{截角八面体}.}
-  \]
-  菱形十二面体则是 FCC 格子的 Wigner--Seitz 胞。
-  \item 六方金刚石的空间群为 $P6_3/mmc$，宏观点群为
-  \[
-    \boxed{D_{6h}.}
-  \]
+\item 立方金刚石取 FCC 原始基矢
+\[
+ \mathbf{a}_1=\frac{a}{2}(0,1,1),\quad
+ \mathbf{a}_2=\frac{a}{2}(1,0,1),\quad
+ \mathbf{a}_3=\frac{a}{2}(1,1,0).
+\]
+两个 C 的位置为 $\mathbf{0}$ 和 $a(1,1,1)/4$，即原始分数坐标 $(0,0,0)$ 与 $(1/4,1/4,1/4)$，每原胞含\textbf{两个原子}。
+
+六方金刚石取简单六方原始基矢（面内夹角 $120^\circ$），可用下列四个分数坐标表示理想基元：
+\[
+ (\tfrac{1}{3},\tfrac{2}{3},\tfrac{1}{16}),\quad
+ (\tfrac{2}{3},\tfrac{1}{3},\tfrac{9}{16}),\quad
+ (\tfrac{2}{3},\tfrac{1}{3},\tfrac{15}{16}),\quad
+ (\tfrac{1}{3},\tfrac{2}{3},\tfrac{7}{16}).
+\]
+每原胞含\textbf{四个原子}。下图上排为带基元的晶体原胞，黑点为 C；下排仅保留 Bravais 格点，空心点按边界分摊后每胞一个。
+\begin{center}\begin{tikzpicture}
+\begin{scope}[shift={(0,0)},x={(1.35cm,0.15cm)},y={(0.55cm,0.85cm)},z={(-0.7cm,0.8cm)}]
+\foreach \z in {0,1}{\draw (0,0,\z)--(1,0,\z)--(1,1,\z)--(0,1,\z)--cycle;}
+\foreach \x/\y in {0/0,1/0,1/1,0/1}{\draw (\x,\y,0)--(\x,\y,1);}
+\foreach \x in {0,1}{\foreach \y in {0,1}{\foreach \z in {0,1}{\draw[fill=white] (\x,\y,\z) circle (1.6pt);}}}
+\foreach \x in {0,1}{\foreach \y in {0,1}{\foreach \z in {0,1}{\fill (\x,\y,\z) circle (2pt);}}}
+\fill (0.25,0.25,0.25) circle (2.8pt);
+\node at (0.60cm,-0.45cm) {Cubic primitive cell};
+\end{scope}
+\begin{scope}[shift={(5.5,0)},x={(1.65cm,0cm)},y={(-0.65cm,0.55cm)},z={(0cm,1.45cm)}]
+\foreach \z in {0,1}{\draw (0,0,\z)--(1,0,\z)--(1,1,\z)--(0,1,\z)--cycle;}
+\foreach \x/\y in {0/0,1/0,1/1,0/1}{\draw (\x,\y,0)--(\x,\y,1);}
+\foreach \x in {0,1}{\foreach \y in {0,1}{\foreach \z in {0,1}{\draw[fill=white] (\x,\y,\z) circle (1.6pt);}}}
+\foreach \x/\y/\z in {0.3333/0.6667/0.0625,0.6667/0.3333/0.5625,0.6667/0.3333/0.9375,0.3333/0.6667/0.4375}{\fill (\x,\y,\z) circle (2.8pt);}
+\node at (0.5,0.5,-0.45) {Hexagonal primitive cell};
+\end{scope}
+\begin{scope}[shift={(0,-3.4)},x={(1.35cm,0.15cm)},y={(0.55cm,0.85cm)},z={(-0.7cm,0.8cm)}]
+\foreach \z in {0,1}{\draw (0,0,\z)--(1,0,\z)--(1,1,\z)--(0,1,\z)--cycle;}
+\foreach \x/\y in {0/0,1/0,1/1,0/1}{\draw (\x,\y,0)--(\x,\y,1);}
+\foreach \x in {0,1}{\foreach \y in {0,1}{\foreach \z in {0,1}{\draw[fill=white] (\x,\y,\z) circle (1.6pt);}}}
+\node at (0.60cm,-0.45cm) {FCC primitive cell};
+\end{scope}
+\begin{scope}[shift={(5.5,-3.4)},x={(1.65cm,0cm)},y={(-0.65cm,0.55cm)},z={(0cm,1.45cm)}]
+\foreach \z in {0,1}{\draw (0,0,\z)--(1,0,\z)--(1,1,\z)--(0,1,\z)--cycle;}
+\foreach \x/\y in {0/0,1/0,1/1,0/1}{\draw (\x,\y,0)--(\x,\y,1);}
+\foreach \x in {0,1}{\foreach \y in {0,1}{\foreach \z in {0,1}{\draw[fill=white] (\x,\y,\z) circle (1.6pt);}}}
+\node at (0.5,0.5,-0.45) {Hexagonal Bravais cell};
+\end{scope}
+\end{tikzpicture}\end{center}
+\item 两种 Bravais 原胞已画在下排，分别为 FCC 菱面体与简单六方格子的菱柱。后者的 Wigner--Seitz 胞为正六棱柱，面内六侧面是最近邻格点连线的中垂面，上下底面距中心各 $c/2$：
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.48cm]
+\foreach \h in {0,3}{
+ \draw (1,\h)--(0.5,{\h+0.866})--(-0.5,{\h+0.866})--(-1,\h)--(-0.5,{\h-0.866})--(0.5,{\h-0.866})--cycle;
+}
+\foreach \x/\y in {1/0,0.5/0.866,-0.5/0.866,-1/0,-0.5/-0.866,0.5/-0.866}{\draw (\x,\y)--(\x,{\y+3});}
+\fill (0,1.5) circle (2pt);
+\draw[<->] (1.4,0)--(1.4,3) node[midway,right] {$c$};
+\end{tikzpicture}
+\end{center}
+\item 固定截取的立方外框本身有 $O_h$ 对称，但内部四个 C 组成正四面体，只保留使这四个位置互换的操作，因此有限集合的点群为 $\boxed{T_d}$。
+\item 写无限晶体为 $L_F\cup(L_F+\boldsymbol{\tau})$，$\boldsymbol{\tau}=a(1,1,1)/4$。FCC 点群的 $48$ 个操作都是坐标置换加任意符号翻转。若 $R$ 有偶数个负号，则 $R\boldsymbol{\tau}-\boldsymbol{\tau}\in L_F$，$\{R|0\}$ 保持两套子晶格；若有奇数个负号，则 $R\boldsymbol{\tau}+\boldsymbol{\tau}\in L_F$，$\{R|\boldsymbol{\tau}\}$ 交换两套子晶格，因全部原子都是 C，仍是对称操作。因此 $48$ 个正交部分全部实现。空间群为 $Fd\bar3m$，商去平移得到宏观点群 $\boxed{O_h}$。
+\item FCC 的倒格子为 BCC，倒格惯用胞边长为 $b=4\pi/a$。其八个体对角近邻和六个轴向次近邻的中垂面分别给出
+\[
+ |k_x\pm k_y\pm k_z|\le\frac{3b}{4},\qquad
+ |k_x|,|k_y|,|k_z|\le\frac{b}{2}.
+\]
+交集有八个六边形面、六个正方形面，是\textbf{截角八面体}。菱形十二面体则是 FCC 正格子自身的 Wigner--Seitz 胞。
+\item 在题设六方分数坐标中，操作
+\[
+ (x,y,z)\mapsto(x-y,x,z+\tfrac{1}{2}),\qquad
+ (x,y,z)\mapsto(x-y,-y,-z),\qquad
+ (x,y,z)\mapsto(-x,-y,-z)
+\]
+均把四个基元坐标映回原集合模整数平移。它们分别是 $6_3$ 螺旋、面内二重旋转和反演；取正交部分后，前两个生成 $D_6$，再加反演得到 $\boxed{D_{6h}}$。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[15 分]
+\begin{question}
 \begin{enumerate}
-  \item 中子、声子、电子和光子发生散射或碰撞时，过程前后应满足哪些守恒关系？（4 分）
-  \item 声子碰撞的正常过程与倒逆过程，哪一种对热阻有贡献？为什么？同一个确定的声子碰撞能否同时被视为正常过程与倒逆过程？（4 分）
-  \item 无声子参与的半导体光吸收为什么近似为竖直跃迁？是否可能存在初末态准动量相差一个倒格矢 $\vb G_n$ 的光吸收过程？说明理由。（4 分）
-  \item 电子受声子散射，初态与末态准动量分别为 $\vb k_1$、$\vb k_2$，如图所示。声子与电子是否具有相同的布里渊区？确定该过程声子的准动量 $\vb q$。（3 分）
+  \item 中子、声子、电子和光子发生散射或碰撞时，过程前后应满足哪些守恒关系？
+  \item 声子碰撞的正常过程与倒逆过程，哪一种对热阻有贡献？为什么？同一个确定的声子碰撞能否同时被视为正常过程与倒逆过程？
+  \item 无声子参与的半导体光吸收为什么近似为竖直跃迁？是否可能存在初末态波矢相差一个倒格矢 $\mathbf{G}_n$ 的光吸收过程？说明理由。
+  \item 电子受声子散射，初态与末态波矢分别为 $\mathbf{k}_1$、$\mathbf{k}_2$，如图所示。声子与电子是否具有相同的布里渊区？分别写出吸收、发射声子时的声子波矢，并在图上画出吸收过程的约化波矢 $\mathbf{q}$。
 \end{enumerate}
 \begin{center}
 \begin{tikzpicture}[scale=0.90]
   \draw[thick] (-2.20,-1.55) rectangle (2.20,1.55);
-  \coordinate (O) at (0,-0.05);
+  \coordinate (O) at (0,0);
   \fill (O) circle (2.6pt);
-  \draw[->,very thick] (O)--(1.62,-0.05)
-    node[pos=0.82,below=4pt] {$\vb k_1$};
-  \draw[->,very thick] (O)--(-1.25,1.02)
-    node[pos=0.78,above left=1pt] {$\vb k_2$};
-  \node at (0,-1.92) {电子第一布里渊区};
+  \draw[->,very thick] (O)--(1.62,0)
+    node[pos=0.82,below=4pt] {$\mathbf{k}_1$};
+  \draw[->,very thick] (O)--(-1.25,1.07)
+    node[pos=0.65,below left=3pt] {$\mathbf{k}_2$};
+  \node at (0,-1.92) {First Brillouin zone};
 \end{tikzpicture}
 \end{center}
 
@@ -117,54 +145,65 @@
 \begin{enumerate}
   \item 所有孤立过程都满足总能量守恒。自由中子、电子、光子满足真实动量守恒；在晶体中，电子和声子用准动量表示，晶格可吸收倒格矢，故选择定则为
   \[
-    \sum\vb k_{\rm in}=\sum\vb k_{\rm out}+\vb G.
+    \sum\mathbf{k}_{\mathrm{in}}=\sum\mathbf{k}_{\mathrm{out}}+\mathbf{G}.
   \]
   例如中子散射产生声子时
   \[
-    E_i-E_f=\hbar\omega_{\vb q s},
-    \qquad \vb k_i-\vb k_f=\vb q+\vb G.
+    E_i-E_f=\hbar\omega_{\mathbf{q} s},
+    \qquad \mathbf{k}_i-\mathbf{k}_f=\mathbf{q}+\mathbf{G}.
   \]
   光子数不守恒，声子数也不守恒；守恒的是总能量以及包含晶格反冲后的总动量。
-  \item 正常过程 $N$ 满足 $\vb G=0$，总声子准动量不变，它本身不能把声子气的整体漂移准动量交给晶格，故不直接产生有限热阻。Umklapp 过程 $U$ 满足 $\vb G\ne0$，晶格获得 $\hbar\vb G$，会衰减热流，是主要阻性过程。若允许任意扩展区表示，同一等式可通过重新选取 $\vb q+\vb G$ 改写；但在把所有声子波矢唯一约化到第一布里渊区后，一个确定事件的 $N/U$ 分类是确定的，不能同时作为两个物理过程重复计数。
+  \item 正常过程 $N$ 满足 $\mathbf{G}=0$，总声子准动量不变，它本身不能松弛声子气的总准动量，因此在普通声子气模型中，不能单独消除与总准动量重叠的漂移热流；它仍可重新分配模占据，并影响与阻性散射共同作用时的热导率。Umklapp 过程 $U$ 满足 $\mathbf{G}\ne0$，晶格获得 $\hbar\mathbf{G}$，会衰减热流，是主要阻性过程。若允许任意扩展区表示，同一等式可通过重新选取 $\mathbf{q}+\mathbf{G}$ 改写；但在把所有声子波矢唯一约化到第一布里渊区后，一个确定事件的 $N/U$ 分类是确定的，不能同时作为两个物理过程重复计数。
   \item 可见光光子动量远小于布里渊区尺度，且无声子参与时晶体准动量守恒，故
   \[
-    \vb k_f=\vb k_i+\vb q_\gamma+\vb G
-    \simeq\vb k_i\pmod{\vb G},
+    \mathbf{k}_f=\mathbf{k}_i+\mathbf{q}_\gamma+\mathbf{G}
+    \simeq\mathbf{k}_i\pmod{\mathbf{G}},
   \]
-  在约化区图中表现为近似竖直跃迁。写成初末态相差 $\vb G_n$ 是允许的，但 $\vb k$ 与 $\vb k+\vb G_n$ 标记同一个 Bloch 准动量，并非一个新的非竖直过程；相应矩阵元还受能带对称性和偶极选择定则限制。
+  在约化区图中表现为近似竖直跃迁。写成初末态相差 $\mathbf{G}_n$ 是允许的，但 $\mathbf{k}$ 与 $\mathbf{k}+\mathbf{G}_n$ 标记同一个 Bloch 准动量，并非一个新的非竖直过程；相应矩阵元还受能带对称性和偶极选择定则限制。
   \item 电子和声子都由同一晶体平移群分类，因此其第一布里渊区相同。若电子吸收声子，
-  $\vb k_2=\vb k_1+\vb q+\vb G$；若发射声子，
-  $\vb k_2=\vb k_1-\vb q+\vb G$。由图中两矢量均在第一 BZ 内，先取
+  $\mathbf{k}_2=\mathbf{k}_1+\mathbf{q}\pmod{\mathbf{G}}$；若发射声子，
+  $\mathbf{k}_2=\mathbf{k}_1-\mathbf{q}\pmod{\mathbf{G}}$。由图中两矢量均在第一 BZ 内，先取
   \[
-    \vb q_0=\vb k_2-\vb k_1
+    \mathbf{q}_0=\mathbf{k}_2-\mathbf{k}_1
   \]
-  （从 $\vb k_1$ 的端点指向 $\vb k_2$ 的端点），再加适当 $\vb G$ 把它约化进第一 BZ。吸收过程取
+  （从 $\mathbf{k}_1$ 的端点指向 $\mathbf{k}_2$ 的端点），再加适当 $\mathbf{G}$ 把它约化进第一 BZ。吸收过程取
   \[
-    \boxed{\vb q=\vb k_2-\vb k_1+\vb G,}
+    \boxed{\mathbf{q}=\mathbf{k}_2-\mathbf{k}_1+\mathbf{G},}
   \]
-  发射过程则取相反号。
+  发射过程则取相反号。图示差矢量越过左侧区界，加一个向右的倒格矢即可约化；下图虚箭头是差矢量，实箭头是吸收声子的约化 $\mathbf{q}$：
+  \begin{center}
+  \begin{tikzpicture}[scale=0.72]
+  \draw (-2.2,-1.55) rectangle (2.2,1.55);
+  \draw[->,dashed,thick] (0,0)--(-2.87,1.07) node[left] {$\mathbf{q}_0$};
+  \draw[->,thick] (0,0)--(1.53,1.07) node[right] {$\mathbf{q}$};
+  \draw[->] (-2.87,2.00)--(1.53,2.00) node[midway,above] {$\mathbf{G}_x$};
+  \fill (0,0) circle (2pt);
+  \end{tikzpicture}
+  \end{center}
+  仅凭波矢图还不能判断吸收还是发射，须同时满足相应能量守恒。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[20 分]
+\Needspace{18\baselineskip}
+\begin{question}
 单层 $\mathrm{MoS_2}$ 的结构及六角形布里渊区示意如下。
 \begin{center}
 \begin{tikzpicture}[scale=0.70]
   \begin{scope}[xshift=-0.35cm]
-    \node at (0.75,2.62) {单层 $1H$-$\mathrm{MoS_2}$};
-    \coordinate (Mo) at (0.05,0.32);
+    \node at (0.20,2.24) {Coordination};
+    \coordinate (Mo) at (0.185,0.286667);
     \coordinate (S1) at (-0.95,1.10); \coordinate (S2) at (1.05,1.10); \coordinate (S3) at (0.05,-0.62);
     \coordinate (s1) at (-0.68,0.62); \coordinate (s2) at (1.32,0.62); \coordinate (s3) at (0.32,-1.10);
     \draw[densely dashed] (S1)--(S2)--(S3)--cycle;
     \draw[densely dashed] (s1)--(s2)--(s3)--cycle;
     \draw[densely dashed] (S1)--(s1) (S2)--(s2) (S3)--(s3);
-    \fill (Mo) circle (4pt); \node[anchor=east] at (-0.18,0.25) {Mo};
+    \fill (Mo) circle (4pt); \node[anchor=east] at (-1.45,0.0) {Mo};\draw[CourseGray] (-1.35,0.0)--(.04,.25);
     \foreach \p in {S1,S2,S3,s1,s2,s3}{\draw[thick] (Mo)--(\p); \draw[thick,fill=white] (\p) circle (3.2pt);}
-    \node at (-1.30,1.35) {S}; \draw[->] (-1.15,1.25)--(-0.98,1.13);
+    \node at (-1.95,1.50) {S}; \draw[->] (-1.68,1.40)--(-0.98,1.13);
   \end{scope}
-  \begin{scope}[xshift=2.65cm,yshift=-0.48cm]
-    \node at (1.45,2.72) {俯视与面内原胞};
+  \begin{scope}[xshift=4.0cm,yshift=-0.48cm]
+    \node at (1.45,2.72) {Top view};
     \foreach \m in {0,...,2}{\foreach \n in {0,...,1}{
       \pgfmathsetmacro{\mx}{1.18*\m+0.59*\n}
       \pgfmathsetmacro{\my}{1.02*\n}
@@ -177,46 +216,68 @@
       \ifnum\n>0 \draw[thick] (MM\m\n)--({\mx},{\my-0.68});\fi
     }}
     \draw[densely dashed,very thick] (MM00)--(MM10)--(MM11)--(MM01)--cycle;
-    \draw[->,very thick] (-0.45,-0.58)--(0.73,-0.58) node[pos=0.78,below=4pt] {$\vb a_1$};
-    \draw[->,very thick] (-0.45,-0.58)--(0.14,0.44) node[pos=0.70,left=4pt] {$\vb a_2$};
-    \fill (2.55,1.86) circle (2.9pt); \node[anchor=west] at (2.78,1.86) {Mo};
-    \draw[thick,fill=white] (2.55,1.32) circle (2.9pt); \node[anchor=west] at (2.78,1.32) {$S_2$};
+    \draw[->,very thick] (-0.45,-0.58)--(0.73,-0.58) node[pos=0.78,below=4pt] {$\mathbf{a}_1$};
+    \draw[->,very thick] (-0.45,-0.58)--(0.14,0.44) node[pos=0.70,left=4pt] {$\mathbf{a}_2$};
+    \fill (2.55,-1.52) circle (2.9pt); \node[anchor=west] at (2.78,-1.52) {Mo};
+    \draw[thick,fill=white] (2.55,-2.22) circle (2.9pt); \node[anchor=west] at (2.78,-2.22) {$S_2$};
   \end{scope}
-  \begin{scope}[xshift=8.35cm,yshift=0.10cm]
-    \node at (0,2.62) {第一布里渊区};
+  \begin{scope}[xshift=10.2cm,yshift=0.10cm]
+    \node at (0,2.62) {First BZ};
     \foreach \a in {0,60,...,300}{\coordinate (H\a) at ({1.52*cos(\a)},{1.52*sin(\a)});}
     \draw[densely dashed,very thick] (H0)--(H60)--(H120)--(H180)--(H240)--(H300)--cycle;
     \draw[very thick] (0,-1.82)--(0,1.82);
     \fill (0,0) circle (2.1pt); \node[anchor=east] at (-0.13,0) {$\Gamma$};
     \fill (H60) circle (2.1pt); \node[anchor=south west] at (H60) {$K$};
     \fill (H120) circle (2.1pt); \node[anchor=south east] at (H120) {$K'$};
-    \coordinate (Mtop) at (0,1.316); \fill (Mtop) circle (2.1pt); \node[anchor=east] at (-0.13,1.316) {$M$};
+    \coordinate (Mtop) at (0,{1.52*sqrt(3)/2}); \fill (Mtop) circle (2.1pt); \node[anchor=north west] at (.15,1.18) {$M$};
     \fill (H240) circle (2.1pt); \node[anchor=north east] at (H240) {$-K$};
   \end{scope}
 \end{tikzpicture}
 \end{center}
 \begin{enumerate}
-  \item 该单层结构是否具有反演中心？判断其点群。（4 分）
-  \item 画出原胞与维格纳--塞茨原胞。（4 分）
-  \item 画出第一布里渊区，并判断其取向与正格子的维格纳--塞茨原胞是否一致。（4 分）
-  \item 求解 $\mathrm{MoS_2}$ 电子结构需要采用哪些近似？其 Schrödinger 方程应满足什么边界条件？（5 分）
-  \item 无外磁场时，对 $M$ 点电子态作时间反演会得到什么态（计入自旋）？$M$ 点的自旋态是否能量简并？（3 分）
+  \item 该单层结构是否具有反演中心？判断其点群。
+  \item 画出原胞与维格纳--塞茨原胞。
+  \item 画出第一布里渊区，并判断其取向与正格子的维格纳--塞茨原胞是否一致。
+  \item 求解 $\mathrm{MoS_2}$ 电子结构需要采用哪些近似？其 Schrödinger 方程应满足什么边界条件？
+  \item 系统无外磁场、无自发磁序并保持时间反演对称。对 $M$ 点电子态作时间反演会得到什么态（计入自旋）？$M$ 点的自旋态是否能量简并？
 \end{enumerate}
 
 
 \begin{solution}
 \begin{enumerate}
-  \item 单层 $1H$-MoS$_2$ 的 Mo 层位于上下两层 S 之间，上、下 S 层经水平镜面对称，但不存在把 Mo 与自身、上 S 与下 S 同时正确映射的反演中心。其点群为
+  \item 取 Mo 面内位置为三角格点 $\mathbf{R}$，上、下两层 S 的位置为
+  $\mathbf{R}+\boldsymbol{\tau}\pm z_0\hat{\mathbf{z}}$，其中 $\boldsymbol{\tau}=(\mathbf{a}_1+\mathbf{a}_2)/3$、$z_0>0$，$\mathbf{a}_1,\mathbf{a}_2$ 夹角为 $60^\circ$。
+  水平镜面交换上、下 S 层。绕 Mo 的 $120^\circ$ 旋转使 $\boldsymbol{\tau}\mapsto\boldsymbol{\tau}-\mathbf{a}_1$，仍为同类 S 位置；过 $\boldsymbol{\tau}$ 方向的竖直镜面交换 $\mathbf{a}_1,\mathbf{a}_2$，也保持基元。这三个操作生成含 $12$ 个操作的
   \[
     \boxed{D_{3h}.}
   \]
-  \item 面内 Bravais 格子是三角格子，原胞可取夹角 $60^\circ$ 的菱形；每个原胞附着一个 Mo 和两个 S。Bravais 格子的 Wigner--Seitz 原胞是正六边形。
+  若反演保持 Mo 格子，其中心在面内必为某格矢 $\mathbf{R}_0$ 的一半；它要同时保持 S 格子，又需 $2\boldsymbol{\tau}=\mathbf{R}_0\pmod{\mathbf{R}}$。但 $2\boldsymbol{\tau}=2(\mathbf{a}_1+\mathbf{a}_2)/3$ 不是格矢，故不存在反演中心。
+  \item 面内 Bravais 格子是三角格子，原胞可取夹角 $60^\circ$ 的菱形；每个原胞附着一个 Mo 和两个 S。下图左为原胞，中央为正格子的 Wigner--Seitz 胞，右为第一 BZ；中、右两图各自缩放但坐标轴取向相同。
+  \begin{center}
+  \begin{tikzpicture}[scale=0.82]
+  \draw[thick] (0,0)--(1.3,0)--(1.95,1.126)--(0.65,1.126)--cycle;
+  \draw[->] (0,0)--(1.3,0) node[midway,below] {$\mathbf{a}_1$};
+  \draw[->] (0,0)--(0.65,1.126) node[midway,left] {$\mathbf{a}_2$};
+  \fill (0,0) circle (2pt);\draw[fill=white] (0.65,0.375) circle (2.5pt);
+  \node[align=center,anchor=north] at (0.95,-0.75) {Primitive\\cell};
+  \begin{scope}[xshift=4.5cm,yshift=0.55cm]
+  \draw[thick] (30:1)--(90:1)--(150:1)--(210:1)--(270:1)--(330:1)--cycle;
+  \draw[->,CourseGray] (0,0)--(1.25,0);\fill (0,0) circle (2pt);
+  \node[align=center,anchor=north] at (0,-1.3) {Direct lattice\\Wigner--Seitz cell};
+  \end{scope}
+  \begin{scope}[xshift=8.5cm,yshift=0.55cm]
+  \draw[thick] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+  \draw[->,CourseGray] (0,0)--(1.25,0);\fill (0,0) circle (2pt);
+  \node[align=center,anchor=north] at (0,-1.3) {First\\Brillouin zone};
+  \end{scope}
+  \end{tikzpicture}
+  \end{center}
   \item 倒格子仍是三角格子，第一 BZ 为正六边形。若
-  $\vb a_1=a(1,0)$、$\vb a_2=a(1/2,\sqrt3/2)$，则
+  $\mathbf{a}_1=a(1,0)$、$\mathbf{a}_2=a(1/2,\sqrt3/2)$，则
   \[
-    \vb b_1=\frac{2\pi}{a}\left(1,-\frac1{\sqrt3}\right),
+    \mathbf{b}_1=\frac{2\pi}{a}\left(1,-\frac{1}{\sqrt3}\right),
     \quad
-    \vb b_2=\frac{2\pi}{a}\left(0,\frac2{\sqrt3}\right).
+    \mathbf{b}_2=\frac{2\pi}{a}\left(0,\frac{2}{\sqrt3}\right).
   \]
   倒格相对正格旋转 $30^\circ$，故 BZ 六边形与正格 Wigner--Seitz 六边形的取向
   \[
@@ -224,19 +285,23 @@
   \]
   \item 需采用 Born--Oppenheimer 近似固定离子，单电子平均场（如 DFT/Hartree--Fock）处理电子相互作用，周期晶格近似忽略缺陷与热位移，并在重元素 Mo 中通常还要计入自旋--轨道耦合。单电子方程满足 Bloch 条件
   \[
-    \psi_{n\vb k}(\vb r+\vb R)=
-    \ee^{\ii\vb k\cdot\vb R}\psi_{n\vb k}(\vb r),
+    \psi_{n\mathbf{k}}(\mathbf{r}+\mathbf{R})=
+    \ee^{\ii\mathbf{k}\cdot\mathbf{R}}\psi_{n\mathbf{k}}(\mathbf{r}),
   \]
-  宏观计算采用 Born--von Karman 周期边界条件。
+  面内可采用 Born--von Karman 周期边界条件；孤立单层的垂直方向应取真空衰减边界，数值超胞则需足够真空间隔并检查层间耦合。
   \item $M$ 点位于时间反演不变动量，因为
-  $-\vb M=\vb M+\vb G$。对自旋 $1/2$，时间反演算符
+  $-\mathbf{M}=\mathbf{M}+\mathbf{G}$。令 $K$ 为复共轭，$\sigma_y$ 为实际自旋基中的 $2\times2$ Pauli 矩阵。对自旋 $1/2$，时间反演算符
   $\Theta=\ii\sigma_yK$ 满足 $\Theta^2=-1$。因此
   \[
-    \Theta\ket{\vb M,\uparrow}
-    \propto\ket{-\vb M,\downarrow}
-    \equiv\ket{\vb M,\downarrow},
+    \Theta\ket{\mathbf{M},a}=\ket{-\mathbf{M},\bar a}
+    \equiv\ket{\mathbf{M},\bar a},
   \]
-  两态正交且能量相同。无磁场、保持时间反演时，
+  由 $[H,\Theta]=0$，两态能量相同；反幺正性又给
+  \[
+    \braket{\Theta u}{\Theta^2u}=\braket{\Theta u}{u},
+    \qquad \Theta^2=-1,
+  \]
+  故 $\braket{\Theta u}{u}=0$，两态正交。计入自旋--轨道耦合时，它们一般不是纯粹的 $S_z$ 本征态，$a,\bar a$ 表示 Kramers 配对。因此
   \[
     \boxed{M\text{ 点存在 Kramers 自旋简并}.}
   \]
@@ -244,70 +309,68 @@
 \end{solution}
 \end{question}
 
-\begin{question}[20 分]
-在紧束缚近似下，考虑晶格常数为 $a$ 的简单立方晶格，由 $p_z$ 轨道形成能带。
+\begin{question}
+考虑晶格常数为 $a>0$ 的简单立方晶格，采用无磁场、局域标量势的单电子模型。取 $N=N_xN_yN_z$ 个格点并采用周期边界条件，$N_z$ 为偶数，使 $k_z=\pi/a$ 是允许波矢。每个格点有一个取同一空间取向的实 $p_z$ 轨道，在位能为 $\varepsilon_p$，$m_0$ 为自由电子质量。作正交紧束缚近似，只保留最近邻跃迁：沿 $x,y$ 的矩阵元为 $t_\pi$，沿 $z$ 为 $t_\sigma>0$，忽略自旋及自旋--轨道耦合。
 \begin{enumerate}
-  \item 求能带色散关系。（6 分）
-  \item 沿 $(0,0,k_z)$ 方向，写出 $k_z=0$ 与 $k_z=\pi/a$ 时的布洛赫波函数。（4 分）
-  \item 从相邻轨道波函数重叠的角度，判断上述两态中哪个是成键态、哪个是反键态。（4 分）
-  \item 在 $(0,0,\pi/a)$ 处，电子准动量是多少？该电子是否具有确定的真实动量？为什么？（4 分）
-  \item 求该点真实动量的平均值并说明理由。（2 分）
+  \item 求能带色散关系。
+  \item 沿 $(0,0,k_z)$ 方向，写出 $k_z=0$ 与 $k_z=\pi/a$ 时的布洛赫波函数。
+  \item 从相邻轨道波函数重叠的角度，判断上述两态中哪个是成键态、哪个是反键态。
+  \item 在 $(0,0,\pi/a)$ 处，电子准动量是多少？该电子是否具有确定的真实动量？为什么？
+  \item 求该点真实动量的平均值并说明理由。
 \end{enumerate}
 
 
 \begin{solution}
-设最近邻沿 $x,y$ 的 $p_z$--$p_z$ 侧向跃迁积分为 $t_\pi$，沿 $z$ 的头对头跃迁积分为 $t_\sigma$，并把在位能记为 $\varepsilon_p$。忽略轨道重叠时，Bloch 和给出
+\begin{enumerate}
+\item 将 $c_{\mathbf{R}}=N^{-1/2}\ee^{\ii\mathbf{k}\cdot\mathbf{R}}$ 代入格点投影方程
 \[
- \boxed{E(\vb k)=\varepsilon_p+2t_\pi(\cos k_xa+\cos k_ya)
+ (E-\varepsilon_p)c_{\mathbf{R}}
+ =t_\pi\sum_{\delta=\pm a\hat{\mathbf{x}},\pm a\hat{\mathbf{y}}}c_{\mathbf{R}+\delta}
+  +t_\sigma(c_{\mathbf{R}+a\hat{\mathbf{z}}}+c_{\mathbf{R}-a\hat{\mathbf{z}}}),
+\]
+每一对相反近邻给 $\ee^{\ii k_ia}+\ee^{-\ii k_ia}=2\cos k_ia$，所以
+\[
+ \boxed{E(\mathbf{k})=\varepsilon_p+2t_\pi(\cos k_xa+\cos k_ya)
  +2t_\sigma\cos k_za.}
 \]
-若教材把正的跃迁参数定义为 $J=-t$，则等价地写为
-$E=\varepsilon_p-2J_\pi(\cos k_xa+\cos k_ya)-2J_\sigma\cos k_za$；物理内容不依赖符号命名。
-
-沿 $z$ 方向，
+\item 沿 $z$ 方向，
 \[
- \psi_{k_z}(\vb r)=\frac1{\sqrt N}\sum_{n_x,n_y,n_z}
- \ee^{\ii k_zn_za}\phi_{p_z}(\vb r-\vb R_n).
+ \psi_{k_z}(\mathbf{r})=\frac{1}{\sqrt N}\sum_{n_x,n_y,n_z}
+ \ee^{\ii k_zn_za}\phi_{p_z}(\mathbf{r}-\mathbf{R}_n).
 \]
 故
 \[
- \boxed{\psi_0=\frac1{\sqrt N}\sum_n\phi_{p_z}(\vb r-\vb R_n),}
+ \boxed{\psi_0=\frac{1}{\sqrt N}\sum_n\phi_{p_z}(\mathbf{r}-\mathbf{R}_n),}
 \]
 \[
- \boxed{\psi_{\pi/a}=\frac1{\sqrt N}\sum_n(-1)^{n_z}
- \phi_{p_z}(\vb r-\vb R_n).}
+ \boxed{\psi_{\pi/a}=\frac{1}{\sqrt N}\sum_n(-1)^{n_z}
+ \phi_{p_z}(\mathbf{r}-\mathbf{R}_n).}
 \]
-相邻 $z$ 方向的同取向 $p_z$ 轨道，其相对的两瓣本来符号相反。因此系数同相的 $k_z=0$ 组合使面对面的波函数符号相反，在核间出现节点倾向，是沿 $z$ 的反键组合；$k_z=\pi/a$ 时相邻系数反号，使面对面的轨道同号叠加，是成键组合。因此通常 $t_\sigma>0$ 且
+\item 相邻 $z$ 方向的同取向 $p_z$ 轨道，其相对的两瓣本来符号相反。因此系数同相的 $k_z=0$ 组合使面对面的波函数符号相反，在核间出现节点倾向，是沿 $z$ 的反键组合；$k_z=\pi/a$ 时相邻系数反号，使面对面的轨道同号叠加，是成键组合。因此在同取向原子轨道、$t_\sigma=\mel{p_{z,0}}{H}{p_{z,\hat{\mathbf{z}}}}$ 的约定下，题设 $t_\sigma>0$ 给出
 $E(\pi/a)<E(0)$。
 
-在 $(0,0,\pi/a)$，晶体准动量为
+\item 在 $(0,0,\pi/a)$，晶体准动量为
 \[
- \boxed{\hbar\vb k=\frac{\pi\hbar}{a}\hat{\vb z}
- \pmod{\hbar\vb G}.}
+ \boxed{\hbar\mathbf{k}=\frac{\pi\hbar}{a}\hat{\mathbf{z}}
+ \pmod{\hbar\mathbf{G}}.}
 \]
-Bloch 态包含多个 $\vb k+\vb G$ 平面波分量，故不是实际动量的本征态。真实动量平均值可由速度求得：
+Bloch 态包含多个 $\mathbf{k}+\mathbf{G}$ 平面波分量，故不是实际动量的本征态。\item 原子轨道为实函数，此处 Bloch 系数只有 $\pm1$，故可选 $\psi$ 为实函数。于是
 \[
- \langle\vb p\rangle=m_0\langle\vb v\rangle,
- \qquad
- \langle\vb v\rangle=\frac1\hbar\grad_{\vb k}E.
+\boxed{\langle\mathbf{p}\rangle=-\frac{\ii\hbar}{2}\int\nabla(\psi^2)\dd^3r=\mathbf{0},}
 \]
-在区边界
-\[
- \frac{\partial E}{\partial k_z}=-2at_\sigma\sin k_za=0,
-\]
-且 $k_x=k_y=0$ 处横向导数也为零，所以
-\[
- \boxed{\langle\vb p\rangle=\vb0.}
-\]
+相对边界项由周期性相消。
+\end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[15 分]
-图中给出一条导带和一条价带的局部色散，红点均位于能带右侧；外电场 $\vb E$ 指向右方。
+\ifShowSolutions\else\clearpage\fi
+\begin{question}
+图中给出一条导带和一条价带的局部色散，实心电子点和空心缺位点均位于能带右侧；外电场 $\mathbf{E}$ 指向右方。图中价带缺位点的横坐标表示被移去电子的波矢。电场为唯一外场，并忽略散射、带间跃迁和 Berry 曲率产生的反常速度。
+取正的能量、波矢尺度 $E_0,k_0$，图中计算模型为 $E_c/E_0=0.14+0.22(k/k_0)^2$、$E_v/E_0=-0.94-0.18(k/k_0)^2$。$e>0$ 为元电荷，$m_0$ 为自由电子质量。
 \begin{center}
 \begin{tikzpicture}[scale=0.88]
-  \draw[->] (-3.05,0)--(3.05,0) node[right] {$k$};
-  \draw[->] (0,-2.18)--(0,2.42) node[above] {$E$};
+  \draw[->] (-3.05,0)--(3.05,0) node[right] {$k/k_0$};
+  \draw[->] (0,-2.18)--(0,2.42) node[above] {$E/E_0$};
   \draw[domain=-2.30:2.30,samples=100,very thick]
     plot (\x,{0.14+0.22*\x*\x});
   \draw[domain=-2.30:2.30,samples=100,very thick]
@@ -316,27 +379,28 @@ Bloch 态包含多个 $\vb k+\vb G$ 平面波分量，故不是实际动量的�
   \pgfmathsetmacro{\Ec}{0.14+0.22*\kp*\kp}
   \pgfmathsetmacro{\Ev}{-0.94-0.18*\kp*\kp}
   \fill (\kp,\Ec) circle (3.4pt);
-  \node[anchor=west] at ({\kp+0.18},{\Ec+0.05}) {电子};
+  \node[anchor=west] at (3.15,1.10) {Electron};\draw[CourseGray] (3.05,1.02)--(\kp,\Ec);
   \draw[thick,fill=white] (\kp,\Ev) circle (3.4pt);
-  \node[anchor=west] at ({\kp+0.18},{\Ev-0.02}) {空穴};
+  \node[anchor=west] at (3.15,-1.75) {Hole};\draw[CourseGray] (3.05,-1.65)--(\kp,\Ev);
   \draw[->,very thick] (-1.95,1.95)--(-0.52,1.95)
-    node[midway,above=3pt] {$\vb E$};
+    node[midway,above=3pt] {$\mathbf{E}$};
 \end{tikzpicture}
 \end{center}
 \begin{enumerate}
-  \item 指出导带电子产生的电流方向，并给出依据。（2 分）
-  \item 在外电场作用下，指出电子在 $k$ 空间的运动方向及电子电流的变化方向，并给出依据。（4 分）
-  \item 指出价带空穴产生的电流方向。（2 分）
-  \item 在外电场作用下，指出空穴在 $k$ 空间的运动方向及空穴电流的变化方向，并给出依据。（4 分）
-  \item 根据 $\vb k\cdot\vb p$ 近似，半导体能隙越小，带边有效质量趋于增大还是减小？（3 分）
+  \item 指出导带电子产生的电流方向，并给出依据。
+  \item 在外电场作用下，指出电子在 $k$ 空间的运动方向及电子电流的变化方向，并给出依据。
+  \item 指出价带空穴产生的电流方向。
+  \item 在外电场作用下，指出空穴在 $k$ 空间的运动方向及空穴电流的变化方向，并给出依据。
+  \item 在导带主要与下方价带耦合、动量矩阵元近似不变的 $\mathbf{k}\cdot\mathbf{p}$ 模型中，半导体能隙越小，带边有效质量趋于增大还是减小？
 \end{enumerate}
 
 
 \begin{solution}
+以下 $n,p$ 为相应载流子数密度，单个载流子可取 $n=1/V$ 或 $p=1/V$；电流方向不依赖这一归一化。
 \begin{enumerate}
   \item 导带右侧 $\partial E_c/\partial k>0$，故电子速度向右；电子带负电，电流方向与速度相反，所以电子电流向左：
   \[
-    j_e=-ev_e<0.
+    j_e=-nev_e<0.
   \]
   \item 电场向右时
   \[
@@ -344,73 +408,109 @@ Bloch 态包含多个 $\vb k+\vb G$ 平面波分量，故不是实际动量的�
   \]
   电子在 $k$ 空间向左移动、趋近带底。右支上 $v_e$ 随 $k$ 减小而减小，原来向左的电子电流绝对值减小，即 $j_e$ 的变化量向右。等价地在抛物近似下
   $\dot j_e=ne^2E/m_e^*>0$。
-  \item 价带右侧斜率为负，缺失电子的速度向左。空穴电流等于被移去电子电流的相反数，可写为 $j_h=+ev_h$，且 $v_h$ 等于缺失电子的群速度，故空穴电流向左。
+  \item 价带右侧斜率为负，缺失电子的速度向左。空穴电流等于被移去电子电流的相反数，可写为 $j_h=+pev_h$，且 $v_h$ 等于缺失电子的群速度，故空穴电流向左。
   \item 定义空穴波矢 $k_h=-k_e$，则
   \[
     \hbar\dot k_h=+eE>0.
   \]
-  空穴在其 $k_h$ 空间向右运动，正有效质量使其速度和电流的变化均向右：
+  空穴在其 $k_h$ 空间向右运动；但题图价带横轴标记的是被移去电子的 $k_e=-k_h$，所以图上的缺位点向左移动。正空穴有效质量使其速度和电流的变化均向右：
   \[
     \dot j_h=pe^2E/m_h^*>0.
   \]
-  \item $\vb k\cdot\vb p$ 微扰给出
+  \item 沿所考察方向偏离导带底的波矢记为 $\delta k$，导带与价带的线性微扰矩阵元为
+  $\hbar\delta k\,p_{cv}/m_0$。在 $|\hbar\delta k\,p_{vc}/m_0|\ll E_c-E_v$ 的非简并微扰区间，二阶能量修正给
   \[
-    \frac1{m_c^*}=\frac1{m_0}+\frac{2}{m_0^2}
-    \sum_{v}\frac{\abs{p_{cv}}^2}{E_c-E_v}+\cdots.
+   E_c(\delta k)-E_c(0)
+   =\frac{\hbar^2\delta k^2}{2m_0}
+    +\sum_v\frac{\hbar^2\delta k^2|p_{cv}|^2}{m_0^2(E_c-E_v)}+\cdots.
   \]
-  在矩阵元近似不变时，能隙越小，正的带间耦合项越大，逆有效质量越大，因此
+  比较 $\hbar^2\delta k^2/(2m_c^*)$ 的系数，得到
   \[
-    \boxed{E_g\downarrow\quad\Longrightarrow\quad m_c^*\downarrow.}
+    \frac{1}{m_c^*}=\frac{1}{m_0}+\frac{2}{m_0^2}
+    \sum_{v}\frac{\left\lvert p_{cv}\right\rvert^2}{E_c-E_v}+\cdots.
   \]
+  在矩阵元近似不变时，能隙减小使正的逆质量修正增大，故 $m_c^*$ 减小。
 \end{enumerate}
 \end{solution}
 \end{question}
 
-\begin{question}[15 分]
+\begin{question}
 \begin{enumerate}
-  \item 画出轻度掺杂 $p$-$n$ 结接触前后的空间能带图；光照后两侧费米能如何变化？（4 分）
-  \item 二维电子气的能态密度与有效质量有何关系？加磁场 $B$ 后，画出磁场前后的能态密度。（4 分）
-  \item 调节二维电子气的电子浓度时，电导率如何变化？边缘电子如何运动？（3 分）
-  \item 海森堡局域磁矩模型可由 $\mathrm H_2$ 分子说明。设两原子轨道为 $\phi_A$、$\phi_B$，考虑交换反对称性，写出两电子反铁磁态与铁磁态的总波函数。（2 分）
-  \item 对绝缘铁磁体，每个原胞的总磁矩是否一定为整数个玻尔磁子？说明理由。（2 分）
+  \item 画出轻度掺杂同质 $p$-$n$ 结接触前后的空间能带图。在非简并、低注入、理想选择性接触和开路条件下光照，说明电子与空穴准费米能的变化及其与开路电压的关系。
+  \item 单个各向同性抛物子带的二维电子气，带底为 $E_0$、有效质量为 $m^*>0$，能态密度与有效质量有何关系？计入二重自旋简并，施加垂直磁场 $B\ne0$ 并忽略 Zeeman 分裂，画出磁场前后的能态密度。
+  \item 分别讨论零磁场、弛豫时间不变的 Drude 区域，以及低温、强垂直磁场、有弱无序的整数量子 Hall 区域中，调节电子浓度时电导的变化。说明后一情况下边缘电子的运动。
+  \item 海森堡局域磁矩模型可由 $\mathrm{H}_2$ 分子说明。设两原子轨道为归一化、线性独立的实函数 $\phi_A$、$\phi_B$，考虑交换反对称性，写出两电子反铁磁态与铁磁态的总波函数。
+  \item 对绝缘铁磁体，每个原胞的总磁矩是否一定为整数个玻尔磁子？说明理由。
 \end{enumerate}
 
 
 \begin{solution}
 \begin{enumerate}
-  \item 接触前 p、n 区各自能带平直，$E_F^p$ 靠近 $E_v$，$E_F^n$ 靠近 $E_c$。接触后电子由 n 区扩散到 p 区、空穴反向扩散，形成从 n 指向 p 的内建电场；平衡时 $E_F$ 水平，p 侧能带整体高于 n 侧，结区连续弯曲。光照产生电子--空穴对后，非平衡稳态需用两个准费米能描述：n 侧电子准费米能 $E_{Fn}$ 上移并靠近 $E_c$，p 侧空穴准费米能 $E_{Fp}$ 下移并靠近 $E_v$；二者分裂给出开路光电压
-  $qV_{oc}=E_{Fn}-E_{Fp}$。
-  \item 计入二重自旋简并，二维抛物带单位面积态密度为
-  \[
-    \boxed{D_{2D}(E)=\frac{m^*}{\pi\hbar^2}\Theta(E-E_n),}
-  \]
-  即每个子带贡献一个与 $m^*$ 成正比的台阶。垂直磁场把连续能谱量子化为
-  \[
-    E_n=\hbar\omega_c(n+1/2),
-  \]
-  每级单位面积简并度（每自旋）为 $eB/h$，故理想态密度变成一串 $\delta$ 峰；无序和有限寿命使其展宽。
-  \item Drude 近似
-  \[
-    \sigma=ne^2\tau/m^*.
-  \]
-  若 $\tau,m^*$ 近似不变，提高二维电子浓度使电导率线性增加；实际中屏蔽和散射也会改变 $\tau$。磁场下样品边缘的回旋轨道被边界截断，形成沿单一方向传播的跳跃轨道（手性边缘态）；两侧边缘传播方向相反，方向由 $qB$ 的符号决定。
-  \item 自旋单态（反铁磁关联）为
-  \[
-   \Psi_{AF}=\frac{\phi_A(1)\phi_B(2)+\phi_B(1)\phi_A(2)}
-   {\sqrt{2(1+S^2)}}
-   \frac{\alpha(1)\beta(2)-\beta(1)\alpha(2)}{\sqrt2}.
-  \]
-  三重态（铁磁关联）为空间反对称、任一对称自旋三重态：
-  \[
-   \Psi_{FM,m}=\frac{\phi_A(1)\phi_B(2)-\phi_B(1)\phi_A(2)}
-   {\sqrt{2(1-S^2)}}\chi_{1m}.
-  \]
-  两者都满足总波函数交换反对称。
-  \item 在题目通常采用的\textbf{共线、自旋守恒且忽略轨道磁矩}的能带模型中，答案是肯定的。绝缘体的每条自旋能带只能全满或全空，因此每原胞占据的上、下自旋电子数 $N_\uparrow,N_\downarrow$ 都是整数，
-  \[
-    \boxed{M_{\rm cell}=(N_\uparrow-N_\downarrow)\mu_B,}
-  \]
-  必为整数个玻尔磁子。若进一步计入强自旋--轨道耦合、未淬灭轨道磁矩、非共线磁序或强关联导致的量子涨落，实验测得的总有序磁矩可以偏离整数；因此“整数定则”有明确的模型适用条件。
+\item 同质轻掺杂结接触前能带平直，p、n 两区费米能分别靠近价带顶、导带底；接触后电子由 n 向 p 扩散，形成由 n 指向 p 的内建电场，直到电化学势相等。图中 p 在左、n 在右：
+取长度尺度 $\ell>0$、$X=x/\ell$，均匀空间电荷的分段耗尽近似给出连续且一阶导数连续的函数
+\[
+S(X)=\begin{cases}0,&X\le-1,\\(X+1)^2/2,&-1<X<0,\\1-(1-X)^2/2,&0\le X<1,\\1,&X\ge1.\end{cases}
+\]
+图中以同质结带隙 $E_g>0$ 归一，平衡后取 $E_c/E_g=0.85-0.70S(X)$、$E_v=E_c-E_g$、$E_{\mathrm{F}}=0$。接触前两侧同一真空参考下的带边相同，费米能分别距价带顶、导带底 $0.15E_g$。
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{figures/固体物理学-lj-17春-期末-fig09.pdf}
+\end{center}
+光照后的非平衡载流子需分别用电子、空穴准费米能 $E_{Fn},E_{Fp}$ 描述。非简并近似下
+\[
+ n=N_c\ee^{-(E_c-E_{Fn})/(\kB T)},\qquad
+ p=N_v\ee^{-(E_{Fp}-E_v)/(\kB T)}.
+\]
+在给定局域带边下，光生 $n,p$ 增加使 $E_{Fn}$ 上移、$E_{Fp}$ 下移。理想选择性接触、开路条件下，取 $V_{oc}$ 为 p 端相对 n 端的电压，有
+\[
+ eV_{oc}=E_{Fn}(\text{n 端接触})-E_{Fp}(\text{p 端接触}).
+\]
+这里比较的是相应接触处的准费米能；带边本身也会随光电势变化，不能把两侧仍当作只有一个平衡费米能。
+\item 记 $e>0$ 为元电荷、$h=2\pi\hbar$，$\Theta$ 为阶跃函数、$\delta$ 为 Dirac 分布。面积 $A$ 的周期二维样品中，半径为 $k$ 的圆内含双自旋的态数为
+$\mathcal{N}(k)=2A\pi k^2/(2\pi)^2=Ak^2/(2\pi)$。由
+$E-E_0=\hbar^2k^2/(2m^*)$ 对能量求导，得到单位面积态密度
+\[
+ D_0(E)=\frac{m^*}{\pi\hbar^2}\Theta(E-E_0),
+\]
+故与有效质量成正比。垂直磁场下，忽略 Zeeman 分裂，
+\[
+ E_n=E_0+\hbar\omega_c(n+\tfrac{1}{2}),\quad \omega_c=e|B|/m^*,\qquad
+ D_B(E)=\frac{2e|B|}{h}\sum_{n=0}^{\infty}\delta(E-E_n).
+\]
+这一简并度可在 Landau 规范 $A_y=Bx$ 中直接计数：$k_y$ 相隔 $2\pi/L_y$，轨道中心 $x_0=-\hbar k_y/(eB)$ 相隔 $h/(e|B|L_y)$；要求中心落在宽度 $L_x$ 内，每个自旋、每个能级共有 $Ae|B|/h$ 个态。除以面积并计自旋因子 $2$ 即得上式。每根箭头表示 $\delta$ 峰的权重，第一峰位于 $E_0+\hbar\omega_c/2$：
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.7cm]
+\draw[->] (0,0)--(3.8,0) node[right] {$E$};\draw[->] (0,0)--(0,2.7) node[above] {$D$};
+\draw[thick] (0,0)--(0.5,0)--(0.5,1.6)--(3.5,1.6);
+\node[below] at (0.5,0) {$E_0$};\node at (2,2.4) {$B=0$};
+\begin{scope}[xshift=5.3cm]
+\draw[->] (0,0)--(4,0) node[right] {$E$};\draw[->] (0,0)--(0,2.7) node[above] {$D$};
+\draw(0.1,0)--(0.1,-0.1)node[below]{$E_0$};
+\foreach \x in {0.5,1.3,2.1,2.9,3.7}{\draw[->,very thick] (\x,0)--(\x,1.7);}
+\draw[<->] (0.5,2)--(1.3,2) node[midway,above] {$\hbar\omega_c$};
+\node at (2.8,2.6) {$B\ne0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item 零场且 $\tau,m^*$ 近似不变时，Drude 面电导率为 $\sigma=n_{2D}e^2\tau/m^*$。在题设低温、强垂直磁场且有弱无序的区域，需区分纵、横向电导：Landau 级填充因子为 $\nu=n_{2D}h/(e|B|)$，在第 $r$ 个整数量子霍尔平台上 $|\sigma_{xy}|=r e^2/h$、$\sigma_{xx}\simeq0$；这里 $r$ 是整数量子化指标；若沿用上一问未劈裂的自旋二重简并，则 $r=2,4,6,\ldots$。因局域态可容纳电子，平台内的密度填充因子 $\nu$ 不必严格为整数。跨过扩展态时发生跃迁，平台宽度与无序局域化有关，不能套用零场线性关系。边缘的回旋轨道被边界截断成跳跃轨道，对应手性边缘态；相对两边传播方向相反，由载流子电荷与磁场方向共同决定。
+\item 记 $S=\braket{\phi_A}{\phi_B}$、$|S|<1$，则反铁磁关联的自旋单态为
+\[
+ \Psi_{AF}=\frac{\phi_A(1)\phi_B(2)+\phi_B(1)\phi_A(2)}{\sqrt{2(1+S^2)}}
+ \frac{\alpha(1)\beta(2)-\beta(1)\alpha(2)}{\sqrt2}.
+\]
+铁磁关联的自旋三重态为
+\[
+ \Psi_{FM,m}=\frac{\phi_A(1)\phi_B(2)-\phi_B(1)\phi_A(2)}{\sqrt{2(1-S^2)}}\chi_{1m},
+\]
+这里 $\alpha,\beta$ 为单电子自旋向上、向下归一化基态，$m=1,0,-1$ 为总自旋投影量子数，三个对称自旋函数为
+$\chi_{11}=\alpha(1)\alpha(2)$、
+$\chi_{10}=[\alpha(1)\beta(2)+\beta(1)\alpha(2)]/\sqrt2$、
+$\chi_{1,-1}=\beta(1)\beta(2)$；两种总波函数均在电子交换下变号。
+\item \textbf{不一定。}仅在共线、自旋守恒、$g=2$ 且忽略轨道磁矩的独立电子绝缘体模型中，上、下自旋能带均全满或全空，每原胞电子数 $N_\uparrow,N_\downarrow$ 为整数，因而
+\[
+ |M_{\mathrm{cell}}|=|N_\uparrow-N_\downarrow|\mu_{\mathrm{B}}.
+\]
+计入自旋--轨道耦合或未淬灭的轨道磁矩后，单凭“绝缘铁磁体”不能保证总磁矩为整数个 $\mu_{\mathrm{B}}$；有限温度的有序磁矩也不满足上述整数计数。
 \end{enumerate}
 \end{solution}
 \end{question}

@@ -1,0 +1,268 @@
+\heading{数据结构与算法B-common-模拟题1-期中}
+
+\begin{question}
+设 $n=2^k$，$k\ge0$ 为整数，以下程序只讨论操作次数；变量 \texttt{count} 记录内层循环的总执行次数。
+\begin{pycode}[samepage=true]
+def count_work(n):
+    count = 0
+    i = 1
+    while i <= n:
+        for j in range(n // i):
+            count += 1
+        i *= 2
+    return count
+\end{pycode}
+\begin{enumerate}
+\item 求外层轮数、每轮内层次数及精确返回值。
+\item 证明总时间量级，解释为何不能直接把最大内层次数乘外层轮数当成紧确结果。
+\item 若把内层改为 \texttt{range(i)}，求精确次数；若改为 \texttt{range(n)}，又如何？
+\item 去掉 $n$ 为二的幂的限制，仅要求正整数 $n$，证明原程序仍为线性时间，并给出空间复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 外层 $i=2^0,2^1,\ldots,2^k$ 按二倍增长，共 $k+1$ 轮。内层依次执行 $n,n/2,\ldots,1$ 次，故
+\[\texttt{count}=\sum_{j=0}^{k}2^{k-j}=2n-1.\]
+\item 原程序已有首轮 $n$ 次操作的下界，全部内层和又小于 $2n$，加上 $k+1$ 次外层操作仍为 $\Theta(n)$。用最大次数相乘只能给出 $O(n\log n)$ 的较松上界，因为其他轮的次数按几何级数递减。
+\item 改为 \texttt{range(i)} 时，总数为 $\sum_{j=0}^k2^j=2n-1$；改为 \texttt{range(n)} 时每轮都做 $n$ 次，精确为 $n(k+1)$，量级 $\Theta(n\log(n+1))$。
+\item 令 $q=\lfloor\log_2n\rfloor$，原总数为 $\sum_{j=0}^{q}\lfloor n/2^j\rfloor$，首项给出下界 $n$，忽略取整并延伸到无穷给出上界 $2n$，所以仍为 $\Theta(n)$。程序只保存固定数量的整数，按单位代价模型辅助空间为 $O(1)$；按位计量则每个计数变量需要 $O(\log n)$ 位。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+数组 $A$ 长度为 $n$，下标从 $0$ 开始，向右循环移动整数 $k$ 位，要求原地完成；负 $k$ 表示向左移动。一次交换两个元素计常数时间，不允许申请与 $n$ 成比例的辅助数组。
+\begin{enumerate}
+\item 对 $A=[0,1,2,3,4,5,6]$、$k=3$，写出结果及每个原下标对应的新下标。
+\item 用三次区间逆置实现，给出完整代码，覆盖空数组及 $|k|\ge n$。
+\item 把数组写成两段 $A=XY$，证明三次逆置恰变成 $YX$，并说明段长。
+\item 比较逐次单步平移与本算法的成本；若只需查询移动后第 $j$ 项，如何无需真正移动？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 结果为 $[4,5,6,0,1,2,3]$，原位置 $i$ 移到 $(i+3)\bmod7$，依次为 $3,4,5,6,0,1,2$。
+\item \Needspace{18\baselineskip}
+\begin{pycode}[samepage=true]
+def rotate_right(a, k):
+    n = len(a)
+    if n == 0:
+        return
+    k %= n
+    def reverse(left, right):
+        while left < right:
+            a[left], a[right] = a[right], a[left]
+            left += 1
+            right -= 1
+    reverse(0, n - 1)
+    reverse(0, k - 1)
+    reverse(k, n - 1)
+\end{pycode}
+\item 取 $X=A[0..n-k-1]$、$Y=A[n-k..n-1]$，长度分别为 $n-k,k$。整体逆置得 $Y^RX^R$，再分别逆置前 $k$ 项和后 $n-k$ 项即得 $YX$。空段的逆置不做操作，故 $k=0$ 也成立。取模把任何整数位移规范到 $0\le k<n$。
+\item 三次逆置合计交换不超过 $n$ 对，时间 $\Theta(n)$、辅助空间 $O(1)$；连续作 $k>0$ 次单步移动要 $\Theta(nk)$，规范位移后最坏为 $\Theta(n^2)$。对 $n>0$、$0\le j<n$，直接查询原数组 $A[(j-k)\bmod n]$，每次 $O(1)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+循环队列使用下标为 $0,\ldots,M-1$、容量为 $M\ge1$ 的数组，保存队首下标 \texttt{front} 和元素数 \texttt{size}；下一个入队位置由二者计算，允许全部 $M$ 个槽都被使用。操作必须在溢出或空队列时抛出异常。
+\begin{enumerate}
+\item 给出空、满条件和下一个入队下标，说明为什么不再需要预留一个空槽。
+\item 实现入队、出队、读队首三个操作，保证错误操作不改变状态。
+\item 对 $M=4$，先入队 $a,b,c$，出队两次，再入队 $d,e,f$，列出数组、队首与逻辑队列。
+\item 证明取模下标仍保持先进先出；若容量必须扩为两倍，说明复制次序与新状态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 空为 $\texttt{size}=0$，满为 $\texttt{size}=M$，下个入队下标是 $(\texttt{front}+\texttt{size})\bmod M$。计数器已经区分空与满，因此即使两种状态的首尾下标重合也无歧义。
+\item \begin{pycode}[samepage=true]
+class RingQueue:
+    def __init__(self, capacity):
+        if capacity < 1:
+            raise ValueError("nonpositive capacity")
+        self.data = [None] * capacity
+        self.front = self.size = 0
+    def enqueue(self, value):
+        m = len(self.data)
+        if self.size == m:
+            raise OverflowError("queue full")
+        self.data[(self.front + self.size) % m] = value
+        self.size += 1
+    def dequeue(self):
+        if self.size == 0:
+            raise IndexError("empty queue")
+        value = self.data[self.front]
+        self.data[self.front] = None
+        self.front = (self.front + 1) % len(self.data)
+        self.size -= 1
+        return value
+    def peek(self):
+        if self.size == 0:
+            raise IndexError("empty queue")
+        return self.data[self.front]
+\end{pycode}
+\item 出队 $a,b$ 后，队首为 $2$，只剩 $c$；再入队 $d,e,f$ 后，数组地址 $0,1,2,3$ 分别为 $e,f,c,d$，$\texttt{front}=2$、$\texttt{size}=4$，逻辑队列为 $c,d,e,f$。
+\item 不变量是第 $j$ 个逻辑元素在物理地址 $(front+j)\bmod M$，$0\le j<size$。入队写到 $j=size$ 的位置；出队增加 $front$ 并减少 $size$，使旧第 $j+1$ 项成为新第 $j$ 项。扩容时依此逻辑顺序复制到新数组 $0..size-1$，令新 $front=0$、容量为 $2M$，$size$ 不变。普通操作为 $O(1)$ 时间与辅助空间，队列数组占 $O(M)$ 空间。复制现有元素需 $O(size)$ 时间；按 Python 列表实现计入新数组初始化，一次扩容总时间与新增空间均为 $O(M)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+有限无环单链表结点有 \texttt{value,next} 属性。结点位置从 $1$ 起，给定 $1\le l\le r\le n$，要求仅逆置位置 $l$ 至 $r$ 的结点，保持其他结点次序及身份不变。构造函数 \texttt{Node(value)} 令后继为空。
+\begin{enumerate}
+\item 对 $a\to b\to c\to d\to e$、$l=2,r=4$，写出结果并指出需重连的两条边。
+\item 给出利用哑头结点的原地实现，不能用额外数组。
+\item 证明每次把已逆置部分后的第一个结点搬到段首能得到所求逆序。
+\item 讨论 $l=1,r=n$、$l=r$ 和非法区间的处理，给出复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 结果为 $a\to d\to c\to b\to e$。段前驱 $a$ 改指向新段首 $d$，原段首 $b$ 变成段尾并指向 $e$；中间结点的方向全部反转。
+\item \begin{pycode}[samepage=true]
+def reverse_segment(head, left, right):
+    n, p = 0, head
+    while p is not None:
+        n, p = n + 1, p.next
+    if not 1 <= left <= right <= n:
+        raise IndexError("invalid segment")
+    dummy = Node(None)
+    dummy.next = head
+    before = dummy
+    for _ in range(left - 1):
+        before = before.next
+    tail = before.next
+    for _ in range(right - left):
+        node = tail.next
+        tail.next = node.next
+        node.next = before.next
+        before.next = node
+    return dummy.next
+\end{pycode}
+\item 经过 $j$ 次搬移，原区间前 $j+1$ 个结点已在 \texttt{before} 之后逆序排列，原区间首结点仍由 \texttt{tail} 指向并处于这段末端；其后继是下一个尚未逆置的结点。把该结点摘下并插到段首，使已逆置部分长度增一，其他链保持连接。执行 $r-l$ 次后正好完成整个区间。
+\item 哑头使 $l=1$ 与一般情况一致，$r=n$ 时末尾自然连接空引用；$l=r$ 时搬移循环零次，原链不变。代码先检查长度和区间，所以非法参数抛出异常时还未改链。时间为 $O(n)$，额外只有一个哑结点与固定指针，为 $O(1)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{22\baselineskip}\fi
+\begin{question}
+后缀表达式只含单字母变量和二元运算符 $+,-,*,/$，每个运算符都作用于其前面最近两个尚未结合的子表达式。要求构造表达式二叉树，结点存 \texttt{token,left,right}。
+\begin{enumerate}
+\item 对后缀序列 \texttt{a b c * + d /} 给出树的孩子表、全括号中缀式和前缀式。
+\item 给出建树代码，拒绝操作数不足或最终剩余多个树根的输入。
+\item 证明栈里始终保存已完成子表达式的根，说明左右孩子为什么不能反接。
+\item 给定变量值 $a=2,b=3,c=4,d=7$，递归计算树值；说明建树与求值复杂度及除零情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 根为 $/$，其左孩子为 $+$、右孩子为 $d$；$+$ 的左右孩子为 $a,*$；$*$ 的左右孩子为 $b,c$。中缀式为 $((a+(b*c))/d)$，前缀式为 \texttt{/ + a * b c d}。
+\item \begin{pycode}[samepage=true]
+class ExprNode:
+    def __init__(self, token, left=None, right=None):
+        self.token, self.left, self.right = token, left, right
+
+def expression_tree(tokens):
+    stack = []
+    for token in tokens:
+        if token in {"+", "-", "*", "/"}:
+            if len(stack) < 2:
+                raise ValueError("missing operands")
+            right, left = stack.pop(), stack.pop()
+            stack.append(ExprNode(token, left, right))
+        elif len(token) == 1 and token.isalpha():
+            stack.append(ExprNode(token))
+        else:
+            raise ValueError("invalid token")
+    if len(stack) != 1:
+        raise ValueError("incomplete expression")
+    return stack[0]
+\end{pycode}
+\item 变量是一个完整叶表达式，压入其根；运算符把栈顶的右子表达式与其下面的左子表达式结合，形成新的完整子树，并替换这两个根。按扫描长度归纳，栈的从底到顶次序与尚未结合的子表达式次序一致。减法和除法不交换，反接会改变表达式，例如 $a/b$ 变成 $b/a$。
+\item 叶结点从给定映射取值，内部结点先递归求左右值，再执行所标运算。本例 $b*c=12$、$a+12=14$、$14/d=2$。每个结点处理一次，建树与求值均为 $O(n)$，$n$ 为记号数；建树栈最坏 $O(n)$、树本身 $O(n)$，求值递归栈 $O(h)$。除法的右值为零时抛出异常。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二叉树以前序保存结点值，空孩子保存专用记号 \texttt{\#}；非空值均不是该记号。序列为 \texttt{A B \# D \# \# C \# \#}。
+\begin{enumerate}
+\item 恢复树形，写出中序、后序遍历。
+\item 用待填槽数判定任意序列是否合法，证明判断条件。
+\item 给出反序列化程序，完整消耗输入，拒绝缺少空标记或多余标记。
+\item 证明含 $n$ 个非空结点的序列恰有 $n+1$ 个空标记；为何只保存普通先序值一般不能恢复树？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $A$ 的孩子为 $B,C$；$B$ 仅有右孩子 $D$，其余均为叶。中序为 $B,D,A,C$，后序为 $D,B,C,A$。
+\item 初始一个待填根槽。每个记号消耗一槽；非空记号再产生两个有序孩子槽，净增加一槽，空标记不产生槽，净减少一槽。合法序列的全部真前缀处理后槽数须为正，最后恰为零。必要性由树的遍历直接得出；充分性由每次填入先序中最早未填槽递归构造，无提前耗尽且最后无空缺，得到唯一树。
+\item \begin{pycode}[samepage=true]
+class TreeNode:
+    def __init__(self, value, left=None, right=None):
+        self.value, self.left, self.right = value, left, right
+
+def decode_preorder(tokens):
+    position = 0
+    def read():
+        nonlocal position
+        if position == len(tokens):
+            raise ValueError("missing marker")
+        token = tokens[position]
+        position += 1
+        if token == "#":
+            return None
+        left = read()
+        right = read()
+        return TreeNode(token, left, right)
+    root = read()
+    if position != len(tokens):
+        raise ValueError("extra marker")
+    return root
+\end{pycode}
+空树编码为单个 \texttt{\#}，空序列本身不是合法编码。
+\item 若空标记数为 $z$，槽数最终为 $1+n-z=0$，故 $z=n+1$，总记号数 $2n+1$。普通先序不指明缺少哪一个孩子，例如两个结点的先序 $A,B$ 既可能是左链也可能是右链。反序列化时间 $O(n)$，除树外递归栈为 $O(h)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+实数数据流逐项到达，每次要求报告当前全部数据的中位数：奇数项取中间项，偶数项取中间两项的算术平均。允许使用一个最大堆和一个最小堆，输入值有限。
+\begin{enumerate}
+\item 对流 $5,2,8,1,7,3$，写出每次中位数。
+\item 建立两堆的不变量并给出完整程序。
+\item 证明一次插入和至多一次堆顶转移足以恢复不变量，并说明重复值的处理。
+\item 分析每次时间及总空间；在固定字长、仅通过比较获取次序的模型下，为什么常数存储不能对任意长输入精确保留同样的信息？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 中位数依次为 $5,3.5,5,3.5,5,4$。最后排序为 $1,2,3,5,7,8$，中间两项为 $3,5$。
+\item \begin{pycode}[samepage=true]
+import heapq
+
+class RunningMedian:
+    def __init__(self):
+        self.lower, self.upper = [], []
+    def add(self, value):
+        if not self.lower or value <= -self.lower[0]:
+            heapq.heappush(self.lower, -value)
+        else:
+            heapq.heappush(self.upper, value)
+        if len(self.lower) > len(self.upper) + 1:
+            heapq.heappush(self.upper, -heapq.heappop(self.lower))
+        elif len(self.upper) > len(self.lower):
+            heapq.heappush(self.lower, -heapq.heappop(self.upper))
+    def median(self):
+        if not self.lower:
+            raise ValueError("empty stream")
+        if len(self.lower) > len(self.upper):
+            return -self.lower[0]
+        a, b = -self.lower[0], self.upper[0]
+        if (a >= 0) == (b >= 0):
+            return a + (b - a) / 2
+        return (a + b) / 2
+\end{pycode}
+下半堆的所有值不大于上半堆，且下半堆项数与上半堆相等或恰多一项。
+偶数项的均值按符号分支计算：同号时用半差，异号时用半和，避免两个有限浮点数同号相加溢出；数学模型中的两式均等于 $(a+b)/2$。
+\item 按下半堆最大值分配新值，不破坏两堆之间的次序。一次插入使数量差至多偏离目标一步；从较大的下半堆移走其最大值，或从较大的上半堆移走其最小值，既恢复数量，也保持跨堆次序。相同值可落在任一边，算法的非严格比较固定了一种选择，不影响中位数。
+\Needspace{8\baselineskip}
+\item 已读 $t$ 项时，插入为 $O(\log(t+1))$，查询为 $O(1)$，存储为 $O(t)$。任一旧秩 $r$ 都可成为未来中位数：若 $t+1-2r\ge0$，追加这么多个比全部旧值小的数；否则追加 $2r-t-1$ 个比全部旧值大的数。新序列长度为奇数，原第 $r$ 小值恰在中间。因此精确算法须保留足以区分全部旧次序统计量的信息，固定字长、仅按比较获得次序的常数存储不能处理任意长输入。
+\end{enumerate}
+\end{solution}
+\end{question}

@@ -1,0 +1,175 @@
+\heading{量子场论-tsn-模拟题1-期中}
+
+\begin{question}
+实标量场 $\phi(x)$ 在四维时空中的作用量为
+\[
+ S=\int\dd^4x\left[\frac{1}{2}\partial_\mu\phi\partial^\mu\phi-\frac{1}{2}m^2\phi^2-\frac{\lambda}{4!}\phi^4\right],
+\]
+其中 $m>0$ 为质量，$\lambda\ge0$ 为无量纲自耦合常数，$x=(t,\mathbf{x})$ 为时空点，$\mu,\nu=0,1,2,3$ 为时空指标；场及其变分在空间无穷远充分衰减。
+\begin{enumerate}
+\item 由作用量的变分导出运动方程，并求正则动量和 Hamilton 密度。
+\item 对无穷小平移 $\delta\phi=-a^\nu\partial_\nu\phi$（$a^\nu$ 为常数）构造守恒能动张量并直接验证其散度为零。
+\item 令 $\lambda=0$，对具有空间波矢 $\mathbf{k}$ 的平面波求色散关系及群速度；说明质量项对群速度的影响。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 利用 $\delta(\phi^4)=4\phi^3\delta\phi$，有
+\begin{align*}
+ \delta S&=\int\dd^4x\bigl[\partial^\mu\phi\,\partial_\mu\delta\phi-(m^2\phi+\lambda\phi^3/6)\delta\phi\bigr]\\
+ &=-\int\dd^4x\,(\partial_\mu\partial^\mu\phi+m^2\phi+\lambda\phi^3/6)\delta\phi.
+\end{align*}
+时间端点的变分也取零，因此边界项消失。任意 $\delta\phi$ 给出
+\[
+ (\partial_\mu\partial^\mu+m^2)\phi+\lambda\phi^3/6=0.
+\]
+正则动量 $\pi=\partial\mathcal{L}/\partial\dot\phi=\dot\phi$，Legendre 变换给出
+\[
+ \mathcal{H}=\pi\dot\phi-\mathcal{L}=\frac{1}{2}\pi^2+\frac{1}{2}|\nabla\phi|^2+\frac{1}{2}m^2\phi^2+\frac{\lambda}{24}\phi^4.
+\]
+\item 平移下 $\delta\mathcal{L}=-a^\nu\partial_\nu\mathcal{L}$，而在运动方程成立时 $\delta\mathcal{L}=\partial_\mu(\partial^\mu\phi\,\delta\phi)$。代入得到 $\partial_\mu T^\mu{}_{\nu}=0$，其中
+\[
+ T^\mu{}_{\nu}=\partial^\mu\phi\,\partial_\nu\phi-\delta^\mu_\nu\mathcal{L}.
+\]
+事实上，令 $V(\phi)=m^2\phi^2/2+\lambda\phi^4/24$，直接求导：
+\begin{align*}
+ \partial_\mu T^\mu{}_{\nu}
+ &= (\partial_\mu\partial^\mu\phi)\partial_\nu\phi+\partial^\mu\phi\partial_\mu\partial_\nu\phi-\partial_\nu\mathcal{L}\\
+ &=[\partial_\mu\partial^\mu\phi+V'(\phi)]\partial_\nu\phi=0.
+\end{align*}
+由 $\dot P_\nu=-\lim_{R\to\infty}\oint_{|\mathbf{x}|=R}T^i{}_{\nu}n_i\dd S=0$，$P_\nu=\int\dd^3x\,T^0{}_{\nu}$ 守恒。
+\item 代入 $\phi=\Re(A\ee^{-\ii\omega t+\ii\mathbf{k}\cdot\mathbf{x}})$，其中 $A$ 为常复振幅，得 $-\omega^2+|\mathbf{k}|^2+m^2=0$。正频支 $\omega=\sqrt{|\mathbf{k}|^2+m^2}$ 的群速度为
+\[
+ \mathbf{v}_g=\nabla_{\mathbf{k}}\omega=\frac{\mathbf{k}}{\sqrt{|\mathbf{k}|^2+m^2}}.
+\]
+$m>0$ 时其模小于 1；当 $|\mathbf{k}|/m\to\infty$ 时趋于 1，而在 $\mathbf{k}=0$ 时为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{12\baselineskip}
+\begin{question}
+质量为 $m>0$ 的自由实标量场在体积 $V=L^3$ 的周期盒中量子化，允许波矢为 $\mathbf{k}=2\pi\mathbf{n}/L$，$\mathbf{n}\in\mathbb{Z}^3$。定义 $\omega_{\mathbf{k}}=\sqrt{\mathbf{k}^2+m^2}$ 及模式展开
+\[
+ \phi(t,\mathbf{x})=\sum_{\mathbf{k}}\frac{a_{\mathbf{k}}\ee^{-\ii\omega_{\mathbf{k}}t+\ii\mathbf{k}\cdot\mathbf{x}}+a_{\mathbf{k}}^\dagger\ee^{\ii\omega_{\mathbf{k}}t-\ii\mathbf{k}\cdot\mathbf{x}}}{\sqrt{2V\omega_{\mathbf{k}}}}.
+\]
+$L>0$ 为盒边长，$a_{\mathbf{k}},a_{\mathbf{k}}^\dagger$ 分别为模式湮灭、产生算符，$\ket{0}$ 为归一化真空。各模式满足 $[a_{\mathbf{k}},a_{\mathbf{q}}^\dagger]=\delta_{\mathbf{k}\mathbf{q}}$，其他同类对易子为零，$a_{\mathbf{k}}\ket{0}=0$。
+\begin{enumerate}
+\item 验证等时正则对易关系。
+\item 求正规序 Hamilton 算符，并求归一化双粒子态 $(a_{\mathbf{k}}^\dagger)^2\ket{0}/\sqrt2$ 的能量和总动量。
+\item 求真空时间有序二点函数的离散空间模式表示，再给出 $L\to\infty$ 时的四维 Fourier 表示。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 正则动量为 $\pi=\partial_t\phi$。只有 $a$ 与 $a^\dagger$ 的交叉项有贡献：
+\begin{align*}
+ [\phi(t,\mathbf{x}),\pi(t,\mathbf{y})]
+ &=\frac{\ii}{2V}\sum_{\mathbf{k}}[\ee^{\ii\mathbf{k}\cdot(\mathbf{x}-\mathbf{y})}+\ee^{-\ii\mathbf{k}\cdot(\mathbf{x}-\mathbf{y})}]\\
+ &=\ii\delta_V^{(3)}(\mathbf{x}-\mathbf{y}),
+\end{align*}
+其中 $\delta_V^{(3)}(\mathbf{r})=V^{-1}\sum_{\mathbf{k}}\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$ 为周期 delta 函数。同理，$[\phi,\phi]$ 和 $[\pi,\pi]$ 的模式求和在 $\mathbf{k}\mapsto-\mathbf{k}$ 下反号，均为零。
+\item 从 $H=\int_V\dd^3x\,[\pi^2+(\nabla\phi)^2+m^2\phi^2]/2$ 出发。空间积分给 $V\delta_{\mathbf{k},-\mathbf{q}}$ 或 $V\delta_{\mathbf{k},\mathbf{q}}$。$aa$ 项的系数正比于 $-\omega_{\mathbf{k}}^2+\mathbf{k}^2+m^2=0$，$a^\dagger a^\dagger$ 项亦然，交叉项则给出
+\[
+ H=\frac{1}{2}\sum_{\mathbf{k}}\omega_{\mathbf{k}}(a_{\mathbf{k}}a_{\mathbf{k}}^\dagger+a_{\mathbf{k}}^\dagger a_{\mathbf{k}}),\quad :H:=\sum_{\mathbf{k}}\omega_{\mathbf{k}}a_{\mathbf{k}}^\dagger a_{\mathbf{k}}.
+\]
+同样代入 $\mathbf{P}=-\int_V\dd^3x\,\pi\nabla\phi$ 并对称排序，有 $\mathbf{P}=\sum_{\mathbf{k}}\mathbf{k} a_{\mathbf{k}}^\dagger a_{\mathbf{k}}$。由 $[a,(a^\dagger)^2]=2a^\dagger$，双粒子态为数算符本征态，本征值为 2，故能量（相对真空）$2\omega_{\mathbf{k}}$，总动量 $2\mathbf{k}$。
+\item 设 $\tau=t-t'$、$\mathbf{r}=\mathbf{x}-\mathbf{y}$，先计算 $\mel{0}{\phi(x)\phi(y)}{0}=\sum_{\mathbf{k}}\ee^{-\ii\omega_{\mathbf{k}}\tau+\ii\mathbf{k}\cdot\mathbf{r}}/(2V\omega_{\mathbf{k}})$。交换场次序并令 $\mathbf{k}\mapsto-\mathbf{k}$，得到
+\[
+ D_{\mathrm{F}}(x-y)=\mel{0}{T\phi(x)\phi(y)}{0}=\sum_{\mathbf{k}}\frac{\ee^{-\ii\omega_{\mathbf{k}}|\tau|+\ii\mathbf{k}\cdot\mathbf{r}}}{2V\omega_{\mathbf{k}}}.
+\]
+能量积分 $\int\dd p^0\,\ii\ee^{-\ii p^0\tau}/[2\pi((p^0)^2-\omega_{\mathbf{k}}^2+\ii0)]$ 在 $\tau>0$ 时顺时针闭合于下半平面正频极点，在 $\tau<0$ 时逆时针闭合于上半平面负频极点，均给 $\ee^{-\ii\omega_{\mathbf{k}}|\tau|}/(2\omega_{\mathbf{k}})$。利用 $V^{-1}\sum_{\mathbf{k}}\to\int\dd^3k/(2\pi)^3$，得
+\[
+ D_{\mathrm{F}}(x-y)=\int\frac{\dd^4p}{(2\pi)^4}\frac{\ii\ee^{-\ii p\cdot(x-y)}}{p^2-m^2+\ii0}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+自由实标量场的 Feynman 二点函数记作 $D_{ij}=\mel{0}{T\phi(x_i)\phi(x_j)}{0}$。相互作用为 $\mathcal{L}_{\mathrm{int}}=-\lambda\phi^4/4!$，$\lambda>0$。保留正则化调节器，不要求计算发散的圈积分。
+\begin{enumerate}
+\item 从产生与湮灭部分的对易关系推导四场的真空时间有序平均。
+\item 在一阶 $\lambda$ 下展开归一化的二点函数，明确连通图和真空泡的缩并数。
+\item 对四个带标号外点，求一阶连通四点函数，并解释顶点因子为何为 $-\ii\lambda$。
+\end{enumerate}
+\ifShowSolutions\Needspace{12\baselineskip}\fi
+\begin{solution}
+\begin{enumerate}
+\item 对固定时间顺序 $t_1>t_2>t_3>t_4$，写 $\phi_i=\phi_i^-+\phi_i^+$，其中 $\phi_i^+$ 湮灭真空，$\bra{0}\phi_i^-=0$。对 $i<j$，自由场的 $[\phi_i^+,\phi_j^-]=D_{ij}$ 是数。将第一场的湮灭部分逐次移至右端：
+\begin{align*}
+ \mel{0}{\phi_1\phi_2\phi_3\phi_4}{0}
+ &=D_{12}\mel{0}{\phi_3\phi_4}{0}+D_{13}\mel{0}{\phi_2\phi_4}{0}\\
+ &\quad+D_{14}\mel{0}{\phi_2\phi_3}{0}\\
+ &=D_{12}D_{34}+D_{13}D_{24}+D_{14}D_{23}.
+\end{align*}
+任意时间顺序只重排场标号，故上式对时间有序平均成立。
+\item 记 $D(x-y)=\langle T\phi(x)\phi(y)\rangle_0$，下标 0 表示自由真空。归一化微扰展开为
+\begin{align*}
+ G_2(x,y)&=D(x-y)-\frac{\ii\lambda}{24}\int\dd^4z\,[\langle T\phi(x)\phi(y)\phi(z)^4\rangle_0\\
+ &\hspace{9em}-D(x-y)\langle T\phi(z)^4\rangle_0]+O(\lambda^2).
+\end{align*}
+外点互相配对时，四个 $z$ 场有 3 种配法，给 $3D(x-y)D(0)^2$，恰与分母项抵消。两个外点分别与顶点相连时，有 $4\times3=12$ 种选法，剩余两场互配，故
+\[
+ G_2(x,y)=D(x-y)-\frac{\ii\lambda}{2}\int\dd^4z\,D(x-z)D(0)D(z-y)+O(\lambda^2).
+\]
+此蝌蚪图的内部自缩并线可交换两端，故对称因子为 2。
+\item 四点连通图的一阶项要求四个外点分别连到顶点，恰有 $4!=24$ 种双射。任何外点之间直接配对都会使图不连通。于是
+\[
+ G_{4,c}(x_1,x_2,x_3,x_4)=-\ii\lambda\int\dd^4z\prod_{j=1}^4D(x_j-z)+O(\lambda^2).
+\]
+将每条传播子 Fourier 展开，$z$ 积分给 $(2\pi)^4\delta^4(\sum_jp_j)$，其中各动量均取流入。截去四条外传播线后留下顶点因子 $-\ii\lambda$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+质量为 $m>0$ 的实标量场在边长 $L>0$ 的周期立方盒内受经典源驱动，拉氏密度为
+\[
+ \mathcal{L}=\frac{1}{2}(\partial\phi)^2-\frac{1}{2}m^2\phi^2+J\phi,\qquad
+ J(t,\mathbf{x})=J_0[\theta(t)-\theta(t-T)]\cos(\mathbf{k}\cdot\mathbf{x}).
+\]
+这里 $J_0$ 为实常数，$T>0$，$\theta$ 是阶跃函数，$\mathbf{k}=2\pi\mathbf{n}/L\ne0$，$\mathbf{n}\in\mathbb{Z}^3$；$t<0$ 时场及其时间导数均为零。写 $\phi=q(t)\cos(\mathbf{k}\cdot\mathbf{x})$，定义 $\omega=\sqrt{\mathbf{k}^2+m^2}$。
+\begin{enumerate}
+\item 推导 $q$ 的方程，并由 $t=0$ 处的连接条件求满足 $(\partial_t^2+\omega^2)g_R(t)=\delta(t)$、$g_R(t<0)=0$ 的响应函数。
+\item 计算源开启、关闭两个阶段的 $q(t)$，明确 $t=0,T$ 处需要连续的量。
+\item 求 $t>T$ 时每单位体积的场能量，讨论哪些脉冲时长不留下自由振动；采用 $\widetilde g_R(\nu)=\int\dd t\,\ee^{\ii\nu t}g_R(t)$ 写出因果极点处方。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 变分 $\int\dd^4x\,J\phi$ 给 $+J\delta\phi$，故 $(\Box+m^2)\phi=J$，即
+\[
+ \ddot q+\omega^2q=J_0[\theta(t)-\theta(t-T)].
+\]
+在原点积分 Green 方程给 $g_R'(0^+)-g_R'(0^-)=1$；为免 $\delta'$ 源，$g_R$ 本身连续。因负时间为零，初值为 $g_R(0^+)=0,g_R'(0^+)=1$，所以
+\[
+ g_R(t)=\theta(t)\frac{\sin\omega t}{\omega}.
+\]
+\item 通过卷积而不另加自由齐次解，
+\begin{align*}
+ q(t)&=J_0\int_0^T\dd t'\,g_R(t-t')\\
+ &=\frac{J_0}{\omega^2}\bigl[\theta(t)(1-\cos\omega t)
+ -\theta(t-T)(1-\cos\omega(t-T))\bigr].
+\end{align*}
+因此 $0<t<T$ 时为 $J_0(1-\cos\omega t)/\omega^2$，$t>T$ 时为
+\[
+ q(t)=\frac{J_0}{\omega^2}[\cos\omega(t-T)-\cos\omega t]
+ =\frac{2J_0}{\omega^2}\sin\frac{\omega T}{2}\sin\omega\left(t-\frac{T}{2}\right).
+\]
+源只有有限阶跃而无 $\delta$ 项，故方程要求 $q,\dot q$ 在两个开关时刻均连续；$\ddot q$ 可跳变。
+\item 由于非零周期波矢使 $\langle\cos^2(\mathbf{k}\cdot\mathbf{x})\rangle_V
+=\langle\sin^2(\mathbf{k}\cdot\mathbf{x})\rangle_V=1/2$，源关闭后的平均能量密度为
+\[
+ \frac{E}{V}=\frac{1}{4}(\dot q^2+\omega^2q^2)
+ =\frac{J_0^2}{\omega^2}\sin^2\frac{\omega T}{2}.
+\]
+$J_0\ne0$ 时，仅 $T=2\pi n/\omega$（正整数 $n$）不留下振动；此时开启和关闭的两个响应相消。
+在 Fourier 积分中先乘 $\ee^{-\epsilon t}$、$\epsilon>0$，
+\[
+ \widetilde g_R(\nu)=\lim_{\epsilon\downarrow0}\int_0^\infty
+ \dd t\,\ee^{(\ii\nu-\epsilon)t}\frac{\sin\omega t}{\omega}
+ =\frac{1}{\omega^2-(\nu+\ii0)^2}.
+\]
+两个极点均位于下半平面，逆变换在负时间闭合上半平面时为零；极点处方由零初始场的因果响应固定。
+\end{enumerate}
+\end{solution}
+\end{question}

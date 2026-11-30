@@ -1,0 +1,187 @@
+\heading{量子力学-zsl-模拟题4-期中}
+
+\begin{question}
+三维全空间取 $[x_i,p_j]=\ii\hbar\delta_{ij}$，所有未列出的基本对易子为零。令
+$A=x+\lambda p_y$、$B=y+\lambda p_x$、$C=p_z$，$\lambda$ 为实常数，单位为长度除以动量。在动量表象 $x_i=\ii\hbar\partial_{p_i}$，内积测度为 $\dd^3p$。
+\begin{enumerate}
+\item 证明三个算符对易，构造本征值为实数 $a,b,c$ 的共同广义本征函数。
+\item 按 $\delta(a-a')\delta(b-b')\delta(c-c')$ 归一化，并证明完备关系。
+\item 构造一个幺正算符，把 $x,y,p_z$ 同时变为 $A,B,C$；解释为什么这保证了共同谱的完备性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $[A,B]=\lambda[x,p_x]+\lambda[p_y,y]=0$，其余两个对易子也为零。
+由 $(\ii\hbar\partial_{p_x}+\lambda p_y)f=af$ 等方程逐次积分，得到
+\[
+ f_{abc}(\mathbf{p})=N\exp\left[-\frac{\ii}{\hbar}(ap_x+bp_y-\lambda p_xp_y)\right]\delta(p_z-c).
+\]
+\item 内积中的交叉相位相消。每一个 $p_x,p_y$ 积分给 $2\pi\hbar$ 倍的相应 $\delta$，故取 $N=(2\pi\hbar)^{-1}$。
+反向积分 $\int\dd a\dd b\dd c\,f_{abc}(\mathbf{p})f_{abc}^*(\mathbf{p}')$ 给
+$\delta(p_x-p_x')\delta(p_y-p_y')\delta(p_z-p_z')$；在这些 $\delta$ 的支撑上，交叉相位再次相消。
+\item 令 $U=\exp(\ii\lambda p_xp_y/\hbar)$，其在动量表象为单位模乘法，所以幺正。
+$U xU^\dagger=x+\lambda p_y$、$U yU^\dagger=y+\lambda p_x$，可由微分乘法直接验证；$Up_zU^\dagger=p_z$。
+因此定义域和谱投影均由幺正共轭传递，完整共同谱是 $\mathbb{R}^3$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的一维粒子在 $V(x)=\lambda x^6$ 中运动，$\lambda>0$，$[\lambda]=\mathrm{J/m^6}$，取全轴平方可积基态。记其能量为 $E_0$。
+\begin{enumerate}
+\item 用变量缩放确定 $E_0$ 对 $m,\hbar,\lambda$ 的精确幂次，并求基态宇称和 $\langle x\rangle,\langle p\rangle$。
+\item 用不确定关系建立明确的能量下界。
+\item 用方差为 $s^2$ 的实高斯族给出优化后的能量上界；再由归一化尺度变分推导基态维里关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $x=\ell u$、$\ell=(\hbar^2/(m\lambda))^{1/8}$，则
+$H=\hbar^{3/2}\lambda^{1/4}m^{-3/4}[-\tfrac{1}{2}\dd^2/\dd u^2+u^6]$。
+所以 $E_0=\epsilon_0\hbar^{3/2}\lambda^{1/4}m^{-3/4}$，$\epsilon_0$ 为此无量纲本征问题的基态能量。
+一维束缚基态可取处处正且无节点；反射仍为同一非简并基态，所以宇称偶。实偶态给 $\langle x\rangle=\langle p\rangle=0$。
+\item 写 $s^2=\langle x^2\rangle$、$A=\hbar^2/(8m)$，由 $\langle p^2\rangle s^2\ge\hbar^2/4$ 和
+$\langle x^6\rangle\ge\langle x^2\rangle^3$，得 $E_0\ge A/s^2+\lambda s^6$。令 $s^8=A/(3\lambda)$ 最小化，得到
+\[
+ E_0\ge4\lambda^{1/4}(A/3)^{3/4}.
+\]
+矩不等式来自凸函数 $z^3$ 对非负变量 $z=x^2$ 的期望；基态各矩存在。
+\item 高斯 $\psi_s=(2\pi s^2)^{-1/4}\ee^{-x^2/(4s^2)}$ 有
+$\langle p^2\rangle=\hbar^2/(4s^2)$、$\langle x^6\rangle=15s^6$，故
+\[
+ E_0\le\min_s(A/s^2+15\lambda s^6)
+ =4(15\lambda)^{1/4}(A/3)^{3/4}.
+\]
+对精确基态作保持归一化的 $\psi_b(x)=b^{1/2}\psi(bx)$，能量为 $b^2T+b^{-6}V$。
+在 $b=1$ 的驻值给 $2T=6V$，所以 $T=3E_0/4,V=E_0/4$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+无限深势阱 $0<x<L$ 中质量 $m>0$ 的粒子初态为 $u_1(x)=\sqrt{2/L}\sin(\pi x/L)$。一个短脉冲将波函数瞬时变为
+$\psi(x)=\ee^{\ii\pi x/L}u_1(x)$，脉冲后哈密顿量仍为硬墙动能，端点为狄利克雷边界。定义 $E_1=\pi^2\hbar^2/(2mL^2)$。
+\begin{enumerate}
+\item 求在 $u_n=\sqrt{2/L}\sin(n\pi x/L)$ 中的完整展开系数，包括特殊的 $n=2$。
+\item 不用无穷求和，求能量均值与方差，说明能量二阶矩的正确定义域处理。
+\item 判断三阶能量矩是否存在，并求脉冲前后测得原基态的概率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $u=x/L$，利用 $2\sin(\pi u)\ee^{\ii\pi u}=(\ee^{2\ii\pi u}-1)/\ii$，得到
+\[
+ c_n=\begin{cases}-8\ii/[\pi n(n^2-4)],&n\text{ 奇},\\1/2,&n=2,\\0,&n\ge4\text{ 偶}.
+ \end{cases}
+\]
+对奇数 $n$，积分分别为 $2n/[\pi(n^2-4)]$ 和 $2/(n\pi)$；$n=2$ 必须直接积分，其中 $\int_0^1\sin(2\pi u)\ee^{2\ii\pi u}\dd u=\ii/2$。
+\item 令 $\kappa=\pi/L$。直接作用动能给
+$H\psi=\ee^{\ii\kappa x}[2E_1u_1-\ii\hbar^2\kappa u_1'/m]$。
+$\int u_1u_1'\dd x=0$，所以
+\[
+ \langle H\rangle=2E_1,\quad
+ \langle H^2\rangle=\|H\psi\|^2=8E_1^2,\quad
+ \Var H=4E_1^2.
+\]
+$\psi\in D(H)$，但 $H\psi$ 端点非零，故 $\psi\notin D(H^2)$；谱的二阶矩仍由 $\|H\psi\|^2$ 定义。
+\item 沿奇数 $n$，$|c_n|^2\sim64/(\pi^2n^6)$，而 $E_n^3=n^6E_1^3$，故三阶矩发散。
+脉冲前为原基态，概率为一；脉冲后 $P_1=|c_1|^2=64/(9\pi^2)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维势能为 $V(x)=g\delta(x)+V_0\Theta(x)$，$g<0$、$[g]=\mathrm{J\,m}$，$V_0>0$，粒子质量 $m>0$。$\Theta$ 为阶跃函数。
+\begin{enumerate}
+\item 对左入射 $E>V_0$ 求振幅和通量比，保留界面两侧不同波数的因素。
+\item 完整判定负能束缚态的存在条件，求能量及归一化波函数。
+\item 将散射分母解析延拓至负能，说明束缚态极点与阈值的关系；讨论恰好达到临界耦合时是否为束缚态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $k=\sqrt{2mE}/\hbar$、$q=\sqrt{2m(E-V_0)}/\hbar$、$\gamma=2mg/\hbar^2<0$。
+连续性和导数跃变给 $t=1+r$、$\ii qt-\ii k(1-r)=\gamma t$，故
+\[
+ r=\frac{k-q-\ii\gamma}{k+q+\ii\gamma},\quad
+ t=\frac{2k}{k+q+\ii\gamma},\quad
+ R=\frac{(k-q)^2+\gamma^2}{(k+q)^2+\gamma^2},\quad
+ T=\frac{4kq}{(k+q)^2+\gamma^2}.
+\]
+两者相加为一；$T$ 包含速度比 $q/k$。
+\item 写 $\beta=-\gamma>0$、$k_0=\sqrt{2mV_0}/\hbar$，负能解为
+$\psi=C\ee^{\kappa_Lx}$（左）和 $C\ee^{-\kappa_Rx}$（右），其中
+$\kappa_R^2=\kappa_L^2+k_0^2$。跃变要求 $\kappa_L+\kappa_R=\beta$，从而
+\[
+ \kappa_L=\frac{\beta^2-k_0^2}{2\beta},\quad
+ \kappa_R=\frac{\beta^2+k_0^2}{2\beta},\quad
+ E_b=-\frac{\hbar^2\kappa_L^2}{2m},\quad
+ C=\sqrt{\frac{2\kappa_L\kappa_R}{\kappa_L+\kappa_R}}.
+\]
+存在条件为 $\beta>k_0$，此时仅一个根。
+\item 取物理解支 $k=\ii\kappa_L,q=\ii\kappa_R$，散射分母成为
+$\ii(\kappa_L+\kappa_R-\beta)$，其零点正是束缚方程。
+$\beta=k_0$ 时 $\kappa_L=0$，左侧波函数不衰减而不可归一化，只有阈值解；$\beta<k_0$ 时形式根的 $\kappa_L<0$，不在平方可积的物理支上。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$、角频率 $\omega>0$ 的谐振子满足 $[x,p]=\ii\hbar$。记 $a=\sqrt{m\omega/(2\hbar)}x+\ii p/\sqrt{2m\hbar\omega}$，基态为 $\ket{0}$。定义无量纲实数 $r$ 及幺正压缩算符
+$S(r)=\exp[-\ii r(xp+px)/(2\hbar)]$。
+\begin{enumerate}
+\item 求 $S^\dagger xS,S^\dagger pS$ 及 $S(r)\ket{0}$ 的位置波函数。
+\item 求压缩态的能量、位置与动量方差，并判定不确定关系是否饱和。
+\item 从湮灭该态的算符推导数态系数递推和奇偶选择。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $G=(xp+px)/2$，$[G,x]=-\ii\hbar x,[G,p]=\ii\hbar p$。
+对共轭算符求 $r$ 导数得 $S^\dagger xS=\ee^rx,S^\dagger pS=\ee^{-r}p$。
+位置表象 $G=-\ii\hbar(x\partial_x+1/2)$，故
+$S\psi(x)=\ee^{-r/2}\psi(\ee^{-r}x)$。若 $\ell=\sqrt{\hbar/(m\omega)}$，压缩态为
+$\pi^{-1/4}\ell^{-1/2}\ee^{-r/2}\exp[-\ee^{-2r}x^2/(2\ell^2)]$。
+\item 由共轭关系
+\[
+ (\Delta x)^2=\frac{\ell^2}{2}\ee^{2r},\quad
+ (\Delta p)^2=\frac{\hbar^2}{2\ell^2}\ee^{-2r},\quad
+ \langle H\rangle=\frac{\hbar\omega}{2}\cosh2r.
+\]
+均值和对称协方差为零，$\Delta x\Delta p=\hbar/2$，所以仍取等号。
+\item $S aS^\dagger=a\cosh r-a^\dagger\sinh r$ 湮灭 $S\ket{0}=\sum_nc_n\ket{n}$。
+比较 $\ket{n}$ 系数得
+$\sqrt{n+1}c_{n+1}=\tanh r\sqrt n\,c_{n-1}$。$n=0$ 给 $c_1=0$，继而所有奇数系数为零；偶数项为
+\[
+ c_{2j}=c_0\frac{\sqrt{(2j)!}}{2^jj!}(\tanh r)^j.
+\]
+利用 $\sum_{j\ge0}\binom{2j}{j}z^j/4^j=(1-z)^{-1/2}$ 归一化，得 $c_0=(\cosh r)^{-1/2}$；由上述实正位置波函数选定 $c_0>0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三能级体系有正交态 $\ket{0},\ket{1},\ket{2}$，能量分别为 $0,\Delta,2\Delta$，$\Delta>0$。初态为 $\ket{\psi_0}=(\ket{0}+\ket{1}+\ket{2})/\sqrt3$，以后在此固定哈密顿量下演化。定义生存概率 $P(t)=|\braket{\psi_0}{\psi(t)}|^2$。
+\begin{enumerate}
+\item 求 $P(t)$、最早正交时刻和能量方差。
+\item 对任意定态哈密顿量，利用 Cauchy--Schwarz 不等式证明
+$|\dot P|\le2\Delta H\sqrt{P(1-P)}/\hbar$，其中 $\Delta H$ 为初态能量标准差。
+\item 积分得到正交时间的下界，判断本题是否达到下界，并解释下界不是实际正交时间的等式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $u=\Delta t/\hbar$，振幅为
+$(1+\ee^{-\ii u}+\ee^{-2\ii u})/3=\ee^{-\ii u}(1+2\cos u)/3$。
+故 $P=(1+2\cos u)^2/9$，首次为零时 $t_\perp=2\pi\hbar/(3\Delta)$。
+$\langle H\rangle=\Delta$、$\langle H^2\rangle=5\Delta^2/3$，所以 $\Delta H=\sqrt{2/3}\Delta$。
+\item 令固定投影 $Q=\ket{\psi_0}\bra{\psi_0}$，$P=\langle Q\rangle_t$。
+海森堡期望方程给 $\dot P=\langle[Q,H]\rangle/(\ii\hbar)$。
+把 $Q,H$ 各减去其均值，并对两个乘积应用 Cauchy--Schwarz，得到
+$|\dot P|\le2\sqrt{\Var Q}\Delta H/\hbar$。
+因 $Q^2=Q$，$\Var Q=P(1-P)$，即得所求式。
+\item 定义 $\vartheta(t)=\arccos\sqrt{P(t)}$，在 $0<P<1$ 时
+$|\dot\vartheta|=|\dot P|/[2\sqrt{P(1-P)}]\le\Delta H/\hbar$。
+从 $P(0)=1$ 积分到 $P(t_\perp)=0$，得到
+\[
+ t_\perp\ge\frac{\pi\hbar}{2\Delta H}
+ =\sqrt{\frac{3}{2}}\frac{\pi\hbar}{2\Delta}.
+\]
+本题 $2/3>\sqrt{3/2}/2$，故不饱和。Cauchy--Schwarz 与累计路径长度可取严格不等号，能量方差不足以确定生存振幅。
+\end{enumerate}
+\end{solution}
+\end{question}

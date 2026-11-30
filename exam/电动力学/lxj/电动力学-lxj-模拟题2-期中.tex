@@ -1,0 +1,239 @@
+\heading{电动力学-lxj-模拟题2-期中}
+
+\begin{question}
+
+真空中的光滑电荷、电流密度 $(\rho,\mathbf{J})$ 具有局域支撑，所产生的电磁场满足麦克斯韦方程。引入足够光滑的势
+$\mathbf{B}=\nabla\times\mathbf{A}$，$\mathbf{E}=-\nabla\Phi-\partial_t\mathbf{A}$。
+\begin{enumerate}
+\item 从麦克斯韦方程证明连续性方程。
+\item 写出势的耦合方程，说明在洛伦茨规范下如何退耦。
+\item 求为达到洛伦茨规范时规范函数所需满足的方程。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\nabla\times\mathbf{B}=\mu_0\mathbf{J}+c^{-2}\partial_t\mathbf{E}$ 取散度，并用 $\nabla\cdot\mathbf{E}=\rho/\epsilon_0$，
+\[
+ 0=\mu_0\nabla\cdot\mathbf{J}+\frac{1}{\epsilon_0c^2}\partial_t\rho
+ =\mu_0(\nabla\cdot\mathbf{J}+\partial_t\rho).
+\]
+因此
+\[
+ \boxed{\partial_t\rho+\nabla\cdot\mathbf{J}=0}.
+\]
+
+\item 把势代入高斯定律及 Ampere--麦克斯韦方程，使用
+$\nabla\times\nabla\times\mathbf{A}=\nabla(\nabla\cdot\mathbf{A})-\nabla^2\mathbf{A}$，得到
+\[
+ \nabla^2\Phi+\partial_t(\nabla\cdot\mathbf{A})=-\frac{\rho}{\epsilon_0},
+\]
+\[
+ (\nabla^2-c^{-2}\partial_t^2)\mathbf{A}
+ -\nabla(\nabla\cdot\mathbf{A}+c^{-2}\partial_t\Phi)=-\mu_0\mathbf{J}.
+\]
+记 $C=\nabla\cdot\mathbf{A}+c^{-2}\partial_t\Phi$，取洛伦茨规范 $C=0$ 后，
+\[
+ \boxed{(\nabla^2-c^{-2}\partial_t^2)\Phi=-\frac{\rho}{\epsilon_0},\qquad
+ (\nabla^2-c^{-2}\partial_t^2)\mathbf{A}=-\mu_0\mathbf{J}}.
+\]
+
+\item 在 $\mathbf{A}'=\mathbf{A}+\nabla\chi$、$\Phi'=\Phi-\partial_t\chi$ 下，电磁场不变，而
+\[
+ C'=C+(\nabla^2-c^{-2}\partial_t^2)\chi.
+\]
+因此所需方程为
+\[
+ \boxed{(\nabla^2-c^{-2}\partial_t^2)\chi=-C}.
+\]
+还可叠加任意满足齐次波动方程的 $\chi_0$；只有进一步指定相容的初边值条件才能选定这一剩余规范。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\rho$ 为电荷密度，
+真空区域中的电磁场满足麦克斯韦方程，外加电流 $\mathbf{J}$ 与电荷密度满足连续性方程，不预设单色场；涉及的场足够光滑。所考察的体积及理想导体腔壁均固定不动。
+\begin{enumerate}
+\item 由微分麦克斯韦方程证明坡印廷定理，明确能量密度、能流及源项符号。
+\item 对固定体积 $V$ 积分，并解释理想导体封闭腔内能量如何变化。
+\item 考虑横向无限的平行理想导体板 $x=0,a$，其间填充均匀欧姆介质，
+$\varepsilon>0,\mu>0,\sigma\ge0$ 分别为绝对介电常数、磁导率和电导率。
+令 $\mathbf{E}=\mathcal{E}(t)\sin(\pi x/a)\hat{\mathbf{y}}$、
+$\mathbf{B}=\mathcal{B}(t)\cos(\pi x/a)\hat{\mathbf{z}}$，
+$\mathcal{B}(0)=B_*,\mathcal{E}(0)=0$。求振幅方程及欠阻尼、临界阻尼、过阻尼三支解，并说明能量变化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用恒等式及两条旋度方程，
+\[
+ \nabla\cdot(\mathbf{E}\times\mathbf{B})
+ =\mathbf{B}\cdot(\nabla\times\mathbf{E})-\mathbf{E}\cdot(\nabla\times\mathbf{B})
+ =-\mathbf{B}\cdot\partial_t\mathbf{B}-\mu_0\mathbf{J}\cdot\mathbf{E}
+ -c^{-2}\mathbf{E}\cdot\partial_t\mathbf{E}.
+\]
+两边除以 $\mu_0$，将二次型写成时间导数，得到
+\[
+ \boxed{\partial_tu+\nabla\cdot\mathbf{S}=-\mathbf{J}\cdot\mathbf{E}},\qquad
+ \boxed{u=\frac{1}{2}\left(\epsilon_0E^2+\frac{B^2}{\mu_0}\right),\quad
+ \mathbf{S}=\frac{\mathbf{E}\times\mathbf{B}}{\mu_0}}.
+\]
+$\mathbf{J}\cdot\mathbf{E}$ 是场对电荷做功的功率密度；它为正时，从场中取走能量，因此场能方程右端带负号。
+
+\item 对固定体积积分，外法向取 $\mathbf{n}$，得到
+\[
+ \boxed{\frac{\dd U_V}{\dd t}
+ =-\oint_{\partial V}\mathbf{S}\cdot\mathbf{n}\,\dd a
+ -\int_V\mathbf{J}\cdot\mathbf{E}\,\dd V},\qquad U_V=\int_Vu\,\dd V.
+\]
+静止理想导体腔壁满足 $\mathbf{n}\times\mathbf{E}=0$，因而
+$\mathbf{S}\cdot\mathbf{n}=\mathbf{B}\cdot(\mathbf{n}\times\mathbf{E})/\mu_0=0$。封闭腔中
+\[
+ \boxed{\frac{\dd U_V}{\dd t}=-\int_V\mathbf{J}\cdot\mathbf{E}\,\dd V}.
+\]
+腔内若也无电流，场能守恒；若有外加电流，场能由其与场的交换决定，可以增加也可以减少。理想导体壁上的表面电流与零切向电场不产生耗散。
+\item 记 $k=\pi/a$、$\omega_0=k/\sqrt{\varepsilon\mu}$、
+$\Gamma=\sigma/(2\varepsilon)$。旋度方程逐分量给
+\[
+ \dot{\mathcal{B}}=-k\mathcal{E},\qquad
+ \varepsilon\dot{\mathcal{E}}=\frac{k}{\mu}\mathcal{B}-\sigma\mathcal{E},
+ \qquad \ddot{\mathcal{B}}+2\Gamma\dot{\mathcal{B}}+\omega_0^2\mathcal{B}=0.
+\]
+点号表示对时间求导，初值为 $\mathcal{B}(0)=B_*$、$\dot{\mathcal{B}}(0)=0$。
+若 $\Gamma<\omega_0$，记 $\omega_d=\sqrt{\omega_0^2-\Gamma^2}$，
+\[
+ \mathcal{B}=B_*\ee^{-\Gamma t}
+ \left(\cos\omega_dt+\frac{\Gamma}{\omega_d}\sin\omega_dt\right).
+\]
+若 $\Gamma=\omega_0$，重根解为 $\mathcal{B}=B_*(1+\Gamma t)\ee^{-\Gamma t}$。
+若 $\Gamma>\omega_0$，记 $\lambda=\sqrt{\Gamma^2-\omega_0^2}$，
+\[
+ \mathcal{B}=B_*\ee^{-\Gamma t}
+ \left(\cosh\lambda t+\frac{\Gamma}{\lambda}\sinh\lambda t\right).
+\]
+由 $\mathcal{E}=-\dot{\mathcal{B}}/k$，三支电场分别为
+\[
+ \mathcal{E}=\frac{B_*\omega_0^2}{k}\ee^{-\Gamma t}
+ \begin{cases}
+ \sin(\omega_dt)/\omega_d,&\Gamma<\omega_0,\\
+ t,&\Gamma=\omega_0,\\
+ \sinh(\lambda t)/\lambda,&\Gamma>\omega_0.
+ \end{cases}
+\]
+单位板面积能量为 $U=a(\varepsilon\mathcal{E}^2+\mathcal{B}^2/\mu)/4$；
+代入一阶方程后交叉项相消，$\dd U/\dd t=-a\sigma\mathcal{E}^2/2$。
+因此 $\sigma=0$ 时能量守恒，$\sigma>0$ 时这一非零波数模耗散趋零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$r=|\mathbf{r}|$，$\hat{\mathbf{r}}$ 是径向单位矢量；$\mathbf{D}=\epsilon_0\mathbf{E}+\mathbf{P}$。
+半径 $a>0$、球心在原点的绝缘球内给定静态极化分布 $\mathbf{P}=P_0(r/a)\hat{\mathbf{r}}$，$P_0$ 为常数，单位为 $\mathrm{C\,m^{-2}}$；球外为真空，$\mathbf{P}=0$。
+全空间没有自由电荷，无外加电场，电场在无穷远趋于零。
+\begin{enumerate}
+\item 计算束缚体电荷、表面电荷及其总和。
+\item 通过高斯定律得到内外 $\mathbf{E}$ 与 $\mathbf{D}$，并讨论原点行为。
+\item 计算全空间电场能 $\frac{\epsilon_0}{2}\int E^2\dd V$。
+这里极化由外部装置维持，不把极化介质的内部能计入所求量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 球内 $\mathbf{P}=(P_0/a)\mathbf{r}$，故束缚体电荷和表面电荷为
+\[
+ \rho_b=-\nabla\cdot\mathbf{P}=-\frac{3P_0}{a}\quad(r<a),\qquad
+ \sigma_b=\mathbf{P}(a^-)\cdot\hat{\mathbf{r}}=P_0.
+\]
+各自积分得到
+\[
+ Q_v=-\frac{3P_0}{a}\frac{4\pi a^3}{3}=-4\pi a^2P_0,\qquad
+ Q_s=4\pi a^2P_0,\qquad \boxed{Q_b=Q_v+Q_s=0}.
+\]
+\item 没有自由电荷且分布球对称，由高斯定律
+$4\pi r^2D_r=Q_{f,\mathrm{enc}}=0$，球内外均有 $\mathbf{D}=0$。于是
+\[
+ \boxed{\mathbf{E}=\begin{cases}
+ -\dfrac{P_0}{\epsilon_0a}\mathbf{r},&r<a,\\[2pt]
+ 0,&r>a.
+ \end{cases}}
+\]
+球面上法向电场跃变为 $P_0/\epsilon_0=\sigma_b/\epsilon_0$。
+原点处 $\mathbf{P}$、$\mathbf{E}$ 都是光滑的线性矢量场，连续趋于零；径向基矢在那里无定义不构成物理奇点，也没有额外点电荷。
+\item 球外场为零，球内 $E^2=P_0^2r^2/(\epsilon_0^2a^2)$，所以
+\[
+ U_E=\frac{\epsilon_0}{2}4\pi
+ \int_0^a\frac{P_0^2r^4}{\epsilon_0^2a^2}\dd r
+ =\frac{2\pi P_0^2a^3}{5\epsilon_0}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{r}$ 为观察位置，$\mathbf{k}$ 为波矢，$\mathbf{E}_0,\mathbf{B}_0$ 为场的复振幅。
+无源真空中取复平面波 $\mathbf{E}=\mathbf{E}_0\ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega t)}$、
+$\mathbf{B}=\mathbf{B}_0\ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega t)}$，$\omega>0$、$\mathbf{k}$ 为实向量，$\mathbf{E}_0\ne0$；物理场为复表达式的实部。
+\begin{enumerate}
+\item 从四组麦克斯韦方程求出色散关系、极化关系。
+\item 求周期平均能量流与能量密度之比，并证明 $\mathbf{E},\mathbf{B},\mathbf{k}$ 构成右手方向。
+\item 一束强度为 $I$（单位 $\mathrm{W/m^2}$）的该平面波被静止的完全吸收平面接收。
+波的传播方向与指向吸收体内的单位法向 $\mathbf{n}_s$ 成角 $0\le\theta<\pi/2$。
+求单位实际表面积所受力的法向、切向分量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+将 $\nabla\to\ii\mathbf{k}$、$\partial_t\to-\ii\omega$ 代入四组方程，得到
+\[
+ \mathbf{k}\cdot\mathbf{E}_0=\mathbf{k}\cdot\mathbf{B}_0=0,\qquad
+ \mathbf{k}\times\mathbf{E}_0=\omega\mathbf{B}_0,\qquad
+ \mathbf{k}\times\mathbf{B}_0=-\frac{\omega}{c^2}\mathbf{E}_0.
+\]
+故两场均为横向。对第一条旋度关系再取 $\mathbf{k}\times$，利用横向条件得
+$-k^2\mathbf{E}_0=-\omega^2\mathbf{E}_0/c^2$。由于 $\mathbf{E}_0\ne0$、$\omega>0$，
+\[
+ \boxed{\omega=ck,\qquad \mathbf{B}_0=\frac{1}{c}\hat{\mathbf{k}}\times\mathbf{E}_0}.
+\]
+
+\item
+复场取实部后求周期平均，二次型的时间平均等于 $\tfrac{1}{2}\Re$（复振幅乘积），
+能量密度为
+\[
+\langle u\rangle=\frac{1}{4}\left(\epsilon_0|E_0|^2+\frac{|B_0|^2}{\mu_0}\right),
+\]
+代入 $|B_0|=|E_0|/c$ 与 $c^2\mu_0=1/\epsilon_0$，两项相等，故
+$\langle u\rangle=\tfrac{1}{2}\epsilon_0|E_0|^2$。
+
+能流取
+\[
+\langle\mathbf{S}\rangle
+=\frac{1}{2\mu_0}\Re\left(\mathbf{E}_0\times\mathbf{B}_0^*\right)
+=\frac{1}{2\mu_0c}\Re\left[\mathbf{E}_0\times
+\left(\hat{\mathbf{k}}\times\mathbf{E}_0^*\right)\right]
+=\frac{|E_0|^2}{2\mu_0c}\hat{\mathbf{k}},
+\]
+其中用了 $\mathbf{E}_0\times(\hat{\mathbf{k}}\times\mathbf{E}_0^*)
+=\hat{\mathbf{k}}|E_0|^2-\mathbf{E}_0^*(\hat{\mathbf{k}}\cdot\mathbf{E}_0)=\hat{\mathbf{k}}|E_0|^2$。
+因 $1/(2\mu_0c)=c\epsilon_0/2$，故
+\[
+\boxed{\frac{\langle\mathbf{S}\rangle}{\langle u\rangle}=c\,\hat{\mathbf{k}}},
+\]
+
+右手方向应对实际的实场判断。由于 $\hat{\mathbf{k}}$ 为实向量，取实部仍有
+$\mathbf{B}=c^{-1}\hat{\mathbf{k}}\times\mathbf{E}$，从而
+\[
+ \mathbf{E}\times\mathbf{B}=\frac{E^2}{c}\hat{\mathbf{k}}.
+\]
+在场非零的时空点，$\mathbf{E},\mathbf{B},\hat{\mathbf{k}}$ 构成右手方向；场节点处方向无定义。
+\item 实际面积 $\dd A$ 在垂直波束的平面上投影为 $\cos\theta\,\dd A$，
+单位时间吸收能量为 $I\cos\theta\,\dd A$。
+由波的动量与能量比为 $1/c$，力密度为
+$\mathbf{f}_A=(I\cos\theta/c)\hat{\mathbf{k}}$，
+其中 $\hat{\mathbf{k}}=\mathbf{k}/|\mathbf{k}|$。
+以 $\mathbf{t}_s$ 表示入射面内沿波束切向投影的单位矢量，则
+\[
+ f_n=\frac{I}{c}\cos^2\theta,\qquad
+ \mathbf{f}_t=\frac{I}{c}\sin\theta\cos\theta\,\mathbf{t}_s .
+\]
+正入射时切向力为零，无需选定 $\mathbf{t}_s$。
+\end{enumerate}
+\end{solution}
+\end{question}

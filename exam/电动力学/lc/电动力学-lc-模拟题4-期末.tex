@@ -1,0 +1,218 @@
+\heading{电动力学-lc-模拟题4-期末}
+
+\begin{question}
+两种均匀、线性、非磁、无耗且各向同性介质于 $z=0$ 分界，介质1占 $z<0$、介质2占 $z>0$；界面无自由面电荷和面电流，折射率 $0<n_1<n_2$，
+单色平面波从介质 1 以 $0\le\theta_i<\pi/2$ 入射。
+电场位于入射面 $xz$ 内（$p$ 或 TM 极化），令电场复振幅按各自传播方向和极化单位矢量定义。$E_i,E_r,E_t$ 分别为入射、反射、透射电场振幅，$r_p=E_r/E_i$、$t_p=E_t/E_i$。
+\begin{enumerate}
+\item 从界面切向 $E$ 与 $H$ 连续独立推导 TM 振幅反射系数 $r_p$、透射系数 $t_p$；写明折射角条件。
+\item 求使反射严格为零的布儒斯特角，证明此时反射方向与透射方向正交。
+\item 计算能流反射率和透射率并证明 $R+T=1$，解释为什么不能直接取 $T=|t_p|^2$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 明确选取传播和极化单位矢量
+\begin{align*}
+\hat{\mathbf{k}}_i&=(\sin\theta_i,0,\cos\theta_i),&\hat{\mathbf{e}}_i&=(\cos\theta_i,0,-\sin\theta_i),\\
+\hat{\mathbf{k}}_r&=(\sin\theta_i,0,-\cos\theta_i),&\hat{\mathbf{e}}_r&=(\cos\theta_i,0,\sin\theta_i),\\
+\hat{\mathbf{k}}_t&=(\sin\theta_t,0,\cos\theta_t),&\hat{\mathbf{e}}_t&=(\cos\theta_t,0,-\sin\theta_t).
+\end{align*}
+这样三个电场的切向正方向均为 $+x$。界面相位匹配要求
+\[
+\boxed{n_1\sin\theta_i=n_2\sin\theta_t},\qquad0\le\theta_t<\pi/2.
+\]
+由 $\mathbf{H}=n\hat{\mathbf{k}}\times\mathbf{E}/(\mu_0c)$，入射、反射、透射的磁场分别沿 $+y,-y,+y$。
+切向场连续因而给出
+\[
+(E_i+E_r)\cos\theta_i=E_t\cos\theta_t,
+\qquad n_1(E_i-E_r)=n_2E_t.
+\]
+联立解得
+\[
+\boxed{r_p=\frac{n_1\cos\theta_t-n_2\cos\theta_i}{n_1\cos\theta_t+n_2\cos\theta_i}},\qquad
+\boxed{t_p=\frac{2n_1\cos\theta_i}{n_1\cos\theta_t+n_2\cos\theta_i}}.
+\]
+\item 零反射要求 $n_1\cos\theta_t=n_2\cos\theta_i$。
+令 $s=\sin^2\theta_B$，斯涅尔定律给出 $\sin^2\theta_t=(n_1^2/n_2^2)s$。将零反射条件平方，
+\[
+n_1^2\left(1-\frac{n_1^2}{n_2^2}s\right)=n_2^2(1-s),
+\qquad
+(n_2^2-n_1^2)\frac{n_2^2+n_1^2}{n_2^2}s=n_2^2-n_1^2.
+\]
+由于 $n_1\ne n_2$，得到 $s=n_2^2/(n_1^2+n_2^2)$，即
+\[
+\boxed{\tan\theta_B=n_2/n_1},\qquad\theta_B+\theta_t=\pi/2.
+\]
+此时 $\hat{\mathbf{k}}_r\cdot\hat{\mathbf{k}}_t
+=\sin\theta_B\sin\theta_t-\cos\theta_B\cos\theta_t
+=-\cos(\theta_B+\theta_t)=0$，故两传播方向正交。
+\item 平面波法向平均能流大小为 $n\epsilon_0c|E|^2\cos\theta/2$，所以
+\[
+\boxed{R=|r_p|^2,\qquad
+T=\frac{n_2\cos\theta_t}{n_1\cos\theta_i}|t_p|^2}.
+\]
+令 $A=n_1\cos\theta_t$、$B=n_2\cos\theta_i$，则
+\[
+R+T=\frac{(A-B)^2+4AB}{(A+B)^2}=\boxed1.
+\]
+$|t_p|^2$ 只是电场平方振幅之比；阻抗和传播方向改变了同一振幅对应的法向能流，
+必须保留 $n_2\cos\theta_t/(n_1\cos\theta_i)$ 因子。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两无限理想导体板平行于 $xy$ 面、分别在 $z=0,d$（$d>0$），相向的两个表面带固定均匀自由面电荷 $+\sigma$、$-\sigma$（$\sigma>0$）。
+间隙为真空，导体内部及板外无场，忽略边缘效应。
+\begin{enumerate}
+\item 求间隙电磁场和单位面积场能 $U/A$。
+\item 在固定面电荷下，由场能随间距的变化求两板受力和压强。
+\item 用麦克斯韦应力张量独立计算；说明直接使用洛伦兹力时如何排除自场。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 $A>0$ 为一块有限计量面积。叠加两张面电荷片的场，板间
+\[
+\boxed{\mathbf{E}=\frac{\sigma}{\epsilon_0}\hat{\mathbf{z}},\qquad\mathbf{B}=0},
+\]
+板外电场为零。单位面积场能为
+\[
+\boxed{\frac{U}{A}=\frac{\epsilon_0E^2d}{2}=\frac{\sigma^2d}{2\epsilon_0}}.
+\]
+\item 保持题给面电荷不变，间距 $d$ 的广义力为
+\[
+\boxed{\frac{F_d}{A}=-\left.\frac{\partial(U/A)}{\partial d}\right|_\sigma
+=-\frac{\sigma^2}{2\epsilon_0}}.
+\]
+所以两板相吸，压强大小为 $\sigma^2/(2\epsilon_0)$。
+
+\item 以 $T_{ij}$ 表示麦克斯韦应力张量，$i,j=x,y,z$、$\delta_{ij}$ 为克罗内克符号，独立计算，
+\[
+T_{ij}=\epsilon_0(E_iE_j-\tfrac{1}{2}\delta_{ij}E^2),\qquad
+T_{zz}=\frac{\epsilon_0E^2}{2}=\frac{\sigma^2}{2\epsilon_0}.
+\]
+包围上板的扁盒下底位于间隙内，外法线为 $-\hat{\mathbf{z}}$，上底外场为零，故
+$F_z/A=-T_{zz}$，与能量法相同；下板则受 $+z$ 方向的同等大小力。
+也可用另一板单独产生的场 $\sigma/(2\epsilon_0)$ 乘本板电荷求力，
+不能把含自场的板间总场直接乘 $\sigma$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空中一个局域电荷系统的电偶极矩为
+\[
+\mathbf{p}(t)=p_0\ee^{-t^2/(2\tau^2)}\,\hat{\mathbf{x}},\qquad p_0>0,\ \tau>0.
+\]
+假设源尺寸 $\ell\ll c\tau$，采用非相对论电偶极辐射近似，忽略辐射反作用。
+在辐射区观测，观测位置为 $\mathbf{r}=r\mathbf{n}$、$|\mathbf{n}|=1$，推迟时刻为 $t_{\mathrm{ret}}=t-r/c$，以 $\mathbf{n}$ 与 $\hat{\mathbf{x}}$ 的夹角为 $\theta$。
+\begin{enumerate}
+\item 从 $\dd{P}/\dd{\Omega}=|\mathbf{n}\times\ddot{\mathbf{p}}(t_{\mathrm{ret}})|^2
+/(16\pi^2\epsilon_0c^3)$ 求单位立体角的时间积分辐射能 $\dd{W}/\dd{\Omega}$。
+\item 求脉冲全过程辐射总能量 $W$ 及其对 $\tau$ 的标度，检查量纲。
+\item 用傅里叶约定 $\widehat{\mathbf{p}}(\nu)=\int_{-\infty}^{\infty}
+\mathbf{p}(t)\ee^{\ii\nu t}\,\dd{t}$ 和帕塞瓦尔恒等式独立验证 $W$，
+说明不能把脉冲直接当作单一频率振子。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 推迟时间只是观测时间的常数平移，不改变全时段积分。
+对高斯偶极矩求二阶导数，
+\[
+\ddot p(t)=\frac{p_0}{\tau^2}
+\left(\frac{t^2}{\tau^2}-1\right)\ee^{-t^2/(2\tau^2)}.
+\]
+令 $u=t/\tau$，则
+\[
+\int_{-\infty}^\infty\ddot p^2\dd t
+=\frac{p_0^2}{\tau^3}\int_{-\infty}^\infty
+(u^4-2u^2+1)\ee^{-u^2}\dd u
+=\frac{3\sqrt\pi p_0^2}{4\tau^3},
+\]
+这里 $j$ 为非负整数，令 $I_j=\int_{-\infty}^{\infty}u^{2j}\ee^{-u^2}\dd u$。由高斯积分 $I_0=\sqrt\pi$，分部积分给出
+\[
+I_j=-\frac{1}{2}\int u^{2j-1}\dd(\ee^{-u^2})
+=\frac{2j-1}{2}I_{j-1},
+\]
+端点项因高斯衰减为零，故 $I_1=\sqrt\pi/2$、$I_2=3\sqrt\pi/4$。
+因此
+\[
+\boxed{\frac{\dd W}{\dd\Omega}
+=\frac{3p_0^2}{64\pi^{3/2}\epsilon_0c^3\tau^3}\sin^2\theta}.
+\]
+\item 对角度积分，$\int\sin^2\theta\dd\Omega=8\pi/3$，故
+\[
+\boxed{W=\frac{p_0^2}{8\sqrt\pi\epsilon_0c^3\tau^3}}.
+\]
+固定 $p_0$ 时 $W\propto\tau^{-3}$：两次时间导数贡献 $\tau^{-4}$ 的功率标度，
+全时积分再贡献一个 $\tau$。量纲为
+$[p_0^2/(\epsilon_0c^3\tau^3)]=\mathrm{N\,m}=\mathrm{J}$。
+缩短 $\tau$ 时仍须保持题设 $\ell\ll c\tau$，不能把公式外推到任意瞬时变化。
+\item 对高斯函数作傅里叶变换，
+\[
+\widehat{\mathbf{p}}(\nu)=p_0\int_{-\infty}^{\infty}
+\ee^{-t^2/(2\tau^2)+\ii\nu t}\dd t\,\hat{\mathbf{x}}
+=p_0\tau\sqrt{2\pi}\ee^{-\nu^2\tau^2/2}\hat{\mathbf{x}}.
+\]
+由分部积分，$\widehat{\ddot p}=-\nu^2\widehat p$；再用题设傅里叶约定的帕塞瓦尔恒等式，
+\[
+\int\ddot p^2\dd t=\frac{1}{2\pi}\int\nu^4|\widehat p|^2\dd\nu
+=p_0^2\tau^2\int\nu^4\ee^{-\nu^2\tau^2}\dd\nu
+=\frac{3\sqrt\pi p_0^2}{4\tau^3}.
+\]
+乘总偶极辐射系数 $1/(6\pi\epsilon_0c^3)$ 后再次得到第 (b) 问的 $W$。
+该脉冲包含宽度约 $1/\tau$ 的连续频谱，各频率还带 $\nu^4$ 权重；
+用单个代表频率代入单色平均功率只能估算量级，不能确定全脉冲能量的准确系数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空无源区域中，标势为 $\Phi$、矢势为 $\mathbf{A}$，光速为 $c$，取四势 $A^\mu=(\Phi/c,\mathbf{A})$、时空坐标 $x^\mu=(ct,\mathbf{r})$。指标 $\mu,\nu=0,1,2,3$，重复上下指标求和，$\partial_\mu=\partial/\partial x^\mu$；$\mathbf{r}$ 为三维位置。
+令平面波 $A^\mu=\Re(a^\mu \ee^{-\ii k_\nu x^\nu})$、
+$k^\mu=(\omega/c,\mathbf{k})$，其中 $a^\mu$ 为四个常数复振幅，$\mathbf{k}$ 为波矢，且 $\omega=c|\mathbf{k}|>0$。
+\begin{enumerate}
+\item 从无源麦克斯韦方程和势的定义，推导洛伦茨规范下势的波动方程。
+\item 写出该规范对 $a^\mu$ 的条件，说明它对纵向空间分量的限制。
+\item 构造保留洛伦茨规范的变换，解释四势为何只有两种物理极化。
+\item 写出物理电磁场，证明其横向性及规范不变性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 势定义为 $\mathbf{E}=-\nabla\Phi-\partial_t\mathbf{A}$、$\mathbf{B}=\nabla\times\mathbf{A}$。将其代入 $\nabla\cdot\mathbf{E}=0$ 与 $\nabla\times\mathbf{B}=c^{-2}\partial_t\mathbf{E}$，得
+\begin{align*}
+ \nabla^2\Phi+\partial_t\nabla\cdot\mathbf{A}&=0,\\
+ \nabla^2\mathbf{A}-c^{-2}\partial_t^2\mathbf{A}
+ &=\nabla(\nabla\cdot\mathbf{A}+c^{-2}\partial_t\Phi).
+\end{align*}
+定义波动算符 $\square=c^{-2}\partial_t^2-\nabla^2$；洛伦茨条件
+$\partial_\mu A^\mu=\nabla\cdot\mathbf{A}+c^{-2}\partial_t\Phi=0$
+使两式化为 $\square\Phi=0$、$\square\mathbf{A}=0$。非零平面波因而满足 $k_\mu k^\mu=0$。
+\item 因 $\partial_\mu\ee^{-\ii k_\nu x^\nu}=-\ii k_\mu\ee^{-\ii k_\nu x^\nu}$，洛伦茨规范为
+\[
+\boxed{k_\mu a^\mu=0},\qquad
+\boxed{\frac{\omega}{c} a^0-\mathbf{k}\cdot\mathbf{a}=0}.
+\]
+这只是时间分量与空间纵向分量之间的关系，尚不意味着 $\mathbf{k}\cdot\mathbf{a}=0$。
+\item 洛伦茨规范下仍可作 $A^\mu\mapsto A^\mu-\partial^\mu\chi$，其中规范函数 $\chi$ 的单位为 $\mathrm{V\,s}$，且 $\square\chi=0$；因为 $\partial_\mu A^\mu$ 在变换后只增加 $-\square\chi$。
+取 $\chi=\Re(\chi_0\ee^{-\ii k_\nu x^\nu})$，由于 $k_\mu k^\mu=0$，
+\[
+a^\mu\mapsto a'^\mu=a^\mu+\ii k^\mu\chi_0
+\]
+保持 $k_\mu a'^\mu=0$。选取 $\chi_0=\ii ca^0/\omega$，便有 $a'^0=0$，
+继而 $\mathbf{k}\cdot\mathbf{a}'=0$。
+四个复振幅分量在一个复洛伦茨条件和一个复规范自由度下只剩两个独立复振幅，
+对应两种横向物理极化及其各自振幅、相位。
+
+\item 在这一规范中，电磁场复振幅为
+\[
+\mathbf{E}_0=\ii\omega\mathbf{a}',\qquad
+\mathbf{B}_0=\ii\mathbf{k}\times\mathbf{a}'
+=\frac{1}{\omega}\mathbf{k}\times\mathbf{E}_0.
+\]
+所以 $\mathbf{k}\cdot\mathbf{E}_0=\mathbf{k}\cdot\mathbf{B}_0=0$；
+实的瞬时电、磁场也满足 $\mathbf{B}=\hat{\mathbf{k}}\times\mathbf{E}/c$。
+在三维分量上，规范变换为 $\Phi'=\Phi-\partial_t\chi$、$\mathbf{A}'=\mathbf{A}+\nabla\chi$。由混合偏导可交换，$-\nabla\Phi'-\partial_t\mathbf{A}'=-\nabla\Phi-\partial_t\mathbf{A}$；又 $\nabla\times\nabla\chi=0$，磁场也保持不变。因此消去纵向和时间势分量不会丢失物理极化。
+\end{enumerate}
+\end{solution}
+\end{question}

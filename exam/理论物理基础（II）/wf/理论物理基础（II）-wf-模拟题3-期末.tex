@@ -1,20 +1,20 @@
-﻿\heading{理论物理基础（II）-wf-模拟题3-期末}
+\heading{理论物理基础（II）-wf-模拟题3-期末}
 
 \begin{question}
-考虑半径为 $R$ 的圆环上的带电非相对论粒子，电荷为 $q$，角坐标记为 $\phi\in[0,2\pi)$。圆环中心穿过磁通量 $\Phi$，取规范势使得哈密顿量写为
+考虑半径为 $R>0$ 的圆环上的带电非相对论粒子，质量为 $m>0$、电荷为 $q\ne0$，角坐标记为 $\phi\in[0,2\pi)$。磁通量 $\Phi$ 局限在圆环所围的孔内，不与粒子轨道相交，取规范势使得哈密顿量写为
 \[
-\hat H=\frac{1}{2mR^2}\left(-i\hbar\frac{d}{d\phi}-\frac{q\Phi}{2\pi}\right)^2.
+\hat H=\frac{1}{2mR^2}\left(-\ii\hbar\frac{\dd}{\dd\phi}-\frac{q\Phi}{2\pi}\right)^2.
 \]
-设波函数满足周期性边界条件 $\psi(\phi+2\pi)=\psi(\phi)$，并记磁通量量子
+采用角测度 $\dd\phi$ 归一化，设波函数满足周期性边界条件 $\psi(\phi+2\pi)=\psi(\phi)$、$\psi'(\phi+2\pi)=\psi'(\phi)$，并记磁通量量子
 \[
 \Phi_0\equiv \frac{h}{q}.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求全部归一化本征态与本征值；
   \item 讨论基态所对应的量子数如何随约化磁通 $\varphi\equiv \Phi/\Phi_0$ 变化；
   \item 求能级简并出现的条件；
-  \item 定义定态 $|n\rangle$ 中的环流为
+  \item 定义定态 $\ket{n}$ 中的环流为
   \[
   I_n\equiv -\frac{\partial E_n}{\partial \Phi},
   \]
@@ -22,124 +22,93 @@
 \end{enumerate}
 
 \begin{solution}
-设 $\varphi=\Phi/\Phi_0$。因为
+\begin{enumerate}
+\item 周期边界条件要求整数角波数。$q\Phi/(2\pi)=\hbar\varphi$，故
 \[
-\frac{q\Phi}{2\pi}=\hbar\frac{\Phi}{\Phi_0}=\hbar\varphi,
+\boxed{\psi_n(\phi)=\frac{\ee^{\ii n\phi}}{\sqrt{2\pi}},\qquad
+E_n=\frac{\hbar^2}{2mR^2}(n-\varphi)^2,\quad n\in\mathbb{Z}.}
 \]
-所以哈密顿量可写为
+\item 基态使 $|n-\varphi|$ 最小：当 $k-1/2<\varphi<k+1/2$ 时为 $n=k$；
+当 $\varphi=k+1/2$ 时，$n=k,k+1$ 两个基态简并。
+\item 对 $n\ne n'$，$E_n=E_{n'}$ 等价于 $n+n'=2\varphi$。
+因此存在简并能级的条件为
 \[
-\hat H=\frac{\hbar^2}{2mR^2}\left(-\ii\frac{d}{d\phi}-\varphi\right)^2.
+\boxed{2\varphi\in\mathbb{Z}.}
 \]
-周期性边界条件要求本征函数仍为圆环上的平面波
+整数磁通时，$n=\varphi$ 的基态不简并，其余成对；半奇整数磁通时全部能级成对，
+包括基态。一般磁通没有简并。
+\item 固定 $n$，用 $\partial_\Phi\varphi=q/h$ 求导，得
 \[
-\psi_n(\phi)=\frac{1}{\sqrt{2\pi}}\ee^{\ii n\phi},\qquad n\in\mathbb Z.
+\boxed{I_n=-\frac{\partial E_n}{\partial\Phi}
+=\frac{q\hbar}{2\pi mR^2}(n-\varphi).}
 \]
-作用哈密顿量即得
-\ansmath{\psi_n(\phi)=\frac{1}{\sqrt{2\pi}}\ee^{\ii n\phi},\qquad E_n=\frac{\hbar^2}{2mR^2}(n-\varphi)^2,\qquad n\in\mathbb Z.}
-
-基态对应使 $(n-\varphi)^2$ 最小的整数 $n$，也就是最接近 $\varphi$ 的整数。故当
-\[
-\varphi\in\left(k-\frac12,k+\frac12\right)
-\]
-时，基态量子数为 $n=k$；当 $\varphi$ 穿过半整数时，基态量子数发生跳变。
-
-若两能级 $E_n$ 与 $E_{n'}$ 简并，则
-\[
-(n-\varphi)^2=(n'-\varphi)^2.
-\]
-对 $n\neq n'$，这要求
-\[
-\varphi=\frac{n+n'}{2}.
-\]
-由于 $n,n'$ 为整数，简并恰好发生在
-\ansmath{\varphi\in \mathbb Z+\frac12.}
-此时相邻的两个整数 $n$ 给出同样的最低能量。
-
-最后，环流为
-\[
-I_n=-\frac{\partial E_n}{\partial \Phi}
-=-\frac{\partial E_n}{\partial \varphi}\frac{\partial \varphi}{\partial \Phi}
-=\frac{\hbar^2}{mR^2}(n-\varphi)\frac{1}{\Phi_0}.
-\]
-利用 $\Phi_0=h/q=2\pi\hbar/q$，可写成
-\ansmath{I_n=\frac{q\hbar}{2\pi mR^2}(n-\varphi).}
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{18\baselineskip}\fi
 \begin{question}
 考虑一个自旋为 $1/2$ 的粒子，哈密顿量为
 \[
 \hat H=A\sigma_x+B\sigma_z,
 \]
-其中 $A,B$ 为实常量，$\sigma_x,\sigma_z$ 为 Pauli 矩阵。取 $\sigma_z$ 的本征态 $\{|+\rangle_z,|-\rangle_z\}$ 为基，设初态为 $|\psi(0)\rangle=|+\rangle_z$。
+其中 $A,B$ 为具有能量量纲的实常量，$\sigma_x,\sigma_z$ 为泡利矩阵。取 $\sigma_z$ 的有序本征基 $\ket{+}_z=(1,0)^{\mathsf T}$、$\ket{-}_z=(0,1)^{\mathsf T}$，初态为 $\ket{\psi(0)}=\ket{+}_z$。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求 $\hat H$ 的本征值与一组归一化本征态；
-  \item 求任意时刻的态 $|\psi(t)\rangle$；
-  \item 求在时刻 $t$ 测量 $\sigma_z$ 与测量 $\sigma_x$ 取值为 $\pm1$ 的概率；
-  \item 讨论是否存在 $t>0$ 使系统恰好翻转到 $|-\rangle_z$。若存在，给出全部这样的时刻；若不存在，说明理由。
+  \item 求任意时刻的态 $\ket{\psi(t)}$；
+  \item 对分别制备的两份相同末态，各自测量 $\sigma_z$ 或 $\sigma_x$，求结果为 $\pm1$ 的概率；
+  \item 讨论是否存在 $t>0$ 使系统翻转到与 $\ket{-}_z$ 只差整体相位的态。若存在，给出全部这样的时刻；若不存在，说明理由。
 \end{enumerate}
 
 \begin{solution}
-记
+\begin{enumerate}
+\item 令 $E=\sqrt{A^2+B^2}$。由 $H^2=E^2I$，能量为 $\pm E$。
+当 $E>0$ 时，选取满足 $\cos\theta=B/E$、$\sin\theta=A/E$ 的角度，具体可取
 \[
-E\equiv \sqrt{A^2+B^2},\qquad \cos\theta=\frac{B}{E},\qquad \sin\theta=\frac{A}{E}.
+\theta=\begin{cases}
+\arccos(B/E),&A\ge0,\\
+-\arccos(B/E),&A<0.
+\end{cases}
 \]
-则哈密顿量的本征值为 $\pm E$。可取对应本征态为
+一组归一化本征态为
 \[
-|E,+\rangle=\cos\frac\theta2\,|+\rangle_z+\sin\frac\theta2\,|-\rangle_z,
+\boxed{\ket{E,+}=\binom{\cos(\theta/2)}{\sin(\theta/2)},\qquad
+\ket{E,-}=\binom{-\sin(\theta/2)}{\cos(\theta/2)}.}
 \]
+当 $A=B=0$ 时只有二重简并能量 $0$，原 $\sigma_z$ 基即可。
+\item 由 $H^{2n}=E^{2n}I$ 展开指数，
+$\ee^{-\ii tH/\hbar}=I\cos u-\ii(H/E)\sin u$，其中 $u=Et/\hbar$。
+因而对 $E>0$，
 \[
-|E,-\rangle=-\sin\frac\theta2\,|+\rangle_z+\cos\frac\theta2\,|-\rangle_z.
+\boxed{\ket{\psi(t)}=(\cos u-\ii B\sin u/E)\ket{+}_z
+-\ii A\sin u/E\ket{-}_z.}
 \]
-因此
-\ansmath{\hat H|E,\pm\rangle=\pm E\,|E,\pm\rangle.}
-
-利用指数公式 $\ee^{-\ii t\hat H/\hbar}=\cos(Et/\hbar)-\ii(\hat H/E)\sin(Et/\hbar)$，从初态 $|+\rangle_z$ 出发可得
+$E=0$ 时态恒为 $\ket{+}_z$。
+\item 记两振幅为 $a,b$，则 $P_z(+)=|a|^2$、$P_z(-)=|b|^2$，
+$P_x(\pm)=|a\pm b|^2/2$，且 $\Re(a^*b)=AB\sin^2u/E^2$。
+所以
 \[
-|\psi(t)\rangle=
-\left[\cos\frac{Et}{\hbar}-\ii\frac{B}{E}\sin\frac{Et}{\hbar}\right]|+\rangle_z
--\ii\frac{A}{E}\sin\frac{Et}{\hbar}\,|-\rangle_z.
+\boxed{\begin{aligned}
+P_z(+)&=1-\frac{A^2}{E^2}\sin^2u,&
+P_z(-)&=\frac{A^2}{E^2}\sin^2u,\\
+P_x(\pm)&=\frac{1}{2}\pm\frac{AB}{E^2}\sin^2u.&
+\end{aligned}}
 \]
-故
-\ansmath{|\psi(t)\rangle=
-\left[\cos\frac{Et}{\hbar}-\ii\frac{B}{E}\sin\frac{Et}{\hbar}\right]|+\rangle_z
--\ii\frac{A}{E}\sin\frac{Et}{\hbar}\,|-\rangle_z.}
-
-由上式直接读出
+$A=B=0$ 时 $P_z(+)=1$、$P_z(-)=0$、$P_x(\pm)=1/2$。
+\item 完全翻转要求 $P_z(-)=1$，故充要条件为 $B=0$、$A\ne0$ 及
 \[
-P_z(+;t)=\left|\cos\frac{Et}{\hbar}-\ii\frac{B}{E}\sin\frac{Et}{\hbar}\right|^2
-=1-\frac{A^2}{E^2}\sin^2\frac{Et}{\hbar},
+\boxed{t=(\pi/2+n\pi)\hbar/|A|,\qquad n=0,1,2,\ldots.}
 \]
-\[
-P_z(-;t)=\frac{A^2}{E^2}\sin^2\frac{Et}{\hbar}.
-\]
-再用
-\[
-|\pm\rangle_x=\frac{|+\rangle_z\pm |-\rangle_z}{\sqrt2}
-\]
-计算，得到
-\ansmath{P_z(+;t)=1-\frac{A^2}{A^2+B^2}\sin^2\frac{Et}{\hbar},
-\quad
-P_z(-;t)=\frac{A^2}{A^2+B^2}\sin^2\frac{Et}{\hbar},}
-\ansmath{P_x(+;t)=\frac12+\frac{AB}{A^2+B^2}\sin^2\frac{Et}{\hbar},
-\quad
-P_x(-;t)=\frac12-\frac{AB}{A^2+B^2}\sin^2\frac{Et}{\hbar}.}
-
-若要恰好翻转到 $|-\rangle_z$，必须使 $P_z(-;t)=1$。这要求
-\[
-\frac{A^2}{A^2+B^2}=1,
-\qquad
-\sin^2\frac{Et}{\hbar}=1.
-\]
-因此只有在 $B=0$ 时才可能发生完全翻转，此时 $E=|A|$，全部时刻为
-\ansmath{t=\left(\frac\pi2+n\pi\right)\frac{\hbar}{|A|},\qquad n=0,1,2,\dots.}
-若 $B\neq 0$，则始终有 $P_z(-;t)<1$，因此不存在完全翻转时刻。
+其余参数下不存在完全翻转时刻。
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
+\ifShowSolutions\Needspace{24\baselineskip}\fi
 \begin{question}
-考虑长度为 $L$ 的一维无限深方势阱 $0<x<L$ 中的两个无相互作用全同玻色子。每个粒子自旋为 $1/2$，单粒子本征态与能量为
+考虑长度为 $L>0$ 的一维无限深方势阱 $0<x<L$ 中的两个质量均为 $m>0$ 的无相互作用全同玻色子。每个粒子有两个简并内部态 $\ket{\uparrow},\ket{\downarrow}$，将其记为赝自旋 $1/2$；内部态不贡献额外能量。单粒子空间本征态与能量为
 \[
 \phi_n(x)=\sqrt{\frac{2}{L}}\sin\frac{n\pi x}{L},
 \qquad
@@ -148,89 +117,104 @@ P_x(-;t)=\frac12-\frac{AB}{A^2+B^2}\sin^2\frac{Et}{\hbar}.}
 \]
 总波函数必须在交换两粒子全部自由度后对称。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求体系基态的总能量、简并度，并给出一组归一化基态波函数；
   \item 求第一激发能级的总能量、简并度，并给出一组归一化本征态；
-  \item 对基态以及第一激发态中“空间反对称、总自旋单态”的那个本征态，分别计算
+  \item 对基态以及第一激发态中空间反对称、总赝自旋单态的那个本征态，分别计算
   \[
   \langle (x_1-x_2)^2\rangle.
   \]
 \end{enumerate}
 
 \begin{solution}
-因为是自旋 $1/2$ 玻色子，所以总波函数必须在交换后对称：空间对称时自旋也必须对称（三重态），空间反对称时自旋必须反对称（单态）。
-
-基态时两粒子都占据单粒子基态 $n=1$，空间部分为
+定义三个对称赝自旋态 $\chi_1=\ket{\uparrow\uparrow}$、$\chi_0=(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})/\sqrt2$、$\chi_{-1}=\ket{\downarrow\downarrow}$，以及反对称态 $\chi_s=(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$。
+\begin{enumerate}
+\item 基态的两个粒子均占据 $n=1$，空间态 $\Phi_{11}=\phi_1(x_1)\phi_1(x_2)$ 对称。因此一组归一化基态为 $\Phi_{11}\chi_m$，$m=1,0,-1$，能量与简并度为
 \[
-\Phi_{11}(x_1,x_2)=\phi_1(x_1)\phi_1(x_2),
+E_{\mathrm{gs}}=2\varepsilon_1=\frac{\pi^2\hbar^2}{mL^2},\qquad g_{\mathrm{gs}}=3.
 \]
-它天然对称，因此只能与三个对称自旋态配对：
+\item 第一激发态的单粒子占据数为 $(1,2)$。定义正交归一空间态
 \[
-|\uparrow\uparrow\rangle,
-\qquad
-\frac{|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle}{\sqrt2},
-\qquad
-|\downarrow\downarrow\rangle.
+\Phi_{S,A}=\frac{\phi_1(x_1)\phi_2(x_2)\mathbin{\pm}\phi_2(x_1)\phi_1(x_2)}{\sqrt2},
 \]
-故基态总能量与简并度为
-\ansmath{E_{\mathrm{gs}}=2\varepsilon_1=\frac{\pi^2\hbar^2}{mL^2},\qquad g_{\mathrm{gs}}=3.}
-
-第一激发需要单粒子占据数为 $(1,2)$。空间部分可组成对称与反对称两种：
+上、下符号分别对应对称态 $S$ 与反对称态 $A$。四个总态为 $\Phi_S\chi_1$、$\Phi_S\chi_0$、$\Phi_S\chi_{-1}$、$\Phi_A\chi_s$，它们都在完全交换下对称，且
 \[
-\Phi_S=\frac{\phi_1(x_1)\phi_2(x_2)+\phi_2(x_1)\phi_1(x_2)}{\sqrt2},
+E_1=\varepsilon_1+\varepsilon_2=\frac{5\pi^2\hbar^2}{2mL^2},\qquad g_1=4.
 \]
+\item 利用 $\sin^2u=(1-\cos2u)/2$，对归一化轨道直接积分得
+\begin{align*}
+\langle x\rangle_n&=\frac{2}{L}\int_0^Lx\sin^2\frac{n\pi x}{L}\,\dd x=\frac{L}{2},\\
+\langle x^2\rangle_n&=\frac{1}{L}\int_0^Lx^2\left(1-\cos\frac{2n\pi x}{L}\right)\dd x
+=L^2\left(\frac{1}{3}-\frac{1}{2n^2\pi^2}\right).
+\end{align*}
+基态空间部分为直积，所以
 \[
-\Phi_A=\frac{\phi_1(x_1)\phi_2(x_2)-\phi_2(x_1)\phi_1(x_2)}{\sqrt2}.
+\langle(x_1-x_2)^2\rangle_{\mathrm{gs}}
+=2\bigl(\langle x^2\rangle_1-\langle x\rangle_1^2\bigr)
+=L^2\left(\frac{1}{6}-\frac{1}{\pi^2}\right).
 \]
-它们都对应同一能量
+对第一激发态中的 $\Phi_A\chi_s$，自旋归一化因子不影响位置矩阵元。交叉积分由积化和差给出
+\begin{align*}
+\mel{1}{x}{2}&=\frac{1}{L}\int_0^Lx\left(\cos\frac{\pi x}{L}-\cos\frac{3\pi x}{L}\right)\dd x
+=-\frac{16L}{9\pi^2},\\
+\langle x_1x_2\rangle_{\Phi_A}
+&=\langle x\rangle_1\langle x\rangle_2-|\mel{1}{x}{2}|^2.
+\end{align*}
+代入 $\langle x_1^2+x_2^2\rangle=\langle x^2\rangle_1+\langle x^2\rangle_2$，得到
 \[
-E_1=\varepsilon_1+\varepsilon_2=\frac{5\pi^2\hbar^2}{2mL^2}.
+\langle(x_1-x_2)^2\rangle_{\Phi_A\chi_s}
+=L^2\left(\frac{1}{6}-\frac{5}{8\pi^2}+\frac{512}{81\pi^4}\right).
 \]
-其中 $\Phi_S$ 可与三个三重态配对，$\Phi_A$ 只能与一个单态
-\[
-\chi_0=\frac{|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle}{\sqrt2}
-\]
-配对，所以第一激发的总简并度为
-\ansmath{E_1=\frac{5\pi^2\hbar^2}{2mL^2},\qquad g_1=4.}
-一组本征态可取为
-\[
-\Phi_S\otimes |\uparrow\uparrow\rangle,
-\quad
-\Phi_S\otimes \frac{|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle}{\sqrt2},
-\quad
-\Phi_S\otimes |\downarrow\downarrow\rangle,
-\quad
-\Phi_A\otimes \chi_0.
-\]
-
-对基态，空间部分是独立乘积态，故
-\[
-\langle (x_1-x_2)^2\rangle_{\mathrm{gs}}=2\left(\langle x^2\rangle_1-\langle x\rangle_1^2\right).
-\]
-而
-\[
-\langle x\rangle_1=\frac{L}{2},
-\qquad
-\langle x^2\rangle_1=L^2\left(\frac13-\frac{1}{2\pi^2}\right),
-\]
-所以
-\ansmath{\langle (x_1-x_2)^2\rangle_{\mathrm{gs}}=L^2\left(\frac16-\frac{1}{\pi^2}\right).}
-
-对第一激发中的反对称空间态 $\Phi_A$，利用交换项可得
-\[
-\langle (x_1-x_2)^2\rangle_{\Phi_A}=\langle x^2\rangle_1+\langle x^2\rangle_2-2\left(\langle x\rangle_1\langle x\rangle_2-|\langle 1|x|2\rangle|^2\right).
-\]
-其中
-\[
-\langle x\rangle_2=\frac{L}{2},
-\qquad
-\langle x^2\rangle_2=L^2\left(\frac13-\frac{1}{8\pi^2}\right),
-\qquad
-\langle 1|x|2\rangle=-\frac{16L}{9\pi^2}.
-\]
-代入得到
-\ansmath{\langle (x_1-x_2)^2\rangle_{\Phi_A\otimes\chi_0}
-=L^2\left(\frac16-\frac{5}{8\pi^2}+\frac{512}{81\pi^4}\right).}
+\end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\Needspace{24\baselineskip}\fi
+\begin{question}
+质量为 $m>0$ 的非相对论粒子限制在 $x>0$。哈密顿量的微分表达式为 $H=-\hbar^2\dd^2/(2m\dd x^2)$。在希尔伯特空间 $L^2(0,\infty)$ 中取定义域：波函数及一阶导数局部绝对连续，二阶导数平方可积，并满足 $\psi'(0)=\gamma\psi(0)$，其中 $\gamma\in\mathbb{R}$ 的单位为 $\mathrm{m^{-1}}$。无穷远取平方可积的束缚态或下述入射散射态。
+\begin{enumerate}
+\item 由分部积分写出边界型，说明实 $\gamma$ 为什么给出自伴边界条件，并证明边界处概率流为零。
+\item 求全部负能束缚态及归一化波函数，讨论 $\gamma=0$ 的零能解是否为束缚态。
+\item 对能量 $E=\hbar^2k^2/(2m)$、$k>0$ 的入射波 $\psi_k(x)=\ee^{-\ii kx}+r(k)\ee^{\ii kx}$，求反射振幅，讨论 $\gamma=0$ 及 $|\gamma|\to\infty$ 的极限。
+\item 当束缚态存在时，直接积分证明它与每一个 $\psi_k$ 正交。
+\item 对归一化束缚态证明 $\dd E/\dd\gamma=\hbar^2|\psi(0)|^2/(2m)$，并用能量表达式复算。说明不能仅因微分表达式不含 $\gamma$ 就令该导数为零。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对定义域中的任意 $\phi,\psi$，两次分部积分给出
+\[
+\langle\phi,H\psi\rangle-\langle H\phi,\psi\rangle
+=-\frac{\hbar^2}{2m}[\phi^*\psi'-\phi'^*\psi]_0^\infty.
+\]
+平方可积及导数条件使无穷远边界项为零；原点处两项分别为 $\gamma\phi^*(0)\psi(0)$，故相消。反过来，对伴随定义域中的 $\phi$，先用紧支撑光滑试验函数可得其分布二阶导数属于 $L^2$，从而 $\phi\in H^2(0,\infty)$。再对任意允许的 $\psi(0)$ 令边界型为零，得到 $\phi'(0)=\gamma\phi(0)$，故伴随定义域与原定义域相同。概率流定义为 $j=(\hbar/m)\Im(\psi^*\psi')$，所以 $j(0)=(\hbar\gamma/m)\Im|\psi(0)|^2=0$。
+\item 令 $E=-\hbar^2\kappa^2/(2m)$，$\kappa>0$。无穷远平方可积排除增长解，故 $\psi=C\ee^{-\kappa x}$，边界要求 $-\kappa=\gamma$。仅 $\gamma<0$ 存在一个束缚态；由 $|C|^2/(2\kappa)=1$，取整体相位使 $C>0$，得
+\[
+E=-\frac{\hbar^2\gamma^2}{2m},\qquad
+\psi(x)=\sqrt{-2\gamma}\,\ee^{\gamma x}\quad(\gamma<0).
+\]
+零能通解为常数加一次函数，在半直线上均不能平方归一；$\gamma=0$ 的常数解也不是束缚态。
+\item 边界给出 $\ii k(r-1)=\gamma(1+r)$，从而
+\[
+r(k)=\frac{k-\ii\gamma}{k+\ii\gamma},\qquad |r(k)|^2=1.
+\]
+入射流为 $-\hbar k/m$，反射流为 $\hbar k|r|^2/m$，总流为零。$\gamma=0$ 时 $r=1$，对应导数为零的边界；固定 $k$ 而 $|\gamma|\to\infty$ 时 $r\to-1$，对应波函数为零的边界。
+\item 置 $\kappa=-\gamma>0$，直接得到
+\[
+\begin{aligned}
+\int_0^\infty\psi^*(x)\psi_k(x)\dd x
+&=\sqrt{2\kappa}\left(\frac{1}{\kappa+\ii k}
++\frac{k+\ii\kappa}{k-\ii\kappa}\frac{1}{\kappa-\ii k}\right)=0.
+\end{aligned}
+\]
+最后一步可将第二项乘以 $\ii/\ii$，它恰为第一项的负值。
+\item 取实的归一化束缚波函数，记 $\psi_\gamma=\partial\psi/\partial\gamma$。对本征方程求导，并与原方程作交叉内积，归一化后得到
+\[
+\frac{\dd E}{\dd\gamma}
+=\langle\psi,H\psi_\gamma\rangle-\langle H\psi,\psi_\gamma\rangle
+=\frac{\hbar^2}{2m}
+ [\psi(0)\psi_\gamma'(0)-\psi'(0)\psi_\gamma(0)].
+\]
+边界条件的导数为 $\psi_\gamma'(0)=\psi(0)+\gamma\psi_\gamma(0)$，故右边等于 $\hbar^2|\psi(0)|^2/(2m)=-\hbar^2\gamma/m$，与能量的直接导数一致。参数改变了算符定义域，边界项必须保留。
+\end{enumerate}
+\end{solution}
+\end{question}

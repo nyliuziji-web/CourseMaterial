@@ -1,0 +1,231 @@
+\heading{理论力学-zpw-模拟题1-期末}
+
+\begin{question}
+设 $m,\omega>0$，一维哈密顿函数为 $H=p^2/(2m)+m\omega^2q^2/2$。
+取生成函数 $F_2(q,P,t)=qP+f(t)q^2/2$，其中 $f$ 为两次连续可微的函数，量纲为质量除以时间。
+\begin{enumerate}
+\item 求 $Q,P$ 与新哈密顿函数 $K$。
+\item 写出新正则方程。
+\item 比较 $K$ 与原系统的机械能，并求 $\dot K$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由生成函数得 $p=P+fq$、$Q=q$。因此
+\[
+ \boxed{K=H+\partial_tF_2=
+ \frac{(P+fQ)^2}{2m}+\frac{m\omega^2+\dot f}{2}Q^2.}
+\]
+\item 正则方程为
+\[
+ \dot Q=\frac{P+fQ}{m},\qquad
+ \dot P=-\frac{f}{m}(P+fQ)-(m\omega^2+\dot f)Q.
+\]
+对第一式求导，再代入第二式，含 $f,\dot f$ 的项全部消去，得到
+$\ddot Q+\omega^2Q=0$，与 $Q=q$ 相容。
+\item 原系统机械能在新变量中的表达式为
+\[
+ E=\frac{(P+fQ)^2}{2m}+\frac{1}{2}m\omega^2Q^2,\qquad K-E=\frac{1}{2}\dot f Q^2.
+\]
+沿新正则流，
+\[
+ \boxed{\dot K=\partial_tK=
+ \frac{\dot f}{m}Q(P+fQ)+\frac{1}{2}\ddot f Q^2.}
+\]
+因此 $f$ 为常数时 $K=E$；$\dot f\ne0$ 时二者一般不同。
+原机械能 $E$ 则始终守恒。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+记位移列向量 $\mathbf{x}=(x_1,x_2)^{\mathsf T}$；仅讨论题给二次势描述的线性振动。
+两质量均为 $m>0$ 的水平小振子，位移 $x_1,x_2$。未耦合时角频率为 $\omega_1,\omega_2>0$，
+并用劲度系数为 $\kappa>0$ 的轻弹簧连接二者。取
+\[L=\frac{m}{2}(\dot x_1^2+\dot x_2^2)-\frac{m}{2}(\omega_1^2x_1^2+\omega_2^2x_2^2)-\frac{\kappa}{2}(x_1-x_2)^2.\]
+\begin{enumerate}
+\item 建立质量归一化的动力学矩阵，求两个简正模频率的平方；
+\item 证明调整失谐量 $\omega_1^2-\omega_2^2$ 时两本征值不存在真正交叉，求最小平方频差；
+\item 对共振 $\omega_1=\omega_2=\omega_0$ 给出简正模与频率，说明耦合为何只抬高反相模。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $c=\kappa/m$，欧拉--拉格朗日方程为 $\ddot{\mathbf{x}}+D\mathbf{x}=0$，其中
+\[
+D=\begin{pmatrix}\omega_1^2+c&-c\\-c&\omega_2^2+c\end{pmatrix}.
+\]
+由
+$(\omega_1^2+c-\Omega^2)(\omega_2^2+c-\Omega^2)-c^2=0$，
+\[
+\Omega_\pm^2=\frac{\omega_1^2+\omega_2^2}{2}+c
+\pm\sqrt{\frac{(\omega_1^2-\omega_2^2)^2}{4}+c^2}.
+\]
+原势能正定，故两支频率平方均为正。
+\item 两本征值之差为
+\[
+\Omega_+^2-\Omega_-^2
+=2\sqrt{\frac{(\omega_1^2-\omega_2^2)^2}{4}+c^2}
+\ge2c=\frac{2\kappa}{m}>0.
+\]
+因此不存在真正交叉，最小平方频差在 $\omega_1=\omega_2$ 处达到。
+\item 共振时，振型 $(1,1)$ 与 $(1,-1)$ 分别给出
+\[
+\Omega_-^2=\omega_0^2,\qquad
+\Omega_+^2=\omega_0^2+\frac{2\kappa}{m}.
+\]
+可取简正坐标 $Q_-=(x_1+x_2)/\sqrt2$、$Q_+=(x_1-x_2)/\sqrt2$。
+同相模使连接弹簧长度不变；反相模增加其弹性能，所以只有反相模的频率被抬高。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$r$ 为到固定力心的距离，$\varphi$ 为轨道平面极角。
+一个质量 $m>0$ 的点粒子在吸引中心势 $V(r)=-\kappa/r$（$\kappa>0$）中运动，角动量恰好为零。
+初始 $r(0)=r_0>0$，$\dot r(0)=0$，只讨论首次到达 $r=0$ 之前的经典轨迹。
+\begin{enumerate}
+\item 用能量守恒求坠落支 $\dot r(r)$，说明为什么不能使用通常的非零角动量轨道角 $\varphi$ 作参数；
+\item 用替换 $r=r_0\cos^2\eta$ 积分求 $t(\eta)$ 和到中心的有限时间 $t_c$；
+\item 求靠近碰撞时 $r(t)$ 的标度指数，指出为何轨迹在 $r=0$ 处没有经典点粒子模型内的唯一光滑延拓。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 初始能量为 $E=-\kappa/r_0$。由能量守恒，坠落分支为
+\[
+\dot r=-\sqrt{\frac{2\kappa}{m}\left(\frac{1}{r}-\frac{1}{r_0}\right)}.
+\]
+零角动量使 $\dot\varphi=0$，轨道角不能作为单调参数；含角动量倒数的比内方程也不适用。
+\item 取 $r=r_0\cos^2\eta$，$0\le\eta<\pi/2$。由
+$\dd r=-2r_0\sin\eta\cos\eta\dd\eta$，
+\[
+\dd t=\frac{\dd r}{\dot r}
+=2\sqrt{\frac{mr_0^3}{2\kappa}}\cos^2\eta\,\dd\eta.
+\]
+积分并用 $t(0)=0$，得到
+\[
+t(\eta)=\sqrt{\frac{mr_0^3}{2\kappa}}
+\left(\eta+\frac{1}{2}\sin2\eta\right),
+\qquad
+ t_c=\pi\sqrt{\frac{mr_0^3}{8\kappa}}.
+\]
+\item 当 $r\ll r_0$ 时，$\dot r\sim-\sqrt{2\kappa/m}\,r^{-1/2}$，积分给出
+\[
+\frac{2}{3}r^{3/2}\sim\sqrt{\frac{2\kappa}{m}}(t_c-t),
+\qquad
+r(t)\sim\left[\frac{3}{2}\sqrt{\frac{2\kappa}{m}}(t_c-t)\right]^{2/3}.
+\]
+故碰撞标度指数为 $2/3$，速度按 $(t_c-t)^{-1/3}$ 发散。
+$r=0$ 处力和速度均奇异，经典微分方程的正则初值问题不成立，因而不存在由该模型自身决定的唯一光滑延拓。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的粒子在平面中心势 $-\kappa/r$ 中运动，$\kappa>0$ 的单位为 $\mathrm{J\,m}$。
+采用极坐标 $(r,\varphi)$，$p_r$ 为径向动量，$J=p_\varphi>0$ 为角动量，机械能为 $E<0$。
+只讨论无碰撞椭圆及其圆轨道极限。$\mathbf{r},\mathbf{p}$ 是平面位置与动量，嵌入三维叉乘时取垂直角动量 $\mathbf{J}=\mathbf{r}\times\mathbf{p}$。
+\begin{enumerate}
+\item 由径向转折点计算作用变量 $I_r=(2\pi)^{-1}\oint p_r\dd r$，将 $E$ 写成 $I_r,J$ 的函数。
+\item 求径向角与方位角作用变量的两个基本频率，解释轨道闭合与开普勒周期律。
+\item 直接证明 $\mathbf{A}=\mathbf{p}\times\mathbf{J}-m\kappa\mathbf{r}/r$ 守恒，并求其模与椭圆偏心率的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 哈密顿量为 $H=p_r^2/(2m)+J^2/(2mr^2)-\kappa/r$。
+令 $a=-\kappa/(2E)>0$、$e=\sqrt{1+2EJ^2/(m\kappa^2)}\in[0,1)$，转折点为 $r_\pm=a(1\pm e)$。
+非圆时以 $r=a(1-e\cos u)$、$0\le u\le\pi$ 换元，得
+\[
+I_r=\frac{a\sqrt{-2mE}}{\pi}\int_0^\pi
+\frac{e^2\sin^2u}{1-e\cos u}\dd u.
+\]
+用 $e^2\sin^2u/(1-e\cos u)=1+e\cos u-(1-e^2)/(1-e\cos u)$，以及 $s=\tan(u/2)$ 给出的
+\[
+\int_0^\pi\frac{\dd u}{1-e\cos u}
+=2\int_0^\infty\frac{\dd s}{(1-e)+(1+e)s^2}
+=\frac{\pi}{\sqrt{1-e^2}},
+\]
+得到
+\[
+I_r=a\sqrt{-2mE}(1-\sqrt{1-e^2})
+=\kappa\sqrt{\frac{m}{-2E}}-J,\qquad
+E=-\frac{m\kappa^2}{2(I_r+J)^2}.
+\]
+圆轨道时 $e=I_r=0$，同式按连续极限成立。
+\item 方位作用变量为 $I_\varphi=J$。在非圆正则区域，两个共轭角的频率相等：
+\[
+\omega_r=\partial_{I_r}E
+=\omega_\varphi=\partial_JE
+=\frac{m\kappa^2}{(I_r+J)^3}.
+\]
+两角在同一周期复原，近心点不进动。又 $I_r+J=\sqrt{m\kappa a}$，故
+\[
+T=\frac{2\pi}{\omega_r}=2\pi\sqrt{\frac{ma^3}{\kappa}}.
+\]
+圆轨道的径向角本身退化，周期律仍由沿圆运动或上述极限得到。
+\item 中心力给出 $\dot{\mathbf{J}}=0$、$\dot{\mathbf{p}}=-\kappa\mathbf{r}/r^3$。
+利用三重积展开，
+\[
+\frac{\dd}{\dd t}(\mathbf{p}\times\mathbf{J})
+=\kappa\left[\frac{\mathbf{p}}{r}
+-\frac{\mathbf{r}(\mathbf{r}\cdot\mathbf{p})}{r^3}\right]
+=m\kappa\frac{\dd}{\dd t}\frac{\mathbf{r}}{r},
+\]
+故 $\dot{\mathbf{A}}=0$。
+因为 $\mathbf{p}\perp\mathbf{J}$ 且 $(\mathbf{p}\times\mathbf{J})\cdot\mathbf{r}/r=J^2/r$，
+\[
+A^2=\mathbf{p}^2J^2+m^2\kappa^2-2m\kappa J^2/r
+=m^2\kappa^2+2mEJ^2=m^2\kappa^2e^2.
+\]
+$\mathbf{A}$ 在近心点指向径向外方，固定了椭圆长轴；圆轨道时它为零，没有独特近心点方向。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{18\baselineskip}
+\begin{question}
+一自由度振子有
+\[
+H(q,p;u,v)=\frac{(p+m\omega_*u q)^2}{2m}
++\frac{m\omega_*^2v^2q^2}{2},\qquad m,\omega_*>0,\quad v>0.
+\]
+$q$ 为位移，$p$ 为正则动量；$u,v$ 是无量纲外参，$\omega_*$ 为固定角频率。
+定义参数向量 $\mathbf{R}=(u,v)$。参数沿 $(u,v)$ 平面的闭路缓慢变化，始终远离 $v=0$；以固定光滑闭路 $\mathbf{R}(t/T)$、$T\to\infty$ 定义绝热极限。
+作用变量为 $I>0$，共轭角 $\theta$ 满足 $\{\theta,I\}=1$。几何角为总角增量减去 $\int_0^T\omega_*v(t)\dd t$ 后的绝热极限，按 $2\pi$ 取模。
+\begin{enumerate}
+\item 给出冻结参数的正则作用角变换，并验证 $H=\omega_*vI$。
+\item 从相空间作用量 $\int(p\dot q-H)\dd t$ 的快角平均导出几何角的线积分。
+\item 对正向矩形闭路 $(0,v_0)\to(u_0,v_0)\to(u_0,v_1)\to(0,v_1)\to(0,v_0)$，其中 $u_0>0$、$0<v_0<v_1$，求几何角。矩形指将圆滑转角半径趋于零的极限；另给出 $u_0=v_0=1,v_1=2$ 的值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 先作动量平移 $P=p+m\omega_*uq$，固定参数时 $\{q,P\}=1$。
+取
+\[
+q=\sqrt{\frac{2I}{m\omega_*v}}\sin\theta,\qquad
+p=\sqrt{2mI\omega_*v}\cos\theta-m\omega_*u q.
+\]
+直接计算 $q_\theta p_I-q_Ip_\theta=1$，并代入得到 $H=\omega_*vI$。
+\item 在固定外参时有 $p\dd q=I\dd\theta+\dd G$，可取周期函数
+\[
+G=I\sin\theta\cos\theta-\frac{Iu}{v}\sin^2\theta.
+\]
+允许外参变化后，还须加上 $p\dd_Rq-\dd_RG$，$\dd_R$ 表示固定 $I,\theta$ 的参数微分。
+定义 $\langle f\rangle=(2\pi)^{-1}\int_0^{2\pi}f\dd\theta$，平均后的作用量被积式为
+$I\dot\theta-\omega_*vI+\langle p\partial_Rq-\partial_RG\rangle\cdot\dot{\mathbf{R}}$。
+其角变分给出领先阶 $\dot I=0$，对 $I$ 变分给出几何角
+\[
+\Delta\theta_H=-\partial_I\oint\langle p\dd_Rq\rangle.
+\]
+这里 $\partial_I\dd_R\langle G\rangle$ 为单值函数的全微分，闭合积分为零。
+因 $\dd_Rq=-q\dd v/(2v)$、$\langle pq\rangle=-Iu/v$，所以
+\[
+\Delta\theta_H=-\oint\frac{u}{2v^2}\dd v.
+\]
+\item 两条水平边不贡献；$u=0$ 的竖边也不贡献。沿 $u=u_0$ 从 $v_0$ 到 $v_1$ 积分，得到
+\[
+\Delta\theta_H=\frac{u_0}{2}\left(\frac{1}{v_1}-\frac{1}{v_0}\right)\pmod{2\pi}.
+\]
+给定数值时为 $-1/4$ 弧度。反向绕行改变符号；它与循环所用的慢速时间参数化无关。
+\end{enumerate}
+\end{solution}
+\end{question}

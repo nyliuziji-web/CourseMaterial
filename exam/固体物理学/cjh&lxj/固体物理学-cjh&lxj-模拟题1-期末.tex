@@ -1,0 +1,212 @@
+\heading{固体物理学-cjh\&lxj-模拟题1-期末}
+
+\begin{question}
+三维自由电子气密度为 $n$，电子质量为 \(m_e\)，自旋简并度为 2，费米能为 $E_{\mathrm{F}}$。记 $e>0$ 为元电荷，$\mu_{\mathrm{B}}=e\hbar/(2m_e)$ 为玻尔磁子，$B,H$ 分别为磁感应强度和磁场强度。
+在 $\kB T\ll E_{\mathrm{F}}$、$\mu_{\mathrm{B}}|B|\ll E_{\mathrm{F}}$ 下，只计自旋磁矩响应、忽略轨道磁性，并固定总粒子数。磁化足够弱，可用 $B\simeq\mu_0H$，
+\begin{enumerate}
+\item 求 Pauli 顺磁磁化率。
+\item 解释为什么只有费米面附近的电子贡献净磁化。
+
+\item 取 $T=0$，仍固定总密度。将化学势写成 $\mu=E_{\mathrm{F}}+\delta\mu$，求 $\delta\mu$ 的 $B^2$ 阶项。
+\item 在线性磁场响应下，求固定密度磁化率相对零温值的 $T^2$ 阶修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取零温（或 $\kB T\ll E_{\mathrm{F}}$ 的主导阶），每单位体积、每自旋的态密度为
+\[
+d_s(E)=\frac{1}{(2\pi)^3}4\pi k^2\frac{\dd k}{\dd E}
+=\frac{1}{4\pi^2}\left(\frac{2m_e}{\hbar^2}\right)^{3/2}\sqrt E,
+\qquad d_s(E_{\mathrm{F}})=\frac{3n}{4E_{\mathrm{F}}}.
+\]
+令磁矩顺场的能量为 $E-\mu_{\mathrm{B}}B$，其动能占据上限为 $\mu+\mu_{\mathrm{B}}B$；逆场态的上限为 $\mu-\mu_{\mathrm{B}}B$。固定总数给出
+\[
+n=\int_0^{\mu+\mu_{\mathrm{B}}B}d_s(E)\dd E+
+\int_0^{\mu-\mu_{\mathrm{B}}B}d_s(E)\dd E,
+\]
+两项的一阶磁场修正抵消，因此 $\mu=E_{\mathrm{F}}+O(B^2)$。于是
+\[
+n_+-n_-=\int_{\mu-\mu_{\mathrm{B}}B}^{\mu+\mu_{\mathrm{B}}B}d_s(E)\dd E
+=2\mu_{\mathrm{B}}B\,d_s(E_{\mathrm{F}})+O(B^3).
+\]
+所以
+\[
+M=\mu_{\mathrm{B}}(n_+-n_-)=\frac{3n\mu_{\mathrm{B}}^2}{2E_{\mathrm{F}}}B+O(B^3),\qquad
+\boxed{\chi_{\mathrm{P}}=\left(\frac{\partial M}{\partial H}\right)_{H=0}
+\simeq\frac{3\mu_0n\mu_{\mathrm{B}}^2}{2E_{\mathrm{F}}}.}
+\]
+
+\item 远低于费米面的两个自旋态同时占满，磁矩相消；Pauli 原理使占满的末态不能再接收翻转的电子。只有在费米面附近，一种自旋新增占据而另一种减少占据，才产生净磁化。零温时相应能窗宽度为 $2\mu_{\mathrm{B}}|B|$，有限低温时由 $-\partial f/\partial E$ 选出约 $\kB T$ 宽的能窗。
+
+\item 令 $b=\mu_{\mathrm{B}}B$，由于 $d_s(E)$ 正比于 $\sqrt E$，固定密度可写为
+\[
+(\mu+b)^{3/2}+(\mu-b)^{3/2}=2E_{\mathrm{F}}^{3/2}.
+\]
+展开左端，保留 $\delta\mu$ 和 $b^2$：$3E_{\mathrm{F}}^{1/2}\delta\mu+(3/4)E_{\mathrm{F}}^{-1/2}b^2=0$，所以
+$\delta\mu=-b^2/(4E_{\mathrm{F}})+O(b^4/E_{\mathrm{F}}^3)$。
+\item 记 $f(E)=[\ee^{(E-\mu)/(\kB T)}+1]^{-1}$。将费米面两侧的积分配对，对光滑函数 $\phi$ 展开，得
+\[
+\int_0^\infty\phi(E)f(E)\dd E
+=\int_0^\mu\phi(E)\dd E
++2(\kB T)^2\phi'(\mu)\int_0^\infty\frac{x\dd x}{\ee^x+1}+O(T^4).
+\]
+由交错指数级数，末项积分为 $\sum_{r\ge1}(-1)^{r-1}/r^2=\pi^2/12$。零场固定密度因而给出
+$2d_s(E_{\mathrm{F}})\delta\mu_T+\pi^2(\kB T)^2d_s'(E_{\mathrm{F}})/3=0$，即
+$\delta\mu_T=-\pi^2(\kB T)^2/(12E_{\mathrm{F}})$。
+另一方面，两自旋占据差在弱场下为
+\[
+n_+-n_-=2b\int_0^\infty d_s(E)(-f'(E))\dd E.
+\]
+对温度核展开，积分为 $d_s(\mu)+\pi^2(\kB T)^2d_s''(\mu)/6$。
+由 $d_s'/d_s=1/(2E)$、$d_s''/d_s=-1/(4E^2)$，两项修正各为 $-\pi^2(\kB T/E_{\mathrm{F}})^2/24$，故
+\[
+\chi_{\mathrm{P}}(T)=\chi_{\mathrm{P}}(0)\left[1-\frac{\pi^2}{12}
+\left(\frac{\kB T}{E_{\mathrm{F}}}\right)^2+O\left((\kB T/E_{\mathrm{F}})^4\right)\right].
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑含 $N$ 个原子的三维 Debye 谐晶格，三条声学支在截止频率 $\omega_{\mathrm{D}}$ 以下作线性色散近似，总模数为 $3N$。
+\begin{enumerate}
+\item 简述为什么低温 $T^3$ 定律与高温 Dulong--Petit 定律不矛盾。
+\item 给出高温单模热容的显式极限。
+
+\item 从总模数给出 Debye 态密度 $D(\omega)$，求低温 $C_V$ 的完整系数。
+\item 求总零点能，以及总热容在高温下相对 $3N\kB$ 的首项修正。以 $\Theta_{\mathrm{D}}=\hbar\omega_{\mathrm{D}}/\kB$ 定义 Debye 温度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 低温时只有 $\hbar\omega\lesssim \kB T$ 的长波声学模能被显著激发，三维线性色散的态密度 $D(\omega)\propto\omega^2$ 给出 $C_V\propto T^3$。高温 $\kB T\gg\hbar\omega_{\mathrm{D}}$ 时全部模均达到经典极限，每模热容为 $\kB$，故 $C_V\to3N\kB$。两条定律是同一热容函数在不同温区的极限。
+\item 单模能量平均值为
+\[
+U_\omega=\frac{\hbar\omega}{2}+\frac{\hbar\omega}{\ee^x-1},
+\qquad x=\frac{\hbar\omega}{\kB T}.
+\]
+由 $\dd x/\dd T=-x/T$，
+\[
+c_\omega=\frac{\partial U_\omega}{\partial T}
+=\kB \frac{x^2\ee^x}{(\ee^x-1)^2}
+=\kB \left[\frac{x/2}{\sinh(x/2)}\right]^2.
+\]
+将 $\sinh(x/2)=x/2+x^3/48+O(x^5)$ 代入，得
+\[
+\boxed{c_\omega=\kB \left[1-\frac{x^2}{12}+O(x^4)\right]\longrightarrow \kB.}
+\]
+
+\item 写 $D(\omega)=A\omega^2$，由 $A\omega_{\mathrm{D}}^3/3=3N$ 得 $A=9N/\omega_{\mathrm{D}}^3$。
+用 $(\ee^x-1)^{-1}=\sum_{r\ge1}\ee^{-rx}$ 逐项积分，得 $\int_0^\infty x^3/(\ee^x-1)\dd x=6\sum_{r\ge1}r^{-4}=\pi^4/15$。低温热能为
+\[
+U_{\mathrm{th}}\simeq\frac{9N\hbar}{\omega_{\mathrm{D}}^3}\left(\frac{\kB T}{\hbar}\right)^4
+\frac{\pi^4}{15}=\frac{3\pi^4}{5}N\kB \frac{T^4}{\Theta_{\mathrm{D}}^3},
+\]
+所以 $C_V\simeq(12\pi^4/5)N\kB (T/\Theta_{\mathrm{D}})^3$。将上限延伸到无穷要求 $T\ll\Theta_{\mathrm{D}}$。
+\item 零点能为 $U_{\mathrm{zp}}=\int_0^{\omega_{\mathrm{D}}}(\hbar\omega/2)D(\omega)\dd\omega=9N\hbar\omega_{\mathrm{D}}/8$。
+将单模高温展开逐模积分，
+\[
+C_V=3N\kB -\frac{\kB \hbar^2}{12(\kB T)^2}
+\frac{9N}{\omega_{\mathrm{D}}^3}\frac{\omega_{\mathrm{D}}^5}{5}+O(T^{-4})
+=3N\kB \left[1-\frac{1}{20}\left(\frac{\Theta_{\mathrm{D}}}{T}\right)^2
++O\left((\Theta_{\mathrm{D}}/T)^4\right)\right].
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{15\baselineskip}\fi
+\begin{question}
+体积为 $V$ 的零温三维费米海上方，两个电子以零总动量、自旋单态配对。在成对基 $(\mathbf{k},-\mathbf{k})$ 中，吸引矩阵元为 $-|g|/V$（$|g|>0$），只作用于能量窗
+$0<\xi<\hbar\omega_{\mathrm{D}}$，$\xi=\varepsilon_{\mathbf{k}}-E_{\mathrm{F}}$。每单位体积、每自旋的态密度近似为常数 $N(0)$，取连续谱极限，
+\begin{enumerate}
+\item 论证 Cooper 方程为何对任意弱吸引都有束缚能。
+\item 求弱耦合的指数尺度。
+
+\item 在正交有序自旋态 $\ket{\mathbf{k}\uparrow;-\mathbf{k}\downarrow}$ 中取偶函数系数 $a_{-\mathbf{k}}=a_{\mathbf{k}}$，使配对态为自旋单态。给出 $\sum_{\mathbf{k}}|a_{\mathbf{k}}|^2=1$ 的归一化振幅。
+\item 求在该束缚态中单粒子能量满足 $\hbar\omega_{\mathrm{D}}/2<\xi<\hbar\omega_{\mathrm{D}}$ 的概率，并讨论弱耦合极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设两电子束缚态能量相对 $2E_{\mathrm{F}}$ 为 $-\Delta$，其中 $\Delta>0$。在壳层内展开波函数后，成对振幅满足
+\[
+(2\xi_{\mathbf{k}}+\Delta)a_{\mathbf{k}}=\frac{|g|}{V}\sum_{\mathbf{k}'}a_{\mathbf{k}'}.
+\]
+非零解要求
+\[
+1=\frac{|g|}{V}\sum_{\mathbf{k}}\frac{1}{2\xi_{\mathbf{k}}+\Delta}
+=\frac{|g|N(0)}{2}\ln\!\left(1+\frac{2\hbar\omega_{\mathrm{D}}}{\Delta}\right).
+\]
+因 $V^{-1}\sum_{\mathbf{k}}\to\int N(0)\,\dd\xi$，$|g|N(0)$ 为无量纲耦合。右端随 $\Delta$ 从 $0^+$ 增至无穷由无穷严格减至零，因此任意 $|g|>0$ 都有唯一正解，且
+\[
+\boxed{\Delta=\frac{2\hbar\omega_{\mathrm{D}}}{\exp[2/(|g|N(0))]-1}.}
+\]
+\item 当 $|g|N(0)\ll1$ 时，分母的 $-1$ 可忽略，故
+\[
+\boxed{\Delta\simeq2\hbar\omega_{\mathrm{D}}
+\exp\!\left[-\frac{2}{|g|N(0)}\right].}
+\]
+
+
+\item 记 $\Omega=\hbar\omega_{\mathrm{D}}$，将解写为 $a_{\mathbf{k}}=C/(2\xi_{\mathbf{k}}+\Delta)$，壳层外为零。有序自旋基中 $\mathbf{k}$ 与 $-\mathbf{k}$ 是不同正交态，按题设逐一计数，不另乘自旋简并因子。归一化给出
+\[
+1=VN(0)|C|^2\int_0^\Omega\frac{\dd\xi}{(2\xi+\Delta)^2}
+=VN(0)|C|^2\frac{\Omega}{\Delta(\Delta+2\Omega)}.
+\]
+可取 $C=\sqrt{\Delta(\Delta+2\Omega)/[VN(0)\Omega]}$ 为实正数。
+\item 概率为上下两区积分之比：
+\[
+P_{\mathrm{upper}}=
+\frac{(\Delta+\Omega)^{-1}-(\Delta+2\Omega)^{-1}}{\Delta^{-1}-(\Delta+2\Omega)^{-1}}
+=\frac{\Delta}{2(\Delta+\Omega)}.
+\]
+弱耦合 $\Delta\ll\Omega$ 时，$P_{\mathrm{upper}}\simeq\Delta/(2\Omega)\simeq\ee^{-2/(|g|N(0))}$，即配对概率集中于费米面上方的窄能区。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+绝缘固体中有 $N$ 个彼此独立的非简并两能级缺陷，每个缺陷的基态和激发态能量分别为
+$0,\Delta$（$\Delta>0$），总粒子数固定。
+\begin{enumerate}
+\item 求其热容 $C(T)$，讨论高、低温极限。
+\item 证明热容峰值对应的无量纲变量 $x=\Delta/(\kB T)$ 必须满足 $x\tanh(x/2)=2$。
+\item 证明该正数解唯一。
+
+\item 求熵 $S(T)$，并计算 $\int_0^\infty C(T)\dd T/T$。说明该积分如何计数两能级系统可用的微观状态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 \(\beta=1/(\kB T)\)、$x=\Delta/(\kB T)$，单缺陷配分函数 $z=1+\ee^{-x}$，所以
+\[
+U=-N\partial_\beta\ln z=\frac{N\Delta}{1+\ee^x},\qquad
+\boxed{C=N\kB \frac{x^2\ee^x}{(1+\ee^x)^2}
+=N\kB \frac{x^2}{4\cosh^2(x/2)}.}
+\]
+低温 $x\gg1$ 时 $C\sim N\kB x^2\ee^{-x}$；高温 $x\ll1$ 时
+$C\sim N\kB x^2/4=N\Delta^2/(4\kB T^2)$。两端均趋零。
+\item 因为 $x(T)$ 在 $T>0$ 单调且导数非零，可对 $x$ 求驻点：
+\[
+\frac{\dd\ln C}{\dd x}=\frac{2}{x}-\tanh(x/2)=0
+\quad\Longrightarrow\quad
+\boxed{x\tanh(x/2)=2.}
+\]
+\item 设 $f(x)=x\tanh(x/2)$，则
+\[
+f'(x)=\tanh(x/2)+\frac{x}{2}\sech^2(x/2)>0
+\quad(x>0).
+\]
+又 $f(0)=0$、$f(x)\to\infty$，故 $f(x)=2$ 恰有一个正解。
+$\dd\ln C/\dd x=[2-f(x)]/x$ 在该点前正后负，所以此唯一驻点就是全局热容峰值。
+
+\item 由 $F=-N\kB T\ln(1+\ee^{-x})$，
+\[
+S=\frac{U-F}{T}=N\kB \left[\ln(1+\ee^{-x})+\frac{x}{1+\ee^x}\right].
+\]
+基态不简并，故 $S(0)=0$；高温两个能级等概率，故 $S(\infty)=N\kB \ln2$。
+在固定参数和体积下 $\dd S=C\dd T/T$，从而
+\[
+\int_0^\infty\frac{C(T)}{T}\dd T=N\kB \ln2=\kB \ln(2^N).
+\]
+积分有限，正好对应 $N$ 个独立非简并两能级中心的总状态数 $2^N$。
+\end{enumerate}
+\end{solution}
+\end{question}

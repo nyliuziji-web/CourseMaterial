@@ -1,0 +1,166 @@
+\heading{量子力学-cqh-模拟题1-期中}
+
+\begin{question}
+质量为 $m>0$ 的粒子位于 $0<x<L$，$L>0$。在希尔伯特空间 $L^2(0,L)$ 中取
+$H=-\hbar^2\dd^2/(2m\dd x^2)$，定义域中的函数有平方可积的二阶弱导数，并满足
+$\psi(L)=0$、$\psi'(0)=\eta\psi(0)$，其中实参数 $\eta$ 的单位为 $\mathrm{m}^{-1}$。
+\begin{enumerate}
+\item 用边界型证明这些边界条件使 $H$ 自伴，并说明端点概率流。
+\item 分别求正、零、负能量的本征方程，确定负能态存在的充要条件及其数目。
+\item 对归一化的简单本征态，证明
+\[
+ \frac{\dd E}{\dd\eta}=\frac{\hbar^2}{2m}|\psi(0)|^2.
+\]
+解释这一结果为何不能直接由体内的 $\partial H/\partial\eta=0$ 得到。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $C=\hbar^2/(2m)$。两次分部积分给出
+\[
+ \langle f,Hg\rangle-\langle Hf,g\rangle
+ =-C[f^*g'-f'^*g]_0^L=0.
+\]
+反过来，若 $g$ 属于伴随定义域，对任意满足题定条件的 $f$ 上式均为零，则分别任取 $f'(L)$、$f(0)$，得到 $g(L)=0$、$g'(0)=\eta g(0)$。因此伴随定义域等于原定义域。概率流为 $j=(\hbar/m)\Im(\psi^*\psi')$，两个端点都为零。
+\item 对 $E=Ck^2>0$，取 $\psi=A\sin k(L-x)$，其中 $k>0$、$A$ 是归一化常数，边界条件给出
+$-k\cos kL=\eta\sin kL$。零能量的解 $\psi=A(L-x)$ 要求 $\eta=-1/L$。
+对 $E=-C\kappa^2<0$，$\kappa>0$，有
+\[
+ \psi=A\sinh\kappa(L-x),\qquad \eta=-\kappa\coth\kappa L,\qquad
+ |A|^{-2}=\frac{\sinh2\kappa L}{4\kappa}-\frac{L}{2}.
+\]
+令 $z=\kappa L$，函数 $z\coth z$ 从 $1$ 严格增至无穷，因为其导数为
+$(\sinh z\cosh z-z)/\sinh^2z>0$。故 $\eta<-1/L$ 时恰有一个负能态，否则没有。
+\item 令 $u=\partial_\eta\psi$，对本征方程求导得
+$(H-E)u=E'\psi$；边界条件变为 $u(L)=0$、$u'(0)=\psi(0)+\eta u(0)$。与 $\psi$ 作内积，用第 (a) 问的边界型转换：
+\[
+ E'=-C[\psi^*u'-\psi'^*u]_0^L=C|\psi(0)|^2.
+\]
+参数改变的是算符定义域，体内微分表达式不变并不意味着谱不变。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+全实轴上质量为 $m>0$ 的自由粒子初态为
+\[
+ \psi(x,0)=(2\pi\sigma^2)^{-1/4}
+ \exp\left[-\frac{(1-\ii\chi)x^2}{4\sigma^2}+\frac{\ii p_0x}{\hbar}\right],
+\]
+其中 $\sigma>0$ 是长度、$p_0$ 是动量、$\chi$ 是实无量纲参数。
+\begin{enumerate}
+\item 求 $\langle x\rangle,\langle p\rangle$、两者的方差及对称协方差
+$C_{xp}=\langle\{x-\langle x\rangle,p-\langle p\rangle\}\rangle/2$，其中 $p=-\ii\hbar\dd/\dd x$、$\{A,B\}=AB+BA$。
+\item 求任意时刻的位置概率密度，并证明完整的协方差不确定关系取等号。
+\item 何时波包会在 $t>0$ 聚焦？求聚焦时间和最小位置方差，讨论其与海森堡不确定关系的相容性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 模平方是均值为零、方差为 $\sigma^2$ 的高斯密度。
+由
+\[
+ p\psi=\left[p_0+\frac{\hbar(\chi+\ii)x}{2\sigma^2}\right]\psi
+\]
+并作高斯积分，得到
+\[
+ \langle x\rangle=0,\quad\langle p\rangle=p_0,\quad
+ (\Delta x)^2=\sigma^2,\quad(\Delta p)^2=\frac{\hbar^2(1+\chi^2)}{4\sigma^2},\quad C_{xp}=\frac{\hbar\chi}{2}.
+\]
+\item 自由演化的海森堡方程给出 $x(t)=x+pt/m$、$p(t)=p$。因此令
+\[
+ s_t^2=\sigma^2+\frac{\hbar\chi t}{m}
+       +\frac{\hbar^2(1+\chi^2)t^2}{4m^2\sigma^2},
+\]
+有 $\langle x(t)\rangle=p_0t/m$。自由传播积分的指数是初始高斯指数与
+$\ii m(x-y)^2/(2\hbar t)$ 之和，对积分变量 $y$ 配方后仍为高斯；按归一化确定模平方为
+\[
+ |\psi(x,t)|^2=\frac{\exp[-(x-p_0t/m)^2/(2s_t^2)]}{\sqrt{2\pi s_t^2}}.
+\]
+此时 $C_{xp}(t)=\hbar\chi/2+t(\Delta p)^2/m$，直接代入得
+$s_t^2(\Delta p)^2-C_{xp}(t)^2=\hbar^2/4$。
+\item 把 $s_t^2$ 对 $t$ 求导，得
+\[
+ t_*=-\frac{2m\sigma^2\chi}{\hbar(1+\chi^2)},\qquad
+ s_{t_*}^2=\frac{\sigma^2}{1+\chi^2}.
+\]
+故向未来聚焦当且仅当 $\chi<0$。聚焦时协方差为零，且
+$s_{t_*}\Delta p=\hbar/2$；较窄的位置分布对应初态已具有的较大动量涨落。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个可区分的自旋 $1/2$ 粒子具有哈密顿算符
+\[
+ H=\frac{J}{4}(\sigma_{1x}\sigma_{2x}+\sigma_{1y}\sigma_{2y}
+             +\Delta\sigma_{1z}\sigma_{2z})
+   +\frac{h}{2}(\sigma_{1z}-\sigma_{2z}),
+\]
+其中 $J>0$、$h$ 为能量，$\Delta$ 为实无量纲数。
+$\sigma_{1a}=\sigma_a\otimes I_2$、$\sigma_{2a}=I_2\otimes\sigma_a$，$I_2$ 是二维单位矩阵；在 $\sigma_z$ 本征基 $\ket{\uparrow},\ket{\downarrow}$ 中
+$\sigma_x=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$、
+$\sigma_y=\left(\begin{smallmatrix}0&-\ii\\\ii&0\end{smallmatrix}\right)$、
+$\sigma_z=\diag(1,-1)$。
+\begin{enumerate}
+\item 写出四维矩阵并求完整能谱及归一化本征态。
+\item 给出基态随 $h,\Delta$ 改变的全部分支和简并线。
+\item 对唯一基态求约化密度矩阵及纠缠熵；对非简并分支的边界极限作说明。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按 $\ket{\uparrow\uparrow},\ket{\uparrow\downarrow},\ket{\downarrow\uparrow},\ket{\downarrow\downarrow}$ 排列，
+\[
+ H=\begin{pmatrix}J\Delta/4&0&0&0\\0&-J\Delta/4+h&J/2&0\\
+ 0&J/2&-J\Delta/4-h&0\\0&0&0&J\Delta/4\end{pmatrix}.
+\]
+令 $R=\sqrt{h^2+J^2/4}$、$\cos\theta=h/R$、$\sin\theta=J/(2R)>0$。
+中间块的两个本征态和能量为
+\begin{align*}
+ \ket{+}&=\cos(\theta/2)\ket{\uparrow\downarrow}
+       +\sin(\theta/2)\ket{\downarrow\uparrow},&E_+&=-J\Delta/4+R,\\
+ \ket{-}&=-\sin(\theta/2)\ket{\uparrow\downarrow}
+       +\cos(\theta/2)\ket{\downarrow\uparrow},&E_-&=-J\Delta/4-R.
+\end{align*}
+两个平行自旋态均有能量 $E_{\mathrm{p}}=J\Delta/4$。
+\item 比较 $E_--E_{\mathrm{p}}=-J\Delta/2-R$：$\Delta>-2R/J$ 时基态唯一，为 $\ket{-}$；
+$\Delta<-2R/J$ 时基态空间由两个平行态张成，维数为二；等号处维数为三。因 $R>0$，$\ket{+}$ 不会参与基态简并。
+\item 对 $\ket{-}$ 在第二个自旋上取偏迹，交叉项因 $\braket{\uparrow}{\downarrow}=0$ 消失，故
+\[
+ \rho_1=\diag\left(\frac{1-h/R}{2},\frac{1+h/R}{2}\right).
+\]
+令这两个本征值为 $p_-,p_+$，无量纲纠缠熵为
+$S=-p_-\ln p_--p_+\ln p_+$。$h=0$ 时 $S=\ln2$；$|h|/J\to\infty$ 时 $S\to0$。
+接近简并线但仍在唯一基态一侧，熵连续趋于上述值；简并线上任意基态的熵取决于所选线性组合，不能赋予单一数值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+半轴 $x>0$ 上取微分表达式
+\[
+ H=\frac{\hbar^2}{2m}\left(-\frac{\dd^2}{\dd x^2}+\frac{g}{x^2}\right),\qquad
+ m>0,\quad-\frac{1}{4}<g<\frac{3}{4}.
+\]
+内积为 $\int_0^\infty f^*h\,\dd x$。从紧支撑光滑函数出发，将非负二次型闭包所对应的自伴实现称为 Friedrichs 实现。
+\begin{enumerate}
+\item 求零点附近的两种幂律，判断局部平方可积性，并说明仅要求 $\psi(0)=0$ 是否足以指定算符。
+\item 令 $\nu=\sqrt{g+1/4}$，通过一阶因子分解证明 Friedrichs 实现非负，写明它选择的零点边界行为。
+\item 证明该实现没有负能或零能束缚态；解释任意选择两种局部幂律的混合系数为何可能引入新的长度尺度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\psi\sim x^a$，最低次项给出 $a(a-1)=g$，故
+$a_\pm=1/2\pm\nu$，$0<\nu<1$。积分 $\int_0^\epsilon x^{2a}\dd x$ 在 $a>-1/2$ 时收敛，因此两支都局部平方可积，零点是需要一个边界条件的端点。
+$g<0$ 时两支都趋零，$\psi(0)=0$ 不能区分它们。$0\le g<3/4$ 时慢支为常数或发散；在最大算符域内要求 $\psi(0)=0$ 会排除慢支，选出 Friedrichs 条件。
+\item 记 $a=1/2+\nu$、$B=\dd/\dd x-a/x$。对紧支撑函数积分分部，边界项为零，得到
+\[
+ \int_0^\infty\left(|\psi'|^2+\frac{g}{x^2}|\psi|^2\right)\dd x
+ =\int_0^\infty|B\psi|^2\dd x\ge0,
+\]
+因为 $a(a-1)=g$。二次型闭包保持非负；其自伴实现排除 $x^{1/2-\nu}$ 的系数，即选取
+$\psi(x)=A x^{1/2+\nu}+o(x^{1/2+\nu})$ 的本征函数分支。
+\item 非负性排除负本征值。若存在归一化零能本征态，则上式要求 $B\psi=0$，即
+$\psi=Cx^{1/2+\nu}$；它在无穷远不平方可积，因此零能束缚态也不存在。
+一般局部形式为 $A x^{1/2+\nu}+D x^{1/2-\nu}$。比值 $D/A$ 的量纲是长度的 $2\nu$ 次方，固定一个非零有限比值会给出新的长度尺度。实的有限非零比值对应具有该尺度的另一自伴实现。
+\end{enumerate}
+\end{solution}
+\end{question}

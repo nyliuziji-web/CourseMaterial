@@ -1,0 +1,235 @@
+\heading{计算物理学-cj-模拟题2-期末}
+
+\begin{question}
+目标密度为 $p(x)=(2\pi\sigma^2)^{-1/2}\exp[-x^2/(2\sigma^2)]$，提议密度为 $q(x)=(2\pi\tau^2)^{-1/2}\exp[-x^2/(2\tau^2)]$，其中 $\sigma,\tau>0$ 与 $x$ 同单位。以独立 $q$ 样本的权重 $w=p/q$ 估计 $\int p\,\dd x=1$。
+\begin{enumerate}
+\item 求权重二阶矩有限的充要条件。
+\item 计算二阶矩和均值估计方差，并求最优提议宽度。
+\item 若改用独立提议的 Metropolis--Hastings 链，该方差发散是否意味着目标平稳分布不存在？给出依据。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 密度比为 $w=(\tau/\sigma)\ee^{-x^2/(2\sigma^2)+x^2/(2\tau^2)}$。
+二阶矩的积分为
+\[
+ \E_qw^2=\frac{\tau}{\sqrt{2\pi}\sigma^2}
+ \int_{\mathbb{R}}\ee^{-\left(1/\sigma^2-1/(2\tau^2)\right)x^2}\dd x.
+\]
+故它有限当且仅当 $2\tau^2>\sigma^2$；等号时被积函数为正常数，同样发散。
+\item 用 Gaussian 积分得到 $\E_qw^2=\tau^2/[\sigma\sqrt{2\tau^2-\sigma^2}]$。
+$M$ 个独立权重平均的方差为 $(\E_qw^2-1)/M$。设 $z=\tau^2/\sigma^2>1/2$，二阶矩为 $z/\sqrt{2z-1}$；求导给 $(z-1)/(2z-1)^{3/2}$，所以在 $\tau=\sigma$ 达最小值一，此时权重恒为一。
+\item 独立提议链的接受率为 $\min\{1,p(y)q(x)/[p(x)q(y)]\}$，该构造逐对满足 $p(x)q(y)a(y\mid x)=p(y)q(x)a(x\mid y)$。
+任何正宽度下提议具有全实轴支持，故 $p$ 仍为平稳密度；重要性权重方差发散不等于平稳密度不存在。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+周期盒长 $L$、横截面积 $A_\perp$ 中的一维静电模型采用 $N$ 个节点，$h=L/N$。势 $\phi_j$ 的单位为 $\mathrm{V}$，电荷密度 $\rho_j$ 的单位为 $\mathrm{C\,m^{-3}}$，要求 $\sum_j\rho_j=0$ 并固定 $\sum_j\phi_j=0$。介电常数为 $\varepsilon>0$，离散方程为 $\varepsilon(-\Delta_h)\boldsymbol{\phi}=\boldsymbol{\rho}$。
+\begin{enumerate}
+\item 用相邻节点势差定义面电场，并证明场能与电荷势能相等。
+\item 粒子电荷 $Q_p$ 以可微权重 $W_j(x_p)$ 沉积到网格，满足 $\sum_jW_j=1$；给出含均匀中和背景的密度。
+\item 对总离散能量求粒子力，证明沉积与力插值应满足的关系。
+\item 在粒子位于两个节点之间且使用线性权重时，写出力，并说明何种误差仍需网格收敛检查。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $E_{j+1/2}=-(\phi_{j+1}-\phi_j)/h$，周期下标取模。离散分部积分给
+\[
+ U=\frac{\varepsilon A_\perp h}{2}\sum_jE_{j+1/2}^2
+ =\frac{\varepsilon A_\perp h}{2}\boldsymbol{\phi}^{\mathsf T}(-\Delta_h)\boldsymbol{\phi}
+ =\frac{A_\perp h}{2}\sum_j\rho_j\phi_j.
+\]
+第一步恒等式可将右侧展开为 $\sum_j(\phi_{j+1}-\phi_j)^2/h^2$ 直接验证。
+\item 密度为
+$\rho_j=\sum_pQ_pW_j(x_p)/(A_\perp h)-\sum_pQ_p/(A_\perp L)$。
+前一项每个粒子的网格总电荷为 $Q_p$，后一项抵消总电荷，故满足周期 Poisson 的兼容条件。背景与粒子位置无关。
+\item 在零均值子空间中记 $G=[\varepsilon(-\Delta_h)]^{-1}$，它为对称矩阵，$U=(A_\perp h/2)\boldsymbol{\rho}^{\mathsf T}G\boldsymbol{\rho}$。
+微分时两个密度因子给相同贡献，所以
+\[
+ F_p=-\frac{\partial U}{\partial x_p}
+ =-A_\perp h\sum_j\phi_j\frac{\partial\rho_j}{\partial x_p}
+ =-Q_p\sum_j\phi_j\frac{\dd W_j(x_p)}{\dd x_p}.
+\]
+若沉积与力插值分别随意选择，所得力未必是所计算能量的负梯度，可能造成额外能量漂移。
+\item 在 $x_j<x_p<x_{j+1}$，权重为 $W_j=(x_{j+1}-x_p)/h$、$W_{j+1}=(x_p-x_j)/h$，其他为零。代入得
+$F_p=Q_p(\phi_j-\phi_{j+1})/h=Q_pE_{j+1/2}$。
+节点处采用相应单侧定义或更光滑形函数。即使离散力与能量一致，有限网格仍可能产生位置依赖的自能及色散误差；应同时细化网格、检查平移粒子后的能量变化。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+温度为 $T>0$、粒子数为正整数 $N$ 的三维经典正则体系采用 Lennard--Jones 成对势 $U(r)=4\epsilon[(\sigma/r)^{12}-(\sigma/r)^6]$，$\epsilon>0$ 为能量、$\sigma>0$ 为长度。周期立方盒边长为 $L$，截断半径满足 $r_c<L/2$，力的径向标量为 $F(r)=-\dd U/\dd r$，正号表示相互排斥；$r$ 为两粒子距离。
+\begin{enumerate}
+\item 求径向力及极小值位置。
+\item 分别写出势能平移与力平移的截断形式，并检查截断点连续性。
+\item 给出三维压强的维里表达式，明确键计数和力的方向。
+\item 设计检验程序中能量与力一致性的有限差分测试。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 求导得到
+$F(r)=24\epsilon[2(\sigma/r)^{12}-(\sigma/r)^6]/r$。
+零力点满足 $(\sigma/r)^6=1/2$，故 $r_m=2^{1/6}\sigma$；此处势能 $-\epsilon$，二阶导数为正，因而为极小值。
+\item 势能平移定义 $U_E(r)=U(r)-U(r_c)$（$r<r_c$），外部为零；势连续，但内侧力 $F(r)$ 一般在 $r_c$ 跳到零。
+力平移定义
+\[
+ U_F(r)=U(r)-U(r_c)-(r-r_c)\left.\frac{\dd U}{\dd r}\right|_{r_c},\qquad r<r_c,
+\]
+外部为零。其力为 $F_F(r)=F(r)-F(r_c)$，所以势和一阶导数在截断处都连续。力平移改变了整个作用区的力。
+\item 令 $\mathbf{r}_{ij}$ 为由粒子 $j$ 指向 $i$ 的最近像位移，$\mathbf{F}_{ij}=F_F(r_{ij})\mathbf{r}_{ij}/r_{ij}$ 为 $j$ 对 $i$ 的力。体积 $V=L^3$，有
+\[
+ P=\frac{N\kB T}{V}+\frac{1}{3V}\left\langle\sum_{i<j}\mathbf{r}_{ij}\cdot\mathbf{F}_{ij}\right\rangle.
+\]
+每对只计一次，第二项单位也是能量每体积。该式对应实际截断后的模型。
+\item 选取避开重合、节点跨界歧义和截断点的构型，对某粒子坐标作 $\pm\delta$ 扰动，检查
+$F_{i\alpha}\approx-[U_{\mathrm{tot}}(\mathbf{r}_i+\delta\hat{\mathbf{e}}_\alpha)-U_{\mathrm{tot}}(\mathbf{r}_i-\delta\hat{\mathbf{e}}_\alpha)]/(2\delta)$。
+对一系列 $\delta$ 应先出现二阶误差下降，再进入舍入平台；同时检查 $\sum_i\mathbf{F}_i=0$。最近像向量必须在能量和力中使用同一规则。靠近 $r_c$ 还应分别检查函数和一阶导数的左右极限。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在逆温度 $\beta$ 的正则系综中记录独立平衡能量 $E_i$ 及观测量 $A_i$，希望估计 $\beta' =\beta+\delta\beta$ 的期望。两温度采用同一个 Hamiltonian。
+\begin{enumerate}
+\item 由概率比推导直方图重加权公式，说明归一化常数如何消去。
+\item 推导小温差下 $\langle A\rangle$ 的一阶变化。
+\item 若旧系综能量近似 Gaussian，均值为 $\mu_E$、方差为 $s_E^2$，求权重有效样本比例并说明适用限制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两系综密度比除常数外为 $w(E)=\ee^{-\delta\beta E}$。因此
+$\langle A\rangle_{\beta'}=\langle Aw\rangle_\beta/\langle w\rangle_\beta$，样本估计为 $\sum_iA_iw_i/\sum_iw_i$。
+$\delta\beta E$ 无量纲。可从指数中减去最大值以避免上溢，该共同因子在比值中消去。有限样本比值估计一般不是严格无偏的。
+\item 对归一化指数权重求导得
+$\partial_\beta\langle A\rangle=-\langle AE\rangle+\langle A\rangle\langle E\rangle=-\Cov(A,E)$，假设 $A$ 本身不显含 $\beta$。
+于是 $\langle A\rangle_{\beta+\delta\beta}=\langle A\rangle_\beta-\delta\beta\Cov(A,E)+O(\delta\beta^2)$。
+\item \begin{minipage}[t]{\linewidth}
+Gaussian 矩母函数给
+$\langle w\rangle=\ee^{-\delta\beta\mu_E+(\delta\beta)^2s_E^2/2}$，
+$\langle w^2\rangle=\ee^{-2\delta\beta\mu_E+2(\delta\beta)^2s_E^2}$。
+在大样本极限，权重有效样本比例
+$M_{\mathrm{eff}}/M\simeq\langle w\rangle^2/\langle w^2\rangle=\ee^{-(\delta\beta)^2s_E^2}$。
+因此需要 $|\delta\beta|s_E$ 不大。若分布双峰或目标系综的重要区域未被旧样本访问，Gaussian 近似和这一估计都可能失效；重加权不能创造未采到的相。
+\end{minipage}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{32\baselineskip}\fi
+\begin{question}
+一维径向基核为 $k(x,y)=\exp[-(x-y)^2/(2\ell^2)]$，$\ell>0$。给定互异实节点 $x_1,\ldots,x_n$，核矩阵 $K_{ij}=k(x_i,x_j)$。
+\begin{enumerate}
+\item 用 Gaussian Fourier 积分证明任意有限核矩阵半正定。
+\item 对互异节点证明严格正定，写出所需的线性无关论证。
+\item 在 $f(x)=\sum_j\alpha_jk(x,x_j)$ 中最小化 $\|\mathbf{y}-K\boldsymbol{\alpha}\|^2+\lambda\boldsymbol{\alpha}^{\mathsf T}K\boldsymbol{\alpha}$，$\lambda>0$，求预测函数。
+\item 说明该预测与 Gaussian 过程后验均值的关系，以及预测均值相同不意味着哪些信息也相同。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item Gaussian 积分的 Fourier 形式为
+\[
+ k(x,y)=\frac{\ell}{\sqrt{2\pi}}\int_{\mathbb{R}}\ee^{-\ell^2q^2/2}\ee^{\ii q(x-y)}\dd q.
+\]
+对任意 $\mathbf{c}\in\mathbb{C}^n$，代入有限和得
+\[
+ \mathbf{c}^\dagger K\mathbf{c}=\frac{\ell}{\sqrt{2\pi}}\int\ee^{-\ell^2q^2/2}
+ \left|\sum_jc_j\ee^{-\ii qx_j}\right|^2\dd q\ge0.
+\]
+\item 若二次型为零，连续非负被积函数在实轴处处为零，故 $\sum_jc_j\ee^{-\ii qx_j}=0$ 对一切 $q$ 成立。
+在 $q=0$ 求 $r=0,\ldots,n-1$ 阶导数，得到 $\sum_jc_jx_j^r=0$。
+这是 Vandermonde 线性系统，行列式为 $\prod_{i<j}(x_j-x_i)\ne0$，所以所有 $c_j=0$；因此 $K$ 严格正定。
+\item 对系数求梯度，得到 $2K(K\boldsymbol{\alpha}-\mathbf{y})+2\lambda K\boldsymbol{\alpha}=0$。
+因 $K$ 可逆，$\boldsymbol{\alpha}=(K+\lambda I_n)^{-1}\mathbf{y}$。
+二次型的 Hessian 为 $2K(K+\lambda I_n)$，在共同本征基上特征值均正，故这是唯一极小值。预测为 $f(x)=\mathbf{k}_x^{\mathsf T}(K+\lambda I_n)^{-1}\mathbf{y}$，$\mathbf{k}_x=(k(x,x_j))_{j=1}^n$。
+\item 若先验为此核的零均值 Gaussian 过程，观测噪声独立、方差为 $\lambda$，联合 Gaussian 条件化给相同均值。
+但核岭回归的目标函数本身只给点预测，不自动给出概率模型。Gaussian 过程另外给潜在函数方差 $k(x,x)-\mathbf{k}_x^{\mathsf T}(K+\lambda I_n)^{-1}\mathbf{k}_x$，带噪声预测再加 $\lambda$；这些不确定度需要所述概率假设。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一个二站点归一化模型以实失衡量 $z\in[-1,1]$ 描述，其变分能量为
+$E(z)=-t\sqrt{1-z^2}-Uz^2/4+hz$，其中 $t>0$、$U\ge0$ 和外场参数 $h$ 均为能量。
+\begin{enumerate}
+\item 在 $h=0$ 求全部驻点及其稳定性。
+\item 把驻点条件改写为自洽迭代，计算对称解附近的线性收敛因子。
+\item 对混合迭代 $z_{n+1}=(1-\alpha)z_n+\alpha F(z_n)$，$0<\alpha\le1$，讨论能否使临界点以上的对称态稳定。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 内点导数为 $t z/\sqrt{1-z^2}-Uz/2$。始终有 $z=0$，其曲率为 $t-U/2$。
+当 $U>2t$ 时另有 $z=\pm\sqrt{1-(2t/U)^2}$；代入二阶导数 $t(1-z^2)^{-3/2}-U/2$ 得正值，二者为对称破缺极小值，$z=0$ 为极大值。
+$U<2t$ 时仅有对称极小值。$U=2t$ 的二次项为零，但展开 $E=-t+(t/8)z^4+O(z^6)$，仍为平坦极小值。端点因平方根尖斜率不构成更低能量态。
+\item 驻点方程可写成 $z=F(z)$，其中
+\[
+ F(z)=\frac{Uz/2-h}{\sqrt{t^2+(Uz/2-h)^2}}.
+\]
+此式的分母正，并保持 $|F|<1$。在 $h=0,z=0$，导数为 $F'(0)=U/(2t)$；故对称解在 $U<2t$ 时局部收敛，超过阈值时不稳定，阈值处线性收敛判据失效。
+\item 混合映射在零点的导数为 $1-\alpha+\alpha U/(2t)$。
+当 $U>2t$ 且 $\alpha>0$ 时它严格大于一，故任何这样的正混合都不能稳定对称态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在时间 $T_o>0$ 内记录到 $k\in\{0,1,\ldots\}$ 个独立泊松事件，未知速率为 $\lambda>0$。先验为
+\[
+p(\lambda)=\frac{b^a}{\Gamma(a)}\lambda^{a-1}\ee^{-b\lambda},\qquad a,b>0.
+\]
+\begin{enumerate}
+\item 求归一化后验分布。
+\item 求后验均值、方差和众数，保留边界情形。
+\item 对未来时长 $\tau>0$ 推导事件数 $K$ 的后验预测概率。
+\item 由全期望与全方差推导预测均值和方差，解释额外方差来源。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 似然为 $(\lambda T_o)^k\ee^{-\lambda T_o}/k!$。与先验相乘后，$\lambda$ 的幂次为 $a+k-1$，指数率为 $b+T_o$。
+记 $A=a+k$、$B=b+T_o$，用 $\int_0^\infty\lambda^{A-1}\ee^{-B\lambda}\dd\lambda=\Gamma(A)/B^A$ 归一化，得到后验 $B^A\lambda^{A-1}\ee^{-B\lambda}/\Gamma(A)$。
+\item 同一 Gamma 积分给 $\E\lambda=A/B$、$\Var\lambda=A/B^2$。
+对数密度导数为 $(A-1)/\lambda-B$。若 $A>1$，众数为 $(A-1)/B$；若 $A=1$，密度严格递减，在 $\lambda\to0^+$ 趋于有限上确界；若 $0<A<1$，密度在 $\lambda\to0^+$ 发散。后两种情形在本题的开参数域 $\lambda>0$ 内均无众数；仅在把零点纳入闭包的惯例下称其为边界众数。
+\item 将条件 Poisson 概率与后验相乘积分，得到
+\[
+ P(K=n\mid k)=\frac{\Gamma(A+n)}{\Gamma(A)n!}
+ \left(\frac{B}{B+\tau}\right)^A
+ \left(\frac{\tau}{B+\tau}\right)^n,\qquad n=0,1,\ldots.
+\]
+归一化可用 $(1-z)^{-A}=\sum_{n\ge0}\Gamma(A+n)z^n/[\Gamma(A)n!]$ 验证，其中 $z=\tau/(B+\tau)\in(0,1)$。
+\item 条件均值和方差都为 $\lambda\tau$，因此
+$\E K=\tau A/B$，
+$\Var K=\E(\lambda\tau)+\Var(\lambda\tau)=\tau A/B+\tau^2A/B^2$。
+第二项来自未知速率的后验不确定性；把速率直接固定为后验均值会遗漏它。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+空间离散后的态为 $\boldsymbol{\psi}\in\mathbb{C}^n$，哈密顿量为矩阵 $H$，$I=I_n$ 为单位矩阵。薛定谔方程为 $\ii\hbar\dot{\boldsymbol{\psi}}=H\boldsymbol{\psi}$。将网格权重吸收到态向量中，采用欧氏内积。取步长 $\Delta t>0$、$t_j=j\Delta t$，$j=0,1,\ldots$。Crank--Nicolson 更新为
+$(I+\ii\Delta t H/(2\hbar))\boldsymbol{\psi}_{j+1}=(I-\ii\Delta t H/(2\hbar))\boldsymbol{\psi}_j$。
+\begin{enumerate}
+\item 当 $H=H^\dagger$ 时证明更新酉，并求单个能量本征态的数值相位。
+\item 求相位误差主项，解释大步长下范数守恒为何不足以保证物理精度。
+\item 当 $H=K-\ii W$，$K,W$ Hermitian 且 $W\ge0$ 时，推导一步范数损失公式。
+\item 说明吸收层参数和网格、步长分别需要怎样的独立检查。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $a=\Delta t/(2\hbar)$。实能量 $E$ 的放大因子为 $(1-\ii aE)/(1+\ii aE)$，模为一。
+$H$ 可酉对角化，更新在同一本征基上为这些单位模因子，所以整体酉。相位为 $-2\arctan(aE)$，连续相位为 $-E\Delta t/\hbar$。
+\item 展开得数值相位减精确相位为 $E^3\Delta t^3/(12\hbar^3)+O(\Delta t^5)$。固定总时间的误差为二阶。
+当 $|E|\Delta t/\hbar$ 很大，数值相角饱和于 $\pm\pi$，因而高能模虽不增幅，传播速度和干涉相位仍可严重失真。
+\item 记 $\boldsymbol{\psi}_m=(\boldsymbol{\psi}_{j+1}+\boldsymbol{\psi}_j)/2$，差分方程给
+$\boldsymbol{\psi}_{j+1}-\boldsymbol{\psi}_j=-\ii\Delta t(K-\ii W)\boldsymbol{\psi}_m/\hbar$。
+两端与中点内积取实部，利用 Hermitian 的期望值为实数，得到
+\[
+ \|\boldsymbol{\psi}_{j+1}\|^2-\|\boldsymbol{\psi}_j\|^2
+ =-\frac{2\Delta t}{\hbar}\boldsymbol{\psi}_m^\dagger W\boldsymbol{\psi}_m\le0.
+\]
+\item 先以 $W=0$ 的可解本征模检查时间相位和网格能谱；再固定空间与时间分辨率，改变吸收层宽度及强度，测量回反射和透出概率。
+过强且突变的吸收层可反射波包，范数下降本身不能证明开放边界近似正确。最后用离开吸收区的总概率与积分损失核对概率记账。
+\end{enumerate}
+\end{solution}
+\end{question}
+

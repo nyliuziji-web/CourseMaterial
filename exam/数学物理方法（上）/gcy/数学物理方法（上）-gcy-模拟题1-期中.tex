@@ -1,0 +1,108 @@
+\heading{数学物理方法（上）-gcy-模拟题1-期中}
+
+\begin{question}
+设 $z=x+\ii y$，$x,y\in\mathbb{R}$，实常数 $a,b,c,d$ 给定，令 $u(x,y)=x^3-3xy^2+ax^2+by^2+cx+dy$。
+\begin{enumerate}
+\item 求存在整函数 $f=u+\ii v$ 的充要条件，并由 Cauchy--Riemann 方程构造满足 $f(0)=0$ 的 $f$。
+\item 求 $f$ 的全部临界点，即满足 $f\,\!\prime(z)=0$ 的点，讨论二重临界点出现的条件。
+\item 取 $R>0$，沿圆 $|z|=R$ 逆时针计算 $\displaystyle\oint f(z)z^{-4}\,\dd z$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 解析函数的实部满足 $u_{xx}+u_{yy}=0$，而本题该和为 $2(a+b)$，故必要条件为 $b=-a$。此时
+\[
+v_y=u_x=3x^2-3y^2+2ax+c,
+\qquad v=3x^2y-y^3+2axy+cy+g(x).
+\]
+由 $v_x=-u_y=6xy+2ay-d$ 得 $g'(x)=-d$。因此 $v=3x^2y-y^3+2axy+cy-dx+C$。$f(0)=0$ 给出 $C=0$，从而
+\[f(z)=z^3+az^2+(c-\ii d)z,\qquad b=-a.\]
+这个多项式确实具有给定实部，故条件也充分。
+\item 由 $f'(z)=3z^2+2az+c-\ii d$，临界点为
+\[z_\pm=\frac{-a\pm\sqrt{a^2-3c+3\ii d}}{3}.\]
+根号两值只交换两根。当且仅当 $d=0$ 且 $a^2=3c$ 时两根重合于 $-a/3$；此时 $f'$ 有二重零点。其余情形两个临界点均为单根。
+\item 直接除以 $z^4$ 得 $f(z)/z^4=z^{-1}+az^{-2}+(c-\ii d)z^{-3}$。原点留数为 $1$，故积分为 $2\pi\ii$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在上半平面 $H=\{z\in\mathbb{C}:\Im z>0\}$ 上定义 $w=T(z)=(z-\ii)/(z+\ii)$，写 $w=u+\ii v$。
+\begin{enumerate}
+\item 证明 $T$ 将 $H$ 双射到单位圆盘 $D=\{w:|w|<1\}$，并求逆映射。
+\item 对给定实数 $h>0$，求水平直线 $\Im z=h$ 的像，说明像曲线上哪个点不取。
+\item 求面积元在此映射下的 Jacobian；说明在 $H$ 内是否存在局部面积保持的点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 有 $|z+\ii|^2-|z-\ii|^2=4\Im z>0$，故 $|T(z)|<1$。由 $w(z+\ii)=z-\ii$ 解得
+\[z=\ii\frac{1+w}{1-w},\qquad \Im z=\frac{1-|w|^2}{|1-w|^2}>0\quad(|w|<1).\]
+该式在 $D$ 上给出唯一原像，故 $T$ 为双射。
+\item 将逆式的虚部置为 $h$，得到
+\[(u-h/(1+h))^2+v^2=(1+h)^{-2}.\]
+该圆在 $w=1$ 与单位圆相切；$w=1$ 对应扩充平面的无穷远点，没有有限 $z$ 与之对应，所以须去掉该点。其余圆上点均由所给直线上的唯一有限点得到。
+\item 解析映射的实 Jacobian 矩阵为 $\bigl(\begin{smallmatrix}\Re T'&-\Im T'\\\Im T'&\Re T'\end{smallmatrix}\bigr)$，其行列式为 $|T'|^2$。由于 $T'=2\ii/(z+\ii)^2$，
+\[\dd u\,\dd v=\frac{4}{|z+\ii|^4}\,\dd x\,\dd y.\]
+局部面积保持要求 $|z+\ii|^2=2$，即圆 $x^2+(y+1)^2=2$ 位于 $y>0$ 的弧段。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $C$ 为依次连接 $0,1,1+\ii,0$ 的闭合三角形边界，按此顺序定向；$\overline z$ 表示复共轭。
+\begin{enumerate}
+\item 分别参数化三条边，直接计算 $\displaystyle I=\oint_C\overline z\,\dd z$。
+\item 对一般分段光滑的正向简单闭曲线，用 $z=x+\ii y$ 推导该积分与围成面积的关系。
+\item 能否在包含该三角形的开区域内构造函数 $F$ 满足 $F\,\!\prime(z)=\overline z$？给出理由，并说明积分为零是否足以反推被积函数解析。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 三条边分别取 $z=t$、$z=1+\ii t$、$z=(1+\ii)(1-t)$，其中 $0\le t\le1$。相应积分为
+\[I_1=\int_0^1t\dd t=\tfrac{1}{2},\quad
+I_2=\int_0^1(t+\ii)\dd t=\tfrac{1}{2}+\ii,\quad
+I_3=-2\int_0^1(1-t)\dd t=-1.\]
+故 $I=\ii$。
+\item 展开 $\overline z\,\dd z=x\dd x+y\dd y+\ii(x\dd y-y\dd x)$。实部是 $\dd\bigl[(x^2+y^2)/2\bigr]$，闭曲线积分为零。Green 公式把虚部化成区域 $\Omega$ 上的面积积分：
+\[\oint_C(x\dd y-y\dd x)=\iint_\Omega[\partial_x x-\partial_y(-y)]\dd x\dd y=2\operatorname{Area}(\Omega).\]
+因此 $\oint_C\overline z\,\dd z=2\ii\operatorname{Area}(\Omega)$。
+\item 若存在该原函数，则沿任一分段光滑路径有 $\dd F=F'(z)\dd z$，闭曲线积分必为零，与本题 $I=\ii$ 矛盾。单条曲线积分为零也不足以判定解析，例如 $g(z)=\overline z^{\,2}$ 在任何开集均不解析，但在圆 $|z|=1$ 上 $g(z)=z^{-2}$，其闭路积分为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+对实参数 $a$，沿逆时针圆 $C:|z|=2$ 定义通常意义下的路径积分 $\displaystyle I(a)=\oint_C\frac{\ee^z}{z^2(z-a)}\,\dd z$。
+\begin{enumerate}
+\item 当 $0<|a|<2$ 时计算 $I(a)$，写出两处极点的贡献。
+\item 计算 $|a|>2$ 及 $a=0$ 的情形，并判断 $a=\pm2$ 时积分是否存在。
+\item 证明第 (a) 问结果在 $a\to0$ 的极限与直接计算一致；说明为什么不能把它直接延拓穿过 $a=2$ 而代表原积分。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在 $z=0$ 的二阶极点，留数是
+\[\left.\frac{\dd}{\dd z}\frac{\ee^z}{z-a}\right|_{z=0}=-\frac{1}{a}-\frac{1}{a^2};\]
+在 $z=a$ 的简单极点，留数为 $\ee^a/a^2$。由留数定理，
+\[I(a)=2\pi\ii\frac{\ee^a-1-a}{a^2}\quad(0<|a|<2).\]
+\item $|a|>2$ 时只有原点在圆内，故 $I(a)=-2\pi\ii(a^{-1}+a^{-2})$。$a=0$ 时被积函数为 $\ee^z/z^3$，其 $z^{-1}$ 系数为 $1/2$，故 $I(0)=\pi\ii$。$a=\pm2$ 时路径上有非零留数的简单极点，普通路径积分不存在。
+\item 由 $\ee^a=1+a+a^2/2+O(a^3)$，第 (a) 问给出 $I(a)=\pi\ii+O(a)$。穿过 $a=2$ 时一个极点越过围道，积分表达式改变 $2\pi\ii\ee^a/a^2$；原积分在过渡点无定义，内部参数公式的解析延拓不能替代外部参数的围道积分。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+给定实数 $\alpha$，从 $z=0$ 的局部函数 $f(z)=\exp[\alpha\log(1-z)]$ 出发，其中初始对数满足 $\log1=0$。只允许沿不经过 $z=1$ 的路径解析延拓。
+\begin{enumerate}
+\item 求局部导数及在原点的前四个 Taylor 系数，并给出非多项式情形的收敛半径。
+\item 沿正向绕 $z=1$ 一周的闭路回到原点，求终值；给出能在 $\mathbb{C}\setminus\{1\}$ 上单值化的充要条件。
+\item 分别讨论有理数 $\alpha=p/q$（$p,q$ 互素、$q>0$）及无理数 $\alpha$ 的分支数；说明负整数和非负整数在 $z=1$ 处的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 链式法则给出 $f'=-\alpha(1-z)^{\alpha-1}$，逐次求导得
+\[f(z)=1-\alpha z+\frac{\alpha(\alpha-1)}{2}z^2-\frac{\alpha(\alpha-1)(\alpha-2)}{6}z^3+\cdots.\]
+若 $\alpha$ 不是非负整数，$z=1$ 是极点或分支点，且单位圆内无其他奇点，故半径为 $1$。非负整数时级数截断为多项式。
+\item 围绕 $1$ 正向一周使 $1-z$ 同样正向绕零一周，所以连续对数增加 $2\pi\ii$，终值为 $\ee^{2\pi\ii\alpha}$。所有闭路的绕数均为整数，故单值的充要条件是 $\ee^{2\pi\ii\alpha}=1$，即 $\alpha\in\mathbb{Z}$。
+\item 有理数情形，绕行 $n$ 周得到 $\ee^{2\pi\ii np/q}$；最小正返回次数为 $q$，故有 $q$ 个分支。无理数时不同整数 $n$ 给出不同终值，故分支数无穷。若 $\alpha=-m$、$m\ge1$ 为整数，则 $f=(1-z)^{-m}$ 在 $1$ 有 $m$ 阶极点；若 $\alpha=m\ge0$，则是整多项式，$m>0$ 时在 $1$ 有 $m$ 阶零点，$m=0$ 时恒为 $1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+

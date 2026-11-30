@@ -1,0 +1,152 @@
+\heading{量子场论-tsn-模拟题2-期中}
+
+\begin{question}
+复标量场 $\phi$ 的自由拉氏密度为 $\mathcal{L}=\partial_\mu\phi^\dagger\partial^\mu\phi-m^2\phi^\dagger\phi$，$m>0$ 为粒子质量。空间边界项均为零。
+\begin{enumerate}
+\item 将 $\phi$ 与 $\phi^\dagger$ 视为独立场作变分，求两条运动方程及各自的正则动量。
+\item 对全局变换 $\delta\phi=-\ii\alpha\phi$、$\delta\phi^\dagger=\ii\alpha\phi^\dagger$（$\alpha$ 为无穷小实常数）构造 Noether 流。
+\item 取周期盒体积 $V$，模式展开 $\phi=\sum_{\mathbf{k}}(a_{\mathbf{k}}\ee^{-\ii k\cdot x}+b_{\mathbf{k}}^\dagger\ee^{\ii k\cdot x})/\sqrt{2V\omega_{\mathbf{k}}}$，其中 $k^0=\omega_{\mathbf{k}}=\sqrt{\mathbf{k}^2+m^2}$；$a,b$ 为独立标准玻色湮灭算符。计算正规序荷算符并求一粒子及一反粒子态的荷。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 变分中含 $\delta\phi^\dagger$ 的项为 $\partial_\mu\delta\phi^\dagger\partial^\mu\phi-m^2\delta\phi^\dagger\phi$。分部积分得到 $-(\partial_\mu\partial^\mu+m^2)\phi\,\delta\phi^\dagger$。另一项取厄米共轭，故
+\[
+ (\partial_\mu\partial^\mu+m^2)\phi=0,\quad(\partial_\mu\partial^\mu+m^2)\phi^\dagger=0.
+\]
+由时间导数项 $\dot\phi^\dagger\dot\phi$，得 $\pi_\phi=\dot\phi^\dagger$、$\pi_{\phi^\dagger}=\dot\phi$。
+\item 将常数 $\alpha$ 暂时推广为光滑函数 $\alpha(x)$。质量项及不含 $\partial_\mu\alpha$ 的动能变分抵消，剩余
+\[
+ \delta\mathcal{L}=\ii(\phi^\dagger\partial^\mu\phi-\partial^\mu\phi^\dagger\,\phi)\partial_\mu\alpha=j^\mu\partial_\mu\alpha.
+\]
+由运动方程 $\partial_\mu j^\mu=\ii(\phi^\dagger\Box\phi-\Box\phi^\dagger\phi)=0$，其中 $\Box=\partial_\mu\partial^\mu$。于是 $Q=\int\dd^3x\,j^0$ 守恒。
+\item 代入模式展开后，含 $ab$ 或 $a^\dagger b^\dagger$ 的交叉项在空间积分中要求两波矢相反，而其系数正比于频率之差，故为零。$a^\dagger a$ 项由两项时间导数各给 $\omega_{\mathbf{k}}$，$bb^\dagger$ 项则各给 $-\omega_{\mathbf{k}}$，所以
+\[
+ Q=\sum_{\mathbf{k}}(a_{\mathbf{k}}^\dagger a_{\mathbf{k}}-b_{\mathbf{k}}b_{\mathbf{k}}^\dagger),\quad :Q:=\sum_{\mathbf{k}}(a_{\mathbf{k}}^\dagger a_{\mathbf{k}}-b_{\mathbf{k}}^\dagger b_{\mathbf{k}}).
+\]
+由 $[:Q:,a^\dagger]=a^\dagger$、$[:Q:,b^\dagger]=-b^\dagger$，两类一粒子态的荷分别为 $+1,-1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+本题变量与参数均无量纲。二维实高斯变量 $\mathbf{x}=(x_1,x_2)^{\mathsf T}$ 的概率密度为
+\[
+\rho(\mathbf{x})=Z^{-1}\exp\!\left(-\tfrac{1}{2}\mathbf{x}^{\mathsf T}K\mathbf{x}\right),\qquad
+K=\begin{pmatrix}a&b\\b&a\end{pmatrix},\qquad a,b\in\mathbb{R},\quad a>|b|.
+\]
+其中 $Z$ 由 $\int_{\mathbb{R}^2}\rho(\mathbf{x})\,\dd x_1\,\dd x_2=1$ 确定。
+定义源 $\mathbf{J}\in\mathbb{R}^2$ 和生成函数 $W(\mathbf{J})=\langle\ee^{\mathbf{J}^{\mathsf T}\mathbf{x}}\rangle$。
+\begin{enumerate}
+\item 通过正交变换求归一化常数 $Z$。
+\item 通过配方求 $W$，由求导计算 $\langle x_1x_2\rangle$ 和 $\langle x_1^2x_2^2\rangle$。
+\item 求 $b\to a^-$ 时 $\langle(x_1-x_2)^2\rangle$ 的发散律，并解释零模为何使原积分不能归一化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $u=(x_1+x_2)/\sqrt2$、$v=(x_1-x_2)/\sqrt2$，变换的 Jacobian 绝对值为 1。二次型成为 $(a+b)u^2+(a-b)v^2$，两系数皆正。利用 $\int_{-\infty}^\infty\ee^{-Au^2/2}\dd u=\sqrt{2\pi/A}$（$A>0$），有
+\[
+ Z=\frac{2\pi}{\sqrt{a^2-b^2}}.
+\]
+\item 配方给出
+\[
+ -\frac{1}{2}\mathbf{x}^{\mathsf T}K\mathbf{x}+\mathbf{J}^{\mathsf T}\mathbf{x}=-\frac{1}{2}(\mathbf{x}-K^{-1}\mathbf{J})^{\mathsf T}K(\mathbf{x}-K^{-1}\mathbf{J})+\frac{1}{2}\mathbf{J}^{\mathsf T}K^{-1}\mathbf{J}.
+\]
+积分区域为全平面，平移不改变测度，故 $W=\ee^{\mathbf{J}^{\mathsf T}C\mathbf{J}/2}$，其中协方差矩阵为
+\[
+ C=K^{-1}=\frac{1}{a^2-b^2}\begin{pmatrix}a&-b\\-b&a\end{pmatrix}.
+\]
+二阶求导在 $\mathbf{J}=0$ 给 $\langle x_1x_2\rangle=C_{12}=-b/(a^2-b^2)$。四次项来自 $\frac{1}{8}(\mathbf{J}^{\mathsf T}C\mathbf{J})^2$，$J_1^2J_2^2$ 系数为 $(2C_{11}C_{22}+4C_{12}^2)/8$。乘以 $2!2!$，得
+\[
+ \langle x_1^2x_2^2\rangle=C_{11}C_{22}+2C_{12}^2=\frac{a^2+2b^2}{(a^2-b^2)^2}.
+\]
+\item 由 $x_1-x_2=\sqrt2v$，或直接利用协方差矩阵，有
+\[
+ \langle(x_1-x_2)^2\rangle=C_{11}+C_{22}-2C_{12}=\frac{2}{a-b}.
+\]
+$b=a$ 时 $v$ 方向的指数因子恒为 1，$\int\dd v$ 发散，说明零本征值对应未被二次作用量约束的自由方向。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m>0$ 的实标量场在欧氏四维空间中满足 $(-\nabla_4^2+m^2)G(x)=\delta^{(4)}(x)$，其中 $\nabla_4^2=\sum_{\mu=1}^4\partial_\mu^2$，$G$ 在无穷远衰减。记 $r=|x|>0$。
+\begin{enumerate}
+\item 求 $G$ 的 Fourier 积分。
+\item 用 $1/A=\int_0^\infty\dd s\,\ee^{-sA}$ 把积分化为单个实参数积分，计算所有高斯积分因子。
+\item 求 $m\to0^+$、固定 $r>0$ 时的极限，并用小四维球面通量验证 delta 函数系数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 采用 $G(x)=\int\dd^4p\,\ee^{\ii p\cdot x}\widetilde G(p)/(2\pi)^4$。由于 $-\nabla_4^2\ee^{\ii p\cdot x}=p^2\ee^{\ii p\cdot x}$，且 delta 函数的 Fourier 变换为 1，所以 $(p^2+m^2)\widetilde G=1$，即
+\[
+ G(x)=\int\frac{\dd^4p}{(2\pi)^4}\frac{\ee^{\ii p\cdot x}}{p^2+m^2}.
+\]
+\item 用 Schwinger 参数表示分母（必要时先对 $p$ 加高斯调节器，再取分布极限）。一维积分 $I(y)=\int\dd p\,\ee^{-sp^2+\ii py}$ 满足 $I'(y)=-yI(y)/(2s)$：这由对 $p$ 分部积分得到。以 $I(0)=\sqrt{\pi/s}$ 为初值，得 $I(y)=\sqrt{\pi/s}\ee^{-y^2/(4s)}$。四个坐标相乘，故
+\[
+ G(x)=\frac{1}{16\pi^2}\int_0^\infty\frac{\dd s}{s^2}\ee^{-m^2s-r^2/(4s)}.
+\]
+\item 对固定 $r>0$，$s^{-2}\ee^{-r^2/(4s)}$ 在正半轴可积，故可用控制收敛定理令 $m\to0^+$。令 $u=r^2/(4s)$，$\dd s/s^2=-4\dd u/r^2$，得到
+\[
+ G_0(x)=\frac{1}{4\pi^2r^2}.
+\]
+四维球半径 $R$ 的表面积为 $2\pi^2R^3$（由四维高斯积分 $\pi^2=|S^3|\int_0^\infty r^3\ee^{-r^2}\dd r$ 得出）。对 $G_0$ 积分 $-\nabla_4^2G_0$，散度定理给 $-2\pi^2R^3G_0'(R)=1$，且 $r>0$ 处 Laplace 算符为零，故奇点的 delta 系数确为 1。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\Needspace{20\baselineskip}
+\begin{question}
+自由 Dirac 场质量为 $m>0$。取 Dirac 基
+\[
+ \gamma^0=\begin{pmatrix}I_2&0\\0&-I_2\end{pmatrix},\qquad
+ \gamma^i=\begin{pmatrix}0&\sigma_i\\-\sigma_i&0\end{pmatrix}\quad(i=1,2,3),
+\]
+其中 $I_2$ 是二阶单位矩阵，$\sigma_i$ 是 Pauli 矩阵，满足 $\sigma_i\sigma_j=\delta_{ij}I_2+\ii\epsilon_{ijk}\sigma_k$。令 $p=(E,\mathbf{p})$、$E=\sqrt{\mathbf{p}^2+m^2}$，$\chi_1,\chi_2$ 为正交归一的二分量列向量，$\slashed{p}=\gamma^\mu p_\mu$。
+\begin{enumerate}
+\item 分别解 $(\slashed{p}-m)u_s(p)=0$ 和 $(\slashed{p}+m)v_s(p)=0$，取上半或下半分量与 $\chi_s$ 同相，使 $u_s^\dagger u_r=v_s^\dagger v_r=2E\delta_{sr}$。
+\item 从所得旋量直接证明 $\sum_s[u_s(\mathbf{p})u_s^\dagger(\mathbf{p})+v_s(-\mathbf{p})v_s^\dagger(-\mathbf{p})]=2EI_4$，并用它验证场的等时反对易关系。场展开为
+\[
+ \psi(x)=\sum_{s=1}^2\int\frac{\dd^3p}{(2\pi)^3\sqrt{2E}}
+ [b_s(\mathbf{p})u_s(p)\ee^{-\ii p\cdot x}+d_s^\dagger(\mathbf{p})v_s(p)\ee^{\ii p\cdot x}],
+\]
+其中 $b,d$ 为独立费米湮灭算符，非零反对易子为 $\{b_s(\mathbf{p}),b_r^\dagger(\mathbf{q})\}=\{d_s(\mathbf{p}),d_r^\dagger(\mathbf{q})\}=(2\pi)^3\delta_{sr}\delta^3(\mathbf{p}-\mathbf{q})$。
+\item 从 $H=\int\dd^3x\,\psi^\dagger(-\ii\boldsymbol{\alpha}\cdot\nabla+\beta m)\psi$ 求正规序 Hamilton 算符；这里 $\alpha^i=\gamma^0\gamma^i$、$\beta=\gamma^0$。说明反对易关系如何保证反粒子激发能为正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写 $u=(\xi,\eta)^{\mathsf T}$，方程的下半部为 $\boldsymbol{\sigma}\cdot\mathbf{p}\,\xi=(E+m)\eta$。由 $(\boldsymbol{\sigma}\cdot\mathbf{p})^2=\mathbf{p}^2I_2$，取
+\[
+ u_s=\sqrt{E+m}\begin{pmatrix}\chi_s\\
+ \dfrac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E+m}\chi_s\end{pmatrix},\qquad
+ v_s=\sqrt{E+m}\begin{pmatrix}
+ \dfrac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E+m}\chi_s\\\chi_s\end{pmatrix}.
+\]
+对 $v$ 的上半方程为 $(E+m)\xi=\boldsymbol{\sigma}\cdot\mathbf{p}\,\eta$，另一半由 $E^2-\mathbf{p}^2=m^2$ 成立。两者的范数均为
+$(E+m)[1+\mathbf{p}^2/(E+m)^2]=2E$。
+\item 以 $P=\boldsymbol{\sigma}\cdot\mathbf{p}$ 为二阶矩阵，使用 $\sum_s\chi_s\chi_s^\dagger=I_2$ 得
+\[
+ \sum_su_su_s^\dagger=\begin{pmatrix}(E+m)I_2&P\\P&(E-m)I_2\end{pmatrix},\quad
+ \sum_sv_s(-\mathbf{p})v_s^\dagger(-\mathbf{p})=
+ \begin{pmatrix}(E-m)I_2&-P\\-P&(E+m)I_2\end{pmatrix}.
+\]
+二式相加为 $2EI_4$。把场展开代入，反粒子项令 $\mathbf{p}\mapsto-\mathbf{p}$，在等时有
+\[
+ \{\psi_\alpha(t,\mathbf{x}),\psi_\beta^\dagger(t,\mathbf{y})\}
+ =\int\frac{\dd^3p}{(2\pi)^3}\ee^{\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}\delta_{\alpha\beta}
+ =\delta_{\alpha\beta}\delta^3(\mathbf{x}-\mathbf{y}).
+\]
+同类场反对易子为零，因为 $bb,dd,b d^\dagger$ 等算符反对易子均为零。
+\item $h(\mathbf{p})=\boldsymbol{\alpha}\cdot\mathbf{p}+\beta m$ 为厄米矩阵，$u_s(\mathbf{p})$ 与 $v_r(-\mathbf{p})$ 分别属于本征值 $E,-E$ 的正交子空间。空间积分使交叉项正是这两个子空间的内积，故消失；其余项为
+\[
+ H=\sum_s\int\frac{\dd^3p}{(2\pi)^3}E
+ [b_s^\dagger(\mathbf{p})b_s(\mathbf{p})-d_s(\mathbf{p})d_s^\dagger(\mathbf{p})].
+\]
+利用 $-dd^\dagger=d^\dagger d-\{d,d^\dagger\}$，减去真空常数后
+\[
+ :H:=\sum_s\int\frac{\dd^3p}{(2\pi)^3}E(b_s^\dagger b_s+d_s^\dagger d_s).
+\]
+每个费米模式的占据数为 $0$ 或 $1$，两种激发的能量均为 $E>0$；若把反对易关系误作对易关系，反粒子数项不能获得这个正号。
+\end{enumerate}
+\end{solution}
+\end{question}

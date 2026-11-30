@@ -1,0 +1,212 @@
+\heading{量子力学-wf-22秋-期中}
+
+\begin{question}
+质量为 $m>0$ 的粒子在周长为 $L>0$ 的圆环上运动，等价地取 $-L/2\le x\le L/2$ 并满足周期边界条件。
+\begin{enumerate}
+  \item 无势能时，写出所有能量本征值与归一化本征函数。
+  \item 加入吸引 $\delta$ 势 $-\alpha\delta(x)$，$\alpha>0$ 的量纲为能量乘长度。定性画出基态、第一激发态和第二激发态波函数。
+  \item 推导基态和第一激发态能量应满足的方程。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 周期边界条件使波数为 $2\pi n/L$，所以
+\[
+ \boxed{\psi_n(x)=L^{-1/2}\ee^{2\pi\ii nx/L},\qquad
+ E_n=\frac{\hbar^2}{2m}\left(\frac{2\pi n}{L}\right)^2,\quad n\in\mathbb{Z}.}
+\]
+$n=0$ 非简并，其余能级二重简并。
+\item 基态为正的偶函数，在 $x=0$ 有向下的导数跳变，在 $x=\pm L/2$ 有光滑极小值；
+第一激发态为偶函数，有两个节点，中心与两端的符号相反；第二激发态为奇函数 $\sqrt{2/L}\sin(2\pi x/L)$。
+取 $m\alpha L/\hbar^2=2$，按连续性、跳跃和周期条件求得的归一化波函数如下。横坐标为 $x/L$，区间两端是同一个点。
+\pyfig[\linewidth]{exam/量子力学/wf/figures/量子力学-wf-22秋-期中-fig01.pdf}{周期环上吸引点势的最低三个归一化本征态。}
+\item 偶态的周期边界条件等价于 $\psi'(L/2)=0$；中心满足
+$\psi'(0^+)=-m\alpha\psi(0)/\hbar^2$。
+负能解可取 $A\cosh\kappa(|x|-L/2)$，代入得
+\[
+ \boxed{E_0=-\frac{\hbar^2\kappa^2}{2m},\qquad
+ \kappa\tanh(\kappa L/2)=\frac{m\alpha}{\hbar^2},\quad\kappa>0.}
+\]
+左端从零严格增至无穷大，故负能解唯一。
+正能偶态为 $A\cos k(|x|-L/2)$，所以
+\[
+ \boxed{E_1=\frac{\hbar^2k^2}{2m},\qquad
+ k\tan(kL/2)=-\frac{m\alpha}{\hbar^2},\quad\pi/L<k<2\pi/L.}
+\]
+它低于最低奇态 $k=2\pi/L$，故确为第一激发态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{20\baselineskip}\fi
+\begin{question}
+忽略核的运动，设电子质量为 $m>0$、电荷为 $-e$，其中 $e>0$，并记
+$a=4\pi\epsilon_0\hbar^2/(me^2)$。氢原子哈密顿量为
+\[
+ H=\frac{\hat p^2}{2m}-\frac{e^2}{4\pi\epsilon_0r},
+ \qquad E_n=-\frac{\hbar^2}{2ma^2n^2}.
+\]
+归一化本征函数写成 $\psi_{n\ell m_\ell}=R_{n\ell}Y_{\ell m_\ell}$，其中
+\[
+\begin{aligned}
+ R_{10}&=2a^{-3/2}\ee^{-r/a},\\
+ R_{20}&=\frac{2-r/a}{2\sqrt2\,a^{3/2}}\ee^{-r/(2a)},&
+ R_{21}&=\frac{r}{2\sqrt6\,a^{5/2}}\ee^{-r/(2a)},\\
+ Y_{00}&=\frac{1}{\sqrt{4\pi}},&
+ Y_{10}&=\sqrt{\frac{3}{4\pi}}\cos\theta,\qquad
+ Y_{1,\pm1}=\mp\sqrt{\frac{3}{8\pi}}\sin\theta\,\ee^{\pm\ii\phi}.
+\end{aligned}
+\]
+\begin{enumerate}
+ \item 求态 $\psi_{210}$ 中动能 $\hat p^2/(2m)$ 的期望值。
+ \item 在依次排列的第一激发子空间基
+ $\psi_{200},\psi_{211},\psi_{210},\psi_{21,-1}$ 中，计算 $z$ 的全部矩阵元。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 代入题给径向函数，
+\[
+ \left\langle\frac{1}{r}\right\rangle_{210}
+ =\frac{1}{24a^5}\int_0^\infty r^3\ee^{-r/a}\dd r
+ =\frac{3!a^4}{24a^5}=\frac{1}{4a}.
+\]
+因此
+\[
+ \boxed{\left\langle\frac{p^2}{2m}\right\rangle
+ =E_2+\frac{\hbar^2}{ma}\frac{1}{4a}=\frac{\hbar^2}{8ma^2}.}
+\]
+\item $z=r\cos\theta$ 保持磁量子数，且为奇宇称算符，所以只可能连接 $2s$ 与 $2p,m=0$。
+\[
+ \int Y_{00}^*\cos\theta\,Y_{10}\dd\Omega=\frac{1}{\sqrt3},
+\]
+\[
+ \int_0^\infty R_{20}R_{21}r^3\dd r
+ =\frac{1}{8\sqrt3\,a^4}\left(2\cdot4!a^5-\frac{5!a^6}{a}\right)=-3\sqrt3\,a.
+\]
+故在题定顺序中，
+\[
+ \boxed{(z)_{ij}=\begin{pmatrix}0&0&-3a&0\\0&0&0&0\\-3a&0&0&0\\0&0&0&0\end{pmatrix}.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三个分别标记的自旋 $1/2$ 的角动量算符为 $\mathbf{S}_1,\mathbf{S}_2,\mathbf{S}_3$。定义 $\mathbf{S}_{12}=\mathbf{S}_1+\mathbf{S}_2$，$\mathbf{S}=\mathbf{S}_1+\mathbf{S}_2+\mathbf{S}_3$。
+\begin{enumerate}
+  \item 写出 $\mathbf{S}_{12}^2,S_{12,z}$ 的可能本征值和共同本征态。
+  \item 证明 $\mathbf{S}^2,S_z,\mathbf{S}_{12}^2$ 两两对易。
+  \item 求 $\mathbf{S}^2,S_z,\mathbf{S}_{12}^2$ 的共同本征态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 前两个自旋可耦合为三重态与单态：
+\[
+\begin{aligned}
+  &\ket{1,1}=\ket{\uparrow\uparrow},\quad
+  \ket{1,0}={\frac{1}{\sqrt2}}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}),\\
+  &\ket{1,-1}=\ket{\downarrow\downarrow},\quad
+  \ket{0,0}={\frac{1}{\sqrt2}}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}).
+\end{aligned}
+\]
+本征值为 $S_{12}^2=\hbar^2s_{12}(s_{12}+1)$、$S_{12,z}=\hbar m_{12}$；再张乘第三个自旋即得 $\mathbf{S}_{12}^2,S_{12,z}$ 的共同本征态。
+
+\item 由于第三个自旋与前两个自旋的全部分量对易，而
+\[
+ [S_{12,a},\mathbf{S}_{12}^2]
+ =\ii\hbar\sum_{b,c}\epsilon_{abc}
+ (S_{12,c}S_{12,b}+S_{12,b}S_{12,c})=0,
+\]
+其中括号对 $b,c$ 对称，故与反对称的 $\epsilon_{abc}$ 缩并为零。于是
+\[
+  [S_a,\mathbf{S}_{12}^2]=0,\qquad [S_z,\mathbf{S}^2]=0,
+\]
+从而 $[\mathbf{S}^2,\mathbf{S}_{12}^2]=[S_z,\mathbf{S}_{12}^2]=0$。
+
+\item 若 $s_{12}=0$，再与第三个自旋耦合只给出 $s=1/2$：
+\[
+  \ket{1/2,\pm1/2;s_{12}=0}=\ket{0,0}_{12}\ket{\uparrow/\downarrow}_3 .
+\]
+若 $s_{12}=1$，与 $1/2$ 耦合得到 $s=3/2,1/2$。其中
+\[
+\begin{aligned}
+  &\ket{3/2,3/2}=\ket{\uparrow\uparrow\uparrow},\\
+  &\ket{3/2,1/2}={\frac{1}{\sqrt3}}(\ket{\downarrow\uparrow\uparrow}+\ket{\uparrow\downarrow\uparrow}+\ket{\uparrow\uparrow\downarrow}),\\
+  &\ket{1/2,1/2;s_{12}=1}={\frac{1}{\sqrt6}}(\ket{\downarrow\uparrow\uparrow}+\ket{\uparrow\downarrow\uparrow}-2\ket{\uparrow\uparrow\downarrow}),
+\end{aligned}
+\]
+余下三个态可显式取为
+\[
+\begin{aligned}
+ \ket{3/2,-3/2}&=\ket{\downarrow\downarrow\downarrow},\\
+ \ket{3/2,-1/2}&=(\ket{\uparrow\downarrow\downarrow}+\ket{\downarrow\uparrow\downarrow}+\ket{\downarrow\downarrow\uparrow})/\sqrt3,\\
+ \ket{1/2,-1/2;s_{12}=1}&=(\ket{\uparrow\downarrow\downarrow}+\ket{\downarrow\uparrow\downarrow}-2\ket{\downarrow\downarrow\uparrow})/\sqrt6.
+\end{aligned}
+\]
+以上八态构成完备正交基，各态的共同本征值为 $\hbar^2s(s+1),\hbar M,\hbar^2s_{12}(s_{12}+1)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维谐振子
+\[
+  H={\frac{\hat p^2}{2m}}+{\frac{m\omega^2\hat x^2}{2}}
+  =\hbar\omega(a^\dagger a+1/2)
+\]
+其中 $m>0$ 为质量、$\omega>0$ 为角频率，$a=\sqrt{m\omega/(2\hbar)}\,x+\ii p/\sqrt{2m\hbar\omega}$。设实能量参数 $\Delta$ 使哈密顿量改为
+\[
+  H'=H+{\frac{\Delta}{2}}(a^\dagger a^\dagger+aa),\qquad |\Delta|\ll \hbar\omega .
+\]
+\begin{enumerate}
+  \item 写出 $H'$ 的基态能量与波函数。
+  \item 将 $H'$ 的基态展开在 $H$ 的本征态 $\ket{n}$ 上。
+  \item 在 $t=0$ 将 $H'$ 的基态置于 $H$ 下演化，测量 $H$ 的可能结果及概率是什么？
+  \item 求 $\langle x\rangle,\langle p\rangle,\langle x^2\rangle,\langle p^2\rangle$ 并检验不确定关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\eta=\Delta/(\hbar\omega)$，$|\eta|<1$。把 $H'$ 写成新的谐振子：
+\[
+  H'={\frac{\hat p^2}{2m'}}+{\frac{m'\omega'^2\hat x^2}{2}},\qquad
+  m'={\frac{m}{1-\Delta/(\hbar\omega)}},\quad
+  \omega'=\omega\sqrt{1-\left({\frac{\Delta}{\hbar\omega}}\right)^2}.
+\]
+故
+\[
+  E'_0={\frac{\hbar\omega'}{2}},\qquad
+  \psi'_0(x)=\left({\frac{m'\omega'}{\pi\hbar}}\right)^{1/4}
+  \exp\left(-{\frac{m'\omega' x^2}{2\hbar}}\right).
+\]
+\item 令 $\tau=\Delta/(\hbar\omega+\hbar\omega')$。
+基态满足 $(a+\tau a^\dagger)\ket{\psi'_0}=0$，故
+$\sqrt{n+1}c_{n+1}+\tau\sqrt n c_{n-1}=0$。由 $c_1=0$ 递推并归一化得
+\[
+ \ket{\psi'_0}=\sum_{k=0}^\infty c_{2k}\ket{2k},\qquad
+ c_{2k}=(1-\tau^2)^{1/4}\frac{\sqrt{(2k)!}}{2^k k!}(-\tau)^k.
+\]
+这里使用 $\sum_{k\ge0}\binom{2k}{k}\tau^{2k}/4^k=(1-\tau^2)^{-1/2}$。
+\item 按 $H$ 演化时 $\ket{2k}$ 只获得相位，因此测量 $H$ 的可能值为
+\[
+  E_{2k}=\hbar\omega\left(2k+{\frac{1}{2}}\right),
+  \qquad P_{2k}=|c_{2k}|^2 .
+\]
+\item 由于波函数始终为偶函数，$\langle x\rangle=\langle p\rangle=0$。用 $x(t)=x\cos\omega t+p\sin\omega t/(m\omega)$ 及其动量对应式，代入初态方差 $\hbar/(2m\omega)\sqrt{(1-\eta)/(1+\eta)}$、$m\hbar\omega/2\sqrt{(1+\eta)/(1-\eta)}$，得到
+\[
+  \langle x^2\rangle={\frac{\hbar}{2m\omega}}{\frac{1-\eta\cos2\omega t}{\sqrt{1-\eta^2}}},
+  \qquad
+  \langle p^2\rangle={\frac{\hbar m\omega}{2}}{\frac{1+\eta\cos2\omega t}{\sqrt{1-\eta^2}}}.
+\]
+于是
+\[
+  \sigma_x^2\sigma_p^2={\frac{\hbar^2}{4}}{\frac{1-\eta^2\cos^2 2\omega t}{1-\eta^2}}\ge{\frac{\hbar^2}{4}}.
+\]
+当 $\eta\ne0$ 时，等号在 $\sin2\omega t=0$ 时成立；$\eta=0$ 时始终成立。
+一般时刻的位置动量协方差为
+\[
+ \frac{1}{2}\langle xp+px\rangle
+ =\frac{\hbar\eta}{2\sqrt{1-\eta^2}}\sin2\omega t.
+\]
+将其平方从 $\sigma_x^2\sigma_p^2$ 中减去，恒得 $\hbar^2/4$。
+\end{enumerate}
+\end{solution}
+\end{question}

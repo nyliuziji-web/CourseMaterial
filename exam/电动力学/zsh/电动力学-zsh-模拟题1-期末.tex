@@ -1,0 +1,377 @@
+\heading{电动力学-zsh-模拟题1-期末}
+
+\begin{question}
+$\mathbf{B}=\mu_0\mathbf{H}$；$\beta$ 为纵向波数，复场的实部是物理场。
+真空矩形理想导体波导横截面 $0<x<a,\ 0<y<b$，其中 $a,b>0$。波导沿 $z$ 轴无限延伸，管内无电荷和电流，设场的时空依赖
+$\ee^{\ii(\beta z-\omega t)}$，$\omega>0$。
+\begin{enumerate}
+\item 从麦克斯韦方程推导纵向场 $E_z$ 或 $H_z$ 满足的二维亥姆霍兹方程。
+\item 分别给出 TE 和 TM 模的边界条件及截止波数；解释为什么 TM 的任一指标为零时
+无非平凡模。
+\item 写出 $\beta$ 与 $\omega$ 的关系、相速和群速，并解释截止以下的场性质。
+\item 当矩形波导横截面长边满足 $a>b$，证明 TE$_{10}$ 为最低截止模，
+并给出其截止频率、截止附近群速度的极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+管内无源，$\nabla\cdot\mathbf{E}=0$。对法拉第定律取旋度并代入
+安培—麦克斯韦方程，得
+\[
+ \nabla\times(\nabla\times\mathbf{E})=-c^{-2}\partial_t^2\mathbf{E},
+ \qquad (\nabla^2-c^{-2}\partial_t^2)\mathbf{E}=0 .
+\]
+磁场满足同样的波动方程。代入 $\ee^{\ii(\beta z-\omega t)}$，纵向分量满足
+\[
+ \boxed{(\nabla_\perp^2+k_c^2)\Psi=0,\qquad
+ k_c^2=\omega^2/c^2-\beta^2,\qquad \Psi=E_z\ \text{或}\ H_z} .
+\]
+例如，旋度方程的 $x,y$ 分量中有
+\[
+\ii\beta E_x-\partial_xE_z=\ii\omega\mu_0H_y,\qquad
+\partial_yH_z-\ii\beta H_y=-\ii\omega\epsilon_0E_x.
+\]
+消去 $H_y$ 得 $-\ii k_c^2 E_x=\beta\partial_xE_z+\omega\mu_0\partial_yH_z$。
+交换 $x,y$ 并按旋度符号作同样消元，在 $k_c\ne0$ 时得到
+\[
+ E_x=\frac{\ii}{k_c^2}(\beta\partial_xE_z+\omega\mu_0\partial_yH_z),\qquad
+ E_y=\frac{\ii}{k_c^2}(\beta\partial_yE_z-\omega\mu_0\partial_xH_z) .
+\]
+
+\item
+令 $E_0,H_0$ 为纵向场的复振幅，$m,n$ 为非负整数模指标。TM 模为 $H_z=0$，导体壁上 $E_z=0$，故
+\[
+ E_z=E_0\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b},\qquad
+ k_{c,mn}^2=\left(\frac{m\pi}{a}\right)^2+\left(\frac{n\pi}{b}\right)^2,
+ \quad m,n\ge1 .
+\]
+任一指标为零，$E_z$ 及其横向导数均为零，由麦克斯韦方程构造的所有场也为零。
+TE 模为 $E_z=0$，切向电场条件给出壁上 $\partial_nH_z=0$，所以
+\[
+ H_z=H_0\cos\frac{m\pi x}{a}\cos\frac{n\pi y}{b},\qquad
+ m,n\ge0,\quad (m,n)\ne(0,0),
+\]
+截止波数仍为上式。
+不能把 $k_c=0$ 直接代入含 $1/k_c^2$ 的场公式：若 $H_z$ 在截面上为常量，
+由 $\oint_{\partial S}\mathbf{E}_t\cdot\dd\mathbf{l}
+=\ii\omega\mu_0\int_SH_z\dd S=0$ 可知 $\omega>0$ 时该常量必须为零。
+此外，单连通空心波导的横向 TEM 电势满足边界为同一常数的拉普拉斯问题，
+只能给出零横向场，故不存在非平凡 TEM 模。
+
+\item
+对沿 $+z$ 传播的模，
+\[
+ \boxed{\beta=\frac{1}{c}\sqrt{\omega^2-\omega_c^2},\qquad \omega_c=ck_c} .
+\]
+$\omega>\omega_c$ 时，
+\[
+ \boxed{v_{\mathrm{ph}}=\frac{c}{\sqrt{1-\omega_c^2/\omega^2}},\qquad
+ v_g=c\sqrt{1-\omega_c^2/\omega^2},\qquad v_{\mathrm{ph}}v_g=c^2} .
+\]
+$\omega<\omega_c$ 时可取 $\beta=\ii\alpha$、
+$\alpha=\sqrt{k_c^2-\omega^2/c^2}>0$，得到沿 $+z$ 指数衰减的倏逝解。
+单个纯衰减解的平均轴向能流为零。
+
+\item
+$a>b$ 给出 $\pi/a<\pi/b$。TE 模允许 $(1,0)$，
+而 TM 模至少有 $(1,1)$；其余非零指标也使截止波数增大。
+因此最低截止模为 TE$_{10}$，且
+\[
+ \boxed{\omega_c=\frac{\pi c}{a},\qquad f_c=\frac{c}{2a},\qquad\lambda_c=2a} .
+\]
+在截止附近令 $\omega=\omega_c(1+\delta)$，$\delta\to0^+$。
+将第 (c) 问的精确群速度展开，得
+$v_g=c\sqrt{1-(1+\delta)^{-2}}\simeq c\sqrt{2\delta}\to0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{E},\mathbf{B},\mathbf{D},\mathbf{H}$ 分别为电场、磁感应强度、电位移、磁场强度；$\mathbf{S},\mathbf{g}$ 分别为能流与场动量密度。
+在真空中平面电磁波为 $\mathbf{E}=E_0\hat{\mathbf{x}}\cos(kz-\omega t)$，其中 $E_0\ne0$、$k,\omega>0$；不存在另加的静态场。
+\begin{enumerate}
+\item 由麦克斯韦方程推导 $\omega(k)$、$\mathbf{B}$、平均坡印廷矢量及平均动量密度。
+\item 改为均匀、各向同性的线性无耗散介质 $\varepsilon,\mu>0$ 时指出哪些式子发生变化，并区分介质中场与物质的动量分配。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+取 $k,\omega>0$，设 $\mathbf{B}=B_0\hat{\mathbf{y}}\cos(kz-\omega t)$。
+法拉第定律给出 $kE_0=\omega B_0$，
+安培—麦克斯韦方程给出 $kB_0=\omega E_0/c^2$，从而
+\[
+ \boxed{\omega=ck,\qquad
+   \mathbf{B}=\frac{E_0}{c}\hat{\mathbf{y}}\cos(kz-\omega t)} .
+\]
+因此
+\[
+ \boxed{\langle\mathbf{S}\rangle=\frac{\epsilon_0cE_0^2}{2}\hat{\mathbf{z}},
+ \qquad\langle\mathbf{g}\rangle=\frac{\langle\mathbf{S}\rangle}{c^2}
+   =\frac{\epsilon_0E_0^2}{2c}\hat{\mathbf{z}}} .
+\]
+
+\item
+对均匀各向同性、$\varepsilon,\mu>0$ 的无损介质，旋度方程给出
+\[
+ k^2=\varepsilon\mu\omega^2,\qquad
+ v_{\mathrm{ph}}=\frac{1}{\sqrt{\varepsilon\mu}},\qquad
+ Z=\sqrt{\frac{\mu}{\varepsilon}},\qquad B_0=\frac{E_0}{v_{\mathrm{ph}}} .
+\]
+能流变为
+\[
+ \boxed{\langle\mathbf{S}\rangle=\frac{E_0^2}{2Z}\hat{\mathbf{z}}} .
+\]
+介质中的动量分配须连同物质部分说明：阿布拉罕形式为
+$\mathbf{g}_A=\mathbf{S}/c^2$，闵可夫斯基形式为
+$\mathbf{g}_M=\mathbf{D}\times\mathbf{B}=\varepsilon\mu\mathbf{S}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{E}$ 是复电场，$E_0$ 为复振幅；尖括号表示周期平均。
+真空中令 $\mathbf{E}=E_0(\hat{\mathbf{x}}+\ii\hat{\mathbf{y}})\ee^{\ii(kz-\omega t)}/\sqrt2$，其中 $E_0\ne0$、$k>0$、$\omega=ck$，取物理场为实部。
+\begin{enumerate}
+\item 说明极化轨迹、瞬时电场模长及平均坡印廷矢量。
+\item 比较线偏振与圆偏振在同一 $|E_0|$ 约定下的强度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+把 $E_0$ 的公共相位吸收到时间原点，可取其为实的非负幅度。
+令 $\varphi=kz-\omega t$，物理场为
+\[
+ \boxed{\mathbf{E}_{\mathrm{phys}}=\frac{|E_0|}{\sqrt2}
+ (\hat{\mathbf{x}}\cos\varphi-\hat{\mathbf{y}}\sin\varphi),\qquad
+ |\mathbf{E}_{\mathrm{phys}}|=\frac{|E_0|}{\sqrt2}} .
+\]
+固定位置处电场端点描圆；取 $\varphi=0$ 为起点，随后矢量由 $+\hat{\mathbf{x}}$ 转向
+$+\hat{\mathbf{y}}$。由 $\mathbf{B}_{\mathrm{phys}}=\hat{\mathbf{z}}\times\mathbf{E}_{\mathrm{phys}}/c$，
+\[
+ \boxed{\mathbf{S}=\langle\mathbf{S}\rangle
+  =\frac{\epsilon_0c|E_0|^2}{2}\hat{\mathbf{z}}} .
+\]
+圆偏振的瞬时能流也为常量。
+
+\item
+题设圆偏振的复矢量范数满足
+$\widetilde{\mathbf{E}}^{\,*}\cdot\widetilde{\mathbf{E}}=|E_0|^2$。
+取线偏振 $\widetilde{\mathbf{E}}=E_0\hat{\mathbf{x}}$，具有相同范数，
+其物理场平方平均为 $|E_0|^2/2$，故两者平均强度相等。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\omega>0$ 为角频率，$k_j=n_j\omega/c$ 为介质 $j=1,2$ 的波数；$\theta_t$ 为透射角，振幅系数以电场幅度定义。
+折射率 $n_1>n_2>0$ 的两种均匀线性各向同性无损非磁介质分别占据 $z<0$ 和 $z>0$，
+界面无自由面电荷和自由面电流。一束 $s$ 偏振单色平面波从介质 $1$ 以与 $+z$ 法向的夹角 $0\le\theta_i<\pi/2$ 入射，入射面为 $xz$ 平面。
+\begin{enumerate}
+\item 从切向电场、磁场连续导出菲涅耳振幅反射系数与透射系数。
+\item 区分振幅系数与能流反射率、透射率，并证明非全反射时 $R+T=1$。
+\item 讨论全反射条件下介质 $2$ 中波矢的法向分量及其能流意义。
+\end{enumerate}
+\begin{solution}
+取时间因子为 $\ee^{-\ii\omega t}$。
+\begin{enumerate}
+\item
+平移对称性要求切向波数相同，
+$k_x=k_1\sin\theta_i=k_2\sin\theta_t$，即斯涅尔定律。
+$s$ 偏振电场均沿 $\hat{\mathbf{y}}$，切向电场连续给出
+$1+r_s=t_s$。由 $\mathbf{H}=\mathbf{k}\times\mathbf{E}/(\mu_0\omega)$，
+入射、透射波的 $H_x$ 为负，反射波的 $H_x$ 为正，故
+\[
+ n_1\cos\theta_i(1-r_s)=n_2\cos\theta_t\,t_s .
+\]
+联立得
+\[
+ \boxed{r_s=\frac{n_1\cos\theta_i-n_2\cos\theta_t}{n_1\cos\theta_i+n_2\cos\theta_t},\qquad
+ t_s=\frac{2n_1\cos\theta_i}{n_1\cos\theta_i+n_2\cos\theta_t}} .
+\]
+
+\item
+反射能流的 $z$ 分量为负，因此反射率按其大小定义：
+\[
+ \boxed{R=-\frac{\langle S_{rz}\rangle}{\langle S_{iz}\rangle}=|r_s|^2,
+ \qquad T=\frac{\langle S_{tz}\rangle}{\langle S_{iz}\rangle}
+   =\frac{n_2\cos\theta_t}{n_1\cos\theta_i}|t_s|^2} .
+\]
+对传播透射波，令 $A=n_1\cos\theta_i>0$、$B=n_2\cos\theta_t\ge0$，则
+\[
+ R+T=\frac{(A-B)^2+4AB}{(A+B)^2}=1 .
+\]
+$T$ 中的额外因子来自两侧法向能流与电场幅度的不同关系，不能通常用 $|t_s|^2$ 代替。
+
+\item
+当 $\sin\theta_i>n_2/n_1$，透射法向波数为
+\[
+ \boxed{k_{z2}=\ii\kappa,\qquad
+ \kappa=\sqrt{k_x^2-k_2^2}
+  =k_1\sqrt{\sin^2\theta_i-(n_2/n_1)^2}>0} .
+\]
+取正的 $\kappa$ 使场向 $z>0$ 衰减。此时 $\cos\theta_t=\ii\kappa/k_2$，
+$r_s$ 的分子、分母互为共轭，故 $R=1$。
+写透射场 $E_y=E_t\ee^{\ii k_xx-\kappa z}$，则
+\[
+ H_x=-\frac{\ii\kappa}{\mu_0\omega}E_y,
+ \qquad H_z=\frac{k_x}{\mu_0\omega}E_y .
+\]
+所以
+\[
+ \boxed{\langle S_z\rangle=-\frac{1}{2}\Re(E_yH_x^*)=0,
+ \qquad \langle S_x\rangle=\frac{k_x|E_t|^2}{2\mu_0\omega}\ee^{-2\kappa z}} .
+\]
+单个半无限无损介质中的倏逝场没有平均法向传能，$T=0$，但可有沿界面的平均能流。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{E},\mathbf{H},\mathbf{J}$ 分别为电场、磁场强度和传导电流密度，$\varepsilon,\mu$ 为绝对介电常数与磁导率，$\sigma$ 为电导率；$t,z$ 为时间和传播坐标，$\rho$ 为自由电荷密度。
+考虑均匀线性各向同性导电媒质 $\mathbf{J}=\sigma\mathbf{E}$，$\varepsilon,\mu>0$ 与 $\sigma\geq0$ 均为实常数。考虑角频率 $\omega>0$、场因子为 $\ee^{\ii kz-\ii\omega t}$ 的横向平面波，选择向 $+z$ 传播并衰减的分支。
+\begin{enumerate}
+\item 由麦克斯韦方程求单色场复波数 $k(\omega)$。
+\item 在好导体极限 $\sigma\gg\omega\varepsilon$ 下推导趋肤深度并给出功率损耗密度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 连续性方程与高斯定律给出
+$(\sigma-\ii\omega\varepsilon)\rho=0$，因此均匀内部的单色体电荷为零。
+由两条旋度方程，
+\[
+ \nabla\times\mathbf{H}=(\sigma-\ii\omega\varepsilon)\mathbf{E},\qquad
+ \nabla\times\mathbf{E}=\ii\omega\mu\mathbf{H},
+\]
+并用 $\nabla\cdot\mathbf{E}=0$，得到
+\[
+ \boxed{k^2=\mu\varepsilon\omega^2+\ii\mu\sigma\omega}.
+\]
+令 $k=\beta+\ii\alpha$，选择沿 $+z$ 传播并衰减的支 $\beta>0,\alpha\ge0$。
+记 $X=\sigma/(\omega\varepsilon)$，由
+$\beta^2-\alpha^2=\mu\varepsilon\omega^2$、$2\alpha\beta=\mu\sigma\omega$，得
+\[
+ \beta=\omega\sqrt{\frac{\mu\varepsilon}{2}}
+ \sqrt{\sqrt{1+X^2}+1},\qquad
+ \alpha=\omega\sqrt{\frac{\mu\varepsilon}{2}}
+ \sqrt{\sqrt{1+X^2}-1}.
+\]
+$\sigma=0$ 时 $\alpha=0$，恢复无耗介质。
+\item 好导体 $\sigma\gg\omega\varepsilon$ 时，
+\[
+ k\simeq(1+\ii)\sqrt{\frac{\mu\sigma\omega}{2}},\qquad
+ \boxed{\delta=\frac{1}{\Im k}
+ =\sqrt{\frac{2}{\mu\sigma\omega}}}.
+\]
+场振幅按 $\ee^{-z/\delta}$ 衰减，若表面复振幅为 $\widetilde E_0$，平均损耗密度为
+\[
+ \boxed{\langle p\rangle=\frac{1}{2}\Re(\mathbf{J}\cdot\mathbf{E}^*)
+ =\frac{\sigma|\widetilde E_0|^2}{2}\ee^{-2z/\delta}}.
+\]
+功率密度的衰减长度为 $\delta/2$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{r}$ 为观察位置，$r=|\mathbf{r}|$，$\mathbf{n}=\mathbf{r}/r$。
+真空中点电荷 $q\ne0$ 在外力驱动下沿 $x$ 方向谐振动 $x(t)=A\cos\omega t$，其中 $A,\omega>0$ 且 $A\omega\ll c$。观测距离满足 $r\gg c/\omega$，忽略辐射反作用。
+\begin{enumerate}
+\item 从远区辐射场给出瞬时角分布与周期平均总功率，注明观察角 $\theta$ 的定义。
+\item 说明为什么匀速直线运动在自由空间不辐射。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+取 $\theta$ 为观察方向 $\mathbf{n}$ 与固定振动轴 $+\hat{\mathbf{x}}$ 的夹角，
+$t_r=t-r/c$。加速度及远区辐射场为
+\[
+ \mathbf{a}(t_r)=-A\omega^2\cos\omega t_r\,\hat{\mathbf{x}},\qquad
+ \mathbf{E}_{\mathrm{rad}}=\frac{q}{4\pi\epsilon_0c^2r}
+    \mathbf{n}\times(\mathbf{n}\times\mathbf{a}(t_r)),\qquad
+ \mathbf{B}_{\mathrm{rad}}=\frac{1}{c}\mathbf{n}\times\mathbf{E}_{\mathrm{rad}} .
+\]
+因此瞬时角分布为
+\[
+ \boxed{\frac{\dd P}{\dd\Omega}
+   =\epsilon_0cr^2E_{\mathrm{rad}}^2
+   =\frac{q^2A^2\omega^4}{16\pi^2\epsilon_0c^3}
+      \sin^2\theta\cos^2\omega t_r} .
+\]
+利用 $\int\sin^2\theta\dd\Omega=8\pi/3$、
+$\langle\cos^2\omega t_r\rangle=1/2$，得到
+\[
+ \boxed{\langle P\rangle=\frac{q^2A^2\omega^4}{12\pi\epsilon_0c^3}} .
+\]
+
+\item
+自由空间中匀速电荷的加速度恒为零，所以李纳—维谢尔场的 $1/R$ 加速度项消失，
+仅剩按 $R^{-2}$ 衰减的速度场。其远处能流密度至多按 $R^{-4}$ 衰减，
+穿过大球面的通量按 $R^{-2}$ 趋零，因而没有向无穷远传出的有限辐射功率。
+电荷的静止系中这一点也直接表现为静库仑场。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+$\mathbf{n}$ 为观察方向单位矢量，$n_x,n_z$ 是其直角坐标分量；$k=\omega/c$。
+真空中两个相同的微小电偶极子位于 $\mathbf{r}_\pm=\pm(d/2)\hat{\mathbf{x}}$，它们沿 $\hat{\mathbf{z}}$ 振荡，
+振幅均为 $p_0>0$，角频率 $\omega>0$，间距 $d>0$，且 $kd=\omega d/c\ll1$。忽略偶极间反作用，观测点处于远场 $r\gg d,c/\omega$。
+单个偶极平均总辐射功率记为 $P_1=p_0^2\omega^4/(12\pi\epsilon_0c^3)$。
+\begin{enumerate}
+\item 写出远场方向 $\mathbf{n}$ 的两源阵列因子，求同相和反相两种驱动的角分布相对于单源的比值。
+\item 求同相驱动在 $kd\to0$ 的总辐射功率。
+\item 将反相驱动总功率展开到 $O((kd)^2)$ 并证明 $P_{\mathrm{anti}}/P_1=2(kd)^2/5+O((kd)^4)$，
+解释为何不能把辐射功率直接相加。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+取时间因子 $\ee^{-\ii\omega t}$。由
+$|\mathbf{r}-\mathbf{r}_\pm|=r-\mathbf{n}\cdot\mathbf{r}_\pm+O(d^2/r)$，
+两源的推迟时刻为 $t-r/c+\mathbf{n}\cdot\mathbf{r}_\pm/c$，所以空间相位因子分别为
+$\ee^{-\ii k\mathbf{n}\cdot\mathbf{r}_+}$ 和 $\ee^{-\ii k\mathbf{n}\cdot\mathbf{r}_-}$，
+令 $u=kd$，可取阵列因子
+\[
+ \boxed{A_+=2\cos\frac{un_x}{2},\qquad
+ A_-=-2\ii\sin\frac{un_x}{2}} .
+\]
+电偶极辐射场沿 $\mathbf{n}\times(\mathbf{n}\times\hat{\mathbf{z}})$，
+其模平方为 $1-n_z^2$；用 $\int(1-n_z^2)\dd\Omega=8\pi/3$
+及题给总功率归一化，得单源角分布
+$\dd P_1/\dd\Omega=p_0^2\omega^4(1-n_z^2)/(32\pi^2\epsilon_0c^3)$，
+两源的角分布等于它分别乘以
+\[
+ \boxed{|A_+|^2=4\cos^2\frac{un_x}{2},\qquad
+ |A_-|^2=4\sin^2\frac{un_x}{2}} .
+\]
+在单源辐射零点，上式按角分布的乘子理解。
+
+\item
+当 $u\to0$，$A_+\to2$ 对所有方向成立，合成偶极幅度为 $2p_0$，故
+\[
+ \boxed{P_{\mathrm{in}}\longrightarrow4P_1} .
+\]
+
+\item
+反相阵列因子展开为
+$|A_-|^2=u^2n_x^2+O(u^4)$。于是
+\[
+ \frac{P_{\mathrm{anti}}}{P_1}
+ =u^2\frac{\int(1-n_z^2)n_x^2\dd\Omega}{\int(1-n_z^2)\dd\Omega}+O(u^4) .
+\]
+以 $z$ 为极轴，$n_x=\sin\theta\cos\phi$、$n_z=\cos\theta$，所以
+\[
+\int n_x^2\dd\Omega=\pi\int_{-1}^1(1-\zeta^2)\dd\zeta=\frac{4\pi}{3},\qquad
+\int n_x^2n_z^2\dd\Omega=\pi\int_{-1}^1(\zeta^2-\zeta^4)\dd\zeta=\frac{4\pi}{15}.
+\]
+因此分子为 $16\pi/15$，
+而分母为 $8\pi/3$，因此
+\[
+ \boxed{\frac{P_{\mathrm{anti}}}{P_1}=\frac{2}{5}(kd)^2+O((kd)^4)} .
+\]
+功率是总场模方的积分，必须保留两相干场的交叉项。
+同相小间距时得到增强；反相时总电偶极矩相消，有限间距留下高阶辐射，
+其功率比单源低 $(kd)^2$ 阶。直接相加为 $2P_1$ 会遗漏这两种干涉效应。
+\end{enumerate}
+\end{solution}
+\end{question}

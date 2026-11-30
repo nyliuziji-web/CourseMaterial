@@ -1,0 +1,202 @@
+\heading{量子力学-zsl-模拟题6-期中}
+
+\begin{question}
+在 $L^2(0,L)$ 上考虑微分表达式 $p=-\ii\hbar\dd/\dd x$，$L>0$。函数及一阶导数按相应 Sobolev 意义存在。
+\begin{enumerate}
+\item 从边界型确定全部只关联两端函数值的自伴边界条件，写成单个实相位参数。
+\item 求每种自伴动量的完整本征系，构造其平方 $p^2/(2m)$ 的定义域和能谱，$m>0$。
+\item 若物理体系是端点均为零的无限深势阱，其哈密顿量能否等于上述某个自伴动量的平方？说明同一微分表达式与同一算符的区别。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 分部积分得
+$\langle f,pg\rangle-\langle pf,g\rangle=-\ii\hbar[f^*(L)g(L)-f^*(0)g(0)]$。
+允许的最大边界子空间必须使两端通量型抵消，其一维关系只能为
+$\psi(L)=\ee^{\ii\theta}\psi(0)$，$\theta\in[0,2\pi)$。
+反向要求伴随域函数对所有此类 $f$ 使边界型为零，又得到相同关系，故确为自伴；只把两端都置零则域过小，伴随域不同。
+\item $p\psi=p_n\psi$ 给指数解，边界条件要求
+\[
+ p_n=\frac{\hbar(2\pi n+\theta)}{L},\quad
+ \psi_n=L^{-1/2}\exp[\ii(2\pi n+\theta)x/L],\qquad n\in\mathbb{Z}.
+\]
+乘以 $\ee^{-\ii\theta x/L}$ 将其变为标准 Fourier 基，故正交完备。
+$p^2$ 的域要求 $\psi$ 和 $p\psi$ 均在 $p$ 的域中，即同时满足
+$\psi(L)=\ee^{\ii\theta}\psi(0)$、$\psi'(L)=\ee^{\ii\theta}\psi'(0)$。
+能量为 $p_n^2/(2m)$。
+\item 硬墙哈密顿量的域要求 $\psi(0)=\psi(L)=0$，不对两个一阶导数施加比例关系。
+它与任何上述平方的定义域都不同；例如硬墙正弦本征函数的导数两端关系随奇偶改变，无法由同一个 $\theta$ 覆盖完整谱。
+因此相同的微分表达式配不同定义域，会给出不同算符及能谱。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的粒子从左追上以恒定速度 $v$ 运动的点势 $V(x,t)=g\delta(x-vt)$，$g>0$、$[g]=\mathrm{J\,m}$。入射实验室速度为 $u>v$，入射波包很长且速度展宽可忽略。
+\begin{enumerate}
+\item 用 Galilei 变换求共动坐标中的相对波数、反射和透射概率。
+\item 求反射、透射波包在实验室中的速度及能量，讨论反射波包在实验室中是否一定向左。
+\item 求每次入射事件中粒子平均能量的改变和移动势源所做的功，核对动量交换与功的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\xi=x-vt$，写
+$\psi(x,t)=\exp[\ii(mvx-mv^2t/2)/\hbar]\phi(\xi,t)$，代入可消去一阶导数，$\phi$ 服从静止点势方程。
+相对波数为 $k=m(u-v)/\hbar>0$，$\zeta=mg/(\hbar^2k)$。
+界面匹配给 $t=1/(1+\ii\zeta)$、$r=-\ii\zeta/(1+\ii\zeta)$，所以
+$T=1/(1+\zeta^2),R=\zeta^2/(1+\zeta^2)$。这些是波包事件概率，来自相对于移动界面的通量。
+\item 共动系反射使相对速度变为 $-(u-v)$，因此实验室反射速度为 $u_r=2v-u$，透射速度仍为 $u_t=u$。
+能量为 $E_r=m(2v-u)^2/2$、$E_t=E_i=mu^2/2$。
+若 $u/2<v<u$，反射波包仍向右，但速度小于势源，位于势源后方。
+\item 反射事件的动量变化为 $\Delta p_r=2m(v-u)$，能量变化为
+$\Delta E_r=2mv(v-u)=v\Delta p_r$；透射事件均不改变。
+故平均功为
+\[
+ \overline W=\overline{\Delta E}=2mRv(v-u),\qquad
+ \overline{\Delta p}=2mR(v-u).
+\]
+对时变势也有 $\partial_tV=-v\partial_xV$，因力为 $-\partial_xV$，能量变化率等于 $v$ 乘受力，积分与上述关系一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的谐振子初处于角频率 $\omega>0$ 的基态。$t=0$ 施加瞬时二次脉冲
+$H_{\mathrm{pulse}}(t)=\kappa x^2\delta(t)/2$，$\kappa>0$ 的单位为 $\mathrm{kg/s}$，随后完全关闭谐振势，使粒子自由演化。
+\begin{enumerate}
+\item 求脉冲后的波函数、$x,p$ 协方差矩阵和平均动能。
+\item 求自由演化后的位置方差、最聚焦时刻和最小宽度，说明何时确实在 $t>0$ 聚焦。
+\item 求全过程协方差行列式，解释空间聚焦与不确定关系是否相容。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 脉冲算符为 $U=\exp[-\ii\kappa x^2/(2\hbar)]$，且
+$U^\dagger xU=x,U^\dagger pU=p-\kappa x$，后式由一次对易子即终止。
+设 $s^2=\hbar/(2m\omega)$，原基态为 $(2\pi s^2)^{-1/4}\ee^{-x^2/(4s^2)}$，脉冲后再乘 $U(x)$。
+均值均零，协方差为
+\[
+ V=\begin{pmatrix}s^2&-\kappa s^2\\-\kappa s^2&m^2\omega^2s^2+\kappa^2s^2\end{pmatrix},\qquad
+ \langle T\rangle=\frac{\hbar\omega}{4}\left(1+\frac{\kappa^2}{m^2\omega^2}\right).
+\]
+\item 自由运动给 $x(t)=x+p t/m$，所以
+\[
+ \sigma_x^2(t)=s^2\left[(1-\kappa t/m)^2+\omega^2t^2\right].
+\]
+对时间求导，
+\[
+ t_f=\frac{m\kappa}{\kappa^2+m^2\omega^2},\qquad
+ \sigma_{x,\min}^2=s^2\frac{m^2\omega^2}{\kappa^2+m^2\omega^2}.
+\]
+$\kappa>0$ 时脉冲使位置和动量负相关，所以在未来聚焦；$\kappa\le0$ 时，$t\ge0$ 上最窄为初始时刻。
+\item $\det V=m^2\omega^2s^4=\hbar^2/4$。
+自由演化是矩阵 $M_t=\left(\begin{smallmatrix}1&t/m\\0&1\end{smallmatrix}\right)$ 的线性作用，$V(t)=M_tVM_t^{\mathsf T}$，$\det M_t=1$，故行列式不变。
+焦点处协方差为零，最小位置方差与增大的动量方差乘积恰为 $\hbar^2/4$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维势为一吸一斥、强度相等的点势对
+$V(x)=-g\delta(x+a/2)+g\delta(x-a/2)$，$g,a>0$，$[g]=\mathrm{J\,m}$，粒子质量 $m>0$。
+\begin{enumerate}
+\item 用负能自由 Green 函数或分段匹配推导束缚能的单一实方程。
+\item 证明任意 $g>0$ 恰有一个束缚态；在 $\beta a\ll1$ 时求结合能的最低非零阶，其中 $\beta=mg/\hbar^2$。
+\item 给出完整归一化波函数，解释势能积分为零为何不排除束缚。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $E=-\hbar^2\kappa^2/(2m)$，$\kappa>0$。
+因 $(\partial_x^2-\kappa^2)\ee^{-\kappa|x-x_0|}=-2\kappa\delta(x-x_0)$，波函数满足
+\[
+ \psi(x)=\frac{\beta}{\kappa}\left[\psi_L\ee^{-\kappa|x+a/2|}-\psi_R\ee^{-\kappa|x-a/2|}\right],
+\]
+$\psi_L=\psi(-a/2),\psi_R=\psi(a/2)$。代入两个点得齐次二阶线性方程，其行列式为
+$1-\beta^2/\kappa^2+\beta^2\ee^{-2\kappa a}/\kappa^2$，因此
+\[
+ \kappa^2=\beta^2(1-\ee^{-2\kappa a}).
+\]
+\item 函数 $f(\kappa)=\kappa^2/(1-\ee^{-2\kappa a})$ 从零增至无穷大。
+其导数符号由 $1-(1+\kappa a)\ee^{-2\kappa a}>0$ 确定，故严格单调，方程恰有一个正根。
+弱耦合展开右侧为 $2\beta^2\kappa a+O(\beta^2\kappa^2a^2)$，所以
+\[
+ \kappa=2\beta^2a[1+O(\beta^2a^2)],\qquad
+ E=-\frac{2m^3g^4a^2}{\hbar^6}[1+O(\beta^2a^2)].
+\]
+\item 令 $c=\beta\ee^{-\kappa a}/(\kappa+\beta)$，由点值方程有 $c=\psi_R/\psi_L$，故
+\[
+ \psi=N[\ee^{-\kappa|x+a/2|}-c\ee^{-\kappa|x-a/2|}],\qquad
+ N^{-2}=\frac{1+c^2}{\kappa}-2c\ee^{-\kappa a}\left(a+\frac{1}{\kappa}\right).
+\]
+交叉积分来自两点之间长度 $a$ 的常乘积和两端的指数尾。
+$\int V\dd x=0$ 只是未加权积分；实际势能是 $-g|\psi_L|^2+g|\psi_R|^2<0$，波函数在吸引点的幅度更大，因此仍可束缚。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$ 的粒子处于
+$V(x)=m\omega^2x^2/2+\lambda x^3+\eta x^4$，$\omega>0,\eta>0$，$\lambda\in\mathbb{R}$。
+令 $\ell=\sqrt{\hbar/(m\omega)}$，$|\lambda|\ell^3\ll\hbar\omega$、$\eta\ell^4\ll\hbar\omega$，并要求 $\eta>\lambda^2/(2m\omega^2)$，从而势能在远处没有低于中心的另一深阱。
+\begin{enumerate}
+\item 由升降算符列出 $x^3\ket{0}$ 和 $x^4\ket{0}$ 的全部非零数态分量。
+\item 求基态能量至 $O(\eta)$、$O(\lambda^2)$，不保留更高混合阶。
+\item 求 $\langle x\rangle$ 的 $O(\lambda)$ 项，并用定态平均受力为零独立复核；说明 $\eta>0$ 对全局谱的作用。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $x=\ell(a+a^\dagger)/\sqrt2$，逐次作用，得到
+\[
+ x^3\ket{0}=\frac{\ell^3}{2\sqrt2}(3\ket{1}+\sqrt6\ket{3}),\qquad
+ x^4\ket{0}=\frac{\ell^4}{4}(3\ket{0}+6\sqrt2\ket{2}+2\sqrt6\ket{4}).
+\]
+因此三次势一阶能移为零，四次势为 $3\eta\ell^4/4$。
+\item 三次势的二阶项只有 $n=1,3$：
+\[
+ E_0=\frac{\hbar\omega}{2}+\frac{3\eta\ell^4}{4}
+ +\lambda^2\frac{\ell^6}{8}\left(\frac{9}{-\hbar\omega}+\frac{6}{-3\hbar\omega}\right)
+ =\frac{\hbar\omega}{2}+\frac{3\eta\ell^4}{4}-\frac{11\lambda^2\ell^6}{8\hbar\omega},
+\]
+此式保留到 $\eta$ 一阶和 $\lambda$ 二阶；宇称排除能量中的奇数次 $\lambda$，下一阶为 $\eta^2,\lambda^2\eta,\lambda^4$。
+\item 一阶 $\ket{1}$ 系数为 $-3\lambda\ell^3/(2\sqrt2\hbar\omega)$；因 $\mel{0}{x}{1}=\ell/\sqrt2$，
+$\langle x\rangle=-3\lambda\ell^4/(2\hbar\omega)$ 至此阶。
+定态方程给 $0=\langle V'\rangle=m\omega^2\langle x\rangle+3\lambda\langle x^2\rangle+4\eta\langle x^3\rangle$。
+在所留线性阶取 $\langle x^2\rangle=\ell^2/2$，同样得到上式。
+$\eta>0$ 使远处势能上升并保证下有界；若只保留三次势作全局精确模型，任意非零 $\lambda$ 都在一端无下界，不能称其有真正基态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{30\baselineskip}\fi
+\begin{question}
+两种一维纯态为
+\[
+ \psi_\pm(x)=(2\pi s^2)^{-1/4}
+ \exp[-(1\mp\ii b)x^2/(4s^2)],\qquad s>0,\quad b>0,
+\]
+其中 $s$ 是长度，$b$ 无量纲。位置与动量测量分别在相互独立的重复制备样本上进行，$p=-\ii\hbar\partial_x$。
+\begin{enumerate}
+\item 求两态的位置和动量概率分布，判断这两种分布能否区分它们。
+\item 求对称协方差 $C_{xp}=\langle xp+px\rangle/2$，并核对完整的协方差不等式。
+\item 让质量为 $m>0$ 的粒子在 $H=p^2/(2m)$ 下自由演化，求两态的位置方差。给出一个只需位置测量便可区分两态的具体方案及两方差之差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两态模平方均为均值零、方差 $s^2$ 的高斯。动量积分的复平方配方给
+\[
+ \widetilde\psi_\pm(p)=\left(\frac{2s^2}{\pi\hbar^2}\right)^{1/4}
+ (1\mp\ii b)^{-1/2}
+ \exp\left[-\frac{s^2p^2}{\hbar^2(1\mp\ii b)}\right].
+\]
+两态动量密度也相同，均为方差 $\sigma_p^2=\hbar^2(1+b^2)/(4s^2)$ 的零均值高斯；这两种测量均不能区分两态。
+\item 对波函数作用动量给
+$p\psi_\pm=[\pm\hbar b/(2s^2)+\ii\hbar/(2s^2)]x\psi_\pm$，取 $\langle xp\rangle$ 的实部得
+$C_{xp}=\pm\hbar b/2$。于是
+$s^2\sigma_p^2-C_{xp}^2=\hbar^2/4$，两态都饱和完整不等式。
+\item 自由演化 $x(t)=x+pt/m$，因此
+\[
+ \sigma_{x,\pm}^2(t)=s^2\pm\frac{\hbar b}{m}t
+ +\frac{\hbar^2(1+b^2)}{4m^2s^2}t^2.
+\]
+重复制备后在同一已知时刻 $t>0$ 测位置宽度，两方差相差 $2\hbar bt/m$，即可区分两态。
+\end{enumerate}
+\end{solution}
+\end{question}

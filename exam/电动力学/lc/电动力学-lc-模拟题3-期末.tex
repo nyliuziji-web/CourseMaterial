@@ -1,0 +1,219 @@
+\heading{电动力学-lc-模拟题3-期末}
+
+\begin{question}
+两无限理想金属板位于 $x=0,a$（$a>0$），其间真空，场与 $y$ 无关。取角频率 $\omega>0$，以 $\ee^{\ii(\beta z-\omega t)}$ 表示沿 $z$ 的单个模式，允许 $\beta$ 为复数。
+取横电模式（TE，$E_z=0$）且电场仅有 $E_y(x)$，$\beta$ 为轴向波数，忽略板边缘；真空常数满足 $c^{-2}=\epsilon_0\mu_0$。
+\begin{enumerate}
+\item 求横向电场的全部非平凡模式及其编号范围。
+\item 求截止频率和传播分支群速度，解释截止以下的有界解。
+\item 求磁场、平均坡印廷矢量及能流方向。
+\item 对传播模式求每单位 $y$ 宽度的平均输运功率和每单位轴向长度的平均场能，证明其比值等于群速度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 波动方程及金属面切向零场条件为
+\[
+E_y''+(\omega^2/c^2-\beta^2)E_y=0,
+\qquad E_y(0)=E_y(a)=0.
+\]
+故非平凡模式为
+\[
+\boxed{E_{y,m}=E_0\sin\frac{m\pi x}{a},\quad m=1,2,\ldots},
+\qquad
+\boxed{\beta_m^2=\frac{\omega^2}{c^2}-\frac{m^2\pi^2}{a^2}}.
+\]
+当横向波数为零时，$E_y=Cx+D$，两个零边界条件迫使 $C=D=0$，故这一特定 TE 场型没有 $m=0$ 模。\item 由 $\omega^2=c^2\beta_m^2+(m\pi c/a)^2$ 对实 $\beta_m$ 求导，得 $\dd\omega/\dd\beta_m=c^2\beta_m/\omega$。截止角频率与传播区群速度为
+\[
+\boxed{\omega_{c,m}=\frac{m\pi c}{a}},\qquad
+\boxed{v_{g,m}=\frac{c^2\beta_m}{\omega}}.
+\]
+截止以下令 $\kappa_m=\sqrt{(m\pi/a)^2-\omega^2/c^2}>0$，则
+$\beta_m=\pm\ii\kappa_m$。在 $z>0$ 的半无限段，向远处有界的分支取
+$\beta_m=\ii\kappa_m$，场按 $\ee^{-\kappa_m z}$ 衰减；在 $z<0$ 则取相反分支。
+若要求无源场在整个 $z\in\mathbb{R}$ 上都保持有界，两个指数系数必须同时为零；
+两侧衰减场若在有限位置拼接，须由该处的激励或边界条件支持。
+\item 由 $\nabla\times\mathbf{E}=\ii\omega\mathbf{B}$，
+\[
+B_x=-\frac{\beta}{\omega} E_y,
+\qquad B_z=-\frac{\ii}{\omega} E_y',\qquad B_y=0.
+\]
+对实 $\beta$，时间平均坡印廷矢量为
+\[
+\boxed{\langle\mathbf{S}\rangle
+=\frac{\beta|E_0|^2}{2\mu_0\omega}
+\sin^2\frac{m\pi x}{a}\,\hat{\mathbf{z}}}.
+\]
+横向平均分量为零，能量沿 $\beta$ 的符号所指方向输运。
+截止时 $\beta=0$、纵向平均能流为零；截止以下，单个有界衰减分支的 $\beta$ 为纯虚数，
+$\langle S_z\rangle=0$，不能将传播区的实群速度公式解释为该倏逝场的输运速度。
+\item 记 $P$ 为单位 $y$ 宽度的平均纵向功率、$U$ 为每单位 $y$ 宽度且每单位 $z$ 长度的平均能量。对实 $\beta=\beta_m$，
+\[
+ P=\int_0^a\langle S_z\rangle\dd x
+ =\frac{\beta a|E_0|^2}{4\mu_0\omega}.
+\]
+用 $q_m=m\pi/a$ 记横向波数，并积分 $\sin^2(q_mx)$、$\cos^2(q_mx)$，两者均给 $a/2$。故
+\begin{align*}
+ U&=\frac{1}{4}\int_0^a\left(\epsilon_0|E_y|^2+\frac{|B_x|^2+|B_z|^2}{\mu_0}\right)\dd x\\
+ &=\frac{a|E_0|^2}{8}\left(\epsilon_0+\frac{\beta^2+q_m^2}{\mu_0\omega^2}\right)
+ =\frac{\epsilon_0a|E_0|^2}{4}.
+\end{align*}
+最后一步使用色散关系。于是 $P/U=c^2\beta/\omega=v_{g,m}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维透明、非磁、无耗介质在中心频率附近的折射率为 $n(\omega)=n_0+\alpha(\omega-\omega_0)$，
+$n_0>0$、$\omega_0>0$，$\alpha$ 为实常数、量纲为时间；频带内 $n(\omega)>0$，且 $n_0+\alpha\omega_0>0$。
+两相近频率 $\omega_0\pm\Delta\omega/2$（$0<\Delta\omega\ll\omega_0$）的同向、同偏振波叠加形成拍。介质层厚度为 $L>0$，忽略界面反射及其附加相位。
+\begin{enumerate}
+\item 求相速度、群速度、厚度 $L$ 的群延迟和不同频率间的相位差一阶近似。
+\item 说明 $v_g$ 是否必然小于 $c$。
+\item 入口复包络为 $A_0(t)=\exp[-t^2/(2\tau_0^2)]$，$\tau_0>0$，且 $\omega_0\tau_0\gg1$。只保留二阶群速度色散，求出口包络的宽度；说明结果的频带限制。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 波数为 $k(\omega)=\omega n(\omega)/c$。中心频率处
+\[
+\boxed{v_{\mathrm{ph}}=\frac{c}{n_0}},\qquad
+k'(\omega_0)=\frac{n_0+\alpha\omega_0}{c},\qquad
+\boxed{v_g=\frac{c}{n_0+\alpha\omega_0}}.
+\]
+因此厚度 $L$ 的群延迟与传播相位差为
+\[
+\boxed{\tau_g=\frac{L}{c}(n_0+\alpha\omega_0)},\qquad
+\boxed{\Delta\phi_L=L\Delta k
+\simeq\frac{L}{c}(n_0+\alpha\omega_0)\Delta\omega}.
+\]
+两频率叠加的拍相位为 $\Delta k\,z-\Delta\omega\,t$，所以其包络速度为
+$\Delta\omega/\Delta k$，窄带极限就是上述 $v_g$。
+对于题设严格线性的 $n(\omega)$，$k$ 为二次式，关于中心对称的这两个频率之差恰等于所写一阶项；
+在一般局部近似中则还存在高阶色散修正。
+\item 仅由题设局部参数不保证 $v_g<c$。记 $n_g=n_0+\alpha\omega_0>0$，则
+$n_g>1$、$n_g=1$、$0<n_g<1$ 分别给出 $v_g<c$、$v_g=c$、$v_g>c$。
+
+群速度描述窄带包络的移动；信号前沿依赖完整频谱及介质的因果响应，不能由题给局部色散模型确定。
+\item 令频率偏离量 $\nu=\omega-\omega_0$，取包络变换
+$\widehat A_0(\nu)=\int A_0(t)\ee^{\ii\nu t}\dd t=\sqrt{2\pi}\tau_0\ee^{-\tau_0^2\nu^2/2}$。
+以 $T=t-k'(\omega_0)L$ 表示延迟后的时间，且 $k''(\omega_0)=2\alpha/c$。去掉载波和公共相位后，逆变换给出
+\begin{align*}
+ A_L(T)&=\frac{\tau_0}{\sqrt{2\pi}}\int_{-\infty}^{\infty}
+ \exp\!\left[-\frac{\tau_0^2-\ii k''L}{2}\nu^2-\ii\nu T\right]\dd\nu\\
+ &=\frac{\tau_0}{\sqrt{\tau_0^2-\ii k''L}}
+ \exp\!\left[-\frac{T^2}{2(\tau_0^2-\ii k''L)}\right].
+\end{align*}
+复平方根取在 $L=0$ 连续接到正值的支。取模后，$|A_L|$ 的高斯宽度为
+\[
+ \tau_L=\tau_0\sqrt{1+\left(\frac{k''L}{\tau_0^2}\right)^2}.
+\]
+高斯谱的有效宽度 $1/\tau_0$ 必须完全落在透明、线性折射率近似的有效频带内；实际高阶项需满足 $|k^{(3)}|L/\tau_0^3\ll1$。高斯谱尾部的全轴积分是在这些条件下的窄带近似。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空均匀恒定场 $\mathbf{E}=E\hat{\mathbf{x}}$、$\mathbf{B}=B\hat{\mathbf{y}}$，$E,B>0$。
+设惯性系以速度 $\mathbf{v}=v\hat{\mathbf{z}}$ 沿 $+z$ 相对原系运动，$0\le v<c$，$\gamma=(1-v^2/c^2)^{-1/2}$。
+\begin{enumerate}
+\item 在 $E<cB$ 时，求消去电场的速度及该系的剩余磁场。
+\item 在 $E>cB$ 时，求消去磁场的速度及该系的剩余电场，并核对场不变量。
+\item 对 $E=cB>0$ 讨论任何允许惯性系中的场以及 $v\to c$ 极限。
+\end{enumerate}
+\begin{solution}
+由横向场变换 $\mathbf{E}'_\perp=\gamma(\mathbf{E}+\mathbf{v}\times\mathbf{B})$、$\mathbf{B}'_\perp=\gamma(\mathbf{B}-\mathbf{v}\times\mathbf{E}/c^2)$，以及 $\hat{\mathbf{z}}\times\hat{\mathbf{y}}=-\hat{\mathbf{x}}$、
+$\hat{\mathbf{z}}\times\hat{\mathbf{x}}=\hat{\mathbf{y}}$，场变换为
+\[
+E'_x=\gamma(E-vB),\qquad B'_y=\gamma(B-vE/c^2).
+\]
+\begin{enumerate}
+\item 若 $E<cB$，可以取
+\[
+\boxed{v=\frac{E}{B}<c,\qquad E'=0,\qquad
+B'=\sqrt{B^2-E^2/c^2}}.
+\]
+\item 若 $E>cB$，可以取
+\[
+\boxed{v=\frac{c^2B}{E}<c,\qquad B'=0,\qquad
+E'=\sqrt{E^2-c^2B^2}}.
+\]
+这与不变量 $E'^2-c^2B'^2=E^2-c^2B^2$、$\mathbf{E}'\cdot\mathbf{B}'=0$ 一致。
+
+\item 当 $E=cB>0$，两种消场条件均要求 $v=c$，不是允许的惯性系速度。
+对任意 $0\le v<c$，令 $\beta=v/c$，
+\[
+E'=E\sqrt{\frac{1-\beta}{1+\beta}},\qquad
+B'=B\sqrt{\frac{1-\beta}{1+\beta}},
+\]
+仍同时非零，只能在不属于惯性系的极限 $v\to c$ 时趋于零。
+这是非零的零不变量场；两个不变量为零本身并不意味着场为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两根同相短电偶极天线平行 $\hat{\mathbf{z}}$，位于 $(\pm d/2,0,0)$，其中 $d>0$；每根的尺度均远小于 $c/\omega$。
+其给定偶极矩均为 $p_0\cos\omega t\,\hat{\mathbf{z}}$，$p_0>0$、$\omega>0$；真空中 $kd$ 不必很小（$k=\omega/c$）。
+$\rho,\mathbf{J}$ 为单根天线的局域电荷密度和电流密度，$\dd\Omega$ 为观察立体角元。忽略相互耦合，观察距离满足 $r\gg d,c/\omega$ 且 $kd^2/r\ll1$。
+\begin{enumerate}
+\item 写出时间平均远区辐射角分布及其与单根天线的比值。
+\item 给出 $x$ 方向和 $z$ 方向的干涉因子，说明两个辐射零点的不同来源。
+\item 对所有方向积分，求总平均功率关于 $a=kd$ 的解析函数，并讨论 $a\downarrow0$ 和 $a\to\infty$；两个理想电流源的供能是否总等于两根孤立天线功率之和？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\mathbf{n}=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$。
+在远区保留传播距离的线性相位
+$|\mathbf{r}-\mathbf{r}_j|\simeq r-\mathbf{n}\cdot\mathbf{r}_j$。
+两源同相，阵列振幅因子为
+\[
+A(\mathbf{n})=\ee^{\ii kdn_x/2}+\ee^{-\ii kdn_x/2}
+=2\cos\frac{kdn_x}{2}.
+\]
+由 $\mathbf{p}=\int\mathbf{r}'\rho\,\dd^3r'$、连续性方程及对源坐标的分部积分，
+$\int\mathbf{J}\,\dd^3r'=\dot{\mathbf{p}}$。在迟滞核中保留
+$R^{-1}\simeq r^{-1}$ 和 $t-R/c\simeq t-r/c+\mathbf{n}\cdot\mathbf{r}'/c$；
+守恒总电荷项不贡献辐射，标势的一阶源时延项为
+$\mathbf{n}\cdot\dot{\mathbf{p}}/c$。因此单源迟滞势的辐射阶为
+\[
+\mathbf{A}_{\mathrm{rad}}=\frac{\mu_0\dot{\mathbf{p}}(t-r/c)}{4\pi r},
+\qquad\Phi_{\mathrm{rad}}=\frac{\mathbf{n}\cdot\dot{\mathbf{p}}(t-r/c)}{4\pi\epsilon_0cr}.
+\]
+在 $-\nabla\Phi-\partial_t\mathbf{A}$ 中只保留对推迟时间求导所产生的 $1/r$ 项，得到
+$\mathbf{E}_{\mathrm{rad}}=[\mathbf{n}(\mathbf{n}\cdot\ddot{\mathbf{p}})-\ddot{\mathbf{p}}]/(4\pi\epsilon_0c^2r)$。
+所以单源的平均角分布为
+$r^2\epsilon_0c\langle E_{\mathrm{rad}}^2\rangle=C\sin^2\theta$，其中
+$C=p_0^2\omega^4/(32\pi^2\epsilon_0c^3)$。乘上阵列因子的模平方，得
+\[
+\boxed{\left\langle\frac{\dd P}{\dd\Omega}\right\rangle
+=4C\sin^2\theta\cos^2\left(\frac{kd}{2}\sin\theta\cos\phi\right)}.
+\]
+在单根天线辐射不为零的方向，与单源的比值是
+$\boxed{4\cos^2(kdn_x/2)}$；在单元零点方向，两者都为零，比值本身不定义。
+\item 沿 $\pm x$，单元因子为 $1$，阵列强度因子为
+$\boxed{4\cos^2(kd/2)}$。当 $kd=(2l+1)\pi$ 时出现相消零点，对应
+$d=(l+\tfrac{1}{2})\lambda$，其中真空波长 $\lambda=2\pi/k$，$l=0,1,\ldots$。
+
+沿 $\pm z$，$n_x=0$，阵列因子为 $\boxed4$，但偶极单元因子 $\sin^2\theta=0$，
+所以辐射仍为零。前一种零点由两源路程差造成，可随间距变化；后一种来自每根偶极自身沿轴线无横向辐射，
+不是两源相消。
+\item 记单根的平均总功率为 $P_1=8\pi C/3$。由 $4\cos^2(an_x/2)=2[1+\cos(an_x)]$，总功率为
+\[
+ P_2=2P_1+2C I(a),\qquad I(a)=\int(1-n_z^2)\cos(an_x)\,\dd\Omega.
+\]
+以 $x$ 为极轴，置 $u=n_x$，并在其周围方位角上积分；该方位角上 $n_z^2$ 的平均为 $(1-u^2)/2$。故
+\begin{align*}
+ I(a)&=\pi\int_{-1}^{1}(1+u^2)\cos(au)\,\dd u\\
+ &=4\pi\left(\frac{\sin a}{a}+\frac{\cos a}{a^2}-\frac{\sin a}{a^3}\right),
+\end{align*}
+第二式可从 $\int_{-1}^{1}\cos(au)\dd u=2\sin a/a$ 对 $a$ 求两次导数得到。因此
+\[
+ P_2=2P_1\left[1+\frac{3}{2}\left(\frac{\sin a}{a}
+ +\frac{\cos a}{a^2}-\frac{\sin a}{a^3}\right)\right].
+\]
+括号内的三项组合在 $a=0$ 取连续值 $2/3$，故近间距极限为 $4P_1$；大间距时振荡交叉项衰减，总功率趋于 $2P_1$。题设固定偶极矩振幅相当于外部驱动维持两源：远场的相干交叉项改变总供能，忽略耦合对给定源振幅的反馈，并不意味着可以删去辐射场能量中的交叉项。
+\ifShowSolutions
+\pyfig[0.86\linewidth]{figures/电动力学-lc-模拟题3-期末-fig01.pdf}{两根同相偶极的总辐射功率；横轴为题设无量纲间距 $a=kd$，纵轴以单根功率 $P_1$ 归一化。}
+\fi
+\end{enumerate}
+\end{solution}
+\end{question}

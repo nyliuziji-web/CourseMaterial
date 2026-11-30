@@ -1,0 +1,365 @@
+\heading{固体物理学-lj-模拟题2-期末}
+
+\begin{question}
+取格距 $a>0$、链长 $L=Na$、偶数 $N$ 的周期边界条件，并在宏观极限下讨论。质量为 $m>0$ 的一维电子受弱周期势 $V(x)=2V_G\cos(Gx)$，$G=2\pi/a$， $V_G$ 为非零实数且 $|V_G|$ 远小于自由电子的区边动能。
+\begin{enumerate}
+\item 在第一 Brillouin 区边 $k\simeq G/2$ 选取两平面波简并子空间，写出二维久期矩阵。
+\item 求能带劈裂与 $k=G/2$ 处本征态的实空间密度差别。
+\item 解释为何仅使用非简并微扰公式会失败，写出其失效的能量分母。
+\item 对近自由电子模型求布里渊区边界附近两带曲率的符号，解释为何开隙后两条带能出现相反的有效质量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在归一化平面波 $\ket{k},\ket{k-G}$ 子空间中，两维久期矩阵为
+\[
+ H_2=\begin{pmatrix}E_k^0&V_G\\V_G&E_{k-G}^0\end{pmatrix},\qquad
+ E_k^0=\frac{\hbar^2k^2}{2m}.
+\]
+令 $\bar E=(E_k^0+E_{k-G}^0)/2$、$\delta=(E_k^0-E_{k-G}^0)/2$，则
+\[
+ E_\pm=\bar E\pm\sqrt{\delta^2+V_G^2}.
+\]
+这里保留的是简并子空间内的主导耦合；远离的平面波引入更高阶能量修正。
+\item 定义区边自由电子能量 $E_b=\hbar^2G^2/(8m)$。在 $k=G/2$，两态能量为 $E_b\pm|V_G|$，故主导带隙为 $\boxed{2|V_G|}$。对 $V_G\ne0$，按能量高低标记的归一化驻波可写为
+\[
+ \psi_\pm(x)=\frac{1}{\sqrt{2L}}
+ [\ee^{\ii Gx/2}\pm\sgn(V_G)\ee^{-\ii Gx/2}],
+\]
+\[
+ \boxed{|\psi_\pm|^2=\frac{1}{L}[1\pm\sgn(V_G)\cos Gx]}.
+\]
+高能态在势能较高处密度较大，低能态在势阱处密度较大。对 $V_G>0$，余弦态为高能、正弦态为低能；$V_G<0$ 时反转。
+\item 非简并二阶修正含
+\[
+ \frac{|V_G|^2}{E_k^0-E_{k-G}^0},\qquad
+ E_k^0-E_{k-G}^0=\frac{\hbar^2G}{m}(k-G/2).
+\]
+在区边分母为零，且当其绝对值不远大于 $|V_G|$ 时展开已失效。因此应先对两态耦合整体对角化，不能把另一态视为小的波函数修正。
+\item 写 $k=G/2+q$，有
+\[
+ E_\pm(q)=E_b+\frac{\hbar^2q^2}{2m}
+ \pm\sqrt{V_G^2+\left(\frac{\hbar^2Gq}{2m}\right)^2}.
+\]
+在 $q=0$，
+\[
+ \boxed{E_\pm''(0)=\frac{\hbar^2}{m}
+ \pm\frac{\hbar^4G^2}{4m^2|V_G|}}.
+\]
+由 $|V_G|\ll E_b=\hbar^2G^2/(8m)$ 得 $|V_G|<2E_b$，上带在区边为极小、有效质量为正，下带为极大、有效质量为负。这个结论针对开隙后的非简并带边；$V_G=0$ 时应回到交叉的自由行波，不能把上式直接代入零耦合。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维无自旋电子处于紧束缚带 $\varepsilon(k)=-2t\cos ka$，$t,a>0$，电荷为 $-e$（$e>0$）。取电场 $E>0$，忽略跨带跃迁。
+采用以下重置碰撞模型：每次散射后波包回到 $k=0$，两次碰撞之间按 $\hbar\dot k=-eE$ 运动，
+采用忽略 Pauli 阻塞的稀薄独立波包模型，碰撞年龄 $s$ 的稳态概率密度为 $\tau^{-1}\ee^{-s/\tau}$，$\tau>0$。单位长度电子数密度为 $n$。
+\begin{enumerate}
+\item 求碰撞后经过时间 $s$ 时的速度，写出稳态平均漂移速度及电流 $j(E)$。
+\item 给出 $E\to0$ 的线性电导率，并找出电流最大时的电场。
+\item 解释大场下为何出现负微分电导，说明这一结论依赖哪些模型假设，以及为何它不同于无散射的纯 Bloch 振荡。
+\item 求重置稳态的每电子平均带能及相对带底的能量，并证明每次碰撞散失能量的平均速率等于电场做功率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $v(k)=2ta\sin(ka)/\hbar$ 和 $k(s)=-eEs/\hbar$，令 $\omega_B=eEa/\hbar$，得到
+\[
+ v(s)=-\frac{2ta}{\hbar}\sin\omega_Bs.
+\]
+按已归一化的碰撞年龄分布加权：
+\[
+ \bar v=-\frac{2ta}{\hbar\tau}\int_0^\infty
+ \ee^{-s/\tau}\sin\omega_Bs\,\dd s
+ =-\frac{2ta}{\hbar}\frac{\omega_B\tau}{1+\omega_B^2\tau^2}.
+\]
+因此一维电流为
+\[
+ \boxed{j(E)=-ne\bar v=\frac{2neta}{\hbar}
+ \frac{\omega_B\tau}{1+\omega_B^2\tau^2}}.
+\]
+$n$ 是线密度，$j$ 的单位为电荷每时间。
+\item 小场展开得
+\[
+ \boxed{\sigma_0=\lim_{E\to0}\frac{j}{E}
+ =\frac{2ne^2ta^2\tau}{\hbar^2}
+ =\frac{ne^2\tau}{m^*}},\qquad m^*=\frac{\hbar^2}{2ta^2}.
+\]
+这里 $\sigma_0=j/E$ 是一维电流对电场的比例系数，单位为 $\mathrm{S\,m}$。令 $x=\omega_B\tau$，$\dd\bigl[x/(1+x^2)\bigr]/\dd x=(1-x^2)/(1+x^2)^2$，故
+\[
+ \boxed{E_* =\frac{\hbar}{ea\tau}},\qquad
+ \boxed{j_{\max}=\frac{neta}{\hbar}}.
+\]
+\item $E>E_*$ 时 $\dd j/\dd E<0$，但仍有 $jE>0$，这是负\textbf{微分}电导。大场下不同碰撞年龄采样到的 Bloch 相位更分散，速度的正负部分更强地抵消，
+\[
+ j\simeq\frac{2nt}{E\tau}\quad(\omega_B\tau\gg1).
+\]
+结论依赖题定的 $k=0$ 重置、指数年龄分布、常数 $\tau$、单带且无跨带跃迁以及稀薄独立波包近似。
+
+无散射时没有上述稳态年龄分布；单个初始波包一直作 Bloch 振荡，周期平均速度为零。固定非零电场下将稳态公式取 $\tau\to\infty$ 虽也得零平均，却不表示无散射体系存在同样的碰撞稳态或直流下降支。
+\item 记 $b=\omega_B\tau$。指数年龄平均给 $\langle\cos\omega_Bs\rangle=1/(1+b^2)$，所以 $\bar\varepsilon=-2t/(1+b^2)$、$\bar\varepsilon+2t=2tb^2/(1+b^2)$。Poisson 碰撞率为 $1/\tau$，重置至带底使热库每电子每时间获得 $2tb^2/[\tau(1+b^2)]$。另一方面 $(-eE)\bar v=2t\omega_Bb/(1+b^2)$，利用 $b=\omega_B\tau$ 得到完全相同的值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在一维 SSH 链的长波极限，靠近带隙闭合点的两分量波函数取 A、B 子晶格基，$\sigma_{x,y,z}$ 为该基中的 $2\times2$ Pauli 矩阵。算符作用于整条实线上平方可积、具有平方可积一阶弱导数的旋量，满足连续 Dirac 型哈密顿量
+\[H=-\ii\hbar v_D\sigma_y\frac{\dd}{\dd{x}}+m(x)\sigma_x,\qquad v_D>0,\]
+其中 $v_D$ 是正速度常数，$m(x)$ 是量纲为能量的平滑实函数，满足 $m(-\infty)=-m_0$、$m(+\infty)=m_0$，$m_0>0$，并且足够快趋于常数。
+\begin{enumerate}
+\item 证明手征对称性 $\{H,\sigma_z\}=0$ 并解释非零能本征值为何成对。
+\item 求零能态并判断哪种 $\sigma_z$ 本征值可归一化。
+\item 对 $m(x)=m_0\tanh(x/\xi)$、长度 $\xi>0$，写出零模的空间包络（归一化常数可略），指出局部手征对称性破坏的质量项可能怎样改变零能钉扎。
+\item 对 $p=m_0\xi/(\hbar v_D)=1$，通过平方哈密顿量及因子分解证明除零模外不存在其他带隙内束缚态，并给出连续谱阈值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\sigma_z$ 分别与 $\sigma_x,\sigma_y$ 反对易且与 $\partial_x$ 对易，故 $\boxed{\{H,\sigma_z\}=0}$。若 $H\psi=E\psi$，则 $H\sigma_z\psi=-E\sigma_z\psi$，非零能级成 $\pm E$ 对；零能子空间可以选为 $\sigma_z$ 本征态基底。
+\item 零能方程左乘 $\ii\sigma_y$，利用 $\ii\sigma_y\sigma_x=\sigma_z$，得到
+\[
+ \hbar v_D\psi'+m(x)\sigma_z\psi=0.
+\]
+取 $\sigma_z\chi_s=s\chi_s$，
+\[
+ \psi_s(x)=C_s\exp\!\left[-\frac{s}{\hbar v_D}\int_0^xm(y)\dd y\right]\chi_s.
+\]
+积分在 $x\to\pm\infty$ 时都趋于 $m_0|x|$ 加有限常数，所以只有 $s=+1$ 两侧均衰减；$s=-1$ 在\textbf{两侧}发散。存在一个可归一化零模，尾部局域长度为 $\hbar v_D/m_0$。
+\item 取 $\xi>0$，积分为 $\int_0^xm(y)\dd y=m_0\xi\ln\cosh(x/\xi)$，于是
+\[
+ \boxed{\psi_0(x)=\mathcal{N}\sech^{p}(x/\xi)
+ \binom10},\qquad p=\frac{m_0\xi}{\hbar v_D}>0.
+\]
+任意 $p>0$ 均指数衰减，可归一化。
+
+若加入 $\delta m(x)\sigma_z$，原手征反对易关系被破坏，小扰动使能量一阶移动
+\[
+ \delta E=\int\dd x\,|\psi_0(x)|^2\delta m(x).
+\]
+常数 $\delta m=\delta$ 时原波函数仍是精确本征态，能量变为 $\delta$。
+\item 记 $\alpha=\hbar v_D$，直接作用于测试旋量得 $H^2=-\alpha^2\partial_x^2+m^2-\alpha m'\sigma_z$，一阶导数交叉项相消。定义 $A=\alpha\partial_x+m(x)$，则上、下分量平方算符分别为 $A^\dagger A$、$AA^\dagger$。$p=1$ 时 $\alpha/\xi=m_0$，于是 $AA^\dagger=-\alpha^2\partial_x^2+m_0^2$，它在整条实线上没有低于 $m_0^2$ 的可归一化态。若 $A^\dagger A$ 有 $0<E^2<m_0^2$ 的束缚态，作用 $A$ 后会得到同本征值的非零下分量态，矛盾。故仅有已求零模，连续谱从 $|E|=m_0$ 开始。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考察体积 $V$、含 $N$ 个原子的三维 Debye 绝缘晶体，记 $C_V$ 为总等容热容、$\kappa$ 为热导率。低温声子主要在样品边界散射，特征平均自由程为 $\ell$，三条声学支的声速均近似为 $v>0$，边界近似漫反射，$\ell$ 与温度无关。
+\begin{enumerate}
+\item 从玻尔兹曼输运近似导出 $\kappa\simeq C_Vv\ell/(3V)$，解释角平均系数 $1/3$。
+\item 将 Debye 低温热容代入，求边界散射主导时的 $T$ 依赖。
+\item 当 Umklapp 散射增强时，说明为什么简单的低温 $T^3$ 律不能外推到高温；至少列出两项模型假设。
+\item 另考虑只含一条理想无隙声学支的弹道一维通道，左右热库温度为 $T\pm\delta T/2$，$|\delta T|\ll T$，透射率为一。由一维态计数推导热导，并说明它为何不应以 $\ell\to\infty$ 直接代入扩散公式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对波矢 $\mathbf{k}$、极化支 $s$ 的模式，以 $\omega_{\mathbf{k} s}$、$v_x$、$\tau_{\mathbf{k} s}$ 分别表示角频率、群速的 $x$ 分量、弛豫时间。定义 $n_B(\omega,T)=[\ee^{\hbar\omega/(\kB T)}-1]^{-1}$，$n^0=n_B(\omega_{\mathbf{k} s},T)$。在线性响应中，$\delta n_{\mathbf{k} s}=-\tau_{\mathbf{k} s}v_x(\partial n^0/\partial T)\partial_xT$，故
+\[
+ j_{Q,x}=-\frac{1}{V}\sum_{\mathbf{k} s}\hbar\omega_{\mathbf{k} s}
+ v_x^2\tau_{\mathbf{k} s}\frac{\partial n^0}{\partial T}\partial_xT.
+\]
+各向同性且用共同速度 $v$、自由程 $\ell=v\tau$ 近似时，
+$\langle v_x^2\rangle=v^2\tfrac{1}{2}\int_{-1}^1\mu^2\dd\mu=v^2/3$，所以
+\[
+ \boxed{\kappa=\frac{C_V}{3V}v\ell}.
+\]
+
+\item 三条等声速声学支给出单位体积态密度
+$g(\omega)/V=3\omega^2/(2\pi^2v^3)$。令 $x=\hbar\omega/(\kB T)$，低温时将上限延至无穷，有
+\[
+ \frac{U_T}{V}\simeq\frac{3(\kB T)^4}{2\pi^2\hbar^3v^3}
+ \int_0^\infty\frac{x^3}{\ee^x-1}\dd x,
+ \qquad
+ \int_0^\infty\frac{x^3}{\ee^x-1}\dd x
+ =6\sum_{r\ge1}r^{-4}=\frac{\pi^4}{15}.
+\]
+对 $T$ 求导，单位体积热容为
+\[
+ c_V\simeq\frac{2\pi^2\kB^4}{5\hbar^3v^3}T^3.
+\]
+若边界为近似漫反射且有效 $\ell$ 由固定样品尺寸决定，则
+\[
+ \boxed{\kappa\simeq\frac{2\pi^2\kB^4\ell}{15\hbar^3v^2}T^3}.
+\]
+
+\item $T$ 升高后 Umklapp 过程增强，弛豫时间及平均自由程不再由边界给定；同时热容逐渐趋于 $3N\kB$，也不再服从低温 $T^3$。因此该律不能外推到高温。
+
+推导至少要求低频 Debye 线性色散、近似各向同性、边界给出的温度无关自由程，以及稳态小温度梯度下的弛豫时间近似。
+\item 右行支每长度波矢态密度为 $1/(2\pi)$，能流中群速度抵消 $\dd k=\dd\omega/v_g$，故净热流
+\[
+J_Q=\frac{1}{2\pi}\int_0^\infty\hbar\omega\,[n_B(\omega,T_L)-n_B(\omega,T_R)]\dd\omega
+=\frac{\pi^2\kB^2}{6h}(T_L^2-T_R^2).
+\]
+这里 $h=2\pi\hbar$，使用 $\int_0^\infty x/(\ee^x-1)\dd x=\pi^2/6$。因此单通道热导 $G_Q=J_Q/\delta T=\pi^2\kB^2T/(3h)$。弹道分布由两个热库分别决定，通道内部未建立局域温度梯度，不能用同一局域 Fourier 定律取无穷自由程。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在固定的正交导、价带基中，$\sigma_x$ 为交换两基矢的 Pauli 矩阵。两能级 $k\cdot p$ 模型为
+\[
+H(k)=\begin{pmatrix}E_c&\hbar vk\\\hbar vk&E_v\end{pmatrix},
+\]
+常数 $E_c>E_v$、实速度参数 $v\ne0$，$k$ 为选定方向的波矢分量。
+\begin{enumerate}
+\item 推导导带底曲率及耦合对逆有效质量的改变量。
+\item 说明能带间耦合为何可能减小电子有效质量。
+\item 求上带归一化本征矢的价带基分量概率，并给出小 $k$ 首项，说明消去价带的近似参数。
+\item 在此两带模型内求速度算符及带间速度矩阵元的模平方，并讨论带边与远离带边的变化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $E_g=E_c-E_v>0$，久期方程给出
+\[
+ E_\pm=\frac{E_c+E_v}{2}
+ \pm\sqrt{\frac{E_g^2}{4}+\hbar^2v^2k^2}.
+\]
+当 $|\hbar vk|\ll E_g$ 时，
+\[
+ E_+(k)=E_c+\frac{\hbar^2v^2}{E_g}k^2+O(\hbar^4v^4k^4/E_g^3),\qquad
+ \boxed{\Delta(1/m_c^*)=\frac{2v^2}{E_g}}.
+\]
+题给未耦合对角能级是平的，其原始逆质量为零，因而该模型的 $m_c^*=E_g/(2v^2)$（$v\ne0$）。
+\item 耦合较低价带时，导带的二阶能量修正为正，且随 $k^2$ 增大，因而曲率增加；若裸质量为正，其有效质量便减小。$E_g\to0$ 时小 $k$ 展开的适用范围同时缩小，不能把发散的逆质量公式外推至闭隙点。
+\item 在原导、价基底中定义 $R=\sqrt{E_g^2/4+\hbar^2v^2k^2}$，可令上带矢量为 $(\cos\theta,\sin\theta)^{\mathsf T}$，其中 $\cos2\theta=E_g/(2R)$、$\sin2\theta=\hbar vk/R$，$\theta$ 取连续于零的支。价带概率为
+\[
+P_v=\sin^2\theta=\frac{1}{2}\left(1-\frac{E_g}{2R}\right)
+=\frac{\hbar^2v^2k^2}{E_g^2}+O((\hbar vk/E_g)^4).
+\]
+因此忽略高阶混合须 $|\hbar vk|/E_g\ll1$，与能量展开条件一致。
+\item Bloch 速度算符为 $\hat v_x=\hbar^{-1}\partial_kH=v\sigma_x$。取下带矢量 $(-\sin\theta,\cos\theta)^{\mathsf T}$，直接矩阵乘法给 $\mel{+}{\hat v_x}{-}=v\cos2\theta$，故
+\[
+|v_{+-}|^2=\frac{v^2E_g^2}{E_g^2+4\hbar^2v^2k^2}.
+\]
+带边值为 $v^2$，随混合增强而下降。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{18\baselineskip}
+\begin{question}
+一个有效二维的电子--空穴相对运动以约化质量 $\mu>0$ 描述，采用理想化的平面库仑模型
+\[H=-\frac{\hbar^2}{2\mu}\nabla_{2\mathrm{D}}^2-\frac{\kappa}{r},
+\qquad \kappa=\frac{e^2}{4\pi\epsilon_0\varepsilon_r}>0,\quad\varepsilon_r>0.\]
+其中 $r$ 为平面内电子与空穴的距离，$\varepsilon_r$ 为相对介电常数。忽略屏蔽的非局域修正及晶格尺度效应。对归一化试探波函数 $\psi_a(r)=\sqrt{2/(\pi a^2)}\ee^{-r/a}$（$a>0$）：
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 验证二维归一化并计算 $\langle T\rangle$、$\langle V\rangle$。
+\item 极小化能量得到最优长度、束缚能；证明这一试探态事实上是该理想模型的精确基态。
+\item 与相同 $\mu,\kappa$ 的三维氢型模型基态比较，并说明为什么真实二维半导体未必严格符合该比值。
+\item 若电子与空穴面内质量分别为 $m_e^*,m_h^*>0$，分离质心与相对坐标，求激子小质心波矢 $\mathbf{Q}$ 的色散及基态 $\langle r^2\rangle$。写出包络模型的尺度条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 利用 $\dd^2r=2\pi r\dd r$，
+\[
+ \int|\psi_a|^2\dd^2r=\frac{4}{a^2}\int_0^\infty
+ r\ee^{-2r/a}\dd r=1.
+\]
+由 $\nabla\psi_a=-\hat r\psi_a/a$ 和 $\langle1/r\rangle=(4/a^2)\int_0^\infty\ee^{-2r/a}\dd r=2/a$，
+\[
+ \boxed{\langle T\rangle=\frac{\hbar^2}{2\mu a^2}},\qquad
+ \boxed{\langle V\rangle=-\frac{2\kappa}{a}}.
+\]
+\item $\mathcal{E}(a)=\hbar^2/(2\mu a^2)-2\kappa/a$，求导得唯一正驻点
+\[
+ \boxed{a_* =\frac{\hbar^2}{2\mu\kappa}},\qquad
+ \boxed{E_0=-\frac{2\mu\kappa^2}{\hbar^2}},\qquad
+ \boxed{E_B=-E_0=\frac{2\mu\kappa^2}{\hbar^2}}.
+\]
+该点二阶导为 $\hbar^2/(\mu a_*^4)>0$。又
+\[
+ \nabla_{2D}^2\ee^{-r/a}=\left(\frac{1}{a^2}-\frac{1}{ar}\right)\ee^{-r/a},
+\]
+取 $a=a_*$ 后 $1/r$ 项相消，严格有 $H\psi_{a_*}=E_0\psi_{a_*}$。它为处处正的可归一化本征函数。为证明不存在更低能量，记 $\varphi=\psi_{a_*}>0$。对足够光滑、衰减且属于能量泛函定义域的试探函数写 $\psi=\varphi f$，展开梯度有
+\[
+ |\nabla(\varphi f)|^2=\varphi^2|\nabla f|^2
+ +\nabla\varphi\cdot\nabla(\varphi|f|^2).
+\]
+第二项分部积分后为 $-\int\varphi|f|^2\nabla^2\varphi\,\dd^2r$；利用
+$-\hbar^2\nabla^2\varphi/(2\mu)+(V-E_0)\varphi=0$，它与势能项抵消，得到
+\[
+ \mel{\psi}{(H-E_0)}{\psi}
+ =\frac{\hbar^2}{2\mu}\int\psi_{a_*}^2|\nabla f|^2\dd^2r\ge0,
+\]
+因此不存在更低能量，确为基态。
+\item 相同 $\mu,\kappa$ 的三维氢型模型有
+$a_{3D}=\hbar^2/(\mu\kappa)=2a_*$、$E_{B,3D}=\mu\kappa^2/(2\hbar^2)$，所以
+\[
+ \boxed{E_{B,2D}=4E_{B,3D}}.
+\]
+四倍关系仅适用于二维相对运动与 $-\kappa/r$ 势的组合；真实单层材料的非局域屏蔽、有限厚度、晶格、多带效应及 $\mu,\kappa$ 的变化均会改变它。
+\item 取 $M=m_e^*+m_h^*$、$\mu=m_e^*m_h^*/M$，定义 $\mathbf{R}=(m_e^*\mathbf{r}_e+m_h^*\mathbf{r}_h)/M$、$\mathbf{r}=\mathbf{r}_e-\mathbf{r}_h$。代入梯度，动能交叉项相消，分为 $-\hbar^2\nabla_R^2/(2M)-\hbar^2\nabla_r^2/(2\mu)$。若单粒子直接带隙为 $E_g$，则 $E_X(\mathbf{Q})=E_g-E_B+\hbar^2Q^2/(2M)$。径向概率为 $4r\ee^{-2r/a_*}/a_*^2$，故 $\langle r^2\rangle=3a_*^2/2$。应有 $a_*$ 远大于晶格尺度、束缚能与质心动能远小于破坏带边有效质量近似的能量尺度；还须没有显著非局域屏蔽修正。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{15\baselineskip}
+\begin{question}
+取实际自旋向上、向下为正交基，$\sigma_{x,y,z}$ 为对应的 $2\times2$ Pauli 矩阵。二维连续模型具有自旋--轨道哈密顿量 $H(\mathbf{k})=\alpha(k_y\sigma_x-k_x\sigma_y)+\Delta\sigma_z$，
+其中 $\alpha>0$ 的量纲为能量乘长度，$\Delta\in\mathbb{R}\setminus\{0\}$ 为能量参数。
+\begin{enumerate}
+\item 求能谱和 Bloch 向量 $\mathbf{d}(\mathbf{k})$，判断是否有带接触点。
+\item 对以原点为中心、半径为 $k_{\mathrm{F}}>0$、按逆时针方向绕行的波矢圆周，求上下带的 Berry 相位（模 $2\pi$）。
+\item 分析 $|\Delta|\gg\alpha k_{\mathrm{F}}$ 及 $\Delta\to0^\pm$ 时的物理极限。
+\item 明确 $\sigma_i$ 为实际自旋基的 Pauli 矩阵，求上下带自旋期望，并用 $\Theta=\ii\sigma_y\mathcal{K}$ 检查时间反演，$\mathcal{K}$ 为该基的复共轭。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+\[
+ \mathbf{d}=(\alpha k_y,-\alpha k_x,\Delta),\qquad
+ \boxed{E_\pm=\pm\sqrt{\alpha^2k^2+\Delta^2}}.
+\]
+$\Delta\ne0$ 使 $\mathbf{d}$ 不为零，两带无接触，最小隙为 $2|\Delta|$。
+\item 取 $\mathbf{k}=k_{\mathrm{F}}(\cos\phi,\sin\phi)$。$\mathbf{d}$ 的方位角为 $\varphi=\phi-\pi/2$，因此与动量\textbf{同向}绕行；其极角满足
+\[
+ \cos\vartheta=\frac{\Delta}{\sqrt{\Delta^2+\alpha^2k_{\mathrm{F}}^2}}.
+\]
+正带本征旋量可取 $u_+=(\cos\tfrac{\vartheta}{2},\ee^{\ii\varphi}\sin\tfrac{\vartheta}{2})^{\mathsf T}$，其联络为
+$\ii\braket{u_+}{\partial_\varphi u_+}=-\tfrac{1}{2}(1-\cos\vartheta)$。负带可选
+$u_-=(-\ee^{-\ii\varphi}\sin(\vartheta/2),\cos(\vartheta/2))^{\mathsf T}$，求导给
+$\ii\braket{u_-}{\partial_\varphi u_-}=+\tfrac{1}{2}(1-\cos\vartheta)$。由于 $\dd\varphi=\dd\phi$，沿回路积分得到
+\[
+ \boxed{\gamma_\pm=\mp\pi\left(1-
+ \frac{\Delta}{\sqrt{\Delta^2+\alpha^2k_{\mathrm{F}}^2}}\right)
+ \pmod{2\pi}}.
+\]
+
+\item 当 $|\Delta|\gg\alpha k_{\mathrm{F}}$ 时，令 $r=\alpha k_{\mathrm{F}}/|\Delta|$，
+\[
+ \cos\vartheta=\sgn(\Delta)(1-r^2/2+O(r^4)),
+\]
+因此模去可能的 $2\pi$ 后，
+\[
+ \boxed{\gamma_\pm\simeq\mp\sgn(\Delta)\frac{\pi r^2}{2}\to0}.
+\]
+自旋趋于固定在北极或南极附近，两种质量符号的微小相位符号相反。
+
+固定非零 $k_{\mathrm{F}}$，令 $\Delta\to0^\pm$，两带相位分别趋于 $\mp\pi$，模 $2\pi$ 均为 $\pi$，对应包围无质量接触点的回路。有限质量时相位连续依赖 $\Delta/(\alpha k_{\mathrm{F}})$，并非只由 $\Delta$ 是否为零决定。若先取 $k_{\mathrm{F}}\to0$ 且保持 $\Delta\ne0$，回路缩小，相位则趋于零，两个极限的顺序不可混淆。
+\item 能量本征态的 Pauli 期望为 $\langle\boldsymbol{\sigma}\rangle_\pm=\pm(\alpha k_y,-\alpha k_x,\Delta)/\sqrt{\alpha^2k^2+\Delta^2}$，实际自旋期望再乘 $\hbar/2$。矩阵乘法给 $\Theta\sigma_i\Theta^{-1}=-\sigma_i$、$\Theta^2=-1$，从而 $\Theta H(\mathbf{k},\Delta)\Theta^{-1}=H(-\mathbf{k},-\Delta)$。固定非零 $\Delta$ 时模型破坏时间反演；$\Delta=0$ 恢复该对称，并在时间反演不变点 $k=0$ 产生 Kramers 简并。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{26\baselineskip}\else\Needspace{14\baselineskip}\fi
+\begin{question}
+一维均匀本征半导体在温度 $T>0$ 下有平衡电子、空穴体密度 $n_0>0$。照射在 $x=0$ 注入相等过剩密度，准中性区 $x>0$ 中取 $n(x)=p(x)=n_0+u(x)$。电子与空穴迁移率分别为 $\mu_n,\mu_p>0$，扩散系数满足 $D_n=\mu_n\kB T/e$、$D_p=\mu_p\kB T/e$。粒子流为 $\Gamma_n=-\mu_nnE-D_n\partial_xn$、$\Gamma_p=\mu_ppE-D_p\partial_xp$。外电路开路，稳态总电流为零，过剩复合率采用 $u/\tau_R$、$\tau_R>0$。
+$e>0$ 为元电荷。
+\begin{enumerate}
+\item 由开路条件求自洽电场，推导电子和空穴相同的双极粒子流及扩散系数 $D_a$。
+\item 对边界 $u(0)=u_s>0$、$u(\infty)=0$ 求稳态分布与注入粒子通量，并核验总复合数守恒。
+\item 取电势 $\phi(\infty)=0$、$E=-\partial_x\phi$，求电势分布及端点电势差，列出准中性、非简并与常数复合寿命近似的适用条件。
+\end{enumerate}\begin{solution}\begin{enumerate}
+\item 电流为 $j=e(\Gamma_p-\Gamma_n)$。令它为零得到
+\[
+E=\frac{D_p-D_n}{\mu_n+\mu_p}\frac{\partial_xn}{n},\qquad
+\Gamma_n=\Gamma_p=-D_a\partial_xu,\qquad
+D_a=\frac{\mu_nD_p+\mu_pD_n}{\mu_n+\mu_p}=\frac{2D_nD_p}{D_n+D_p}.
+\]
+内建场限制扩散较快的一类、加速较慢的一类，使电荷不持续分离。
+\item 连续性给 $\partial_x\Gamma_n=-u/\tau_R$，所以 $D_a u''-u/\tau_R=0$。定义双极扩散长度 $L_a=\sqrt{D_a\tau_R}$，选取无穷处衰减支得 $u(x)=u_s\ee^{-x/L_a}$，入口通量 $\Gamma_n(0)=D_au_s/L_a$。同时 $\int_0^\infty u(x)\dd x/\tau_R=u_sL_a/\tau_R=D_au_s/L_a$，与输入完全相等。
+\item 定义电势尺度 $K=(D_p-D_n)/(\mu_n+\mu_p)$，单位为伏特。由 $E=K\partial_x\ln n$，积分得到
+\[
+\phi(x)=-K\ln\left(1+\frac{u_s}{n_0}\ee^{-x/L_a}\right),\qquad
+\phi(0)=-K\ln(1+u_s/n_0).
+\]
+$n_0>0$ 使远端电场与电势均正常衰减。准中性要求空间变化长度远大于局域 Debye 长度 $\sqrt{\epsilon \kB T/[2e^2(n_0+u)]}$，其中 $\epsilon$ 为绝对介电率。此处 $n=p$ 是准中性近似的首阶；下一阶须保留 $p-n=(\epsilon/e)\partial_xE$，其相对大小由 Debye 长度与 $L_a$ 之比的平方控制。电子、空穴须均非简并，迁移率与有效复合寿命在所用密度温区内可近似不变；强注入改变复合机制时需重解方程。
+\end{enumerate}\end{solution}\end{question}

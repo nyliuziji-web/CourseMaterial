@@ -1,0 +1,160 @@
+\heading{量子力学-cqh-模拟题2-期末}
+
+\begin{question}
+质量为 $m>0$ 的粒子位于正方形 $-a/2<x,y<a/2$，边界为无限高墙，$a>0$。
+初始哈密顿算符为 $H_0=(p_x^2+p_y^2)/(2m)$，小扰动为 $V=\lambda xy$，$\lambda$ 的单位为 $\mathrm{J\,m^{-2}}$。
+定义一维归一化函数
+$u_1(x)=\sqrt{2/a}\cos(\pi x/a)$、$u_2(x)=\sqrt{2/a}\sin(2\pi x/a)$，
+并记 $\ket{12}=u_1(x)u_2(y)$、$\ket{21}=u_2(x)u_1(y)$。
+\begin{enumerate}
+\item 在第一激发能级的二维简并空间中计算扰动矩阵，求一阶能量和本征态。
+\item 用坐标交换 $x\leftrightarrow y$ 和反演 $(x,y)\mapsto(-x,-y)$ 给所得本征态分类，并说明何种矩阵元为零。
+\item 初态为 $\ket{12}$，从 $t=0$ 起打开恒定弱扰动。给出在该二维空间的演化以及转移到 $\ket{21}$ 的概率，并写明有限时间内忽略其他能级所需条件。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 未扰动能量为 $E_*=5\pi^2\hbar^2/(2ma^2)$。奇偶性使两个对角矩阵元均为零。
+把 $2\cos A\sin B=\sin(B+A)+\sin(B-A)$ 代入，得到
+\[
+ d=\mel{u_1}{x}{u_2}=\frac{1}{a}\int_{-a/2}^{a/2}
+ x\left[\sin\frac{3\pi x}{a}+\sin\frac{\pi x}{a}\right]\dd x
+ =\frac{16a}{9\pi^2}.
+\]
+故矩阵为 $\lambda d^2\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$，
+本征态 $\ket{\pm}=(\ket{12}\pm\ket{21})/\sqrt2$，一阶能量 $E_*\pm\lambda d^2$。
+\item 坐标交换的本征值分别为 $\pm1$，中心反演的本征值均为 $-1$。
+$xy$ 在中心反演下为偶，故不能连接中心反演奇偶相反的态；它也在坐标交换下不变，所以 $\mel{+}{V}{-}=0$。
+分别反射单个坐标使 $xy$ 变号，解释了原乘积基中的对角元为零，却不要求两个简并态之间的非对角元为零。
+\item 令 $v=\lambda d^2$，二维指数可直接按矩阵平方为单位阵求和：
+\[
+ \ket{\psi(t)}\simeq\ee^{-\ii E_*t/\hbar}
+ \left[\cos(vt/\hbar)\ket{12}-\ii\sin(vt/\hbar)\ket{21}\right],
+ \quad P_{12\to21}=\sin^2(vt/\hbar).
+\]
+令 $\Delta$ 为这一简并能级与其他未扰动能级的最小非零间隔。
+因为 $|xy|\le a^2/4$，条件 $|\lambda|a^2\ll\Delta$ 使漏出振幅为 $O(|\lambda|a^2/\Delta)$。
+此外忽略二阶能移所累计的相位要求
+$t\lambda^2a^4/(\hbar\Delta)\ll1$。弱耦合下，这两个条件覆盖一个转移周期。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+限制在轨道角动量 $l=1$、自旋 $s=1/2$ 的六维空间，考虑
+\[
+ H=\frac{\lambda}{\hbar^2}\mathbf{L}\cdot\mathbf{S}+
+ \frac{b}{\hbar}(L_z+2S_z),\qquad \lambda>0,
+\]
+其中 $\lambda,b$ 为能量，$b$ 可正可负。基底为 $\ket{m_l,m_s}$，
+$m_l=-1,0,1$、$m_s=\pm1/2$；角动量升降矩阵元采用
+$L_\pm\ket{l,m}=\hbar\sqrt{l(l+1)-m(m\pm1)}\ket{l,m\pm1}$，自旋同理。
+\begin{enumerate}
+\item 按守恒的 $M=m_l+m_s$ 分块，逐块求精确能量及归一化本征态。
+\item 从精确根展开弱场 $|b|\ll\lambda$ 的一阶位移，得到 $j=1/2,3/2$ 两支的有效磁矩系数。
+\item 讨论强场 $|b|\gg\lambda$ 的态和能量，指出不同 $M$ 的能级能否真正交叉以及同一 $M$ 的两支为何不能交叉。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $M=\pm3/2$ 各只有一个态 $\ket{\pm1,\pm1/2}$，能量为 $\lambda/2\pm2b$。
+对 $M=\pm1/2$，取基 $\ket{M-1/2,1/2}$、$\ket{M+1/2,-1/2}$，利用
+$\mathbf{L}\cdot\mathbf{S}=L_zS_z+(L_+S_-+L_-S_+)/2$，得到
+\[
+ H_M=\left(-\frac{\lambda}{4}+bM\right)I_2+
+ \frac{1}{2}\begin{pmatrix}\lambda M+b&\lambda\sqrt{9/4-M^2}\\
+ \lambda\sqrt{9/4-M^2}&-\lambda M-b\end{pmatrix}.
+\]
+令 $R_M=\sqrt{9\lambda^2/4+2\lambda bM+b^2}$，
+$\cos\theta_M=(\lambda M+b)/R_M$、$\sin\theta_M=\lambda\sqrt{9/4-M^2}/R_M$。
+两根为 $E_{M,\pm}=-\lambda/4+bM\pm R_M/2$，归一化列向量分别为
+$(\cos(\theta_M/2),\sin(\theta_M/2))^{\mathsf T}$ 和
+$(-\sin(\theta_M/2),\cos(\theta_M/2))^{\mathsf T}$。
+\item 展开 $R_M=3\lambda/2+2bM/3+O(b^2/\lambda)$，得
+\[
+ E_{j=3/2,M}=\lambda/2+\frac{4}{3}bM+O(b^2/\lambda),\quad
+ E_{j=1/2,M}=-\lambda+\frac{2}{3}bM+O(b^2/\lambda).
+\]
+两个极端 $M$ 态也满足第一式，因此有效系数分别为 $4/3$ 和 $2/3$。这里 $j$ 是 $b=0$ 时总角动量 $\mathbf{J}=\mathbf{L}+\mathbf{S}$ 的量子数。
+\item 强场时 $\theta_M$ 趋于 $0$ 或 $\pi$，本征态趋于乘积基，能量为
+$b(m_l+2m_s)+\lambda m_lm_s+O(\lambda^2/|b|)$。
+不同 $M$ 的子空间由守恒量严格分开，能量相等时可以真正交叉。
+同一 $M=\pm1/2$ 内的能隙为 $R_M$，且
+$R_M^2=(b+\lambda M)^2+\lambda^2(9/4-M^2)>0$，所以只能避免交叉。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+两个全同自旋 $1/2$ 费米子在同一一维谐振子阱中，质量为 $m>0$、角频率为 $\omega>0$，相互作用为 $g\delta(x_1-x_2)$，$g\ge0$，单位为能量乘长度。忽略一切自旋相关相互作用。
+\begin{enumerate}
+\item 分离质心与相对坐标，给出自旋单态和三重态各自允许的空间宇称。
+\item 求最低单态和最低三重态在弱 $g$ 下的能量，保留到一次项，并求两者的能隙。
+\item 对任意 $g$，用相对坐标的抛物柱函数写出最低单态的精确隐式方程，并讨论 $g\to\infty$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $X=(x_1+x_2)/2$、$r=x_1-x_2$，对应质量 $M=2m$、$\mu=m/2$，Jacobian 的绝对值为一。
+\[
+ H=\left[-\frac{\hbar^2}{2M}\partial_X^2+\frac{M\omega^2X^2}{2}\right]
+ +\left[-\frac{\hbar^2}{2\mu}\partial_r^2+\frac{\mu\omega^2r^2}{2}+g\delta(r)\right].
+\]
+交换两粒子保持 $X$、使 $r\to-r$。总态反对称，因此自旋单态配偶空间态，自旋三重态配奇空间态。
+\item 质心最低能为 $\hbar\omega/2$。相对坐标的偶基态在零点密度为
+$\sqrt{\mu\omega/(\pi\hbar)}$，故
+\[
+ E_{\mathrm{s}}=\hbar\omega+g\sqrt{\frac{m\omega}{2\pi\hbar}}+O(g^2),\qquad
+ E_{\mathrm{t}}=2\hbar\omega.
+\]
+奇函数在零点为零，接触势对最低三重态的能量修正严格为零。弱耦合能隙为
+$E_{\mathrm{t}}-E_{\mathrm{s}}=\hbar\omega-g\sqrt{m\omega/(2\pi\hbar)}+O(g^2)$，
+此展开要求 $g/(\hbar\omega\ell_r)\ll1$，其中 $\ell_r=\sqrt{\hbar/(\mu\omega)}$。
+\item 偶解可写为 $\psi(r)=N D_\nu(\sqrt2|r|/\ell_r)$，相对能量为 $(\nu+1/2)\hbar\omega$。
+跨零点积分给出 $\psi'(0^+)/\psi(0)=\mu g/\hbar^2$。抛物柱函数的零点值为
+$D_\nu(0)=2^{\nu/2}\sqrt\pi/\Gamma((1-\nu)/2)$、
+$D_\nu'(0)=-2^{(\nu+1)/2}\sqrt\pi/\Gamma(-\nu/2)$；$\Gamma$ 为伽马函数，$D_\nu(z)$ 是满足
+$D_\nu''+(\nu+1/2-z^2/4)D_\nu=0$ 且在正无穷衰减的解。
+代入零点值，得
+\[
+ \frac{\mu g\ell_r}{\hbar^2}
+ =-2\frac{\Gamma((1-\nu)/2)}{\Gamma(-\nu/2)},\qquad
+ E_{\mathrm{s}}=(\nu+1)\hbar\omega.
+\]
+最低分支从 $g=0$ 时 $\nu=0$ 单调上升，$g\to\infty$ 时趋于 $\nu=1^-$。
+此时偶空间态趋于第一奇谐振子波函数的绝对值，能量从下方趋于 $2\hbar\omega$，与最低三重态渐近简并。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+三个可区分的二能级系统以正交基 $\ket{0},\ket{1}$ 表示，处于
+$\ket{W}=(\ket{100}+\ket{010}+\ket{001})/\sqrt3$。
+\begin{enumerate}
+\item 对第三个系统取偏迹，求前两个系统的密度矩阵 $\rho_{12}$，并求其谱与纯度 $\Tr\rho_{12}^2$。
+\item 对第二个系统作部分转置，即
+$(\rho^{\mathsf T_2})_{ij,kl}=\rho_{il,kj}$。求 $\rho_{12}^{\mathsf T_2}$ 的本征值，并由可分态的定义证明 $\rho_{12}$ 纠缠。
+\item 在第三个系统的 $\ket{0},\ket{1}$ 基中测量，给出各结果的概率及条件两体态。对得到的最大纠缠态，构造两个方向的局域自旋测量，使 CHSH 组合的绝对值达到 $2\sqrt2$；写明四个测量算符。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $\ket{\psi_+}=(\ket{10}+\ket{01})/\sqrt2$。按第三个指标分组，
+$\ket{W}=\sqrt{2/3}\ket{\psi_+}\ket{0}+\sqrt{1/3}\ket{00}\ket{1}$，所以
+\[
+ \rho_{12}=\frac{2}{3}\ket{\psi_+}\bra{\psi_+}+\frac{1}{3}\ket{00}\bra{00}
+ =\frac{1}{3}\begin{pmatrix}1&0&0&0\\0&1&1&0\\0&1&1&0\\0&0&0&0\end{pmatrix},
+\]
+矩阵基序为 $00,01,10,11$。谱为 $2/3,1/3,0,0$，纯度为 $5/9$。
+\item 部分转置把中间的非对角元移到 $00,11$ 间，
+\[
+ \rho_{12}^{\mathsf T_2}=\frac{1}{3}\begin{pmatrix}1&0&0&1\\0&1&0&0\\0&0&1&0\\1&0&0&0\end{pmatrix}.
+\]
+其谱为 $1/3,1/3,(1+\sqrt5)/6,(1-\sqrt5)/6$，最后一项为负。
+若密度矩阵可分，则可写成 $\sum_a p_a\rho_a\otimes\sigma_a$，其中 $p_a\ge0$、$\sum p_a=1$、$\rho_a,\sigma_a$ 均为正半定单位迹矩阵。普通转置保持单体矩阵的正半定性，所以部分转置后仍是正半定矩阵之和。负本征值与此矛盾，故该两体态纠缠。
+\item 第三体结果 $0$ 的概率为 $2/3$，条件态为 $\ket{\psi_+}$；结果 $1$ 的概率为 $1/3$，条件态为 $\ket{00}$。
+在二维基中取通常的泡利矩阵，并令
+$A=\sigma_x$、$A'=\sigma_y$、$B=(\sigma_x+\sigma_y)/\sqrt2$、$B'=(\sigma_x-\sigma_y)/\sqrt2$。
+因为该态满足 $\langle\sigma_x\otimes\sigma_x\rangle=\langle\sigma_y\otimes\sigma_y\rangle=1$，交叉相关为零，故
+\[
+ \langle A\otimes(B+B')+A'\otimes(B-B')\rangle=2\sqrt2.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

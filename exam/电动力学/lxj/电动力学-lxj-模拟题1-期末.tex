@@ -1,0 +1,287 @@
+\heading{电动力学-lxj-模拟题1-期末}
+
+\begin{question}
+物理场取所写复表达式的实部；$\beta$ 为轴向波数。
+完美导体矩形波导截面 $0<x<a$, $0<y<b$, $a>b>0$，沿 $z$ 轴无限延伸，填充均匀、各向同性、无损且无色散的线性介质，绝对介电常数 $\varepsilon>0$、磁导率 $\mu>0$。场取 $\ee^{\ii(\beta z-\omega t)}$，$\omega>0$。
+\begin{enumerate}
+\item 求 $\mathrm{TE}_{10}$ 模式的截止频率、传播常数、相速度和群速度。
+\item 证明其乘积 $v_pv_g=1/(\varepsilon\mu)$。
+\item 令纵向磁场振幅为 $B_z=B_0\cos(\pi x/a)$，$B_0$ 为实常数。在传播区计算完整场、周期平均传输功率和单位长度场能，验证能量速度等于群速度。
+\item 考虑全部横电、横磁模，给出仅有 $\mathrm{TE}_{10}$ 能传播的频率区间，讨论 $a/b$ 改变时次低截止模及简并。
+\end{enumerate}
+\par\smallskip
+\begin{center}
+\begin{tikzpicture}[scale=.82,>=Stealth]
+\draw[thick] (0,0) rectangle (4.8,2.4);
+\draw[dashed,CourseGray] (2.4,0)--(2.4,2.4);
+\draw[<->] (0,-.42)--(4.8,-.42) node[midway,below=4pt] {$a$};
+\draw[<->] (-.42,0)--(-.42,2.4) node[midway,left=4pt] {$b$};
+\draw[->] (4.8,0)--(5.45,0) node[right] {$x$};
+\draw[->] (0,2.4)--(0,3.05) node[above] {$y$};
+\node[below left] at (0,0) {$0$};
+\node[font=\FigureFont] at (1.2,1.2) {$\odot$};
+\node[font=\FigureFont] at (3.6,1.2) {$\otimes$};
+\node at (1.2,1.9) {$B_z>0$};
+\node at (3.6,1.9) {$B_z<0$};
+\node[anchor=west] at (2.70,.45) {$B_z=0$};
+\node at (2.4,2.85) {$B_z\propto\cos(\pi x/a)$};
+\node[anchor=west] at (5.15,1.6) {$\odot:\ +z$};
+\node[anchor=west] at (5.15,.8) {$\otimes:\ -z$};
+\end{tikzpicture}
+\end{center}
+\begin{solution}
+\begin{enumerate}
+\item TE 模满足 $E_z=0$。由两条麦克斯韦旋度方程消去电场，有
+$\nabla^2\mathbf{B}+\varepsilon\mu\omega^2\mathbf{B}=0$。代入 $\partial_z=\ii\beta$ 后，纵向分量满足横向亥姆霍兹方程，$\nabla_\perp=(\partial_x,\partial_y)$，$\partial_n$ 表示截面边界的外法向导数。
+具体地，由 $\nabla\times\mathbf{E}=\ii\omega\mathbf{B}$ 和
+$\nabla\times\mathbf{B}=-\ii\omega\varepsilon\mu\mathbf{E}$ 的横向分量，
+\[
+\begin{aligned}
+B_x&=-\frac{\beta}{\omega}E_y,
+&\quad \ii\beta B_x-\partial_xB_z&=-\ii\omega\varepsilon\mu E_y,\\
+B_y&=\frac{\beta}{\omega}E_x,
+&\quad \partial_yB_z-\ii\beta B_y&=-\ii\omega\varepsilon\mu E_x.
+\end{aligned}
+\]
+分别代入消去 $B_x,B_y$，得到
+\[
+E_x=\frac{\ii\omega}{k_c^2}\partial_yB_z,
+\qquad E_y=-\frac{\ii\omega}{k_c^2}\partial_xB_z,
+\qquad k_c^2=\varepsilon\mu\omega^2-\beta^2.
+\]
+因此 $x$ 壁面上 $E_y=0$ 要求 $\partial_xB_z=0$，$y$ 壁面上 $E_x=0$ 要求 $\partial_yB_z=0$。于是 $B_z$ 满足
+\[
+ (\nabla_\perp^2+k_c^2)B_z=0,\qquad
+ \left.\partial_nB_z\right|_{\mathrm{wall}}=0,
+ \qquad k_c^2=\varepsilon\mu\omega^2-\beta^2.
+\]
+以非负整数 $m,n$ 标记横向模（不能同时为零），分离变量给出 $B_z\propto\cos(m\pi x/a)\cos(n\pi y/b)$。TE$_{10}$ 因而有 $k_c=\pi/a$，并有
+\[
+ \boxed{\omega_c=\frac{\pi}{a\sqrt{\varepsilon\mu}},\qquad
+ f_c=\frac{1}{2a\sqrt{\varepsilon\mu}},\qquad
+ \beta=\sqrt{\varepsilon\mu\omega^2-\frac{\pi^2}{a^2}}}.
+\]
+上式选沿 $+z$ 传播的分支。$\omega>\omega_c$ 时，
+\[
+ \boxed{v_p=\frac{\omega}{\beta}
+ =\frac{1}{\sqrt{\varepsilon\mu}}\frac{1}{\sqrt{1-\omega_c^2/\omega^2}},\qquad
+ v_g=\frac{\dd\omega}{\dd\beta}
+ =\frac{1}{\sqrt{\varepsilon\mu}}\sqrt{1-\omega_c^2/\omega^2}}.
+\]
+求 $v_g$ 时对 $\varepsilon\mu\omega^2=\beta^2+k_c^2$ 微分即可。
+
+\item 两式相乘得到
+\[
+ \boxed{v_pv_g=\frac{1}{\varepsilon\mu}}.
+\]
+
+\item 记 $q_c=\pi/a$。由第 (a) 问的旋度方程，
+\[
+ E_y=\frac{\ii\omega B_0}{q_c}\sin q_cx,\quad
+ B_x=-\frac{\ii\beta B_0}{q_c}\sin q_cx,\quad
+ B_z=B_0\cos q_cx;
+\]
+其余分量为零。用复振幅平均公式
+$\langle\mathbf{S}\rangle=\Re(\mathbf{E}\times\mathbf{B}^*)/(2\mu)$、
+$\langle u\rangle=(\varepsilon|\mathbf{E}|^2+|\mathbf{B}|^2/\mu)/4$，
+以及 $\int_0^a\sin^2q_cx\,\dd x=\int_0^a\cos^2q_cx\,\dd x=a/2$，有
+\[
+ P=\frac{ab\omega\beta B_0^2}{4\mu q_c^2},\qquad
+ U_\ell=\frac{abB_0^2}{8}
+ \left[\frac{\varepsilon\omega^2}{q_c^2}
+ +\frac{\beta^2}{\mu q_c^2}+\frac{1}{\mu}\right]
+ =\frac{ab\varepsilon\omega^2B_0^2}{4q_c^2}.
+\]
+因此 $P/U_\ell=\beta/(\varepsilon\mu\omega)=v_g$。
+\item 横电模的截止波数为 $\pi\sqrt{m^2/a^2+n^2/b^2}$；
+横磁模因纵向电场在壁上为零，两个正弦指标均至少为 $1$。
+因此次低截止只可能是 $\mathrm{TE}_{20}$ 与 $\mathrm{TE}_{01}$，
+\[
+ \frac{\pi}{a\sqrt{\varepsilon\mu}}<\omega
+ <\frac{\pi}{\sqrt{\varepsilon\mu}}\min\left(\frac{2}{a},\frac{1}{b}\right).
+\]
+当 $a>2b$ 时次低为 $\mathrm{TE}_{20}$；$b<a<2b$ 时为 $\mathrm{TE}_{01}$；
+$a=2b$ 时二者简并。区间端点不计入严格传播区。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+时空指标取 $0,1,2,3$，重复上下指标求和，指标用时空度规升降；$\partial_\mu=\partial/\partial x^\mu$。$m_V$ 的单位为千克。复表示的实际场取实部，$A_0$ 为复振幅，$\omega>0$ 为角频率。
+记 $x^\mu=(ct,\mathbf{r})$、$A^\mu=(\Phi/c,\mathbf{A})$、$\Box=c^{-2}\partial_t^2-\nabla^2$。质量参数为 $m_V\ge0$ 的真空普罗卡场满足 $(\Box+m_V^2c^2/\hbar^2)A^\nu-\partial^\nu(\partial_\mu A^\mu)=0$。
+\begin{enumerate}
+\item 取散度推导约束。
+\item 对 $m_V\ne0$ 的在壳平面波计数独立极化。
+\item 对非零波矢 $\mathbf{k}$，将纵向极化归一化为 $\epsilon_L^2=-1$，取
+$A^\mu=A_0\epsilon_L^\mu\ee^{-\ii k\cdot x}$，其中 $A_0$ 的单位为 $\mathrm{V\,s/m}$。求纵向模式的电磁场。
+\item 平面波的周期平均普罗卡能量密度为
+\[
+ \langle u\rangle=\frac{1}{4}\left[
+ \epsilon_0|\mathbf{E}|^2+\frac{|\mathbf{B}|^2}{\mu_0}
+ +\frac{M^2}{\mu_0}\left(|\mathbf{A}|^2+\frac{|\Phi|^2}{c^2}\right)\right],
+ \qquad M=\frac{m_Vc}{\hbar}.
+\]
+在 $K=|\mathbf{k}|>0$、$A_0$ 固定时讨论 $M\downarrow0$ 的纵向场与能量，
+并解释为何不能用三条归一化极化矢量的逐项极限数出麦克斯韦的物理极化数。
+\end{enumerate}
+\begin{solution}
+记 $x^0=ct$，令 $M=m_Vc/\hbar$。
+\begin{enumerate}
+\item 对场方程取散度，利用偏导可交换，
+\[
+ (\Box+M^2)\partial_\nu A^\nu
+ -\Box(\partial_\mu A^\mu)=M^2\partial_\mu A^\mu=0.
+\]
+故当 $m_V\ne0$ 时，
+\[
+ \boxed{\partial_\mu A^\mu=0}.
+\]
+这是动力学约束，并非任意选取的规范条件；普罗卡质量项破坏了麦克斯韦的规范冗余。约束联系时间分量与空间分量，但没有消去物理的纵向极化。$m_V=0$ 时上式退化为恒等式，不能再据此推出洛伦茨条件。
+
+\item 对 $A^\mu=\epsilon^\mu\ee^{-\ii k\cdot x}$，取 $k^\mu=(\omega/c,\mathbf{k})$，方程变为
+\[
+ (k^2-M^2)\epsilon^\nu-k^\nu(k\cdot\epsilon)=0,
+ \qquad k\cdot\epsilon=0.
+\]
+非零解在壳条件为 $k^2=M^2$，即 $\omega^2=c^2|\mathbf{k}|^2+m_V^2c^4/\hbar^2$。
+四维极化空间中去掉一个独立线性约束，且没有规范等价关系再扣除，故
+\[
+ \boxed{N_{\mathrm{pol}}=3}.
+\]
+例如记 $K=|\mathbf{k}|$，在 $K>0$ 时定义 $\hat{\mathbf{k}}=\mathbf{k}/K$，选一组与 $\mathbf{k}$ 垂直的实正交单位矢量 $\mathbf{e}_1,\mathbf{e}_2$，两个横向矢量取 $\epsilon_{1,2}^\mu=(0,\mathbf{e}_{1,2})$，$\mathbf{e}_{1,2}\perp\mathbf{k}$；第三个取
+\[
+ \epsilon_L^\mu=\left(\frac{K}{M},\frac{\omega}{cM}\hat{\mathbf{k}}\right).
+\]
+由 $k^0=\omega/c$，
+\[
+k\cdot\epsilon_L=\frac{\omega K}{cM}-\frac{K\omega}{cM}=0,
+\qquad\epsilon_L^2=\frac{K^2-\omega^2/c^2}{M^2}=-1.
+\]在静止系 $\mathbf{k}=0$ 时，约束为 $\epsilon^0=0$，三个空间方向均是独立极化，此时无需定义 $\hat{\mathbf{k}}$。
+\item 因 $\Phi=cA_0K/M$、$\mathbf{A}=A_0\omega\hat{\mathbf{k}}/(cM)$，
+去掉公共相位后
+\[
+ \mathbf{E}=-\ii\mathbf{k}\Phi+\ii\omega\mathbf{A}
+ =\ii A_0cM\,\hat{\mathbf{k}},\qquad
+ \mathbf{B}=\ii\mathbf{k}\times\mathbf{A}=0.
+\]
+\item 代入题给正定能量，
+\[
+ \langle u_L\rangle=\frac{|A_0|^2}{4\mu_0}
+ \left[M^2+K^2+\frac{\omega^2}{c^2}\right]
+ =\frac{|A_0|^2\omega^2}{2\mu_0c^2}.
+\]
+当 $M\downarrow0$ 时，$\mathbf{E}\to0$、$\mathbf{B}=0$，但势的纵向和时间分量均按 $M^{-1}$ 增长，
+质量项的能量有非零极限 $|A_0|^2K^2/(2\mu_0)$。
+因此固定这一归一化振幅的极限并非一族有界麦克斯韦势。
+在严格 $M=0$ 的理论中，取洛伦茨规范后还存在
+$\epsilon^\mu\sim\epsilon^\mu+\alpha k^\mu$ 的残余规范等价，$\alpha$ 为任意相应量纲的复常数。
+先由 $k\cdot\epsilon=0$ 剩三维，再商去这一零范数方向才剩两个横向物理极化。
+这一步的规范冗余在任意 $M>0$ 时都不存在。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\clearpage\fi
+\begin{question}
+原点处磁单极的总磁通为 $g$，单位为韦伯，
+$\oint_{S^2}\mathbf{B}\cdot\dd\mathbf{S}=g$。电荷为 $e$ 的量子粒子与磁场通过
+$-\ii\hbar\nabla-e\mathbf{A}$ 耦合。
+采用球坐标 $(r,\theta,\phi)$，$\theta$ 从 $+z$ 量起，$\phi$ 是方位角。
+\begin{enumerate}
+\item 由球对称性给出磁场，并构造分别在北、南半球附近正则的矢势 $\mathbf{A}_N,\mathbf{A}_S$，直接验证旋度。
+\item 求赤道重叠区域的规范函数，证明两片最小耦合方程的一致性。
+\item 从波函数转换函数的单值性推导 $eg$ 的允许值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 通量给出 $\mathbf{B}=g\hat{\mathbf{r}}/(4\pi r^2)$。可取
+\[
+ \mathbf{A}_N=\frac{g(1-\cos\theta)}{4\pi r\sin\theta}\hat{\boldsymbol{\phi}},\qquad
+ \mathbf{A}_S=-\frac{g(1+\cos\theta)}{4\pi r\sin\theta}\hat{\boldsymbol{\phi}}.
+\]
+北片排除南极轴，南片排除北极轴。两者的径向旋度均为
+$(r\sin\theta)^{-1}\partial_\theta(\sin\theta A_\phi)=g/(4\pi r^2)$，
+其余分量为零；在各自包含的极点，分子消零使局部矢势正则。
+\item 重叠区中
+$\mathbf{A}_N-\mathbf{A}_S=g\hat{\boldsymbol{\phi}}/(2\pi r\sin\theta)=\nabla\chi$，
+其中 $\chi=g\phi/(2\pi)$。令局部波函数满足
+$\psi_N=\ee^{\ii e\chi/\hbar}\psi_S$，直接求导得
+\[
+ (-\ii\hbar\nabla-e\mathbf{A}_N)\psi_N
+ =\ee^{\ii e\chi/\hbar}
+ [-\ii\hbar\nabla+e\nabla\chi-e(\mathbf{A}_S+\nabla\chi)]\psi_S
+ =\ee^{\ii e\chi/\hbar}(-\ii\hbar\nabla-e\mathbf{A}_S)\psi_S .
+\]
+因此两片的动量、哈密顿算符和波函数变换相容。
+\item 规范函数本身可随 $\phi\mapsto\phi+2\pi$ 增加 $g$，
+但两片间转换函数 $\ee^{\ii eg\phi/(2\pi\hbar)}$ 必须单值，故
+$\ee^{\ii eg/\hbar}=1$。因此 $eg=2\pi n\hbar$，$n\in\mathbb{Z}$ 为任意整数。
+这里 $eg$ 与 $\hbar$ 同为作用量量纲。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+真空点电荷 $q$ 在某发射时刻的速度为 $\beta c\hat{\mathbf{z}}$、加速度为
+$a\hat{\mathbf{z}}$，其中 $0\le\beta<1$、$a$ 为实验室坐标加速度；
+远区观察方向为单位矢量 $\mathbf{n}$，
+与 $+z$ 夹角为 $\theta$，距离为 $R$；全部源量取推迟时刻 $t_r$。
+\begin{enumerate}
+\item 求观察时间 $t$ 下单位立体角接收功率。
+\item 推导 $\dd t/\dd t_r$，将结果换成单位发射时间的角功率。
+\item 对全部方向积分，求总发射功率，并验证 $\beta\to0$ 极限。
+\item 求发射角分布的最大值方向；在 $\gamma=(1-\beta^2)^{-1/2}\gg1$ 时求其角尺度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 推迟远场为
+\[
+\mathbf{E}_{\mathrm{rad}}=\frac{q}{4\pi\epsilon_0c^2R}
+\frac{\mathbf{n}\times[(\mathbf{n}-\boldsymbol{\beta})\times\mathbf{a}]}{(1-\mathbf{n}\cdot\boldsymbol{\beta})^3},\qquad
+\mathbf{B}_{\mathrm{rad}}=\frac{\mathbf{n}\times\mathbf{E}_{\mathrm{rad}}}{c}.
+\]
+由于 $\mathbf{a}\parallel\boldsymbol{\beta}$，三重叉积化为
+$a[\cos\theta\,\mathbf{n}-\hat{\mathbf{z}}]$，平方为 $a^2\sin^2\theta$。
+径向坡印廷流为 $\epsilon_0c|\mathbf{E}_{\mathrm{rad}}|^2$，
+故以观察时间计的角功率为
+\[
+ \frac{\dd P_{\mathrm{obs}}}{\dd\Omega}
+ =\frac{q^2a^2}{16\pi^2\epsilon_0c^3}
+   \frac{\sin^2\theta}{(1-\beta\cos\theta)^6}.
+\]
+这里 $\dd\Omega=\sin\theta\,\dd\theta\,\dd\phi$，$\phi$ 为观察方位角。
+\item 固定观察点满足 $t=t_r+R(t_r)/c$，又
+$\dd R/\dd t_r=-\mathbf{n}\cdot\mathbf{v}$，
+所以 $\dd t/\dd t_r=1-\beta\cos\theta$。同一束能量按源时间计，须乘这一因子：
+\[
+ \frac{\dd P_{\mathrm{em}}}{\dd\Omega}
+ =\frac{q^2a^2}{16\pi^2\epsilon_0c^3}
+   \frac{\sin^2\theta}{(1-\beta\cos\theta)^5}.
+\]
+\item 令 $u=\cos\theta$。对 $\beta>0$，再取 $y=1-\beta u$，
+$\dd u=-\dd y/\beta$，有
+\[
+ \int_{-1}^1\frac{1-u^2}{(1-\beta u)^5}\dd u
+ =\frac{1}{\beta^3}
+ \left[-\frac{\beta^2-1}{4y^4}-\frac{2}{3y^3}
+       +\frac{1}{2y^2}\right]_{1-\beta}^{1+\beta}
+ =\frac{4}{3(1-\beta^2)^3}.
+\]
+方位角积分为 $2\pi$，所以
+$P_{\mathrm{em}}=q^2a^2\gamma^6/(6\pi\epsilon_0c^3)$。
+在 $\beta=0$ 处直接积分 $\int_{-1}^1(1-u^2)\dd u=4/3$，
+给出连续的非相对论拉莫尔极限。
+\item 若 $qa=0$，辐射恒为零，各方向均取最大值。以下设 $qa\ne0$。对 $(1-u^2)/(1-\beta u)^5$ 求导，内点驻值满足
+$3\beta u^2+2u-5\beta=0$。
+在 $\beta>0$ 时唯一位于 $[-1,1]$ 的根为
+\[
+ \cos\theta_{\max}=\frac{\sqrt{1+15\beta^2}-1}{3\beta}.
+\]
+端点角功率为零，故此驻值为最大值。
+当 $\beta\to0$ 时 $\cos\theta_{\max}\to0$；
+当 $\gamma\gg1$ 时 $\beta=1-1/(2\gamma^2)+O(\gamma^{-4})$，
+代入得 $\cos\theta_{\max}=1-1/(8\gamma^2)+O(\gamma^{-4})$，
+因此 $\theta_{\max}=1/(2\gamma)+O(\gamma^{-3})$。
+\end{enumerate}
+\end{solution}
+\end{question}

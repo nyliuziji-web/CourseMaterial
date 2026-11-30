@@ -1,0 +1,197 @@
+\heading{统计力学-wzc-模拟题2-期末}
+
+\begin{question}
+\begin{enumerate}
+\item 两体势 $u(r)$ 的迈耶函数为 $f(r)=\ee^{-\beta u(r)}-1$，$\beta=(\kB T)^{-1}$。从正则构形积分展开到单条成对键，解释三维第二维里系数中的 $-1/2$ 因子。
+\item 体积 $V$、温度 $T$ 的单组分巨正则体系，粒子数为随机变量 $N$。由配分函数推出 $\Var(N)$ 与等温压缩系数 $\kappa_T$ 的关系，明确热力学极限假设。
+\item 一个有限维、所有元素严格正且对 $T>0$ 解析的转移矩阵为何不能产生有限温度自由能奇点？说明论证中需要的最大本征值性质。
+\item 粗粒化自由能二阶形式为 $\delta F=\mathbf{x}^{\mathsf T}K\mathbf{x}/2$，$\mathbf{x}$ 为实涨落向量、$K$ 为实对称矩阵。分别说明负本征值、零本征值在稳定性判断中的含义。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item $\prod_{i<j}(1+f_{ij})$ 的一阶键贡献为 $\binom N2V^{N-1}\int f(\mathbf{r})\dd^3r$，忽略边界修正。取对数、再对 $V$ 求压强导数，保留密度 $n=N/V$ 的二阶项，得到 $p/(\kB T)\simeq n+B_2n^2$，$B_2=-\tfrac{1}{2}\int f\dd^3r$。$1/2$ 来自无序粒子对计数，负号来自自由能的负对数。
+\item $\partial_\mu\langle N\rangle=\beta\Var(N)$。均匀单相的吉布斯--杜亥姆关系在固定 $T$ 时为 $\dd p=n\dd\mu$，且 $\partial_p n=n\kappa_T$。故 $\partial_\mu n=n^2\kappa_T$，得到 $\Var(N)=\kB TVn^2\kappa_T$。这里 $n=\langle N\rangle/V$，忽略有限尺寸边界，须在可微稳定相内使用。
+\item 正矩阵有唯一、单重的正最大本征值，且其模严格大于其他本征值；单重解析本征值在该参数区间连续解析。因此每格自由能 $-\kB T\ln\lambda_{\max}$ 无奇点。无限维、零温或失去严格正性的极限不能直接沿用此论证。
+\item 负本征值给出任意小扰动都降低自由能的方向，驻点不稳定；零本征值只说明二次项不决定该方向。它可能对应对称性零模、临界软模或需由更高阶项判定的退化，不能仅凭零值宣称稳定或失稳。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+$N$ 根长度 $a>0$、质量 $m>0$ 的相同经典硬棒在长度 $L>Na$ 的一维区间内运动，端点反射，硬棒不能相互穿越。每根只有平动动能 $p_i^2/(2m)$，温度 $T>0$。定义热波长 $\lambda=h/\sqrt{2\pi m\kB T}$、线数密度 $n=N/L$，取 $n\lambda/(1-na)\ll1$。以 $\mathcal{F}$ 表示棒对端壁的力，单位牛顿。
+\begin{enumerate}
+\item 对有序硬棒中心坐标作变量替换，严格求有限 $N$ 的正则配分函数。
+\item 求端壁力、内能和定长热容，讨论 $na\uparrow1$ 的极限。
+\item 在热力学极限求每粒子化学势及巨正则粒子数方差，解释排斥对数目涨落的作用。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 按从左到右排序中心 $x_i$，满足 $a/2\le x_1$、$x_{i+1}-x_i\ge a$、$x_N\le L-a/2$。令 $y_i=x_i-(i-1/2)a$，雅可比为1，得到 $0\le y_1\le\cdots\le y_N\le L-Na$。有序单纯形体积为 $(L-Na)^N/N!$，每个动量积分除以 $h$ 为 $1/\lambda$，因此
+\[
+Z_N=\frac{(L-Na)^N}{N!\lambda^N}.
+\]
+已经按不可分辨有序构形计数，不能再额外除一次 $N!$。
+\item 令 $F=-\kB T\ln Z_N$，求导得
+\[
+\mathcal{F}=-F_L=\frac{N\kB T}{L-Na}
+=\frac{n\kB T}{1-na},\qquad
+U=\frac{1}{2}N\kB T,\qquad C_L=\frac{1}{2}N\kB.
+\]
+硬核仅限制位置体积，在允许构形中没有有限势能贡献。接近紧密堆积时端壁力发散，但动能热容不发散；同时经典条件会失效，不能保持固定热波长无限逼近 $na=1$。
+\item 用 $\ln N!\simeq N\ln N-N$，
+\[
+\frac{F}{N\kB T}=\ln\frac{n\lambda}{1-na}-1,
+\qquad
+\frac{\mu}{\kB T}=\ln\frac{n\lambda}{1-na}+\frac{na}{1-na}.
+\]
+固定 $T$ 求导，$\partial_n\mu=\kB T/[n(1-na)^2]$。由巨正则概率的导数关系 $\Var(N)=\kB T\partial_\mu\langle N\rangle$，得到
+\[
+\frac{\Var(N)}{\langle N\rangle}=(1-na)^2.
+\]
+$a\to0$ 恢复泊松涨落，排斥使涨落减小。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+一维周期吸附链有 $M$ 个格点，格距 $a>0$，占据变量 $n_i=0,1$，$n_{M+1}=n_1$。能量为 $H=-\epsilon\sum_i n_i-J\sum_i n_in_{i+1}$，$J>0$、$\epsilon$ 为能量常数；与温度 $T>0$、化学势 $\mu$ 的粒子库平衡。记 $\beta=(\kB T)^{-1}$、$w=\beta(\mu+\epsilon)$、$K=\beta J$。
+\begin{enumerate}
+\item 按基底 $n=0,1$ 构造转移矩阵，求有限 $M$ 巨配分函数和每格热力学极限巨势。
+\item 求热力学极限占据率 $\rho=\langle n_i\rangle$，给出半覆盖的化学势及该处数目响应。
+\item 求半覆盖时的连通占据关联、关联长度和单位格点数目方差，判断有无非零温度相变。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 将单格权重均分到相邻两键，矩阵为
+\[
+\mathsf T=\begin{pmatrix}1&\ee^{w/2}\\\ee^{w/2}&\ee^{K+w}\end{pmatrix},\qquad
+\lambda_\pm=\frac{1+\ee^{K+w}\pm\sqrt{(1-\ee^{K+w})^2+4\ee^w}}{2}.
+\]
+周期边界给 $\Xi_M=\Tr\mathsf T^M=\lambda_+^M+\lambda_-^M$，每格巨势为 $-\kB T\ln\lambda_+$。
+\item 令 $s_i=2n_i-1$，则有效伊辛耦合为 $J/4$，场能为 $h_s=(\mu+\epsilon+J)/2$。从 $\partial_w\ln\lambda_+$ 求导，或在该基底对角化，得到
+\[
+\rho=\frac{1}{2}\left[1+\frac{\sinh(\beta h_s)}{\sqrt{\sinh^2(\beta h_s)+\ee^{-\beta J}}}\right].
+\]
+半覆盖对应 $h_s=0$、$\mu=-\epsilon-J$；在此点
+\[
+\left(\frac{\partial\rho}{\partial\mu}\right)_T
+=\frac{\beta}{4}\ee^{\beta J/2}.
+\]
+\item 零场的转移矩阵在对称、反对称归一化基 $(1,\pm1)/\sqrt2$ 上对角，$s$ 算符交换两基矢。于是热力学极限 $\langle s_i s_{i+r}\rangle=t^r$，$t=\tanh(\beta J/4)$，从而
+\[
+\langle(n_i-1/2)(n_{i+r}-1/2)\rangle=\frac{1}{4}t^r,
+\qquad \xi=-\frac{a}{\ln t}.
+\]
+对正负距离求和，
+\[
+\lim_{M\to\infty}\frac{\Var(\sum_i n_i)}{M}
+=\frac{1}{4}\left(1+2\sum_{r\ge1}t^r\right)
+=\frac{1}{4}\frac{1+t}{1-t}=\frac{1}{4}\ee^{\beta J/2},
+\]
+与 $\kB T\partial_\mu\rho$ 一致。有限 $T>0$ 时 $0<t<1$、最大本征值单重解析，故没有有限温度奇点；关联长度及响应只在零温半覆盖线的极限发散。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+$N\gg1$ 个可区分格点各取三种状态 $s_i=1,2,3$，平均场哈密顿量为
+\[
+H=-\frac{J}{2N}\sum_{i,j=1}^N\delta_{s_i,s_j},\qquad J>0.
+\]
+$\delta$ 是克罗内克符号。温度为 $T>0$，记三种状态的占据比例为 $p_1,p_2,p_3$。考虑由无穷小选相场选出的有序支 $p_1=(1+2m)/3$、$p_2=p_3=(1-m)/3$，$0\le m\le1$，最后撤去选相场。
+\begin{enumerate}
+\item 从多项式微观态计数导出每格自由能 $f(m,T)$ 和自洽方程。
+\item 求无序态的局部失稳温度，证明共存时有序参数跃变为 $m=1/2$，求共存温度并验证两相均为局部极小。
+\item 求相变潜热和熵跃变；说明为何仅由无序态二次系数变号不能得到真实转变温度。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 固定比例的态数为 $N!/\prod_a(Np_a)!$。用斯特林公式，$S/N=-\kB \sum_a p_a\ln p_a$；能量为 $U/N=-J\sum_a p_a^2/2$，故
+\begin{align*}
+f(m,T)&=-\frac{J}{6}(1+2m^2)+\frac{\kB T}{3}
+\left[(1+2m)\ln\frac{1+2m}{3}+2(1-m)\ln\frac{1-m}{3}\right],\\
+\partial_m f&=\frac{2}{3}\left[-Jm+\kB T\ln\frac{1+2m}{1-m}\right].
+\end{align*}
+内部驻点满足 $Jm=\kB T\ln[(1+2m)/(1-m)]$。
+\item $f_{mm}(0)=\tfrac{2}{3}(-J+3\kB T)$，故无序态失稳温度为 $\kB T_s=J/3$。将 $m=1/2$ 代入驻点与等深条件 $f(m)=f(0)$，二者同时给出
+\[
+\kB T_c=\frac{J}{4\ln2},\qquad m_c=\frac{1}{2}.
+\]
+此时 $f_{mm}(0)=f_{mm}(1/2)=\tfrac{2}{3}J[3/(4\ln2)-1]>0$；中间驻点 $m=1/4$ 的曲率负。令
+\[
+q(m)=\ln\frac{1+2m}{1-m}-4m\ln2,\qquad
+q'(m)=\frac{3}{(1+2m)(1-m)}-4\ln2.
+\]
+$q'$ 最多有两零点，故已列出的三个驻点穷尽该支；两个等深极小由中间势垒分开。
+
+还须检查全部组成方向。有限正温时，给空组分转入微量 $\delta>0$ 会产生负的 $\kB T\delta\ln\delta$ 项，故组成边界不是极小。内部驻点满足
+$g(p_a)=-Jp_a+\kB T\ln p_a=$ 常数。$g''<0$ 且在 $p=\kB T/J$ 取唯一极大，故至多有两个不同根 $p_l<\kB T/J<p_h$。若有两个组分取 $p_h$，交换两者比例的二次系数 $\kB T/p_h-J<0$，该态为鞍点。剩余极小只能是全相等态，或一大两小的比例，正是所考察分支及其置换。在两个共存态，交换 $p_2,p_3$ 的曲率 $\kB T/p_2-J$ 均为正，因此它们也是完整组成空间中的局部极小与等深全局极小。
+\item 无序态每格能量 $u_d=-J/6$，有序共存态为 $u_o=-J/4$，升温无序化的每格潜热为
+\[
+\ell=u_d-u_o=\frac{J}{12},\qquad
+s_d-s_o=\frac{\ell}{T_c}=\frac{\kB \ln2}{3}>0.
+\]
+由于 $T_c>T_s$，转变时无序态仍是局部极小；真实转变由两全局极小的自由能交叉决定。二次系数变号只确定无序延拓分支的失稳点，漏掉一级相变的亚稳区和潜热。
+\begin{center}
+\includegraphics[width=0.98\linewidth]{exam/统计力学/wzc/figures/统计力学-wzc-模拟题2-期末-fig01.pdf}
+\end{center}
+图中由同一自由能表达式计算各曲线；右侧放大共存附近的小能差，圆点标出共存的两个极小。
+
+\end{enumerate}\end{solution}\end{question}
+
+\Needspace{18\baselineskip}
+\begin{question}
+三维稀薄经典气体由自由转动的相同永久电偶极子构成，偶极矩大小 $d>0$，碰撞中心最小距离为 $a>0$。令 $D=d^2/(4\pi\epsilon_0)$，其单位为 $\mathrm{J\,m^3}$；两粒子间距 $r\ge a$ 时
+\[
+u(\mathbf{r},\mathbf{n}_1,\mathbf{n}_2)=\frac{D}{r^3}
+[\mathbf{n}_1\cdot\mathbf{n}_2-3(\mathbf{n}_1\cdot\hat{\mathbf{r}})(\mathbf{n}_2\cdot\hat{\mathbf{r}})],
+\]
+$\mathbf{n}_i$ 为偶极方向单位矢量，$\hat{\mathbf{r}}=\mathbf{r}/r$；$r<a$ 时势能无穷。取温度 $T>0$、$\eta=D/(a^3\kB T)\ll1$、数密度 $n$ 满足 $na^3\ll1$，忽略量子效应。
+
+\begin{enumerate}
+\item 用归一化自由方向平均 $\langle\cdot\rangle_\Omega=\int\dd\Omega_1\dd\Omega_2\,\cdot/(4\pi)^2$，计算 $\langle u\rangle_\Omega$ 和 $\langle u^2\rangle_\Omega$，求方向配分函数至首个非零修正。
+\item 求第二维里系数至 $\eta^2$ 阶，并判断由截断式外推出的零点是否位于受控范围。
+\item 求低密度相互作用内能和热容的领先方向相关项。比较有效势 $-\kB T\ln\langle\ee^{-\beta u}\rangle_\Omega$ 与真正平均相互作用能。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 取 $\hat{\mathbf{r}}$ 为第三轴，将角因子写作 $Q=n_{1i}A_{ij}n_{2j}$，$A=\diag(1,1,-2)$，重复指标求和。均匀方向满足 $\langle n_i\rangle=0$、$\langle n_in_j\rangle=\delta_{ij}/3$，故
+\[
+\langle u\rangle_\Omega=0,\qquad
+\langle Q^2\rangle_\Omega=\frac{\Tr A^2}{9}=\frac{2}{3},
+\qquad \langle u^2\rangle_\Omega=\frac{2D^2}{3r^6}.
+\]
+翻转其中一个偶极使奇次矩为零，因此方向配分函数
+$Z_\Omega(r)=1+\beta^2D^2/(3r^6)+O[(\beta D/r^3)^4]$，$\beta=(\kB T)^{-1}$。
+\item 硬核内迈耶函数为 $-1$，核外方向平均为 $Z_\Omega-1$。径向积分给
+\begin{align*}
+B_2&=2\pi\int_0^a r^2\dd r
+-\frac{2\pi\beta^2D^2}{3}\int_a^\infty r^{-4}\dd r+O(a^3\eta^4)\\
+&=\frac{2\pi a^3}{3}\left[1-\frac{\eta^2}{3}+O(\eta^4)\right].
+\end{align*}
+截断式的零点是 $\eta=\sqrt3$，违反 $\eta\ll1$，所以它不能作为可靠的波义耳温度预测。
+\item 低密度自由能修正为 $F_{\mathrm{ex}}/N\simeq n\kB TB_2$，故
+\[
+\frac{U_{\mathrm{ex}}}{N}=n\partial_\beta B_2
+\simeq-\frac{4\pi n\beta D^2}{9a^3},\qquad
+\frac{C_{V,\mathrm{ex}}}{N}\simeq\frac{4\pi nD^2}{9a^3\kB T^2}>0.
+\]
+硬核自身只改变熵，不贡献允许构形的有限内能。固定 $r$ 的有效势为 $u_{\mathrm{eff}}\simeq-\beta D^2/(3r^6)$，而方向热平均能量为
+$\langle u\rangle_T=-\partial_\beta\ln Z_\Omega\simeq-2\beta D^2/(3r^6)$。后者是前者的两倍；有效势含方向熵且显式依赖温度，计算内能必须对 $\beta u_{\mathrm{eff}}$ 求导。
+\end{enumerate}\end{solution}\end{question}
+
+\begin{question}
+两个无量纲实涨落变量 $x,y\in\mathbb{R}$ 在温度 $T>0$ 下的二次自由能为
+\[
+\Phi(x,y)=\frac{1}{2}(ax^2+2cxy+by^2),\qquad a,b>0,
+\]
+$a,b,c$ 的单位为焦耳，概率密度正比于 $\ee^{-\Phi/(\kB T)}$。以概率密度可归一化且二阶矩有限作为此二次模型的涨落稳定条件。另考虑实验约束严格固定 $x-y=0$ 的情形。
+\begin{enumerate}
+\item 求无约束概率的存在条件、归一化常数和协方差矩阵。
+\item 分别求对 $y$ 积分后的 $x$ 方差，以及固定 $y=0$ 的条件方差，说明二者差别。
+\item 求固定 $x-y=0$ 时的方差矩阵。在 $a=b=a_0>0$ 下，分别讨论 $c\to a_0^-$ 和 $c\to-a_0^+$ 两种软模极限。
+\end{enumerate}
+\begin{solution}\begin{enumerate}
+\item 配方为 $\Phi=b(y+cx/b)^2/2+(a-c^2/b)x^2/2$，故存在条件为 $ab-c^2>0$。两高斯积分给
+\[
+Z=\frac{2\pi \kB T}{\sqrt{ab-c^2}},\qquad
+\begin{pmatrix}\langle x^2\rangle&\langle xy\rangle\\\langle xy\rangle&\langle y^2\rangle\end{pmatrix}
+=\frac{\kB T}{ab-c^2}\begin{pmatrix}b&-c\\-c&a\end{pmatrix}.
+\]
+\item 边缘概率的有效刚度为 $a-c^2/b$，故 $\Var_{\mathrm{marg}}(x)=\kB T/(a-c^2/b)$。固定 $y=0$ 则 $\Phi=ax^2/2$，条件方差为 $\kB T/a$。允许另一自由度响应会降低有效刚度、增大涨落；
+\item 约束下 $y=x$，沿约束的自由能为 $(a+b+2c)x^2/2$。约束分布存在当且仅当 $a+b+2c>0$；等于零时沿约束的积分发散，小于零时能量向下无界。该条件不要求被约束去掉的方向也稳定。在存在范围内，
+\[
+C_{\mathrm{constr}}=\frac{\kB T}{a+b+2c}
+\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+对称情形令 $q_\pm=(x\pm y)/\sqrt2$，刚度分别为 $a_0+c$ 和 $a_0-c$。当 $c\to a_0^-$，无约束反对称模软化而发散，但约束恰令 $q_-=0$，留下有限的 $\langle x^2\rangle\to \kB T/(4a_0)$。当 $c\to-a_0^+$，软化的是对称模，约束不去掉它，$\langle x^2\rangle=\kB T/[2(a_0+c)]$ 仍发散。
+\end{enumerate}\end{solution}\end{question}

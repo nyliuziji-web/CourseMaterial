@@ -1,0 +1,264 @@
+\heading{数据结构与算法B-common-模拟题2-期中}
+
+\begin{question}
+实对称矩阵 $A$ 为 $n\times n$（$n\ge1$），只保存含主对角线的下三角部分，按行压入一维数组 $B$。矩阵与数组均从零编号，每项占 $w$ 字节，$B[0]$ 的地址为 $b$。
+\begin{enumerate}
+\item 推导任意 $A_{ij}$ 在 $B$ 中的位置及字节地址。
+\item 对 $n=5$，给出 $A_{14},A_{33},A_{40}$ 的位置和数组总长度。
+\item 给定合法的一维位置 $q$，推导反求其下三角行、列的方法，要求避免浮点舍入导致越界。
+\item 若矩阵改为三对角矩阵，推导逐行仅保存三条对角带时的总项数，说明其与对称压缩的假设差异。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 利用对称性先令 $r=\max(i,j)$、$c=\min(i,j)$。此前各行共 $1+2+\cdots+r=r(r+1)/2$ 项，故
+\[q=\frac{r(r+1)}{2}+c,\qquad\operatorname{addr}(A_{ij})=b+wq.
+\]
+合法范围为 $0\le i,j<n$。
+\item $A_{14}=A_{41}$ 位于 $q=11$，$A_{33}$ 位于 $q=9$，$A_{40}$ 位于 $q=10$。总长度 $1+\cdots+5=15$。
+\item 找唯一整数 $r$ 使 $r(r+1)/2\le q<(r+1)(r+2)/2$，再令 $c=q-r(r+1)/2$。可在 $0,\ldots,n-1$ 二分查找三角数，全部用整数比较。二分时间为 $O(\log(n+1))$、空间 $O(1)$。
+\item 当 $n\ge2$ 时首、末行各有两个带内位置，中间 $n-2$ 行各三个，共 $3n-2$ 项；$n=1$ 时仅一项。三对角要求 $|i-j|>1$ 时为零，不要求左右对角带数值相等；对称压缩要求 $A_{ij}=A_{ji}$，却允许任意远离主对角的非零值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+栈要支持压入、弹出、取顶及查询当前最小值，要求每次最坏时间为 $O(1)$。关键字可重复，栈只允许在顶部操作。
+\begin{enumerate}
+\item 对压入 $4,2,2,5$ 后连续弹出两次，写出每一步的最小值。
+\item 设计同时维护主栈与最小值栈的程序，正确处理重复最小值。
+\item 给出不变量并证明四种操作的时间界；说明只保存一个当前最小变量为什么不够。
+\item 若要把所有元素同时加上常量 $c$，怎样扩展而仍保持各操作常数时间？说明新入栈值的含义。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 四次压入后的最小值依次为 $4,2,2,2$；弹出 $5$ 后仍为 $2$，再弹出一个 $2$ 后仍为 $2$。
+\item \begin{pycode}[samepage=true]
+class MinStack:
+    def __init__(self):
+        self.values = self.minimums = None
+    def push(self, value):
+        self.values = (value, self.values)
+        if self.minimums is None or value <= self.minimums[0]:
+            self.minimums = (value, self.minimums)
+    def pop(self):
+        if self.values is None:
+            raise IndexError("empty stack")
+        value, self.values = self.values
+        if value == self.minimums[0]:
+            self.minimums = self.minimums[1]
+        return value
+    def top(self):
+        if self.values is None:
+            raise IndexError("empty stack")
+        return self.values[0]
+    def minimum(self):
+        if self.minimums is None:
+            raise IndexError("empty stack")
+        return self.minimums[0]
+\end{pycode}
+以二元组 $(\text{值},\text{后继})$ 表示链结点，空栈为 \texttt{None}；一个定长结点的分配按常数成本计。
+\item 辅助栈按进入次序保存每个“当时不大于当前最小值”的值，包括重复项；它的顶部总等于现有主栈的最小值。若弹出的不是该最小值，最小值不变；若是，就同步弹出对应的一份，露出此前最小值。各操作只进行固定次比较和栈操作，空间最坏 $O(n)$。仅保存单个最小变量时，弹掉唯一最小值后不知道次小值，可能要扫描全栈。
+\item 另存整体偏移 $d$，初始为零。已有元素加 $c$ 时只令 $d\gets d+c$；新压入的实际值 $x$ 保存为 $x-d$，主栈与最小值栈都按该存储值比较；取值时加回 $d$。共同平移保持次序，因此不变量仍成立。新值 $x$ 表示入栈时的实际值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+嵌套表只含整数与列表，有限无环。定义整数的深度为零，空表深度为一，非空表的深度为一加其各元素深度的最大值。每个整数出现一次便计一个原子，不把相同数值合并；整数加法、比较及引用读写均按单位代价计。
+\begin{enumerate}
+\item 求 \texttt{[1,[2,[],[3,4]],5]} 的原子数、整数和、深度。
+\item 给出一次递归同时返回这三个量的程序，不能分别遍历三遍。
+\item 证明返回值满足定义，并明确空表和仅含整数的表。
+\item 若同一子表对象在多处共享但不成环，按出现次数统计与按对象只统计一次有什么差异？说明前者的实际复杂度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 原子依次为 $1,2,3,4,5$，原子数为 $5$、整数和为 $15$。最深整数 $3,4$ 外有三层列表，故整表深度为 $3$；中间空表深度为 $1$，不增加原子数。
+\item \begin{pycode}[samepage=true]
+def list_summary(value):
+    if isinstance(value, int):
+        return 1, value, 0
+    if not isinstance(value, list):
+        raise TypeError("expected integer or list")
+    atoms, total, deepest = 0, 0, 0
+    for item in value:
+        count, subtotal, depth = list_summary(item)
+        atoms += count
+        total += subtotal
+        deepest = max(deepest, depth)
+    return atoms, total, deepest + 1
+\end{pycode}
+\item 整数直接返回定义值。若各孩子已正确返回，原子数与整数和由不重叠的出现位置相加，深度由最深孩子再加外层一层，故结构归纳成立。空表循环零次，返回 $(0,0,1)$；非空且仅含整数的表深度也为 $1$。
+\item 例如同一表 $L=[1,2]$ 在 $[L,L]$ 中出现两次，按出现计为四个原子、和为 $6$；按对象只遍历一次只得到两个原子、和为 $3$。令 $N$ 为展开后的出现项总数，时间为 $O(N)$、递归栈为 $O(D)$，$D$ 为最大深度；共享可能使 $N$ 远大于不同对象数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+中序线索二叉树的结点含 \texttt{value,left,right,ltag,rtag}，其中 \texttt{value} 保存结点值。标志为 $0$ 表示引用指向真实孩子，为 $1$ 表示引用是中序前驱或后继线索；最前、最后结点的外侧线索为空。原二叉树根为 $D$，左子树根 $B$ 的孩子为 $A,C$，右孩子为 $E$。
+\begin{enumerate}
+\item 写出中序次序，并列出所有由空孩子位置建立的线索。
+\item 给出求某结点中序后继的算法，区分右线索与真实右子树。
+\item 无需栈、递归或父指针，写出全树中序遍历。
+\item 证明总遍历时间线性，说明为何不能把每次后继查找的最坏成本直接相加成必然的平方成本。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 中序为 $A,B,C,D,E$。$A$ 的左线索为空、右线索指向 $B$；$C$ 的左、右线索分别指向 $B,D$；$E$ 的左线索指向 $D$、右线索为空。$B,D$ 的两个孩子均真实，不设线索。
+\item \begin{pycode}[samepage=true]
+def successor(node):
+    if node.rtag == 1:
+        return node.right
+    p = node.right
+    while p.ltag == 0:
+        p = p.left
+    return p
+\end{pycode}
+若右孩子真实存在，后继为该右子树最左结点；若无右孩子，后继已由线索直接给出。
+\item \begin{pycode}[samepage=true]
+def threaded_inorder(root):
+    if root is None:
+        return
+    p = root
+    while p.ltag == 0:
+        p = p.left
+    while p is not None:
+        yield p.value
+        p = successor(p)
+\end{pycode}
+\item \begin{minipage}[t]{\linewidth}
+每结点输出一次，每条右线索至多走一次。真实右边只在从其父转入该子树时走一次，真实左边只在首次寻找该子树最左结点时走一次；故总边访问为 $O(n)$，辅助空间 $O(1)$。单次向左下降可为 $O(h)$，但不同调用不反复消耗同一批下降边，所以逐次最坏界相乘只是松上界。
+\end{minipage}
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{22\baselineskip}\fi
+\begin{question}
+二叉树结点标识互异，中序为 \texttt{H D I B E A F C G}，后序为 \texttt{H I D E B F G C A}。
+\begin{enumerate}
+\item 恢复根及各结点的左右孩子，并写出先序。
+\item 给出使用下标区间和中序位置字典的重建程序，不得反复切片或线性搜索。
+\item 证明唯一性，并说明只检查两序列元素集合相同为什么还不足以确认输入合法。
+\item 允许重复值后唯一性是否仍成立？给出反例，并分析程序的时间与空间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 根为 $A$，左右孩子为 $B,C$；$B$ 的孩子为 $D,E$，$D$ 的孩子为 $H,I$；$C$ 的孩子为 $F,G$。先序为 $A,B,D,H,I,E,C,F,G$。
+\item \begin{pycode}[samepage=true]
+def from_in_post(inorder, postorder):
+    if len(inorder) != len(postorder):
+        raise ValueError("unequal lengths")
+    position = {x: i for i, x in enumerate(inorder)}
+    if len(position) != len(inorder) or set(inorder) != set(postorder):
+        raise ValueError("invalid labels")
+    index = len(postorder) - 1
+    def build(left, right):
+        nonlocal index
+        if left >= right:
+            return None
+        if index < 0:
+            raise ValueError("missing root")
+        value = postorder[index]
+        index -= 1
+        middle = position[value]
+        if not left <= middle < right:
+            raise ValueError("inconsistent traversal")
+        rchild = build(middle + 1, right)
+        lchild = build(left, middle)
+        return TreeNode(value, lchild, rchild)
+    root = build(0, len(inorder))
+    if index != -1:
+        raise ValueError("extra root")
+    return root
+\end{pycode}
+\texttt{TreeNode(value,left,right)} 保存值和左右引用。
+\item 后序末项唯一确定根；其在中序中的唯一位置把左右子树的标识集合分开。再对两个子区间重复，结构归纳得唯一性。逆读后序先遇到右子树，所以代码先构造右侧。集合相同不保证每个子区间次序相容，例如中序 $A,B,C$、后序 $C,A,B$ 的根为 $B$，逆读下一根为 $A$，却落在要求的右区间 $\{C\}$ 外，必须拒绝。
+\item 重复值时，中序 $A,A$ 与后序 $A,A$ 可对应仅有左孩子或仅有右孩子的两种树，不能唯一恢复；字典操作按平均常数计时，程序时间为 $O(n)$；字典与输出树各 $O(n)$，递归栈 $O(h)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{16\baselineskip}
+\begin{question}
+二进制前缀码中，任何码字都不是另一完整码字的真前缀。六个符号 $A,B,C,D,E,F$ 的码长依次为 $2,2,3,3,3,3$。要求构造规范码：先按码长、同长按符号字典序排序，在这个次序下取字典序最小的可行码字。
+\begin{enumerate}
+\item 构造六个码字，画出译码树或给出从根到叶的路径表。
+\item 用二叉树叶区间证明任意前缀码满足 $\sum_i2^{-l_i}\le1$，并核对本题。
+\item 给出从排序后的码长生成规范码的整数递推，说明如何检测不可能的长度表。
+\item 对概率 $(1/4,1/4,1/8,1/8,1/8,1/8)$ 求平均码长，并用二叉合并证明这组码长可由 Huffman 算法产生。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 规范码依次为 $A:00,B:01,C:100,D:101,E:110,F:111$。根的左子树分成 $00,01$ 两叶，右子树先分成 $10,11$ 再各分两叶。
+\item 长度为 $l$ 的二进制码字确定区间 $[q/2^l,(q+1)/2^l)$，其中 $q$ 为其二进制整数值。一个码字是另一者前缀恰意味着其区间包含后者；无前缀关系时各叶区间互不相交，且都在 $[0,1)$ 内，故长度和至多 $1$。本例 $2\times2^{-2}+4\times2^{-3}=1$，填满全部区间。
+\item 设已按非递减码长排列，首码整数取 $c_1=0$。相邻码长为 $l_i,l_{i+1}$ 时，
+\[c_{i+1}=(c_i+1)2^{l_{i+1}-l_i}.
+\]
+将整数以指定长度补前导零写成二进制。这个递推跳过前一码的全部后代区间；新整数就是最早未用区间起点。本题先得 $0,1$（二位），再得 $4,5,6,7$（三位）。若出现 $c_i\ge2^{l_i}$，已经越出 $[0,1)$，长度表不可行；多符号情形要求全部 $l_i\ge1$。
+\item 平均码长为 $2(1/4)2+4(1/8)3=5/2$ 比特/符号。Huffman 先把四个 $1/8$ 两两合成两个 $1/4$，与原有两个 $1/4$ 共四项；再两两合成 $1/2$，最后合成 $1$。原有 $1/4$ 叶深为二，原 $1/8$ 叶深为三，恰得到题定码长。相同权时按上述方式配对即可。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+容量为 $C\ge1$ 的缓存保存键值对，支持查询 \texttt{get(key)} 和写入 \texttt{put(key,value)}。每次命中或写入后，该键成为最近使用项；满容量插入新键时删除最久未使用项。散列表操作按平均 $O(1)$ 计。
+\begin{enumerate}
+\item 容量 $3$，依次写入 $a,b,c$，查询 $a$，写入 $d$，查询 $c$，写入 $e$，给出每步从最旧到最新的键顺序和淘汰项。
+\item 设计散列表加双向链表的数据结构，说明为什么单链表仅存头、尾不能保证同样时间。
+\item 给出关键的摘除、尾插、查询、写入实现，必须正确处理已有键更新与缓存未满。
+\item 证明散列表和链表的一致性不变量，给出期望时间与空间，并区别最坏时间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 顺序为 $[a]$、$[a,b]$、$[a,b,c]$、$[b,c,a]$、$[c,a,d]$（淘汰 $b$）、$[a,d,c]$、$[d,c,e]$（淘汰 $a$）。
+\item 字典把键映射到对应链结点，链从头到尾按最旧到最新排列，使用首尾哑结点避免端点分支。命中时由字典定位，双向指针可立即摘除并尾插；单链表即使已知目标结点，仍需查找其前驱，最坏要线性扫描。
+\item \begin{pycode}[samepage=true]
+class CacheNode:
+    def __init__(self, key=None, value=None):
+        self.key, self.value = key, value
+        self.prev = self.next = None
+
+class LRUCache:
+    def __init__(self, capacity):
+        if capacity < 1:
+            raise ValueError("nonpositive capacity")
+        self.capacity, self.nodes = capacity, {}
+        self.head, self.tail = CacheNode(), CacheNode()
+        self.head.next, self.tail.prev = self.tail, self.head
+    def detach(self, node):
+        node.prev.next = node.next
+        node.next.prev = node.prev
+    def append(self, node):
+        node.prev, node.next = self.tail.prev, self.tail
+        self.tail.prev.next = node
+        self.tail.prev = node
+    def get(self, key):
+        if key not in self.nodes:
+            raise KeyError(key)
+        node = self.nodes[key]
+        self.detach(node)
+        self.append(node)
+        return node.value
+\end{pycode}
+\Needspace{17\baselineskip}
+\begin{pycode}[samepage=true]
+    def put(self, key, value):
+        if key in self.nodes:
+            node = self.nodes[key]
+            node.value = value
+            self.detach(node)
+        else:
+            if len(self.nodes) == self.capacity:
+                oldest = self.head.next
+                self.detach(oldest)
+                del self.nodes[oldest.key]
+            node = CacheNode(key, value)
+            self.nodes[key] = node
+        self.append(node)
+\end{pycode}
+\item 字典与链中的真实结点一一对应，链内键不重复，链次序等于各键最近一次访问时刻的次序。命中或更新仅把该结点移到末端；新键插入时若满，删掉最早的一项，再在两结构同时加入新项，故不变量由空缓存归纳保持。链操作最坏 $O(1)$，在题设散列模型下每次整体操作期望 $O(1)$，空间 $O(C)$；若散列发生严重聚集，字典操作最坏可为 $O(C)$。
+\end{enumerate}
+\end{solution}
+\end{question}

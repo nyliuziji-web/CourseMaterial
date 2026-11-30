@@ -1,0 +1,150 @@
+\heading{计算物理学-cj-模拟题3-期中}
+
+\begin{question}
+无量纲时间为 $\tau=t/t_0$，$t_0>0$ 为时间尺度。线性系统满足 $\dd\mathbf{y}/\dd\tau=A\mathbf{y}$，
+$A=\left(\begin{smallmatrix}-1&K\\0&-2\end{smallmatrix}\right)$，$K>0$，初值 $\mathbf{y}(0)=(0,1)^{\mathsf T}$。
+\begin{enumerate}
+\item 求精确解及第一分量达到最大值的时刻。
+\item 推导欧氏范数能够瞬时增长的条件，并解释负特征值为何不能排除暂态增长。
+\item 求显式 Euler 的渐近稳定步长范围，说明这一条件不控制什么误差。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 第二分量为 $y_2=\ee^{-2\tau}$。第一式乘积分因子 $\ee^\tau$ 后积分，得
+$y_1=K(\ee^{-\tau}-\ee^{-2\tau})$。导数为零要求 $\ee^\tau=2$，故在 $\tau=\ln2$ 达到 $K/4$；随后两分量均衰减为零。
+\item 对任意初态，
+$\dd\|\mathbf{y}\|^2/\dd\tau=\mathbf{y}^{\mathsf T}(A+A^{\mathsf T})\mathbf{y}$。
+对称矩阵 $A+A^{\mathsf T}$ 的特征值为 $-3\pm\sqrt{1+K^2}$，所以存在瞬时增范数的方向当且仅当 $K>\sqrt8$。
+$A$ 的两个衰减模不正交，叠加中的抵消量随时间改变；第 (a) 问的精确解显示任意大的 $K$ 能造成任意大的暂态峰值。
+\item Euler 放大矩阵为 $I_2+hA$，$h=\Delta t/t_0>0$。其特征值为 $1-h,1-2h$；两者模都小于一要求 $0<h<1$。
+该条件保证离散解最终衰减，却不保证暂态峰值和峰值时刻准确，也不消除非正规矩阵对扰动的放大。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑加权积分 $I[f]=\int_0^\infty\ee^{-x}f(x)\,\dd{x}$，$x$ 无量纲。构造两节点 Gaussian 求积 $Q[f]=w_1f(x_1)+w_2f(x_2)$，其中 $x_1<x_2$。
+\begin{enumerate}
+\item 构造关于权函数 $\ee^{-x}$ 的二次首一正交多项式并求节点。
+\item 由矩条件求权重，并验证三次精确性。
+\item 计算四次多项式的求积误差并给出一般光滑函数的余项。
+\item 对能量概率密度 $p(E)=E^2\ee^{-E/(\kB T)}/Z$，$E\ge0$ 为能量，$T>0$ 为温度，$Z$ 为归一化常数，求 $Z$ 和平均能量，说明这两个量为何可由该求积精确得到。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 分部积分递推得 $\int_0^\infty\ee^{-x}x^n\,\dd x=n!$。写 $p_2(x)=x^2+ax+b$，正交于 $1,x$ 给 $2+a+b=0$、$6+2a+b=0$。因此 $a=-4,b=2$，根为 $x_{1,2}=2\mp\sqrt2$。
+\item 由 $w_1+w_2=1$、$w_1x_1+w_2x_2=1$，得 $w_1=(2+\sqrt2)/4$、$w_2=(2-\sqrt2)/4$。
+任意三次多项式可除以 $p_2$ 写为 $p_2q_1+r_1$，其中两项下标表示次数上界。积分的第一项由正交性为零，求积的第一项因节点为根也为零；一次余式由矩条件精确积分，故三次以下均精确。
+\item 展开并逐项积分，$I[p_2^2]=4$。四次首一多项式与 $p_2^2$ 的差至多三次，故 $I[x^4]-Q[x^4]=4$。
+以两节点函数值和导数构造三次 Hermite 插值，逐点余项为 $f^{(4)}(\xi_x)p_2(x)^2/4!$。若第四导数连续、积分收敛且可应用加权中值定理，则
+$I[f]-Q[f]=f^{(4)}(\xi)/6$，某个 $\xi\in(0,\infty)$；若只知 $|f^{(4)}|\le M_4$，则绝对误差不超过 $M_4/6$。
+\item 令 $x=E/(\kB T)$，则 $\dd E=\kB T\dd x$，从而
+$Z=(\kB T)^3I[x^2]=2(\kB T)^3$，量纲为能量立方。
+平均能量为 $(\kB T)^4I[x^3]/Z=3\kB T$。两个积分的多项式次数分别为二、三，因此两点求积精确。$p(E)$ 的量纲为能量的倒数。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+二次函数 $\Phi(\mathbf{x})=\mathbf{x}^{\mathsf T}A\mathbf{x}/2$，$A=\diag(1,\kappa)$，$\kappa>1$。采用负梯度方向并做精确直线搜索，初态 $\mathbf{x}_0=(1,1/\kappa)^{\mathsf T}$。
+\begin{enumerate}
+\item 推导每步最优步长，计算第一步。
+\item 证明此初态下步长恒定，并求目标函数的衰减因子。
+\item 解释共轭梯度如何在精确算术下至多两步终止，并给出一个一步收敛的预条件选择。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 负梯度为 $\mathbf{r}=-A\mathbf{x}$。将 $\Phi(\mathbf{x}+\alpha\mathbf{r})$ 对 $\alpha$ 求导，得
+$\alpha=(\mathbf{r}^{\mathsf T}\mathbf{r})/(\mathbf{r}^{\mathsf T}A\mathbf{r})$。
+初态的残差为 $(-1,-1)^{\mathsf T}$，故 $\alpha_0=2/(1+\kappa)$。记 $\rho=(\kappa-1)/(\kappa+1)$，则 $\mathbf{x}_1=(\rho,-\rho/\kappa)^{\mathsf T}$。
+\item 若 $\mathbf{x}_k=\rho^k(1,(-1)^k/\kappa)^{\mathsf T}$，梯度两分量绝对值相等，故同一步长仍为 $2/(1+\kappa)$。代回更新即得 $k+1$ 的表达式，完成归纳。
+因此 $\Phi(\mathbf{x}_k)=\rho^{2k}\Phi(\mathbf{x}_0)$。当 $\kappa$ 大时 $\rho\approx1-2/\kappa$，收敛很慢，源于相邻搜索方向的折返。
+\item 共轭方向 $\mathbf{p}_0,\mathbf{p}_1$ 满足 $\mathbf{p}_0^{\mathsf T}A\mathbf{p}_1=0$。沿第一方向极小化后，梯度垂直该方向；沿第二方向更新不改变第一个方向导数，因为交叉二次项为零。
+两个非零共轭方向线性独立并张成二维空间，第二次搜索后梯度在两个方向都为零，因此到达唯一极小值。若预条件矩阵取 $M=A$，预条件残差 $M^{-1}\mathbf{r}=-\mathbf{x}$，一次精确搜索即到原点；本例对角矩阵的逆可直接计算。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量 $m>0$、电荷 $q\ne0$ 的粒子在均匀磁场 $\mathbf{B}=B\hat{\mathbf{z}}$（$B\ne0$）和垂直于它的恒定电场 $\mathbf{E}$ 中运动。只研究平面速度 $\mathbf{v}=(v_x,v_y)^{\mathsf T}$，令 $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$、$\Omega=qB/m$，故 $\dot{\mathbf{v}}=(q/m)\mathbf{E}+\Omega J\mathbf{v}$。
+\begin{enumerate}
+\item 先取 $\mathbf{E}=0$，从速度的隐式中点式推导显式二乘二更新矩阵。
+\item 证明速度模长保持，求每步旋转角及其误差阶。
+\item 加入电场后使用半步电加速、整步磁旋转、半步电加速，求并验证恒定漂移速度。
+\item 说明磁场符号、电荷符号和步长如何影响旋转方向与精度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $s=\Omega\Delta t/2$，中点式为 $(I_2-sJ)\mathbf{v}_{n+1}=(I_2+sJ)\mathbf{v}_n$。因 $J^2=-I_2$，逆矩阵为 $(I_2+sJ)/(1+s^2)$，故
+\[
+ C=\frac{1}{1+s^2}\begin{pmatrix}1-s^2&2s\\-2s&1-s^2\end{pmatrix},\qquad\mathbf{v}_{n+1}=C\mathbf{v}_n.
+\]
+\item 直接乘法给 $C^{\mathsf T}C=I_2$、$\det C=1$，因此动能 $m\|\mathbf{v}\|^2/2$ 严格不变。按从 $v_x$ 轴逆时针为正的几何角，更新角为 $-2\arctan s$；精确角为 $-\Omega\Delta t$。
+展开得到单步角误差 $\Omega^3\Delta t^3/12+O(\Delta t^5)$，固定总时间的相位误差为二阶。
+\item 记电场半步增量 $\mathbf{a}=q\mathbf{E}\Delta t/(2m)$，完整更新为
+$\mathbf{v}_{n+1}=C(\mathbf{v}_n+\mathbf{a})+\mathbf{a}$。
+固定点满足 $(I_2-C)\mathbf{v}_D=(I_2+C)\mathbf{a}$。由 $C$ 的定义，消去共同逆矩阵得 $-sJ\mathbf{v}_D=\mathbf{a}$，所以
+$\mathbf{v}_D=J\mathbf{E}/B=\mathbf{E}\times\mathbf{B}/B^2$。
+该漂移与 $q,m$ 无关，且正是连续方程的平衡速度；相对漂移的速度按 $C$ 旋转。
+\item 改变 $qB$ 的符号改变 $s$ 和旋转方向。任意步长下矩阵都正交，但 $|\Omega\Delta t|$ 大时角度趋于 $\pi$，与真实回旋相位失配；守恒不能替代时间分辨率要求。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在区间 $[0,1]$ 上采样均匀分布。当前状态为 $x$，先在 $[x-\delta,x+\delta]$ 内均匀抽样，若越界则重新抽取，直到进入区间；其中 $0<\delta\le1/2$。
+\begin{enumerate}
+\item 写出实际条件提议密度并推导正确接受率。
+\item 若所有区间内提议都接受，求实际平稳密度及归一化常数。
+\item 比较“越界重新抽取”和“越界即留在原态”两种实现。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 有效提议区间长度为 $l(x)=\min(1,x+\delta)-\max(0,x-\delta)$，因此在 $|y-x|\le\delta$ 且 $y\in[0,1]$ 时 $q(y|x)=1/l(x)$。
+均匀目标的密度比为一，但提议比为 $l(x)/l(y)$，故接受率为 $\min\{1,l(x)/l(y)\}$。
+\item 若总接受，密度 $\widetilde\pi(x)\propto l(x)$ 满足
+$\widetilde\pi(x)q(y|x)=\widetilde\pi(y)q(x|y)$，因为可达关系对称。分段积分给
+\[
+ \int_0^1l(x)\,\dd{x}=2\int_0^\delta(x+\delta)\,\dd{x}+(1-2\delta)2\delta
+ =2\delta-\delta^2.
+\]
+故 $\widetilde\pi(x)=l(x)/(2\delta-\delta^2)$，靠近边界的概率密度被压低。
+\item \begin{minipage}[t]{\linewidth}
+若每次仅提议一次，区间内的非对角转移密度恒为 $1/(2\delta)$，越界概率作为原态处的停留概率。非对角核对称，停留部分自动满足详细平衡，所以全部区间内提议接受即可保持均匀目标。
+重新抽取改变了条件分布的归一化，必须带入相应的 Hastings 比。
+\end{minipage}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+一维扩散粒子满足 $\dd X=v\dd t+\sqrt{2D}\dd W$，其中 $v$ 为未知恒定漂移速度，$D>0$ 为扩散系数，$W$ 为标准维纳过程。仅记录周期盒长 $L$ 中的坐标，等时间隔为 $\Delta t$，共有 $N\ge2$ 个位移。
+\begin{enumerate}
+\item 说明由包裹坐标重建真实位移所需的条件，并给出 Gaussian 增量的混淆概率表达式。
+\item 假定已正确解包且位移独立，构造 $v$ 和 $D$ 的无偏估计。
+\item 推导扩散系数估计的方差。
+\item 说明用重叠时间窗的均方位移拟合时，为何不能直接套用独立样本误差公式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 仅当每步真实位移落在 $(-L/2,L/2)$，最短像位移才唯一等于真实位移。真实增量 $Y$ 服从均值 $v\Delta t$、方差 $2D\Delta t$ 的 Gaussian 分布，记标准正态分布函数为 $\Phi$，则
+\[
+ p_{\mathrm{alias}}=\Phi\!\left(\frac{-L/2-v\Delta t}{\sqrt{2D\Delta t}}\right)
+ +1-\Phi\!\left(\frac{L/2-v\Delta t}{\sqrt{2D\Delta t}}\right).
+\]
+有限步长下 $p_{\mathrm{alias}}>0$。独立的 $N$ 步中至少一次混淆的概率为 $1-(1-p_{\mathrm{alias}})^N\le Np_{\mathrm{alias}}$；忽略混淆须满足 $Np_{\mathrm{alias}}\ll1$，精确解包则需记录穿越周期边界的次数。
+\item 记已解包位移为 $Y_1,\ldots,Y_N$，$\overline Y=N^{-1}\sum_iY_i$。则
+\[
+ \widehat v=\overline Y/\Delta t,\qquad
+ \widehat D=\frac{\sum_i(Y_i-\overline Y)^2}{2\Delta t(N-1)}.
+\]
+由独立样本平方展开，分子期望为 $(N-1)2D\Delta t$，因此两估计均无偏。$\widehat v$ 的方差为 $2D/(N\Delta t)$。
+\item 将标准化增量向量分解为沿全一向量的平均分量与其正交补，正交变换保持独立标准 Gaussian 分量。
+所以 $S=\sum_i(Y_i-\overline Y)^2/(2D\Delta t)$ 是 $N-1$ 个标准 Gaussian 平方之和。单个平方均值为一、方差为二，故 $\Var S=2(N-1)$。
+代入 $\widehat D=DS/(N-1)$，得 $\Var\widehat D=2D^2/(N-1)$。
+\item 长度为多个时间步的相邻窗口共享基础增量，因此位移及其平方相关。拟合残差的协方差矩阵含非零非对角元；把窗口数当成独立样本数会低估误差。
+可用互不重叠且充分分离的窗口，或对原时间序列分块重采样，并在拟合中传播各滞后点之间的协方差。长时间扩散斜率还须在扣除漂移后估计。
+\end{enumerate}
+\end{solution}
+\end{question}
+

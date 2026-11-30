@@ -1,0 +1,462 @@
+\heading{第5次作业}
+
+\begin{question}
+考虑四维时空中两种独立的标量场模型，耦合常数 $g$ 为实数，所有场的自由动能均已标准归一化，母粒子质量为正，末态粒子质量非负。分别求下列粒子在静止系的树级衰变率，并说明阈值条件：
+\begin{enumerate}
+\item $A,B$ 为实标量场，质量分别为 $m_A,m_B$，相互作用为 $\mathcal{L}_1=gAB^2$，过程为 $A\to BB$。
+\item $\varphi$ 为实标量场、$\chi$ 为复标量场，质量分别为 $m_\varphi,m_\chi$，相互作用为 $\mathcal{L}_1=g\varphi\chi^\dagger\chi$，过程为 $\varphi\to\chi\chi^\dagger$。
+\end{enumerate}
+\begin{solution}
+两种过程的末态都具有相同质量。记母粒子质量为 $M$、末态质量为 $m$，则静止系中
+$p=\sqrt{M^2/4-m^2}$。两体相空间为
+\[
+\dd\Phi_2=(2\pi)^4\delta^4(P-p_1-p_2)
+\frac{\dd^3p_1}{(2\pi)^3 2E_1}\frac{\dd^3p_2}{(2\pi)^3 2E_2}.
+\]
+用空间 $\delta$ 函数后，对径向动量积分，
+\[
+\frac{\dd\Phi_2}{\dd\Omega}
+=\frac{1}{16\pi^2}\int_0^\infty\frac{p^2\dd p}{E_p^2}\delta(M-2E_p)
+=\frac{p}{16\pi^2M},
+\qquad
+\int\dd\Phi_2=\frac{1}{8\pi}\sqrt{1-\frac{4m^2}{M^2}}.
+\]
+因此，若相同末态的计数因子为 $S$，
+\[
+\Gamma=\frac{1}{2MS}\int\dd\Phi_2|\mathcal{M}|^2
+=\frac{|\mathcal{M}|^2}{16\pi MS}\sqrt{1-\frac{4m^2}{M^2}}.
+\]
+\begin{enumerate}
+\item $gAB^2$ 的两个 $B$ 场有 $2!$ 种外腿收缩，顶点为 $2\ii g$，故 $|\mathcal{M}|^2=4g^2$。
+末态相空间另除以 $S=2!$，得到
+\[
+\boxed{\Gamma(A\to BB)=\frac{g^2}{8\pi m_A}
+\sqrt{1-\frac{4m_B^2}{m_A^2}}},\qquad m_A>2m_B.
+\]
+\item $\varphi\chi^\dagger\chi$ 中三种场不同，顶点为 $\ii g$。两个末态的电荷相反，$S=1$，因此
+\[
+\boxed{\Gamma(\varphi\to\chi\chi^\dagger)=\frac{g^2}{16\pi m_\varphi}
+\sqrt{1-\frac{4m_\chi^2}{m_\varphi^2}}},\qquad m_\varphi>2m_\chi.
+\]
+\end{enumerate}
+低于阈值时相空间为空；恰在阈值时相空间因子趋于零，衰变率也为零。
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑树级 QED 过程 $e^-(p)+\gamma(k)\to e^-(p')+\gamma(k')$，电子质量为 $m>0$，电荷为 $-e$、$e>0$，并记 $\alpha=e^2/(4\pi)$。
+在初始电子静止系，入射和出射光子能量分别为 $\omega,\omega'>0$，夹角为 $\theta\in[0,\pi]$。
+对初始电子自旋和光子极化作未极化平均，对末态作求和，定义
+$s=(p+k)^2$、$u=(p-k')^2$、$t=(k-k')^2$。
+\begin{enumerate}
+\item 推导 $\omega'$ 与 $\omega,\theta$ 的关系，并用这几个量表示 $s,t,u$。
+\item 写出两个树图的振幅，验证 Ward 恒等式，并计算平均振幅平方。
+\item 从末态相空间与入射通量推导 Klein--Nishina 微分截面。
+\item 检验低能 Thomson 极限。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 
+设电子初态 $p=(m,\mathbf{0})$、入射光子 $k=(\omega,\mathbf{k})$、出射光子 $k'=(\omega',\mathbf{k}')$，并使用题设 $s=(p+k)^2$、$u=(p-k')^2$。
+由 $p^2=+m^2$、$k^2=k'^2=0$，
+\[
+\boxed{s=m^2+2m\omega,\qquad u=m^2-2m\omega',\qquad
+t=-2\omega\omega'(1-\cos\theta).}
+\]
+末态电子 $p'=p+k-k'$ 满足 $p'^2=m^2$，故
+\[
+0=(p+k-k')^2-p^2=+2m(\omega-\omega')-2\omega\omega'(1-\cos\theta),
+\]
+得到
+\[
+\boxed{\omega'=\frac{\omega}{1+(\omega/m)(1-\cos\theta)},\qquad
+\frac{1}{\omega'}-\frac{1}{\omega}=\frac{1-\cos\theta}{m}.}
+\]
+为将振幅平方化为角分布，由 $s-m^2=:A=2m\omega$、
+$m^2-u=:B=2m\omega'$ 及
+$t=-2\omega\omega'(1-\cos\theta)$，得
+\[
+\cos\theta=1+\frac{2m^2t}{AB},\qquad
+\sin^2\theta=-\frac{4m^2t}{AB}-\frac{4m^4t^2}{A^2B^2}.
+\]
+\item 树级贡献来自两个电子交换道。图中实线表示电子，箭头给出费米子流；无箭头的波浪线为外部光子。
+\pyfig[\linewidth]{figures/第5次作业-fig01.pdf}{Compton 散射的两种顶点次序；内部电子四动量分别为 $p+k$ 和 $p-k^\prime$。}
+令 $\gamma^\mu$ 为四阶 Dirac 矩阵，满足 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$，$I=I_4$ 为四阶单位矩阵；$u(p)$ 为电子四分量外线旋量，$\bar u=u^\dagger\gamma^0$，$\slashed{p}=\gamma^\mu p_\mu$。对应两图的树级振幅（取两光子的极化分别为 $\epsilon_\mu(k)$、$\epsilon_\nu^{\prime*}(k')$）是
+\[
+\begin{aligned}
+\mathcal{M}&=-e^2\bar u(p')\Gamma^{\mu\nu}u(p)\,
+\epsilon_\mu(k)\epsilon_\nu^{\prime*}(k'),\\
+\Gamma^{\mu\nu}&=
+\gamma^\nu\frac{\slashed{p}+\slashed{k}+m}{s-m^2}\gamma^\mu
++\gamma^\mu\frac{\slashed{p}-\slashed{k}'+m}{u-m^2}\gamma^\nu.
+\end{aligned}
+\]
+对未极化电子及入射光子分别取 $1/2$ 平均，使用
+$\sum_su_s(p)\bar u_s(p)=\slashed{p}+m$、
+$\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}$，以及 Ward 恒等式消去光子极化求和中的规范项。
+规范项消除可直接由外腿的 Dirac 方程检验。具体地，
+\[
+\begin{aligned}
+(\slashed{p}+\slashed{k}+m)\slashed{k}\,u(p)
+&=(\slashed{p}+\slashed{k}+m)(\slashed{p}+\slashed{k}-m)u(p)\\
+&=((p+k)^2-m^2)u(p)=(s-m^2)u(p),\\
+\bar u(p')\slashed{k}(\slashed{p}-\slashed{k}'+m)
+&=-\bar u(p')(\slashed{p}-\slashed{k}'-m)(\slashed{p}-\slashed{k}'+m)\\
+&=-(u-m^2)\bar u(p').
+\end{aligned}
+\]
+因此 $\bar u(p')k_\mu\Gamma^{\mu\nu}u(p)=0$；
+对出射光子，用 $a=p+k=p'+k'$、$b=p-k'$ 有
+\[
+\bar u(p')\slashed{k}'(\slashed{a}+m)
+=\bar u(p')(\slashed{a}-m)(\slashed{a}+m)
+=(s-m^2)\bar u(p'),
+\]
+\[
+(\slashed{b}+m)\slashed{k}'u(p)
+=(\slashed{b}+m)(m-\slashed{b})u(p)
+=-(u-m^2)u(p).
+\]
+两道也恰好相消，所以 $\bar u(p')k'_\nu\Gamma^{\mu\nu}u(p)=0$，
+故可在两端的极化和中用 $-\eta_{\mu\nu}$。
+将四个自旋迹分别按 $s\!\times\!s$、
+$u\!\times\!u$ 和两个交叉项展开。记
+$a=p+k$、$b=p-k'$、$A=a^2-m^2$、$B=m^2-b^2$；
+由 $s+t+u=2m^2$ 有 $t=B-A$。
+缩并使用以下 Clifford 代数恒等式：
+\[
+\begin{gathered}
+\gamma^\mu\gamma_\mu=4I_4,
+\quad\gamma^\mu\slashed{v}\gamma_\mu=-2\slashed{v},
+\quad\gamma^\mu\slashed{v}\slashed{w}\gamma_\mu=4v\cdot w,\\
+\slashed{v}\slashed{w}\slashed{v}=2(v\cdot w)\slashed{v}-v^2\slashed{w},\\
+\Tr(\slashed{v}\slashed{w})=4v\cdot w,
+\quad \Tr(I_4)=4,
+\quad \Tr(\text{奇数个 }\gamma)=0.
+\end{gathered}
+\]
+先将 $s$ 道平方项中间的一对 $\gamma$ 缩并：
+\begin{align*}
+N_{ss}
+&=\Tr\bigl[(\slashed{p}'+m)\gamma^\nu
+(\slashed{a}+m)\gamma^\mu(\slashed{p}+m)
+\gamma_\mu(\slashed{a}+m)\gamma_\nu\bigr]\\
+&=\Tr\bigl[(\slashed{p}'+m)\gamma^\nu
+(\slashed{a}+m)(-2\slashed{p}+4m)
+(\slashed{a}+m)\gamma_\nu\bigr].
+\end{align*}
+中间三个因子再展开：
+\begin{align*}
+&(\slashed{a}+m)(-2\slashed{p}+4m)(\slashed{a}+m)\\
+&=-2\slashed{a}\slashed{p}\slashed{a}-2m\{\slashed{a},\slashed{p}\}
+-2m^2\slashed{p}+4ma^2+8m^2\slashed{a}+4m^3\\
+&=2(a^2-m^2)\slashed{p}+(8m^2-4a\cdot p)\slashed{a}
++4m(a^2-a\cdot p+m^2).
+\end{align*}
+利用
+\[
+\begin{gathered}
+a^2=m^2+A,\quad b^2=m^2-B,\quad
+p\cdot a=\tfrac{1}{2}(a^2+m^2),\quad
+p\cdot b=\tfrac{1}{2}(b^2+m^2),\\
+p\cdot p'=m^2-\tfrac{t}{2},\qquad
+a\cdot p'=\tfrac{1}{2}(a^2+m^2),\quad
+b\cdot p'=\tfrac{1}{2}(b^2+m^2),
+\end{gathered}
+\]
+再缩并两端的 $\gamma^\nu,\gamma_\nu$ 并取迹，得到
+\[
+\begin{aligned}
+N_{ss}&=8A^2+8At+16m^2(A+2m^2)
+=8AB+16m^2A+32m^4,\\
+N_{uu}&=8B^2-8Bt+16m^2(2m^2-B)
+=8AB-16m^2B+32m^4.
+\end{aligned}
+\]
+交叉迹先在最内层缩并两端的 $\gamma^\mu$。利用
+$\gamma^\mu\slashed{p}\gamma_\nu\slashed{b}\gamma_\mu
+=-2\slashed{b}\gamma_\nu\slashed{p}$，得到
+\[
+\begin{aligned}
+\gamma^\mu(\slashed{p}+m)\gamma_\nu(\slashed{b}+m)\gamma_\mu
+&=-2\slashed{b}\gamma_\nu\slashed{p}
++4m(p_\nu+b_\nu)-2m^2\gamma_\nu.
+\end{aligned}
+\]
+将此式乘以左侧的 $(\slashed{p}'+m)\gamma^\nu(\slashed{a}+m)$ 后取迹，
+对第一项使用
+$\gamma^\nu\slashed{a}\slashed{b}\gamma_\nu=4a\cdot b$、
+$\gamma^\nu\slashed{b}\gamma_\nu=-2\slashed{b}$，对第三项使用
+$\gamma^\nu\slashed{a}\gamma_\nu=-2\slashed{a}$，便有
+\[
+\begin{aligned}
+N_{su}
+={}&-32(a\cdot b)(p'\cdot p)+16m^2(b\cdot p)\\
+&+16m^2(p+b)\cdot(p'+a)+16m^2(p'\cdot a)-32m^4.
+\end{aligned}
+\]
+各标量积直接由质量壳和动量守恒化为
+\[
+\begin{gathered}
+a\cdot b=m^2,\quad p'\cdot p=m^2-\frac{t}{2},
+\quad b\cdot p=m^2-\frac{B}{2},
+\quad p'\cdot a=m^2+\frac{A}{2},\\
+(p+b)\cdot(p'+a)=4m^2+A-B,
+\qquad t=B-A.
+\end{gathered}
+\]
+因此
+\[
+N_{su}=8m^2(A-B+4m^2)=N_{us}.
+\]
+把两个光子极化及初末电子自旋求和。记
+$\overline\Gamma^{\mu\nu}=\gamma^0(\Gamma^{\mu\nu})^\dagger\gamma^0$，
+则未极化平均为
+\[
+\begin{aligned}
+\overline{|\mathcal{M}|^2}
+&=\frac{e^4}{4}\eta_{\mu\mu'}\eta_{\nu\nu'}
+\Tr\!\left[(\slashed{p}'+m)\Gamma^{\mu\nu}
+(\slashed{p}+m)\overline\Gamma^{\mu'\nu'}\right]\\
+&=\frac{e^4}{4}\left(\frac{N_{ss}}{A^2}
++\frac{N_{uu}}{B^2}-\frac{2N_{su}}{AB}\right)\\
+&=2e^4\left[\frac{A}{B}+\frac{B}{A}
++\frac{4m^2t}{AB}+\frac{4m^4t^2}{A^2B^2}\right].
+\end{aligned}
+\]
+用第 (a) 问的 $\sin^2\theta=-4m^2t/(AB)-4m^4t^2/(A^2B^2)$，再代入 $A=2m\omega$、$B=2m\omega'$，得
+\[
+\overline{|\mathcal{M}|^2}=2e^4\left(\frac{\omega}{\omega'}+\frac{\omega'}{\omega}-\sin^2\theta\right),\qquad e^2=4\pi\alpha.
+\]
+\item 末态相空间中，电子三动量由
+$\mathbf{p}'=\mathbf{k}-\mathbf{k}'$ 固定，剩下的能量约束为
+$F(\omega')=m+\omega-\omega'-E'(\omega')=0$，
+其中 $E'=\sqrt{m^2+\omega^2+(\omega')^2-2\omega\omega'\cos\theta}$。
+它在物理解处的导数满足
+\[
+F'(\omega')=-1-\frac{\omega'-\omega\cos\theta}{E'}
+=-\frac{m+\omega(1-\cos\theta)}{E'},
+\quad
+\left|F'(\omega')\right|^{-1}=
+\frac{E'\omega'}{m\omega}.
+\]
+初态电子静止，散射通量为 $4m\omega$。将两体相空间中的
+$\delta^3(\mathbf{k}-\mathbf{p}'-\mathbf{k}')$ 用于消去 $\dd^3p'$，
+再写 $\dd^3k'=(\omega')^2\dd\omega'\,\dd\Omega$，得
+\begin{align*}
+\frac{\dd\sigma}{\dd\Omega}
+&=\frac{\overline{|\mathcal{M}|^2}}{4m\omega}
+\frac{(2\pi)^4}{(2\pi)^6}
+\int_0^\infty\frac{(\omega')^2\dd\omega'}{(2\omega')(2E')}
+\delta\bigl(F(\omega')\bigr)\\
+&=\frac{\overline{|\mathcal{M}|^2}}{64\pi^2m\omega}
+\int_0^\infty \dd\omega'\,\frac{\omega'}{E'}
+\delta\bigl(F(\omega')\bigr)\\
+&=\frac{\overline{|\mathcal{M}|^2}}{64\pi^2m\omega}
+\frac{\omega'}{E'}\frac{E'\omega'}{m\omega}
+=\frac{\overline{|\mathcal{M}|^2}}{64\pi^2m^2}
+\left(\frac{\omega'}{\omega}\right)^2.
+\end{align*}
+这里最后两行中的 $\omega'$ 取能量守恒方程的唯一物理解。
+故
+\[
+\boxed{\frac{\dd\sigma}{\dd\Omega}=
+\frac{\alpha^2}{2m^2}\left(\frac{\omega'}{\omega}\right)^2
+\left(\frac{\omega}{\omega'}+\frac{\omega'}{\omega}-\sin^2\theta\right).}
+\]
+\item 当 $\omega/m\ll1$，有 $\omega'/\omega\to1$，上式退化为 Thomson 极限
+$\frac{\dd\sigma}{\dd\Omega}\to\frac{\alpha^2}{2m^2}(1+\cos^2\theta)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+四维理论含三个实标量场 $A,B,C$，质量为 $m_A,m_B,m_C>0$，相互作用为
+$\mathcal{L}_1=gABC$，$g$ 为实数。取顶点因子 $\ii g$，并定义
+$S_{fi}=\delta_{fi}+\ii(2\pi)^4\delta^4(P_f-P_i)\mathcal{M}_{fi}$。其中 $i,f$ 分别标记初、末态，$P_i,P_f$ 为其总四动量，$\delta_{fi}$ 为恒等算符的矩阵元。
+在 $p_1+p_2\to p_3+p_4$ 中令
+$s=(p_1+p_2)^2$、$t=(p_1-p_3)^2$、$u=(p_1-p_4)^2$。
+求 $O(g^2)$ 的下列树级振幅，说明每个允许交换道的内部物种：
+\begin{enumerate}
+\item $AA\to AA$；
+\item $AA\to AB$；
+\item $AA\to BB$；
+\item $AA\to BC$；
+\item $AB\to AB$；
+\item $AB\to AC$。
+\end{enumerate}
+\begin{solution}
+每个三价顶点恰含一条 $A$、$B$ 和 $C$ 线。
+树级两个顶点由一条内部线连接，每个顶点还剩两条外腿。
+若内部线为 $C$，每端外腿只能是 $A,B$，因此外部物种多重集为
+$\{A,A,B,B\}$；内部线为 $A$ 或 $B$ 时，外部多重集分别为
+$\{B,B,C,C\}$ 或 $\{A,A,C,C\}$。
+单个交换图的因子为
+\[
+\ii\mathcal{M}=(\ii g)^2\frac{\ii}{q^2-m_X^2+\ii0},
+\qquad \mathcal{M}=\frac{g^2}{m_X^2-q^2-\ii0},
+\]
+其中 $X$ 是被交换的物种。
+\begin{enumerate}
+\item 四条外腿都是 $A$，不属于任何允许的外部多重集，故 $\boxed{\mathcal{M}=0}$。
+\item 外部多重集为 $\{A,A,A,B\}$，同样不允许，故 $\boxed{\mathcal{M}=0}$。
+\item 只能交换 $C$。初态的一个 $A$ 可与任一末态 $B$ 接到同一顶点，分别给出 $t$ 和 $u$ 道：
+\[
+\boxed{\mathcal{M}(AA\to BB)=g^2\left[
+\frac{1}{m_C^2-t-\ii0}+\frac{1}{m_C^2-u-\ii0}\right]}.
+\]
+同一顶点不能接两条 $A$ 外腿，因此没有 $s$ 道。
+\item 外部多重集为 $\{A,A,B,C\}$，无法分配到两个所需顶点，故 $\boxed{\mathcal{M}=0}$。
+\item 仍交换 $C$。$A(p_1)$ 可与初态 $B(p_2)$ 或末态 $B(p_4)$ 相接，给出
+\[
+\boxed{\mathcal{M}(AB\to AB)=g^2\left[
+\frac{1}{m_C^2-s-\ii0}+\frac{1}{m_C^2-u-\ii0}\right]}.
+\]
+$t$ 道要求同一顶点接两条 $A$，因此不存在。
+\item 外部多重集也为 $\{A,A,B,C\}$，故 $\boxed{\mathcal{M}=0}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{26\baselineskip}\fi
+\begin{question}
+考虑电磁场与带电粒子的作用量
+\[
+S=\int\dd^4x\left[-\frac{1}{4}F_{\mu\nu}F^{\mu\nu}-J^\mu A_\mu\right]-m\int\dd s,
+\qquad F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu.
+\]
+其中粒子质量 $m>0$，$J^\mu$ 为守恒电流，变分在积分边界消失。
+以长度量纲 $L$ 表示各量的尺度，令 $\Theta=\kB T_{\mathrm{therm}}$ 为热能标度，其中 $\kB $ 为玻尔兹曼常数、$T_{\mathrm{therm}}>0$ 为热力学温度。
+\begin{enumerate}
+\item 从作用量和粒子能量、动量的关系出发，列出时间、质量、能量、动量、速度、加速度、力、功率、角动量、力矩，以及电荷、电势、电流、电场、磁场、电阻、电容、电感、各类密度和单粒子极化率的长度指数。另求 $\Theta$、$\Theta^{-1}$、时空曲率和引力常数 $G$ 的长度指数。
+\item 从作用量写出 Maxwell 方程、Lorentz 力和点电荷间的力，核对量纲；由光子气体的谱积分推导黑体辐射能流。已知 $\alpha^{-1}=137.036$，求电磁耦合 $e$。
+\item 采用以下 Planck 标度：
+\[
+\begin{gathered}
+\ell_{\mathrm{P}}=1.616255\times10^{-35}\,\mathrm{m},
+\qquad m_{\mathrm{P}}=2.176434\times10^{-8}\,\mathrm{kg},\\
+E_{\mathrm{P}}=1.22089\times10^{19}\,\mathrm{GeV}.
+\end{gathered}
+\]
+取长度 $R=4.4\times10^{26}\,\mathrm{m}$，一段历时对应的光行程为 $D=1.305\times10^{26}\,\mathrm{m}$。电子静能为 $0.510999\,\mathrm{MeV}$，质子静能为 $0.938272\,\mathrm{GeV}$，单束质子能量为 $6.8\,\mathrm{TeV}$。计算上述长度、光行程和三种能量与相应 Planck 标度的比值，再求直径 $1.0\times10^{-3}\,\mathrm{m}$、密度 $10^3\,\mathrm{kg/m^3}$ 的球形水滴与 $m_{\mathrm{P}}$ 的质量比。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 相位 $\ee^{\ii S}$ 要求 $S$ 无量纲，而 $p_\mu x^\mu$ 无量纲，因此
+\[
+[x^\mu]=L,\qquad [\partial_\mu]=L^{-1},\qquad
+[p^\mu]=[m]=L^{-1},\qquad [\mathcal{L}]=L^{-4}.
+\]
+由 $F^2$ 项得 $[F_{\mu\nu}]=L^{-2}$，再由 $F=\partial A-\partial A$ 与 $J A$ 得
+\[
+[A_\mu]=L^{-1},\qquad [J^\mu]=L^{-3}.
+\]
+总电荷 $q=\int J^0\dd^3x$ 因而无量纲。其他物理量由其定义确定，例如
+\[
+[\mathbf{F}]=[\dd\mathbf{p}/\dd t]=L^{-2},\quad
+[\mathbf{r}\times\mathbf{p}]=1,\quad
+[\mathbf{r}\times\mathbf{F}]=L^{-1},\quad
+[C]=[q/V]=L.
+\]
+下表记 $[X]=L^n$；温度相关的条目以热能 $\Theta$ 表示。
+\begin{center}
+\begin{tabular}{p{.73\linewidth}|c}
+\hline
+物理量 & $n$\\\hline
+时间、长度、$\Theta^{-1}$ & $+1$\\
+质量、能量、动量、$\Theta$、力矩 & $-1$\\
+角动量、作用量、速度、电荷、电通量、磁通量、电阻、阻抗、电导、导纳 & $0$\\
+加速度、角频率、角速度、空间曲线曲率、频率、电势、电动势、矢势、电流、电导率 & $-1$\\
+力、功率、电场、磁场、局部正交标架中的 Riemann 曲率分量 & $-2$\\
+质量密度、动量密度、能量密度、动量流密度、压强、能流密度、热流密度 & $-4$\\
+电荷密度、电流密度 & $-3$\\
+电容、电感、电偶极矩、磁偶极矩、电阻率 & $+1$\\
+单粒子电极化率、磁极化率 & $+3$\\
+引力常数 $G$ & $+2$\\\hline
+\end{tabular}
+\end{center}
+例如磁偶极矩满足 $\Delta E=-\boldsymbol{\mu}\cdot\mathbf{B}$，故 $[\boldsymbol{\mu}]=L$；单粒子极化率由 $\mathbf{p}=\alpha_E\mathbf{E}$、$\boldsymbol{\mu}=\alpha_B\mathbf{B}$ 定义，故均为 $L^3$。若改用单位体积的极化或磁化强度，所得材料电、磁化率则无量纲。引力势能 $-Gm_1m_2/r$ 的量纲给出 $[G]=L^2$，相应的标度为 $\ell_{\mathrm{P}}=\sqrt G$、$m_{\mathrm{P}}=E_{\mathrm{P}}=G^{-1/2}$。
+
+\item 由于 $F^{\mu\nu}$ 反对称，场作用量的变分为
+\[
+\delta S_A=\int\dd^4x\,[-F^{\mu\nu}\partial_\mu\delta A_\nu-J^\nu\delta A_\nu]
+=\int\dd^4x\,(\partial_\mu F^{\mu\nu}-J^\nu)\delta A_\nu.
+\]
+任意 $\delta A_\nu$ 的系数为零，故 $\partial_\mu F^{\mu\nu}=J^\nu$。
+由 $F$ 是势的一阶反对称导数，
+$\partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}=0$，
+因为每个二阶导数都出现一次正号和一次负号。
+定义 $\mathbf{E}=-\nabla A^0-\partial_t\mathbf{A}$、$\mathbf{B}=\nabla\times\mathbf{A}$，三维形式为
+\[
+\begin{gathered}
+\nabla\cdot\mathbf{E}=\rho,\qquad
+\nabla\cdot\mathbf{B}=0,\\
+\nabla\times\mathbf{E}=-\partial_t\mathbf{B},\qquad
+\nabla\times\mathbf{B}=\mathbf{J}+\partial_t\mathbf{E}.
+\end{gathered}
+\]
+每一项的量纲都是 $L^{-3}$。点粒子的电流耦合为 $-q\int A_\mu\dd x^\mu$，所以以 $t$ 为参数时
+$L_{\mathrm{particle}}=-m\sqrt{1-v^2}+q\mathbf{A}\cdot\mathbf{v}-qA^0$。
+记机械动量 $\mathbf{p}=m\mathbf{v}/\sqrt{1-v^2}$，以下 $A_i$ 表示三矢势分量。Euler--Lagrange 方程给出
+\[
+\frac{\dd}{\dd t}(p_i+qA_i)
+=qv_j\partial_iA_j-q\partial_iA^0,
+\qquad
+\dot p_i=q[-\partial_tA_i-\partial_iA^0+v_j(\partial_iA_j-\partial_jA_i)].
+\]
+最后一个反对称导数正是 $\mathbf{v}\times\mathbf{B}$。
+对静止点源，球对称 Gauss 积分 $4\pi r^2 E_r=q$ 再给出径向场，故
+\[
+\frac{\dd\mathbf{p}}{\dd t}=q(\mathbf{E}+\mathbf{v}\times\mathbf{B}),\qquad
+\mathbf{F}_{12}=\frac{q_1q_2}{4\pi r^2}\widehat{\mathbf{r}},
+\]
+量纲均为 $L^{-2}$。因势能系数满足 $\alpha=e^2/(4\pi)$，
+\[
+\boxed{e=\sqrt{4\pi\alpha}\simeq0.302822.}
+\]
+这里的 $e$ 是作用量中的无量纲耦合，不能与以库仑为单位报告的电荷数值直接相等。
+
+光子有两种横向极化。令 $p=|\mathbf{p}|$ 为动量大小、$x=p/\Theta$ 为无量纲变量，能量密度 $u$ 为
+\[
+u=2\int\frac{\dd^3p}{(2\pi)^3}\frac{p}{\ee^{p/\Theta}-1}
+=\frac{\Theta^4}{\pi^2}\int_0^\infty\frac{x^3\dd x}{\ee^x-1}.
+\]
+将分母展开为 $\sum_{n\ge1}\ee^{-nx}$，逐项积分得
+\[
+\int_0^\infty\frac{x^3\dd x}{\ee^x-1}=6\sum_{n=1}^\infty n^{-4}.
+\]
+用 $\zeta(4)=\sum_{n\ge1}n^{-4}=\pi^4/90$，得谱积分 $\pi^4/15$，因此 $u=\pi^2\Theta^4/15$。
+各向同性辐射每单位立体角的能量密度为 $u/(4\pi)$。
+以平面外法线为极轴，极角记为 $\theta$、方位角记为 $\varphi$，向外能流要乘法向速度 $\cos\theta$，故
+\[
+\begin{aligned}
+j^\star&=\frac{u}{4\pi}\int_0^{2\pi}\dd\varphi
+\int_0^{\pi/2}\sin\theta\cos\theta\dd\theta=\frac{u}{4}\\
+&=\frac{\pi^2}{60}\Theta^4
+=\frac{\pi^2}{60}(\kB T_{\mathrm{therm}})^4.
+\end{aligned}
+\]
+其量纲为 $L^{-4}$，与单位面积、单位时间输出的能量一致。
+
+\item 比值中相同的测量单位直接约去。空间尺度分别给出
+\[
+\frac{R}{\ell_{\mathrm{P}}}=\frac{4.4\times10^{26}}{1.616255\times10^{-35}}
+\simeq2.72\times10^{61},\qquad
+\frac{D}{\ell_{\mathrm{P}}}\simeq8.07\times10^{60}.
+\]
+电子与质子的质量比也可由各自静能与 $E_{\mathrm{P}}$ 求出。先把 $0.510999\,\mathrm{MeV}$ 写为 $5.10999\times10^{-4}\,\mathrm{GeV}$，并把 $6.8\,\mathrm{TeV}$ 写为 $6.8\times10^3\,\mathrm{GeV}$，得到
+\[
+\boxed{\frac{m_e}{m_{\mathrm{P}}}\simeq4.19\times10^{-23},\quad
+\frac{m_p}{m_{\mathrm{P}}}\simeq7.69\times10^{-20},\quad
+\frac{E_{\mathrm{beam}}}{E_{\mathrm{P}}}\simeq5.57\times10^{-16}.}
+\]
+水滴半径是 $r=5.0\times10^{-4}\,\mathrm{m}$，因而
+\[
+m_{\mathrm{drop}}=\frac{4\pi}{3}r^3\rho
+\simeq5.236\times10^{-7}\,\mathrm{kg},\qquad
+\boxed{\frac{m_{\mathrm{drop}}}{m_{\mathrm{P}}}\simeq24.1.}
+\]
+
+\end{enumerate}
+\end{solution}
+\end{question}

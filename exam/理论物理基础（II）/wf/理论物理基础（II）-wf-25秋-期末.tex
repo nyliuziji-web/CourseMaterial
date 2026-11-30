@@ -1,8 +1,8 @@
-﻿\heading{理论物理基础（II）-wf-25秋-期末}
+\heading{理论物理基础（II）-wf-25秋-期末}
 
 
 \begin{question}
-考虑宽度 $2L$ 的一维无限深方势阱
+考虑 $L>0$、粒子质量 $m>0$，宽度 $2L$ 的一维无限深方势阱
 \[
 V(x)=
 \begin{cases}
@@ -12,10 +12,10 @@ V(x)=
 \]
 非相对论粒子的哈密顿量为
 \[
-\hat H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+V(x).
+\hat H=-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2}+V(x).
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 求出 $\hat H$ 的所有本征值和归一化本征态波函数。
   \item 考虑波函数
   \[
@@ -26,43 +26,44 @@ V(x)=
   -A,& -L<x<0.
   \end{cases}
   \]
-  求归一化常数 $A$（设为正实数），并计算 $\psi(x)$ 的动量表象 $\tilde\psi(p)$。
-  \item 在(2)中的量子态下测量能量 $\hat H$，求所有可能的测量结果及得到这些结果的概率。
-  \item 设 $\varphi(x,t)$ 按照哈密顿量 $\hat H$ 的薛定谔方程演化，初态为(2)中的量子态，$\varphi(x,0)=\psi(x)$。是否存在 $t>0$ 使得 $\varphi(x,t)=-\psi(x)$？如有，求出所有这样的 $t$；如没有，说明理由。
+  求归一化常数 $A$（设为正实数），并计算 $\psi(x)$ 零延拓到全空间后的傅里叶动量表象 $\tilde\psi(p)$；它给出瞬间撤去阱壁后立即测量自由动量的概率振幅。
+  \item 在第（b）问的量子态下测量能量 $\hat H$，求所有可能的测量结果及得到这些结果的概率。
+  \item 设 $\varphi(x,t)=\exp(-\ii\hat Ht/\hbar)\psi(x)$，即初态为第（b）问量子态的幺正时间演化。是否存在 $t>0$ 使得 $\varphi(x,t)=-\psi(x)$？如有，求出所有这样的 $t$；如没有，说明理由。
 \end{enumerate}
 
 \begin{solution}
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 在区间 $(-L,L)$ 内解定态薛定谔方程并施加边界条件 $\psi(\pm L)=0$，得
   \[
   E_n=\frac{\hbar^2}{2m}\left(\frac{n\pi}{2L}\right)^2,
   \qquad n=1,2,3,\dots,
   \]
   一组归一化本征函数可取为
-  \ansmath{\psi_n(x)=\frac{1}{\sqrt L}\sin\left[\frac{n\pi}{2L}(x+L)\right],\qquad n=1,2,3,\dots.}
+  \ansmath{\psi_n(x)=\frac{1}{\sqrt L}\sin\left[\frac{n\pi}{2L}(x+L)\right],\quad |x|<L,\qquad n=1,2,3,\dots.}
+  阱外本征函数为零。
 
   \item 归一化条件给出
   \[
   \int_{-L}^L |\psi(x)|^2\,\dd{x}=2L A^2=1,
   \]
-  故
-  \[
-  A=\frac{1}{\sqrt{2L}}.
-  \]
-  动量表象为
+  由此 $A=(2L)^{-1/2}$。将阱内函数向阱外延拓为零，采用全空间傅里叶变换约定，其动量表象为
   \[
   \tilde\psi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty}\ee^{-\ii px/\hbar}\psi(x)\,\dd{x}
   =\frac{A}{\sqrt{2\pi\hbar}}\left(\int_0^L \ee^{-\ii px/\hbar}\dd{x}-\int_{-L}^0 \ee^{-\ii px/\hbar}\dd{x}\right),
   \]
-  化简得
+  两个积分相减为 $2\ii\hbar[\cos(pL/\hbar)-1]/p$，故
   \ansmath{A=\frac{1}{\sqrt{2L}},\qquad
   \tilde\psi(p)=\frac{\ii\sqrt\hbar}{p\sqrt{\pi L}}\left[\cos\left(\frac{pL}{\hbar}\right)-1\right].}
 
-  \item 所有可能的测量结果就是各个本征值 $E_n$。概率为
+  在 $p=0$ 处取连续延拓 $\tilde\psi(0)=0$。
+
+  \item 奇数 $n$ 的本征函数为偶函数，与奇函数 $\psi$ 正交。对 $n=2j$，
   \[
-  P_n=|\langle \psi_n|\psi\rangle|^2.
+  c_{2j}=\frac{(-1)^j}{\sqrt2L}\int_{-L}^L
+  \sgn(x)\sin\frac{j\pi x}{L}\dd{x}
+  =\frac{\sqrt2(-1)^j}{j\pi}[1-(-1)^j].
   \]
-  计算可得只有 $n=4k+2$ 的项非零，结果为
+  由 $P_n=|c_n|^2$，得
   \ansmath{P_n=
   \begin{cases}
   0,& n\text{ 为奇数},\\[0.6ex]
@@ -78,72 +79,72 @@ V(x)=
 
   \item 展开为能量本征态后，
   \[
-  \varphi(x,t)=\sum_{n=1}^{\infty}\ee^{-\ii E_nt/\hbar}\psi_n(x)\langle \psi_n|\psi\rangle.
+  \varphi(x,t)=\sum_{n=1}^{\infty}\ee^{-\ii E_nt/\hbar}\psi_n(x)\braket{\psi_n}{\psi}.
   \]
-  要使 $\varphi(x,t)=-\psi(x)$，对所有非零系数都必须满足
+  此谱展开在 $L^2$ 意义下成立。要使 $\varphi(x,t)=-\psi(x)$，对所有非零系数都必须满足
   \[
   \ee^{-\ii E_nt/\hbar}=-1.
   \]
-  这里只需对 $n=4k+2$ 的各项同时成立。代入
-  \[
-  E_{4k+2}=\frac{\hbar^2}{2m}\left(\frac{(4k+2)\pi}{2L}\right)^2,
-  \]
-  可得所需时间为
+  因 $E_{4k+2}=(2k+1)^2 E_2$，所有能量比均为奇整数。
+  $k=0$ 要求 $E_2t/\hbar=(2\ell+1)\pi$，该条件也使其他相位均为 $-1$。
+  故全部所求时间为
   \ansmath{t=(2\ell+1)\frac{2mL^2}{\pi\hbar},\qquad \ell=0,1,2,\dots.}
 \end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\clearpage\fi
 \begin{question}
-考虑氢原子（哈密顿量为
+采用球坐标，取 $e>0$。
+考虑质子固定不动的氢原子，其哈密顿量为
 \[
 \hat H=-\frac{\hbar^2}{2m_e}\nabla^2-\frac{A}{r}
 \]
-）的一些本征态波函数
+一组本征态波函数为
 \[
 \psi_{2,1,m}(r,\theta,\phi)=C\,Y_1^m(\theta,\phi)\,r \ee^{-r/(2a_0)},
 \]
-其中 $m_e$ 为电子质量，
+其中 $m_e$ 为电子质量，$A=e^2/(4\pi\epsilon_0)$，
 \[
 a_0=\frac{\hbar^2}{m_eA}
 \]
-为玻尔半径，$Y_1^m$ 为球谐函数，磁量子数 $m=-1,0,1$。
+为玻尔半径，$Y_1^m$ 为采用通常升降算符相位的正交归一化球谐函数，磁量子数 $m=-1,0,1$。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
-  \item 求归一化常数 $C$。
+\begin{enumerate}
+  \item 求归一化常数 $C$，取为正实数。
   \item 以 $\psi_{2,1,1},\psi_{2,1,0},\psi_{2,1,-1}$ 为基构造三维子空间，求算符
   \[
   \hat O=\hat L_x^2
   \]
   在这组基下的矩阵表示。
-  \item 设 $\varphi(\mathbf r,t)$ 按照哈密顿量 $\hat H+D\hat O$ 的薛定谔方程演化，$D$ 为实常量，初态为
+  \item 设 $\varphi(\mathbf{r},t)$ 按照哈密顿量 $\hat H+D\hat O$ 的薛定谔方程演化，实常量 $D$ 的单位为 $\mathrm{J}/(\mathrm{J\,s})^2$，初态为
   \[
-  \varphi(\mathbf r,0)=\psi_{2,1,1}(\mathbf r).
+  \varphi(\mathbf{r},0)=\psi_{2,1,1}(\mathbf{r}).
   \]
-  在态 $\varphi(\mathbf r,t)$ 下先测量 $\hat L_z$，然后测量 $\hat O$，求所有可能测量结果的组合及其概率。
+  在态 $\varphi(\mathbf{r},t)$ 下先测量 $\hat L_z$，随后立即进行第二次理想投影测量 $\hat O$，两次测量间忽略演化，求所有可能测量结果的组合及其概率。
 \end{enumerate}
 
 \begin{solution}
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 由球谐函数归一化，只需考虑径向部分：
   \[
   1=|C|^2\int_0^{\infty}r^4\ee^{-r/a_0}\,\dd{r}
-  =|C|^2 a_0^5\Gamma(5)=24a_0^5|C|^2.
+  =|C|^2 a_0^5\int_0^\infty y^4\ee^{-y}\dd y=24a_0^5|C|^2.
   \]
   因此
   \ansmath{C=\frac{1}{\sqrt{24a_0^5}}.}
 
   \item 利用
   \[
-  \hat L_x=\frac12(\hat L_++\hat L_-)
+  \hat L_x=\frac{1}{2}(\hat L_++\hat L_-)
   \]
-  以及角动量升降关系，可得
+  其中 $\hat L_\pm\ket{1,m}=\hbar\sqrt{2-m(m\pm1)}\ket{1,m\pm1}$，可得
   \[
-  \hat L_x\lvert 2,1,1\rangle=\frac{\hbar}{\sqrt2}\lvert 2,1,0\rangle,
+  \hat L_x\ket{2,1,1}=\frac{\hbar}{\sqrt2}\ket{2,1,0},
   \qquad
-  \hat L_x\lvert 2,1,0\rangle=\frac{\hbar}{\sqrt2}(\lvert 2,1,1\rangle+\lvert 2,1,-1\rangle),
+  \hat L_x\ket{2,1,0}=\frac{\hbar}{\sqrt2}(\ket{2,1,1}+\ket{2,1,-1}),
   \qquad
-  \hat L_x\lvert 2,1,-1\rangle=\frac{\hbar}{\sqrt2}\lvert 2,1,0\rangle.
+  \hat L_x\ket{2,1,-1}=\frac{\hbar}{\sqrt2}\ket{2,1,0}.
   \]
   再作用一次得到
   \ansmath{\hat O=\hat L_x^2
@@ -156,7 +157,8 @@ a_0=\frac{\hbar^2}{m_eA}
   \end{pmatrix}}
   （基的顺序为 $\psi_{2,1,1},\psi_{2,1,0},\psi_{2,1,-1}$）。
 
-  \item 先求 $\hat O$ 的本征态。它有一个本征值 $0$，对应本征态
+  \item 这三个基矢具有相同的 $\hat H$ 本征值 $E_2$，只贡献公共相位。
+  $\hat O$ 的本征值 $0$ 对应
   \[
   \psi_{0}=\frac{1}{\sqrt2}(\psi_{2,1,1}-\psi_{2,1,-1}),
   \]
@@ -172,7 +174,7 @@ a_0=\frac{\hbar^2}{m_eA}
   \]
   因此随时间演化为
   \[
-  \varphi(\mathbf r,t)=\frac{\ee^{-\ii E_2 t/\hbar}}{2}
+  \varphi(\mathbf{r},t)=\frac{\ee^{-\ii E_2 t/\hbar}}{2}
   \left[(1+\ee^{-\ii D\hbar t})\psi_{2,1,1}+(\ee^{-\ii D\hbar t}-1)\psi_{2,1,-1}\right].
   \]
   所以第一次测量 $\hat L_z$ 时，可能结果只有
@@ -183,29 +185,29 @@ a_0=\frac{\hbar^2}{m_eA}
   \]
   相应坍缩后的态分别是 $\psi_{2,1,1}$ 和 $\psi_{2,1,-1}$。而这两个态再测量 $\hat O$ 时，都以相同概率给出 $0$ 或 $\hbar^2$：
   \[
-  P(O=0)=\frac12,
+  P(O=0)=\frac{1}{2},
   \qquad
-  P(O=\hbar^2)=\frac12.
+  P(O=\hbar^2)=\frac{1}{2}.
   \]
   因而全部可能的测量结果组合及其概率为
   \ansmath{\begin{aligned}
-  &(L_z=+\hbar,\ O=0), &&P=\frac12\cos^2\frac{D\hbar t}{2},\\
-  &(L_z=+\hbar,\ O=\hbar^2), &&P=\frac12\cos^2\frac{D\hbar t}{2},\\
-  &(L_z=-\hbar,\ O=0), &&P=\frac12\sin^2\frac{D\hbar t}{2},\\
-  &(L_z=-\hbar,\ O=\hbar^2), &&P=\frac12\sin^2\frac{D\hbar t}{2}.
+  &(L_z=+\hbar,\ O=0), &&P=\frac{1}{2}\cos^2\frac{D\hbar t}{2},\\
+  &(L_z=+\hbar,\ O=\hbar^2), &&P=\frac{1}{2}\cos^2\frac{D\hbar t}{2},\\
+  &(L_z=-\hbar,\ O=0), &&P=\frac{1}{2}\sin^2\frac{D\hbar t}{2},\\
+  &(L_z=-\hbar,\ O=\hbar^2), &&P=\frac{1}{2}\sin^2\frac{D\hbar t}{2}.
   \end{aligned}}
 \end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-考虑一维简谐势下的两个无相互作用、无自旋全同粒子，哈密顿量为
+考虑一维简谐势下的两个无相互作用全同粒子，质量 $m>0$、角频率 $\omega>0$。两粒子的内部态相同且固定，使交换统计直接约束空间波函数，哈密顿量为
 \[
 \hat H=-\frac{\hbar^2}{2m}\left(\frac{\partial^2}{\partial x_1^2}+\frac{\partial^2}{\partial x_2^2}\right)
 +\frac{m\omega^2}{2}(x_1^2+x_2^2).
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 对两个全同玻色子，写出所有的能级和归一化本征函数。
   \item 对两个全同费米子，写出所有的能级和归一化本征函数。
   \item 对两个全同玻色子的基态，计算期望值 $\langle (x_1-x_2)^2\rangle$。
@@ -213,35 +215,38 @@ a_0=\frac{\hbar^2}{m_eA}
 \end{enumerate}
 
 \begin{solution}
-设单粒子一维谐振子的归一化本征态为 $\psi_n(x)$，对应能量
+设 $a=\sqrt{\hbar/(m\omega)}$，单粒子的归一化本征函数为
 \[
-E_n^{(1)}=\hbar\omega\left(n+\frac12\right),\qquad n=0,1,2,\dots.
+\psi_n(x)=\frac{H_n(x/a)\ee^{-x^2/(2a^2)}}{\pi^{1/4}\sqrt{a\,2^n n!}},
+\]
+其中 $n$ 为非负整数，$H_n(\xi)=(-1)^n\ee^{\xi^2}\dd^n(\ee^{-\xi^2})/\dd\xi^n$ 为厄米多项式，$\xi$ 是无量纲自变量。对应能量
+\[
+E_n^{(1)}=\hbar\omega\left(n+\frac{1}{2}\right),\qquad n=0,1,2,\dots.
 \]
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 玻色子的本征态必须对称，因此
   \[
-  \psi_{n,n}^{(B)}(x_1,x_2)=\psi_n(x_1)\psi_n(x_2),
+  \psi_{n,n}^{(\mathrm{B})}(x_1,x_2)=\psi_n(x_1)\psi_n(x_2),
   \qquad
   E_{n,n}=\hbar\omega(2n+1),
   \]
   以及当 $n_1<n_2$ 时
   \[
-  \psi_{n_1,n_2}^{(B)}(x_1,x_2)=\frac{\psi_{n_1}(x_1)\psi_{n_2}(x_2)+\psi_{n_2}(x_1)\psi_{n_1}(x_2)}{\sqrt2},
+  \psi_{n_1,n_2}^{(\mathrm{B})}(x_1,x_2)=\frac{\psi_{n_1}(x_1)\psi_{n_2}(x_2)+\psi_{n_2}(x_1)\psi_{n_1}(x_2)}{\sqrt2},
   \qquad
   E_{n_1,n_2}=\hbar\omega(n_1+n_2+1).
   \]
-  这给出了全部玻色子能级与归一化本征函数。
 
   \item 费米子的本征态必须反对称，因此只能有 $n_1<n_2$：
-  \ansmath{\psi_{n_1,n_2}^{(F)}(x_1,x_2)=\frac{\psi_{n_1}(x_1)\psi_{n_2}(x_2)-\psi_{n_2}(x_1)\psi_{n_1}(x_2)}{\sqrt2},
-  \qquad
-  E_{n_1,n_2}=\hbar\omega(n_1+n_2+1),
-  \qquad n_1<n_2.}
+  \ansmath{\begin{aligned}
+  \psi_{n_1,n_2}^{(\mathrm{F})}(x_1,x_2)&=\frac{\psi_{n_1}(x_1)\psi_{n_2}(x_2)-\psi_{n_2}(x_1)\psi_{n_1}(x_2)}{\sqrt2},\\[3pt]
+  E_{n_1,n_2}&=\hbar\omega(n_1+n_2+1),\qquad n_1<n_2.
+  \end{aligned}}
 
   \item 玻色子基态为
   \[
-  \psi_{0,0}^{(B)}(x_1,x_2)=\psi_0(x_1)\psi_0(x_2).
+  \psi_{0,0}^{(\mathrm{B})}(x_1,x_2)=\psi_0(x_1)\psi_0(x_2).
   \]
   由单粒子基态的性质
   \[
@@ -256,40 +261,50 @@ E_n^{(1)}=\hbar\omega\left(n+\frac12\right),\qquad n=0,1,2,\dots.
   =2\langle x^2\rangle_0.
   \]
   因而
-  \ansmath{\langle (x_1-x_2)^2\rangle_{\psi_{0,0}^{(B)}}=\frac{\hbar}{m\omega}.}
+  \ansmath{\langle (x_1-x_2)^2\rangle_{\psi_{0,0}^{(\mathrm{B})}}=\frac{\hbar}{m\omega}.}
 
   \item 费米子基态为
   \[
-  \psi_{0,1}^{(F)}(x_1,x_2)=\frac{\psi_0(x_1)\psi_1(x_2)-\psi_1(x_1)\psi_0(x_2)}{\sqrt2}.
+  \psi_{0,1}^{(\mathrm{F})}(x_1,x_2)=\frac{\psi_0(x_1)\psi_1(x_2)-\psi_1(x_1)\psi_0(x_2)}{\sqrt2}.
   \]
-  计算可得
-  \ansmath{\langle (x_1-x_2)^2\rangle_{\psi_{0,1}^{(F)}}=\frac{3\hbar}{m\omega}.}
+  定义 $\hat a=\sqrt{m\omega/(2\hbar)}x+\ii\hat p/\sqrt{2m\hbar\omega}$，其中 $\hat p=-\ii\hbar\dd/\dd x$。由 $x=\sqrt{\hbar/(2m\omega)}(\hat a+\hat a^\dagger)$，
+  \[
+  \langle x_1^2+x_2^2\rangle
+  =\mel{0}{x^2}{0}+\mel{1}{x^2}{1}
+  =\frac{2\hbar}{m\omega},\qquad
+  \langle x_1x_2\rangle=-|\mel{0}{x}{1}|^2
+  =-\frac{\hbar}{2m\omega}.
+  \]
+  因而
+  \ansmath{\langle (x_1-x_2)^2\rangle_{\psi_{0,1}^{(\mathrm{F})}}=\frac{3\hbar}{m\omega}.}
 \end{enumerate}
 \end{solution}
 \end{question}
 
+\ifShowSolutions\clearpage\fi
 \begin{question}
+周期势中的 $K$ 为实布洛赫波数，$n\in\mathbb{Z}$ 标记晶格点。
 考虑一个 $\delta$ 势下的非相对论粒子，哈密顿量为
 \[
-\hat H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+\alpha\,\delta(x-L),
+\hat H=-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2}+\alpha\,\delta(x-L),
 \]
-其中 $\alpha,L$ 为实数常量。
+其中 $m>0$，实常量 $\alpha$ 的单位为能量乘长度，$L>0$。
 
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
+\begin{enumerate}
   \item 能量为 $E$ 的本征函数 $\psi_E(x)$ 在 $x=L$ 两侧可能有导数跳变，求其导数跳变
   \[
-  \left.\frac{d\psi_E}{dx}\right|_{x=L+0}-\left.\frac{d\psi_E}{dx}\right|_{x=L-0}.
+  \left.\frac{\dd\psi_E}{\dd x}\right|_{x=L+0}-\left.\frac{\dd\psi_E}{\dd x}\right|_{x=L-0}.
   \]
-  \item 考虑(1)中的散射问题，设能量
+  \item 考虑第（a）问的散射问题，设能量
   \[
   E=\frac{\hbar^2 k^2}{2m}
   \]
-  的本征态波函数为
+  （$k>0$）的散射态波函数为
   \[
   \psi(x)=
   \begin{cases}
-  Ae^{ikx}+Be^{-ikx}, & x<L,\\
-  Fe^{ikx}+Ge^{-ikx}, & x>L.
+  A\ee^{\ii kx}+B\ee^{-\ii kx}, & x<L,\\
+  F\ee^{\ii kx}+G\ee^{-\ii kx}, & x>L.
   \end{cases}
   \]
   记
@@ -299,89 +314,83 @@ E_n^{(1)}=\hbar\omega\left(n+\frac12\right),\qquad n=0,1,2,\dots.
   求转移矩阵 $M$。
   \item 考虑由 $\delta$ 势形成的周期晶格，哈密顿量为
   \[
-  \hat H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+\sum_{n=-\infty}^{\infty}\alpha\,\delta(x-nL).
+  \hat H=-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2}+\sum_{n=-\infty}^{\infty}\alpha\,\delta(x-nL).
   \]
-  设 Bloch 波形式的本征态满足
+  设布洛赫波形式的本征态满足
   \[
-  \psi_K(x+L)=\ee^{iKL}\psi_K(x),
+  \psi_K(x+L)=\ee^{\ii KL}\psi_K(x),
   \]
   且在 $0<x<L$ 内
   \[
-  \psi_K(x)=Ae^{ikx}+Be^{-ikx},
+  \psi_K(x)=A\ee^{\ii kx}+B\ee^{-\ii kx},
   \]
   求 $k$ 满足的方程。
-  \item 由(3)中的方程说明存在能隙；并在 $|\alpha|$ 很小时，求这些能隙区间的近似边界，结果保留到 $\alpha$ 的一阶。
+  \item 由第（c）问中的方程说明存在能隙；并在 $|\alpha|$ 很小时，求这些能隙区间的近似边界，结果保留到 $\alpha$ 的一阶。
 \end{enumerate}
 
 \begin{solution}
-\begin{enumerate}[label=(\arabic*),leftmargin=2.5em]
-  \item 将定态薛定谔方程在 $x=L$ 附近的小区间上积分，得到波函数连续而导数跳变满足
-  \ansmath{\left.\frac{d\psi_E}{dx}\right|_{x=L+0}-\left.\frac{d\psi_E}{dx}\right|_{x=L-0}=\frac{2\alpha m}{\hbar^2}\,\psi_E(L).}
-
-  \item 在 $x=L$ 处用连续条件与导数跳变条件。定义
-  \[
-  \beta=\frac{\alpha m}{\hbar^2 k},
-  \]
-  则化简后得到
-  \ansmath{M=
-  \begin{pmatrix}
-  1-\ii\beta & -\ii\beta\,\ee^{-2\ii kL}\\
-  \ii\beta\,\ee^{2\ii kL} & 1+\ii\beta
-  \end{pmatrix}.}
-
-  \item 将(2)中的转移矩阵与 Bloch 条件结合，要求矩阵
-  \[
-  \begin{pmatrix}
-  (1-\ii\beta)\ee^{\ii kL} & -\ii\beta \ee^{-\ii kL}\\
-  \ii\beta \ee^{\ii kL} & (1+\ii\beta)\ee^{-\ii kL}
-  \end{pmatrix}
-  \]
-  具有本征值 $\ee^{\ii KL}$。于是其迹满足
-  \[
-  \ee^{\ii KL}+\ee^{-\ii KL}=2\cos(KL)=2\cos(kL)+2\beta\sin(kL).
-  \]
-  因而
-  \ansmath{\cos(kL)+\frac{\alpha mL}{\hbar^2}\,\frac{\sin(kL)}{kL}=\cos(KL).}
-
-  \item 因为右边满足 $|\cos(KL)|\le 1$，所以只有当
-  \[
-  \left|\cos(kL)+\frac{\alpha mL}{\hbar^2}\,\frac{\sin(kL)}{kL}\right|\le 1
-  \]
-  时，对应的能量才能取到；当上式绝对值大于 $1$ 时，就出现能隙。
-
-  当 $|\alpha|\ll 1$ 时，在 $kL=n\pi$ 附近展开：
-
-  \begin{itemize}[leftmargin=2em]
-    \item 对 $n=0$，可得可达能量的下界为
-    \[
-    E\ge \frac{\alpha}{L}.
-    \]
-    因而最低能隙近似为
-    \[
-    (-\infty,\,\alpha/L).
-    \]
-
-    \item 对 $n\ge 1$，在 $kL=n\pi+\delta$ 附近解得
-    \[
-    \delta=\frac{2\alpha mL}{\hbar^2 n\pi}+O(\alpha^2),
-    \]
-    所以禁带边界为
-    \[
-    \frac{\hbar^2 n^2\pi^2}{2mL^2}
-    \quad\text{和}\quad
-    \frac{\hbar^2 n^2\pi^2}{2mL^2}+\frac{2\alpha}{L}.
-    \]
-  \end{itemize}
-
-  因此一阶近似下的能隙区间为
-  \ansmath{(-\infty,\,\alpha/L)
-  \quad\text{以及}\quad
-  \left(\frac{\hbar^2 n^2\pi^2}{2mL^2},\ \frac{\hbar^2 n^2\pi^2}{2mL^2}+\frac{2\alpha}{L}\right),
-  \qquad n=1,2,\dots.}
-  若 $\alpha<0$，则第二类区间应理解为
-  \[
-  \left(\frac{\hbar^2 n^2\pi^2}{2mL^2}+\frac{2\alpha}{L},\ \frac{\hbar^2 n^2\pi^2}{2mL^2}\right).
-  \]
+\begin{enumerate}
+\item 有限强度 $\delta$ 势不含 $\delta'$ 项，故 $\psi$ 连续。
+在 $[L-\epsilon,L+\epsilon]$ 积分并取 $\epsilon\to0$，
+\[
+-\frac{\hbar^2}{2m}[\psi'(L+)-\psi'(L-)]+\alpha\psi(L)=0,
+\]
+从而
+\[
+\boxed{\psi'(L+)-\psi'(L-)=\frac{2m\alpha}{\hbar^2}\psi(L).}
+\]
+\item 对散射态取 $k>0$，令 $a=A\ee^{\ii kL}$、$b=B\ee^{-\ii kL}$、
+$f=F\ee^{\ii kL}$、$g=G\ee^{-\ii kL}$ 及 $\beta=m\alpha/(\hbar^2k)$。
+两个连接条件成为
+\[
+f+g=a+b,\qquad f-g-a+b=-2\ii\beta(a+b).
+\]
+故 $f=(1-\ii\beta)a-\ii\beta b$、$g=\ii\beta a+(1+\ii\beta)b$，即
+\[
+\boxed{M=\begin{pmatrix}
+1-\ii\beta&-\ii\beta\ee^{-2\ii kL}\\
+\ii\beta\ee^{2\ii kL}&1+\ii\beta
+\end{pmatrix}.}
+\]
+\item 从一个散射点右侧传播到下一个散射点右侧的矩阵为
+\[
+T=\begin{pmatrix}1-\ii\beta&-\ii\beta\\
+\ii\beta&1+\ii\beta\end{pmatrix}
+\begin{pmatrix}\ee^{\ii kL}&0\\0&\ee^{-\ii kL}\end{pmatrix},
+\qquad \det T=1.
+\]
+布洛赫条件要求其本征值为 $\ee^{\pm\ii KL}$，由迹得到
+\[
+\boxed{\cos(KL)=\cos(kL)+\frac{m\alpha L}{\hbar^2}
+\frac{\sin(kL)}{kL}.}
+\]
+$k=0$ 时取 $\sin(kL)/(kL)\to1$。当 $E<0$ 时令 $k=\ii\kappa$，
+右端相应为 $\cosh(\kappa L)+m\alpha\sinh(\kappa L)/(\hbar^2\kappa)$。
+\item 记 $q=m\alpha L/\hbar^2$；允许能带由上问右端的绝对值不超过 $1$ 确定。
+写右端为 $f(z)=\cos z+q\sin z/z$，$z=kL$。对任意 $q\ne0$ 和 $n\ge1$，
+\[
+f(n\pi)=(-1)^n,\qquad f'(n\pi)=\frac{q(-1)^n}{n\pi}\ne0.
+\]
+因此 $n\pi$ 的一侧必有 $|f|>1$，对应禁带；$q=0$ 则处处满足 $|\cos z|\le1$。
+以下取弱势条件 $|q|\ll1$。对 $n\ge1$，令 $kL=n\pi+\delta$，则
+\[
+\cos(kL)+q\frac{\sin(kL)}{kL}
+=(-1)^n\left[1-\frac{\delta^2}{2}+\frac{q\delta}{n\pi}
++O(\delta^3,q\delta^2)\right].
+\]
+相邻边界为 $\delta=0$ 和 $\delta=2q/(n\pi)+O(q^2)$。
+令 $E_n^0=\hbar^2n^2\pi^2/(2mL^2)$，一阶近似的第 $n$ 个禁带为
+\[
+\boxed{\left(E_n^0+\min(0,2\alpha/L),\;
+E_n^0+\max(0,2\alpha/L)\right),\qquad n\ge1.}
+\]
+端点误差为 $O(\hbar^2q^2/(mL^2))$。最低带底由
+$1+q-(kL)^2/2+O(q^2)=1$ 得
+\[
+\boxed{E_{\min}=\alpha/L+O(\hbar^2q^2/(mL^2)).}
+\]
+低于 $E_{\min}$ 没有谱；$\alpha<0$ 时带底属于 $k=\ii\kappa$ 分支。
+$\alpha=0$ 时所有有限禁带闭合。
 \end{enumerate}
 \end{solution}
 \end{question}

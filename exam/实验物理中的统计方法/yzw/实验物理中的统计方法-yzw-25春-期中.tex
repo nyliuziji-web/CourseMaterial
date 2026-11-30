@@ -1,110 +1,207 @@
-﻿\heading{实验物理中的统计方法-yzw-25春-期中}
+\heading{实验物理中的统计方法-yzw-25春-期中}
 
 \begin{question}
-已知 $\operatorname{E}[XY]=\operatorname{E}[X]\operatorname{E}[Y]$，下列一定成立的是：
-\begin{enumerate}[label=\alph*.,leftmargin=2.2em,itemsep=0.2em]
-\item $D[XY]=D[X]D[Y]$
-\item $D[X+Y]=D[X]+D[Y]$
-\item $X,Y$ 独立
-\item $X,Y$ 相关
-\end{enumerate}
+设 $X,Y$ 的四阶矩有限。已知 $\E[XY]=\E[X]\E[Y]$，下列一定成立的是：
+\begin{choiceoptions}[2]
+\optionitem{$\Var(XY)=\Var(X)\Var(Y)$}
+\optionitem{$\Var(X+Y)=\Var(X)+\Var(Y)$}
+\optionitem{$X,Y$ 独立}
+\optionitem{$X,Y$ 相关}
+\end{choiceoptions}
 \begin{solution}
-$\operatorname{E}[XY]=\operatorname{E}[X]\operatorname{E}[Y]$ 等价于 $\operatorname{Cov}(X,Y)=0$。因此一定成立的是
+由协方差定义，题设等价于
 \[
-\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y).
+\Cov(X,Y)=\E[XY]-\E[X]\E[Y]=0.
 \]
-故选 \textbf{B}。
-\end{solution}
-\end{question}
-
-\begin{question}
-从集合 $\{1,2,3,4,5\}$ 中随机选择一个数 $X$，再从 $\{1,\cdots,X\}$ 中随机选择一个数 $Y$，求 $P(Y=2)$。
-\begin{solution}
-\ansmath{P(Y=2)=\frac15\left(\frac12+\frac13+\frac14+\frac15\right)=\frac{77}
-{300}}
-\end{solution}
-\end{question}
-
-\begin{question}
-从 $\{1,\cdots,N\}$ 中随机生成 $n$ 个数（可重复），求最大值恰为 $k$ 的概率。
-\begin{solution}
+展开平方并取期望，
 \[
-P(M\le k)=\left(\frac{k}{N}\right)^n,
+\Var(X+Y)
+=\Var(X)+\Var(Y)
++2\Cov(X,Y),
+\]
+故选 B。零协方差表示不相关，一般不能推出独立，也不保证选项 A 的乘积方差关系。
+\end{solution}
+\end{question}
+
+\begin{question}
+先从 $\{1,2,3,4,5\}$ 中等概率抽取 $X$，再从 $\{1,\ldots,X\}$ 中条件等概率抽取 $Y$。求 $P(Y=2)$。
+\begin{solution}
+由抽样规则，
+\[
+P(Y=2\mid X=x)=\begin{cases}0,&x=1,\\[2pt]1/x,&x=2,3,4,5.\end{cases}
+\]
+因此
+\[
+\begin{aligned}
+P(Y=2)
+&=\sum_{x=1}^{5}P(Y=2\mid X=x)P(X=x)\\
+&=\frac{1}{5}\left(\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}\right)
+=\boxed{\frac{77}{300}}.
+\end{aligned}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $N,n$ 为正整数，从 $\{1,\ldots,N\}$ 中独立、等概率地抽取 $n$ 次（允许重复），记最大值为 $M$。求 $M=k$ 的概率，并给出 $k$ 的取值范围。
+\begin{solution}
+当 $1\le k\le N$ 时，事件 $M\le k$ 等价于每次抽取都落在 $\{1,\ldots,k\}$ 中，故
+\[
+P(M\le k)=\left(\frac{k}{N}\right)^n.
+\]
+于是
+\[
+\boxed{P(M=k)=\left(\frac{k}{N}\right)^n-
+\left(\frac{k-1}{N}\right)^n,\quad k=1,\ldots,N.}
+\]
+若 $k$ 不属于 $\{1,\ldots,N\}$，该概率为零。
+\end{solution}
+\end{question}
+
+\begin{question}
+若圆的直径 $d$ 在区间 $[a,b]$（$0\le a<b$） 上服从均匀分布，求面积 $S=\pi d^2/4$ 的概率密度函数。
+\begin{solution}
+变换 $s=\pi d^2/4$ 在 $d\ge0$ 上严格递增。反变换及其导数为
+\[
+d=2\sqrt{\frac{s}{\pi}},\qquad
+\frac{\dd d}{\dd s}=\frac{1}{\sqrt{\pi s}}.
+\]
+由一维变量变换公式，
+\[
+\boxed{f_S(s)=\begin{cases}
+\displaystyle\frac{1}{(b-a)\sqrt{\pi s}},
+&\displaystyle\frac{\pi a^2}{4}<s<\frac{\pi b^2}{4},\\[6pt]
+0,&\text{其他}.
+\end{cases}}
+\]
+当 $a=0$ 时，$s^{-1/2}$ 的端点奇性可积。
+\end{solution}
+\end{question}
+
+\begin{question}
+两个元件的寿命非负、相互独立，均服从累积分布函数 $F(t)$，失效后不修复。只有两个元件同时正常时电路才正常，求电路寿命的累积分布函数。
+\begin{solution}
+设两元件寿命为 $T_1,T_2$，则系统寿命为 $T_{\mathrm{sys}}=\min(T_1,T_2)$。对 $t\ge0$，由独立性
+\[
+\begin{aligned}
+F_{\mathrm{sys}}(t)
+&=P(T_{\mathrm{sys}}\le t)
+=1-P(T_1>t,T_2>t)\\
+&=1-P(T_1>t)P(T_2>t)
+=1-[1-F(t)]^2.
+\end{aligned}
+\]
+$t<0$ 时 $F_{\mathrm{sys}}(t)=0$。
+\end{solution}
+\end{question}
+
+\begin{question}
+$X\sim \N(0,2^2)$，$Y\sim \N(0,2^2)$，且 $\Var(X-Y)=0$，求 $(X,Y)$ 的协方差矩阵。
+\begin{solution}
+由方差展开式，
+\[
+0=\Var(X-Y)
+=\Var(X)+\Var(Y)-2\Cov(X,Y)
+=8-2\Cov(X,Y),
+\]
+故 $\Cov(X,Y)=4$。因此协方差矩阵为
+\[
+\boxed{\Sigma=\begin{pmatrix}4&4\\4&4\end{pmatrix}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $X,Y$ 相互独立且均服从 $\N(0,1)$，令 $Z=X-Y$，求 $\E[Z]$、$\E[|Z|]$ 和 $\Var(|Z|)$。
+\begin{solution}
+独立正态变量之差仍为正态变量，且
+\[
+Z=X-Y\sim \N(0,2),\qquad \E[Z]=0,
+\quad \E[Z^2]=2.
+\]
+由密度的对称性，
+\[
+\begin{aligned}
+\E[|Z|]
+&=2\int_0^\infty z\frac{1}{\sqrt{4\pi}}\ee^{-z^2/4}\dd z\\
+&=\frac{1}{\sqrt\pi}\int_0^\infty z\ee^{-z^2/4}\dd z
+=\frac{2}{\sqrt\pi},
+\end{aligned}
+\]
+其中最后一步令 $u=z^2/4$。又因 $|Z|^2=Z^2$，
+\[
+\boxed{\Var(|Z|)=\E[Z^2]-\E[|Z|]^2
+=2-\frac{4}{\pi}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+将编号为 $1,\ldots,n$ 的 $n\ge1$ 件礼物等概率随机排列到同号的 $n$ 个盒中，每盒一件。令 $K$ 为礼物与盒子编号相同的个数，求 $\Var(K)$。
+\begin{solution}
+令 $I_i$ 表示第 $i$ 个礼物恰好进入第 $i$ 个盒子的指示变量，则 $K=\sum_{i=1}^n I_i$。每个礼物等概率进入各盒，因而
+\[
+\E[I_i]=\frac{1}{n}.
+\]
+当 $i\ne j$ 时，两个指定礼物同时进入各自指定盒子的概率为
+\[
+\E[I_iI_j]=\frac{(n-2)!}{n!}=\frac{1}{n(n-1)}.
+\]
+因此对 $n\ge2$，
+\[
+\E[K]=\sum_i\E[I_i]=1,
+\]
+并且
+\[
+\begin{aligned}
+\E[K(K-1)]
+&=\sum_{i\ne j}\E[I_iI_j]\\
+&=n(n-1)\frac{1}{n(n-1)}=1.
+\end{aligned}
+\]
+由 $K^2=K(K-1)+K$，得 $\E[K^2]=2$，从而
+\[
+\boxed{\Var(K)=2-1^2=1,\qquad n\ge2.}
+\]
+若 $n=1$，唯一礼物必在唯一盒子中，$K=1$ 恒成立，故方差为零。
+\end{solution}
+\end{question}
+
+\begin{question}
+给定三个独立衰变的粒子，其半衰期为 $T_{1/2}=3.15576\times10^8\,\mathrm{s}$。求经过时间 $t=6.31152\times10^8\,\mathrm{s}$ 后恰有 2 个粒子衰变的概率。
+\begin{solution}
+经过 $t=2T_{1/2}$ 后，单个粒子仍未衰变的概率为
+\[
+2^{-t/T_{1/2}}=2^{-2}=\frac{1}{4},
+\]
+故衰变数 $K\sim\Bin(3,3/4)$，于是
+\[
+\boxed{P(K=2)=\binom32\left(\frac{3}{4}\right)^2\left(\frac{1}{4}\right)
+=\frac{27}{64}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $X$ 为实随机变量，$x_1,x_2$ 为实阈值，$\alpha,\beta\in[0,1]$。已知 $P(X>x_1)=1-\alpha$，$P(X<x_2)=1-\beta$，且 $x_1<x_2$，求 $P(x_1<X<x_2)$。
+\begin{solution}
+由题设
+\[
+P(X\le x_1)=1-P(X>x_1)=\alpha,
 \qquad
-P(M=k)=\left(\frac{k}{N}\right)^n-\left(\frac{k-1}{N}\right)^n.
+P(X\ge x_2)=1-P(X<x_2)=\beta.
 \]
-\end{solution}
-\end{question}
-
-\begin{question}
-若圆的直径 $d$ 在区间 $[a,b]$ 上服从均匀分布，求面积 $S=\dfrac{\pi d^2}{4}$ 的概率密度函数。
-\begin{solution}
-由 $d=2\sqrt{S/\pi}$，
+由于 $x_1<x_2$，事件 $\{X\le x_1\}$ 与 $\{X\ge x_2\}$ 不相交，且二者的补集正是 $\{x_1<X<x_2\}$。因此
 \[
-f_S(s)=\frac{1}{(b-a)\sqrt{\pi s}},
-\qquad \frac{\pi a^2}{4}<s<\frac{\pi b^2}{4}.
+\boxed{P(x_1<X<x_2)=1-\alpha-\beta.}
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-某元件的正常工作时间的累积分布函数为 $F(T)$，两个元件相互独立，只有同时正常工作电路才正常，求电路正常工作的累积分布函数。
+蒲丰投针问题：设针长为 $l$，平行线间距为 $a$，且 $0<l<a$。针中心到最近直线的距离与针的方向相互独立，并分别在 $[0,a/2]$ 和半周角内均匀分布，求针与线相交的概率。
 \begin{solution}
-\[
-F_{\text{sys}}(t)=1-[1-F(t)]^2.
-\]
-\end{solution}
-\end{question}
-
-\begin{question}
-$X\sim N(0,2^2)$，$Y\sim N(0,2^2)$，且 $V[X-Y]=0$，求 $(X,Y)$ 的协方差矩阵。
-\begin{solution}
-同上题型，$\operatorname{Cov}(X,Y)=4$，故
-\ansmath{\Sigma=\begin{pmatrix}4&4\\4&4\end{pmatrix}}
-\end{solution}
-\end{question}
-
-\begin{question}
-$X\sim N(0,1)$，$Y\sim N(0,1)$，令 $Z=X-Y$，求 $\operatorname{E}[Z]$、$\operatorname{E}[|Z|]$ 和 $V[|Z|]$。
-\begin{solution}
-$Z\sim N(0,2)$，故
-\[
-\operatorname{E}[Z]=0,
-\qquad \operatorname{E}[|Z|]=\frac{2}{\sqrt\pi},
-\qquad \operatorname{Var}(|Z|)=2-\frac{4}{\pi}.
-\]
-\end{solution}
-\end{question}
-
-\begin{question}
-将 $n$ 个编号为 $1\sim n$ 的礼物随机放入编号为 $1\sim n$ 的 $n$ 个盒子中，求配对数（即礼物编号等于盒子编号的个数）$k$ 的方差。
-\begin{solution}
-配对数即随机排列的不动点个数，故
-\ansmath{\operatorname{Var}(k)=1}
-\end{solution}
-\end{question}
-
-\begin{question}
-给定三个半衰期为 10 年的粒子，求 20 年后恰有 2 个粒子衰变的概率。
-\begin{solution}
-单个粒子 $20$ 年内衰变概率为 $3/4$，故
-\ansmath{P=\binom32\left(\frac34\right)^2\left(\frac14\right)=\frac{27}
-{64}}
-\end{solution}
-\end{question}
-
-\begin{question}
-已知 $P(X>x_1)=1-\alpha$，$P(X<x_2)=1-\beta$，且 $x_1<x_2$，求 $P(x_1<X<x_2)$。
-\begin{solution}
-\ansmath{P(x_1<X<x_2)=1-P(X\le x_1)-P(X\ge x_2)=1-\alpha-\beta}
-
-\end{solution}
-\end{question}
-
-\begin{question}
-蒲丰投针问题：设针长为 $l$，平行线间距为 $a$，且 $l<a$，求针与线相交的概率。（10）
-\begin{solution}
-设针与平行线夹角为 $\theta\in[0,\pi/2]$，针中心到最近直线距离为 $x\in[0,a/2]$。相交条件为
+设针与平行线夹角为 $\theta\in[0,\pi/2]$，针中心到最近直线距离为 $x\in[0,a/2]$。均匀投针模型中二者相互独立，分别在上述区间均匀分布。相交条件为
 \[
 x\le \frac{l}{2}\sin\theta.
 \]
@@ -117,91 +214,138 @@ P=\frac{2}{a\pi}\int_0^{\pi/2} l\sin\theta\,\dd{\theta}
 \end{question}
 
 \begin{question}
-证明公式 $\operatorname{E}[X]=\operatorname{E}[\operatorname{E}[X\mid Y]]$，并应用该公式计算经过两个独立的串联子电倍增管电子数（服从泊松分布，均值分别为 $\nu_1,\nu_2$）的期望和方差。具体而言，将一个电子打入一个电极中，产生的电子数 $N$ 服从均值为 $\nu_1$ 的泊松分布，这些电子全部入射第二个电极，产生的电子数 $X_i$ 服从均值为 $\nu_2$ 的泊松独立同分布，求统计量 $Y=\sum_{i=1}^{N}X_i$ 的期望和方差。（20）
+\begin{enumerate}
+\item 对可积随机变量 $X$，证明全期望公式 $\E[X]=\E[\E[X\mid Y]]$。
+\item 第一级倍增电极输出 $N\sim\Pois(\nu_1)$ 个电子；每个电子在第二级独立产生 $X_i\sim\Pois(\nu_2)$ 个电子，序列 $\{X_i\}$ 与 $N$ 独立，$\nu_1,\nu_2\ge0$。求总输出 $S=\sum_{i=1}^N X_i$ 的期望和方差；$N=0$ 时取 $S=0$。
+\end{enumerate}
 \begin{solution}
-全期望公式为
+\begin{enumerate}
+\item 设 $Y$ 为同一概率空间的随机变量。对任意能由 $Y$ 的取值判断的事件 $A$，条件期望的定义给出
 \[
-\operatorname{E}[X]=\operatorname{E}\bigl(\operatorname{E}[X\mid Y]\bigr).
+\E\!\left[\mathbf{1}_A\E[X\mid Y]\right]
+=\E[\mathbf{1}_A X].
 \]
-在本题中，给定 $N$ 后，
+取 $A$ 为整个样本空间，即得
 \[
-Y\mid N\sim \mathrm{Poisson}(N\nu_2),
-\qquad \operatorname{E}[Y\mid N]=N\nu_2,
-\qquad \operatorname{Var}(Y\mid N)=N\nu_2.
+\boxed{\E[X]=\E\!\left[\E[X\mid Y]\right].}
+\]
+\item 给定 $N=n$ 时，独立泊松变量之和仍为泊松变量，故
+\[
+ S\mid N=n\sim\Pois(n\nu_2),\qquad
+ \E[S\mid N]=N\nu_2,\qquad
+ \Var(S\mid N)=N\nu_2.
+\]
+由全期望公式，
+\[
+ \E[S]=\nu_2\E[N]=\nu_1\nu_2.
+\]
+将 $S-\E[S]$ 分为 $S-\E[S\mid N]$ 与 $\E[S\mid N]-\E[S]$，
+前一项在给定 $N$ 时均值为零，因此两项的混合二阶矩为零。展开平方得到全方差公式，
+\begin{align*}
+ \Var(S)
+ &=\E[\Var(S\mid N)]
+   +\Var(\E[S\mid N])\\
+ &=\nu_2\nu_1+\nu_2^2\nu_1
+ =\nu_1\nu_2(1+\nu_2).
+\end{align*}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $X\sim U(0,1)$，定义 $Y=\tan\bigl(\pi(X-1/2)\bigr)$，求 $Y$ 的分布。
+\begin{solution}
+变换在 \((0,1)\) 上单调，反函数为 \(x=\tfrac{1}{2}+\arctan y/\pi\)。故 \(f_Y(y)=|\dd x/\dd y|=1/[\pi(1+y^2)]\)，\(y\in\mathbb{R}\)，即标准柯西分布。
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $X_1,\ldots,X_n$ 独立服从 $U(0,\theta)$，其中 $\theta>0$、整数 $n\ge1$。求最大值 $Y=\max_iX_i$ 的概率密度、期望和方差。
+\begin{solution}
+对 $0<y<\theta$，由独立性
+\[
+F_Y(y)=P(X_1\le y,\ldots,X_n\le y)
+=\prod_{i=1}^nP(X_i\le y)=\left(\frac{y}{\theta}\right)^n.
 \]
 因此
 \[
-\operatorname{E}[Y]=\operatorname{E}[\operatorname{E}(Y\mid N)]=\nu_2\operatorname{E}[N]=\nu_1\nu_2.
+f_Y(y)=\begin{cases}
+\displaystyle\frac{ny^{n-1}}{\theta^n},&0<y<\theta,\\
+0,&\text{其他}.
+\end{cases}
 \]
-再由全方差公式
+对 $r=1,2$，积分得
 \[
-\operatorname{Var}(Y)=\operatorname{E}[\operatorname{Var}(Y\mid N)]+\operatorname{Var}(\operatorname{E}[Y\mid N])
-=\nu_2\operatorname{E}[N]+\nu_2^2\operatorname{Var}(N)
-=\nu_1\nu_2+\nu_1\nu_2^2.
+\E[Y^r]
+=\frac{n}{\theta^n}\int_0^\theta y^{n+r-1}\dd y
+=\frac{n}{n+r}\theta^r.
 \]
-
-\end{solution}
-\end{question}
-
-\begin{question}
-设 $X\sim U(0,1)$，定义 $Y=\tan\bigl(\pi(X-\frac12)\bigr)$，求 $Y$ 的分布。（10）
-\begin{solution}
-令 $U=\pi(X-1/2)$，则 $U\sim U(-\pi/2,\pi/2)$，而 $Y=\tan U$。故 $Y$ 服从标准 Cauchy 分布：
+取 $r=1,2$，
 \[
-f_Y(y)=\frac{1}{\pi(1+y^2)},\qquad y\in\mathbb R.
-\]
-\end{solution}
-\end{question}
-
-\begin{question}
-设 $X_i\sim U(0,\theta)$，$i=1,\cdots,n$ 独立同分布，令 $Y=\max(X_i)$，求 $Y$ 的概率密度函数、期望和方差。（10）
-\begin{solution}
-\[
-F_Y(y)=\left(\frac{y}{\theta}\right)^n,\qquad 0<y<\theta,
+\E[Y]=\frac{n}{n+1}\theta,
+\qquad
+\E[Y^2]=\frac{n}{n+2}\theta^2.
 \]
 故
 \[
-f_Y(y)=\frac{n y^{n-1}}{\theta^n},\qquad 0<y<\theta.
-\]
-并且
-\[
-\operatorname{E}[Y]=\frac{n}{n+1}\theta,
-\qquad
-\operatorname{Var}(Y)=\frac{n\theta^2}{(n+1)^2(n+2)}.
+\boxed{\Var(Y)=\E[Y^2]-\E[Y]^2
+=\frac{n\theta^2}{(n+1)^2(n+2)}.}
 \]
 \end{solution}
 \end{question}
 
 \begin{question}
-某粒子束流中含 $10^{-4}$ 的电子，其余为光子。粒子经过双层探测器，在 0、1 或 2 层中被探测的条件概率如下：
-\[
-P(0\mid e)=0.001,\qquad P(1\mid e)=0.01,\qquad P(2\mid e)=0.989,
-\]
-\[
-P(0\mid \gamma)=0.99899,\qquad P(1\mid \gamma)=0.001,\qquad P(2\mid \gamma)=10^{-5}.
-\]
-\begin{enumerate}[label=(\alph*),leftmargin=2.8em,itemsep=0.2em]
-\item 若只有一层探测器发出信号，粒子为光子的概率是多少？（10）
-\item 若两层探测器都发出信号，粒子为电子的概率是多少？（10）
+束流中电子 $e$ 的比例为 $10^{-4}$，其余为光子 $\gamma$。双层探测器报告的信号层数为 $J\in\{0,1,2\}$。按 $J=0,1,2$ 排列，给定电子和光子的条件概率分别为 $(0.001,0.01,0.989)$、$(0.99899,0.001,10^{-5})$。
+\begin{enumerate}
+\item 若只有一层探测器发出信号，粒子为光子的概率是多少？
+\item 若两层探测器都发出信号，粒子为电子的概率是多少？
 \end{enumerate}
 \begin{solution}
-\ansmath{P(\gamma\mid 1)\approx 0.9990009,
-\qquad P(e\mid 2)\approx 0.908181}
-
+由贝叶斯公式，
+\begin{enumerate}
+\item
+\[
+\begin{aligned}
+P(\gamma\mid1)
+&=\frac{P(1\mid\gamma)P(\gamma)}{P(1\mid\gamma)P(\gamma)+P(1\mid e)P(e)}\\
+&=\frac{0.001(1-10^{-4})}{0.001(1-10^{-4})+0.01\times10^{-4}}\\
+&\approx\boxed{0.9990009}.
+\end{aligned}
+\]
+\item
+\[
+\begin{aligned}
+P(e\mid2)
+&=\frac{P(2\mid e)P(e)}{P(2\mid e)P(e)+P(2\mid\gamma)P(\gamma)}\\
+&=\frac{0.989\times10^{-4}}{0.989\times10^{-4}+10^{-5}(1-10^{-4})}\\
+&\approx\boxed{0.908181}.
+\end{aligned}
+\]
+\end{enumerate}
 \end{solution}
 \end{question}
 
 \begin{question}
-设 $X\sim \mathrm{Poisson}(\nu_1)$，$Y\sim \mathrm{Poisson}(\nu_2)$，求 $Z=X+Y$ 的分布。（10）
+独立变量 $X\sim\Pois(\nu_1)$、$Y\sim\Pois(\nu_2)$，其中 $\nu_1,\nu_2\ge0$。求 $Z=X+Y$ 的分布。
 \begin{solution}
-卷积可得
+对 $k=0,1,2,\ldots$，由独立性及卷积公式
 \[
-P(Z=k)=\sum_{j=0}^{k}\ee^{-\nu_1}\frac{\nu_1^j}{j!}
-\,\ee^{-\nu_2}\frac{\nu_2^{k-j}}{(k-j)!}
-=\ee^{-(\nu_1+\nu_2)}\frac{(\nu_1+\nu_2)^k}{k!}.
+\begin{aligned}
+P(Z=k)
+&=\sum_{j=0}^kP(X=j)P(Y=k-j)\\
+&=\ee^{-(\nu_1+\nu_2)}
+\sum_{j=0}^k\frac{\nu_1^j\nu_2^{k-j}}{j!(k-j)!}\\
+&=\ee^{-(\nu_1+\nu_2)}\frac{1}{k!}
+\sum_{j=0}^k\binom kj\nu_1^j\nu_2^{k-j}\\
+&=\ee^{-(\nu_1+\nu_2)}
+\frac{(\nu_1+\nu_2)^k}{k!},
+\end{aligned}
 \]
-故
-\ansmath{Z\sim \mathrm{Poisson}(\nu_1+\nu_2)}
+其中最后一步使用二项式定理。因此
+\[
+\boxed{Z\sim\Pois(\nu_1+\nu_2).}
+\]
+当 $\nu_1=\nu_2=0$ 时，$Z=0$ 几乎必然成立。
 \end{solution}
 \end{question}
 

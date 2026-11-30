@@ -1,0 +1,229 @@
+\heading{固体物理学-cjh\&lxj-模拟题2-期中}
+
+\begin{question}
+无限长一维链中每个格点质量为 $M>0$，晶格常数为 $a$。
+相邻位移差产生谐弹性能 $K(u_{n+1}-u_n)^2/2$，
+每个原子还受到 $-K_0u_n$ 的恢复力和 $-\eta\dot u_n$ 的阻尼力，
+其中 $K,K_0,\eta>0$。讨论总机械能时，限于能量有限且无边界能流的扰动。
+\begin{enumerate}
+\item 求 Bloch 形式 $u_n\propto \ee^{\ii(kna-\omega t)}$ 对应的全部复频率。
+\item 判断什么条件下给定波矢的模具有振荡实部，以及长波是否必然是无隙声学模。
+\item 从总机械能求导证明阻尼造成的能量耗散，并验证无阻尼、无钉扎极限。
+
+\item 对使特征方程具有重根的临界阻尼波矢，求满足 $u_k(0)=U$、$\dot u_k(0)=V$ 的完整时间解，其中 $u_k$ 为该 Bloch 模的位移振幅，$U,V$ 为给定初值。解释为何只取单一指数会漏掉一类解。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 运动方程为
+\[
+M\ddot u_n+\eta\dot u_n+K_0u_n-K(u_{n+1}+u_{n-1}-2u_n)=0.
+\]
+代入 Bloch 形式，令
+$\Omega_k^2=[K_0+4K\sin^2(ka/2)]/M$、$\gamma=\eta/(2M)$，则
+\[
+\omega^2+2\ii\gamma\omega-\Omega_k^2=0,
+\qquad
+\boxed{\omega_\pm(k)=-\ii\gamma\pm\sqrt{\Omega_k^2-\gamma^2}.}
+\]
+
+\item 有非零振荡实部的条件为
+\[
+\boxed{4M[K_0+4K\sin^2(ka/2)]>\eta^2.}
+\]
+此时两根的虚部均为 $-\gamma$；过阻尼时
+\[
+\omega_\pm=-\ii\left(\gamma\mp\sqrt{\gamma^2-\Omega_k^2}\right),
+\]
+虚部一般不同，但因 $\Omega_k^2>0$ 均为负。
+
+$K_0>0$ 时 $\Omega_0=\sqrt{K_0/M}$，没有整体平移零模，故长波不必是无隙声学模。
+\item 对有限周期链（或无穷链中总能量有限、边界能流消失的扰动），
+\[
+E=\sum_n\left[\frac{M}{2}\dot u_n^2+\frac{K_0}{2}u_n^2
++\frac{K}{2}(u_{n+1}-u_n)^2\right].
+\]
+对弹簧项平移求和指标，得
+\[
+\frac{\dd E}{\dd t}
+=\sum_n\dot u_n[M\ddot u_n+K_0u_n
+-K(u_{n+1}+u_{n-1}-2u_n)]
+=\boxed{-\eta\sum_n\dot u_n^2\le0.}
+\]
+$\eta=0$ 时能量守恒；再取 $K_0=0$，
+\[
+\omega_\pm=\pm2\sqrt{K/M}|\sin(ka/2)|
+\simeq\pm a\sqrt{K/M}|k|,
+\]
+恢复无隙声学色散及声速 $a\sqrt{K/M}$。
+
+\item 模式方程为
+$\ddot u_k+2\gamma\dot u_k+\Omega_k^2u_k=0$。
+临界阻尼要求 $\Omega_k=\gamma$。取 $u_k=\ee^{-\gamma t}w(t)$ 代入，得到 $\ddot w=0$，于是
+\[
+u_k(t)=[U+(V+\gamma U)t]\ee^{-\gamma t}.
+\]
+两个初值由 $1,t$ 两个独立因子承担。重根时两个指数解合并，必须保留 $t\ee^{-\gamma t}$ 才能满足任意初始速度。若 $\gamma^2$ 不在 $[K_0/M,(K_0+4K)/M]$ 内，则本链无临界阻尼波矢。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+某三维晶体的一条低能激发支在 $\mathbf{k}=0$ 附近具有各向同性色散
+$\hbar\omega(k)=A k^2$（$A>0$，量纲为能量乘长度平方）。
+该支为粒子数不守恒、化学势为零的玻色激发，$A$ 与温度无关。忽略与其他支的耦合，并假设低温时热激发波矢远小于布里渊区尺寸。
+\begin{enumerate}
+\item 求每单位体积的态密度 $g(E)$。
+\item 求热激发能量密度 $u(T)$。
+\item 求定容热容密度。
+
+\item 求热激发的总数密度 $n_{\mathrm{ex}}(T)$，并解释它是否有可调的化学势。比较每个激发的平均能量与 $\kB T$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $E=Ak^2$，每单位体积球壳态数为
+\[
+\frac{\dd\mathcal{N}}{V}=\frac{k^2\dd k}{2\pi^2},\qquad
+\frac{\dd k}{\dd E}=\frac{1}{2\sqrt{AE}},
+\]
+因此
+\[\boxed{g(E)=\frac{\sqrt E}{4\pi^2A^{3/2}},\qquad E>0.}\]
+\item 展开 Bose 因子并逐项积分，
+\[
+\int_0^\infty\frac{x^{s-1}\dd x}{\ee^x-1}
+=\sum_{r\ge1}\int_0^\infty x^{s-1}\ee^{-rx}\dd x
+=\Gamma(s)\zeta(s),\qquad s>1.
+\]
+令 $x=E/(\kB T)$，低温能量密度为
+\begin{align*}
+u(T)&\simeq\frac{1}{4\pi^2A^{3/2}}
+\int_0^\infty\frac{E^{3/2}}{\ee^{E/(\kB T)}-1}\dd E\\
+&=\boxed{\frac{\Gamma(5/2)\zeta(5/2)}{4\pi^2A^{3/2}}(\kB T)^{5/2}}.
+\end{align*}
+
+\item 对温度求导，得
+\[
+\boxed{c_V=\frac{\partial u}{\partial T}
+=\frac{5\Gamma(5/2)\zeta(5/2)}{8\pi^2A^{3/2}}
+\kB^{5/2}T^{3/2}.}
+\]
+
+\item 代入态密度，
+\[
+n_{\mathrm{ex}}=\int_0^\infty\frac{g(E)\dd E}{\ee^{E/(\kB T)}-1}
+=\frac{\zeta(3/2)}{8\pi^{3/2}}\left(\frac{\kB T}{A}\right)^{3/2}.
+\]
+该激发数可与背景交换而不守恒，平衡化学势固定为零，不能另行施加一个粒子数约束。
+用 $\Gamma(5/2)=3\sqrt\pi/4$ 与前述能量密度相除，得到
+\[
+\frac{u}{n_{\mathrm{ex}}}=\frac{3\zeta(5/2)}{2\zeta(3/2)}\kB T.
+\]
+因此 $u/n_{\mathrm{ex}}\approx0.770\kB T<\kB T$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+晶体有 $N$ 个相同的 Einstein 振动模式，其频率随体积变化为
+$\omega(V)=\omega_0(V/V_0)^{-\gamma}$，$\gamma>0$。
+假设静态晶格及振动零点能已合并为 $T=0$ 的平衡体积 $V_0$，
+在外压 $P_0$ 下平衡体积附近，零温势 $F_0(V)+P_0V$ 相对极小值的增量为 $B(V-V_0)^2/(2V_0)$，其中 $B>0$ 为体积模量。保持外压 $P_0$，并忽略振动热压的体积导数对弹性模量的修正，求小热膨胀范围内的结果。
+\begin{enumerate}
+\item 求温度导致的首阶体积变化。
+\item 求体膨胀系数 $\alpha_V=(1/V)(\partial V/\partial T)_P$，忽略 $B,\gamma$ 的温度依赖。
+
+\item 写出 $\kB T\ll\hbar\omega_0$ 与 $\kB T\gg\hbar\omega_0$ 时体膨胀系数的首项，并给出高温近似与小膨胀近似能同时成立的参数范围。
+\item 对同一固定粒子数样品，由热力学微分证明 $C_P-C_V=TV\alpha_V^2B_T$，其中 $B_T=-V(\partial P/\partial V)_T$。在本题精度下用 $B_T\simeq B$、$V\simeq V_0$ 求差值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 零点项已计入零温弹性能，余下的热自由能为
+\[
+F_{\mathrm{th}}=N\kB T\ln(1-\ee^{-x}),\qquad
+x=\frac{\hbar\omega(V)}{\kB T}.
+\]
+由 $\partial\omega/\partial V=-\gamma\omega/V$，
+\[
+P_{\mathrm{th}}=-\frac{\partial F_{\mathrm{th}}}{\partial\omega}
+\frac{\partial\omega}{\partial V}
+=\frac{N\hbar}{\ee^x-1}\frac{\gamma\omega}{V}
+=\frac{\gamma U_{\mathrm{th}}}{V}.
+\]
+平衡要求 $B\Delta V/V_0=P_{\mathrm{th}}$。将右端按首阶取在 $V_0$，得到
+\[
+\boxed{\Delta V\simeq\frac{\gamma}{B}
+\frac{N\hbar\omega_0}{\ee^{\hbar\omega_0/(\kB T)}-1}.}
+\]
+此处忽略热压引起的弹性模量修正，要求
+$|\Delta V|\ll V_0$ 且 $V_0|\partial_VP_{\mathrm{th}}|\ll B$。
+\item 在相同首阶近似下，频率取 $\omega_0$，
+\[
+\boxed{\alpha_V\simeq\frac{\gamma C_{V,\mathrm{th}}}{BV_0},\qquad
+C_{V,\mathrm{th}}=N\kB \frac{x_0^2\ee^{x_0}}{(\ee^{x_0}-1)^2},\quad
+x_0=\frac{\hbar\omega_0}{\kB T}.}
+\]
+
+
+\item 由上一问的热容表达式，
+\[
+\alpha_V\sim\frac{\gamma N\kB}{BV_0}
+\begin{cases}x_0^2\ee^{-x_0},&x_0\gg1,\\1,&x_0\ll1.\end{cases}
+\]
+高温热能 $U_{\mathrm{th}}\simeq N\kB T$，相对膨胀为 $\gamma U_{\mathrm{th}}/(BV_0)$，所以共同适用范围为
+$\hbar\omega_0\ll \kB T\ll BV_0/(\gamma N)$。
+\item Maxwell 关系由 $\dd F=-S\dd T-P\dd V$ 得 $(\partial S/\partial V)_T=(\partial P/\partial T)_V$。
+沿等压路径
+\[
+C_P-C_V=T(\partial S/\partial V)_T(\partial V/\partial T)_P.
+\]
+又 $0=\dd P=(\partial P/\partial T)_V\dd T-(B_T/V)\dd V$，故 $(\partial P/\partial T)_V=B_T\alpha_V$。
+于是 $C_P-C_V=TVB_T\alpha_V^2\simeq\gamma^2TC_V^2/(BV_0)\ge0$。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{11\baselineskip}
+\begin{question}
+长度为 $L$ 的一维电子体系，其某条非简并能带在单个极小值 $k=0$ 附近满足
+$\varepsilon(k)=\varepsilon_0+A k^4$，$A>0$。\(A\) 的量纲为能量乘长度四次方，周期边界条件下相邻波矢间隔为 $2\pi/L$；
+暂不计自旋。令 $\delta>0$，并使能窗 $[\varepsilon_0,\varepsilon_0+\delta]$ 位于该四次色散的适用范围内。
+\begin{enumerate}
+\item 求能带边附近每单位长度的态密度。
+\item 计算从 $\varepsilon_0$ 到 $\varepsilon_0+\delta$ 之间每单位长度的态数。
+\item 判断态密度发散是否意味着有限区间内有无穷态。
+
+\item 在 $T=0$ 时从带底填入每单位长度 $n>0$ 个无自旋电子，且全部占据态仍处于四次色散区。求费米波矢、化学势，以及扣除 $\varepsilon_0 n$ 后的能量密度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $E>\varepsilon_0$，两根为
+$k_\pm=\pm[(E-\varepsilon_0)/A]^{1/4}$，每根贡献
+$(2\pi)^{-1}|\dd k/\dd E|$。因此连续态近似下
+\[
+\boxed{\frac{D(E)}{L}=\frac{1}{4\pi A^{1/4}}
+(E-\varepsilon_0)^{-3/4},\quad E>\varepsilon_0,}
+\]
+该带在 $E<\varepsilon_0$ 没有态。
+\item 对 $\delta>0$，
+\[
+\frac{\mathcal{N}(\delta)}{L}
+=\frac{1}{4\pi A^{1/4}}\int_0^\delta y^{-3/4}\dd y
+=\boxed{\frac{1}{\pi}\left(\frac{\delta}{A}\right)^{1/4}.}
+\]
+
+\item 不意味着有限区间内有无穷态。指数 $-3/4>-1$，所以带边奇异性可积，上一问给出的单位长度态数有限，并在 $\delta\to0^+$ 的连续极限趋零。
+
+有限 $L$ 时波矢网格离散，每个有限能窗也只含有限个允许波矢。
+
+\item 占据区间为 $[-k_{\mathrm{F}},k_{\mathrm{F}}]$，由态计数 $n=2k_{\mathrm{F}}/(2\pi)$ 得 $k_{\mathrm{F}}=\pi n$。
+因此
+\[
+\mu-\varepsilon_0=A\pi^4n^4,
+\qquad \frac{U-\varepsilon_0N_e}{L}
+=\frac{A}{2\pi}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}}k^4\dd k
+=\frac{A\pi^4n^5}{5}.
+\]
+$N_e=nL$ 为电子总数，要求 $\pi n$ 位于四次色散的适用区。
+\end{enumerate}
+\end{solution}
+\end{question}

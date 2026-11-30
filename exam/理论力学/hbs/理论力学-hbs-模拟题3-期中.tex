@@ -1,0 +1,263 @@
+\heading{理论力学-hbs-模拟题3-期中}
+
+\begin{question}
+质点从 $(x,y)=(0,0)$ 静止出发，沿竖直平面中的固定光滑曲线到达 $(X,Y)$，其中 $X,Y>0$，$y$ 向下，重力加速度为 $g>0$。不计摩擦，曲线在内部满足 $y>0$，以 $x$ 为参数且不自交。仅考虑没有内部尖点的单弧驻时轨道。
+\begin{enumerate}
+\item 写出下滑时间泛函，并用变分法得到一阶积分。
+\item 引入角参数 $\varphi$，推导摆线参数式，明确长度参数及雅可比因子。
+\item 证明对任意 $X/Y>0$，末端参数在 $0<\varphi_1<2\pi$ 内唯一；判断轨道何时先下降到末端以下再上升。
+\item 求下滑时间；取 $X=Y=1.000\,\mathrm{m}$、$g=9.810\,\mathrm{m\,s^{-2}}$，与直线斜槽的时间比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由机械能守恒，速率 $v=\sqrt{2gy}$。弧长元为 $\dd s=\sqrt{1+y'^2}\,\dd x$，故
+\[
+ \mathcal{T}[y]=\int_0^X\frac{\sqrt{1+y'^2}}{\sqrt{2gy}}\,\dd x.
+\]
+被积函数 $F(y,y')$ 不显含 $x$，欧拉方程给出 $F-y'F_{y'}=$ 常数。于是 $[2gy(1+y'^2)]^{-1/2}$ 为常数，即
+\[
+ y(1+y'^2)=2a,
+\]
+其中 $a>0$ 为待定长度。
+\item 取 $y=a(1-\cos\varphi)$，$0<\varphi<2\pi$，并使曲线从原点开始。上式给出 $y'=\cot(\varphi/2)$；因此
+\[
+ \frac{\dd y}{\dd\varphi}=a\sin\varphi,\qquad
+ \frac{\dd x}{\dd\varphi}=a(1-\cos\varphi),\qquad
+ x=a(\varphi-\sin\varphi).
+\]
+在 $\varphi=\pi$，上述 $\dd x/\dd\varphi$ 由连续极限确定。整个开弧内 $\dd x/\dd\varphi>0$，符合单值图形条件。
+\item 末端方程为
+\[
+ \frac{X}{Y}=\frac{\varphi_1-\sin\varphi_1}{1-\cos\varphi_1},\qquad
+ a=\frac{Y}{1-\cos\varphi_1}.
+\]
+比值从 $0$ 连续增加到 $+\infty$。其导数分子为
+$2(1-\cos\varphi)-\varphi\sin\varphi$：在 $(0,\pi)$，它等于
+$2\sin(\varphi/2)[2\sin(\varphi/2)-\varphi\cos(\varphi/2)]>0$，因 $\tan u>u$ 对 $0<u<\pi/2$ 成立；后者可由导数 $\tan^2u>0$ 积分得到。在 $[\pi,2\pi)$，分子也为正。因此末端参数唯一。
+$X/Y>\pi/2$ 对应 $\varphi_1>\pi$，曲线先到 $y=2a$ 的最低位置，再上升至末端；等号时末端恰为最低点。
+\item 参数变换给出
+\[
+ \dd s=2a\sin(\varphi/2)\,\dd\varphi,\qquad
+ v=2\sqrt{ag}\sin(\varphi/2),\qquad
+ \mathcal{T}=\sqrt{\frac{a}{g}}\,\varphi_1.
+\]
+原点处虽 $v=0$，两因子相消后的时间积分有限。数值解末端方程得 $\varphi_1=2.412$、$a=0.5729\,\mathrm{m}$，故 $\mathcal{T}\simeq0.5829\,\mathrm{s}$。
+直线槽长为 $s_0=\sqrt{X^2+Y^2}$，沿槽加速度为 $gY/s_0$，故
+\[
+ \mathcal{T}_{\mathrm{line}}=\sqrt{\frac{2(X^2+Y^2)}{gY}}
+ \approx0.6386\,\mathrm{s}.
+\]
+本例驻时摆线约快 $8.716\%$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+平面双摆由两根长均为 $l>0$ 的无质量刚杆和两个质量均为 $m>0$ 的质点构成。上杆固定于空间铰点，下杆铰接在第一个质点处。重力加速度为 $g>0$，无摩擦。两个杆相对竖直向下的绝对角度为 $\theta_1,\theta_2$，同向为正。
+\begin{enumerate}
+\item 写出两个质点的坐标，求精确动能和势能。
+\item 在两个角度均远小于 $1$ 时，导出线性运动方程与两个频率。
+\item 求两个模态，给出在质量矩阵内积下的正交归一化。
+\item 从 $\theta_1(0)=\theta_2(0)=\alpha$、$\dot\theta_1(0)=\dot\theta_2(0)=0$ 释放，$|\alpha|\ll1$，求线性运动，说明同向等角初值为何不是单一模态。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以固定铰点为原点、$z$ 向上，
+\[
+ (x_1,z_1)=(l\sin\theta_1,-l\cos\theta_1),\quad
+ (x_2,z_2)=(l\sin\theta_1+l\sin\theta_2,-l\cos\theta_1-l\cos\theta_2).
+\]
+分别求时间导数、相加速率平方，得到
+\begin{align*}
+ T&=\frac{ml^2}{2}\bigl[2\dot\theta_1^2+\dot\theta_2^2
+ +2\cos(\theta_1-\theta_2)\dot\theta_1\dot\theta_2\bigr],\\
+ V&=mgl[2(1-\cos\theta_1)+(1-\cos\theta_2)].
+\end{align*}
+\item 令 $\boldsymbol{\theta}=(\theta_1,\theta_2)^{\mathsf T}$，二次拉格朗日量对应
+\[
+ ml^2\begin{pmatrix}2&1\\1&1\end{pmatrix}\ddot{\boldsymbol{\theta}}
+ +mgl\begin{pmatrix}2&0\\0&1\end{pmatrix}\boldsymbol{\theta}=0.
+\]
+定义无量纲 $\lambda=\nu^2l/g$，行列式为
+$(2-2\lambda)(1-\lambda)-\lambda^2=\lambda^2-4\lambda+2$。故
+\[
+ \nu_{\mathrm{L}}^2=(2-\sqrt2)\frac{g}{l},\qquad
+ \nu_{\mathrm{H}}^2=(2+\sqrt2)\frac{g}{l}.
+\]
+\item 记 $\mathsf B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$。代回第二行，两个系数向量分别为
+$\mathbf{v}_{\mathrm{L}}=(1,\sqrt2)^{\mathsf T}$、$\mathbf{v}_{\mathrm{H}}=(1,-\sqrt2)^{\mathsf T}$。
+直接相乘得
+\[
+ \mathbf{v}_{\mathrm{L}}^{\mathsf T}\mathsf B\mathbf{v}_{\mathrm{H}}=0,\qquad
+ \mathbf{v}_{\mathrm{L,H}}^{\mathsf T}\mathsf B\mathbf{v}_{\mathrm{L,H}}=4\pm2\sqrt2.
+\]
+因此取 $\mathbf{e}_{\mathrm{L,H}}=\mathbf{v}_{\mathrm{L,H}}/\sqrt{4\pm2\sqrt2}$，满足
+$\mathbf{e}_i^{\mathsf T}\mathsf B\mathbf{e}_j=\delta_{ij}$。
+若定义 $Q_i=l\sqrt m\,\mathbf{e}_i^{\mathsf T}\mathsf B\boldsymbol{\theta}$，则
+$\boldsymbol{\theta}=\sum_i\mathbf{e}_iQ_i/(l\sqrt m)$，二次拉格朗日量化为
+$\tfrac{1}{2}\sum_i(\dot Q_i^2-\nu_i^2Q_i^2)$，其中 $i={\mathrm{L,H}}$。
+\item 将 $(\alpha,\alpha)^{\mathsf T}=A\mathbf{v}_{\mathrm{L}}+B\mathbf{v}_{\mathrm{H}}$，解得
+$A=\alpha(1+1/\sqrt2)/2$、$B=\alpha(1-1/\sqrt2)/2$。所以
+\[
+ \theta_1=A\cos\nu_{\mathrm{L}}t+B\cos\nu_{\mathrm{H}}t,\qquad
+ \theta_2=\sqrt2 A\cos\nu_{\mathrm{L}}t-\sqrt2 B\cos\nu_{\mathrm{H}}t.
+\]
+两个模态的角度比为 $\pm\sqrt2$，均不为 $1$，故给定初值同时激发二者。小角度条件须对两个角度在整个所考察时间内成立。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+非相对论质点质量 $m>0$，在排斥中心势 $V(r)=\kappa/r$ 中散射，$\kappa>0$ 的单位为 $\mathrm{J\,m}$。无穷远入射速率为 $v_\infty>0$，能量为 $E=mv_\infty^2/2$，碰撞参数为 $b\ge0$，偏转角为 $0<\Theta\le\pi$。
+\begin{enumerate}
+\item 从径向方程推导 $b>0$ 时的轨道方程及偏心参数。
+\item 求 $b$ 与 $\Theta$ 的关系，说明正碰极限。
+\item 从入射环带和立体角的对应关系推导微分截面。
+\item 若只统计 $0\le b\le B$，其中 $B>0$ 是给定长度，求总截面和动量转移截面 $\sigma_{\mathrm{tr}}=\int(1-\cos\Theta)\,\dd\sigma$，讨论 $B\to\infty$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 角动量 $\ell=mv_\infty b>0$。取近心点为方位角 $\varphi=0$，以 $u=1/r$ 消去时间，得到
+\[
+ u''+u=-\frac{m\kappa}{\ell^2},\qquad
+ u=\frac{m\kappa}{\ell^2}(e\cos\varphi-1).
+\]
+将 $\dot r=-(\ell/m)u'$ 代入能量式
+$E=\ell^2(u'^2+u^2)/(2m)+\kappa u$，得
+\[
+ e^2=1+\frac{2E\ell^2}{m\kappa^2}=1+\frac{4E^2b^2}{\kappa^2}>1.
+\]
+\item 入射与出射的无穷远位置满足 $u=0$，故 $\varphi=\mp\varphi_\infty$，$\cos\varphi_\infty=1/e$。速度偏转角为 $\Theta=\pi-2\varphi_\infty$，因而
+\[
+ \tan\frac{\Theta}{2}=\frac{1}{\sqrt{e^2-1}}=\frac{\kappa}{2Eb}.
+\]
+记长度 $a=\kappa/(2E)$，便有 $b=a\cot(\Theta/2)$。$b\to0$ 时 $\Theta\to\pi$；正碰到达 $r_{\min}=\kappa/E$ 后沿原线返回。
+\item 轴对称入射环带面积为 $\dd\sigma=2\pi b|\dd b|$，对应 $\dd\Omega=2\pi\sin\Theta\,\dd\Theta$。由于 $b(\Theta)$ 单调，
+\[
+ \frac{\dd\sigma}{\dd\Omega}
+ =\frac{b}{\sin\Theta}\left|\frac{\dd b}{\dd\Theta}\right|
+ =\frac{a^2}{4\sin^4(\Theta/2)}
+ =\left(\frac{\kappa}{4E}\right)^2\frac{1}{\sin^4(\Theta/2)}.
+\]
+
+\item 截断碰撞参数的几何总截面为 $\sigma(B)=\pi B^2$。由
+$1-\cos\Theta=2a^2/(a^2+b^2)$，
+\[
+ \sigma_{\mathrm{tr}}(B)=4\pi a^2\int_0^B\frac{b\,\dd b}{a^2+b^2}
+ =2\pi a^2\ln\left(1+\frac{B^2}{a^2}\right).
+\]
+$B\to\infty$ 时总截面按 $B^2$ 发散，而动量转移截面按 $4\pi a^2\ln(B/a)$ 发散；加权抑制了小角度散射，但对无限程势仍不足以使它收敛。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+细刚杆沿自身坐标 $0\le x\le L$ 的线密度为 $\lambda(x)=\lambda_0(1+\gamma x/L)$，其中 $L>0$、$\lambda_0>0$，$\gamma>-1$。杆在竖直平面内绕一固定水平轴摆动；轴垂直杆，沿杆所在直线距质心为 $h>0$，必要时可通过无质量刚性延长段设置铰点。平衡时质心在铰点下方，重力加速度 $g>0$。
+\begin{enumerate}
+\item 求总质量 $m$、质心坐标 $x_c$ 及关于质心的转动惯量 $I_c$。
+\item 求任意摆角 $\theta$ 的运动方程和小振动周期，讨论 $h=0$ 的退化情况。
+\item 对可自由选择的 $h>0$，求最短小振动周期；给出均匀杆 $\gamma=0$ 的结果。
+\item 从摆角 $\theta_0\in(0,\pi)$ 静止释放，推导精确周期的积分表示，以及小振幅的首个修正。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 按线密度积分，
+\[
+ m=\lambda_0L\left(1+\frac{\gamma}{2}\right),\qquad
+ x_c=L\frac{1/2+\gamma/3}{1+\gamma/2},
+\]
+\[
+ I_A=\int_0^Lx^2\lambda(x)\,\dd x
+ =\lambda_0L^3\left(\frac{1}{3}+\frac{\gamma}{4}\right),\qquad
+ I_c=I_A-mx_c^2.
+\]
+其中 $I_A$ 是关于杆端的惯量，最后一步使用平行轴定理。
+\item 铰点惯量为 $I_p=I_c+mh^2$。取势能 $mgh(1-\cos\theta)$，得到
+\[
+ I_p\ddot\theta+mgh\sin\theta=0,
+ \qquad T_0=2\pi\sqrt{\frac{I_c+mh^2}{mgh}}.
+\]
+$h=0$ 时重力矩恒为零，运动方程为 $I_c\ddot\theta=0$，刚体以恒定角速度转动，简谐振动周期失去定义。
+\item 定义回转半径 $r_g=\sqrt{I_c/m}$，则 $T_0^2=(4\pi^2/g)(h+r_g^2/h)$。求导得最小值在 $h=r_g$，因此
+\[
+ T_{0,\min}=2\pi\sqrt{\frac{2r_g}{g}}.
+\]
+均匀杆有 $x_c=L/2$、$I_c=mL^2/12$，故 $h=L/\sqrt{12}$，
+$T_{0,\min}=2\pi\sqrt{L/(\sqrt3g)}$。
+\item 能量守恒给出
+$\dot\theta^2=2mgh(\cos\theta-\cos\theta_0)/I_p$。
+利用运动的四分之一周期对称性，并置 $k=\sin(\theta_0/2)$、$\sin(\theta/2)=k\sin u$，有
+\[
+ \dd\theta=\frac{2k\cos u}{\sqrt{1-k^2\sin^2u}}\,\dd u,
+ \quad \cos\theta-\cos\theta_0=2k^2\cos^2u,
+\]
+\[
+ T(\theta_0)=4\sqrt{\frac{I_p}{mgh}}K(k),\qquad
+ K(k)=\int_0^{\pi/2}\frac{\dd u}{\sqrt{1-k^2\sin^2u}}.
+\]
+这里 $K$ 是第一类完全椭圆积分，$0<k<1$。在 $k\ll1$ 展开被积函数并用
+$\int_0^{\pi/2}\sin^2u\,\dd u=\pi/4$，得
+$K(k)=(\pi/2)[1+k^2/4+O(k^4)]$，因此
+\[
+ T(\theta_0)=T_0[1+\theta_0^2/16+O(\theta_0^4)].
+\]
+当 $\theta_0\to\pi^-$，积分在 $u=\pi/2$ 附近发散，对应接近上方不稳定平衡的分界轨道。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{43\baselineskip}\fi
+\begin{question}
+半径 $R>0$ 的固定光滑实心球与水平地面相切。质量 $m>0$ 的质点从球面外侧极角 $\theta_0\in(0,\pi/2)$ 处以沿增大极角方向的切向速率 $v_0\ge0$ 出发，运动限于一个竖直截面，重力加速度为 $g>0$。极角从球顶向右下方计量；地面上方竖直坐标为 $z$，球心为 $(x,z)=(0,R)$。球只能施加向外的支持力。
+\begin{enumerate}
+\item 在保持接触的阶段，求速率 $v(\theta)$ 和支持力 $N(\theta)$。
+\item 对全部 $v_0\ge0$ 判断是立即离开还是稍后离开，求离开角 $\theta_d$ 与速率 $v_d$。
+\item 对稍后离开的分支，给出接触持续时间的积分，证明 $v_0=0$ 时积分仍有限。
+\item 求离开后首次落到地面的时间和水平位置，并验证自由飞行时不会再次撞回球面。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 势能降落为 $mgR(\cos\theta_0-\cos\theta)$，故
+\[
+ v^2=v_0^2+2gR(\cos\theta_0-\cos\theta).
+\]
+径向向外的加速度为 $-v^2/R$，重力径向分量为 $-mg\cos\theta$。因此
+\[
+ N=mg\cos\theta-\frac{mv^2}{R}
+ =m\left(3g\cos\theta-2g\cos\theta_0-\frac{v_0^2}{R}\right).
+\]
+\item 若 $v_0^2\ge gR\cos\theta_0$，接触起点已达极限或无法给出非负支持力，所以立即离开：$\theta_d=\theta_0$、$v_d=v_0$。
+若 $0\le v_0^2<gR\cos\theta_0$，随 $\theta$ 增大，$N$ 下降到零，得
+\[
+ \cos\theta_d=\frac{2\cos\theta_0+v_0^2/(gR)}{3},
+ \qquad v_d^2=gR\cos\theta_d.
+\]
+此根满足 $\theta_0<\theta_d<\pi/2$，位于可达的下降段。
+\item 因 $\dot\theta=v/R$，接触时间为
+\[
+ t_d=R\int_{\theta_0}^{\theta_d}
+ \frac{\dd\theta}{\sqrt{v_0^2+2gR(\cos\theta_0-\cos\theta)}}.
+\]
+$v_0>0$ 时端点无奇性。$v_0=0$ 时，因 $\sin\theta_0>0$，分母在初始端正比于
+$\sqrt{2gR\sin\theta_0(\theta-\theta_0)}$，其倒数可积。
+\item 以离开时为自由飞行时间 $\tau=0$，位置和速度分别为
+\[
+ x_d=R\sin\theta_d,\quad z_d=R(1+\cos\theta_d),\quad
+ (v_x,v_z)=(v_d\cos\theta_d,-v_d\sin\theta_d).
+\]
+从 $z_d-v_d\sin\theta_d\tau-g\tau^2/2=0$ 取唯一正根，
+\[
+ \tau_f=\frac{\sqrt{v_d^2\sin^2\theta_d+2gR(1+\cos\theta_d)}-v_d\sin\theta_d}{g},
+ \quad x_f=R\sin\theta_d+v_d\cos\theta_d\tau_f.
+\]
+为检查再接触，令 $\boldsymbol{\rho}(\tau)=(x(\tau),z(\tau)-R)$ 为相对球心位置。直接展开得到
+\[
+ |\boldsymbol{\rho}(\tau)|^2-R^2
+ =\tau^2(v_d^2-gR\cos\theta_d)
+ +gv_d\sin\theta_d\tau^3+\frac{g^2\tau^4}{4}>0
+ \quad(\tau>0).
+\]
+第一项在两种离开分支中均非负，后两项使总和严格为正，故到达地面前不会再次接触球面。
+\end{enumerate}
+\end{solution}
+\end{question}
