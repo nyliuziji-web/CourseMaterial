@@ -1,0 +1,204 @@
+\heading{第4次作业}
+
+\begin{question}
+\begin{enumerate}
+\item 证明庞加莱回归定理：设自治哈密顿正则系统的流在有限 Liouville 测度的不变相空间区域 $\Gamma$ 内完备，任取 $\xi_0\in\Gamma$ 及其具有正测度的邻域 $D_0\subset\Gamma$，必存在 $\xi'_0\in D_0$ 在有限正时间后返回 $D_0$。
+\item 从刘维尔定理 $\dd\rho/\dd t=\partial_t\rho+[\rho,H]=0$ 推导连续性方程 $\partial_t\rho+\nabla_\xi\cdot\mathbf J=0$，其中 $\mathbf J=\rho\mathbf X_H$，$\mathbf X_H=(\partial_{\mathbf p}H,-\partial_{\mathbf q}H)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $\Phi_t$ 为哈密顿流，$\mu(D)=\int_D\dd[n]q\,\dd[n]p$。由哈密顿方程及混合偏导的交换性，
+\[
+\nabla_\xi\cdot\mathbf X_H=\sum_{i=1}^n\left(\frac{\partial^{2} H}{\partial q_i\,\partial p_i}-\frac{\partial^{2} H}{\partial p_i\,\partial q_i}\right)=0.
+\]
+流的 Jacobian $J_t=\det(\partial\Phi_t/\partial\xi)$ 满足 $\dot J_t=J_t\nabla_\xi\cdot\mathbf X_H=0$，且 $J_0=1$，故 $\mu(\Phi_t D)=\mu(D)$。任取 $\tau>0$，令 $D_j=\Phi_{j\tau}(D_0)$，$j=0,1,\ldots$。若任何点均不能在正时间回归，则对于 $j>i$，若 $D_i\cap D_j\ne\varnothing$，便存在 $a,b\in D_0$ 使 $\Phi_{i\tau}(a)=\Phi_{j\tau}(b)$。施以逆流 $\Phi_{-i\tau}$ 得
+\[
+a=\Phi_{(j-i)\tau}(b)\in D_0,
+\]
+与假设矛盾。因此各 $D_j$ 两两不交。对于任意正整数 $N$，
+\[
+\mu(\Gamma)\geq\mu\left(\bigcup_{j=0}^{N-1}D_j\right)=N\mu(D_0).
+\]
+因 $\mu(D_0)>0$，取 $N>\mu(\Gamma)/\mu(D_0)$ 即矛盾。故存在 $b\in D_0$ 和整数 $n\geq1$，使 $\Phi_{n\tau}(b)\in D_0$。
+
+\item Poisson 括号展开为
+\begin{align*}
+[\rho,H]&=\sum_i\left(\frac{\partial \rho}{\partial q_i}\frac{\partial H}{\partial p_i}-\frac{\partial \rho}{\partial p_i}\frac{\partial H}{\partial q_i}\right)=\mathbf X_H\cdot\nabla_\xi\rho,\\
+\nabla_\xi\cdot(\rho\mathbf X_H)&=\mathbf X_H\cdot\nabla_\xi\rho+\rho\nabla_\xi\cdot\mathbf X_H=[\rho,H].
+\end{align*}
+代入刘维尔定理即得 $\boxed{\partial_t\rho+\nabla_\xi\cdot\mathbf J=0}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+质量为 $m$、电荷为 $e$ 的粒子在均匀磁场 $\mathbf B=B\mathbf e_z$ 中运动，$eB\ne0$。哈密顿量为 $H=(\mathbf p-e\mathbf A)^2/(2m)$。取矢势 $\mathbf A=(0,Bx,0)$。
+\begin{enumerate}
+\item 验证 $\nabla\times\mathbf A=B\mathbf e_z$；
+\item 写出哈密顿量；
+\item 用分离变量法求解哈密顿--雅可比方程；
+\item 求运动通解并讨论其意义；
+\item 对 $\widetilde{\mathbf A}=\mathbf A-(B/2)\nabla(xy)$，求其表达式并验证磁场不变；
+\item 写出柱坐标下的哈密顿量；
+\item 用分离变量法求解柱坐标下的哈密顿--雅可比方程。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\nabla\times\mathbf A=(0,0,\partial_x A_y-\partial_y A_x)=(0,0,B)$。
+\item 由于 $p_x=m\dot x$、$p_y=m\dot y+eBx$、$p_z=m\dot z$，
+\[H=\frac{p_x^2+(p_y-eBx)^2+p_z^2}{2m}.\]
+\item $y,z$ 为循环坐标，令 $S=-\mathcal E t+Py+P_z z+W(x)$，则
+\[
+(W')^2=2m\mathcal E-P_z^2-(P-eBx)^2.
+\]
+定义 $\omega_c=eB/m$、$\omega=|\omega_c|$、$X=x-P/(eB)$ 和 $R^2=(2m\mathcal E-P_z^2)/(eB)^2$，得
+\[
+W=\pm\frac{m\omega}{2}\left[X\sqrt{R^2-X^2}+R^2\arcsin(X/R)\right].
+\]
+\item 不难得到
+\begin{align*}
+\partial_{\mathcal E}W&=\pm\omega^{-1}\arcsin(X/R),\\
+\partial_P W&=-\frac{W'}{eB},\\
+\partial_{P_z}W&=-\frac{P_z}{m}\partial_{\mathcal E}W.
+\end{align*}
+由 $\partial_{\mathcal E}S=\beta_{\mathcal E}$ 及 $\partial_P S=\beta_P$，因此 $x-P/(eB)$ 做频率 $\omega$ 的简谐运动，$y=\beta_P+p_x/(eB)$，$z=\beta_z+(P_z/m)(t+\beta_{\mathcal E})$。吸收积分常数后，通解可写为
+\[
+\boxed{\begin{aligned}
+x(t)&=x_c+R\cos(\omega_c t+\delta),\\
+y(t)&=y_c-R\sin(\omega_c t+\delta),\\
+z(t)&=z_0+v_z t.
+\end{aligned}}
+\]
+它是半径 $R=v_\perp/|\omega_c|$ 的螺旋线，回旋方向由 $eB$ 的符号决定。沿磁场方向匀速运动。
+\item $\nabla(xy)=(y,x,0)$，故 $\widetilde{\mathbf A}=(-By/2,Bx/2,0)$，其旋度的 $z$ 分量为 $B/2+B/2=B$，其余分量为零。
+\item 在柱坐标中 $\widetilde A_r=\widetilde A_z=0$、$\widetilde A_\phi=Br/2$。由拉格朗日量
+\[
+L=\frac m2(\dot r^2+r^2\dot\phi^2+\dot z^2)+\frac{eB}{2}r^2\dot\phi
+\]
+得 $p_r=m\dot r$、$p_\phi=mr^2\dot\phi+eBr^2/2$、$p_z=m\dot z$。Legendre 变换给出
+\[
+\boxed{H=\frac1{2m}\left[p_r^2+\left(\frac{p_\phi}{r}-\frac{eBr}{2}\right)^2+p_z^2\right].}
+\]
+\item 令 $\widetilde S=-\mathcal E t+L_z\phi+P_z z+W_r(r)$，则
+\[
+(W_r')^2=C_0-b^2r^2-L_z^2/r^2,\qquad C_0=2m\mathcal E-P_z^2+eBL_z,\quad b=|eB|/2.
+\]
+令 $u=r^2$，$u_\pm=(C_0\pm\sqrt{C_0^2-4b^2L_z^2})/(2b^2)$，物理允许区间为 $u_-\le u\le u_+$。于是
+\[
+W_r=\pm\frac b2\int_{u_-}^{u}\frac{\sqrt{(u_+-s)(s-u_-)}}{s}\,\dd s.
+\]
+令 $C=(u_++u_-)/2$、$D=(u_+-u_-)/2$、$\cos\chi=(C-u)/D$，则
+\[
+W_r=\pm\frac b2\bigg[C\chi+D\sin\chi-2\sqrt{C^2-D^2}\arctan\left(\sqrt{\frac{C+D}{C-D}}\tan\frac\chi2\right)\bigg].
+\]
+再通过 $\partial_{\mathcal E}\widetilde S,\partial_{L_z}\widetilde S,\partial_{P_z}\widetilde S$ 为常数确定运动。对于规范变换后的矢势，机械动量 $\nabla S-e\mathbf A$ 保持不变，运动通解也保持不变。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+质量为 $m$ 的质点在三维平方反比有心吸引力下运动。球坐标下
+\[
+H=\frac1{2m}\left(p_r^2+\frac{p_\theta^2}{r^2}+\frac{p_\phi^2}{r^2\sin^2\theta}\right)-\frac{mk^2}{r}.
+\]
+$k$ 为常数，仅考虑非碰撞的椭圆轨道。
+\begin{enumerate}
+\item 求作用--角变量；\item 求周期运动的频率。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $K=mk^2>0$，$\mathcal E<0$，$G=|\mathbf L|>0$，$L_z=p_\phi$。分离 Hamilton--Jacobi 方程得到
+\[
+p_r^2=2m\mathcal E+\frac{2mK}{r}-\frac{G^2}{r^2},\qquad p_\theta^2=G^2-\frac{L_z^2}{\sin^2\theta}.
+\]
+取作用变量 $J_i=(2\pi)^{-1}\oint p_i\dd q_i$，方位角采用正向周期，故 $J_\phi=L_z$。对于 $0<|L_z|<G$，令 $h=|L_z|/G$、$a_\theta=\sqrt{1-h^2}$，$v=\cos\theta$，则
+\begin{align*}
+J_\theta&=\frac G\pi\int_{-a_\theta}^{a_\theta}\frac{\sqrt{a_\theta^2-v^2}}{1-v^2}\,\dd v\\
+&=\frac{2G}{\pi}\int_0^{\pi/2}\frac{a_\theta^2\cos^2\chi}{1-a_\theta^2\sin^2\chi}\,\dd\chi\\
+&=\frac{2G}{\pi}\left[\frac\pi2-h^2\int_0^{\pi/2}\frac{\dd\chi}{1-a_\theta^2\sin^2\chi}\right]=G-|L_z|,
+\end{align*}
+其中最后积分令 $t=\tan\chi$ 后为 $\int_0^\infty\dd t/(1+h^2t^2)=\pi/(2h)$。
+
+设半长轴 $a=-K/(2\mathcal E)$，偏心率 $\epsilon=\sqrt{1-G^2/(mKa)}$，用偏近点角 $u$ 参数化 $r=a(1-\epsilon\cos u)$。代入径向动量式得
+\[
+p_r^2=\frac{mK}{a}\frac{\epsilon^2\sin^2 u}{(1-\epsilon\cos u)^2}.
+\]
+取沿运动连续的符号 $p_r=\sqrt{mK/a}\,\epsilon\sin u/(1-\epsilon\cos u)$。由于 $\dd r=a\epsilon\sin u\dd u$，
+\begin{align*}
+J_r&=\frac{\sqrt{mKa}}{2\pi}\int_0^{2\pi}\frac{\epsilon^2\sin^2u}{1-\epsilon\cos u}\,\dd u\\
+&=\frac{\sqrt{mKa}}{2\pi}\int_0^{2\pi}\left[1+\epsilon\cos u-\frac{1-\epsilon^2}{1-\epsilon\cos u}\right]\dd u\\
+&=\sqrt{mKa}(1-\sqrt{1-\epsilon^2})=\sqrt{mKa}-G.
+\end{align*}
+这里半角代换给出 $\int_0^{2\pi}\dd u/(1-\epsilon\cos u)=2\pi/\sqrt{1-\epsilon^2}$。综上，$\Lambda=J_r+J_\theta+|J_\phi|=\sqrt{mKa}$，从而
+\[
+\boxed{J_r=\frac{mK}{\sqrt{-2m\mathcal E}}-G,\quad J_\theta=G-|L_z|,\quad J_\phi=L_z.}
+\]
+角变量可由完全积分
+\[
+W=\int_{r_-}^{r}p_r\,\dd r'+\int_{\theta_-}^{\theta}p_\theta\,\dd\theta'+L_z\phi
+\]
+对作用量求导。积分沿实际运动的分支延续，$G=J_\theta+|J_\phi|$，$\mathcal E=-mK^2/(2\Lambda^2)$。记 $s=\operatorname{sgn}L_z$、$\omega=mK^2/\Lambda^3$，直接对根式求导得到
+\begin{align*}
+w_r&=\frac{\partial W}{\partial J_r}=\omega\int_{r_-}^r\frac{m}{p_r}\,\dd r',\\
+w_\theta&=w_r-\int_{r_-}^r\frac{G}{r'^2p_r}\,\dd r'+\int_{\theta_-}^\theta\frac{G}{p_\theta}\,\dd\theta',\\
+w_\phi&=s w_\theta+\phi-\int_{\theta_-}^\theta\frac{L_z}{p_\theta\sin^2\theta'}\,\dd\theta'.
+\end{align*}
+\item 哈密顿量为
+\[
+H(J_r,J_\theta,J_\phi)=-\frac{mK^2}{2(J_r+J_\theta+|J_\phi|)^2}.
+\]
+由 $\dot w_i=\partial H/\partial J_i$，得到 $\omega_r=\omega_\theta=\omega$，$\omega_\phi=s\omega$。径向与角向频率相同，椭圆闭合且无近心点进动。周期和频率为
+\[
+\boxed{\omega=\sqrt{\frac{K}{ma^3}}=\frac{|k|}{a^{3/2}},\qquad T=\frac{2\pi}{\omega},\quad \nu=\frac{\omega}{2\pi}.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+在小摆角近似下，将傅科摆视为水平面内二维各向同性谐振子，质量为 $m$，固有角频率为 $\omega$。在转动系中取极坐标 $(r,\phi)$，惯性系方位角速度为 $\dot\phi-\Omega$，$\Omega$ 为常数且 $|\Omega|\ll\omega$。
+\[
+L=\frac m2[\dot r^2+r^2(\dot\phi-\Omega)^2]-\frac{m\omega^2r^2}{2}.
+\]
+\begin{enumerate}
+\item 求共轭动量及哈密顿量；\item 求 $J_r$，取 $J_\phi=p_\phi$，将 $H$ 写为作用量的函数；\item 求一次缓慢转动周期 $T$ 后的 Hannay 角，并说明它与傅科摆摆面附加转动的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $p_r=m\dot r$，$p_\phi=mr^2(\dot\phi-\Omega)$，因此 $\dot\phi=p_\phi/(mr^2)+\Omega$。Legendre 变换得
+\[
+H=\frac{p_r^2}{2m}+\frac{p_\phi^2}{2mr^2}+\frac{m\omega^2r^2}{2}+\Omega p_\phi.
+\]
+\item 令 $L_z=p_\phi$、$E_0=H-\Omega L_z$，则 $p_r^2=2mE_0-m^2\omega^2r^2-L_z^2/r^2$。记 $u=r^2$，$u_\pm=(E_0\pm\sqrt{E_0^2-\omega^2 L_z^2})/(m\omega^2)$。利用 $\dd r=\dd u/(2\sqrt u)$，
+\begin{align*}
+J_r&=\frac{m\omega}{2\pi}\int_{u_-}^{u_+}\frac{\sqrt{(u_+-u)(u-u_-)}}u\,\dd u\\
+&=\frac{m\omega}{2\pi}\int_0^\pi\left[C+D\cos\chi-\frac{C^2-D^2}{C-D\cos\chi}\right]\dd\chi\\
+&=\frac{m\omega}{2}(C-\sqrt{C^2-D^2})=\frac{E_0}{2\omega}-\frac{|L_z|}{2},
+\end{align*}
+其中 $C=(u_++u_-)/2$，$D=(u_+-u_-)/2$，且 $\sqrt{C^2-D^2}=|L_z|/(m\omega)$。故
+\[
+\boxed{H=\omega(2J_r+|J_\phi|)+\Omega J_\phi.}
+\]
+\item 对非零 $J_\phi$，$\dot w_r=2\omega$、$\dot w_\phi=\omega\operatorname{sgn}(J_\phi)+\Omega$。减去无转动时的动力学相位，得到附加角
+\[
+\boxed{\Delta w_r^{\mathrm H}=0,\qquad \Delta w_\phi^{\mathrm H}=\int_0^T\Omega\,\dd t=\Omega T.}
+\]
+对平面摆动 $J_\phi=0$，极坐标角变量在穿越原点时退化，但实际方位角仍满足惯性系与转动系之差为 $\Omega t$，故摆面的附加转动就是 $\Omega T$。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+行星沿椭圆轨道绕恒星运动。恒星各向同性地缓慢流失物质，质量 $M(t)$ 逐渐减小。设行星质量 $m$ 不变且 $m\ll M$，恒星为固定引力中心，忽略流失物质的直接作用；质量变化时间尺度远大于轨道周期。分析行星运动如何改变。
+\begin{solution}
+哈密顿量为 $H=p_r^2/(2m)+L^2/(2mr^2)-G_{\mathrm N}M(t)m/r$。由于力始终沿径向，$\dot{\mathbf L}=\mathbf r\times\mathbf F=0$，角动量矢量严格守恒。缓慢变化时径向作用量为绝热不变量，故
+\[
+J_r=\sqrt{G_{\mathrm N}M(t)m^2a(t)}-L\simeq\text{常数},\qquad L^2=G_{\mathrm N}M(t)m^2a(t)(1-\epsilon^2).
+\]
+由第一式得 $Ma\simeq\text{常数}$，再代入第二式得 $\epsilon\simeq\text{常数}$。以初始量加下标 $0$，轨道参数满足
+\[
+\boxed{a(t)\simeq a_0\frac{M_0}{M(t)},\qquad \epsilon(t)\simeq\epsilon_0.}
+\]
+由 Kepler 第三定律 $T=2\pi\sqrt{a^3/(G_{\mathrm N}M)}$ 及能量式 $\mathcal E=-G_{\mathrm N}Mm/(2a)$，
+\[
+T(t)\simeq T_0\left(\frac{M_0}{M(t)}\right)^2,\qquad \mathcal E(t)\simeq\mathcal E_0\left(\frac{M(t)}{M_0}\right)^2.
+\]
+轨道平面不变，椭圆按比例膨胀，周期增大，束缚能绝对值减小。绝热条件持续成立且 $M>0$ 时，行星仍被束缚。
+\end{solution}
+\end{question}

@@ -1,0 +1,335 @@
+\heading{第10次作业}
+
+\begin{question}
+在三维空间中，粒子的中心势为
+\[
+V(r)=Br^2+\frac{A}{r^2},\qquad A>0,\quad B>0.
+\]
+求粒子的能量本征值。
+\begin{solution}
+中心势允许分离变量，写成
+\[
+\Psi_{n_rlm}(r,\theta,\varphi)=R_{n_rl}(r)Y_{lm}(\theta,\varphi),
+\qquad u_{n_rl}(r)=rR_{n_rl}(r).
+\]
+径向方程为
+\[
+-\frac{\hbar^2}{2m}\frac{\dd^2u}{\dd r^2}
++\left[Br^2+\frac{1}{r^2}\left(\frac{\hbar^2l(l+1)}{2m}+A\right)\right]u=Eu.
+\]
+定义
+\[
+\omega=\sqrt{\frac{2B}{m}},\qquad
+\alpha=\frac{m\omega}{\hbar},\qquad
+\nu_l=\sqrt{\left(l+\frac12\right)^2+\frac{2mA}{\hbar^2}}.
+\]
+则
+\[
+\frac{\hbar^2l(l+1)}{2m}+A
+=\frac{\hbar^2}{2m}\left(\nu_l^2-\frac14\right),
+\qquad Br^2=\frac12m\omega^2r^2.
+\]
+径向方程化为
+\[
+\frac{\dd^2u}{\dd r^2}
++\left[\frac{2mE}{\hbar^2}-\alpha^2r^2
+-\frac{\nu_l^2-\tfrac14}{r^2}\right]u=0.
+\]
+在 $r\to0$ 时，正则解满足 $u\sim r^{\nu_l+1/2}$；在 $r\to\infty$ 时，束缚态满足 $u\sim\ee^{-\alpha r^2/2}$。令
+\[
+u(r)=r^{\nu_l+1/2}\ee^{-\alpha r^2/2}f(\alpha r^2),\qquad x=\alpha r^2,
+\]
+代入径向方程并整理，得到
+\[
+x f''+(\nu_l+1-x)f'
++\left[\frac{E}{2\hbar\omega}-\frac{\nu_l+1}{2}\right]f=0.
+\]
+这是合流超几何方程。为使波函数在无穷远处可归一化，其级数必须终止，即
+\[
+\frac{E}{2\hbar\omega}-\frac{\nu_l+1}{2}=n_r,
+\qquad n_r=0,1,2,\ldots.
+\]
+因此能量本征值为
+\[
+\boxed{E_{n_rl}=\hbar\omega\left(2n_r+1+
+\sqrt{\left(l+\frac12\right)^2+\frac{2mA}{\hbar^2}}\right)}.
+\]
+相应径向函数正比于
+\[
+R_{n_rl}(r)=r^{\nu_l-1/2}\ee^{-\alpha r^2/2}
+L_{n_r}^{\nu_l}(\alpha r^2),
+\]
+其中 $L_{n_r}^{\nu_l}$ 为广义 Laguerre 多项式；每个 $l$ 的角向简并度为 $2l+1$。
+\end{solution}
+\end{question}
+
+\begin{question}
+粒子在半径为 $a$、高为 $h$ 的圆筒内运动，筒内势能为零，筒壁及筒外势能为无穷大。取圆筒轴为 $z$ 轴，区域为 $0<r<a$、$0<z<h$。求粒子的能量本征值和本征函数。
+\begin{solution}
+筒内定态 Schr\"odinger 方程为
+\[
+-\frac{\hbar^2}{2m}\nabla^2\Psi=E\Psi.
+\]
+在柱坐标中令 $\Psi(r,\varphi,z)=R(r)\Phi(\varphi)Z(z)$，分离变量后有
+\[
+\Phi''+m_\varphi^2\Phi=0,\qquad
+Z''+k_z^2Z=0,
+\]
+\[
+R''+\frac1rR'+\left(k_\perp^2-\frac{m_\varphi^2}{r^2}\right)R=0,
+\qquad
+k^2=k_\perp^2+k_z^2=\frac{2mE}{\hbar^2}.
+\]
+由 $\Phi(\varphi+2\pi)=\Phi(\varphi)$，得 $m_\varphi=m\in\mathbb Z$，且
+\[
+\Phi_m(\varphi)=\frac{\ee^{\ii m\varphi}}{\sqrt{2\pi}}.
+\]
+径向方程为 Bessel 方程。舍去原点发散的第二类解，取 $R(r)=C J_{|m|}(k_\perp r)$。边界条件 $R(a)=0$ 给出
+\[
+k_\perp a=\alpha_{|m|n},\qquad
+J_{|m|}(\alpha_{|m|n})=0,
+\]
+其中 $\alpha_{|m|n}$ 是 $J_{|m|}$ 的第 $n$ 个正零点。轴向边界条件 $Z(0)=Z(h)=0$ 给出
+\[
+k_z=\frac{n_z\pi}{h},\qquad
+Z_{n_z}(z)=\sqrt{\frac2h}\sin\frac{n_z\pi z}{h},
+\quad n_z=1,2,\ldots.
+\]
+因此
+\[
+E_{n,m,n_z}=\frac{\hbar^2}{2m}
+\left(\frac{\alpha_{|m|n}^2}{a^2}+\frac{n_z^2\pi^2}{h^2}\right).
+\]
+利用
+\[
+\int_0^a rJ_{|m|}^2\!\left(\frac{\alpha_{|m|n}r}{a}\right)\dd r
+=\frac{a^2}{2}J_{|m|+1}^2(\alpha_{|m|n}),
+\]
+归一化径向函数为
+\[
+R_{nm}(r)=\frac{\sqrt2}{a|J_{|m|+1}(\alpha_{|m|n})|}
+J_{|m|}\!\left(\frac{\alpha_{|m|n}r}{a}\right).
+\]
+故归一化本征函数为
+\[
+\boxed{\begin{aligned}
+\Psi_{n,m,n_z}(r,\varphi,z)
+={}&\frac{\sqrt{2}}{\sqrt{\pi h}\,a|J_{|m|+1}(\alpha_{|m|n})|}
+J_{|m|}\!\left(\frac{\alpha_{|m|n}r}{a}\right)\\
+&\times\ee^{\ii m\varphi}\sin\frac{n_z\pi z}{h},
+\end{aligned}}
+\]
+其中 $n=1,2,\ldots$，$m\in\mathbb Z$，$n_z=1,2,\ldots$。对 $m\ne0$，$m$ 与 $-m$ 给出相同能量。
+\end{solution}
+\end{question}
+
+\begin{question}
+碱金属原子及类碱金属原子的最外层电子在原子实电场中运动。原子实的电势为
+\[
+\phi(r)=\frac{Z'e}{4\pi\varepsilon_0r}+\frac{A}{r^2},
+\qquad Z'>0,\quad A>0,
+\]
+其中 $Z'e$ 为原子实电荷。求电子的束缚态能量。
+\begin{solution}
+电子电荷为 $-e$，故其势能为
+\[
+U(r)=-e\phi(r)=-\frac{\kappa}{r}-\frac{\gamma}{r^2},
+\qquad
+\kappa=\frac{Z'e^2}{4\pi\varepsilon_0},\quad \gamma=eA.
+\]
+分离角变量并令 $u_l=rR_l$，径向方程为
+\[
+-\frac{\hbar^2}{2m_e}u_l''+
+\left[\frac{\hbar^2l(l+1)}{2m_er^2}
+-\frac{\gamma}{r^2}-\frac{\kappa}{r}\right]u_l=Eu_l.
+\]
+将 $1/r^2$ 项合并，定义
+\[
+\nu_l=\sqrt{\left(l+\frac12\right)^2-\frac{2m_e\gamma}{\hbar^2}}.
+\]
+当 $\nu_l$ 为实数时，取原点正则分支 $u_l\sim r^{1/2+\nu_l}$。对束缚态 $E<0$，令
+\[
+\chi=\frac{\sqrt{-2m_eE}}{\hbar},
+\qquad u_l(r)=r^{1/2+\nu_l}\ee^{-\chi r}f(2\chi r).
+\]
+代入径向方程，得到合流超几何方程；其级数终止条件为
+\[
+\frac{m_e\kappa}{\hbar^2\chi}
+=n_r+\nu_l+\frac12,
+\qquad n_r=0,1,2,\ldots.
+\]
+于是
+\[
+\boxed{E_{n_rl}=-\frac{m_e}{2\hbar^2}
+\frac{\left(Z'e^2/(4\pi\varepsilon_0)\right)^2}
+{\left[n_r+\frac12+
+\sqrt{\left(l+\frac12\right)^2-\frac{2m_eeA}{\hbar^2}}\right]^2}}.
+\]
+该结果要求
+\[
+\frac{2m_eeA}{\hbar^2}\leq\left(l+\frac12\right)^2.
+\]
+若某个角动量道超过此临界值，径向有效势在原点过于吸引，哈密顿量不再有下界，必须引入原子实的短程结构才能确定能谱。
+\end{solution}
+\end{question}
+
+\begin{question}
+粒子在一维直线上运动，哈密顿量
+\[
+H_0=\frac{p_x^2}{2m}+V(x)
+\]
+具有可归一化的束缚态能级 $E_n^{(0)}$。对
+\[
+H=H_0+\frac{\lambda p_x}{m}
+\]
+求能级 $E_n$。
+\begin{solution}
+记对应 $H$ 的归一化本征态为 $|n,\lambda\rangle$。由 Feynman--Hellmann 定理，
+\[
+\frac{\dd E_n}{\dd\lambda}
+=\left\langle n,\lambda\left|
+\frac{\partial H}{\partial\lambda}
+\right|n,\lambda\right\rangle
+=\frac{\langle p_x\rangle_{n,\lambda}}{m}.
+\]
+另一方面，定态下任意可归一化本征态满足
+\[
+\langle[ x,H]\rangle_{n,\lambda}=0.
+\]
+利用 $[x,p_x]=\ii\hbar$，有
+\[
+[x,H]=\frac{1}{2m}[x,p_x^2]+\frac{\lambda}{m}[x,p_x]
+=\frac{\ii\hbar}{m}(p_x+\lambda),
+\]
+从而
+\[
+\langle p_x\rangle_{n,\lambda}=-\lambda.
+\]
+代回 Feynman--Hellmann 关系并积分：
+\[
+\frac{\dd E_n}{\dd\lambda}=-\frac{\lambda}{m},
+\qquad
+E_n(\lambda)-E_n(0)=-\int_0^\lambda\frac{\lambda'}m\dd\lambda'.
+\]
+因此
+\[
+\boxed{E_n=E_n^{(0)}-\frac{\lambda^2}{2m}}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+带电粒子电荷为 $q$、质量为 $m$，在均匀电场 $\mathbf E=E\mathbf e_x$ 和均匀磁场 $\mathbf B=B\mathbf e_z$ 中运动，其中 $B>0$。求其能谱和波函数。
+\begin{solution}
+取标势和 Landau 规范矢势
+\[
+\phi=-Ex,\qquad \mathbf A=(0,Bx,0),
+\]
+则 $\nabla\times\mathbf A=B\mathbf e_z$，哈密顿量为
+\[
+H=\frac{1}{2m}\left[p_x^2+(p_y-qBx)^2+p_z^2\right]-qEx.
+\]
+由于 $y,z$ 方向平移不变，取
+\[
+\Psi(x,y,z)=\frac{\ee^{\ii(k_yy+k_zz)}}{\sqrt{L_yL_z}}\,X(x),
+\qquad p_y=\hbar k_y,\quad p_z=\hbar k_z.
+\]
+代入 Schr\"odinger 方程，$x$ 方向的有效势为
+\[
+V_{k_y}(x)=\frac{(\hbar k_y-qBx)^2}{2m}-qEx.
+\]
+定义回旋频率和磁长
+\[
+\omega_c=\frac{|q|B}{m},\qquad
+\ell_B=\sqrt{\frac{\hbar}{|q|B}},
+\]
+并令
+\[
+X_{k_y}=\frac{\hbar k_y}{qB}+\frac{mE}{qB^2}.
+\]
+配方得到
+\[
+V_{k_y}(x)=\frac12m\omega_c^2(x-X_{k_y})^2
+-\frac{\hbar E k_y}{B}-\frac{mE^2}{2B^2}.
+\]
+因此 $x$ 方向仍是频率为 $\omega_c$、中心位于 $X_{k_y}$ 的谐振子。能谱为
+\[
+\boxed{E_{n,k_y,k_z}=\hbar\omega_c\left(n+\frac12\right)
++\frac{\hbar^2k_z^2}{2m}
+-\frac{\hbar E k_y}{B}-\frac{mE^2}{2B^2}},
+\qquad n=0,1,2,\ldots.
+\]
+令 $H_n$ 为 Hermite 多项式，归一化波函数为
+\[
+\boxed{\begin{aligned}
+\Psi_{n,k_y,k_z}(x,y,z)
+={}&\frac{\ee^{\ii(k_yy+k_zz)}}{\sqrt{L_yL_z}}
+\frac{H_n\!\left((x-X_{k_y})/\ell_B\right)}
+{\pi^{1/4}\sqrt{2^n n!\ell_B}}\\
+&\times\exp\!\left[-\frac{(x-X_{k_y})^2}{2\ell_B^2}\right].
+\end{aligned}}
+\]
+其中 $k_y,k_z$ 在无限空间中连续。能量对 $k_y$ 的导数给出
+\[
+v_y=\frac1\hbar\frac{\partial E_{n,k_y,k_z}}{\partial k_y}
+=-\frac EB,
+\]
+即电场与磁场共同产生沿 $-\mathbf e_y$ 方向的导引中心漂移。
+\end{solution}
+\end{question}
+
+\begin{question}
+电子的磁矩算符为
+\[
+\boldsymbol\mu=-\frac{e}{2m_e}\mathbf L-\frac{e}{m_e}\mathbf S,
+\]
+其中 $m_e$ 为电子质量，$\mathbf L$ 和 $\mathbf S$ 分别为轨道角动量与自旋角动量。电子处于 $L^2,J^2,J_z$ 的共同本征态 $|l,j,m_j\rangle$，求
+\[
+\langle\boldsymbol\mu\rangle
+=\langle l,j,m_j|\boldsymbol\mu|l,j,m_j\rangle,
+\qquad m_j=j.
+\]
+\begin{solution}
+令 $\mathbf J=\mathbf L+\mathbf S$，电子自旋 $s=1/2$。由
+\[
+\mathbf L\cdot\mathbf J
+=\frac12(\mathbf J^2+\mathbf L^2-\mathbf S^2),
+\qquad
+\mathbf S\cdot\mathbf J
+=\frac12(\mathbf J^2-\mathbf L^2+\mathbf S^2),
+\]
+以及在 $|l,j,m_j\rangle$ 态中矢量期望值沿 $\mathbf J$ 方向，得到
+\begin{align*}
+\langle L_z\rangle
+&=m_j\hbar\frac{j(j+1)+l(l+1)-s(s+1)}{2j(j+1)},\\
+\langle S_z\rangle
+&=m_j\hbar\frac{j(j+1)-l(l+1)+s(s+1)}{2j(j+1)}.
+\end{align*}
+故
+\begin{align*}
+\langle\mu_z\rangle
+&=-\frac{e}{2m_e}\left(\langle L_z\rangle+2\langle S_z\rangle\right)\\
+&=-\mu_B g_jm_j,
+\end{align*}
+其中玻尔磁子 $\mu_B=e\hbar/(2m_e)$，朗德因子为
+\[
+g_j=1+\frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)}.
+\]
+代入 $s=1/2$，得
+\[
+g_{l+1/2}=\frac{2(l+1)}{2l+1},\qquad
+ g_{l-1/2}=\frac{2l}{2l+1}.
+\]
+取 $m_j=j$，于是
+\[
+\boxed{
+\langle\boldsymbol\mu\rangle
+=-\mu_Bg_jj\,\mathbf e_z
+=\begin{cases}
+-(l+1)\mu_B\,\mathbf e_z,&j=l+\tfrac12,\\[2pt]
+-\dfrac{l(2l-1)}{2l+1}\mu_B\,\mathbf e_z,&j=l-\tfrac12.
+\end{cases}}
+\]
+第二种情况要求 $l\ge1$；当 $l=0$ 时只有 $j=1/2$。
+\end{solution}
+\end{question}

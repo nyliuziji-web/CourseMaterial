@@ -1,0 +1,432 @@
+\heading{第8次作业}
+
+\begin{question}
+电磁场的场强算符满足对易关系
+\begin{align*}
+[F^{\mu\nu}(x),F^{\rho\sigma}(y)]&=f^{\mu\nu\rho\sigma}(x-y),\\
+f^{\mu\nu\rho\sigma}(x)&=-\frac{\ii u}{2\pi}\operatorname{sgn}(x^0)\bigl(\eta^{\mu\rho}\partial^\nu\partial^\sigma-\eta^{\mu\sigma}\partial^\nu\partial^\rho\\
+&\hspace{7em}-\eta^{\nu\rho}\partial^\mu\partial^\sigma+\eta^{\nu\sigma}\partial^\mu\partial^\rho\bigr)\delta(x^2).
+\end{align*}
+其中 $x^2=(x^0)^2-|\mathbf x|^2$，$F^{0i}=-E_i$，$F^{ij}=-\epsilon_{ijk}B_k$，$u$ 为归一化常数。
+\begin{enumerate}
+\item 证明当 $x^0\to\pm0$ 时，下列分布极限成立：
+\begin{align*}
+\operatorname{sgn}(x^0)\partial^0\partial^0\delta(x^2)&\longrightarrow 0,\\
+\operatorname{sgn}(x^0)\partial^0\partial^i\delta(x^2)&\longrightarrow 2\pi\partial^i\delta^{(3)}(\mathbf x),\\
+\operatorname{sgn}(x^0)\partial^i\partial^j\delta(x^2)&\longrightarrow 0\qquad(\forall i,j).
+\end{align*}
+\item 由上式证明等时对易关系
+\begin{align*}
+[E_i(t,\mathbf x),E_j(t,\mathbf y)]&=[B_i(t,\mathbf x),B_j(t,\mathbf y)]=0,\\
+[E_i(t,\mathbf x),B_j(t,\mathbf y)]&=-\ii u\epsilon_{ijk}\partial_{x^k}\delta^{(3)}(\mathbf x-\mathbf y),\\
+[B_i(t,\mathbf x),E_j(t,\mathbf y)]&=+\ii u\epsilon_{ijk}\partial_{x^k}\delta^{(3)}(\mathbf x-\mathbf y).
+\end{align*}
+\item 若 $H=\eta_H\int\dd[3]x(\mathbf E^2+\mathbf B^2)$，证明 $\dot{\mathbf E}=2\eta_Hu\nabla\times\mathbf B$、$\dot{\mathbf B}=-2\eta_Hu\nabla\times\mathbf E$。
+\item 若电磁场采用 Gaussian 归一化（$\eta_H=1/(8\pi)$），无源 Maxwell 方程为 $\dot{\mathbf E}=\nabla\times\mathbf B$、$\dot{\mathbf B}=-\nabla\times\mathbf E$，求 $u$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $s=x^0\ne0$，$r=|\mathbf x|$，对任意光滑紧支撑试验函数 $h$，利用 $\delta(s^2-r^2)=\delta(r-|s|)/(2|s|)$（$r\ge0$），
+\begin{align*}
+D_h(s)&=\int\dd[3]x\,\delta(s^2-r^2)h(\mathbf x)\\
+&=\frac{|s|}{2}\int_{S^2}h(|s|\mathbf n)\,\dd\Omega.
+\end{align*}
+在原点作 Taylor 展开，利用 $\int\dd\Omega\, n_i=0$、$\int\dd\Omega\,n_i n_j=4\pi\delta_{ij}/3$，得
+\[
+D_h(s)=2\pi|s|h(0)+\frac\pi3|s|^3\nabla^2h(0)+O(|s|^5).
+\]
+故对于 $s\ne0$，
+\[
+\operatorname{sgn}s\,D_h'(s)\to2\pi h(0),\qquad \operatorname{sgn}s\,D_h''(s)\to0.
+\]
+这里求的是从 $s>0$ 或 $s<0$ 一侧取得的等时极限，不包括在 $s=0$ 对 $|s|$ 求导产生的时间接触项。对空间分布导数，
+\begin{align*}
+\langle\operatorname{sgn}s\,\partial^0\partial^i\delta(x^2),h\rangle
+&=-\operatorname{sgn}s\,D_{\partial^i h}'(s)\to-2\pi\partial^i h(0),\\
+\langle\operatorname{sgn}s\,\partial^i\partial^j\delta(x^2),h\rangle
+&=\operatorname{sgn}s\,D_{\partial^i\partial^j h}(s)\to0.
+\end{align*}
+因此三个分布极限均成立。
+\item 记 $\delta_3=\delta^{(3)}(\mathbf x-\mathbf y)$。等时的 $[F^{0i},F^{0j}]$ 仅含空间二阶导数和时间二阶导数，$[F^{ij},F^{kl}]$ 仅含空间二阶导数，两者均为零。混合分量为
+\begin{align*}
+[F^{0i}(x),F^{jk}(y)]_{x^0=y^0}
+&=-\frac{\ii u}{2\pi}\lim_{s\to0}\operatorname{sgn}s
+(-\eta^{ij}\partial^0\partial^k+\eta^{ik}\partial^0\partial^j)\delta(x^2)\\
+&=\ii u(\delta_{ij}\partial_{x^k}-\delta_{ik}\partial_{x^j})\delta_3.
+\end{align*}
+由 $B_j=-\epsilon_{jkl}F^{kl}/2$、$E_i=-F^{0i}$，
+\begin{align*}
+[E_i,B_j]&=\frac12\epsilon_{jkl}[F^{0i},F^{kl}]\\
+&=\frac{\ii u}{2}\epsilon_{jkl}(\delta_{ik}\partial_{x^l}-\delta_{il}\partial_{x^k})\delta_3
+=-\ii u\epsilon_{ijk}\partial_{x^k}\delta_3.
+\end{align*}
+反交换算符并利用 $\partial_{y^k}\delta_3=-\partial_{x^k}\delta_3$，得 $[B_i(t,\mathbf x),E_j(t,\mathbf y)]=+\ii u\epsilon_{ijk}\partial_{x^k}\delta_3$。
+\item Heisenberg 方程 $\dot O=\ii[H,O]$ 与 $[XY,Z]=X[Y,Z]+[X,Z]Y$ 给出
+\begin{align*}
+[E_i(t,\mathbf x),H]&=\eta_H\int\dd[3]y\,[E_i(\mathbf x),B_j(\mathbf y)^2]\\
+&=-2\ii\eta_Hu\epsilon_{ijk}\int\dd[3]y\,B_j(\mathbf y)\partial_{x^k}\delta_3\\
+&=-2\ii\eta_Hu\epsilon_{ijk}\partial_k B_j(\mathbf x)
+=2\ii\eta_Hu(\nabla\times\mathbf B)_i.
+\end{align*}
+同理，$[B_i,H]=2\ii\eta_Hu\epsilon_{ijk}\partial_k E_j=-2\ii\eta_Hu(\nabla\times\mathbf E)_i$，故
+\[
+\boxed{\dot{\mathbf E}=2\eta_Hu\nabla\times\mathbf B,\qquad \dot{\mathbf B}=-2\eta_Hu\nabla\times\mathbf E.}
+\]
+\item 比较 Maxwell 方程的系数，有 $2\eta_Hu=1$，代入 $\eta_H=1/(8\pi)$ 得 $\boxed{u=4\pi}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+无源量子电磁场的模式展开为（$k^0=|\mathbf k|\equiv k$，$k\cdot x=kt-\mathbf k\cdot\mathbf x$）
+\begin{align*}
+\mathbf E(x)&=\sum_{\lambda=\pm1}\int\widetilde{\dd k}\,k\left[a_\lambda(\mathbf k)\mathbf e_\lambda^*(\hat{\mathbf k})\ee^{-\ii k\cdot x}+a_\lambda^\dagger(\mathbf k)\mathbf e_\lambda(\hat{\mathbf k})\ee^{\ii k\cdot x}\right],\\
+\mathbf B(x)&=\sum_{\lambda=\pm1}\int\widetilde{\dd k}\,k\left[-\ii\lambda a_\lambda(\mathbf k)\mathbf e_\lambda^*\ee^{-\ii k\cdot x}+\ii\lambda a_\lambda^\dagger(\mathbf k)\mathbf e_\lambda\ee^{\ii k\cdot x}\right],
+\end{align*}
+其中 $\widetilde{\dd k}=\dd[3]k/[(2\pi)^3 2k]$，$\mathbf e_\lambda=(\mathbf e_1-\ii\lambda\mathbf e_2)/\sqrt2$，$(\mathbf e_1,\mathbf e_2,\hat{\mathbf k})$ 为右手正交单位基。取第 1 题的 $u=1$ 归一化。
+\begin{enumerate}
+\item 验证上述场满足真空 Maxwell 方程；
+\item 证明逆变换
+\begin{align*}
+a_\lambda(\mathbf k)&=\mathbf e_\lambda\cdot\int\dd[3]x\,\ee^{\ii k\cdot x}(\mathbf E(x)+\ii\lambda\mathbf B(x)),\\
+a_\lambda^\dagger(\mathbf k)&=\mathbf e_\lambda^*\cdot\int\dd[3]x\,\ee^{-\ii k\cdot x}(\mathbf E(x)-\ii\lambda\mathbf B(x));
+\end{align*}
+\item 利用逆变换及等时对易关系证明
+\begin{align*}
+[a_\lambda(\mathbf k),a_{\lambda'}(\mathbf k')]&=[a_\lambda^\dagger(\mathbf k),a_{\lambda'}^\dagger(\mathbf k')]=0,\\
+[a_\lambda(\mathbf k),a_{\lambda'}^\dagger(\mathbf k')]&=(2\pi)^3 2k\delta^{(3)}(\mathbf k-\mathbf k')\delta_{\lambda\lambda'};
+\end{align*}
+\item 由 $H=\int\dd[3]x(\mathbf E^2+\mathbf B^2)/2$、$\mathbf P=\int\dd[3]x\,\mathbf E\times\mathbf B$ 证明
+\[
+H=\sum_\lambda\int\widetilde{\dd k}\,k a_\lambda^\dagger a_\lambda+\text{常数},\qquad
+\mathbf P=\sum_\lambda\int\widetilde{\dd k}\,\mathbf k a_\lambda^\dagger a_\lambda+\text{常矢量}.
+\]
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由右手基的叉乘关系，
+\[
+\hat{\mathbf k}\times\mathbf e_\lambda=\ii\lambda\mathbf e_\lambda,\quad
+\hat{\mathbf k}\times\mathbf e_\lambda^*=-\ii\lambda\mathbf e_\lambda^*,\quad
+\hat{\mathbf k}\cdot\mathbf e_\lambda=0,
+\]
+且 $\mathbf e_\lambda\cdot\mathbf e_{\lambda'}^*=\delta_{\lambda\lambda'}$，$\mathbf e_\lambda\cdot\mathbf e_{\lambda'}=\delta_{\lambda,-\lambda'}$。故 $\nabla\cdot\mathbf E=\nabla\cdot\mathbf B=0$。对任一正频率项 $\mathbf E_+=k a_\lambda\mathbf e_\lambda^*\ee^{-\ii k\cdot x}$，有 $\mathbf B_+=-\ii\lambda\mathbf E_+$。于是
+\begin{align*}
+\partial_t\mathbf E_+&=-\ii k\mathbf E_+, &\nabla\times\mathbf B_+&=\ii\mathbf k\times(-\ii\lambda\mathbf E_+)=-\ii k\mathbf E_+,\\
+\partial_t\mathbf B_+&=-\lambda k\mathbf E_+, &-\nabla\times\mathbf E_+&=-\ii\mathbf k\times\mathbf E_+=-\lambda k\mathbf E_+.
+\end{align*}
+负频率项为上述式的共轭，四条 Maxwell 方程均成立。
+\item 将两场组合为
+\begin{align*}
+\mathbf E+\ii\lambda\mathbf B
+&=\sum_{\sigma=\pm1}\int\widetilde{\dd p}\,p\bigl[(1+\lambda\sigma)a_\sigma\mathbf e_\sigma^*\ee^{-\ii p\cdot x}\\
+&\hspace{10em}+(1-\lambda\sigma)a_\sigma^\dagger\mathbf e_\sigma\ee^{\ii p\cdot x}\bigr].
+\end{align*}
+乘 $\ee^{\ii k\cdot x}$ 并对空间积分，第一项给 $(2\pi)^3\delta^{(3)}(\mathbf p-\mathbf k)$，仅 $\sigma=\lambda$ 保留，测度中的 $2p$ 正好抵消系数 $2p$。第二项给 $(2\pi)^3\delta^{(3)}(\mathbf p+\mathbf k)$，仅 $\sigma=-\lambda$ 保留。由于 $\mathbf e_{-\lambda}(-\hat{\mathbf k})$ 与 $\mathbf e_\lambda(\hat{\mathbf k})$ 同为 $\hat{\mathbf k}\times$ 的本征值 $\ii\lambda$ 的本征矢，二者成比例；又 $\mathbf e_\lambda\cdot\mathbf e_\lambda=0$，投影后第二项消失。故逆变换的第一式成立；取 Hermitian 共轭即得第二式。
+\item 记 $C_i^{\lambda}=E_i+\ii\lambda B_i$、$D_i^{\lambda}=E_i-\ii\lambda B_i$。由第 1 题的对易关系，
+\begin{align*}
+[C_i^\lambda(\mathbf x),C_j^{\sigma}(\mathbf y)]&=(\sigma-\lambda)\epsilon_{ijk}\partial_{x^k}\delta_3,\\
+[C_i^\lambda(\mathbf x),D_j^{\sigma}(\mathbf y)]&=-(\sigma+\lambda)\epsilon_{ijk}\partial_{x^k}\delta_3.
+\end{align*}
+固定同一时刻，利用分部积分，
+\begin{align*}
+\int\dd[3]x\dd[3]y\,\ee^{\ii k\cdot x}\ee^{\pm\ii p\cdot y}\partial_{x^j}\delta_3
+&=\ii k_j(2\pi)^3\delta^{(3)}(\mathbf k\pm\mathbf p)\ee^{\ii(k\pm p)t}.
+\end{align*}
+这里 $k_j$ 指三维波矢分量。于是
+\begin{align*}
+[a_\lambda(\mathbf k),a_\sigma(\mathbf p)]
+&=\ii(\sigma-\lambda)(2\pi)^3\delta^{(3)}(\mathbf k+\mathbf p)\ee^{\ii(k+p)t}\\
+&\quad\times\mathbf k\cdot[\mathbf e_\lambda(\hat{\mathbf k})\times\mathbf e_\sigma(-\hat{\mathbf k})].
+\end{align*}
+若 $\sigma=\lambda$，系数为零；若 $\sigma=-\lambda$，两个偏振矢量平行，叉积为零。共轭后也有 $[a^\dagger,a^\dagger]=0$。混合项为
+\begin{align*}
+[a_\lambda(\mathbf k),a_\sigma^\dagger(\mathbf p)]
+&=-\ii(\sigma+\lambda)(2\pi)^3\delta^{(3)}(\mathbf k-\mathbf p)\\
+&\quad\times\mathbf e_\lambda\cdot(\mathbf e_\sigma^*\times\mathbf k).
+\end{align*}
+利用 $\mathbf e_\sigma^*\times\mathbf k=\ii\sigma k\mathbf e_\sigma^*$，最后的标量积为 $\ii\sigma k\delta_{\lambda\sigma}$，故
+\[
+\boxed{[a_\lambda(\mathbf k),a_\sigma^\dagger(\mathbf p)]=(2\pi)^3 2k\delta_{\lambda\sigma}\delta^{(3)}(\mathbf k-\mathbf p).}
+\]
+\item 将 $\mathbf E=\mathbf E_++\mathbf E_-$、$\mathbf B=\mathbf B_++\mathbf B_-$ 代入，其中下标 $+$、$-$ 分别表示湮灭与产生算符项。$H$ 的 $aa$ 项积分后正比于
+\[
+(1-\lambda\sigma)\mathbf e_\lambda^*(\hat{\mathbf k})\cdot\mathbf e_\sigma^*(-\hat{\mathbf k})\,a_\lambda(\mathbf k)a_\sigma(-\mathbf k).
+\]
+若 $\lambda=\sigma$，前因子为零；若 $\lambda=-\sigma$，两偏振矢量平行且各自与自身的双线性点积为零。因此 $aa$ 及 $a^\dagger a^\dagger$ 项均消失。$a_\lambda^\dagger a_\sigma$ 项在空间积分后有 $\mathbf p=\mathbf k$，其偏振因子为 $(1+\lambda\sigma)\delta_{\lambda\sigma}=2\delta_{\lambda\sigma}$。结合测度，
+\begin{align*}
+H&=\frac12\sum_\lambda\int\frac{\dd[3]k}{(2\pi)^3 2k}\frac{k^2}{2k}\,2(a_\lambda a_\lambda^\dagger+a_\lambda^\dagger a_\lambda)\\
+&=\frac12\sum_\lambda\int\widetilde{\dd k}\,k(a_\lambda a_\lambda^\dagger+a_\lambda^\dagger a_\lambda).
+\end{align*}
+交换 $a_\lambda,a_\lambda^\dagger$ 后，对易子是与态无关的零点能，故得所求 $H$。
+
+对于 $\mathbf P$，$aa$ 项在交换两个积分变量后可写成正比于 $\ii(\lambda-\sigma)\mathbf e_\lambda^*(\hat{\mathbf k})\times\mathbf e_\sigma^*(-\hat{\mathbf k})$ 的形式，故同样消失。混合项中 $\mathbf p=\mathbf k$，利用
+\[
+\mathbf e_\lambda^*\times\mathbf e_\sigma=-\ii\lambda\delta_{\lambda\sigma}\hat{\mathbf k},\quad
+\mathbf e_\lambda\times\mathbf e_\sigma^*=\ii\lambda\delta_{\lambda\sigma}\hat{\mathbf k},
+\]
+分别乘以 $\ii\sigma$ 和 $-\ii\sigma$，得到两项均为 $\delta_{\lambda\sigma}\hat{\mathbf k}$。于是
+\[
+\mathbf P=\frac12\sum_\lambda\int\widetilde{\dd k}\,\mathbf k(a_\lambda a_\lambda^\dagger+a_\lambda^\dagger a_\lambda).
+\]
+正常排序后，两个算符的最终表达式为
+\[
+\boxed{\begin{aligned}
+H&=\sum_\lambda\int\widetilde{\dd k}\,k\,a_\lambda^\dagger a_\lambda+E_{\mathrm{vac}},\\
+\mathbf P&=\sum_\lambda\int\widetilde{\dd k}\,\mathbf k\,a_\lambda^\dagger a_\lambda+\mathbf P_{\mathrm{vac}}.
+\end{aligned}}
+\]
+反演对称的动量正则化下 $\mathbf P_{\mathrm{vac}}=0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+设 $\alpha,\beta$ 为两个二维 Grassmann 列矢量，$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 为任意复矩阵。积分约定为 $\int\dd\theta\,\theta=1$，$\int\dd\theta\,1=0$，多重积分从右向左作用。
+\begin{enumerate}
+\item 将 $\exp(\alpha^{\mathsf T}A\beta)$ 展开为有限多项式；
+\item 计算 $\int\prod_{i=1}^2\dd\beta_i\dd\alpha_i\exp(\alpha^{\mathsf T}A\beta)$，并与 $\det A$ 比较；
+\item 设 $\xi$ 为四维 Grassmann 列矢量，
+\[
+M=\begin{pmatrix}0&a&b&c\\-a&0&d&e\\-b&-d&0&f\\-c&-e&-f&0\end{pmatrix}.
+\]
+展开 $\exp(\xi^{\mathsf T}M\xi/2)$ 并计算 $\int\dd\xi_4\dd\xi_3\dd\xi_2\dd\xi_1\exp(\xi^{\mathsf T}M\xi/2)$；
+\item 计算 $\operatorname{Pf}M$，并与上述积分比较；
+\item 验证 $(\operatorname{Pf}M)^2=\det M$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $X=a\alpha_1\beta_1+b\alpha_1\beta_2+c\alpha_2\beta_1+d\alpha_2\beta_2$。由于每个 Grassmann 变量的平方为零，$X^3=0$；$X^2$ 中仅四个变量各出现一次的项非零，偶次单项式相互交换。因此
+\begin{align*}
+X^2/2&=ad\alpha_1\beta_1\alpha_2\beta_2+bc\alpha_1\beta_2\alpha_2\beta_1\\
+&=(ad-bc)\alpha_1\beta_1\alpha_2\beta_2.
+\end{align*}
+故 $\boxed{\exp X=1+X+(ad-bc)\alpha_1\beta_1\alpha_2\beta_2}$。
+\item 积分测度为 $\dd\beta_1\dd\alpha_1\dd\beta_2\dd\alpha_2$。交换两个偶次因子后最高次项可写为 $\alpha_2\beta_2\alpha_1\beta_1$，其积分为 1，其他项均因缺少变量而为零。因此积分等于 $ad-bc=\det A$。
+\item 利用 $M_{ji}=-M_{ij}$ 及 $\xi_j\xi_i=-\xi_i\xi_j$，
+\[
+Y=\frac12\xi^TM\xi=a\xi_1\xi_2+b\xi_1\xi_3+c\xi_1\xi_4+d\xi_2\xi_3+e\xi_2\xi_4+f\xi_3\xi_4.
+\]
+$Y^3=0$，
+\begin{align*}
+Y^2/2&=af\xi_1\xi_2\xi_3\xi_4+be\xi_1\xi_3\xi_2\xi_4+cd\xi_1\xi_4\xi_2\xi_3\\
+&=(af-be+cd)\xi_1\xi_2\xi_3\xi_4.
+\end{align*}
+故 $\exp Y=1+Y+(af-be+cd)\xi_1\xi_2\xi_3\xi_4$。按给定测度积分，得 $\boxed{af-be+cd}$。
+\item Pfaffian 的定义为
+\[
+\operatorname{Pf}M=\frac1{2^2 2!}\sum_{\sigma\in S_4}\operatorname{sgn}(\sigma)M_{\sigma(1)\sigma(2)}M_{\sigma(3)\sigma(4)}.
+\]
+每个无序配对恰有 $2^2 2!$ 个排列，交换一对内部次序时符号和矩阵元同时变号，交换两对不改变符号。因此只需取 $(12)(34)$、$(13)(24)$、$(14)(23)$，代表排列符号依次为 $+,-,+$，得 $\operatorname{Pf}M=af-be+cd$，与积分相同。
+\item 沿第一行展开行列式，三个余子式为
+\begin{align*}
+D_{12}&=\det\begin{pmatrix}-a&d&e\\-b&0&f\\-c&-f&0\end{pmatrix}=-af^2-cdf+bef,\\
+D_{13}&=\det\begin{pmatrix}-a&0&e\\-b&-d&f\\-c&-e&0\end{pmatrix}=-aef+be^2-cde,\\
+D_{14}&=\det\begin{pmatrix}-a&0&d\\-b&-d&0\\-c&-e&-f\end{pmatrix}=-adf+bde-cd^2.
+\end{align*}
+故
+\begin{align*}
+\det M&=-aD_{12}+bD_{13}-cD_{14}\\
+&=a^2f^2+b^2e^2+c^2d^2-2abef+2acdf-2bcde\\
+&=(af-be+cd)^2=(\operatorname{Pf}M)^2.
+\end{align*}
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+具有 $N$ 个单粒子态的费米系统，其哈密顿算符为 $\widehat H=\sum_{n,m=1}^N\widehat\psi_n^\dagger A_{nm}\widehat\psi_m$，$A=A^\dagger$ 不依赖时间，$\{\widehat\psi_n,\widehat\psi_m^\dagger\}=\delta_{nm}$。令 $\ket\alpha$ 为归一化的费米相干态，$\widehat\psi_n\ket\alpha=\alpha_n\ket\alpha$。
+\begin{enumerate}
+\item 对任意复时间 $t$，通过对角化 $A$ 求 $\mel{\alpha}{\ee^{-\ii\widehat Ht}}{\alpha'}$，用 $U=\exp(-\ii t A)$ 表示结果。
+\item 取 $N=2$，$A=\begin{pmatrix}2.8&1.2+0.7\ii\\1.2-0.7\ii&3.1\end{pmatrix}$，$t=1-\ii$。令 $t_j=t(M+1-j)/(M+1)$，$\alpha_0=\alpha$、$\alpha_{M+1}=\alpha'$，数值验证
+\begin{align*}
+\mel{\alpha}{\ee^{-\ii\widehat Ht}}{\alpha'}&=\lim_{M\to\infty}\int\prod_{j=1}^M\dd\alpha_j^*\dd\alpha_j\\
+&\quad\times\exp\left\{\sum_{j=0}^M\left[-\frac12\alpha_j^*(\alpha_j-\alpha_{j+1})\right.\right.\\
+&\hspace{7em}\left.\left.+\frac12(\alpha_j^*-\alpha_{j+1}^*)\alpha_{j+1}-\ii(t_j-t_{j+1})\alpha_j^* A\alpha_{j+1}\right]\right\}.
+\end{align*}
+依次取 $M=1,2,4,8,16,\ldots$，判断离散结果是否收敛至精确解。多重测度对每个模式取归一化\[\int\dd\alpha^*\dd\alpha\,\ee^{-\alpha^*\alpha}=1.\]
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取酉矩阵 $V$ 使 $A=V\diag(\varepsilon_1,\ldots,\varepsilon_N)V^\dagger$，令 $b=V^\dagger\widehat\psi$、$\beta=V^\dagger\alpha$，则
+\[
+\{b_i,b_j^\dagger\}=(V^\dagger V)_{ij}=\delta_{ij},\quad \widehat H=\sum_i\varepsilon_i b_i^\dagger b_i,\quad b_i\ket\alpha=\beta_i\ket\alpha.
+\]
+一个模式的数算符 $n=b^\dagger b$ 满足 $n^2=b^\dagger(1-b^\dagger b)b=n$，从而
+\[
+\ee^{-\ii\varepsilon tn}=1+(\ee^{-\ii\varepsilon t}-1)n.
+\]
+不同模式的数算符相互交换。以单模式归一化相干态 $\ket\beta=\ee^{-\beta^*\beta/2}\ee^{b^\dagger\beta}\ket0$ 展开为真空态与单粒子态，得到
+\begin{align*}
+\mel{\beta}{\ee^{-\ii\varepsilon tn}}{\beta'}&=\ee^{-(\beta^*\beta+\beta'^*\beta')/2}(1+\beta^*\ee^{-\ii\varepsilon t}\beta')\\
+&=\exp[-(\beta^*\beta+\beta'^*\beta')/2+\beta^*\ee^{-\ii\varepsilon t}\beta'].
+\end{align*}
+乘上所有模式的因子（指数内各项为偶 Grassmann 元素，彼此交换），并代入 $\beta=V^\dagger\alpha$，得到
+\[
+\boxed{\mel{\alpha}{\ee^{-\ii\widehat Ht}}{\alpha'}=\exp\left[-\frac{\alpha^*\alpha+\alpha'^*\alpha'}2+\alpha^* U\alpha'\right].}
+\]
+其中 $U=V\diag(\ee^{-\ii t\varepsilon_i})V^\dagger=\ee^{-\ii tA}$，$\alpha^*$ 表示共轭行矢量。
+\item 令 $\delta t=t/(M+1)$、$C=I-\ii\delta t A$。原离散指数逐项展开后为
+\begin{align*}
+S_M&=\sum_{j=0}^M\left[-\frac12\alpha_j^*\alpha_j-\frac12\alpha_{j+1}^*\alpha_{j+1}+\alpha_j^*C\alpha_{j+1}\right]\\
+&=-\frac12(\alpha^*\alpha+\alpha'^*\alpha')-\sum_{j=1}^M\alpha_j^*\alpha_j+\sum_{j=0}^M\alpha_j^*C\alpha_{j+1}.
+\end{align*}
+对一组中间变量 $z$，利用平移不改变 Berezin 测度，
+\begin{align*}
+-z^*z+u^*z+z^*v&=-(z^*-u^*)(z-v)+u^*v,\\
+\int\dd z^*\dd z\,\exp(-z^*z+u^*z+z^*v)&=\ee^{u^*v}.
+\end{align*}
+逐次令 $u^*=\alpha^*C^j$、$v=C\alpha_{j+1}$ 积掉 $\alpha_j$：第一步将 $\alpha^*C\alpha_1+\alpha_1^*C\alpha_2$ 连成 $\alpha^*C^2\alpha_2$，第 $j$ 步连成 $\alpha^*C^{j+1}\alpha_{j+1}$。因此有限 $M$ 的积分精确等于
+\[
+K_M=\exp\left[-\frac12(\alpha^*\alpha+\alpha'^*\alpha')+\alpha^*U_M\alpha'\right],\qquad U_M=\left(I-\frac{\ii tA}{M+1}\right)^{M+1}.
+\]
+由 $\log(I+X)=X-X^2/2+O(X^3)$，当 $M$ 足够大时
+\[
+(M+1)\log C=-\ii tA+\frac{t^2 A^2}{2(M+1)}+O((M+1)^{-2}),
+\]
+故 $U_M\to U$，误差为 $O(M^{-1})$。
+
+数值计算得
+\[
+U\simeq\begin{pmatrix}
+0.00006086-0.11178689\ii&-0.05967111+0.09395206\ii\\
+0.05241031+0.09818752\ii&-0.00084674-0.08776944\ii
+\end{pmatrix}.
+\]
+由于 $N=2$，去掉公共的端点归一化因子后，$K_M$ 的所有非零 Grassmann 系数由 $U_M$ 的四个元素及 $\det U_M$ 决定：
+\[
+\ee^{\alpha^*U_M\alpha'}=1+\alpha^*U_M\alpha'+\det U_M\,\alpha_1^*\alpha_1'\alpha_2^*\alpha_2'.
+\]
+用 Python 计算 $U_M$ 与矩阵指数 $U$ 的 Frobenius 范数误差，同时记录四次项的误差。数值如下：
+\begin{center}
+\begin{tabular}{rccc}\toprule
+$M$&$\|U_M-U\|_F$&$\|U_M-U\|_F/\|U\|_F$&$|\det U_M-\det U|$\\\midrule
+1&$6.116511$&$28.84128$&$3.98124$\\
+2&$3.499100$&$16.49936$&$1.23837$\\
+4&$0.553383$&$2.609376$&$0.132579$\\
+8&$0.084640$&$0.399103$&$0.0123301$\\
+16&$0.036828$&$0.173655$&$0.00423737$\\
+32&$0.017956$&$0.084668$&$0.00194002$\\
+64&$0.008902$&$0.041976$&$0.00093839$\\
+128&$0.004435$&$0.020913$&$0.000462348$\\
+256&$0.002214$&$0.010440$&$0.000229572$\\
+512&$0.001106$&$0.005216$&$0.000114398$\\
+1024&$0.000553$&$0.002607$&$0.0000571038$\\\bottomrule
+\end{tabular}
+\end{center}
+误差在大 $M$ 时每加倍约减半；行列式是矩阵元素的多项式，亦随之收敛。因此离散 Grassmann 积分确实趋于精确相干态传播振幅。
+\end{enumerate}
+\end{solution}
+\end{question}
+\begin{question}
+在自由 Dirac 场理论中，$\overline\Psi=\Psi^\dagger\gamma^0$，$\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}$，拉格朗日密度 $\mathcal L=\overline\Psi(\ii\gamma^\mu\partial_\mu-m)\Psi$。利用路径积分求
+\[
+\mel0{T\widehat\Psi_a(x)\widehat\Psi_b(y)}0,\qquad
+\mel0{T\widehat\Psi_a(x)\widehat{\overline\Psi}_b(y)}0.
+\]
+允许保留四动量积分。
+\begin{solution}
+令 $D=\ii\gamma^\mu\partial_\mu-m$，其逆取真空 Feynman 边界条件。引入彼此独立的 Grassmann 源 $\eta,\overline\eta$，归一化生成泛函为
+\[
+Z[\overline\eta,\eta]=\frac{\int\mathcal D\overline\Psi\mathcal D\Psi\,\exp\{\ii\int\dd[4]x(\overline\Psi D\Psi+\overline\eta\Psi+\overline\Psi\eta)\}}{\int\mathcal D\overline\Psi\mathcal D\Psi\,\exp(\ii\int\dd[4]x\,\overline\Psi D\Psi)}.
+\]
+这里将算符乘积理解为包含时空卷积。利用 Grassmann 平移，配方为
+\begin{align*}
+\overline\Psi D\Psi+\overline\eta\Psi+\overline\Psi\eta&=(\overline\Psi+\overline\eta D^{-1})D(\Psi+D^{-1}\eta)-\overline\eta D^{-1}\eta,\\
+Z[\overline\eta,\eta]&=\exp\left[-\ii\int\dd[4]x\dd[4]y\,\overline\eta_a(x)D^{-1}_{ab}(x,y)\eta_b(y)\right].
+\end{align*}
+生成泛函中没有只含两个 $\overline\eta$ 的二次项，故 $\boxed{\mel0{T\widehat\Psi_a(x)\widehat\Psi_b(y)}0=0}$。为确定混合二点函数的符号，将源项指数直接展开到二阶：
+\begin{align*}
+\frac{\ii^2}{2}(\overline\eta\Psi+\overline\Psi\eta)^2\big|_{\overline\eta\eta}
+&=-\int\dd[4]x\dd[4]y\,\overline\eta_a(x)\Psi_a(x)\overline\Psi_b(y)\eta_b(y).
+\end{align*}
+这里 Grassmann 偶次的两项相互交换，系数 $2$ 消去 $1/2$，而 $\overline\eta\Psi\overline\Psi\eta$ 已按源在外的次序排列。与 $Z$ 中 $-\ii\overline\eta D^{-1}\eta$ 比较，得 $\langle T\Psi_a(x)\overline\Psi_b(y)\rangle=\ii D^{-1}_{ab}(x,y)$。
+
+取 Fourier 核 $\ee^{-\ii p\cdot(x-y)}$，$D$ 对应 $\not p-m$。Clifford 代数给出
+\begin{align*}
+\not p^2&=\tfrac12p_\mu p_\nu\{\gamma^\mu,\gamma^\nu\}=p^2I,\\
+(\not p-m)(\not p+m)&=(p^2-m^2)I.
+\end{align*}
+按 Feynman 极点处方取逆，得到
+\[
+\boxed{\mel0{T\widehat\Psi_a(x)\widehat{\overline\Psi}_b(y)}0
+=\int\frac{\dd[4]p}{(2\pi)^4}\frac{\ii(\not p+m)_{ab}}{p^2-m^2+\ii0}\ee^{-\ii p\cdot(x-y)}.}
+\]
+\end{solution}
+\end{question}
+\begin{question}
+对于自由电磁场 $\mathcal L=-F_{\mu\nu}F^{\mu\nu}/4$，求下列规范下的光子传播子 $\Delta^{\mu\nu}(x,y)=\mel0{TA^\mu(x)A^\nu(y)}0$：
+\begin{enumerate}
+\item 时间规范 $n\cdot A=0$，$n^\mu=(1,0,0,0)$；
+\item 轴向规范 $n\cdot A=0$，$n^\mu=(0,1,0,0)$；
+\item 光锥规范 $n\cdot A=0$，$n^\mu=(1,1,0,0)$；
+\item Coulomb 规范 $\nabla\cdot\mathbf A=0$。
+\end{enumerate}
+定义动量空间约化传播子 $\widehat\Delta^{\mu\nu}$ 为
+\[
+\Delta^{\mu\nu}(x,y)=-\ii\int\frac{\dd[4]k}{(2\pi)^4}\widehat\Delta^{\mu\nu}(k)\ee^{-\ii k\cdot(x-y)}.
+\]
+对每种规范验证
+\begin{align*}
+&k^\nu k^\sigma\widehat\Delta^{\mu\rho}+k^\mu k^\rho\widehat\Delta^{\nu\sigma}-k^\mu k^\sigma\widehat\Delta^{\nu\rho}-k^\nu k^\rho\widehat\Delta^{\mu\sigma}\\
+&\qquad=\frac{\eta^{\mu\rho}k^\nu k^\sigma+\eta^{\nu\sigma}k^\mu k^\rho-\eta^{\nu\rho}k^\mu k^\sigma-\eta^{\mu\sigma}k^\nu k^\rho}{k^2+\ii0}.
+\end{align*}
+规范条件的残余零模以边界条件固定；涉及 $n\cdot k=0$ 的规范极点须采用一致的分布处方。
+\begin{solution}
+前三种规范均可加入 $\mathcal L_{\mathrm{gf}}=-(n\cdot A)^2/(2\xi)$，最后取 $\xi\to0$。由 $F_{\mu\nu}(k)=-\ii(k_\mu A_\nu-k_\nu A_\mu)$，作用量经分部积分后为
+\[
+S=\frac12\int\frac{\dd[4]k}{(2\pi)^4} A_\mu(-k)K^{\mu\nu}(k)A_\nu(k),\qquad K^{\mu\nu}=-k^2\eta^{\mu\nu}+k^\mu k^\nu-\xi^{-1}n^\mu n^\nu.
+\]
+对带源 Gaussian 积分配方，得到二点函数的 Fourier 核为 $\ii K^{-1}$。设 $s=n\cdot k\ne0$，$R^{\mu\nu}=\eta^{\mu\nu}-(k^\mu n^\nu+n^\mu k^\nu)/s+Ck^\mu k^\nu/s^2$，则
+\begin{align*}
+k_\mu R^{\mu\nu}&=-k^2n^\nu/s+Ck^2k^\nu/s^2,\\
+n_\mu R^{\mu\nu}&=(C-n^2)k^\nu/s.
+\end{align*}
+将 $G^{\mu\nu}=-R^{\mu\nu}/k^2$ 代入 $K^{\mu\alpha}G_{\alpha}{}^\nu$，有
+\begin{align*}
+K^{\mu\alpha}G_{\alpha}{}^\nu
+&=R^{\mu\nu}+k^\mu(n^\nu/s-C k^\nu/s^2)+\frac{C-n^2}{\xi k^2s}n^\mu k^\nu\\
+&=\eta^{\mu\nu}+\left(\frac{C-n^2}{\xi k^2}-1\right)\frac{n^\mu k^\nu}s.
+\end{align*}
+所以 $C=n^2+\xi k^2$。取 $\xi\to0$ 并对物理极点施加 Feynman 处方，得到
+\[
+\widehat\Delta_n^{\mu\nu}(k)=\frac1{k^2+\ii0}\left[\eta^{\mu\nu}-\frac{k^\mu n^\nu+n^\mu k^\nu}{n\cdot k}+\frac{n^2 k^\mu k^\nu}{(n\cdot k)^2}\right].
+\]
+这一表达式满足 $n_\mu\widehat\Delta_n^{\mu\nu}=0$；$n\cdot k$ 的逆应在固定残余规范后理解，例如光锥规范可采用 Mandelstam--Leibbrandt 处方（取辅助零矢量 $\bar n$ 且 $n\cdot\bar n\ne0$，$1/[n\cdot k]=(\bar n\cdot k)/[(n\cdot k)(\bar n\cdot k)+\ii0]$）。同一处方下平方逆由相应的二阶分布确定。原始规范条件本身不唯一确定这些残余极点处方，但不影响下述场强组合。
+
+为逐一检验，记 $\mathcal T[D]^{\mu\nu\rho\sigma}=k^\nu k^\sigma D^{\mu\rho}+k^\mu k^\rho D^{\nu\sigma}-k^\mu k^\sigma D^{\nu\rho}-k^\nu k^\rho D^{\mu\sigma}$。对于任意矢量函数 $f$，直接展开：
+\begin{align*}
+\mathcal T[kf+fk]^{\mu\nu\rho\sigma}
+&=k^\nu k^\sigma(k^\mu f^\rho+f^\mu k^\rho)+k^\mu k^\rho(k^\nu f^\sigma+f^\nu k^\sigma)\\
+&\quad-k^\mu k^\sigma(k^\nu f^\rho+f^\nu k^\rho)-k^\nu k^\rho(k^\mu f^\sigma+f^\mu k^\sigma)=0,
+\end{align*}
+其中 $f^\rho,f^\mu,f^\sigma,f^\nu$ 的系数分别两两抵消。$kk$ 项亦属此形式。以下所有传播子均由题中 Fourier 积分获得。
+\begin{enumerate}
+\item $n^2=1$、$s=k^0$，记 $t^\mu=(1,0,0,0)$，则
+\[
+\boxed{\widehat\Delta_T^{\mu\nu}=\frac{\eta^{\mu\nu}-(k^\mu t^\nu+t^\mu k^\nu)/k^0+k^\mu k^\nu/(k^0)^2}{k^2+\ii0}.}
+\]
+特别有 $\widehat\Delta_T^{00}=\widehat\Delta_T^{0i}=0$、$\widehat\Delta_T^{ij}=(-\delta_{ij}+k^ik^j/(k^0)^2)/(k^2+\ii0)$。与 $\eta^{\mu\nu}/(k^2+\ii0)$ 之差是 $kf+fk$，故 $\mathcal T[\widehat\Delta_T]=\mathcal T[\eta/(k^2+\ii0)]$。
+\item 记 $a^\mu=(0,1,0,0)$，$s=-k^1$、$a^2=-1$，得
+\[
+\boxed{\widehat\Delta_A^{\mu\nu}=\frac{\eta^{\mu\nu}+(k^\mu a^\nu+a^\mu k^\nu)/k^1-k^\mu k^\nu/(k^1)^2}{k^2+\ii0}.}
+\]
+代入 $\mu=1$ 得 $\widehat\Delta_A^{1\nu}=0$。后两项在 $\mathcal T$ 中分别为零，故验证成立。
+\item $\ell^\mu=(1,1,0,0)$，$\ell^2=0$、$s=k^0-k^1$，于是
+\[
+\boxed{\widehat\Delta_L^{\mu\nu}=\frac{\eta^{\mu\nu}-(k^\mu\ell^\nu+\ell^\mu k^\nu)/(k^0-k^1)}{k^2+\ii0}.}
+\]
+$\ell_\mu\widehat\Delta_L^{\mu\nu}=0$，且纯规范项的 $\mathcal T$ 为零，所需恒等式成立。
+\item 记 $\kappa=|\mathbf k|>0$，$\mathbf A=\mathbf A_T+\mathbf A_{\parallel}$，$\mathbf k\cdot\mathbf A_T=0$。Coulomb 规范令 $\mathbf A_{\parallel}=0$。在 $\mathcal L=(\mathbf E^2-\mathbf B^2)/2$ 中代入 $\mathbf E=-\partial_t\mathbf A_T-\nabla A^0$、$\mathbf B=\nabla\times\mathbf A_T$，空间积分后交叉项因 $\mathbf k\cdot\mathbf A_T=0$ 消失。作用量在 Fourier 空间分解为
+\[
+S=\frac12\int\frac{\dd[4]k}{(2\pi)^4}\left[\kappa^2 A^0(-k)A^0(k)+k^2\mathbf A_T(-k)\cdot\mathbf A_T(k)\right].
+\]
+横向投影 $P_{ij}=\delta_{ij}-k^ik^j/\kappa^2$ 满足 $P^2=P$、$P_{ij}k^j=0$。分别对两个独立 Gaussian 核求逆并乘 $\ii$，得到
+\[
+\boxed{\widehat\Delta_C^{00}=-\frac1{\kappa^2},\qquad \widehat\Delta_C^{0i}=\widehat\Delta_C^{i0}=0,\qquad \widehat\Delta_C^{ij}=-\frac{P_{ij}}{k^2+\ii0}.}
+\]
+在 Feynman 极限下与 $\eta^{\mu\nu}/(k^2+\ii0)$ 相减，各分量为
+\[
+D^{00}=-\frac{(k^0)^2}{\kappa^2(k^2+\ii0)},\qquad D^{0i}=0,\qquad D^{ij}=\frac{k^ik^j}{\kappa^2(k^2+\ii0)}.
+\]
+令 $f^\mu=(-k^0,\mathbf k)/(2\kappa^2(k^2+\ii0))$，即有 $D^{\mu\nu}=k^\mu f^\nu+f^\mu k^\nu$。故 $\mathcal T[\widehat\Delta_C]$ 亦等于 $\mathcal T[\eta/(k^2+\ii0)]$。展开后即为题给右端，四种规范均已验证。
+\end{enumerate}
+\end{solution}
+\end{question}

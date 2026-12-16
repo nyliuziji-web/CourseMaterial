@@ -1,0 +1,140 @@
+\heading{第9次作业}
+
+\begin{question}
+根据 Ising 模型的平均场理论，导出弱场、高温条件下顺磁固体的磁物态方程，即 Curie--Weiss 定律。设每个格点上的自旋 $\sigma_i=\pm1$，磁矩沿外场的分量为 $\mu\sigma_i$，最近邻铁磁交换能为 $J>0$，配位数为 $q$，外加磁场强度为 $H$，外加磁感应强度为 $\mu_0H$，忽略退磁场。
+\begin{solution}
+设系统含 $N$ 个自旋，体积为 $V$，数密度为 $n=N/V$，平均自旋为 $m=\langle\sigma_i\rangle$，逆温度为 $\beta=1/(k_{\mathrm B}T)$。Ising 哈密顿量为
+\[
+\mathcal H=-J\sum_{\langle ij\rangle}\sigma_i\sigma_j-\mu\mu_0H\sum_{i=1}^N\sigma_i,
+\]
+其中 $\langle ij\rangle$ 表示每对最近邻格点只计一次。将自旋乘积展开为
+\begin{align*}
+\sigma_i\sigma_j
+&=m(\sigma_i+\sigma_j)-m^2+(\sigma_i-m)(\sigma_j-m)\\
+&\simeq m(\sigma_i+\sigma_j)-m^2,
+\end{align*}
+即忽略涨落乘积。每个格点属于 $q$ 对最近邻，最近邻总对数为 $Nq/2$，故
+\begin{align*}
+\mathcal H_{\mathrm{MF}}
+&=-Jm\sum_{\langle ij\rangle}(\sigma_i+\sigma_j)
++\frac{NqJm^2}{2}-\mu\mu_0H\sum_i\sigma_i\\
+&=\frac{NqJm^2}{2}-(qJm+\mu\mu_0H)\sum_i\sigma_i.
+\end{align*}
+令 $h_{\mathrm{eff}}=qJm+\mu\mu_0H$。单自旋的两种取向分别具有 Boltzmann 权重 $\ee^{\beta h_{\mathrm{eff}}}$ 和 $\ee^{-\beta h_{\mathrm{eff}}}$，所以
+\begin{align*}
+m&=\frac{\sum_{\sigma=\pm1}\sigma\ee^{\beta h_{\mathrm{eff}}\sigma}}
+{\sum_{\sigma=\pm1}\ee^{\beta h_{\mathrm{eff}}\sigma}}
+=\frac{\ee^{\beta h_{\mathrm{eff}}}-\ee^{-\beta h_{\mathrm{eff}}}}
+{\ee^{\beta h_{\mathrm{eff}}}+\ee^{-\beta h_{\mathrm{eff}}}}\\
+&=\tanh\bigl[\beta(qJm+\mu\mu_0H)\bigr].
+\end{align*}
+定义平均场临界温度 $T_{\mathrm C}^{\mathrm{MF}}=qJ/k_{\mathrm B}$。在 $T>T_{\mathrm C}^{\mathrm{MF}}$ 且外场足够弱时，$m$ 很小，利用 $\tanh x=x+O(x^3)$，保留外场的一阶项，得到
+\begin{align*}
+m&=\beta qJm+\beta\mu\mu_0H+O(H^3),\\
+(1-\beta qJ)m&=\beta\mu\mu_0H+O(H^3),\\
+m&=\frac{\mu\mu_0 H}{k_{\mathrm B}(T-T_{\mathrm C}^{\mathrm{MF}})}+O(H^3).
+\end{align*}
+磁化强度为 $M=n\mu m$，因此线性磁物态方程及磁化率为
+\[
+\boxed{M=\frac{C}{T-T_{\mathrm C}^{\mathrm{MF}}}H,\qquad
+\chi=\left.\frac{\partial M}{\partial H}\right|_{H=0}=\frac{C}{T-T_{\mathrm C}^{\mathrm{MF}}}},
+\qquad C=\frac{\mu_0n\mu^2}{k_{\mathrm B}}.
+\]
+这就是 Curie--Weiss 定律，适用于平均场顺磁相的线性响应区间。
+\end{solution}
+\end{question}
+
+\clearpage
+\begin{question}
+考虑 Ising 模型的 Bethe 近似。取一个中心自旋 $\sigma_0$ 及其 $q$ 个最近邻自旋 $\sigma_1,\ldots,\sigma_q$ 构成集团，其中 $\sigma_j=\pm1$。集团哈密顿量为
+\[
+H_c=-J\sigma_0\sum_{j=1}^q\sigma_j-\mathcal H\sum_{j=0}^q\sigma_j-\mathcal H'\sum_{j=1}^q\sigma_j,
+\]
+其中 $J>0$ 为最近邻交换能，$\mathcal H$ 为外场产生的单自旋 Zeeman 能量系数，$\mathcal H'$ 为集团外自旋作用在每个边缘自旋上的分子场能量系数，后者由自洽条件确定。令 $\beta=1/(k_{\mathrm B}T)$。
+\begin{enumerate}
+\item 求集团配分函数 $Z_c=\sum_{\{\sigma\}}\ee^{-\beta H_c}$，求和遍及集团内全部自旋构型。
+\item 由配分函数求边缘自旋平均值 $\langle\sigma_j\rangle$（$j=1,\ldots,q$）与中心自旋平均值 $\langle\sigma_0\rangle$。
+\item 当 $\mathcal H=0$ 时，利用平移不变性 $\langle\sigma_0\rangle=\langle\sigma_j\rangle$ 导出分子场 $\mathcal H'$ 的自洽方程。
+\item 求自发磁化临界温度满足的方程。对二维正方晶格 $q=4$，计算 $k_{\mathrm B}T_c/J$（保留四位有效数字），与严格结果 $k_{\mathrm B}T_c/J=2.269$ 及普通平均场理论比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $K=\beta J$，$h=\beta\mathcal H$，$h'=\beta\mathcal H'$，$b=h+h'$。在固定 $\sigma_0$ 时，各边缘自旋之间无直接相互作用，因而
+\begin{align*}
+Z_c&=\sum_{\sigma_0=\pm1}\ee^{h\sigma_0}
+\sum_{\sigma_1,\ldots,\sigma_q=\pm1}\prod_{j=1}^q\ee^{(K\sigma_0+b)\sigma_j}\\
+&=\sum_{\sigma_0=\pm1}\ee^{h\sigma_0}\prod_{j=1}^q
+\sum_{\sigma_j=\pm1}\ee^{(K\sigma_0+b)\sigma_j}\\
+&=\sum_{\sigma_0=\pm1}\ee^{h\sigma_0}[2\cosh(b+K\sigma_0)]^q.
+\end{align*}
+令 $C_\pm=\cosh(b\pm K)$，则
+\[
+\boxed{Z_c=2^q\bigl(\ee^h C_+^q+\ee^{-h}C_-^q\bigr).}
+\]
+\item 将 $h$ 与 $b$ 暂视为独立变量。指数中的场项为 $h\sigma_0+b\sum_{j=1}^q\sigma_j$，故中心自旋的平均值为
+\begin{align*}
+\langle\sigma_0\rangle
+&=\left.\frac{\partial \ln Z_c}{\partial h}\right|_{b,K}
+=\frac{\ee^h C_+^q-\ee^{-h}C_-^q}{\ee^h C_+^q+\ee^{-h}C_-^q}\\
+&=\boxed{\tanh\left(h+\frac{q}{2}\ln\frac{C_+}{C_-}\right)}.
+\end{align*}
+各边缘自旋等价，故 $q\langle\sigma_j\rangle=\partial_b\ln Z_c$。由 $\partial_b C_\pm=\sinh(b\pm K)$ 得
+\begin{align*}
+\langle\sigma_j\rangle
+&=\frac{1}{qZ_c}\frac{\partial Z_c}{\partial b}\\
+&=\boxed{\frac{\ee^h C_+^{q-1}\sinh(b+K)+\ee^{-h}C_-^{q-1}\sinh(b-K)}
+{\ee^h C_+^q+\ee^{-h}C_-^q}}.
+\end{align*}
+\item 当 $h=0$ 时，$b=h'$。记 $P(s_0,s_j)$ 为中心自旋和任意一个边缘自旋分别取 $s_0,s_j$ 的联合概率。对其余 $q-1$ 个边缘自旋求和，得
+\[
+P(s_0,s_j)=\frac{\ee^{Ks_0s_j+h's_j}[2\cosh(h'+Ks_0)]^{q-1}}{Z_c}.
+\]
+因此
+\begin{align*}
+\langle\sigma_0\rangle-\langle\sigma_j\rangle
+&=\sum_{s_0,s_j=\pm1}(s_0-s_j)P(s_0,s_j)\\
+&=2[P(+1,-1)-P(-1,+1)].
+\end{align*}
+平移不变性等价于这两个概率相等，即
+\begin{align*}
+\ee^{-K-h'}[2\cosh(h'+K)]^{q-1}
+&=\ee^{-K+h'}[2\cosh(h'-K)]^{q-1},\\
+\ee^{2h'}&=\left[\frac{\cosh(h'+K)}{\cosh(h'-K)}\right]^{q-1}.
+\end{align*}
+利用 $\cosh(h'\pm K)=\cosh h'\cosh K(1\pm\tanh h'\tanh K)$，两边取对数，得到自洽方程
+\begin{align*}
+h'&=\frac{q-1}{2}\ln\frac{\cosh(h'+K)}{\cosh(h'-K)}\\
+&=\boxed{(q-1)\operatorname{artanh}(\tanh K\tanh h')},
+\end{align*}
+其中 $h'=\beta\mathcal H'$、$K=\beta J$。
+\item 令 $t=\tanh K$，定义 $f(x)=(q-1)\operatorname{artanh}(t\tanh x)$。自洽方程为 $h'=f(h')$，始终有零解。由 $f(-x)=-f(x)$，只需讨论正解。对 $x>0$，
+\begin{align*}
+f'(x)&=(q-1)t\frac{1-\tanh^2 x}{1-t^2\tanh^2 x},\\
+f''(x)&=-\frac{2(q-1)t(1-t^2)\tanh x\,(1-\tanh^2 x)}{(1-t^2\tanh^2 x)^2}<0.
+\end{align*}
+故 $f'(x)$ 由 $f'(0)=(q-1)t$ 严格递减至零，而 $f(x)$ 在 $x\to\infty$ 时趋于有限值 $(q-1)K$。当 $f'(0)\leq1$ 时，$f(x)<x$（$x>0$），只有零解；当 $f'(0)>1$ 时，$f(x)-x$ 先正后负，存在唯一正解及其相反数。由 (b) 的结果 $\langle\sigma_0\rangle=\tanh[qh'/(q-1)]$，这对非零解对应两种自发磁化方向。
+
+因此临界点满足
+\begin{align*}
+(q-1)\tanh(\beta_c J)&=1,\\
+(q-1)\frac{\ee^{2\beta_c J}-1}{\ee^{2\beta_c J}+1}&=1,\\
+(q-2)\ee^{2\beta_c J}&=q.
+\end{align*}
+对 $q>2$，解得
+\[
+\boxed{\beta_c J=\frac12\ln\frac{q}{q-2},\qquad
+\frac{k_{\mathrm B}T_c^{\mathrm{Bethe}}}{J}=\frac{2}{\ln[q/(q-2)]}.}
+\]
+对二维正方晶格 $q=4$，普通平均场理论给出 $k_{\mathrm B}T_c^{\mathrm{MF}}/J=q=4$，Bethe 近似给出
+\[
+\boxed{\frac{k_{\mathrm B}T_c^{\mathrm{Bethe}}}{J}=\frac{2}{\ln2}=2.885.}
+\]
+与严格结果相比，两种近似的相对偏差为
+\[
+\frac{2/\ln2-2.269}{2.269}\times100\%=27.17\%,\qquad
+\frac{4-2.269}{2.269}\times100\%=76.29\%.
+\]
+Bethe 近似保留集团内中心自旋与最近邻自旋的关联，仅将集团外相互作用用分子场表示，因而比完全忽略自旋间关联的普通平均场理论更接近严格结果。
+\end{enumerate}
+\end{solution}
+\end{question}

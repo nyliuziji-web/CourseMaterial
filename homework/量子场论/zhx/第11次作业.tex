@@ -1,0 +1,171 @@
+\heading{第11次作业}
+
+\begin{question}
+在 QED 的基础上，令电子通过 Yukawa 相互作用与一个实标量场耦合。拉氏量为
+\begin{align*}
+\mathcal L={}&-\frac14 F_{\mu\nu}F^{\mu\nu}+\ii\bar\psi\gamma^\mu\partial_\mu\psi-M\bar\psi\psi
++\frac12(\partial_\mu\phi)^2-\frac{m^2}{2}\phi^2\\
+&-eA_\mu\bar\psi\gamma^\mu\psi-g\bar\psi\psi\phi.
+\end{align*}
+计算电子反常磁矩的 $O(g^2)$ 修正。一般情形的结果用一重积分表示即可。分别求出 $m\ll M$ 和 $m\gg M$ 两个极限下的解析渐近式。
+\begin{solution}
+记 $q=p'-p$，$P=p'+p$，$\gamma\cdot v=\gamma^\alpha v_\alpha$，$\sigma^{\mu\nu}=\ii[\gamma^\mu,\gamma^\nu]/2$，并简记 $\bar u'=\bar u(p')$、$u=u(p)$。在壳条件为
+\[
+p'^2=p^2=M^2,\qquad
+\bar u'\gamma\cdot p'=M\bar u',\qquad (\gamma\cdot p)u=Mu.
+\]
+记 $\Lambda^\mu$ 为 $O(g^2)$ 的一圈顶角修正，顶角为 $-\ii e(\gamma^\mu+\Lambda^\mu)$。$\Delta a_e$ 为 $q^2\to0$ 时在壳矩阵元中 $\ii\sigma^{\mu\nu}q_\nu/(2M)$ 的系数，$a_e=(g_e-2)/2$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+ fermion/.style={line width=.85pt,postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=2.5mm,width=1.6mm]}}}},
+ scalar/.style={line width=.8pt,dash pattern=on 4pt off 2.6pt},
+ photon/.style={line width=.8pt,decorate,decoration={snake,amplitude=.8mm,segment length=3.6mm}},
+ every node/.append style={font=\normalsize,fill=none,inner sep=1pt}]
+ \coordinate (a) at (-2,0);
+ \coordinate (b) at (0,-.72);
+ \coordinate (c) at (2,0);
+ \draw[fermion] (-3.7,0)--(a);
+ \draw[fermion] (a)--(b);
+ \draw[fermion] (b)--(c);
+ \draw[fermion] (c)--(3.7,0);
+ \draw[scalar] (a) to[out=65,in=115] (c);
+ \draw[photon] (0,-2.05)--(b);
+ \foreach \v in {a,b,c} {\fill (\v) circle (1.35pt);}
+ \node[above] at (-2.9,.13) {$p$};
+ \node[above] at (2.9,.13) {$p'$};
+ \node[below left] at (-1,-.48) {$p-\ell$};
+ \node[below right] at (1,-.48) {$p'-\ell$};
+ \node[above] at (0,1.43) {$\ell$};
+ \node[right] at (.22,-1.7) {$q$};
+\end{tikzpicture}
+\end{center}
+
+取 $d=4-2\epsilon$，$\mu_{\mathrm R}$ 为维数正则化尺度，记
+\begin{align*}
+D_1&=(p'-\ell)^2-M^2+\ii0,\quad D_2=(p-\ell)^2-M^2+\ii0,\quad D_3=\ell^2-m^2+\ii0,\\
+\int_{\mathcal T}\dd x\dd y&=\int_0^1\dd x\int_0^{1-x}\dd y,
+\qquad s=x+y,\qquad b=xp'+yp,\qquad L=\ell-b,\\
+b^2&=M^2(x+y)^2-xyq^2,\qquad \Delta=b^2+(1-s)m^2,\qquad \Delta_0=\Delta\big|_{q^2=0}.
+\end{align*}
+Feynman 参数恒等式为
+\begin{align*}
+\frac1{D_1D_2D_3}
+&=2\int_{\mathcal T}\frac{\dd x\dd y}{[xD_1+yD_2+(1-s)D_3]^3}\\
+&=2\int_{\mathcal T}\frac{\dd x\dd y}{[\ell^2-2b\cdot\ell-(1-s)m^2+\ii0]^3}\\
+&=2\int_{\mathcal T}\frac{\dd x\dd y}{(L^2-\Delta+\ii0)^3}.
+\end{align*}
+由 $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}$，
+\begin{align*}
+(2M-\gamma\cdot\ell)\gamma^\mu(2M-\gamma\cdot\ell)
+&=4M^2\gamma^\mu-2M\{\gamma\cdot\ell,\gamma^\mu\}
++(2\ell^\mu-\gamma^\mu\gamma\cdot\ell)\gamma\cdot\ell\\
+&=(4M^2-\ell^2)\gamma^\mu-4M\ell^\mu+2\ell^\mu\gamma\cdot\ell.
+\end{align*}
+记积分测度 $\dd\Pi_L=\mu_{\mathrm R}^{2\epsilon}\dd[d]L/(2\pi)^d$，标准圈积分为
+\begin{align*}
+\mathcal J_n(\Delta)&=\int\frac{\dd\Pi_L}{(L^2-\Delta+\ii0)^n}
+=\frac{\ii(-1)^n\mu_{\mathrm R}^{2\epsilon}}{(4\pi)^{d/2}}
+\frac{\Gamma(n-d/2)}{\Gamma(n)}(\Delta-\ii0)^{d/2-n},\\
+I_0&=\mathcal J_3(\Delta)
+=-\frac{\ii\mu_{\mathrm R}^{2\epsilon}\Gamma(3-d/2)}{2(4\pi)^{d/2}}(\Delta-\ii0)^{d/2-3},\\
+I_2&=\int\frac{L^2\dd\Pi_L}{(L^2-\Delta+\ii0)^3}
+=\mathcal J_2(\Delta)+\Delta\mathcal J_3(\Delta)\\
+&=\frac{\ii d\mu_{\mathrm R}^{2\epsilon}\Gamma(2-d/2)}{4(4\pi)^{d/2}}(\Delta-\ii0)^{d/2-2}.
+\end{align*}
+由积分恒等式（$f(L^2)=(L^2-\Delta+\ii0)^{-3}$）
+\begin{align*}
+\int L^\mu f(L^2)\dd\Pi_L&=0,\qquad
+\int L^\mu L^\nu f(L^2)\dd\Pi_L=\frac{\eta^{\mu\nu}}d I_2,\\
+\int \ell^\mu f(L^2)\dd\Pi_L&=b^\mu I_0,\qquad
+\int \ell^2 f(L^2)\dd\Pi_L=b^2 I_0+I_2,\\
+\int \ell^\mu(\gamma\cdot\ell)f(L^2)\dd\Pi_L
+&=b^\mu(\gamma\cdot b)I_0+\frac{\gamma^\mu}{d}I_2,
+\end{align*}
+以及在壳恒等式
+\begin{align*}
+\bar u'(\gamma\cdot b)u&=\bar u'(x\gamma\cdot p'+y\gamma\cdot p)u=Ms\bar u'u,\\
+2M\bar u'\gamma^\mu u
+&=\bar u'\bigl[(\gamma\cdot p')\gamma^\mu+\gamma^\mu(\gamma\cdot p)\bigr]u\\
+&=\bar u'\bigl[P^\mu+\ii\sigma^{\mu\nu}q_\nu\bigr]u,\\
+\int_{\mathcal T} b^\mu w\dd x\dd y
+&=\frac12\int_{\mathcal T}[b^\mu(x,y)+b^\mu(y,x)]w\dd x\dd y\\
+&=\frac{P^\mu}{2}\int_{\mathcal T} s w\dd x\dd y,\qquad w(x,y)=w(y,x).
+\end{align*}
+从费曼规则直接计算完整矩阵元：
+\allowdisplaybreaks[3]
+\begin{align*}
+\bar u'\Lambda^\mu u
+&=\frac{(-\ii g)^2\ii^3(-\ii e)}{-\ii e}\int
+\frac{\dd\Pi_\ell\,\bar u'(\gamma\cdot p'-\gamma\cdot\ell+M)\gamma^\mu
+(\gamma\cdot p-\gamma\cdot\ell+M)u}{D_1D_2D_3}
+\\
+&=2\ii g^2\int_{\mathcal T}\dd x\dd y\int\frac{\dd\Pi_L}{(L^2-\Delta+\ii0)^3}
+\bar u'\bigl[(4M^2-\ell^2)\gamma^\mu-4M\ell^\mu+2\ell^\mu\gamma\cdot\ell\bigr]u\\
+&=2\ii g^2\int_{\mathcal T}\dd x\dd y\,\bar u'\left\{
+\bigl[(4M^2-b^2)\gamma^\mu-4Mb^\mu+2b^\mu\gamma\cdot b\bigr]I_0
++\left(\frac2d-1\right)\gamma^\mu I_2\right\}u\\
+&=2\ii g^2\int_{\mathcal T}\dd x\dd y\,\bar u'\left\{
+\bigl[(4M^2-b^2)\gamma^\mu-2M(2-s)b^\mu\bigr]I_0
++\left(\frac2d-1\right)\gamma^\mu I_2\right\}u\\
+&=2\ii g^2\int_{\mathcal T}\dd x\dd y\,\bar u'\left\{
+\bigl[(4M^2-b^2)\gamma^\mu-Ms(2-s)P^\mu\bigr]I_0
++\left(\frac2d-1\right)\gamma^\mu I_2\right\}u\\
+&=2\ii g^2\int_{\mathcal T}\dd x\dd y\,\bar u'\left\{
+\bigl[(M^2(2-s)^2+xyq^2)\gamma^\mu+Ms(2-s)\ii\sigma^{\mu\nu}q_\nu\bigr]I_0+\left(\frac2d-1\right)\gamma^\mu I_2\right\}u.
+\end{align*}
+记 $C=M^2(2-s)^2+xyq^2$，$C_0=M^2(2-s)^2$。代入 $I_0,I_2$，并取 $\overline\epsilon^{-1}=\epsilon^{-1}-\gamma_{\mathrm E}+\ln(4\pi)$，得
+\begin{align*}
+\bar u'\Lambda^\mu u
+&=\frac{g^2}{16\pi^2}\int_{\mathcal T}\dd x\dd y\,\bar u'\left\{
+\left[\frac{C}{\Delta}+\frac1{\overline\epsilon}-1-\ln\frac{\Delta}{\mu_{\mathrm R}^2}\right]\gamma^\mu
++\frac{Ms(2-s)}{\Delta}\ii\sigma^{\mu\nu}q_\nu\right\}u\\
+&\qquad+O(\epsilon).\end{align*}
+在壳电荷归一化条件给出局域反项 $\delta_\Gamma\gamma^\mu$：
+\begin{align*}
+\delta_\Gamma&=-\frac{g^2}{16\pi^2}\int_{\mathcal T}\dd x\dd y\left[\frac{C_0}{\Delta_0}+\frac1{\overline\epsilon}-1-\ln\frac{\Delta_0}{\mu_{\mathrm R}^2}\right].
+\end{align*}
+当 $m>0$、$q^2$ 在零的邻域内，
+\[
+\boxed{\begin{aligned}
+\left.\bar u'\Lambda^\mu u\right|_{\mathrm{ren}}
+={}&\lim_{\epsilon\to0}\bar u'(\Lambda^\mu+\delta_\Gamma\gamma^\mu)u\\
+={}&\frac{g^2}{16\pi^2}\int_{\mathcal T}\dd x\dd y\,\bar u'\left\{
+\left[\frac{C}{\Delta}-\frac{C_0}{\Delta_0}+\ln\frac{\Delta_0}{\Delta}\right]\gamma^\mu\right.\\
+&\left.\qquad+\frac{2M^2s(2-s)}{\Delta}\frac{\ii\sigma^{\mu\nu}q_\nu}{2M}\right\}u.
+\end{aligned}}
+\]
+取磁矩项的系数，
+\begin{align*}
+\Delta a_e
+&=\frac{g^2}{8\pi^2}\int_{\mathcal T}\frac{M^2s(2-s)}{\Delta_0}\dd x\dd y
+=\frac{g^2}{8\pi^2}\int_0^1\dd s\int_0^s\dd x\,\frac{M^2s(2-s)}{M^2s^2+m^2(1-s)}\\
+&=\boxed{\frac{g^2}{8\pi^2}\int_0^1\frac{M^2s^2(2-s)}{M^2s^2+m^2(1-s)}\dd s}.
+\end{align*}
+记 $r=m/M$，$D(s)=s^2+r^2(1-s)$，$I(r)=8\pi^2\Delta a_e/g^2$。由有理函数恒等式及标准定积分，
+\[
+I(r)=\frac32-r^2+r^2(r^2-3)\ln r+r(r^2-1)K(r),
+\]
+其中
+\[
+K(r)=\begin{cases}
+\sqrt{4-r^2}\,\arccos(r/2),&0<r<2,\\
+0,&r=2,\\
+-\sqrt{r^2-4}\,\operatorname{arcosh}(r/2),&r>2.
+\end{cases}
+\]
+由上式直接展开，
+\begin{align*}
+K(r)&=
+\begin{cases}
+\pi-r+O(r^2), & r\ll1,\\[2mm]
+\dfrac{-(r^4-3r^2)\ln r+r^2-\frac32+\frac{2\ln r-7/6}{r^2}+O(r^{-4}\ln r)}{r(r^2-1)}, & r\gg1.
+\end{cases}\\
+\Delta a_e&=
+\begin{cases}
+\dfrac{g^2}{8\pi^2}\left[\dfrac32-\pi\dfrac mM+3\dfrac{m^2}{M^2}\ln\dfrac M m+O\left(\dfrac{m^3}{M^3}\right)\right], & m\ll M,\\[3mm]
+\dfrac{g^2M^2}{8\pi^2m^2}\left[2\ln\dfrac mM-\dfrac76+O\left(\dfrac{M^2}{m^2}\ln\dfrac mM\right)\right], & m\gg M.
+\end{cases}
+\end{align*}
+\end{solution}
+\end{question}

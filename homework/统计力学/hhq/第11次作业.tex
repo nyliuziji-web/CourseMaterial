@@ -1,0 +1,188 @@
+\heading{第11次作业}
+
+\begin{question}
+计算包含次近邻相互作用的无外场一维 Ising 链的严格解，并考查各种热力学性质。设系统含 $N$ 个自旋，$\sigma_i=\pm1$，最近邻、次近邻交换能分别为 $J_1,J_2$，采用周期边界条件 $\sigma_{i+N}=\sigma_i$，哈密顿量为
+\[
+\mathcal H=-J_1\sum_{i=1}^N\sigma_i\sigma_{i+1}-J_2\sum_{i=1}^N\sigma_i\sigma_{i+2}.
+\]
+提示：定义 $\tau_i=\sigma_i\sigma_{i+1}=\pm1$。
+\begin{solution}
+令 $\beta=1/(\kB T)$，$K=\beta J_1$，$L=\beta J_2$。由
+\begin{align*}
+\sigma_i\sigma_{i+2}&=(\sigma_i\sigma_{i+1})(\sigma_{i+1}\sigma_{i+2})=\tau_i\tau_{i+1},\\
+\prod_{i=1}^N\tau_i&=\prod_{i=1}^N\sigma_i\sigma_{i+1}=1,\\
+\sigma_j&=\sigma_1\prod_{i=1}^{j-1}\tau_i,
+\end{align*}
+知每组满足 $\prod_i\tau_i=1$ 的键变量恰好对应两组自旋构型，且
+\[
+\mathcal H=-J_1\sum_i\tau_i-J_2\sum_i\tau_i\tau_{i+1}.
+\]
+配分函数为
+\begin{align*}
+Z_N&=2\sum_{\{\tau\}}\frac{1+\prod_i\tau_i}{2}
+\prod_{i=1}^N\ee^{L\tau_i\tau_{i+1}+K(\tau_i+\tau_{i+1})/2}\\
+&=\Tr\mathsf T^N+\Tr(\mathsf D\mathsf T)^N,\\
+\mathsf T&=\begin{pmatrix}\ee^{L+K}&\ee^{-L}\\\ee^{-L}&\ee^{L-K}\end{pmatrix},\qquad
+\mathsf D=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{align*}
+记
+\[
+X=\sinh K,\quad Y=\cosh K,\quad w=\ee^{-4L},\quad d=\sqrt{X^2+w}.
+\]
+两个矩阵的特征方程与本征值分别为
+\begin{align*}
+\det(\lambda\mathsf I-\mathsf T)
+&=\lambda^2-2\ee^L Y\lambda+\ee^{2L}-\ee^{-2L}=0,\\
+\lambda_\pm&=\ee^L(Y\pm d),\\
+\det(\zeta\mathsf I-\mathsf D\mathsf T)
+&=\zeta^2-2\ee^L X\zeta-\ee^{2L}+\ee^{-2L}=0,\\
+\zeta_\pm&=\ee^L\bigl(X\pm\sqrt{Y^2-w}\bigr).
+\end{align*}
+故有限周期链的精确配分函数为
+\[
+\boxed{Z_N=\lambda_+^N+\lambda_-^N+\zeta_+^N+\zeta_-^N.}
+\]
+对有限温度，$|\lambda_-|<\lambda_+$；当 $Y^2\ge w$ 时，$|\zeta_\pm|\le\ee^L(|X|+\sqrt{Y^2-w})<\lambda_+$；当 $Y^2<w$ 时，$|\zeta_\pm|=\ee^L\sqrt{w-1}<\lambda_+$。因此热力学极限下每自旋的自由能为
+\[
+\boxed{f=-\lim_{N\to\infty}\frac{\ln Z_N}{N\beta}
+=-\frac{1}{\beta}\bigl[L+\ln(Y+d)\bigr].}
+\]
+
+记 $\Phi=\ln\lambda_+$。最近邻、次近邻关联分别为
+\begin{align*}
+C_1&=\langle\sigma_i\sigma_{i+1}\rangle
+=\frac{\partial \Phi}{\partial K}
+=\frac{X+XY/d}{Y+d}=\frac{X}{d},\\
+C_2&=\langle\sigma_i\sigma_{i+2}\rangle
+=\frac{\partial \Phi}{\partial L}=1-\frac{2w}{d(Y+d)}.
+\end{align*}
+每自旋的内能与熵为
+\begin{align*}
+u&=-\frac{\partial \Phi}{\partial \beta}=-J_1 C_1-J_2 C_2\\
+&=\boxed{-J_1\frac{X}{d}-J_2+\frac{2J_2w}{d(Y+d)}},\\
+s&=\frac{u-f}{T}
+=\boxed{\kB[L+\ln(Y+d)+\beta u]}.
+\end{align*}
+由 $\partial_Kd=XY/d$、$\partial_Ld=-2w/d$，得到
+\begin{align*}
+\Phi_{KK}&=\frac{Y}{d}-\frac{X^2Y}{d^3}=\frac{Yw}{d^3},\\
+\Phi_{KL}&=\frac{2Xw}{d^3},\\
+\Phi_{LL}&=\frac{8w}{d(Y+d)}-\frac{4w^2(Y+2d)}{d^3(Y+d)^2}.
+\end{align*}
+于是每自旋的定容热容为
+\begin{align*}
+c_V&=\frac{\partial u}{\partial T}=\kB\beta^2\frac{\partial^2 \Phi}{\partial \beta^2}
+=\kB\beta^2\left(J_1^2\Phi_{KK}+2J_1J_2\Phi_{KL}+J_2^2\Phi_{LL}\right),\\
+&=\boxed{\kB\beta^2\left[
+\frac{w(J_1^2Y+4J_1J_2X)}{d^3}
++\frac{8J_2^2w}{d(Y+d)}
+-\frac{4J_2^2w^2(Y+2d)}{d^3(Y+d)^2}\right].}
+\end{align*}
+
+任意距离的自旋关联满足
+\[
+C_r=\langle\sigma_i\sigma_{i+r}\rangle
+=\left\langle\prod_{j=i}^{i+r-1}\tau_j\right\rangle
+=\lambda_+^{-r}\mathbf{v}_+^{\mathsf T}(\mathsf D\mathsf T)^r\mathbf{v}_+,
+\]
+其中 $\mathbf{v}_+$ 为 $\mathsf T$ 最大本征值对应的单位实本征矢。由 Cayley--Hamilton 恒等式，
+\[
+(\mathsf D\mathsf T)^2-2\ee^LX\mathsf D\mathsf T-(\ee^{2L}-\ee^{-2L})\mathsf I=0,
+\]
+得递推关系及初值
+\begin{align*}
+C_{r+2}&=\frac{2X}{Y+d}C_{r+1}+\frac{Y-d}{Y+d}C_r,\\
+C_0&=1,\qquad C_1=X/d.
+\end{align*}
+由于 $|\zeta_\pm/\lambda_+|<1$，$C_r$ 随距离指数衰减（重根时可带多项式因子）。无外场时 $\langle\sigma_i\rangle=0$，有限温度下无自发磁化。若以能量量纲的均匀外场 $h$ 引入 $-h\sum_i\sigma_i$，零场磁化响应系数为
+\begin{align*}
+\chi_h&=\left.\frac{\partial\langle\sigma_i\rangle}{\partial h}\right|_{h=0}
+=\beta\sum_{r=-\infty}^{\infty}C_{|r|}
+=\beta(2S-1),\qquad S=\sum_{r=0}^{\infty}C_r,\\
+S-1-C_1&=\frac{2X}{Y+d}(S-1)+\frac{Y-d}{Y+d}S,\\
+S&=\frac{(1+X/d)(Y+d)-2X}{2(d-X)},\\
+\chi_h&=\boxed{\frac{\beta Y(d+X)}{d(d-X)}
+=\frac{\beta Y(d+X)^2}{dw}}.
+\end{align*}
+
+高温下，$K,L\to0$，由自由能闭式展开得
+\begin{align*}
+\Phi&=\ln 2+\tfrac12\beta^2(J_1^2+J_2^2)+O(\beta^3),\\
+f&=-\kB T\ln2-\frac{J_1^2+J_2^2}{2\kB T}+O(T^{-2}),\\
+u&\to0,\qquad s\to \kB\ln2,\qquad
+c_V\sim\frac{J_1^2+J_2^2}{\kB T^2}\quad ((J_1,J_2)\ne(0,0)).
+\end{align*}
+零温时相邻键变量的三种能量为
+\[
+-J_2-J_1,\qquad -J_2+J_1,\qquad J_2,
+\]
+分别对应 $(+,+)$、$(-,-)$ 和相反的键变量。热力学极限下这些最小能量均能由周期构型达到，故
+\[
+\boxed{u_0=\lim_{T\to0}f=\min\{-J_2-|J_1|,J_2\}.}
+\]
+当 $J_2>-|J_1|/2$ 且 $J_1\ne0$ 时，基态为铁磁链（$J_1>0$）或反铁磁链（$J_1<0$）；当 $J_2<-|J_1|/2$ 时，键变量交替排列，自旋按 $++--$ 周期排列。两区域的基态简并度均不随 $N$ 指数增长，$s(0)=0$。$J_1=0,J_2>0$ 时两条子链分别铁磁排列，也有 $s(0)=0$。
+
+在竞争边界 $J_2=-|J_1|/2$、$J_1\ne0$ 上，取 $T\to0$，由最大本征值的闭式直接得
+\[
+\lambda_+\sim\ee^{\beta |J_1|/2}\frac{1+\sqrt5}{2},\qquad
+\boxed{s(0)=\kB\ln\frac{1+\sqrt5}{2}}.
+\]
+此时有宏观基态简并。若 $J_1=J_2=0$，则 $Z_N=2^N$，$s(0)=\kB\ln2$。对于任意有限 $T>0$，$d>0$ 且 $Y+d>0$，自由能解析，故不存在有限温度相变。
+\end{solution}
+\end{question}
+
+\begin{question}
+计算无外场的自旋为 $1$（$\sigma_i=-1,0,+1$）的一维 Ising 链的转移矩阵和自由能表达式，分析 $T\to0$ 和 $T\to\infty$ 的极限行为。设最近邻交换能为 $J$，采用周期边界条件，哈密顿量为
+\[
+\mathcal H=-J\sum_{i=1}^N\sigma_i\sigma_{i+1}.
+\]
+\begin{solution}
+令 $\beta=1/(\kB T)$，$K=\beta J$，在基底 $\{+1,0,-1\}$ 中，
+\begin{align*}
+Z_N&=\sum_{\{\sigma\}}\prod_{i=1}^N\ee^{K\sigma_i\sigma_{i+1}}
+=\Tr\mathsf T^N,\\
+\mathsf T&=\boxed{\begin{pmatrix}\ee^K&1&\ee^{-K}\\1&1&1\\\ee^{-K}&1&\ee^K\end{pmatrix}}.
+\end{align*}
+取自旋反演奇、偶基底
+\[
+\mathbf{e}_a=\frac{1}{\sqrt2}\begin{pmatrix}1\\0\\-1\end{pmatrix},\quad
+\mathbf{e}_s=\frac{1}{\sqrt2}\begin{pmatrix}1\\0\\1\end{pmatrix},\quad
+\mathbf{e}_0=\begin{pmatrix}0\\1\\0\end{pmatrix},\qquad
+\mathsf U=(\mathbf{e}_a,\mathbf{e}_s,\mathbf{e}_0).
+\]
+正交变换给出
+\[
+\mathsf U^{\mathsf T}\mathsf T\mathsf U=\begin{pmatrix}
+2\sinh K&0&0\\0&2\cosh K&\sqrt2\\0&\sqrt2&1
+\end{pmatrix}.
+\]
+因此
+\begin{align*}
+0&=(\lambda-2\sinh K)\bigl[(\lambda-2\cosh K)(\lambda-1)-2\bigr],\\
+\lambda_a&=2\sinh K,\qquad
+\lambda_\pm=\frac{1+2\cosh K\pm\sqrt{(2\cosh K-1)^2+8}}{2},\\
+Z_N&=\boxed{\lambda_a^N+\lambda_+^N+\lambda_-^N}.
+\end{align*}
+因 $\lambda_+\ge 2\cosh K>|\lambda_a|$，且 $\lambda_+>|\lambda_-|$，热力学极限下
+\[
+\boxed{f=-\kB T\ln\left[\frac{1+2\cosh(\beta J)+\sqrt{[2\cosh(\beta J)-1]^2+8}}{2}\right].}
+\]
+当 $T\to\infty$ 时，
+\begin{align*}
+2\cosh K&=2+K^2+O(K^4),\\
+\lambda_+&=3+\frac23 K^2+O(K^4),\\
+f&=-\kB T\ln3-\frac{2J^2}{9\kB T}+O(T^{-3}),\\
+u&\to0,\qquad s\to \kB\ln3.
+\end{align*}
+三个自旋取值等概率。
+
+当 $T\to0$ 且 $J\ne0$ 时，令 $z=\ee^{-\beta|J|}\to0$，则
+\begin{align*}
+\lambda_+&=\frac{1+z^{-1}+z+\sqrt{(z^{-1}+z-1)^2+8}}{2}\\
+&=z^{-1}+3z+O(z^2),\\
+f&=-|J|-3\kB T\ee^{-2\beta|J|}+O(\kB T\ee^{-3\beta|J|}),\\
+\lim_{T\to0}f&=\boxed{-|J|},\qquad u\to-|J|,\quad s\to0.
+\end{align*}
+零温基态为铁磁排列（$J>0$）或反铁磁排列（$J<0$）。若 $J=0$，则 $f=-\kB T\ln3$。有限温度下 $f$ 解析，无相变。
+\end{solution}
+\end{question}

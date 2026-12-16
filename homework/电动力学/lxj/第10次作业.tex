@@ -1,0 +1,275 @@
+\heading{第10次作业}
+
+\begin{question}
+设 $x^\mu=(ct,\mathbf{r})$，$T^{\mu\nu}$ 为电磁场的能动量张量。定义角动量张量
+\[
+M^{\mu\nu}=\frac1c\int_\Sigma(x^\mu T^{\nu\rho}-x^\nu T^{\mu\rho})\dd\Sigma_\rho,
+\qquad L^i=\frac12\epsilon_{ijk}M^{jk},
+\]
+其中 $\dd\Sigma_\rho$ 为超曲面 $\Sigma$ 上的有向三维体积元，$\epsilon_{123}=1$。
+\begin{enumerate}
+\item 证明电磁场的角动量为
+\[
+\mathbf{L}=\varepsilon_0\int\mathbf{r}\times(\mathbf{E}\times\mathbf{B})\dd^{3}x.
+\]
+\item 对于无源电磁场，设场及矢势在无穷远处充分衰减，使空间分部积分的边界项为零。证明
+\[
+\mathbf{L}=\varepsilon_0\int\bigl[\mathbf{E}\times\mathbf{A}+E_i(\mathbf{r}\times\nabla)A_i\bigr]\dd^{3}x,
+\]
+其中 $E_i,A_i$ 为三维 Euclidean 分量，重复空间指标求和。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取等时超曲面 $x^0=ct$，其体积元为 $\dd\Sigma_\rho=\delta^0_\rho\dd^{3}x$，故
+\begin{align*}
+M^{jk}&=\frac1c\int(x^jT^{k0}-x^kT^{j0})\dd^{3}x,\\
+L^i&=\frac{1}{2c}\int\epsilon_{ijk}(x^jT^{k0}-x^kT^{j0})\dd^{3}x\\
+&=\frac1c\int\epsilon_{ijk}x^jT^{k0}\dd^{3}x.
+\end{align*}
+最后一步在第二项交换哑指标 $j,k$，利用 $\epsilon_{ikj}=-\epsilon_{ijk}$。
+电磁场的能动量张量为
+\[
+T^{\mu\nu}=\frac1{\mu_0}\left(-F^{\mu\rho}F^\nu{}_{\rho}
++\frac14\eta^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\right).
+\]
+由 $A^\mu=(\phi/c,\mathbf{A})$、$F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$ 得
+\[
+F^{0i}=-E_i/c,\qquad F^{i0}=E_i/c,\qquad
+F^{ij}=-\epsilon_{ijk}B_k,\qquad F^i{}_j=\epsilon_{ijk}B_k.
+\]
+由于 $\eta^{0i}=0$、$F^{00}=0$，利用 $1/(\mu_0c^2)=\varepsilon_0$，有
+\begin{align*}
+T^{i0}=T^{0i}
+&=-\frac1{\mu_0}F^{0j}F^i{}_j
+=\frac{1}{\mu_0c}\epsilon_{ijk}E_jB_k\\
+&=c\varepsilon_0(\mathbf{E}\times\mathbf{B})_i.
+\end{align*}
+代入角动量的定义即得
+\[
+\boxed{\mathbf{L}=\varepsilon_0\int\mathbf{r}\times(\mathbf{E}\times\mathbf{B})\dd^{3}x.}
+\]
+
+\item 由 $\mathbf{B}=\nabla\times\mathbf{A}$，对两个三维 Levi-Civita 符号缩并得
+\begin{align*}
+(\mathbf{E}\times\mathbf{B})_k
+&=\epsilon_{kij}E_i\epsilon_{j\ell m}\partial_\ell A_m\\
+&=(\delta_{k\ell}\delta_{im}-\delta_{km}\delta_{i\ell})E_i\partial_\ell A_m\\
+&=E_i\partial_k A_i-E_i\partial_i A_k.
+\end{align*}
+因而
+\[
+L^a=\varepsilon_0\int\epsilon_{ajk}x^jE_i\partial_k A_i\dd^{3}x
+-\varepsilon_0\int\epsilon_{ajk}x^jE_i\partial_i A_k\dd^{3}x.
+\]
+第一项正是 $\varepsilon_0\int E_i(\mathbf{r}\times\nabla)_a A_i\dd^{3}x$。
+第二项先在半径为 $R$ 的球域 $V_R$ 上分部积分，得
+\begin{align*}
+-\int_{V_R}\epsilon_{ajk}x^jE_i\partial_i A_k\dd^{3}x
+&=-\oint_{\partial V_R}\epsilon_{ajk}x^j A_k E_i n_i\dd S\\
+&\quad+\int_{V_R}\epsilon_{ajk}A_k\partial_i(x^j E_i)\dd^{3}x\\
+&=-\oint_{\partial V_R}\epsilon_{ajk}x^j A_k E_i n_i\dd S\\
+&\quad+\int_{V_R}\epsilon_{ajk}A_k(E_j+x^j\nabla\cdot\mathbf{E})\dd^{3}x.
+\end{align*}
+由无源 Gauss 定律 $\nabla\cdot\mathbf{E}=0$ 及 $R\to\infty$ 时边界积分消失，第二项化为
+$\varepsilon_0\int\epsilon_{ajk}E_jA_k\dd^{3}x$，即 $\varepsilon_0\int(\mathbf{E}\times\mathbf{A})_a\dd^{3}x$。所以
+\[
+\boxed{\mathbf{L}=\varepsilon_0\int\bigl[\mathbf{E}\times\mathbf{A}
++E_i(\mathbf{r}\times\nabla)A_i\bigr]\dd^{3}x.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+设 $\epsilon^{0123}=1$，$\epsilon_{0123}=-1$，指标由 Minkowski 度规升降。
+\begin{enumerate}
+\item 证明
+\begin{align*}
+\epsilon^{\mu\nu\rho\sigma}\epsilon_{\alpha\beta\gamma\sigma}
+&=-\delta^\mu_\alpha\delta^\nu_\beta\delta^\rho_\gamma
+-\delta^\mu_\beta\delta^\nu_\gamma\delta^\rho_\alpha
+-\delta^\mu_\gamma\delta^\nu_\alpha\delta^\rho_\beta\\
+&\quad+\delta^\mu_\beta\delta^\nu_\alpha\delta^\rho_\gamma
++\delta^\mu_\alpha\delta^\nu_\gamma\delta^\rho_\beta
++\delta^\mu_\gamma\delta^\nu_\beta\delta^\rho_\alpha.
+\end{align*}
+\item 定义对偶场强 $\widetilde F_{\mu\nu}=\epsilon_{\mu\nu\rho\sigma}F^{\rho\sigma}/2$。证明电磁场的能动量张量可写为
+\[
+T_{\mu\nu}=-\frac1{2\mu_0}(F_{\mu\rho}F_\nu{}^\rho
++\widetilde F_{\mu\rho}\widetilde F_\nu{}^\rho).
+\]
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 定义广义 Kronecker 符号
+\begin{align*}
+D^{\mu\nu\rho}_{\alpha\beta\gamma}
+&=\begin{vmatrix}
+\delta^\mu_\alpha&\delta^\mu_\beta&\delta^\mu_\gamma\\
+\delta^\nu_\alpha&\delta^\nu_\beta&\delta^\nu_\gamma\\
+\delta^\rho_\alpha&\delta^\rho_\beta&\delta^\rho_\gamma
+\end{vmatrix}\\
+&=\delta^\mu_\alpha\delta^\nu_\beta\delta^\rho_\gamma
++\delta^\mu_\beta\delta^\nu_\gamma\delta^\rho_\alpha
++\delta^\mu_\gamma\delta^\nu_\alpha\delta^\rho_\beta\\
+&\quad-\delta^\mu_\beta\delta^\nu_\alpha\delta^\rho_\gamma
+-\delta^\mu_\alpha\delta^\nu_\gamma\delta^\rho_\beta
+-\delta^\mu_\gamma\delta^\nu_\beta\delta^\rho_\alpha.
+\end{align*}
+交换任意两个上指标相当于交换行，交换任意两个下指标相当于交换列，故 $D$ 对两组指标分别完全反对称。$\epsilon^{\mu\nu\rho\sigma}\epsilon_{\alpha\beta\gamma\sigma}$ 也具有相同的反对称性。
+若任一组三个指标存在重复，则两边均为零；若两组各自互异但构成的集合不同，则不存在使两个 Levi-Civita 符号同时非零的 $\sigma$，且行列式中必有一行全为零，故两边也均为零。
+
+其余情形可由反对称性归结为 $(\mu,\nu,\rho)=(\alpha,\beta,\gamma)$ 且三个指标互异。记唯一剩余的指标为 $s$，由 $\det\eta=-1$ 得
+\[
+\epsilon^{\mu\nu\rho s}\epsilon_{\mu\nu\rho s}
+=-(\epsilon^{\mu\nu\rho s})^2=-1,
+\qquad D^{\mu\nu\rho}_{\mu\nu\rho}=1
+\quad\text{（不对这三个指标求和）}.
+\]
+因此对所有指标取值均有
+\[
+\boxed{\epsilon^{\mu\nu\rho\sigma}\epsilon_{\alpha\beta\gamma\sigma}
+=-D^{\mu\nu\rho}_{\alpha\beta\gamma}.}
+\]
+将 $D$ 展开即得所证等式。
+
+\item 先计算对偶场强的二次缩并。由反对称性，将两个 Levi-Civita 符号中的缩并指标 $\rho$ 各交换两次移至最后一位，利用 (a) 的恒等式，有
+\begin{align*}
+\widetilde F_{\mu\rho}\widetilde F^{\nu\rho}
+&=\frac14\epsilon_{\mu\rho\alpha\beta}\epsilon^{\nu\rho\gamma\delta}
+ F^{\alpha\beta}F_{\gamma\delta}\\
+&=\frac14\epsilon_{\mu\alpha\beta\rho}\epsilon^{\nu\gamma\delta\rho}
+ F^{\alpha\beta}F_{\gamma\delta}\\
+&=-\frac14 D^{\nu\gamma\delta}_{\mu\alpha\beta}
+ F^{\alpha\beta}F_{\gamma\delta}.
+\end{align*}
+沿广义 Kronecker 符号的第一行展开，逐项缩并：
+\begin{align*}
+D^{\nu\gamma\delta}_{\mu\alpha\beta} F^{\alpha\beta}F_{\gamma\delta}
+&=\delta^\nu_\mu(F^{\alpha\beta}F_{\alpha\beta}-F^{\alpha\beta}F_{\beta\alpha})\\
+&\quad-(F^{\nu\beta}F_{\mu\beta}-F^{\nu\beta}F_{\beta\mu})\\
+&\quad+(F^{\alpha\nu}F_{\mu\alpha}-F^{\alpha\nu}F_{\alpha\mu})\\
+&=2\delta^\nu_\mu F^{\alpha\beta}F_{\alpha\beta}
+-4F^{\nu\rho}F_{\mu\rho}.
+\end{align*}
+降下指标 $\nu$ 得
+\[
+\widetilde F_{\mu\rho}\widetilde F_\nu{}^\rho
+=F_{\mu\rho}F_\nu{}^\rho-\frac12\eta_{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}.
+\]
+电磁场的能动量张量为
+\begin{align*}
+T_{\mu\nu}
+&=\frac1{\mu_0}\left(-F_{\mu\rho}F_\nu{}^\rho
++\frac14\eta_{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\right)\\
+&=-\frac1{2\mu_0}\left[2F_{\mu\rho}F_\nu{}^\rho
+-\frac12\eta_{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}\right]\\
+&=\boxed{-\frac1{2\mu_0}\left(F_{\mu\rho}F_\nu{}^\rho
++\widetilde F_{\mu\rho}\widetilde F_\nu{}^\rho\right).}
+\end{align*}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+\begin{enumerate}
+\item 设 $x^\mu=(ct,\mathbf{r})$、$x'^\mu=(ct',\mathbf{r}')$，证明推迟 Green 函数
+\[
+G_{\mathrm{ret}}(\mathbf{r},t;\mathbf{r}',t')=\frac{\delta(t-t'-R/c)}{4\pi R},\qquad R=|\mathbf{r}-\mathbf{r}'|.
+\]
+满足
+\[
+\partial_\mu\partial^\mu G_{\mathrm{ret}}=\delta(t-t')\delta^{(3)}(\mathbf{r}-\mathbf{r}')
+=c\,\delta^{(4)}(x-x').
+\]
+\item 在 Lorenz 规范下，由推迟势
+\[
+A^\nu(\mathbf{r},t)=\mu_0\int G_{\mathrm{ret}}(\mathbf{r},t;\mathbf{r}',t')J^\nu(\mathbf{r}',t')\dd t'\dd^{3}r',
+\qquad J^\nu=(c\rho,\mathbf{J})
+\]
+导出沿轨迹 $\mathbf{r}_0(t')$ 运动的点电荷 $e$ 的 Liénard--Wiechert 势。其速度为 $\mathbf{v}(t')=\frac{\dd \mathbf{r}_0}{\dd t'}$，且 $|\mathbf{v}(t')|<c$；假定观测点不在粒子世界线上，并存在有限的推迟时刻。电荷与电流密度为
+\[
+\rho(\mathbf{r}',t')=e\delta^{(3)}(\mathbf{r}'-\mathbf{r}_0(t')),
+\quad \mathbf{J}(\mathbf{r}',t')=e\mathbf{v}(t')\delta^{(3)}(\mathbf{r}'-\mathbf{r}_0(t')).
+\]
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $R=|\mathbf{r}-\mathbf{r}'|$、$s=t'-t+R/c$，则 $G_{\mathrm{ret}}=\delta(s)/(4\pi R)$。下文简记 $G=G_{\mathrm{ret}}$，则
+\[
+\Box=\partial_\mu\partial^\mu=\frac1{c^2}\partial_t^2-\nabla^2.
+\]
+对 $R>0$，径向微分为
+\begin{align*}
+\partial_R G&=\frac1{4\pi}\left[-\frac{\delta(s)}{R^2}+\frac{\delta'(s)}{cR}\right],\\
+\partial_R^2 G&=\frac1{4\pi}\left[\frac{2\delta(s)}{R^3}-\frac{2\delta'(s)}{cR^2}
++\frac{\delta''(s)}{c^2R}\right],\\
+\nabla^2 G&=\partial_R^2G+\frac2R\partial_R G
+=\frac{\delta''(s)}{4\pi c^2R}.
+\end{align*}
+另一方面，$\partial_t s=-1$，故 $c^{-2}\partial_t^2G=\delta''(s)/(4\pi c^2R)$，从而 $\Box G=0$ 在 $R>0$ 成立。
+
+为确定 $R=0$ 处的分布源项，取任意紧支撑光滑测试函数 $f(\mathbf{r},t)$，记 $V_a=\{\mathbf{r}:R>a\}$。由分布导数的定义及时间、空间分部积分，
+\begin{align*}
+\langle\Box G,f\rangle
+&=\lim_{a\to0^+}\int\dd t\int_{V_a} G\Box f\dd^{3}r\\
+&=\lim_{a\to0^+}\int\dd t\int_{V_a}(G\Box f-f\Box G)\dd^{3}r\\
+&=\lim_{a\to0^+}\int\dd t\oint_{R=a}
+(G\partial_R f-f\partial_R G)\dd S.
+\end{align*}
+其中球面是外域 $V_a$ 的内边界，外法向为 $-\hat{\mathbf{R}}$；无穷远及时间端点的边界项因 $f$ 紧支撑而消失。令 $\mathbf{r}=\mathbf{r}'+a\hat{\mathbf{R}}$，$\dd S=a^2\dd\Omega$，代入 $G$ 与 $\partial_R G$，得到
+\begin{align*}
+\langle\Box G,f\rangle
+&=\lim_{a\to0^+}\frac1{4\pi}\int\dd\Omega\int\dd t\,\Bigl[
+ a\delta(s)\partial_R f+\delta(s)f-\frac ac\delta'(s)f\Bigr]_{R=a}\\
+&=\lim_{a\to0^+}\frac1{4\pi}\int\dd\Omega\,\left[
+ a\partial_R f+f-\frac ac\partial_t f\right]_{\mathbf{r}=\mathbf{r}'+a\hat{\mathbf{R}},\ t=t'+a/c}\\
+&=f(\mathbf{r}',t').
+\end{align*}
+第二式用到 $\delta'(s)=-\partial_t\delta(s)$，故 $\int\delta'(s)f\dd t=\partial_t f|_{t=t'+a/c}$。因此
+\[
+\boxed{\Box G_{\mathrm{ret}}=\delta(t-t')\delta^{(3)}(\mathbf{r}-\mathbf{r}')
+=c\,\delta^{(4)}(x-x').}
+\]
+由 $\delta(x^0-x'^0)=\delta(t-t')/c$，以 $\dd^{4}x'=c\dd t'\dd^{3}r'$ 为积分测度的四维 Green 函数为
+\[G^{(4)}_{\mathrm{ret}}(x,x')=\frac{G_{\mathrm{ret}}(x,x')}{c}=\frac{\delta(x^0-x'^0-R)}{4\pi R},\qquad \Box G^{(4)}_{\mathrm{ret}}=\delta^{(4)}(x-x').\]
+
+\item Lorenz 规范 $\partial_\mu A^\mu=0$ 下，Maxwell 方程为 $\Box A^\nu=\mu_0J^\nu$，由 (a) 的 Green 函数及推迟边界条件可得题设的积分表示。
+记 $A^\nu=(\phi/c,\mathbf{A})$。代入点电荷的四维电流并先对源点坐标 $\mathbf{r}'$ 积分：
+\begin{align*}
+A^\nu(\mathbf{r},t)
+&=\mu_0e\int\dd t'\int\dd^{3}r'\,
+\frac{\delta(t-t'-|\mathbf{r}-\mathbf{r}'|/c)}{4\pi|\mathbf{r}-\mathbf{r}'|}\\
+&\qquad\qquad\times (c,\mathbf{v}(t'))^\nu\delta^{(3)}(\mathbf{r}'-\mathbf{r}_0(t'))\\
+&=\frac{\mu_0e}{4\pi}\int\dd t'\,
+\frac{(c,\mathbf{v}(t'))^\nu}{R(t')}\delta(h(t')),
+\end{align*}
+其中
+\[
+\mathbf{R}(t')=\mathbf{r}-\mathbf{r}_0(t'),\quad R(t')=|\mathbf{R}(t')|,\quad
+\mathbf{n}(t')=\mathbf{R}(t')/R(t'),\quad h(t')=t'-t+R(t')/c.
+\]
+观测点 $\mathbf{r}$ 固定，对 $t'$ 求导：
+\begin{align*}
+\frac{\dd R(t')}{\dd t'}&=\frac{1}{2R(t')}\frac{\dd}{\dd t'}(\mathbf{R}(t')\cdot\mathbf{R}(t'))\\
+&=-\frac{\mathbf{R}(t')\cdot\mathbf{v}(t')}{R(t')}
+=-\mathbf{n}(t')\cdot\mathbf{v}(t'),\\
+\frac{\dd h(t')}{\dd t'}&=1-\mathbf{n}(t')\cdot\mathbf{v}(t')/c>0.
+\end{align*}
+因此 $h(t')=0$ 的推迟根 $t_{\mathrm{r}}$ 唯一，满足 $t-t_{\mathrm{r}}=R(t_{\mathrm{r}})/c$。记 $\kappa(t')=1-\mathbf{n}(t')\cdot\mathbf{v}(t')/c$，由复合 Dirac $\delta$ 函数的换元公式，
+\[
+\delta(h(t'))=\frac{\delta(t'-t_{\mathrm{r}})}{\kappa(t_{\mathrm{r}})}.
+\]
+代入积分得 $A^\nu=\mu_0e(c,\mathbf{v}(t_{\mathrm{r}}))^\nu/[4\pi R(t_{\mathrm{r}})\kappa(t_{\mathrm{r}})]$。
+利用 $\mu_0c^2=1/\varepsilon_0$，取时间分量与空间分量，得到 Liénard--Wiechert 势
+\[
+\boxed{\begin{aligned}
+\phi(\mathbf{r},t)&=\frac{e}{4\pi\varepsilon_0}
+\left[\frac1{R(1-\mathbf{n}\cdot\mathbf{v}/c)}\right]_{t'=t_{\mathrm{r}}},\\
+\mathbf{A}(\mathbf{r},t)&=\frac{\mu_0e}{4\pi}
+\left[\frac{\mathbf{v}}{R(1-\mathbf{n}\cdot\mathbf{v}/c)}\right]_{t'=t_{\mathrm{r}}}.
+\end{aligned}}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}

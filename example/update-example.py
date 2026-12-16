@@ -4,11 +4,16 @@ import re
 import shutil
 import subprocess
 import sys
+import time
+import uuid
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 BUILD_DIR = ROOT_DIR / "build"
 EXAMPLE_DIR = ROOT_DIR / "example"
+
+sys.path.insert(0, str(ROOT_DIR))
+from compile import publish_files
 
 XELATEX = None
 
@@ -44,7 +49,6 @@ def find_xelatex():
         for m in sorted(glob.glob(p, recursive=True)):
             return m
     print("Error: xelatex not found.", file=sys.stderr)
-    input("Press Enter to exit")
     sys.exit(1)
 
 
@@ -72,16 +76,15 @@ def git_changed_files():
         return None
     files = set()
     for cmd in (
-        ["git", "-c", "core.quotepath=false", "diff", "--name-only", "HEAD"],
-        ["git", "-c", "core.quotepath=false", "ls-files", "--others", "--exclude-standard"],
+        ["git", "diff", "--name-only", "--no-renames", "-z", "HEAD"],
+        ["git", "ls-files", "--others", "--exclude-standard", "-z"],
     ):
         try:
-            out = subprocess.run(cmd, cwd=ROOT_DIR, capture_output=True, text=True)
-            if out.returncode != 0:
-                return None
+            out = subprocess.run(cmd, cwd=ROOT_DIR, capture_output=True, check=True)
         except (OSError, subprocess.SubprocessError):
             return None
-        files.update(out.stdout.splitlines())
+        paths = out.stdout.decode("utf-8", errors="surrogateescape").split("\0")
+        files.update(path for path in paths if path)
     return files
 
 
@@ -115,42 +118,60 @@ def generate_tex(src_type, course_name, files, show_solutions):
     return "\n".join(lines) + "\n"
 
 
-def compile_pdf(tex_content, output_pdf):
-    temp_tex = ROOT_DIR / "__compile_temp.tex"
-    temp_tex.write_text(tex_content, encoding="utf-8")
-    for p in list(BUILD_DIR.glob("__compile_temp.*")):
-        try:
-            p.unlink(missing_ok=True)
-        except OSError:
-            pass
+def compile_pdf(tex_content):
+    """Compile tex_content in a private per-run directory.
+
+    Returns (ok, pdf_path_or_None, workdir). ok only when both XeLaTeX passes
+    exited 0, the PDF exists with a valid header and the log has no LaTeX
+    errors; nothing is published here (CM-01/CM-02).
+    """
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    workdir = BUILD_DIR / ("run-%s-%s" % (time.strftime("%Y%m%d-%H%M%S"),
+                                          uuid.uuid4().hex[:8]))
+    workdir.mkdir(parents=True)
+    tex = workdir / "__compile_temp.tex"
+    tex.write_text(tex_content, encoding="utf-8")
+    pdf = workdir / "__compile_temp.pdf"
+    log = workdir / "__compile_temp.log"
+    ok = True
+    completed = 0
     for _ in range(2):
-        subprocess.run(
-            [XELATEX, "-interaction=scrollmode",
-             "-output-directory", str(BUILD_DIR), "__compile_temp.tex"],
-            cwd=ROOT_DIR,
-            capture_output=True,
-        )
-    pdf = BUILD_DIR / "__compile_temp.pdf"
-    log = BUILD_DIR / "__compile_temp.log"
-    if not pdf.exists():
-        errors = []
-        if log.exists():
-            errors = [l for l in log.read_text(encoding="utf-8", errors="replace").splitlines()
-                      if l.startswith("!")]
-        print("\n*** LaTeX errors ***", file=sys.stderr)
-        for e in errors[:20]:
-            print(e, file=sys.stderr)
-        if len(errors) > 20:
-            print("  ... and %d more" % (len(errors) - 20), file=sys.stderr)
-        print("PDF not generated.", file=sys.stderr)
-        sys.exit(1)
-    pdf.replace(output_pdf)
-    for p in list(BUILD_DIR.glob("__compile_temp.*")):
         try:
-            p.unlink(missing_ok=True)
-        except OSError:
-            pass
-    return True
+            r = subprocess.run(
+                [XELATEX, "-interaction=scrollmode", "-halt-on-error",
+                 "-output-directory", str(workdir), tex.name],
+                cwd=ROOT_DIR,
+                capture_output=True,
+                timeout=1200,
+            )
+        except (OSError, subprocess.SubprocessError) as e:
+            print("xelatex invocation failed: %s: %s" % (type(e).__name__, e),
+                  file=sys.stderr)
+            ok = False
+            break
+        if r.returncode != 0:
+            print("xelatex pass %d exited with %d" % (completed + 1, r.returncode),
+                  file=sys.stderr)
+            ok = False
+            break
+        completed += 1
+    errors = []
+    if log.exists():
+        errors = [l for l in log.read_text(encoding="utf-8", errors="replace").splitlines()
+                  if l.startswith("!")]
+    produced = pdf.exists() and pdf.stat().st_size > 0
+    if produced:
+        with pdf.open("rb") as fh:
+            produced = fh.read(5) == b"%PDF-"
+    if ok and completed == 2 and produced and not errors:
+        return True, pdf, workdir
+    print("\n*** LaTeX errors ***", file=sys.stderr)
+    for e in errors[:20]:
+        print(e, file=sys.stderr)
+    if len(errors) > 20:
+        print("  ... and %d more" % (len(errors) - 20), file=sys.stderr)
+    print("PDF not produced for this build.", file=sys.stderr)
+    return False, None, workdir
 
 
 def main():
@@ -188,31 +209,42 @@ def main():
 
             tex_q = generate_tex(src_type, d.name, files, False)
             pdf_q = EXAMPLE_DIR / ("%s%s-题目.pdf" % (d.name, category))
-            if compile_pdf(tex_q, pdf_q):
-                print("  [%s] 题目 OK" % d.name)
-                total_ok += 1
-            else:
-                print("  [%s] 题目 FAILED" % d.name)
-                total_fail += 1
-
             tex_s = generate_tex(src_type, d.name, files, True)
             pdf_s = EXAMPLE_DIR / ("%s%s-解析.pdf" % (d.name, category))
-            if compile_pdf(tex_s, pdf_s):
-                print("  [%s] 解析 OK" % d.name)
-                total_ok += 1
+
+            staged = []
+            pair_ok = True
+            for label, tex, dst in (("题目", tex_q, pdf_q), ("解析", tex_s, pdf_s)):
+                print("  [%s] %s compiling..." % (d.name, label), end=" ", flush=True)
+                ok, built, workdir = compile_pdf(tex)
+                if ok:
+                    print("OK")
+                    staged.append((built, dst, workdir))
+                else:
+                    print("FAILED")
+                    pair_ok = False
+                    shutil.rmtree(workdir, ignore_errors=True)
+            if pair_ok:
+                try:
+                    published = publish_files([(built, dst) for built, dst, _workdir in staged], BUILD_DIR)
+                    for dst in published:
+                        print("  [%s] %s OK" % (d.name, dst.name))
+                except OSError as exc:
+                    print("  [%s] publish failed: %s" % (d.name, exc), file=sys.stderr)
+                    pair_ok = False
+            for _built, _dst, workdir in staged:
+                shutil.rmtree(workdir, ignore_errors=True)
+            if pair_ok:
+                total_ok += 2
             else:
-                print("  [%s] 解析 FAILED" % d.name)
-                total_fail += 1
+                total_fail += 2
         print()
 
     print("=" * 50)
     print("  Done! Exam + Homework: %d OK, %d FAILED" % (total_ok, total_fail))
     print("=" * 50)
-
-    temp_tex = ROOT_DIR / "__compile_temp.tex"
-    if temp_tex.exists():
-        temp_tex.unlink()
+    return int(total_fail > 0)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

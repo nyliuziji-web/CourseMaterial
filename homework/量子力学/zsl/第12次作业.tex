@@ -1,0 +1,114 @@
+\heading{第12次作业}
+
+\begin{question}
+一体系在无微扰时有两条能级，其中一条为二重简并的。在 $H_0$ 表象中，未扰动哈密顿量及计入微扰后的哈密顿量分别为
+\[
+H_0=\begin{pmatrix}
+E_1^{(0)}&0&0\\
+0&E_1^{(0)}&0\\
+0&0&E_2^{(0)}
+\end{pmatrix},\qquad
+H=\begin{pmatrix}
+E_1^{(0)}&0&a\\
+0&E_1^{(0)}&b\\
+a^*&b^*&E_2^{(0)}
+\end{pmatrix},\qquad E_1^{(0)}<E_2^{(0)},
+\]
+其中 $a,b$ 为复数。
+\begin{enumerate}
+\item 用微扰论求 $H$ 的本征值，精确至二级近似。
+\item 将 $H$ 严格对角化，求其精确本征值，并与微扰结果比较。
+\end{enumerate}
+\begin{solution}
+记 $\Delta=E_2^{(0)}-E_1^{(0)}>0$，$w=\sqrt{|a|^2+|b|^2}$，$H'=H-H_0$。
+\begin{enumerate}
+\item 设 $\ket{1},\ket{2}$ 为低能简并态，$\ket{3}$ 为高能态。低能子空间的一级微扰矩阵为零，二级有效微扰矩阵为
+\begin{align*}
+W_{ij}^{(2)}
+&=\sum_{k\notin\{1,2\}}\frac{\mel{i}{H'}{k}\mel{k}{H'}{j}}{E_1^{(0)}-E_k^{(0)}}
+=-\frac{\mel{i}{H'}{3}\mel{3}{H'}{j}}{\Delta},\qquad i,j=1,2,\\
+W^{(2)}&=-\frac1\Delta
+\begin{pmatrix}a\\b\end{pmatrix}\begin{pmatrix}a^*&b^*\end{pmatrix}
+=-\frac1\Delta\begin{pmatrix}|a|^2&ab^*\\a^*b&|b|^2\end{pmatrix}.
+\end{align*}
+其本征值 $\varepsilon$ 满足
+\begin{align*}
+0&=\det(\varepsilon I_2-W^{(2)})\\
+&=\left(\varepsilon+\frac{|a|^2}{\Delta}\right)
+\left(\varepsilon+\frac{|b|^2}{\Delta}\right)-\frac{|a|^2|b|^2}{\Delta^2}
+=\varepsilon\left(\varepsilon+\frac{w^2}{\Delta}\right).
+\end{align*}
+对非简并高能态，一级修正为零，二级修正为
+\[
+\frac{|\mel{1}{H'}{3}|^2+|\mel{2}{H'}{3}|^2}{E_2^{(0)}-E_1^{(0)}}=\frac{w^2}{\Delta}.
+\]
+因此，当 $w\ll\Delta$ 时，三个本征值的二级近似为
+\[
+\boxed{E_-\simeq E_1^{(0)}-\frac{w^2}{\Delta},\qquad E_0\simeq E_1^{(0)},\qquad E_+\simeq E_2^{(0)}+\frac{w^2}{\Delta}.}
+\]
+\item 当 $w>0$ 时，取正交归一基
+\[
+\ket{D}=\frac{-b^*\ket{1}+a^*\ket{2}}{w},\qquad
+\ket{B}=\frac{a\ket{1}+b\ket{2}}{w},\qquad\ket{3}.
+\]
+由 $H'\ket D=0$、$H'\ket B=w\ket3$、$H'\ket3=w\ket B$，得
+\[
+U^\dagger H U=\begin{pmatrix}
+E_1^{(0)}&0&0\\0&E_1^{(0)}&w\\0&w&E_2^{(0)}
+\end{pmatrix},\qquad U=\bigl(\ket D,\ket B,\ket3\bigr).
+\]
+特征方程为
+\[
+0=\det(EI_3-H)=(E-E_1^{(0)})\big[(E-E_1^{(0)})(E-E_2^{(0)})-w^2\big].
+\]
+精确本征值为
+\[
+\boxed{E_0=E_1^{(0)},\qquad E_\pm=\frac{E_1^{(0)}+E_2^{(0)}\pm\sqrt{\Delta^2+4w^2}}{2}.}
+\]
+当 $w>0$ 时，归一化本征态为 $\ket D$ 及
+\[
+\ket{\pm}=\frac{w\ket B+(E_\pm-E_1^{(0)})\ket3}{\sqrt{w^2+(E_\pm-E_1^{(0)})^2}}.
+\]
+$w=0$ 时，精确能谱仍成立。对 $w/\Delta\ll1$ 展开，
+\begin{align*}
+E_-&=E_1^{(0)}-\frac{w^2}{\Delta}+\frac{w^4}{\Delta^3}+O(w^6/\Delta^5),\\
+E_+&=E_2^{(0)}+\frac{w^2}{\Delta}-\frac{w^4}{\Delta^3}+O(w^6/\Delta^5).
+\end{align*}
+二级微扰结果与精确解的二阶展开一致，误差为 $O(w^4/\Delta^3)$；$E_0$ 不受微扰影响。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+质量为 $m$ 的粒子在一维实势场 $V(x)<0$ 中运动，$V(x)$ 局部有界，且当 $x\to\pm\infty$ 时 $V(x)\to0$。取试探波函数
+\[
+\psi(\lambda,x)=\frac{\sqrt{\lambda}}{\pi^{1/4}}\ee^{-\lambda^2x^2/2},\qquad\lambda>0,
+\]
+用变分法证明至少存在一个能量 $E<0$ 的束缚态。
+\begin{solution}
+哈密顿量为 $H=-\hbar^2\partial_x^2/(2m)+V(x)$。由 Gaussian 积分，
+\begin{align*}
+\int_{\mathbb R}|\psi|^2\dd{x}&=\frac{\lambda}{\sqrt\pi}\frac{\sqrt\pi}{\lambda}=1,\\
+\langle T\rangle_\lambda
+&=\frac{\hbar^2}{2m}\int_{-\infty}^{\infty}|\partial_x\psi|^2\dd{x}
+=\frac{\hbar^2\lambda^5}{2m\sqrt\pi}\int_{-\infty}^{\infty}x^2\ee^{-\lambda^2x^2}\dd{x}
+=\frac{\hbar^2\lambda^2}{4m}.
+\end{align*}
+取任意固定的 $L>0$，记 $C=-\int_{-L}^L V(x)\dd{x}>0$。在 $|x|\le L$ 内有 $\ee^{-\lambda^2x^2}\ge\ee^{-\lambda^2L^2}$，故由 $V(x)<0$ 得
+\begin{align*}
+\mathcal E(\lambda)&=\mel{\psi}{H}{\psi}
+=\frac{\hbar^2\lambda^2}{4m}+\frac{\lambda}{\sqrt\pi}\int_{-\infty}^{\infty}V(x)\ee^{-\lambda^2x^2}\dd{x}\\
+&\le\frac{\hbar^2\lambda^2}{4m}+\frac{\lambda}{\sqrt\pi}\int_{-L}^L V(x)\ee^{-\lambda^2x^2}\dd{x}\\
+&\le\frac{\hbar^2\lambda^2}{4m}-\frac{C\lambda}{\sqrt\pi}\ee^{-\lambda^2L^2}.
+\end{align*}
+于是
+\[
+\limsup_{\lambda\to0^+}\frac{\mathcal E(\lambda)}{\lambda}\le-\frac{C}{\sqrt\pi}<0.
+\]
+$V$ 有界且趋于零，故为自由哈密顿量的相对紧扰动，由 Weyl 定理，$\sigma_{\mathrm{ess}}(H)=[0,\infty)$。取充分小的 $\lambda>0$，由变分原理，
+\[
+\boxed{E_0=\inf\operatorname{spec}(H)\le\mathcal E(\lambda)<0.}
+\]
+因此 $H$ 至少具有一个负能量的离散本征态，即束缚态。
+\end{solution}
+\end{question}

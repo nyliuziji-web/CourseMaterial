@@ -1,0 +1,290 @@
+\heading{第10次作业}
+
+\definecolor{landauHigh}{HTML}{25649A}
+\definecolor{landauCoex}{HTML}{30343B}
+\definecolor{landauLow}{HTML}{BA4C32}
+\definecolor{landauPM}{HTML}{E4EEF7}
+\definecolor{landauFM}{HTML}{F9E5DA}
+\pgfplotsset{landau/.style={
+  width=0.94\linewidth,height=4.45cm,
+  axis line style={black!75,line width=0.55pt},
+  tick align=outside,tick style={black!75,line width=0.5pt},
+  tick label style={font=\small,fill=none,inner sep=1.1pt},
+  label style={font=\small,fill=none},
+  every axis plot/.append style={line width=1pt,line join=round},
+  legend style={at={(0.5,1.025)},anchor=south,legend columns=3,
+    draw=none,fill=none,font=\small,inner sep=0pt,
+    /tikz/every even column/.append style={column sep=4pt}},
+  legend cell align=left,scaled ticks=false,
+  tick label style={/pgf/number format/fixed},
+  samples=181,unbounded coords=jump,
+}}
+
+\begin{question}
+考虑自旋为 $1$ 的三角晶格铁磁 Ising 模型，其哈密顿量为
+\[
+\mathcal H=-J\sum_{\langle ij\rangle}S_iS_j-H\sum_iS_i,
+\qquad S_i\in\{-1,0,+1\},\quad J>0,
+\]
+其中第一项对所有最近邻键求和，三角晶格的配位数为 $q=6$，$H$ 为均匀外场对应的单自旋能量系数。
+\begin{enumerate}
+\item 推导平均场哈密顿量 $\mathcal H_{\mathrm{MF}}$。
+\item 求平均场近似下的单位格点自由能 $f_{\mathrm{MF}}$。
+\item 推导局域磁化强度 $m=\langle S_i\rangle$ 的自洽方程，并求 $H=0$ 时的临界温度 $T_c$。
+\item 将平均场自由能展开为
+\[
+f(m,H)=f_0+\frac{t}{2}m^2+u m^4-hm+O(H^2,Hm^3,m^6),
+\]
+求 $f_0,t,u,h$ 关于 $J,H,k_{\mathrm B}T$ 的表达式。
+\end{enumerate}
+\begin{solution}
+记 $\beta=1/(k_{\mathrm B}T)$，$m=\langle S_i\rangle$。
+\begin{enumerate}
+\item 舍去涨落乘积 $(S_i-m)(S_j-m)$，有
+\[
+S_iS_j\simeq m(S_i+S_j)-m^2.
+\]
+由 $\sum_{\langle ij\rangle}(S_i+S_j)=q\sum_iS_i$ 及最近邻键数 $Nq/2$，得
+\begin{align*}
+\mathcal H_{\mathrm{MF}}
+&=-Jm\sum_{\langle ij\rangle}(S_i+S_j)+\frac{NqJm^2}{2}-H\sum_i S_i\\
+&=\boxed{\frac{NqJm^2}{2}-(qJm+H)\sum_iS_i}.
+\end{align*}
+\item 令 $x=\beta(qJm+H)$，则
+\begin{align*}
+z_1&=\sum_{S=0,\pm1}\ee^{xS}=1+2\cosh x,\\
+Z_{\mathrm{MF}}&=\ee^{-\beta NqJm^2/2}z_1^N,\\
+f_{\mathrm{MF}}&=-\frac{\ln Z_{\mathrm{MF}}}{N\beta}
+=\boxed{\frac{qJ}{2}m^2-k_{\mathrm B}T\ln(1+2\cosh x)}.
+\end{align*}
+\item 自洽方程为
+\[
+\boxed{m=\frac{\sum_S S\ee^{xS}}{\sum_S\ee^{xS}}
+=\frac{2\sinh x}{1+2\cosh x}}.
+\]
+当 $H=0$、$m\to0$ 时，$m=2\beta qJm/3+O(m^3)$，故
+\[
+\frac{2\beta_cqJ}{3}=1,\qquad
+\boxed{k_{\mathrm B}T_c=\frac{2qJ}{3}=4J}.
+\]
+\item 利用
+\begin{align*}
+1+2\cosh x&=3+x^2+\frac{x^4}{12}+O(x^6),\\
+\ln(1+2\cosh x)&=\ln3+\frac{x^2}{3}
++\left(\frac1{36}-\frac1{18}\right)x^4+O(x^6)\\
+&=\ln3+\frac{x^2}{3}-\frac{x^4}{36}+O(x^6),
+\end{align*}
+代入 (b) 的自由能，保留题设阶数并取 $q=6$，得
+\[
+\boxed{\begin{aligned}
+f_0&=-k_{\mathrm B}T\ln3,\qquad
+ t=6J-\frac{24J^2}{k_{\mathrm B}T},\\
+u&=\frac{36J^4}{(k_{\mathrm B}T)^3},\qquad
+ h=\frac{4JH}{k_{\mathrm B}T}.
+\end{aligned}}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑以下两种 Landau 自由能。
+\begin{enumerate}
+\item
+\[
+f(m)=\frac{t}{2}m^2-cm^3+um^4,\qquad u>0,\quad c>0.
+\]
+通过比较不同 $t,c$ 下 $f(m)$ 的形状，说明该模型存在一级相变；写出相变条件并求 $t$--$c$ 相界，画出相图，标明铁磁相与顺磁相。
+\item
+\[
+f(m)=\frac{t}{2}m^2+um^4+vm^6,\qquad v>0.
+\]
+利用自由能形状说明 $t>0$ 时在 $u<0$ 区域存在一级相变；求 $t$--$u$ 相界，画出相图并标明各相变边界的阶数，指出三临界点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+由图可见，降低 $t$ 时全局极小值从 $m=0$ 跳至正磁化态。共存条件为
+\[
+f(m_*)=f(0)=0,\qquad f'(m_*)=0.
+\]
+对 $m_*\ne0$，分别除以 $m_*^2$ 和 $m_*$，得
+\begin{align*}
+\frac t2-cm_*+um_*^2&=0,\\
+t-3cm_*+4um_*^2&=0,\\
+-cm_*+2um_*^2&=0.
+\end{align*}
+故一级相变时的磁化跃变及相界为
+\[
+\boxed{m_* =\frac{c}{2u},\qquad t_{\mathrm{coex}}=\frac{c^2}{2u}}.
+\]
+相界上方为顺磁相，下方为铁磁相。
+\begin{center}
+\begingroup
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[landau,xlabel={$m$},ylabel={$f/u$},
+  xmin=-0.2,xmax=0.74,ymin=-0.02,ymax=0.032,
+  xtick={-0.2,0,0.2,0.4,0.6},ytick={-0.02,-0.01,0,0.01,0.02,0.03},
+  domain=-0.2:0.74]
+  \addplot[black!35,thin,forget plot] coordinates {(-0.2,0) (0.74,0)};
+  \addplot[landauHigh,densely dashed] {0.55*x^2/2-x^3+x^4};\addlegendentry{$0.55$}
+  \addplot[landauCoex] {0.5*x^2/2-x^3+x^4};\addlegendentry{$0.50$}
+  \addplot[landauLow,dash dot] {0.42*x^2/2-x^3+x^4};\addlegendentry{$0.42$}
+  \addplot[only marks,mark=*,mark size=2pt,landauCoex,forget plot] coordinates {(0,0) (0.5,0)};
+\end{axis}
+\end{tikzpicture}
+\par\small $c/u=1$（图例：$t/u$）
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[landau,xlabel={$c/u$},ylabel={$t/u$},
+  xmin=0,xmax=1.4,ymin=-0.35,ymax=1.15,
+  xtick={0,0.4,0.8,1.2},ytick={-0.25,0,0.25,0.5,0.75,1},
+  domain=0:1.4,axis on top]
+  \addplot[draw=none,fill=landauPM,forget plot] coordinates {(0,-0.35) (1.4,-0.35) (1.4,1.15) (0,1.15)} \closedcycle;
+  \addplot[draw=none,fill=landauFM,forget plot] {x^2/2} \closedcycle;
+  \addplot[draw=none,fill=landauFM,forget plot] coordinates {(0,0) (1.4,0) (1.4,-0.35) (0,-0.35)} \closedcycle;
+  \addplot[landauCoex] {x^2/2};\addlegendentry{一级}
+  \node[font=\small,fill=none,align=center] at (axis cs:0.52,0.81) {顺磁相};
+  \node[font=\small,fill=none,align=center] at (axis cs:0.98,-0.12) {铁磁相};
+\end{axis}
+\end{tikzpicture}
+
+\end{minipage}
+\endgroup
+\end{center}
+
+\item
+令 $x=m^2\ge0$，有
+\[
+f=x\left(\frac t2+ux+vx^2\right),\qquad
+f'(m)=m(t+4ux+6vx^2).
+\]
+一级相变时 $m=0$ 与 $m=\pm m_*$ 的自由能相等，故
+\[
+\frac t2+ux+vx^2=0,\qquad t+4ux+6vx^2=0,
+\quad x=m_*^2>0.
+\]
+第二式减去第一式的两倍，得 $2ux+4vx^2=0$。因此
+\[
+\boxed{m_*^2=-\frac{u}{2v},\qquad t_{\mathrm{coex}}=\frac{u^2}{2v},\quad u<0.}
+\]
+磁化强度由 $0$ 跳至 $\pm\sqrt{-u/(2v)}$。当 $u>0$ 时，$m$ 在 $t=0$ 连续趋于零，故相界及三临界点为
+\[
+\boxed{t=0,\quad u>0\quad\text{（二级）},\qquad (t,u)_{\mathrm{tri}}=(0,0)}.
+\]
+相界上方为顺磁相，下方为铁磁相。
+\begin{center}
+\begingroup
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[landau,xlabel={$m$},ylabel={$f/v$},
+  xmin=-0.9,xmax=0.9,ymin=-0.065,ymax=0.065,
+  xtick={-0.8,-0.4,0,0.4,0.8},ytick={-0.06,-0.03,0,0.03,0.06},
+  domain=-0.9:0.9]
+  \addplot[black!35,thin,forget plot] coordinates {(-0.9,0) (0.9,0)};
+  \addplot[landauHigh,densely dashed] {0.6*x^2/2-x^4+x^6};\addlegendentry{$0.60$}
+  \addplot[landauCoex] {0.5*x^2/2-x^4+x^6};\addlegendentry{$0.50$}
+  \addplot[landauLow,dash dot] {0.32*x^2/2-x^4+x^6};\addlegendentry{$0.32$}
+  \addplot[only marks,mark=*,mark size=2pt,landauCoex,forget plot] coordinates {(-0.70710678,0) (0,0) (0.70710678,0)};
+\end{axis}
+\end{tikzpicture}
+\par\small $u/v=-1$（图例：$t/v$）
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[landau,xlabel={$u/v$},ylabel={$t/v$},
+  xmin=-1.4,xmax=1.4,ymin=-0.35,ymax=1.15,
+  xtick={-1.2,-0.6,0,0.6,1.2},ytick={-0.25,0,0.25,0.5,0.75,1},
+  domain=-1.4:0,axis on top,legend columns=2]
+  \addplot[draw=none,fill=landauPM,forget plot] coordinates {(-1.4,-0.35) (1.4,-0.35) (1.4,1.15) (-1.4,1.15)} \closedcycle;
+  \addplot[draw=none,fill=landauFM,forget plot] {x^2/2} \closedcycle;
+  \addplot[draw=none,fill=landauFM,forget plot] coordinates {(-1.4,0) (1.4,0) (1.4,-0.35) (-1.4,-0.35)} \closedcycle;
+  \addplot[landauCoex] {x^2/2};\addlegendentry{一级}
+  \addplot[landauHigh,densely dashed] coordinates {(0,0) (1.4,0)};\addlegendentry{二级}
+  \addplot[only marks,mark=*,mark size=2.2pt,landauCoex,forget plot] coordinates {(0,0)};
+  \node[font=\small,fill=none,align=center] at (axis cs:0.38,0.81) {顺磁相};
+  \node[font=\small,fill=none,align=center] at (axis cs:-0.89,-0.09) {铁磁相};
+  \node[font=\small,fill=none,anchor=south west] at (axis cs:0.09,0.12) {三临界点};
+  \draw[black!70,thin] (axis cs:0.13,0.12)--(axis cs:0.025,0.02);
+\end{axis}
+\end{tikzpicture}
+
+\end{minipage}
+\endgroup
+\end{center}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+Blume--Capel 模型的哈密顿量为
+\[
+\mathcal H=-J\sum_{\langle ij\rangle}S_iS_j
++\Delta\sum_iS_i^2-h\sum_iS_i,
+\qquad S_i\in\{-1,0,+1\},
+\]
+其中 $J>0$，$\Delta$ 为单格点能量参数，$h$ 为外场能量系数，格点配位数为 $q$。
+\begin{enumerate}
+\item 证明平均场单位格点自由能为
+\[
+f(m)=\frac{F}{N}=\frac12Jqm^2-k_{\mathrm B}T
+\ln\!\left[1+2\kappa\cosh\beta(Jqm+h)\right],
+\qquad \kappa=\ee^{-\beta\Delta}.
+\]
+\item 在 $h=0$ 时将 $f(m)$ 展开至 $m^4$ 阶。求平均场理论预言二级相变的 $(T,\kappa)$ 范围，并证明存在二次项与四次项系数同时为零的三临界点。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $m=\langle S_i\rangle$，对交换项作平均场分解
+\[
+S_iS_j\simeq m(S_i+S_j)-m^2.
+\]
+由于每个格点有 $q$ 个最近邻，
+\begin{align*}
+\mathcal H_{\mathrm{MF}}
+&=\frac{NqJ}{2}m^2
++\sum_i\left[\Delta S_i^2-(Jqm+h)S_i\right].
+\end{align*}
+单格点配分函数为
+\[
+z_1=\sum_{S=0,\pm1}\ee^{-\beta\Delta S^2+\beta(Jqm+h)S}
+=1+2\kappa\cosh[\beta(Jqm+h)].
+\]
+于是 $Z_{\mathrm{MF}}=\ee^{-\beta NqJm^2/2}z_1^N$，从而
+\[
+\boxed{f(m)=\frac{Jq}{2}m^2-k_{\mathrm B}T
+\ln\!\left[1+2\kappa\cosh\beta(Jqm+h)\right].}
+\]
+
+\item 令 $h=0$、$d=1+2\kappa$、$x=\beta Jqm$。展开双曲余弦及对数：
+\begin{align*}
+1+2\kappa\cosh x
+&=d+\kappa x^2+\frac{\kappa}{12}x^4+O(x^6),\\
+\ln(1+2\kappa\cosh x)
+&=\ln d+\frac{\kappa}{d}x^2
++\left(\frac{\kappa}{12d}-\frac{\kappa^2}{2d^2}\right)x^4+O(x^6)\\
+&=\ln d+\frac{\kappa}{d}x^2
++\frac{\kappa(1-4\kappa)}{12d^2}x^4+O(x^6).
+\end{align*}
+代回自由能，得到
+\begin{align*}
+f(m)={}&-k_{\mathrm B}T\ln d
++\frac12\left[Jq-\frac{2(Jq)^2}{k_{\mathrm B}T}\frac{\kappa}{d}\right]m^2\\
+&+\frac{(Jq)^4}{(k_{\mathrm B}T)^3}
+\frac{\kappa(4\kappa-1)}{12d^2}m^4+O(m^6).
+\end{align*}
+二级相变要求二次项为零、四次项为正，故
+\[
+\boxed{\kappa>\frac14,\qquad
+k_{\mathrm B}T_c=\frac{2Jq\kappa}{1+2\kappa}.}
+\]
+二次项与四次项同时为零，得三临界点
+\[
+\boxed{\kappa_{\mathrm{tri}}=\frac14,\qquad k_{\mathrm B}T_{\mathrm{tri}}=\frac{Jq}{3}}.
+\]
+此时 $\ln(1+\cosh x/2)=\ln(3/2)+x^2/6-x^6/3240+O(x^8)$，六次项系数 $(Jq)^6/[3240(k_{\mathrm B}T_{\mathrm{tri}})^5]>0$。
+\end{enumerate}
+\end{solution}
+\end{question}

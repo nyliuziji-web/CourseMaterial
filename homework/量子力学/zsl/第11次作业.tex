@@ -1,0 +1,106 @@
+\heading{第11次作业}
+
+\begin{question}
+证明：存在弱磁场时，电偶极跃迁的反常 Zeeman 非零频移光谱线数目为偶数。
+\begin{solution}
+取弱磁场 \(\mathbf{B}=B\mathbf{e}_z\)，设跃迁的上、下能级分别为 \((L',S,J')\) 和 \((L,S,J)\)，无磁场时的跃迁频率为 \(\nu_0\)。弱磁场中的线性 Zeeman 能量修正为
+\[
+\Delta E_{Jm}=\mu_{\mathrm B}B g_Jm,\qquad
+g_J=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}
+\quad(J\ne0),
+\]
+\(J=0\) 能级的线性修正为零。电偶极跃迁满足
+\[
+q=m'-m=0,\pm1,
+\]
+谱线频移为
+\[
+\delta\nu(m',m)=\nu-\nu_0
+=\frac{\mu_{\mathrm B}B}{h}(g_{J'}m'-g_Jm).
+\]
+由 Wigner--Eckart 定理及 \(3j\) 符号的反号对称性，令 \(q=m'-m\)，有
+\begin{align*}
+\lvert \mel{J'm'}{d_q}{Jm}\rvert^2
+&=\lvert \langle J'\Vert d\Vert J\rangle\rvert^2
+\begin{pmatrix}J'&1&J\\-m'&q&m\end{pmatrix}^{\!2}\\
+&=\lvert \langle J'\Vert d\Vert J\rangle\rvert^2
+\begin{pmatrix}J'&1&J\\m'&-q&-m\end{pmatrix}^{\!2}
+=\lvert \mel{J',-m'}{d_{-q}}{J,-m}\rvert^2.
+\end{align*}
+因此，若跃迁 \((m',m)\) 允许，则跃迁 \((-m',-m)\) 也允许，且其选择定则指标为 \(-q=0,\mp1\)，仍满足电偶极选择定则。相应地，
+\[
+\delta\nu(-m',-m)
+=\frac{\mu_{\mathrm B}B}{h}\bigl[g_{J'}(-m')-g_J(-m)\bigr]
+=-\delta\nu(m',m).
+\]
+所以非零频移的允许跃迁总可配成
+\[
+(m',m)\longleftrightarrow(-m',-m)
+\]
+的对，且每一对对应的频移互为相反数。
+
+设所有不同的正频移组成的集合为 \(F_+\)，其元素个数为 \(N_+\)。由于非零频移不含 \(0\)，负频移集合为
+\[
+F_-=\{-f:f\in F_+\},
+\]
+且
+\[
+F_+\cap F_-=\varnothing.
+\]
+故全部不同非零频移的谱线数目为
+\[
+N_{\mathrm{non}}=|F_+|+|F_-|=2N_+.
+\]
+于是
+\[
+\boxed{N_{\mathrm{non}}=2N_+}
+\]
+为偶数。即存在弱磁场时，电偶极跃迁的反常 Zeeman 非零频移光谱线数目为偶数。
+\end{solution}
+\end{question}
+
+\begin{question}
+设一体系未受微扰作用时只有两个非简并能级 $E_1^{(0)}$、$E_2^{(0)}$，现受到微扰 $\hat H'$ 的作用，微扰矩阵元为 $H'_{12}=H'_{21}=a$、$H'_{11}=H'_{22}=b$，其中 $a,b$ 均为实数，且 $|a|,|b|\ll |E_1^{(0)}-E_2^{(0)}|$。用微扰公式求能量至二级修正值。
+\begin{solution}
+令 $H=H_0+\lambda H'$。由非简并定态微扰论，保留至二阶有
+\begin{align*}
+E_n(\lambda)&=E_n^{(0)}+\lambda E_n^{(1)}+\lambda^2 E_n^{(2)}+O(\lambda^3)\\
+&=E_n^{(0)}+\lambda H'_{nn}+\lambda^2\sum_{k\ne n}\frac{H'_{nk}H'_{kn}}{E_n^{(0)}-E_k^{(0)}}+O(\lambda^3).
+\end{align*}
+令 $\lambda=1$，分别代入 $n=1,2$，得到二阶近似能量
+\begin{align*}
+E_1&\simeq E_1^{(0)}+H'_{11}+\frac{H'_{12}H'_{21}}{E_1^{(0)}-E_2^{(0)}}
+=\boxed{E_1^{(0)}+b+\frac{a^2}{E_1^{(0)}-E_2^{(0)}}},\\
+E_2&\simeq E_2^{(0)}+H'_{22}+\frac{H'_{21}H'_{12}}{E_2^{(0)}-E_1^{(0)}}
+=\boxed{E_2^{(0)}+b-\frac{a^2}{E_1^{(0)}-E_2^{(0)}}}.
+\end{align*}
+\end{solution}
+\end{question}
+
+\begin{question}
+设在 $H_0$ 表象中，$H$ 的矩阵表示为
+\[
+H=\begin{pmatrix}
+E_1^{(0)}&0&a\\
+0&E_2^{(0)}&b\\
+a^*&b^*&E_3^{(0)}
+\end{pmatrix},
+\]
+其中三个未扰动能级两两不同，$a,b$ 为复数且其模远小于任意两未扰动能级的能量差的绝对值。试用微扰论求能量的二级修正。
+\begin{solution}
+未扰动哈密顿量及微扰为
+\[
+H_0=\diag(E_1^{(0)},E_2^{(0)},E_3^{(0)}),\qquad
+H'=H-H_0=\begin{pmatrix}0&0&a\\0&0&b\\a^*&b^*&0\end{pmatrix}.
+\]
+一级修正为 $E_n^{(1)}=H'_{nn}=0$（$n=1,2,3$）。由二级微扰公式，
+\begin{align*}
+E_1^{(2)}&=\frac{H'_{12}H'_{21}}{E_1^{(0)}-E_2^{(0)}}+\frac{H'_{13}H'_{31}}{E_1^{(0)}-E_3^{(0)}}
+=\boxed{\frac{|a|^2}{E_1^{(0)}-E_3^{(0)}}},\\
+E_2^{(2)}&=\frac{H'_{21}H'_{12}}{E_2^{(0)}-E_1^{(0)}}+\frac{H'_{23}H'_{32}}{E_2^{(0)}-E_3^{(0)}}
+=\boxed{\frac{|b|^2}{E_2^{(0)}-E_3^{(0)}}},\\
+E_3^{(2)}&=\frac{H'_{31}H'_{13}}{E_3^{(0)}-E_1^{(0)}}+\frac{H'_{32}H'_{23}}{E_3^{(0)}-E_2^{(0)}}
+=\boxed{\frac{|a|^2}{E_3^{(0)}-E_1^{(0)}}+\frac{|b|^2}{E_3^{(0)}-E_2^{(0)}}}.
+\end{align*}
+\end{solution}
+\end{question}

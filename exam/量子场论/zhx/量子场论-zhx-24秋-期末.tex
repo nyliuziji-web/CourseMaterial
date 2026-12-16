@@ -1,0 +1,608 @@
+\heading{量子场论-zhx-24秋-期末}
+
+\begin{question}
+证明自由狄拉克场的反对易子在任意类空间隔下为零：
+\[
+\{\psi(x),\psi^\dagger(y)\}=0,\qquad (x-y)^2<0.
+\]
+\begin{solution}
+自由狄拉克场的模展开为
+\[
+\psi(x)=\sum_s\int\frac{\dd^3p}{(2\pi)^3}
+\frac1{\sqrt{2E_{\mathbf{p}}}}
+\left[
+a_s(\mathbf{p})u_s(p)\ee^{-\ii p\cdot x}
++b_s^\dagger(\mathbf{p})v_s(p)\ee^{\ii p\cdot x}
+\right].
+\]
+正则反对易关系为
+\[
+\{a_s(\mathbf{p}),a_r^\dagger(\mathbf{q})\}
+=\{b_s(\mathbf{p}),b_r^\dagger(\mathbf{q})\}
+=(2\pi)^3\delta_{sr}\delta^{(3)}(\mathbf{p}-\mathbf{q}),
+\]
+其余反对易子为零。由自旋求和恒等式
+\[
+\sum_su_s(p)\bar u_s(p)=\slashed{p}+m,\qquad
+\sum_sv_s(p)\bar v_s(p)=\slashed{p}-m,
+\]
+可得
+\[
+\{\psi_\alpha(x),\bar\psi_\beta(y)\}
+=\left[(\ii\slashed{\partial}_x+m)\Delta(x-y)\right]_{\alpha\gamma}
+(\mathbf1)_{\gamma\beta},
+\]
+其中
+\[
+\Delta(z)=\int\frac{\dd^3p}{(2\pi)^3\,2E_{\mathbf{p}}}
+\left(\ee^{-\ii p\cdot z}-\ee^{\ii p\cdot z}\right)
+\]
+是 Pauli--Jordan 函数。它是 Lorentz 不变的标量分布，并且在类空间隔处恒为零：
+\[
+z^2<0\quad\Longrightarrow\quad \Delta(z)=0.
+\]
+任意类空间隔 \(z^2<0\) 都可作 Lorentz 变换到 \(z^0=0\) 的参考系。由于 \(\Delta(z)\) 是 Lorentz 标量，在该系中
+\[
+\Delta(0,\mathbf{z})
+=\int\frac{\dd^3p}{(2\pi)^3 2E_{\mathbf{p}}}
+\left(\ee^{\ii\mathbf{p}\cdot\mathbf{z}}-\ee^{-\ii\mathbf{p}\cdot\mathbf{z}}\right)=0,
+\]
+最后一步由 \(\mathbf{p}\mapsto-\mathbf{p}\) 得到。因此 \(\Delta\) 在类空间区域恒为零，其在该区域的导数也为零，故
+\[
+\{\psi_\alpha(x),\bar\psi_\beta(y)\}=0.
+\]
+再由 \(\psi^\dagger(y)=\bar\psi(y)\gamma^0\)，右乘 \(\gamma^0\) 即得
+\[
+\boxed{\{\psi_\alpha(x),\psi_\beta^\dagger(y)\}=0,
+\qquad (x-y)^2<0.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑自由费米子理论
+\[
+\mathcal L=\ii\bar\psi\gamma^\mu\partial_\mu\psi-m\bar\psi\psi.
+\]
+对于单粒子态 \(|p,a,s\rangle=a_s^\dagger(\mathbf{p})|0\rangle\)，
+\begin{enumerate}
+\item 证明理论具有整体 \(U(1)\) 不变性，并具体计算其 \(U(1)\) 荷。
+\item 取 \(\mathbf{p}=(0,0,p_z)\)，分别求 \(s=1,2\) 态的 \(z\) 方向自旋。
+\end{enumerate}
+\begin{solution}
+拉格朗日密度在常数相位变换
+\[
+\psi\longmapsto \ee^{-\ii\alpha}\psi,\qquad
+\bar\psi\longmapsto \ee^{\ii\alpha}\bar\psi
+\]
+下不变。取
+\(\delta\psi=-\ii\alpha\psi\)、
+\(\delta\bar\psi=\ii\alpha\bar\psi\)，Noether 流为
+\[
+j^\mu
+=\frac{\partial\mathcal L}{\partial(\partial_\mu\psi)}
+\frac{\delta\psi}{\alpha}
+=\ii\bar\psi\gamma^\mu(-\ii\psi)
+=\boxed{\bar\psi\gamma^\mu\psi}.
+\]
+其守恒性由场方程直接得到：
+\[
+(\ii\slashed{\partial}-m)\psi=0,\qquad
+\ii(\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi=0,
+\]
+从而
+\[
+\partial_\mu j^\mu
+=(\partial_\mu\bar\psi)\gamma^\mu\psi
++\bar\psi\gamma^\mu\partial_\mu\psi
+=im\bar\psi\psi-im\bar\psi\psi=0.
+\]
+守恒荷为
+\[
+Q=\int \dd^3x\,j^0=\int \dd^3x\,\psi^\dagger\psi.
+\]
+展开场算符并使用正则反对易关系，正规序后有
+\[
+\boxed{
+:Q:
+=\sum_s\int \dd^3p\,
+\left[a_s^\dagger(\mathbf{p})a_s(\mathbf{p})
+-b_s^\dagger(\mathbf{p})b_s(\mathbf{p})\right].}
+\]
+于是
+\[
+[Q,a_s^\dagger(\mathbf{p})]=a_s^\dagger(\mathbf{p}),
+\qquad
+[Q,b_s^\dagger(\mathbf{p})]=-b_s^\dagger(\mathbf{p}),
+\]
+并且
+\[
+Q|p,a,s\rangle
+=Q\,a_s^\dagger(\mathbf{p})|0\rangle
+=a_s^\dagger(\mathbf{p})Q|0\rangle
++[Q,a_s^\dagger(\mathbf{p})]|0\rangle
+=|p,a,s\rangle.
+\]
+因此该单粒子态携带 \(+1\) 单位的 \(U(1)\) 荷，反粒子态携带 \(-1\) 单位的荷。
+
+在 Dirac 表象中，取沿 \(z\) 方向运动的正能量自旋器
+\[
+u_s(p)=\sqrt{E+m}
+\begin{pmatrix}
+\chi_s\\[1mm]
+\dfrac{p_z\sigma^3}{E+m}\chi_s
+\end{pmatrix},
+\qquad
+\chi_1=\begin{pmatrix}1\\0\end{pmatrix},
+\quad
+\chi_2=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+单粒子自旋算符为
+\[
+S_z=\frac12
+\begin{pmatrix}
+\sigma^3&0\\
+0&\sigma^3
+\end{pmatrix}.
+\]
+场的内禀自旋算符为
+\[
+\widehat S_z=\frac12\int \dd^3x:\psi^\dagger
+\begin{pmatrix}\sigma^3&0\\0&\sigma^3\end{pmatrix}\psi:.
+\]
+由于
+\[
+\sigma^3\chi_1=+\chi_1,\qquad
+\sigma^3\chi_2=-\chi_2,
+\]
+且下两分量与相应的 \(\chi_s\) 成正比，正能量自旋器满足
+\[
+S_z u_1(p)=+\frac12u_1(p),\qquad
+S_z u_2(p)=-\frac12u_2(p).
+\]
+因此
+\[
+\boxed{S_z(s=1)=+\frac12,\qquad S_z(s=2)=-\frac12.}
+\]
+相应地，量子化后的算符满足
+\[
+[\widehat S_z,a_1^\dagger(\mathbf{p})]=\frac12a_1^\dagger(\mathbf{p}),
+\qquad
+[\widehat S_z,a_2^\dagger(\mathbf{p})]=-\frac12a_2^\dagger(\mathbf{p}),
+\]
+故作用于单粒子态得到同样的两个本征值。若恢复 \(\hbar\)，右端分别为 \(+\hbar/2\) 与 \(-\hbar/2\)。
+\end{solution}
+\end{question}
+
+\begin{question}
+写出具有如下场和对称性的最一般可重整相对论性拉格朗日密度。若
+\([\mathcal L]=D\)，可重整拉格朗日密度只含量纲不超过 \(D\) 的算符。
+\begin{enumerate}
+\item \(D=3\)，一个实标量场 \(\phi\)，具有 \(\phi\to-\phi\) 对称性。
+\item \(D=3\)，一个复标量场 \(\Phi\)，具有连续对称性
+\(\Phi\to \ee^{\ii\theta}\Phi\)。
+\item \(D=3\)，一个复标量场 \(\Phi\)，具有离散 \(Z_6\) 对称性
+\(\Phi\to \ee^{\ii\pi/3}\Phi\)。
+\item \(D=4\)，两个实标量场 \(\phi_1,\phi_2\)，具有
+\((\phi_1,\phi_2)\to(-\phi_1,\phi_2)\) 和
+\((\phi_1,\phi_2)\to(\phi_2,\phi_1)\) 对称性。
+\end{enumerate}
+\begin{solution}
+在 \(D\) 维时空，标量场的经典质量维数为
+\[
+[\phi]=[\Phi]=\frac{D-2}{2},\qquad [\partial_\mu]=1.
+\]
+只需列出 Lorentz 标量、满足指定内对称性且算符量纲不超过 \(D\) 的独立局域项；全导数不计。
+
+\begin{enumerate}
+\item \(D=3\) 时 \([\phi]=1/2\)。在 \(\phi\to-\phi\) 下，只允许偶次幂。满足量纲限制的势能项为
+\(\phi^2,\phi^4,\phi^6\)，动能项为 \((\partial\phi)^2\)，另可有真空能常数。因此
+\[
+\boxed{
+\mathcal L
+=\frac12(\partial_\mu\phi)^2
+-\frac{m^2}{2}\phi^2
+-\frac{\lambda_4}{4!}\phi^4
+-\frac{\lambda_6}{6!}\phi^6-\Lambda.}
+\]
+其中 \([\lambda_4]=1\)、\([\lambda_6]=0\)、\([\Lambda]=3\)。
+
+\item \(D=3\) 时 \([\Phi]=1/2\)。连续 \(U(1)\) 对称性要求每个局域算符中 \(\Phi\) 与 \(\Phi^*\) 的次数相同。量纲不超过 \(3\) 的势能项只能是
+\((\Phi^*\Phi)^n\)，其中 \(n=1,2,3\)。故
+\[
+\boxed{
+\mathcal L
+=\partial_\mu\Phi\,\partial^\mu\Phi^*
+-m^2\Phi^*\Phi
+-\lambda_4(\Phi^*\Phi)^2
+-\lambda_6(\Phi^*\Phi)^3-\Lambda.}
+\]
+
+\item 对 \(Z_6\) 变换，
+\[
+\Phi^p(\Phi^*)^q\longmapsto
+\ee^{\ii(p-q)\pi/3}\Phi^p(\Phi^*)^q.
+\]
+不变条件为
+\[
+p-q\equiv0\pmod6.
+\]
+由于 \([\Phi]=1/2\)，量纲限制给出 \(p+q\leq6\)。除
+\(p=q\) 的 \((\Phi^*\Phi)^n\) 项外，还允许
+\(\Phi^6\) 和 \((\Phi^*)^6\)。厄米性要求二者系数互为复共轭，故
+\[
+\boxed{
+\begin{aligned}
+\mathcal L={}&
+\partial_\mu\Phi\,\partial^\mu\Phi^*
+-m^2\Phi^*\Phi
+-\lambda_4(\Phi^*\Phi)^2
+-\lambda_6(\Phi^*\Phi)^3\\
+&-\left(\kappa\Phi^6+\kappa^*(\Phi^*)^6\right)-\Lambda.
+\end{aligned}}
+\]
+离散 \(Z_6\) 允许的 \(\Phi^6\) 项破坏连续 \(U(1)\)，但保持题设的离散对称性。
+
+\item \(D=4\) 时 \([\phi_i]=1\)。第一种变换使 \(\phi_1\) 的奇次项变号；与交换变换合起来又要求 \(\phi_2\) 的奇次项消失。因此势能必须分别对两个场为偶函数，并在交换二者时不变。量纲不超过 \(4\) 的独立项为
+\[
+\phi_1^2+\phi_2^2,\qquad
+\phi_1^4+\phi_2^4,\qquad
+\phi_1^2\phi_2^2.
+\]
+动能交叉项 \(\partial_\mu\phi_1\partial^\mu\phi_2\) 在
+\(\phi_1\to-\phi_1\) 下变号，故不允许。最一般形式为
+\[
+\boxed{
+\begin{aligned}
+\mathcal L={}&
+\frac12(\partial_\mu\phi_1)^2
++\frac12(\partial_\mu\phi_2)^2
+-\frac{m^2}{2}(\phi_1^2+\phi_2^2)\\
+&-\frac{\lambda_1}{4!}(\phi_1^4+\phi_2^4)
+-\frac{\lambda_2}{4}\phi_1^2\phi_2^2-\Lambda.
+\end{aligned}}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+在忽略电子质量并只考虑树图近似时，计算
+\(e^-(p_1)e^+(p_2)\to e^-(k_1)e^+(k_2)\) 的螺旋度振幅，并列出所有非零螺旋度位形；对每一种位形求
+\(d\sigma/d\cos\theta\)，其中 \(\theta\) 为出射电子相对入射电子的夹角。
+\begin{solution}
+记
+\[
+s=(p_1+p_2)^2,\qquad
+t=(p_1-k_1)^2,\qquad
+u=(p_1-k_2)^2,
+\qquad s+t+u=0.
+\]
+树图包含 \(s\) 道湮灭图和 \(t\) 道散射图。振幅为
+\[
+\begin{aligned}
+\mathcal M={}&-\frac{e^2}{s}
+[\bar v(p_2)\gamma^\mu u(p_1)]
+[\bar u(k_1)\gamma_\mu v(k_2)]\\
+&+\frac{e^2}{t}
+[\bar u(k_1)\gamma^\mu u(p_1)]
+[\bar v(p_2)\gamma_\mu v(k_2)].
+\end{aligned}
+\]
+定义两个流乘积
+\[
+J_s=[\bar v(p_2)\gamma^\mu u(p_1)]
+[\bar u(k_1)\gamma_\mu v(k_2)],
+\]
+\[
+J_t=[\bar u(k_1)\gamma^\mu u(p_1)]
+[\bar v(p_2)\gamma_\mu v(k_2)].
+\]
+在质心系取
+\[
+\begin{aligned}
+p_1&=E(1,0,0,1),&
+p_2&=E(1,0,0,-1),\\
+k_1&=E(1,\sin\theta,0,\cos\theta),&
+k_2&=E(1,-\sin\theta,0,-\cos\theta),
+\end{aligned}
+\]
+从而
+\[
+s=4E^2,\qquad
+t=-\frac{s}{2}(1-\cos\theta),\qquad
+u=-\frac{s}{2}(1+\cos\theta).
+\]
+取 Dirac 表象
+\[
+\gamma^0=\begin{pmatrix}I&0\\0&-I\end{pmatrix},\qquad
+\gamma^i=\begin{pmatrix}0&\sigma^i\\-\sigma^i&0\end{pmatrix},
+\]
+并令 \(h=\pm\tfrac12\)。对方向
+\(\hat p=(\sin\vartheta\cos\varphi,\sin\vartheta\sin\varphi,\cos\vartheta)\)，定义
+\[
+\chi_+(\hat p)=
+\begin{pmatrix}\cos(\vartheta/2)\\e^{\ii\varphi}\sin(\vartheta/2)\end{pmatrix},
+\qquad
+\chi_-(\hat p)=
+\begin{pmatrix}-\ee^{-\ii\varphi}\sin(\vartheta/2)\\\cos(\vartheta/2)\end{pmatrix},
+\]
+它们满足 \((\boldsymbol\sigma\cdot\hat p)\chi_h=2h\chi_h\)。质量为零时可取
+\[
+u_h(p)=\sqrt E
+\begin{pmatrix}\chi_h(\hat p)\\2h\chi_h(\hat p)\end{pmatrix},
+\qquad
+v_h(p)=\sqrt E
+\begin{pmatrix}-2h\chi_{-h}(\hat p)\\\chi_{-h}(\hat p)\end{pmatrix}.
+\]
+其中 \(v_h\) 的标签 \(h\) 是正电子的物理螺旋度，且
+\(u_h^\dagger u_h=v_h^\dagger v_h=2E\)。代入质心系四动量，使用两分量恒等式
+\[
+\bar\sigma^\mu_{\dot\alpha\alpha}
+\sigma_{\mu\,\beta\dot\beta}
+=2\epsilon_{\dot\alpha\dot\beta}\epsilon_{\alpha\beta},
+\]
+即可逐项得到下表。这里 \(h_-,h_+\) 分别表示电子和正电子的物理螺旋度：
+\[
+\begin{array}{c|c|cc}
+\text{初态}&\text{末态}&J_s&J_t\\
+\hline
+--&--&0&-2s\\
+++&++&0&-2s\\
+-+&-+&s(1+\cos\theta)&-s(1+\cos\theta)\\
++-&+-&s(1+\cos\theta)&-s(1+\cos\theta)\\
+-+&+-&s(1-\cos\theta)&0\\
++-&-+&s(1-\cos\theta)&0
+\end{array}
+\]
+其余螺旋度组合的流乘积均为零。代入
+\(\mathcal M=e^2(-J_s/s+J_t/t)\)，得到六个非零振幅：
+\[
+\boxed{
+\begin{aligned}
+\mathcal M_{--\to--}
+&=\mathcal M_{++\to++}
+=\frac{4e^2}{1-\cos\theta},\\[1mm]
+\mathcal M_{-+\to-+}
+&=\mathcal M_{+-\to+-}
+=e^2\frac{(1+\cos\theta)^2}{1-\cos\theta},\\[1mm]
+\mathcal M_{-+\to+-}
+&=\mathcal M_{+-\to-+}
+=-e^2(1-\cos\theta).
+\end{aligned}}
+\]
+其余十个螺旋度位形振幅为零。振幅的整体相位依赖自旋器相位约定，但其模平方不变。
+
+对固定初态和固定末态螺旋度，末态粒子可区分，且无初态自旋平均，故
+\[
+\frac{d\sigma}{d\Omega}
+=\frac{|\mathcal M|^2}{64\pi^2s},
+\qquad
+\frac{d\sigma}{d\cos\theta}
+=\frac{|\mathcal M|^2}{32\pi s}.
+\]
+令 \(\alpha=e^2/(4\pi)\)，逐一得到
+\[
+\boxed{
+\frac{d\sigma_{--\to--}}{d\cos\theta}
+=\frac{d\sigma_{++\to++}}{d\cos\theta}
+=\frac{8\pi\alpha^2}{s(1-\cos\theta)^2},}
+\]
+\[
+\boxed{
+\frac{d\sigma_{-+\to-+}}{d\cos\theta}
+=\frac{d\sigma_{+-\to+-}}{d\cos\theta}
+=\frac{\pi\alpha^2}{2s}
+\frac{(1+\cos\theta)^4}{(1-\cos\theta)^2},}
+\]
+\[
+\boxed{
+\frac{d\sigma_{-+\to+-}}{d\cos\theta}
+=\frac{d\sigma_{+-\to-+}}{d\cos\theta}
+=\frac{\pi\alpha^2}{2s}(1-\cos\theta)^2.}
+\]
+若固定初态而对末态螺旋度求和，则同螺旋度初态只有保持螺旋度的末态；异螺旋度初态有保持与同时翻转两种末态。例如
+\[
+\frac{d\sigma_{-+}}{d\cos\theta}
+=\frac{\pi\alpha^2}{2s}
+\left[
+\frac{(1+\cos\theta)^4}{(1-\cos\theta)^2}
++(1-\cos\theta)^2
+\right].
+\]
+最后对四种初态作平均，得到
+\[
+\overline{|\mathcal M|^2}
+=e^4\frac{(3+\cos^2\theta)^2}{(1-\cos\theta)^2},
+\]
+以及
+\[
+\boxed{
+\frac{d\sigma_{\mathrm{unpol}}}{d\cos\theta}
+=\frac{\pi\alpha^2}{2s}
+\frac{(3+\cos^2\theta)^2}{(1-\cos\theta)^2}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑 \(1+1\) 维量子电动力学（施温格模型）。
+\begin{enumerate}
+\item 写出拉格朗日密度并列出场和耦合常数的量纲。
+\item 在单圈近似下计算光子的不可约自能修正 \(\Pi^{\mu\nu}(p)\)。
+\item 求和所有阶的费曼图得到光子的精确传播子，并抽取光子质量。
+\end{enumerate}
+\begin{solution}
+施温格模型是无质量狄拉克场与 \(U(1)\) 规范场在 \(1+1\) 维时空中的相互作用理论：
+\[
+\boxed{
+\mathcal L
+=-\frac14F_{\mu\nu}F^{\mu\nu}
++\bar\psi \ii\gamma^\mu(\partial_\mu+\ii eA_\mu)\psi.}
+\]
+在 \(D=2\) 中，作用量无量纲，故
+\[
+[\mathcal L]=2,\qquad
+[\partial_\mu]=1,\qquad
+[F_{\mu\nu}]=1.
+\]
+由 Maxwell 动能项和费米子动能项分别得到
+\[
+\boxed{[A_\mu]=0,\qquad [\psi]=\frac12,\qquad [e]=1.}
+\]
+因此 \(e\) 在二维具有质量量纲。
+
+光子自能来自单个闭合费米子环。定义一圈插入为 \(\ii\Pi^{\mu\nu}(p)\)，则
+\[
+\ii\Pi^{\mu\nu}(p)
+=-e^2\int\frac{\dd^2k}{(2\pi)^2}
+\frac{\Tr
+[\gamma^\mu\slashed{k}\gamma^\nu(\slashed{k}+\slashed{p})]}
+{(k^2+\ii0)((k+p)^2+\ii0)}.
+\]
+在二维取 \(\Tr\mathbf1=2\)，于是
+\[
+\Tr
+[\gamma^\mu\slashed{k}\gamma^\nu(\slashed{k}+\slashed{p})]
+=2\left[
+k^\mu(k+p)^\nu+k^\nu(k+p)^\mu
+-\eta^{\mu\nu}k\cdot(k+p)
+\right].
+\]
+用 Feynman 参数
+\[
+\frac1{k^2(k+p)^2}
+=\int_0^1dx\,
+\frac1{[xk^2+(1-x)(k+p)^2]^2}
+\]
+并令
+\[
+q=k+(1-x)p,\qquad
+\Delta=-x(1-x)p^2,
+\]
+分母化为 \((q^2-\Delta+\ii0)^2\)。对分子展开并舍去关于 \(q\) 的奇函数，得到
+\[
+N^{\mu\nu}
+=4q^\mu q^\nu-2\eta^{\mu\nu}q^2
++2x(1-x)\eta^{\mu\nu}p^2
+-4x(1-x)p^\mu p^\nu.
+\]
+取外动量先在类空间区域计算，再作解析延拓。维数正规化 \(D=2-2\epsilon\) 给出
+\[
+I_2(\Delta)=\mu^{2\epsilon}\int\frac{\dd^Dq}{(2\pi)^D}
+\frac1{(q^2-\Delta+\ii0)^2}
+=\frac{\ii\mu^{2\epsilon}}{(4\pi)^{1-\epsilon}}
+\Gamma(1+\epsilon)\Delta^{-1-\epsilon},
+\]
+\[
+I_1(\Delta)=\mu^{2\epsilon}\int\frac{\dd^Dq}{(2\pi)^D}
+\frac1{q^2-\Delta+\ii0}
+=-\frac{\ii\mu^{2\epsilon}}{(4\pi)^{1-\epsilon}}
+\Gamma(\epsilon)\Delta^{-\epsilon}.
+\]
+由 \(q^2=(q^2-\Delta)+\Delta\)，
+\[
+\begin{aligned}
+I_{q^2}
+&=\mu^{2\epsilon}\int\frac{\dd^Dq}{(2\pi)^D}
+\frac{q^2}{(q^2-\Delta+\ii0)^2}\\
+&=I_1+\Delta I_2
+=\frac{\ii\mu^{2\epsilon}}{(4\pi)^{1-\epsilon}}
+(\epsilon-1)\Gamma(\epsilon)\Delta^{-\epsilon}.
+\end{aligned}
+\]
+于是分子中含 \(q\) 的部分为
+\[
+\begin{aligned}
+\left(\frac4D-2\right)I_{q^2}
+&=\frac{2\epsilon}{1-\epsilon}
+\frac{\ii\mu^{2\epsilon}}{(4\pi)^{1-\epsilon}}
+(\epsilon-1)\Gamma(\epsilon)\Delta^{-\epsilon}\\
+&\longrightarrow-\frac{\ii}{2\pi}.
+\end{aligned}
+\]
+这个有限项来自 \(O(\epsilon)\) 系数与 \(\Gamma(\epsilon)\) 极点的乘积，不能预先把 \(D\) 置为 2。另一方面，含外动量的部分利用
+\(\Delta=-x(1-x)p^2\) 积分后为
+\[
+\frac{\ii}{\pi}\frac{p^\mu p^\nu}{p^2}
+-\frac{\ii}{2\pi}\eta^{\mu\nu}.
+\]
+与上面的 \(q\) 项相加，得到
+\[
+\int\frac{\dd^Dq}{(2\pi)^D}
+\frac{N^{\mu\nu}}{(q^2-\Delta+\ii0)^2}
+=\frac{\ii}{\pi}
+\left(\frac{p^\mu p^\nu}{p^2}-\eta^{\mu\nu}\right).
+\]
+故
+\[
+\boxed{
+\ii\Pi^{\mu\nu}(p)
+=\ii\frac{e^2}{\pi}
+\left(\eta^{\mu\nu}-\frac{p^\mu p^\nu}{p^2}\right),\qquad
+\Pi^{\mu\nu}(p)
+=\frac{e^2}{\pi}
+\left(\eta^{\mu\nu}-\frac{p^\mu p^\nu}{p^2}\right).}
+\]
+显然
+\[
+p_\mu\Pi^{\mu\nu}(p)=0,
+\]
+自能满足 Ward 恒等式。记横向、纵向投影算符
+\[
+P_T^{\mu\nu}=\eta^{\mu\nu}-\frac{p^\mu p^\nu}{p^2},
+\qquad
+P_L^{\mu\nu}=\frac{p^\mu p^\nu}{p^2},
+\]
+则 \(\Pi^{\mu\nu}=m_\gamma^2P_T^{\mu\nu}\)，其中
+\[
+m_\gamma^2=\frac{e^2}{\pi}.
+\]
+
+在无质量阿贝尔 \(1+1\) 维模型中，费米子行列式的规范不变部分是规范场的二次泛函；等价地，玻色化后理论为自由的带质量标量场。因此这里的真空极化一圈精确，完整二点函数由该一圈自能的 Dyson 级数给出。
+
+在费曼规范下，裸传播子为
+\[
+D_0^{\mu\nu}(p)
+=-\frac{\ii}{p^2+\ii0}\eta^{\mu\nu}
+=-\frac{\ii}{p^2+\ii0}(P_T^{\mu\nu}+P_L^{\mu\nu}).
+\]
+由于自能只作用于横向部分，Dyson 求和为
+\[
+\begin{aligned}
+D_T
+&=D_{0T}+D_{0T}(\ii\Pi)D_{0T}
++D_{0T}(\ii\Pi)D_{0T}(\ii\Pi)D_{0T}+\cdots\\
+&=-\frac{\ii}{p^2}
+\left[
+1+\frac{m_\gamma^2}{p^2}
++\left(\frac{m_\gamma^2}{p^2}\right)^2+\cdots
+\right]P_T\\
+&=-\frac{\ii}{p^2-m_\gamma^2+\ii0}P_T.
+\end{aligned}
+\]
+纵向部分不受真空极化修正，仍为
+\[
+D_L^{\mu\nu}(p)
+=-\frac{\ii}{p^2+\ii0}P_L^{\mu\nu}.
+\]
+因此精确传播子为
+\[
+\boxed{
+D^{\mu\nu}(p)
+=-\ii\left[
+\frac{P_T^{\mu\nu}}{p^2-e^2/\pi+\ii0}
++\frac{P_L^{\mu\nu}}{p^2+\ii0}
+\right].}
+\]
+物理横向传播子的极点位于
+\[
+p^2=m_\gamma^2=\frac{e^2}{\pi},
+\]
+所以施温格模型中的光子获得动力学质量
+\[
+\boxed{m_\gamma=\frac{e}{\sqrt\pi}}.
+\]
+质量来自无质量费米子环诱导的真空极化；它并非显式 Proca 质量项，横向自能仍满足 Ward 恒等式。
+\end{solution}
+\end{question}
