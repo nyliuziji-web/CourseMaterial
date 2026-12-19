@@ -1,0 +1,2810 @@
+\heading{第4次作业}
+
+\Needspace{165pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置，$\mathbf{p}=-\ii\hbar\nabla$ 为动量，$m$ 为粒子质量。设哈密顿量 $H=\mathbf{p}^2/(2m)+V(\mathbf{r})$，其中 $m>0$，$V$ 为可微实势，所用期望、方差和算符乘积存在且边界条件相容。
+\begin{enumerate}
+\item 求出算符 $\mathbf{r}$ 和 $\mathbf{p}$ 的各分量之间的正则对易关系:$[x,y]$、$[x,p_y]$、$[x,p_x]$、$[p_x,p_y]$ 等。
+\item 证明三维情况下的埃伦菲斯特定理:
+$\frac{\dd}{\dd{t}}\langle \mathbf{r}\rangle=\frac{1}{m}\langle \mathbf{p}\rangle$，$\frac{\dd}{\dd{t}}\langle \mathbf{p}\rangle=-\langle \nabla V\rangle$。
+
+\item 阐述三维情况下的海森伯不确定原理。
+\end{enumerate}
+\begin{solution}
+以下 $i,j\in\{1,2,3\}$ 标记直角坐标分量，$\delta_{ij}$ 为 Kronecker 符号。在归一化态 $\Psi$ 中取期望，记可观测量 $Q$ 的标准差为 $\sigma_Q=\sqrt{\langle Q^2\rangle-\langle Q\rangle^2}$。
+\begin{enumerate}
+\item 在坐标表象中 $p_j=-\ii\hbar\partial_j$，对任意共同定义域内的 $f$，
+$[x_i,p_j]f=-\ii\hbar x_i\partial_jf+\ii\hbar\partial_j(x_if)=\ii\hbar\delta_{ij}f$。
+不同坐标相乘可交换，偏导数也可交换，故
+$\boxed{[x_i,x_j]=0,\qquad[p_i,p_j]=0,\qquad[x_i,p_j]=\ii\hbar\delta_{ij}}$。
+这包含 $[x,y]=[x,p_y]=[p_x,p_y]=0$ 和 $[x,p_x]=\ii\hbar$。
+
+\item 对实势及相应自伴边界条件，用含时薛定谔方程和其共轭得
+\[
+\begin{aligned}
+\frac{\dd}{\dd t}\int\Psi^*Q\Psi\dd^3r
+&=\frac{\ii}{\hbar}\int\left[(H\Psi)^*Q\Psi-\Psi^*QH\Psi\right]\dd^3r
++\langle\partial_tQ\rangle\\
+&=\frac{\ii}{\hbar}\langle[H,Q]\rangle+\langle\partial_tQ\rangle.
+\end{aligned}
+\]
+最后一步由题设边界条件作分部积分。
+对 $H=\sum_jp_j^2/(2m)+V(\mathbf{r})$，
+$[H,x_i]=-\frac{\ii\hbar}{m}p_i$，$[H,p_i]=\ii\hbar\partial_iV$。
+分别代入并合并分量，即
+\[
+\boxed{\frac{\dd\langle\mathbf{r}\rangle}{\dd t}
+=\frac{\langle\mathbf{p}\rangle}{m},\qquad
+\frac{\dd\langle\mathbf{p}\rangle}{\dd t}=-\langle\nabla V\rangle}.
+\]
+
+\item 正则对易子给出
+$\boxed{\sigma_{x_i}\sigma_{p_j}\ge\frac{\hbar}{2}\delta_{ij}}$。
+同一方向的位置与动量具有下界 $\hbar/2$；不同方向的分量对易，
+正则对易关系不给出非零下界。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{18\baselineskip}\fi
+\ifShowSolutions\else\Needspace{170pt}\fi
+\begin{question}
+设粒子质量 $m>0$、箱边长 $a>0$。
+在直角坐标系中,利用分离变量法求解三维无限深方势阱(箱子里的一个粒子):
+\[
+V(x,y,z)=\begin{cases}
+0, & 0<x,y,z<a,\\
+\infty, & \text{其他地方}.
+\end{cases}
+\]
+\begin{enumerate}
+\item 求出定态波函数及相应能级。
+\item 按能量增加的顺序标记不同能量 $E_1,E_2,E_3,\cdots$,写出 $E_1,E_2,E_3,E_4,E_5,E_6$,并确定它们的简并度。与一维无限深方阱比较，说明这里的简并来源。
+\item $E_{14}$ 的简并度是多少?为什么这种情况很有趣?
+\end{enumerate}
+\begin{solution}
+记 $\epsilon=\pi^2\hbar^2/(2ma^2)$。
+\begin{enumerate}
+\item 令 $\psi(x,y,z)=X(x)Y(y)Z(z)$，代入阱内方程并除以 $XYZ$，得
+$-\frac{\hbar^2}{2m}\left(\frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}\right)=E$。
+三项分别只含一个独立坐标，所以各自为常数 $E_x,E_y,E_z$。
+对坐标指标 $i\in\{x,y,z\}$，定义 $k_i=\sqrt{2mE_i}/\hbar$。两端为零的边界条件要求 $k_i a=n_i\pi$、$n_i=1,2,\ldots$，故
+\[
+\boxed{\psi_{n_xn_yn_z}=\left(\frac{2}{a}\right)^{3/2}
+\sin\frac{n_x\pi x}{a}\sin\frac{n_y\pi y}{a}\sin\frac{n_z\pi z}{a}},
+\]
+能级为 $\boxed{E_{n_xn_yn_z}=\epsilon(n_x^2+n_y^2+n_z^2)}$。
+每一维正弦的平方积分为 $a/2$，因而乘积已归一化。
+
+\item 记 $g_j$ 为能级 $E_j$ 对应的线性无关本征态数。前六个不同能量及其简并度为
+\[
+\begin{array}{c|c|c|c}
+j&E_j/\epsilon&\text{代表量子数}&g_j\\\hline
+1&3&(1,1,1)&1\\
+2&6&(1,1,2)&3\\
+3&9&(1,2,2)&3\\
+4&11&(1,1,3)&3\\
+5&12&(2,2,2)&1\\
+6&14&(1,2,3)&6
+\end{array}
+\]
+这六级的简并度由不同坐标排列数给出。一维阱每个正整数只给一个正弦本征态，能级不简并；三维立方体中坐标置换保持边界及能量，产生不同的正交态。
+
+\item 从 $E_7$ 起到 $E_{14}$ 的平方和依次为
+$17,18,19,21,22,24,26,27$，因此
+$E_{14}=27\epsilon$，$27=1^2+1^2+5^2=3^2+3^2+3^2$。
+第一组有三个排列，第二组只有一个，所以 $\boxed{g_{14}=4}$。
+两组不能由坐标置换互相得到，却具有相同能量，属于额外的偶然简并。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{160pt}\fi
+\Needspace{165pt}
+\begin{question}
+采用球坐标 $r=\sqrt{x^2+y^2+z^2}\ge0$、极角 $\theta\in[0,\pi]$ 和方位角 $\phi\in[0,2\pi)$。
+设粒子质量 $m>0$，两问中的 $a>0$ 均为长度。
+\begin{enumerate}
+\item 假设波函数
+$\psi(r,\theta,\phi)=A \ee^{-r/a}$，
+其中 $a>0$，$A$ 为非零归一化常数。求能量 $E$ 和势场 $V(r)$,当 $r\to\infty$ 时,$V(r)\to0$。
+\item 设 $V(0)=0$,对波函数
+$\psi(r,\theta,\phi)=A \ee^{-r^2/a^2}$
+重复上述计算。
+\end{enumerate}
+\begin{solution}
+球对称波函数满足
+$\nabla^2f=f''+2f'/r$，故定态方程给出
+$V=E+\hbar^2\nabla^2f/(2mf)$。
+\begin{enumerate}
+\item 指数态满足
+$f'/f=-1/a$、$f''/f=1/a^2$，
+$V(r)=E+\frac{\hbar^2}{2ma^2}-\frac{\hbar^2}{mar}$。
+由 $V(\infty)=0$，得到
+$\boxed{E=-\frac{\hbar^2}{2ma^2},\qquad V(r)=-\frac{\hbar^2}{mar}}$。
+
+\item 高斯态满足
+\[
+\frac{f'}{f}=-\frac{2r}{a^2},\qquad
+\frac{f''}{f}=-\frac{2}{a^2}+\frac{4r^2}{a^4},\qquad
+\frac{\nabla^2f}{f}=-\frac{6}{a^2}+\frac{4r^2}{a^4}.
+\]
+由 $V(0)=0$，得到
+$\boxed{E=\frac{3\hbar^2}{ma^2},\qquad V(r)=\frac{2\hbar^2}{ma^4}r^2}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{155pt}
+\begin{question}
+取单位球面上的极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$，面积元为 $\dd\Omega=\sin\theta\,\dd\theta\dd\phi$；$u\in[-1,1]$ 为无量纲变量。
+对整数 $\ell\ge0$、$0\le m\le\ell$ 定义
+\[
+P_\ell(u)=\frac{1}{2^\ell\ell!}\frac{\dd^\ell}{\dd u^\ell}(u^2-1)^\ell,
+\qquad P_\ell^m(u)=(-1)^m(1-u^2)^{m/2}\frac{\dd^mP_\ell}{\dd u^m},
+\]
+$Y_\ell^m=\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-m)!}{(\ell+m)!}}P_\ell^m(\cos\theta)\ee^{\ii m\phi}$，
+构造 $Y_2^0,Y_2^1$，直接积分验证它们正交归一。
+\begin{solution}
+由 Rodrigues 公式，
+\[
+P_2(u)=\frac{1}{8}\frac{\dd^2}{\dd u^2}(u^2-1)^2
+=\frac{1}{2}(3u^2-1),\qquad
+P_2^1(u)=-\sqrt{1-u^2}\,P_2'(u)=-3u\sqrt{1-u^2}.
+\]
+代入归一化因子得
+\[
+\boxed{Y_2^0=\sqrt{\frac{5}{16\pi}}(3\cos^2\theta-1),\qquad
+Y_2^1=-\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\ee^{\ii\phi}}.
+\]
+令 $u=\cos\theta$，两者的范数分别为
+\[
+\begin{aligned}
+\int|Y_2^0|^2\dd\Omega
+&=\frac{5}{8}\int_{-1}^1(3u^2-1)^2\dd u
+=\frac{5}{8}\left(\frac{18}{5}-4+2\right)=1,\\
+\int|Y_2^1|^2\dd\Omega
+&=\frac{15}{4}\int_{-1}^1(u^2-u^4)\dd u
+=\frac{15}{4}\left(\frac{2}{3}-\frac{2}{5}\right)=1.
+\end{aligned}
+\]
+交叉内积的方位角积分为 $\int_0^{2\pi}\ee^{\ii\phi}\dd\phi=0$，所以两者正交归一。
+\end{solution}
+\end{question}
+
+\Needspace{130pt}
+\begin{question}
+取极角 $\theta\in(0,\pi)$、方位角 $\phi\in[0,2\pi)$。$\ell,m$ 分别为轨道角动量与磁量子数，角向波函数在 $m=0$ 时与 $\phi$ 无关。对 $\ell=m=0$，球面角方程为
+$\frac{1}{\sin\theta}\frac{\dd}{\dd\theta}\left(\sin\theta\frac{\dd\Theta}{\dd\theta}\right)=0$。
+令 $A$ 为常数。证明 $\Theta=A\ln\tan(\theta/2)$ 在 $0<\theta<\pi$ 内满足方程。
+当 $A\ne0$ 时，说明它为何不能作为整个无奇异源球面上的角动量本征函数。
+区分平方可积条件与算符定义域条件。
+\begin{solution}
+对 $0<\theta<\pi$，
+$\Theta'=\frac{A}{\sin\theta}$，$\frac{1}{\sin\theta}\frac{\dd}{\dd\theta}(\sin\theta\,\Theta')=0$，
+故题给函数满足 $\ell=m=0$ 的角方程。
+当 $A\ne0$ 时，近两极的范数积分仍收敛，例如
+$\int_0^\delta\theta|\ln\theta|^2\dd\theta<\infty$。
+但其角向动能二次型发散：
+$\int|\nabla_\Omega\Theta|^2\dd\Omega=2\pi|A|^2\int_0^\pi\frac{\dd\theta}{\sin\theta}=\infty$。
+故它不属于无奇异源球面拉普拉斯算符的自伴定义域。
+$\ell=m=0$ 的可接受解是常数。
+\end{solution}
+\end{question}
+
+\Needspace{155pt}
+\begin{question}
+取球面极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$，$u\in[-1,1]$。对非负整数 $\ell,m$ 且 $m\le\ell$，连带 Legendre 函数定义为 $P_\ell^m(u)=(-1)^m(1-u^2)^{m/2}\dd^mP_\ell(u)/\dd u^m$，其中 $P_\ell(u)=(2^\ell\ell!)^{-1}\dd^\ell(u^2-1)^\ell/\dd u^\ell$。
+取整数 $\ell\ge0$、$|m|\le\ell$。
+定义
+\[
+Y_\ell^m=N_{\ell m}P_\ell^m(\cos\theta)\ee^{\ii m\phi},\qquad
+N_{\ell m}=\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-m)!}{(\ell+m)!}},
+\]
+其中对 $m\ge0$，$P_\ell^m(u)$ 为实函数，并以
+$P_\ell^{-m}=(-1)^m(\ell-m)!P_\ell^m/(\ell+m)!$ 定义负阶。
+证明 $Y_\ell^{-m}=(-1)^m(Y_\ell^m)^*$。
+\begin{solution}
+对 $m\ge0$，代入负阶定义并合并阶乘因子，得
+\[
+\begin{aligned}
+Y_\ell^{-m}
+&=\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell+m)!}{(\ell-m)!}}
+(-1)^m\frac{(\ell-m)!}{(\ell+m)!}
+P_\ell^m(\cos\theta)\ee^{-\ii m\phi}\\
+&=(-1)^m N_{\ell m}P_\ell^m(\cos\theta)\ee^{-\ii m\phi}
+=\boxed{(-1)^m(Y_\ell^m)^*}.
+\end{aligned}
+\]
+最后一步用了 $P_\ell^m$ 的实性。再取复共轭即涵盖负 $m$。
+\end{solution}
+\end{question}
+
+\Needspace{160pt}
+\begin{question}
+取球面极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$，无量纲变量 $u\in[-1,1]$ 及整数 $m=0,1,2,3$。
+令 $P_3(u)=(5u^3-3u)/2$，
+$P_3^m(u)=(-1)^m(1-u^2)^{m/2}\dd^mP_3/\dd u^m$，并定义
+$Y_3^m=\sqrt{\frac{7}{4\pi}\frac{(3-m)!}{(3+m)!}}P_3^m(\cos\theta)\ee^{\ii m\phi}$。
+求 $Y_3^2,Y_3^3$，直接验证它们满足
+$\left[\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)+\frac{1}{\sin^2\theta}\partial_\phi^2\right]Y=-12Y$。
+\begin{solution}
+对题给 $P_3$ 求导，得
+\[
+P_3^2=(1-u^2)P_3''=15u(1-u^2),\qquad
+P_3^3=-(1-u^2)^{3/2}P_3^{(3)}=-15(1-u^2)^{3/2}.
+\]
+代入球谐函数的归一化系数，得到
+\[
+\boxed{\begin{aligned}
+Y_3^2&=\sqrt{\frac{105}{32\pi}}\sin^2\theta\cos\theta\ee^{2\ii\phi},\\
+Y_3^3&=-\sqrt{\frac{35}{64\pi}}\sin^3\theta\ee^{3\ii\phi}.
+\end{aligned}}
+\]
+对 $Y=f(u)\ee^{\ii m\phi}$，角微分算符化为
+$\mathcal{L}_mf=(1-u^2)f''-2uf'-\frac{m^2}{1-u^2}f$。
+$m=2$ 时，$f=u(1-u^2)$、$f'=1-3u^2$、$f''=-6u$，于是
+\[
+\mathcal{L}_2f=-6u(1-u^2)-2u(1-3u^2)-4u
+=-12u(1-u^2)=-12f.
+\]
+$m=3$ 时，$f=(1-u^2)^{3/2}$，
+$f'=-3u\sqrt{1-u^2}$、$f''=3(2u^2-1)/\sqrt{1-u^2}$，故
+\[
+\mathcal{L}_3f=[3(2u^2-1)+6u^2-9]\sqrt{1-u^2}
+=-12(1-u^2)^{3/2}=-12f.
+\]
+因 $12=3(3+1)$，两者分别满足 $\ell=3,m=2,3$ 的角方程。
+\end{solution}
+\end{question}
+
+\Needspace{105pt}
+\begin{question}
+取非负整数 $\ell,\ell'$，$x$ 为无量纲变量。
+从 Rodrigues 公式 $P_\ell(x)=(2^\ell\ell!)^{-1}\dd^\ell(x^2-1)^\ell/\dd x^\ell$ 出发，推导勒让德多项式的正交归一化条件:
+\[
+\int_{-1}^{1}P_\ell(x)P_{\ell'}(x)\,\dd{x}=\frac{2}{2\ell+1}\delta_{\ell\ell'}.
+\]
+其中 $\delta_{\ell\ell'}$ 在 $\ell=\ell'$ 时为 $1$，否则为 $0$。
+\begin{solution}
+由 Rodrigues 公式，若 $\ell'>\ell$，则
+\[
+\begin{aligned}
+\int_{-1}^1P_\ell P_{\ell'}\dd x
+&=\frac{1}{2^{\ell'}\ell'!}\int_{-1}^1
+P_\ell\frac{\dd^{\ell'}}{\dd x^{\ell'}}(x^2-1)^{\ell'}\dd x\\
+&=\frac{(-1)^{\ell'}}{2^{\ell'}\ell'!}
+\int_{-1}^1P_\ell^{(\ell')}(x)(x^2-1)^{\ell'}\dd x=0.
+\end{aligned}
+\]
+每次分部积分的端点项均为零，因为 $(x^2-1)^{\ell'}$ 及其低于 $\ell'$ 阶的导数在两端为零；
+而 $P_\ell^{(\ell')}=0$。交换两指标即涵盖另一种不等情形。
+
+当 $\ell' =\ell$，$P_\ell$ 的最高次项系数为
+$(2\ell)!/[2^\ell(\ell!)^2]$，所以
+$\int_{-1}^1P_\ell^2\dd x=\frac{(2\ell)!}{2^{2\ell}(\ell!)^2}\int_{-1}^1(1-x^2)^\ell\dd x$。
+令 $x=2t-1$，并记 $B_{p,q}=\int_0^1t^p(1-t)^q\dd t$。分部积分给 $B_{p,q}=qB_{p+1,q-1}/(p+1)$；迭代到 $B_{p+q,0}=1/(p+q+1)$，得到 $B_{p,q}=p!q!/(p+q+1)!$。因此最后一个积分为
+$2^{2\ell+1}\int_0^1t^\ell(1-t)^\ell\dd t=\frac{2^{2\ell+1}(\ell!)^2}{(2\ell+1)!}$。
+故
+$\boxed{\int_{-1}^1P_\ell(x)P_{\ell'}(x)\dd x=\frac{2}{2\ell+1}\delta_{\ell\ell'}}$。
+\end{solution}
+\end{question}
+
+\Needspace{120pt}
+\begin{question}
+对无量纲变量 $x>0$ 及非负整数 $\ell$，定义球 Neumann 函数
+$n_\ell(x)=-(-x)^\ell\left(\frac{1}{x}\frac{\dd}{\dd x}\right)^\ell\frac{\cos x}{x}$。
+\begin{enumerate}
+\item 求 $n_1(x),n_2(x)$。
+\item 当 $0<x\ll1$ 时展开，给出主导奇异项及其后两项，并验证原点发散性。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $D=x^{-1}\dd/\dd x$，则
+\[
+D\frac{\cos x}{x}=-\frac{\sin x}{x^2}-\frac{\cos x}{x^3},\qquad
+D^2\frac{\cos x}{x}=-\frac{\cos x}{x^3}
++\frac{3\sin x}{x^4}+\frac{3\cos x}{x^5}.
+\]
+因此
+\[
+\boxed{\begin{aligned}
+n_1(x)&=-\frac{\cos x}{x^2}-\frac{\sin x}{x},\\
+n_2(x)&=\left(\frac{1}{x}-\frac{3}{x^3}\right)\cos x-\frac{3\sin x}{x^2}.
+\end{aligned}}
+\]
+
+\item 代入 $\sin x=x-x^3/6+x^5/120+\cdots$、
+$\cos x=1-x^2/2+x^4/24+\cdots$，得到
+\[
+\boxed{\begin{aligned}
+n_1(x)&=-\frac{1}{x^2}-\frac{1}{2}+\frac{x^2}{8}+O(x^4),\\
+n_2(x)&=-\frac{3}{x^3}-\frac{1}{2x}-\frac{x}{8}+O(x^3).
+\end{aligned}}
+\]
+两者分别以 $x^{-2}$、$x^{-3}$ 在原点发散。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{170pt}
+\begin{question}
+质量 $m>0$ 的粒子受限于半径 $a>0$ 的无限深球阱，阱内 $V=0$，波函数在球面 $r=a$ 为零；$r$ 为到球心的距离。以 $\ell$ 表示轨道角量子数，径向函数为 $R(r)$，$E>0$ 为定态能量。记 $k=\sqrt{2mE}/\hbar$、$j_1(x)=\sin x/x^2-\cos x/x$。
+\begin{enumerate}
+\item 验证在 $V(r)=0$ 和 $\ell=1$ 的情况下,$j_1(kr)$ 满足径向方程。
+\item 当 $\ell=1$ 时,用图解法确定无限深球势阱所允许的能级。证明,以 $N=1,2,\ldots$ 编号正根时，对于较大的 $N$,
+$E_{N,1}\simeq \frac{\hbar^2\pi^2}{2ma^2}\left(N+\frac{1}{2}\right)^2$。
+
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 $x=kr$，对题给 $j_1$ 求导得
+\[
+\begin{aligned}
+j_1'&=\frac{\sin x}{x}+\frac{2\cos x}{x^2}-\frac{2\sin x}{x^3},\\
+j_1''&=\frac{\cos x}{x}-\frac{3\sin x}{x^2}
+-\frac{6\cos x}{x^3}+\frac{6\sin x}{x^4}.
+\end{aligned}
+\]
+\par\noindent\begin{minipage}{\linewidth}
+代入后各项抵消，满足
+$j_1''+2j_1'/x+(1-2/x^2)j_1=0$。
+恢复 $x=kr$，即
+$\frac{1}{r^2}(r^2R')'+\left(k^2-\frac{2}{r^2}\right)R=0$，
+正是 $V=0,\ell=1$ 的径向方程。
+\end{minipage}
+
+
+\item 壁面条件为 $j_1(ka)=0$。对 $x>0$，
+$j_1(x)=0\iff\sin x-x\cos x=0\iff\tan x=x$；
+$\cos x=0$ 时前式不为零，故不会在除法中漏解。
+$x=0$ 对应零能，正则径向解 $R\propto r$ 无法满足 $R(a)=0$，故应排除。
+图解的正根位于 $(N\pi,(N+1/2)\pi)$，$N=1,2,\ldots$，
+前四个为 $4.493409,7.725252,10.904122,14.066194$。
+\pyfig[0.80\linewidth]{homework/量子力学/griffiths/figures/第4次作业-fig01.pdf}{$y=x$ 与 $y=\tan x$ 在正半轴的交点给出 $\ell=1$ 的球势阱本征值。}
+能量为 $E_{N,1}=\hbar^2x_{N1}^2/(2ma^2)$。
+令 $s_N=(N+1/2)\pi$、$x_{N1}=s_N-\delta_N$，则
+$s_N-\delta_N=\cot\delta_N=\delta_N^{-1}-\delta_N/3+\cdots$，
+所以 $\delta_N=s_N^{-1}+O(s_N^{-3})$。
+保留大 $N$ 的首项，得到
+$\boxed{E_{N,1}\simeq\frac{\hbar^2\pi^2}{2ma^2}\left(N+\frac{1}{2}\right)^2}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{140pt}
+\begin{question}
+取粒子质量 $m>0$、阱半径 $a>0$、阱深 $V_0>0$，$r\ge0$ 为到球心的距离。$\ell$ 为轨道角量子数，波函数分离为 $\psi=R(r)Y_\ell^{m_\ell}(\theta,\phi)$，其中球谐函数按单位球面归一化。粒子处在有限深球势阱中
+\[
+V(r)=\begin{cases}
+-V_0, & r<a,\\
+0, & r>a.
+\end{cases}
+\]
+通过求解 $\ell=0$ 条件下的径向方程给出基态能量。证明:当 $V_0\le\pi^2\hbar^2/(8ma^2)$ 时不存在束缚态。
+\begin{solution}
+对 $-V_0<E<0$，令 $k=\sqrt{2m(E+V_0)}/\hbar$、
+$\kappa=\sqrt{-2mE}/\hbar$。$\ell=0$ 时，$u=rR$ 满足
+\[
+u(r)=\begin{cases}A\sin kr,&0<r<a,\\
+B\ee^{-\kappa r},&r>a.
+\end{cases}
+\]
+原点条件 $u(0)=0$ 排除了余弦解。匹配 $u,u'$ 得
+\[
+A\sin ka=B\ee^{-\kappa a},\qquad
+Ak\cos ka=-B\kappa\ee^{-\kappa a},
+\]
+从而 $k\cot ka=-\kappa$。
+记 $z=ka$、$z_0=a\sqrt{2mV_0}/\hbar$，基态对应无节点分支，满足
+\[
+\boxed{\begin{gathered}
+-z\cot z=\sqrt{z_0^2-z^2},\qquad \frac{\pi}{2}<z<\min(\pi,z_0),\\
+E_0=-V_0+\frac{\hbar^2z^2}{2ma^2}.
+\end{gathered}}
+\]
+在该区间左边严格递增、右边严格递减，故只要 $z_0>\pi/2$ 就有唯一根。
+因此束缚态存在的严格条件是
+$\boxed{V_0>\frac{\pi^2\hbar^2}{8ma^2}}$。
+等号时形式根为 $\kappa=0$，阱外 $u$ 为常数而不可平方积分，所以也不属于束缚态。
+更高 $\ell$ 的径向哈密顿量还增加非负离心项；若连 $\ell=0$ 都没有负能态，
+其他角动量也不可能产生束缚态。
+\end{solution}
+\end{question}
+
+\Needspace{165pt}
+\begin{question}
+采用固定质子模型，以 $a>0$ 表示氢原子的玻尔半径，$r$ 为电子到原点的距离。
+主量子数为 $n=1,2,\ldots$，轨道角量子数为 $\ell=0,\ldots,n-1$；$R_{n\ell}$ 是径向波函数，$u=rR_{n\ell}$ 是约化径向函数，$c_j$ 是幂级数系数，$j=0,1,\ldots$。令 $\rho=2r/(na)$，$u=rR=\rho^{\ell+1}\ee^{-\rho/2}\sum_{j=0}^\infty c_j\rho^j$，系数满足
+$c_{j+1}=\frac{j+\ell+1-n}{(j+1)(j+2\ell+2)}c_j$。
+求 $R_{30},R_{31},R_{32}$，并按 $\int_0^\infty r^2|R|^2\dd r=1$ 归一化。
+\begin{solution}
+取 $n=3$、$c_0=1$，递推得到
+$v_{30}=1-\rho+\frac{\rho^2}{6}$，$v_{31}=1-\frac{\rho}{4}$，$v_{32}=1$。
+所以 $R_{3\ell}=N_\ell\rho^\ell v_{3\ell}\ee^{-\rho/2}$。
+利用 $\int_0^\infty\rho^j\ee^{-\rho}\dd\rho=j!$，径向归一化积分中的多项式部分为
+\[
+\begin{aligned}
+I_0&=2!-2(3!)+\frac{4}{3}(4!)-\frac{1}{3}(5!)+\frac{1}{36}(6!)=2,\\
+I_1&=4!-\frac{1}{2}(5!)+\frac{1}{16}(6!)=9,\\
+I_2&=6!=720.
+\end{aligned}
+\]
+由 $1=|N_\ell|^2(3a/2)^3I_\ell$，转回 $r$ 后得到
+\[
+\boxed{R_{30}=\frac{2}{81\sqrt3\,a^{3/2}}
+\left(27-18\frac{r}{a}+2\frac{r^2}{a^2}\right)\ee^{-r/(3a)}},
+\]
+\[
+\boxed{R_{31}=\frac{8}{27\sqrt6\,a^{3/2}}
+\frac{r}{a}\left(1-\frac{r}{6a}\right)\ee^{-r/(3a)}},
+\]
+\[
+\boxed{R_{32}=\frac{4}{81\sqrt{30}\,a^{3/2}}
+\left(\frac{r}{a}\right)^2\ee^{-r/(3a)}}.
+\]
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{20\baselineskip}\fi
+\ifShowSolutions\else\Needspace{140pt}\fi
+\begin{question}
+采用固定质子模型，以 $a>0$ 表示氢原子的玻尔半径，$r$ 为电子到原点的距离。
+取球坐标 $\theta\in[0,\pi]$、$\phi\in[0,2\pi)$，$\psi_{n\ell m_\ell}=R_{n\ell}(r)Y_\ell^{m_\ell}(\theta,\phi)$，三个下标分别为主量子数、轨道角量子数及磁量子数；$C_0,C_1>0$ 为待定归一化系数。
+\begin{enumerate}
+\item 归一化 $R_{20}=C_0(2-r/a)\ee^{-r/(2a)}$，构造 $\psi_{200}$。
+\item 归一化 $R_{21}=C_1(r/a)\ee^{-r/(2a)}$，构造 $\psi_{211},\psi_{210},\psi_{21,-1}$。
+\end{enumerate}
+取 $Y_0^0=1/\sqrt{4\pi}$、$Y_1^0=\sqrt{3/(4\pi)}\cos\theta$、
+$Y_1^{\pm1}=\mp\sqrt{3/(8\pi)}\sin\theta\ee^{\pm\ii\phi}$。
+\begin{solution}
+\begin{enumerate}
+\item 令 $u=r/a$。
+径向归一化给出
+$1=|C_0|^2a^3\int_0^\infty u^2(2-u)^2\ee^{-u}\dd u=|C_0|^2a^3[4(2!)-4(3!)+4!]=8a^3|C_0|^2$。
+取 $C_0>0$，乘以 $Y_0^0=1/\sqrt{4\pi}$，得到
+\[
+\boxed{R_{20}=\frac{(2-r/a)\ee^{-r/(2a)}}{2\sqrt2\,a^{3/2}},\qquad
+\psi_{200}=\frac{(2-r/a)\ee^{-r/(2a)}}{4\sqrt{2\pi}\,a^{3/2}}}.
+\]
+
+\item 对 $R_{21}$，
+$1=|C_1|^2a^3\int_0^\infty u^4\ee^{-u}\dd u=24a^3|C_1|^2$，故
+$\boxed{R_{21}=\frac{(r/a)\ee^{-r/(2a)}}{2\sqrt6\,a^{3/2}}}$。
+乘以题给球谐函数，三个归一化空间波函数为
+\[
+\boxed{\begin{aligned}
+\psi_{211}&=-\frac{1}{8\sqrt\pi\,a^{3/2}}\frac{r}{a}
+\ee^{-r/(2a)}\sin\theta\ee^{\ii\phi},\\
+\psi_{210}&=\frac{1}{4\sqrt{2\pi}\,a^{3/2}}\frac{r}{a}
+\ee^{-r/(2a)}\cos\theta,\\
+\psi_{21,-1}&=\frac{1}{8\sqrt\pi\,a^{3/2}}\frac{r}{a}
+\ee^{-r/(2a)}\sin\theta\ee^{-\ii\phi}.
+\end{aligned}}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{180pt}
+\begin{question}
+取非负整数 $q,p$；$x,\rho$ 均为无量纲变量，$a>0$ 为玻尔半径。
+定义
+\[
+L_q(x)=\frac{\ee^x}{q!}\frac{\dd^q}{\dd x^q}(\ee^{-x}x^q),\qquad
+L_q^p(x)=(-1)^p\frac{\dd^p}{\dd x^p}L_{q+p}(x).
+\]
+令 $r$ 为到原子核的距离，$n=1,2,\ldots$ 与 $\ell=0,\ldots,n-1$ 为主量子数和轨道角量子数，$R(r)$ 为径向波函数，$u=rR$，$v(\rho)=\sum_{j\ge0}c_j\rho^j$。在氢径向解 $u=\rho^{\ell+1}\ee^{-\rho/2}v(\rho)$ 中，
+$\rho=2r/(na)$，$v\propto L_{n-\ell-1}^{2\ell+1}$，且
+$c_{j+1}=(j+\ell+1-n)c_j/[(j+1)(j+2\ell+2)]$。
+\begin{enumerate}
+\item 求 $L_0,L_1,L_2,L_3$。
+\item 用 Laguerre 多项式求 $n=5,\ell=2$ 的 $v(\rho)$，取 $v(0)=c_0$。
+\item 用系数递推独立求出同一多项式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对题给 Rodrigues 式使用 Leibniz 公式，得
+$L_q(x)=\sum_{k=0}^q(-1)^k\binom qk\frac{x^k}{k!}$。
+因此前四个为
+\[
+\boxed{\begin{aligned}
+L_0(x)&=1,\qquad L_1(x)=1-x,\\
+L_2(x)&=1-2x+\frac{x^2}{2},\\
+L_3(x)&=1-3x+\frac{3}{2}x^2-\frac{x^3}{6}.
+\end{aligned}}
+\]
+
+\item 此时 $v(\rho)\propto L_2^5(\rho)=-L_7^{(5)}(\rho)$，只需 $L_7$ 的最高三项
+$L_7(x)=\cdots-\frac{7}{40}x^5+\frac{7}{720}x^6-\frac{1}{5040}x^7$。
+对其求五阶导数并变号，得
+$L_2^5(\rho)=21-7\rho+\frac{\rho^2}{2}$，$\boxed{v(\rho)=c_0\left(1-\frac{\rho}{3}+\frac{\rho^2}{42}\right)}$。
+
+\item 在题给递推式中取 $n=5,\ell=2$，依次得到
+$c_1=-\frac{2}{6}c_0=-\frac{1}{3}c_0$，$c_2=-\frac{1}{14}c_1=\frac{1}{42}c_0$，$c_3=0$。
+因此仍得到第 (b) 问的同一个二次多项式。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{165pt}
+\begin{question}
+采用固定质子模型，以 $a>0$ 表示氢原子的玻尔半径，$r$ 为电子到原点的距离。
+归一化基态为 $\psi_{100}=(\pi a^3)^{-1/2}\ee^{-r/a}$。采用 $x=r\sin\theta\cos\phi$ 的球坐标，$\theta\in[0,\pi]$、$\phi\in[0,2\pi)$。
+\begin{enumerate}
+\item 求基态氢原子中电子的 $\langle r\rangle$ 和 $\langle r^2\rangle$,将所得结果用玻尔半径表示。
+\item 求氢原子基态中电子的 $\langle x\rangle$ 和 $\langle x^2\rangle$。
+\item 对主量子数 $n=2$、轨道角量子数 $\ell=1$、磁量子数 $m_\ell=1$ 的状态,求 $\langle x\rangle$ 和 $\langle x^2\rangle$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 基态径向密度为 $P(r)=4r^2a^{-3}\ee^{-2r/a}$。
+对非负整数 $k$ 和 $\beta>0$，由 $\int_0^\infty r^k\ee^{-\beta r}\dd r=k!/\beta^{k+1}$，
+\[
+\boxed{\langle r\rangle=\frac{4}{a^3}\frac{3!}{(2/a)^4}=\frac{3a}{2},
+\qquad
+\langle r^2\rangle=\frac{4}{a^3}\frac{4!}{(2/a)^5}=3a^2}.
+\]
+
+\item 球对称使 $\langle x\rangle=0$，并使三个坐标的二阶矩相同。
+由 $r^2=x^2+y^2+z^2$，得
+$\boxed{\langle x\rangle=0,\qquad\langle x^2\rangle=a^2}$。
+
+\item 所用态为 $\psi_{211}=R_{21}Y_1^1$，其中 $R_{21}=(r/a)\ee^{-r/(2a)}/(2\sqrt6\,a^{3/2})$、$Y_1^1=-\sqrt{3/(8\pi)}\sin\theta\ee^{\ii\phi}$。它的密度在 $x\to-x$ 下不变，因此 $\langle x\rangle=0$。
+其径向二阶矩为
+$\langle r^2\rangle=\frac{1}{24a^5}\int_0^\infty r^6\ee^{-r/a}\dd r=30a^2$。
+记 $\langle\cdot\rangle_\Omega$ 为按角密度 $|Y_1^1|^2\dd\Omega$ 取平均，其中 $\dd\Omega=\sin\theta\dd\theta\dd\phi$。又因 $|Y_1^1|^2=3\sin^2\theta/(8\pi)$，
+\[
+\begin{aligned}
+\langle\sin^2\theta\cos^2\phi\rangle_\Omega
+&=\frac{3}{8\pi}\int_0^{2\pi}\cos^2\phi\dd\phi
+\int_0^\pi\sin^5\theta\dd\theta\\
+&=\frac{3}{8\pi}\,\pi\,\frac{16}{15}=\frac{2}{5}.
+\end{aligned}
+\]
+故
+$\boxed{\langle x\rangle=0,\qquad\langle x^2\rangle=12a^2}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{85pt}
+\begin{question}
+采用固定质子模型，以 $a>0$ 表示氢原子的玻尔半径，$r$ 为电子到原点的距离。
+归一化基态为 $\psi_{100}=(\pi a^3)^{-1/2}\ee^{-r/a}$。氢原子基态中 $r$ 的最概然值是多少？
+\begin{solution}
+半径区间的概率须包含球壳体积元：
+$P(r)\dd r=4\pi r^2|\psi_{100}|^2\dd r=\frac{4r^2}{a^3}\ee^{-2r/a}\dd r$。
+其导数为
+$P'(r)=\frac{8r}{a^3}\ee^{-2r/a}\left(1-\frac{r}{a}\right)$。
+$P$ 在 $0<r<a$ 上递增、在 $r>a$ 上递减，所以最概然半径为
+$\boxed{r=a}$。$r=0$ 虽是空间密度的最大点，球壳概率密度在那里为零。
+\end{solution}
+\end{question}
+
+\Needspace{100pt}
+\begin{question}
+氢原子采用固定质子模型，电子质量为 $m>0$、电荷为 $-e$，$e>0$，$\epsilon_0$ 为真空介电常量。记 $r=|\mathbf{r}|$、$\mathbf{p}=-\ii\hbar\nabla$，$H=\mathbf{p}^2/(2m)-e^2/(4\pi\epsilon_0r)$、$a=4\pi\epsilon_0\hbar^2/(me^2)$。
+以 $\ket{100}$ 表示归一化基态，$p_x$ 为动量的 $x$ 分量。基态满足 $E_1=-\hbar^2/(2ma^2)$、$\langle x^2\rangle=a^2$。
+求 $\langle xHx\rangle$。
+\begin{solution}
+由
+$[H,x]=-\frac{\ii\hbar}{m}p_x$，$[x,[H,x]]=\frac{\hbar^2}{m}=2xHx-x^2H-Hx^2$。
+在基态取期望，利用 $H\ket{100}=E_1\ket{100}$，得
+\[
+\langle xHx\rangle=E_1\langle x^2\rangle+\frac{\hbar^2}{2m}
+=-\frac{\hbar^2}{2ma^2}a^2+\frac{\hbar^2}{2m}
+=\boxed{0}.
+\]
+\end{solution}
+\end{question}
+\Needspace{200pt}
+\begin{question}
+氢原子采用固定质子模型，电子质量为 $m>0$、电荷为 $-e$，$e>0$，$\epsilon_0$ 为真空介电常量。记 $r=|\mathbf{r}|$、$\mathbf{p}=-\ii\hbar\nabla$，$H=\mathbf{p}^2/(2m)-e^2/(4\pi\epsilon_0r)$、$a=4\pi\epsilon_0\hbar^2/(me^2)$。
+采用球坐标 $\theta\in[0,\pi]$、$\phi\in[0,2\pi)$，定态波函数为 $\psi_{n\ell m_\ell}=R_{n\ell}Y_\ell^{m_\ell}$，下标 $n,\ell,m_\ell$ 分别为主量子数、轨道角量子数及磁量子数。取 $R_{21}=(r/a)\ee^{-r/(2a)}/(2\sqrt6\,a^{3/2})$、$Y_1^{\pm1}=\mp\sqrt{3/(8\pi)}\sin\theta\ee^{\pm\ii\phi}$。数值计算取 $a=5.29177\times10^{-11}\,\mathrm{m}$、$e=1.602176634\times10^{-19}\,\mathrm{C}$、$\epsilon_0=8.85419\times10^{-12}\,\mathrm{F\,m^{-1}}$，结果保留三位有效数字。氢原子初态为 $n=2,\ell=1,m_\ell=1$ 与 $n=2,\ell=1,m_\ell=-1$ 两个定态的线性组合:
+$\Psi(r,\theta,\phi,0)=\frac{1}{\sqrt2}\left(\psi_{211}+\psi_{21,-1}\right)$。
+\begin{enumerate}
+\item 构造 $\Psi(r,\theta,\phi,t)$,并尽可能简化表示式。
+\item 求势能的期望值 $\langle V\rangle$。它是否依赖时间?给出表达式和具体数值结果,数值以焦耳表示。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两个分量都有能量 $E_2=-\hbar^2/(8ma^2)$，所以只获得同一时间相位。
+由于
+\[
+Y_1^1+Y_1^{-1}
+=\sqrt{\frac{3}{8\pi}}\sin\theta(\ee^{-\ii\phi}-\ee^{\ii\phi})
+=-\ii\sqrt{\frac{3}{2\pi}}\sin\theta\sin\phi,
+\]
+得到
+\[
+\boxed{\Psi(r,\theta,\phi,t)
+=-\frac{\ii}{4\sqrt{2\pi}\,a^{3/2}}\frac{r}{a}\ee^{-r/(2a)}
+\sin\theta\sin\phi\,\ee^{-\ii E_2t/\hbar}}.
+\]
+除整体相位外，它是沿 $y$ 方向的实 $p$ 轨道。
+
+\item 角向函数已归一化，库仑势只依赖半径，因此
+\[
+\left\langle\frac{1}{r}\right\rangle
+=\int_0^\infty r|R_{21}|^2\dd r
+=\frac{1}{24a^5}\int_0^\infty r^3\ee^{-r/a}\dd r=\frac{1}{4a}.
+\]
+所以
+\[
+\boxed{\langle V\rangle=-\frac{e^2}{16\pi\epsilon_0a}
+=2E_2\simeq-1.09\times10^{-18}\,\mathrm{J}}.
+\]
+共同时间相位在期望值中相消，故它不依赖时间。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{130pt}
+\begin{question}
+取核电荷数 $Z=1,2,\ldots$。类氢原子是一个电子围绕有 $Z$ 个质子的原子核运动，$Z=1$ 是氢原子本身,$Z=2$ 是氦离子,$Z=3$ 是二价锂离子,等等。记电子质量为 $m>0$、元电荷为 $e>0$。$\epsilon_0$ 为真空介电常量，主量子数 $n=1,2,\ldots$。在核质量视为无穷大的近似下，取 $a=4\pi\epsilon_0\hbar^2/(me^2)$、$E_1(1)=-2.17987\times10^{-18}\,\mathrm{J}$、$R=1.09737\times10^7\,\mathrm{m^{-1}}$。求出类氢原子的玻尔能量 $E_n(Z)$、玻尔半径 $a(Z)$、正的电离结合能 $-E_1(Z)$ 和里德伯常数 $R(Z)$(结果用氢原子值的相应倍数表示)。对 $Z=2$ 和 $Z=3$ 的情况,莱曼系分别处在哪个光谱区?
+\begin{solution}
+将库仑强度 $e^2/(4\pi\epsilon_0)$ 换为 $Ze^2/(4\pi\epsilon_0)$，得
+\[
+\boxed{a(Z)=\frac{a}{Z},\qquad
+E_n(Z)=Z^2E_n(1)=-\frac{2.17987\times10^{-18}Z^2}{n^2}\,\mathrm{J}}.
+\]
+基态能量为 $E_1(Z)=Z^2E_1(1)$；正的电离结合能为
+$\boxed{-E_1(Z)=2.17987\times10^{-18}Z^2\,\mathrm{J}}$。
+记 $c$ 为真空光速、$h=2\pi\hbar$ 为 Planck 常量、$\lambda$ 为辐射波长。从跃迁能差与 $hc/\lambda$ 的关系得到
+\[
+\boxed{R(Z)=Z^2R},\qquad
+\frac{1}{\lambda}=Z^2R\left(1-\frac{1}{n^2}\right),\quad n\ge2.
+\]
+因此莱曼系从极限波长 $1/(Z^2R)$ 到首线 $4/(3Z^2R)$ 的范围分别为
+$Z=2:\ (2.28\text{--}3.04)\times10^{-8}\,\mathrm{m}$，$Z=3:\ (1.01\text{--}1.35)\times10^{-8}\,\mathrm{m}$，
+均位于极紫外波段。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{29\baselineskip}\fi
+\ifShowSolutions\else\Needspace{295pt}\fi
+\begin{question}
+将地球--太阳两体相对运动类比为氢原子。记地球质量为 $m_E$、太阳质量为 $M_S$，两者质心间距为 $r$，$G$ 为万有引力常量，$c$ 为真空光速。数值取
+\[
+\begin{aligned}
+ m_E&=5.9722\times10^{24}\,\mathrm{kg},&
+ M_S&=1.9884\times10^{30}\,\mathrm{kg},\\
+ G&=6.67430\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}},&
+ r&=1.49598\times10^{11}\,\mathrm{m},\\
+ \hbar&=1.054571817\times10^{-34}\,\mathrm{J\,s},&
+ c&=299792458\,\mathrm{m\,s^{-1}}.
+\end{aligned}
+\]
+并令 $h=2\pi\hbar$。
+记主量子数为 $n=1,2,\ldots$、轨道角量子数为 $\ell=0,\ldots,n-1$，$T_{\mathrm{orb}}$ 为对应经典圆轨道的公转周期。用约化质量处理两体运动，并以 $\ell=n-1$ 的近圆轨道态对应地球轨道。
+\begin{enumerate}
+\item 写出两体相对运动的势函数。
+\item 该体系的“玻尔半径” $a_g$ 是什么?给出具体数值。
+\item 设地球的“轨道半径” $r$ 等同于行星在半径 $r$ 处的最概然半径,证明 $n=\sqrt{r/a_g}$,并依此估算地球的量子数 $n$。
+\item 假设地球向下一个 $(n-1)$ 态跃迁,将会释放多少能量(单位为焦耳)?若这份能差由一个无质量量子带走，其波长是多少？将波长与 $cT_{\mathrm{orb}}$ 比较。此处只求能量差，不预设该跃迁具有非零辐射矩阵元。
+\end{enumerate}
+\begin{solution}
+记约化质量 $\mu=m_EM_S/(m_E+M_S)$，以及 $\kappa_g=GM_Sm_E$。
+\begin{enumerate}
+\item 两体相对运动的势为
+$\boxed{V(r)=-\frac{GM_Sm_E}{r}}$。
+
+\item 对照库仑问题，
+\[
+\boxed{a_g=\frac{\hbar^2}{\mu GM_Sm_E}
+\simeq\frac{\hbar^2}{GM_Sm_E^2}=2.35\times10^{-138}\,\mathrm{m}}.
+\]
+
+\item 对近圆轨道选择 $\ell=n-1$，其径向函数为
+$R\propto r^{n-1}\ee^{-r/(na_g)}$，所以径向概率密度
+$P(r)\propto r^{2n}\ee^{-2r/(na_g)}$。
+由 $\partial_r\ln P=2n/r-2/(na_g)=0$，得
+$r_{\mathrm{mp}}=n^2a_g$，$\boxed{n=\sqrt{r/a_g}\simeq2.52\times10^{74}}$，
+
+\item 记 $C=\mu\kappa_g^2/(2\hbar^2)$，则 $E_n=-C/n^2$。
+相邻向下跃迁释放的正能量为
+\[
+\Delta E=E_n-E_{n-1}
+=C\frac{2n-1}{n^2(n-1)^2}
+\simeq\frac{\mu\kappa_g^2}{\hbar^2n^3}
+=\boxed{2.10\times10^{-41}\,\mathrm{J}}.
+\]
+因此题设辐射量子的波长为
+$\boxed{\lambda=\frac{hc}{\Delta E}\simeq9.46\times10^{15}\,\mathrm{m}}$。
+由经典圆轨道的向心力方程，公转角频率为 $\Omega_{\mathrm{orb}}=\sqrt{G(M_S+m_E)/r^3}$，周期为 $T_{\mathrm{orb}}=2\pi/\Omega_{\mathrm{orb}}$。代入 $n^2=r/a_g$ 后，
+\[
+\Delta E\simeq\hbar\sqrt{\frac{G(M_S+m_E)}{r^3}}
+=\hbar\Omega_{\mathrm{orb}},\qquad
+\lambda\simeq\frac{2\pi c}{\Omega_{\mathrm{orb}}}=cT_{\mathrm{orb}}.
+\]
+地球公转周期约 $3.16\times10^7\,\mathrm{s}$，因而上述波长正是该周期内光传播的距离。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{120pt}
+\begin{question}
+在单位球面上令 $\mathbf{L}=-\ii\hbar\,\mathbf{r}\times\nabla$ 为轨道角动量，$L^2=L_x^2+L_y^2+L_z^2$，$L_\pm=L_x\pm\ii L_y$；内积采用面积元 $\dd\Omega=\sin\theta\dd\theta\dd\phi$，$\theta,\phi$ 分别为极角和方位角。
+取轨道角量子数 $\ell=0,1,2,\ldots$、$m=-\ell,\ldots,\ell$。
+归一化角动量本征态满足
+$L^2f_\ell^m=\hbar^2\ell(\ell+1)f_\ell^m$、$L_zf_\ell^m=m\hbar f_\ell^m$。
+设
+$L_+f_\ell^m=A_\ell^m f_\ell^{m+1}$，$L_-f_\ell^m=B_\ell^m f_\ell^{m-1}$。
+用 $L_+^\dagger=L_-$ 和 $L_\mp L_\pm=L^2-L_z^2\mp\hbar L_z$ 求系数的模，
+说明相位选择，并检查最高、最低权态。
+\begin{solution}
+由 $L_+^\dagger=L_-$ 和归一化，
+\[
+\begin{aligned}
+|A_\ell^m|^2
+&=\|L_+f_\ell^m\|^2
+=\langle L_-L_+\rangle
+=\hbar^2[\ell(\ell+1)-m^2-m],\\
+|B_\ell^m|^2
+&=\|L_-f_\ell^m\|^2
+=\langle L_+L_-\rangle
+=\hbar^2[\ell(\ell+1)-m^2+m].
+\end{aligned}
+\]
+归一化本身只确定模；选定相邻态的标准相位后可取
+\[
+\boxed{A_\ell^m=\hbar\sqrt{(\ell-m)(\ell+m+1)},\qquad
+B_\ell^m=\hbar\sqrt{(\ell+m)(\ell-m+1)}}.
+\]
+$m=\ell$ 时 $A_\ell^\ell=0$，$m=-\ell$ 时 $B_\ell^{-\ell}=0$，
+分别表示梯子在顶部和底部终止。
+\end{solution}
+\end{question}
+
+\Needspace{190pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置，$\mathbf{p}=-\ii\hbar\nabla$ 为动量，$i,j\in\{1,2,3\}$ 标记直角坐标分量，$\delta_{ij}$ 为 Kronecker 符号。设 $\mathbf{L}=\mathbf{r}\times\mathbf{p}$，$[x_i,p_j]=\ii\hbar\delta_{ij}$、$[x_i,x_j]=[p_i,p_j]=0$。令 $L^2=L_x^2+L_y^2+L_z^2$。粒子质量 $m>0$；中心势部分采用旋转不变的空间及边界条件，算符乘积在共同不变域上计算。
+\begin{enumerate}
+\item 由位置和动量的正则对易关系,求下列对易关系:
+$[L_z,x]$、$[L_z,y]$、$[L_z,z]$，$[L_z,p_x]$、$[L_z,p_y]$、$[L_z,p_z]$。
+\item 利用这些结果直接从 $\mathbf{L}=\mathbf{r}\times\mathbf{p}$ 证明 $[L_x,L_y]=\ii\hbar L_z$。
+\item 计算对易子 $[L_z,r^2]$ 和 $[L_z,p^2]$,其中 $r^2=x^2+y^2+z^2$、$p^2=p_x^2+p_y^2+p_z^2$。
+\item 证明:若 $V$ 仅依赖 $r$,则哈密顿量 $H=(p^2/2m)+V$ 与 $\mathbf{L}$ 的三个分量都对易。因此 $H$、$L^2$、$L_z$ 是相互相容的可观测量。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 用 $L_z=xp_y-yp_x$ 和 $[x_i,p_j]=\ii\hbar\delta_{ij}$，例如
+$[L_z,x]=-y[p_x,x]=\ii\hbar y$，$[L_z,p_x]=[x,p_x]p_y=\ii\hbar p_y$。
+其余同理，完整结果为
+\[
+\boxed{\begin{aligned}
+[L_z,x]&=\ii\hbar y,&[L_z,y]&=-\ii\hbar x,&[L_z,z]&=0,\\
+[L_z,p_x]&=\ii\hbar p_y,&[L_z,p_y]&=-\ii\hbar p_x,&[L_z,p_z]&=0.
+\end{aligned}}
+\]
+
+\item 将上述关系作循环置换，有 $[L_x,z]=-\ii\hbar y$、
+$[L_x,p_z]=-\ii\hbar p_y$，而 $[L_x,x]=[L_x,p_x]=0$。
+所以
+\[
+\boxed{[L_x,L_y]=[L_x,zp_x-xp_z]
+=-\ii\hbar yp_x+\ii\hbar xp_y=\ii\hbar L_z}.
+\]
+
+\item 按乘积法则逐项展开，
+$[L_z,r^2]=\ii\hbar(yx+xy-xy-yx)=0$，$[L_z,p^2]=\ii\hbar(p_yp_x+p_xp_y-p_xp_y-p_yp_x)=0$。
+
+\item 对中心势，
+$[L_z,V]=-\ii\hbar(x\partial_y-y\partial_x)V(r)=-\ii\hbar\frac{V'(r)}{r}(xy-yx)=0$。
+循环置换对其余两个分量成立，结合第 (c) 问得到 $[H,L_i]=0$。
+于是 $[H,L^2]=0$；角动量代数还给出 $[L^2,L_z]=0$。
+因此在旋转相容的边界条件下，$H,L^2,L_z$ 可以同时对角化。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{145pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置，$\mathbf{p}=-\ii\hbar\nabla$ 为动量，$\mathbf{L}=\mathbf{r}\times\mathbf{p}$ 为轨道角动量，$\mathbf{N}$ 为力矩。
+取 $H=\mathbf{p}^2/(2m)+V(\mathbf{r})$，其中 $m>0$、$V$ 为可微实势；假设有关期望存在且边界项消失。
+\begin{enumerate}
+\item 证明:对于位势 $V(\mathbf{r})$ 中的粒子,其轨道角动量期望值的变化率等于力矩的期望值:
+$\frac{\dd\langle\mathbf{L}\rangle}{\dd{t}}=\langle\mathbf{N}\rangle$，$\mathbf{N}=\mathbf{r}\times(-\nabla V)$。
+\item 证明对任意球对称势都有 $\dd\langle\mathbf{L}\rangle/\dd{t}=0$。这是角动量守恒的一种量子表述形式。
+\end{enumerate}
+\begin{solution}
+分量指标 $i,j,k\in\{1,2,3\}$；$\epsilon_{ijk}$ 为 Levi--Civita 符号，$\epsilon_{123}=1$，重复指标求和。
+\begin{enumerate}
+\item $L_i=\epsilon_{ijk}x_jp_k$，而动能与 $L_i$ 对易。
+利用 $[V,p_k]=\ii\hbar\partial_kV$，
+$[H,L_i]=[V,L_i]=\ii\hbar\epsilon_{ijk}x_j\partial_kV$。
+代入 Ehrenfest 公式，得到
+$\boxed{\frac{\dd\langle L_i\rangle}{\dd t}=-\langle\epsilon_{ijk}x_j\partial_kV\rangle=\langle N_i\rangle}$。
+合并分量即 $\dd\langle\mathbf{L}\rangle/\dd t=\langle\mathbf{r}\times(-\nabla V)\rangle$。
+
+\item 球对称势满足 $\nabla V=V'(r)\mathbf{r}/r$，所以力矩为零，故
+$\boxed{\frac{\dd\langle\mathbf{L}\rangle}{\dd t}=0}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{145pt}
+\begin{question}
+在单位球面上取极角 $\theta\in(0,\pi)$、方位角 $\phi\in[0,2\pi)$。$L_x,L_y,L_z$ 为轨道角动量分量，$L_\pm=L_x\pm\ii L_y$，$L^2=L_x^2+L_y^2+L_z^2$。
+已知
+\[
+L_z=-\ii\hbar\partial_\phi,\qquad
+L_\pm=\hbar\ee^{\pm\ii\phi}(\pm\partial_\theta+\ii\cot\theta\partial_\phi).
+\]
+\begin{enumerate}
+\item 将 $L_+L_-$ 作用于任意光滑试探函数，求其完整微分表达式。
+\item 利用 $L_+L_-=L^2-L_z^2+\hbar L_z$，推导 $L^2$ 的球坐标微分表达式。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对光滑试探函数 $f$，以下用下标表示偏导数。记 $c=\cot\theta$，则
+$L_-f=-\hbar\ee^{-\ii\phi}(f_\theta-\ii c f_\phi)$。
+再作用 $L_+=\hbar\ee^{\ii\phi}(\partial_\theta+\ii c\partial_\phi)$，
+须同时微分系数 $\ee^{-\ii\phi}$ 与 $c$，得到
+\[
+\begin{aligned}
+L_+L_-f=-\hbar^2\bigl[
+&f_{\theta\theta}+\ii\csc^2\theta f_\phi-\ii c f_{\theta\phi}
++c f_\theta-\ii c^2f_\phi\\
+&+\ii c f_{\phi\theta}+c^2f_{\phi\phi}\bigr].
+\end{aligned}
+\]
+混合导数相消，且 $\csc^2\theta-\cot^2\theta=1$，故
+\[
+\boxed{L_+L_-=-\hbar^2\left[
+\partial_\theta^2+\cot\theta\,\partial_\theta
++\cot^2\theta\,\partial_\phi^2+\ii\partial_\phi\right]}.
+\]
+
+\item 由角动量恒等式
+$L_+L_-=L^2-L_z^2+\hbar L_z$ 及 $L_z=-\ii\hbar\partial_\phi$，
+\[
+\begin{aligned}
+L^2&=L_+L_-+L_z^2-\hbar L_z\\
+&=-\hbar^2\left[\partial_\theta^2+\cot\theta\,\partial_\theta
++(\cot^2\theta+1)\partial_\phi^2\right].
+\end{aligned}
+\]
+因此
+\[
+\boxed{L^2=-\hbar^2\left[
+\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)
++\frac{1}{\sin^2\theta}\partial_\phi^2\right]}.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{140pt}
+\begin{question}
+在单位球面上取极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$，面积元为 $\dd\Omega=\sin\theta\dd\theta\dd\phi$。$Y_\ell^m$ 为归一化球谐函数，$\ell,m$ 分别为轨道角量子数及磁量子数；$L_z=-\ii\hbar\partial_\phi$ 为角动量的 $z$ 分量，$L_-$ 为其下降算符。
+已知 $Y_1^0=\sqrt{3/(4\pi)}\cos\theta$，
+$L_-=-\hbar\ee^{-\ii\phi}(\partial_\theta-\ii\cot\theta\partial_\phi)$，
+以及归一化关系 $L_-Y_1^1=\hbar\sqrt2Y_1^0$。
+\begin{enumerate}
+\item 写出 $L_-Y_1^1$ 的显式函数。
+\item 利用 $L_zY_1^1=\hbar Y_1^1$ 和第 (a) 问结果，求 $Y_1^1$。排除在两极不可接受的齐次解。
+\item 直接积分检查归一化，说明下降关系怎样固定与 $Y_1^0$ 的相对相位。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 下降公式给出
+$L_-Y_1^1=\hbar\sqrt2Y_1^0=\hbar\sqrt{\frac{3}{2\pi}}\cos\theta$。
+\item 由 $L_zY_1^1=\hbar Y_1^1$,写成 $Y_1^1=f(\theta)\ee^{\ii\phi}$。代入 $L_-$ 得
+$-\hbar(f'+f\cot\theta)=\hbar\sqrt{\frac{3}{2\pi}}\cos\theta$。
+乘以积分因子 $\sin\theta$ 后积分:
+$(f\sin\theta)'=-\sqrt{\frac{3}{2\pi}}\sin\theta\cos\theta$，$f=-\sqrt{\frac{3}{8\pi}}\sin\theta+\frac{C}{\sin\theta}$。
+齐次项在极点产生 $\int\dd\theta/\sin\theta$ 的发散,必须取 $C=0$。故在给定 $Y_1^0$ 的相位约定下,
+$\boxed{Y_1^1=-\sqrt{\frac{3}{8\pi}}\sin\theta\,\ee^{\ii\phi}}$。
+\item 若先写 $Y_1^1=K\sin\theta\,\ee^{\ii\phi}$,则
+$1=2\pi|K|^2\int_0^\pi\sin^3\theta\,\dd\theta=\frac{8\pi}{3}|K|^2$，
+所以 $|K|=\sqrt{3/(8\pi)}$,下降公式确定此处的负号。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{140pt}
+\begin{question}
+取球面极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$，面积元为 $\dd\Omega=\sin\theta\dd\theta\dd\phi$。$Y_\ell^m$ 为球面归一化的球谐函数，$\ell,m$ 分别为轨道角量子数与磁量子数，$L_+$ 为角动量升算符。
+给定
+\[
+Y_2^1=-\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\ee^{\ii\phi},\qquad
+L_+=\hbar\ee^{\ii\phi}(\partial_\theta+\ii\cot\theta\partial_\phi).
+\]
+应用 $L_+Y_2^1=2\hbar Y_2^2$ 求 $Y_2^2$，并直接验证 $\int|Y_2^2|^2\dd\Omega=1$。
+\begin{solution}
+令 $A=\sqrt{15/(8\pi)}$，作用升算符得：
+\[
+\begin{aligned}
+L_+Y_2^1
+&=\hbar\ee^{2\ii\phi}
+\left[-A(\cos^2\theta-\sin^2\theta)+A\cos^2\theta\right]\\
+&=\hbar A\sin^2\theta\,\ee^{2\ii\phi}.
+\end{aligned}
+\]
+除以 $2\hbar$，得到
+$\boxed{Y_2^2=\sqrt{\frac{15}{32\pi}}\sin^2\theta\,\ee^{2\ii\phi}}$。
+归一化可直接检查:
+$\int|Y_2^2|^2\dd\Omega=\frac{15}{16}\int_0^\pi\sin^5\theta\,\dd\theta=\frac{15}{16}\cdot\frac{16}{15}=1$。
+\end{solution}
+\end{question}
+
+\Needspace{475pt}
+\begin{question}
+两个可区分粒子的质量分别为 $m_1,m_2>0$，固定在质量忽略不计、长度为 $a>0$ 的刚性杆两端。体系绕杆的质心在三维空间自由转动（转动中心固定）。取杆朝向的极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$，$\dd\Omega=\sin\theta\dd\theta\dd\phi$，$\mathbf{L}$ 为总角动量。$h=2\pi\hbar$。
+\begin{enumerate}
+\item 证明该刚性转子的能量允许值为
+$E_\ell=\frac{\hbar^2}{2I}\ell(\ell+1)$，$\ell=0,1,2,\cdots$，
+其中 $I=\mu a^2$ 是转动惯量,$\mu=m_1m_2/(m_1+m_2)$。
+\item 该体系的归一化波函数是什么?用 $\theta$ 和 $\phi$ 表示杆的朝向。第 $\ell$ 个能级的简并度是多少?
+\item 假设杆沿自身方向具有非零永久电偶极矩，预期有怎样的电偶极转动谱？给出谱线频率的公式。
+\Needspace{20\baselineskip}
+\item 下图给出 $^{12}\mathrm{C}{}^{16}\mathrm{O}$ 振动基态的刚性转子谱线位置。
+前四条线的频率依次为
+\[
+(\nu_1,\nu_2,\nu_3,\nu_4)=(1.15272,2.30544,3.45816,4.61088)\times10^{11}\,\mathrm{Hz}.
+\]
+取 $m_1=1.99264688\times10^{-26}\,\mathrm{kg}$、$m_2=2.65601806\times10^{-26}\,\mathrm{kg}$，
+取 $\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$。由谱线间隔求有效键长，忽略离心畸变，结果保留六位有效数字。
+\pyfig[0.80\linewidth]{homework/量子力学/griffiths/figures/第4次作业-fig02.pdf}{CO 刚性转子模型的谱线位置；竖线高度仅用于标记频率，不代表强度。}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 两粒子到质心的距离为
+$r_1=\frac{m_2a}{m_1+m_2}$，$r_2=\frac{m_1a}{m_1+m_2}$，
+故 $I=m_1r_1^2+m_2r_2^2=\mu a^2$。记 $\omega$ 为转动角速度大小、$T$ 为转动动能、$L=|\mathbf{L}|$。由 $L=I\omega$ 和 $T=I\omega^2/2$，
+$H=\frac{L^2}{2I}$，$\boxed{E_\ell=\frac{\hbar^2}{2I}\ell(\ell+1),\quad \ell=0,1,2,\ldots}$。
+\item 定义 $Y_\ell^m$ 为球面上正交归一的 $L^2,L_z$ 共同本征函数，本征值分别为 $\ell(\ell+1)\hbar^2,m\hbar$，$m=-\ell,\ldots,\ell$。以杆的朝向 $(\theta,\phi)$ 为构型坐标，归一化定态为
+$\psi_{\ell m}(\theta,\phi)=Y_\ell^m(\theta,\phi)$，$\int|Y_\ell^m|^2\dd\Omega=1$。
+每个 $\ell$ 对应 $m=-\ell,\ldots,\ell$,故简并度为 $2\ell+1$。
+\item 对有永久电偶极矩的转子(如 CO),偶极矩的三个球分量分别正比于 $Y_1^q$，$q=0,\pm1$。矩阵元的角积分含
+$\int (Y_{\ell'}^{m'})^*Y_1^qY_\ell^m\dd\Omega$：方位角积分要求 $m'=m+q$，
+由球谐函数的递推关系，
+\[
+\cos\theta\,Y_\ell^m
+=\sqrt{\frac{(\ell+1)^2-m^2}{(2\ell+1)(2\ell+3)}}Y_{\ell+1}^m
++\sqrt{\frac{\ell^2-m^2}{(2\ell-1)(2\ell+1)}}Y_{\ell-1}^m,
+\]
+其中不存在的 $\ell-1$ 项省略。旋转坐标轴不会改变 $L^2$ 的本征值，因此另外两个方向的偶极分量也只连接 $\ell\pm1$；结合方位角条件得到 $\Delta\ell=\ell'-\ell=\pm1$、$\Delta m=m'-m=0,\pm1$。
+因而相邻转动能级之间的谱线为
+\[
+\boxed{\nu_{\ell+1\to\ell}
+=\frac{E_{\ell+1}-E_\ell}{h}
+=\frac{\hbar}{2\pi I}(\ell+1).}
+\]
+因此谱线等间距，$\Delta\nu=\hbar/(2\pi I)$。
+\item 相邻谱线间隔为 $\Delta\nu=1.15272\times10^{11}\,\mathrm{Hz}$。
+约化质量与转动惯量分别为
+\[
+\mu=\frac{m_1m_2}{m_1+m_2}=1.13850\times10^{-26}\,\mathrm{kg},\qquad
+I=\frac{\hbar}{2\pi\Delta\nu}=1.45604\times10^{-46}\,\mathrm{kg\,m^2}.
+\]
+因此
+$\boxed{a=\sqrt{\frac{I}{\mu}}=1.13089\times10^{-10}\,\mathrm{m}}$。
+所得键长对应振动基态的有效转动惯量。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{130pt}
+\begin{question}
+把电子假想成质量均匀分布的经典实心球，半径为
+$r_e=\frac{1}{4\pi\epsilon_0}\frac{e^2}{mc^2}$，
+其中 $m>0$ 为电子质量，$-e$ 为电子电荷（$e>0$），$\epsilon_0$ 为真空介电常量，$c$ 为真空光速。数值取无量纲精细结构常数 $\alpha=e^2/(4\pi\epsilon_0\hbar c)\simeq1/137.036$。这是用库仑能量尺度与静能比较定义的长度；若角动量为 $(1/2)\hbar$,则赤道上一点运动速度有多快?这个模型有意义吗?
+\begin{solution}
+以 $I$ 表示转动惯量、$\omega$ 表示角速度、$v$ 表示赤道线速度。将质量按均匀实心球分布，有 $I=2mr_e^2/5$。由
+$I\omega=\frac{\hbar}{2}$，$v=\omega r_e$
+可得
+$v=\frac{5\hbar}{4mr_e}$，$\boxed{\frac{v}{c}=\frac{5}{4\alpha}\simeq171}$。
+所需赤道速度超过光速,说明用这个经典刚性球的机械转动来解释电子自旋不自洽。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{18\baselineskip}\fi
+\ifShowSolutions\else\Needspace{175pt}\fi
+\begin{question}
+在自旋 $z$ 分量的有序本征基 $(\ket{\uparrow},\ket{\downarrow})$ 中，两基矢本征值分别为 $\pm\hbar/2$。自旋 $1/2$ 的矩阵为 $S_i=\hbar\sigma_i/2$，其中
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+这里 $i,j,k\in\{x,y,z\}$ 为分量指标，$I$ 为二阶单位矩阵，$\delta_{ij}$ 在相同指标时为 $1$、否则为 $0$；$\epsilon_{ijk}$ 为完全反对称符号，$\epsilon_{xyz}=1$。
+\begin{enumerate}
+\item 直接验证 $[S_i,S_j]=\ii\hbar\sum_k\epsilon_{ijk}S_k$。
+\item 证明 $\sigma_i\sigma_j=\delta_{ij}I+\ii\sum_k\epsilon_{ijk}\sigma_k$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $S_i=(\hbar/2)\sigma_i$,先计算三个不同次序的矩阵乘积:
+\[
+\begin{aligned}
+\sigma_x\sigma_y&=\begin{pmatrix}\ii&0\\0&-\ii\end{pmatrix}=\ii\sigma_z,\\
+\sigma_y\sigma_z&=\begin{pmatrix}0&\ii\\\ii&0\end{pmatrix}=\ii\sigma_x,\\
+\sigma_z\sigma_x&=\begin{pmatrix}0&1\\-1&0\end{pmatrix}=\ii\sigma_y.
+\end{aligned}
+\]
+各 $\sigma_i$ 均为厄米矩阵,取厄米共轭可知逆序乘积变号。因此
+$[S_x,S_y]=\frac{\hbar^2}{4}(2\ii\sigma_z)=\ii\hbar S_z$，
+同理有 $[S_y,S_z]=\ii\hbar S_x$ 和 $[S_z,S_x]=\ii\hbar S_y$。
+\item 直接平方给 $\sigma_x^2=\sigma_y^2=\sigma_z^2=I$。这对应 $i=j$ 的情形;(a) 中六个有序乘积对应 $i\ne j$,循环次序取正号,逆循环次序取负号。两种情形合并为
+$\boxed{\sigma_i\sigma_j=\delta_{ij}I+\ii\sum_k\epsilon_{ijk}\sigma_k}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{245pt}
+\begin{question}
+在 $S_z$ 的有序正交归一基 $\ket{\uparrow}=(1,0)^{\mathsf T}$、$\ket{\downarrow}=(0,1)^{\mathsf T}$ 中，取 $S_i=\hbar\sigma_i/2$（$i=x,y,z$），其中 $\sigma_i$ 为 Pauli 矩阵。
+记 $I$ 为二阶单位矩阵。
+粒子处于态
+\[
+\chi=A\begin{pmatrix}3\ii\\4\end{pmatrix}.
+\]
+\begin{enumerate}
+\item 求归一化常数 $A$。
+\item 求 $S_x,S_y,S_z$ 的期望值。
+\item 求 $\sigma_{S_x},\sigma_{S_y},\sigma_{S_z}$ 的“不确定度”。这里 $\sigma$ 是标准差,不是泡利矩阵。
+\item 确认结果符合所有三个不确定原理。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $\chi^\dagger\chi=25|A|^2=1$,可取 $\boxed{A=1/5}$;整体相位任意。
+\item 写 $a=3\ii/5,b=4/5$,有 $a^*b=-12\ii/25$。于是
+\[
+\begin{aligned}
+\langle S_x\rangle&=\hbar\Re(a^*b)=0,\\
+\langle S_y\rangle&=\hbar\Im(a^*b)=-\frac{12\hbar}{25},\\
+\langle S_z\rangle&=\frac{\hbar}{2}(|a|^2-|b|^2)=-\frac{7\hbar}{50}.
+\end{aligned}
+\]
+\item 因 $S_i^2=(\hbar^2/4)I$,标准差为
+$\sigma_{S_i}=\sqrt{\frac{\hbar^2}{4}-\langle S_i\rangle^2}$。
+代入上问结果得
+\[
+\boxed{\sigma_{S_x}=\frac{\hbar}{2},\qquad
+\sigma_{S_y}=\frac{7\hbar}{50},\qquad
+\sigma_{S_z}=\frac{12\hbar}{25}.}
+\]
+\item 三个 Robertson 不等式分别成为
+\[
+\begin{aligned}
+\sigma_{S_x}\sigma_{S_y}&=\frac{7\hbar^2}{100}
+=\frac{\hbar}{2}|\langle S_z\rangle|,\\
+\sigma_{S_y}\sigma_{S_z}&=\frac{42\hbar^2}{625}
+\geq0=\frac{\hbar}{2}|\langle S_x\rangle|,\\
+\sigma_{S_z}\sigma_{S_x}&=\frac{6\hbar^2}{25}
+=\frac{\hbar}{2}|\langle S_y\rangle|.
+\end{aligned}
+\]
+其中第一、第三个取等号。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{14\baselineskip}
+\Needspace{215pt}
+\begin{question}
+在 $S_z$ 的有序正交归一基 $\ket{\uparrow}=(1,0)^{\mathsf T}$、$\ket{\downarrow}=(0,1)^{\mathsf T}$ 中，取 $S_i=\hbar\sigma_i/2$（$i=x,y,z$），其中 $\sigma_i$ 为 Pauli 矩阵。
+记 $I$ 为二阶单位矩阵，$S^2=S_x^2+S_y^2+S_z^2$。
+令 $a,b\in\mathbb{C}$ 为旋量的两个分量。考虑归一化旋量
+\[
+ \chi=\binom{a}{b},\qquad |a|^2+|b|^2=1.
+\]
+计算三个自旋分量的一阶矩 $\langle S_i\rangle$ 和二阶矩 $\langle S_i^2\rangle$（$i=x,y,z$），并验证 $\langle S_x^2\rangle+\langle S_y^2\rangle+\langle S_z^2\rangle=\langle S^2\rangle$。
+
+\begin{solution}
+用 $|a|^2+|b|^2=1$ 和 $S_i=(\hbar/2)\sigma_i$ 作矩阵乘法,得到
+\[
+\begin{aligned}
+\langle S_x\rangle&=\frac{\hbar}{2}(a^*b+b^*a)=\hbar\Re(a^*b),\\
+\langle S_y\rangle&=\frac{\hbar}{2}(-\ii a^*b+\ii b^*a)=\hbar\Im(a^*b),\\
+\langle S_z\rangle&=\frac{\hbar}{2}(|a|^2-|b|^2).
+\end{aligned}
+\]
+各泡利矩阵的平方都是 $I$,所以
+$\boxed{\langle S_x^2\rangle=\langle S_y^2\rangle=\langle S_z^2\rangle=\frac{\hbar^2}{4}}$。
+其和为 $3\hbar^2/4=s(s+1)\hbar^2=\langle S^2\rangle$,其中 $s=1/2$。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{20\baselineskip}\fi
+\ifShowSolutions\else\Needspace{190pt}\fi
+\begin{question}
+在 $S_z$ 的有序正交归一基 $\ket{\uparrow}=(1,0)^{\mathsf T}$、$\ket{\downarrow}=(0,1)^{\mathsf T}$ 中，取 $S_i=\hbar\sigma_i/2$（$i=x,y,z$），其中 $\sigma_i$ 为 Pauli 矩阵。
+记 $I$ 为二阶单位矩阵，$S^2=S_x^2+S_y^2+S_z^2$。
+以下所有旋量均已归一化，$a,b\in\mathbb{C}$，$|a|^2+|b|^2=1$。
+\begin{enumerate}
+\item 求出 $S_y$ 的本征值和本征旋量。
+\item 对处在一般状态 $\chi=\binom{a}{b}$ 上的粒子测量 $S_y$,得到的可能值有哪些,各自概率是多少?验证概率之和为 1,注意 $a$ 和 $b$ 不一定是实数。
+\item 对 $S^2$ 进行测量,得到的可能值有哪些,各自概率是多少?
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 $\lambda$ 表示本征值，特征方程为 $\det(S_y-\lambda I)=\lambda^2-\hbar^2/4=0$。故本征值为 $\pm\hbar/2$,对应的归一化本征旋量可取
+\[
+\chi_+^{(y)}=\frac{1}{\sqrt2}\binom1\ii,\qquad
+\chi_-^{(y)}=\frac{1}{\sqrt2}\binom1{-\ii}.
+\]
+\item 以 $P_\pm$ 分别表示测得 $\pm\hbar/2$ 的概率。投影振幅为 $(a\mp\ii b)/\sqrt2$,故
+\[
+\boxed{P_+=\frac{1}{2}|a-\ii b|^2=\frac{1}{2}+\Im(a^*b),\qquad
+P_-=\frac{1}{2}|a+\ii b|^2=\frac{1}{2}-\Im(a^*b).}
+\]
+因此 $P_++P_-=|a|^2+|b|^2=1$。
+\item $S^2=3\hbar^2I/4$,故唯一可能结果是 $\boxed{3\hbar^2/4}$,概率为 $1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{190pt}
+\begin{question}
+在 $S_z$ 的有序正交归一基 $\ket{\uparrow}=(1,0)^{\mathsf T}$、$\ket{\downarrow}=(0,1)^{\mathsf T}$ 中，取 $S_i=\hbar\sigma_i/2$（$i=x,y,z$），其中 $\sigma_i$ 为 Pauli 矩阵。
+记 $I$ 为二阶单位矩阵。
+以 $\hat{\mathbf{x}},\hat{\mathbf{y}},\hat{\mathbf{z}}$ 为直角坐标的三个单位基矢，$\theta,\phi$ 为极角与方位角。构造表示沿任意单位方向 $\hat{\mathbf{n}}$ 的自旋角动量矩阵分量 $S_n$,其中 $0\le\theta\le\pi$、$0\le\phi<2\pi$，
+\[
+\hat{\mathbf{n}}=\sin\theta\cos\phi\,\hat{\mathbf{x}}+\sin\theta\sin\phi\,\hat{\mathbf{y}}+\cos\theta\,\hat{\mathbf{z}}.
+\]
+求出 $S_n$ 的本征值和归一化本征旋量。
+\begin{solution}
+由 $S_n=\hat{\mathbf{n}}\cdot\mathbf{S}$,
+\[
+S_n=\frac{\hbar}{2}
+\begin{pmatrix}
+\cos\theta&\sin\theta\,\ee^{-\ii\phi}\\
+\sin\theta\,\ee^{\ii\phi}&-\cos\theta
+\end{pmatrix}\equiv\frac{\hbar}{2}M.
+\]
+$M^2=I$ 且 $\Tr M=0$,故两个本征值为 $+1,-1$,相应 $S_n$ 本征值为 $\pm\hbar/2$。归一化本征旋量可选
+\[
+\boxed{\chi_+^{(n)}=
+\binom{\cos(\theta/2)}{\ee^{\ii\phi}\sin(\theta/2)},\qquad
+\chi_-^{(n)}=
+\binom{-\ee^{-\ii\phi}\sin(\theta/2)}{\cos(\theta/2)}.}
+\]
+例如第一式的上分量利用
+$\cos\theta\cos\frac{\theta}{2}+\sin\theta\sin\frac{\theta}{2}=\cos\frac{\theta}{2}$
+便得 $M\chi_+^{(n)}=\chi_+^{(n)}$;第二式同理给负号。两旋量模平方都是 $\cos^2(\theta/2)+\sin^2(\theta/2)=1$,内积为零,在两极也不需要除以 $\sin\theta$。
+\end{solution}
+\end{question}
+
+\Needspace{75pt}
+\begin{question}
+对自旋量子数为 $s=1$ 的粒子，记 $\mathbf{S}$ 为自旋角动量、$S^2=S_x^2+S_y^2+S_z^2$，$S_\pm=S_x\pm\ii S_y$。构造其自旋矩阵 $S_x,S_y,S_z$。
+\begin{solution}
+取 $S^2,S_z$ 的有序共同本征基 $\ket{1,1},\ket{1,0},\ket{1,-1}$，第一下标给出 $S^2=2\hbar^2$，第二下标为磁量子数 $m$。由于 $S_z\ket{1,m}=m\hbar\ket{1,m}$,
+\[
+\boxed{S_z=\hbar\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}.}
+\]
+由 $[S_z,S_+]=\hbar S_+$ 及 $S_-S_+=S^2-S_z^2-\hbar S_z$，升算符把 $m$ 提高 $1$，所得态的范数平方为 $\hbar^2[2-m(m+1)]$。选择相邻基矢的相位使非零系数为正，三个作用为
+$S_+\ket{1,1}=0$，$S_+\ket{1,0}=\sqrt2\hbar\ket{1,1}$，$S_+\ket{1,-1}=\sqrt2\hbar\ket{1,0}$。
+下降算符给出逆向作用,并满足 $S_-\ket{1,-1}=0$。因而
+\[
+S_+=\sqrt2\hbar\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\qquad
+S_-=\sqrt2\hbar\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}.
+\]
+由 $S_x=(S_++S_-)/2$、$S_y=(S_+-S_-)/(2\ii)$,
+\[
+\boxed{S_x=\frac{\hbar}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\qquad
+S_y=\frac{\hbar}{\sqrt2}\begin{pmatrix}0&-\ii&0\\\ii&0&-\ii\\0&\ii&0\end{pmatrix}.}
+\]
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{18\baselineskip}\fi
+\ifShowSolutions\else\Needspace{205pt}\fi
+\begin{question}
+在 $S_z$ 的有序正交归一基 $\ket{\uparrow}=(1,0)^{\mathsf T}$、$\ket{\downarrow}=(0,1)^{\mathsf T}$ 中，取 $S_i=\hbar\sigma_i/2$（$i=x,y,z$），其中 $\sigma_i$ 为 Pauli 矩阵。
+记 $I$ 为二阶单位矩阵。
+以 $t$ 表示时间，$\hat{\mathbf{z}}$ 为 $z$ 轴单位矢量。粒子的磁矩为 $\boldsymbol{\mu}=\gamma\mathbf{S}$，处于恒定磁场 $B_0\hat{\mathbf{z}}$。
+哈密顿量 $H=-\gamma B_0S_z$，初态 $\chi(0)=(\cos(\alpha/2),\sin(\alpha/2))^{\mathsf T}$，$\alpha\in\mathbb{R}$ 为无量纲角参数，$B_0$ 以特斯拉计，实旋磁比 $\gamma$ 的单位为 $\mathrm{s^{-1}T^{-1}}$ 并保留符号。
+\begin{enumerate}
+\item 在 $t$ 时刻,对自旋角动量的 $x$ 分量进行测量,求得到结果为 $+\hbar/2$ 的概率。
+\item 同样的问题,如果是 $y$ 方向结果是什么?
+\item 同样的问题,改为 $z$ 方向。
+\end{enumerate}
+\begin{solution}
+令 $\omega_0=\gamma B_0$，保留旋磁比的符号。由 $H$ 的对角形式，
+\[
+\chi(t)=\binom{\cos(\alpha/2)\ee^{\ii\omega_0t/2}}
+{\sin(\alpha/2)\ee^{-\ii\omega_0t/2}}.
+\]
+\begin{enumerate}
+\item 与 $\chi_+^{(x)}=(1,1)^{\mathsf T}/\sqrt2$ 作投影:
+\[
+\begin{aligned}
+P(S_x=+\hbar/2)
+&=\frac{1}{2}\left|\cos\frac{\alpha}{2}\ee^{\ii\omega_0t/2}
++\sin\frac{\alpha}{2}\ee^{-\ii\omega_0t/2}\right|^2
+\\&=\boxed{\frac{1+\sin\alpha\cos\omega_0t}{2}}.
+\end{aligned}
+\]
+\item 与 $\chi_+^{(y)}=(1,\ii)^{\mathsf T}/\sqrt2$ 作投影:
+\[
+\begin{aligned}
+P(S_y=+\hbar/2)
+&=\frac{1}{2}\left|\cos\frac{\alpha}{2}\ee^{\ii\omega_0t/2}
+-\ii\sin\frac{\alpha}{2}\ee^{-\ii\omega_0t/2}\right|^2\\
+&=\boxed{\frac{1-\sin\alpha\sin\omega_0t}{2}}.
+\end{aligned}
+\]
+\item $z$ 向上概率为第一分量的模平方:
+$\boxed{P(S_z=+\hbar/2)=\cos^2\frac{\alpha}{2}}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{280pt}\fi
+\ifShowSolutions\else\Needspace{275pt}\fi
+\begin{question}
+在 $S_z$ 的有序本征基 $(\ket{\uparrow},\ket{\downarrow})$ 中，
+$S_z=(\hbar/2)\diag(1,-1)$。
+以 $t$ 表示时间，$\hat{\mathbf{z}}$ 为 $z$ 轴单位矢量，$\gamma$ 的单位为 $\mathrm{s^{-1}T^{-1}}$。电子静止在振荡磁场
+$\mathbf{B}=B_0\cos(\omega t)\,\hat{\mathbf{z}}$
+中,其中 $B_0\in\mathbb{R}$ 的单位为特斯拉，$\omega\in\mathbb{R}$ 的单位为 $\mathrm{s^{-1}}$（含 $\omega=0$ 的恒定场情形），磁矩定义为 $\boldsymbol{\mu}=\gamma\mathbf{S}$，电子的 $\gamma<0$。
+\begin{enumerate}
+\item 构造该体系哈密顿量矩阵。
+\item 相对于 $x$ 轴,开始时($t=0$)电子自旋向上,即 $\chi(0)=\chi_+^{(x)}=(1,1)^{\mathsf T}/\sqrt2$。求以后任意时刻的 $\chi(t)$。哈密顿量虽含时，但在 $S_z$ 本征基中始终对角，可逐分量求解含时薛定谔方程。
+\item 如果对 $S_z$ 进行测量,求得到 $-\hbar/2$ 的概率。
+\item 判断是否存在可使电子变为确定的 $z$ 向下态的 $B_0$；如不存在，指出阻止这一过程的守恒量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $H=-\boldsymbol{\mu}\cdot\mathbf{B}$，
+\[
+\boxed{H(t)=-\frac{\gamma\hbar B_0}{2}\cos(\omega t)
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}.}
+\]
+\item 以 $a(t),b(t)$ 为两个旋量分量，写 $\chi=(a,b)^{\mathsf T}$,薛定谔方程给出
+$\dot a=\frac{\ii\gamma B_0}{2}\cos(\omega t)a$，$\dot b=-\frac{\ii\gamma B_0}{2}\cos(\omega t)b$。
+由 $a(0)=b(0)=1/\sqrt2$,
+\[
+\boxed{\chi(t)=\frac{1}{\sqrt2}\binom{\ee^{\ii\varphi(t)}}{\ee^{-\ii\varphi(t)}},\qquad
+\varphi(t)=\begin{cases}
+\dfrac{\gamma B_0}{2\omega}\sin\omega t,&\omega\ne0,\\[4pt]
+\dfrac{\gamma B_0t}{2},&\omega=0.
+\end{cases}}
+\]
+\item 两个 $S_z$ 分量的模长均不变,所以 $\boxed{P(S_z=-\hbar/2)=1/2}$。
+\item $[H(t),S_z]=0$,因此这个磁场只改变两个 $S_z$ 分量的相对相位,不会改变其占据概率。初态本来具有各 $1/2$ 的 $S_z$ 概率,不可能演化成确定的 $z$ 向下态。因此不存在这样的 $B_0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{165pt}
+\begin{question}
+每个粒子的 $\ket{\uparrow},\ket{\downarrow}$ 是自旋 $z$ 分量的本征态，本征值分别为 $\pm\hbar/2$；并列箭头按粒子次序表示张量积。总自旋为 $\mathbf{S}=\mathbf{S}^{(1)}+\mathbf{S}^{(2)}$，$S^2=S_x^2+S_y^2+S_z^2$，$S_\pm=S_x\pm\ii S_y$。耦合态 $\ket{s,m}$ 的 $S^2,S_z$ 本征值分别为 $s(s+1)\hbar^2,m\hbar$。
+对两个自旋 $1/2$ 粒子，取
+\[
+\ket{1,1}=\ket{\uparrow\uparrow},\quad
+\ket{1,0}=\frac{\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}}{\sqrt2},\quad
+\ket{1,-1}=\ket{\downarrow\downarrow},\quad
+\ket{0,0}=\frac{\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}}{\sqrt2}.
+\]
+\begin{enumerate}
+\item 验证 $S_-\ket{1,0}=\sqrt2\hbar\ket{1,-1}$。
+\item 验证 $S_+\ket{0,0}=0$。
+\item 证明 $\ket{1,\pm1}$ 是 $S^2$ 本征态，并求本征值。
+\end{enumerate}
+\begin{solution}
+总升降算符为 $S_\pm=S_\pm^{(1)}+S_\pm^{(2)}$,单个自旋满足
+$S_-\ket{\uparrow}=\hbar\ket{\downarrow}$、$S_+\ket{\downarrow}=\hbar\ket{\uparrow}$,而另外两个作用为零。
+\begin{enumerate}
+\item 因而
+$S_-\ket{1,0}=\frac{\hbar}{\sqrt2}\bigl(\ket{\downarrow\downarrow}+\ket{\downarrow\downarrow}\bigr)=\sqrt2\hbar\ket{1,-1}$。
+\item 同样,
+$S_+\ket{0,0}=\frac{\hbar}{\sqrt2}\bigl(\ket{\uparrow\uparrow}-\ket{\uparrow\uparrow}\bigr)=0$。
+\item 对 $\ket{1,1}=\ket{\uparrow\uparrow}$,有 $S_+\ket{1,1}=0$、$S_z\ket{1,1}=\hbar\ket{1,1}$。利用
+$S^2=S_-S_++S_z^2+\hbar S_z$
+\par\noindent\begin{minipage}{\linewidth}
+便得 $S^2\ket{1,1}=2\hbar^2\ket{1,1}$。对最低权态 $\ket{1,-1}$,改用
+$S^2=S_+S_-+S_z^2-\hbar S_z$
+及 $S_-\ket{1,-1}=0$,也得 $S^2\ket{1,-1}=2\hbar^2\ket{1,-1}$。两者均对应 $s(s+1)\hbar^2$ 且 $s=1$。
+\end{minipage}\par
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{105pt}
+\begin{question}
+夸克的自旋为 $1/2$,三个夸克结合在一起形成重子(如质子或中子),两个夸克(或更确切说一个夸克和一个反夸克)结合在一起形成介子(如 $\pi$ 介子或 $K$ 介子)。假设相对轨道角动量为零，只求自旋耦合的允许值，不指定味道与颜色组合。
+\begin{enumerate}
+\item 重子可能的总自旋量子数为多少?
+\item 介子可能的总自旋量子数为多少?
+\end{enumerate}
+\begin{solution}
+角动量合成允许 $j=|j_1-j_2|,|j_1-j_2|+1,\ldots,j_1+j_2$。
+先合成两个自旋，得 $\tfrac{1}{2}\otimes\tfrac{1}{2}=0\oplus1$。
+\begin{enumerate}
+\item 再与第三个 $1/2$ 合成：
+$(0\oplus1)\otimes\tfrac{1}{2}=\tfrac{1}{2}\oplus\tfrac{1}{2}\oplus\tfrac{3}{2}$。
+故重子的允许总自旋为 $\boxed{1/2,\ 3/2}$；其中 $1/2$ 出现两次，维数检验为 $2+2+4=8$。
+\item 夸克与反夸克均有自旋 $1/2$，故介子的允许总自旋为 $\boxed{0,\ 1}$，对应单态与三重态。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{100pt}
+\begin{question}
+每个粒子的 $\ket{\uparrow},\ket{\downarrow}$ 是自旋 $z$ 分量的本征态，本征值分别为 $\pm\hbar/2$；并列箭头按粒子次序表示张量积。总自旋为 $\mathbf{S}=\mathbf{S}^{(1)}+\mathbf{S}^{(2)}$，$S^2=S_x^2+S_y^2+S_z^2$，$S_\pm=S_x\pm\ii S_y$。耦合态 $\ket{s,m}$ 的 $S^2,S_z$ 本征值分别为 $s(s+1)\hbar^2,m\hbar$。
+对两个自旋 $1/2$ 粒子，在乘积基
+$\ket{\uparrow\uparrow},\ket{\uparrow\downarrow},
+\ket{\downarrow\uparrow},\ket{\downarrow\downarrow}$ 中写出完整的克莱布什–戈登（CG）变换矩阵，
+并据此构造三个 $s=1$ 态和一个 $s=0$ 态。
+取最高权三重态为 $\ket{1,1}=\ket{\uparrow\uparrow}$，
+单态中 $\ket{\uparrow\downarrow}$ 的系数取正。
+验证矩阵各列正交归一。
+\begin{solution}
+由最高权态作用总下降算符，
+$S_-\ket{\uparrow\uparrow}=\hbar(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})=\sqrt2\hbar\ket{1,0}$。
+再次下降得到 $\ket{1,-1}=\ket{\downarrow\downarrow}$。
+$m=0$ 子空间中与 $\ket{1,0}$ 正交的归一化态为
+$(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$；它被 $S_\pm$ 消去，故为单态。
+按题给相位与基底顺序，变换矩阵为
+\[
+\begin{array}{c|rrrr}
+ &\ket{1,1}&\ket{1,0}&\ket{1,-1}&\ket{0,0}\\\hline
+\ket{\uparrow\uparrow}&1&0&0&0\\
+\ket{\uparrow\downarrow}&0&1/\sqrt2&0&1/\sqrt2\\
+\ket{\downarrow\uparrow}&0&1/\sqrt2&0&-1/\sqrt2\\
+\ket{\downarrow\downarrow}&0&0&1&0
+\end{array}
+\]
+各列给出所标耦合态在乘积基中的展开。记此矩阵为 $U$。第二、第四列范数平方均为 $1/2+1/2=1$，内积为 $1/2-1/2=0$；它们与第一、第三列的非零分量位置不同，故其余交叉内积也为零。因此 $U^\dagger U=I_4$，其中 $I_4$ 为四阶单位矩阵。
+\end{solution}
+\end{question}
+
+\Needspace{150pt}
+\begin{question}
+角动量耦合态 $\ket{j,m_j}$ 的 $J^2,J_z$ 本征值分别为 $j(j+1)\hbar^2,m_j\hbar$。下标或上标 $1,2$ 区分两个粒子；$S_\pm^{(i)}=S_x^{(i)}\pm\ii S_y^{(i)}$，总自旋为两者之和。电子的 $\ket{\uparrow},\ket{\downarrow}$ 分别满足 $S_z=\pm\hbar/2$，其总角动量为 $\mathbf{J}=\mathbf{L}+\mathbf{S}$。氢态 $\psi_{n\ell m_\ell}$ 的三个下标分别是主量子数、轨道角量子数和磁量子数。
+\begin{enumerate}
+\item 处在静止状态的自旋分别为 1 和 2 的粒子,其总自旋为 3,$z$ 分量为 $\hbar$。若对自旋为 2 的粒子角动量 $z$ 分量进行测量,将会得到哪些值?每个值的概率各为多少?
+\item 自旋向下的电子处于氢原子的 $\psi_{510}$ 态。如果能单独测量电子总角动量的平方(不包括质子自旋),将会得到哪些值?概率各为多少?
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 用 $\ket{m_1,m_2}=\ket{1,m_1}\otimes\ket{2,m_2}$ 简记乘积态。由 $S_+S_-=S^2-S_z^2+\hbar S_z$，下降后的范数平方为 $\hbar^2[s(s+1)-m(m-1)]$；取相邻态相位使系数为正。从 $\ket{3,3}=\ket{1,2}$ 连续下降两次,
+$S_-^2\ket{3,3}=\sqrt{60}\hbar^2\ket{3,1}$。
+另一方面,展开 $(S_-^{(1)}+S_-^{(2)})^2$ 得
+$S_-^2\ket{1,2}=\hbar^2\bigl(2\sqrt6\ket{1,0}+4\sqrt2\ket{0,1}+2\ket{-1,2}\bigr)$。
+故 $\ket{3,1}=\sqrt{\frac{2}{5}}\ket{1,0}+\sqrt{\frac{8}{15}}\ket{0,1}+\sqrt{\frac{1}{15}}\ket{-1,2}$。
+测量第二个粒子的 $S_z^{(2)}$ 可得
+\[
+\boxed{\begin{array}{c|ccc}
+S_z^{(2)}&0&\hbar&2\hbar\\\hline
+P&2/5&8/15&1/15
+\end{array}}
+\]
+\item 此态具有 $\ell=1,m_\ell=0,s=1/2,m_s=-1/2$，所以总磁量子数 $m_j=-1/2$。
+从最高权态 $\ket{\tfrac{3}{2},\tfrac{3}{2}}=\ket{1,1}\ket{\uparrow}$ 作用 $J_-=L_-+S_-$，得到 $\ket{\tfrac{3}{2},\tfrac{1}{2}}=\sqrt{\frac{2}{3}}\ket{1,0}\ket{\uparrow}+\frac{1}{\sqrt3}\ket{1,1}\ket{\downarrow}$。
+再作用一次 $J_-$ 并除以 $2\hbar$，得到 $\ket{\tfrac{3}{2},-\tfrac{1}{2}}=\sqrt{\frac{2}{3}}\ket{1,0}\ket{\downarrow}+\frac{1}{\sqrt3}\ket{1,-1}\ket{\uparrow}$。
+同一 $m_j$ 子空间中与之正交的单位矢量可取
+$\ket{\tfrac{1}{2},-\tfrac{1}{2}}=\ket{1,0}\ket{\downarrow}/\sqrt3-\sqrt{2/3}\ket{1,-1}\ket{\uparrow}$。
+将这两个关系反解便得 $\ket{1,0}\ket{\tfrac{1}{2},-\tfrac{1}{2}}=\sqrt{\frac{2}{3}}\ket{\tfrac{3}{2},-\tfrac{1}{2}}+\sqrt{\frac{1}{3}}\ket{\tfrac{1}{2},-\tfrac{1}{2}}$。
+主量子数 $n=5$ 不影响这些角动量系数。因此
+\[
+\boxed{\begin{array}{c|cc}
+J^2&15\hbar^2/4&3\hbar^2/4\\\hline
+P&2/3&1/3
+\end{array}}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{12\baselineskip}\fi
+\ifShowSolutions\else\Needspace{125pt}\fi
+\begin{question}
+$\mathbf{S}^{(1)},\mathbf{S}^{(2)}$ 是两个粒子的自旋角动量，分量指标 $i,j\in\{x,y,z\}$，$S^2=S_x^2+S_y^2+S_z^2$。
+两组自旋分别作用于两个粒子的张量因子，故 $[S_i^{(1)},S_j^{(2)}]=0$。
+求 $S^2$ 与 $S_z^{(1)}$ 的对易式,其中 $\mathbf{S}=\mathbf{S}^{(1)}+\mathbf{S}^{(2)}$。推广该对易关系，证明
+$[S^2,\mathbf{S}^{(1)}]=2\ii\hbar\bigl(\mathbf{S}^{(1)}\times\mathbf{S}^{(2)}\bigr)$。
+这说明 $S^2$ 与单个粒子的自旋分量一般不对易；需要对单粒子本征态做线性组合来构造总自旋本征态。
+\begin{solution}
+将总自旋平方写成
+$S^2=(S^{(1)})^2+(S^{(2)})^2+2\sum_j S_j^{(1)}S_j^{(2)}$。
+不同粒子的自旋分量彼此对易,而每个粒子的自旋平方与其各分量对易。故
+\[
+\begin{aligned}
+[S^2,S_z^{(1)}]
+&=2[S_x^{(1)},S_z^{(1)}]S_x^{(2)}
++2[S_y^{(1)},S_z^{(1)}]S_y^{(2)}\\
+&=2\ii\hbar\bigl(S_x^{(1)}S_y^{(2)}-S_y^{(1)}S_x^{(2)}\bigr).
+\end{aligned}
+\]
+循环置换给出其余分量,因此
+$\boxed{[S^2,\mathbf{S}^{(1)}]=2\ii\hbar\bigl(\mathbf{S}^{(1)}\times\mathbf{S}^{(2)}\bigr)}$。
+\end{solution}
+\end{question}
+
+\Needspace{195pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量，$t$ 为时间。磁矢势 $\mathbf{A}(\mathbf{r},t)$ 的单位为 $\mathrm{T\,m}$，电标势 $\varphi(\mathbf{r},t)$ 的单位为伏特；$\mathbf{E},\mathbf{B}$ 分别为电场和磁感应强度。
+粒子质量为 $m>0$、电荷为实数 $q$，哈密顿量为
+\[
+H=\frac{(\mathbf{p}-q\mathbf{A})^2}{2m}+q\varphi,
+\qquad \mathbf{E}=-\nabla\varphi-\partial_t\mathbf{A},\quad
+\mathbf{B}=\nabla\times\mathbf{A}.
+\]
+以下 $Q$ 表示可观测量算符。设电磁势为实光滑函数，所需期望存在且边界项消失。使用 Ehrenfest 定理
+$\dd\langle Q\rangle/\dd t=(\ii/\hbar)\langle[H,Q]\rangle+\langle\partial_tQ\rangle$。
+\begin{enumerate}
+\item 求速度算符，证明 $\dd\langle\mathbf{r}\rangle/\dd t=\langle\mathbf{p}-q\mathbf{A}\rangle/m$。
+\item 对一般空间非均匀磁场推导加速度期望方程，保留使磁力算符厄米的算符次序。
+\item 当磁场空间均匀时，证明结果化为
+$m\dd\langle\mathbf{v}\rangle/\dd t=q\langle\mathbf{E}+\mathbf{v}\times\mathbf{B}\rangle$，并说明非均匀场中何时仍能这样写。
+\end{enumerate}
+\begin{solution}
+分量指标 $i,j,k\in\{x,y,z\}$；$\delta_{ij}$ 为 Kronecker 符号，$\epsilon_{ijk}$ 为完全反对称符号且 $\epsilon_{xyz}=1$。
+记机械动量 $\boldsymbol{\pi}=\mathbf{p}-q\mathbf{A}$,则 $H=\boldsymbol{\pi}^2/(2m)+q\varphi$。
+\begin{enumerate}
+\item 由 $[\pi_j,r_i]=-\ii\hbar\delta_{ij}$,
+\[
+\frac{\ii}{\hbar}[H,r_i]
+=\frac{\ii}{2m\hbar}\sum_j\bigl(\pi_j[\pi_j,r_i]+[\pi_j,r_i]\pi_j\bigr)
+=\frac{\pi_i}{m}.
+\]
+所以速度算符为 $\mathbf{v}=\boldsymbol{\pi}/m$,并有
+$\boxed{\frac{\dd\langle\mathbf{r}\rangle}{\dd t}=\langle\mathbf{v}\rangle=\frac{1}{m}\langle\mathbf{p}-q\mathbf{A}\rangle}$。
+\item 对任意光滑乘法函数 $f(\mathbf{r},t)$，用 $[p_i,f]=-\ii\hbar\partial_i f$ 可得
+$[\pi_i,\pi_j]=\ii q\hbar\sum_k\epsilon_{ijk}B_k$，$\partial_t\pi_i=-q\partial_tA_i$。
+逐分量应用 Ehrenfest 定理:
+\[
+\begin{aligned}
+m\frac{\dd\langle v_i\rangle}{\dd t}
+&=\frac{\ii}{\hbar}\langle[H,\pi_i]\rangle
+-q\langle\partial_tA_i\rangle\\
+&=q\langle-\partial_i\varphi-\partial_tA_i\rangle
++\frac{q}{2m}\sum_{jk}\epsilon_{ijk}
+\langle\pi_jB_k+B_k\pi_j\rangle.
+\end{aligned}
+\]
+于是严格的厄米形式为
+\[
+\boxed{m\frac{\dd\langle\mathbf{v}\rangle}{\dd t}
+=q\left\langle\mathbf{E}+
+\frac{\mathbf{v}\times\mathbf{B}-\mathbf{B}\times\mathbf{v}}{2}\right\rangle.}
+\]
+\item 若 $\mathbf{B}$ 为空间均匀场,速度与磁场对易,且 $\mathbf{B}\times\mathbf{v}=-\mathbf{v}\times\mathbf{B}$,便得到
+$m\frac{\dd\langle\mathbf{v}\rangle}{\dd t}=q\langle\mathbf{E}+\mathbf{v}\times\mathbf{B}\rangle$。
+对于一般空间变磁场,不能删掉对称化。具体地,
+$\frac{\mathbf{v}\times\mathbf{B}-\mathbf{B}\times\mathbf{v}}{2}=\mathbf{v}\times\mathbf{B}+\frac{\ii\hbar}{2m}\nabla\times\mathbf{B}$。
+所以当 $\nabla\times\mathbf{B}=0$ 时，即使磁场并不均匀，也可保留通常的叉积写法；一般情况下则须使用第 (b) 问的厄米组合。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{155pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量，$t$ 为时间。磁矢势 $\mathbf{A}(\mathbf{r},t)$ 的单位为 $\mathrm{T\,m}$，电标势 $\varphi(\mathbf{r},t)$ 的单位为伏特；$\mathbf{E},\mathbf{B}$ 分别为电场和磁感应强度。
+取 $\hat{\mathbf{x}},\hat{\mathbf{z}}$ 分别为 $x,z$ 轴单位矢量。假设
+$\mathbf{A}=B y\,\hat{\mathbf{x}}$，$\varphi=Kz^2$，
+其中 $B,K$ 为实常数，单位分别为 $\mathrm{T}$、$\mathrm{V\,m^{-2}}$，粒子运动空间为 $\mathbb{R}^3$，不考虑自旋磁矩。
+\begin{enumerate}
+\item 求电场 $\mathbf{E}$ 和磁场 $\mathbf{B}$。
+\item 写出质量为 $m>0$、电荷量为实数 $q$ 的粒子的哈密顿量,并求能级结构；分别讨论 $qB=0$、$qK=0$ 及 $qK<0$ 的分支，给出有 Landau 能级时单位面积的简并度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 势不显含时,因此
+$\boxed{\mathbf{E}=-2Kz\,\hat{\mathbf{z}},\qquad\mathbf{B}=-B\,\hat{\mathbf{z}}}$。
+\item 哈密顿量为
+$\boxed{H=\frac{(p_x-qBy)^2+p_y^2+p_z^2}{2m}+qKz^2}$。
+先设 $qB\ne0$、$qK>0$。因 $[H,p_x]=0$,取 $\psi=\ee^{\ii kx}f(y)g(z)$，其中 $k\in\mathbb{R}$ 为 $x$ 向波数、$f,g$ 为待求的分离函数,则
+\[
+H_y=\frac{p_y^2}{2m}+\frac{1}{2}m\omega_c^2(y-y_0)^2,
+\quad \omega_c=\frac{|qB|}{m},\quad y_0=\frac{\hbar k}{qB},
+\]
+\[
+H_z=\frac{p_z^2}{2m}+\frac{1}{2}m\omega_z^2z^2,
+\qquad\omega_z=\sqrt{\frac{2qK}{m}}.
+\]
+故
+\[
+\boxed{E_{n_y n_z}=\hbar\omega_c(n_y+\tfrac{1}{2})
++\hbar\omega_z(n_z+\tfrac{1}{2}),\quad n_y,n_z=0,1,\ldots.}
+\]
+\par\noindent\begin{minipage}{\linewidth}
+能量与 $k$ 无关，构成 Landau 简并。为计算每单位面积的态数，先在 $x$ 方向取长度 $L_x$ 的周期边界，则相邻波数相差 $2\pi/L_x$，相邻振子中心相距 $2\pi\hbar/(|qB|L_x)$。在宽 $L_y$ 的区域内允许的中心数因而趋于
+$N=\frac{|qB|L_xL_y}{2\pi\hbar}$，$\frac{N}{L_xL_y}=\frac{|qB|}{2\pi\hbar}$，
+这里取大面积极限，边缘态不影响单位面积结果；无限平面中每层的简并度无限。
+\end{minipage}\par
+
+
+零参数与不稳定分支须另列:若 $qK=0$,将 $z$ 振子能替换为连续项 $\hbar^2k_z^2/(2m)$;若 $qK<0$,$z$ 方向是倒置振子,没有束缚定态且能量无下界。若 $qB=0$,横向部分恢复自由粒子能 $\hbar^2(k_x^2+k_y^2)/(2m)$,不能再使用含 $1/(qB)$ 的中心坐标。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{160pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量，$t$ 为时间。磁矢势 $\mathbf{A}(\mathbf{r},t)$ 的单位为 $\mathrm{T\,m}$，电标势 $\varphi(\mathbf{r},t)$ 的单位为伏特；$\mathbf{E},\mathbf{B}$ 分别为电场和磁感应强度。
+取粒子质量 $m>0$、实电荷 $q$，电磁势为实光滑函数。
+设原波函数 $\psi(\mathbf{r},t)$ 满足 $\ii\hbar\partial_t\psi=H\psi$。规范函数 $\Lambda$ 的单位为 $\mathrm{T\,m^2}$，从而 $q\Lambda/\hbar$ 无量纲。证明 $\psi'=\ee^{\ii q\Lambda/\hbar}\psi$ 在规范变换 $\mathbf{A}'=\mathbf{A}+\nabla\Lambda$，$\varphi'=\varphi-\frac{\partial\Lambda}{\partial t}$ 下满足相应的薛定谔方程。原哈密顿量为 $H=(\mathbf{p}-q\mathbf{A})^2/(2m)+q\varphi$，$\Lambda(\mathbf{r},t)$ 为实光滑函数。
+
+\begin{solution}
+令 $U=\ee^{\ii q\Lambda/\hbar}$。对任意试验函数 $f$,
+\[
+\begin{aligned}
+(-\ii\hbar\nabla-q\mathbf{A}')(Uf)
+&=U\bigl(q\nabla\Lambda\,f-\ii\hbar\nabla f
+-q\mathbf{A} f-q\nabla\Lambda\,f\bigr)\\
+&=U(-\ii\hbar\nabla-q\mathbf{A})f.
+\end{aligned}
+\]
+对每个分量再作用一次并求和,得
+$(-\ii\hbar\nabla-q\mathbf{A}')^2\psi'=U(-\ii\hbar\nabla-q\mathbf{A})^2\psi$。
+又有
+$\ii\hbar\partial_t(U\psi)=U\bigl(\ii\hbar\partial_t\psi-q\partial_t\Lambda\,\psi\bigr)$。
+代入原薛定谔方程及 $\varphi'=\varphi-\partial_t\Lambda$,右端恰好等于
+$\left[\frac{(-\ii\hbar\nabla-q\mathbf{A}')^2}{2m}+q\varphi'\right]\psi'$。
+因此 $\psi'$ 满足变换后的薛定谔方程。$|U|=1$ 使概率密度不变；若原问题有边界条件，其算符定义域也须由 $U$ 同时变换。
+\end{solution}
+\end{question}
+
+\Needspace{155pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量，$t$ 为时间。磁矢势 $\mathbf{A}(\mathbf{r},t)$ 的单位为 $\mathrm{T\,m}$，电标势 $\varphi(\mathbf{r},t)$ 的单位为伏特；$\mathbf{E},\mathbf{B}$ 分别为电场和磁感应强度。
+取粒子质量 $m>0$、实电荷 $q$，电磁势为实光滑函数。
+\begin{enumerate}
+\item 从 $H=(\mathbf{p}-q\mathbf{A})^2/(2m)+q\varphi$ 出发，展开成坐标微分算符。
+再在 $\varphi=0$、$\nabla\cdot\mathbf{A}=0$ 时简化。
+\item 在存在无量纲光滑实函数 $g$ 且 $\nabla g=q\mathbf{A}/\hbar$ 的区域，令
+$\psi=\ee^{\ii g}\psi'$。由乘积法则证明
+$(\mathbf{p}-q\mathbf{A})^2\psi=-\hbar^2\ee^{\ii g}\nabla^2\psi'$。
+说明这个局部恒等式为何不能自动消去多连通区域的闭路相位。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $A^2=\mathbf{A}\cdot\mathbf{A}$，坐标分量 $j=x,y,z$。对任意波函数 $\psi$ 展开算符平方：
+\[
+\begin{aligned}
+H\psi
+={}&-\frac{\hbar^2}{2m}\nabla^2\psi
++\left(\frac{q^2A^2}{2m}+q\varphi\right)\psi\\
+&+\frac{\ii q\hbar}{2m}(\nabla\cdot\mathbf{A})\psi
++\frac{\ii q\hbar}{m}\mathbf{A}\cdot\nabla\psi.
+\end{aligned}
+\]
+进一步取 $\varphi=0$、$\nabla\cdot\mathbf{A}=0$,故
+\[
+\boxed{H=\frac{1}{2m}\left[-\hbar^2\nabla^2+q^2A^2
++2\ii q\hbar\mathbf{A}\cdot\nabla\right].}
+\]
+\item 由题给 $\nabla g=q\mathbf{A}/\hbar$，乘积法则给出
+$(-\ii\hbar\nabla-q\mathbf{A})\psi=-\ii\hbar\ee^{\ii g}\nabla\psi'$。
+对每一分量再作用一次,利用乘积法则:
+\[
+\begin{aligned}
+(p_j-qA_j)(-\ii\hbar\ee^{\ii g}\partial_j\psi')
+={}&-\hbar^2\ee^{\ii g}\partial_j^2\psi'\\
+&-\ii\hbar^2(\partial_jg)\ee^{\ii g}\partial_j\psi'
++\ii q\hbar A_j\ee^{\ii g}\partial_j\psi'.
+\end{aligned}
+\]
+末两项由 $\hbar\partial_jg=qA_j$ 相消,求和得
+$\boxed{(-\ii\hbar\nabla-q\mathbf{A})^2\psi=-\hbar^2\ee^{\ii g}\nabla^2\psi'}$，
+沿闭合曲线 $C$ 积分，局部相位的增量为
+$\Delta g=\frac{q}{\hbar}\oint_C\mathbf{A}\cdot\dd\mathbf{r}$。
+这里 $C$ 位于粒子可达区域，并取固定定向。若 $g$ 本身是全局单值函数，则此增量必为零；若只要求 $\ee^{\ii g}$ 单值，则每条闭路均须满足 $\Delta g\in2\pi\mathbb{Z}$。在包围磁通的多连通区域，局部无磁场并不保证这一条件。若相位不单值，变换会改变波函数绕闭路的边界条件，闭路相位的物理效应仍保留。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{4\baselineskip}\fi
+\ifShowSolutions\else\Needspace{185pt}\fi
+\Needspace{10\baselineskip}
+
+\Needspace{130pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置，$r=|\mathbf{r}|$，$p_i=-\ii\hbar\partial_i$ 为动量分量（$i=x,y,z$）。考虑质量 $m>0$、角频率 $\omega>0$ 的三维各向同性谐振子，其势能为
+$V(r)=\frac{1}{2}m\omega^2r^2$。
+\begin{enumerate}
+\item 证明:通过在笛卡儿坐标系中分离变量可以得到三个一维谐振子,并利用所学知识给出能量允许值。
+\item 确定以基态 $n=0$ 编号的第 $n$ 个能级的简并度 $d(n)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 因 $r^2=x^2+y^2+z^2$,哈密顿量为三个彼此对易的一维振子之和:
+$H=\sum_{i=x,y,z}\left(\frac{p_i^2}{2m}+\frac{1}{2}m\omega^2x_i^2\right)$。
+各一维能量为 $\hbar\omega(n_i+1/2)$，$n_i=0,1,\ldots$。取乘积波函数 $\psi=\phi_{n_x}(x)\phi_{n_y}(y)\phi_{n_z}(z)$，三个能量相加。故以 $n=n_x+n_y+n_z$ 编号,
+$\boxed{E_n=\hbar\omega(n+\tfrac{3}{2}),\qquad n=0,1,2,\ldots}$。
+\item 固定 $n_x=k$ 后,$n_y+n_z=n-k$ 有 $n-k+1$ 个非负整数解。因此
+$\boxed{d(n)=\sum_{k=0}^{n}(n-k+1)=\frac{(n+1)(n+2)}{2}}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{85pt}
+\begin{question}
+采用球坐标 $r\ge0$、极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$。$r$ 为到势心的距离。质量 $m>0$、角频率 $\omega>0$ 的粒子处于三维各向同性谐振子势 $V(r)=m\omega^2r^2/2$。
+用球坐标分离变量及幂级数法求全部允许能级，说明径向节点数 $N$、角量子数 $\ell$
+与从基态 $n=0$ 编号的总激发数之间的关系。
+绘出 $0\le n\le6$ 的能量与 $\ell$ 关系，标明固定 $N$ 的分支和各能级简并度。
+\begin{solution}
+写 $\psi=R(r)Y_\ell^{m_\ell}(\theta,\phi)$，其中 $Y_\ell^{m_\ell}$ 是球面归一化球谐函数，磁量子数 $m_\ell=-\ell,\ldots,\ell$，$\ell=0,1,\ldots$。令约化径向函数 $u=rR$，束缚态满足原点正则性和 $\int_0^\infty|u|^2\dd r<\infty$。再定义
+$x=\sqrt{\frac{m\omega}{\hbar}}\,r$，$\epsilon=\frac{2E}{\hbar\omega}$。
+径向方程成为
+$u''+\left[\epsilon-x^2-\frac{\ell(\ell+1)}{x^2}\right]u=0$，
+其中撇号表示对 $x$ 求导。原点正则解的行为为 $u\sim x^{\ell+1}$,无穷远须取衰减高斯因子,故设
+$u=x^{\ell+1}\ee^{-x^2/2}v(x)$。
+代回并约去共同因子得到
+$v''+2\left(\frac{\ell+1}{x}-x\right)v'+(\epsilon-2\ell-3)v=0$。
+令 $v=\sum_{j=0}^\infty a_jx^j$，$a_j$ 为展开系数，取整体相位使 $a_0$ 为非零实数。$x^{-1}$ 项要求 $a_1=0$,其余各次幂给出
+$\boxed{a_{j+2}=\frac{2j+2\ell+3-\epsilon}{(j+2)(j+2\ell+3)}a_j}$。
+因而全部奇数系数为零。为具体判断无穷远行为，定义
+\[
+A=\frac{2\ell+3-\epsilon}{4},\qquad B=\ell+\frac{3}{2},
+\qquad (A)_k=A(A+1)\cdots(A+k-1),\quad (A)_0=1.
+\]
+递推给 $a_{2k}=a_0(A)_k/[(B)_k k!]$。若 $A$ 不是非正整数，系数从某一项起同号，且由相邻乘积之比或 Stirling 公式有 $a_{2k}\sim Ck^{A-B}/k!$，$C\ne0$ 为常数。取 $k=\lfloor x^2\rfloor$，单项 $a_{2k}x^{2k}$ 已按 $\ee^{x^2}$ 乘幂次增长；同号尾项不能相消，有限个低次项也不能抵消这一增长。故乘回 $\ee^{-x^2/2}$ 后仍不可平方积分。必须使 $A=-N$，在偶数次数 $j=2N$ 截断：
+$\epsilon=4N+2\ell+3$，$N=0,1,2,\ldots$。
+令 $z=x^2$、$\alpha=\ell+1/2$。广义 Laguerre 多项式可定义为
+\[
+L_N^\alpha(z)=\frac{z^{-\alpha}\ee^z}{N!}
+\frac{\dd^N}{\dd z^N}\bigl(\ee^{-z}z^{N+\alpha}\bigr),\qquad \alpha>-1.
+\]
+直接微分可验证其系数满足上述终止递推，因此所得径向函数可写为
+$R_{N\ell}(r)\propto r^\ell\ee^{-m\omega r^2/(2\hbar)}L_N^{\ell+1/2}\left(\frac{m\omega r^2}{\hbar}\right)$。
+要确定节点数，对任意次数小于 $N$ 的多项式 $q(z)$，将 Rodrigues 公式积分 $N$ 次，得到
+\[
+\int_0^\infty z^\alpha\ee^{-z}L_N^\alpha(z)q(z)\dd z
+=\frac{(-1)^N}{N!}\int_0^\infty\ee^{-z}z^{N+\alpha}q^{(N)}(z)\dd z=0.
+\]
+无穷远边界项由指数消失，原点每个边界项至少含 $z^{\alpha+1}$，也为零。若 $L_N^\alpha$ 在正半轴少于 $N$ 个变号零点，令 $q$ 为这些零点对应的一次因子的乘积，则次数小于 $N$，而 $L_N^\alpha q$ 在正半轴恒同号且不恒为零，与上式矛盾。因此恰有 $N$ 个正的简单零点；$z=m\omega r^2/\hbar$ 在 $r>0$ 单调，径向节点数恰为 $N$。以基态为 $n=0$，
+$\boxed{n=2N+\ell,\qquad E_n=\hbar\omega(n+\tfrac{3}{2})}$。
+记 $d(n)$ 为第 $n$ 个能级的线性无关态数。固定 $n$ 时允许 $\ell=n,n-2,\ldots$,各有 $2\ell+1$ 个磁态。设 $k=\lfloor n/2\rfloor$,则
+\[
+\begin{aligned}
+d(n)&=\sum_{N=0}^{k}[2(n-2N)+1]\\
+&=(k+1)(2n+1-2k)
+=\boxed{\frac{(n+1)(n+2)}{2}}.
+\end{aligned}
+\]
+图中横向对齐的短线具有同一能量，虚线连接相同径向节点数 $N$ 的态。
+\pyfig[0.80\linewidth]{homework/量子力学/griffiths/figures/第4次作业-fig03.pdf}{三维各向同性谐振子的低能谱；每条短线具有 $2\ell+1$ 重磁简并。}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{160pt}\fi
+\ifShowSolutions\else\Needspace{160pt}\fi
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量，$t$ 为时间。$T,V$ 分别为动能、势能，定态能量记为 $E_n$；$r=|\mathbf{r}|$。氢原子中电子电荷为 $-e$（$e>0$）、$\epsilon_0$ 为真空介电常量；振子的 $\omega>0$ 为角频率。
+取 $H=T+V$、$T=\mathbf{p}^2/(2m)$，其中 $m>0$，所讨论的定态已归一化，所用期望有限且分部积分的边界项为零。
+\begin{enumerate}
+\item 证明三维位力定理(对于定态):
+$2\langle T\rangle=\langle \mathbf{r}\cdot\nabla V\rangle$。
+\item 将位力定理应用到氢原子情况,并证明 $\langle T\rangle=-E_n$、$\langle V\rangle=2E_n$。
+\item 将位力定理应用到三维谐振子情况，$V=m\omega^2r^2/2$,并证明 $\langle T\rangle=\langle V\rangle=E_n/2$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取膨胀生成元 $G=(\mathbf{r}\cdot\mathbf{p}+\mathbf{p}\cdot\mathbf{r})/2$。坐标指标 $i,j=x,y,z$，$\delta_{ij}$ 为 Kronecker 符号。由 $[p_j,r_i]=-\ii\hbar\delta_{ij}$，逐项展开给 $[p_i,G]=-\ii\hbar p_i$；因而 $[p_i^2,G]=-2\ii\hbar p_i^2$。再用 $[V,p_i]=\ii\hbar\partial_iV$，得到
+$[T,G]=-2\ii\hbar T$，$[V,G]=\ii\hbar\mathbf{r}\cdot\nabla V$。
+定态的 $\langle G\rangle$ 不随时间变化,因此
+$0=\frac{\ii}{\hbar}\langle[H,G]\rangle=2\langle T\rangle-\langle\mathbf{r}\cdot\nabla V\rangle$，
+即所求位力定理。
+\item 氢原子 $V=-e^2/(4\pi\epsilon_0r)$,故 $\mathbf{r}\cdot\nabla V=-V$。联立 $2\langle T\rangle=-\langle V\rangle$，$E_n=\langle T\rangle+\langle V\rangle$ 得 $\boxed{\langle T\rangle=-E_n,\quad\langle V\rangle=2E_n}$。
+\item 三维谐振子满足 $\mathbf{r}\cdot\nabla V=2V$,所以 $\langle T\rangle=\langle V\rangle$。由总能量得
+$\boxed{\langle T\rangle=\langle V\rangle=\frac{E_n}{2}}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{305pt}
+\begin{question}
+记 $\mathbf{r}=(x,y,z)$ 为位置、$t$ 为时间。采用球坐标 $r\ge0$、极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$。归一化波函数为 $\psi(\mathbf{r},t)$，体积元为 $\dd^3r=r^2\sin\theta\dd r\dd\theta\dd\phi$。固定空间区域记为 $\mathcal{V}$，其边界为 $S=\partial\mathcal{V}$；向量面积元 $\dd\mathbf{a}$ 取外法向。
+对 $H=-\hbar^2\nabla^2/(2m)+V$ 且 $m>0$、$V$ 为实函数，定义三维概率流
+$\mathbf{J}=\frac{\ii\hbar}{2m}(\psi\nabla\psi^*-\psi^*\nabla\psi)$。
+\begin{enumerate}
+\item 证明 $\mathbf{J}$ 满足连续性方程
+$\frac{\partial |\psi|^2}{\partial t}=-\nabla\cdot\mathbf{J}$，
+它表明局域概率守恒。由此得出
+$\oint_S \mathbf{J}\cdot\dd\mathbf{a}=-\frac{\dd}{\dd{t}}\int_{\mathcal{V}} |\psi|^2\,\dd^3r$。
+\item 在固定质子近似下，电子电荷为 $-e$（$e>0$），$\epsilon_0$ 为真空介电常量。取玻尔半径 $a=4\pi\epsilon_0\hbar^2/(me^2)$，求氢原子 主量子数 $n=2$、轨道角量子数 $\ell=1$、磁量子数 $m_\ell=1$ 态时的概率流 $\mathbf{J}$。
+\item 如果把 $m\mathbf{J}$ 解释为质量流,轨道角动量的期望值可写为
+\[
+\langle\mathbf{L}\rangle=m\int (\mathbf{r}\times\mathbf{J})\,\dd^3r.
+\]
+利用该式计算位于 $\psi_{211}$ 态的 $\langle L_z\rangle$,并对结果进行讨论。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对实势 $V$,薛定谔方程与其共轭给出
+\[
+\begin{aligned}
+\partial_t|\psi|^2
+&=\psi^*\partial_t\psi+\psi\partial_t\psi^*\\
+&=\frac{\ii\hbar}{2m}
+\bigl(\psi^*\nabla^2\psi-\psi\nabla^2\psi^*\bigr)\\
+&=-\nabla\cdot\left[\frac{\ii\hbar}{2m}
+\bigl(\psi\nabla\psi^*-\psi^*\nabla\psi\bigr)\right].
+\end{aligned}
+\]
+其中势能项抵消,两个梯度乘积也在散度中抵消。对固定区域 $\mathcal{V}$ 积分并用散度定理,取 $S$ 的外法向为正,便得
+$\boxed{\oint_S\mathbf{J}\cdot\dd\mathbf{a}=-\frac{\dd}{\dd t}\int_{\mathcal{V}}|\psi|^2\dd^3r}$。
+\item 该态为
+$\psi_{211}=-\frac{r}{8\sqrt\pi a^{5/2}}\ee^{-r/(2a)}\sin\theta\,\ee^{\ii\phi}$。
+\par\noindent\begin{minipage}{\linewidth}
+以 $\hat{\boldsymbol{\phi}}$ 表示方位角增加方向的单位矢量。径向和极角因子均为实函数，只有方位角相位贡献 $\Im(\psi^*\nabla\psi)$。因球坐标梯度的方位角分量为 $(r\sin\theta)^{-1}\partial_\phi$,
+\[
+\boxed{\mathbf{J}=\frac{\hbar}{mr\sin\theta}|\psi_{211}|^2\hat{\boldsymbol{\phi}}
+=\frac{\hbar r}{64\pi ma^5}\ee^{-r/a}\sin\theta\,\hat{\boldsymbol{\phi}}.}
+\]
+\end{minipage}\par
+
+\item 由 $(\mathbf{r}\times\hat{\boldsymbol{\phi}})_z=r\sin\theta$,
+\[
+\langle L_z\rangle=m\int r\sin\theta J_\phi\,\dd^3r
+=\hbar\int|\psi_{211}|^2\dd^3r
+=\boxed{\hbar}.
+\]
+这与该态的 $L_z$ 本征值一致。定态概率密度虽不随时间变化,仍可具有这种无散度的环流。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{22\baselineskip}\fi
+\ifShowSolutions\Needspace{180pt}\fi
+\begin{question}
+在质子固定的氢模型中，电子质量为 $m>0$、电荷为 $-e$（$e>0$），$\epsilon_0$ 为真空介电常量。$\mathbf{r},\mathbf{p}$ 分别为三维位置与动量，$r=|\mathbf{r}|$、$p=|\mathbf{p}|$，基态能量为 $E_1=-\hbar^2/(2ma^2)$。
+三维不含时动量空间波函数定义为:
+\[
+\phi(\mathbf{p})=\frac{1}{(2\pi\hbar)^{3/2}}\int \ee^{-\ii\mathbf{p}\cdot\mathbf{r}/\hbar}\psi(\mathbf{r})\,\dd^3r.
+\]
+\begin{enumerate}
+\item 氢原子基态为 $\psi_{100}=\ee^{-r/a}/\sqrt{\pi a^3}$，$a=4\pi\epsilon_0\hbar^2/(me^2)$。求其动量空间波函数。
+\item 验证 $\phi(\mathbf{p})$ 是归一化的。
+\item 对氢原子基态,利用 $\phi(\mathbf{p})$ 计算 $\langle p^2\rangle$。
+\item 在此状态中,动能的期望值是什么?用 $E_1$ 的倍数表示,验证它和位力定理得到的结果一致。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 取球坐标极轴沿 $\mathbf{p}$，极角为 $\theta$，令 $k=p/\hbar$、$t=\cos\theta$；于是 $\sin\theta\dd\theta=-\dd t$。方位角积分为 $2\pi$，角积分为
+$2\pi\int_{-1}^{1}\ee^{-\ii krt}\dd t=4\pi\frac{\sin kr}{kr}$。
+又由对 $\alpha$ 求导,
+\[
+\int_0^\infty r\ee^{-\alpha r}\sin kr\,\dd r
+=-\partial_\alpha\frac{k}{\alpha^2+k^2}
+=\frac{2\alpha k}{(\alpha^2+k^2)^2},\qquad\alpha>0.
+\]
+取 $\alpha=1/a$ 后,题定傅里叶约定给出
+\[
+\begin{aligned}
+\phi(\mathbf{p})
+&=\frac{4\pi}{(2\pi\hbar)^{3/2}\sqrt{\pi a^3}}
+\frac{1}{k}\int_0^\infty r\ee^{-r/a}\sin kr\,\dd r\\
+&=\boxed{\frac{2\sqrt2}{\pi}\left(\frac{a}{\hbar}\right)^{3/2}
+\frac{1}{[1+(ap/\hbar)^2]^2}}.
+\end{aligned}
+\]
+$p=0$ 的值由连续极限取得。
+\item 令 $x=ap/\hbar$,则
+$\int|\phi|^2\dd^3p=\frac{32}{\pi}\int_0^\infty\frac{x^2}{(1+x^2)^4}\dd x$。
+令 $x=\tan\theta$，有 $\dd x=\sec^2\theta\dd\theta$，该积分变为 $\int_0^{\pi/2}\sin^2\theta\cos^4\theta\dd\theta=J_4-J_6$，其中非负整数 $n$ 标记积分
+$J_n=\int_0^{\pi/2}\cos^n\theta\dd\theta$。分部积分给 $J_n=(n-1)J_{n-2}/n$，且 $J_0=\pi/2$，所以
+$\int_0^\infty\frac{x^2}{(1+x^2)^4}\dd x=\frac{3\pi}{16}-\frac{5\pi}{32}=\frac{\pi}{32}$。
+故总概率为 $1$。
+\item 同样在动量空间直接计算,
+$\langle p^2\rangle=\frac{32\hbar^2}{\pi a^2}\int_0^\infty\frac{x^4}{(1+x^2)^4}\dd x$。
+在最后一个积分中作 $x=1/u$，有 $\dd x=-\dd u/u^2$，上下限同时反向，故
+$\int_0^\infty\frac{x^4}{(1+x^2)^4}\dd x=\int_0^\infty\frac{u^2}{(1+u^2)^4}\dd u=\frac{\pi}{32}$。
+因此
+$\boxed{\langle p^2\rangle=\frac{\hbar^2}{a^2}}$。
+\item 由 $E_1=-\hbar^2/(2ma^2)$,
+$\boxed{\langle T\rangle=\frac{\langle p^2\rangle}{2m}=\frac{\hbar^2}{2ma^2}=-E_1}$，
+与库仑势的位力定理一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{130pt}
+\begin{question}
+以 $r\ge0$ 为到原点的平面径向距离。质量 $m>0$ 的粒子运动在二维平面，势能为
+$V(r)=-V_0$（$0\le r<a$）、$V(r)=0$（$r>a$），其中 $a,V_0>0$。
+证明无论势阱多浅，至少存在一个束缚态。
+对能量 $-V_0<E<0$，令 $k=\sqrt{2m(E+V_0)}/\hbar$、$\kappa=\sqrt{-2mE}/\hbar$。用零角动量径向解 $J_0(kr)$ 和 $K_0(\kappa r)$ 匹配，
+并对 $g=a\sqrt{2mV_0}/\hbar=0.5,3$ 绘出匹配曲线。
+$J_0$ 与 $K_0$ 分别为第一类零阶 Bessel 函数和第二类零阶修正 Bessel 函数。
+\begin{solution}
+只须证明零角动量束缚态存在。题给能量范围内，原点正则解与无穷远衰减解为
+\[
+R(r)=\begin{cases}AJ_0(kr),&r<a,\\BK_0(\kappa r),&r>a.\end{cases}
+\]
+用 $J_0'=-J_1$、$K_0'=-K_1$ 在 $r=a$ 匹配 $R,R'$ 并消去常数。令 $x=ka$、$y=\kappa a$，得
+\[
+\boxed{F(x)\equiv\frac{xJ_1(x)}{J_0(x)}
+=\frac{yK_1(y)}{K_0(y)}\equiv G(y),\qquad x^2+y^2=g^2.}
+\]
+令 $j_{0,1}\simeq2.4048$ 为 $J_0$ 的第一个正零点。在 $0<x<j_{0,1}$ 内,$F$ 连续且为正,$F(0)=0$,并在 $x\to j_{0,1}^-$ 时趋于 $+\infty$。另一方面，$G(y)>0$。当 $y\to0^+$ 时，$K_0(y)=-\ln(y/2)-\gamma_{\mathrm{E}}+o(1)$、$K_1(y)\sim1/y$，其中 $\gamma_{\mathrm{E}}$ 为欧拉常数，故
+$G(y)\sim[-\ln(y/2)-\gamma_{\mathrm{E}}]^{-1}\to0$（$y\to0^+$）。
+
+现在沿圆弧 $y=\sqrt{g^2-x^2}$ 比较两边。在 $x=0$ 时,$F(0)-G(g)<0$。若 $g<j_{0,1}$,当 $x\to g^-$ 时差趋于 $F(g)>0$;若 $g\geq j_{0,1}$,当 $x\to j_{0,1}^-$ 时差趋于 $+\infty$。由连续性,任意 $g>0$ 都有一个交点满足 $x>0,y>0$,因而有真正的束缚能 $E=-\hbar^2y^2/(2ma^2)<0$。
+
+下图按上述方程实际作出浅阱和深阱的匹配曲线。浅阱 $g=0.5$ 的交点为 $y\simeq4.8497\times10^{-4}$,对应 $E/V_0\simeq-9.4079\times10^{-7}$;极浅的束缚态仍然存在。
+\pyfig[0.92\linewidth]{homework/量子力学/griffiths/figures/第4次作业-fig04.pdf}{二维圆阱的匹配曲线；左图采用对数横轴以显示靠近零能阈值的交点。}
+\end{solution}
+\end{question}
+
+\Needspace{150pt}
+\begin{question}
+在固定质子模型中，电子质量为 $m>0$，玻尔半径为 $a>0$，氢原子的库仑势可写为 $V(r)=-\hbar^2/(mar)$。
+采用球坐标 $r\ge0$、极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$。
+\begin{enumerate}
+\item 构造氢原子处于 主量子数 $n=3$、轨道角量子数 $\ell=2$、磁量子数 $m_\ell=1$ 状态的空间波函数 $\psi$。所得结果仅用 $r,\theta,\phi$ 以及玻尔半径 $a$ 表示;不允许用其他变量(如 $\rho,z$ 等)、函数(如 $Y,v$ 等)或常数(如 $A,c_0$ 等),但 $\pi,e,2$ 等允许使用。
+\item 通过对 $r,\theta,\phi$ 的积分验证波函数是归一化的。
+\item 对于一般实数 $s$，求 $\langle r^s\rangle$ 及其收敛范围，并特别求 $\langle r^{-1}\rangle$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\ell=2$，径向方程为
+$R''+\frac{2}{r}R'+\left(\frac{2mE}{\hbar^2}+\frac{2}{ar}-\frac{6}{r^2}\right)R=0$。
+代入 $R(r)=Cr^2\ee^{-r/(3a)}$，各个 $1/r^2,1/r$ 项相消，余项要求 $E=-\hbar^2/(18ma^2)$，即 $n=3$。角因子 $\sin\theta\cos\theta\ee^{\ii\phi}$ 直接满足角方程的 $\ell=2,m_\ell=1$ 本征值。按下一问的积分确定整体常数并采用通常球谐相位，得到
+\[
+\boxed{\psi_{321}(r,\theta,\phi)
+=-\frac{r^2}{81\sqrt\pi\,a^{7/2}}
+\ee^{-r/(3a)}\sin\theta\cos\theta\,\ee^{\ii\phi}.}
+\]
+\item 按球坐标测度直接积分:
+\[
+\begin{aligned}
+\int|\psi_{321}|^2\dd^3r
+={}&\frac{1}{81^2\pi a^7}
+\left(\int_0^\infty r^6\ee^{-2r/(3a)}\dd r\right)
+\\&\times
+\left(\int_0^\pi\sin^3\theta\cos^2\theta\dd\theta\right)
+\left(\int_0^{2\pi}\dd\phi\right).
+\end{aligned}
+\]
+第二个积分中取 $u=\cos\theta$。三个积分分别为
+$6!\left(\frac{3a}{2}\right)^7$，$\int_{-1}^1(u^2-u^4)\dd u=\frac{4}{15}$，$2\pi$。
+代入后乘积恰为 $1$。
+\item 定义 Gamma 函数 $\Gamma(z)=\int_0^\infty t^{z-1}\ee^{-t}\dd t$（$z>0$）。对于实指数 $s$，令 $t=2r/(3a)$、$\dd r=(3a/2)\dd t$，径向积分的比值给
+\[
+\langle r^s\rangle
+=\frac{\displaystyle\int_0^\infty r^{s+6}\ee^{-2r/(3a)}\dd r}{\displaystyle\int_0^\infty r^6\ee^{-2r/(3a)}\dd r}
+=\boxed{\frac{\Gamma(s+7)}{6!}\left(\frac{3a}{2}\right)^s,\quad s>-7.}
+\]
+原点积分要求 $s+6>-1$,无穷远则由指数衰减保证收敛;$s\leq-7$ 时发散。特别地,
+$\boxed{\left\langle\frac{1}{r}\right\rangle=\frac{5!}{6!}\frac{2}{3a}=\frac{1}{9a}>0}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{140pt}
+\begin{question}
+在固定质子模型中，电子质量为 $m>0$，玻尔半径为 $a>0$，氢原子的库仑势可写为 $V(r)=-\hbar^2/(mar)$。
+采用球坐标 $r\ge0$、极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$。
+\begin{enumerate}
+\item 构造氢原子处于 主量子数 $n=4$、轨道角量子数 $\ell=3$、磁量子数 $m_\ell=3$ 状态的空间波函数 $\psi$,结果用球坐标 $r,\theta,\phi$ 表示。
+\item 求此状态下 $r$ 的期望值。
+\item 测量该原子态的 $L_x$，可能值及其概率分别是多少？
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对 $\ell=3$，径向方程为
+$R''+\frac{2}{r}R'+\left(\frac{2mE}{\hbar^2}+\frac{2}{ar}-\frac{12}{r^2}\right)R=0$。
+代入 $R_{43}=Cr^3\ee^{-r/(4a)}$，$1/r^2,1/r$ 项相消，余项要求 $E=-\hbar^2/(32ma^2)$，对应 $n=4$。直接归一化给
+$1=|C|^2\int_0^\infty r^8\ee^{-r/(2a)}\dd r=|C|^2\,8!(2a)^9$。
+取 $C>0$,得 $R_{43}=\frac{1}{768\sqrt{35}\,a^{3/2}}\left(\frac{r}{a}\right)^3\ee^{-r/(4a)}$。
+\par\noindent\begin{minipage}{\linewidth}
+最高权角函数满足 $L_+Y=0$、$L_zY=3\hbar Y$，依次给出 $Y\propto\sin^3\theta\ee^{3\ii\phi}$；按 $\int|Y|^2\sin\theta\dd\theta\dd\phi=1$ 归一化。取通常球谐相位后，乘以 $Y_3^3=-\sqrt{35/(64\pi)}\sin^3\theta\,\ee^{3\ii\phi}$,得到
+\[
+\boxed{\psi_{433}
+=-\frac{r^3}{6144\sqrt\pi\,a^{9/2}}
+\ee^{-r/(4a)}\sin^3\theta\,\ee^{3\ii\phi}.}
+\]
+\end{minipage}\par
+
+\item 利用上问归一化积分的比值,
+$\boxed{\langle r\rangle=\frac{9!(2a)^{10}}{8!(2a)^9}=18a}$。
+\item 角向态为 $L_z$ 本征值 $3\hbar$ 的最高权态。以 $\ket{3,m}_x$ 表示 $L^2,L_x$ 的归一化共同本征态，本征值为 $12\hbar^2,m\hbar$；这里 $m=-3,\ldots,3$ 仅在角向标签中表示磁量子数。以 $x$ 轴量子化，写
+$\ket{3,3}_z=\sum_{m=-3}^{3}c_m\ket{3,m}_x$，并选基矢相位使 $L_z$ 的相邻矩阵元为正。
+此时由角动量升降矩阵元，$L_z\psi=3\hbar\psi$ 逐分量成为
+$\sqrt{(3+m)(4-m)}c_{m-1}+\sqrt{(3-m)(4+m)}c_{m+1}=6c_m$，
+端点外的系数取零。令 $c_m=C\sqrt{\binom6{3+m}}$，则
+$c_{m+1}/c_m=\sqrt{(3-m)/(4+m)}$，上式左边的两项依次为
+$(3+m)c_m$、$(3-m)c_m$，确实满足方程。
+归一化给 $|C|^2\sum_{k=0}^6\binom6k=64|C|^2=1$，故
+$|\braket{3,m_x}{3,3}_z|^2=\frac{1}{2^6}\binom6{3+m_x}$，$m_x=-3,-2,\ldots,3$。
+因此全部测量结果及概率为
+\[
+\boxed{\begin{array}{c|rrrrrrr}
+L_x/\hbar&-3&-2&-1&0&1&2&3\\\hline
+P&1/64&6/64&15/64&20/64&15/64&6/64&1/64
+\end{array}}
+\]
+径向因子不影响这些概率。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{150pt}
+\begin{question}
+取氢原子玻尔半径 $a>0$，核半径 $b>0$，$r$ 为电子到核中心的距离，以 $P$ 表示电子位于 $r<b$ 的概率。
+基态氢原子中,发现电子出现在原子核内部的概率有多大?
+\begin{enumerate}
+\item 首先计算精确答案,设 $\psi_{100}=\ee^{-r/a}/\sqrt{\pi a^3}$ 在 $r=0$ 附近仍适用；第 (b)、(c) 问取 $b\ll a$。
+\item 将结果以小量 $\epsilon=2b/a$ 展开为幂级数,证明最低阶是三次方项。
+\item 或者,假设 $\psi(r)$ 在原子核体积范围内基本是常数,所以 $P\simeq(4/3)\pi b^3|\psi(0)|^2$,验证是否可以用这种方法得到同样答案。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 令 $u=2r/a$、$\epsilon=2b/a$,则
+\[
+\begin{aligned}
+P&=\frac{4}{a^3}\int_0^b r^2\ee^{-2r/a}\dd r
+=\frac{1}{2}\int_0^\epsilon u^2\ee^{-u}\dd u\\
+&=\boxed{1-\ee^{-\epsilon}\left(1+\epsilon+\frac{\epsilon^2}{2}\right)}.
+\end{aligned}
+\]
+\item 直接展开被积函数 $u^2\ee^{-u}=u^2-u^3+u^4/2-\cdots$,逐项积分:
+$P=\frac{\epsilon^3}{6}-\frac{\epsilon^4}{8}+\frac{\epsilon^5}{20}+O(\epsilon^6)$。
+最低阶确为三次项,即 $\boxed{P\simeq4b^3/(3a^3)}$。
+\item 在 $b\ll a$ 时取常数 $|\psi(0)|^2=1/(\pi a^3)$,得到
+$P\simeq\frac{4\pi b^3}{3}|\psi(0)|^2=\frac{4b^3}{3a^3}$，
+与 (b) 的最低阶相同。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
+\ifShowSolutions\Needspace{24\baselineskip}\fi
+\begin{question}
+采用固定质子的氢原子模型，以 $a>0$ 表示玻尔半径，$r$ 为电子到原点的距离。
+采用球坐标 $r\ge0$、极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$。
+\begin{enumerate}
+\item 取主量子数 $n=1,2,\ldots$、轨道角量子数 $\ell=0,\ldots,n-1$，径向函数记作 $R_{n\ell}$。令 $\rho=2r/(na)$，定义展开系数 $c_j$（$j=0,1,\ldots$）使
+$R_{n\ell}(r)=r^\ell\ee^{-r/(na)}\sum_{j=0}^\infty c_j\rho^j$，
+用径向递推
+$c_{j+1}=\frac{j+\ell+1-n}{(j+1)(j+2\ell+2)}c_j$
+证明
+$R_{n,n-1}=N_n r^{n-1}\ee^{-r/(na)}$，并直接归一化。
+\item 对一般密度 $P(r)\propto r^s\ee^{-\beta r}$，无量纲实数 $s>-1$、逆长度 $\beta>0$，定义域为 $r>0$，求前两个径向矩。
+再将结果用于第 (a) 问的物理径向概率 $P_n(r)=r^2|R_{n,n-1}(r)|^2$。
+\item 定义径向标准差 $\sigma_r=\sqrt{\langle r^2\rangle-\langle r\rangle^2}$。证明 $\sigma_r/\langle r\rangle=1/\sqrt{2n+1}$，说明随 $n$ 增大的是绝对宽度还是相对宽度。
+对 $n=1,2,5,15$ 绘出按 $\xi=r/(n^2a)$ 缩放的径向波函数及归一化概率密度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在题给递推式中取 $\ell=n-1$，则 $c_1=0$，其后所有系数为零，所以
+$R_{n,n-1}=N_nr^{n-1}\ee^{-r/(na)}$。
+归一化要求
+$1=|N_n|^2\int_0^\infty r^{2n}\ee^{-2r/(na)}\dd r=|N_n|^2(2n)!\left(\frac{na}{2}\right)^{2n+1}$，
+取正实常数,
+$\boxed{N_n=\left[\frac{(2/na)^{2n+1}}{(2n)!}\right]^{1/2}}$。
+\item 定义 $\Gamma(z)=\int_0^\infty t^{z-1}\ee^{-t}\dd t$（$z>0$）。令 $t=\beta r$、$\dd r=\dd t/\beta$，归一化给
+$P(r)=\frac{\beta^{s+1}}{\Gamma(s+1)}r^s\ee^{-\beta r}$，$\langle r^k\rangle=\frac{\Gamma(s+k+1)}{\beta^k\Gamma(s+1)}$（$k=1,2$）。
+分部积分的端点项为零，得到 $\Gamma(z+1)=z\Gamma(z)$。连续使用此关系便有
+$\boxed{\langle r\rangle=\frac{s+1}{\beta},\quad \langle r^2\rangle=\frac{(s+1)(s+2)}{\beta^2}}$。
+第 (a) 问的物理径向概率包含测度 $r^2\dd r$ 和波函数模平方，因而为
+$P(r)=|N_n|^2r^{2n}\ee^{-2r/(na)}$。
+因此该氢原子态应代入 $s=2n,\beta=2/(na)$,得到
+$\langle r\rangle=\frac{na}{2}(2n+1)$，$\langle r^2\rangle=\left(\frac{na}{2}\right)^2(2n+1)(2n+2)$。
+\item 两个矩相减给
+$\sigma_r^2=\left(\frac{na}{2}\right)^2(2n+1)$，$\boxed{\frac{\sigma_r}{\langle r\rangle}=\frac{1}{\sqrt{2n+1}}}$。
+随 $n$ 增大，相对弥散减小；绝对标准差 $\sigma_r$ 实际随 $n$ 增大。径向概率峰值由 $2n/r-2/(na)=0$ 得到 $r_{\mathrm{peak}}=n^2a$。在共同的相对坐标 $\xi=r/(n^2a)$ 下,概率越来越集中在 $\xi=1$ 附近。
+\pyfig[0.92\linewidth]{homework/量子力学/griffiths/figures/第4次作业-fig05.pdf}{不同 $n$ 的圆轨道态：左为按 $n^2a$ 缩放的径向波函数，右为归一化的 $\xi$ 概率密度。}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{75pt}
+\begin{question}
+氢光谱的真空波长 $\lambda>0$ 满足
+$\lambda^{-1}=R(n_f^{-2}-n_i^{-2})$，$n_i,n_f$ 为满足 $n_i>n_f\ge1$ 的整数，$R>0$ 为对应的 Rydberg 常数，单位为 $\mathrm{m^{-1}}$。
+已知 $(n_i,n_f)=(9,5)$ 与 $(90,6)$ 给出相同波长。
+另找一组两条不同跃迁的重合谱线，不得重复这两条已给跃迁，并构造这样的无穷族。
+\begin{solution}
+将已给两对量子数同时乘以正整数 $k$，两条跃迁的波数都缩小为原来的 $1/k^2$，重合关系保持。
+取 $k=2$ 得到
+$\boxed{(n_i,n_f)=(18,10),\quad(n_i',n_f')=(180,12)}$。
+直接核对为
+$\frac{1}{10^2}-\frac{1}{18^2}=\frac{14}{2025}$，$\frac{1}{12^2}-\frac{1}{180^2}=\frac{224}{32400}=\frac{14}{2025}$。
+故两条线的共同波长是 $2025/(14R)$。更一般地，
+$(9k,5k)$、$(90k,6k)$，$\lambda_k=\frac{2025k^2}{56R}$，$k=2,3,\ldots$
+给出不重复已知示例的无穷族。
+\end{solution}
+\end{question}
+
+\Needspace{125pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量，$t$ 为时间。轨道角动量 $\mathbf{L}=\mathbf{r}\times\mathbf{p}$，可观测量 $Q$ 在所给归一化态中的标准差为 $\sigma_Q=\sqrt{\langle Q^2\rangle-\langle Q\rangle^2}$。氢原子态 $\psi_{n\ell m}$ 的下标依次为主量子数、轨道角量子数及磁量子数。
+假设所需的二阶矩及算符乘积存在。
+考虑可观测量 $A=x^2$ 和 $B=L_z$。
+\begin{enumerate}
+\item 构造关于 $\sigma_A,\sigma_B$ 的不确定原理。
+\item 对于氢原子态 $\psi_{n\ell m}$,计算 $\sigma_B$。
+\item 求该态的 $\sigma_A$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $[L_z,x]=\ii\hbar y$, 得 $[x^2,L_z]=x[x,L_z]+[x,L_z]x=-2\ii\hbar xy$。
+以 $\Delta Q=Q-\langle Q\rangle$ 记中心化算符。对 $\Delta A\psi,\Delta B\psi$ 用 Cauchy--Schwarz 不等式并只保留内积的虚部，得 $\sigma_A\sigma_B\ge|\langle[A,B]\rangle|/2$。因此
+$\boxed{\sigma_A\sigma_B\geq\hbar|\langle xy\rangle|}$。
+\item $L_z\psi_{n\ell m}=m\hbar\psi_{n\ell m}$,因此
+$\sigma_B^2=\langle L_z^2\rangle-\langle L_z\rangle^2=m^2\hbar^2-m^2\hbar^2=0$。
+\item 氢束缚态的 $\langle x^4\rangle$ 有限，故 $\sigma_A$ 有限。
+又因 $|\psi_{n\ell m}|^2$ 与方位角 $\phi$ 无关，而
+$xy=r^2\sin^2\theta\sin\phi\cos\phi$，方位角积分给 $\langle xy\rangle=0$。
+因此不等式退化为 $0\ge0$，不能进一步确定 $\sigma_A$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{20\baselineskip}\fi
+\ifShowSolutions\else\Needspace{245pt}\fi
+\begin{question}
+在 $S_z$ 的有序正交归一基 $\ket{\uparrow}=(1,0)^{\mathsf T}$、$\ket{\downarrow}=(0,1)^{\mathsf T}$ 中，取 $S_i=\hbar\sigma_i/2$（$i=x,y,z$），其中 $\sigma_i$ 为 Pauli 矩阵。
+电子处于自旋态，$A$ 为待求常数：
+\[
+\chi=A\begin{pmatrix}1+\ii\\2\end{pmatrix}.
+\]
+\begin{enumerate}
+\item 归一化 $\chi$。
+\item 测量 $S_z$ 分量,得到哪些可能值,相应概率是多少?$S_z$ 的期望值是什么?
+\item 测量 $S_x$ 分量,得到哪些可能值,相应概率是多少?$S_x$ 的期望值是什么?
+\item 测量 $S_y$ 分量,得到哪些可能值,相应概率是多少?$S_y$ 的期望值是什么?
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $|1+\ii|^2+|2|^2=6$,所以可取 $\boxed{\chi=\frac{1}{\sqrt6}\binom{1+\ii}{2}}$。
+\item \begin{minipage}[t]{\linewidth}
+以 $P_i(\pm)$ 表示沿 $i=x,y,z$ 方向测得 $\pm\hbar/2$ 的概率。$S_z$ 的可能值是 $\pm\hbar/2$,由两个分量的模平方得 $P_z(+)=\frac{1}{3}$，$P_z(-)=\frac{2}{3}$，$\boxed{\langle S_z\rangle=-\frac{\hbar}{6}}$。
+\end{minipage}
+
+\item 对 $\chi_\pm^{(x)}=(1,\pm1)^{\mathsf T}/\sqrt2$ 投影,仍得到 $\pm\hbar/2$,其概率为 $P_x(+)=\frac{|3+\ii|^2}{12}=\frac{5}{6}$，$P_x(-)=\frac{|-1+\ii|^2}{12}=\frac{1}{6}$。
+故 $\boxed{\langle S_x\rangle=(\hbar/2)(5/6-1/6)=\hbar/3}$。
+\item 对 $\chi_\pm^{(y)}=(1,\pm\ii)^{\mathsf T}/\sqrt2$ 投影,结果 $\pm\hbar/2$ 的概率为 $P_y(+)=\frac{|1-\ii|^2}{12}=\frac{1}{6}$，$P_y(-)=\frac{|1+3\ii|^2}{12}=\frac{5}{6}$。
+故 $\boxed{\langle S_y\rangle=(\hbar/2)(1/6-5/6)=-\hbar/3}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{145pt}
+\begin{question}
+每个粒子的 $\ket{\uparrow},\ket{\downarrow}$ 是 $S_z$ 的归一化本征态，本征值为 $\pm\hbar/2$；两个箭头依次表示粒子 1、2 的张量积。总自旋为 $\mathbf{S}=\mathbf{S}^{(1)}+\mathbf{S}^{(2)}$，$S^2=\mathbf{S}\cdot\mathbf{S}$，总升降算符为 $S_\pm=S_x\pm\ii S_y$。
+假设两个自旋为 $1/2$ 的粒子处在单态 $\ket{0,0}=(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$。设 $S_a^{(1)}$ 为粒子 1 的自旋角动量在单位矢量 $\hat{\mathbf{a}}$ 方向上的分量,$S_b^{(2)}$ 为粒子 2 的自旋角动量在单位矢量 $\hat{\mathbf{b}}$ 方向上的分量。证明 $\bigl\langle S_a^{(1)}S_b^{(2)}\bigr\rangle=-\frac{\hbar^2}{4}\cos\theta$，其中 $\theta$ 为 $\hat{\mathbf{a}}$ 与 $\hat{\mathbf{b}}$ 之间的夹角。
+
+\begin{solution}
+直接作用总升降算符和 $S_z$ 可得 $(\mathbf{S}^{(1)}+\mathbf{S}^{(2)})\ket{0,0}=0$。故单态在两粒子的共同旋转下不变。
+取分量指标 $i,j=x,y,z$，$a_i,b_i$ 为两单位矢量的对应分量，$\delta_{ij}$ 为 Kronecker 符号。记二阶相关张量为 $T_{ij}=\langle S_i^{(1)}S_j^{(2)}\rangle$。绕任一坐标轴旋转 $\pi$ 使相应的非对角分量变号，故它们为零；绕坐标轴旋转 $\pi/2$ 又要求三个对角分量相同。以 $C$ 表示公共对角分量，因而 $\langle S_i^{(1)}S_j^{(2)}\rangle=C\delta_{ij}$。
+对指标求迹,利用单态 $S^2=0$、两个粒子的自旋平方均为 $3\hbar^2/4$:
+\[
+3C=\langle\mathbf{S}^{(1)}\cdot\mathbf{S}^{(2)}\rangle
+=\frac{1}{2}\left\langle S^2-(S^{(1)})^2-(S^{(2)})^2\right\rangle
+=-\frac{3\hbar^2}{4}.
+\]
+于是 $C=-\hbar^2/4$,从而
+\[
+\boxed{\langle S_a^{(1)}S_b^{(2)}\rangle
+=\sum_{ij}a_ib_jC\delta_{ij}
+=-\frac{\hbar^2}{4}\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}
+=-\frac{\hbar^2}{4}\cos\theta.}
+\]
+\end{solution}
+\end{question}
+
+\Needspace{175pt}
+\begin{question}
+两个角动量 $\mathbf{S}^{(1)},\mathbf{S}^{(2)}$ 相加为 $\mathbf{S}$。耦合态 $\ket{s,m}$ 的 $S^2,S_z$ 本征值为 $s(s+1)\hbar^2,m\hbar$；乘积态记为 $\ket{s_1,m_1;s_2,m_2}=\ket{s_1,m_1}\otimes\ket{s_2,m_2}$，各因子均归一化。克莱布什--戈登（Clebsch--Gordan，CG）系数是耦合态在此乘积基中的展开系数。
+\begin{enumerate}
+\item 当 $s_1=1/2$、$s_2=0,\tfrac{1}{2},1,\ldots$ 时,求出 CG 系数。\item 分别对 $(s_2,s,m)=(1/2,1,0),(1/2,0,0),(1,3/2,1/2),(1,1/2,1/2)$ 列出系数并核对归一化。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 各粒子的升降算符定义为 $S_\pm^{(i)}=S_x^{(i)}\pm\ii S_y^{(i)}$。由 $S_-S_+=S^2-S_z^2-\hbar S_z$，升算符的系数平方为 $\hbar^2[s(s+1)-m(m+1)]$；下降系数同理。令 $j=s_2$，取乘积基 $\ket{+}=\ket*{\tfrac{1}{2},\tfrac{1}{2};j,m-\tfrac{1}{2}}$、$\ket{-}=\ket*{\tfrac{1}{2},-\tfrac{1}{2};j,m+\tfrac{1}{2}}$，并写 $\ket{sm}=A\ket{+}+B\ket{-}$。由
+\[
+S^2=(S^{(1)})^2+(S^{(2)})^2+2S_z^{(1)}S_z^{(2)}
++S_+^{(1)}S_-^{(2)}+S_-^{(1)}S_+^{(2)},
+\]
+在 $|m|\le j-1/2$ 的二维子空间中，以 $I$ 表示二阶单位矩阵，有
+\[
+\frac{S^2}{\hbar^2}
+=\left[j(j+1)+\frac{1}{4}\right]I
++\begin{pmatrix}m&c\\c&-m\end{pmatrix},\qquad
+c=\sqrt{(j+\tfrac{1}{2})^2-m^2}.
+\]
+末项矩阵的本征值为 $\pm\sqrt{m^2+c^2}=\pm(j+1/2)$，故总自旋为 $s=j\pm1/2$。对上支且 $c\ne0$，第一行本征方程给 $\frac{B}{A}=\frac{j+1/2-m}{c}=\sqrt{\frac{j+1/2-m}{j+1/2+m}}$，$|A|^2+|B|^2=1$。
+先取上支的两个系数非负，再取与上支正交的下支，并使 $j=1/2$ 单态为 $(\ket{+}-\ket{-})/\sqrt2$，得到
+\[
+\boxed{\begin{aligned}
+\ket{j+\tfrac{1}{2},m}
+&=\sqrt{\frac{j+m+1/2}{2j+1}}\,\ket{+}
++\sqrt{\frac{j-m+1/2}{2j+1}}\,\ket{-},\\[3pt]
+\ket{j-\tfrac{1}{2},m}
+&=\sqrt{\frac{j-m+1/2}{2j+1}}\,\ket{+}
+-\sqrt{\frac{j+m+1/2}{2j+1}}\,\ket{-}.
+\end{aligned}}
+\]
+上支的 $|m|\leq j+1/2$,下支的 $|m|\leq j-1/2$。在上支的两个端点,只有一个合法乘积基,另一个系数为零。$j=0$ 时只有 $s=1/2$ 上支,不存在负自旋的下支。
+\item 仍按 $\ket{+},\ket{-}$ 的次序，四组系数为
+\[
+\begin{array}{c|c|c|cc}
+j&s&m&A&B\\\hline
+1/2&1&0&1/\sqrt2&1/\sqrt2\\
+1/2&0&0&1/\sqrt2&-1/\sqrt2\\
+1&3/2&1/2&\sqrt{2/3}&\sqrt{1/3}\\
+1&1/2&1/2&\sqrt{1/3}&-\sqrt{2/3}
+\end{array}
+\]
+这给出三重态、单态及 $1/2\otimes1$ 的相应系数;每行系数平方之和均为 $1$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{75pt}
+\begin{question}
+记 $\mathbf{S}$ 为自旋角动量，$S^2=S_x^2+S_y^2+S_z^2$，$S_\pm=S_x\pm\ii S_y$。归一化共同本征态 $\ket{s,m}$ 满足 $S^2=s(s+1)\hbar^2$、$S_z=m\hbar$ 的本征方程，$m=-s,-s+1,\ldots,s$。
+对自旋为 $3/2$ 的粒子,求 $S_x$ 的矩阵表示(用 $S_z$ 的本征态为基),并通过求解特征值方程来确定 $S_x$ 的本征值。
+\begin{solution}
+依次取 $m=3/2,1/2,-1/2,-3/2$ 的 $S_z$ 本征态为基。由 $[S_z,S_+]=\hbar S_+$、$S_-S_+=S^2-S_z^2-\hbar S_z$，升算符连接相邻磁量子数，系数的模为 $\hbar\sqrt{s(s+1)-m(m+1)}$。选相邻基矢相位使系数为正，取 $s=3/2$，三个非零系数是 $\hbar\sqrt3,2\hbar,\hbar\sqrt3$,故
+\[
+\boxed{S_x=\frac{\hbar}{2}
+\begin{pmatrix}
+0&\sqrt3&0&0\\
+\sqrt3&0&2&0\\
+0&2&0&\sqrt3\\
+0&0&\sqrt3&0
+\end{pmatrix}\equiv\frac{\hbar}{2}M.}
+\]
+\par\noindent\begin{minipage}{\linewidth}
+令 $\lambda$ 为 $M$ 的本征值。以 $I$ 为四阶单位矩阵，$D_k$ 为 $M-\lambda I$ 左上角 $k\times k$ 子块的行列式。沿末行展开三对角行列式，得到 $D_1=-\lambda$，$D_2=\lambda^2-3$，$D_3=-\lambda D_2-4D_1=-\lambda^3+7\lambda$，
+\end{minipage}\par
+
+$\det(M-\lambda I)=-\lambda D_3-3D_2=\lambda^4-10\lambda^2+9=(\lambda^2-1)(\lambda^2-9)$。
+所以 $\lambda=\pm1,\pm3$,对应 $\boxed{S_x\text{ 的本征值为 }\frac{3\hbar}{2},\frac{\hbar}{2},-\frac{\hbar}{2},-\frac{3\hbar}{2}}$。
+\end{solution}
+\end{question}
+
+\Needspace{85pt}
+\begin{question}
+记 $\mathbf{S}$ 为自旋角动量，$S^2=S_x^2+S_y^2+S_z^2$，$S_\pm=S_x\pm\ii S_y$。归一化共同本征态 $\ket{s,m}$ 满足 $S^2=s(s+1)\hbar^2$、$S_z=m\hbar$ 的本征方程，$m=-s,-s+1,\ldots,s$。
+在按 $m=s,s-1,\ldots,-s$ 排列的基中，求任意自旋 $s=0,\tfrac{1}{2},1,\ldots$ 的自旋矩阵 $S_z,S_x,S_y$。
+\begin{solution}
+按 $m=s,s-1,\ldots,-s$ 排列基矢,各矩阵的阶数均为 $2s+1$。由 $[S_z,S_\pm]=\pm\hbar S_\pm$，升降算符只能连接 $m$ 与 $m\pm1$；再由 $S_\mp S_\pm=S^2-S_z^2\mp\hbar S_z$ 取期望确定系数的模。选择相邻基矢相位使系数非负，得到 $S_\pm\ket{s,m}=\hbar\sqrt{s(s+1)-m(m\pm1)}\,\ket{s,m\pm1}$ 及 $S_x=(S_++S_-)/2$、$S_y=(S_+-S_-)/(2\ii)$,得到全部矩阵元。这里 $(S_i)_{m' m}=\mel{s,m'}{S_i}{s,m}$，$\delta$ 为 Kronecker 符号，$m',m$ 分别标记行与列
+\[
+\boxed{\begin{aligned}
+(S_z)_{m'm}&=\hbar m\delta_{m'm},\\
+(S_x)_{m'm}&=\frac{\hbar}{2}\left[
+\sqrt{(s-m)(s+m+1)}\,\delta_{m',m+1}
++\sqrt{(s+m)(s-m+1)}\,\delta_{m',m-1}\right],\\
+(S_y)_{m'm}&=\frac{\hbar}{2\ii}\left[
+\sqrt{(s-m)(s+m+1)}\,\delta_{m',m+1}
+-\sqrt{(s+m)(s-m+1)}\,\delta_{m',m-1}\right].
+\end{aligned}}
+\]
+因此 $S_z=\hbar\diag(s,s-1,\ldots,-s)$,$S_x$ 为实对称三对角矩阵,$S_y$ 为纯虚厄米三对角矩阵。$m=s$ 的升系数和 $m=-s$ 的降系数自动为零;$s=0$ 时三个矩阵均为一阶零矩阵。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{24\baselineskip}\fi
+\ifShowSolutions\else\Needspace{225pt}\fi
+\begin{question}
+在单位球面上取极角 $\theta\in[0,\pi]$、方位角 $\phi\in[0,2\pi)$，面积元为 $\dd\Omega=\sin\theta\dd\theta\dd\phi$。$Y_\ell^m$ 为球面归一化球谐函数，$L_+$ 为轨道角动量升算符；$x\in[-1,1]$ 是无量纲函数自变量。
+取整数 $\ell\ge0$、$0\le m\le\ell$。
+设
+\[
+Y_\ell^m=K_\ell^m\ee^{\ii m\phi}P_\ell^m(\cos\theta),\qquad
+P_\ell^m(x)=(-1)^m(1-x^2)^{m/2}\frac{\dd^mP_\ell}{\dd x^m}\quad(m\ge0),
+\]
+其中 Legendre 多项式由 Rodrigues 公式 $P_\ell(x)=(2^\ell\ell!)^{-1}\dd^\ell(x^2-1)^\ell/\dd x^\ell$ 定义，$K_\ell^m$ 为待求归一化常数。
+利用
+\[
+ L_+=\hbar\ee^{\ii\phi}(\partial_\theta+\ii\cot\theta\partial_\phi),
+ \qquad
+ L_+Y_\ell^m=\hbar\sqrt{(\ell-m)(\ell+m+1)}Y_\ell^{m+1},
+\]
+求 $K_\ell^m$ 关于 $m$ 的递推。
+再由最高权态的球面归一化确定整体常数，取 $K_\ell^0>0$。
+\begin{solution}
+直接微分题给 $P_\ell^m$ 的定义，得升阶恒等式 $P_\ell^{m+1}=-\sqrt{1-x^2}\frac{\dd P_\ell^m}{\dd x}-\frac{mx}{\sqrt{1-x^2}}P_\ell^m$。
+令 $x=\cos\theta$,则升算符作用为
+\[
+\begin{aligned}
+L_+Y_\ell^m
+&=\hbar K_\ell^m\ee^{\ii(m+1)\phi}
+\left[-\sin\theta\frac{\dd P_\ell^m}{\dd x}
+-m\cot\theta P_\ell^m\right]\\
+&=\hbar K_\ell^m\ee^{\ii(m+1)\phi}P_\ell^{m+1}.
+\end{aligned}
+\]
+与归一化的升降公式比较,得到 $\boxed{K_\ell^{m+1}=\frac{K_\ell^m}{\sqrt{(\ell-m)(\ell+m+1)}}}$。
+反复递推,令 $C(\ell)=K_\ell^0$,有 $K_\ell^m=C(\ell)\sqrt{\frac{(\ell-m)!}{(\ell+m)!}}$。
+对最高权态直接归一化。由 Rodrigues 公式, $P_\ell^\ell(\cos\theta)=(-1)^\ell\frac{(2\ell)!}{2^\ell\ell!}\sin^\ell\theta$，故 $Y_\ell^\ell$ 的归一化条件为
+\[
+1=2\pi|C(\ell)|^2\frac{(2\ell)!}{2^{2\ell}(\ell!)^2}
+\int_0^\pi\sin^{2\ell+1}\theta\dd\theta.
+\]
+令 $I_p=\int_0^\pi\sin^p\theta\dd\theta$，分部积分给 $I_p=(p-1)I_{p-2}/p$（$p>1$），且 $I_1=2$。递推得最后积分为 $I_{2\ell+1}=2^{2\ell+1}(\ell!)^2/(2\ell+1)!$，所以取 $C(\ell)>0$ 后, $\boxed{K_\ell^m=\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-m)!}{(\ell+m)!}}}$。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{26\baselineskip}\fi
+\ifShowSolutions\else\Needspace{280pt}\fi
+\begin{question}
+采用固定质子的氢原子模型，以 $a>0$ 表示玻尔半径，$r$ 为电子到原点的距离。
+球坐标的极角为 $\theta\in[0,\pi]$、方位角为 $\phi\in[0,2\pi)$，$\mathbf{L}$ 为轨道角动量，$\mathbf{S}$ 为电子自旋。令 $\chi_\pm$ 为 $S_z$ 的正交归一本征态，本征值分别为 $\pm\hbar/2$，$R_{21}=(r/a)\ee^{-r/(2a)}/(2\sqrt6\,a^{3/2})$，
+$Y_1^1=-\sqrt{3/(8\pi)}\sin\theta\ee^{\ii\phi}$、$Y_1^0=\sqrt{3/(4\pi)}\cos\theta$。
+电子占据自旋和位置的组合状态
+\[
+\Psi=R_{21}(r)\left(\sqrt{\frac{2}{3}}Y_1^1\chi_+ +\sqrt{\frac{1}{3}}Y_1^0\chi_-\right).
+\]
+\begin{enumerate}
+\item 对轨道角动量的平方 $L^2$ 进行测量,可能得到哪些值,相应概率是多少?
+\item 对轨道角动量的 $z$ 分量 $L_z$,结果又如何?
+\item 对自旋角动量的平方 $S^2$,结果又如何?
+\item 对自旋角动量的 $z$ 分量 $S_z$,结果又如何?
+\item 设总角动量为 $\mathbf{J}=\mathbf{L}+\mathbf{S}$。对总角动量的平方 $J^2$ 进行测量,可能得到哪些值,相应概率是多少?
+\item $J_z$ 的结果是什么?
+\item 对电子的位置进行测量,在 $r,\theta,\phi$ 处找到它的概率密度为多少?
+\item 若同时测量自旋 $z$ 分量和距原点的距离,在半径 $r$ 处且自旋向上的概率密度为多少?
+\end{enumerate}
+\begin{solution}
+题给两项的轨道磁量子数不同、自旋正交，概率权重分别为 $2/3$ 和 $1/3$。
+\begin{enumerate}
+\item 两项均有 $\ell=1$,故 $\boxed{L^2=2\hbar^2}$,概率为 $1$。
+\item $\boxed{L_z=\hbar,0}$ 的概率分别为 $\boxed{2/3,1/3}$。
+\item 两项均有 $s=1/2$,故 $\boxed{S^2=3\hbar^2/4}$,概率为 $1$。
+\item $\boxed{S_z=+\hbar/2,-\hbar/2}$ 的概率分别为 $\boxed{2/3,1/3}$。
+\item 第一项 $Y_1^1\chi_+$ 是 $j=3/2,m_j=3/2$ 态；第二项 $Y_1^0\chi_-$ 的 $m_j=-1/2$，须在另一个磁量子数子空间中分解。
+在有序基 $(Y_1^0\chi_-,Y_1^{-1}\chi_+)$ 中，由
+$J^2=L^2+S^2+2L_zS_z+L_+S_-+L_-S_+$（$L_\pm=L_x\pm\ii L_y$、$S_\pm=S_x\pm\ii S_y$） 得
+\[
+\frac{J^2}{\hbar^2}=\begin{pmatrix}11/4&\sqrt2\\\sqrt2&7/4\end{pmatrix}.
+\]
+其本征值为 $15/4,3/4$，相应单位本征矢可取
+$(\sqrt{2/3},1/\sqrt3)^{\mathsf T}$ 与 $(1/\sqrt3,-\sqrt{2/3})^{\mathsf T}$。
+以 $\ket{j,m_j}$ 表示归一化耦合基，角向与自旋部分展开为 $\sqrt{\frac{2}{3}}\ket{\tfrac{3}{2},\tfrac{3}{2}}+\frac{\sqrt2}{3}\ket{\tfrac{3}{2},-\tfrac{1}{2}}+\frac{1}{3}\ket{\tfrac{1}{2},-\tfrac{1}{2}}$。
+不同 $m_j$ 的态正交,所以 $j=3/2$ 的概率要相加而非振幅相加。结果为
+\[
+\boxed{\begin{array}{c|cc}
+J^2&15\hbar^2/4&3\hbar^2/4\\\hline
+P&8/9&1/9
+\end{array}}
+\]
+\item 按两项各自的 $m_\ell+m_s$,
+\[
+\boxed{\begin{array}{c|cc}
+J_z&3\hbar/2&-\hbar/2\\\hline
+P&2/3&1/3
+\end{array}}
+\]
+\item 位置测量不分辨自旋,应对自旋求和。每单位体积的概率密度为
+\[
+\begin{aligned}
+\rho(\mathbf{r})
+&=|R_{21}|^2\left(\frac{2}{3}|Y_1^1|^2+\frac{1}{3}|Y_1^0|^2\right)\\
+&=\frac{|R_{21}|^2}{4\pi}(\sin^2\theta+\cos^2\theta)
+=\boxed{\frac{r^2}{96\pi a^5}\ee^{-r/a}}.
+\end{aligned}
+\]
+因此在 $\dd r\,\dd\theta\,\dd\phi$ 内的概率为 $\rho(\mathbf{r})r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$。
+\item 对角变量积分后,半径落在 $[r,r+\dd r]$ 且自旋向上的联合概率为 $\boxed{P_\uparrow(r)\dd r=\frac{2}{3}r^2|R_{21}(r)|^2\dd r=\frac{r^4}{36a^5}\ee^{-r/a}\dd r}$。
+其积分为 $2/3$,与 (d) 一致。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{13\baselineskip}\fi
+\ifShowSolutions\else\Needspace{130pt}\fi
+\begin{question}
+每个粒子的 $\ket{\uparrow},\ket{\downarrow}$ 是自旋 $z$ 分量的正交归一本征态，本征值为 $\pm\hbar/2$；三箭头按粒子 1、2、3 的次序表示张量积。总自旋为 $\mathbf{S}=\sum_{i=1}^3\mathbf{S}^{(i)}$，耦合态 $\ket{s,m}$ 的 $S^2,S_z$ 本征值为 $s(s+1)\hbar^2,m\hbar$。
+将三个自旋 $1/2$ 合成为一个 $s=3/2$ 四重态和两个独立的 $s=1/2$ 双重态。由最高权态 $\ket{3/2,3/2}=\ket{\uparrow\uparrow\uparrow}$ 连续下降构造四重态；两个双重态分别从前两粒子的单态 $(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt2$ 和三重态出发，再耦合第三个粒子。
+
+\begin{solution}
+令 $S_-=S_-^{(1)}+S_-^{(2)}+S_-^{(3)}$。从全向上态出发,第一次作用给三个单独翻转项之和,系数为 $\sqrt3\hbar$;继续下降便得到归一化四重态
+\[
+\begin{aligned}
+\ket{\tfrac{3}{2},\tfrac{3}{2}}&=\ket{\uparrow\uparrow\uparrow},\\
+\ket{\tfrac{3}{2},\tfrac{1}{2}}&=\frac{\ket{\uparrow\uparrow\downarrow}
++\ket{\uparrow\downarrow\uparrow}+\ket{\downarrow\uparrow\uparrow}}{\sqrt3},\\
+\ket{\tfrac{3}{2},-\tfrac{1}{2}}&=\frac{\ket{\downarrow\downarrow\uparrow}
++\ket{\downarrow\uparrow\downarrow}+\ket{\uparrow\downarrow\downarrow}}{\sqrt3},\\
+\ket{\tfrac{3}{2},-\tfrac{3}{2}}&=\ket{\downarrow\downarrow\downarrow}.
+\end{aligned}
+\]
+先令粒子 1、2 构成单态,再乘粒子 3 的两个自旋态,得到第一组双重态
+\[
+\begin{aligned}
+\ket{\tfrac{1}{2},\tfrac{1}{2}}_A
+&=\frac{\ket{\uparrow\downarrow\uparrow}-\ket{\downarrow\uparrow\uparrow}}{\sqrt2},\\
+\ket{\tfrac{1}{2},-\tfrac{1}{2}}_A
+&=\frac{\ket{\uparrow\downarrow\downarrow}-\ket{\downarrow\uparrow\downarrow}}{\sqrt2}.
+\end{aligned}
+\]
+在粒子 1、2 的三重态子空间中,选取与四重态正交的组合,得到第二组双重态
+\[
+\begin{aligned}
+\ket{\tfrac{1}{2},\tfrac{1}{2}}_B
+&=\frac{2\ket{\uparrow\uparrow\downarrow}
+-\ket{\uparrow\downarrow\uparrow}-\ket{\downarrow\uparrow\uparrow}}{\sqrt6},\\
+\ket{\tfrac{1}{2},-\tfrac{1}{2}}_B
+&=\frac{\ket{\uparrow\downarrow\downarrow}
++\ket{\downarrow\uparrow\downarrow}-2\ket{\downarrow\downarrow\uparrow}}{\sqrt6}.
+\end{aligned}
+\]
+例如 $B$ 组上态的范数平方为 $(4+1+1)/6=1$，它与同磁量子数四重态的内积为 $(2-1-1)/\sqrt{18}=0$。两组的相对相位均满足 $S_-\ket{\tfrac{1}{2},\tfrac{1}{2}}_{A,B}
+=\hbar\ket{\tfrac{1}{2},-\tfrac{1}{2}}_{A,B}$,而各组上态被 $S_+$ 消去,故总自旋确为 $1/2$。$A$ 组对前两个粒子反对称,$B$ 组对称,彼此正交;连同四重态共有 $4+2+2=8$ 个正交归一态。
+\end{solution}
+\end{question}
+
+\Needspace{160pt}
+\begin{question}
+在 $S_z$ 的有序正交归一基 $\ket{\uparrow}=(1,0)^{\mathsf T}$、$\ket{\downarrow}=(0,1)^{\mathsf T}$ 中，取 $S_i=\hbar\sigma_i/2$（$i=x,y,z$），其中 $\sigma_i$ 为 Pauli 矩阵。
+记 $I$ 为二阶单位矩阵。对可观测量 $Q$，标准差定义为 $\sigma_Q=\sqrt{\langle Q^2\rangle-\langle Q\rangle^2}$；$a,b\in\mathbb{C}$。
+对自旋 $1/2$ 的归一化纯态 $\chi=(a,b)^{\mathsf T}$，$|a|^2+|b|^2=1$，求满足最小不确定性的条件,即在 $\sigma_{S_x}\sigma_{S_y}\ge(\hbar/2)|\langle S_z\rangle|$ 中取等号的条件。
+
+\begin{solution}
+定义归一化纯态的 Bloch 分量 $r_x=2\Re(a^*b)$，$r_y=2\Im(a^*b)$，$r_z=|a|^2-|b|^2$，则 $r_x^2+r_y^2+r_z^2=1$,且 $\langle S_i\rangle=\frac{\hbar}{2}r_i$，$\sigma_{S_i}^2=\frac{\hbar^2}{4}(1-r_i^2)$。
+比较不确定关系两边的平方:
+\[
+\begin{aligned}
+\sigma_{S_x}^2\sigma_{S_y}^2
+-\frac{\hbar^2}{4}\langle S_z\rangle^2
+&=\frac{\hbar^4}{16}\bigl[(1-r_x^2)(1-r_y^2)-r_z^2\bigr]\\
+&=\frac{\hbar^4}{16}r_x^2r_y^2.
+\end{aligned}
+\]
+由于原不等式两边均非负,取等号当且仅当 $\boxed{r_xr_y=0\quad\Longleftrightarrow\quad\Re(a^*b)\Im(a^*b)=0}$。
+选整体相位使 $a>0$ 时，条件是 $b$ 为实数或纯虚数；$a=0$ 时条件自动成立。几何上是 Bloch 球的 $xz$ 或 $yz$ 大圆,不仅限于 $S_z$ 的两个本征态。$S_x$、$S_y$ 本征态也满足等号,此时不等式两边都为零。
+\end{solution}
+\end{question}
+
+\Needspace{305pt}
+\begin{question}
+$\mathbf{S}_i$ 为第 $i$ 个粒子的自旋角动量，作用于其二维自旋空间；不同粒子的算符对易。总自旋为 $\mathbf{S}=\sum_i\mathbf{S}_i$，$S^2=\mathbf{S}\cdot\mathbf{S}$，$S_z$ 本征值记为 $M\hbar$，总自旋量子数 $s$ 给出 $S^2=s(s+1)\hbar^2$ 的本征值。
+设自旋为 $1/2$ 的三个粒子排列在三角形顶点上,其相互作用由哈密顿量
+\[
+H=J(\mathbf{S}_1\cdot\mathbf{S}_2+\mathbf{S}_2\cdot\mathbf{S}_3+\mathbf{S}_3\cdot\mathbf{S}_1)
+\]
+描述,其中 $J>0$，$J\hbar^2$ 具有能量量纲。一对自旋的反铁磁耦合在单态中能量最低，但三条边不可能同时各自处于单态，这构成三角形上的磁阻挫。
+\begin{enumerate}
+\item 证明哈密顿量可以用总自旋平方 $S^2$ 表示,并求本征值。
+\item 求基态能量和简并度。
+\item 考虑自旋为 $1/2$ 的四个粒子排列在正方形顶点上,最近邻相互作用哈密顿量为
+\[
+H=J(\mathbf{S}_1\cdot\mathbf{S}_2+\mathbf{S}_2\cdot\mathbf{S}_3+\mathbf{S}_3\cdot\mathbf{S}_4+\mathbf{S}_4\cdot\mathbf{S}_1).
+\]
+这种情况下基态是唯一的。证明哈密顿量可以写为
+\[
+H=\frac{J}{2}\left[S^2-(\mathbf{S}_1+\mathbf{S}_3)^2-(\mathbf{S}_2+\mathbf{S}_4)^2\right],
+\]
+并求基态能量。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 展开 $S^2=(\mathbf{S}_1+\mathbf{S}_2+\mathbf{S}_3)^2$,并用每个 $S_i^2=3\hbar^2/4$,得 $\boxed{H=\frac{J}{2}\left(S^2-\frac{9}{4}\hbar^2\right)}$。
+因此
+\[
+E_s=\frac{J\hbar^2}{2}\left[s(s+1)-\frac{9}{4}\right]
+=\begin{cases}
+-3J\hbar^2/4,&s=1/2,\\
++3J\hbar^2/4,&s=3/2.
+\end{cases}
+\]
+\item 由 $\tfrac{1}{2}\otimes\tfrac{1}{2}=0\oplus1$，三个自旋的合成为
+$\tfrac{1}{2}\oplus\tfrac{1}{2}\oplus\tfrac{3}{2}$。
+$J>0$ 时基态具有 $s=1/2$，两份双重态共有四个态，故 $\boxed{E_0=-\frac{3}{4}J\hbar^2,\qquad g_0=4}$。
+\item 记 $\mathbf{A}=\mathbf{S}_1+\mathbf{S}_3$、$\mathbf{B}=\mathbf{S}_2+\mathbf{S}_4$。四条边的耦合恰为 $J\mathbf{A}\cdot\mathbf{B}$,而 $\mathbf{S}=\mathbf{A}+\mathbf{B}$,故 $\boxed{H=\frac{J}{2}(S^2-A^2-B^2)}$。
+两个对角对的自旋 $a,b$ 均可为 $0$ 或 $1$,因此 $A^2,B^2\leq2\hbar^2$,同时 $S^2\geq0$,从而 $H\geq-2J\hbar^2$。取 $a=b=1$,再将这两个自旋 1 耦合为总单态 $s=0$,可以达到此下界:
+$\boxed{E_0=-2J\hbar^2}$。
+每个对角对的三重态各出现一次。以 $\ket{m_A,m_B}_{AB}$ 标记两个对角对的磁量子数，$M=0$ 子空间由 $\ket{1,-1}_{AB},\ket{0,0}_{AB},\ket{-1,1}_{AB}$ 张成。由 $S_+=A_++B_+$，被其消去的组合 $u\ket{1,-1}+v\ket{0,0}+w\ket{-1,1}$ 必须满足 $u+v=v+w=0$，即 $u=-v=w$。因此归一化单态为
+$\frac{\ket{1,-1}_{AB}-\ket{0,0}_{AB}+\ket{-1,1}_{AB}}{\sqrt3}$，
+除整体相位外唯一，所以基态唯一。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{210pt}
+\begin{question}
+将质子固定的氢原子置于半径 $b\gg a$ 的球形硬墙中心。
+电子质量为 $m>0$、电荷为 $-e$，$e>0$；玻尔半径 $a=4\pi\epsilon_0\hbar^2/(me^2)$。
+令 $r$ 为径向坐标、$\ell=0,1,\ldots$ 为轨道角量子数、$u=rR$ 为约化径向函数。求解
+\[
+\left[-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd r^2}
+-\frac{e^2}{4\pi\epsilon_0r}+\frac{\hbar^2\ell(\ell+1)}{2mr^2}\right]u=Eu,
+\qquad u(0)=u(b)=0.
+\]
+\begin{enumerate}
+\item 写出可用于差分求解的递推公式。
+\item 取网格 $r_j=jd$、$j=0,\ldots,N$、$b=Nd$，先用 $d=a/50$、$N=1000$。对 $\ell=0,1,2$ 求出三个最低能量本征值,并画出对应本征函数;与 $E_n=-\hbar^2/(2ma^2n^2)$ 比较，并保持相同步长把硬墙移到 $b=80a$，辨别离散误差与墙的影响；再固定 $b=80a$，将 $d/a$ 依次减至 $0.01,0.005$，比较 $\ell=0$ 基态和 $\ell=2$ 的第三态。表中能量比保留七位小数，收敛比较保留九位。
+\end{enumerate}
+
+\ifShowSolutions\Needspace{15\baselineskip}\fi
+\begin{solution}
+\begin{enumerate}
+\item 取 $r_j=jd$、$j=0,\ldots,N$、$b=Nd$,边界为 $u_0=u_N=0$。以中心差分代替二阶导数,对内部点 $j=1,\ldots,N-1$ 得
+\[
+\boxed{u_{j+1}=
+\left[2+\frac{\ell(\ell+1)d^2}{r_j^2}
+-\frac{2md^2}{\hbar^2}\left(E+\frac{e^2}{4\pi\epsilon_0r_j}\right)\right]u_j-u_{j-1}.}
+\]
+边界点不计算奇异势。同一差分式给出实对称三对角矩阵。定义 $x_j=r_j/a$、$h=d/a$、$E_0=\hbar^2/(2ma^2)>0$,则
+\[
+\boxed{\frac{H_{jj}}{E_0}=\frac{2}{h^2}+\frac{\ell(\ell+1)}{x_j^2}-\frac{2}{x_j},\qquad \frac{H_{j,j\pm1}}{E_0}=-\frac{1}{h^2}.}
+\]
+\item 采用题目给出的具体数值 $d=a/50,N=1000$,即 $h=0.02,b=20a$。实际对角化上述 $999\times999$ 矩阵,得到每个 $\ell$ 的最低三个本征值。为辨别墙的影响,另保持相同步长而取 $b=80a$。结果以正的 $E_0$ 为单位:
+\[
+\begin{array}{cc|rrr}
+\ell&n&E(b=20a)/E_0&E(b=80a)/E_0&-1/n^2\\\hline
+0&1&-0.9999000&-0.9999000&-1.0000000\\
+0&2&-0.2499680&-0.2499938&-0.2500000\\
+0&3&-0.0998343&-0.1111099&-0.1111111\\
+1&2&-0.2499913&-0.2500021&-0.2500000\\
+1&3&-0.1032242&-0.1111121&-0.1111111\\
+1&4&+0.0161702&-0.0625005&-0.0625000\\
+2&3&-0.1079352&-0.1111112&-0.1111111\\
+2&4&-0.0110706&-0.0625001&-0.0625000\\
+2&5&+0.1364862&-0.0399949&-0.0400000
+\end{array}
+\]
+这里 $n=\ell+1,\ell+2,\ell+3$ 标记移去墙后对应的氢能级。表明 $20a$ 对基态足够远,但对空间尺度约为 $n^2a$ 的激发态并不够远;部分盒中能量甚至被推至零以上。移墙后显著接近相应玻尔值，但这还不足以把剩余偏差全部归于网格误差。固定 $b=80a$ 再细化网格，实际得到
+\[
+\begin{array}{c|rr}
+h=d/a&E_{\ell=0,\,1}/E_0&E_{\ell=2,\,3}/E_0\\\hline
+0.020&-0.999900020&-0.039994887\\
+0.010&-0.999975001&-0.039994843\\
+0.005&-0.999993750&-0.039994831
+\end{array}
+\]
+第二个下标表示在固定 $\ell$ 扇区中按能量递增编号。基态相对 $-1$ 的误差每次约缩小为四分之一，符合中心差分的 $O(h^2)$ 误差；$\ell=2$ 的第三态却收敛到约 $-0.03999483$，与无墙值 $-0.04$ 仍差 $5.17\times10^{-6}$，这是剩余墙效应。
+
+下图给出 $b=20a$ 时的九个径向本征函数,以 $d\sum_j|u_j|^2=1$ 归一化,端点均为零。图及上表由随附的 \texttt{chapter4\_numerics.py} 生成。
+\pyfig[0.96\linewidth]{homework/量子力学/griffiths/figures/第4次作业-fig06.pdf}{球形硬墙内氢原子的径向本征函数;每个 $\ell$ 取最低三个本征态。}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{175pt}
+\begin{question}
+在固定质子模型中，电子质量为 $m>0$、玻尔半径为 $a>0$，库仑势为 $V(r)=-\hbar^2/(mar)$，$r$ 为径向坐标。
+以 $R(r)$ 为径向波函数、$u=rR$，$\ell$ 为轨道角量子数。令 $E=-E_0/n^2$，$E_0=\hbar^2/(2ma^2)$、$\rho=r/(na)$，把 $n>0$ 作为待求参数。
+用射击法求解
+\[
+u''(\rho)=\left[1-\frac{2n}{\rho}+\frac{\ell(\ell+1)}{\rho^2}\right]u(\rho),
+\]
+在原点取正则解、无穷远取衰减解。撇号表示对无量纲变量 $\rho$ 求导。对 $\ell=0,1,2$ 各求最低三个本征参数 $n$ 及相应能量。
+从 $\rho=10^{-6}$ 处的 Frobenius 展开启动积分，以 $\rho_{\max}=30$ 近似无穷远，说明初值和求根办法，本征参数保留八位小数。
+\begin{solution}
+为构造正则初值，令 $C$ 为振幅常数、$c$ 为待定系数，写 $u=C\rho^{\ell+1}(1+c\rho+\cdots)$,代入最低两阶得到 $c=-n/(\ell+1)$。因此在 $\epsilon=10^{-6}$ 处采用
+$u(\epsilon)=\epsilon\left(1-\frac{n\epsilon}{\ell+1}\right)$，$u'(\epsilon)=\ell+1-\frac{n(\ell+2)\epsilon}{\ell+1}$，
+其中选择 $C=\epsilon^{-\ell}$ 仅为避免初值过小,不影响本征值。
+
+积分到 $\rho_{\max}=30$,以尾端值 $F_\ell(n)=u(30)$ 为靶函数。非本征参数通常激发增长的 $\ee^\rho$ 分量,跨过本征值时尾部变号;在各变号区间用二分夹逼与插值求根。实际数值积分的相对容差取 $2\times10^{-11}$,所得结果为
+\[
+\begin{array}{c|ccc|ccc}
+\ell&n_1&n_2&n_3&E_1/E_0&E_2/E_0&E_3/E_0\\\hline
+0&1.00000000&2.00000000&3.00000000&-1&-1/4&-1/9\\
+1&2.00000000&3.00000000&4.00000000&-1/4&-1/9&-1/16\\
+2&3.00000000&4.00000000&5.00000000&-1/9&-1/16&-1/25
+\end{array}
+\]
+能量由数值参数代入 $E=-E_0/n^2$；表中分数是其匹配到的玻尔值。九个数值根与相应整数的差均小于 $6\times10^{-13}$。可复现积分及求根程序为随附的 \texttt{chapter4\_shooting.py}。只在有限尾端强制 $u=0$ 是数值近似,这里尾端已处于足够深的指数衰减区。
+\end{solution}
+\end{question}
+
+\Needspace{180pt}
+\begin{question}
+以 $t$ 表示时间，$t_1>0$ 为第二次测量的时刻。沿单位方向 $\hat{\mathbf{n}}$ 的自旋态记为 $\ket{n\pm}$，它是 $S_n=\hat{\mathbf{n}}\cdot\mathbf{S}$ 本征值 $\pm\hbar/2$ 的归一化本征态；上标 $+$、$-$ 也用于对应测量事件。
+考虑间隔内不发生自旋演化的连续理想投影测量。
+\begin{enumerate}
+\item 在 $t=0$ 时,有一个较大的自旋为 $1/2$ 系综,所有粒子都相对于 $z$ 轴自旋向上。它们不受任何力或力矩作用。在 $t=0$ 与 $t_1$ 之间,对部分粒子沿 $z$ 方向测量自旋,其他粒子沿 $x$ 方向测量自旋(结果不告知)。在 $t_1$ 时,再次沿 $x$ 方向测量自旋,并保存沿 $x$ 自旋向上的子系综。问:在剩下的这些粒子中,第一次测量沿各自所测方向得到“向上”的粒子所占比例为多少?
+\item 推广:设 $\hat{\mathbf{a}},\hat{\mathbf{b}},\hat{\mathbf{c}}$ 均为单位矢量，初态沿 $\hat{\mathbf{a}}$ 方向自旋向上;第一次测量沿 $\hat{\mathbf{b}}$ 方向,结果不告知;第二次测量沿 $\hat{\mathbf{c}}$ 方向,并保存自旋向上的粒子。在这个子系综中,第一次测量为沿 $\hat{\mathbf{b}}$ 自旋向上的粒子比例是多少?
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 首次测 $z$ 的粒子必得 $z+$,其中有一半通过后来的 $x+$ 筛选。首次测 $x$ 的粒子中,只有先前得到 $x+$ 的一半能通过第二次同方向筛选。因此不论两类首次测量所占比例如何,最后保留的每个粒子第一次都得到沿所测方向的“向上”结果,所求比例为 $\boxed{1}$。
+\item 令 $\theta_{ab}$、$\theta_{bc}$ 为相应夹角。两方向自旋态的重叠给出
+\[
+\begin{aligned}
+P(b+,c+|a+)&=\cos^2\frac{\theta_{ab}}{2}\cos^2\frac{\theta_{bc}}{2},\\
+P(b-,c+|a+)&=\sin^2\frac{\theta_{ab}}{2}\sin^2\frac{\theta_{bc}}{2}.
+\end{aligned}
+\]
+第一次已实际测量,即使未告知结果,这两条互斥路径也须加概率。由条件概率,
+\[
+\boxed{P(b+|c+,a+)
+=\frac{(1+\hat{\mathbf{a}}\cdot\hat{\mathbf{b}})
+(1+\hat{\mathbf{b}}\cdot\hat{\mathbf{c}})}{2[1+(\hat{\mathbf{a}}\cdot\hat{\mathbf{b}})
+(\hat{\mathbf{b}}\cdot\hat{\mathbf{c}})]}.}
+\]
+分母为零时第二次得到 $c+$ 的概率为零,所选子系综不存在,条件比例没有定义。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{210pt}
+\begin{question}
+考虑氢原子的主量子数 $n=2$、轨道角量子数 $\ell=1$ 子空间，以 $\psi_{n\ell m}$ 表示磁量子数为 $m$ 的归一化空间定态。令约化质量为 $\mu>0$，
+$a=4\pi\epsilon_0\hbar^2/(\mu e^2)$，其中 $e>0$ 为元电荷，$\epsilon_0$ 为真空介电常量，$\mathbf{r}=(x,y,z)$、$r=|\mathbf{r}|$。球坐标的极角为 $\theta\in[0,\pi]$、方位角为 $\varphi\in[0,2\pi)$，轨道角动量为 $\mathbf{L}=-\ii\hbar\mathbf{r}\times\nabla$。
+球谐函数取
+$Y_{10}=\sqrt{\frac{3}{4\pi}}\cos\theta$，$Y_{1,\pm1}=\mp\sqrt{\frac{3}{8\pi}}\sin\theta\,\ee^{\pm\ii\varphi}$。
+构造沿三个笛卡儿坐标轴定向的实轨道 $\psi_x,\psi_y,\psi_z$。
+\begin{enumerate}
+\item 将 $\psi_x,\psi_y,\psi_z$ 写成 $\psi_{21,-1},\psi_{210},\psi_{211}$ 的归一化线性组合，给出位置表象波函数及逆变换。
+\item 证明 $\psi_x,\psi_y,\psi_z$ 分别是相应角动量分量的本征态;每个分量的本征值是多少?
+\item 在 $-8a\le x,y,z\le8a$ 内画出三个轨道的等密度面 $|\psi|^2=0.001/a^3$，并区分波函数正负号。使用 Python 给出可复现的三维曲面图。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 径向函数为
+$R_{21}(r)=\frac{1}{2\sqrt6\,a^{3/2}}\frac{r}{a}\ee^{-r/(2a)}$。
+将题给的 $Y_{1m}$ 代入 $\psi_{21m}=R_{21}Y_{1m}$，并用
+$x=r\sin\theta\cos\varphi$、$y=r\sin\theta\sin\varphi$、$z=r\cos\theta$，
+得
+\[
+\begin{aligned}
+\psi_{21,-1}&=\frac{C}{\sqrt2}(x-\ii y)\ee^{-r/(2a)},&
+\psi_{211}&=-\frac{C}{\sqrt2}(x+\ii y)\ee^{-r/(2a)},\\
+\psi_{210}&=Cz\ee^{-r/(2a)},&
+C&=\frac{1}{4\sqrt{2\pi}\,a^{5/2}}.
+\end{aligned}
+\]
+因而可取正交归一基变换
+\[
+\boxed{\psi_x=\frac{\psi_{21,-1}-\psi_{211}}{\sqrt2},\qquad
+\psi_y=\frac{\ii(\psi_{21,-1}+\psi_{211})}{\sqrt2},\qquad
+\psi_z=\psi_{210}.}
+\]
+因此
+$\boxed{\psi_i(\mathbf{r})=\frac{x_i}{4\sqrt{2\pi}\,a^{5/2}}\ee^{-r/(2a)},\qquad i=x,y,z}$。
+反变换为 $\psi_{21,-1}=(\psi_x-\ii\psi_y)/\sqrt2$、
+$\psi_{211}=-(\psi_x+\ii\psi_y)/\sqrt2$、$\psi_{210}=\psi_z$,故两组张成同一子空间。
+\item 记 $f(r)=\ee^{-r/(2a)}$。以 $\psi_x=Cx f(r)$ 为例，
+\[
+L_x\psi_x=-\ii\hbar(y\partial_z-z\partial_y)[Cx f(r)]
+=-\ii\hbar Cx f'(r)\left(\frac{yz}{r}-\frac{zy}{r}\right)=0.
+\]
+循环置换同理得到 $\boxed{L_x\psi_x=L_y\psi_y=L_z\psi_z=0}$。因此各轨道都是相应轴角动量分量的零本征值态。
+\item 令 $R=r/a$、$Q=x_i/a$，以及 $T=\sqrt{R^2-Q^2}$。
+密度条件等价于
+\[
+\frac{Q^2\ee^{-R}}{32\pi}=\rho_0,
+\qquad Q=\sigma\sqrt{32\pi\rho_0}\,\ee^{R/2},
+\qquad T^2=R^2-32\pi\rho_0\ee^R,
+\]
+其中 $\rho_0=0.001$、$\sigma=\pm1$。要求 $T^2\ge0$，故
+$R$ 位于 $R^2\ee^{-R}=32\pi\rho_0$ 的两个根之间：
+$R_-=0.38422249$、$R_+=5.81983243$。
+以沿 $x$ 轴的 $p_x$ 轨道为例，另用参数 $\phi$ 表示绕该轴的方位角，曲面点是
+$\frac{\mathbf{r}}{a}=(Q,T\cos\phi,T\sin\phi)$，$0\le\phi\le2\pi$；
+另两轨道只需交换坐标。核心网格计算为
+\begin{pycode}
+import numpy as np
+from scipy.optimize import brentq
+
+rho0 = 0.001
+f = lambda R: R*R*np.exp(-R)-32*np.pi*rho0
+r0, r1 = brentq(f, 0, 2), brentq(f, 2, 8)
+R, phi = np.meshgrid(np.linspace(r0, r1, 96),
+                     np.linspace(0, 2*np.pi, 72),
+                     indexing="ij")
+Q = np.sqrt(32*np.pi*rho0)*np.exp(R/2)
+T = np.sqrt(np.maximum(R*R-Q*Q, 0))
+positive_lobe = (Q, T*np.cos(phi), T*np.sin(phi))
+negative_lobe = (-Q, T*np.cos(phi), T*np.sin(phi))
+\end{pycode}
+完整的三轨道绘图程序为 \texttt{figures/chapter4\_orbitals.py}，
+以两种颜色表示实波函数的正负号。三个节点平面分别为 $x=0,y=0,z=0$；
+等密度面都在题给的立方体内。
+\pyfig[0.96\linewidth]{homework/量子力学/griffiths/figures/第4次作业-fig07.pdf}{三个实 $p$ 轨道的等密度面 $|\psi|^2=0.001/a^3$。}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{215pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量，$t$ 为时间。$\mathbf{S}$ 是自旋角动量，$\mathbf{L}=\mathbf{r}\times\mathbf{p}$ 是轨道角动量；$\varphi(\mathbf{r})$ 为电标势（单位为伏特）。$\mathbf{B}_0$ 以特斯拉计，$\gamma$ 是带符号的自旋旋磁比，单位为 $\mathrm{s^{-1}T^{-1}}$。
+考虑质量为 $m>0$、实电荷为 $q$、自旋为 $s=0,\tfrac{1}{2},1,\ldots$ 的粒子处于均匀磁场 $\mathbf{B}_0$ 中,自旋磁矩为 $\boldsymbol{\mu}=\gamma\mathbf{S}$。磁矢势选择为
+\[
+\mathbf{A}=-\frac{1}{2}\mathbf{r}\times\mathbf{B}_0.
+\]
+\begin{enumerate}
+\item 验证这个矢势产生均匀磁场 $\mathbf{B}_0$。
+\item 证明哈密顿量可以写为
+\[
+H=\frac{p^2}{2m}+q\varphi-\mathbf{B}_0\cdot(\gamma_0\mathbf{L}+\gamma\mathbf{S})+\frac{q^2}{8m}(\mathbf{r}\times\mathbf{B}_0)^2,
+\]
+其中 $\gamma_0=q/(2m)$。再说明何种条件下线性项可以写成 $-\gamma_0\mathbf{B}_0\cdot(\mathbf{L}+\mathbf{S})$。线性项描述磁矩与磁场的耦合，二次项给出轨道抗磁项。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 对常矢量 $\mathbf{B}_0$,用向量恒等式得
+\[
+\begin{aligned}
+\nabla\times(\mathbf{r}\times\mathbf{B}_0)
+={}&\mathbf{r}(\nabla\cdot\mathbf{B}_0)-\mathbf{B}_0(\nabla\cdot\mathbf{r})\\
+&+(\mathbf{B}_0\cdot\nabla)\mathbf{r}-(\mathbf{r}\cdot\nabla)\mathbf{B}_0\\
+={}&-2\mathbf{B}_0.
+\end{aligned}
+\]
+故 $\boxed{\nabla\times\mathbf{A}=\mathbf{B}_0}$,同时 $\nabla\cdot\mathbf{A}=0$。
+\item 自旋和轨道的旋磁比分别为 $\gamma$ 与 $\gamma_0=q/(2m)$。从
+$H=\frac{(\mathbf{p}-q\mathbf{A})^2}{2m}+q\varphi-\gamma\mathbf{B}_0\cdot\mathbf{S}$
+出发,因 $\nabla\cdot\mathbf{A}=0$,
+\[
+\mathbf{p}\cdot\mathbf{A}=\mathbf{A}\cdot\mathbf{p},
+\qquad \mathbf{A}\cdot\mathbf{p}
+=\frac{1}{2}(\mathbf{B}_0\times\mathbf{r})\cdot\mathbf{p}
+=\frac{1}{2}\mathbf{B}_0\cdot\mathbf{L}.
+\]
+所以完整结果是
+\[
+\boxed{H=\frac{p^2}{2m}+q\varphi
+-\mathbf{B}_0\cdot(\gamma_0\mathbf{L}+\gamma\mathbf{S})
++\frac{q^2}{8m}(\mathbf{r}\times\mathbf{B}_0)^2.}
+\]
+对于 $\mathbf{B}_0\ne0$、$s>0$ 的完整自旋空间，线性项可写成 $-\gamma_0\mathbf{B}_0\cdot(\mathbf{L}+\mathbf{S})$ 当且仅当 $\gamma=\gamma_0$。若 $s=0$ 或 $\mathbf{B}_0=0$，该写法不对 $\gamma$ 作限制。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{145pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量，$t$ 为时间。$m$ 为粒子质量，$\mathbf{S}$ 为自旋角动量，$p^2=\mathbf{p}\cdot\mathbf{p}$；期望值取于满足含时薛定谔方程的归一化态，并假设所用算符乘积的期望存在。
+中性自旋 $1/2$ 粒子的哈密顿量为
+\[
+H=\frac{p^2}{2m}-\gamma\mathbf{S}\cdot\mathbf{B},\qquad
+\mathbf{B}=(-\alpha x,0,B_0+\alpha z),
+\]
+其中 $m>0$，$\gamma,\alpha,B_0$ 为实常数，单位依次为 $\mathrm{s^{-1}T^{-1}}$、$\mathrm{T\,m^{-1}}$、$\mathrm{T}$。
+使用 Ehrenfest 定理证明
+$m\dd^2\langle z\rangle/\dd t^2=\gamma\alpha\langle S_z\rangle$，
+并说明该推导是否要求 $S_z$ 本身守恒。
+\begin{solution}
+展开相互作用，得
+$H=\frac{p^2}{2m}+\gamma\alpha xS_x-\gamma(B_0+\alpha z)S_z$。
+空间算符与自旋算符对易,因此
+$[H,z]=-\frac{\ii\hbar}{m}p_z$，$[H,p_z]=-\ii\gamma\alpha\hbar S_z$。
+Ehrenfest 定理分别用于 $z,p_z$，得
+$\frac{\dd\langle z\rangle}{\dd t}=\frac{\langle p_z\rangle}{m}$，$\frac{\dd\langle p_z\rangle}{\dd t}=\gamma\alpha\langle S_z\rangle$。
+合并即得
+$\boxed{m\frac{\dd^2\langle z\rangle}{\dd t^2}=\gamma\alpha\langle S_z\rangle}$。
+事实上 $[H,S_z]=\gamma\alpha x[S_x,S_z]=-\ii\hbar\gamma\alpha xS_y$，所以 $\dd\langle S_z\rangle/\dd t=\gamma\alpha\langle xS_y\rangle$ 一般不为零。加速度方程仍成立，并允许右侧随时间变化。
+\end{solution}
+\end{question}
+
+\Needspace{360pt}
+\begin{question}
+以 $\mathbf{r}=(x,y,z)$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量，$t$ 为时间。在 $S_z$ 的有序正交归一基 $\ket{\uparrow}=(1,0)^{\mathsf T}$、$\ket{\downarrow}=(0,1)^{\mathsf T}$ 中，取 $S_i=\hbar\sigma_i/2$（$i=x,y,z$），其中 $\sigma_i$ 为 Pauli 矩阵。
+记 $I$ 为二阶单位矩阵。
+研究施特恩–格拉赫装置中的空间与自旋耦合演化。自旋为 $1/2$ 的中性粒子穿过施特恩-格拉赫装置的哈密顿量为
+$H=\frac{p^2}{2m}-\gamma\mathbf{B}\cdot\mathbf{S}$，
+其中 $m>0$，$\gamma,\alpha,B_0$ 为实常数，单位依次为 $\mathrm{s^{-1}T^{-1}}$、$\mathrm{T\,m^{-1}}$、$\mathrm{T}$，$\mathbf{B}=(-\alpha x,0,B_0+\alpha z)$，$\chi_+=\ket{\uparrow}$、$\chi_-=\ket{\downarrow}$。包含空间和自旋两部分自由度的最一般波函数可写为
+$\Psi(\mathbf{r},t)=\psi_+(\mathbf{r},t)\chi_+ + \psi_-(\mathbf{r},t)\chi_-$。
+对于分束解释，取入射初态为 $\Psi(\mathbf{r},0)=\psi_0(\mathbf{r})(c_+\chi_++c_-\chi_-)$，其中 $\int|\psi_0|^2\dd^3r=1$、$|c_+|^2+|c_-|^2=1$。
+\begin{enumerate}
+\item 将此式代入含时薛定谔方程,获得一对关于 $\psi_\pm$ 的耦合方程。
+\item 自旋在均匀磁场 $B_0\hat{\mathbf{z}}$（$\hat{\mathbf{z}}$ 为 $z$ 轴单位矢量）中进动。把这部分从解中提取为相位因子，写成
+\[
+\psi_\pm(\mathbf{r},t)=\ee^{\pm \ii\gamma B_0t/2}\varphi_\pm(\mathbf{r},t),
+\]
+并求 $\varphi_\pm$ 的方程。
+\item 说明可忽略 (b) 中快速振动耦合项的条件，并在该近似下得到非耦合方程。基于粒子在有效“势”中的运动,解释施特恩-格拉赫实验。
+\end{enumerate}
+
+\begin{solution}
+点号表示时间导数。记动能算符 $T=-\hbar^2\nabla^2/(2m)$、$\omega_0=\gamma B_0$。
+\begin{enumerate}
+\item 在 $S_z$ 基中,
+\[
+H=T I+\frac{\gamma\hbar}{2}
+\begin{pmatrix}-(B_0+\alpha z)&\alpha x\\
+\alpha x&B_0+\alpha z\end{pmatrix}.
+\]
+故耦合方程为
+\[
+\boxed{\begin{aligned}
+\ii\hbar\dot\psi_+
+&=\left[T-\frac{\gamma\hbar}{2}(B_0+\alpha z)\right]\psi_+
++\frac{\gamma\hbar\alpha x}{2}\psi_-,\\
+\ii\hbar\dot\psi_-
+&=\left[T+\frac{\gamma\hbar}{2}(B_0+\alpha z)\right]\psi_-
++\frac{\gamma\hbar\alpha x}{2}\psi_+.
+\end{aligned}}
+\]
+\item 代入
+$\psi_\pm=\ee^{\pm\ii\omega_0t/2}\varphi_\pm$。
+时间导数产生的常数项与均匀场 Zeeman 能量相消，得到
+\[
+\boxed{\begin{aligned}
+\ii\hbar\dot{\varphi}_+
+&=\left(T-\frac{\gamma\hbar\alpha z}{2}\right)\varphi_+
++\frac{\gamma\hbar\alpha x}{2}\ee^{-\ii\omega_0t}\varphi_-,\\
+\ii\hbar\dot{\varphi}_-
+&=\left(T+\frac{\gamma\hbar\alpha z}{2}\right)\varphi_-
++\frac{\gamma\hbar\alpha x}{2}\ee^{\ii\omega_0t}\varphi_+.
+\end{aligned}}
+\]
+\item 若 $\gamma=0$，自旋耦合本来就为零。以下取 $\omega_0\ne0$；当所经过区域内 $|\alpha x|,|\alpha z|\ll|B_0|$,且进动时间 $1/|\omega_0|$ 远短于空间波包的演化时间时，可在这些小量的最低阶忽略非对角耦合。
+为看出振荡怎样压低跃迁，去除两分量各自的对角演化后，首次迭代的跃迁项形如
+$\int_0^t\ee^{\pm\ii\omega_0t'}g(t')\dd t'$，其中 $g$ 含耦合频率 $\gamma\alpha x/2$ 及缓变包络。
+分部积分给
+\[
+\int_0^t\ee^{\pm\ii\omega_0t'}g(t')\dd t'
+=\left.\frac{\ee^{\pm\ii\omega_0t'}g(t')}{\pm\ii\omega_0}\right|_0^t
+-\int_0^t\frac{\ee^{\pm\ii\omega_0t'}\dot g(t')}{\pm\ii\omega_0}\dd t'.
+\]
+\par\noindent\begin{minipage}{\linewidth}
+因此耦合与包络变化频率均远小于 $|\omega_0|$ 时，该振幅很小；这里仅保留这一近似的零阶。若还要求在整个穿越时长 $\tau$ 内忽略二阶能移所积累的相位，令 $\Omega_{\perp}=\max|\gamma\alpha x|/2$（最大值取遍波包显著占据区域），还需 $\Omega_{\perp}^2\tau/|\omega_0|\ll1$。两自旋分量分别满足
+$\ii\hbar\dot{\varphi}_\pm=(T+V_\pm)\varphi_\pm$，$V_\pm=\mp\frac{\gamma\hbar\alpha z}{2}$。
+\end{minipage}
+
+因此
+$\boxed{F_{z,\pm}=-\partial_zV_\pm=\pm\frac{\gamma\hbar\alpha}{2}}$。
+两分量受相反的恒力,相同入射空间波包分成向相反方向偏移的两束,各束权重由初始自旋分量的概率决定。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{165pt}
+\begin{question}
+取圆环位于 $xy$ 平面，方位角为 $\phi\in[0,2\pi)$，$t$ 为时间。$A_\phi$ 为沿方位角增加方向的磁矢势分量，单位为 $\mathrm{T\,m}$；磁通 $\Phi$ 的单位为韦伯。
+质量 $m>0$、实电荷 $q$ 的粒子受限于半径 $b>0$ 的圆环，角波函数满足 $2\pi$ 周期边界条件，环内沿 $+z$ 的磁通为给定可微函数 $\Phi(t)$。波函数按角测度 $\dd\phi$ 归一化。
+环上取 $A_\phi=\Phi(t)/(2\pi b)$、标势为零，因而
+\[
+H(t)=\frac{1}{2mb^2}\left(-\ii\hbar\partial_\phi-\frac{q\Phi(t)}{2\pi}\right)^2.
+\]
+证明归一化态
+$\Psi_n=(2\pi)^{-1/2}\ee^{\ii n\phi}\ee^{-\ii f_n(t)}$，$n\in\mathbb{Z}$，
+在适当选择 $f_n(0)=0$、$f_n(t)$ 后是精确解，求出该函数并判断是否需要绝热假设。
+\begin{solution}
+题给角函数 $\ee^{\ii n\phi}/\sqrt{2\pi}$ 在每一时刻都是 $H(t)$ 的本征函数，其能量为
+$E_n(t)=\frac{\hbar^2}{2mb^2}\left(n-\frac{q\Phi(t)}{2\pi\hbar}\right)^2$。
+将题设态代入含时薛定谔方程,空间算符给 $E_n(t)\Psi_n$,时间导数给 $\hbar\dot f_n(t)\Psi_n$。因此
+\[
+\boxed{f_n(t)=\frac{\hbar}{2mb^2}\int_0^t
+\left(n-\frac{q\Phi(t')}{2\pi\hbar}\right)^2\dd t'}
+\]
+正好使方程成立。归一化由 $\int_0^{2\pi}|\Psi_n|^2\dd\phi=1$ 保持。这里本征函数本身不随磁通改变,所以该解是精确解,不需要磁通变化缓慢的假设。
+\end{solution}
+\end{question}
+
+\Needspace{150pt}
+\begin{question}
+取圆环位于 $xy$ 平面，方位角为 $\phi\in[0,2\pi)$，$t$ 为时间。$A_\phi$ 为沿方位角增加方向的磁矢势分量，单位为 $\mathrm{T\,m}$；磁通 $\Phi$ 的单位为韦伯。
+以 $\mathbf{r}$ 为位置、$\mathbf{p}=-\ii\hbar\nabla$ 为正则动量。质量 $m>0$、实电荷 $q$ 的粒子受限于半径 $b>0$ 的圆环，波函数满足 $2\pi$ 周期边界条件。取磁通正向为 $+z$，从 $+z$ 轴一侧向原点看，环的正向为逆时针。
+环内磁通 $\Phi(t)$ 缓慢增加，环上 $A_\phi=\Phi/(2\pi b)$，标势为零。
+量子态的角依赖为 $\Psi_n\propto\ee^{\ii n\phi}$，$n\in\mathbb{Z}$，
+能量为 $E_n(\Phi)=[n\hbar-q\Phi/(2\pi)]^2/(2mb^2)$。
+\begin{enumerate}
+\item 求感生电动势和电场，以及对环上电荷做功的功率，用磁通变化率和机械角动量表示。
+\item 计算 $L_z^{\mathrm{mech}}=[\mathbf{r}\times(\mathbf{p}-q\mathbf{A})]_z$ 在 $\Psi_n$ 态的本征值，说明它是否总为 $\hbar$ 的整数倍。
+\item 对固定 $n$ 求 $\dd E_n/\dd\Phi$，再乘以 $\dot\Phi$，与第 (a) 问的功率比较。
+\end{enumerate}
+\ifShowSolutions\Needspace{16\baselineskip}\fi
+\begin{solution}
+\begin{enumerate}
+\item 以 $\mathcal{E}$ 表示沿环正向的感生电动势、$E_\phi$ 为感生电场的切向分量。法拉第定律及环的轴对称性给
+$\mathcal{E}=-\dot\Phi$，$E_\phi=-\frac{\dot\Phi}{2\pi b}$。
+经典角速度为 $\omega=\dot\phi$；在所给量子态中用机械角速度本征值 $\omega=L_z^{\mathrm{mech}}/(mb^2)$ 表示同一功率关系。以 $W$ 为电场传给粒子的能量，功率为
+\[
+\boxed{\dot W=qE_\phi b\omega
+=-\frac{q\omega}{2\pi}\dot\Phi
+=-\frac{qL_z^{\mathrm{mech}}}{2\pi mb^2}\dot\Phi.}
+\]
+相应每单位磁通变化的功为 $\dd W/\dd\Phi=-q\omega/(2\pi)$。
+\item 因 $bA_\phi=\Phi/(2\pi)$,
+$L_z^{\mathrm{mech}}=-\ii\hbar\partial_\phi-\frac{q\Phi}{2\pi}$。
+它作用在 $\Psi_n$ 上直接给出本征值
+$\boxed{L_z^{\mathrm{mech}}=n\hbar-\frac{q\Phi}{2\pi}}$。
+具有整数倍 $\hbar$ 本征值的是正则角动量 $-\ii\hbar\partial_\phi$,机械角动量还含磁通项。
+\item 对题给 $E_n(\Phi)$ 固定 $n$ 求导，得
+\[
+\boxed{\frac{\dd E_n}{\dd\Phi}
+=-\frac{q}{2\pi mb^2}\left(n\hbar-\frac{q\Phi}{2\pi}\right)
+=-\frac{q\omega}{2\pi}.}
+\]
+这等于 (a) 的 $\dd W/\dd\Phi$;乘以 $\dot\Phi$ 后即为随时间的功率 $\dot E_n=\dot W$。
+\end{enumerate}
+\end{solution}
+\end{question}
+

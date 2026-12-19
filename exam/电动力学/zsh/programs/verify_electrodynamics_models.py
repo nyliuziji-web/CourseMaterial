@@ -16,10 +16,10 @@ from scipy.integrate import quad
 from scipy.linalg import expm
 import sympy as sp
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p/"preamble.py").is_file())
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from preamble import apply_style, save_figure, COLORS
+from preamble import apply_style, save_figure, COLORS, outside_legend
 import matplotlib.pyplot as plt
 
 RESULTS = []
@@ -223,21 +223,21 @@ def figures():
     xi=np.geomspace(.01,100,801)
     refls=(.2,.5,.8)
     values=[layer_ratio(xi,r) for r in refls]
-    fig,ax=plt.subplots(figsize=(7.2,4.6),layout="constrained")
+    fig,ax=plt.subplots(figsize=(7.2,3.1),layout="constrained")
     for r,y in zip(refls,values):
         ax.semilogx(xi,y,label=rf"$r_\varepsilon={r:g}$")
     ax.set(xlabel=r"$\xi=h/\ell$",ylabel=r"$F_z/F_\infty$",ylim=(0,1.04))
-    ax.legend(loc="lower center",bbox_to_anchor=(.5,1.04),ncol=3);ax.grid(alpha=.18)
+    outside_legend(ax,columns=3,side="top");ax.grid(alpha=.18)
     stem="电动力学-zsh-模拟题3-期中-fig01"
     save_figure(fig,folder/f"{stem}.pdf")
     np.savetxt(data/f"{stem}.csv",np.column_stack([xi,*values]),delimiter=",",
                header="h_over_l,force_ratio_r02,force_ratio_r05,force_ratio_r08",comments="")
     chi=np.linspace(0,5,801);ratios=(.5,1.,3.)
     values=[1/(1+(b*b+1)**2/(4*b*b)*np.sinh(chi)**2) for b in ratios]
-    fig,ax=plt.subplots(figsize=(7.2,4.6),layout="constrained")
+    fig,ax=plt.subplots(figsize=(7.2,3.1),layout="constrained")
     for b,y in zip(ratios,values):ax.semilogy(chi,y,label=rf"$\beta/\kappa={b:g}$")
     ax.set(xlabel=r"$\chi=\kappa L$",ylabel=r"Power transmission $\mathcal{T}$")
-    ax.legend(loc="lower center",bbox_to_anchor=(.5,1.04),ncol=3);ax.grid(alpha=.18)
+    outside_legend(ax,columns=3,side="top");ax.grid(alpha=.18)
     stem="电动力学-zsh-模拟题2-期末-fig01"
     save_figure(fig,folder/f"{stem}.pdf")
     np.savetxt(data/f"{stem}.csv",np.column_stack([chi,*values]),delimiter=",",
@@ -245,19 +245,19 @@ def figures():
     theta=np.linspace(0,np.pi,721)
     xz=np.sinc(np.sin(theta))**2
     yz=np.cos(theta)**2*np.sinc(.5*np.sin(theta))**2
-    fig,ax=plt.subplots(figsize=(7.2,4.6),layout="constrained")
+    fig,ax=plt.subplots(figsize=(7.2,3.1),layout="constrained")
     ax.plot(theta*180/np.pi,xz,label=r"$xz$ plane")
     ax.plot(theta*180/np.pi,yz,label=r"$yz$ plane",linestyle="--")
     ax.set(xlabel=r"Observation angle $\theta$ (deg)",ylabel="Normalized angular power",
            xlim=(0,180),ylim=(0,1.04),xticks=[0,45,90,135,180])
-    ax.legend(loc="lower center",bbox_to_anchor=(.5,1.04),ncol=2);ax.grid(alpha=.18)
+    outside_legend(ax,columns=2,side="top");ax.grid(alpha=.18)
     stem="电动力学-zsh-模拟题3-期末-fig01"
     save_figure(fig,folder/f"{stem}.pdf")
     np.savetxt(data/f"{stem}.csv",np.column_stack([theta,xz,yz]),delimiter=",",
                header="theta_rad,I_xz,I_yz",comments="")
     grid=np.linspace(-2,2,161)
     X,Y=np.meshgrid(grid,grid);A,BX,BY=cylinder_field(X,Y)
-    fig,ax=plt.subplots(figsize=(6.0,5.8),layout="constrained")
+    fig,ax=plt.subplots(figsize=(3.6,3.5),layout="constrained")
     levels=np.r_[np.linspace(-.045,-.005,7),np.linspace(.005,.045,7)]
     ax.contour(X,Y,A,levels=levels,colors=COLORS[0],linewidths=.8)
     sample=np.linspace(-1.85,1.85,17);qx,qy=np.meshgrid(sample,sample)
@@ -265,7 +265,7 @@ def figures():
     norm=np.hypot(u,v);unit=np.maximum(norm,1e-10)
     ax.quiver(qx,qy,u/unit,v/unit,color=COLORS[1],pivot="mid",
               scale=30,width=.0035,headwidth=3.7)
-    ax.add_patch(plt.Circle((0,0),1,fill=False,color="#333333",linestyle="--",linewidth=1.1))
+    ax.add_patch(plt.Circle((0,0),1,fill=False,color=COLORS[5],linestyle="--",linewidth=1.1))
     ax.set(xlabel=r"$X=x/a$",ylabel=r"$Y=y/a$",xlim=(-2,2),ylim=(-2,2),aspect="equal")
     stem="电动力学-zsh-模拟题4-期中-fig01"
     save_figure(fig,folder/f"{stem}.pdf")

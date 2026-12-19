@@ -1,0 +1,34 @@
+\documentclass[tikz,border=2pt]{standalone}
+\def\CourseFigureStandalone{1}
+\input{../../../../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[feynpic,lab/.style={font=\feynlabelfont,inner sep=1.5pt}]
+\foreach \x/\lu/\ru/\ll/\rl in {%
+  0/{\chi(k_1)}/{\chi(k_2)}/{\chi(p_2)}/{\chi(p_1)},%
+  2.95/{\chi(k_1)}/{\chi(k_2)}/{\chi(p_1)}/{\chi(p_2)},%
+  5.90/{\chi(k_1)}/{\chi(p_1)}/{\chi(p_2)}/{\chi(k_2)}}{%
+  \begin{scope}[shift={(\x,0)}]
+    \coordinate (TL) at (-0.40,0.36);
+    \coordinate (TR) at (0.40,0.36);
+    \coordinate (BL) at (-0.40,-0.36);
+    \coordinate (BR) at (0.40,-0.36);
+    \draw[feynscalararrow] (TL) -- (TR);
+    \draw[feynscalararrow] (TR) -- (BR);
+    \draw[feynscalararrow] (BR) -- (BL);
+    \draw[feynscalararrow] (BL) -- (TL);
+    \draw[feynscalar] (-0.64,0.58) -- (TL);
+    \draw[feynscalar] (0.64,0.58) -- (TR);
+    \draw[feynscalar] (-0.64,-0.58) -- (BL);
+    \draw[feynscalar] (0.64,-0.58) -- (BR);
+    \fill (TL) circle (\feynvertex);
+    \fill (TR) circle (\feynvertex);
+    \fill (BL) circle (\feynvertex);
+    \fill (BR) circle (\feynvertex);
+    \node[lab,anchor=east] at (-0.70,0.62) {$\lu$};
+    \node[lab,anchor=west] at (0.70,0.62) {$\ru$};
+    \node[lab,anchor=east] at (-0.70,-0.62) {$\ll$};
+    \node[lab,anchor=west] at (0.70,-0.62) {$\rl$};
+    \node[lab] at (0,-1.05) {$\times 2$ orientations};
+  \end{scope}}
+\end{tikzpicture}
+\end{document}

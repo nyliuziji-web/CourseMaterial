@@ -25,15 +25,17 @@
 $\Phi\Phi\to\Phi\Phi$、$\Phi^\dagger\Phi^\dagger\to\Phi^\dagger\Phi^\dagger$、
 $\Phi\Phi^\dagger\to\Phi\Phi^\dagger$。相应接触图为
 \begin{center}
-  \begin{tikzpicture}[scale=0.88,line cap=round]
-    \foreach \x/\lab/\a/\b/\c/\d in {0/$\Phi\Phi\to\Phi\Phi$/1/1/1/1,4.3/$\Phi^\dagger\Phi^\dagger\to\Phi^\dagger\Phi^\dagger$/-1/-1/-1/-1,8.6/$\Phi\Phi^\dagger\to\Phi\Phi^\dagger$/1/-1/1/-1}{
+  \begin{tikzpicture}[feynpic]
+    \foreach \x/\lab/\a/\b/\c/\d in {0/$\Phi\Phi\to\Phi\Phi$/1/1/1/1,
+      5.7/$\Phi^\dagger\Phi^\dagger\to\Phi^\dagger\Phi^\dagger$/-1/-1/-1/-1,
+      11.4/$\Phi\Phi^\dagger\to\Phi\Phi^\dagger$/1/-1/1/-1}{
       \begin{scope}[xshift=\x cm]
-        \fill (0,0) circle (2.2pt);
-        \ifnum\a=1\draw[thick,->] (-1.25,0.8)--(-0.08,0.05);\else\draw[thick,<-] (-1.25,0.8)--(-0.08,0.05);\fi
-        \ifnum\b=1\draw[thick,->] (-1.25,-0.8)--(-0.08,-0.05);\else\draw[thick,<-] (-1.25,-0.8)--(-0.08,-0.05);\fi
-        \ifnum\c=1\draw[thick,->] (0.08,0.05)--(1.25,0.8);\else\draw[thick,<-] (0.08,0.05)--(1.25,0.8);\fi
-        \ifnum\d=1\draw[thick,->] (0.08,-0.05)--(1.25,-0.8);\else\draw[thick,<-] (0.08,-0.05)--(1.25,-0.8);\fi
-        \node[align=center] at (0,-1.35) {\lab};
+        \ifnum\a=1 \draw[feynarrow] (-.67,.43)--(0,0);\else \draw[feynarrow] (0,0)--(-.67,.43);\fi
+        \ifnum\b=1 \draw[feynarrow] (-.67,-.43)--(0,0);\else \draw[feynarrow] (0,0)--(-.67,-.43);\fi
+        \ifnum\c=1 \draw[feynarrow] (0,0)--(.67,.43);\else \draw[feynarrow] (.67,.43)--(0,0);\fi
+        \ifnum\d=1 \draw[feynarrow] (0,0)--(.67,-.43);\else \draw[feynarrow] (.67,-.43)--(0,0);\fi
+        \fill (0,0) circle (\feynvertex);
+        \node[font=\feynlabelfont] at (0,-.72) {\lab};
       \end{scope}
     }
   \end{tikzpicture}
@@ -44,36 +46,34 @@ $\Phi\Phi^\dagger\to\Phi\Phi^\dagger$。相应接触图为
 $s=(p_1+p_2)^2$、$t=(p_1-p_3)^2$、$u=(p_1-p_4)^2$。
 三种通道的外线配对分别为 $(12)|(34)$、$(13)|(24)$、$(14)|(23)$：
 \begin{center}
-\begin{tikzpicture}[scale=.78,line cap=round,
- charged/.style={thick,postaction={decorate},decoration={markings,
- mark=at position .55 with {\arrow{>}}}}]
+\begin{tikzpicture}[feynpic]
  \foreach \X/\Y/\lab/\a/\b/\c/\d/\lt/\lb/\rt/\rb/\same in {
  0/0/s/1/2/3/4/1/1/-1/-1/1,
- 4.7/0/t/1/3/2/4/1/-1/1/-1/0,
- 9.4/0/u/1/4/2/3/1/-1/1/-1/0,
- 0/-4.4/s/1/2/3/4/1/-1/-1/1/0,
- 4.7/-4.4/t/1/3/2/4/1/-1/-1/1/0,
- 9.4/-4.4/u/1/4/2/3/1/1/-1/-1/1}{
+ 3.67/0/t/1/3/2/4/1/-1/1/-1/0,
+ 7.33/0/u/1/4/2/3/1/-1/1/-1/0,
+ 0/-3.43/s/1/2/3/4/1/-1/-1/1/0,
+ 3.67/-3.43/t/1/3/2/4/1/-1/-1/1/0,
+ 7.33/-3.43/u/1/4/2/3/1/1/-1/-1/1}{
   \begin{scope}[xshift=\X cm,yshift=\Y cm]
-   \fill (-.6,0) circle (2pt);\fill (.6,0) circle (2pt);
-   \draw[charged] (-.6,0) arc (180:0:.6 and .5);
+   \fill (-.284,0) circle (\feynvertex);\fill (.284,0) circle (\feynvertex);
+   \draw[feynarrow] (-.284,0) arc[start angle=180,end angle=0,x radius=.284,y radius=.236];
    \ifnum\same=1
-    \draw[charged] (-.6,0) arc (-180:0:.6 and .5);
+    \draw[feynarrow] (-.284,0) arc[start angle=180,end angle=360,x radius=.284,y radius=.236];
    \else
-    \draw[charged] (.6,0) arc (0:-180:.6 and .5);
+    \draw[feynarrow] (.284,0) arc[start angle=0,end angle=-180,x radius=.284,y radius=.236];
    \fi
-   \ifnum\lt=1\draw[charged] (-1.5,.8)--(-.6,0);\else\draw[charged] (-.6,0)--(-1.5,.8);\fi
-   \ifnum\lb=1\draw[charged] (-1.5,-.8)--(-.6,0);\else\draw[charged] (-.6,0)--(-1.5,-.8);\fi
-   \ifnum\rt=1\draw[charged] (1.5,.8)--(.6,0);\else\draw[charged] (.6,0)--(1.5,.8);\fi
-   \ifnum\rb=1\draw[charged] (1.5,-.8)--(.6,0);\else\draw[charged] (.6,0)--(1.5,-.8);\fi
-   \node[] at (-1.95,1.10) {$p_{\a}$};
-   \node[] at (-1.95,-1.10) {$p_{\b}$};
-   \node[] at (1.95,1.10) {$p_{\c}$};
-   \node[] at (1.95,-1.10) {$p_{\d}$};
-   \node[] at (0,-1.48) {$\lab$};
+   \ifnum\lt=1 \draw[feynarrow] (-.71,.378)--(-.284,0);\else \draw[feynarrow] (-.284,0)--(-.71,.378);\fi
+   \ifnum\lb=1 \draw[feynarrow] (-.71,-.378)--(-.284,0);\else \draw[feynarrow] (-.284,0)--(-.71,-.378);\fi
+   \ifnum\rt=1 \draw[feynarrow] (.71,.378)--(.284,0);\else \draw[feynarrow] (.284,0)--(.71,.378);\fi
+   \ifnum\rb=1 \draw[feynarrow] (.71,-.378)--(.284,0);\else \draw[feynarrow] (.284,0)--(.71,-.378);\fi
+   \node[font=\feynlabelfont] at (-.84,.54) {$p_{\a}$};
+   \node[font=\feynlabelfont] at (-.84,-.54) {$p_{\b}$};
+   \node[font=\feynlabelfont] at (.84,.54) {$p_{\c}$};
+   \node[font=\feynlabelfont] at (.84,-.54) {$p_{\d}$};
+   \node[font=\feynlabelfont] at (0,-.70) {$\lab$};
   \end{scope}}
- \node[] at (4.7,1.85) {$\Phi\Phi\to\Phi\Phi$};
- \node[] at (4.7,-2.40) {$\Phi\Phi^\dagger\to\Phi\Phi^\dagger$};
+ \node[font=\feynlabelfont] at (2.22,.88) {$\Phi\Phi\to\Phi\Phi$};
+ \node[font=\feynlabelfont] at (2.22,-1.14) {$\Phi\Phi^\dagger\to\Phi\Phi^\dagger$};
 \end{tikzpicture}
 \end{center}
 全反粒子过程由第一行全部箭头反向得到。
@@ -175,34 +175,46 @@ $s=(p_1+p_2)^2$、$t=(p_1-p_3)^2$、$u=(p_1-p_4)^2$。
 每个顶点保留总动量守恒，每个独立圈积分为 $\int\dd^4\ell/(2\pi)^4$；同线置换按图的对称因子处理。
 规范条件 $\partial\cdot A$ 的变分为 $\Box\alpha$，故规范固定行列式 $\det\Box$ 不依赖场，
 用鬼场表示它时只有自由动能，不产生额外相互作用图。
-  \item 树图共有三幅：两幅标量交换图和一幅接触图。下图中实线箭头表示带电标量，虚线表示光子：
+  \item 树图共有三幅：两幅标量交换图和一幅接触图。下图中实线箭头表示带电标量，波浪线表示光子：
   \begin{center}
-  \begin{tikzpicture}[scale=0.86,line cap=round]
-    \begin{scope}[xshift=-4.5cm]
-      \fill (-0.45,0) circle (2pt); \fill (0.45,0) circle (2pt);
-      \draw[thick,->] (-1.65,-0.8) node[below] {$p_1$}--(-0.5,-0.05);
-      \draw[thick,<-] (1.65,-0.8) node[below] {$p_2$}--(0.5,-0.05);
-      \draw[thick,->] (-0.45,0)--(0.45,0);
-      \draw[thick,dashed] (-0.45,0)--(-1.55,0.85) node[above] {$k_1$};
-      \draw[thick,dashed] (0.45,0)--(1.55,0.85) node[above] {$k_2$};
-      \node[] at (0,-1.25) {$t$ channel};
+  \begin{tikzpicture}[feynpic]
+    \begin{scope}[xshift=-4.50cm]
+      \draw[feynarrow] (-.84,-.41)--(-.23,0);
+      \draw[feynarrow] (.23,0)--(.84,-.41);
+      \draw[feynarrow] (-.23,0)--(.23,0);
+      \draw[feynphoton] (-.23,0)--(-.79,.43);
+      \draw[feynphoton] (.23,0)--(.79,.43);
+      \fill (-.23,0) circle (\feynvertex); \fill (.23,0) circle (\feynvertex);
+      \node[below,font=\feynlabelfont] at (-.84,-.41) {$p_1$};
+      \node[below,font=\feynlabelfont] at (.84,-.41) {$p_2$};
+      \node[above,font=\feynlabelfont] at (-.79,.43) {$k_1$};
+      \node[above,font=\feynlabelfont] at (.79,.43) {$k_2$};
+      \node[font=\feynlabelfont] at (0,-.72) {$t$ channel};
     \end{scope}
-    \begin{scope}[xshift=0cm]
-      \fill (-0.45,0) circle (2pt); \fill (0.45,0) circle (2pt);
-      \draw[thick,->] (-1.65,-0.8) node[below] {$p_1$}--(-0.5,-0.05);
-      \draw[thick,<-] (1.65,-0.8) node[below] {$p_2$}--(0.5,-0.05);
-      \draw[thick,->] (-0.45,0)--(0.45,0);
-      \draw[thick,dashed] (-0.45,0)--(1.55,0.85) node[above] {$k_2$};
-      \draw[thick,dashed] (0.45,0)--(-1.55,0.85) node[above] {$k_1$};
-      \node[] at (0,-1.25) {$u$ channel};
+    \begin{scope}
+      \draw[feynarrow] (-.84,-.41)--(-.23,0);
+      \draw[feynarrow] (.23,0)--(.84,-.41);
+      \draw[feynarrow] (-.23,0)--(.23,0);
+      \draw[feynphoton] (-.23,0)--(.79,.43);
+      \draw[feynphoton] (.23,0)--(-.79,.43);
+      \fill (-.23,0) circle (\feynvertex); \fill (.23,0) circle (\feynvertex);
+      \node[below,font=\feynlabelfont] at (-.84,-.41) {$p_1$};
+      \node[below,font=\feynlabelfont] at (.84,-.41) {$p_2$};
+      \node[above,font=\feynlabelfont] at (-.79,.43) {$k_1$};
+      \node[above,font=\feynlabelfont] at (.79,.43) {$k_2$};
+      \node[font=\feynlabelfont] at (0,-.72) {$u$ channel};
     \end{scope}
-    \begin{scope}[xshift=4.5cm]
-      \fill (0,0) circle (2.4pt);
-      \draw[thick,->] (-1.55,-0.8) node[below] {$p_1$}--(-0.08,-0.04);
-      \draw[thick,<-] (1.55,-0.8) node[below] {$p_2$}--(0.08,-0.04);
-      \draw[thick,dashed] (0,0)--(-1.45,0.85) node[above] {$k_1$};
-      \draw[thick,dashed] (0,0)--(1.45,0.85) node[above] {$k_2$};
-      \node[] at (0,-1.25) {Contact};
+    \begin{scope}[xshift=4.50cm]
+      \fill (0,0) circle (\feynvertex);
+      \draw[feynarrow] (-.79,-.41)--(-.04,-.02);
+      \draw[feynarrow] (.04,-.02)--(.79,-.41);
+      \draw[feynphoton] (0,0)--(-.74,.43);
+      \draw[feynphoton] (0,0)--(.74,.43);
+      \node[below,font=\feynlabelfont] at (-.79,-.41) {$p_1$};
+      \node[below,font=\feynlabelfont] at (.79,-.41) {$p_2$};
+      \node[above,font=\feynlabelfont] at (-.74,.43) {$k_1$};
+      \node[above,font=\feynlabelfont] at (.74,.43) {$k_2$};
+      \node[font=\feynlabelfont] at (0,-.72) {Contact};
     \end{scope}
   \end{tikzpicture}
   \end{center}
@@ -450,7 +462,7 @@ $\tau=-\epsilon\ln(\mu/\mu_0)$，其中 $\mu_0>0$ 为参考能标。
  \frac{\dd X}{\dd\tau}=2X-\frac{7}{16}X^2,\qquad
  \frac{\dd Y}{\dd\tau}=2Y-\frac{3Y^2+2XY-12X^2}{16}.
 \]
-\pyfig[0.80\linewidth]{figures/量子场论-zhx-25秋-期末-fig01.pdf}{由上述一圈方程计算的红外流。蓝线为数值积分轨道，虚线为两个分量各自为零的曲线；$G=(0,0)$，其余固定点坐标见正文。}
+\pyfig[0.72\linewidth]{figures/量子场论-zhx-25秋-期末-fig01.pdf}{由上述一圈方程计算的红外流。蓝线为数值积分轨道，虚线为两个分量各自为零的曲线；$G=(0,0)$，其余固定点坐标见正文。}
 
 \end{enumerate}
 \end{solution}

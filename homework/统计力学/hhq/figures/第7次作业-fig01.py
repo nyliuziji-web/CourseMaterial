@@ -15,7 +15,7 @@ from scipy.optimize import brentq
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p/'preamble.py').is_file())
 sys.path.insert(0, str(ROOT))
-from preamble import apply_style, save_figure, COLORS
+from preamble import apply_style, save_figure, COLORS, outside_legend
 import matplotlib.pyplot as plt
 
 
@@ -57,32 +57,33 @@ def main():
     xmax=max(9,xn+2)
     xs=np.linspace(1.24,xmax,1600)
     apply_style()
-    fig,(ax,bx)=plt.subplots(1,2,figsize=(8.51,5.2),layout='constrained')
+    fig,(ax,bx)=plt.subplots(1,2,figsize=(6.05,2.75),layout='constrained')
     for tau,color in zip([args.tau,1.0,1.16],COLORS):
         ax.plot(xs,pressure(xs,tau),color=color,label=rf'$T/T_c={tau:g}$')
     ax.plot(xs,spinodal_pressure(xs),'--',color=COLORS[3],label='Spinodal')
-    ax.scatter([xj,xn,3],[spinodal_pressure(xj),spinodal_pressure(xn),1/27],color='0.2',s=19,zorder=5)
-    ax.annotate('$J$',(xj,spinodal_pressure(xj)),xytext=(2.65,-.052),ha='center',arrowprops={'arrowstyle':'-','color':'.4','lw':.7})
-    ax.annotate('$N$',(xn,spinodal_pressure(xn)),xytext=(7.0,-.026),ha='center',arrowprops={'arrowstyle':'-','color':'.4','lw':.7})
-    ax.annotate('$C$',(3,1/27),xytext=(3.8,.017),ha='center',arrowprops={'arrowstyle':'-','lw':0.7,'color':'0.4'})
-    ax.axhline(0,color='0.65',lw=.7)
-    ax.set(xlim=(1.24,xmax),ylim=(-.058,.15),xlabel=r'$x=v/b$',ylabel=r'$y=pb^2/a$')
-    ax.legend(loc='lower center',bbox_to_anchor=(.5,1.04),ncol=2)
+    ax.scatter([xj,xn,3],[spinodal_pressure(xj),spinodal_pressure(xn),1/27],color=COLORS[5],s=19,zorder=5)
+    ax.annotate('$J$',(xj,spinodal_pressure(xj)),xytext=(2.5,-.052),ha='center',arrowprops={'arrowstyle':'-','color':COLORS[5],'lw':.7})
+    ax.annotate('$N$',(xn,spinodal_pressure(xn)),xytext=(7.3,-.038),ha='center',arrowprops={'arrowstyle':'-','color':COLORS[5],'lw':.7})
+    ax.annotate('$C$',(3,1/27),xytext=(3.9,-.03),ha='center',arrowprops={'arrowstyle':'-','lw':0.7,'color':COLORS[5]})
+    ax.axhline(0,color=COLORS[5],lw=.7)
+    ax.set(xlim=(1.24,xmax),ylim=(-.058,.15),ylabel=r'$y=pb^2/a$')
+    outside_legend(ax,columns=2)
     ax.grid(False)
     slopes=derivative(xs,args.tau)
-    bx.axhline(0,color='0.45',lw=.8)
+    bx.axhline(0,color=COLORS[5],lw=.8)
     bx.axvspan(xj,xn,color=COLORS[1],alpha=.09)
     bx.plot(xs,slopes,color=COLORS[0])
     mask=(xs>=xj)&(xs<=xn)
-    bx.plot(xs[mask],slopes[mask],color=COLORS[1],lw=2)
+    bx.plot(xs[mask],slopes[mask],color=COLORS[1])
     for root,label,offset in [(xj,'$J$',(10,-20)),(xn,'$N$',(6,-18))]:
-        bx.axvline(root,color='0.55',ls='--',lw=.85)
+        bx.axvline(root,color=COLORS[5],ls='--',lw=.85)
         bx.annotate(label,(root,0),xytext=offset,textcoords='offset points')
     for x,label in [((1.24+xj)/2,'I'),((xj+xn)/2,'II'),((xn+xmax)/2,'III')]:
         bx.text(x,.059,label,ha='center')
-    bx.set(xlim=(1.24,xmax),ylim=(-.125,.105),xlabel=r'$x=v/b$',ylabel=r'$(\partial y/\partial x)_T$')
+    bx.set(xlim=(1.24,xmax),ylim=(-.125,.105),ylabel=r'$(\partial y/\partial x)_T$')
     bx.set_title(rf'$T/T_c={args.tau:g}$')
     bx.grid(False)
+    fig.supxlabel(r'$x=v/b$')
     save_figure(fig,Path(__file__).with_suffix('.pdf'))
     np.savetxt(Path(__file__).with_suffix('.csv'),np.column_stack([xs,pressure(xs,args.tau),pressure(xs,1),pressure(xs,1.16),spinodal_pressure(xs),slopes]),delimiter=',',header=f'x,p_tau_{args.tau:g},p_tau_1,p_tau_1p16,p_spinodal,dp_dx',comments='')
     print(json.dumps({'tau':args.tau,'x_J':xj,'x_N':xn,'finite_difference_error_max':residual,'spinodal_residual':float(abs(derivative(xj,args.tau))+abs(derivative(xn,args.tau)))},indent=2))

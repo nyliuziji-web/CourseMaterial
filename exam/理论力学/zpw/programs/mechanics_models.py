@@ -8,24 +8,21 @@ The stationary-time cycloid has X/Y=1 and is obtained by a bracketed root solve.
 Outputs: two vector PDFs and their CSV data beside this course directory.
 """
 from pathlib import Path
-import importlib.util
 import json
+import sys
 import numpy as np
 from scipy.optimize import brentq
 from scipy.integrate import quad
-import matplotlib
-matplotlib.use('Agg')
+ROOT = next(p for p in Path(__file__).resolve().parents if (p/'preamble.py').is_file())
+sys.path.insert(0, str(ROOT))
+from preamble import apply_style, save_figure, COLORS, outside_legend
 import matplotlib.pyplot as plt
 
 TEACHER = Path(__file__).resolve().parents[1]
-ROOT = next(p for p in Path(__file__).resolve().parents if (p/'preamble.tex').exists())
-spec = importlib.util.spec_from_file_location('course_preamble', ROOT/'preamble.py')
-style = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(style)
 
 
 def build():
-    style.apply_style()
+    apply_style()
     figures = TEACHER/'figures'
     data = TEACHER/'data'
     figures.mkdir(exist_ok=True)
@@ -42,18 +39,18 @@ def build():
     name = '理论力学-zpw-模拟题3-期中-fig01'
     np.savetxt(data/(name+'.csv'), np.column_stack([phase,x,y]), delimiter=',',
                header='Omega_t,x_over_A,y_over_A', comments='')
-    fig, axp = plt.subplots(figsize=(4.3,5.8),layout="constrained")
-    axp.plot(x,y,color=style.COLORS[0],lw=1.35)
+    fig, axp = plt.subplots(figsize=(3.0,3.8),layout="constrained")
+    axp.plot(x,y,color=COLORS[0])
     phi=.50
     axp.annotate('',xy=(np.cos(phi+.13),-2*np.sin(phi+.13)),
                  xytext=(np.cos(phi-.13),-2*np.sin(phi-.13)),
-                 arrowprops={'arrowstyle':'->','color':style.COLORS[0],'lw':1.35})
-    axp.scatter([1],[0],s=15,color='#222222',zorder=3)
-    axp.annotate('Initial state',xy=(1,0),xytext=(0.35,.75),ha='right',arrowprops={'arrowstyle':'-','color':'#555555','lw':.6})
+                 arrowprops={'arrowstyle':'->','color':COLORS[0],'lw':1.6})
+    axp.scatter([1],[0],s=15,color=COLORS[5],zorder=3)
+    axp.annotate('Initial state',xy=(1,0),xytext=(0.35,.75),ha='right',arrowprops={'arrowstyle':'-','color':COLORS[5],'lw':.8})
     axp.set(xlabel=r'$x/A$',ylabel=r'$y/A$',xlim=(-1.2,1.2),ylim=(-2.2,2.2))
     axp.set_aspect('equal',adjustable='box')
     axp.set_xticks([-1,0,1]);axp.set_yticks([-2,-1,0,1,2])
-    style.save_figure(fig,figures/(name+'.pdf'))
+    save_figure(fig,figures/(name+'.pdf'))
     plt.close(fig)
 
     def ratio(theta):
@@ -77,14 +74,14 @@ def build():
     name = '理论力学-zpw-模拟题4-期中-fig01'
     np.savetxt(data/(name+'.csv'),np.column_stack([theta,x,y,np.sqrt(radius)*theta]),
                delimiter=',',header='theta,x_over_Y,y_over_Y,time_over_sqrt_Y_over_g',comments='')
-    fig,axp=plt.subplots(figsize=(5.6,5.5),layout="constrained")
-    axp.plot(x,y,label='Stationary-time arc',color=style.COLORS[0],lw=1.35)
-    axp.plot([0,1],[0,1],'--',label='Straight guide',color=style.COLORS[1],lw=1.1)
-    axp.scatter([0,1],[0,1],color='#222222',s=13,zorder=3)
+    fig,axp=plt.subplots(figsize=(3.6,3.4),layout="constrained")
+    axp.plot(x,y,label='Stationary-time arc',color=COLORS[0])
+    axp.plot([0,1],[0,1],'--',label='Straight guide',color=COLORS[1])
+    axp.scatter([0,1],[0,1],color=COLORS[5],s=13,zorder=3)
     axp.set(xlabel=r'$x/Y$',ylabel=r'$y/Y$',xlim=(-.035,1.035),ylim=(1.035,-.035))
     axp.set_aspect('equal',adjustable='box')
-    axp.legend(loc='lower center',bbox_to_anchor=(.5,1.04),ncol=1)
-    style.save_figure(fig,figures/(name+'.pdf'))
+    outside_legend(axp, columns=1, side='top')
+    save_figure(fig,figures/(name+'.pdf'))
     plt.close(fig)
     return {'cw_differential_residual':float(cw_residual),
             'cycloid_theta_f':theta_f,'cycloid_a_over_Y':radius,

@@ -1,0 +1,76 @@
+\heading{第5次作业}
+
+\begin{question}
+设 $n\ge1$ 为整数，$X_1,\ldots,X_n$ 是具有密度 $f$ 的总体 $X$ 的独立同分布样本，$\E[X]=\mu$、$\Var(X)=\sigma^2<\infty$。
+\begin{enumerate}
+\item 从方差的积分定义证明切比雪夫不等式：对任意 $a>0$，\(P(|X-\mu|\ge a)\le\frac{\sigma^2}{a^2}\)。
+\item 利用上述不等式证明样本均值 $\bar X=n^{-1}\sum_iX_i$ 依概率收敛于 $\mu$，即对任意 $\varepsilon>0$，\(P(|\bar X-\mu|\ge\varepsilon)\longrightarrow0\)。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 当 \(a>0\) 时，由被积函数非负及 \((x-\mu)^2\ge a^2\) 于 \(|x-\mu|\ge a\)，
+\[
+\sigma^2\ge\int_{|x-\mu|\ge a}(x-\mu)^2f(x)\dd x
+\ge a^2P(|X-\mu|\ge a).
+\]
+除以 \(a^2\) 即得切比雪夫不等式。
+\item 由样本独立同分布，
+\(\E[\bar X]=\mu\)、\(\Var(\bar X)=\sigma^2/n\)，从而对任意 \(\varepsilon>0\)，\(P(|\bar X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2}\longrightarrow0\)。
+因此 \(\bar X\) 是 \(\mu\) 的一致估计量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设 $X_1,\ldots,X_n$ 独立同分布，$n\ge2$，总体均值为 $\mu$、方差为有限的 $\sigma^2$。
+记 $\bar X=n^{-1}\sum_{i=1}^nX_i$、$\overline{X^2}=n^{-1}\sum_{i=1}^nX_i^2$。
+\begin{enumerate}
+\item 总体均值未知时，证明 \(s^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2=\frac{n}{n-1}(\overline{X^2}-\bar X^2)\) 是 $\sigma^2$ 的无偏估计。
+\item 总体均值 $\mu$ 已知时，证明 \(S^2=\frac{1}{n}\sum_{i=1}^n(X_i-\mu)^2=\overline{X^2}-2\mu\bar X+\mu^2\) 是 $\sigma^2$ 的无偏估计。
+\end{enumerate}
+\begin{solution}
+
+\begin{enumerate}
+\item 由 \(\sum_i(X_i-\bar X)^2=\sum_i(X_i-\mu)^2-n(\bar X-\mu)^2\)，两边取期望，得到
+\((n-1)\E[s^2]=n\sigma^2-n(\sigma^2/n)=(n-1)\sigma^2\)，故 \(s^2\) 无偏。
+\item 对已知均值，\(\E[S^2]=\frac{1}{n}\sum_i\E[(X_i-\mu)^2]=\sigma^2\)。
+题中的两种等价写法由逐项展开平方得到。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设 $X_1,\ldots,X_n$ 是总体 $X$ 的独立同分布样本，$n\ge2$，四阶中心矩有限。记 $\mu=\E[X]$、$\mu_k=\E[(X-\mu)^k]$ 和 $s^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$。
+记 $\bar X=n^{-1}\sum_{i=1}^nX_i$、$\overline{X^2}=n^{-1}\sum_{i=1}^nX_i^2$。
+\begin{enumerate}
+\item 利用样本方差的平移不变性，将变量中心化，展开 $\E[s^4]$。逐类计算非零指标项，证明 \(\Var(s^2)=\frac{1}{n}\left(\mu_4-\frac{n-3}{n-1}\mu_2^2\right)\)。
+\item 对高斯总体，求 $\Var(s^2)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 样本方差对整体平移不变，因此可令 \(\E[X_i]=0\)。记 \(A=\sum_iX_i^2\)、\(B=\sum_iX_i\)，则 \(s^2=\frac{A-B^2/n}{n-1}\)。
+独立性和零均值使含单个一次指标的项消失。逐类计数给出
+\[
+\begin{aligned}
+\E[A^2]&=n\mu_4+n(n-1)\mu_2^2, & \E[AB^2]&=n\mu_4+n(n-1)\mu_2^2,\\
+\E[B^4]&=n\mu_4+3n(n-1)\mu_2^2.
+\end{aligned}
+\]
+在 $A^2=\sum_{i,j}X_i^2X_j^2$ 中，$i=j$ 有 $n$ 项，各贡献 $\mu_4$；$i\ne j$ 有 $n(n-1)$ 项，各贡献 $\mu_2^2$。在 $AB^2=\sum_{i,j,k}X_i^2X_jX_k$ 中仅 $j=k$ 的项非零，因而与 $A^2$ 相同。在 $B^4$ 中，全相同的四个指标有 $n$ 项；两两配对的不同指标先选 $\binom n2$ 对，再排列 $4!/(2!2!)=6$ 次，共 $3n(n-1)$ 项。于是
+\[
+\begin{aligned}
+\E[s^4]&=\frac{\E[A^2]-2\E[AB^2]/n+\E[B^4]/n^2}{(n-1)^2}\\
+&=\frac{\mu_4}{n}+\frac{n^2-2n+3}{n(n-1)}\mu_2^2.
+\end{aligned}
+\]
+减去 \((\E[s^2])^2=\mu_2^2\)，得 \(\Var(s^2)=\frac{1}{n}\left(\mu_4-\frac{n-3}{n-1}\mu_2^2\right)\)。
+\item 标准正态密度 $\phi$ 满足 $\phi'(z)=-z\phi(z)$。分部积分给出 \(\int_{\mathbb R}z^4\phi(z)\dd z=3\int_{\mathbb R}z^2\phi(z)\dd z=3\)。
+故高斯总体有 $\mu_2=\sigma^2$、$\mu_4=3\sigma^4$，代入得
+$\Var(s^2)=2\sigma^4/(n-1)$；零方差时两边均为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+

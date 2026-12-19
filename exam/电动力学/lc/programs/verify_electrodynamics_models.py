@@ -17,7 +17,7 @@ import sympy as sp
 
 PROJECT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(PROJECT))
-from preamble import apply_style, save_figure
+from preamble import apply_style, save_figure, COLORS, outside_legend
 import matplotlib.pyplot as plt
 
 BASE = Path(__file__).resolve().parents[1]
@@ -181,11 +181,11 @@ def plot():
     data.parent.mkdir(parents=True,exist_ok=True)
     np.savetxt(data,np.column_stack([a,values]),delimiter=",",
                header="kd_dimensionless,P_two_over_P_one",comments="",fmt="%.12g")
-    fig,ax=plt.subplots(figsize=(7.2,4.5),layout="constrained")
+    fig,ax=plt.subplots(figsize=(7.2,3.1),layout="constrained")
     ax.plot(a,values,label="Two coherent dipoles")
-    ax.axhline(2,color="#777777",lw=1,ls="--",label="Large-separation limit")
+    ax.axhline(2,color=COLORS[5],lw=1,ls="--",label="Large-separation limit")
     ax.set(xlabel=r"$a=kd$",ylabel=r"$P_2/P_1$",xlim=(0,30),ylim=(1.1,4.15))
-    ax.legend(loc="lower center",bbox_to_anchor=(.5,1.04),ncol=1)
+    outside_legend(ax,columns=2,side="top")
     ax.grid(alpha=.16)
     save_figure(fig,BASE/"figures"/"电动力学-lc-模拟题3-期末-fig01.pdf")
 

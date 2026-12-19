@@ -6,22 +6,25 @@ lengths use sqrt(hbar/(m*omega)); state n=3 has Hermite index 5.
 from pathlib import Path
 from math import factorial
 import json
+import sys
+
 import numpy as np
 from scipy import constants as c
 from scipy.integrate import quad
-from scipy.special import ai_zeros, airy, eval_hermite, ellipk, ellipe
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import sys
+from scipy.special import ai_zeros, airy, ellipe, ellipk, eval_hermite
+
 PROJECT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
 sys.path.insert(0, str(PROJECT))
-from preamble import apply_style, save_figure, style_3d
-apply_style()
+from preamble import COLORS, apply_style, save_figure
+import matplotlib.pyplot as plt
 
+apply_style()
 P = Path(__file__).resolve().parent
 YEAR = 365.25 * 86400
-BLUE, ORANGE, GREEN = "#235b86", "#bd6231", "#43896a"
+BLUE, ORANGE, GREEN = COLORS[:3]
+GRAY = COLORS[5]
+
+
 def alpha_decay():
     m = c.physical_constants["alpha particle mass"][0]
     m_he = 4.00260325413
@@ -117,24 +120,26 @@ def half_oscillator():
     x = np.linspace(0, 6, 1800)
     wkb = N*np.array([half_patch(y, core, outer) for y in x])
     exact = half_exact(x)
-    fig, axes = plt.subplots(2, 1, figsize=(7, 7.2), sharex=True,
-                             gridspec_kw={"height_ratios": [2.6, 1.2]})
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.8))
     axes[0].plot(x, exact, color=BLUE, lw=1.9, label="Exact, Hermite index 5")
-    axes[0].plot(x, wkb, "--", color=ORANGE, lw=1.5, label="Normalized WKB with Airy matching")
+    axes[0].plot(x, wkb, "--", color=ORANGE, lw=1.5,
+                 label="Normalized WKB with Airy matching")
     for ax in axes:
         ax.axvspan(B-outer, B+outer, color=GREEN, alpha=.08)
         ax.axvspan(B-core, B+core, color=GREEN, alpha=.10)
-        ax.axvline(B, color="#777777", ls=":", lw=.8)
-        ax.axhline(0, color="#aaaaaa", lw=.5)
-    axes[0].set(ylabel=r"$\sqrt{\ell}\,\psi(x)$", xlim=(0, 6), ylim=(-.88, 1.03))
-    axes[0].legend(loc='lower center', bbox_to_anchor=(0.5, 1.03), ncol=1, frameon=False)
+        ax.axvline(B, color=GRAY, ls=":", lw=.8)
+        ax.axhline(0, color=GRAY, lw=.5, alpha=.5)
+    axes[0].set(xlabel=r"$\xi=x/\ell$", ylabel=r"$\sqrt{\ell}\,\psi(x)$",
+                xlim=(0, 6), ylim=(-.88, 1.03))
     axes[0].text(5.94, .89, r"$n=3,\ E=11\hbar\omega/2$", ha="right")
     axes[1].plot(x, wkb-exact, color=ORANGE)
     axes[1].set(xlabel=r"$\xi=x/\ell,\quad\ell=\sqrt{\hbar/(m\omega)}$",
                 ylabel="Difference", ylim=(-.025, .025))
-    fig.tight_layout()
-    save_figure(fig, P/"第9章-WKB近似-fig01.pdf", close=False)
-    plt.close(fig)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, .82),
+               ncol=2, frameon=False)
+    fig.subplots_adjust(left=.075, right=.985, bottom=.21, top=.78, wspace=.26)
+    save_figure(fig, P/"第9次作业-fig01.pdf")
     return dict(trials=trials, chosen=chosen,
                 normalized_integral=half_integral(
                     lambda x: (N*half_patch(x, core, outer))**2, core, outer))
@@ -145,7 +150,7 @@ def double_well():
     # a/ell=3 and E/(hbar*omega)=1/2.
     x = np.linspace(-5.5, 5.5, 1600)
     a, E, b = 3., .5, 1.
-    fig, ax = plt.subplots(figsize=(7, 5.6))
+    fig, ax = plt.subplots(figsize=(7.4, 3.7))
     ax.plot(x, .5*(abs(x)-a)**2, color=BLUE, lw=1.8, label=r"$V(x)$")
     ax.axhline(E, color=ORANGE, ls="--", lw=1.3, label=r"$E=\hbar\omega/2$")
     t = np.linspace(-a+b, a-b, 500)
@@ -156,45 +161,58 @@ def double_well():
     ax.set_xticks([-a-b, -a+b, 0, a-b, a+b],
                   [r"$-x_2/\ell$", r"$-x_1/\ell$", "$0$",
                    r"$x_1/\ell$", r"$x_2/\ell$"])
-    ax.annotate(r"$V(0)=m\omega^2a^2/2$", xy=(0,4.5), xytext=(1.6,5.3), ha='center', va='bottom', arrowprops=dict(arrowstyle='-', lw=.9))
+    ax.annotate(r"$V(0)=m\omega^2a^2/2$", xy=(0, 4.5), xytext=(1.6, 5.3),
+                ha='center', va='bottom', arrowprops=dict(arrowstyle='-', lw=.9))
     ax.set(xlim=(-5.2, 5.2), ylim=(-.25, 6.2),
            xlabel=r"$x/\ell$", ylabel=r"$V/(\hbar\omega)$")
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
-    fig.tight_layout()
-    save_figure(fig, P/"第9章-WKB近似-fig02.pdf", close=False)
-    plt.close(fig)
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .01),
+               ncol=3, frameon=False)
+    fig.tight_layout(rect=(0, .10, 1, 1))
+    save_figure(fig, P/"第9次作业-fig02.pdf")
 
 
 def stark():
     V0, a, field = 3.204353268e-18, 1e-10, 7e6
-    F=c.e*field
-    eps=np.pi**2*c.hbar**2/(8*c.m_e*a*a)
-    binding=V0-eps;x2=binding/F
-    gamma=2*np.sqrt(2*c.m_e)*(binding-F*a)**1.5/(3*c.hbar*F)
-    v=np.sqrt(2*eps/c.m_e)
-    log_tau_s=np.log10(4*a/v)+2*gamma/np.log(10)
-    U=1e-18
-    fig,axes=plt.subplots(1,2,figsize=(9.0, 5))
-    ax=axes[0]
-    for lo,hi,inside in [(-2,-1,False),(-1,1,True),(1,3,False)]:
-        x=np.linspace(lo,hi,100)*a
-        ax.plot(x/a,(-F*x-(V0 if inside else 0))/U,color=BLUE)
-    for z in [-1,1]:ax.vlines(z,(-V0-F*a*z)/U,-F*a*z/U,color=BLUE)
-    ax.axhline(-binding/U,color=ORANGE,ls='--',label=r'$E\simeq-1.69819\times10^{-18}$ J')
-    ax.set(xlim=(-2,3),ylim=(-3.7,.5),xlabel=r'$x/a$',ylabel=r'Energy / $(10^{-18}\,\mathrm{J})$',title='Atomic scale')
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
-    ax=axes[1];u=np.linspace(0,1.8e-6,500);V=-F*(a+u)
-    ax.plot(u,V/U,color=BLUE,label=r'$V=-\alpha x$')
-    ax.axhline(-binding/U,color=ORANGE,ls='--',label=r'$E$')
-    ax.fill_between(u,-binding/U,V/U,where=V>=-binding,interpolate=True,color=GREEN,alpha=.18)
-    ax.plot(x2-a,-binding/U,'o',color=ORANGE,ms=4)
-    ax.annotate(r'$x_2$',(x2-a,-binding/U),xytext=(5,7),textcoords='offset points')
-    ax.text(.45e-6,-1.25,'Tunneling barrier',color=GREEN,ha='center',fontsize=15)
-    ax.set(xlim=(0,1.8e-6),ylim=(-2.1,.16),xlabel=r'$(x-a)$ (m)',title='Escape barrier')
-    ax.ticklabel_format(axis='x',style='sci',scilimits=(-3,3),useMathText=True);ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
-    fig.tight_layout();save_figure(fig, P/'第9章-WKB近似-fig03.pdf', close=False);plt.close(fig)
-    return dict(epsilon_J=eps,binding_J=binding,x2_m=x2,gamma=gamma,speed_m_s=v,
-                right_wall_attempt_frequency_Hz=v/(4*a),log10_tau_s=log_tau_s)
+    F = c.e*field
+    eps = np.pi**2*c.hbar**2/(8*c.m_e*a*a)
+    binding = V0-eps
+    x2 = binding/F
+    gamma = 2*np.sqrt(2*c.m_e)*(binding-F*a)**1.5/(3*c.hbar*F)
+    v = np.sqrt(2*eps/c.m_e)
+    log_tau_s = np.log10(4*a/v)+2*gamma/np.log(10)
+    U = 1e-18
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.9))
+    ax = axes[0]
+    for lo, hi, inside in [(-2, -1, False), (-1, 1, True), (1, 3, False)]:
+        x = np.linspace(lo, hi, 100)*a
+        ax.plot(x/a, (-F*x-(V0 if inside else 0))/U, color=BLUE)
+    for z in [-1, 1]:
+        ax.vlines(z, (-V0-F*a*z)/U, -F*a*z/U, color=BLUE)
+    ax.axhline(-binding/U, color=ORANGE, ls='--')
+    ax.set(xlim=(-2, 3), ylim=(-3.7, .5), xlabel=r'$x/a$',
+           ylabel=r'Energy / $(10^{-18}\,\mathrm{J})$', title='Atomic scale')
+    ax = axes[1]
+    u = np.linspace(0, 1.8e-6, 500)
+    V = -F*(a+u)
+    ax.plot(u, V/U, color=BLUE, label=r'$V=-\alpha x$')
+    ax.axhline(-binding/U, color=ORANGE, ls='--', label=r'$E$')
+    ax.fill_between(u, -binding/U, V/U, where=V >= -binding,
+                    interpolate=True, color=GREEN, alpha=.18)
+    ax.plot(x2-a, -binding/U, 'o', color=ORANGE, ms=4)
+    ax.annotate(r'$x_2$', (x2-a, -binding/U), xytext=(5, 7),
+                textcoords='offset points')
+    ax.text(.45e-6, -1.25, 'Tunneling barrier', color=GREEN, ha='center')
+    ax.set(xlim=(0, 1.8e-6), ylim=(-2.1, .16), xlabel=r'$(x-a)$ (m)',
+           title='Escape barrier')
+    ax.ticklabel_format(axis='x', style='sci', scilimits=(-3, 3), useMathText=True)
+    handles, labels = axes[1].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .01),
+               ncol=2, frameon=False)
+    fig.tight_layout(rect=(0, .10, 1, 1))
+    save_figure(fig, P/'第9次作业-fig03.pdf')
+    return dict(epsilon_J=eps, binding_J=binding, x2_m=x2, gamma=gamma, speed_m_s=v,
+                right_wall_attempt_frequency_Hz=v/(4*a), log10_tau_s=log_tau_s)
 
 
 def beer():
@@ -210,12 +228,11 @@ def beer():
 
 def over_barrier():
     eta = 5.  # a sqrt(2 m V0)/hbar
-    fig, axes = plt.subplots(1, 3, figsize=(9.0, 5.2))
+    fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.5))
     x = np.linspace(-4, 4, 700)
     axes[0].plot(x, 1/np.cosh(x)**2, color=BLUE, label=r"$\mathrm{sech}^2(x/a)$")
     axes[0].plot(x, 1/(1+x*x), color=ORANGE, ls="--", label=r"$[1+(x/a)^2]^{-1}$")
     axes[0].set(xlabel=r"$x/a$", ylabel=r"$V/V_0$", ylim=(0, 1.1))
-    axes[0].legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
     energy = 2.
     for name, ymax, color, ls in [
             ("sech", np.arccos(1/np.sqrt(energy)), BLUE, "-"),
@@ -236,9 +253,11 @@ def over_barrier():
     axes[2].semilogy(e, np.exp(-2*lam_lor), color=ORANGE, ls="--")
     axes[2].set(xlabel=r"$E/V_0$", ylabel=r"$R\simeq e^{-2\lambda}$",
                 title=r"$a\sqrt{2mV_0}/\hbar=5$")
-    fig.tight_layout()
-    save_figure(fig, P/"第9章-WKB近似-fig04.pdf", close=False)
-    plt.close(fig)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .01),
+               ncol=2, frameon=False)
+    fig.tight_layout(rect=(0, .10, 1, 1))
+    save_figure(fig, P/"第9次作业-fig04.pdf")
     # Independent quadrature checks of the two analytic expressions.
     checks = []
     for e in [1.2, 2., 5., 20.]:
@@ -256,27 +275,34 @@ def over_barrier():
 
 def gamow_slope():
     # Ground-state alpha energies and total half-lives; exact unit conversions.
-    m=c.physical_constants['alpha particle mass'][0]
-    per_Z=(2*np.pi/np.log(10)*2*c.e**2/(4*np.pi*c.epsilon_0*c.hbar)*np.sqrt(m/2))
-    energies=np.array([5.32012,4.7746,4.198])*1e6*c.e
-    half_lives=np.array([68.9,2.455e5,4.468e9])*YEAR
-    X=1/np.sqrt(energies);Y=np.log10(half_lives)
-    slope,intercept=np.polyfit(X,Y,1);theory=90*per_Z
-    fig,ax=plt.subplots(figsize=(6.4, 4.5),layout='constrained')
-    xx=np.linspace(X.min()*.995,X.max()*1.005,300)
-    ax.plot(xx/1e6,intercept+slope*xx,color=BLUE,label='Fit to the data')
-    ax.plot(xx/1e6,Y.mean()+theory*(xx-X.mean()),color=ORANGE,ls='--',label='Leading Gamow slope')
-    ax.scatter(X/1e6,Y,color=BLUE,zorder=3)
-    for x,y,label in zip(X/1e6,Y,[r'$^{232}\mathrm{U}$',r'$^{234}\mathrm{U}$',r'$^{238}\mathrm{U}$']):
-        ax.annotate(label,(x,y),xytext=(0,22) if x==X[0]/1e6 else (-10,22),
-                    ha='left' if x==X[0]/1e6 else 'right',textcoords='offset points')
-    ax.set(xlabel=r'$E^{-1/2}/(10^6\,\mathrm{J}^{-1/2})$',ylabel=r'$\log_{10}(t_{1/2}/\mathrm{s})$')
+    m = c.physical_constants['alpha particle mass'][0]
+    per_Z = (2*np.pi/np.log(10)*2*c.e**2/(4*np.pi*c.epsilon_0*c.hbar)*np.sqrt(m/2))
+    energies = np.array([5.32012, 4.7746, 4.198])*1e6*c.e
+    half_lives = np.array([68.9, 2.455e5, 4.468e9])*YEAR
+    X = 1/np.sqrt(energies)
+    Y = np.log10(half_lives)
+    slope, intercept = np.polyfit(X, Y, 1)
+    theory = 90*per_Z
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    xx = np.linspace(X.min()*.995, X.max()*1.005, 300)
+    ax.plot(xx/1e6, intercept+slope*xx, color=BLUE, label='Fit to the data')
+    ax.plot(xx/1e6, Y.mean()+theory*(xx-X.mean()), color=ORANGE, ls='--',
+            label='Leading Gamow slope')
+    ax.scatter(X/1e6, Y, color=BLUE, zorder=3)
+    for x, y, label in zip(X/1e6, Y, [r'$^{232}\mathrm{U}$', r'$^{234}\mathrm{U}$',
+                                      r'$^{238}\mathrm{U}$']):
+        ax.annotate(label, (x, y), xytext=(0, 22) if x == X[0]/1e6 else (-10, 22),
+                    ha='left' if x == X[0]/1e6 else 'right', textcoords='offset points')
+    ax.set(xlabel=r'$E^{-1/2}/(10^6\,\mathrm{J}^{-1/2})$',
+           ylabel=r'$\log_{10}(t_{1/2}/\mathrm{s})$')
     ax.set_ylim(Y.min()-.8, Y.max()+1.5)
     ax.grid(False)
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
-    save_figure(fig, P/'第9章-WKB近似-fig05.pdf', close=False);plt.close(fig)
-    return dict(per_daughter_Z_J_sqrt=per_Z,energies_J=energies.tolist(),half_lives_s=half_lives.tolist(),
-                fitted_slope_J_sqrt=slope,intercept=intercept,theory_J_sqrt=theory,
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.28), ncol=2, frameon=False)
+    fig.tight_layout()
+    save_figure(fig, P/'第9次作业-fig05.pdf')
+    return dict(per_daughter_Z_J_sqrt=per_Z, energies_J=energies.tolist(),
+                half_lives_s=half_lives.tolist(),
+                fitted_slope_J_sqrt=slope, intercept=intercept, theory_J_sqrt=theory,
                 relative_difference=slope/theory-1)
 
 

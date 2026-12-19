@@ -39,7 +39,7 @@ compile.py  preamble.tex  preamble.py
 |------|------|------|
 | 试卷 | `<课程>-<教师>-<年份><学期>-<类型>.tex` | `电动力学-slj-25秋-期末.tex` |
 | 模拟题 | `<课程>-<教师>-模拟题<N>-<期中\|期末>.tex` | `固体物理学-lj-模拟题2-期末.tex` |
-| 作业 | `第<N>次作业.tex` 或 `第<N>章-<名称>.tex` | `第3次作业.tex` |
+| 作业 | `第<N>次作业.tex` | `第3次作业.tex` |
 | 配图 | `<所属卷名>-fig<NN>.pdf` | `量子力学-wf-23秋-期中-fig01.pdf` |
 | 生成脚本 | 与所产配图同名 `.py` | `quantum_bound_states.py` |
 | 数据 | 与所产配图同名 `.csv` 或 `.json` | `第7次作业-fig01.csv` |
@@ -88,6 +88,8 @@ compile.py  preamble.tex  preamble.py
 ### 2.2 组卷
 
 `compile.py` 把所选题源拼成一份卷子，产物写入 `build/`，并在根目录回写 `main.tex`（中间文件，不入库）。
+
+- 题源按 `<课程>/<教师>` 分组连续输出：目录与正文依次为课程、题目；不单独设教师标题或教师目录层级。题目显示标题与页眉自动带课程名和教师前缀（如 `量子场论-yzh-第1次作业`），`\heading{...}` 只写学科内容名（如 `第1次作业`）。
 
 | 参数 | 作用 |
 |------|------|
@@ -200,10 +202,11 @@ python exam/<课程>/<教师>/figures/<脚本名>.py
 
 ### 4.3 公式与分页
 
-- 行内不堆叠多层 `\frac`、连串根式、宽矩阵与长求和；确需复杂表达式就转为行间公式，但也不把每个简单式子单独成行。
+- 行内不堆叠多层 `\frac`、连串根式、宽矩阵与长求和；确需复杂表达式就转为行间公式，但也不把每个简单式子单独成行。长定义、独立结果、多行等式链与含矩阵/积分/求和的式子，即使原稿写在 `\(...\)` 中，也应改为行间公式。
 - 多步变形用 `align`/`aligned`，在同一等号列对齐；一行放得下就不强行断行，超宽时在逻辑断点处换行，不让等号或运算符悬空。
 - 公式编号只给被后文引用的式子；删除模板化编号与重复 `\label`，引用必须落在实际小问上。
 - 不用全局缩小字号、`\small` 或极小图例去掩盖排版拥挤。
+- 表格留白统一由 `preamble.tex` 控制：`tabular`/`longtable` 内 `\arraystretch=1.25`、`\extrarowheight=1pt`、`\tabcolsep=7.5pt`，booktabs 上下规则间距 `0.6ex`，表格前后留 `0.6em` 垂直间距（`longtable` 用 `\LTpre/\LTpost`）。题源不再局部收紧行距或列距；不要用 `@{}` 去掉有竖线表格的内边距。
 
 ### 4.4 统计分位数
 
@@ -239,9 +242,19 @@ python exam/<课程>/<教师>/figures/<脚本名>.py
 
 图必须与题目物理一致、尺度与箭头规范、标签无遮挡，插在相关题解附近；图内不堆冗余说明，图注只写必要参数。图内标签与解答文字使用的记号必须同一套。
 
-### 4.7 TikZ
+### 4.7 TikZ 与 Feynman 图
 
 能画则优先 TikZ，仅复杂几何或照片改用 `\pyfig`。全库样式已在 `preamble.tex` 统一：线宽 0.75pt、圆头圆角接头、Stealth 箭头 2mm×1.4mm、图内字号 12/14pt、六色板 `CourseBlue/Orange/Purple/Green/Gold/Gray`。题内只允许局部节点样式（如二叉树节点），不得改全局 `every picture`、字体或颜色。
+
+Feynman 图一律使用 `preamble.tex` 的共享样式与宏，不在题源或脚本里重造线型、箭头和顶点：传播子 `feynfermion`、`feynscalar`、`feynphoton`、`feyngluon`，带箭头线 `feynarrow`、`feynscalararrow`，叠加箭头 `feynmarkarrow`，反项顶点 `feynct`，以及 `\feynvertex`、`\feynext`、`\feynlabelfont`、`\feyncapfont`、`\feyntag`、`\feynrow`、`\feyncaption`。独立编译的 TikZ 图使用
+
+```latex
+\documentclass[tikz,border=2pt]{standalone}
+\def\CourseFigureStandalone{1}
+\input{../../../../preamble.tex}
+```
+
+Python 脚本不得自行绘制 Feynman 线型或箭头，应改为共享样式 TikZ 图。
 
 ```latex
 \begin{tikzpicture}[level distance=9mm,
@@ -264,7 +277,8 @@ python exam/<课程>/<教师>/figures/<脚本名>.py
 
 ### 5.3 脚本规范
 
-- 只允许 `from preamble import apply_style, save_figure, COLORS` 及 `outside_legend`、`style_3d` 等公共辅助；禁止自写 `rcParams`、字体设置、`plt.savefig`、硬编码颜色与字号。
+- 只允许从 `preamble.py` 取 `apply_style`、`save_figure`、`COLORS` 及 `outside_legend`、`style_3d` 等公共辅助；禁止自写 `rcParams`、字体设置、`plt.savefig`、硬编码颜色与字号。
+- 图件尺寸按版面设计：多子图优先横排或 `2x2` 紧凑网格，避免纵向堆叠和一图占大半页；图宽通常为 `0.75–0.95\linewidth`，自然高度不超过约 `0.28\textheight`。`\pyfig[宽度]` 中的宽度与 `\includegraphics[width=...]` 均按最大宽度处理，不放大原始图件；图注简洁、与正文记号一致。
 - 每个脚本自带数据：CSV/JSON 与产物同目录同名，脚本内联模型参数，不依赖外部输入。
 - 同一张图只有一个生成脚本；脚本改动后必须重跑，确认同名路径上的 PDF 已更新。
 

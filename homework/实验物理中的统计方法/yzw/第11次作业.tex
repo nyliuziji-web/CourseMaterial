@@ -1,0 +1,135 @@
+\heading{第11次作业}
+
+\begin{question}
+探测器平面位于 $z=a>0$，测得横向位置为 $x$，真位置为 $x'$。由测量位置得到的出射方向余弦为 $c=a/\sqrt{x^2+a^2}$。设 $\sigma_x>0$， \(x\) 的分辨率函数服从高斯分布
+
+\[
+s(x|x')=\frac{1}{\sqrt{2\pi}\sigma_x}\exp\left[-\frac{(x-x')^2}{2\sigma_x^2}\right].
+\]
+
+求测量余弦 $c$ 的分辨率函数，并说明如何以真余弦 $c'=a/\sqrt{x'^2+a^2}$ 参数化。
+\begin{solution}
+对 $0<c<1$，反函数有两个分支
+\[
+x_\pm(c)=\pm\frac{a\sqrt{1-c^2}}{c},\qquad
+\left|\frac{\dd x_\pm}{\dd c}\right|=\frac{a}{c^2\sqrt{1-c^2}}.
+\]
+题设高斯测量分布覆盖整个实轴，因此两支必须相加：
+\[
+s_c(c\mid x')=\frac{a}{\sqrt{2\pi}\sigma_xc^2\sqrt{1-c^2}}
+\left[
+\exp\!\left(-\frac{(x_+(c)-x')^2}{2\sigma_x^2}\right)
++\exp\!\left(-\frac{(x_-(c)-x')^2}{2\sigma_x^2}\right)
+\right].
+\]
+在 $0<c<1$ 之外，密度可取零。上述密度满足 $\int_0^1s_c(c\mid x')\dd c=1$，并且只依赖 $|x'|$。给定真余弦 $0<c'\le1$，以 \(|x'|=\frac{a\sqrt{1-c'^2}}{c'}\) 代入即可得到 $s_c(c\mid c')$，正负号任选其一都给出相同的双分支和。$c=1$ 处有可积的密度发散，但没有点质量。
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设整数 $M\ge1$，对等区间宽度的直方图 \(\mu=(\mu_1,\ldots,\mu_M)\)，考虑 \(k=1\) 的
+吉洪诺夫正则化函数，
+
+\[
+S(\mu)=-\sum_{i=1}^{M-1}(\mu_i-\mu_{i+1})^2.
+\]
+
+求 \(M\times M\) 维矩阵 \(G\)，使得 \(S(\mu)\) 可以表示成以下形式
+
+\[
+S(\mu)=-\sum_{i,j=1}^{M}G_{ij}\mu_i\mu_j=-\mu^{\mathsf T} G\mu.
+\]
+\begin{solution}
+当 \(M\ge2\) 时，展开平方和：
+\[
+\sum_{i=1}^{M-1}(\mu_i-\mu_{i+1})^2
+=\mu_1^2+\mu_M^2+2\sum_{i=2}^{M-1}\mu_i^2
+-2\sum_{i=1}^{M-1}\mu_i\mu_{i+1}.
+\]
+因此 \(S(\mu)=-\mu^{\mathsf T} G\mu\)，非零矩阵元为
+\[
+G_{11}=G_{MM}=1,\qquad
+G_{ii}=2\ (2\le i\le M-1),\qquad
+G_{i,i+1}=G_{i+1,i}=-1,
+\]
+其中最后一式的指标为 $1\le i<M$，其余矩阵元为 \(0\)。若 \(M=1\)，求和为空，故 \(G=(0)\)。
+\pyfig[0.50\linewidth]{figures/第11次作业-fig01.pdf}{\(M=8\) 时一阶吉洪诺夫矩阵 \(G\) 的结构示意。}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设 $M\ge1$ 为整数，直方图期望为 $\mu_i\ge0$，总期望 $\mu_{\mathrm{tot}}=\sum_{i=1}^M\mu_i>0$，定义 $p_i=\mu_i/\mu_{\mathrm{tot}}$。参考分布满足 $q_i\ge0$、$\sum_iq_i=1$，取 $0\ln0=0$。
+\begin{enumerate}
+\item 用拉格朗日乘子法证明香农熵 $H(p)=-\sum_i p_i\ln p_i$ 在均匀分布时达到最大值。
+\item 对参考分布正则化函数 \(K(p;q)=-\sum_i p_i\ln\frac{p_i}{Mq_i}\)，证明最大值在 $p=q$ 时取得。若 $p_i=q_i=0$，该项取零；若 $p_i>0,q_i=0$，该项取负无穷。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在约束 $\sum_i p_i=1$ 下，以 $\lambda$ 为拉格朗日乘子，构造
+\[
+L(\mathbf{p},\lambda)
+=-\sum_i p_i\log p_i+\lambda\left(\sum_i p_i-1\right).
+\]
+由 \(\frac{\partial L}{\partial p_i}=-(\log p_i+1)+\lambda=0\) 可知所有 \(p_i\) 相等。结合归一化条件，得到 \(p_i=\frac{1}{M}\)，\(H_{\max}=\log M\)。
+海森矩阵为 \(-\diag(1/p_i)\)，在概率单纯形内部负定。若边界分布仅有 $r<M$ 个正概率，对其支撑上的同一极值问题可得 $H\le\log r<\log M$。因此均匀分布是全局唯一最大点；$M=1$ 时唯一分布的熵为零。
+
+\item 由定义可得
+\[
+K(\mathbf{p};\mathbf{q})
+=-\sum_{i=1}^M p_i\log\frac{p_i}{Mq_i}
+=\log M-\sum_{i=1}^M p_i\log\frac{p_i}{q_i}
+=\log M-D_{\mathrm{KL}}(\mathbf{p}\Vert\mathbf{q}).
+\]
+为证 \(D_{\mathrm{KL}}\) 非负，利用 \(-\log t\ge1-t\)，有 \(\sum_{p_i>0}p_i\log\frac{p_i}{q_i}\ge\sum_{p_i>0}(p_i-q_i)\ge0\)。
+若存在 \(p_i>0,q_i=0\)，左侧为正无穷。等号要求 \(p=q\)，所以 \(K(\mathbf{p};\mathbf{q})\le \log M\)。
+等号当且仅当 $p=q$，故此时取得唯一最大值。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设 $N,M\ge1$ 为整数，$\mathbf{1}_N=(1,\ldots,1)^{\mathsf T}\in\mathbb{R}^N$、$I_M$ 为 $M$ 阶单位矩阵。观测直方图 $n\in\mathbb{R}^N$ 的期望为 $\E[n]=R\mu$、协方差为已知正定矩阵 $V$。已知响应矩阵 $R\in\mathbb{R}^{N\times M}$ 和对称半正定正则化矩阵 $G\in\mathbb{R}^{M\times M}$，取 $\alpha>0$，并假设 $\ker R\cap\ker G=\{0\}$。估计时在 $\mathbb{R}^M$ 中优化谱参数 $\mu$。
+\begin{enumerate}
+\item 极大化
+\[
+ \Phi(\mu)=-\frac{\alpha}{2}(n-R\mu)^{\mathsf T}V^{-1}(n-R\mu)-\mu^{\mathsf T}G\mu,
+\]
+求线性估计 $\hat\mu=An$ 及其协方差。
+\item 增加总数约束 $\mathbf{1}_N^{\mathsf T}R\mu=\mathbf{1}_N^{\mathsf T}n$。用乘子项 $\lambda(\mathbf{1}_N^{\mathsf T}n-\mathbf{1}_N^{\mathsf T}R\mu)$ 求受约束估计 $\hat\mu=Bn$ 及其协方差，并讨论 $R^{\mathsf T}\mathbf{1}_N=0$ 的情形。
+\item 对上述两种线性估计，先求真实偏差 $b=\E[\hat\mu]-\mu$，再将其中未知真谱替换为相应估计谱，构造偏差估计 $\hat b$。
+\end{enumerate}
+\begin{solution}
+令 $K=\alpha R^{\mathsf T}V^{-1}R+2G$。对任意非零向量 $v$，\(v^{\mathsf T}Kv=\alpha(Rv)^{\mathsf T}V^{-1}(Rv)+2v^{\mathsf T}Gv>0\)，因为两项同时为零将使 $v\in\ker R\cap\ker G$。因此 $K$ 正定，目标函数严格凹，驻点就是唯一最大值。
+\begin{enumerate}
+\item 对 \(\mu\) 求导，得到
+\[
+\alpha R^{\mathsf T}V^{-1}(n-R\hat\mu)-2G\hat\mu=0,
+\qquad \hat\mu=An,\qquad A=K^{-1}\alpha R^{\mathsf T}V^{-1}.
+\]
+线性误差传播给出精确协方差
+\[
+U=AVA^{\mathsf T}=\alpha^2K^{-1}R^{\mathsf T}V^{-1}RK^{-1}.
+\]
+\item 记 \(c=R^{\mathsf T}\mathbf{1}_N\)，约束为 \(c^{\mathsf T}\mu=\mathbf{1}_N^{\mathsf T}n\)。拉格朗日函数对 $\mu$ 的驻点方程为 \(K\hat\mu=\alpha R^{\mathsf T}V^{-1}n-\lambda c\)。
+当 \(c\ne0\) 时，代入约束得 \(\lambda=\frac{c^{\mathsf T}An-\mathbf{1}_N^{\mathsf T}n}{c^{\mathsf T}K^{-1}c}\)，\(\hat\mu=Bn\)，其中
+\[
+B=A+\frac{K^{-1}c(\mathbf{1}_N^{\mathsf T}-c^{\mathsf T}A)}{c^{\mathsf T}K^{-1}c},
+\qquad U_{\mathrm{constr}}=BVB^{\mathsf T}.
+\]
+右端总数来自同一组随机数据 \(n\)，已包含在 \(B\) 的数据依赖中，不能将其当作无波动常数另作协方差计算。若 \(c=0\)，则总数约束左侧恒为零：观测总数非零时无可行解；观测总数为零时约束冗余，估计点与无约束解相同。但 $\Var(\mathbf{1}_N^{\mathsf T}n)=\mathbf{1}_N^{\mathsf T}V\mathbf{1}_N>0$，故 $c=0$ 时约束并非对所有数据可行，不能把该受限程序视为全样本空间上的线性估计。
+\item 对任意线性估计矩阵 \(T\)，由 \(\E[n]=R\mu\)，\(b=(TR-I_M)\mu\)，\(\hat b=(TR-I_M)\hat\mu\)。
+无约束时 \(AR-I_M=-2K^{-1}G\)，因此
+\(\hat b_a=-2K^{-1}G\hat\mu_a\)。有总数约束且 $c\ne0$ 时，
+\[
+BR-I_M=-2K^{-1}G+
+\frac{2K^{-1}c\,c^{\mathsf T}K^{-1}G}{c^{\mathsf T}K^{-1}c},\qquad
+\hat b_b=(BR-I_M)\hat\mu_b.
+\]
+这是将未知真谱代入估计谱所得的偏置估计，本身一般不无偏。
+\end{enumerate}
+\end{solution}
+\end{question}
+

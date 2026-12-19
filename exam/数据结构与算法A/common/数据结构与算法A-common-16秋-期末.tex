@@ -26,14 +26,14 @@ C 成立。设源点为 $s$，取所有与 $s$ 相接的最小权边。任一最
 有向图 $G$ 如下图所示：
 
 \begin{center}
-\begin{tikzpicture}[>=stealth,scale=0.9]
+\begin{tikzpicture}[scale=0.9]
   \node[draw,circle,minimum size=8mm] (v1) at (0,1.6) {$V_1$};
   \node[draw,circle,minimum size=8mm] (v3) at (0,0) {$V_3$};
   \node[draw,circle,minimum size=8mm] (v4) at (2.2,-0.45) {$V_4$};
   \node[draw,circle,minimum size=8mm] (v2) at (4.0,1.2) {$V_2$};
-  \draw[->,thick] (v1) -- (v3);
-  \draw[->,thick] (v3) -- (v4);
-  \draw[->,thick] (v2) -- (v4);
+  \draw[->] (v1) -- (v3);
+  \draw[->] (v3) -- (v4);
+  \draw[->] (v2) -- (v4);
 \end{tikzpicture}
 \end{center}
 
@@ -99,14 +99,14 @@ AVL 树要求每个结点左右子树的高度差不超过 $1$，叶高度为 $0
 插入后，在等概率下查找成功的平均检索长度为\blank。\\
 \begin{solution}
 插入 1 时在结点 4 处右旋；插入 3 时在结点 5 处作 LR 调整；插入 8 时在结点 5 处作 RL 调整。最终树为
-\begin{center}\begin{tikzpicture}[y=1.25cm,treenode/.style={draw,circle,minimum size=8mm,inner sep=2pt},blacknode/.style={draw,rectangle,minimum size=8mm,inner sep=2pt},rednode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
+\begin{center}\begin{tikzpicture}[y=1.25cm,treenode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
 \node[treenode] (n0) at (0.0,-1.9) {1};
 \node[treenode] (n1) at (0.95,-0.95) {2};
 \node[treenode] (n2) at (1.9,-1.9) {3};
-\node[treenode] (n3) at (2.8499999999999996,0.0) {4};
+\node[treenode] (n3) at (2.85,0.0) {4};
 \node[treenode] (n4) at (3.8,-1.9) {5};
 \node[treenode] (n5) at (4.75,-0.95) {8};
-\node[treenode] (n6) at (5.699999999999999,-1.9) {9};
+\node[treenode] (n6) at (5.7,-1.9) {9};
 \draw (n1)--(n0);
 \draw (n1)--(n2);
 \draw (n5)--(n4);
@@ -216,8 +216,7 @@ $\lfloor m/4\rfloor+1$ 至 $m-\lfloor m/4\rfloor$ 的概率至少为 $1/2$；选
 \item 在上一步结果中删除关键字 4，画出结果并统计读写页数。
 \end{enumerate}
 \begin{center}
-\begin{tikzpicture}[x=1.05cm,y=1.2cm,>=Stealth]
-  \tikzset{bt/.style={draw,rectangle,minimum height=8mm,inner sep=3pt,font=\FigureFont}}
+\begin{tikzpicture}[x=1.05cm,y=1.2cm,bt/.style={draw,rectangle,minimum height=8mm,inner sep=3pt}]
   \node[bt] (r) at (5.8,3.2) {4\quad 34};
   \node[bt] (l) at (2.7,2.0) {4\quad 7\quad 21};
   \node[bt] (rr) at (8.9,2.0) {34\quad 60};
@@ -236,8 +235,7 @@ $\lfloor m/4\rfloor+1$ 至 $m-\lfloor m/4\rfloor$ 的概率至少为 $1/2$；选
 \begin{enumerate}
 \item 插入 $10$ 使叶页 $[7,10,12,13]$ 分裂，其父页随之分裂，根增加一项为 $[4,12,34]$。读 $3$ 页；两个叶页、两个内部页和根共写 $5$ 页：
 \begin{center}
-\begin{tikzpicture}[x=1.05cm,y=1.2cm,>=Stealth]
-  \tikzset{bt/.style={draw,rectangle,minimum height=8mm,inner sep=2.6pt,font=\FigureFont}}
+\begin{tikzpicture}[x=1.05cm,y=1.2cm,bt/.style={draw,rectangle,minimum height=8mm,inner sep=2.6pt}]
   \node[bt] (r) at (6.2,3.0) {4\quad 12\quad 34};
   \node[bt] (a) at (1.3,1.8) {4\quad 7};
   \node[bt] (b) at (6.0,1.8) {12\quad 21};
@@ -257,8 +255,7 @@ $\lfloor m/4\rfloor+1$ 至 $m-\lfloor m/4\rfloor$ 的概率至少为 $1/2$；选
 \end{center}
 \item 删除 $4$ 后根结点为 $[6,34]$，左内部结点为 $[6,12,21]$，右内部结点为 $[34,60]$。删除使左叶下溢，与右叶合并；其父再次下溢，与右内部兄弟合并。需读根、路径内部页、目标叶、叶兄弟和内部兄弟，共 $5$ 页；写合并后叶页、内部页和根，共 $3$ 页：
 \begin{center}
-\begin{tikzpicture}[x=1.05cm,y=1.2cm,>=Stealth]
-  \tikzset{bt/.style={draw,rectangle,minimum height=8mm,inner sep=2.6pt,font=\FigureFont}}
+\begin{tikzpicture}[x=1.05cm,y=1.2cm,bt/.style={draw,rectangle,minimum height=8mm,inner sep=2.6pt}]
   \node[bt] (r) at (5.4,3.0) {6\quad 34};
   \node[bt] (a) at (2.4,1.8) {6\quad 12\quad 21};
   \node[bt] (b) at (8.3,1.8) {34\quad 60};
@@ -286,7 +283,7 @@ $\lfloor m/4\rfloor+1$ 至 $m-\lfloor m/4\rfloor$ 的概率至少为 $1/2$；选
 \begin{center}
 \begin{tikzpicture}[level distance=14mm,
   blacknode/.style={draw,rectangle,fill=black,text=white,minimum size=8mm,inner sep=1pt},
-  rednode/.style={draw=red!65!black,circle,fill=red!75!black,text=white,minimum size=8mm,inner sep=1pt},
+  rednode/.style={draw=CourseOrange,circle,fill=CourseOrange,text=white,minimum size=8mm,inner sep=1pt},
   level 1/.style={sibling distance=54mm},
   level 2/.style={sibling distance=28mm},
   level 3/.style={sibling distance=18mm}]
@@ -308,7 +305,7 @@ $\lfloor m/4\rfloor+1$ 至 $m-\lfloor m/4\rfloor$ 的概率至少为 $1/2$；选
 \begin{center}
 \begin{tikzpicture}[level distance=14mm,
   blacknode/.style={draw,rectangle,fill=black,text=white,minimum size=8mm,inner sep=1pt},
-  rednode/.style={draw=red!65!black,circle,fill=red!75!black,text=white,minimum size=8mm,inner sep=1pt},
+  rednode/.style={draw=CourseOrange,circle,fill=CourseOrange,text=white,minimum size=8mm,inner sep=1pt},
   level 1/.style={sibling distance=58mm},
   level 2/.style={sibling distance=28mm},
   level 3/.style={sibling distance=18mm}]
@@ -329,7 +326,7 @@ $\lfloor m/4\rfloor+1$ 至 $m-\lfloor m/4\rfloor$ 的概率至少为 $1/2$；选
 \begin{center}
 \begin{tikzpicture}[level distance=14mm,
   blacknode/.style={draw,rectangle,fill=black,text=white,minimum size=8mm,inner sep=1pt},
-  rednode/.style={draw=red!65!black,circle,fill=red!75!black,text=white,minimum size=8mm,inner sep=1pt},
+  rednode/.style={draw=CourseOrange,circle,fill=CourseOrange,text=white,minimum size=8mm,inner sep=1pt},
   level 1/.style={sibling distance=58mm},
   level 2/.style={sibling distance=28mm}]
 \node[blacknode] {15}
@@ -351,40 +348,40 @@ $\lfloor m/4\rfloor+1$ 至 $m-\lfloor m/4\rfloor$ 的概率至少为 $1/2$；选
 字符串的后缀包括原串和空串。画出字符串 \texttt{window} 和 \texttt{indigo} 的全部后缀组成的 Trie 树：在每个后缀末尾加共同终止符 \texttt{\$}，共享后缀保留所属字符串标记；压缩单分支路径，并在边上标注对应子串。
 \begin{solution}
 在两串末尾附加终止符 \texttt{\$}，按全部后缀建 Trie，再压缩所有仅有一个孩子的非终止结点。图中叶标签 $(s,i)$ 表示第 $s$ 个串从下标 $i$ 开始的后缀，$s=1$ 为 \texttt{window}，$s=2$ 为 \texttt{indigo}；共享的空后缀在同一叶上保留两个标签。
-\begin{center}\begin{tikzpicture}[y=1.15cm,vertex/.style={draw,circle,inner sep=1.5pt,minimum size=3mm},edgeword/.style={fill=none,inner sep=1pt,font=\FigureFont}]
-\node[vertex] (n0) at (0.0,-3.882857142857143) {};
+\begin{center}\begin{tikzpicture}[y=.82cm,vertex/.style={draw,circle,inner sep=1.5pt,minimum size=3mm},edgeword/.style={fill=none,inner sep=1pt}]
+\node[vertex] (n0) at (0.0,-3.88286) {};
 \node[vertex] (n1) at (2.6,0.0) {};
-\node[anchor=west,font=\FigureFont] at (2.7,0.0) {$ (1,6),(2,6) $};
+\node[anchor=west] at (2.7,0.0) {$ (1,6),(2,6) $};
 \node[vertex] (n2) at (2.6,-1.08) {};
 \node[vertex] (n3) at (5.2,-0.72) {};
-\node[anchor=west,font=\FigureFont] at (5.3,-0.72) {$ (2,2) $};
+\node[anchor=west] at (5.3,-0.72) {$ (2,2) $};
 \node[vertex] (n4) at (5.2,-1.44) {};
-\node[anchor=west,font=\FigureFont] at (5.3,-1.44) {$ (1,3) $};
+\node[anchor=west] at (5.3,-1.44) {$ (1,3) $};
 \node[vertex] (n5) at (2.6,-2.16) {};
-\node[anchor=west,font=\FigureFont] at (2.7,-2.16) {$ (2,4) $};
+\node[anchor=west] at (2.7,-2.16) {$ (2,4) $};
 \node[vertex] (n6) at (2.6,-3.42) {};
 \node[vertex] (n7) at (5.2,-2.88) {};
-\node[anchor=west,font=\FigureFont] at (5.3,-2.88) {$ (2,3) $};
+\node[anchor=west] at (5.3,-2.88) {$ (2,3) $};
 \node[vertex] (n8) at (5.2,-3.96) {};
-\node[vertex] (n9) at (7.800000000000001,-3.5999999999999996) {};
-\node[anchor=west,font=\FigureFont] at (7.9,-3.5999999999999996) {$ (2,0) $};
-\node[vertex] (n10) at (7.800000000000001,-4.32) {};
-\node[anchor=west,font=\FigureFont] at (7.9,-4.32) {$ (1,1) $};
+\node[vertex] (n9) at (7.8,-3.6) {};
+\node[anchor=west] at (7.9,-3.6) {$ (2,0) $};
+\node[vertex] (n10) at (7.8,-4.32) {};
+\node[anchor=west] at (7.9,-4.32) {$ (1,1) $};
 \node[vertex] (n11) at (2.6,-5.4) {};
 \node[vertex] (n12) at (5.2,-5.04) {};
-\node[anchor=west,font=\FigureFont] at (5.3,-5.04) {$ (2,1) $};
+\node[anchor=west] at (5.3,-5.04) {$ (2,1) $};
 \node[vertex] (n13) at (5.2,-5.76) {};
-\node[anchor=west,font=\FigureFont] at (5.3,-5.76) {$ (1,2) $};
+\node[anchor=west] at (5.3,-5.76) {$ (1,2) $};
 \node[vertex] (n14) at (2.6,-6.84) {};
-\node[vertex] (n15) at (5.2,-6.4799999999999995) {};
-\node[anchor=west,font=\FigureFont] at (5.3,-6.4799999999999995) {$ (2,5) $};
-\node[vertex] (n16) at (5.2,-7.199999999999999) {};
-\node[anchor=west,font=\FigureFont] at (5.3,-7.199999999999999) {$ (1,4) $};
-\node[vertex] (n17) at (2.6,-8.280000000000001) {};
+\node[vertex] (n15) at (5.2,-6.48) {};
+\node[anchor=west] at (5.3,-6.48) {$ (2,5) $};
+\node[vertex] (n16) at (5.2,-7.2) {};
+\node[anchor=west] at (5.3,-7.2) {$ (1,4) $};
+\node[vertex] (n17) at (2.6,-8.28) {};
 \node[vertex] (n18) at (5.2,-7.92) {};
-\node[anchor=west,font=\FigureFont] at (5.3,-7.92) {$ (1,5) $};
+\node[anchor=west] at (5.3,-7.92) {$ (1,5) $};
 \node[vertex] (n19) at (5.2,-8.64) {};
-\node[anchor=west,font=\FigureFont] at (5.3,-8.64) {$ (1,0) $};
+\node[anchor=west] at (5.3,-8.64) {$ (1,0) $};
 \draw (n2)--node[edgeword,sloped,midway,above=2.5pt]{\texttt{igo\$}}(n3);
 \draw (n2)--node[edgeword,sloped,midway,below=2.5pt]{\texttt{ow\$}}(n4);
 \draw (n8)--node[edgeword,sloped,midway,above=2.5pt]{\texttt{igo\$}}(n9);

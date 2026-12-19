@@ -1,0 +1,245 @@
+\heading{第7次作业}
+
+\begin{question}
+
+考虑实标量场 \(\phi(x)\)（质量 \(m_\phi\)）与 Dirac 旋量场 \(\psi(x)\)（质量 \(m_\psi\)）的 Yukawa 理论，相互作用拉氏量为
+\(\mathcal L_{\mathrm{int}}=-\kappa\,\bar\psi\psi\phi\)，
+其中 \(\kappa\) 为实耦合常数。对于 \(\psi\phi\to\psi\phi\) 散射过程，画出所有领头阶 Feynman 图，确定子图之间的相对符号，根据动量空间 Feynman 规则写出不变振幅 \(\ii\mathcal M\) 的表达式。
+\begin{solution}
+取入射费米子、入射标量、出射费米子和出射标量四动量分别为
+\(k_1,k_2,p_1,p_2\)，满足 \(k_1+k_2=p_1+p_2\)。最低阶为 \(\kappa^2\) 阶，共有两幅图：中间费米子四动量分别为
+\(k_1+k_2\) 的 \(s\) 通道和 \(k_1-p_2\) 的 \(u\) 通道。两图之间没有交换两个外部费米子的重排，因此相对号为正。
+\pyfig{figures/第7次作业-fig01.pdf}{费米子与标量散射的两个领头阶图。实线箭头表示费米子数流，虚线无箭头}
+Yukawa 顶点为 \(-\ii\kappa\)，每条内部费米线给出
+\(\frac{\ii(\slashed q+m_\psi)}{q^2-m_\psi^2+\ii\epsilon}\)。
+定义 \(s=(k_1+k_2)^2\)、\(u=(k_1-p_2)^2\)，沿费米子数流从右向左连接旋量链，得
+\begin{equation*}
+\ii\mathcal M=-\ii\kappa^2\,\bar u(p_1)
+\left[
+\frac{\slashed{k}_1+\slashed{k}_2+m_\psi}{s-m_\psi^2+\ii\epsilon}
++\frac{\slashed{k}_1-\slashed{p}_2+m_\psi}{u-m_\psi^2+\ii\epsilon}
+\right]u(k_1).
+\end{equation*}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+在实标量场 \(\phi^4\) 理论中（相互作用拉氏量为 \(\mathcal L_{\mathrm{int}}=-\lambda\phi^4/4!\)），对于 \(\phi \phi \to \phi \phi\) 散射过程，画出所有包含 2 个顶点的单圈 Feynman 图，分析它们的对称性因子。
+\begin{solution}
+两个四价顶点共给出八条半边，其中四条接外腿，余下四条组成两条内线。因此连通图的圈数为
+\(L=I-V+1=2-2+1=1\)。
+
+若两条内线均连接这两个顶点，便得到 \(s,t,u\) 三幅四点 1PI 图。交换两条全同内线不改变图，每幅图的对称性因子均为 \(S_{\mathrm{graph}}=2\)：
+\pyfig{figures/第7次作业-fig02.pdf}{四点函数的三个单圈 1PI 通道。外部动量满足 \(k_1+k_2=p_1+p_2\)}
+若一条内线构成顶点上的自环，另一条内线连接两个顶点，则自环顶点只能连接一条外腿。它可以位于四条外腿中的任意一条，因此还有四幅连通的外腿自能插入图：
+\pyfig{figures/第7次作业-fig03.pdf}{四种外腿自能插入。每个自环的两条半边可交换，因而也有 \(S_{\mathrm{graph}}=2\)}
+这七幅图穷尽了两顶点的连通单圈四点图。前三幅直接进入截肢四点函数；后四幅属于外腿质量与场归一化的处理。例如 \(s\) 通道贡献为
+\begin{equation*}
+\ii\mathcal M_s^{(1)}=
+\frac{(-\ii\lambda)^2}{2}
+\int\frac{\dd^4\ell}{(2\pi)^4}
+\frac{\ii}{\ell^2-m_\phi^2+\ii\epsilon}
+\frac{\ii}{(\ell-k_1-k_2)^2-m_\phi^2+\ii\epsilon},
+\end{equation*}
+而 \(t\)、\(u\) 通道分别作 \(k_1+k_2\to k_1-p_1\) 和 \(k_1+k_2\to k_1-p_2\) 的替换。在 LSZ 约化并以重整化外态定义散射振幅后，不再把外腿两点插入另行相加。
+\end{solution}
+\end{question}
+
+\begin{question}
+
+考虑拉氏量
+\begin{equation*}
+\mathcal {L} = \frac {1}{2} (\partial^ {\mu} \chi) \partial_ {\mu} \chi - \frac {1}{2} m _ {\chi} ^ {2} \chi^ {2} + (\partial^ {\mu} \phi^ {\dagger}) \partial_ {\mu} \phi - m _ {\phi} ^ {2} \phi^ {\dagger} \phi + \lambda \chi \phi^ {\dagger} \phi .
+\end{equation*}
+其中 \(\chi ( x )\) 是质量为 \(m _ { \chi }\) 的实标量场，相应的玻色子记作 \(\chi\)。\(\phi(x)\) 是质量为 \(m_{\phi}\) 的复标量场，相应的正反玻色子记作 \(\phi\) 和 \(\bar\phi\)。\(\lambda\) 是实耦合常数。此处将三次相互作用作为局部真空附近的微扰模型；完整势若要全局稳定，还需适当的高次项。
+\begin{enumerate}
+\item \(\lambda\) 的量纲是什么？
+\item 写出动量空间中的顶点 Feynman 规则。
+\item 当 \(m _ { \chi } > 2 m _ { \phi }\) 时，画出 \(\chi \to \phi \bar { \phi }\) 衰变过程的领头阶 Feynman 图，并计算相应的衰变宽度。
+\item 画出下列散射过程的所有领头阶 Feynman 图。
+  \begin{enumerate}
+  \item \(\phi\phi\to\phi\phi\)。
+  \item \(\phi\bar\phi\to\phi\bar\phi\)。
+  \item \(\phi\chi\to\phi\chi\)。
+  \item \(\phi\bar\phi\to\chi\chi\)。
+  \item \(\chi\chi\to\chi\chi\)。
+  \end{enumerate}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 四维时空中 \([\chi]=[\phi]=1\)，故 \([\lambda]=4-3=1\)，即 \(\lambda\) 具有质量量纲 1。
+\item 由 \(\mathcal L_{\mathrm{int}}=+\lambda\chi\phi^\dagger\phi\)，剥离三个场并乘以 \(\ii\)，顶点规则为
+\(\chi\phi\bar\phi:\ \ii\lambda\)。
+\item 衰变只有一幅三点树图，\(\ii\mathcal M=\ii\lambda\)，因而 \(|\mathcal M|^2=\lambda^2\)。令
+\(\beta_\phi=\sqrt{1-4m_\phi^2/m_\chi^2}\)。在母粒子静止系中，\(|\mathbf{p}|=m_\chi\beta_\phi/2\)，因此
+\begin{equation*}
+\dd\Phi_2=\frac{|\mathbf{p}|}{16\pi^2m_\chi}\dd\Omega,
+\qquad
+\Gamma=\frac{1}{2m_\chi}\int\dd\Phi_2\,|\mathcal M|^2
+=\frac{\lambda^2|\mathbf{p}|}{8\pi m_\chi^2}.
+\end{equation*}
+\(\phi\) 与 \(\bar\phi\) 是不同粒子，无须除以 \(2!\)，故
+\(\Gamma(\chi\to\phi\bar\phi)=\frac{\lambda^2}{16\pi m_\chi}\,\beta_\phi\)。
+\pyfig{figures/第7次作业-fig04.pdf}{实标量衰变为一对复标量粒子，虚线箭头表示复标量的荷流}
+
+\item 各过程的领头拓扑为：
+  \begin{enumerate}
+  \item \(\phi\phi\to\phi\phi\)：\(t\)、\(u\) 两个 \(\chi\) 交换树图；
+  \item \(\phi\bar\phi\to\phi\bar\phi\)：\(s\)、\(t\) 两个 \(\chi\) 交换树图；
+  \item \(\phi\chi\to\phi\chi\)：\(s\)、\(u\) 两个内部 \(\phi\) 交换树图；
+  \item \(\phi\bar\phi\to\chi\chi\)：\(t\)、\(u\) 两个内部 \(\phi\) 交换树图；
+  \item \(\chi\chi\to\chi\chi\)：不存在树图。最低阶为 \(\lambda^4\) 的一圈盒图；四个外部 \(\chi\) 附着在闭合的复标量环上，固定外腿标签后有 \((4-1)!=6\) 种有向循环排列。反向的两个取向给出相等积分，故也可画三幅无向拓扑并给每幅乘以取向因子 \(2\)；这个因子不能遗漏。
+\pyfig{figures/第7次作业-fig05.pdf}{四个外部 \(\chi\) 的三种无向盒图拓扑。图中各给出一个荷流取向，反向取向贡献相同，故均需乘以 \(2\)}
+
+  \end{enumerate}
+\end{enumerate}
+\pyfig{figures/第7次作业-fig06.pdf}{实、复标量三次耦合题中第4小问前四个过程的全部领头阶树图。实标量 \(\chi\) 的虚线无箭头，复标量 \(\phi\) 的虚线有荷流箭头；各面板固定 \(k_1,k_2\) 为入射动量，\(p_1,p_2\) 为出射动量}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+考虑拉氏量
+\begin{equation*}
+\mathcal {L} = \frac {1}{2} (\partial^ {\mu} \phi) \partial_ {\mu} \phi - \frac {1}{2} m _ {\phi} ^ {2} \phi^ {2} - \frac {1}{4} F _ {\mu \nu} F ^ {\mu \nu} + \frac {1}{2} m _ {A} ^ {2} A _ {\mu} A ^ {\mu} + \frac {\kappa}{2} g _ {\mu \nu} A ^ {\mu} A ^ {\nu} \phi ,
+\end{equation*}
+其中 \(\phi ( x )\) 是质量为 \(m _ { \phi }\) 的实标量场， \(A ^ { \mu } ( x )\) 是质量为 \(m _ { A }\) 的实矢量场，相应玻色子分别记作 \(\phi\) 和 \(A\)。 \(F _ { \mu \nu } = \partial _ { \mu } A _ { \nu } - \partial _ { \nu } A _ { \mu }\) 是 \(A ^ { \mu }\) 的场强张量，\(\kappa\) 是实耦合常数。
+\begin{enumerate}
+\item
+  写出动量空间中的顶点 Feynman 规则。
+\item
+  当 \(m _ { \phi } > 2 m _ { A }\) 时，画出 \(\phi \to A A\) 衰变过程的领头阶 Feynman 图，计算衰变宽度。
+\item
+  画出 \(A A \to A A\) 散射过程的所有领头阶 Feynman 图。
+\end{enumerate}
+\Needspace{8\baselineskip}
+\begin{solution}
+\begin{enumerate}
+\item 因为相互作用项为 \(\mathcal L_{\mathrm{int}}=(\kappa/2)\phi A_\mu A^\mu\)，本题按 \(m_A>0\) 的低能有效理论作树级计算；两个 \(A\) 场全同，因子 \(1/2!\) 与两种剥离次序抵消，故
+\(\phi A^\mu A^\nu:\ \ii\kappa g_{\mu\nu}\)。
+\item 设 \(p=p_1+p_2\)，\(p^2=m_\phi^2\)，则
+\(\ii\mathcal M=\ii\kappa\,\varepsilon^*_{\mu}(p_1,\lambda_1)\varepsilon^{*\mu}(p_2,\lambda_2)\)。
+利用有质量矢量的极化求和 \(\sum_\lambda\varepsilon_\mu^*\varepsilon_\nu=-g_{\mu\nu}+\frac{p_\mu p_\nu}{m_A^2}\)，得到
+\begin{equation*}
+\begin{aligned}
+\sum_{\lambda_1,\lambda_2}|\mathcal M|^2
+&=\kappa^2\left[4-\frac{p_1^2+p_2^2}{m_A^2}
++\frac{(p_1\!\cdot p_2)^2}{m_A^4}\right]
+=\kappa^2\left[2+\frac{(p_1\!\cdot p_2)^2}{m_A^4}\right]\\
+&=\frac{\kappa^2m_\phi^4}{4m_A^4}(1-4x+12x^2),
+\qquad x=\frac{m_A^2}{m_\phi^2}.
+\end{aligned}
+\end{equation*}
+这里用了 \(p_1\cdot p_2=(m_\phi^2-2m_A^2)/2\)。母粒子自旋为零，无初态自旋平均；末态两个 \(A\) 全同，相空间须除以 \(2!\)。于是
+\(\Gamma=\frac1{2!}\frac1{2m_\phi}\frac{\sqrt{1-4x}}{8\pi}\sum_{\lambda_1,\lambda_2}|\mathcal M|^2\)，
+即
+\begin{equation*}
+\Gamma(\phi\to AA)=
+\frac{\kappa^2m_\phi^3}{128\pi m_A^4}
+\sqrt{1-4x}\,(1-4x+12x^2).
+\end{equation*}
+\item \(AA\to AA\) 的领头阶为 \(\kappa^2\) 阶，共有 \(s,t,u\) 三个内部 \(\phi\) 交换树图；三个图相加，不含由费米子交换产生的额外负号。
+\pyfig{figures/第7次作业-fig07.pdf}{实标量与有质量实矢量耦合产生的树图；两体散射外动量满足 \(k_1+k_2=p_1+p_2\)}
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+有质量复矢量场 \(A^\mu(x)\) 描述一对正反矢量玻色子 \(A\) 和 \(\bar A\)，其自由拉氏量为
+\(\mathcal L=-\frac12 F_{\mu\nu}^\dagger F^{\mu\nu}+m^2 A_\mu^\dagger A^\mu\)，
+相互作用项为
+\(\mathcal L_1=-g(J_\mu A^\mu+J_\mu^\dagger A^{\mu\dagger})\)，
+其中 \(g\) 是实耦合常数，\(J_\mu(x)\) 是由其它场组成的复流。记 \(m_A=m\)。
+\begin{enumerate}
+\item 用带箭头的波浪线表示复矢量玻色子的运动。已知 Feynman 传播子
+\begin{equation*}
+\langle0|\mathsf T[A^\mu(x)A^{\nu\dagger}(y)]|0\rangle
+=\int\frac{\dd^4p}{(2\pi)^4}\frac{-\ii(g^{\mu\nu}-p^\mu p^\nu/m_A^2)}{p^2-m_A^2+\ii\epsilon}\ee^{-\ii p\cdot(x-y)}
+-\frac{\ii}{m_A^2}g^{\mu0}g^{\nu0}\delta^{(4)}(x-y)
+\end{equation*}
+中的非协变接触项在微扰论的 \(g^2\) 阶计算中没有贡献，论证位置空间中有质量复矢量场的内线规则为
+\begin{equation*}
+\langle0|\mathsf T A^\mu(y)A^{\nu\dagger}(x)|0\rangle_{\mathrm{cov}}
+=\int\frac{\dd^4p}{(2\pi)^4}\frac{-\ii(g^{\mu\nu}-p^\mu p^\nu/m_A^2)}{p^2-m_A^2+\ii\epsilon}\ee^{-\ii p\cdot(y-x)},
+\end{equation*}
+即连接 \(x\) 端（指标 \(\nu\)）与 \(y\) 端（指标 \(\mu\)）的内线对应上式的 Lorentz 协变部分。
+\item 根据平面波展开
+\begin{equation*}
+A^\mu(x)=\int\frac{\dd^3\mathbf p}{(2\pi)^3}\frac{1}{\sqrt{2E_{\mathbf p}}}\sum_{\lambda=\pm,0}
+\left[\varepsilon^\mu(\mathbf p,\lambda)a_{\mathbf p,\lambda}\ee^{-\ii p\cdot x}
++\varepsilon^{\mu*}(\mathbf p,\lambda)b^\dagger_{\mathbf p,\lambda}\ee^{\ii p\cdot x}\right],
+\end{equation*}
+推出位置空间中有质量复矢量场的如下外线规则：
+\begin{equation*}
+\begin{aligned}
+\langle0|A^\mu(x)|\mathbf p^+,\lambda\rangle&=\varepsilon^\mu(\mathbf p,\lambda)\ee^{-\ii p\cdot x},&
+\langle0|A^{\mu\dagger}(x)|\mathbf p^-,\lambda\rangle&=\varepsilon^\mu(\mathbf p,\lambda)\ee^{-\ii p\cdot x},\\
+\langle\mathbf p^+,\lambda|A^{\mu\dagger}(x)|0\rangle&=\varepsilon^{\mu*}(\mathbf p,\lambda)\ee^{\ii p\cdot x},&
+\langle\mathbf p^-,\lambda|A^\mu(x)|0\rangle&=\varepsilon^{\mu*}(\mathbf p,\lambda)\ee^{\ii p\cdot x}.
+\end{aligned}
+\end{equation*}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 在题设的度规和传播子约定下，正则时序传播子为
+\begin{equation*}
+\langle0|\mathsf T[A^\mu(x)A^{\nu\dagger}(y)]|0\rangle
+=\Delta_{\mathrm{cov}}^{\mu\nu}(x-y)
+-\frac{\ii}{m_A^2}g^{\mu0}g^{\nu0}\delta^{(4)}(x-y).
+\end{equation*}
+令 \(C=\partial_i\pi^i\)。有源约束为
+\(m_A^2A^0=gJ_0^\dagger-C\)。消去非动力学分量后，哈密顿量中与此约束有关的项为
+\begin{equation*}
+\frac{(C^\dagger-gJ_0)(C-gJ_0^\dagger)}{m_A^2}
+=\frac{C^\dagger C}{m_A^2}
+-\frac{g}{m_A^2}(J_0C+J_0^\dagger C^\dagger)
++\frac{g^2}{m_A^2}J_0^\dagger J_0,
+\end{equation*}
+其中同点乘积采用一致的排序。交叉项正是用自由场 \(A^0=-C/m_A^2\) 表示的线性耦合，所以相互作用绘景中
+\(\mathcal H_1
+=g(J_\mu A^\mu+J_\mu^\dagger A^{\mu\dagger})
++\frac{g^2}{m_A^2}J_0^\dagger J_0\)。
+这里仅对矢量场作 Wick 缩并，余下电流仍保持时序；同点乘积采用一致的正则化及排序。二阶项属于哈密顿量，尚未乘 Dyson 展开中的因子 \(-\ii\)。两个一次顶点之间有
+\(A(x)A^\dagger(y)\) 和 \(A^\dagger(x)A(y)\) 两种非零缩并；它们抵消展开系数中的 \(2!\)。因此，瞬时传播子贡献为
+\begin{equation*}
+(\ii{}T)_{\mathrm{nc,prop}}=\frac{(-\ii{}g)^2}{2!}\,2
+\int\dd^4x\,\dd^4y\,
+\mathsf T[J_0^\dagger(x)J_0(y)]
+\left[-\frac{\ii}{m_A^2}\delta^{(4)}(x-y)\right]
+=+\frac{\ii{}g^2}{m_A^2}\int\dd^4x\,
+\mathsf T[J_0^\dagger(x)J_0(x)],
+\end{equation*}
+而二阶接触相互作用在 Dyson 展开的一次项中给出
+\((\ii{}T)_{\mathrm{nc,contact}}
+=-\ii\int\dd^4x\,\frac{g^2}{m_A^2}
+\mathsf T[J_0^\dagger(x)J_0(x)]\)。
+两项之和为零。使用以下协变传播子时，须同时删除相应的哈密顿量接触顶点：
+\(\widetilde\Delta_{\mathrm{cov}}^{\mu\nu}(p)=\frac{-\ii\bigl(g^{\mu\nu}-p^\mu p^\nu/m_A^2\bigr)}{p^2-m_A^2+\ii\epsilon}\)。
+\item 用 \(|\mathbf{p}^+,\lambda\rangle=\sqrt{2E_{\mathbf{p}}}\,a^\dagger_{\mathbf{p},\lambda}|0\rangle\)，有
+\begin{equation*}
+\langle0|A^\mu(x)|\mathbf{p}^+,\lambda\rangle
+=\sum_\sigma\int\frac{\dd^3\mathbf{q}}{(2\pi)^3}
+\frac{\sqrt{2E_{\mathbf{p}}}}{\sqrt{2E_{\mathbf{q}}}}
+\varepsilon^\mu(\mathbf{q},\sigma)\ee^{-\ii qx}
+\langle0|a_{\mathbf{q},\sigma}a^\dagger_{\mathbf{p},\lambda}|0\rangle
+=\varepsilon^\mu(\mathbf{p},\lambda)\ee^{-\ii px}.
+\end{equation*}
+\(A^{\mu\dagger}\) 的湮灭部分含 \(b_{\mathbf{q},\sigma}\)，同样用 \([b,b^\dagger]\) 得
+\(\langle0|A^{\mu\dagger}(x)|\mathbf{p}^-,\lambda\rangle
+=\varepsilon^\mu(\mathbf{p},\lambda)\ee^{-\ii px}\)。
+分别取这两式的 Hermitian 共轭，即得到出射粒子和反粒子的 \(\varepsilon^{\mu *}\ee^{\ii px}\) 因子。因此，动量空间中有质量复矢量场的一般内外线规则为：
+\begin{itemize}
+\item 有质量正矢量玻色子入射外线：\(\varepsilon^\mu(\mathbf p,\lambda)\)；
+\item 有质量反矢量玻色子入射外线：\(\varepsilon^\mu(\mathbf p,\lambda)\)；
+\item 有质量正矢量玻色子出射外线：\(\varepsilon^{\mu*}(\mathbf p,\lambda)\)；
+\item 有质量反矢量玻色子出射外线：\(\varepsilon^{\mu*}(\mathbf p,\lambda)\)；
+\item 有质量复矢量玻色子传播子：
+\(\frac{-\ii\bigl(g^{\mu\nu}-p^\mu p^\nu/m_A^2\bigr)}{p^2-m_A^2+\ii\epsilon}\)。
+\end{itemize}
+带箭头的波浪线的箭头只区分复矢量粒子与反粒子的 \(\mathrm U(1)\) 荷流，传播子的 Lorentz 张量结构与箭头方向无关。
+\end{enumerate}
+\end{solution}
+\end{question}

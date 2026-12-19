@@ -25,26 +25,22 @@ def main():
     bound = np.minimum(abs(tp-tm)*nu, 2)/(nu*(2-nu))
     zoom = np.linspace(-3e-9, 3e-9, 20001)
     result = integrand(zoom, tm, tp)
-    fig, axes = plt.subplots(2, 1, figsize=(7.1, 7.3))
+    fig, axes = plt.subplots(1, 2, figsize=(5.85, 2.9), layout='constrained')
     ax = axes[0]
     ax.loglog(nu, bound, color=style.COLORS[2])
-    ax.axvline(1e-5, color='.45', lw=.9, ls='--')
+    ax.axvline(1e-5, color=style.COLORS[5], lw=.9, ls='--')
     ax.annotate(r'$a=10^{-5}$', (1e-5, 1e5), xytext=(12, 20),
                 textcoords='offset points', ha='left')
     ax.set(xlim=(1e-11, 1), ylim=(.5, 2e10), ylabel=r'$|f(\pm|\nu|)|$ bound',
            xlabel=r'$|\nu|$', title='Two-sided amplitude bound')
-    ax.grid(False)
     ax = axes[1]
     ax.plot(zoom/1e-9, result.real/1e9, ls='--', label=r'$\operatorname{Re}f$')
     ax.plot(zoom/1e-9, result.imag/1e9, label=r'$\operatorname{Im}f$')
-    ax.axhline(0, color='.55', lw=.6, zorder=0)
+    ax.axhline(0, color=style.COLORS[5], lw=.6, zorder=0)
     ax.set(xlim=(-3, 3), xlabel=r'$\nu/10^{-9}$', ylabel=r'$f(\nu)/10^9$',
            title=r'Resolved window near $\nu=0$')
-    ax.grid(False)
-    fig.subplots_adjust(left=.16, right=.97, bottom=.20, top=.94, hspace=.55)
     handles, labels = ax.get_legend_handles_labels()
-    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.56, .015),
-               ncol=2, frameon=False)
+    fig.legend(handles, labels, loc='outside lower center', ncol=2)
     style.save_figure(fig, Path(__file__).with_suffix('.pdf'))
     print('Fast-oscillation weighted quadrature and envelope checks passed:', values[2:])
 

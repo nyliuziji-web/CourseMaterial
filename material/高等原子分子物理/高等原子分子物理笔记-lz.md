@@ -420,7 +420,7 @@ $i\hbar\pdv{t}\psi=\hat H\psi,\hat H=c\alpha\cdot p+\beta mc^2$
 
 $\dot x=c\alpha_x$，即$\hat v=c\hat \alpha$，$v=c$，但$\langle v\rangle_H=\frac{c^2p}{E}<c$
 
-模式展开 $\psi(r,t)=\frac{1}{\hbar^{\frac32}}\int[C^+(p)e^{-i\omega t}+C^-(p)e^{i\omega t}]e^{\frac{ip\cdot r}\hbar}\dd[3]p,\omega=\frac E\hbar,E=\sqrt{c^2p^2+m^2c^4}$
+模式展开 $\psi(r,t)=\frac{1}{\hbar^{\frac32}}\int[C^+(p)e^{-i\omega t}+C^-(p)e^{i\omega t}]e^{\frac{ip\cdot r}\hbar}\dd^3p,\omega=\frac E\hbar,E=\sqrt{c^2p^2+m^2c^4}$
 
 其中$C^+(p)=a_1u_1+a_2u_2,\quad C^-(p)=a_3u_3+a_4u_4$
 
@@ -428,27 +428,27 @@ $u_1=\begin{pmatrix}1\\0\\kp_3\\kp_+\end{pmatrix},\quad u_2=\begin{pmatrix}0\\1\
 
 其中$k=\frac{c}{E+mc^2},p_\pm=p_1\pm ip_2$
 
-平均速度$\langle v\rangle=\langle \dot t\rangle=c\langle \alpha\rangle=c\int(C^{+*}\alpha C^++C^{-*}\alpha C^-)\dd[3]p+2c\int\Re(C^{+*}\alpha C^-)e^{2i\omega t}\dd[3]p$​
+平均速度$\langle v\rangle=\langle \dot t\rangle=c\langle \alpha\rangle=c\int(C^{+*}\alpha C^++C^{-*}\alpha C^-)\dd^3p+2c\int\Re(C^{+*}\alpha C^-)e^{2i\omega t}\dd^3p$​
 
 第二项代表量子拍（quantum beating）。利用$C^{\pm *}\alpha C^\pm=\pm\frac{cp}EC^{\pm*}C^\pm$可得
 $$
-\langle\dot r\rangle=v+2c\int K(p)\sin(2\omega t+\varphi(p))\dd[3]p
+\langle\dot r\rangle=v+2c\int K(p)\sin(2\omega t+\varphi(p))\dd^3p
 $$
-其中$v=c\int\frac{p}{mc}(1+(\frac{p}{mc})^2)^{-\frac12}(C^{+*}C^++C^{-*}C^-)\dd[3]p$，
+其中$v=c\int\frac{p}{mc}(1+(\frac{p}{mc})^2)^{-\frac12}(C^{+*}C^++C^{-*}C^-)\dd^3p$，
 
 $K(p)=|C^{-*}\alpha C^+|,\varphi(p)=\tan^{-1}\frac{\Re(C^{-*}\alpha C^+)}{\Im(C^{-*}\alpha C^+)}$
 
 进而
 $$
-\langle r\rangle=r^0+vt-\bar\lambda\int K(p)\frac{1}{\sqrt{1+(\frac{p}{mc})^2}}\cos(2\omega t+\varphi(p))\dd[3]p,\quad \bar\lambda=\frac{\hbar}{mc}\sim 2pm
+\langle r\rangle=r^0+vt-\bar\lambda\int K(p)\frac{1}{\sqrt{1+(\frac{p}{mc})^2}}\cos(2\omega t+\varphi(p))\dd^3p,\quad \bar\lambda=\frac{\hbar}{mc}\sim 2pm
 $$
 $t=0$时，$\psi(r,0)=\begin{pmatrix}1\\0\\0\\0\end{pmatrix}f(\frac{r}{r_0}),\quad f(\frac{r}{r_0})(\frac{2}{\pi r_0^3})^{\frac 32}e^{-\frac{r^2}{r_0^2}}$
 
 而$C^+(p)=\frac{f(\frac p\eta)}{1+k^2p^2}\begin{pmatrix}1\\0\\kp_3\\kp_+\end{pmatrix},\quad C^-(p)=\frac{f(\frac p\eta)}{1+k^2p^2}\begin{pmatrix}k^2p^2\\0\\-kp_3\\-kp_+\end{pmatrix}$
 
-利用$\psi(r,t=0)\sim \int [C^+(p)+C^-(p)]e^{\frac{ip\cdot r}\hbar}\dd[3]p$ 可知$\psi(p,t=0)\propto f(\frac p\eta)\begin{pmatrix}1\\0\\0\\0\end{pmatrix}$
+利用$\psi(r,t=0)\sim \int [C^+(p)+C^-(p)]e^{\frac{ip\cdot r}\hbar}\dd^3p$ 可知$\psi(p,t=0)\propto f(\frac p\eta)\begin{pmatrix}1\\0\\0\\0\end{pmatrix}$
 
-$t>0$，$\psi(r,t)=\frac{1}{\hbar^{\frac32}}[\begin{pmatrix}1\\0\\kp_3\\kp_+\end{pmatrix}e^{-i\omega t}+\begin{pmatrix}k^2p^2\\0\\-kp_3\\-kp_+\end{pmatrix}e^{i\omega t}]\frac{f(\frac p\eta)}{1+k^2p^2}e^{\frac{ip\cdot r}\hbar}\dd[3]p$
+$t>0$，$\psi(r,t)=\frac{1}{\hbar^{\frac32}}[\begin{pmatrix}1\\0\\kp_3\\kp_+\end{pmatrix}e^{-i\omega t}+\begin{pmatrix}k^2p^2\\0\\-kp_3\\-kp_+\end{pmatrix}e^{i\omega t}]\frac{f(\frac p\eta)}{1+k^2p^2}e^{\frac{ip\cdot r}\hbar}\dd^3p$
 
 利用$r_0>\bar\lambda,p\ll mc$可近似$k\approx\frac{1}{2mc}$，
 
@@ -929,9 +929,9 @@ $\hat H=\hat H_{rad}+\hat V(t)=\hbar\omega(\hat a^\dagger\hat a+\frac12)+i\hbar(
 
 $D(\alpha)=e^{\alpha\hat a^\dagger-\alpha^*\hat a},\quad \ket\alpha=D(\alpha)\ket0$
 
-单位分解：$1=\sum_n\ket n\bra n=\frac1\pi\int\dd[2]\alpha\dyad\alpha$ 
+单位分解：$1=\sum_n\ket n\bra n=\frac1\pi\int\dd^2\alpha\dyad\alpha$ 
 
-相干态展开 $\ket\psi=\int\dd[2]\alpha F(\alpha)\ket\alpha$
+相干态展开 $\ket\psi=\int\dd^2\alpha F(\alpha)\ket\alpha$
 
 压缩相干态  $H=\frac{p^2}2+\frac{1}2\omega^2q^2=\frac{p^2}2+\frac12Cq^2,\quad H'=\frac{p^2}2+\frac12\omega'^2q^2=\frac{p^2}2+\frac12C'q^2$
 

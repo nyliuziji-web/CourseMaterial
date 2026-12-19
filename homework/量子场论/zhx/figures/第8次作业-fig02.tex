@@ -2,92 +2,84 @@
 \def\CourseFigureStandalone{1}
 \input{../../../../preamble.tex}
 \begin{document}
-\begin{tikzpicture}[
-  x=1cm,y=1cm,line cap=round,line join=round,
-  prop/.style={draw=black,line width=.85pt},
-  arr/.style={draw=black,line width=.85pt,-{Stealth[length=2.5mm,width=1.85mm]}},
-  vtx/.style={circle,fill=black,inner sep=2.1pt},
-  ct/.style={circle,draw=black,line width=.85pt,fill=white,minimum size=6.2mm,inner sep=0pt,font=\normalsize},
-  mom/.style={inner sep=2pt},
-  caption/.style={align=center,text width=7.3cm},
-]
-\path[use as bounding box] (-8.1,-6.25) rectangle (8.1,5.10);
+\begin{tikzpicture}[feynpic]
+\path[use as bounding box] (-5.42,-1.50) rectangle (5.42,0.88);
 
 % (a) s channel bubble
-\begin{scope}[shift={(-4.0,2.80)}]
-  \coordinate (A) at (-1.00,0); \coordinate (B) at (1.00,0);
-  \draw[prop] (-3.02,.94)--(A); \draw[prop] (-3.02,-.94)--(A);
-  \draw[prop] (B)--(3.02,.94); \draw[prop] (B)--(3.02,-.94);
-  \draw[arr] (-2.18,.55)--(-1.84,.39);
-  \draw[arr] (-2.18,-.55)--(-1.84,-.39);
-  \draw[arr] (1.84,.39)--(2.18,.55);
-  \draw[arr] (1.84,-.39)--(2.18,-.55);
-  \draw[prop] (A) arc[start angle=180,end angle=0,x radius=1,y radius=1.32];
-  \draw[prop] (A) arc[start angle=180,end angle=360,x radius=1,y radius=1.32];
-  \draw[arr] (-.342,1.241) arc[start angle=110,end angle=70,x radius=1,y radius=1.32];
-  \draw[arr] (-.342,-1.241) arc[start angle=250,end angle=290,x radius=1,y radius=1.32];
-  \node[vtx] at (A) {}; \node[vtx] at (B) {};
-  \node[mom] at (-2.60,1.03) {$p_1$}; \node[mom] at (-2.60,-1.03) {$p_2$};
-  \node[mom] at (2.60,1.03) {$p_3$}; \node[mom] at (2.60,-1.03) {$p_4$};
-  \node[mom] at (-.32,1.78) {$k$}; \node[mom] at (.35,-1.78) {$P_s-k$};
-  \node[caption] at (0,-2.68) {(a) $s$ channel: $P_s=p_1+p_2$\\$S=2$; $\mathcal O(\bar\lambda^2)$};
+\begin{scope}[shift={(-4.14,0)}]
+  \coordinate (A) at (-.40,0); \coordinate (B) at (.40,0);
+  \draw[feynarrow] (-1.21,.38)--(A);
+  \draw[feynarrow] (-1.21,-.38)--(A);
+  \draw[feynarrow] (B)--(1.21,.38);
+  \draw[feynarrow] (B)--(1.21,-.38);
+  \draw[feynarrow] (A) arc[start angle=180,end angle=0,x radius=.40,y radius=.53];
+  \draw[feynarrow] (A) arc[start angle=180,end angle=360,x radius=.40,y radius=.53];
+  \fill (A) circle (\feynvertex); \fill (B) circle (\feynvertex);
+  \node[font=\feynlabelfont] at (-1.04,.42) {$p_1$};
+  \node[font=\feynlabelfont] at (-1.04,-.42) {$p_2$};
+  \node[font=\feynlabelfont] at (1.04,.42) {$p_3$};
+  \node[font=\feynlabelfont] at (1.04,-.42) {$p_4$};
+  \node[font=\feynlabelfont] at (-.13,.72) {$k$};
+  \node[font=\feynlabelfont] at (.14,-.72) {$P_s-k$};
+  \node[align=center,font=\feyncapfont,text width=4.2cm] at (0,-1.18)
+    {(a) $s$: $P_s=p_1+p_2$\\$S=2$; $\mathcal O(\bar\lambda^2)$};
 \end{scope}
 
 % (b) t channel bubble
-\begin{scope}[shift={(4.0,2.80)}]
-  \coordinate (A) at (-1.00,0); \coordinate (B) at (1.00,0);
-  \draw[prop] (-3.02,.94)--(A); \draw[prop] (A)--(-3.02,-.94);
-  \draw[prop] (3.02,.94)--(B); \draw[prop] (B)--(3.02,-.94);
-  \draw[arr] (-2.18,.55)--(-1.84,.39);
-  \draw[arr] (-1.84,-.39)--(-2.18,-.55);
-  \draw[arr] (2.18,.55)--(1.84,.39);
-  \draw[arr] (1.84,-.39)--(2.18,-.55);
-  \draw[prop] (A) arc[start angle=180,end angle=0,x radius=1,y radius=1.32];
-  \draw[prop] (A) arc[start angle=180,end angle=360,x radius=1,y radius=1.32];
-  \draw[arr] (-.342,1.241) arc[start angle=110,end angle=70,x radius=1,y radius=1.32];
-  \draw[arr] (-.342,-1.241) arc[start angle=250,end angle=290,x radius=1,y radius=1.32];
-  \node[vtx] at (A) {}; \node[vtx] at (B) {};
-  \node[mom] at (-2.60,1.03) {$p_1$}; \node[mom] at (-2.60,-1.03) {$p_3$};
-  \node[mom] at (2.60,1.03) {$p_2$}; \node[mom] at (2.60,-1.03) {$p_4$};
-  \node[mom] at (-.32,1.78) {$k$}; \node[mom] at (.35,-1.78) {$P_t-k$};
-  \node[caption] at (0,-2.68) {(b) $t$ channel: $P_t=p_1-p_3$\\$S=2$; $\mathcal O(\bar\lambda^2)$};
+\begin{scope}[shift={(-1.38,0)}]
+  \coordinate (A) at (-.40,0); \coordinate (B) at (.40,0);
+  \draw[feynarrow] (-1.21,.38)--(A);
+  \draw[feynarrow] (A)--(-1.21,-.38);
+  \draw[feynarrow] (1.21,.38)--(B);
+  \draw[feynarrow] (B)--(1.21,-.38);
+  \draw[feynarrow] (A) arc[start angle=180,end angle=0,x radius=.40,y radius=.53];
+  \draw[feynarrow] (A) arc[start angle=180,end angle=360,x radius=.40,y radius=.53];
+  \fill (A) circle (\feynvertex); \fill (B) circle (\feynvertex);
+  \node[font=\feynlabelfont] at (-1.04,.42) {$p_1$};
+  \node[font=\feynlabelfont] at (-1.04,-.42) {$p_3$};
+  \node[font=\feynlabelfont] at (1.04,.42) {$p_2$};
+  \node[font=\feynlabelfont] at (1.04,-.42) {$p_4$};
+  \node[font=\feynlabelfont] at (-.13,.72) {$k$};
+  \node[font=\feynlabelfont] at (.14,-.72) {$P_t-k$};
+  \node[align=center,font=\feyncapfont,text width=4.2cm] at (0,-1.18)
+    {(b) $t$: $P_t=p_1-p_3$\\$S=2$; $\mathcal O(\bar\lambda^2)$};
 \end{scope}
 
 % (c) u channel bubble
-\begin{scope}[shift={(-4.0,-2.80)}]
-  \coordinate (A) at (-1.00,0); \coordinate (B) at (1.00,0);
-  \draw[prop] (-3.02,.94)--(A); \draw[prop] (A)--(-3.02,-.94);
-  \draw[prop] (3.02,.94)--(B); \draw[prop] (B)--(3.02,-.94);
-  \draw[arr] (-2.18,.55)--(-1.84,.39);
-  \draw[arr] (-1.84,-.39)--(-2.18,-.55);
-  \draw[arr] (2.18,.55)--(1.84,.39);
-  \draw[arr] (1.84,-.39)--(2.18,-.55);
-  \draw[prop] (A) arc[start angle=180,end angle=0,x radius=1,y radius=1.32];
-  \draw[prop] (A) arc[start angle=180,end angle=360,x radius=1,y radius=1.32];
-  \draw[arr] (-.342,1.241) arc[start angle=110,end angle=70,x radius=1,y radius=1.32];
-  \draw[arr] (-.342,-1.241) arc[start angle=250,end angle=290,x radius=1,y radius=1.32];
-  \node[vtx] at (A) {}; \node[vtx] at (B) {};
-  \node[mom] at (-2.60,1.03) {$p_1$}; \node[mom] at (-2.60,-1.03) {$p_4$};
-  \node[mom] at (2.60,1.03) {$p_2$}; \node[mom] at (2.60,-1.03) {$p_3$};
-  \node[mom] at (-.32,1.78) {$k$}; \node[mom] at (.35,-1.78) {$P_u-k$};
-  \node[caption] at (0,-2.68) {(c) $u$ channel: $P_u=p_1-p_4$\\$S=2$; $\mathcal O(\bar\lambda^2)$};
+\begin{scope}[shift={(1.38,0)}]
+  \coordinate (A) at (-.40,0); \coordinate (B) at (.40,0);
+  \draw[feynarrow] (-1.21,.38)--(A);
+  \draw[feynarrow] (A)--(-1.21,-.38);
+  \draw[feynarrow] (1.21,.38)--(B);
+  \draw[feynarrow] (B)--(1.21,-.38);
+  \draw[feynarrow] (A) arc[start angle=180,end angle=0,x radius=.40,y radius=.53];
+  \draw[feynarrow] (A) arc[start angle=180,end angle=360,x radius=.40,y radius=.53];
+  \fill (A) circle (\feynvertex); \fill (B) circle (\feynvertex);
+  \node[font=\feynlabelfont] at (-1.04,.42) {$p_1$};
+  \node[font=\feynlabelfont] at (-1.04,-.42) {$p_4$};
+  \node[font=\feynlabelfont] at (1.04,.42) {$p_2$};
+  \node[font=\feynlabelfont] at (1.04,-.42) {$p_3$};
+  \node[font=\feynlabelfont] at (-.13,.72) {$k$};
+  \node[font=\feynlabelfont] at (.14,-.72) {$P_u-k$};
+  \node[align=center,font=\feyncapfont,text width=4.2cm] at (0,-1.18)
+    {(c) $u$: $P_u=p_1-p_4$\\$S=2$; $\mathcal O(\bar\lambda^2)$};
 \end{scope}
 
 % (d) local four-point counterterm
-\begin{scope}[shift={(4.0,-2.80)}]
-  \draw[prop] (-3.00,.90)--(-.18,.05);
-  \draw[prop] (-3.00,-.90)--(-.18,-.05);
-  \draw[prop] (.18,.05)--(3.00,.90);
-  \draw[prop] (.18,-.05)--(3.00,-.90);
-  \draw[arr] (-1.77,.53)--(-1.41,.42);
-  \draw[arr] (-1.77,-.53)--(-1.41,-.42);
-  \draw[arr] (1.41,.42)--(1.77,.53);
-  \draw[arr] (1.41,-.42)--(1.77,-.53);
-  \node[ct,minimum size=7.2mm] at (0,0) {$\times$};
-  \node[mom] at (-2.50,1.06) {$p_1$}; \node[mom] at (-2.50,-1.06) {$p_2$};
-  \node[mom] at (2.50,1.06) {$p_3$}; \node[mom] at (2.50,-1.06) {$p_4$};
-  \node[mom,align=center] at (0,.84) {$-\mathrm{i}\bar\lambda\mu^{2\epsilon}\,\delta\bar Z_\lambda^{(1)}$};
-  \node[caption] at (0,-2.68) {(d) Local four-point counterterm\\$S=1$; $\mathcal O(\bar\lambda^2)$};
+\begin{scope}[shift={(4.14,0)}]
+  \draw[feynarrow] (-1.20,.36)--(-.11,.02);
+  \draw[feynarrow] (-1.20,-.36)--(-.11,-.02);
+  \draw[feynarrow] (.11,.02)--(1.20,.36);
+  \draw[feynarrow] (.11,-.02)--(1.20,-.36);
+  \node[feynct] at (0,0) {$\times$};
+  \node[font=\feynlabelfont] at (-1.00,.42) {$p_1$};
+  \node[font=\feynlabelfont] at (-1.00,-.42) {$p_2$};
+  \node[font=\feynlabelfont] at (1.00,.42) {$p_3$};
+  \node[font=\feynlabelfont] at (1.00,-.42) {$p_4$};
+  \node[align=center,font=\feynlabelfont] at (0,.56)
+    {$-\mathrm{i}\bar\lambda\mu^{2\epsilon}\,\delta\bar Z_\lambda^{(1)}$};
+  \node[align=center,font=\feyncapfont,text width=4.2cm] at (0,-1.18)
+    {(d) Local counterterm\\$S=1$; $\mathcal O(\bar\lambda^2)$};
 \end{scope}
 \end{tikzpicture}
 \end{document}

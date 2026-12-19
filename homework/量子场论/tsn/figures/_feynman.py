@@ -3,7 +3,7 @@ r"""费曼多重图的几何布局与 TikZ 输出。
 
 从 第4次作业-拓扑数据.json 读取顶点、标记外点、平行边、自环、箭头
 及对称因子。单边为直线，平行边为二次贝塞尔弧，自环为切于顶点的圆。
-字号、行列间距和图题由根目录 preamble.tex 中的公共命令设置。
+线型、顶点、字号、行列间距和图题均由根目录 preamble.tex 的公共样式设置。
 第4次作业-figXX.py 分别生成对应 TikZ 文件，并核对边与外腿的重数。
 """
 from pathlib import Path
@@ -196,7 +196,7 @@ def fmt(p):
     return '(%.3f,%.3f)' % p
 
 
-def fit(prims, box=(0.95, 0.90)):
+def fit(prims, box=(0.92, 0.80)):
     xs, ys = [], []
     for t in prims:
         if t[0] in ('lin', 'bez'):
@@ -232,15 +232,15 @@ def emit(prims, tag):
     L = []
     for t in prims:
         if t[0] == 'lin':
-            st = 'feynarrow' if t[3] else 'feyn'
+            st = 'feynscalararrow' if t[3] else 'feynscalar'
             L.append('\\draw[%s] %s -- %s;' % (st, fmt(t[1]), fmt(t[2])))
         elif t[0] == 'bez':
-            st = 'feynarrow' if t[4] else 'feyn'
+            st = 'feynscalararrow' if t[4] else 'feynscalar'
             L.append('\\draw[%s] %s .. controls %s .. %s;'
                      % (st, fmt(t[1]), fmt(t[2]), fmt(t[3])))
         elif t[0] == 'arc':
             (cx, cy), r, a0, span, arrow = t[1], t[2], t[3], t[4], t[5]
-            st = 'feynarrow' if arrow else 'feyn'
+            st = 'feynscalararrow' if arrow else 'feynscalar'
             start = (cx + r * math.cos(a0),
                      cy + r * math.sin(a0))
             L.append('\\draw[%s] %s arc[start angle=%.1f, end angle=%.1f, radius=%.3f];'
@@ -258,7 +258,9 @@ def emit(prims, tag):
 TAG = re.compile(r'\$(.+?)\$\s*No\.\\?,?\s*(\d+),\s*\$S=(\d+)\$')
 
 
-PITCH = 2.4632          # 列距约 4.06 cm，坐标单位为 1.65 cm
+PITCH = 2.4632          # 共享的列距（坐标单位），与 \feynrow 的包围盒一致
+SCALE = 1.45            # 本地 feynpic 尺度：5 列总宽 17.24 cm，不超过版心
+COLS = 5
 
 # 数据组号 -> 该组内部的分块（按对称因子切块；每块自成一个图，图题在正文中给出）
 SPLITS = {2: [9, 15], 3: [45, 108, 60], 5: [6, 22]}
@@ -323,11 +325,14 @@ def render(nfig):
     block = blocks[blk]
 
     n = len(block)
-    cols = min(4, n)
+    cols = min(COLS, n)
     rows = -(-n // cols)
     per = [n // rows + (1 if r < n % rows else 0) for r in range(rows)]
     out = ['%% 第4次作业-fig%02d.tex —— 由 figures/第4次作业-fig%02d.py 生成，勿手改。'
-           % (nfig, nfig)]
+           % (nfig, nfig),
+           '%% 紧凑排布：仅在本图局部覆盖 feynpic 几何尺度；线型、顶点与字号均取自 preamble.tex。',
+           '\\begingroup',
+           '\\tikzset{feynpic/.style={x=%.2fcm,y=%.2fcm}}' % (SCALE, SCALE)]
     j = 0
     for cnt in per:
         out.append('\\feynrow{%')
@@ -337,6 +342,7 @@ def render(nfig):
             out += emit(prims, tag)
             out.append('\\end{scope}')
         out.append('}{%d}' % cnt)
+    out.append('\\endgroup')
     dst = FIG / ('第4次作业-fig%02d.tex' % nfig)
     dst.write_text('\n'.join(out) + '\n', encoding='utf-8')
     print('%s: %d 图，%d 行（数据组 %02d，第 %d 块）' % (dst.name, n, rows, src_no, blk + 1))

@@ -1,25 +1,5 @@
 \heading{第10次作业}
 
-\definecolor{landauHigh}{HTML}{25649A}
-\definecolor{landauCoex}{HTML}{30343B}
-\definecolor{landauLow}{HTML}{BA4C32}
-\definecolor{landauPM}{HTML}{E4EEF7}
-\definecolor{landauFM}{HTML}{F9E5DA}
-\pgfplotsset{landau/.style={
-  width=0.94\linewidth,height=4.45cm,
-  axis line style={black!75,line width=0.55pt},
-  tick align=outside,tick style={black!75,line width=0.5pt},
-  tick label style={font=\small,fill=none,inner sep=1.1pt},
-  label style={font=\small,fill=none},
-  every axis plot/.append style={line width=1pt,line join=round},
-  legend style={at={(0.5,1.025)},anchor=south,legend columns=3,
-    draw=none,fill=none,font=\small,inner sep=0pt,
-    /tikz/every even column/.append style={column sep=4pt}},
-  legend cell align=left,scaled ticks=false,
-  tick label style={/pgf/number format/fixed},
-  samples=181,unbounded coords=jump,
-}}
-
 \begin{question}
 考虑自旋为 $1$ 的三角晶格铁磁 Ising 模型，其哈密顿量为
 \[
@@ -32,18 +12,14 @@
 \item 求平均场近似下的单位格点自由能 $f_{\mathrm{MF}}$。
 \item 推导局域磁化强度 $m=\langle S_i\rangle$ 的自洽方程，并求 $H=0$ 时的临界温度 $T_c$。
 \item 将平均场自由能展开为
-\[
-f(m,H)=f_0+\frac{t}{2}m^2+u m^4-hm+O(H^2,Hm^3,m^6),
-\]
+$f(m,H)=f_0+\frac{t}{2}m^2+u m^4-hm+O(H^2,Hm^3,m^6)$，
 求 $f_0,t,u,h$ 关于 $J,H,k_{\mathrm B}T$ 的表达式。
 \end{enumerate}
 \begin{solution}
 记 $\beta=1/(k_{\mathrm B}T)$，$m=\langle S_i\rangle$。
 \begin{enumerate}
 \item 舍去涨落乘积 $(S_i-m)(S_j-m)$，有
-\[
-S_iS_j\simeq m(S_i+S_j)-m^2.
-\]
+$S_iS_j\simeq m(S_i+S_j)-m^2$。
 由 $\sum_{\langle ij\rangle}(S_i+S_j)=q\sum_iS_i$ 及最近邻键数 $Nq/2$，得
 \begin{align*}
 \mathcal H_{\mathrm{MF}}
@@ -52,8 +28,8 @@ S_iS_j\simeq m(S_i+S_j)-m^2.
 \end{align*}
 \item 令 $x=\beta(qJm+H)$，则
 \begin{align*}
-z_1&=\sum_{S=0,\pm1}\ee^{xS}=1+2\cosh x,\\
-Z_{\mathrm{MF}}&=\ee^{-\beta NqJm^2/2}z_1^N,\\
+z_1&=\sum_{S=0,\pm1}\ee^{xS}=1+2\cosh x,\qquad
+Z_{\mathrm{MF}}=\ee^{-\beta NqJm^2/2}z_1^N,\\
 f_{\mathrm{MF}}&=-\frac{\ln Z_{\mathrm{MF}}}{N\beta}
 =\boxed{\frac{qJ}{2}m^2-k_{\mathrm B}T\ln(1+2\cosh x)}.
 \end{align*}
@@ -105,13 +81,11 @@ f(m)=\frac{t}{2}m^2+um^4+vm^6,\qquad v>0.
 \begin{enumerate}
 \item
 由图可见，降低 $t$ 时全局极小值从 $m=0$ 跳至正磁化态。共存条件为
-\[
-f(m_*)=f(0)=0,\qquad f'(m_*)=0.
-\]
+$f(m_*)=f(0)=0$，$f'(m_*)=0$。
 对 $m_*\ne0$，分别除以 $m_*^2$ 和 $m_*$，得
 \begin{align*}
-\frac t2-cm_*+um_*^2&=0,\\
-t-3cm_*+4um_*^2&=0,\\
+\frac t2-cm_*+um_*^2&=0,\qquad
+t-3cm_*+4um_*^2=0,\\
 -cm_*+2um_*^2&=0.
 \end{align*}
 故一级相变时的磁化跃变及相界为
@@ -123,31 +97,51 @@ t-3cm_*+4um_*^2&=0,\\
 \begingroup
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[landau,xlabel={$m$},ylabel={$f/u$},
+\begin{axis}[
+  width=0.90\linewidth,height=4.2cm,
+  axis line style={CourseGray,line width=.75pt},
+  tick align=outside,tick style={CourseGray,line width=.75pt},
+  tick label style={font=\FigureSmallFont,/pgf/number format/fixed},
+  label style={font=\FigureFont},
+  every axis plot/.append style={line width=.75pt,line join=round},
+  legend style={at={(0.5,1.025)},anchor=south,legend columns=3,
+    draw=none,fill=none,font=\FigureSmallFont,inner sep=0pt},
+  legend cell align=left,scaled ticks=false,samples=181,unbounded coords=jump,
+  xlabel={$m$},ylabel={$f/u$},
   xmin=-0.2,xmax=0.74,ymin=-0.02,ymax=0.032,
   xtick={-0.2,0,0.2,0.4,0.6},ytick={-0.02,-0.01,0,0.01,0.02,0.03},
   domain=-0.2:0.74]
-  \addplot[black!35,thin,forget plot] coordinates {(-0.2,0) (0.74,0)};
-  \addplot[landauHigh,densely dashed] {0.55*x^2/2-x^3+x^4};\addlegendentry{$0.55$}
-  \addplot[landauCoex] {0.5*x^2/2-x^3+x^4};\addlegendentry{$0.50$}
-  \addplot[landauLow,dash dot] {0.42*x^2/2-x^3+x^4};\addlegendentry{$0.42$}
-  \addplot[only marks,mark=*,mark size=2pt,landauCoex,forget plot] coordinates {(0,0) (0.5,0)};
+  \addplot[CourseGray!45,forget plot] coordinates {(-0.2,0) (0.74,0)};
+  \addplot[CourseBlue,densely dashed] {0.55*x^2/2-x^3+x^4};\addlegendentry{$0.55$}
+  \addplot[CourseGray] {0.5*x^2/2-x^3+x^4};\addlegendentry{$0.50$}
+  \addplot[CourseOrange,dash dot] {0.42*x^2/2-x^3+x^4};\addlegendentry{$0.42$}
+  \addplot[only marks,mark=*,mark size=2pt,CourseGray,forget plot] coordinates {(0,0) (0.5,0)};
 \end{axis}
 \end{tikzpicture}
 \par\small $c/u=1$（图例：$t/u$）
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[landau,xlabel={$c/u$},ylabel={$t/u$},
+\begin{axis}[
+  width=0.90\linewidth,height=4.2cm,
+  axis line style={CourseGray,line width=.75pt},
+  tick align=outside,tick style={CourseGray,line width=.75pt},
+  tick label style={font=\FigureSmallFont,/pgf/number format/fixed},
+  label style={font=\FigureFont},
+  every axis plot/.append style={line width=.75pt,line join=round},
+  legend style={at={(0.5,1.025)},anchor=south,legend columns=3,
+    draw=none,fill=none,font=\FigureSmallFont,inner sep=0pt},
+  legend cell align=left,scaled ticks=false,samples=181,unbounded coords=jump,
+  xlabel={$c/u$},ylabel={$t/u$},
   xmin=0,xmax=1.4,ymin=-0.35,ymax=1.15,
   xtick={0,0.4,0.8,1.2},ytick={-0.25,0,0.25,0.5,0.75,1},
   domain=0:1.4,axis on top]
-  \addplot[draw=none,fill=landauPM,forget plot] coordinates {(0,-0.35) (1.4,-0.35) (1.4,1.15) (0,1.15)} \closedcycle;
-  \addplot[draw=none,fill=landauFM,forget plot] {x^2/2} \closedcycle;
-  \addplot[draw=none,fill=landauFM,forget plot] coordinates {(0,0) (1.4,0) (1.4,-0.35) (0,-0.35)} \closedcycle;
-  \addplot[landauCoex] {x^2/2};\addlegendentry{一级}
-  \node[font=\small,fill=none,align=center] at (axis cs:0.52,0.81) {顺磁相};
-  \node[font=\small,fill=none,align=center] at (axis cs:0.98,-0.12) {铁磁相};
+  \addplot[draw=none,fill=CourseBlue!10,forget plot] coordinates {(0,-0.35) (1.4,-0.35) (1.4,1.15) (0,1.15)} \closedcycle;
+  \addplot[draw=none,fill=CourseOrange!12,forget plot] {x^2/2} \closedcycle;
+  \addplot[draw=none,fill=CourseOrange!12,forget plot] coordinates {(0,0) (1.4,0) (1.4,-0.35) (0,-0.35)} \closedcycle;
+  \addplot[CourseGray] {x^2/2};\addlegendentry{一级}
+  \node[align=center] at (axis cs:0.52,0.81) {顺磁相};
+  \node[align=center] at (axis cs:0.98,-0.12) {铁磁相};
 \end{axis}
 \end{tikzpicture}
 
@@ -179,35 +173,55 @@ f'(m)=m(t+4ux+6vx^2).
 \begingroup
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[landau,xlabel={$m$},ylabel={$f/v$},
+\begin{axis}[
+  width=0.90\linewidth,height=4.2cm,
+  axis line style={CourseGray,line width=.75pt},
+  tick align=outside,tick style={CourseGray,line width=.75pt},
+  tick label style={font=\FigureSmallFont,/pgf/number format/fixed},
+  label style={font=\FigureFont},
+  every axis plot/.append style={line width=.75pt,line join=round},
+  legend style={at={(0.5,1.025)},anchor=south,legend columns=3,
+    draw=none,fill=none,font=\FigureSmallFont,inner sep=0pt},
+  legend cell align=left,scaled ticks=false,samples=181,unbounded coords=jump,
+  xlabel={$m$},ylabel={$f/v$},
   xmin=-0.9,xmax=0.9,ymin=-0.065,ymax=0.065,
   xtick={-0.8,-0.4,0,0.4,0.8},ytick={-0.06,-0.03,0,0.03,0.06},
   domain=-0.9:0.9]
-  \addplot[black!35,thin,forget plot] coordinates {(-0.9,0) (0.9,0)};
-  \addplot[landauHigh,densely dashed] {0.6*x^2/2-x^4+x^6};\addlegendentry{$0.60$}
-  \addplot[landauCoex] {0.5*x^2/2-x^4+x^6};\addlegendentry{$0.50$}
-  \addplot[landauLow,dash dot] {0.32*x^2/2-x^4+x^6};\addlegendentry{$0.32$}
-  \addplot[only marks,mark=*,mark size=2pt,landauCoex,forget plot] coordinates {(-0.70710678,0) (0,0) (0.70710678,0)};
+  \addplot[CourseGray!45,forget plot] coordinates {(-0.9,0) (0.9,0)};
+  \addplot[CourseBlue,densely dashed] {0.6*x^2/2-x^4+x^6};\addlegendentry{$0.60$}
+  \addplot[CourseGray] {0.5*x^2/2-x^4+x^6};\addlegendentry{$0.50$}
+  \addplot[CourseOrange,dash dot] {0.32*x^2/2-x^4+x^6};\addlegendentry{$0.32$}
+  \addplot[only marks,mark=*,mark size=2pt,CourseGray,forget plot] coordinates {(-0.70710678,0) (0,0) (0.70710678,0)};
 \end{axis}
 \end{tikzpicture}
 \par\small $u/v=-1$（图例：$t/v$）
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
 \begin{tikzpicture}
-\begin{axis}[landau,xlabel={$u/v$},ylabel={$t/v$},
+\begin{axis}[
+  width=0.90\linewidth,height=4.2cm,
+  axis line style={CourseGray,line width=.75pt},
+  tick align=outside,tick style={CourseGray,line width=.75pt},
+  tick label style={font=\FigureSmallFont,/pgf/number format/fixed},
+  label style={font=\FigureFont},
+  every axis plot/.append style={line width=.75pt,line join=round},
+  legend style={at={(0.5,1.025)},anchor=south,legend columns=2,
+    draw=none,fill=none,font=\FigureSmallFont,inner sep=0pt},
+  legend cell align=left,scaled ticks=false,samples=181,unbounded coords=jump,
+  xlabel={$u/v$},ylabel={$t/v$},
   xmin=-1.4,xmax=1.4,ymin=-0.35,ymax=1.15,
   xtick={-1.2,-0.6,0,0.6,1.2},ytick={-0.25,0,0.25,0.5,0.75,1},
-  domain=-1.4:0,axis on top,legend columns=2]
-  \addplot[draw=none,fill=landauPM,forget plot] coordinates {(-1.4,-0.35) (1.4,-0.35) (1.4,1.15) (-1.4,1.15)} \closedcycle;
-  \addplot[draw=none,fill=landauFM,forget plot] {x^2/2} \closedcycle;
-  \addplot[draw=none,fill=landauFM,forget plot] coordinates {(-1.4,0) (1.4,0) (1.4,-0.35) (-1.4,-0.35)} \closedcycle;
-  \addplot[landauCoex] {x^2/2};\addlegendentry{一级}
-  \addplot[landauHigh,densely dashed] coordinates {(0,0) (1.4,0)};\addlegendentry{二级}
-  \addplot[only marks,mark=*,mark size=2.2pt,landauCoex,forget plot] coordinates {(0,0)};
-  \node[font=\small,fill=none,align=center] at (axis cs:0.38,0.81) {顺磁相};
-  \node[font=\small,fill=none,align=center] at (axis cs:-0.89,-0.09) {铁磁相};
-  \node[font=\small,fill=none,anchor=south west] at (axis cs:0.09,0.12) {三临界点};
-  \draw[black!70,thin] (axis cs:0.13,0.12)--(axis cs:0.025,0.02);
+  domain=-1.4:0,axis on top]
+  \addplot[draw=none,fill=CourseBlue!10,forget plot] coordinates {(-1.4,-0.35) (1.4,-0.35) (1.4,1.15) (-1.4,1.15)} \closedcycle;
+  \addplot[draw=none,fill=CourseOrange!12,forget plot] {x^2/2} \closedcycle;
+  \addplot[draw=none,fill=CourseOrange!12,forget plot] coordinates {(-1.4,0) (1.4,0) (1.4,-0.35) (-1.4,-0.35)} \closedcycle;
+  \addplot[CourseGray] {x^2/2};\addlegendentry{一级}
+  \addplot[CourseBlue,densely dashed] coordinates {(0,0) (1.4,0)};\addlegendentry{二级}
+  \addplot[only marks,mark=*,mark size=2.2pt,CourseGray,forget plot] coordinates {(0,0)};
+  \node[align=center] at (axis cs:0.38,0.81) {顺磁相};
+  \node[align=center] at (axis cs:-0.89,-0.09) {铁磁相};
+  \node[anchor=south west] at (axis cs:0.09,0.12) {三临界点};
+  \draw[CourseGray] (axis cs:0.13,0.12)--(axis cs:0.025,0.02);
 \end{axis}
 \end{tikzpicture}
 
@@ -238,20 +252,16 @@ f(m)=\frac{F}{N}=\frac12Jqm^2-k_{\mathrm B}T
 \begin{solution}
 \begin{enumerate}
 \item 令 $m=\langle S_i\rangle$，对交换项作平均场分解
-\[
-S_iS_j\simeq m(S_i+S_j)-m^2.
-\]
+$S_iS_j\simeq m(S_i+S_j)-m^2$。
 由于每个格点有 $q$ 个最近邻，
-\begin{align*}
-\mathcal H_{\mathrm{MF}}
-&=\frac{NqJ}{2}m^2
-+\sum_i\left[\Delta S_i^2-(Jqm+h)S_i\right].
-\end{align*}
-单格点配分函数为
 \[
-z_1=\sum_{S=0,\pm1}\ee^{-\beta\Delta S^2+\beta(Jqm+h)S}
-=1+2\kappa\cosh[\beta(Jqm+h)].
+\mathcal H_{\mathrm{MF}}
+=\frac{NqJ}{2}m^2
++\sum_i\left[\Delta S_i^2-(Jqm+h)S_i\right].
 \]
+单格点配分函数为
+$z_1=\sum_{S=0,\pm1}\ee^{-\beta\Delta S^2+\beta(Jqm+h)S}
+=1+2\kappa\cosh[\beta(Jqm+h)]$。
 于是 $Z_{\mathrm{MF}}=\ee^{-\beta NqJm^2/2}z_1^N$，从而
 \[
 \boxed{f(m)=\frac{Jq}{2}m^2-k_{\mathrm B}T

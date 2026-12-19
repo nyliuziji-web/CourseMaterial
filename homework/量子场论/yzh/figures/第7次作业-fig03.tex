@@ -1,0 +1,25 @@
+\documentclass[tikz,border=2pt]{standalone}
+\def\CourseFigureStandalone{1}
+\input{../../../../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[feynpic,lab/.style={font=\feynlabelfont,inner sep=1.5pt}]
+\foreach \x/\lx/\ly in {0/-0.621/0.405, 2.60/-0.621/-0.405, 5.20/0.621/0.405, 7.80/0.621/-0.405}{%
+  \begin{scope}[shift={(\x,0)}]
+    \coordinate (O) at (0,0);
+    \draw[feynscalar] (O) -- (-0.72,0.48);
+    \draw[feynscalar] (O) -- (-0.72,-0.48);
+    \draw[feynscalar] (O) -- (0.72,0.48);
+    \draw[feynscalar] (O) -- (0.72,-0.48);
+    \fill (O) circle (\feynvertex);
+    % self-loop inserted on the selected external leg
+    \coordinate (P) at (\lx,\ly);
+    \fill (P) circle (\feynvertex);
+    \draw[feynscalar] ($(P)+(0,0.20)$) ellipse[x radius=0.10,y radius=0.20];
+    \node[lab,anchor=east] at (-0.78,0.53) {$k_1$};
+    \node[lab,anchor=east] at (-0.78,-0.53) {$k_2$};
+    \node[lab,anchor=west] at (0.78,0.53) {$p_1$};
+    \node[lab,anchor=west] at (0.78,-0.53) {$p_2$};
+    \node[lab] at (0,-1.02) {$S_{\mathrm{graph}}=2$};
+  \end{scope}}
+\end{tikzpicture}
+\end{document}

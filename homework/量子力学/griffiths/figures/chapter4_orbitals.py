@@ -18,7 +18,7 @@ from scipy.optimize import brentq
 BASE = Path(__file__).resolve().parent.parent
 PROJECT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
 sys.path.insert(0, str(PROJECT))
-from preamble import COLORS, FONT_SIZE, apply_style, save_figure, style_3d
+from preamble import COLORS, apply_style, save_figure, style_3d
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
@@ -79,24 +79,23 @@ def verify():
 
 def render(output):
     apply_style()
-    fig = plt.figure(figsize=(8.5, 5.2))
+    fig = plt.figure(figsize=(8.5, 4.2))
     for axis, label in enumerate('xyz'):
         ax = fig.add_subplot(1, 3, axis+1, projection='3d')
         for sign, color in ((1, COLORS[0]), (-1, COLORS[1])):
             ax.plot_surface(*lobe(axis, sign), color=color, linewidth=0,
                             rstride=1, cstride=1, alpha=.94,
-                            antialiased=False, rasterized=False)
+                            antialiased=True, rasterized=True)
         ax.set(xlim=(-DOMAIN, DOMAIN), ylim=(-DOMAIN, DOMAIN),
                zlim=(-DOMAIN, DOMAIN), xlabel=r'$x/a$', ylabel=r'$y/a$',
                zlabel=r'$z/a$', title=rf'$p_{label}$',
                xticks=[-4, 0, 4], yticks=[-4, 0, 4], zticks=[-4, 0, 4])
         style_3d(ax)
-        ax.tick_params(labelsize=FONT_SIZE)
         ax.set_box_aspect((1, 1, 1))
     fig.legend(handles=[Patch(facecolor=COLORS[0], label=r'$\psi>0$'),
                         Patch(facecolor=COLORS[1], label=r'$\psi<0$')],
                loc='lower center', bbox_to_anchor=(.5, .015),
-               ncol=2, frameon=False, fontsize=FONT_SIZE)
+               ncol=2, frameon=False)
     # Each 3D axes needs an exterior strip for its projected z label.
     fig.subplots_adjust(left=.01, right=.94, bottom=.17, top=.92, wspace=.42)
     save_figure(fig, output)
@@ -106,7 +105,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check-only', action='store_true')
     parser.add_argument('--output', type=Path,
-                        default=BASE/'figures/第4章-三维空间中的量子力学-fig07.pdf')
+                        default=BASE/'figures/第4次作业-fig07.pdf')
     args = parser.parse_args()
     print(json.dumps(verify(), indent=2))
     if not args.check_only:

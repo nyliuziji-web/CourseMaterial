@@ -1,0 +1,182 @@
+\heading{第5次作业}
+
+\begin{question}\label{prob:entropy-production-through-small-hole}
+带有小孔的隔板将与外界隔绝的容器分为两半，容器中盛有理想气体。两侧各自处于局域平衡，以右减左定义小温差 $\Delta T=T_R-T_L$ 和压强差 $\Delta p=p_R-p_L$。容器刚性，隔板不动。以
+$J_n=\frac{\dd{n}}{\dd{t}}$，$J_u=\frac{\dd{U}}{\dd{t}}$
+表示单位时间内通过小孔从左侧转移到右侧的气体的物质的量和内能。导出气体的熵产生率公式，从而确定相应的热力学驱动力。
+\begin{solution}
+以 $T$ 为共同参考温度，$\mu,S_m,V_m,H_m$ 分别为每摩尔化学势、熵、体积和焓，$\dd_iS/\dd t$ 为总熵产生率。所有差量取右减左。由 $\dd{S}=(\dd{U}-\mu\dd{n})/T$，并注意左侧失去、右侧得到相同的 $\dd{U},\dd{n}$，得
+$\frac{\dd_iS}{\dd{t}}=J_u\Delta\!\left(\frac{1}{T}\right)-J_n\Delta\!\left(\frac{\mu}{T}\right)$。
+在线性近似下
+$X_u=-\frac{\Delta T}{T^2}$，
+$X_n=\frac{\mu\Delta T-T\Delta\mu}{T^2}$。
+利用 $\dd\mu=-S_m\dd T+V_m\dd p$ 和 $H_m=\mu+TS_m$，也可直接用题给温压差表示物质流的动力：
+$\boxed{X_n=\frac{H_m}{T^2}\Delta T-\frac{V_m}{T}\Delta p}$。
+于是 $\dot S_i=J_uX_u+J_nX_n\ge0$。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:non-equilibrium-two-flux-linear}
+刚性隔热容器由带小孔的固定隔板分成左右两室，各室处于局域平衡。
+以 $J_u,J_n$ 表示从左到右的能量流率和物质的量流率；所有差量取右减左，
+$\Delta T=T_R-T_L$、$\Delta p=p_R-p_L$。
+在小温差、小压强差下，以共同参考态的温度 $T$、摩尔化学势 $\mu$ 定义共轭力
+$X_u=-\Delta T/T^2$、$X_n=(\mu\Delta T-T\Delta\mu)/T^2$。
+如果流与力之间满足线性关系
+$J_u=L_{uu}X_u+L_{un}X_n$，$J_n=L_{nu}X_u+L_{nn}X_n$，
+且 $L_{un}=L_{nu}$，
+系数矩阵为半正定矩阵，以保证 $J_uX_u+J_nX_n\ge0$，并取 $L_{nn}>0$；涉及比值的小问分别假定相应的压强差或温差非零。求证：
+\begin{enumerate}
+  \item 导出 $J_n$ 和 $J_u$ 与温度差 $\Delta T$ 和压强差 $\Delta p$ 的关系；
+  \item 证明当 $\Delta T=0$ 时，由压强差引起的能流 $J_u$ 和物质流 $J_n$ 之间满足
+  $\frac{J_u}{J_n}=\frac{L_{un}}{L_{nn}};$ 
+  \item 证明在没有物质流通过小孔，即 $J_n=0$ 时，两边的压强差与温度差满足
+  $\frac{\Delta p}{\Delta T}
+    =\frac{H_m-L_{un}/L_{nn}}{T V_m}$，
+  其中 $H_m$ 和 $V_m$ 分别是气体的摩尔焓和摩尔体积。
+\end{enumerate}
+\begin{solution}
+由吉布斯--杜亥姆关系 $\dd\mu=-S_m\dd{T}+V_m\dd{p}$，两侧状态相差很小时
+$X_n=\frac{H_m}{T^2}\Delta T-\frac{V_m}{T}\Delta p$，$X_u=-\frac{\Delta T}{T^2}$，
+其中用了 $H_m=\mu+TS_m$。
+\begin{enumerate}
+  \item 代入昂萨格线性关系并用 $L_{nu}=L_{un}$：
+  \begin{align*}
+    J_u&=\frac{-L_{uu}+H_mL_{un}}{T^2}\Delta T
+         -\frac{V_mL_{un}}{T}\Delta p,\\
+    J_n&=\frac{-L_{un}+H_mL_{nn}}{T^2}\Delta T
+         -\frac{V_mL_{nn}}{T}\Delta p.
+  \end{align*}
+
+  \item 当 $\Delta T=0$ 时，
+  $J_u=-\frac{V_mL_{un}}{T}\Delta p$，$J_n=-\frac{V_mL_{nn}}{T}\Delta p$，
+  在题设非零压差下，
+  $\frac{J_u}{J_n}=\frac{L_{un}}{L_{nn}}$。
+
+  \item 令 $J_n=0$，则
+  $\frac{-L_{un}+H_mL_{nn}}{T^2}\Delta T
+    =\frac{V_mL_{nn}}{T}\Delta p$。
+  对题设非零温差整理得
+  $\frac{\Delta p}{\Delta T}
+    =\frac{H_m-L_{un}/L_{nn}}{TV_m}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:multicomponent-diffusion-entropy-production}
+流体含有 $k$ 种化学组元，各组元之间不发生化学反应。系统保持恒温恒压，因而不存在因压强不均匀引起的物质流动和温度不均匀引起的热传导，但存在由于组元浓度在空间分布不匀引起的扩散。假定质心流速为零，忽略外场和黏性作用。以 $n_i$、$\mathbf{J}_i$ 分别表示数密度和粒子扩散流密度，$\mu_i$ 为每粒子化学势，$m_i$ 为粒子质量。保留扩散携带的非对流能流 $\mathbf{J}_u$，求熵流密度和局域熵产生率。
+\begin{solution}
+以 $u,s$ 分别为局域内能密度和熵密度，$\mathbf{r},t$ 为空间位置和时间，$\sigma$ 为单位体积熵产生率。局域守恒式及吉布斯关系给出
+\[
+\partial_tu=-\nabla\cdot\mathbf{J}_u,\qquad
+\partial_t n_i=-\nabla\cdot\mathbf{J}_i,\qquad
+T\partial_t s=\partial_tu-\sum_i\mu_i\partial_tn_i.
+\]
+固定温度下展开散度，
+\[
+\partial_t s+\nabla\cdot\left(\frac{\mathbf{J}_u-\sum_i\mu_i\mathbf{J}_i}{T}\right)
+=-\frac{1}{T}\sum_i\mathbf{J}_i\cdot\nabla\mu_i.
+\]
+所以
+\[
+\boxed{\mathbf{J}_s=\frac{\mathbf{J}_u-\sum_i\mu_i\mathbf{J}_i}{T}},\qquad
+\boxed{\sigma=-\frac{1}{T}\sum_i\mathbf{J}_i\cdot\nabla\mu_i\ge0}.
+\]
+质心系满足 $\sum_i m_i\mathbf{J}_i=0$，有 $k-1$ 个独立扩散流。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:minimum-entropy-production-diffusion}
+考虑无化学反应、无外场的恒温多组分流体，质心参考系中各组分的粒子扩散流满足
+$\sum_{i=1}^{k}m_i\mathbf{J}_i=0$，其中 $m_i>0$ 是粒子质量。
+各组分每粒子化学势为 $\mu_i$，局域熵产生率为
+$\sigma=-T^{-1}\sum_i\mathbf{J}_i\cdot\nabla\mu_i$。
+选取组成约束允许的 $k-1$ 个独立扩散流和共轭力。假定 $\mathbf{J}_i=\sum_jL_{ij}\mathbf{X}_j$，$L$ 为常数对称半正定矩阵，边界化学势固定。证明满足 $\nabla\cdot\mathbf{J}_i=0$ 的定常态使总熵产生率最小。
+\begin{solution}
+质心系的约束为 \(\sum_{i=1}^k m_i\mathbf{J}_i=0\)。选取 \(\mathbf{J}_1,\ldots,\mathbf{J}_{k-1}\) 为独立流，消去
+\(\mathbf{J}_k=-\sum_{i<k}(m_i/m_k)\mathbf{J}_i\)，则
+$\sigma=-\frac{1}{T}\sum_{i<k}\mathbf{J}_i\cdot\nabla\widetilde\mu_i$，
+$\widetilde\mu_i=\mu_i-\frac{m_i}{m_k}\mu_k$。
+以 $\Omega$ 表示固定空间区域，$\dd\tau=\dd^3r$ 为体积元，$\dd\mathbf{A}$ 为边界外向面积元。下文的指标均遍历这 \(k-1\) 个独立组分。在恒温、固定边界化学势的线性响应范围内，共轭力与总熵产生率为
+\[
+\mathbf{X}_i=-\frac{\nabla\widetilde\mu_i}{T},\qquad
+\mathbf{J}_i=\sum_jL_{ij}\mathbf{X}_j,\qquad
+P=\int_\Omega\sum_{ij}L_{ij}\mathbf{X}_i\cdot\mathbf{X}_j\dd\tau.
+\]
+定常解满足 $\nabla\cdot\mathbf{J}_i^{\mathrm{st}}=0$。取任意具有相同边界值的化学势场，令
+$\delta\widetilde\mu_i=\widetilde\mu_i-\widetilde\mu_i^{\mathrm{st}}$、$\delta\mathbf{X}_i=-\nabla\delta\widetilde\mu_i/T$，则
+\[
+P-P_{\mathrm{st}}
+=2\int\sum_i\mathbf{J}_i^{\mathrm{st}}\cdot\delta\mathbf{X}_i\dd\tau
++\int\sum_{ij}L_{ij}\delta\mathbf{X}_i\cdot\delta\mathbf{X}_j\dd\tau.
+\]
+交叉项分部积分为
+\[
+-\frac{2}{T}\sum_i\oint_{\partial\Omega}
+\delta\widetilde\mu_i\mathbf{J}_i^{\mathrm{st}}\cdot\dd\mathbf{A}
++\frac{2}{T}\sum_i\int_\Omega
+\delta\widetilde\mu_i\nabla\cdot\mathbf{J}_i^{\mathrm{st}}\dd\tau=0,
+\]
+其中第一项由固定边界值 $\delta\widetilde\mu_i=0$ 消失，第二项由定常连续性方程消失。
+剩余二次型非负，故
+\[
+\boxed{P\ge P_{\mathrm{st}}}.
+\]
+若 $L$ 在允许扰动的子空间上正定，等号只对应原定常解；半正定时还可能存在零耗散方向。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\else\Needspace{30\baselineskip}\fi
+\begin{question}\label{prob:autocatalytic-reaction-quadratic}
+系统中存在下述两个化学反应：
+\begin{equation*}
+  \mathrm{A}+\mathrm{X}\xrightleftharpoons[k_2]{k_1}2\mathrm{X},
+  \qquad
+  \mathrm{B}+\mathrm{X}\xrightarrow{k_3}\mathrm{C}.
+\end{equation*}
+取各反应速率常数 $k_1,k_2,k_3>0$，本题的 $n_i$ 均为单位 $\mathrm{m^{-3}}$ 的分子数密度，因此三个速率常数的单位均为 $\mathrm{m^3/s}$。假设反应中不断供给反应物 $A$ 和 $B$，使其浓度保持恒定，并不断将生成物 $C$ 排除。因此，只有 $X$ 的分子数密度 $n_x$ 可以随时间变化。在扩散可以忽略的情形下，$n_x$ 的变化率为
+$\frac{\dd{n}_x}{\dd{t}'}
+  =k_1 n_A n_x-k_2 n_x^2-k_3 n_B n_x$。
+选定参考数密度 $n_*>0$，引入无量纲变量
+\begin{equation*}
+  \tau=k_2n_*t',\qquad
+  a=\frac{k_1n_A}{k_2n_*},\qquad
+  b=\frac{k_3n_B}{k_2n_*},\qquad
+  X=n_x/n_*,
+\end{equation*}
+上述方程可以表示为
+$\frac{\dd X}{\dd\tau}=(a-b)X-X^2$。
+求方程的定常解，并分析解的稳定性。
+\begin{solution}
+令 $f(X)=(a-b)X-X^2$，定常点的线性增长率为 $f'(X_*)=a-b-2X_*$。
+定常方程为 $X[(a-b)-X]=0$。在物理区域 $X\ge0$，
+当 $a<b$ 时只有 $X=0$，且 $f'(0)=a-b<0$，为稳定解。
+当 $a>b$ 时，$X=0$ 的导数为正而不稳定；正定常解
+$\boxed{X_*=a-b}$ 的导数 $f'(X_*)=-(a-b)<0$，为稳定解。
+临界值 $a=b$ 时，两分支合并，$\dot X=-X^2$，对 $X(0)=X_0\ge0$ 有
+$X(\tau)=\frac{X_0}{1+X_0\tau}\longrightarrow0$。
+因此 $X=0$ 在非负浓度域仍渐近稳定，但以代数速率衰减，不能用线性化的零导数直接判为不稳定。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:autocatalytic-reaction-cubic}
+系统中存在下述两个化学反应：
+\begin{equation*}
+  \mathrm{A}+\mathrm{X}\xrightleftharpoons[k_2]{k_1}3\mathrm{X},
+  \qquad
+  \mathrm{B}+\mathrm{X}\xrightarrow{k_3}\mathrm{C}.
+\end{equation*}
+取各反应速率常数 $k_1,k_2,k_3>0$，$n_i$ 均为单位 $\mathrm{m^{-3}}$ 的分子数密度；按所写反应的事件速率定义，$k_1,k_3$ 的单位为 $\mathrm{m^3/s}$，$k_2$ 的单位为 $\mathrm{m^6/s}$。假设反应中不断供给反应物 $A$ 和 $B$，使其浓度保持恒定，并不断将生成物 $C$ 排除，因此只有 $X$ 的浓度 $n_x$ 可以发生改变。假设扩散可以忽略，写出 $n_x$ 的变化率方程，求方程的定常解，并分析解的稳定性。
+\begin{solution}
+质量作用律给出
+$\frac{\dd{n}_x}{\dd{t}'}=2k_1n_An_x-2k_2n_x^3-k_3n_Bn_x$，
+因为第一反应正向每发生一次净增加两个 $X$，逆向净减少两个 $X$。令
+$a=2k_1n_A-k_3n_B$，$b=2k_2>0$，
+令 $X=n_x$，上点表示对物理时间 $t'$ 的导数，则 $\dot X=aX-bX^3=X(a-bX^2)$。定常解为
+$X=0$，$X=\sqrt{a/b}\quad(a>0)$，
+只取非负浓度。线性扰动满足 $\dot\eta=f'(X_*)\eta$，其中 $f'(X)=a-3bX^2$。所以在零点的增长率为 $a$，在正定常点的增长率为 $-2a$。因此 $a<0$ 时 $X=0$ 稳定；$a>0$ 时 $X=0$ 不稳定而 $X=\sqrt{a/b}$ 稳定。
+临界 $a=0$ 时，$\dot X=-bX^3$，
+$X(t')=\frac{X_0}{\sqrt{1+2bX_0^2t'}}\longrightarrow0$，
+故零浓度在非负域仍渐近稳定，衰减为代数型。
+\end{solution}
+\end{question}

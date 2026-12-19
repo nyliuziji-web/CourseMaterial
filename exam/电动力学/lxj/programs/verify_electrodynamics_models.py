@@ -19,9 +19,9 @@ from scipy.optimize import brentq
 from scipy.special import jn_zeros, jv, sici
 import sympy as sp
 
-PROJECT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(PROJECT))
-from preamble import apply_style, save_figure
+ROOT = next(p for p in Path(__file__).resolve().parents if (p/"preamble.py").is_file())
+sys.path.insert(0, str(ROOT))
+from preamble import apply_style, save_figure, COLORS, outside_legend
 import matplotlib.pyplot as plt
 
 BASE = Path(__file__).resolve().parents[1]
@@ -190,27 +190,25 @@ def make_figures(maxima):
     np.savetxt(figures/(name+".csv"),np.column_stack((delta,energy,np.min(energy,axis=1))),
                delimiter=",",header="delta,E0/J6,E1/J6,E2/J6,E3/J6,E4/J6,E5/J6,Eground/J6",
                comments="")
-    fig,ax=plt.subplots(figsize=(7.2,5.4),layout="constrained")
+    fig,ax=plt.subplots(figsize=(7.6,3.25),layout="constrained")
     for n in range(6):
         ax.plot(delta,energy[:,n],lw=1.25,label=rf"$n={n}$")
-    ax.plot(delta,np.min(energy,axis=1),color="black",lw=2.2,ls="--",label="Ground state")
+    ax.plot(delta,np.min(energy,axis=1),color=COLORS[5],lw=2.2,ls="--",label="Ground state")
     for value,label in [(9/256,r"$9/256$"),(17/128,r"$17/128$")]:
-        ax.axvline(value,color=".45",lw=.8,ls=":",ymax=.86)
+        ax.axvline(value,color=COLORS[5],lw=.8,ls=":",ymax=.86)
         ax.text(value,.91,label,transform=ax.get_xaxis_transform(),ha="center",va="bottom")
     ax.set(xlabel=r"$\delta=\Delta_0/J_6$",ylabel=r"$E/J_6$",xlim=(0,.19))
-    ax.legend(ncols=4,loc="upper center",bbox_to_anchor=(.5,-.26),frameon=False)
+    outside_legend(ax,columns=4,side="bottom")
     save_figure(fig,figures/(name+".pdf"))
-    plt.close(fig)
     b=np.linspace(0,20,1001)
     name="电动力学-lxj-模拟题4-期末-fig01"
     np.savetxt(figures/(name+".csv"),np.column_stack((2*b,line_ratio(b))),delimiter=",",
                header="kL,P/P_point",comments="")
-    fig,ax=plt.subplots(figsize=(7.0,4.6),layout="constrained")
+    fig,ax=plt.subplots(figsize=(7.2,3.1),layout="constrained")
     ax.plot(2*b,line_ratio(b),label="Exact angular integral")
     ax.set(xlabel=r"$kL$",ylabel=r"$P/P_{\mathrm{point}}$",xlim=(0,40),ylim=(0,1.04))
-    ax.legend(loc="lower center",bbox_to_anchor=(.5,1.04))
+    outside_legend(ax,columns=1,side="top")
     save_figure(fig,figures/(name+".pdf"))
-    plt.close(fig)
 
 
 def main():

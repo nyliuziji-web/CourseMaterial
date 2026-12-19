@@ -7,8 +7,8 @@ program verifies their mathematically defined dimensionless reductions.
 Outputs are a named vector PDF and a CSV of all three complex roots.
 """
 from pathlib import Path
-import importlib.util
 import json
+import sys
 import numpy as np
 from scipy.linalg import eigvals
 from scipy.optimize import linear_sum_assignment,minimize_scalar,root
@@ -17,9 +17,9 @@ from scipy.integrate import quad
 import sympy as sp
 
 HERE=Path(__file__).resolve().parent
-ROOT=next(p for p in HERE.parents if (p/'preamble.tex').exists())
-spec=importlib.util.spec_from_file_location('course_preamble',ROOT/'preamble.py')
-style=importlib.util.module_from_spec(spec);spec.loader.exec_module(style);style.apply_style()
+ROOT=next(p for p in HERE.parents if (p/'preamble.py').is_file())
+sys.path.insert(0,str(ROOT))
+from preamble import apply_style,save_figure,COLORS
 import matplotlib.pyplot as plt
 
 def matched_error(a,b):
@@ -108,17 +108,17 @@ def collisional_branches():
     h=1e5;strong=np.r_[-(1-b)/h,-h+1j*np.sqrt(b),-h-1j*np.sqrt(b)]
     strong_error=matched_error(matrix_roots(h,b),strong)
     assert weak_error<1e-9 and strong_error<1e-4
-    fig,axes=plt.subplots(1,2,figsize=(8.62,4.5))
+    apply_style()
+    fig,axes=plt.subplots(1,2,figsize=(8.8,3.1),layout='constrained')
     for j in range(3):
-        axes[0].plot(hs,values[:,j].real,color=style.COLORS[0])
-        axes[1].plot(hs,values[:,j].imag,color=style.COLORS[1])
+        axes[0].plot(hs,values[:,j].real,color=COLORS[0])
+        axes[1].plot(hs,values[:,j].imag,color=COLORS[1])
     axes[0].set(title='Decay rates',ylabel=r'$\operatorname{Re}\lambda$')
     axes[1].set(title='Oscillation frequencies',ylabel=r'$\operatorname{Im}\lambda$')
     for ax in axes:
-        ax.set(xlabel=r'$h=\nu/\omega_0$',xlim=(0,8));ax.axhline(0,color='.55',linewidth=.6);ax.grid(alpha=.18)
-    fig.tight_layout(w_pad=2.)
+        ax.set(xlabel=r'$h=\nu/\omega_0$',xlim=(0,8));ax.axhline(0,color=COLORS[5],linewidth=.8);ax.grid(alpha=.18)
     stem='等离子体物理-lc-模拟题3-期末-fig01'
-    style.save_figure(fig,HERE/(stem+'.pdf'))
+    save_figure(fig,HERE/(stem+'.pdf'))
     np.savetxt(HERE/(stem+'.csv'),np.column_stack([hs,values.real,values.imag]),delimiter=',',
                header='h,lambda1_real,lambda2_real,lambda3_real,lambda1_imag,lambda2_imag,lambda3_imag',comments='')
     realmask=np.max(abs(values.imag),axis=1)<1e-9

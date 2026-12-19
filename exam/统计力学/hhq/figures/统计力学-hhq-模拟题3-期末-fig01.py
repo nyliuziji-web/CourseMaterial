@@ -15,9 +15,9 @@ import numpy as np
 import mpmath as mp
 from scipy.optimize import brentq
 from scipy.special import zeta
-ROOT=next(p for p in Path(__file__).resolve().parents if (p/'preamble.py').is_file())
-sys.path.insert(0,str(ROOT))
-from preamble import apply_style,save_figure,COLORS
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
+sys.path.insert(0, str(ROOT))
+from preamble import apply_style, save_figure, COLORS, outside_legend
 import matplotlib.pyplot as plt
 KB=1.380649e-23
 HBAR=1.054571817e-34
@@ -75,12 +75,12 @@ def main():
     assert np.all(exact>=-1e-12) and np.all(np.diff(exact)<=0)
     tc=uc*HBAR*wz/KB
     apply_style()
-    fig,ax=plt.subplots(figsize=(7.2,4.8),layout='constrained')
-    ax.plot(ts,exact,label='Discrete axial modes',color=COLORS[0],lw=2)
-    ax.plot(ts,1-ts**2,'--',label=r'2D law: $1-t^2$',color=COLORS[1])
-    ax.plot(ts,1-ts**3,':',label=r'3D law: $1-t^3$',color=COLORS[2],lw=2)
+    fig,ax=plt.subplots(figsize=(6.0,2.5),layout='constrained')
+    ax.plot(ts,exact,label='Axial modes',color=COLORS[0])
+    ax.plot(ts,1-ts**2,'--',label=r'2D: $1-t^2$',color=COLORS[1])
+    ax.plot(ts,1-ts**3,':',label=r'3D: $1-t^3$',color=COLORS[2])
     ax.set(xlim=(0,1),ylim=(0,1.03),xlabel=r'$t=T/T_c$',ylabel=r'$N_0/N$')
-    ax.legend(loc='lower center',bbox_to_anchor=(.5,1.04),ncol=1)
+    outside_legend(ax,columns=3)
     ax.grid(alpha=.13)
     save_figure(fig,Path(__file__).with_suffix('.pdf'))
     np.savetxt(Path(__file__).with_suffix('.csv'),np.column_stack([ts,exact,1-ts**2,1-ts**3]),delimiter=',',header='t,full_axial_modes,pure_2D,pure_3D',comments='')

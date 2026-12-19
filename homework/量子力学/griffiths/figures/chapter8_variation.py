@@ -5,24 +5,27 @@ Dimensionless variational coordinates are documented in each function.
 """
 from pathlib import Path
 import json
+import sys
+
 import numpy as np
 from scipy import constants as c
 from scipy.integrate import quad
 from scipy.linalg import eigh
-from scipy.optimize import minimize, brentq
-from scipy.special import beta as beta_function, airy
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import sys
+from scipy.optimize import brentq, minimize
+from scipy.special import airy, beta as beta_function
+
 PROJECT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
 sys.path.insert(0, str(PROJECT))
-from preamble import apply_style, save_figure, style_3d
-apply_style()
+from preamble import COLORS, apply_style, save_figure
+import matplotlib.pyplot as plt
 
+apply_style()
 P = Path(__file__).resolve().parent
-BLUE, ORANGE, GREEN, PURPLE = "#235b86", "#bd6231", "#43896a", "#806195"
+BLUE, ORANGE, GREEN, PURPLE = COLORS[:4]
+GRAY = COLORS[5]
 RY_J = 2.1798723611e-18
+
+
 def elementary_trials():
     p = (2+np.sqrt(6))/4
     polynomial = 2.5+np.sqrt(6)
@@ -49,24 +52,27 @@ def rational_trial(n, odd):
     norm = np.sqrt(b**(4*n-3 if odd else 4*n-1)
                    / beta_function(1.5 if odd else .5,
                                    2*n-1.5 if odd else 2*n-.5))
+
     def wave(x):
         return norm*(x if odd else 1)/(x*x+b2)**n
+
     def derivative(x):
         if odd:
             return norm*(b2+(1-2*n)*x*x)/(x*x+b2)**(n+1)
         return -2*n*norm*x/(x*x+b2)**(n+1)
+
     return wave, derivative, b2, np.sqrt(kinetic*moment)
 
 
 def rational_oscillators():
-    fig, axes = plt.subplots(1, 2, figsize=(9.0, 5), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.6), sharex=True)
     x = np.linspace(-4.5, 4.5, 1400)
     results = []
     for odd, ax in enumerate(axes):
         exact = np.pi**(-.25)*np.exp(-x*x/2)
         if odd:
             exact = np.sqrt(2)*x*exact
-        ax.plot(x, exact, color="#222222", lw=1.8, label="Exact state")
+        ax.plot(x, exact, color=GRAY, lw=1.8, label="Exact state")
         for n, color, ls in [(2, BLUE, "--"), (3, ORANGE, "-."), (4, GREEN, ":")]:
             wave, derivative, b2, energy = rational_trial(n, odd)
             ax.plot(x, wave(x), color=color, ls=ls, lw=1.4, label=f"$n={n}$")
@@ -78,13 +84,14 @@ def rational_oscillators():
                                 b2_over_ell2=b2, energy_over_hw=energy,
                                 normalization=normalization,
                                 integrated_energy_over_hw=integral_energy))
-        ax.axhline(0, lw=.5, color="#aaaaaa")
+        ax.axhline(0, lw=.5, color=GRAY, alpha=.5)
         ax.set(xlabel=r"$x/\ell$", ylabel=r"$\sqrt{\ell}\,\psi$",
                xlim=(-4.5, 4.5), title="First excited state" if odd else "Ground state")
-    axes[0].legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=2, frameon=False)
-    fig.tight_layout()
-    save_figure(fig, P/"第8章-变分原理-fig03.pdf", close=False)
-    plt.close(fig)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .01),
+               ncol=4, frameon=False)
+    fig.tight_layout(rect=(0, .09, 1, 1))
+    save_figure(fig, P/"第8次作业-fig03.pdf")
     return results
 
 
@@ -100,6 +107,7 @@ def hydrogen_minus():
         return dict(Z1=z1, Z2=z2, S=overlap, J=direct, K=exchange,
                     h11=h11, h22=h22, h12=h12, energy_hartree=E,
                     energy_J=2*RY_J*E)
+
     result = minimize(lambda logs: terms(*np.exp(logs))["energy_hartree"],
                       np.log([1.04, .28]), method="Nelder-Mead",
                       options={"xatol": 1e-12, "fatol": 1e-14})
@@ -118,36 +126,37 @@ def cross_waveguide():
     C = 4+32/np.pi**2
     alpha = (-4+np.sqrt(16+32*C))/(2*C)
     Aa = np.exp(alpha)/np.sqrt(C+2/alpha)
+
     def ratio(t):
         return (2+4*t+8*t*t/np.pi**2)/(2+C*t)
-    fig, axes = plt.subplots(1, 2, figsize=(9.0, 5))
+
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.1))
     u = np.linspace(-3, 3, 401)
     X, Y = np.meshgrid(u, u)
     F = np.full(X.shape, np.nan)
-    center = (abs(X)<=1) & (abs(Y)<=1)
-    vertical = (abs(X)<=1) & (abs(Y)>1)
-    horizontal = (abs(X)>1) & (abs(Y)<=1)
+    center = (abs(X) <= 1) & (abs(Y) <= 1)
+    vertical = (abs(X) <= 1) & (abs(Y) > 1)
+    horizontal = (abs(X) > 1) & (abs(Y) <= 1)
     F[center] = Aa*np.exp(-alpha)*(np.cos(np.pi*X[center]/2)
-                                          +np.cos(np.pi*Y[center]/2))
+                                   + np.cos(np.pi*Y[center]/2))
     F[vertical] = Aa*np.cos(np.pi*X[vertical]/2)*np.exp(-alpha*abs(Y[vertical]))
     F[horizontal] = Aa*np.cos(np.pi*Y[horizontal]/2)*np.exp(-alpha*abs(X[horizontal]))
     image = axes[0].pcolormesh(X, Y, F, shading="auto", cmap="viridis", rasterized=True)
-    axes[0].set_facecolor("#eeeeee")
     axes[0].set(xlabel=r"$x/a$", ylabel=r"$y/a$", aspect="equal",
                 title=r"$a\psi(x,y)$ at the variational optimum")
     fig.colorbar(image, ax=axes[0], pad=.03, shrink=.88)
     t = np.linspace(0, 4.1, 600)
     axes[1].plot(t, ratio(t), color=BLUE)
-    axes[1].axhline(1, color="#777777", ls="--", lw=.9, label=r"$E_{\mathrm{th}}$")
+    axes[1].axhline(1, color=GRAY, ls="--", lw=.9, label=r"$E_{\mathrm{th}}$")
     axes[1].plot(alpha, ratio(alpha), "o", color=ORANGE)
     axes[1].annotate(f"({alpha:.6f}, {ratio(alpha):.6f})", (alpha, ratio(alpha)),
-                     xytext=(1.18, .72), textcoords="data", fontsize=15)
+                     xytext=(1.18, .72), textcoords="data")
     axes[1].set(xlabel=r"$\alpha$", ylabel=r"$E(\alpha)/E_{\mathrm{th}}$",
                 xlim=(0, 4.1), ylim=(.70, 1.04))
-    axes[1].legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
+    axes[1].legend(loc='upper center', bbox_to_anchor=(0.5, -0.28),
+                   ncol=1, frameon=False)
     fig.tight_layout()
-    save_figure(fig, P/"第8章-变分原理-fig04.pdf", close=False)
-    plt.close(fig)
+    save_figure(fig, P/"第8次作业-fig04.pdf")
     return dict(alpha=alpha, normalized_A_times_a=Aa,
                 energy_over_threshold=ratio(alpha), C=C)
 
@@ -160,9 +169,11 @@ def yukawa():
     V0 = 8.33131850e-12
     g = V0/scale
     optimum = brentq(lambda b: (2*b+1)**3/(2*b*(2*b+3))-g, .5, 5)
+
     def energy(b, coupling):
         return b*b-4*coupling*b**3/(2*b+1)**2
-    fig, ax = plt.subplots(figsize=(6.6, 4.5))
+
+    fig, ax = plt.subplots(figsize=(7.4, 3.7))
     beta = np.linspace(0, 1, 600)
     for coupling, color, label in [(1.5, BLUE, "$g=1.5$"),
                                   (2., GREEN, "$g=2$ (variational threshold)"),
@@ -170,16 +181,17 @@ def yukawa():
         ax.plot(beta, energy(beta, coupling), color=color, lw=1.5, label=label)
     ax.plot(0, 0, "o", color=BLUE, ms=5, mfc="white", clip_on=False, zorder=5)
     ax.annotate(r"$\beta\to0$", (0, 0), xytext=(10, 10),
-                textcoords="offset points", fontsize=15, color=BLUE)
+                textcoords="offset points", color=BLUE)
     ax.plot(.5, 0, "o", color=GREEN, ms=4)
     ax.plot(optimum, energy(optimum, g), "o", color=ORANGE, ms=4)
-    ax.axhline(0, color="#777777", lw=.7)
+    ax.axhline(0, color=GRAY, lw=.7)
     ax.set(xlabel=r"$\beta$", ylabel=r"$E(\beta)/\epsilon_0$",
            xlim=(0, 1), ylim=(-.16, .37))
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
-    fig.tight_layout()
-    save_figure(fig, P/"第8章-变分原理-fig05.pdf", close=False)
-    plt.close(fig)
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .01),
+               ncol=2, frameon=False)
+    fig.tight_layout(rect=(0, .13, 1, 1))
+    save_figure(fig, P/"第8次作业-fig05.pdf")
     return dict(reduced_mass_kg=reduced_mass, pion_mass_kg=mpi, r0_m=r0,
                 energy_scale_J=scale, variational_threshold_J=2*scale,
                 V0_J=V0, g=g, beta=optimum,
@@ -202,30 +214,35 @@ def tilted_well():
     x = np.linspace(0, 1, 1200)
     wave = np.sqrt(2)*np.sin(np.pi*x[:, None]*ns)@coeff
     alpha = 200**(1/3)
+
     def determinant(e):
         left = airy(-alpha*e/100)
         right = airy(alpha*(1-e/100))
         return left[0]*right[2]-left[2]*right[0]
+
     exact_energy = brentq(determinant, 39, 41, xtol=1e-13)
     left = airy(-alpha*exact_energy/100)
+
     def exact_raw(s):
         values = airy(alpha*(s-exact_energy/100))
         return values[0]*left[2]-values[2]*left[0]
+
     exact_norm = np.sqrt(quad(lambda s: exact_raw(s)**2, 0, 1, epsabs=1e-13)[0])
     exact = np.sign(exact_raw(.2))*exact_raw(x)/exact_norm
-    fig, axes = plt.subplots(2, 1, figsize=(6.8, 7.2), sharex=True,
-                             gridspec_kw={"height_ratios": [2.6, 1.2]})
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.7))
     axes[0].plot(x, wave, color=BLUE, lw=1.8, label="Ritz solution, ten sine functions")
     axes[0].plot(x, exact, color=ORANGE, ls="--", lw=1.2, label="Exact Airy solution")
-    axes[0].set(ylabel=r"$\sqrt{a}\,\psi(x)$", xlim=(0, 1), ylim=(0, 1.9))
-    axes[0].legend(loc='lower center', bbox_to_anchor=(0.5, 1.03), ncol=1, frameon=False)
+    axes[0].set(xlabel=r"$x/a$", ylabel=r"$\sqrt{a}\,\psi(x)$",
+                xlim=(0, 1), ylim=(0, 1.9))
     axes[1].plot(x, wave-exact, color=BLUE)
-    axes[1].axhline(0, color="#aaaaaa", lw=.5)
+    axes[1].axhline(0, color=GRAY, lw=.5, alpha=.6)
     axes[1].set(xlabel=r"$x/a$", ylabel="Difference")
-    axes[1].ticklabel_format(axis="y", style="sci", scilimits=(0,0), useMathText=True)
-    fig.tight_layout()
-    save_figure(fig, P/"第8章-变分原理-fig06.pdf", close=False)
-    plt.close(fig)
+    axes[1].ticklabel_format(axis="y", style="sci", scilimits=(0, 0), useMathText=True)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, .82),
+               ncol=2, frameon=False)
+    fig.subplots_adjust(left=.08, right=.985, bottom=.20, top=.78, wspace=.28)
+    save_figure(fig, P/"第8次作业-fig06.pdf")
     return dict(basis_size=N, dimensionless_H=H.tolist(),
                 energy=E[0], coefficients=coeff.tolist(),
                 norm=float(coeff@coeff),

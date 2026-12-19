@@ -10,17 +10,16 @@ model, not an integrated exact Coulomb trajectory.
 """
 from pathlib import Path
 import os
-import argparse, importlib.util, json
+import argparse, json, sys
 import numpy as np
 from scipy.integrate import quad, solve_ivp
 from scipy.special import eval_legendre, gammaln
 import sympy as sy
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'preamble.tex').is_file())
-spec = importlib.util.spec_from_file_location('course_publication_style', ROOT / 'preamble.py')
-style = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(style)
+ROOT = next(p for p in HERE.parents if (p / 'preamble.py').is_file())
+sys.path.insert(0, str(ROOT))
+from preamble import apply_style, save_figure, COLORS
 import matplotlib.pyplot as plt
 from matplotlib.patches import Arc
 
@@ -200,40 +199,40 @@ def run_checks():
     return records
 
 def render_geometry(outdir):
-    style.apply_style()
+    apply_style()
     fig,axes=plt.subplots(1,2,figsize=(9.0,4.4))
     alpha=.22
     for ax in axes:
         ax.set_aspect('equal');ax.set_xlim(-2.35,2.35);ax.set_ylim(-1.55,1.0);ax.axis('off')
-        ax.plot(0,-1,'o',color=style.COLORS[1],ms=6)
-        ax.text(.18,-1.13,r'$Q$',color=style.COLORS[1],ha='left',va='center')
-        ax.annotate('',xy=(0,-.94),xytext=(0,-.04),arrowprops=dict(arrowstyle='<->',color='#444444',lw=1.1))
+        ax.plot(0,-1,'o',color=COLORS[1],ms=6)
+        ax.text(.18,-1.13,r'$Q$',color=COLORS[1],ha='left',va='center')
+        ax.annotate('',xy=(0,-.94),xytext=(0,-.04),arrowprops=dict(arrowstyle='<->',color=COLORS[5],lw=1.1))
         ax.text(.17,-.52,r'$b$',ha='left',va='center')
     ax=axes[0]
     ax.set_title('Straight path',pad=10)
-    ax.plot([-2.2,2.2],[0,0],color=style.COLORS[0])
-    ax.plot(-1.85,0,'o',color=style.COLORS[0],ms=5)
+    ax.plot([-2.2,2.2],[0,0],color=COLORS[0])
+    ax.plot(-1.85,0,'o',color=COLORS[0],ms=5)
     ax.text(-1.85,.28,r'$q$',ha='center')
-    ax.annotate('',xy=(-.65,0),xytext=(-1.5,0),arrowprops=dict(arrowstyle='->',color=style.COLORS[0],lw=1.7))
+    ax.annotate('',xy=(-.65,0),xytext=(-1.5,0),arrowprops=dict(arrowstyle='->',color=COLORS[0],lw=1.7))
     ax.text(-1.08,.28,r'$v$',ha='center')
     ax=axes[1]
     ax.set_title('Broken-line model',pad=10)
     s=np.linspace(0,2.2,100)
-    ax.plot(-s*np.cos(alpha),-s*np.sin(alpha),color=style.COLORS[0])
-    ax.plot(s*np.cos(alpha),-s*np.sin(alpha),color=style.COLORS[0])
-    ax.plot([-2.2,2.2],[0,0],'--',color='#999999',lw=.9)
-    ax.plot(-1.85*np.cos(alpha),-1.85*np.sin(alpha),'o',color=style.COLORS[0],ms=5)
+    ax.plot(-s*np.cos(alpha),-s*np.sin(alpha),color=COLORS[0])
+    ax.plot(s*np.cos(alpha),-s*np.sin(alpha),color=COLORS[0])
+    ax.plot([-2.2,2.2],[0,0],'--',color=COLORS[5],lw=.9)
+    ax.plot(-1.85*np.cos(alpha),-1.85*np.sin(alpha),'o',color=COLORS[0],ms=5)
     ax.text(-1.87,-.79,r'$q$',ha='center')
     for sign,s1,s2 in [(-1,1.55,.65),(1,.65,1.55)]:
-        ax.annotate('',xy=(sign*s2*np.cos(alpha),-s2*np.sin(alpha)),xytext=(sign*s1*np.cos(alpha),-s1*np.sin(alpha)),arrowprops=dict(arrowstyle='->',color=style.COLORS[0],lw=1.7))
+        ax.annotate('',xy=(sign*s2*np.cos(alpha),-s2*np.sin(alpha)),xytext=(sign*s1*np.cos(alpha),-s1*np.sin(alpha)),arrowprops=dict(arrowstyle='->',color=COLORS[0],lw=1.7))
     deg=np.degrees(alpha)
-    ax.add_patch(Arc((0,0),1.25,1.25,theta1=-deg,theta2=0,color=style.COLORS[1],lw=1.2))
-    ax.add_patch(Arc((0,0),1.25,1.25,theta1=180,theta2=180+deg,color=style.COLORS[1],lw=1.2))
+    ax.add_patch(Arc((0,0),1.25,1.25,theta1=-deg,theta2=0,color=COLORS[1],lw=1.2))
+    ax.add_patch(Arc((0,0),1.25,1.25,theta1=180,theta2=180+deg,color=COLORS[1],lw=1.2))
     for sign in [-1,1]:
-        ax.annotate(r'$\alpha$',xy=(sign*.62*np.cos(alpha/2),-.62*np.sin(alpha/2)),xytext=(sign*.82,.50),ha='center',color=style.COLORS[1],arrowprops=dict(arrowstyle='-',color=style.COLORS[1],lw=.8))
+        ax.annotate(r'$\alpha$',xy=(sign*.62*np.cos(alpha/2),-.62*np.sin(alpha/2)),xytext=(sign*.82,.50),ha='center',color=COLORS[1],arrowprops=dict(arrowstyle='-',color=COLORS[1],lw=.8))
     fig.subplots_adjust(wspace=.30,top=.85,bottom=.08)
     path=outdir/'电动力学-slj-25秋-期末-库仑辐射几何.pdf'
-    style.save_figure(fig,path)
+    save_figure(fig,path)
     return {'path':os.path.relpath(path.resolve(), ROOT),'alpha_radian':alpha,'length_normalisation':'b = 1','generated_from':'explicit prescribed straight and two-ray trajectories'}
 
 def main():

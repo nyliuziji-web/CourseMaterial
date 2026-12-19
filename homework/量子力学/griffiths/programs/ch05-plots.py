@@ -18,7 +18,7 @@ from scipy import constants as c
 BASE = Path(__file__).resolve().parent.parent
 PROJECT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
 sys.path.insert(0, str(PROJECT))
-from preamble import COLORS, FONT_SIZE, apply_style, save_figure, style_3d
+from preamble import COLORS, apply_style, save_figure, style_3d
 import matplotlib.pyplot as plt
 
 
@@ -149,48 +149,52 @@ def render_all(output):
     labels = ['Distinguishable', 'Bosons', 'Fermions']
     x = np.linspace(-2.8, 2.8, 91)
     X, Y = np.meshgrid(x, x)
-    fig = plt.figure(figsize=(8.5, 5.2))
+    fig = plt.figure(figsize=(8.5, 4.6))
     for i, (title, rho) in enumerate(zip(labels, joint_densities(X, Y))):
         ax = fig.add_subplot(1, 3, i+1, projection='3d')
         ax.plot_surface(X, Y, rho, cmap='viridis', linewidth=0,
-                        rstride=2, cstride=2, rasterized=False)
+                        rstride=2, cstride=2, rasterized=True)
         ax.set(xlabel=r'$x_1/b$', ylabel=r'$x_2/b$', zlabel=r'$b^2|\Psi|^2$',
                title=title, zlim=(0, .25), xticks=[-2, 0, 2],
                yticks=[-2, 0, 2], zticks=[0, .1, .2])
         style_3d(ax, elevation=25)
-        ax.tick_params(labelsize=FONT_SIZE)
     # Reserve a full label-width between adjacent projected coordinate boxes.
     fig.subplots_adjust(left=.015, right=.94, bottom=.12, top=.88, wspace=.44)
-    save_figure(fig, output/'第5章-全同粒子-fig01.pdf', padding=.14)
+    save_figure(fig, output/'第5次作业-fig01.pdf', padding=.14)
 
-    fig, axes = plt.subplots(1, 2, figsize=(8.5, 5), layout='constrained')
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.8))
     s = np.linspace(0, 5, 501)
     for y, color, label in zip(distance_densities(s), COLORS, labels):
         axes[0].plot(s, y, color=color, label=label)
-    axes[0].set(xlabel=r'$s/b$', ylabel=r'$bP(s)$', ylim=(0, .85), title='Particle separation')
-    axes[0].legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
+    axes[0].set(xlabel=r'$s/b$', ylabel=r'$bP(s)$', ylim=(0, .85),
+                title='Particle separation')
     x = np.linspace(-3.5, 3.5, 501)
     axes[1].plot(x, number_density(x), color=COLORS[0])
     axes[1].set(xlabel=r'$x/b$', ylabel=r'$b\langle n(x)\rangle$',
                 title='Number density', ylim=(0, .8))
-    save_figure(fig, output/'第5章-全同粒子-fig02.pdf')
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .01),
+               ncol=3, frameon=False)
+    fig.tight_layout(rect=(0, .09, 1, 1))
+    save_figure(fig, output/'第5次作业-fig02.pdf')
 
     neg = np.linspace(-4, 0, 1601)
     pos = np.linspace(0, 10, 4001)
-    fig, ax = plt.subplots(figsize=(9.0, 5), layout='constrained')
-    ax.axhspan(-1, 1, color='#e5eff5')
+    fig, ax = plt.subplots(figsize=(8.8, 3.6))
+    ax.axhspan(-1, 1, color=COLORS[0], alpha=.1)
     ax.plot(neg, Fneg(-neg, -1.5), color=COLORS[0])
     ax.plot(pos, Fpos(pos, -1.5), color=COLORS[0])
     for y in (-1, 1):
-        ax.axhline(y, color='grey', ls='--', lw=.8)
-    ax.axvline(0, color='grey', lw=.8)
+        ax.axhline(y, color=COLORS[5], ls='--', lw=.8)
+    ax.axvline(0, color=COLORS[5], lw=.8)
     ax.set(xlim=(-4, 10), ylim=(-2.2, 2.2),
            xlabel=r'$z=-\kappa a$ ($E<0$),  $z=ka$ ($E\geq0$)',
            ylabel=r'$F(z)$', title=r'$\beta=-1.5$: allowed bands $|F|\leq1$')
-    save_figure(fig, output/'第5章-全同粒子-fig03.pdf')
+    fig.tight_layout()
+    save_figure(fig, output/'第5次作业-fig03.pdf')
 
     bands = band_intervals()
-    fig, ax = plt.subplots(figsize=(6.4, 4.5), layout='constrained')
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
     for lower, upper in bands:
         energy = lower+(upper-lower)*np.sin(np.linspace(0, np.pi/2, 901))**2
         theta = np.arccos(np.clip(Fpos(np.sqrt(2*energy), 1), -1, 1))
@@ -199,9 +203,10 @@ def render_all(output):
     ax.set(xlim=(-np.pi, np.pi), ylim=(0, 30), xlabel=r'$\theta=qa$',
            ylabel=r'$\varepsilon=E/E_*$', title=r'$\beta=1$')
     ax.set_xticks([-np.pi, 0, np.pi], [r'$-\pi$', '0', r'$\pi$'])
-    save_figure(fig, output/'第5章-全同粒子-fig04.pdf')
+    fig.tight_layout()
+    save_figure(fig, output/'第5次作业-fig04.pdf')
 
-    fig, ax = plt.subplots(figsize=(8.3, 5), layout='constrained')
+    fig, ax = plt.subplots(figsize=(8.8, 3.9))
     energy = np.linspace(.001, 30, 3001)
     ax.plot(energy, 1/(np.pi*np.sqrt(2*energy)), color=COLORS[1], label=r'$\beta=0$')
     previous = 0.
@@ -215,8 +220,9 @@ def render_all(output):
         previous = upper
     ax.set(xlim=(0, 30), ylim=(0, 1.6), xlabel=r'$\varepsilon=E/E_*$',
            ylabel=r'$D(\varepsilon)=E_*G(E)/N$', title='Density of states')
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
-    save_figure(fig, output/'第5章-全同粒子-fig05.pdf')
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.28), ncol=2, frameon=False)
+    fig.tight_layout()
+    save_figure(fig, output/'第5次作业-fig05.pdf')
 
 
 def physical_results():

@@ -15,7 +15,7 @@ def main():
     import sys
     PROJECT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
     sys.path.insert(0, str(PROJECT))
-    from preamble import apply_style, save_figure, style_3d
+    from preamble import COLORS, apply_style, save_figure
     apply_style()
 
     P=Path(__file__).resolve().parent
@@ -77,23 +77,23 @@ def main():
         return (lo+hi)/2
 
     data=[]
-    fig,axes=plt.subplots(3,1,figsize=(8.1, 9.0),sharex=True,sharey=True)
-    colors=['#235b86','#bd6231','#43896a']
+    fig,axes=plt.subplots(1,3,figsize=(10.0,3.8),sharex=True,sharey=True)
     for ell,ax in enumerate(axes):
         x,e,u=hydrogen_box(ell,20.,.02)
         _,efar,_=hydrogen_box(ell,80.,.02)
-        for k,(energy,color) in enumerate(zip(e,colors)):
+        for k,(energy,color) in enumerate(zip(e,COLORS[:3])):
             n=ell+k+1
             ax.plot(x,u[:,k],color=color,label=fr'$n={n},\ E/E_0={energy:.5f}$')
             data.append({'ell':ell,'radial_index':k,'hydrogen_n':n,
                          'energy_b20':float(energy),'energy_b80':float(efar[k]),
                          'bohr_energy':float(-1/n**2)})
-        ax.axhline(0,color='#888888',lw=.55)
-        ax.set(ylabel=r'$\sqrt{a}\,u(r)$',title=fr'$\ell={ell}$',xlim=(0,20),ylim=(-.6,.9))
-        ax.legend(loc='center left', bbox_to_anchor=(1.02, 0.5), ncol=1, frameon=False)
-    axes[-1].set_xlabel(r'$r/a$')
-    fig.subplots_adjust(left=.12, right=.65, bottom=.09, top=.94, hspace=.32)
-    save_figure(fig, P/'第4章-三维空间中的量子力学-fig06.pdf', close=False);plt.close(fig)
+        ax.axhline(0,color=COLORS[5],lw=.55)
+        ax.set(ylabel=r'$\sqrt{a}\,u(r)$' if ell==0 else None,
+               title=fr'$\ell={ell}$',xlim=(0,20),ylim=(-.6,.9),
+               xlabel=r'$r/a$')
+        ax.legend(loc='upper center',bbox_to_anchor=(.5,-.24),ncol=1,frameon=False)
+    fig.subplots_adjust(left=.06, right=.99, bottom=.36, top=.89, wspace=.25)
+    save_figure(fig, P/'第4次作业-fig06.pdf')
     convergence=[]
     for h in (.02,.01,.005):
         row={'b_over_a':80., 'h_over_a':h}

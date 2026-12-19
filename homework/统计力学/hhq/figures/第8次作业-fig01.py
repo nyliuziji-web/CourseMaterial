@@ -17,7 +17,7 @@ from scipy.optimize import brentq
 from scipy.special import gamma
 ROOT=next(p for p in Path(__file__).resolve().parents if (p/'preamble.py').is_file())
 sys.path.insert(0,str(ROOT))
-from preamble import apply_style, save_figure, COLORS
+from preamble import apply_style, save_figure, COLORS, outside_legend
 import matplotlib.pyplot as plt
 mp.mp.dps=35
 
@@ -98,7 +98,7 @@ def main():
     if args.samples<30:parser.error('samples must be at least 30')
     results=checks()
     apply_style()
-    fig,ax=plt.subplots(figsize=(7.5,4.9),layout='constrained')
+    fig,ax=plt.subplots(figsize=(6.0,2.5),layout='constrained')
     rows=[]
     for d,color in zip([3.0,2.8],COLORS):
         below,above=curve(d,args.samples)
@@ -107,11 +107,11 @@ def main():
         ax.plot(np.r_[1,visible[:,0]],np.r_[below[-1,1],visible[:,1]],color=color)
         rows.extend([[d,0,*r] for r in below]);rows.extend([[d,1,*r] for r in above])
     ax.scatter([results['t_peak_d2p8']],[results['c_peak_d2p8']],color=COLORS[1],zorder=5)
-    ax.annotate('Peak',xy=(results['t_peak_d2p8'],results['c_peak_d2p8']),xytext=(2.05,.86),arrowprops={'arrowstyle':'->','lw':.8,'color':COLORS[1]},color=COLORS[1])
-    ax.axvline(1,color='0.6',ls='--',lw=.8)
-    ax.axhline(1,color='0.6',ls=':',lw=.8)
-    ax.set(xlim=(0,6),ylim=(0,1.45),xlabel=r'$t=T/T_c$',ylabel=r'$c=C_V/(N k_{\mathrm{B}}d/2)$')
-    ax.legend(loc='lower center',bbox_to_anchor=(.5,1.04),ncol=2)
+    ax.annotate('Peak',xy=(results['t_peak_d2p8'],results['c_peak_d2p8']),xytext=(2.1,.70),arrowprops={'arrowstyle':'->','lw':.8,'color':COLORS[1]},color=COLORS[1])
+    ax.axvline(1,color=COLORS[5],ls='--',lw=.8)
+    ax.axhline(1,color=COLORS[5],ls=':',lw=.8)
+    ax.set(xlim=(0,6),ylim=(0,1.45),xlabel=r'$t=T/T_c$',ylabel=r'$c$')
+    outside_legend(ax,columns=2)
     save_figure(fig,Path(__file__).with_suffix('.pdf'))
     np.savetxt(Path(__file__).with_suffix('.csv'),rows,delimiter=',',header='d,normal_phase,t,c,z',comments='')
     print(json.dumps(results,indent=2))

@@ -22,6 +22,9 @@ _spec.loader.exec_module(STYLE)
 
 ROOT = Path(__file__).resolve().parent
 LIM = 2.1
+TICK_SIZE = STYLE.TICK_SIZE * .5
+LABEL_SIZE = STYLE.FONT_SIZE * .53
+TITLE_SIZE = STYLE.FONT_SIZE * .475
 
 def configure():
     STYLE.apply_style()
@@ -64,13 +67,13 @@ def draw_potential(ax, func, minima=(), metastable=(), curves=(), lim=LIM,
     ax.axvline(0,lw=.6,c='white',alpha=.48)
     for curve in curves:
         cx,cy=curve
-        ax.plot(cx,cy,c='#fceec0',lw=2.05,ls=(0,(4,2)),zorder=5)
+        ax.plot(cx,cy,c=STYLE.COLORS[4],lw=2.05,ls=(0,(4,2)),zorder=5)
     if minima:
         ax.scatter(*np.asarray(minima).T,s=44,facecolors='white',
-                   edgecolors='#193644',linewidths=1.15,zorder=7)
+                   edgecolors=STYLE.COLORS[5],linewidths=1.15,zorder=7)
     if metastable:
-        ax.scatter(*np.asarray(metastable).T,s=47,facecolors='#ffbb4c',
-                   edgecolors='#193644',linewidths=1.1,zorder=7)
+        ax.scatter(*np.asarray(metastable).T,s=47,facecolors=STYLE.COLORS[4],
+                   edgecolors=STYLE.COLORS[5],linewidths=1.1,zorder=7)
     ax.set_xlim(-lim,lim);ax.set_ylim(-lim,lim)
     ax.set_xticks(ticks);ax.set_yticks(ticks)
     ax.tick_params(length=4,pad=5)
@@ -87,15 +90,18 @@ def make():
         ('(e) Degenerate wells',-1.,-1.,2.,sym_pair_x(1)+sym_pair_y(1),[]),
         ('(f) Metastability',-1.4,-1.,2.,sym_pair_x(np.sqrt(1.4)),sym_pair_y(1))
     ]
-    fig,axs=plt.subplots(2,3,figsize=(8.5,7.6))
-    fig.subplots_adjust(left=.10,right=.985,top=.87,bottom=.09,wspace=.40,hspace=.70)
+    fig,axs=plt.subplots(1,6,figsize=(7.05,1.7))
+    fig.subplots_adjust(left=.06,right=.995,top=.82,bottom=.19,wspace=.14)
     for j,(ax,(name,n1,n2,k,mins,meta)) in enumerate(zip(axs.flat,cases)):
         assert_stationary(mins+meta,n1,n2,k)
         if meta:
             assert min(potential(px,py,n1,n2,k) for px,py in mins)<min(potential(px,py,n1,n2,k) for px,py in meta)
         draw_potential(ax,lambda x,y:potential(x,y,n1,n2,k),minima=mins,
-                       metastable=meta,xlab=j>=3,ylab=j%3==0)
-        ax.set_title(name+'\n'+rf'$(\widehat\nu_1,\widehat\nu_2)=({n1:g},{n2:g})$'+'\n'+rf'$\kappa={k:g}$',pad=12,fontsize=15)
+                       metastable=meta,xlab=True,ylab=(j==0))
+        ax.tick_params(length=2.5,pad=2,labelsize=TICK_SIZE)
+        ax.xaxis.label.set_size(LABEL_SIZE); ax.yaxis.label.set_size(LABEL_SIZE)
+        ax.xaxis.labelpad=2; ax.yaxis.labelpad=3
+        ax.set_title(name+'\n'+rf'$(\widehat\nu_1,\widehat\nu_2)=({n1:g},{n2:g})$'+'\n'+rf'$\kappa={k:g}$',pad=3,fontsize=TITLE_SIZE)
     out=ROOT/'第7次作业-fig01.pdf'
     STYLE.save_figure(fig,out,close=False)
     plt.close(fig)

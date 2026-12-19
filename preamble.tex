@@ -16,7 +16,7 @@
 \usepackage{multicol,longtable,booktabs,array,caption,calc}
 \usepackage{import,fancyhdr,lastpage,totcount}
 \usepackage{graphicx,tikz}
-\usepackage{needspace,siunitx,dsfont,wasysym}
+\usepackage{needspace,siunitx,dsfont,wasysym,adjustbox}
 % Wasy provides one genuine bold design. Scale it to the requested math size
 % instead of substituting medium-weight symbols in subscripts and superscripts.
 \makeatletter
@@ -105,12 +105,25 @@
 \DeclareMathOperator{\Var}{Var}             % variance
 \DeclareMathOperator{\N}{N}                 % normal distribution
 
-% Shared Feynman diagram layout. Geometry and topology remain in figure sources.
+% Shared Feynman diagram styles. Geometry and topology remain in figure sources;
+% line weights, arrow heads, vertex marks, fonts and labels stay here.
 \tikzset{
   feynpic/.style={x=1.65cm,y=1.65cm},
   feyn/.style={line width=0.75pt,line cap=round,line join=round},
+  feynscalar/.style={feyn,dashed},
+  feynfermion/.style={feyn},
+  feynphoton/.style={feyn,decorate,
+    decoration={snake,amplitude=.55mm,segment length=2.4mm}},
+  feyngluon/.style={feyn,decorate,
+    decoration={coil,amplitude=.55mm,segment length=2.2mm}},
   feynarrow/.style={feyn,postaction={decorate},
-    decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=1.0mm]}}}},
+    decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=1.6mm,width=1.15mm]}}}},
+  feynscalararrow/.style={feynscalar,postaction={decorate},
+    decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=1.6mm,width=1.15mm]}}}},
+  feynmarkarrow/.style={decorate,
+    decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=1.6mm,width=1.15mm]}}}},
+  feynct/.style={circle,draw,line width=0.75pt,fill=white,
+    minimum size=4.8mm,inner sep=0pt,font=\FigureFont},
 }
 \def\feynvertex{0.034}
 \def\feynext{0.042}
@@ -158,13 +171,48 @@
 % ── Tabular ───────────────────────────────────────────────
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
+\setlength{\LTpre}{1.1em plus 0.3em minus 0.2em}
+\setlength{\LTpost}{1.1em plus 0.3em minus 0.2em}
+\BeforeBeginEnvironment{tabular}{\par\addvspace{0.6em}}
+\AtBeginEnvironment{tabular}{%
+  \renewcommand{\arraystretch}{1.25}%
+  \setlength{\extrarowheight}{1pt}%
+  \setlength{\tabcolsep}{7.5pt}%
+  \setlength{\aboverulesep}{0.6ex}%
+  \setlength{\belowrulesep}{0.6ex}%
+}
+\AfterEndEnvironment{tabular}{\par\addvspace{0.6em}}
+\AtBeginEnvironment{longtable}{%
+  \renewcommand{\arraystretch}{1.25}%
+  \setlength{\extrarowheight}{1pt}%
+  \setlength{\tabcolsep}{7.5pt}%
+  \setlength{\aboverulesep}{0.6ex}%
+  \setlength{\belowrulesep}{0.6ex}%
+}
 
 % ── Figure with caption (used by homework) ───────────────
-\NewDocumentCommand{\pyfig}{O{0.72\linewidth} m m}{%
+% Figures shrink to fit the text block, never enlarge past their natural size,
+% and never consume more than a fixed share of the page height.
+\newcommand{\CourseFigureMaxHeight}{0.28\textheight}
+\let\CourseRawIncludegraphics\includegraphics
+\RenewDocumentCommand{\includegraphics}{o m}{%
+  \IfNoValueTF{#1}
+    {\adjustbox{max width=\linewidth,max totalheight=\CourseFigureMaxHeight}%
+      {\CourseRawIncludegraphics{#2}}}
+    {\IfSubStr{#1}{width=}
+      {\StrBehind{#1}{width=}[\CourseImgMaxWidth]%
+       \adjustbox{max width=\CourseImgMaxWidth,max totalheight=\CourseFigureMaxHeight}%
+         {\CourseRawIncludegraphics{#2}}}
+      {\adjustbox{max width=\linewidth,max totalheight=\CourseFigureMaxHeight}%
+         {\CourseRawIncludegraphics[#1]{#2}}}}%
+}
+\NewDocumentCommand{\pyfig}{o m m}{%
   \par\smallskip
   \noindent\begin{minipage}{\linewidth}\centering
-    \includegraphics[width=#1]{#2}%
-    \par\vspace{0.25em}{\small #3\par}%
+    \IfNoValueTF{#1}
+      {\includegraphics{#2}}
+      {\includegraphics[width=#1]{#2}}%
+    \par\vspace{0.2em}{\small #3\par}%
   \end{minipage}\par
   \smallskip
 }
@@ -172,7 +220,7 @@
 % ── Page layout ───────────────────────────────────────────
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.22em}
-\linespread{1.08}
+\linespread{1.05}
 \setlength{\headheight}{14pt}
 \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
@@ -185,7 +233,7 @@
 \@clubpenalty=10000
 \makeatother
 \setcounter{secnumdepth}{2}
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{3}
 
 % ── Header / footer ───────────────────────────────────────
 \pagestyle{fancy}
@@ -194,16 +242,15 @@
 \fancyheadinit{\normalcolor}
 \fancyfootinit{\normalcolor}
 \fancyhf{}
-\fancyhead[L]{\small\bfseries\nouppercase{\leftmark}}
-\fancyhead[R]{\small\nouppercase{\rightmark}}
-\fancyfoot[C]{\small\thepage/\pageref{LastPage}}
+\newcommand{\CurrentHeading}{}
+\fancyhead[L]{\small\CurrentHeading}
+\fancyhead[R]{\small\thepage/\pageref{LastPage}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
 \fancypagestyle{plain}{%
   \fancyhf{}
-  \fancyhead[L]{\small\bfseries\nouppercase{\leftmark}}
-  \fancyhead[R]{\small\nouppercase{\rightmark}}
-  \fancyfoot[C]{\small\thepage/\pageref{LastPage}}
+  \fancyhead[L]{\small\CurrentHeading}
+  \fancyhead[R]{\small\thepage/\pageref{LastPage}}
   \renewcommand{\headrulewidth}{0.4pt}
   \renewcommand{\footrulewidth}{0pt}
 }
@@ -215,16 +262,21 @@
 % ── Section formatting ────────────────────────────────────
 \titleformat{\section}[block]{\centering\Large\bfseries}{}{0pt}{}
 \titlespacing*{\section}{0pt}{0.35em}{0.2em}
+\newcommand{\PaperTitlePrefix}{}
 \newcommand{\coursesection}[1]{%
   \clearpage\ifShowSolutions\normalcolor\fi\phantomsection
-  \addcontentsline{toc}{section}{#1}}
+  \section*{#1}%
+  \addcontentsline{toc}{section}{#1}%
+}
 
 % ── Question counter ─────────────────────────────────────
 % Every paper starts at 1. Keep destinations unique in teacher compilations.
+\newcounter{paper}
 \newcounter{question}
 \newcounter{questionanchor}
 \regtotcounter{question}
-\renewcommand{\theHquestion}{\arabic{subsection}.\arabic{questionanchor}}
+\renewcommand{\theHquestion}{\arabic{paper}.\arabic{questionanchor}}
+\newcommand{\PaperDisplayTitle}{}
 
 % ── \heading{…} at top of each exam file ──────────────────
 \newcommand{\heading}[1]{%
@@ -232,24 +284,20 @@
   \setcounter{question}{0}%
   \setcounter{questionanchor}{0}%
   \renewcommand{\thequestion}{\arabic{question}}%
-  \def\HeadingCourse{#1}%
-  \def\HeadingName{#1}%
-  \IfSubStr{#1}{-}{%
-    \StrBefore{#1}{-}[\HeadingCourse]%
-    \StrBehind{#1}{-}[\HeadingName]%
-  }{}%
-  \ifdefined\PaperCourseContext
-    \let\HeadingCourse\PaperCourseContext
-    \let\HeadingName\PaperTitleContext
-  \fi
-  \refstepcounter{subsection}%
+  \renewcommand{\PaperDisplayTitle}{\PaperTitlePrefix#1}%
+  \renewcommand{\CurrentHeading}{\PaperDisplayTitle}%
+  \refstepcounter{paper}%
   \phantomsection
-  \addcontentsline{toc}{subsection}{\HeadingName}%
-  \markboth{\HeadingCourse}{\HeadingName}%
+  \addcontentsline{toc}{subsection}{\PaperDisplayTitle}%
+  \begin{center}
+    {\Large\bfseries \PaperDisplayTitle}
+  \end{center}
+  \vspace{0.35em}\hrule\vspace{0.8em}%
 }
 
 % ── Question environments ─────────────────────────────────
 % (non-collecting to allow verbatim/pycode inside)
+\makeatletter
 \NewDocumentEnvironment{question}{}{%
   \par\smallskip\ifShowSolutions\normalcolor\fi
   \Needspace{5\baselineskip}%
@@ -257,7 +305,9 @@
   \refstepcounter{question}%
   \noindent\hangindent=2.2em\hangafter=1
   \textbf{\thequestion. }\ignorespaces
+  \@ifnextchar\par{\@gobble}{}%
 }{\par\smallskip}
+\makeatother
 
 \NewDocumentEnvironment{choiceoptions}{ O{2} }{%
   \par

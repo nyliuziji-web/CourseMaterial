@@ -19,20 +19,17 @@ style.apply_style()
 
 def main():
     values = verify()
-    fig, axes = plt.subplots(2, 1, figsize=(7.1, 7.2))
+    fig, axes = plt.subplots(1, 2, figsize=(6.1, 2.8), layout='constrained')
     nu = np.linspace(-1, 1, 6001)
     for ax, (tm, tp) in zip(axes, [(-20, 8), (-100, 40)]):
         result = integrand(nu, tm, tp)
         ax.plot(nu, result.real, ls='--', label=r'$\operatorname{Re}f$')
         ax.plot(nu, result.imag, label=r'$\operatorname{Im}f$')
-        ax.axhline(0, color='.6', lw=.6, zorder=0)
+        ax.axhline(0, color=style.COLORS[5], lw=.6, zorder=0)
         ax.set(xlim=(-1, 1), ylabel=r'$f(\nu)$',
                title=rf'$T_-={tm},\quad T_+={tp}$', xlabel=r'$\nu$')
-        ax.grid(False)
-    fig.subplots_adjust(left=.14, right=.97, bottom=.16, top=.94, hspace=.55)
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.55, .015),
-               ncol=2, frameon=False)
+    fig.legend(handles, labels, loc='outside lower center', ncol=2)
     style.save_figure(fig, Path(__file__).with_suffix('.pdf'))
     print('Independent weighted-quadrature checks passed:', values[:2])
 

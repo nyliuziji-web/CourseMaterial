@@ -1,20 +1,21 @@
 """Momentum distributions for localized and travelling wave packets."""
+from pathlib import Path
+import sys
+
+import numpy as np
+
+PROJECT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
+sys.path.insert(0, str(PROJECT))
+from preamble import COLORS, apply_style, save_figure
+import matplotlib.pyplot as plt
+
+apply_style()
+P = Path(__file__).resolve().parent
+
 
 def main():
-    from pathlib import Path
-    import numpy as np
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    import sys
-    PROJECT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
-    sys.path.insert(0, str(PROJECT))
-    from preamble import apply_style, save_figure, style_3d
-    apply_style()
-
-    P = Path(__file__).resolve().parent
-    fig, axes = plt.subplots(2, 2, figsize=(9.0, 7.1))
-    for ax, n in zip(axes.flat, [1, 2, 5, 10]):
+    fig, axes = plt.subplots(1, 4, figsize=(10.2, 3.0), sharey=True)
+    for j, (ax, n) in enumerate(zip(axes, [1, 2, 5, 10])):
         b = n*np.pi
         q = np.linspace(-b-12, b+12, 1800)
         # Integrate the two exponential components of sin(n*pi*x/a) analytically.
@@ -22,24 +23,25 @@ def main():
         I = (np.exp(-.5j*(q-b))*np.sinc((q-b)/(2*np.pi))
              - np.exp(-.5j*(q+b))*np.sinc((q+b)/(2*np.pi)))/(2j)
         ax.plot(q, np.abs(I)**2/np.pi)
-        ax.axvline(-b, color='.6', ls=':', lw=.8)
-        ax.axvline(b, color='.6', ls=':', lw=.8)
-        ax.set(xlabel=r'$pa/\hbar$', ylabel=r'$(\hbar/a)|\Phi_n(p)|^2$', title=f'$n={n}$')
+        ax.axvline(-b, color=COLORS[5], ls=':', lw=.8)
+        ax.axvline(b, color=COLORS[5], ls=':', lw=.8)
+        ax.set(xlabel=r'$pa/\hbar$',
+               ylabel=r'$(\hbar/a)|\Phi_n(p)|^2$' if j == 0 else None,
+               title=f'$n={n}$')
     fig.tight_layout()
-    save_figure(fig, P/'第3章-形式理论-fig01.pdf', close=False)
-    plt.close(fig)
+    save_figure(fig, P/'第3次作业-fig01.pdf')
 
-    fig, ax = plt.subplots(1, 2, figsize=(9.0, 5))
+    fig, ax = plt.subplots(1, 2, figsize=(8.6, 3.4))
     ax[0].plot([-1.5, -1, -1, 1, 1, 1.5], [0, 0, .5, .5, 0, 0])
     ax[0].set(xlabel=r'$x/L$', ylabel=r'$L|\psi(x)|^2$', ylim=(-.03, .65))
     q = np.linspace(-4*np.pi, 4*np.pi, 1500)
     ax[1].plot(q, np.sinc(q/np.pi)**2/np.pi)
     for x in [-np.pi, np.pi]:
-        ax[1].axvline(x, color='.5', ls=':', lw=.8)
+        ax[1].axvline(x, color=COLORS[5], ls=':', lw=.8)
     ax[1].set(xlabel=r'$(p-p_0)L/\hbar$', ylabel=r'$(\hbar/L)|\Phi(p)|^2$')
     fig.tight_layout()
-    save_figure(fig, P/'第3章-形式理论-fig02.pdf', close=False)
-    plt.close(fig)
+    save_figure(fig, P/'第3次作业-fig02.pdf')
+
 
 if __name__ == "__main__":
     main()

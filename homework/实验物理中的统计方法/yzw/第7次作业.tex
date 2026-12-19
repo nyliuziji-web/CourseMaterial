@@ -1,0 +1,334 @@
+\heading{第7次作业}
+
+\begin{question}
+小球从高于斜坡出口 $h$ 处由静止释放，离开出口时速度水平。小球尺寸相对运动高度可忽略，出口离地面的高度 $H>0$ 固定，测得落地点到出口竖直投影的水平距离 $d$。忽略 $h$ 的误差，各 $d$ 具有相互独立、标准差为 $\sigma=0.015\,\mathrm{m}$ 的高斯误差，数据为
+\[
+\begin{array}{c|rrrrr}
+ h\ (\mathrm{m})&1.000&0.828&0.800&0.600&0.300\\\hline
+ d\ (\mathrm{m})&1.500&1.340&1.328&1.172&0.800
+\end{array}
+\]
+要求所有拟合模型满足 $d(0)=0$。
+\pyfig[0.88\linewidth]{figures/第7次作业-fig01.pdf}{释放高度 $h$、出口高度 $H$ 与水平射程 $d$。}
+\begin{enumerate}
+\item 分别拟合 $d=\alpha h$ 与 $d=\alpha h+\beta h^2$，求参数、最小卡方及拟合优度 $p$ 值。
+\item 编写程序拟合 $d=\alpha(h/h_0)^\beta$，其中 $h_0=1\,\mathrm{m}$、$\alpha>0$、$\beta>0$，求两个参数、最小卡方及近似 $p$ 值。
+\item 假设小球沿斜坡光滑滑动，或以固定转动惯量和半径全程无滑动滚动；两种情形均无耗散，证明水平匀速运动与竖直自由落体导致 $d\propto\sqrt h$。拟合 $d=\alpha\sqrt h$，求参数、最小卡方及 $p$ 值。
+\end{enumerate}
+\begin{solution}
+各点误差相同，故最小化 \(Q=\sum_i[d_i-d(h_i)]^2/(0.015\,\mathrm{m})^2\)。
+\begin{enumerate}
+\item 对 \(d=\alpha h\)，正规方程为 \(\hat\alpha\sum h_i^2=\sum h_id_i\)。对 \(d=\alpha h+\beta h^2\)，正规方程为
+\[
+\begin{pmatrix}\sum h_i^2&\sum h_i^3\\\sum h_i^3&\sum h_i^4\end{pmatrix}
+\begin{pmatrix}\hat\alpha\\\hat\beta\end{pmatrix}
+=\begin{pmatrix}\sum h_id_i\\\sum h_i^2d_i\end{pmatrix}.
+\]
+代入表中数据得
+\[
+\begin{array}{c|c|c|c|c}
+\text{模型}&\hat\alpha&\hat\beta&Q_{\min}\ (\text{自由度})&p\\\hline
+\alpha h&1.662756&\text{--}&661.990\ (4)&5.91\times10^{-142}\\
+\alpha h+\beta h^2&2.792921&-1.350547\,\mathrm{m}^{-1}
+&64.7418\ (3)&5.70\times10^{-14}
+\end{array}
+\]
+两种模型均与题设误差下的数据不相容。
+\item 对幂律模型，在原始距离残差上拟合，不能先取对数后仍沿用等方差。程序为
+\begin{pycode}[samepage=true]
+import numpy as np
+from scipy.optimize import least_squares
+h = np.array([1.000, .828, .800, .600, .300])  # m
+d = np.array([1.500, 1.340, 1.328, 1.172, .800])  # m
+def residual(v):
+    return (d-np.exp(v[0])*(h/1.0)**np.exp(v[1]))/.015
+fit = least_squares(residual, [np.log(1.5), np.log(.51)])
+alpha, beta = np.exp(fit.x)
+chi2 = np.sum(fit.fun**2)
+\end{pycode}
+得到 $\hat\alpha=1.493658\,\mathrm{m}$、\(\hat\beta=0.511056\)、\(Q_{\min}=3.75593\)，自由度3，\(p\approx0.28905\)。非线性模型的卡方分布使用局部线性近似。
+\item 设小球质量为 $m>0$，重力加速度大小为 $g>0$。出口竖直速度为零，落地时间 \(T=\sqrt{2H/g}\) 与释放高度 \(h\) 无关。无耗散滑下时 \(v^2=2gh\)，因此 \(d=vT=2\sqrt{Hh}\)；若半径为 $r$、质心转动惯量为 $I$ 的小球无滑动滚动，则
+\[
+mgh=\frac{1}{2}mv^2+\frac{1}{2}I\frac{v^2}{r^2},\qquad
+v^2=\frac{2gh}{1+I/(mr^2)},\qquad
+d=2\sqrt{\frac{Hh}{1+I/(mr^2)}}.
+\]
+因此转动只改变比例系数，仍有 $d\propto\sqrt h$。最小二乘解为
+\[
+\hat\alpha=\frac{\sum_i d_i\sqrt{h_i}}{\sum_i h_i}
+=1.488983\,\mathrm{m}^{1/2},\qquad
+Q_{\min}=4.20755,
+\]
+自由度4，\(p=0.37864\)。
+\pyfig[0.88\linewidth]{figures/第7次作业-fig02.pdf}{数据与平方根、一般幂律模型的拟合。}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设 $N\ge1$ 为整数，直方图有 $N$ 个箱，观测计数为 $y_i\ge0$，总计数为 $n=\sum_i y_i$。各箱覆盖模型密度的全部支持，定义
+\[
+ p_i(\theta)=\int_{x_i^{\min}}^{x_i^{\max}}f(x;\theta)\dd{x}>0,
+ \qquad \sum_i p_i(\theta)=1,
+ \qquad \lambda_i(\theta,\nu)=\nu p_i(\theta).
+\]
+将总期望计数 $\nu$ 与形状参数向量 $\theta\in\Theta\subseteq\mathbb{R}^d$（$d\ge1$）同时拟合。
+\begin{enumerate}
+\item 对皮尔逊目标函数 $Q_P=\sum_i(y_i-\lambda_i)^2/\lambda_i$，证明内部极小点满足 $\hat\nu=n+Q_{P,\min}/2$，并讨论全部计数为零的情形。
+\item 在所有 $y_i>0$ 时，对奈曼目标函数 $Q_N=\sum_i(y_i-\lambda_i)^2/y_i$，证明 $\hat\nu=n-Q_{N,\min}$。
+\end{enumerate}
+\begin{solution}
+对总期望 $\nu$ 求偏导时固定形状参数。
+\begin{enumerate}
+\item 令 \(A=\sum_i y_i^2/p_i\)，则
+\[
+Q_P=\sum_i\frac{(y_i-\nu p_i)^2}{\nu p_i}
+=\frac{A}{\nu}-2n+\nu,\qquad
+\partial_\nu Q_P=-\frac{A}{\nu^2}+1.
+\]
+驻点满足 \(A=\hat\nu^2\)，代回得 \(Q_{P,\min}=2\hat\nu-2n\)，故
+\(\hat\nu_{\mathrm{LS}}=n+Q_{P,\min}/2\)。
+\item 令 \(B=\sum_i p_i^2/y_i\)，则
+\[
+Q_N=n-2\nu+\nu^2B,\qquad \partial_\nu Q_N=-2+2\nu B.
+\]
+因此 \(\hat\nu B=1\)，代回得 \(Q_{N,\min}=n-\hat\nu\)，即
+\(\hat\nu_{\mathrm{MLS}}=n-Q_{N,\min}\)。
+\end{enumerate}
+这两个等式在形状参数也同时拟合的内部极小点仍成立。若全部计数为零，皮尔逊目标函数在 \(\nu>0\) 时为 \(Q_P=\nu\)，仅在 \(\nu\downarrow0\) 达到下确界；按连续延拓取 \(Q_P(0)=0\)、\(\hat\nu=0\) 后第一式仍成立。奈曼目标函数在零计数时没有定义。
+\end{solution}
+\end{question}
+
+
+\begin{question}
+考虑对直方图的最小二乘拟合，第 \(i\) 个区间的事例数为
+\(y_i\)，\(i=1,\ldots,N\)，对应的期望值为
+\(\lambda_i(\theta)\)。设 $N\ge2$，总事例数 \(n\) 固定，于是 \(y_i\)
+服从多项分布。设 $n>0$、各箱概率 $p_i=\lambda_i/n>0$，且 $\sum_i p_i=1$。
+
+\begin{enumerate}
+\item
+  求协方差矩阵
+  \(V_{ij}=\Cov[y_i,y_j]\)。为什么该矩阵的逆不存在？
+\item
+  考虑只使用前 \(N-1\)
+  个区间进行拟合。求协方差矩阵的逆，并证明这等价于对所有 \(N\)
+  个区间进行拟合并采用泊松型分母 $np_i$ 的皮尔逊二次型。说明这是否等同于直接删除多项协方差矩阵的非对角元。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 $\delta_{ij}$ 在 $i=j$ 时为 $1$、否则为 $0$。协方差矩阵为 \(V_{ij}=\Cov(y_i,y_j)=n p_i(\delta_{ij}-p_j)\)。该矩阵不可逆，因为总数固定给出严格约束 \(\sum_{i=1}^N y_i=n\)。
+于是 \(\sum_i (y_i-\E[y_i])=0\)，存在一个零方差方向，矩阵秩至多为
+\(N-1\)。
+
+\item 只取前 $N-1$ 个箱。令 \(p_N=1-\sum_{i=1}^{N-1}p_i\)，则前
+\(N-1\) 个箱的协方差矩阵为
+\[
+V_{\mathrm{sub}}=n(D-pp^{\mathsf T}),
+\qquad
+D=\diag(p_1,\ldots,p_{N-1}),\quad p=(p_1,\ldots,p_{N-1})^{\mathsf T}.
+\]
+令 $W_{ij}=\delta_{ij}/p_i+1/p_N$。直接相乘，利用
+$\sum_{j<N}p_j=1-p_N$，可得
+\[
+[(D-pp^{\mathsf T})W]_{ik}
+=\delta_{ik}+\frac{p_i}{p_N}
+-p_i\left[1+\frac{1-p_N}{p_N}\right]
+=\delta_{ik}.
+\]
+因此该子矩阵可逆，且
+\[
+(V_{\mathrm{sub}}^{-1})_{ij}=\frac{1}{n}\left(\frac{\delta_{ij}}{p_i}+\frac{1}{p_N}\right),
+\qquad i,j=1,\ldots,N-1.
+\]
+设残差 \(r_i=y_i-np_i\)。由于总数固定，\(r_N=-\sum_{i=1}^{N-1}r_i\)。
+于是相关协方差给出的二次型为
+\[
+\sum_{i,j=1}^{N-1}r_i(V_{\mathrm{sub}}^{-1})_{ij}r_j
+=\sum_{i=1}^{N-1}\frac{r_i^2}{np_i}
++\frac{(\sum_{i=1}^{N-1}r_i)^2}{np_N}
+=\sum_{i=1}^N\frac{r_i^2}{np_i}.
+\]
+这等价于使用全部 \(N\) 个箱的泊松型权重
+\(\sigma_i^2=np_i\) 时的皮尔逊 \(\chi^2\)。它并非简单删去原多项协方差的非对角元；后者的对角元为 \(np_i(1-p_i)\)，会给出不同的统计量。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设正整数 $n,N$ 已给定。由容量为 $n$ 的样本得到 $N$ 个测量量，其协方差矩阵 $V\in\mathbb{R}^{N\times N}$ 正定，标准差为 $\sigma_i>0$，相关系数矩阵为 $\rho_{ij}=V_{ij}/(\sigma_i\sigma_j)$。
+\begin{enumerate}
+\item 若 $V^{-1}=nC$，其中 $C$ 不依赖 $n$，证明相关系数矩阵也不依赖 $n$。
+\item 证明 \((V^{-1})_{ij}=\frac{(\rho^{-1})_{ij}}{\sigma_i\sigma_j}\)。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 依题设令 \(V^{-1}=nC\)，其中 \(C\) 不依赖 \(n\) 且可逆。于是 \(V=C^{-1}/n\)，从而
+\[
+\rho_{ij}=\frac{(C^{-1})_{ij}/n}{\sqrt{(C^{-1})_{ii}/n}\sqrt{(C^{-1})_{jj}/n}}
+=\frac{(C^{-1})_{ij}}{\sqrt{(C^{-1})_{ii}(C^{-1})_{jj}}},
+\]
+与样本容量无关。
+\item 令 \(D=\diag(\sigma_1,\ldots,\sigma_N)\)。由 $V=D\rho D$ 及正定性，$D,\rho$ 均可逆，故 \(V^{-1}=D^{-1}\rho^{-1}D^{-1}\)，\((V^{-1})_{ij}=\frac{(\rho^{-1})_{ij}}{\sigma_i\sigma_j}\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设一组独立同分布观测 $X_i$ 的均值为 $\mu$、方差为 $\sigma^2\ge0$。两个样本由指标集 $A,B$ 指定，$|A|=n\ge1$、$|B|=m\ge1$、$|A\cap B|=c$，其中 $0\le c\le\min(n,m)$。定义 \(Y_1=\frac{1}{n}\sum_{i\in A}X_i\)，\(Y_2=\frac{1}{m}\sum_{i\in B}X_i\)。
+\begin{enumerate}
+\item 证明 $\Cov(Y_1,Y_2)=c\sigma^2/(nm)$。
+\item 求由 $Y_1,Y_2$ 构造的最小方差线性无偏估计及其方差，并讨论样本完全重合与零方差情形。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 不同观测独立，两个求和中只有共有的 \(c\) 个观测贡献协方差，因此 \(\Cov(Y_1,Y_2)=\frac{1}{nm}\sum_{i\in\text{共有样本}}\Var(X_i)=\frac{c\sigma^2}{nm}\)。
+\item 先设 $\sigma^2>0$，协方差矩阵为
+\[
+V=\frac{\sigma^2}{nm}\begin{pmatrix}m&c\\c&n\end{pmatrix}.
+\]
+若 $nm>c^2$，令无偏线性估计为 $w Y_1+(1-w)Y_2$。其方差为 \(\frac{\sigma^2}{nm}\bigl[mw^2+n(1-w)^2+2cw(1-w)\bigr]\)。
+令其对 $w$ 的导数为零，得 $(n+m-2c)w=n-c$；二阶导数为正，
+故唯一最小方差估计为 \(\hat\mu=\frac{(n-c)Y_1+(m-c)Y_2}{n+m-2c}\)，\(\Var(\hat\mu)=\frac{\sigma^2(nm-c^2)}{nm(n+m-2c)}\)。
+在 \(0\le c\le\min(n,m)\) 下，唯一的完全重合退化情形是 \(n=m=c\)。此时 \(Y_1=Y_2\)，取 \(\hat\mu=Y_1\)，方差为 \(\sigma^2/n\)。若 \(\sigma^2=0\)，所有观测几乎处处等于 \(\mu\)，直接取该共同值，方差为零，无需矩阵求逆。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+折射实验使用半浸入水中的圆盘，入射角与折射角均相对法线测量，如图所示。入射角误差忽略，各折射角具有相互独立、已知标准差 $\sigma=\pi/360\,\mathrm{rad}$ 的高斯误差。
+\pyfig[0.82\linewidth]{figures/第7次作业-fig03.pdf}{入射角和折射角相对界面法线的定义。}
+\[
+\begin{array}{c|rrrrrrrr}
+ \theta_i/\pi&1/18&1/9&1/6&2/9&5/18&1/3&7/18&4/9\\\hline
+ \theta_r/\pi&2/45&31/360&1/8&29/180&7/36&9/40&91/360&5/18
+\end{array}
+\]
+\begin{enumerate}
+\item 分别拟合 $\theta_r=\alpha\theta_i$ 和 $\theta_r=\alpha\theta_i-\beta\theta_i^2$，求参数和最小卡方，讨论拟合优度以及数据是否表现为未经整理的独立高斯测量。
+\item 按斯涅耳定律 $\theta_r=\arcsin(\sin\theta_i/r)$，拟合折射率之比 $r>1$，求最小卡方与近似 $p$ 值，并评价给定误差模型。
+\end{enumerate}
+\begin{solution}
+记入射角为 \(x_i\)、折射角为 \(y_i\)，最小化 \(Q=\sum_i[y_i-f(x_i)]^2/(\pi/360)^2\)。
+\begin{enumerate}
+\item 线性模型给出 \(\hat\alpha=\sum x_iy_i/\sum x_i^2=0.6661765\)，\(Q_{\min}=134.6471\)，自由度7，\(p=6.71\times10^{-26}\)。
+二次模型的正规方程为
+\[
+\begin{pmatrix}\sum x_i^2&-\sum x_i^3\\-\sum x_i^3&\sum x_i^4\end{pmatrix}
+\begin{pmatrix}\hat\alpha\\\hat\beta\end{pmatrix}
+=\begin{pmatrix}\sum x_iy_i\\-\sum x_i^2y_i\end{pmatrix},
+\]
+解得 \(\hat\alpha=0.825\)、\(\hat\beta=0.1432394\,\mathrm{rad}^{-1}\)。八个点恰好全部落在该二次曲线上，因此 \(Q_{\min}=0\)。独立高斯误差下，零残差平方和的概率为零；这些数据可能经过平滑或取整，不能由表格确定具体处理方式。
+\item 直接最小化
+\[
+Q(r)=\sum_i\frac{\left[y_i-
+\arcsin\!\left(\frac{\sin x_i}{r}\right)\right]^2}{(\pi/360)^2}.
+\]
+得到 \(\hat r=1.3116119\)、\(Q_{\min}=14.0022\)，自由度7，\(p\approx0.05114\)。在 $5\%$ 显著性水平下不拒绝给定模型，但结果接近拒绝阈值。
+\pyfig[0.88\linewidth]{figures/第7次作业-fig04.pdf}{线性、二次经验模型及斯涅耳定律的拟合。}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\Needspace{26\baselineskip}
+\begin{question}
+设 $N\ge1$ 为整数。独立泊松变量 $n_i$ 的均值为 $\nu_i=\theta a_i$，其中 $a_i>0$ 为已知常数，$i=1,\ldots,N$，$\theta>0$ 未知，记 $A=\sum_{i=1}^N a_i$。
+\begin{enumerate}
+\item 用理论方差 \(\sigma_i^2=\nu_i\) 构造皮尔逊最小二乘目标函数。在总计数为正时证明 \(\hat\theta_P=\left(\frac{\sum_i n_i^2/a_i}{A}\right)^{1/2}\)。并说明全零计数时的情形。将 \(\hat\theta_P(n)\) 在均值向量 \(\nu\) 处展开至二阶，证明大计数近似下的偏置为 \(b_P\simeq\frac{N-1}{2A}\)。
+\item 改用观测方差 \(\sigma_i^2=n_i\) 构造奈曼（修正）最小二乘目标函数。
+在各 \(n_i>0\) 时证明 \(\hat\theta_N=\frac{A}{\sum_i a_i^2/n_i}\)，\(b_N\simeq-\frac{N-1}{A}\)。
+比较两种二阶偏差的方向和大小。
+\item 用一阶误差传播估计两种估计量的方差。
+\end{enumerate}
+
+\begin{solution}
+以下偏置展开取各箱期望计数均很大。
+\begin{enumerate}
+\item 展开目标函数并求导：
+\[
+Q_P=\sum_i\left(\frac{n_i^2}{\theta a_i}-2n_i+\theta a_i\right),\qquad
+\partial_\theta Q_P=-\frac{1}{\theta^2}\sum_i\frac{n_i^2}{a_i}+A.
+\]
+故 \(\hat\theta_P=\sqrt{\frac{1}{A}\sum_i\frac{n_i^2}{a_i}}\)。
+若总计数为零，$Q_P=\theta A$ 在 $\theta>0$ 内没有极小值，只有 $\theta\downarrow0$ 的边界下确界；上式此时表示该极限。
+在 \(n_i=\nu_i\) 处，
+\[
+\partial_i\hat\theta_P=\frac{1}{A},\qquad
+\partial_i^2\hat\theta_P=\frac{1}{A\theta a_i}-\frac{1}{A^2\theta}.
+\]
+泊松均值与方差相等，独立性使不同箱的中心乘积期望为零，故
+$\E[n_i-\nu_i]=0$、$\E[(n_i-\nu_i)(n_j-\nu_j)]=\delta_{ij}\nu_i$。
+对二阶泰勒展开取期望，得到 \(b_P\simeq\frac{1}{2}\sum_i\nu_i\partial_i^2\hat\theta_P=\frac{N-1}{2A}\)。
+\item 当所有观测 \(n_i>0\) 时，
+\[
+Q_N=\sum_i\left(n_i-2\theta a_i+\frac{\theta^2a_i^2}{n_i}\right),\qquad
+\hat\theta_N=\frac{A}{\sum_i a_i^2/n_i}.
+\]
+在 \(n=\nu\) 处，
+\[
+\partial_i\hat\theta_N=\frac{1}{A},\qquad
+\partial_i^2\hat\theta_N=\frac{2}{A^2\theta}-\frac{2}{A\theta a_i}.
+\]
+故二阶偏置为 \(b_N\simeq-(N-1)/A\)。两者符号及约两倍的大小关系，分别表现为总归一化的高估和低估。若出现零计数，原定奈曼目标函数未定义；此时不能直接使用该展开。
+\item 两种估计量的一阶梯度相同，故 \(\Var(\hat\theta)\simeq\sum_i(\partial_i\hat\theta)^2\nu_i=\frac{\theta}{A}\)。
+泊松最大似然估计 \(\sum_i n_i/A\) 则具有精确的零偏置及方差 \(\theta/A\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+对悬浮颗粒的沉降数据进行拟合。四个高度和相应计数为
+\[
+ z_i=(0,6,12,18)\times10^{-6}\,\mathrm{m},\qquad
+ n_i=(1880,940,530,305).
+\]
+各计数相互独立且服从泊松分布。取 $\nu_0>0$、$\kB>0$，均值模型为
+\[
+ \nu_i=\nu_0\exp\!\left[-\frac{4\pi r^3\Delta\rho gz_i}{3\kB T}\right],
+\]
+其中 $r$ 是颗粒半径、$\Delta\rho$ 是颗粒与液体的密度差、$g$ 是重力加速度大小、$T$ 是绝对温度、$\kB$ 是待估玻尔兹曼常数，取 $r=5.2\times10^{-7}\,\mathrm{m}$、$\Delta\rho=63\,\mathrm{kg\,m^{-3}}$、$g=9.80\,\mathrm{m\,s^{-2}}$、$T=293\,\mathrm{K}$。用 $R=8.32\,\mathrm{J\,mol^{-1}K^{-1}}$ 计算 $N_A=R/\kB$。
+\begin{enumerate}
+\item 最小化皮尔逊目标函数 $Q_P=\sum_i(n_i-\nu_i)^2/\nu_i$，求 $\nu_0,\kB,N_A$。
+\item 最小化奈曼目标函数 $Q_N=\sum_i(n_i-\nu_i)^2/n_i$，求相同参数，并将两种结果与泊松最大似然估计比较。
+\end{enumerate}
+\begin{solution}
+记 \(w_i(b)=\ee^{-bz_i}\)、\(\nu_i=Aw_i\)，其中 $A=\nu_0$，
+\(b=4\pi r^3\Delta\rho g/(3\kB T)\)。可先对 \(A\) 解析极小化，再对 \(b\) 作一维搜索。
+\begin{enumerate}
+\item 皮尔逊目标函数为
+\[
+Q_P(A,b)=\frac{1}{A}\sum_i\frac{n_i^2}{w_i}-2\sum_i n_i+A\sum_iw_i,
+\qquad
+\hat A_P(b)=\sqrt{\frac{\sum_i n_i^2/w_i}{\sum_iw_i}}.
+\]
+最小化剖面目标函数得到
+\[
+\hat\nu_0=1845.5166,\qquad
+\hat \kB=1.1994644\times10^{-23}\,\mathrm{J\,K^{-1}},\qquad
+\hat N_A=6.9364294\times10^{23}\,\mathrm{mol}^{-1},
+\]
+且 \(Q_{P,\min}=4.568848\)。
+\item 奈曼目标函数为
+\[
+Q_N(A,b)=\sum_i n_i-2A\sum_iw_i+A^2\sum_i\frac{w_i^2}{n_i},
+\qquad
+\hat A_N(b)=\frac{\sum_iw_i}{\sum_iw_i^2/n_i}.
+\]
+数值极小化得
+\[
+\hat\nu_0=1843.8315,\qquad
+\hat \kB=1.1971046\times10^{-23}\,\mathrm{J\,K^{-1}},\qquad
+\hat N_A=6.9501029\times10^{23}\,\mathrm{mol}^{-1},
+\]
+且 \(Q_{N,\min}=4.618632\)。
+\end{enumerate}
+最大似然估计为 \(\hat\nu_0=1844.9445\)、\(\hat \kB=1.1987025\times10^{-23}\,\mathrm{J\,K^{-1}}\)、\(\hat N_A=6.9408382\times10^{23}\,\mathrm{mol}^{-1}\)。各箱计数较大，三种估计接近。
+\end{solution}
+\end{question}
+

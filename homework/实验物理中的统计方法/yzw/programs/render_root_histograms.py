@@ -13,7 +13,8 @@ import numpy as np
 ROOT = next(p for p in Path(__file__).resolve().parents
             if (p / 'preamble.py').is_file())
 sys.path.insert(0, str(ROOT))
-from preamble import save_figure
+from preamble import apply_style, save_figure, COLORS
+apply_style()
 import matplotlib.pyplot as plt
 
 
@@ -29,7 +30,7 @@ def render(path):
             key, value = stream.readline().lstrip('# ').split(':', 1)
             metadata[key] = value.strip()
         data = np.atleast_1d(np.genfromtxt(stream, delimiter=',', names=True))
-    fig, ax = plt.subplots(figsize=(6.6, 4.8), layout='constrained')
+    fig, ax = plt.subplots(figsize=(7.2, 3.2), layout='constrained')
     if int(metadata['dimension']) == 1:
         edges = np.r_[data['xlow'], data['xhigh'][-1]]
         ax.stairs(data['count'], edges)

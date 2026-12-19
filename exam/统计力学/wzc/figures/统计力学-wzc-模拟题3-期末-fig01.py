@@ -9,9 +9,9 @@ import sys
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.linalg import expm
-ROOT=next(p for p in Path(__file__).resolve().parents if (p/'preamble.py').exists())
+ROOT=next(p for p in Path(__file__).resolve().parents if (p/'preamble.py').is_file())
 sys.path.insert(0,str(ROOT))
-from preamble import apply_style,save_figure
+from preamble import apply_style,save_figure,COLORS
 from wzc_models import brownian_correlation
 
 def main():
@@ -22,17 +22,18 @@ def main():
         vals=np.array([expm(M*t)[0,0] for t in time[::30]])
         assert np.allclose(vals,curves[::30,j],atol=2e-13)
     np.savetxt(stem.with_suffix('.csv'),np.column_stack([time,curves,2*(1-curves)]),delimiter=',',header='omega0_t,C_under,C_critical,C_over,MSD_under,MSD_critical,MSD_over',comments='')
-    fig,axes=plt.subplots(1,2,figsize=(8.235,4.9),layout='constrained')
-    labels=(r'Underdamped: $\gamma/\omega_0=0.25$',r'Critical: $\gamma/\omega_0=1$',r'Overdamped: $\gamma/\omega_0=2$')
+    fig,axes=plt.subplots(1,2,figsize=(6.1,2.75),layout='constrained')
+    labels=(r'$\gamma/\omega_0=0.25$',r'$\gamma/\omega_0=1$',r'$\gamma/\omega_0=2$')
     for j,g in enumerate(gammas):
         axes[0].plot(time,curves[:,j],label=labels[j],linestyle=('-','--',':')[j])
         axes[1].plot(time,2*(1-curves[:,j]),linestyle=('-','--',':')[j])
-    axes[0].set(ylabel=r'Correlation $C(t)/C(0)$',ylim=(-.55,1.04))
+    axes[0].set(ylabel=r'$C(t)/C(0)$',ylim=(-.55,1.04))
     axes[1].set(ylabel=r'$\langle\Delta x^2\rangle/C(0)$',ylim=(0,3.2))
-    axes[0].axhline(0,color='.65',lw=.65);axes[1].axhline(2,color='.65',lw=.65)
-    for ax in axes:ax.set_xlabel(r'Time $\omega_0t$');ax.set_xlim(0,12);ax.grid(alpha=.16)
-    handles, names=axes[0].get_legend_handles_labels()
-    fig.legend(handles,names,loc='upper center',bbox_to_anchor=(.5,1.24),ncol=1)
+    axes[0].axhline(0,color=COLORS[5],lw=.65);axes[1].axhline(2,color=COLORS[5],lw=.65)
+    for ax in axes:ax.set_xlim(0,12);ax.grid(alpha=.16)
+    fig.supxlabel(r'Time $\omega_0t$')
+    handles,names=axes[0].get_legend_handles_labels()
+    fig.legend(handles,names,loc='outside upper center',ncol=3)
     save_figure(fig,stem.with_suffix('.pdf'))
     print({'rows':len(time),'damping_ratios':gammas,'matrix_exponential_check_points':len(time[::30])*3,'output':stem.with_suffix('.pdf').name})
 if __name__=='__main__':main()

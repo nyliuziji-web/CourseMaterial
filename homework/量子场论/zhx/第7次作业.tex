@@ -1,5 +1,56 @@
 \heading{第7次作业}
 
+\newcommand{\zhxTadpoleDiagram}[1]{%
+\begin{tikzpicture}[feynpic,baseline={(current bounding box.center)}]
+  \draw[feynfermion] (-1.36,0)--(0,0);
+  \draw[feynfermion] (0,0)--(1.36,0);
+  \draw[#1] (0,0) .. controls (-.58,.34) and (-.44,.76) .. (0,.70)
+             .. controls (.44,.76) and (.58,.34) .. (0,0);
+  \fill (0,0) circle (\feynvertex);
+  \node[font=\feynlabelfont,left] at (-1.36,0) {$x$};
+  \node[font=\feynlabelfont,right] at (1.36,0) {$y$};
+\end{tikzpicture}}
+
+\newcommand{\zhxSunsetDiagram}[2]{%
+\begin{tikzpicture}[feynpic,baseline={(current bounding box.center)}]
+  \draw[feynfermion] (-1.40,0)--(-.50,0);
+  \draw[feynfermion] (.50,0)--(1.40,0);
+  \draw[#1] (-.50,0)--(.50,0);
+  \draw[#2] (-.50,0) .. controls (-.26,.56) and (.26,.56) .. (.50,0);
+  \draw[#2] (-.50,0) .. controls (-.26,-.56) and (.26,-.56) .. (.50,0);
+  \fill (-.50,0) circle (\feynvertex);
+  \fill (.50,0) circle (\feynvertex);
+  \node[font=\feynlabelfont,left] at (-1.40,0) {$x$};
+  \node[font=\feynlabelfont,right] at (1.40,0) {$y$};
+\end{tikzpicture}}
+
+\newcommand{\zhxNestedDiagram}[2]{%
+\begin{tikzpicture}[feynpic,baseline={(current bounding box.center)}]
+  \draw[feynfermion] (-1.38,.38)--(-.50,0);
+  \draw[feynfermion] (-1.38,-.38)--(-.50,0);
+  \draw[#1] (-.50,0) .. controls (-.26,.50) and (.26,.50) .. (.50,0);
+  \draw[#1] (-.50,0) .. controls (-.26,-.50) and (.26,-.50) .. (.50,0);
+  \draw[#2] (.50,0) .. controls (.72,.61) and (1.29,.61) .. (1.30,0)
+             .. controls (1.29,-.61) and (.72,-.61) .. (.50,0);
+  \fill (-.50,0) circle (\feynvertex);
+  \fill (.50,0) circle (\feynvertex);
+  \node[font=\feynlabelfont,left] at (-1.38,.38) {$x$};
+  \node[font=\feynlabelfont,left] at (-1.38,-.38) {$y$};
+\end{tikzpicture}}
+
+\newcommand{\zhxDoubleTadpoleDiagram}[2]{%
+\begin{tikzpicture}[feynpic,baseline={(current bounding box.center)}]
+  \draw[feynfermion] (-1.39,0)--(1.39,0);
+  \draw[#1] (-.50,0) .. controls (-1.08,.34) and (-.94,.76) .. (-.50,.70)
+             .. controls (-.06,.76) and (.08,.34) .. (-.50,0);
+  \draw[#2] (.50,0) .. controls (-.08,.34) and (.06,.76) .. (.50,.70)
+             .. controls (.94,.76) and (1.08,.34) .. (.50,0);
+  \fill (-.50,0) circle (\feynvertex);
+  \fill (.50,0) circle (\feynvertex);
+  \node[font=\feynlabelfont,left] at (-1.39,0) {$x$};
+  \node[font=\feynlabelfont,right] at (1.39,0) {$y$};
+\end{tikzpicture}}
+
 \begin{question}
 考虑包含两个实标量场 $\phi_1,\phi_2$ 的四维理论，其质量平方参数分别为 $m_1^2,m_2^2$，要求理论在两个独立的 $Z_2$ 变换下不变：
 \[
@@ -202,11 +253,7 @@ $(V-V_0)/M_*^4$；每个等势图的色阶独立线性归一化，亮度只表�
 \end{minipage}
 \end{center}
 
-\item 将 $\mathcal{L}=\mathcal{L}_0+\mathcal{L}_{\mathrm{int}}$，其中
-\[
-\mathcal{L}_{\mathrm{int}}=-\frac{\lambda_1}{4!}\phi_1^4
--\frac{\lambda_2}{4!}\phi_2^4-\frac{\lambda_{12}}{4}\phi_1^2\phi_2^2.
-\]
+\item 将 $\mathcal{L}=\mathcal{L}_0+\mathcal{L}_{\mathrm{int}}$，其中 $\mathcal{L}_{\mathrm{int}}=-\frac{\lambda_1}{4!}\phi_1^4-\frac{\lambda_2}{4!}\phi_2^4-\frac{\lambda_{12}}{4}\phi_1^2\phi_2^2$。
 自由场传播子在动量空间为
 \[
 \boxed{D_{ij}(p)=\delta_{ij}\frac{\ii}{p^2-m_i^2+\ii0}.}
@@ -222,82 +269,41 @@ $(V-V_0)/M_*^4$；每个等势图的色阶独立线性归一化，亮度只表�
 \]
 每个顶点附上 $(2\pi)^4\delta^{(4)}(\sum p)$；内部线积分 $\int\dd^4\ell/(2\pi)^4$；连通图除以相应对称因子 $S$。
 
-\item \tikzset{
-  qone/.style={draw=black,line width=.95pt},
-  qtwo/.style={draw=black,line width=.95pt,dash pattern=on 5pt off 3pt}
-}
-图中实线表示 $\phi_1$，虚线表示 $\phi_2$，黑点表示四价顶点；两条外腿 $x,y$ 均固定。$V$ 个四价顶点共有 $4V$ 个线端，
+\item 图中实线表示 $\phi_1$，虚线表示 $\phi_2$，黑点表示四价顶点；两条外腿 $x,y$ 均固定。$V$ 个四价顶点共有 $4V$ 个线端，
 扣除两个外线端，其余两两配对，故内部线数 $I=(4V-2)/2=2V-1$。
-连接 $V$ 个顶点的无圈树需要 $V-1$ 条内部线，每多一条内部线增加一个独立圈，因此圈数为
-\[
-L=I-V+1=V.
-\]
+连接 $V$ 个顶点的无圈树需要 $V-1$ 条内部线，每多一条内部线增加一个独立圈，因此圈数为 $L=I-V+1=V$。
 连同自由传播子，只需枚举 $V=0,1,2$。两圈时 $I=3$；按两顶点间连线数为 $3,2,1$，依次得到日落图、嵌套蝌蚪图与双蝌蚪图。最后一类可由切断单条内部线分开，称为单粒子可约图（1PR），同样属于本题所求的连通图。
 按场种类分类后，三类分别有 $2,4,4$ 种。标记外点 $x,y$ 固定，混合顶点与纯 $\phi_1^4$ 顶点接在不同外点的两幅 1PR 图须分别计数。
 以下 $S_\Gamma$ 为保持外点和场种类的图自同构群阶数，图的展开系数为 $1/S_\Gamma$。零圈与单圈图如下。
 \begin{center}
-\begin{tabular}{@{}p{4.15cm} p{6.65cm} c@{}}
+\begin{tabular}{@{}p{3.9cm} p{5.7cm} c@{}}
 \hline
 顶点类型 & 连通费曼图 & $S$ \\
 \hline
-\parbox[c][2.25cm][c]{4.1cm}{$V=0$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.1,0) -- (2.1,0);
-\node[left] at (-2.1,0) {$x$};
-\node[right] at (2.1,0) {$y$};
+\parbox[c][1.5cm][c]{3.8cm}{$V=0$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\begin{tikzpicture}[feynpic,baseline={(current bounding box.center)}]
+\draw[feynfermion] (-1.36,0)--(1.36,0);
+\node[font=\feynlabelfont,left] at (-1.36,0) {$x$};
+\node[font=\feynlabelfont,right] at (1.36,0) {$y$};
 \end{tikzpicture}} & $1$ \\
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.1,0) -- (0,0);
-\draw[qone] (0,0) -- (2.1,0);
-\draw[qone] (0,0) .. controls (-0.900,.53) and (-0.680,1.17) .. (0,1.08) .. controls (0.680,1.17) and (0.900,.53) .. (0,0);
-\fill (0,0) circle (1.7pt);
-\node[left] at (-2.1,0) {$x$};
-\node[right] at (2.1,0) {$y$};
-\end{tikzpicture}} & $2$ \\
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.1,0) -- (0,0);
-\draw[qone] (0,0) -- (2.1,0);
-\draw[qtwo] (0,0) .. controls (-0.900,.53) and (-0.680,1.17) .. (0,1.08) .. controls (0.680,1.17) and (0.900,.53) .. (0,0);
-\fill (0,0) circle (1.7pt);
-\node[left] at (-2.1,0) {$x$};
-\node[right] at (2.1,0) {$y$};
-\end{tikzpicture}} & $2$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^4$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxTadpoleDiagram{feynfermion}} & $2$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^2\phi_2^2$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxTadpoleDiagram{feynscalar}} & $2$ \\
 \hline
 \end{tabular}
 \end{center}
 
 两圈中，三条内部线连接两个顶点的日落图为
 \begin{center}
-\begin{tabular}{@{}p{4.15cm} p{6.65cm} c@{}}
+\begin{tabular}{@{}p{3.9cm} p{5.7cm} c@{}}
 \hline
 顶点类型 & 连通费曼图 & $S$ \\
 \hline
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.16,0) -- (-0.77,0);
-\draw[qone] (0.77,0) -- (2.16,0);
-\draw[qone] (-0.77,0) -- (0.77,0);
-\draw[qone] (-0.77,0) .. controls (-.40,0.86) and (.40,0.86) .. (0.77,0);
-\draw[qone] (-0.77,0) .. controls (-.40,-0.86) and (.40,-0.86) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.16,0) {$x$};
-\node[right] at (2.16,0) {$y$};
-\end{tikzpicture}} & $6$ \\
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.16,0) -- (-0.77,0);
-\draw[qone] (0.77,0) -- (2.16,0);
-\draw[qone] (-0.77,0) -- (0.77,0);
-\draw[qtwo] (-0.77,0) .. controls (-.40,0.86) and (.40,0.86) .. (0.77,0);
-\draw[qtwo] (-0.77,0) .. controls (-.40,-0.86) and (.40,-0.86) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.16,0) {$x$};
-\node[right] at (2.16,0) {$y$};
-\end{tikzpicture}} & $2$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^4+\phi_1^4$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxSunsetDiagram{feynfermion}{feynfermion}} & $6$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^2\phi_2^2+\phi_1^2\phi_2^2$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxSunsetDiagram{feynfermion}{feynscalar}} & $2$ \\
 \hline
 \end{tabular}
 \end{center}
@@ -305,58 +311,18 @@ L=I-V+1=V.
 \par\medskip\noindent\begin{minipage}{\linewidth}
 两条内部线连接两个顶点、远端另带一个自环的图为
 \begin{center}
-\begin{tabular}{@{}p{4.15cm} p{6.65cm} c@{}}
+\begin{tabular}{@{}p{3.9cm} p{5.7cm} c@{}}
 \hline
 顶点类型 & 连通费曼图 & $S$ \\
 \hline
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.12,0.58) -- (-0.77,0);
-\draw[qone] (-2.12,-0.58) -- (-0.77,0);
-\draw[qone] (-0.77,0) .. controls (-.40,0.77) and (.40,0.77) .. (0.77,0);
-\draw[qone] (-0.77,0) .. controls (-.40,-0.77) and (.40,-0.77) .. (0.77,0);
-\draw[qone] (0.77,0) .. controls (1.110,.94) and (1.990,.94) .. (2.010,0) .. controls (1.990,-.94) and (1.110,-.94) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.12,.58) {$x$};
-\node[left] at (-2.12,-.58) {$y$};
-\end{tikzpicture}} & $4$ \\
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.12,0.58) -- (-0.77,0);
-\draw[qone] (-2.12,-0.58) -- (-0.77,0);
-\draw[qone] (-0.77,0) .. controls (-.40,0.77) and (.40,0.77) .. (0.77,0);
-\draw[qone] (-0.77,0) .. controls (-.40,-0.77) and (.40,-0.77) .. (0.77,0);
-\draw[qtwo] (0.77,0) .. controls (1.110,.94) and (1.990,.94) .. (2.010,0) .. controls (1.990,-.94) and (1.110,-.94) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.12,.58) {$x$};
-\node[left] at (-2.12,-.58) {$y$};
-\end{tikzpicture}} & $4$ \\
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.12,0.58) -- (-0.77,0);
-\draw[qone] (-2.12,-0.58) -- (-0.77,0);
-\draw[qtwo] (-0.77,0) .. controls (-.40,0.77) and (.40,0.77) .. (0.77,0);
-\draw[qtwo] (-0.77,0) .. controls (-.40,-0.77) and (.40,-0.77) .. (0.77,0);
-\draw[qone] (0.77,0) .. controls (1.110,.94) and (1.990,.94) .. (2.010,0) .. controls (1.990,-.94) and (1.110,-.94) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.12,.58) {$x$};
-\node[left] at (-2.12,-.58) {$y$};
-\end{tikzpicture}} & $4$ \\
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_2^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.12,0.58) -- (-0.77,0);
-\draw[qone] (-2.12,-0.58) -- (-0.77,0);
-\draw[qtwo] (-0.77,0) .. controls (-.40,0.77) and (.40,0.77) .. (0.77,0);
-\draw[qtwo] (-0.77,0) .. controls (-.40,-0.77) and (.40,-0.77) .. (0.77,0);
-\draw[qtwo] (0.77,0) .. controls (1.110,.94) and (1.990,.94) .. (2.010,0) .. controls (1.990,-.94) and (1.110,-.94) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.12,.58) {$x$};
-\node[left] at (-2.12,-.58) {$y$};
-\end{tikzpicture}} & $4$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^4+\phi_1^4$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxNestedDiagram{feynfermion}{feynfermion}} & $4$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^4+\phi_1^2\phi_2^2$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxNestedDiagram{feynfermion}{feynscalar}} & $4$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^2\phi_2^2+\phi_1^2\phi_2^2$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxNestedDiagram{feynscalar}{feynfermion}} & $4$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^2\phi_2^2+\phi_2^4$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxNestedDiagram{feynscalar}{feynscalar}} & $4$ \\
 \hline
 \end{tabular}
 \end{center}
@@ -365,72 +331,26 @@ L=I-V+1=V.
 
 两端各带一个自环、由单条内部线相连的单粒子可约图为
 \begin{center}
-\begin{tabular}{@{}p{4.15cm} p{6.65cm} c@{}}
+\begin{tabular}{@{}p{3.9cm} p{5.7cm} c@{}}
 \hline
 顶点类型 & 连通费曼图 & $S$ \\
 \hline
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.15,0) -- (-0.77,0);
-\draw[qone] (-0.77,0) -- (0.77,0);
-\draw[qone] (0.77,0) -- (2.15,0);
-\draw[qone] (-0.77,0) .. controls (-1.670,.53) and (-1.450,1.17) .. (-0.77,1.08) .. controls (-0.090,1.17) and (0.130,.53) .. (-0.77,0);
-\draw[qone] (0.77,0) .. controls (-0.130,.53) and (0.090,1.17) .. (0.77,1.08) .. controls (1.450,1.17) and (1.670,.53) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.15,0) {$x$};
-\node[right] at (2.15,0) {$y$};
-\end{tikzpicture}} & $4$ \\
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^4+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.15,0) -- (-0.77,0);
-\draw[qone] (-0.77,0) -- (0.77,0);
-\draw[qone] (0.77,0) -- (2.15,0);
-\draw[qone] (-0.77,0) .. controls (-1.670,.53) and (-1.450,1.17) .. (-0.77,1.08) .. controls (-0.090,1.17) and (0.130,.53) .. (-0.77,0);
-\draw[qtwo] (0.77,0) .. controls (-0.130,.53) and (0.090,1.17) .. (0.77,1.08) .. controls (1.450,1.17) and (1.670,.53) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.15,0) {$x$};
-\node[right] at (2.15,0) {$y$};
-\end{tikzpicture}} & $4$ \\
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_1^4$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.15,0) -- (-0.77,0);
-\draw[qone] (-0.77,0) -- (0.77,0);
-\draw[qone] (0.77,0) -- (2.15,0);
-\draw[qtwo] (-0.77,0) .. controls (-1.670,.53) and (-1.450,1.17) .. (-0.77,1.08) .. controls (-0.090,1.17) and (0.130,.53) .. (-0.77,0);
-\draw[qone] (0.77,0) .. controls (-0.130,.53) and (0.090,1.17) .. (0.77,1.08) .. controls (1.450,1.17) and (1.670,.53) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.15,0) {$x$};
-\node[right] at (2.15,0) {$y$};
-\end{tikzpicture}} & $4$ \\
-\parbox[c][2.25cm][c]{4.1cm}{$\phi_1^2\phi_2^2+\phi_1^2\phi_2^2$} & \parbox[c][2.25cm][c]{6.1cm}{\centering
-\begin{tikzpicture}[x=1.07cm,y=1.07cm,line cap=round,baseline=(current bounding box.center)]
-\draw[qone] (-2.15,0) -- (-0.77,0);
-\draw[qone] (-0.77,0) -- (0.77,0);
-\draw[qone] (0.77,0) -- (2.15,0);
-\draw[qtwo] (-0.77,0) .. controls (-1.670,.53) and (-1.450,1.17) .. (-0.77,1.08) .. controls (-0.090,1.17) and (0.130,.53) .. (-0.77,0);
-\draw[qtwo] (0.77,0) .. controls (-0.130,.53) and (0.090,1.17) .. (0.77,1.08) .. controls (1.450,1.17) and (1.670,.53) .. (0.77,0);
-\fill (-0.77,0) circle (1.7pt);
-\fill (0.77,0) circle (1.7pt);
-\node[left] at (-2.15,0) {$x$};
-\node[right] at (2.15,0) {$y$};
-\end{tikzpicture}} & $4$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^4+\phi_1^4$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxDoubleTadpoleDiagram{feynfermion}{feynfermion}} & $4$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^4+\phi_1^2\phi_2^2$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxDoubleTadpoleDiagram{feynfermion}{feynscalar}} & $4$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^2\phi_2^2+\phi_1^4$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxDoubleTadpoleDiagram{feynscalar}{feynfermion}} & $4$ \\
+\parbox[c][1.5cm][c]{3.8cm}{$\phi_1^2\phi_2^2+\phi_1^2\phi_2^2$} & \parbox[c][1.5cm][c]{5.6cm}{\centering
+\zhxDoubleTadpoleDiagram{feynscalar}{feynscalar}} & $4$ \\
 \hline
 \end{tabular}
 \end{center}
 
 
 
-计数时，把顶点中的同种场暂时编号，再数出形成指定内部线与外线的配对数。记
-\[
-A=\phi_1^4,\qquad B=\phi_1^2\phi_2^2,\qquad C=\phi_2^4.
-\]
-下表中“桥线”指连接两个四价顶点的内部线；“自环”指同一顶点上的闭合内部线。$N_{\mathrm{W}}$ 是实现该行指定拓扑和场种类的 Wick 缩并数，$D_{\mathrm{exp}}$ 是相互作用展开中的顶点阶乘及相同顶点的 $2!$ 因子。故
-\[
-\frac{N_{\mathrm{W}}}{D_{\mathrm{exp}}}=\frac{1}{S_\Gamma}.
-\]
+计数时，把顶点中的同种场暂时编号，再数出形成指定内部线与外线的配对数。记 $A=\phi_1^4$、$B=\phi_1^2\phi_2^2$、$C=\phi_2^4$。
+下表中“桥线”指连接两个四价顶点的内部线；“自环”指同一顶点上的闭合内部线。$N_{\mathrm{W}}$ 是实现该行指定拓扑和场种类的 Wick 缩并数，$D_{\mathrm{exp}}$ 是相互作用展开中的顶点阶乘及相同顶点的 $2!$ 因子。故 $\frac{N_{\mathrm{W}}}{D_{\mathrm{exp}}}=\frac{1}{S_\Gamma}$。
 对于两个相同顶点，$D_{\mathrm{exp}}=2!(\prod_j n_j!)^2$；对于两个不同顶点，$D_{\mathrm{exp}}=(\prod_j n_j!)(\prod_j n'_j!)$，其中 $n_j$ 是该顶点中第 $j$ 种场的重数。外部点 $x,y$ 始终视为有标记的外腿。
 
 \begin{center}

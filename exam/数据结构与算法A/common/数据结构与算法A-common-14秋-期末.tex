@@ -16,14 +16,14 @@
 有向图 $G$ 如下图所示：
 
 \begin{center}
-\begin{tikzpicture}[>=stealth,scale=0.9]
+\begin{tikzpicture}[scale=0.9]
   \node[draw,circle,minimum size=8mm] (v1) at (0,1.6) {$V_1$};
   \node[draw,circle,minimum size=8mm] (v3) at (0,0) {$V_3$};
   \node[draw,circle,minimum size=8mm] (v4) at (2.2,-0.45) {$V_4$};
   \node[draw,circle,minimum size=8mm] (v2) at (4.0,1.2) {$V_2$};
-  \draw[->,thick] (v1) -- (v3);
-  \draw[->,thick] (v3) -- (v4);
-  \draw[->,thick] (v2) -- (v4);
+  \draw[->] (v1) -- (v3);
+  \draw[->] (v3) -- (v4);
+  \draw[->] (v2) -- (v4);
 \end{tikzpicture}
 \end{center}
 
@@ -46,23 +46,23 @@
 对下图的无向带权图，从顶点 1 开始执行 Prim 算法。同权候选边按端点对 $(u,v)$（$u<v$）的字典序选择。按选边顺序写出最小生成树，并求总权值。
 
 \begin{center}
-\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,wt/.style={draw=none,fill=none,sloped,above=3pt,inner sep=1pt}]
   \node[draw,circle,minimum size=7mm] (n1) at (1.8,3.0) {1};
   \node[draw,circle,minimum size=7mm] (n2) at (0,2.0) {2};
   \node[draw,circle,minimum size=7mm] (n3) at (1.8,1.45) {3};
   \node[draw,circle,minimum size=7mm] (n4) at (3.6,2.0) {4};
   \node[draw,circle,minimum size=7mm] (n5) at (0,0) {5};
   \node[draw,circle,minimum size=7mm] (n6) at (3.6,0) {6};
-  \draw (n1)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{3}(n2);
-  \draw (n1)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{2}(n3);
-  \draw (n1)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{6}(n4);
-  \draw (n2)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{3}(n3);
-  \draw (n2)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{6}(n5);
-  \draw (n3)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{4}(n5);
-  \draw (n3)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{6}(n4);
-  \draw (n3)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{5}(n6);
-  \draw (n4)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{1}(n6);
-  \draw (n5)--node[draw=none,fill=none,sloped,above=3pt,inner sep=1pt]{1}(n6);
+  \draw (n1)--node[wt]{3}(n2);
+  \draw (n1)--node[wt]{2}(n3);
+  \draw (n1)--node[wt]{6}(n4);
+  \draw (n2)--node[wt]{3}(n3);
+  \draw (n2)--node[wt]{6}(n5);
+  \draw (n3)--node[wt]{4}(n5);
+  \draw (n3)--node[wt]{6}(n4);
+  \draw (n3)--node[wt]{5}(n6);
+  \draw (n4)--node[wt]{1}(n6);
+  \draw (n5)--node[wt]{1}(n6);
 \end{tikzpicture}
 \end{center}
 
@@ -230,8 +230,7 @@
 \end{enumerate}
 
 \begin{center}
-\begin{tikzpicture}[x=1.05cm,y=1.2cm]
-  \tikzset{bt/.style={draw,rectangle,minimum height=8mm,inner sep=2.8pt,font=\FigureFont}}
+\begin{tikzpicture}[x=1.05cm,y=1.2cm,bt/.style={draw,rectangle,minimum height=8mm,inner sep=2.8pt}]
   \node[bt] (r) at (6.0,3.2) {18\quad 33};
   \node[bt] (a) at (1.3,2.0) {12};
   \node[bt] (b) at (6.0,2.0) {23\quad 30};
@@ -262,12 +261,12 @@
 \node (n4) at (1.6,-3.0) {15};
 \node (n5) at (4.0,-2.0) {20};
 \node (n6) at (3.2,-3.0) {19};
-\node (n7) at (4.800000000000001,-3.0) {21};
-\node (n8) at (8.799999999999999,-1.0) {33};
+\node (n7) at (4.8,-3.0) {21};
+\node (n8) at (8.8,-1.0) {33};
 \node (n9) at (7.2,-2.0) {30};
 \node (n10) at (6.4,-3.0) {24};
 \node (n11) at (8.0,-3.0) {31};
-\node (n12) at (10.399999999999999,-2.0) {48};
+\node (n12) at (10.4,-2.0) {48};
 \node (n13) at (9.6,-3.0) {45\quad47};
 \node (n14) at (11.2,-3.0) {50\quad52};
 \draw (n2)--(n3);
@@ -296,12 +295,12 @@
 \node (n4) at (1.6,-3.0) {15};
 \node (n5) at (4.0,-2.0) {20};
 \node (n6) at (3.2,-3.0) {19};
-\node (n7) at (4.800000000000001,-3.0) {21};
-\node (n8) at (8.799999999999999,-1.0) {33};
+\node (n7) at (4.8,-3.0) {21};
+\node (n8) at (8.8,-1.0) {33};
 \node (n9) at (7.2,-2.0) {30};
 \node (n10) at (6.4,-3.0) {24};
 \node (n11) at (8.0,-3.0) {31};
-\node (n12) at (10.399999999999999,-2.0) {50};
+\node (n12) at (10.4,-2.0) {50};
 \node (n13) at (9.6,-3.0) {45\quad47};
 \node (n14) at (11.2,-3.0) {52};
 \draw (n2)--(n3);
@@ -329,17 +328,17 @@
 将下列字符序列 E A S Y Q U E S T I O N 依次插入到初始为空的红黑树中。采用普通的自底向上插入修复：新结点为红，红父红叔时变色，红父黑叔时旋转，最后根置黑；重复关键字只增加原结点的计数。请画出最终树。(用圆圈表示红色结点，方框表示黑色结点，外部空叶结点可省略不画)。
 \begin{solution}
 按题定插入规则得到（圆形为红、方形为黑）
-\begin{center}\begin{tikzpicture}[y=1.25cm,treenode/.style={draw,circle,minimum size=8mm,inner sep=2pt},blacknode/.style={draw,rectangle,minimum size=8mm,inner sep=2pt},rednode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
+\begin{center}\begin{tikzpicture}[y=1.25cm,blacknode/.style={draw,rectangle,minimum size=8mm,inner sep=2pt},rednode/.style={draw,circle,minimum size=8mm,inner sep=2pt}]
 \node[blacknode] (n0) at (0.0,-1.9) {A};
 \node[rednode] (n1) at (0.95,-0.95) {E};
 \node[blacknode] (n2) at (1.9,-1.9) {I};
-\node[rednode] (n3) at (2.8499999999999996,-2.8499999999999996) {N};
+\node[rednode] (n3) at (2.85,-2.85) {N};
 \node[blacknode] (n4) at (3.8,0.0) {O};
 \node[blacknode] (n5) at (4.75,-1.9) {Q};
-\node[rednode] (n6) at (5.699999999999999,-0.95) {S};
-\node[rednode] (n7) at (6.6499999999999995,-2.8499999999999996) {T};
+\node[rednode] (n6) at (5.7,-0.95) {S};
+\node[rednode] (n7) at (6.65,-2.85) {T};
 \node[blacknode] (n8) at (7.6,-1.9) {U};
-\node[rednode] (n9) at (8.549999999999999,-2.8499999999999996) {Y};
+\node[rednode] (n9) at (8.55,-2.85) {Y};
 \draw (n2)--(n3);
 \draw (n1)--(n0);
 \draw (n1)--(n2);

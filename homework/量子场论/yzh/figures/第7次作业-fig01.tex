@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\def\CourseFigureStandalone{1}
+\input{../../../../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[feynpic,lab/.style={font=\feynlabelfont,inner sep=1.5pt}]
+% s channel
+\begin{scope}
+  \coordinate (A) at (-0.44,0);
+  \coordinate (B) at (0.44,0);
+  \draw[feynarrow] (A) -- (B);
+  \node[lab] at (0,0.20) {$\psi$};
+  \draw[feynarrow] (-1.00,0.60) -- (A);
+  \draw[feynscalar] (-1.00,-0.60) -- (A);
+  \draw[feynarrow] (B) -- (1.00,0.60);
+  \draw[feynscalar] (B) -- (1.00,-0.60);
+  \fill (A) circle (\feynvertex);
+  \fill (B) circle (\feynvertex);
+  \node[lab,anchor=east] at (-1.06,0.64) {$\psi(k_1)$};
+  \node[lab,anchor=east] at (-1.06,-0.64) {$\phi(k_2)$};
+  \node[lab,anchor=west] at (1.06,0.64) {$\psi(p_1)$};
+  \node[lab,anchor=west] at (1.06,-0.64) {$\phi(p_2)$};
+  \node[lab] at (0,-1.18) {$s:\ q=k_1+k_2$};
+\end{scope}
+% u channel
+\begin{scope}[shift={(3.80,0)}]
+  \coordinate (U) at (0,0.32);
+  \coordinate (L) at (0,-0.32);
+  \draw[feynarrow] (U) -- (L);
+  \node[lab] at (0.26,0) {$\psi$};
+  \draw[feynarrow] (-0.90,0.74) -- (U);
+  \draw[feynscalar] (-0.90,-0.74) -- (L);
+  \draw[feynscalar] (U) -- (0.90,0.74);
+  \draw[feynarrow] (L) -- (0.90,-0.74);
+  \fill (U) circle (\feynvertex);
+  \fill (L) circle (\feynvertex);
+  \node[lab,anchor=east] at (-0.96,0.78) {$\psi(k_1)$};
+  \node[lab,anchor=east] at (-0.96,-0.78) {$\phi(k_2)$};
+  \node[lab,anchor=west] at (0.96,0.78) {$\phi(p_2)$};
+  \node[lab,anchor=west] at (0.96,-0.78) {$\psi(p_1)$};
+  \node[lab] at (0,-1.18) {$u:\ q=k_1-p_2$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

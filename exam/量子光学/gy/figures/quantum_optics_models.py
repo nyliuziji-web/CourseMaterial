@@ -7,18 +7,17 @@ and quadratures use the normalisation written in the corresponding papers.
 Outputs: the named vector PDF and the underlying tau/W CSV beside this file.
 """
 from pathlib import Path
-import importlib.util
 import json
+import sys
 import numpy as np
 from scipy.linalg import eigh, expm
 from scipy.integrate import quad
 from scipy.stats import poisson
 
 HERE=Path(__file__).resolve().parent
-ROOT=next(p for p in HERE.parents if (p/'preamble.tex').exists())
-spec=importlib.util.spec_from_file_location('course_preamble',ROOT/'preamble.py')
-style=importlib.util.module_from_spec(spec);spec.loader.exec_module(style)
-style.apply_style()
+ROOT=next(p for p in HERE.parents if (p/'preamble.py').is_file())
+sys.path.insert(0,str(ROOT))
+from preamble import apply_style,save_figure,COLORS,outside_legend
 import matplotlib.pyplot as plt
 
 def destroy(n):
@@ -92,15 +91,16 @@ def revival():
     upper=(np.cos(2*np.sqrt(n2+1)[:,None]*tau).T@p2)
     cutoff=float(np.max(abs(upper-inversion)))
     assert cutoff<tail*1.1
-    fig,ax=plt.subplots(figsize=(7.6,4.8))
+    apply_style()
+    fig,ax=plt.subplots(figsize=(8.0,3.2),layout='constrained')
     ax.plot(tau,inversion,label='Exact inversion')
     early=tau[tau<=4.5];envelope=np.exp(-nbar*early**2/(2*(nbar+1)))
-    ax.plot(early,envelope,'--',color=style.COLORS[1],label='Early-time envelope')
-    ax.plot(early,-envelope,'--',color=style.COLORS[1])
-    ax.axhline(0,color='.55',linewidth=.7);ax.set(xlim=(0,40),ylim=(-1.08,1.08),xlabel=r'$\tau = gt$',ylabel=r'$W=P_e-P_g$')
-    ax.legend(loc='lower center',bbox_to_anchor=(.5,1.04),ncol=2);fig.tight_layout()
+    ax.plot(early,envelope,'--',color=COLORS[1],label='Early-time envelope')
+    ax.plot(early,-envelope,'--',color=COLORS[1])
+    ax.axhline(0,color=COLORS[5],linewidth=.8);ax.set(xlim=(0,40),ylim=(-1.08,1.08),xlabel=r'$\tau = gt$',ylabel=r'$W=P_e-P_g$')
+    outside_legend(ax,columns=2,side='top')
     basename='量子光学-gy-模拟题1-期末-fig01'
-    style.save_figure(fig,HERE/(basename+'.pdf'))
+    save_figure(fig,HERE/(basename+'.pdf'))
     np.savetxt(HERE/(basename+'.csv'),np.column_stack([tau,inversion]),delimiter=',',header='tau_gt,inversion_W',comments='')
     return {'nbar':nbar,'nmax':nmax,'omitted_probability':float(poisson.sf(nmax,nbar)),
             'matrix_comparison_error':error,'cutoff_comparison_error':cutoff,

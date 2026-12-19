@@ -19,10 +19,9 @@ def main():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    import sys
     PROJECT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
     sys.path.insert(0, str(PROJECT))
-    from preamble import apply_style, save_figure, style_3d
+    from preamble import COLORS, apply_style, save_figure
     apply_style()
 
     mp.mp.dps = 80
@@ -108,30 +107,33 @@ def main():
     levels=max(0,int(np.ceil(binding/hw-.5)))
 
     xs=np.linspace(.3,8,400)
-    fig,ax=plt.subplots(figsize=(7.1, 5.6))
-    ax.plot(xs,[float(ion(x,1)) for x in xs],color="#245778",label="Bonding (+)")
-    ax.plot(xs,[float(ion(x,-1)) for x in xs],color="#BC6041",label="Antibonding (−)")
-    ax.axhline(-1,color="#888888",linestyle=":",label="Dissociation threshold")
-    ax.plot(float(x0),float(Fmin),"o",color="#245778",markersize=4)
+    fig,ax=plt.subplots(figsize=(7.2, 3.7))
+    ax.plot(xs,[float(ion(x,1)) for x in xs],color=COLORS[0],label="Bonding (+)")
+    ax.plot(xs,[float(ion(x,-1)) for x in xs],color=COLORS[1],label="Antibonding (−)")
+    ax.axhline(-1,color=COLORS[5],linestyle=":",label="Dissociation threshold")
+    ax.plot(float(x0),float(Fmin),"o",color=COLORS[0],markersize=4)
     ax.set(xlabel=r"$R/a$",ylabel=r"$E/\mathcal{R}$",xlim=(.3,8),ylim=(-1.25,1.5))
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.25), ncol=3, frameon=False)
     fig.tight_layout()
-    save_figure(fig, FIG/"第8章-变分原理-fig01.pdf", close=False)
+    save_figure(fig, FIG/"第8次作业-fig01.pdf", close=False)
     None
     plt.close(fig)
 
-    fig,axes=plt.subplots(2,2,figsize=(9.0, 8.8))
+    fig,axes=plt.subplots(2,2,figsize=(10.0, 4.5))
+    axes=axes.ravel()
     plus=np.array([[float(v) for v in molecule(x,1)] for x in xs])
     minus=np.array([[float(v) for v in molecule(x,-1)] for x in xs])
     labels=["Kinetic energy", "Electron–proton potential", "Electron–electron potential", "Total energy, including nuclei"]
-    for i,ax in enumerate(axes.flat):
-        ax.plot(xs,plus[:,i],color="#245778",label="Singlet (+)")
-        ax.plot(xs,minus[:,i],color="#BC6041",linestyle="--",label="Triplet (−)")
+    for i,ax in enumerate(axes):
+        ax.plot(xs,plus[:,i],color=COLORS[0],label="Singlet (+)")
+        ax.plot(xs,minus[:,i],color=COLORS[1],linestyle="--",label="Triplet (−)")
         ax.set(xlabel=r"$R/a$",ylabel=r"$E/\mathcal{R}$",xlim=(.3,8),title=labels[i])
-        ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
-    axes[1,1].axhline(-2,color="#888888",linestyle=":")
-    fig.tight_layout()
-    save_figure(fig, FIG/"第8章-变分原理-fig02.pdf", close=False)
+    axes[3].axhline(-2,color=COLORS[5],linestyle=":")
+    handles,leglabels=axes[0].get_legend_handles_labels()
+    fig.legend(handles,leglabels,loc='lower center',bbox_to_anchor=(.5,.01),
+               ncol=2,frameon=False)
+    fig.tight_layout(rect=(0,.08,1,1))
+    save_figure(fig, FIG/"第8次作业-fig02.pdf", close=False)
     None
     plt.close(fig)
 

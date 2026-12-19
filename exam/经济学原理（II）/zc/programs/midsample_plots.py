@@ -17,7 +17,7 @@ PREFIX='经济学原理（II）-zc-期中样题-'
 def main():
     apply_style()
     g=np.linspace(0,10,501)
-    fig,ax=plt.subplots(figsize=(6.2,5.0),layout='constrained')
+    fig,ax=plt.subplots(figsize=(5.4,4.4),layout='constrained')
     ax.plot(g,10-g*g/10)
     for x,y,lab,offset in [(1,9.9,'A',(6,-12)),(4,8.4,'B',(7,6)),(4,4,'C',(-13,-13)),(9,1.9,'D',(7,6))]:
         ax.scatter(x,y,s=20,c='black');ax.annotate(lab,(x,y),xytext=offset,textcoords='offset points',ha='right' if offset[0]<0 else 'left',va='top' if offset[1]<0 else 'bottom')
@@ -31,7 +31,7 @@ def main():
     assert np.all(np.diff(slopes)>0)
     area=np.sum(np.diff(x)*(y[1:]+y[:-1]))/2
     assert abs(area-.277002002002002)<1e-12
-    fig,ax=plt.subplots(figsize=(6.4,5.4),layout='constrained')
+    fig,ax=plt.subplots(figsize=(5.2,4.3),layout='constrained')
     ax.plot([0,1],[0,1],'--',color=COLORS[1],label='Equality')
     ax.plot(x,y,'o-',markersize=4,label='Grouped Lorenz curve')
     ax.annotate('$x=0.95$',(.95,y[-2]),xytext=(.58,.85),arrowprops={'arrowstyle':'-','lw':.8})

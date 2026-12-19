@@ -50,8 +50,25 @@ def natural_key(s):
     return re.sub(r'(\d+)', lambda m: m.group(1).zfill(10), s)
 
 
+def tex_escape_name(s):
+    return (str(s).replace("\\", r"\textbackslash{}")
+            .replace("&", r"\&")
+            .replace("%", r"\%")
+            .replace("#", r"\#")
+            .replace("_", r"\_"))
+
+
+def paper_title_prefix(course_name, teacher, stem):
+    if course_name and stem.startswith(course_name + "-"):
+        return ""
+    parts = [part for part in (course_name, teacher) if part]
+    if not parts:
+        return ""
+    return tex_escape_name("-".join(parts)) + "-"
+
+
 def get_tex_files(directory):
-    """Return list of (teacher, stem) for all .tex files under directory.
+    """Return list of (teacher, stem), grouped by teacher then natural stem order.
 
     Scans the directory's immediate subdirectories (teacher folders).
     If .tex files exist directly in `directory` (no teacher subfolder),
@@ -59,19 +76,18 @@ def get_tex_files(directory):
     """
     result = []
     # Level-1 .tex files (no teacher subfolder)
-    for f in directory.glob("*.tex"):
+    for f in sorted(directory.glob("*.tex"), key=lambda x: natural_key(x.stem)):
         if f.stem.startswith("_") or f.stem.startswith("."):
             continue
         result.append(("", f.stem))
-    # Level-2 .tex files (inside teacher subfolders)
+    # Level-2 .tex files (inside teacher subfolders), grouped by teacher
     for sub in sorted(directory.iterdir(), key=lambda x: natural_key(x.name)):
         if not sub.is_dir():
             continue
-        for f in sub.glob("*.tex"):
+        for f in sorted(sub.glob("*.tex"), key=lambda x: natural_key(x.stem)):
             if f.stem.startswith("_") or f.stem.startswith("."):
                 continue
             result.append((sub.name, f.stem))
-    result.sort(key=lambda x: natural_key(x[1]))
     return result
 
 
@@ -89,7 +105,7 @@ def get_courses(src_dir):
 def generate_tex(courses, selected, src_type, show_solutions, toc):
     lines = [
         "% Auto-generated",
-        "\\documentclass[11pt,a4paper]{ctexart}",
+        "\\documentclass[10pt,a4paper]{ctexart}",
         "\\input{preamble.tex}",
     ]
     if show_solutions:
@@ -101,13 +117,16 @@ def generate_tex(courses, selected, src_type, show_solutions, toc):
     for ci, (cname, files) in enumerate(courses):
         if not any(c == ci for c, _ in selected):
             continue
-        lines.append("\\coursesection{%s}" % cname)
+        lines.append("\\coursesection{%s}" % tex_escape_name(cname))
         all_selected = any(c == ci and i is None for c, i in selected)
         for ji, (teacher, fn) in enumerate(files):
-            if all_selected or any(c == ci and (i is None or i == ji) for c, i in selected):
-                subdir = "%s/%s/%s/" % (src_type, cname, teacher) if teacher else "%s/%s/" % (src_type, cname)
-                lines.append("\\subimport{%s}{%s}" % (subdir, fn))
-                lines.append("\\clearpage")
+            if not (all_selected or any(c == ci and (i is None or i == ji) for c, i in selected)):
+                continue
+            subdir = "%s/%s/%s/" % (src_type, cname, teacher) if teacher else "%s/%s/" % (src_type, cname)
+            lines.append("\\renewcommand{\\PaperTitlePrefix}{%s}" %
+                         paper_title_prefix(cname, teacher, fn))
+            lines.append("\\subimport{%s}{%s}" % (subdir, fn))
+            lines.append("\\clearpage")
     lines.append("\\end{document}")
     return "\n".join(lines) + "\n"
 

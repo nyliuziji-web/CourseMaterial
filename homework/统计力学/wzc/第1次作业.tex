@@ -1,0 +1,444 @@
+\heading{第1次作业}
+
+\begin{question}\label{prob:ideal-gas-response-coefficients}
+固定物质的量的理想气体满足 $pV=nRT$，$T,p>0$。按 $\alpha=V^{-1}(\partial V/\partial T)_p$、$\beta=p^{-1}(\partial p/\partial T)_V$、$\kappa_T=-V^{-1}(\partial V/\partial p)_T$ 定义，求其体胀系数 $\alpha$、压强系数 $\beta$ 和等温压缩系数 $\kappa_T$。
+\begin{solution}
+由 $V=nRT/p$，按定义求偏导得
+\[
+\alpha=\frac{nR}{pV}=\frac{1}{T},\qquad
+\beta=\frac{nR}{pV}=\frac{1}{T},\qquad
+\kappa_T=\frac{nRT}{p^2V}=\frac{1}{p}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:eos-from-response-coefficients}
+各态的绝对温度、压强、体积分别记为 $T,p,V$，并定义 $\alpha=V^{-1}(\partial V/\partial T)_p$、$\kappa_T=-V^{-1}(\partial V/\partial p)_T$。
+固定组成的单相系统以 $T,p$ 为独立变量，体胀系数为 $\alpha$、等温压缩系数为 $\kappa_T$。已知参考状态 $(T_*,p_*,V_*)$，各量均为正。
+\begin{enumerate}
+\item 证明 $\ln(V/V_*)=\int_{(T_*,p_*)}^{(T,p)}(\alpha\dd T-\kappa_T\dd p)$，并说明积分路径无关的相容条件。
+\item 若 $\alpha=1/T$、$\kappa_T=1/p$，求物态方程。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 \(V=V(T,p)\) 的全微分及响应系数定义，
+$\dd V=V\alpha\dd T-V\kappa_T\dd p$，$\dd\ln(V/V_*)=\alpha\dd T-\kappa_T\dd p$。
+从参考态积分，得到
+\[
+\ln\frac{V}{V_*}=\int_{(T_*,p_*)}^{(T,p)}(\alpha\dd T-\kappa_T\dd p).
+\]
+若系数由独立测量给出，还须满足混合偏导相容条件
+$\left(\frac{\partial\alpha}{\partial p}\right)_T
+=-\left(\frac{\partial\kappa_T}{\partial T}\right)_p$。
+在单连通的单相区域内，此条件保证路径无关；参考态确定积分常数。
+\item 代入 \(\alpha=1/T\)、\(\kappa_T=1/p\)，积分得
+\[
+\ln\frac{V}{V_*}=\ln\frac{T}{T_*}-\ln\frac{p}{p_*},
+\qquad pV=\frac{p_*V_*}{T_*}T.
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:solid-liquid-linear-eos}
+$\alpha=V^{-1}(\partial V/\partial T)_p$、$\kappa_T=-V^{-1}(\partial V/\partial p)_T$。
+在给定温压范围内，将简单固体和液体的体胀系数 $\alpha$ 和等温压缩系数 $\kappa_T$ 看作常量，并要求无量纲变化 $|\alpha(T-T_0)|\ll1$、$|\kappa_Tp|\ll1$。以 $(T_0,0)$ 为同一相支可外推到的参考态。证明简单固体和液体的物态方程可以近似表示为
+\begin{equation*}
+  V(T,p)\simeq V_0(T_0,0)\bigl[1+\alpha(T-T_0)-\kappa_T p\bigr].
+\end{equation*}
+\begin{solution}
+由 $\dd\ln V=\alpha\dd T-\kappa_T\dd p$，从参考态积分得到
+\[
+V(T,p)=V_0(T_0,0)\exp\!\left[\alpha(T-T_0)-\kappa_Tp\right].
+\]
+按题设小变形条件保留一阶项，得 $V(T,p)\simeq V_0(T_0,0)\bigl[1+\alpha(T-T_0)-\kappa_Tp\bigr]$。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:copper-thermal-expansion-compression}
+铜块初温为 $273.15\,\mathrm{K}$、初始压强为 $101325\,\mathrm{Pa}$，体胀系数为 $\alpha=4.85\times10^{-5}\,\mathrm{K^{-1}}$，等温压缩系数为 $\kappa_T=7.6980\times10^{-12}\,\mathrm{Pa^{-1}}$。在讨论范围内将两者视为常量，现加热至 $283.15\,\mathrm{K}$。
+\begin{enumerate}
+\item 压强增加多少才能使体积不变？
+\item 若压强增加 $1.01325\times10^7\,\mathrm{Pa}$，求体积的相对变化。
+\end{enumerate}
+\begin{solution}
+常系数条件下有 $\ln(V_f/V_i)=\alpha\Delta T-\kappa_T\Delta p$，其中 $\Delta T=10\,\mathrm{K}$。
+\begin{enumerate}
+\item 体积不变要求两项抵消，故
+\[
+\boxed{\Delta p=\frac{\alpha\Delta T}{\kappa_T}=6.30\times10^7\,\mathrm{Pa}.}
+\]
+\item 指数为 $\alpha\Delta T-\kappa_T\Delta p=4.0700\times10^{-4}$，于是
+\[
+\boxed{\frac{V_f-V_i}{V_i}=\exp(4.0700\times10^{-4})-1
+\simeq4.071\times10^{-4}.}
+\]
+取一阶小变形近似时为 $4.070\times10^{-4}$，均表示体积增加。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:metal-wire-thermal-tension}
+金属丝长度为 $L$、截面积为 $A$、张力为 $\mathcal{T}$，温度为 $T>0$。定义定张力线胀系数和等温弹性模量
+\[
+\alpha=\frac{1}{L}\left(\frac{\partial L}{\partial T}\right)_{\mathcal{T}},
+\qquad
+E=\frac{L}{A}\left(\frac{\partial\mathcal{T}}{\partial L}\right)_T.
+\]
+在小温差、线性小应变范围内，将 $\alpha,E,A$ 视为正常数。若金属丝两端固定，证明由 $T_1$ 降至 $T_2$ 时张力增加
+\[
+\Delta\mathcal{T}=-EA\alpha(T_2-T_1).
+\]
+\begin{solution}
+把 $L$ 看作 $L(T,\mathcal{T})$。由定义
+\[
+\left(\frac{\partial L}{\partial T}\right)_{\mathcal{T}}=\alpha L,
+\qquad
+\left(\frac{\partial L}{\partial\mathcal{T}}\right)_T
+=\frac{L}{EA},
+\]
+故 $\dd{L}=\alpha L\,\dd{T}+\frac{L}{EA}\,\dd\mathcal{T}$。
+两端固定时 $\dd{L}=0$，于是 $\dd\mathcal{T}=-EA\alpha\,\dd{T}$。在 $E,\alpha$ 近似为常量时，从 $T_1$ 积分到 $T_2$：$\Delta\mathcal{T}=-EA\alpha(T_2-T_1)$。
+\end{solution}
+\end{question}
+
+\Needspace{19\baselineskip}
+\begin{question}\label{prob:ideal-elastic-wire}
+一理想弹性丝的物态方程为 $\mathcal{T}=bT\left(\frac{L}{L_0}-\frac{L_0^2}{L^2}\right)$，
+其中 $L$ 是长度，$L_0$ 是张力 $\mathcal{T}$ 为零时的 $L$ 值，它只是温度 $T$ 的函数，$b>0$ 是单位为 $\mathrm{N/K}$ 的常数，$T,L,L_0,A>0$，$A$ 为截面积。定义切线弹性模量 $E=(L/A)(\partial\mathcal{T}/\partial L)_T$。证明：
+\begin{enumerate}
+\item 等温弹性模量为 $E=\frac{bT}{A}\left(\frac{L}{L_0}+\frac{2L_0^2}{L^2}\right)$，
+在张力为零时，$E_0=3bT/A$，其中 $A$ 是弹性丝的截面积；
+\item 定张力线胀系数 $\alpha=L^{-1}(\partial L/\partial T)_{\mathcal{T}}$ 为
+$\alpha=\alpha_0-\frac{1}{T}\frac{L^3/L_0^3-1}{L^3/L_0^3+2}$，
+其中 $\alpha_0=\frac{1}{L_0}\frac{\dd{L_0}}{\dd{T}}$。
+\end{enumerate}
+
+\begin{solution}
+令 $r=L/L_0(T)$，则 $\mathcal{T}=bT(r-r^{-2})$。
+\begin{enumerate}
+\item 等温时 $L_0$ 不变，故
+\[
+E=\frac{L}{A}\,bT\left(\frac{1}{L_0}+\frac{2L_0^2}{L^3}\right)
+=\boxed{\frac{bT}{A}\left(r+2r^{-2}\right)}.
+\]
+零张力对应 $r=1$，所以 $E_0=3bT/A$。
+\item 定张力条件给
+\[
+0=(r-r^{-2})\dd T+T(1+2r^{-3})\dd r,
+\qquad
+\frac{1}{r}\left(\frac{\partial r}{\partial T}\right)_{\mathcal{T}}
+=-\frac{1}{T}\frac{r^3-1}{r^3+2}.
+\]
+由 $\ln L=\ln r+\ln L_0$，
+\[
+\boxed{\alpha=\alpha_0-\frac{1}{T}\frac{r^3-1}{r^3+2},
+\qquad r=\frac{L}{L_0}.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:evacuated-tank-filling}
+$n$ 表示最终进入小匣的物质的量，$C_p=C_V+R$ 为定压摩尔热容。
+初始抽成真空的刚性隔热小匣，通过活门连接压强 $p_0$、温度 $T_0$ 恒定的大气库。气体进入后到达末压为 $p_0$、宏观动能可忽略的平衡末态，随后关阀；忽略匣壁热容和重力势能变化。以最终进入匣内的这份气体为研究对象，设它原先在大气中的体积和内能为 $V_0,U_0$，末态体积和内能为 $V,U$。
+\begin{enumerate}
+\item 证明 $U-U_0=p_0V_0$。
+\item 气体为定容摩尔热容 $C_V>0$ 恒定的理想气体，$\gamma=(C_V+R)/C_V$。求末温 $T$ 及 $V$ 与 $V_0$ 的关系。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以刚性小匣为控制体，边界无热交换和移动边界功；流入气体携带内能与入口流动功。库态不变、末态宏观动能可忽略，故总能量平衡为
+\[
+U=U_0+p_0V_0,
+\qquad \boxed{U-U_0=p_0V_0.}
+\]
+入口的 $p_0V_0$ 正是大气将这份气体推入小匣所作的功。
+\item 代入理想气体关系 $nC_V(T-T_0)=p_0V_0=nRT_0$，
+得 $T=(1+R/C_V)T_0=\gamma T_0$。末压仍为 $p_0$，于是
+\[
+\boxed{T=\gamma T_0,\qquad
+\frac{V}{V_0}=\frac{T}{T_0}=\gamma.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:polytropic-heat-capacity}
+$n_{\mathrm{mol}}$ 为固定物质的量。$C$ 是过程中的常数，量纲为压强乘体积的 $n$ 次方；$C_n=\delta Q/\dd T$，吸热 $\delta Q$ 取正。
+满足 $pV^n=C$ 的过程称为多方过程，其中常数 $n$ 称为多方指数。对具有恒定总热容 $C_p,C_V$ 的固定量理想气体，考虑仅有体积功的准静态多方过程，且 $n\ne1$，记 $\gamma=C_p/C_V$。证明过程热容 $C_n$ 为 $\frac{n-\gamma}{n-1}C_V$。
+\begin{solution}
+多方过程满足 $V\,\dd{p}+n p\,\dd{V}=0$。
+另一方面，由 $pV=n_{\mathrm{mol}}RT$，
+$p\,\dd{V}+V\,\dd{p}=n_{\mathrm{mol}}R\,\dd{T}$。
+联立两式消去 $\dd{p}$，得
+$p\,\dd{V}=\frac{n_{\mathrm{mol}}R}{1-n}\,\dd{T}$。
+由第一定律 $\delta Q=C_V\dd{T}+p\dd{V}=C_n\dd{T}$，并用 $n_{\mathrm{mol}}R=C_p-C_V$，
+$C_n=C_V+\frac{C_p-C_V}{1-n}=\frac{n-\gamma}{n-1}C_V$。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:constant-heat-capacity-implies-polytropic}
+$n_{\mathrm{mol}}$ 为固定物质的量；$C_p,C_V$ 是该份气体的总热容。
+证明：理想气体在某一过程中的热容 $C_n$ 如果是常量，在仅有体积功的准静态过程中，若 $C_n\ne C_V$，则该过程为多方过程，多方指数为 $n=\frac{C_n-C_p}{C_n-C_V}$。
+假设气体量固定且定压、定容热容均为常量，并说明 $C_n=C_V$ 的特殊情形。
+\begin{solution}
+由 $\delta Q=C_n\dd{T}=C_V\dd{T}+p\dd{V}$，得
+$(C_n-C_V)\dd{T}=p\dd{V}$。
+再由理想气体微分式
+$\frac{\dd{T}}{T}=\frac{\dd{p}}{p}+\frac{\dd{V}}{V}$，$pV=n_{\mathrm{mol}}RT$，
+消去 $\dd{T}$，得到
+$(C_n-C_V)\frac{\dd{p}}{p}+(C_n-C_p)\frac{\dd{V}}{V}=0$。
+各热容均为常量时，从参考状态 $(p_*,V_*)$ 积分：
+$\ln(p/p_*)+n\ln(V/V_*)=0$，$n=\frac{C_n-C_p}{C_n-C_V}$，即 $pV^n=\mathrm{const}$。
+若 $C_n=C_V$，原微分式给 $p\dd V=0$，故在 $p>0$ 时为等容过程，对应 $n\to\infty$ 的极限。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:sound-speed-internal-energy-enthalpy}
+$\gamma=c_p/c_v>1$，其中 $c_p,c_v$ 为单位质量的定压、定容热容。
+声波在气体中的传播速度为 $a=\sqrt{\left(\frac{\partial p}{\partial\rho}\right)_s}$。
+其中 $\rho$ 为质量密度、$s$ 为单位质量熵。假设气体是理想气体，其定压和定容热容是常量。证明气体单位质量的内能 $u$ 和焓 $h$ 可由声速及 $\gamma$ 给出：
+\[
+u=\frac{a^2}{\gamma(\gamma-1)}+\text{常量},
+\qquad
+h=\frac{a^2}{\gamma-1}+\text{常量}.
+\]
+
+\begin{solution}
+记比气体常数 \(R_s=c_p-c_v\)。由单位质量的第一定律，等熵变化满足
+$0=c_v\dd T+p\,\dd(1/\rho)$。代入 $p=\rho R_sT$，得
+$c_v\,\dd T/T=R_s\,\dd\rho/\rho$，即
+$\dd\ln T=(\gamma-1)\dd\ln\rho$。
+因此 $\dd\ln p=\gamma\,\dd\ln\rho$，故
+$a^2=\left(\frac{\partial p}{\partial\rho}\right)_s
+=\gamma\frac{p}{\rho}=\gamma R_sT$。
+又 \(c_v=R_s/(\gamma-1)\)、\(c_p=\gamma R_s/(\gamma-1)\)，于是
+\[
+u=c_vT+u_*=\frac{a^2}{\gamma(\gamma-1)}+u_*,\qquad
+h=u+\frac{p}{\rho}=c_pT+u_*=\frac{a^2}{\gamma-1}+u_*.
+\]
+内能和焓的加性常数相同，由同一个能量零点 \(u_*\) 决定。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:atmospheric-lapse-rate}
+在理想化的干绝热对流模型中，把充分混合的空气层视为等熵、静力平衡的理想气体大气，忽略凝结。取干空气的定压比热容
+$c_p=1.00\times10^3\,\mathrm{J\,kg^{-1}\,K^{-1}}$、重力加速度
+$g=9.81\,\mathrm{m\,s^{-2}}$，以竖直向上为 $z$ 正方向。
+求该模型的温度递减率 $\dd T/\dd z$，并给出数值结果。
+\begin{solution}
+记 $\rho,p,s,h$ 为质量密度、压强、比熵和比焓。由等熵条件
+\[
+0=T\dd s=\dd h-\frac{\dd p}{\rho}
+=c_p\dd T-\frac{\dd p}{\rho},
+\]
+结合静力平衡 $\dd p/\dd z=-\rho g$，即得
+\[
+\boxed{\frac{\dd T}{\dd z}=-\frac{g}{c_p}
+=-9.81\times10^{-3}\ \mathrm{K\,m^{-1}}
+=-9.81\ \mathrm{K\,km^{-1}}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:variable-gamma-adiabat}
+$C_p,C_V$ 为该份气体的总热容，$n_{\mathrm{mol}}$ 为物质的量；$V_*>0$ 为固定参考体积。
+固定量理想气体的热容比 $\gamma(T)=C_p(T)/C_V(T)>1$ 是温度的连续函数。取参考温度 $T_*>0$，对 $T>0$ 定义无量纲函数 $F(T)$ 如下。用 $F(T)$ 表示可逆绝热过程中温度 $T$ 与体积 $V$ 的关系。
+\begin{equation*}
+  \ln F(T)=\int_{T_*}^T\frac{\dd t}{[\gamma(t)-1]t}.
+\end{equation*}
+\begin{solution}
+可逆绝热过程满足 $\delta Q=0$，故 $C_V\dd{T}+p\dd{V}=0$。
+利用 $pV=n_{\mathrm{mol}}RT$ 以及 $C_V=n_{\mathrm{mol}}R/(\gamma-1)$，可写成
+$\frac{\dd{T}}{(\gamma-1)T}+\frac{\dd{V}}{V}=0$。
+按题给定义，上式即 $\dd\ln[F(T)V/V_*]=0$，所以 $\boxed{F(T)V=\mathrm{const}}$。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:carnot-variable-gamma}
+$n$ 为物质的量，$C_V$ 为总定容热容；$V_j$ 为状态 $j=1,2,3,4$ 的体积。
+固定量理想气体的热容比 $\gamma(T)>1$ 随温度连续变化。让它在温度 $T_1>T_2>0$ 的两热源间完成由两条等温线和两条可逆绝热线组成的卡诺循环。证明其效率仍为 $\eta=1-\frac{T_2}{T_1}$。
+\begin{solution}
+令四个状态依次为高温等温膨胀的初末态 $1,2$、绝热膨胀末态 $3$、低温等温压缩末态 $4$。可逆绝热条件为 $C_V(T)\dd T+p\dd V=0$；
+代入 $pV=nRT$、$C_V=nR/(\gamma-1)$，得到
+$\dd\ln V=-\dd T/[(\gamma(T)-1)T]$。
+两条绝热线跨越相同温区，故
+\[
+\ln\frac{V_3}{V_2}=\int_{T_2}^{T_1}\frac{\dd T}{[\gamma(T)-1]T}
+=\ln\frac{V_4}{V_1},
+\]
+即 $V_2/V_1=V_3/V_4$。两条等温线的热量为
+\[
+Q_1=nRT_1\ln\frac{V_2}{V_1},\qquad |Q_2|=nRT_2\ln\frac{V_3}{V_4}.
+\]
+故 $\eta=1-\frac{|Q_2|}{Q_1}=1-\frac{T_2}{T_1}$。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:adiabats-do-not-intersect}
+固定组成的简单可压缩系统处于温度 $T>0$、定容热容 $C_V>0$ 的单相区域。根据热力学第二定律，证明 $(T,V)$ 状态空间中两条不同的可逆绝热线不能相交。
+\begin{solution}
+克劳修斯定理保证存在单值状态函数 $S$，并有 $\dd S=\delta Q_{\mathrm{rev}}/T$。可逆绝热过程中 $\delta Q_{\mathrm{rev}}=0$，故绝热线是 $S(T,V)=S_*$ 的等熵线。
+若两条线相交于某状态，则交点的熵只有一个值，二者必须对应相同的 $S_*$。而 $\left(\frac{\partial S}{\partial T}\right)_V=\frac{C_V}{T}>0$，
+说明在固定 $V$ 下熵随温度严格增加，同一 $S_*$ 只允许一个温度；隐函数定理还保证交点附近等熵线是唯一的光滑曲线 $T=T(V)$。因此两条独立的可逆绝热线既不能具有不同熵值而相交，也不能在同一熵值处形成分叉。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:multi-reservoir-engine-bound}
+热机在循环中与多个恒温热源交换热量，各热源绝对温度均为正；总吸热量和净输出功均为正。在热机从其中吸收热量的热源中，热源的最高温度为 $T_1$；在热机向其中放出热量的热源中，热源的最低温度为 $T_2$。根据克劳修斯不等式证明，热机的效率不超过 $1-\frac{T_2}{T_1}$。
+\begin{solution}
+以 $Q_i>0$ 为从温度 $T_i$ 热源吸收的热量，$q_j>0$ 为向温度 $T_j$ 热源排放的热量，记 $Q_{\mathrm{in}}=\sum_iQ_i$、$Q_{\mathrm{out}}=\sum_jq_j$，克劳修斯不等式为
+$\sum_i\frac{Q_i}{T_i}-\sum_j\frac{q_j}{T_j}\le0$。
+由 $T_i\le T_1$、$T_j\ge T_2$，
+$\frac{Q_{\mathrm{in}}}{T_1}-\frac{Q_{\mathrm{out}}}{T_2}
+\le\sum_i\frac{Q_i}{T_i}-\sum_j\frac{q_j}{T_j}\le0$。
+因此 $Q_{\mathrm{out}}/Q_{\mathrm{in}}\ge T_2/T_1$，得到
+\[
+\boxed{\eta=1-\frac{Q_{\mathrm{out}}}{Q_{\mathrm{in}}}\le1-\frac{T_2}{T_1}}.
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:isobaric-isochoric-entropy-change}
+两份同种理想气体各含 $n$ 摩尔，分别等压和等容地从 $T_1>0$ 升温至 $T_2>T_1$。设总热容比 $\gamma=C_p/C_V$ 为常数，证明前者的熵增为后者的 $\gamma$ 倍。
+\begin{solution}
+对固定量理想气体，$C_p-C_V=nR$，所以 $\gamma=C_p/C_V$ 为常数也使两个总热容分别为常数。由 $T\dd S=\dd U+p\dd V$ 及状态方程，熵微分可写为
+\[
+\dd{S}=\frac{C_p}{T}\dd{T}-\frac{nR}{p}\dd{p}
+=\frac{C_V}{T}\dd{T}+\frac{nR}{V}\dd{V}.
+\]
+等压过程有 $\dd{p}=0$，等容过程有 $\dd{V}=0$，因此
+$\Delta S_p=C_p\ln\frac{T_2}{T_1}$，$\Delta S_V=C_V\ln\frac{T_2}{T_1}$，
+所以 $\frac{\Delta S_p}{\Delta S_V}=\frac{C_p}{C_V}=\gamma$。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:water-hot-reservoir-entropy}
+温度为 $273.15\,\mathrm{K}$ 的 \(1\,\mathrm{kg}\) 水与温度为 $373.15\,\mathrm{K}$ 的恒温热源接触后，水温达到 $373.15\,\mathrm{K}$。试分别求水和热源的熵变以及整个系统的总熵变。欲使整个系统的熵保持不变，应如何使水温从 $273.15\,\mathrm{K}$ 升至 $373.15\,\mathrm{K}$？全程保持同一恒定外压及液态，只含体积功，并忽略热容的温度变化，已知水的定压比热容为 $4180\ \mathrm{J\,kg^{-1}\,K^{-1}}$。
+\begin{solution}
+取 $T_1=273.15\,\mathrm{K}$、$T_2=373.15\,\mathrm{K}$，水的总热容 $C=4180\,\mathrm{J\,K^{-1}}$，则
+\begin{align*}
+\Delta S_{\mathrm{water}}&=C\ln\frac{T_2}{T_1}\simeq1.304\times10^3\,\mathrm{J\,K^{-1}},\\
+\Delta S_{\mathrm{reservoir}}&=-\frac{C(T_2-T_1)}{T_2}\simeq-1.120\times10^3\,\mathrm{J\,K^{-1}},\\
+\Delta S_{\mathrm{total}}&\simeq1.84\times10^2\,\mathrm{J\,K^{-1}}.
+\end{align*}
+要使总熵不变，应使升温过程可逆，例如让水依次与温度只比水高无穷小量的一系列热源接触。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:resistor-entropy-production}
+\(10\,\mathrm{A}\) 的电流通过一个 \(25\,\Omega\) 的电阻器，历时 \(1\,\mathrm{s}\)。将电阻和比热容视为常量，忽略体积功及 $c_p-c_V$。
+\begin{enumerate}
+  \item 若电阻器保持为室温 $300.15\,\mathrm{K}$，求电阻器的熵增；
+  \item 若将电阻器绝热包裹，其初温为 $300.15\,\mathrm{K}$、质量为 $0.010\,\mathrm{kg}$、比热容为 $c_p=840\,\mathrm{J\,kg^{-1}\,K^{-1}}$，求其熵增。
+\end{enumerate}
+\begin{solution}
+输入电功为 $W_{\mathrm{e}}=I^2Rt=2.50\times10^3\,\mathrm{J}$。
+\begin{enumerate}
+\item 电阻器初末状态相同，故 $\boxed{\Delta S_R=0}$。焦耳耗散产生的熵随排热流出，状态熵不变并不意味着无熵产生。
+\item 绝热时电功全部转为内能。总热容 $C=mc_p=8.4\,\mathrm{J\,K^{-1}}$，故
+$T_f=T_i+\frac{W_{\mathrm{e}}}{C}\simeq597.8\,\mathrm{K}$。
+沿连接同一初末态的可逆路径计算熵差，
+\[
+\boxed{\Delta S_R=C\ln\frac{T_f}{T_i}
+\simeq5.79\,\mathrm{J\,K^{-1}}.}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:uniform-rod-entropy}
+沿杆取坐标 $0\le x\le L$，单位长度热容为 $C/L$。
+均匀杆长为 $L$，总热容为常量 $C>0$，初态温度为线性分布 $T_i(x)=T_1+(T_2-T_1)x/L$，其中 $T_1,T_2>0$。将杆整体绝热隔离，忽略体积变化，求达到均匀温度后的熵增。
+\begin{solution}
+能量守恒和熵差分别为
+\[
+T_f=\frac{1}{L}\int_0^LT_i(x)\dd x,\qquad
+\Delta S=\frac{C}{L}\int_0^L\ln\frac{T_f}{T_i(x)}\dd x.
+\]
+代入线性初温分布得 $T_f=(T_1+T_2)/2$。令 $T=T_i(x)$，有
+\[
+\Delta S=\frac{C}{T_2-T_1}\int_{T_1}^{T_2}\ln\frac{T_f}{T}\dd T
+=\boxed{C\left[1-
+\frac{T_2\ln(T_2/T_f)-T_1\ln(T_1/T_f)}{T_2-T_1}\right]}\ge0.
+\]
+由对数的凹性，$\Delta S=C[\ln T_f-L^{-1}\int_0^L\ln T_i(x)\dd x]\ge0$；$T_1=T_2$ 时连续极限为零。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:supercooled-liquid-entropy-difference}
+一物质固态的摩尔热容为 $C_S$，液态的摩尔热容为 $C_L$。假设 $C_S$ 和 $C_L$ 都可看作常量。在某一压强下，该物质的熔点为 $T_0$，摩尔熔化潜热为 $Q_0$。求在温度为 $T_1$（$0<T_1<T_0$）时，过冷液体与同温度下固体的摩尔熵差。假设过冷液体的摩尔热容亦为 $C_L$。
+\begin{solution}
+以 $S_L,S_S$ 表示摩尔熵。熔点处
+$S_L(T_0)-S_S(T_0)=Q_0/T_0$；两相沿各自的等压支冷却后，
+\[
+S_L(T_1)-S_S(T_1)
+=\frac{Q_0}{T_0}+\int_{T_0}^{T_1}\frac{C_L-C_S}{T}\dd T
+=\boxed{\frac{Q_0}{T_0}+(C_L-C_S)\ln\frac{T_1}{T_0}.}
+\]
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:finite-hot-body-max-work}
+物体的初温 $T_1$ 高于无限大热源的温度 $T_2>0$。物体、热机和该热源组成的整体与其他环境绝热；物体仅向热机放热而不另行输出机械功，热机完成循环。有一热机在此物体与热源之间工作，直到将物体的温度降低到 $T_2$ 为止。若热机从物体吸取的热量为 $Q$，根据熵增加原理证明，此热机所能输出的最大功为
+\begin{equation*}
+  W_{\max}=Q-T_2(S_1-S_2),
+\end{equation*}
+其中 $S_1-S_2$ 是物体的熵减少量。
+\begin{solution}
+若向温度为 $T_2$ 的热源排热 $Q_2$，熵增加原理给出
+$-(S_1-S_2)+\frac{Q_2}{T_2}\ge0$。
+故 $Q_2\ge T_2(S_1-S_2)$，而 $W=Q-Q_2$，于是
+$W_{\max}=Q-T_2(S_1-S_2)$，
+以物体瞬时温度为高温端、$T_2$ 为低温端进行连续可逆卡诺循环，可使熵产生趋零并达到此上界。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:two-bodies-minimum-refrigerator-work}
+两个相同物体各自的定压热容为常量 $C_p>0$，初始温度同为 $T_1$。物体和制冷机组成的整体与其余环境绝热，可与外界交换机械功；所求 $W$ 指制冷机的外加轴功，物体的恒压体积功计入焓变。令一制冷机在此两物体间工作，使其中一个物体的温度降低到 $0<T_2<T_1$ 为止。假设物体维持在定压下，并且不发生相变。根据熵增加原理证明，此过程所需的最小功为
+\[
+W_{\min}=C_p\left(\frac{T_1^2}{T_2}+T_2-2T_1\right).
+\]
+
+\begin{solution}
+设热端物体的终温为 \(T_3\)。制冷机循环工作后自身的熵变为零，整体绝热，故
+\[
+\Delta S_{\mathrm{tot}}=C_p\ln\frac{T_2}{T_1}
++C_p\ln\frac{T_3}{T_1}\ge0,
+\qquad T_3\ge\frac{T_1^2}{T_2}.
+\]
+恒压下冷端放热 \(Q_c=C_p(T_1-T_2)\)，热端吸热 \(Q_h=C_p(T_3-T_1)\)。制冷机的能量守恒给出
+$W=Q_h-Q_c=C_p(T_3+T_2-2T_1)$。
+此式随 \(T_3\) 单调增加，最小值在可逆极限 \(T_2T_3=T_1^2\) 取得，因此
+$W_{\min}=C_p\left(\frac{T_1^2}{T_2}+T_2-2T_1\right)$。
+\end{solution}
+\end{question}
+
+\begin{question}\label{prob:ts-carnot-cycle}
+以温度 $T$ 为纵轴、熵 $S$ 为横轴，画出可逆卡诺循环的 $T$--$S$ 图，并据此求循环效率。
+\begin{solution}
+令高低温度为 $T_1>T_2>0$，两条绝热线的熵为 $S_1<S_2$。等温线为水平线，可逆绝热线为竖直线，按 $1\to2\to3\to4\to1$ 为热机方向：
+\begin{center}
+\begin{tikzpicture}
+\draw[->] (0,0)--(4.8,0) node[right] {$S$};
+\draw[->] (0,0)--(0,3.5) node[above] {$T$};
+\draw[dashed] (0,1)--(1,1) (0,2.8)--(1,2.8) (1,0)--(1,1) (3.8,0)--(3.8,1);
+\draw[->] (1,2.8)--(2.5,2.8); \draw (2.5,2.8)--(3.8,2.8);
+\draw[->] (3.8,2.8)--(3.8,1.8); \draw (3.8,1.8)--(3.8,1);
+\draw[->] (3.8,1)--(2.3,1); \draw (2.3,1)--(1,1);
+\draw[->] (1,1)--(1,2); \draw (1,2)--(1,2.8);
+\node[left] at (0,2.8) {$T_1$};\node[left] at (0,1) {$T_2$};
+\node[below] at (1,0) {$S_1$};\node[below] at (3.8,0) {$S_2$};
+\node[above left] at (1,2.8) {$1$};\node[above right] at (3.8,2.8) {$2$};
+\node[below right] at (3.8,1) {$3$};\node[below left] at (1,1) {$4$};
+\end{tikzpicture}
+\end{center}
+由可逆热量 $\delta Q=T\dd S$，吸热为 $Q_1=T_1(S_2-S_1)$，放热大小为
+$Q_2=T_2(S_2-S_1)$。矩形面积为净功，故
+\[
+\boxed{\eta=\frac{(T_1-T_2)(S_2-S_1)}{T_1(S_2-S_1)}
+=1-\frac{T_2}{T_1}}.
+\]
+\end{solution}
+\end{question}

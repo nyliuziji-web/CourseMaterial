@@ -1,0 +1,331 @@
+\heading{第10次作业}
+
+\begin{question}\label{prob:pressure-entropy-fluctuation-probability}
+横线表示平衡概率平均。
+固定粒子数的简单可压缩系统处于 $T>0$ 的稳定平衡附近，$C_p>0$、$(\partial V/\partial p)_S<0$。以下涨落量表示系统瞬时热力学状态相对平衡态的偏差，各系数在平衡态取值。已知其高斯涨落概率 $W\propto\exp[-(\Delta T\Delta S-\Delta p\Delta V)/(2\kB T)]$。以 $\Delta p,\Delta S$ 为变量，证明
+\begin{equation*}
+  W\propto
+  \exp\!\left[
+    \frac{1}{2\kB T}\left(\frac{\partial V}{\partial p}\right)_S(\Delta p)^2
+    -\frac{1}{2\kB C_p}(\Delta S)^2
+  \right],
+\end{equation*}
+从而证明
+$\overline{\Delta S\,\Delta p}=0$，
+以及
+$\overline{(\Delta S)^2}=\kB C_p$，
+$\overline{(\Delta p)^2}=-\kB T\left(\frac{\partial p}{\partial V}\right)_S$。
+\begin{solution}
+由 $\dd H=T\dd S+V\dd p$，有
+$(\partial T/\partial p)_S=(\partial V/\partial S)_p$。一阶展开为
+\[
+\Delta T=\frac{T}{C_p}\Delta S+
+\left(\frac{\partial T}{\partial p}\right)_S\Delta p,
+\qquad
+\Delta V=\left(\frac{\partial V}{\partial S}\right)_p\Delta S+
+\left(\frac{\partial V}{\partial p}\right)_S\Delta p.
+\]
+代入题给二次型，混合项抵消：
+$\Delta T\Delta S-\Delta p\Delta V
+=\frac{T}{C_p}(\Delta S)^2-
+\left(\frac{\partial V}{\partial p}\right)_S(\Delta p)^2$。\\
+因此
+$W\propto\exp\!\left[
+\frac{1}{2\kB T}\left(\frac{\partial V}{\partial p}\right)_S(\Delta p)^2
+-\frac{(\Delta S)^2}{2\kB C_p}\right]$。
+分布分解为两个独立的零均值高斯，与 $\exp[-x^2/(2\sigma^2)]$ 比较即得
+\[
+\overline{\Delta S\Delta p}=0,\qquad
+\overline{(\Delta S)^2}=\kB C_p,\qquad
+\overline{(\Delta p)^2}=-\kB T\left(\frac{\partial p}{\partial V}\right)_S.
+\]
+\end{solution}
+\end{question}
+
+
+
+\begin{question}\label{prob:temperature-volume-cross-fluctuations}
+$C_V>0$；$\Delta$ 为相对平衡态的一阶偏差，横线为概率平均。
+对温度为正的稳定单相系统，所有偏导及热容在同一平衡态取值。已知 $\overline{(\Delta T)^2}=\kB T^2/C_V$、$\overline{(\Delta V)^2}=-\kB T(\partial V/\partial p)_T$、$\overline{\Delta T\Delta V}=0$，证明：
+\begin{align*}
+  \overline{\Delta T\Delta S}&=\kB T,
+  \\
+  \overline{\Delta p\Delta V}&=-\kB T,
+  \\
+  \overline{\Delta S\Delta V}&=\kB T\left(\frac{\partial V}{\partial T}\right)_p,
+  \\
+  \overline{\Delta p\Delta T}&=\frac{\kB T^2}{C_V}\left(\frac{\partial p}{\partial T}\right)_V.
+\end{align*}
+\begin{solution}
+记
+$A=\left(\frac{\partial p}{\partial T}\right)_V$，
+$B=\left(\frac{\partial p}{\partial V}\right)_T$。
+由 Maxwell 关系 $(\partial S/\partial V)_T=A$，一阶展开为
+$\Delta S=\frac{C_V}{T}\Delta T+A\Delta V$，
+$\Delta p=A\Delta T+B\Delta V$。
+于是逐项取平均：
+\begin{align*}
+\overline{\Delta T\Delta S}
+&=\frac{C_V}{T}\overline{(\Delta T)^2}
++A\overline{\Delta T\Delta V}=\kB T,\\
+\overline{\Delta p\Delta V}
+&=A\overline{\Delta T\Delta V}+B\overline{(\Delta V)^2}=-\kB T,\\
+\overline{\Delta S\Delta V}
+&=\frac{C_V}{T}\overline{\Delta T\Delta V}
++A\overline{(\Delta V)^2}=-\kB T\frac{A}{B},\\
+\overline{\Delta p\Delta T}
+&=A\overline{(\Delta T)^2}+B\overline{\Delta T\Delta V}
+=\frac{\kB T^2}{C_V}A.
+\end{align*}
+由定压条件 $\dd{p}=A\dd{T}+B\dd{V}=0$，有
+\[
+-\frac{A}{B}=\left(\frac{\partial V}{\partial T}\right)_p.
+\]
+
+\end{solution}
+\end{question}
+
+
+
+\begin{question}\label{prob:open-system-fluctuation-formula}
+$\Delta$ 是平衡点附近的一阶偏差，横线表示概率平均。
+开系与宏观库交换能量、体积和粒子，$\mu$ 是每粒子化学势。只在实际约束允许的稳定涨落子空间内作高斯展开。证明其涨落基本公式
+\begin{equation*}
+  W\propto
+  \exp\!\left[
+    -\frac{\Delta T\Delta S-\Delta p\Delta V+\Delta\mu\Delta N}{2\kB T}
+  \right],
+\end{equation*}
+并据此证明，在 $T,V$ 恒定且 $(\partial\mu/\partial N)_{T,V}>0$ 时
+\begin{equation*}
+  \overline{(\Delta N)^2}
+  =\kB T\left(\frac{\partial N}{\partial\mu}\right)_{T,V},
+  \qquad
+  \overline{(\Delta\mu)^2}
+  =\kB T\left(\frac{\partial\mu}{\partial N}\right)_{T,V},
+  \qquad
+  \overline{\Delta N\Delta\mu}=\kB T.
+\end{equation*}
+\begin{solution}
+令库的参数为 $T_0,p_0,\mu_0$。
+库的熵在交换量上保留线性项，总概率可写为
+$W\propto\exp\!\left[-\frac{\Phi}{\kB T_0}\right]$，
+$\Phi=U+p_0V-\mu_0N-T_0S$。
+由 $\dd U=T\dd S-p\dd V+\mu\dd N$，
+$\dd\Phi=(T-T_0)\dd S-(p-p_0)\dd V+(\mu-\mu_0)\dd N$。
+平衡处一阶项为零，二阶变化为
+$\Delta\Phi\simeq\frac{1}{2}(\Delta T\Delta S-\Delta p\Delta V+\Delta\mu\Delta N)$，
+故在高斯近似中
+$\boxed{W\propto\exp\!\left[-\frac{\Delta T\Delta S-\Delta p\Delta V+\Delta\mu\Delta N}{2\kB T}\right]}$。
+对均匀广延体系，整体缩放是零模；上述高斯只能在题设约束允许的稳定子空间归一化。
+
+在下问固定体积、给定温度的条件下，令 $a=(\partial\mu/\partial N)_{T,V}>0$，有 $\Delta\mu=a\Delta N$，
+于是 $W\propto\ee^{-a(\Delta N)^2/(2\kB T)}$，从而
+\[
+\boxed{\overline{(\Delta N)^2}=\frac{\kB T}{a}
+=\kB T\left(\frac{\partial N}{\partial\mu}\right)_{T,V}},\qquad
+\boxed{\overline{(\Delta\mu)^2}=a\kB T},\qquad
+\boxed{\overline{\Delta N\Delta\mu}=\kB T}.
+\]
+这里 $\mu$ 是系统按瞬时 $N$ 定义的热力学化学势，库的 $\mu_0$ 不涨落。
+\end{solution}
+\end{question}
+
+
+
+\begin{question}\label{prob:magnetic-medium-fluctuations}
+取 $T>0$；$H$ 为磁场强度（$\mathrm{A/m}$），$m$ 的单位为 $\mathrm{A\,m^2}$。$\Delta$ 为一阶偏差，横线表示概率平均。
+固定体积磁介质的总磁矩为 $m$，定磁矩热容为 $C_m>0$，且 $(\partial H/\partial m)_T>0$。自由能满足 $\dd F=-S\dd T+\mu_0H\dd m$。证明在高斯涨落近似下，有
+\begin{equation*}
+  W\propto
+  \exp\!\left[
+    -\frac{C_m}{2\kB T^2}(\Delta T)^2
+    -\frac{\mu_0}{2\kB T}\left(\frac{\partial H}{\partial m}\right)_T(\Delta m)^2
+  \right],
+\end{equation*}
+并据此证明
+\begin{equation*}
+  \overline{\Delta T\Delta m}=0,
+  \qquad
+  \overline{(\Delta T)^2}=\frac{\kB T^2}{C_m},
+  \qquad
+  \overline{(\Delta m)^2}=\frac{\kB T}{\mu_0}\left(\frac{\partial m}{\partial H}\right)_T.
+\end{equation*}
+\begin{solution}
+由题给自由能微分，
+$\left(\frac{\partial S}{\partial m}\right)_T
+=-\mu_0\left(\frac{\partial H}{\partial T}\right)_m$。
+令热浴和场源参数为 $T_0,H_0$，交换势为
+$\Phi=U-T_0S-\mu_0H_0m$。由于
+$\dd\Phi=(T-T_0)\dd S+\mu_0(H-H_0)\dd m$，平衡点附近
+$W\propto\exp\!\left[-\frac{\Delta T\Delta S+\mu_0\Delta H\Delta m}{2\kB T}\right]$。
+用一阶展开
+\[
+\Delta S=\frac{C_m}{T}\Delta T-\mu_0
+\left(\frac{\partial H}{\partial T}\right)_m\Delta m,
+\qquad
+\Delta H=\left(\frac{\partial H}{\partial T}\right)_m\Delta T+
+\left(\frac{\partial H}{\partial m}\right)_T\Delta m,
+\]
+混合项抵消，故
+$W\propto\exp\!\left[-\frac{C_m(\Delta T)^2}{2\kB T^2}
+-\frac{\mu_0}{2\kB T}\left(\frac{\partial H}{\partial m}\right)_T(\Delta m)^2\right]$。
+由独立高斯的方差读出
+\[
+\overline{\Delta T\Delta m}=0,\qquad
+\overline{(\Delta T)^2}=\frac{\kB T^2}{C_m},\qquad
+\overline{(\Delta m)^2}=\frac{\kB T}{\mu_0}
+\left(\frac{\partial m}{\partial H}\right)_T.
+\]
+\end{solution}
+\end{question}
+
+
+
+\begin{question}\label{prob:derive-fluctuation-equation-10-2-9}
+$V=L^3$ 为体积，$T>0$ 为温度，$H$ 为能量泛函。取场足够光滑或保留有限波矢截止以保证积分和求和存在，$M_{\mathbf{k}}$ 的单位为 $\mathrm{m^{3/2}}$。
+边长 $L$ 的立方区域采用周期边界条件，无量纲实标量场 $M(\mathbf{r})$ 的泛函为
+\[
+\frac{H}{\kB T}=\int_V\left[a_0+a_2M^2+c|\nabla M|^2+a_4M^4\right]\dd^3r.
+\]
+系数 $a_0,a_2,a_4$ 的单位为 $\mathrm{m^{-3}}$，$c$ 的单位为 $\mathrm{m^{-1}}$。取傅里叶展开 $M(\mathbf{r})=L^{-3/2}\sum_{\mathbf{k}}M_{\mathbf{k}}\ee^{\ii\mathbf{k}\cdot\mathbf{r}}$，其中 $\mathbf{k}=2\pi\mathbf{n}/L$、$\mathbf{n}\in\mathbb{Z}^3$。求此泛函的动量空间形式，并写出实场条件。
+\begin{solution}
+实场条件为 $M_{-\mathbf{k}}=M_{\mathbf{k}}^*$。利用
+$\int_V\ee^{\ii(\mathbf{k}+\mathbf{k}')\cdot\mathbf{r}}\dd^3r=L^3\delta_{\mathbf{k},-\mathbf{k}'}$，
+\[
+\begin{aligned}
+\int M^2\dd^3r&=\sum_{\mathbf{k}}M_{\mathbf{k}}M_{-\mathbf{k}},\\
+\int|\nabla M|^2\dd^3r&=\sum_{\mathbf{k}}k^2M_{\mathbf{k}}M_{-\mathbf{k}},\\
+\int M^4\dd^3r&=L^{-3}\sum_{\mathbf{k}_1,\mathbf{k}_2,\mathbf{k}_3}
+M_{\mathbf{k}_1}M_{\mathbf{k}_2}M_{\mathbf{k}_3}M_{-\mathbf{k}_1-\mathbf{k}_2-\mathbf{k}_3}.
+\end{aligned}
+\]
+因此对应的傅里叶形式为
+\[
+\boxed{\begin{aligned}
+\frac{H}{\kB T}={}&a_0L^3+\sum_{\mathbf{k}}(a_2+ck^2)M_{\mathbf{k}}M_{-\mathbf{k}}\\
+&+\frac{a_4}{L^3}\sum_{\mathbf{k}_1,\mathbf{k}_2,\mathbf{k}_3}
+M_{\mathbf{k}_1}M_{\mathbf{k}_2}M_{\mathbf{k}_3}M_{-\mathbf{k}_1-\mathbf{k}_2-\mathbf{k}_3}.
+\end{aligned}}
+\]
+
+\end{solution}
+\end{question}
+
+
+
+\begin{question}\label{prob:brownian-motion-boltzmann-constant}
+在温度 $T=291.15\,\mathrm{K}$ 下，观察半径 $a=0.4\times10^{-6}\,\mathrm{m}$ 的粒子在动力黏度 $\eta=2.78\times10^{-3}\,\mathrm{Pa\,s}$ 的液体中的布朗运动。采用球形颗粒的无滑移斯托克斯阻力，并假定观测时间远大于速度弛豫时间。测得粒子沿一个固定坐标方向在时间间隔 $t=10\,\mathrm{s}$ 内的位移平方平均值为
+$\overline{x^2}=3.3\times10^{-12}\,\mathrm{m^2}$。
+根据这些测量数据估算玻尔兹曼常量 $\kB$，保留三位有效数字。
+\begin{solution}
+斯托克斯阻力系数为 $6\pi\eta a$，Einstein 关系与长时一维扩散给出
+$D=\frac{\kB T}{6\pi\eta a}$，$\overline{x^2}=2Dt$。\\
+故
+$\boxed{\kB =\frac{3\pi\eta a\,\overline{x^2}}{Tt}
+\simeq1.19\times10^{-23}\ \mathrm{J\,K^{-1}}}$。
+\end{solution}
+\end{question}
+
+
+
+\begin{question}\label{prob:galvanometer-mirror-angular-fluctuation}
+电流计带有用细丝悬挂的反射镜。由于反射镜受到气体分子碰撞而施加的力矩不平衡，反射镜不停地进行无规则的扭摆运动。根据能量均分定理，反射镜转动角度 $\varphi$ 的方均值满足
+$\frac{1}{2}A\overline{\varphi^2}=\frac{1}{2}\kB T$。
+对于很细的石英丝，弹性系数 $A=10^{-13}\,\mathrm{N\,m\,rad^{-2}}$，取 $\kB =1.380649\times10^{-23}\,\mathrm{J\,K^{-1}}$，计算在 $300\,\mathrm{K}$ 下的 $\sqrt{\overline{\varphi^2}}$。
+\begin{solution}
+由题给均分关系，
+$\boxed{\sqrt{\overline{\varphi^2}}
+=\sqrt{\frac{\kB T}{A}}
+\simeq2.04\times10^{-4}\ \mathrm{rad}}$。
+\end{solution}
+\end{question}
+
+
+
+\begin{question}\label{prob:three-dimensional-brownian-displacement}
+质量为 $m>0$ 的三维布朗颗粒在温度 $T>0$ 的各向同性热浴中运动，速度阻尼率为 $\gamma>0$，朗之万方程为
+$\frac{\dd{p}_i}{\dd{t}}=-\gamma p_i+F_i(t)$，$i=1,2,3$。
+其中 $p_i=mv_i$ 为动量分量，$v_i=\dd x_i/\dd t$、$x_i$ 为位置分量；$\delta_{ij}$ 为克罗内克符号，$\delta(t-t^\prime)$ 为单位 $\mathrm{s^{-1}}$ 的狄拉克分布。其涨落力满足
+$\overline{F_i(t)}=0$，
+$\overline{F_i(t)F_j(t')}
+=2m\gamma \kB T\,\delta_{ij}\delta(t-t')$。
+初速度取温度 $T$ 的平衡分布，并与后续噪声独立。求任意 $t\ge0$ 的均方位移，再证明在 $t\gg\gamma^{-1}$ 时
+$\overline{[\mathbf{x}-\mathbf{x}(0)]^2}
+=\sum_i\overline{[x_i-x_i(0)]^2}
+\simeq\frac{6\kB T}{m\gamma}t$。
+\begin{solution}
+朗之万方程的积分解为
+$v_i(t)=\ee^{-\gamma t}v_i(0)+\frac{1}{m}\int_0^t\ee^{-\gamma(t-s)}F_i(s)\dd s$。
+题给平衡初态与噪声强度使 $\langle v_i(s)v_j(s)\rangle=(\kB T/m)\delta_{ij}$ 保持不变。对 $t\ge s$ 从 $s$ 起写积分解，利用后续噪声与 $v_j(s)$ 独立，得
+$\langle v_i(t)v_j(s)\rangle
+=\frac{\kB T}{m}\delta_{ij}\ee^{-\gamma|t-s|}$。
+因此三维均方位移为
+\[
+\begin{aligned}
+\left\langle|\mathbf{x}(t)-\mathbf{x}(0)|^2\right\rangle
+&=\frac{6\kB T}{m}\int_0^t(t-s)\ee^{-\gamma s}\dd s\\
+&=\boxed{\frac{6\kB T}{m\gamma}
+\left[t-\frac{1-\ee^{-\gamma t}}{\gamma}\right].}
+\end{aligned}
+\]
+在 $t\gg\gamma^{-1}$ 时，瞬态相对线性项可忽略，故
+$\left\langle|\mathbf{x}(t)-\mathbf{x}(0)|^2\right\rangle
+\simeq\frac{6\kB T}{m\gamma}t$。
+\end{solution}
+\end{question}
+
+
+
+\begin{question}\label{prob:einstein-mobility-diffusion-relation}
+在均匀恒定的外电场 $E$ 作用下，电荷量为 $e$、质量为 $m$ 的布朗颗粒在流体中运动，运动方程为
+$m\frac{\dd{v}}{\dd{t}}=-\alpha v+eE+F(t)$。
+颗粒与温度为 $T>0$ 的热浴耦合，$\alpha>0$ 是黏性阻力系数，涨落力满足 $\overline{F(t)}=0$、$\overline{F(t)F(t^{\prime})}=2\alpha \kB T\delta(t-t^{\prime})$。达到定常状态时，颗粒的平均速度为 $\bar v=eE/\alpha$。以 $\mu=\bar v/E$ 表示迁移率。证明迁移率 $\mu$ 与扩散系数 $D$ 间存在关系
+$\frac{\mu}{D}=\frac{e}{\kB T}$。
+上式称为爱因斯坦关系。
+\begin{solution}
+由定常平均方程，$\mu=e/\alpha$。令 $u=v-\bar v$，则
+$\dot u=-(\alpha/m)u+F/m$。题给噪声强度产生定常速度相关
+$\langle u(t)u(0)\rangle=\frac{\kB T}{m}\ee^{-\alpha|t|/m}$。
+扣除平均漂移后的长时位移方差为 $2Dt$，其中
+$D=\int_0^\infty\langle u(t)u(0)\rangle\dd t
+=\frac{\kB T}{\alpha}$。
+因此 $\boxed{\mu/D=e/(\kB T)}$；迁移率带电荷符号，扩散系数为正。
+\end{solution}
+\end{question}
+
+
+
+\Needspace{21\baselineskip}
+\begin{question}\label{prob:vertical-brownian-barometric-distribution}
+质量为 $m>0$ 的布朗颗粒在温度 $T>0$ 的均匀热浴中作铅直运动，取重力加速度 $g>0$，忽略浮力。黏滞系数为 $\alpha>0$，随机力满足 $\overline{F_z(t)}=0$ 和 $\overline{F_z(t)F_z(t')}=2\alpha \kB T\delta(t-t')$，其中 $\kB$ 为玻尔兹曼常数。取 $z$ 轴（向上）沿铅直方向，朗之万方程为
+$m\frac{\dd{v}_z}{\dd{t}}=-\alpha v_z-mg+F_z(t)$。
+\begin{enumerate}
+  \item 证明，在无限均匀介质中沉降，长期漂移速度为
+  $\bar v_z=-\frac{mg}{\alpha}$；
+  \item 在截面积 $A>0$、高度区间 $0\le z<\infty$、底部反射且无上端流出的平衡柱中，总粒子数为 $N$，浓度梯度产生扩散流。平衡时总通量为零，即
+  $J_z=-D\frac{\dd{n}}{\dd{z}}+n\bar v_z=0$。
+  其中 $n(z)$ 为粒子数密度，$D>0$ 为扩散系数，单位为 $\mathrm{m^2/s}$；$J_z$ 为沿 $z$ 方向单位面积、单位时间的粒子通量。试由热浴涨落关系求出 $D$，并导出平衡时布朗颗粒按高度的归一化分布。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+  \item 对朗之万方程取统计平均，并用 $\overline{F_z(t)}=0$：
+  $m\frac{\dd\bar v_z}{\dd{t}}=-\alpha\bar v_z-mg$。
+  均匀沉降的漂移速度在长期满足 $\dd\bar v_z/\dd{t}=0$，所以
+  $\bar v_z=-\frac{mg}{\alpha}$。
+
+  \item 将漂移速度代入零通量条件，得
+  $\frac{\dd{n}}{n}=-\frac{mg}{\alpha D}\dd{z}$。
+  为确定扩散系数，先去掉恒定漂移。在均匀热浴中，速度涨落 $\delta v_z=v_z-\bar v_z$ 满足同一线性阻尼方程，其平衡关联为
+  $\overline{\delta v_z(t)\delta v_z(0)}
+  =\frac{\kB T}{m}\ee^{-\alpha |t|/m}$。
+  这里等时方差由题给白噪声强度代入稳态二阶矩方程
+  $0=-2\alpha\overline{(\delta v_z)^2}/m+2\alpha \kB T/m^2$ 得到；正时间关联按无源阻尼方程衰减。因此长时间位移方差的线性系数给出
+  $D=\int_0^\infty\overline{\delta v_z(t)\delta v_z(0)}\dd t
+  =\frac{\kB T}{\alpha}$。
+  代入零通量方程，积分得
+  $n(z)=n(0)\exp\!\left(-\frac{mgz}{\kB T}\right)$，
+  由 $A\int_0^\infty n(z)\dd z=N$ 固定归一化，$n(0)=Nmg/(A\kB T)$。此时漂移流与扩散流抵消，净平均速度为零。
+\end{enumerate}
+\end{solution}
+\end{question}

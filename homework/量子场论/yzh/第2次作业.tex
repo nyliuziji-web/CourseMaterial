@@ -1,0 +1,573 @@
+\heading{第2次作业}
+
+\begin{question}
+
+设算符 \(a\) 与其厄米共轭 \(a^{\dagger}\) 满足反对易关系
+\(\{a,a^{\dagger} \} = 1\)，\(\{a,a \} = \{a^{\dagger},a^{\dagger} \} = 0\)，
+其中反对易子定义为 \(\{A ,B \} \equiv A B + B A\) 。记算符 \(N \equiv a^{\dagger} a\) 的本征值为 \(n\)，本征态为 \(| n \rangle\) ，即 \(N \left| n \right\rangle= n \left| n \right\rangle\) ，归一化为 \(\langle n | n \rangle= 1\)。
+\begin{enumerate}
+\item
+  证明 \([N ,a^{\dagger}] = a^{\dagger}\) 和 \([N ,a] = - a\)
+\item
+  证明本征值 \(n\) 只能取 0 和 1，而且
+  \(a^{\dagger} \left| n \right\rangle= \sqrt{1 - n} \left| n + 1 \right\rangle\)，\(a \left| n \right\rangle= \sqrt{n} \left| n - 1 \right\rangle\)。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 \(aa^\dagger=1-a^\dagger a\)、\(a^2=(a^\dagger)^2=0\)，
+\begin{equation*}
+[N,a^\dagger]=a^\dagger aa^\dagger-a^\dagger a^\dagger a
+=a^\dagger(1-a^\dagger a)=a^\dagger,
+\qquad
+[N,a]=a^\dagger aa-aa^\dagger a=-(1-a^\dagger a)a=-a.
+\end{equation*}
+\item 先算 \(N^2=a^\dagger aa^\dagger a=a^\dagger(1-a^\dagger a)a=a^\dagger a=N\)。
+作用在本征态上得到 \(n^2=n\)，所以 \(n=0,1\)。由第一小问，\(a^\dagger|n\rangle\) 与 \(a|n\rangle\) 若非零，分别属于本征值 \(n+1\) 与 \(n-1\) 的本征态。其范数为
+\(\|a|n\rangle\|^2=\langle n|a^\dagger a|n\rangle=n\)，\(\|a^\dagger|n\rangle\|^2=\langle n|aa^\dagger|n\rangle=1-n\)。
+选取本征态相位使系数为非负实数，便有
+\(a^\dagger|0\rangle=|1\rangle\)，\(a|1\rangle=|0\rangle\)，\(a^\dagger|1\rangle=a|0\rangle=0\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+已知产生湮灭算符满足
+\begin{equation*}
+[a_{\mathbf{p}},a_{\mathbf{q}}^{\dagger}]=(2\pi)^{3}\delta^{(3)}(\mathbf{p}-\mathbf{q}),
+\qquad
+[a_{\mathbf{p}},a_{\mathbf{q}}]=[a_{\mathbf{p}}^{\dagger},a_{\mathbf{q}}^{\dagger}]=0,
+\end{equation*}
+实标量场及其共轭动量的平面波展开为
+\begin{equation*}
+\phi(\mathbf{x},t)=\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}
+\frac{a_{\mathbf{p}}\ee^{-\ii p\cdot x}+a_{\mathbf{p}}^{\dagger}\ee^{\ii p\cdot x}}
+{\sqrt{2E_{\mathbf{p}}}},
+\end{equation*}
+\begin{equation*}
+\pi(\mathbf{x},t)=\partial_{0}\phi(\mathbf{x},t)
+=\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}
+\frac{-\ii p_{0}\left(a_{\mathbf{p}}\ee^{-\ii p\cdot x}-a_{\mathbf{p}}^{\dagger}\ee^{\ii p\cdot x}\right)}
+{\sqrt{2E_{\mathbf{p}}}}.
+\end{equation*}
+推出等时对易关系
+\begin{equation*}
+[\phi(\mathbf{x},t),\pi(\mathbf{y},t)]=\ii\delta^{(3)}(\mathbf{x}-\mathbf{y}),
+\qquad
+[\phi(\mathbf{x},t),\phi(\mathbf{y},t)]
+=[\pi(\mathbf{x},t),\pi(\mathbf{y},t)]=0.
+\end{equation*}
+\begin{solution}
+在等时 \(x^0=y^0=t\) 代入两个平面波展开式。只有 \([a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]=(2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\) 贡献非零项。于是
+\begin{equation*}
+\begin{aligned}
+[\phi(\mathbf{x},t),\pi(\mathbf{y},t)]
+&=\frac{\ii}{2}\int\frac{\dd^3\mathbf{p}}{(2\pi)^3}
+\left(\ee^{\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}
++\ee^{-\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}\right)\\
+&=\ii\int\frac{\dd^3\mathbf{p}}{(2\pi)^3}
+\ee^{\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}
+= \ii\delta^{(3)}(\mathbf{x}-\mathbf{y}),
+\end{aligned}
+\end{equation*}
+第二步对第二项作 \(\mathbf{p}\to-\mathbf{p}\)。再看另外两个对易子。对 \([\phi,\phi]\)，只有 \(a-a^\dagger\) 交叉项存活，
+\begin{equation*}
+[\phi(\mathbf{x},t),\phi(\mathbf{y},t)]
+=\frac12\int\frac{\dd^3\mathbf{p}}{(2\pi)^3E_{\mathbf{p}}}
+\left[
+\ee^{\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}
+-\ee^{-\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}
+\right].
+\end{equation*}
+因为 \(E_{-\mathbf{p}}=E_{\mathbf{p}}\)，第二项作 \(\mathbf{p}\to-\mathbf{p}\) 后与第一项完全相消，所以该对易子为零。
+同样，从 \(\pi\) 的展开式得到
+\([\pi(\mathbf{x},t),\pi(\mathbf{y},t)]
+=\frac12\int\frac{\dd^3\mathbf{p}}{(2\pi)^3}E_{\mathbf{p}}
+\left[\ee^{\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}
+-\ee^{-\ii\mathbf{p}\cdot(\mathbf{x}-\mathbf{y})}\right]=0\)。
+\end{solution}
+\end{question}
+
+\begin{question}
+
+用实标量场的单粒子态 \(| \mathbf{p} \rangle\equiv\sqrt{2 E_{\mathbf{p}}} a_{\mathbf{p}}^{\dagger} | 0 \rangle\) 构造波包，设
+\begin{equation*}
+| \Psi_{\mathbf{p}} \rangle= \int\frac{\dd^{3} \mathbf{q}}{(2 \pi)^{3}} \frac{F_{\mathbf{p}} (\mathbf{q})}{\sqrt{2 E_{\mathbf{q}}}} | \mathbf{q} \rangle,
+\end{equation*}
+其中函数 \(F_{\mathbf{p}} (\mathbf{q})\) 满足
+\begin{equation*}
+\int\frac{\dd^{3} \mathbf{q}}{(2 \pi)^{3}} | F_{\mathbf{p}} (\mathbf{q}) |^{2} = 1,\quad\int\frac{\dd^{3} \mathbf{q}}{(2 \pi)^{3}} | F_{\mathbf{p}} (\mathbf{q}) |^{2} \mathbf{q} = \mathbf{p}.
+\end{equation*}
+求内积 \(\langle\Psi_{\mathbf{p}} | \Psi_{\mathbf{p}} \rangle\) 和总动量算符期望值 \(\langle\Psi_{\mathbf{p}} | \mathbf{P} | \Psi_{\mathbf{p}} \rangle\)。
+\begin{solution}
+利用协变归一化
+\begin{equation*}
+\langle\mathbf{q}|\mathbf{k}\rangle
+=2E_{\mathbf{q}}(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{k}),
+\end{equation*}
+有
+\begin{equation*}
+\begin{aligned}
+\langle\Psi_{\mathbf{p}}|\Psi_{\mathbf{p}}\rangle
+&=\int\frac{\dd^3\mathbf{q}\,\dd^3\mathbf{k}}{(2\pi)^6}
+\frac{F_{\mathbf{p}}^*(\mathbf{q})F_{\mathbf{p}}(\mathbf{k})}{\sqrt{2E_{\mathbf{q}}2E_{\mathbf{k}}}}
+\langle\mathbf{q}|\mathbf{k}\rangle\\
+&=\int\frac{\dd^3\mathbf{q}}{(2\pi)^3}|F_{\mathbf{p}}(\mathbf{q})|^2=1.
+\end{aligned}
+\end{equation*}
+又因为 \(\mathbf{P}|\mathbf{q}\rangle=\mathbf{q}|\mathbf{q}\rangle\)，
+\(\langle\Psi_{\mathbf{p}}|\mathbf{P}|\Psi_{\mathbf{p}}\rangle
+=\int\frac{\dd^3\mathbf{q}}{(2\pi)^3}|F_{\mathbf{p}}(\mathbf{q})|^2\mathbf{q}
+=\mathbf{p}\)。
+因此该波包既归一化，又以 \(\mathbf{p}\) 为平均动量。
+
+\end{solution}
+\end{question}
+
+\begin{question}
+
+将实标量场的平面波展开
+\begin{equation*}
+\phi(\mathbf{x},t)=\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}
+\frac{a_{\mathbf{p}}\ee^{-\ii p\cdot x}+a_{\mathbf{p}}^{\dagger}\ee^{\ii p\cdot x}}
+{\sqrt{2E_{\mathbf{p}}}}
+\end{equation*}
+代入对易关系 \([\phi(x),P^{\mu}]=\ii\partial^{\mu}\phi(x)\)，推出
+\begin{equation*}
+[P^{\mu},a_{\mathbf{p}}] = - p^{\mu} a_{\mathbf{p}},\qquad
+[P^{\mu},a_{\mathbf{p}}^{\dagger}] = p^{\mu} a_{\mathbf{p}}^{\dagger}.
+\end{equation*}
+\begin{solution}
+把平面波展开代入 \([\phi(x),P^\mu]=\ii\partial^\mu\phi(x)\)。左边为
+\begin{equation*}
+\int\frac{\dd^3\mathbf{p}}{(2\pi)^3\sqrt{2E_{\mathbf{p}}}}
+\left([a_{\mathbf{p}},P^\mu]\ee^{-\ii p\cdot x}
++[a_{\mathbf{p}}^\dagger,P^\mu]\ee^{\ii p\cdot x}\right),
+\end{equation*}
+而右边为
+\begin{equation*}
+\int\frac{\dd^3\mathbf{p}}{(2\pi)^3\sqrt{2E_{\mathbf{p}}}}
+\left(p^\mu a_{\mathbf{p}}\ee^{-\ii p\cdot x}
+-p^\mu a_{\mathbf{p}}^\dagger\ee^{\ii p\cdot x}\right).
+\end{equation*}
+两组平面波彼此独立，比较系数得
+\([a_{\mathbf{p}},P^\mu]=p^\mu a_{\mathbf{p}}\)，\([a_{\mathbf{p}}^\dagger,P^\mu]=-p^\mu a_{\mathbf{p}}^\dagger\)。
+交换对易子次序即
+\([P^\mu,a_{\mathbf{p}}]=-p^\mu a_{\mathbf{p}}\)，\([P^\mu,a_{\mathbf{p}}^\dagger]=p^\mu a_{\mathbf{p}}^\dagger\)。
+\end{solution}
+\end{question}
+
+\begin{question}
+
+对于自由实标量场 \(\phi(x)\)，Lorentz 对称性给出的守恒荷算符为
+\begin{equation*}
+J^{\mu\nu} = \int\dd^{3} \mathbf{x} (T^{0 \nu} x^{\mu} - T^{0 \mu} x^{\nu}),
+\end{equation*}
+其中
+\begin{equation*}
+T^{0 0} = \mathcal{H} = \frac{1}{2} [\pi^{2} + (\nabla\phi)^{2} + m^{2} \phi^{2}],\quad T^{0 i} = \pi\partial^{i} \phi.
+\end{equation*}
+利用等时对易关系
+\begin{equation*}
+[\phi(\mathbf{x},t),\pi(\mathbf{y},t)]=\ii\delta^{(3)}(\mathbf{x}-\mathbf{y}),
+\qquad
+[\phi(\mathbf{x},t),\phi(\mathbf{y},t)]
+=[\pi(\mathbf{x},t),\pi(\mathbf{y},t)]=0,
+\end{equation*}
+推出
+\begin{equation*}
+[\phi(x),J^{\mu\nu}] = \ii(x^{\mu} \partial^{\nu} - x^{\nu} \partial^{\mu}) \phi(x).
+\end{equation*}
+\begin{solution}
+先在等时面上计算两个基本对易子。由 \([\phi(\mathbf{x},t),\pi(\mathbf{y},t)]=\ii\delta^{(3)}(\mathbf{x}-\mathbf{y})\)，
+\begin{equation*}
+[\phi(\mathbf{x},t),T^{0i}(\mathbf{y},t)]
+=\ii\delta^{(3)}(\mathbf{x}-\mathbf{y})\,\partial^i\phi(\mathbf{y},t),
+\end{equation*}
+以及
+\begin{equation*}
+\begin{aligned}
+[\phi(\mathbf{x},t),T^{00}(\mathbf{y},t)]
+&=\tfrac12[\phi(\mathbf{x},t),\pi^2(\mathbf{y},t)]\\
+&=\tfrac12\bigl([\phi(\mathbf{x},t),\pi(\mathbf{y},t)]\pi(\mathbf{y},t)
++\pi(\mathbf{y},t)[\phi(\mathbf{x},t),\pi(\mathbf{y},t)]\bigr)
+=\ii\delta^{(3)}(\mathbf{x}-\mathbf{y})\,\partial^0\phi(\mathbf{y},t).
+\end{aligned}
+\end{equation*}
+对空间旋转生成元，
+\begin{equation*}
+\begin{aligned}
+[\phi(x),J^{ij}]
+&=\int\dd^3\mathbf{y}\,[\phi(x),T^{0j}(y)y^i-T^{0i}(y)y^j]\\
+&=\ii(x^i\partial^j-x^j\partial^i)\phi(x).
+\end{aligned}
+\end{equation*}
+对增速生成元 \(J^{0i}\)，在等时面 \(y^0=x^0=t\) 上
+\begin{equation*}
+\begin{aligned}
+[\phi(x),J^{0i}]
+&=\int\dd^3\mathbf{y}\,[\phi(x),T^{0i}(y)y^0-T^{00}(y)y^i]\\
+&=\ii(x^0\partial^i-x^i\partial^0)\phi(x).
+\end{aligned}
+\end{equation*}
+两式合并即 \([\phi(x),J^{\mu\nu}]
+=\ii(x^\mu\partial^\nu-x^\nu\partial^\mu)\phi(x)\)。
+\end{solution}
+\end{question}
+
+\begin{question}
+
+复标量场 \(\phi(x)\) 可以分解为两个实标量场 \(\phi_{1}(x)\) 和 \(\phi_{2}(x)\) 的线性组合：
+\begin{equation*}
+\phi=\frac{1}{\sqrt{2}}(\phi_{1}+\ii\phi_{2}),\qquad
+\phi^{\dagger}=\frac{1}{\sqrt{2}}(\phi_{1}-\ii\phi_{2}).
+\end{equation*}设 \(\phi_{1} (x)\) 和 \(\phi_{2} (x)\) 的平面波展开式为
+\begin{equation*}
+\phi_{1} (x) = \int\frac{\dd^{3} \mathbf{p}}{(2 \pi)^{3}} \frac{1}{\sqrt{2 E_{\mathbf{p}}}} \left(c_{\mathbf{p}} \ee^{- \ii p \cdot x} + c_{\mathbf{p}}^{\dagger} \ee^{\ii p \cdot x}\right),
+\end{equation*}
+\begin{equation*}
+\phi_{2} (x) = \int\frac{\dd^{3} \mathbf{p}}{(2 \pi)^{3}} \frac{1}{\sqrt{2 E_{\mathbf{p}}}} \left(d_{\mathbf{p}} \ee^{- \ii p \cdot x} + d_{\mathbf{p}}^{\dagger} \ee^{\ii p \cdot x}\right).
+\end{equation*}
+\begin{enumerate}
+\item
+  推导复标量场的平面波展开
+\begin{equation*}
+\phi(\mathbf{x},t)=\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}
+\frac{a_{\mathbf{p}}\ee^{-\ii p\cdot x}+b_{\mathbf{p}}^{\dagger}\ee^{\ii p\cdot x}}
+{\sqrt{2E_{\mathbf{p}}}},\qquad
+\phi^{\dagger}(\mathbf{x},t)=\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}
+\frac{b_{\mathbf{p}}\ee^{-\ii p\cdot x}+a_{\mathbf{p}}^{\dagger}\ee^{\ii p\cdot x}}
+{\sqrt{2E_{\mathbf{p}}}}
+\end{equation*}
+中使用的产生湮灭算符 \((a_{\mathbf{p}},a_{\mathbf{p}}^{\dagger},b_{\mathbf{p}},b_{\mathbf{p}}^{\dagger})\) 与实标量场产生湮灭算符 \((c_{\mathbf{p}},c_{\mathbf{p}}^{\dagger},d_{\mathbf{p}},d_{\mathbf{p}}^{\dagger})\) 之间的关系。
+\item
+  利用上述关系及对易关系
+\begin{equation*}
+\begin{aligned}
+[c_{\mathbf{p}},c_{\mathbf{q}}^{\dagger}] &= (2\pi)^{3}\delta^{(3)}(\mathbf{p}-\mathbf{q}),\qquad
+[d_{\mathbf{p}},d_{\mathbf{q}}^{\dagger}]=(2\pi)^{3}\delta^{(3)}(\mathbf{p}-\mathbf{q}),\\
+[c_{\mathbf{p}},c_{\mathbf{q}}]&=[c_{\mathbf{p}}^{\dagger},c_{\mathbf{q}}^{\dagger}]
+=[d_{\mathbf{p}},d_{\mathbf{q}}]=[d_{\mathbf{p}}^{\dagger},d_{\mathbf{q}}^{\dagger}]=0,\\
+[c_{\mathbf{p}},d_{\mathbf{q}}]&=[c_{\mathbf{p}}^{\dagger},d_{\mathbf{q}}^{\dagger}]
+=[c_{\mathbf{p}},d_{\mathbf{q}}^{\dagger}]=[c_{\mathbf{p}}^{\dagger},d_{\mathbf{q}}]=0,
+\end{aligned}
+\end{equation*}
+验证 \((a_{\mathbf{p}},a_{\mathbf{p}}^{\dagger},b_{\mathbf{p}},b_{\mathbf{p}}^{\dagger})\) 满足
+\begin{equation*}
+\begin{aligned}
+[a_{\mathbf{p}},a_{\mathbf{q}}^{\dagger}]&=(2\pi)^{3}\delta^{(3)}(\mathbf{p}-\mathbf{q}),\qquad
+[a_{\mathbf{p}},a_{\mathbf{q}}]=[a_{\mathbf{p}}^{\dagger},a_{\mathbf{q}}^{\dagger}]=0,\\
+[b_{\mathbf{p}},b_{\mathbf{q}}^{\dagger}]&=(2\pi)^{3}\delta^{(3)}(\mathbf{p}-\mathbf{q}),\qquad
+[b_{\mathbf{p}},b_{\mathbf{q}}]=[b_{\mathbf{p}}^{\dagger},b_{\mathbf{q}}^{\dagger}]=0,\\
+[a_{\mathbf{p}},b_{\mathbf{q}}^{\dagger}]&=[b_{\mathbf{p}},a_{\mathbf{q}}^{\dagger}]
+=[a_{\mathbf{p}},b_{\mathbf{q}}]=[a_{\mathbf{p}}^{\dagger},b_{\mathbf{q}}^{\dagger}]=0.
+\end{aligned}
+\end{equation*}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 将两个实场展开代入
+\(\phi=(\phi_1+\ii\phi_2)/\sqrt2\)。比较 \(\ee^{-\ii p\cdot x}\) 与 \(\ee^{\ii p\cdot x}\) 的系数，得到
+\begin{equation*}
+a_{\mathbf{p}}=\frac{c_{\mathbf{p}}+\ii d_{\mathbf{p}}}{\sqrt2},
+\qquad
+b_{\mathbf{p}}^\dagger=\frac{c_{\mathbf{p}}^\dagger+\ii d_{\mathbf{p}}^\dagger}{\sqrt2}.
+\end{equation*}
+取厄米共轭后
+\begin{equation*}
+a_{\mathbf{p}}^\dagger=\frac{c_{\mathbf{p}}^\dagger-\ii d_{\mathbf{p}}^\dagger}{\sqrt2},
+\qquad
+b_{\mathbf{p}}=\frac{c_{\mathbf{p}}-\ii d_{\mathbf{p}}}{\sqrt2}.
+\end{equation*}
+\item 例如
+\begin{equation*}
+\begin{aligned}
+[a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]
+&=\frac12[c_{\mathbf{p}}+\ii d_{\mathbf{p}},c_{\mathbf{q}}^\dagger-\ii d_{\mathbf{q}}^\dagger]\\
+&=\frac12\left([c_{\mathbf{p}},c_{\mathbf{q}}^\dagger]+[d_{\mathbf{p}},d_{\mathbf{q}}^\dagger]\right)
+=(2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q}).
+\end{aligned}
+\end{equation*}
+对 \(b\) 算符也逐项计算：
+\begin{equation*}
+\begin{aligned}
+[b_{\mathbf{p}},b_{\mathbf{q}}^\dagger]
+&=\frac12[c_{\mathbf{p}}-\ii d_{\mathbf{p}},
+c_{\mathbf{q}}^\dagger+\ii d_{\mathbf{q}}^\dagger]\\
+&=\frac12\left([c_{\mathbf{p}},c_{\mathbf{q}}^\dagger]
++[d_{\mathbf{p}},d_{\mathbf{q}}^\dagger]\right)
+=(2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q}).
+\end{aligned}
+\end{equation*}
+例如交叉对易子为
+\begin{equation*}
+[a_{\mathbf{p}},b_{\mathbf{q}}^\dagger]
+=\frac12[c_{\mathbf{p}}+\ii d_{\mathbf{p}},
+c_{\mathbf{q}}^\dagger+\ii d_{\mathbf{q}}^\dagger]
+=\frac12\left([c_{\mathbf{p}},c_{\mathbf{q}}^\dagger]
+-[d_{\mathbf{p}},d_{\mathbf{q}}^\dagger]\right)=0,
+\end{equation*}
+且
+\([a_{\mathbf{p}},b_{\mathbf{q}}]
+=\frac12[c_{\mathbf{p}}+\ii d_{\mathbf{p}},
+c_{\mathbf{q}}-\ii d_{\mathbf{q}}]=0\)。
+取厄米共轭得到其余交叉关系。于是
+\([a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]
+=[b_{\mathbf{p}},b_{\mathbf{q}}^\dagger]
+=(2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\)，
+其余同类或交叉对易子均为零。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+复标量场的守恒荷算符 \(Q\) 可用产生湮灭算符表达为
+\begin{equation*}
+Q=\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}
+\left(q a_{\mathbf{p}}^{\dagger}a_{\mathbf{p}}-q b_{\mathbf{p}}^{\dagger}b_{\mathbf{p}}\right)
+-(2\pi)^{3}\delta^{(3)}(\mathbf{0})\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}q.
+\end{equation*}
+\begin{enumerate}
+\item
+  证明
+\begin{equation*}
+[Q,\phi] = - q \phi,[Q,\phi^{\dagger}] = q \phi^{\dagger}.
+\end{equation*}
+\item
+  设 \(| Q^{\prime} \rangle\) 是 \(Q\) 的本征态，本征值为 \(Q^{\prime}\) ，即 \(Q \left| Q^{\prime} \right\rangle= Q^{\prime} \left| Q^{\prime} \right\rangle\) 。论证 \(\phi\left| Q^{\prime} \right\rangle\) 和 \(\phi^{\dagger} \left| Q^{\prime} \right\rangle\) 的 \(Q\) 本征值分别为 \(Q^{\prime} - q\) 和 \(Q^{\prime} + q\)。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 把守恒荷写成粒子数算符部分与 \(c\)-number 真空项之和：
+\begin{equation*}
+Q=q\int\frac{\dd^3\mathbf{p}}{(2\pi)^3}
+(a_{\mathbf{p}}^\dagger a_{\mathbf{p}}-b_{\mathbf{p}}^\dagger b_{\mathbf{p}})+Q_{\mathrm{vac}}.
+\end{equation*}
+由产生湮灭算符代数，
+\begin{equation*}
+[Q,a_{\mathbf{p}}]=-q a_{\mathbf{p}},\quad
+[Q,b_{\mathbf{p}}^\dagger]=-q b_{\mathbf{p}}^\dagger,\quad
+[Q,b_{\mathbf{p}}]=q b_{\mathbf{p}},\quad
+[Q,a_{\mathbf{p}}^\dagger]=q a_{\mathbf{p}}^\dagger.
+\end{equation*}
+把这些关系代入平面波展开式。对 \(\phi\)，
+\begin{equation*}
+\phi(x)=\int\frac{\dd^3\mathbf{p}}{(2\pi)^3\sqrt{2E_{\mathbf{p}}}}
+\left(a_{\mathbf{p}}\ee^{-\ii p\cdot x}
++b_{\mathbf{p}}^\dagger\ee^{\ii p\cdot x}\right),
+\end{equation*}
+因此
+\begin{equation*}
+\begin{aligned}
+[Q,\phi(x)]
+&=\int\frac{\dd^3\mathbf{p}}{(2\pi)^3\sqrt{2E_{\mathbf{p}}}}
+\left([Q,a_{\mathbf{p}}]\ee^{-\ii p\cdot x}
++[Q,b_{\mathbf{p}}^\dagger]\ee^{\ii p\cdot x}\right)\\
+&=-q\int\frac{\dd^3\mathbf{p}}{(2\pi)^3\sqrt{2E_{\mathbf{p}}}}
+\left(a_{\mathbf{p}}\ee^{-\ii p\cdot x}
++b_{\mathbf{p}}^\dagger\ee^{\ii p\cdot x}\right)
+= -q\phi(x).
+\end{aligned}
+\end{equation*}
+对上式取厄米共轭，并用 \(Q^\dagger=Q\)，即得
+\([Q,\phi^\dagger(x)]=-[Q,\phi(x)]^\dagger=q\phi^\dagger(x)\)。
+\item 用 \(Q\phi=\phi Q+[Q,\phi]\) 作用在 \(Q|Q'\rangle=Q'|Q'\rangle\) 上：
+\begin{equation*}
+Q\phi|Q'\rangle
+=\phi Q|Q'\rangle+[Q,\phi]|Q'\rangle
+=Q'\phi|Q'\rangle-q\phi|Q'\rangle
+= (Q'-q)\phi|Q'\rangle.
+\end{equation*}
+对 \(\phi^\dagger\) 同样逐项计算：
+\begin{equation*}
+Q\phi^\dagger|Q'\rangle
+=\phi^\dagger Q|Q'\rangle+[Q,\phi^\dagger]|Q'\rangle
+=Q'\phi^\dagger|Q'\rangle+q\phi^\dagger|Q'\rangle
+= (Q'+q)\phi^\dagger|Q'\rangle.
+\end{equation*}
+因此所得态非零时，其总荷分别为 \(Q'-q\) 与 \(Q'+q\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+对于复标量场 \(\phi(x)\) ，真空态 \(\left|0\right\rangle\) 满足
+\begin{equation*}
+a_{\mathbf{p}} \left| 0 \right\rangle= b_{\mathbf{p}} \left| 0 \right\rangle= 0,\qquad \langle0 | 0 \rangle= 1,
+\end{equation*}
+引入动量为 \(\mathbf{p}\) 的正标量玻色子态和反标量玻色子态
+\begin{equation*}
+\left| \mathbf{p}^{+} \right\rangle\equiv\sqrt{2 E_{\mathbf{p}}} a_{\mathbf{p}}^{\dagger} \left| 0 \right\rangle,\qquad
+\left| \mathbf{p}^{-} \right\rangle\equiv\sqrt{2 E_{\mathbf{p}}} b_{\mathbf{p}}^{\dagger} \left| 0 \right\rangle.
+\end{equation*}
+\begin{enumerate}
+\item
+  求内积 \(\langle\mathbf{q}^{+}|\mathbf{p}^{+}\rangle\)、\(\langle\mathbf{q}^{-}|\mathbf{p}^{-}\rangle\) 和 \(\langle\mathbf{q}^{-}|\mathbf{p}^{+}\rangle\)。
+\item
+  求 \(\langle0|\phi(x)|\mathbf{p}^+\rangle\)、\(\langle0|\phi^\dagger(x)|\mathbf{p}^-\rangle\)、\(\langle\mathbf{p}^+|\phi^\dagger(x)|0\rangle\) 和 \(\langle\mathbf{p}^-|\phi(x)|0\rangle\)。
+\item
+  已知守恒荷算符为
+\begin{equation*}
+Q=\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}
+\left(q a_{\mathbf{p}}^{\dagger}a_{\mathbf{p}}-q b_{\mathbf{p}}^{\dagger}b_{\mathbf{p}}\right)
+-(2\pi)^{3}\delta^{(3)}(\mathbf{0})\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}q,
+\end{equation*}
+推出
+\begin{equation*}
+Q|\mathbf{p}^{+}\rangle=(Q_{\mathrm{vac}}+q)|\mathbf{p}^{+}\rangle,\qquad
+Q|\mathbf{p}^{-}\rangle=(Q_{\mathrm{vac}}-q)|\mathbf{p}^{-}\rangle,
+\end{equation*}
+其中
+\begin{equation*}
+Q_{\mathrm{vac}}\equiv-(2\pi)^{3}\delta^{(3)}(\mathbf{0})\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}q.
+\end{equation*}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由真空条件与产生湮灭算符对易关系，
+\begin{equation*}
+\langle\mathbf{q}^+|\mathbf{p}^+\rangle
+=\sqrt{2E_{\mathbf{q}}2E_{\mathbf{p}}}\,
+\langle0|a_{\mathbf{q}}a_{\mathbf{p}}^\dagger|0\rangle
+=2E_{\mathbf{p}}(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{p}),
+\end{equation*}
+其中最后一步可在 \(\delta\) 的支撑上令 \(E_{\mathbf{q}}=E_{\mathbf{p}}\)。同理
+\begin{equation*}
+\langle\mathbf{q}^-|\mathbf{p}^-\rangle
+=2E_{\mathbf{p}}(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{p}),
+\qquad
+\langle\mathbf{q}^-|\mathbf{p}^+\rangle=0.
+\end{equation*}
+\item 例如 \(\phi\) 中只有湮灭算符 \(a\) 能把 \(|\mathbf{p}^+\rangle\) 送回真空，因此
+\begin{equation*}
+\begin{aligned}
+\langle0|\phi(x)|\mathbf{p}^+\rangle
+&=\sqrt{2E_{\mathbf{p}}}\int\frac{\dd^3\mathbf{k}}{(2\pi)^3\sqrt{2E_{\mathbf{k}}}}
+\ee^{-\ii k\cdot x}\langle0|a_{\mathbf{k}}a_{\mathbf{p}}^\dagger|0\rangle\\
+&=\int\dd^3\mathbf{k}\sqrt{\frac{E_{\mathbf{p}}}{E_{\mathbf{k}}}}
+\ee^{-\ii k\cdot x}\delta^{(3)}(\mathbf{k}-\mathbf{p})
+=\ee^{-\ii p\cdot x}.
+\end{aligned}
+\end{equation*}
+完全相同地，\(\langle0|\phi^\dagger(x)|\mathbf{p}^-\rangle=\ee^{-\ii p\cdot x}\)。
+取厄米共轭得到
+\(\langle\mathbf{p}^+|\phi^\dagger(x)|0\rangle=\ee^{\ii p\cdot x}\)，\(\langle\mathbf{p}^-|\phi(x)|0\rangle=\ee^{\ii p\cdot x}\)。
+\item 由 \(Q|0\rangle=Q_{\mathrm{vac}}|0\rangle\)，\([Q,a_{\mathbf{p}}^\dagger]=q a_{\mathbf{p}}^\dagger\)，\([Q,b_{\mathbf{p}}^\dagger]=-q b_{\mathbf{p}}^\dagger\)，
+\begin{equation*}
+\begin{aligned}
+Q|\mathbf{p}^+\rangle
+&=\sqrt{2E_{\mathbf{p}}}(a_{\mathbf{p}}^\dagger Q+[Q,a_{\mathbf{p}}^\dagger])|0\rangle
+= (Q_{\mathrm{vac}}+q)|\mathbf{p}^+\rangle,\\
+Q|\mathbf{p}^-\rangle
+&=(Q_{\mathrm{vac}}-q)|\mathbf{p}^-\rangle.
+\end{aligned}
+\end{equation*}
+这说明正、反标量玻色子的 \(\mathrm U(1)\) 荷分别为 \(q\) 和 \(-q\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+
+复标量场的守恒荷算符 \(Q\) 和哈密顿量算符 \(H\) 为
+\begin{equation*}
+Q=\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}
+\left(q a_{\mathbf{p}}^{\dagger}a_{\mathbf{p}}-q b_{\mathbf{p}}^{\dagger}b_{\mathbf{p}}\right)
+-(2\pi)^{3}\delta^{(3)}(\mathbf{0})\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}q,
+\end{equation*}
+\begin{equation*}
+H=\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}E_{\mathbf{p}}
+\left(a_{\mathbf{p}}^{\dagger}a_{\mathbf{p}}+b_{\mathbf{p}}^{\dagger}b_{\mathbf{p}}\right)
++(2\pi)^{3}\delta^{(3)}(\mathbf{0})\int\frac{\dd^{3}\mathbf{p}}{(2\pi)^{3}}E_{\mathbf{p}}.
+\end{equation*}
+证明 \([H,Q]=0\)。
+\begin{solution}
+把两个算符写成粒子数算符的线性组合：
+\begin{equation*}
+H=\int\frac{\dd^3\mathbf{p}}{(2\pi)^3}E_{\mathbf{p}}(N^a_{\mathbf{p}}+N^b_{\mathbf{p}})+E_{\mathrm{vac}},
+\end{equation*}
+\begin{equation*}
+Q=q\int\frac{\dd^3\mathbf{p}}{(2\pi)^3}(N^a_{\mathbf{p}}-N^b_{\mathbf{p}})+Q_{\mathrm{vac}},
+\qquad
+N^a_{\mathbf{p}}=a_{\mathbf{p}}^\dagger a_{\mathbf{p}},\quad
+N^b_{\mathbf{p}}=b_{\mathbf{p}}^\dagger b_{\mathbf{p}}.
+\end{equation*}
+先验证数算符之间确实对易。对同一 \(a\) 族，
+\begin{equation*}
+[N^a_{\mathbf{p}},N^a_{\mathbf{q}}]
+=a_{\mathbf{p}}^\dagger[a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]a_{\mathbf{q}}
+-a_{\mathbf{q}}^\dagger[a_{\mathbf{q}},a_{\mathbf{p}}^\dagger]a_{\mathbf{p}}.
+\end{equation*}
+代入 \([a_{\mathbf{p}},a_{\mathbf{q}}^\dagger]=(2\pi)^3
+\delta^{(3)}(\mathbf{p}-\mathbf{q})\)，两项在 \(\delta\) 的支撑上相同而相消，因此 \([N^a_{\mathbf{p}},N^a_{\mathbf{q}}]=0\)。
+同理 \([N^b_{\mathbf{p}},N^b_{\mathbf{q}}]=0\)，而 \(a\) 与 \(b\) 两套算符彼此对易，所以 \([N^a_{\mathbf{p}},N^b_{\mathbf{q}}]=0\)。
+于是
+\begin{equation*}
+[H,Q]
+=q\int\frac{\dd^3\mathbf{p}\,\dd^3\mathbf{q}}{(2\pi)^6}
+E_{\mathbf{p}}
+[N^a_{\mathbf{p}}+N^b_{\mathbf{p}},
+N^a_{\mathbf{q}}-N^b_{\mathbf{q}}]=0.
+\end{equation*}
+零点能和零点荷都是 \(c\)-number，也不贡献对易子。因此自由时间演化保持总 \(\mathrm U(1)\) 荷不变。
+
+\end{solution}
+\end{question}
+
+\begin{question}
+
+将复标量场 \(\phi(x)\) 分解为实标量场 \(\phi_{1}(x)\) 和 \(\phi_{2}(x)\) 的线性组合：
+\(\phi=\frac{1}{\sqrt{2}}(\phi_{1}+\ii\phi_{2})\)，\(\phi^{\dagger}=\frac{1}{\sqrt{2}}(\phi_{1}-\ii\phi_{2})\)。
+\begin{enumerate}
+\item
+  论证复标量场的 \(\mathrm U(1)\) 整体变换
+\begin{equation*}
+\phi^{\prime}(x)=\ee^{\ii q\theta}\phi(x),\qquad
+[\phi^{\dagger}(x)]^{\prime}=\ee^{-\ii q\theta}\phi^{\dagger}(x)
+\end{equation*}
+等价于实标量场的整体变换
+\begin{equation*}
+\binom{\phi_{1}^{\prime}(x)}{\phi_{2}^{\prime}(x)}
+=\begin{pmatrix}\cos q\theta&-\sin q\theta\\
+\sin q\theta&\cos q\theta\end{pmatrix}
+\binom{\phi_{1}(x)}{\phi_{2}(x)}.
+\end{equation*}
+将 \((\phi_{1},\phi_{2})^{\mathsf T}\) 看作二维线性空间中的矢量，上式即此空间中转动角为 \(q\theta\) 的 \(\mathrm{SO}(2)\) 变换。
+\item
+  证明拉氏量
+\begin{equation*}
+\mathcal{L}=\frac{1}{2}(\partial^{\mu}\phi_{1})\partial_{\mu}\phi_{1}
+-\frac{1}{2}m^{2}\phi_{1}^{2}
++\frac{1}{2}(\partial^{\mu}\phi_{2})\partial_{\mu}\phi_{2}
+-\frac{1}{2}m^{2}\phi_{2}^{2}
+\end{equation*}
+在上述 \(\mathrm{SO}(2)\) 整体变换下不变。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 令 \(\alpha=q\theta\)。由
+\(\phi=(\phi_1+\ii\phi_2)/\sqrt2\) 与 \(\phi'=\ee^{\ii\alpha}\phi\)，
+比较 \(\phi_1'+\ii\phi_2'=(\cos\alpha+\ii\sin\alpha)(\phi_1+\ii\phi_2)\) 的实部和虚部，得
+\begin{equation*}
+\phi_1'=\cos\alpha\,\phi_1-\sin\alpha\,\phi_2,
+\qquad
+\phi_2'=\sin\alpha\,\phi_1+\cos\alpha\,\phi_2.
+\end{equation*}
+因此 \((\phi_1,\phi_2)^{\mathsf{T}}\) 作一个角度为 \(q\theta\) 的 \(\mathrm{SO}(2)\) 旋转。
+\item 记 \(\Phi=(\phi_1,\phi_2)^{\mathsf T}\)，令 \(R\) 为题中的旋转矩阵，满足
+\(R^{\mathsf T}R=\mathds{1}\)。由于整体变换的 \(R\) 不依赖时空坐标，
+\(\partial_\mu\Phi'=R\partial_\mu\Phi\)，故
+\begin{equation*}
+\begin{aligned}
+\mathcal L'&=\frac12(\partial^\mu\Phi)^{\mathsf T}R^{\mathsf T}R(\partial_\mu\Phi)
+-\frac12m^2\Phi^{\mathsf T}R^{\mathsf T}R\Phi\\
+&=\frac12(\partial^\mu\Phi)^{\mathsf T}(\partial_\mu\Phi)
+-\frac12m^2\Phi^{\mathsf T}\Phi=\mathcal L.
+\end{aligned}
+\end{equation*}
+故复场的 \(\mathrm U(1)\) 整体对称性与两个实场组成的 \(\mathrm{SO}(2)\) 内部旋转完全等价。
+\end{enumerate}
+\end{solution}
+\end{question}

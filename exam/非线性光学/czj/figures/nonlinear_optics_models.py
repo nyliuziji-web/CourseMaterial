@@ -7,17 +7,17 @@ returns angles in degrees, and preserves all physically allowed branches.
 The script writes the named vector PDF and its wavelength/angle CSV only.
 """
 from pathlib import Path
-import importlib.util
 import json
+import sys
 import numpy as np
 from scipy.integrate import solve_ivp,quad
 from scipy.linalg import expm
 from scipy.special import erf,fresnel
 
 HERE=Path(__file__).resolve().parent
-ROOT=next(p for p in HERE.parents if (p/'preamble.tex').exists())
-spec=importlib.util.spec_from_file_location('course_preamble',ROOT/'preamble.py')
-style=importlib.util.module_from_spec(spec);spec.loader.exec_module(style);style.apply_style()
+ROOT=next(p for p in HERE.parents if (p/'preamble.py').is_file())
+sys.path.insert(0,str(ROOT))
+from preamble import apply_style,save_figure,COLORS,outside_legend
 import matplotlib.pyplot as plt
 
 def complex_quad(f,a,b):
@@ -115,13 +115,14 @@ def phase_matching():
     derivative=f(u2)**3*(np.cos(angle)**2*(-.020/u2**3)/no(u2)**3+np.sin(angle)**2*(-.016/u2**3)/ne(u2)**3)
     finite=(f(u2+1e-6)-f(u2-1e-6))/2e-6
     assert abs(derivative-finite)<1e-8
-    fig,ax=plt.subplots(figsize=(7.2,4.8))
+    apply_style()
+    fig,ax=plt.subplots(figsize=(7.8,3.2),layout='constrained')
     ax.plot(u,np.degrees(theta),label='Type-I phase matching')
-    ax.scatter([1],[np.degrees(angle)],color=style.COLORS[1],zorder=3)
+    ax.scatter([1],[np.degrees(angle)],color=COLORS[1],zorder=3)
     ax.set(xlabel=r'Fundamental wavelength $\lambda_1$ ($\mu$m)',ylabel=r'Matching angle $\theta$ (deg)',xlim=(.8,1.2))
-    ax.legend(loc='lower center',bbox_to_anchor=(.5,1.04));ax.grid(alpha=.18);fig.tight_layout()
+    outside_legend(ax,columns=1,side='top');ax.grid(alpha=.18)
     stem='非线性光学-czj-模拟题3-期末-fig01'
-    style.save_figure(fig,HERE/(stem+'.pdf'))
+    save_figure(fig,HERE/(stem+'.pdf'))
     np.savetxt(HERE/(stem+'.csv'),np.column_stack([u,np.degrees(theta)]),delimiter=',',header='lambda1_um,theta_deg',comments='')
     return {'phase_matching_index_error':float(error),'theta_at_1um_deg':float(np.degrees(angle)),
             'ng1_at_1um':1.53,'ng2_at_0p5um':float(f(u2)-u2*derivative),'fixed_angle_derivative_error':float(abs(derivative-finite))}

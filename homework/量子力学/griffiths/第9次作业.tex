@@ -1,0 +1,1130 @@
+\heading{第9次作业}
+
+\Needspace{185pt}
+\begin{question}
+取 $n=1,2,\ldots$，边界条件为 $\psi(0)=\psi(a)=0$；相位积分近似忽略内部台阶反射。
+质量 $m>0$ 的粒子处于宽度 $a>0$ 的无限深方势阱，阱中有一高度为 $V_0$ 且延伸至势阱一半的“搁板”。使用 WKB 近似确定能量允许值 $E_n$：
+\[
+V(x)=\begin{cases}
+V_0, & 0<x<a/2,\\
+0, & a/2<x<a,\\
+\infty, & \text{其他地方}.
+\end{cases}
+\]
+结果用 $V_0$ 和 $E_n^0=(n\pi\hbar)^2/(2ma^2)$(无搁板时无限深方势阱的第 $n$ 个允许能级)表示。设 $0<V_0<E_1^0$，先证明各定态均满足 $E_n>V_0$，再与一阶微扰论的结果比较。讨论 $V_0/E_n^0\ll1$ 时两种近似的一致性。
+\begin{solution}
+记 $H_0=-\hbar^2\partial_x^2/(2m)$ 为同一硬壁区间内的自由哈密顿量，$\mathbf{1}_{(0,a/2)}$ 为左半阱的示性函数，$E$ 为任一定态能量。由 $H=H_0+V_0\mathbf{1}_{(0,a/2)}$ 及 $V_0>0$，任一归一化定态满足
+$E=\langle H\rangle\geq\langle H_0\rangle\geq E_1^0>V_0$。
+令 $p(x)=\sqrt{2m[E-V(x)]}$。忽略台阶反射时，左壁条件选择 $p(x)^{-1/2}\sin[\hbar^{-1}\int_0^x p(u)\dd u]$；右壁要求总相位为 $n\pi$，故
+\[
+\frac{a}{2}\sqrt{2m(E_n-V_0)}+\frac{a}{2}\sqrt{2mE_n}=n\pi\hbar,
+\]
+即 $\sqrt{E_n-V_0}+\sqrt{E_n}=2\sqrt{E_n^0}$。将两根式的差写为 $V_0/(2\sqrt{E_n^0})$,相加可得
+$\sqrt{E_n}=\sqrt{E_n^0}+\frac{V_0}{4\sqrt{E_n^0}}$。
+所以
+\[
+\boxed{E_n^{\mathrm{WKB}}=E_n^0+\frac{V_0}{2}+\frac{V_0^2}{16E_n^0},\qquad n=1,2,\ldots.}
+\]
+另一根式为 $\sqrt{E_n^0}-V_0/(4\sqrt{E_n^0})>0$,满足原方程的分支条件。
+
+一阶微扰用未扰动的正弦态计算:
+$E_n^{(1)}=\frac{2V_0}{a}\int_0^{a/2}\sin^2\frac{n\pi x}{a}\dd x=\frac{V_0}{2}$。
+当 $V_0/E_n^0\ll1$ 时,WKB 式与 $E_n^0+V_0/2$ 在一阶一致。台阶处势能不缓变,故上述 WKB 式没有包含界面的全部反射效应,不能把其中的 $V_0^2$ 系数当作精确的二阶微扰结果。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{33\baselineskip}\fi
+\ifShowSolutions\else\Needspace{340pt}\fi
+\begin{question}
+设质量 $m>0$、局部动量 $p(x)=\sqrt{2m[E-V(x)]}>0$。势足够光滑，所考察区间远离转折点并满足缓变条件。撇号表示位置导数。
+
+固定一个非零参考振幅 $\psi_*$（量纲为 $\mathrm{m^{-1/2}}$），写出
+$\psi(x)=\psi_*\ee^{\ii f(x)/\hbar}$，
+其中 $f(x)$ 是作用量量纲的复函数。在波函数不为零的局部区间内选取对数支。
+\begin{enumerate}
+\item 将此代入定态方程 $-\hbar^2\psi^{\prime\prime}/(2m)+V\psi=E\psi$，记 $p=\sqrt{2m(E-V)}$，证明
+$\ii\hbar f''-(f')^2+p^2=0$。
+\item 将 $f(x)$ 按 $\hbar$ 的幂级数展开:
+$f(x)=f_0(x)+\hbar f_1(x)+\hbar^2f_2(x)+\cdots$，
+然后比较 $\hbar$ 的同次幂项系数,得
+$(f_0')^2=p^2$，$\ii f_0''=2f_0'f_1'$，$\ii f_1''=2f_0'f_2'+(f_1')^2,\ldots$
+\item 解出 $f_0(x)$ 和 $f_1(x)$；以 $C$ 表示具有波函数乘动量平方根量纲的常数振幅，证明,取 $\hbar$ 的一次项近似时,得到 $\psi\simeq Cp^{-1/2}\exp[\pm(\ii/\hbar)\int p\dd x]$。
+\end{enumerate}
+
+
+\begin{solution}
+\begin{enumerate}
+\item 在 $\psi\ne0$ 的局部区间内,
+$\psi'=\frac{\ii f'}{\hbar}\psi$，$\psi''=\left(\frac{\ii f''}{\hbar}-\frac{(f')^2}{\hbar^2}\right)\psi$。
+代入定态方程并用 $p^2=2m(E-V)$,得
+$-\ii\hbar f''+(f')^2-p^2=0$，
+即 $\boxed{\ii\hbar f''-(f')^2+p^2=0}$。
+\item 代入 $f=f_0+\hbar f_1+\hbar^2f_2+\cdots$,有
+\[
+\begin{aligned}
+0={}&p^2-(f_0')^2
++\hbar(\ii f_0''-2f_0'f_1')\\
+&+\hbar^2\bigl(\ii f_1''-2f_0'f_2'-(f_1')^2\bigr)+\cdots.
+\end{aligned}
+\]
+逐阶为零即给出题列的三个方程。
+\item 取固定参考点 $x_*$，积分得
+\[
+f_0=\pm\int_{x_*}^x p(u)\dd u+C_0,\qquad
+f_1'=\frac{\ii f_0''}{2f_0'}=\frac{\ii p'}{2p},
+\]
+所以 $f_1=(\ii/2)\ln[p(x)/p_*]+C_1$，其中任意参考动量 $p_*>0$ 使对数的自变量无量纲。常数并入总振幅后,
+\[
+\boxed{\psi(x)\simeq\frac{C}{\sqrt{p(x)}}
+\exp\left[\pm\frac{\ii}{\hbar}\int_{x_*}^x p(u)\dd u\right].}
+\]
+将振幅 $p^{-1/2}$ 的二阶导数代回方程，遗漏项相对主项的大小为 $\hbar^2|(p^{-1/2})^{\prime\prime}|/p^{3/2}$；它须远小于 $1$，通常还要求 $\hbar|p'|/p^2\ll1$。两分支的线性组合给一般 WKB 解。以上除法要求离开 $p=0$ 的转折点,而节点处不能使用同一局部对数表示。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{210pt}
+\begin{question}
+取粒子质量 $m>0$、势垒半宽 $a>0$、高度 $V_0>0$，$T$ 为透射流与入射流之比。
+粒子以能量 $0<E<V_0$ 从左入射宽度 $2a$ 的矩形势垒 $V(x)=V_0$（$|x|<a$）、区间外为零。用
+\[
+T_{\mathrm{WKB}}\simeq\ee^{-2\gamma},\qquad
+\gamma=\frac{1}{\hbar}\int_{-a}^a\sqrt{2m(V_0-E)}\dd x
+\]
+估算透射率，并与精确式
+\[
+T_{\mathrm{exact}}=\left[1+\frac{V_0^2\sinh^2(2a\kappa)}{4E(V_0-E)}\right]^{-1},\qquad
+\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar},
+\]
+在 $a\kappa\gg1$ 时比较。指出相同的主导指数、不同的前因子，并说明仅有 $T\ll1$ 为什么不足以保证这一厚势垒展开。
+\begin{solution}
+势垒内 $|p|=\hbar\kappa$ 为常数，故
+$\gamma=\frac{1}{\hbar}\int_{-a}^{a}\hbar\kappa\dd x=2a\kappa$，
+$\boxed{T_{\mathrm{WKB}}\simeq\ee^{-4a\kappa}}$。
+在厚势垒极限 $a\kappa\gg1$,$\sinh^2(2a\kappa)\simeq\ee^{4a\kappa}/4$,因而
+$\boxed{T_{\mathrm{exact}}\simeq\frac{16E(V_0-E)}{V_0^2}\ee^{-4a\kappa}}$。
+两式具有相同的主导指数,但有限前因子一般不同。方势垒边缘是突变界面,不满足平滑转折点条件,简单 WKB 指数不能给出精确的界面匹配因子。此外,$T\ll1$ 也可能由 $E\to0$ 造成,并不单独保证 $a\kappa\gg1$;上述渐近比较使用的是厚势垒条件。
+\end{solution}
+\end{question}
+
+\ifShowSolutions\Needspace{370pt}\fi
+\ifShowSolutions\else\Needspace{365pt}\fi
+\begin{question}
+$A$ 为母核质量数，$M_p,M_d,M_{\mathrm{He}}$ 分别为母原子、子原子、氦原子的质量；$r$ 为核中心至 $\alpha$ 粒子的距离。取元电荷 $e=1.602176634\times10^{-19}\,\mathrm{C}$、真空介电常量 $\epsilon_0=8.8541878128\times10^{-12}\,\mathrm{F\,m^{-1}}$、光速 $c=299792458\,\mathrm{m\,s^{-1}}$ 与约化 Planck 常量 $\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$。
+用伽莫夫模型估算 ${}^{238}\mathrm{U}$ 与 ${}^{212}\mathrm{Po}$ 的 $\alpha$ 衰变平均寿命。取核半径 $r_1=(1.25\times10^{-15}\,\mathrm{m})A^{1/3}$，
+忽略子核反冲及电子结合能差，以原子质量差 $E=Q=(M_p-M_d-M_{\mathrm{He}})c^2$ 估算释放能。所需原子质量为
+\[
+\begin{array}{c|r}
+\text{原子}&M\ (\mathrm{kg})\\\hline
+{}^{238}\mathrm{U}&3.95292634525408\times10^{-25}\\
+{}^{234}\mathrm{Th}&3.88638543955440\times10^{-25}\\
+{}^{212}\mathrm{Po}&3.52015798154340\times10^{-25}\\
+{}^{208}\mathrm{Pb}&3.45353356899448\times10^{-25}\\
+{}^4\mathrm{He}&6.64647908086919\times10^{-27}
+\end{array}
+\]
+
+用 $m_\alpha=6.6446573\times10^{-27}\,\mathrm{kg}$ 计算运动，设子核电荷数为 $Z_d$、$C=2Z_de^2/(4\pi\epsilon_0)$、$r_2=C/E$。以 $\gamma$ 为无量纲势垒作用量、$v$ 为核内尝试速度、$\tau$ 为平均寿命，采用
+\[
+\gamma\simeq\frac{\sqrt{2m_\alpha E}}{\hbar}
+\left(\frac{\pi r_2}{2}-2\sqrt{r_1r_2}\right),\qquad
+v=\sqrt{2E/m_\alpha},\qquad
+\tau=\frac{2r_1}{v}\ee^{2\gamma}.
+\]
+与参考平均寿命 $1.89\times10^{17}\,\mathrm{s}$ 和 $5.0\times10^{-7}\,\mathrm{s}$ 比较，并解释模型误差的来源。
+\begin{solution}
+两个衰变分别为
+\[
+{}^{238}_{92}\mathrm{U}\longrightarrow{}^{234}_{90}\mathrm{Th}+\alpha,
+\qquad
+{}^{212}_{84}\mathrm{Po}\longrightarrow{}^{208}_{82}\mathrm{Pb}+\alpha.
+\]
+因此 $Z_d$ 分别为 $90,82$。原子质量差中两侧电子总数相等，电子静质量抵消；按题设忽略电子结合能差，得到
+$Q_{\mathrm{U}}=6.84087\times10^{-13}\,\mathrm{J}$，
+$Q_{\mathrm{Po}}=1.43461\times10^{-12}\,\mathrm{J}$。
+库仑势垒的作用量为
+\[
+\gamma=\frac{\sqrt{2m_\alpha E}}{\hbar}
+\int_{r_1}^{r_2}\sqrt{\frac{r_2-r}{r}}\dd r.
+\]
+令 $r=r_2\sin^2\theta$，被积微元成为 $2r_2\cos^2\theta\dd\theta$，
+上下限分别为 $\arcsin\sqrt{r_1/r_2}$ 与 $\pi/2$，积分得到
+\[
+\gamma=\frac{\sqrt{2m_\alpha E}\,r_2}{\hbar}
+\left[\arccos\sqrt u-\sqrt{u(1-u)}\right],\qquad u=\frac{r_1}{r_2}.
+\]
+当 $u\ll1$，括号展开为 $\pi/2-2\sqrt u+O(u^{3/2})$，即题设近似。按这一近似实际代入，得
+\[
+\begin{array}{c|rrrr}
+&r_1\ (\mathrm{m})&r_2\ (\mathrm{m})&\gamma&v\ (\mathrm{m/s})\\\hline
+{}^{238}\mathrm{U}&7.746\times10^{-15}&6.070\times10^{-14}&47.001&1.435\times10^7\\
+{}^{212}\mathrm{Po}&7.453\times10^{-15}&2.637\times10^{-14}&17.527&2.078\times10^7
+\end{array}
+\]
+每次撞击的透射率约为 $\ee^{-2\gamma}$，尝试频率为 $v/(2r_1)$，所以
+\[
+\boxed{\tau_{\mathrm{U}}\simeq7.21\times10^{19}\,\mathrm{s},\qquad
+\tau_{\mathrm{Po}}\simeq1.20\times10^{-6}\,\mathrm{s}.}
+\]
+它们约为题给参考值的 $380$ 倍与 $2.4$ 倍。作用量进入指数，核边界或势形的较小误差就可能产生很大的寿命误差；本题 $r_1/r_2$ 分别约为 $0.128,0.283$，并非极小；完整库仑积分的 $\gamma$ 分别为 $47.852,19.339$，已能明显改变指数。核内速度、子核反冲和 $\alpha$ 粒子的预形成概率也未被精确处理。这里求得的是平均寿命，半衰期为 $t_{1/2}=\tau\ln2$。
+\end{solution}
+\end{question}
+
+\Needspace{145pt}
+\begin{question}
+取有效质量 $m>0$、元电荷 $e>0$，只求一维三角势垒在大作用量下的 WKB 领先指数。
+考虑半导体中电场诱导的齐纳隧穿。一均匀电场 $\mathbf{E}=-E_0\hat{\mathbf{x}}$,其中
+$H'=-eE_0x$，
+使能带和位置有关。然后电子就有可能从价带(下)隧穿到导带(上);采用一维三角势垒模型：$U(x)-E=E_g-eE_0x$，禁戒区 $0<x<E_g/(eE_0)$，其中 $E_g,E_0>0$。根据 $E_g$ 和 $E_0$(以及 $m,\hbar,e$)求出隧穿概率。
+\begin{solution}
+令 $u=E_g-eE_0x$，则 $\dd x=-\dd u/(eE_0)$，交换积分上下限后，无量纲势垒作用量为
+\[
+\gamma=\frac{\sqrt{2m}}{\hbar}\int_0^{E_g/(eE_0)}\sqrt{E_g-eE_0x}\dd x
+=\frac{\sqrt{2m}}{\hbar eE_0}\int_0^{E_g}\sqrt u\dd u
+=\frac{2\sqrt{2m}\,E_g^{3/2}}{3\hbar eE_0}.
+\]
+故在势垒指数足够大的 WKB 区域,
+$\boxed{T\simeq\exp\left[-\frac{4\sqrt{2m}\,E_g^{3/2}}{3\hbar eE_0}\right]}$。
+\end{solution}
+\end{question}
+
+\Needspace{175pt}
+\begin{question}
+$\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$ 为约化 Planck 常量。$E$ 是能量，$\psi$ 是位置波函数，$n=1,2,\ldots$ 从基态开始编号；第 (d) 问的数值保留六位有效数字。
+取质量 $m>0$、恒定重力加速度 $g>0$；第 (d) 问电子质量可取 $m_e=9.1093837\times10^{-31}\,\mathrm{kg}$。
+
+考虑质量为 $m$ 的粒子在均匀重力场及水平硬壁上方的量子运动，以 $x$ 表示离壁高度。
+\begin{enumerate}
+\item 作为地面以上高度 $x$ 的函数,写出势能 $V(x)$；$x<0$ 为粒子不可进入的区域。
+\item 求解该势的薛定谔方程,结果用艾里函数表示，并依据远处边界条件选取解。不必归一化 $\psi(x)$。
+\item 取 $g=9.80\,\mathrm{m/s^2}$,$m=0.100\,\mathrm{kg}$,以焦耳为单位求出前四个能量允许值,结果保留 3 位有效数字。可使用 $\Ai(-a_n)=0$ 的前四个正根 $a_n=2.3381074,4.0879494,5.5205598,6.7867081$。
+\item 在该引力场中,电子基态能量是多少?以焦耳表示。用位力关系求电子的平均离壁高度 $\langle x\rangle$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item $\boxed{V(x)=mgx\ (x>0),\quad V(x)=\infty\ (x<0)}$,且硬壁要求 $\psi(0)=0$。
+\item 定义
+\[
+\ell_g=\left(\frac{\hbar^2}{2m^2g}\right)^{1/3},\qquad
+z=\frac{x-E/(mg)}{\ell_g}.
+\]
+则薛定谔方程变为 $\dd^2\psi/\dd z^2=z\psi$。它的两个实标准解为艾里函数 $\Ai(z)$、$\Bi(z)$，分别在 $z\to+\infty$ 衰减、增长；舍去增长解，以 $C_n$ 为待定归一化系数，得到
+\[
+\boxed{\psi_n(x)=C_n\Ai(x/\ell_g-a_n),\quad
+E_n=mg\ell_g a_n,}
+\]
+其中 $a_n>0$ 满足 $\Ai(-a_n)=0$,由 $\psi(0)=0$ 决定。
+\item 对 $m=0.100\,\mathrm{kg}$、$g=9.80\,\mathrm{m/s^2}$,
+$\ell_g=3.84266\times10^{-23}\,\mathrm{m}$。
+以三位有效数字表示,
+\[
+\boxed{(E_1,E_2,E_3,E_4)
+=(8.80,15.4,20.8,25.6)\times10^{-23}\,\mathrm{J}.}
+\]
+\item 对电子,$\ell_g=8.80994\times10^{-4}\,\mathrm{m}$,故
+$\boxed{E_1=1.83888\times10^{-32}\,\mathrm{J}}$。
+以 $T=-\hbar^2\partial_x^2/(2m)$ 为动能，$\lambda>0$ 为无量纲伸缩因子。对归一化定态作保范数伸缩 $\psi_\lambda(x)=\sqrt\lambda\,\psi(\lambda x)$，
+其硬壁条件保持不变，能量期望为
+$\mathcal{E}(\lambda)=\lambda^2\langle T\rangle+\lambda^{-1}mg\langle x\rangle$。
+定态使 $\mathcal{E}'(1)=0$，故 $2\langle T\rangle=mg\langle x\rangle$。
+再由 $E=\langle T\rangle+mg\langle x\rangle$，
+$\boxed{\langle x\rangle_1=\frac{2E_1}{3mg}=1.37324\times10^{-3}\,\mathrm{m}}$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{155pt}
+\begin{question}
+$x$ 为高度，$\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$ 为约化 Planck 常量，$n=1,2,\ldots$ 从基态编号；波函数在 $x=0$ 为零，在无穷远平方可积。$\Ai(z)$ 是方程 $y^{\prime\prime}=zy$ 在正无穷衰减的标准艾里解。
+取粒子质量 $m>0$、重力加速度 $g>0$。
+
+考虑半直线势 $V(x)=mgx$（$x>0$）和 $x=0$ 的无限高硬壁，使用 WKB 近似。
+\begin{enumerate}
+\item 用 $m,g$ 和 $\hbar$ 表示能量允许值 $E_n$。
+\item 代入 $m=0.100\,\mathrm{kg}$、$g=9.80\,\mathrm{m/s^2}$，并与 $E_n=mg\ell_g a_n$ 比较，其中 $\ell_g=[\hbar^2/(2m^2g)]^{1/3}$，艾里零点满足 $\Ai(-a_n)=0$，前四个正根为 $2.3381074,4.0879494,5.5205598,6.7867081$。
+\item 量子数 $n$ 必须有多大才能使球的平均高度达到离地 $1\,\mathrm{m}$?
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 以 $E$ 为能量，软转折点为 $x_0=E/(mg)$，允许区动量为 $p(x)=\sqrt{2m(E-mgx)}$。衰减的艾里解在允许区的渐近形式正比于
+$p(x)^{-1/2}\sin\left[\frac{1}{\hbar}\int_x^{x_0}p(u)\dd u+\frac{\pi}{4}\right]$。
+硬壁条件使 $\hbar^{-1}\int_0^{x_0}p\dd x+\pi/4=n\pi$，故
+\[
+\int_0^{x_0}\sqrt{2m(E-mgx)}\dd x
+=\frac{2\sqrt{2m}}{3mg}E^{3/2}
+=(n-\tfrac{1}{4})\pi\hbar.
+\]
+因此
+\[
+\boxed{E_n^{\mathrm{WKB}}
+=\left[\frac{3\pi\hbar g\sqrt m}{2\sqrt2}(n-\tfrac{1}{4})\right]^{2/3},
+\quad n=1,2,\ldots.}
+\]
+\item 用题设参数实际计算,得到
+\[
+\begin{array}{c|rrr}
+n&E_n^{\mathrm{exact}}/(10^{-23}\,\mathrm{J})&E_n^{\mathrm{WKB}}/(10^{-23}\,\mathrm{J})&\text{相对误差}\\\hline
+1&8.80486&8.73762&-0.764\%\\
+2&15.3944&15.3713&-0.150\%\\
+3&20.7894&20.7766&-0.0615\%\\
+4&25.5574&25.5490&-0.0332\%
+\end{array}
+\]
+WKB 从基态起就给出相当接近的能量,且误差随 $n$ 增大而减小。
+\item 半轴伸缩 $\psi_\lambda(x)=\sqrt\lambda\psi(\lambda x)$ 保持硬壁条件，能量驻值给出 $2\langle T\rangle=mg\langle x\rangle$，故 $\langle x\rangle=2E/(3mg)$。平均高度 $H=1\,\mathrm{m}$ 对应 $E=3mgH/2$。于是
+\[
+\boxed{n\simeq\frac{1}{4}+
+\frac{2\sqrt{2m}}{3mg\pi\hbar}\left(\frac{3mgH}{2}\right)^{3/2}
+\simeq1.64\times10^{33}.}
+\]
+这是满足该宏观平均高度的量子数尺度。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+束缚态波函数在全轴平方可积。
+利用 WKB 近似求解势 $V(x)=m\omega^2x^2/2$（$m,\omega>0$）的能量允许值。
+\begin{solution}
+两软转折点为 $\pm x_0$,其中 $x_0=\sqrt{2E/(m\omega^2)}$。取 $x=x_0\sin\theta$,
+\[
+\begin{aligned}
+\int_{-x_0}^{x_0}\sqrt{2mE-m^2\omega^2x^2}\dd x
+&=\sqrt{2mE}\,x_0\int_{-\pi/2}^{\pi/2}\cos^2\theta\dd\theta\\
+&=\frac{\pi E}{\omega}.
+\end{aligned}
+\]
+两软转折点各贡献 $\pi/4$ 相位，量子化条件为 $\pi E/\omega=(n+1/2)\pi\hbar$。
+因此
+\[
+\boxed{E_n=\hbar\omega(n+\tfrac{1}{2}),\qquad n=0,1,2,\ldots.}
+\]
+本势的 WKB 量子化能级恰与精确值一致;这并不表示 WKB 波函数在转折点处也成为精确解。
+\end{solution}
+\end{question}
+
+\Needspace{215pt}
+\begin{question}
+$x$ 为位置，$V(x)=m\omega^2x^2/2$ 为势能，$E_n=(n+1/2)\hbar\omega$；撇号表示位置导数。$\Ai(z)$ 为 $y^{\prime\prime}=zy$ 的衰减标准解。
+取 $m,\omega>0$，$n=0,1,\ldots$，$x_2>0$ 为右转折点，$d\ge0$。
+
+质量为 $m$ 的粒子处于谐振子的第 $n$ 能级上(角频率 $\omega$)。
+\begin{enumerate}
+\item 求转折点 $x_2$。
+\item 在线性势 $V_{\mathrm{lin}}(x)=V(x_2)+V^{\prime}(x_2)(x-x_2)$ 的误差达到 $1\%$ 之前,此时距转折点上方有多远距离($d$)?即,如果
+$\frac{V(x_2+d)-V_{\mathrm{lin}}(x_2+d)}{V(x_2)}=0.01$，
+那么 $d$ 是多少?
+\item 取 $z=\alpha(x-x_2)$。当 $z\ge5$ 时，用 $\Ai(z)\simeq z^{-1/4}\exp(-2z^{3/2}/3)/(2\sqrt\pi)$ 的相对误差小于 $1\%$。定义 $\alpha=[2mV^{\prime}(x_2)/\hbar^2]^{1/3}$。对于 (b) 中的 $d$ 值，求满足 $\alpha d\ge5$ 时的最小值 $n$。(对于任何大于该值的 $n$,存在一个重叠区域,其中线性势的精度可以达到 $1\%$,而且大 $z$ 艾里函数的形式也准确到 $1\%$。)
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 由 $V(x_2)=(n+1/2)\hbar\omega$,
+$\boxed{x_2=\sqrt{\frac{(2n+1)\hbar}{m\omega}}}$。
+\item 线性势为 $V_{\mathrm{lin}}(x_2+d)=E_n+m\omega^2x_2d$,遗漏项恰为 $m\omega^2d^2/2$。故题定误差为 $d^2/x_2^2$,从而
+$\boxed{d=0.1x_2}$。
+\item 线性化薛定谔方程的艾里尺度满足
+$\alpha=\left(\frac{2mV'(x_2)}{\hbar^2}\right)^{1/3}
+=\left(\frac{2m^2\omega^2x_2}{\hbar^2}\right)^{1/3}$。
+代入第 (a)、(b) 问的结果：
+\[
+\alpha d=0.1\left(\frac{2m^2\omega^2x_2^4}{\hbar^2}\right)^{1/3}
+=0.2(n+\tfrac{1}{2})^{2/3}.
+\]
+要求 $\alpha d\geq5$ 等价于 $n+1/2\geq125$,所以最小整数为 $\boxed{n=125}$。此时存在同时满足题定两项局部误差指标的重叠区。这不等于整体波函数误差小于 $1\%$；第 (b) 问仅控制势能线性化误差，且分母取的是 $V(x_2)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{85pt}
+\begin{question}
+取质量 $m>0$，假定局部线性势与转折点外 WKB 近似存在有效重叠区。
+设 $x_1$ 是简单转折点，$V(x_1)=E$、$V^{\prime}(x_1)<0$，左侧为禁戒区、右侧为允许区。在线性化势中用艾里函数推导连接公式，给出左侧衰减项和增长项分别对应的右侧振荡项，包括相对振幅与 $\pi/4$ 相位。
+\begin{solution}
+令 $F=-V'(x_1)>0$。在转折点附近取
+\[
+V(x)-E\simeq-F(x-x_1),\qquad
+\alpha=\left(\frac{2mF}{\hbar^2}\right)^{1/3},\qquad
+z=\alpha(x_1-x).
+\]
+薛定谔方程化为 $\psi_{zz}-z\psi=0$,故局部解为
+$a\Ai(z)+b\Bi(z)$，$a,b$ 为复振幅。采用标准艾里函数的领先渐近式：
+\[
+\begin{aligned}
+\Ai(z)&\sim\frac{z^{-1/4}}{2\sqrt\pi}\ee^{-2z^{3/2}/3},&
+\Bi(z)&\sim\frac{z^{-1/4}}{\sqrt\pi}\ee^{2z^{3/2}/3},\\
+\Ai(-s)&\sim\frac{s^{-1/4}}{\sqrt\pi}
+ \sin\left(\frac{2}{3}s^{3/2}+\frac{\pi}{4}\right),&
+\Bi(-s)&\sim\frac{s^{-1/4}}{\sqrt\pi}
+ \cos\left(\frac{2}{3}s^{3/2}+\frac{\pi}{4}\right),
+\end{aligned}
+\]
+其中 $z,s>0$,渐近匹配须在局部线性势与 WKB 均有效的重叠区进行。记
+\[
+\kappa=\sqrt{2m(V-E)},\quad p=\sqrt{2m(E-V)},\quad
+I=\frac{1}{\hbar}\int_x^{x_1}\kappa\,\dd x',\quad
+\vartheta=\frac{1}{\hbar}\int_{x_1}^xp\,\dd x'.
+\]
+在线性近似下,$\kappa=\hbar\alpha\sqrt z$、$p=\hbar\alpha\sqrt s$,
+$I=2z^{3/2}/3$、$\vartheta=2s^{3/2}/3$。将
+$a=2\sqrt\pi D/\sqrt{\hbar\alpha}$、$b=\sqrt\pi C/\sqrt{\hbar\alpha}$
+其中 $C,D$ 为禁戒区增长、衰减项的常数振幅，代入上述渐近式，得到连接关系
+\[
+\boxed{
+\frac{D\ee^{-I}+C\ee^I}{\sqrt\kappa}
+\ \longleftrightarrow\
+\frac{2D\sin(\vartheta+\pi/4)+C\cos(\vartheta+\pi/4)}{\sqrt p}.}
+\]
+令增长系数 $C=0$,即得倾斜向下转折点的衰减解连接公式。
+\end{solution}
+\end{question}
+
+\Needspace{245pt}
+\begin{question}
+取质量 $m>0$、实势 $V$，转折点之外满足 WKB 缓变条件。
+考虑具有两个充分分离的简单转折点 $x_1<x_2$ 的光滑势垒，$V<E$ 于两侧、$V>E$ 于中间。粒子从左入射，右侧无入射波。记
+\[
+S=\frac{1}{\hbar}\int_x^{x_1}p\dd x',\quad
+I=\frac{1}{\hbar}\int_{x_1}^x\kappa\dd x',\quad
+\vartheta=\frac{1}{\hbar}\int_{x_2}^xp\dd x',
+\]
+其中 $p=\sqrt{2m(E-V)}$、$\kappa=\sqrt{2m(V-E)}$ 分别用于允许区、禁戒区。设
+\[
+\psi\simeq\begin{cases}
+ p^{-1/2}(A\ee^{-\ii S}+B\ee^{\ii S}),&x<x_1,\\
+ \kappa^{-1/2}(C\ee^I+D\ee^{-I}),&x_1<x<x_2,\\
+ p^{-1/2}F\ee^{\ii\vartheta},&x>x_2.
+\end{cases}
+\]
+利用两处艾里连接关系求透射率 $T=|F/A|^2$ 与反射率 $R=|B/A|^2$，保留禁戒区的增长与衰减两项。验证流守恒，并求 $\gamma=\hbar^{-1}\int_{x_1}^{x_2}\kappa\dd x\gg1$ 时的主导结果。
+\begin{solution}
+概率流为 $j=(\hbar/m)\Im(\psi^*\psi')$。由于 $S'=-p/\hbar$，左侧 $A\ee^{-\ii S}/\sqrt p$ 向右传播，流为 $|A|^2/m$；$B$ 项向左传播，流为 $-|B|^2/m$。右侧透射流为 $|F|^2/m$，所以题设的振幅平方比正好是通量比。
+
+在左转折点，增长项 $C\ee^I$ 对应 $C\cos(S+\pi/4)$，衰减项 $D\ee^{-I}$ 对应 $2D\sin(S+\pi/4)$。展开得
+\[
+A=\ee^{-\ii\pi/4}\left(\frac{C}{2}+\ii D\right),\qquad
+B=\ee^{\ii\pi/4}\left(\frac{C}{2}-\ii D\right).
+\]
+在右转折点附近令 $J=\hbar^{-1}\int_x^{x_2}\kappa\dd x'$，则 $I=\gamma-J$，禁戒区解为
+$\frac{1}{\sqrt\kappa}\left(C\ee^\gamma\ee^{-J}+D\ee^{-\gamma}\ee^J\right)$。
+连接到右侧后，左行波系数必须为零，因此
+\[
+\ii C\ee^\gamma+\frac{D}{2}\ee^{-\gamma}=0,\qquad
+F=\ee^{\ii\pi/4}\left(-\ii C\ee^\gamma+\frac{D}{2}\ee^{-\gamma}\right).
+\]
+联立解得
+\[
+C=\frac{\ii}{2}\ee^{-\ii\pi/4}F\ee^{-\gamma},\qquad
+D=\ee^{-\ii\pi/4}F\ee^\gamma,
+\]
+从而
+\[
+A=F\left(\ee^\gamma+\frac{1}{4}\ee^{-\gamma}\right),\qquad
+B=-\ii F\left(\ee^\gamma-\frac{1}{4}\ee^{-\gamma}\right).
+\]
+这一级连接近似给出
+\[
+\boxed{T=\frac{\ee^{-2\gamma}}{(1+\ee^{-2\gamma}/4)^2},\qquad
+R=\frac{(1-\ee^{-2\gamma}/4)^2}{(1+\ee^{-2\gamma}/4)^2}.}
+\]
+分子相加恰等于共同分母，故 $R+T=1$。当 $\gamma\gg1$，$T\simeq\ee^{-2\gamma}$。两个转折点必须有各自的匹配区；当它们在势垒顶附近合并时，以上非均匀连接近似不再可靠。
+\end{solution}
+\end{question}
+
+\Needspace{115pt}
+\begin{question}
+$x$ 为位置，$m$ 为质量，$\omega$ 为角频率。波函数在硬壁为零、在无穷远衰减；以下比较同一整体相位下的实波函数，$L^2$ 误差指差的模平方积分再开平方。
+取 $m,\omega>0$；所有修补宽度以所定义的振子长度为单位。
+
+半谐振子为 $V(x)=m\omega^2x^2/2$（$x>0$）及 $x=0$ 的无限高硬壁。按 $n=1,2,\ldots$ 编号，$E_n=(2n-1/2)\hbar\omega$。绘图将第 $n=3$ 个能级的归一化 WKB 波函数与精确解波函数做比较。比较几组修补区宽度，给出所选修补区与过渡函数，用数值积分归一化，列出归一化常数及与精确解的 $L^2$ 误差。
+\begin{solution}
+半谐振子 $n=3$ 对应普通谐振子的厄米指标 $5$，能量为 $11\hbar\omega/2$。令
+\[
+\ell=\sqrt{\frac{\hbar}{m\omega}},\qquad \xi=\frac{x}{\ell},\qquad
+b=\sqrt{11},\qquad \psi(x)=\ell^{-1/2}\varphi(\xi).
+\]
+精确归一化解为
+\[
+\varphi_{\mathrm{ex}}(\xi)=
+\frac{\sqrt2}{\pi^{1/4}\sqrt{2^5\,5!}}H_5(\xi)\ee^{-\xi^2/2},\qquad
+H_5(\xi)=32\xi^5-160\xi^3+120\xi,\quad \xi\ge0.
+\]
+先把禁戒区 WKB 系数取为 $1$,则转折点两侧的未归一化外解为
+\[
+f_{\mathrm{W}}(\xi)=
+\begin{cases}
+2(11-\xi^2)^{-1/4}\sin[S(\xi)+\pi/4],&0\le\xi<b,\\
+(\xi^2-11)^{-1/4}\ee^{-K(\xi)},&\xi>b,
+\end{cases}
+\]
+其中直接积分给出
+\[
+\begin{aligned}
+S(\xi)&=\frac{1}{2}\left[11\arccos\frac{\xi}{b}-\xi\sqrt{11-\xi^2}\right],\\
+K(\xi)&=\frac{1}{2}\left[\xi\sqrt{\xi^2-11}-11\operatorname{arcosh}\frac{\xi}{b}\right].
+\end{aligned}
+\]
+由 $S(0)+\pi/4=3\pi$，硬壁条件已满足。在 $\xi=b$ 附近,
+薛定谔方程中的 $\xi^2-11$ 近似为 $2b(\xi-b)$,以 $\Ai(z)$ 表示 $y^{\prime\prime}=zy$ 的衰减标准解，匹配的艾里解为
+\[
+f_{\mathrm{A}}(\xi)=\frac{2\sqrt\pi}{\sqrt\alpha}
+\Ai\bigl(\alpha(\xi-b)\bigr),\qquad \alpha=(2b)^{1/3}.
+\]
+该系数使其两侧渐近振幅分别与 $f_{\mathrm{W}}$ 的 $2$ 和 $1$ 相符。
+
+为得到可直接积分的平滑修补,取 $d=|\xi-b|$。取 $0<c<o<b$。在 $d\le c$ 使用
+$f_{\mathrm{A}}$,在 $d\ge o$ 使用 $f_{\mathrm{W}}$;中间条带内使用
+\[
+f=(1-w)f_{\mathrm{A}}+wf_{\mathrm{W}},\qquad
+w=3t^2-2t^3,\quad t=\frac{d-c}{o-c}.
+\]
+因 $w'(0)=w'(1)=0$,拼接函数及其一阶导数连续。该过渡是近似插值，误差以下述精确解为基准。
+逐段数值积分 $\int_0^\infty f^2\,\dd\xi$,再令
+$\varphi_{\mathrm{W}}=Nf$，其中 $N=[\int_0^\infty f^2\dd\xi]^{-1/2}$，误差为 $[\int_0^\infty|\varphi_{\mathrm{W}}-\varphi_{\mathrm{ex}}|^2\dd\xi]^{1/2}$。$c,o,N$ 均无量纲，得到如下几次宽度尝试:
+\[
+\begin{array}{c|c|c|c}
+c&o&N&\|\varphi_{\mathrm{W}}-\varphi_{\mathrm{ex}}\|_2\\\hline
+0.10&0.35&0.548703&0.04579\\
+0.20&0.50&0.556619&0.02713\\
+0.30&0.65&0.561459&0.01779\\
+0.40&0.80&0.564522&0.01465\\
+0.50&1.00&0.566963&0.01592
+\end{array}
+\]
+下图采用这几组中误差最小的 $(c,o)=(0.40,0.80)$,对应
+$\int f^2\dd\xi=3.13789050$、$N=0.564522307$。
+
+\pyfig[0.92\linewidth]{homework/量子力学/griffiths/figures/第9次作业-fig01.pdf}{半谐振子第 $3$ 个能级。
+实线为精确解,虚线为数值归一化后的 WKB—艾里修补解;深、浅阴影分别标出
+艾里核心区及包含过渡条带的修补区。右图给出两解之差。}
+
+\end{solution}
+\end{question}
+
+\Needspace{125pt}
+\begin{question}
+取质量 $m>0$，束缚态在全轴平方可积。
+利用 WKB 近似求一般幂律势的能量允许值。设
+$V(x)=\alpha |x|^\nu$，
+其中 $\alpha>0$、$\nu>0$。对 $\nu=2$ 验证所得能级。
+\begin{solution}
+转折点为
+$x=\pm x_0$,其中 $x_0=(E/\alpha)^{1/\nu}$。两端各有艾里衰减解的 $\pi/4$ 相位，阱内正弦相位相容要求总作用量为 $(n+1/2)\pi\hbar$，所以
+\[
+I=2\int_0^{x_0}\sqrt{2m(E-\alpha x^\nu)}\,\dd x
+=\left(n+\frac{1}{2}\right)\pi\hbar,\qquad n=0,1,2,\ldots.
+\]
+定义 Beta 函数 $B(v,w)=\int_0^1t^{v-1}(1-t)^{w-1}\dd t$（$v,w>0$）。依次令 $y=x/x_0$、$t=y^\nu$，得到
+\[
+\begin{aligned}
+I&=2\sqrt{2m}\,\alpha^{-1/\nu}E^{1/2+1/\nu}
+  \int_0^1(1-y^\nu)^{1/2}\,\dd y,\\
+\int_0^1(1-y^\nu)^{1/2}\,\dd y
+&=\frac{1}{\nu}\int_0^1t^{1/\nu-1}(1-t)^{1/2}\,\dd t
+=\frac{1}{\nu} B\left(\frac{1}{\nu},\frac{3}{2}\right).
+\end{aligned}
+\]
+因此
+\[
+\boxed{E_n\simeq
+\left[\frac{(n+1/2)\pi\hbar\nu\,\alpha^{1/\nu}}{2\sqrt{2m}\,B(1/\nu,3/2)}\right]^{2\nu/(\nu+2)}.}
+\]
+取 $\nu=2$，定义角频率 $\omega=\sqrt{2\alpha/m}$。用 $t=\sin^2\theta$ 计算，得到
+$B(1/2,3/2)=2\int_0^{\pi/2}\cos^2\theta\dd\theta=\pi/2$,
+上式化为 $E_n=(n+1/2)\hbar\omega$，恰与谐振子精确能谱一致。一般 $\nu$ 下结果是大作用量的领先能谱；尤其 $0<\nu<1$ 时原点为尖点，局部 WKB 波函数在那里并不均匀有效，不能据此把低能级或原点附近的振幅当成精确结果。
+\end{solution}
+\end{question}
+
+\Needspace{90pt}
+\begin{question}
+$x\in\mathbb{R}$ 为位置，$\sech z=1/\cosh z$；$E<0$ 为束缚态能量，波函数在全轴归一化，$n=0,1,\ldots$ 从基态编号。
+取粒子质量 $m>0$，本题 $a$ 为逆长度参数，单位是 $\mathrm{m^{-1}}$。
+
+对势 $V(x)=-\hbar^2a^2\sech^2(ax)/m$（$a>0$）使用 WKB 量子化，求允许的束缚态数及能量。精确结果为唯一束缚态 $\psi_0=\sqrt{a/2}\sech(ax)$、$E_0=-\hbar^2a^2/(2m)$；与之比较。
+\begin{solution}
+题设势为 $V=-U_0\sech^2(ax)$,
+其中 $U_0=\hbar^2a^2/m$,取 $a>0$。写 $E=-\varepsilon$,
+$0<\varepsilon<U_0$，并令 $u=\tanh(ax)$，故 $\dd x=\dd u/[a(1-u^2)]$。两转折点对应
+$u=\pm u_0$,其中 $u_0^2=1-\varepsilon/U_0$,故作用量为
+\[
+I=\frac{\sqrt{2mU_0}}{a}
+\int_{-u_0}^{u_0}\frac{\sqrt{u_0^2-u^2}}{1-u^2}\,\dd u.
+\]
+再令 $u=u_0\sin\theta$,得到
+\[
+\begin{aligned}
+\int_{-u_0}^{u_0}\frac{\sqrt{u_0^2-u^2}}{1-u^2}\,\dd u
+&=\int_{-\pi/2}^{\pi/2}
+ \left[1-\frac{1-u_0^2}{1-u_0^2\sin^2\theta}\right]\dd\theta\\
+&=\pi\left(1-\sqrt{1-u_0^2}\right).
+\end{aligned}
+\]
+最后一步用 $t=\tan\theta$，所需积分变为 $\int_{-\infty}^{\infty}\dd t/[1+(1-u_0^2)t^2]=\pi/\sqrt{1-u_0^2}$。
+因此
+\[
+I=\frac{\pi}{a}\left(\sqrt{2mU_0}-\sqrt{2m\varepsilon}\right)
+=\left(n+\frac{1}{2}\right)\pi\hbar.
+\]
+这给出
+\[
+\boxed{E_n^{\mathrm{WKB}}=-\frac{\hbar^2a^2}{2m}
+ \left(\sqrt2-n-\frac{1}{2}\right)^2,\qquad n+\frac{1}{2}<\sqrt2.}
+\]
+正平方根的条件不可在平方后丢掉,它只允许 $n=0$。
+于是唯一的 WKB 束缚态为
+$E_0^{\mathrm{WKB}}=-0.417893\frac{\hbar^2a^2}{m}$。
+与题给精确结果比较，WKB 给出的结合能小约 $16.4\%$;
+它保留了正确的束缚态个数,但最低能级的半经典近似误差并不小。
+\end{solution}
+\end{question}
+
+\Needspace{205pt}
+\begin{question}
+$r>0$ 为径向距离，$\ell$ 为轨道角动量量子数，$R(r)$ 为径向波函数，$u(r)=rR(r)$ 满足 $\int_0^\infty|u|^2\dd r=1$；$E$ 为能量，$p(r)=\sqrt{2m[E-V(r)]}$ 为允许区径向动量，$n=1,2,\ldots$。
+取粒子质量 $m>0$，$V_0$ 的单位为 $\mathrm{J}$，$a$ 为长度。
+
+球对称问题在 $\ell=0$ 时，$u=rR$ 满足 $-\hbar^2u^{\prime\prime}/(2m)+V(r)u=Eu$、$u(0)=0$。采用以下径向半经典量子化近似：
+$\int_0^{r_0}p(r)\,\dd r=(n-1/4)\pi\hbar$，
+其中 $r_0$ 是外转折点，$r=0$ 以硬壁相位近似处理。利用该公式估计如下对数势中粒子能量允许值:
+$V(r)=V_0\ln(r/a)$
+（$V_0>0$、$a>0$）。仅对 $\ell=0$ 的情况进行讨论。证明能级间隔与质量无关。
+
+\begin{solution}
+由 $V(r_0)=E$ 得 $r_0=a\ee^{E/V_0}$。令 $r=r_0\ee^{-t}$,则
+$E-V_0\ln(r/a)=V_0t$、$\dd r=-r_0\ee^{-t}\dd t$，反转上下限后有
+\[
+\begin{aligned}
+\int_0^{r_0}p(r)\,\dd r
+&=r_0\sqrt{2mV_0}\int_0^\infty t^{1/2}\ee^{-t}\,\dd t\\
+&=a\ee^{E/V_0}\sqrt{2mV_0}\,\frac{\sqrt\pi}{2}
+=\left(n-\frac{1}{4}\right)\pi\hbar.
+\end{aligned}
+\]
+解得
+\[
+\boxed{E_n\simeq V_0\ln\left[
+\frac{2\sqrt\pi\hbar(n-1/4)}{a\sqrt{2mV_0}}\right],\quad n=1,2,\ldots.}
+\]
+相邻能级间隔为
+\[
+\boxed{E_{n+1}-E_n\simeq V_0\ln\frac{n+3/4}{n-1/4},}
+\]
+\par\noindent\begin{minipage}{\linewidth}
+其中质量完全消去。事实上，间隔与质量无关并不限于 WKB 近似。
+令 $r=\ell_m\rho$、$\ell_m=\hbar/\sqrt{mV_0}$，并取 $v(\rho)=\sqrt{\ell_m}u(\ell_m\rho)$ 保持范数与原点边界，则精确的 $\ell=0$ 径向哈密顿量变为
+\[
+H=V_0\left[-\frac{1}{2}\frac{\dd^2}{\dd\rho^2}+\ln\rho\right]
+  +V_0\ln\frac{\ell_m}{a},\qquad v(0)=0.
+\]
+方括号内的无量纲本征值问题与质量无关；质量只出现在一个共同的加法常数中，
+所以在固定 $V_0,a$ 时，全部精确能级间隔也与质量无关。
+\end{minipage}\par
+
+\end{solution}
+\end{question}
+
+\Needspace{235pt}
+\begin{question}
+$r>0$ 为电子至核的距离，$m_e$ 为电子质量，$\epsilon_0$ 为真空介电常量；$E<0$ 为能量，$p(r)=\sqrt{2m[E-V_{\mathrm{eff}}(r)]}$，$r_1<r_2$ 为两正转折点。$n$ 为主量子数，$n_r$ 为径向节点数，$\ell$ 为轨道角动量量子数。
+采用固定质子核模型，$m=m_e>0$，$e>0$ 为元电荷，$\ell$ 为正整数。
+
+采用双软转折点 WKB 条件
+$\int_{r_1}^{r_2}p(r)\,\dd r=(n'-1/2)\pi\hbar$，
+估算氢原子的束缚态能量。取 $\ell\ge1$，径向有效势为 $V_{\mathrm{eff}}=-e^2/(4\pi\epsilon_0r)+\hbar^2\ell(\ell+1)/(2mr^2)$。$n^{\prime}=n_r+1$ 按径向节点数 $n_r$ 从零开始编号。与氢原子主量子数的关系为$n'=n-\ell$;将此代入,在大 $\ell$ 极限展开平方根,并将结果与玻尔公式做比较。
+
+\begin{solution}
+记 $k=e^2/(4\pi\epsilon_0)$、$E=-\varepsilon<0$。保留题目指定的
+离心项,径向动量为
+\[
+p(r)=\sqrt{-2m\varepsilon+\frac{2mk}{r}
+-\frac{\hbar^2\ell(\ell+1)}{r^2}}
+=\frac{\sqrt{2m\varepsilon}}{r}\sqrt{(r-r_1)(r_2-r)}.
+\]
+对于 $\ell\ge1$ 有两个正的转折点,其和与积满足
+\[
+r_1+r_2=\frac{k}{\varepsilon},\qquad
+r_1r_2=\frac{\hbar^2\ell(\ell+1)}{2m\varepsilon}.
+\]
+令 $c=(r_1+r_2)/2$、$d=(r_2-r_1)/2$，换元 $r=c+d\cos\theta$。由
+\[
+\frac{d^2\sin^2\theta}{c+d\cos\theta}
+=c-d\cos\theta-\frac{c^2-d^2}{c+d\cos\theta},
+\qquad
+\int_0^\pi\frac{\dd\theta}{c+d\cos\theta}
+=\frac{\pi}{\sqrt{c^2-d^2}},
+\]
+其中后一积分由 $t=\tan(\theta/2)$ 得到，可得
+\[
+\begin{aligned}
+\int_{r_1}^{r_2}p\,\dd r
+&=\frac{\pi}{2}\sqrt{2m\varepsilon}
+ \left(r_1+r_2-2\sqrt{r_1r_2}\right)\\
+&=\pi\left[k\sqrt{\frac{m}{2\varepsilon}}
+-\hbar\sqrt{\ell(\ell+1)}\right].
+\end{aligned}
+\]
+令其等于题面给定的 $(n'-1/2)\pi\hbar$,便有
+\[
+\boxed{E_{n'\ell}^{\mathrm{WKB}}=
+-\frac{mk^2}{2\hbar^2\left[n'-1/2+\sqrt{\ell(\ell+1)}\right]^2}.}
+\]
+代入 $n'=n-\ell$。
+
+令 $L=\ell+1/2$,则所要求的平方根展开为
+\[
+\sqrt{\ell(\ell+1)}
+=L\sqrt{1-\frac{1}{4L^2}}
+=L-\frac{1}{8L}-\frac{1}{128L^3}+O(L^{-5}).
+\]
+因此分母中的有效主量子数为 $n-\delta_\ell$,其中
+$\delta_\ell=1/(8L)+1/(128L^3)+\cdots$。与玻尔能级比较,
+\[
+\boxed{E_{n\ell}^{\mathrm{WKB}}
+=-\frac{mk^2}{2\hbar^2n^2}
+ \left[1+\frac{2\delta_\ell}{n}
+ +O\!\left(\frac{\delta_\ell^2}{n^2}\right)\right].}
+\]
+未修正的径向 WKB 因而比玻尔结果略低,并引入微弱的 $\ell$ 依赖;
+在大 $\ell$ 的半经典极限趋于玻尔公式。
+
+\end{solution}
+\end{question}
+
+\Needspace{680pt}
+\begin{question}
+$x$ 为位置；$D$ 为常数振幅，禁戒区取 $p=\ii\sqrt{2m(V-E)}$，故 $|p|=\sqrt{2m(V-E)}$。$\psi_n^\pm$ 为同一双重态中归一化的偶、奇本征函数，$n=0,1,\ldots$，$t$ 表示时间。第 (d) 问的 $a$ 为两阱中心距离的一半，$\omega$ 为各阱的角频率。
+取质量 $m>0$；第 (d)--(f) 问取 $a,\omega>0$，讨论低于中心势垒的能量，在能级劈裂和振荡公式中取高势垒极限。
+
+考虑光滑偶势 $V(x)$ 的对称双阱。能量 $E<V(0)$ 时有四个简单转折点 $-x_2<-x_1<x_1<x_2$，两阱为允许区，中间和两外侧为禁戒区。记允许区动量 $p=\sqrt{2m(E-V)}$。
+\begin{enumerate}
+\item 分别写出 $x>x_2$、$x_1<x<x_2$ 和 $0<x<x_1$ 区域的 WKB 波函数。在 $x_1$ 和 $x_2$ 处加上适当连接公式,证明
+\[
+\psi(x)\approx\begin{cases}
+\dfrac{D}{\sqrt{|p(x)|}}\exp\left[-\dfrac{1}{\hbar}\int_{x_2}^{x}|p(x')|\,\dd x'\right], & x>x_2,\\[1.2em]
+\dfrac{2D}{\sqrt{p(x)}}\sin\left[\dfrac{1}{\hbar}\int_x^{x_2}p(x')\,\dd x'+\dfrac{\pi}{4}\right], & x_1<x<x_2,\\[1.2em]
+\dfrac{D}{\sqrt{|p(x)|}}\left[2\cos\theta\,\ee^{\frac{1}{\hbar}\int_x^{x_1}|p(x')|\,\dd x'}+\sin\theta\,\ee^{-\frac{1}{\hbar}\int_x^{x_1}|p(x')|\,\dd x'}\right], & 0<x<x_1,
+\end{cases}
+\]
+其中
+$\theta=\frac{1}{\hbar}\int_{x_1}^{x_2}p(x)\,\dd x$。
+\item 由于 $V(x)$ 是对称的,所以只需考虑偶($+$)和奇($-$)波函数。对前者有 $\psi'(0)=0$,对后者有 $\psi(0)=0$。证明它们导致下列量子化条件:
+\[
+\tan\theta=\pm2\ee^\phi,
+\qquad
+\phi=\frac{1}{\hbar}\int_{-x_1}^{x_1}|p(x')|\,\dd x'.
+\]
+上述关系隐式确定近似能量；转折点 $x_1,x_2$ 及积分 $\theta,\phi$ 均随 $E$ 变化。
+\item 在高而宽的中心势垒极限 $\phi\gg1$，证明量子化条件变为
+$\theta_\pm\approx \left(n+\frac{1}{2}\right)\pi\mp\frac{1}{2}\ee^{-\phi}$。
+\item 假设每个势阱都是抛物线:
+\[
+V(x)=\begin{cases}
+\frac{1}{2}m\omega^2(x+a)^2, & x<0,\\
+\frac{1}{2}m\omega^2(x-a)^2, & x>0.
+\end{cases}
+\]
+画出此势示意图,求出 $\theta$,并证明
+\[
+E_n^\pm\approx\left(n+\frac{1}{2}\right)\hbar\omega\mp\frac{\hbar\omega}{2\pi}\ee^{-\phi}.
+\]
+\item 设粒子从右边的势阱开始运动,或者更确切地说初态为
+$\Psi(x,0)=\frac{1}{\sqrt2}(\psi_n^++\psi_n^-)$。
+选取奇态的整体相位，使该初态集中在右阱中。证明它在两个势阱之间来回振荡,周期为
+$\tau=\frac{2\pi^2}{\omega}\ee^\phi$。
+\item 对 (d) 中所描述的势,计算 $\phi$,并证明对 $V(0)\gg E$,$\phi\sim m\omega a^2/\hbar$。
+\end{enumerate}
+
+\ifShowSolutions\Needspace{8\baselineskip}\fi
+\begin{solution}
+记 $\kappa=\sqrt{2m(V-E)}$。
+\begin{enumerate}
+\item 在 $x>x_2$ 选择衰减解，经 $x_2$ 连接到 $x_1<x<x_2$，分别得到
+\[
+\psi(x)=\frac{D}{\sqrt\kappa}
+ \ee^{-\hbar^{-1}\int_{x_2}^x\kappa\,\dd x'},\qquad
+\psi(x)=\frac{2D}{\sqrt p}
+ \sin\left(\frac{1}{\hbar}\int_x^{x_2}p\,\dd x'+\frac{\pi}{4}\right).
+\]
+为连接到 $x_1$ 左侧,令
+\[
+\beta=\frac{1}{\hbar}\int_{x_1}^xp\,\dd x'+\frac{\pi}{4},\qquad
+\theta=\frac{1}{\hbar}\int_{x_1}^{x_2}p\,\dd x'.
+\]
+则相位 $\hbar^{-1}\int_x^{x_2}p\,\dd x'+\pi/4=\theta-\beta+\pi/2$,
+从而
+$\psi(x)=\frac{2D}{\sqrt p}\bigl(\sin\theta\sin\beta+\cos\theta\cos\beta\bigr)$。
+向下转折点的连接把 $2\sin\beta$ 对应到衰减指数、$\cos\beta$ 对应到
+增长指数。令 $I(x)=\hbar^{-1}\int_x^{x_1}\kappa\,\dd x'$，在 $0<x<x_1$ 有
+\[
+\boxed{\psi(x)=\frac{D}{\sqrt\kappa}
+ \left(2\cos\theta\,\ee^I+\sin\theta\,\ee^{-I}\right).}
+\]
+\item 由对称性 $I(0)=\phi/2$。对光滑的偶势,$\kappa'(0)=0$,
+所以偶态的条件 $\psi'(0)=0$ 给出
+$-2\cos\theta\,\ee^{\phi/2}+\sin\theta\,\ee^{-\phi/2}=0$。
+奇态的条件 $\psi(0)=0$ 则给出
+$2\cos\theta\,\ee^{\phi/2}+\sin\theta\,\ee^{-\phi/2}=0$。
+因此
+\[
+\boxed{\tan\theta_+=2\ee^\phi,\qquad
+       \tan\theta_-=-2\ee^\phi,}
+\]
+下标 $+$、$-$ 分别表示偶、奇宇称。对于 (d) 在中心有尖角的分段势,
+在 $\hbar|\kappa'(0^+)|/\kappa(0)^2\ll1$ 时可忽略振幅导数相对于指数导数的高阶贡献，仍得到这一领先阶关系。对该抛物势，这一条件是 $\hbar a/[m\omega(a^2-b^2)^{3/2}]\ll1$，其中 $b=\sqrt{2E/(m\omega^2)}<a$。
+\item 写 $\theta_\pm=(n+1/2)\pi+\delta_\pm$,
+利用 $\tan[(n+1/2)\pi+\delta]=-1/\delta+O(\delta)$,得到
+\[
+\boxed{\theta_\pm\simeq\left(n+\frac{1}{2}\right)\pi
+ \mp\frac{1}{2}\ee^{-\phi},\qquad n=0,1,\ldots.}
+\]
+
+\item 令 $b=\sqrt{2E/(m\omega^2)}$。在 $E<V(0)$ 时 $b<a$,
+右阱转折点准确为 $x_1=a-b$、$x_2=a+b$。令 $y=x-a$,则
+\[
+\theta=\frac{m\omega}{\hbar}\int_{-b}^{b}\sqrt{b^2-y^2}\,\dd y
+=\frac{m\omega}{\hbar}\frac{\pi b^2}{2}
+=\frac{\pi E}{\hbar\omega}.
+\]
+代入上一问,得
+\[
+\boxed{E_n^\pm\simeq\left(n+\frac{1}{2}\right)\hbar\omega
+ \mp\frac{\hbar\omega}{2\pi}\ee^{-\phi}.}
+\]
+其中 $\phi$ 可在未劈裂能量 $(n+1/2)\hbar\omega$ 处计算。
+偶态能量较低，奇态较高。
+\pyfig[0.78\linewidth]{homework/量子力学/griffiths/figures/第9次作业-fig02.pdf}{分段抛物双阱的势能。
+图取 $a=3\ell$、$E=\hbar\omega/2$,其中 $\ell=\sqrt{\hbar/(m\omega)}$;
+阴影表示中心禁戒区,四个圆点为转折点。}
+\item 选择奇态的整体相位,使
+$\psi_R=(\psi_n^++\psi_n^-)/\sqrt2$ 局域于右阱,
+$\psi_L=(\psi_n^+-\psi_n^-)/\sqrt2$ 局域于左阱。
+令
+\[
+\overline E=\frac{E_n^++E_n^-}{2},\qquad
+\Delta E=E_n^--E_n^+\simeq\frac{\hbar\omega}{\pi}\ee^{-\phi}>0.
+\]
+时间演化为
+\[
+\Psi(x,t)=\ee^{-\ii\overline Et/\hbar}
+\left[\cos\frac{\Delta Et}{2\hbar}\,\psi_R(x)
++\ii\sin\frac{\Delta Et}{2\hbar}\,\psi_L(x)\right].
+\]
+以 $P_R,P_L$ 表示测得粒子位于右、左阱的概率。高势垒极限下两局域态的尾部重叠可忽略，故
+$P_R\simeq\cos^2(\Delta Et/2\hbar)$、
+$P_L\simeq\sin^2(\Delta Et/2\hbar)$。完整往返周期为
+\[
+\boxed{\tau=\frac{2\pi\hbar}{\Delta E}
+\simeq\frac{2\pi^2}{\omega}\ee^\phi.}
+\]
+首次从一侧转移至另一侧所需的时间为 $\tau/2$。
+\item 利用左右对称性,再令 $y=a-x$,有
+\[
+\phi=\frac{2m\omega}{\hbar}\int_b^a\sqrt{y^2-b^2}\,\dd y.
+\]
+使用原函数
+$\frac{1}{2}[y\sqrt{y^2-b^2}-b^2\ln[(y+\sqrt{y^2-b^2})/b]]$,得
+\[
+\boxed{\phi=\frac{m\omega}{\hbar}
+ \left[a\sqrt{a^2-b^2}
+ -b^2\ln\frac{a+\sqrt{a^2-b^2}}{b}\right].}
+\]
+当 $V(0)\gg E$ 即 $b/a\ll1$ 时,
+\[
+\phi=\frac{m\omega}{\hbar}
+ \left[a^2-b^2\left(\frac{1}{2}+\ln\frac{2a}{b}\right)
+ +O\!\left(\frac{b^4}{a^2}\right)\right]
+\sim\boxed{\frac{m\omega a^2}{\hbar}}.
+\]
+
+\end{enumerate}
+
+\end{solution}
+\end{question}
+
+\Needspace{245pt}
+\begin{question}
+$x$ 为位置，$\hat{\mathbf{x}}$ 为正 $x$ 方向单位矢量，$E_{\mathrm{ext}}$ 为电场强度的模，$E$ 为电子能量；禁戒区 $|p|=\sqrt{2m[V(x)-E]}$，$\tau$ 为平均逃逸时间。取电子质量 $m_e=9.1093837\times10^{-31}\,\mathrm{kg}$、元电荷 $e=1.602176634\times10^{-19}\,\mathrm{C}$、约化 Planck 常量 $\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$；第 (d) 问对数结果保留小数点后三位。
+取 $m=m_e>0$、$a,V_0>0$、$e>0$，$E_{\mathrm{ext}}>0$，$\alpha=eE_{\mathrm{ext}}$ 的单位为 $\mathrm{J\,m^{-1}}$。
+
+考虑外电场引起的电子隧穿电离，用以下一维模型估算其时间尺度。采用一维方阱 $V(x)=-V_0$（$|x|<a$）、区间外为零作为模型。
+\begin{enumerate}
+\item 从势阱底部向上测量,基态能量是多少?假设 $V_0\gg\hbar^2/ma^2$。将阱内基态近似为宽度 $2a$ 的无限深方势阱基态。
+\item 现在引入微扰 $H'=-\alpha x$(对于处在电场 $\mathbf{E}=-E_{\mathrm{ext}}\hat{\mathbf{x}}$ 的电子,有 $\alpha=eE_{\mathrm{ext}}$)。假设它相对较弱($\alpha a\ll\hbar^2/ma^2$),画出总势能，指出隧穿逃逸的方向。
+\item 计算隧穿因子 $\gamma=\hbar^{-1}\int|p|\dd x$,并估算粒子逃逸所需的时间，使用尝试频率乘透射率的估计。
+\item 取模型参数：$V_0=3.204353268\times10^{-18}\,\mathrm{J}$（势阱深度）,$a=10^{-10}\,\mathrm{m}$(通常原子半径的大小),$E_{\mathrm{ext}}=7\times10^6\,\mathrm{V/m}$(实验室强场),电子的电量 $e$ 和质量 $m$。把第 (a) 问的近似能量代入，计算 $\log_{10}(\tau/\mathrm{s})$，与参考时间 $4.35\times10^{17}\,\mathrm{s}$ 比较，并检查这些参数是否充分满足深阱条件。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 对宽度 $2a$ 的深阱,从阱底向上量的基态能量近似为
+$\boxed{\varepsilon_1=\frac{\pi^2\hbar^2}{8ma^2}}$。
+相应波函数在 $|x|<a$ 为 $a^{-1/2}\cos(\pi x/2a)$。
+\item 以无外场时阱外势能为零,总势为
+\[
+\boxed{V(x)=\begin{cases}
+-V_0-\alpha x,&|x|<a,\\
+-\alpha x,&|x|>a.
+\end{cases}}
+\]
+由于未微扰基态为偶态,
+$\langle-\alpha x\rangle=0$,故弱场下绝对能量仍近似为
+$E=-V_0+\varepsilon_1=-B$,其中 $B=V_0-\varepsilon_1>0$。
+右侧直线势一直下降,因此粒子存在向右的逃逸通道。
+\begin{minipage}{\linewidth}
+\pyfig[0.90\linewidth]{homework/量子力学/griffiths/figures/第9次作业-fig03.pdf}{题定数值下的势能与近似基态能量。
+左图显示原子尺度上的方阱，右图将阱的右边缘以外展开到微米尺度；
+阴影为需要穿过的势垒。}
+\end{minipage}
+\item 外转折点为 $x_2=B/\alpha$。只要 $B>\alpha a$,
+禁戒区就是 $a<x<x_2$,所以
+\[
+\begin{aligned}
+\gamma&=\frac{\sqrt{2m}}{\hbar}\int_a^{B/\alpha}
+  \sqrt{B-\alpha x}\,\dd x\\
+&=\boxed{\frac{2\sqrt{2m}}{3\hbar\alpha}(B-\alpha a)^{3/2}}.
+\end{aligned}
+\]
+若进一步忽略 $\alpha a/B$,才可把末项替换为 $B^{3/2}$。
+阱内速度估为 $v=\sqrt{2\varepsilon_1/m}$。只有右边界可以逃逸,
+粒子两次撞击该边界之间须走完 $4a$,故尝试频率是
+$f=v/(4a)$,而非同时统计左右壁碰撞的 $v/(2a)$。于是按伽莫夫模型
+$\boxed{\tau\simeq\frac{4a}{v}\ee^{2\gamma}}$。
+这里以 WKB 指数为主要精度,方阱突变处的匹配还可能改变阶为一的前因子。
+\item 代入题定数据,得到
+\[
+\begin{aligned}
+\varepsilon_1&=1.50616685\times10^{-18}\,\mathrm{J},&B&=1.69818642\times10^{-18}\,\mathrm{J},\\
+\alpha a&=1.12152364\times10^{-22}\,\mathrm{J},&x_2&=1.514178\times10^{-6}\,\mathrm{m},\\
+\gamma&=16835.2148,&v&=1.818474\times10^6\,\mathrm{m/s}.
+\end{aligned}
+\]
+用对数计算以避免指数溢出：
+\[
+\log_{10}\frac{\tau}{\mathrm{s}}
+=\log_{10}\frac{4a/v}{1\,\mathrm{s}}
+ +\frac{2\gamma}{\ln10}
+\simeq14607.224.
+\]
+远超过题给参考时间 $4.35\times10^{17}\,\mathrm{s}$。在这个基态模型及题定场强下,
+隧穿电离在实验时间内可忽略。数值上 $V_0/(\hbar^2/ma^2)\simeq2.62$,
+并非非常深阱,所以这个巨大指数不能视为真实原子寿命的精确预言;
+它用于说明该机制在所给近似下受到极强压制。
+\end{enumerate}
+
+\end{solution}
+\end{question}
+
+\Needspace{180pt}
+\begin{question}
+$g$ 为重力加速度，$T$ 为绝对温度，$\kB=1.380649\times10^{-23}\,\mathrm{J\,K^{-1}}$ 为 Boltzmann 常量，$\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$ 为约化 Planck 常量；上点表示时间导数，$E$ 为所用一维运动的能量，$v$ 为估计速度，$f$ 为尝试频率，$\tau$ 为平均逃逸时间。
+用等效一维势垒模型估算满罐啤酒的量子倾倒时间。将罐视为质量为 $m>0$、半径为 $R>0$、高度为 $h>0$ 的均匀圆柱体；在所用近似中以质心升高量为坐标，并把动能取为 $m\dot x^2/2$。罐倾斜时,设 $x$ 为其中心高出其平衡位置($h/2$)的高度。势能为 $mgx$,当 $x$ 达到临界值
+$x_0=\sqrt{R^2+(h/2)^2}-h/2$
+时,啤酒罐将倾倒。计算 $E=0$ 时的隧穿概率 $\mathcal{T}\simeq\exp[-2\hbar^{-1}\int_0^{x_0}\sqrt{2mV(x)}\dd x]$。以 $f\sim v/(2x_0)$ 估计尝试频率，并使用热能 $\frac{1}{2}mv^2=\frac{1}{2}\kB T$ 估算其速度。取 $m=0.37\,\mathrm{kg}$、$R=0.0325\,\mathrm{m}$、$h=0.120\,\mathrm{m}$、$T=300\,\mathrm{K}$、$g=9.8\,\mathrm{m/s^2}$，以秒为单位报告逃逸时间的数量级。
+
+\begin{solution}
+当 $E=0$ 时 $\kappa(x)=\sqrt{2m(mgx)}=m\sqrt{2gx}$,
+故
+\[
+\gamma=\frac{1}{\hbar}\int_0^{x_0}\kappa(x)\,\dd x
+=\frac{2m\sqrt{2g}}{3\hbar}x_0^{3/2},\qquad
+\boxed{\mathcal{T}\simeq\exp\left[-\frac{4m\sqrt{2g}}{3\hbar}x_0^{3/2}\right].}
+\]
+题给热能关系估出 $v=\sqrt{\kB T/m}$。仿照撞击模型取
+$f\sim v/(2x_0)$,得到
+\[
+\boxed{\tau\sim2x_0\sqrt{\frac{m}{\kB T}}
+ \exp\left[\frac{4m\sqrt{2g}}{3\hbar}x_0^{3/2}\right].}
+\]
+代入题设数值得
+\[
+\begin{aligned}
+x_0&=\sqrt{R^2+(h/2)^2}-h/2=0.00823672\,\mathrm{m},\\
+v&=1.05804\times10^{-10}\,\mathrm{m/s},\\
+\gamma&=7.74094\times10^{30},\qquad
+\frac{2x_0}{v}=1.55698\times10^8\,\mathrm{s}.
+\end{aligned}
+\]
+因此结果为
+\[
+\boxed{\tau\sim1.56\times10^8\,\ee^{1.54819\times10^{31}}\,\mathrm{s}
+\sim10^{6.72\times10^{30}}\,\mathrm{s}.}
+\]
+此处室温只用来估算尝试频率,势垒指数仍按题目要求取 $E=0$。
+这一时间尺度表明该粗略模型中的自发量子倾倒没有可观测的概率。
+
+\end{solution}
+\end{question}
+
+\Needspace{485pt}
+\begin{question}
+$x$ 为实位置，$z$ 为其复延拓，$E$ 为入射能量，$V_{\max}=\max_{x\in\mathbb{R}}V(x)$。定义 $p(z)=\sqrt{2m[E-V(z)]}$，在实轴选择正实支并连续延拓到有关复转折点；$k=\sqrt{2mE}/\hbar$ 为远场波数。$A,B,C,C_+,C_-$ 为复振幅，$y\ge0$ 为虚轴坐标，$\lambda$ 为无量纲作用量，$R,T$ 为反射、透射概率流比例。
+取粒子质量 $m>0$，实轴上的势为实值；第 (b)、(c) 问的 $V_0>0$ 为能量、$a>0$ 为势宽参数。
+
+考虑 $E>V_{\max}$ 时的半经典反射。假设 $V(x)$ 是一个偶解析函数,它随 $x\to\pm\infty$ 时而趋于零。求相应的半经典反射指数。
+\begin{enumerate}
+\item 先在实轴上进行领先阶匹配：取远离势垒的匹配位置 $\pm L$（$L>0$，与下文的势宽 $a$ 无关），在那里 $V,V^{\prime}$ 已可忽略。定义相位
+$\phi(x)=\frac{1}{\hbar}\int_0^x p(u)\,\dd u$。
+在散射区使用 WKB 近似：
+\[
+\psi(x)\approx\begin{cases}
+A\ee^{\ii kx}+B\ee^{-\ii kx}, & x<-L,\\
+\dfrac{1}{\sqrt{p(x)}}\left[C_+\ee^{\ii\phi(x)}+C_-\ee^{-\ii\phi(x)}\right], & -L<x<L,\\
+C\ee^{\ii kx}, & x>L.
+\end{cases}
+\]
+在 $\pm L$ 处加上边界条件,求反射概率 $R=|B|^2/|A|^2$。解释这一结果为何未包含指数小的反射。第 (b)、(c) 问取小反射区域，以 $R\simeq\ee^{-2\lambda}$ 定义反射指数 $\lambda$。最近的相关复转折点为 $z_0=\ii y_0$，其中 $y_0>0$、$p(\ii y_0)=0$，且 $p(\ii y)$ 在 $0\le y\le y_0$ 为实非负量。
+\item 对于某些正常数 $V_0$ 和 $a$,假设 $V(x)=V_0\sech^2(x/a)$。画出 $V(x)$ 图像,在 $0\le y\le y_0$ 区间画出 $p(\ii y)$ 图像,并证明 $\lambda=(\pi a/\hbar)(\sqrt{2mE}-\sqrt{2mV_0})$。作图时取 $a\sqrt{2mV_0}/\hbar=5$；复轴动量图取 $E/V_0=2$，反射率图取 $1.5\le E/V_0\le5$。
+\item 假设 $V(x)=V_0/[1+(x/a)^2]$。画出 $V(x)$ 图像,将 $\lambda$ 用椭圆积分表示，采用第 (b) 问相同参数画出 $R$ 与 $E$ 的函数关系图。
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item 匹配时将两端选在 $V$ 及 $V'$ 可忽略处,于是
+$p(\pm L)=p_0=\hbar k$、$p'(\pm L)=0$。
+非零解析势不能有严格的紧支撑,这里的截断应理解为渐近匹配。
+在 $x=L$ 处,波函数和导数连续分别给出
+\[
+\begin{aligned}
+C_+\ee^{\ii\phi(L)}+C_-\ee^{-\ii\phi(L)}
+ &=\sqrt{p_0}\,C\ee^{\ii kL},\\
+C_+\ee^{\ii\phi(L)}-C_-\ee^{-\ii\phi(L)}
+ &=\sqrt{p_0}\,C\ee^{\ii kL}.
+\end{aligned}
+\]
+故 $C_-=0$。再在 $x=-L$ 匹配,同样将 $B$ 置零,于是领先阶的
+实轴 WKB 给出 $R=0$。这没有捕捉随 $\hbar\to0$ 指数变小的反射。
+指数小的反射超出实轴 WKB 的有限阶 $\hbar$ 展开。将 WKB 支延拓至最近简单复转折点，Airy 连接给反射振幅的指数因子
+\[
+\frac{B}{A}\sim-\ii\exp\!\left[\frac{2\ii}{\hbar}\int_0^{z_0}p(z)\dd z\right].
+\]
+沿 $z=\ii y$ 积分，取模平方得
+\[
+R\simeq\exp\!\left[-\frac{4}{\hbar}\int_0^{y_0}p(\ii y)\dd y\right],
+\qquad \lambda=\frac{2}{\hbar}\int_0^{y_0}p(\ii y)\dd y.
+\]
+该领先指数近似要求 $\lambda\gg1$。
+\item 对 $V=V_0\sech^2(x/a)$,有
+\[
+p(\ii y)=\sqrt{2m[E-V_0\sec^2(y/a)]},\qquad
+y_0=a\arccos\sqrt{\frac{V_0}{E}}.
+\]
+令 $q=\sqrt{V_0/E}$、$\chi=\sqrt{1-q^2}$,再用 $u=y/a$、
+$\sin u=\chi\sin\theta$，其中 $0<\chi<1$。雅可比为 $\dd u=\chi\cos\theta\dd\theta/\sqrt{1-\chi^2\sin^2\theta}$，得到
+\[
+\begin{aligned}
+\int_0^{\arccos q}\sqrt{1-q^2\sec^2u}\,\dd u
+&=\int_0^{\pi/2}\frac{\chi^2\cos^2\theta}{1-\chi^2\sin^2\theta}\,\dd\theta\\
+&=\frac{\pi}{2}-q^2\int_0^{\pi/2}\frac{\dd\theta}{1-\chi^2\sin^2\theta}\\
+&=\frac{\pi}{2}-q^2\frac{\pi}{2q}=\frac{\pi}{2}(1-q).
+\end{aligned}
+\]
+第二项积分可令 $t=\tan\theta$,化为
+$\int_0^\infty\dd t/(1+q^2t^2)=\pi/(2q)$。因此
+\[
+\boxed{\lambda=\frac{\pi a}{\hbar}
+ \left(\sqrt{2mE}-\sqrt{2mV_0}\right),}
+\qquad
+R\simeq\exp\left[-\frac{2\pi a}{\hbar}
+ \left(\sqrt{2mE}-\sqrt{2mV_0}\right)\right].
+\]
+势能在 $x=0$ 达到 $V_0$,然后对称衰减;$p(\ii y)$ 则从
+$\sqrt{2m(E-V_0)}$ 单调下降至 $0$。
+\item 对 $V=V_0/[1+(x/a)^2]$,令 $\chi=\sqrt{1-V_0/E}$,有
+\[
+y_0=a\chi,\qquad
+\lambda=\frac{2a\sqrt{2mE}}{\hbar}
+ \int_0^\chi\sqrt{\frac{\chi^2-u^2}{1-u^2}}\,\dd u.
+\]
+这里 $u=y/a$，$\chi$ 为无量纲椭圆模。再换元 $u=\chi\sin\theta$，$\dd u=\chi\cos\theta\dd\theta$，积分化为
+\[
+\begin{aligned}
+\int_0^\chi\sqrt{\frac{\chi^2-u^2}{1-u^2}}\,\dd u
+&=\chi^2\int_0^{\pi/2}\frac{\cos^2\theta}{\sqrt{1-\chi^2\sin^2\theta}}\,\dd\theta\\
+&=\mathcal{E}(\chi)-(1-\chi^2)K(\chi),
+\end{aligned}
+\]
+其中第一、第二类完全椭圆积分分别定义为
+\[
+K(\chi)=\int_0^{\pi/2}\frac{\dd\theta}{\sqrt{1-\chi^2\sin^2\theta}},\qquad
+\mathcal{E}(\chi)=\int_0^{\pi/2}\sqrt{1-\chi^2\sin^2\theta}\,\dd\theta.
+\]
+故
+\[
+\boxed{\lambda=\frac{2a\sqrt{2mE}}{\hbar}
+ \left[\mathcal{E}(\chi)-(1-\chi^2)K(\chi)\right],\qquad R\simeq\ee^{-2\lambda}.}
+\]
+当 $\chi\to0$ 时方括号为 $\pi \chi^2/4+O(\chi^4)$;当 $\chi\to1$ 时趋于 $1$,
+因为 $(1-\chi^2)K(\chi)\to0$。因此高能极限 $\lambda$ 增大、$R$ 趋于零。
+两种势在 $E\to V_0^+$ 时领先指数公式形式上均给 $\lambda\to0$,
+但不能据此宣称真实的势垒顶反射率为 $1$。
+\end{enumerate}
+\pyfig[0.96\linewidth]{homework/量子力学/griffiths/figures/第9次作业-fig04.pdf}{两种势的形状、复轴动量与
+超势垒反射率。实线为 $\sech^2$ 势,虚线为洛伦兹形势。
+中图取 $E/V_0=2$,右图固定 $a\sqrt{2mV_0}/\hbar=5$,并展示小反射区域的
+领先 WKB 指数。}
+
+\end{solution}
+\end{question}
+
+\Needspace{310pt}
+\begin{question}
+$m_\alpha$ 为 $\alpha$ 粒子质量，$r$ 为它到子核中心的距离，$r_1$ 为核边界半径，$E$ 为其能量，$Z_d$ 为子核电荷数。取元电荷 $e=1.602176634\times10^{-19}\,\mathrm{C}$、真空介电常量 $\epsilon_0=8.8541878128\times10^{-12}\,\mathrm{F\,m^{-1}}$、约化 Planck 常量 $\hbar=1.054571817\times10^{-34}\,\mathrm{J\,s}$。定义库仑耦合 $C=2Z_de^2/(4\pi\epsilon_0)$、无量纲作用量 $\gamma=\hbar^{-1}\int_{r_1}^{C/E}\sqrt{2m_\alpha(C/r-E)}\dd r$。$\tau$ 为平均寿命，$t_{1/2}$ 为半衰期，$Y=\log_{10}(t_{1/2}/\mathrm{s})$ 无量纲，拟合中的 $A,S$ 分别为截距、斜率；斜率结果保留六位有效数字。
+取 $m_\alpha=6.6446573\times10^{-27}\,\mathrm{kg}$、$e>0$，$E>0$，核边界满足 $r_1E/C\ll1$；尝试频率 $f>0$ 的单位为 $\mathrm{s^{-1}}$。
+
+采用库仑势垒 $V(r)=C/r$，$C=2Z_de^2/(4\pi\epsilon_0)$，并忽略同一元素各同位素核半径和尝试频率的缓慢变化。
+\begin{enumerate}
+\item 从 $\tau\simeq f^{-1}\ee^{2\gamma}$ 推导 $\log_{10}(t_{1/2}/\mathrm{s})$ 对 $X=E^{-1/2}$ 的领先阶斜率，$t_{1/2}=\tau\ln2$。
+\item 下表给出三种铀同位素的主 $\alpha$ 能量与总半衰期，用 $Y=A+SX$ 作等权最小二乘拟合，绘制数据及拟合直线，并与 $Z_d=90$ 的理论斜率比较。这里以主能量代表衰变能谱，暂不作分支及反冲修正。
+\[
+\begin{array}{c|rr}
+\text{母核}&E\ (\mathrm{J})&t_{1/2}\ (\mathrm{s})\\\hline
+{}^{232}\mathrm{U}&8.52377195\times10^{-13}&2.17431864\times10^9\\
+{}^{234}\mathrm{U}&7.64975256\times10^{-13}&7.74739080\times10^{12}\\
+{}^{238}\mathrm{U}&6.72593751\times10^{-13}&1.40999357\times10^{17}
+\end{array}
+\]
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+\item \begin{minipage}[t]{\linewidth}
+外转折点为 $r_2=C/E$。令 $u=r_1/r_2$，用 $r=r_2\sin^2\theta$，雅可比 $\dd r=2r_2\sin\theta\cos\theta\dd\theta$，积分给 $\gamma=\sqrt{2m_\alpha E}\,r_2[\arccos\sqrt u-\sqrt{u(1-u)}]/\hbar$。将括号展开为 $\pi/2-2\sqrt u+O(u^{3/2})$，在 $u\ll1$ 时得到
+\[
+\gamma\simeq\frac{\pi C}{\hbar}\sqrt{\frac{m_\alpha}{2E}}
+-\frac{2}{\hbar}\sqrt{2m_\alpha Cr_1}.
+\]
+\end{minipage}\par
+
+后一项在所用同位素近似中与 $E$ 无关。对 $t_{1/2}=(\ln2)f^{-1}\ee^{2\gamma}$ 取常用对数，得到
+\[
+Y\simeq A+S_{\mathrm{th}}X,\qquad
+\boxed{S_{\mathrm{th}}=\frac{2\pi C}{\hbar\ln10}\sqrt{\frac{m_\alpha}{2}}.}
+\]
+$X$ 的量纲为 $\mathrm{J}^{-1/2}$，故斜率为 $\mathrm{J}^{1/2}$。代入 $m_\alpha=6.6446573\times10^{-27}\,\mathrm{kg}$，得
+$S_{\mathrm{th}}=6.88179\times10^{-7}Z_d\,\mathrm{J}^{1/2}$，
+$S_{\mathrm{th}}(Z_d=90)=6.19361\times10^{-5}\,\mathrm{J}^{1/2}$。
+\item 表中数据变换为
+\[
+\begin{array}{c|rr}
+\text{母核}&X/(10^6\,\mathrm{J}^{-1/2})&Y\\\hline
+{}^{232}\mathrm{U}&1.083139&9.337323\\
+{}^{234}\mathrm{U}&1.143342&12.889155\\
+{}^{238}\mathrm{U}&1.219337&17.149217
+\end{array}
+\]
+记 $\bar X,\bar Y$ 为三个数据点的均值，等权最小二乘拟合给出
+\[
+S_{\mathrm{fit}}=\frac{\sum_i(X_i-\bar X)(Y_i-\bar Y)}{\sum_i(X_i-\bar X)^2},
+\qquad A_{\mathrm{fit}}=\bar Y-S_{\mathrm{fit}}\bar X.
+\]
+实际计算得
+\[
+\boxed{S_{\mathrm{fit}}=5.73012\times10^{-5}\,\mathrm{J}^{1/2},\qquad
+A_{\mathrm{fit}}=-52.6913.}
+\]
+相对差为 $(S_{\mathrm{fit}}-S_{\mathrm{th}})/S_{\mathrm{th}}=-7.48\%$，三个点相对拟合线的纵向残差约为 $-0.0366,0.0655,-0.0290$。
+\pyfig[0.80\linewidth]{homework/量子力学/griffiths/figures/第9次作业-fig05.pdf}{$^{232,234,238}\mathrm{U}$ 的 $\alpha$ 衰变半衰期与 $E^{-1/2}$ 的关系；实线为拟合，虚线为领头 Gamow 斜率。}
+理论斜率能解释这组数据跨越约八个数量级的主要趋势。核半径、尝试频率、反冲和不同衰变分支都会改变简单拟合。\end{enumerate}
+\end{solution}
+\end{question}
+

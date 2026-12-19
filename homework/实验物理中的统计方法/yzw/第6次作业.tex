@@ -1,0 +1,459 @@
+\heading{第6次作业}
+
+\begin{question}
+设 $X_1,\ldots,X_n$ 独立同分布于 $\N(\mu,\sigma^2)$，参数域为 $\mu\in\mathbb{R}$、$\sigma^2>0$，且 $n\ge2$。记 $\bar X=n^{-1}\sum_iX_i$、$s^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$。
+\begin{enumerate}
+\item 求 $\mu,\sigma^2$ 的最大似然估计，并讨论所有观测值相同时的情形。
+\item 将两估计量与 $\bar X,s^2$ 联系起来，求其期望、方差和协方差。
+\item 对参数向量 $\theta=(\mu,\sigma^2)^{\mathsf T}$，求费舍尔信息矩阵 \(I_{ij}=-\E\!\left[\frac{\partial^2\ln L}{\partial\theta_i\partial\theta_j}\right]\)。
+求其逆矩阵，与第 (b) 问的精确协方差比较，并说明大样本极限。
+\end{enumerate}
+\begin{solution}
+记 $v=\sigma^2$、$S=\sum_i(x_i-\bar x)^2$。
+\begin{enumerate}
+\item 取固定参考方差 $v_0>0$，略去参数无关常数后，
+\[
+\ell(\mu,v)=-\frac{n}{2}\ln(v/v_0)-\frac{\sum_i(x_i-\mu)^2}{2v},\qquad
+\ell_\mu=\frac{n(\bar x-\mu)}{v}.
+\]
+固定 $v$ 时最大点为 $\hat\mu=\bar x$。代入后，$\ell_v=(S-nv)/(2v^2)$；若 $S>0$，它在 $v=S/n$ 两侧由正变负，故 \(\hat\mu=\bar x\)，\(\hat\sigma^2=\frac{S}{n}=\frac{n-1}{n}s^2\)。
+若所有观测相同，则 $S=0$，在共同值处令 $v\downarrow0$ 可使似然无界，开参数域内没有有限最大值。
+\item 将标准正态样本沿常向量及其正交补分解，可得
+$\sqrt n(\bar X-\mu)/\sigma\sim \N(0,1)$ 与 $(n-1)s^2/\sigma^2\sim\chi^2_{n-1}$ 相互独立。因此
+\[
+\begin{aligned}
+\E\hat\mu&=\mu,&\Var(\hat\mu)&=\frac{\sigma^2}{n},\\
+\E\hat\sigma^2&=\frac{n-1}{n}\sigma^2,&
+\Var(\hat\sigma^2)&=\frac{2(n-1)}{n^2}\sigma^4,
+\end{aligned}
+\qquad \Cov(\hat\mu,\hat\sigma^2)=0.
+\]
+\item 二阶导数为
+\[
+\ell_{\mu\mu}=-\frac{n}{v},\qquad
+\ell_{\mu v}=-\frac{\sum_i(x_i-\mu)}{v^2},\qquad
+\ell_{vv}=\frac{n}{2v^2}-\frac{\sum_i(x_i-\mu)^2}{v^3}.
+\]
+用 $\E\sum_i(X_i-\mu)=0$、$\E\sum_i(X_i-\mu)^2=nv$ 取负期望，得
+\[
+I(\theta)=\begin{pmatrix}n/\sigma^2&0\\0&n/(2\sigma^4)\end{pmatrix},\qquad
+I^{-1}(\theta)=\begin{pmatrix}\sigma^2/n&0\\0&2\sigma^4/n\end{pmatrix}.
+\]
+它与精确协方差只在右下角相差因子 $(n-1)/n\to1$，故大样本下 $\Cov(\hat\theta)\simeq I^{-1}(\theta)$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+考虑某二项分布变量，即 \(N\ge1\) 次独立试验中成功的次数
+\(n\)，单次试验成功的概率为 $p\in[0,1]$。如果只进行一次观测得到
+\(n\)，\(p\) 的最大似然估计量为多少？证明 \(\hat p\)
+是无偏的，并求其方差。证明 \(\hat p\)
+的方差等于克拉默—拉奥下界（针对 $0<p<1$）。
+\begin{solution}
+对 $0<p<1$，对数似然及其导数为
+\[
+\ell(p)=n\ln p+(N-n)\ln(1-p)+C,\qquad
+\ell'(p)=\frac{n}{p}-\frac{N-n}{1-p}.
+\]
+当 $0<n<N$ 时，严格凹性给出 $\hat p=n/N$；$n=0,N$ 时最大值分别在 $p=0,1$，公式仍成立。由二项分布的矩，\(\E\hat p=p\)，\(\Var(\hat p)=\frac{p(1-p)}{N}\)。对真值 $0<p<1$，\(I(p)=-\E\ell''(p)=\frac{Np}{p^2}+\frac{N(1-p)}{(1-p)^2}=\frac{N}{p(1-p)}\)。
+因此 $\hat p$ 无偏且方差等于 $1/I(p)$，达到克拉默—拉奥下界。
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设 $n\sim\Bin(N,p)$，其中 $N\ge1$ 已知、$0\le p\le1$，定义不对称度 $\alpha=2p-1$。
+\begin{enumerate}
+\item 求 $\alpha$ 的最大似然估计及其标准差。
+\item 取预期真值 $\alpha=10^{-3}$，若要求估计标准差不大于 $|\alpha|/3$，求所需最少试验次数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 变换 $\alpha=2p-1$ 在 $p\in[0,1]$ 上一一对应于 $\alpha\in[-1,1]$，因此最大化同一个似然给出 \(\hat\alpha=2\hat p-1=2\frac{n}{N}-1\)。代入 $p=(1+\alpha)/2$，得
+\[
+\Var[\hat\alpha]=4\Var[\hat p]=\frac{4p(1-p)}{N}=\frac{1-\alpha^2}{N}.
+\]
+所以 \(\sigma_{\hat\alpha}=\sqrt{\frac{1-\alpha^2}{N}}\)。
+
+\item 将 $\alpha=10^{-3}$ 代入标准差要求，得 \(N\ge\frac{9(1-\alpha^2)}{\alpha^2}=8\,999\,991\)。因此最少需要 $8\,999\,991$ 次试验，约为 $9\times10^6$ 次。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+考虑泊松变量的单次观测值 \(n\)。均值 \(\nu\ge0\)
+的最大似然估计量为多少？证明该估计量是无偏的并求其方差。证明在 $\nu>0$ 时，$\hat\nu$ 的方差达到无偏估计的克拉默—拉奥下界。
+\begin{solution}
+对 $\nu>0$，$\ell(\nu)=-\nu+n\ln\nu-\ln(n!)$，得分为 $\ell'=-1+n/\nu$。若 $n>0$，最大点为 $\hat\nu=n$；若 $n=0$，似然递减，最大点为边界 $\hat\nu=0$。因此 \(\E\hat\nu=\nu\)，\(\Var(\hat\nu)=\nu\)。
+对真值 $\nu>0$，$I(\nu)=-\E\ell''=\E n/\nu^2=1/\nu$，故该无偏估计的方差达到下界 $1/I(\nu)=\nu$。
+\end{solution}
+\end{question}
+
+
+\begin{question}
+左右手极化电子与氘靶的非弹性散射截面分别为 $\sigma_R,\sigma_L$。两次测量的积分亮度均为 $L>0$，事例数 $n_R,n_L$ 独立且服从泊松分布，均值为 $\nu_R=\sigma_RL$、$\nu_L=\sigma_LL$，$\nu_{\mathrm{tot}}=\nu_R+\nu_L>0$。构造极化不对称度 \(\alpha=\frac{\sigma_R-\sigma_L}{\sigma_R+\sigma_L}\) 的估计量，用误差传播求其标准差，以 $\alpha$ 和 $\nu_{\mathrm{tot}}$ 表示，并与固定总事例数下的二项方差比较。若 $\alpha\approx10^{-4}$，标准差须比不对称度小一个数量级，至少需要多少事例？
+\begin{solution}
+两种极化的亮度相同，截面比等于计数均值之比，故取 \(\hat\alpha=\frac{n_R-n_L}{n_R+n_L}\quad(n_R+n_L>0)\)。
+记 \(N=n_R+n_L\)。对函数 \(g(n_R,n_L)=(n_R-n_L)/(n_R+n_L)\)，有 \(\frac{\partial g}{\partial n_R}=\frac{2n_L}{N^2}\)，\(\frac{\partial g}{\partial n_L}=-\frac{2n_R}{N^2}\)。
+用误差传播并代入 \(\Var[n_R]=\nu_R\)、\(\Var[n_L]=\nu_L\) 得
+\[
+\Var[\hat\alpha]\approx
+\left(\frac{2\nu_L}{\nu_{\mathrm{tot}}^2}\right)^2\nu_R+
+\left(\frac{2\nu_R}{\nu_{\mathrm{tot}}^2}\right)^2\nu_L
+=\frac{4\nu_R\nu_L}{\nu_{\mathrm{tot}}^3}.
+\]
+又 \(\nu_R=\frac{1+\alpha}{2}\nu_{\mathrm{tot}}\)，\(\nu_L=\frac{1-\alpha}{2}\nu_{\mathrm{tot}}\)，所以
+\[
+\Var[\hat\alpha]\approx\frac{1-\alpha^2}{\nu_{\mathrm{tot}}},
+\qquad
+\sigma_{\hat\alpha}\approx\sqrt{\frac{1-\alpha^2}{\nu_{\mathrm{tot}}}}.
+\]
+固定总数 $N>0$ 时，$n_R\mid N$ 服从成功概率 $(1+\alpha)/2$ 的二项分布，
+故条件方差精确为 $(1-\alpha^2)/N$。随机总数的情形，在条件 $N>0$ 下精确方差为
+$(1-\alpha^2)\E[N^{-1}\mid N>0]$；本题大计数误差传播用
+$\E[N^{-1}\mid N>0]\simeq1/\nu_{\mathrm{tot}}$ 得到上述结果。
+
+若 \(\alpha\sim10^{-4}\)，并要求标准差比不对称度小一个数量级，即
+\(\sigma_{\hat\alpha}\le10^{-5}\)，则在 \(\alpha^2\ll1\) 下需要 \(\nu_{\mathrm{tot}}\gtrsim\frac{1}{(10^{-5})^2}=10^{10}\)。
+若总计数为零，数据无法确定不对称度。
+\end{solution}
+\end{question}
+
+
+\Needspace{18\baselineskip}
+\begin{question}
+设 $n\ge1$，样本向量 $\mathbf{X}\in\mathbb{R}^n$ 的取值为 $\mathbf{x}$，标量参数 $\theta$ 属于实轴上的开区间，联合密度为 $L(\mathbf{x};\theta)$，支撑不依赖参数。假设所需一、二阶参数求导以及含估计量因子的求导均可与积分交换，且费舍尔信息 $0<I(\theta)<\infty$。估计量 $\hat\theta(\mathbf{X})$ 不显含未知参数，方差有限，偏差 $b(\theta)=\E[\hat\theta]-\theta$ 可微。
+\begin{enumerate}
+\item 利用 $\Var(\alpha U+V)\ge0$ 对任意实数 $\alpha$ 成立，证明有限方差随机变量的协方差不等式。
+\item 令 $U=\hat\theta$、$V=\partial_\theta\ln L$，写出该不等式对 $\Var(\hat\theta)$ 的约束。
+\item 从联合密度归一化证明 $\E[\partial_\theta\ln L]=0$，并据此简化协方差和得分方差。
+\item 证明
+\[
+ \E[\hat\theta\,\partial_\theta\ln L]=1+b'(\theta),\qquad
+ I(\theta)=\E[(\partial_\theta\ln L)^2]
+ =-\E[\partial_\theta^2\ln L],
+\]
+从而得到带偏差的克拉默—拉奥不等式
+\[
+ \Var(\hat\theta)\ge\frac{[1+b'(\theta)]^2}{I(\theta)}.
+\]
+\end{enumerate}
+\begin{solution}
+记得分函数为 \(S(\theta)=\frac{\partial}{\partial\theta}\log L\)。
+
+
+\begin{enumerate}
+\item 对任意随机变量 \(u,v\)，由
+\(\Var[\alpha u+v]\ge0\) 对所有 \(\alpha\) 成立，展开为
+$\alpha^2\Var[u]+2\alpha\Cov(u,v)+\Var[v]\ge0$。
+当 $\Var[u]>0$ 时，其判别式非正，得 \(\Var[u]\Var[v]\ge\Cov(u,v)^2\)。
+若任一方差为零，该变量几乎处处为常数，协方差也为零，不等式仍成立。
+
+\item 取 \(u=\hat\theta\)、\(v=S(\theta)\)，则 \(\Var[\hat\theta]\ge\frac{\Cov(\hat\theta,S)^2}{\Var[S]}\)。
+
+\item 因为 \(L\) 作为联合密度满足 \(\int L(\mathbf{x};\theta)\,\dd{\mathbf{x}}=1\)，所以
+\[
+\E[S]=\int L\frac{\partial\log L}{\partial\theta}\,\dd{\mathbf{x}}
+=\int\frac{\partial L}{\partial\theta}\,\dd{\mathbf{x}}
+=\frac{\partial}{\partial\theta}1=0.
+\]
+因此 \(\Cov(\hat\theta,S)=\E[\hat\theta S]\)，且
+\(\Var[S]=\E[S^2]\)。
+
+\item 由偏差定义，且估计量函数本身不显含
+\(\theta\)，
+\[
+\frac{\partial}{\partial\theta}\E[\hat\theta]
+=\frac{\partial}{\partial\theta}\int\hat\theta L\,\dd{\mathbf{x}}
+=\int\hat\theta\frac{\partial L}{\partial\theta}\,\dd{\mathbf{x}}
+=\E[\hat\theta S].
+\]
+另一方面 \(\E[\hat\theta]=\theta+b(\theta)\)，所以 \(\E[\hat\theta S]=1+\frac{\partial b}{\partial\theta}\)。
+又由 \(\E[S]=0\) 再对 \(\theta\) 求导：
+\[
+0=\frac{\partial}{\partial\theta}\E[S]
+=\E\left[\frac{\partial S}{\partial\theta}\right]+\E[S^2]
+=\E\left[\frac{\partial^2\log L}{\partial\theta^2}\right]+\E[S^2].
+\]
+故 \(\E[S^2]=-\E\left[\frac{\partial^2\log L}{\partial\theta^2}\right]\)。
+代回柯西—施瓦茨不等式得到
+\[
+\Var[\hat\theta]
+\ge
+\frac{\left(1+\partial b/\partial\theta\right)^2}{-\E\left[\partial^2\log L/\partial\theta^2\right]}.
+\]
+ 无偏情形 \(b=0\) 时恢复标准克拉默—拉奥下界。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设 $n\ge1$ 为整数，独立寿命观测 $T_1,\ldots,T_n$ 的密度为 $f(t;\tau)=\tau^{-1}\ee^{-t/\tau}$，$t\ge0$，其中 $\tau>0$。
+\begin{enumerate}
+\item 证明 $\tau$ 的最大似然估计为样本均值。编写程序，以 $\tau=1\,\mathrm{s}$、$n=10$ 产生 $1000$ 组样本，计算各组的 $\hat\tau$ 并作直方图，将模拟均值与真值比较。
+\item 改用率参数 $\lambda=1/\tau$，证明 $\hat\lambda=n/\sum_iT_i$。对 $n=5,10,100$ 分别产生 $1000$ 组样本，绘制 $\hat\lambda/\lambda$ 与 $\hat\tau/\tau$ 的直方图，并比较模拟偏差与精确偏差 $b=\E[\hat\lambda]-\lambda$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 设 $n\ge1$，并记 $S=\sum_i t_i>0$；后者在连续指数模型中以概率1成立。
+取固定参考时间 $t_0=1\,\mathrm{s}$，用 $t_0^nL$ 构造无量纲似然。样本对数似然为 \(\ell=-n\log(\tau/t_0)-\frac{1}{\tau}\sum_{i=1}^n t_i\)。令导数为零：\(-\frac{n}{\tau}+\frac{1}{\tau^2}\sum_i t_i=0\)，得到 \(\hat\tau=\frac{1}{n}\sum_{i=1}^n t_i=\bar t\)。并且 \(\E[\hat\tau]=\tau\)，\(\Var[\hat\tau]=\frac{\tau^2}{n}\)。
+因此 \(\hat\tau\) 无偏；对 $\tau=1\,\mathrm{s},n=10$ 的 1000 次模拟，
+\(\hat\tau\) 的直方图应以 $1\,\mathrm{s}$ 为中心，标准差为 $1/\sqrt{10}\,\mathrm{s}$。
+
+\item 改用率参数 $\lambda=1/\tau$，对数似然为 \(\ell=n\log(\lambda t_0)-\lambda\sum_i t_i\)。令导数为零得 \(\hat\lambda=\frac{n}{\sum_i t_i}=\frac{1}{\bar t}\)。
+对于 $S>0$，寿命参数的得分 $(S-n\tau)/\tau^2$ 在 $\tau=S/n$ 两侧变号，
+率参数的二阶导数为 $-n/\lambda^2<0$，两者都是各自参数域内的全局最大值。
+若所有观测恰为零，则 $\tau\downarrow0$（等价于 $\lambda\to\infty$）时似然无界，
+没有有限的最大似然点。该事件在题设连续模型下的概率为零。
+
+独立指数寿命的卷积给出 $S$ 的密度 $\lambda^n s^{n-1}\ee^{-\lambda s}/\Gamma(n)$（$s>0$）；可由归纳卷积和 $\int_0^s t^{n-1}\dd t=s^n/n$ 验证，$\Gamma(n)=(n-1)!$。当
+\(n>1\) 时
+\[
+\E[S^{-1}]
+=\frac{\lambda^n}{\Gamma(n)}\int_0^\infty s^{n-2}\ee^{-\lambda s}\dd s
+=\lambda\frac{\Gamma(n-1)}{\Gamma(n)}=\frac{\lambda}{n-1},
+\]
+所以 \(\E[\hat\lambda]=n\E\left[\frac{1}{S}\right]=\lambda\frac{n}{n-1}\)，\(b=\E[\hat\lambda]-\lambda=\frac{\lambda}{n-1}\)。
+对 $\lambda=1\,\mathrm{s^{-1}}$，三个样本量的偏置为
+\[
+b(n=5)=0.25\,\mathrm{s^{-1}},
+\qquad
+b(n=10)=0.1111\,\mathrm{s^{-1}},
+\qquad
+b(n=100)=0.01010\,\mathrm{s^{-1}}.
+\]
+因此 \(\hat\lambda\) 有正偏，但偏置随 \(n\) 增大而消失；$n=1$ 时上述逆矩积分发散，$\E[\hat\lambda]=\infty$。
+
+用同一程序完成三种样本量的模拟；其中 $n=10$ 的寿命估计同时回答第 (a) 问。
+\begin{pycode}[samepage=false]
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(20261130)
+tau = 1.0
+rate = 1.0 / tau
+fig, axes = plt.subplots(1, 3)
+edges = np.linspace(0, 3, 61)
+for n, ax in zip([5, 10, 100], axes):
+    times = rng.exponential(tau, size=(1000, n))
+    tauhat = times.mean(axis=1)
+    ratehat = 1.0 / tauhat
+    print(n, tauhat.mean(), ratehat.mean(),
+          ratehat.mean() - rate, rate / (n - 1))
+    for values, label in [(tauhat / tau, "Lifetime"),
+                           (ratehat / rate, "Rate")]:
+        freq, _ = np.histogram(values, bins=edges)
+        ax.stairs(freq / (len(values) * np.diff(edges)),
+                  edges, label=label)
+    ax.set(title=f"n={n}", xlabel="Estimate / true value",
+           ylabel="Density")
+    ax.legend()
+plt.show()
+\end{pycode}
+
+每种样本量模拟 $1000$ 次，寿命以秒计、率及其偏差以每秒计，结果为
+\[
+\begin{array}{c|c|c|c}
+n&\text{样本均值估计的平均}&\text{率估计的平均}&\text{模拟率偏置}\\\hline
+5&1.00685&1.25084&0.25084\\
+10&0.99188&1.12404&0.12404\\
+100&1.00406&1.00471&0.00471
+\end{array}
+\]
+这些模拟偏置随有限重复次数波动；上面的 $\lambda/(n-1)$ 是精确期望偏差。
+\pyfig[0.92\linewidth]{figures/第6次作业-fig01.pdf}{三种样本量下按各自真值归一化的寿命与率估计直方图。}
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+假定日内瓦的出租车牌照号是从 1 一直到总数目 \(N_{\mathrm{taxi}}\)。对牌照的 \(N\)
+次独立等概率观测（$N,N_{\mathrm{taxi}}\ge1$ 均为整数）允许重复遇到同一辆车，得到号码 \(n_1,\ldots,n_N\)。
+
+\begin{enumerate}
+\item
+  构造出租车总数目的最大似然估计量。讨论该估计量的偏差。
+\item
+  由最大号码构造出租车数目的无偏估计量，给出均值和精确方差，并与无偏估计量 $2\bar n-1$ 的方差比较。
+\end{enumerate}
+\begin{solution}
+记出租车总数为 \(K=N_{\mathrm{taxi}}\)，观测次数为 \(N\)，最大观测号码为 \(m\)。
+\begin{enumerate}
+\item 由独立均匀抽样，
+\(L(K)=K^{-N}\mathbf{1}\{K\ge m\}\)，随 $K$ 增大而下降，故 \(\hat K_{\mathrm{ML}}=m\)。由非负整数变量的尾和公式，
+\[
+\E[m]=\sum_{j=1}^K P(m\ge j)
+=\sum_{j=1}^K\left[1-\left(\frac{j-1}{K}\right)^N\right]
+=K-\frac{1}{K^N}\sum_{j=0}^{K-1}j^N.
+\]
+因此偏差为 $-K^{-N}\sum_{j=0}^{K-1}j^N$，在 $K>1$ 时严格为负；$K=1$ 时恒有 $m=1$，偏差为零。
+\item 最大值的分布为 \(P(m=j)=\frac{j^N-(j-1)^N}{K^N}\)，\(j=1,\ldots,K\)。
+令 $d_j=j^N-(j-1)^N$，取
+\[
+\boxed{\widetilde K=g_N(m)
+=\frac{m^{N+1}-(m-1)^{N+1}}{m^N-(m-1)^N}}.
+\]
+其期望由望远镜求和给出 \(\E[\widetilde K]=\frac{1}{K^N}\sum_{j=1}^K[j^{N+1}-(j-1)^{N+1}]=K\)，
+精确方差为
+\[
+\boxed{\Var(\widetilde K)
+=\frac{1}{K^N}\sum_{j=1}^K
+\frac{[j^{N+1}-(j-1)^{N+1}]^2}{j^N-(j-1)^N}-K^2}.
+\]
+令 $U=2\bar n-1$。在所有号码不超过 $j$ 的 $j^N$ 个等概率样本中，$U$ 的均值为 $j$；在所有号码不超过 $j-1$ 的样本中，其均值为 $j-1$。相减即得 \(\E[U\mid m=j]=\frac{j^N\cdot j-(j-1)^N(j-1)}{j^N-(j-1)^N}=g_N(j)\)。
+又有 $\Var(U)=4\Var(n_1)/N=(K^2-1)/(3N)$。由全方差公式，\(\Var(U)=\Var(\widetilde K)+\E[\Var(U\mid m)]\)，
+所以 $\Var(\widetilde K)\le(K^2-1)/(3N)$。
+
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\begin{question}
+考虑 \(N\) 个独立的泊松变量 \(n_1,\ldots,n_N\)，均值为
+\(\nu_1,\ldots,\nu_N\)。假设均值依赖于某可控变量 \(x\)，\(\nu(x)=\theta a(x)\)，其中 $\theta\ge0$ 为未知参数，$a(x_i)\ge0$ 已知，且 $\sum_i a(x_i)>0$。\(N\) 个 \(\nu_i\)
+因而可以由 \(\nu(x_i)=\theta a(x_i)\) 给出，其中假设 \(x_1,\ldots,x_N\)
+已知。证明 \(\theta\) 的最大似然估计量为 \(\hat\theta=\frac{\sum_{i=1}^{N}n_i}{\sum_{i=1}^{N}a(x_i)}\)。
+
+证明 \(\hat\theta\) 为无偏的，并且其方差由克拉默—拉奥下界给出（针对 $\theta>0$）。
+\begin{solution}
+记 $a_i=a(x_i)$、$A=\sum_i a_i>0$、$S=\sum_i n_i$。$a_i=0$ 的箱只能有零计数，可从似然中移去；若该箱出现正计数，则数据与模型不相容。以下考虑相容数据。
+对 $\theta>0$，得分为 \(\ell'(\theta)=\sum_{a_i>0}\left(\frac{n_i}{\theta}-a_i\right)=\frac{S}{\theta}-A\)。
+若 $S>0$，得分在 $\theta=S/A$ 两侧由正变负；若 $S=0$，似然递减、最大值在零边界。因此 $\hat\theta=S/A$。
+独立泊松数相加给出 $S\sim\Pois(\theta A)$，故 \(\E\hat\theta=\theta\)，\(\Var(\hat\theta)=\frac{\theta}{A}\)。
+对真值 $\theta>0$，$I(\theta)=-\E\ell''=\E S/\theta^2=A/\theta$，故方差恰为 $1/I(\theta)$，达到克拉默—拉奥下界。
+\end{solution}
+\end{question}
+
+
+\begin{question}
+夸克–部分子模型中，中微子与反中微子的包容散射截面近似为
+\begin{align*}
+ \sigma(\nu N\to\mu^-X)&=\frac{G^2ME}{\pi\hbar^4c^2}
+ \left(q+\frac{\bar q}{3}\right)=\theta_\nu E,\\
+ \sigma(\bar\nu N\to\mu^+X)&=\frac{G^2ME}{\pi\hbar^4c^2}
+ \left(\frac{q}{3}+\bar q\right)=\theta_{\bar\nu}E.
+\end{align*}
+其中 $N$ 表示靶核子、$X$ 表示任意允许的强子末态，$c$ 为光速、$\hbar$ 为约化普朗克常数；$E$ 为入射能量，靶核子质量为 $M=1.6721\times10^{-27}\,\mathrm{kg}$，费米耦合常数为 $G=1.4354\times10^{-62}\,\mathrm{J\,m^3}$。$q,\bar q$ 分别为夸克、反夸克的平均动量份额，胶子份额为 $g=1-q-\bar q$。
+两个束流样本的各能量箱计数相互独立，并服从 \(n_i^{(a)}\sim\Pois\bigl(\theta_a E_i^{(a)}\epsilon_i^{(a)}L_i^{(a)}\bigr)\)，\(a=\nu,\bar\nu\)。
+各入射能量 $E_i^{(a)}\ge0$ 以焦耳计，效率 $0\le\epsilon_i^{(a)}\le1$，积分亮度 $L_i^{(a)}\ge0$ 以 $\mathrm{m^{-2}}$ 计；三者均已知。无本底，且两组有效曝光和均为正。
+\begin{enumerate}
+\item 求将 $\theta_\nu,\theta_{\bar\nu}\ge0$ 视为独立参数时的最大似然估计。
+\item 据此求 $q,\bar q,g$ 的线性反演估计，并给出它们位于物理区域 $q,\bar q,g\ge0$ 的条件。若反演超出该区域，给出完整的约束最大似然求解规则。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记 \(N_a=\sum_i n_i^{(a)}\)，\(A_a=\sum_iE_i^{(a)}\epsilon_i^{(a)}L_i^{(a)}>0\)。
+有效曝光为零的箱在模型下只能有零计数，因而可移去；若这种箱实际出现正计数，则数据与模型不相容。对相容数据，取固定参考斜率 $\theta_0=1\,\mathrm{m^2\,J^{-1}}$，关于 $\theta_a$ 的对数似然为 $\ell_a=N_a\ln(\theta_a/\theta_0)-A_a\theta_a+\mathrm{const}$。当 $N_a>0$ 时，导数 $N_a/\theta_a-A_a$ 在 $N_a/A_a$ 两侧由正变负；当 $N_a=0$ 时最大值在零边界。因此 \(\hat\theta_\nu=\frac{N_\nu}{A_\nu}\)，\(\hat\theta_{\bar\nu}=\frac{N_{\bar\nu}}{A_{\bar\nu}}\)。
+\item 令 $C=G^2M/(\pi\hbar^4c^2)$，则
+\[
+ \begin{pmatrix}\theta_\nu\\\theta_{\bar\nu}\end{pmatrix}
+ =C\begin{pmatrix}1&1/3\\1/3&1\end{pmatrix}
+ \begin{pmatrix}q\\\bar q\end{pmatrix}.
+\]
+该矩阵行列式为 $8/9$，故 \(\hat q=\frac{3}{8C}(3\hat\theta_\nu-\hat\theta_{\bar\nu})\)，\(\widehat{\bar q}=\frac{3}{8C}(3\hat\theta_{\bar\nu}-\hat\theta_\nu)\)，\(\hat g=1-\frac{3}{4C}(\hat\theta_\nu+\hat\theta_{\bar\nu})\)。
+这组估计位于物理区域当且仅当
+\[
+ 3\hat\theta_\nu\ge\hat\theta_{\bar\nu},\qquad
+ 3\hat\theta_{\bar\nu}\ge\hat\theta_\nu,\qquad
+ 3(\hat\theta_\nu+\hat\theta_{\bar\nu})\le4C.
+\]
+若不满足，记 $B_a=CA_a$，在三角形 $q\ge0,\bar q\ge0,q+\bar q\le1$ 上极大化
+\begin{align*}
+ \ell(q,\bar q)
+ &=N_\nu\ln(q+\bar q/3)+N_{\bar\nu}\ln(q/3+\bar q)\\
+ &\quad-B_\nu(q+\bar q/3)-B_{\bar\nu}(q/3+\bar q).
+\end{align*}
+该函数是凹函数，故只需比较三个边上的极大值。$\bar q=0$ 边的候选为
+\[
+ (q,\bar q)=\left(\min\left\{1,\frac{N_\nu+N_{\bar\nu}}{B_\nu+B_{\bar\nu}/3}\right\},0\right),
+\]
+$q=0$ 边的候选为
+\[
+ (q,\bar q)=\left(0,\min\left\{1,\frac{N_\nu+N_{\bar\nu}}{B_\nu/3+B_{\bar\nu}}\right\}\right).
+\]
+在 $q+\bar q=1$ 边，令 $q=u$、$\bar q=1-u$，定义递减函数
+\[
+ h(u)=\frac{2N_\nu}{1+2u}-\frac{2N_{\bar\nu}}{3-2u}
+       -\frac{2}{3}(B_\nu-B_{\bar\nu}).
+\]
+其导数为 \(h'(u)=-\frac{4N_\nu}{(1+2u)^2}-\frac{4N_{\bar\nu}}{(3-2u)^2}\)，只要总计数非零便严格为负。若 $h(0)\le0$ 取 $u=0$；若 $h(1)\ge0$ 取 $u=1$；其余情形取 $(0,1)$ 内的唯一根 $h(u)=0$。将三个候选代入 $\ell$，取值最大的点，并置 $\hat g=1-\hat q-\widehat{\bar q}$，即得约束估计。零计数项按 $0\ln0=0$ 取值；两组计数均为零时最优解为 $q=\bar q=0$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+\Needspace{32\baselineskip}
+\begin{question}
+佩兰沉降实验通过改变显微镜焦平面高度，统计水中悬浮球形颗粒的数目，如图所示。颗粒半径为 $r=5.2\times10^{-7}\,\mathrm{m}$，颗粒密度为 $1063\,\mathrm{kg\,m^{-3}}$，比水的密度大 $\Delta\rho=63\,\mathrm{kg\,m^{-3}}$。各高度的有效焦深相同，约为 $10^{-6}\,\mathrm{m}$；将独立曝光得到的计数建模为独立泊松变量。
+\pyfig[0.88\linewidth]{figures/第6次作业-fig02.pdf}{通过改变焦平面高度统计颗粒数。}
+\[
+\begin{array}{c|rrrr}
+ z\ (\mathrm{m})&0&6\times10^{-6}&12\times10^{-6}&18\times10^{-6}\\\hline
+ n&1880&940&530&305
+\end{array}
+\]
+其中 $z$ 是焦平面距最低测量平面的高度，$n$ 为该层观测计数。取重力加速度 $g=9.80\,\mathrm{m\,s^{-2}}$、温度 $T=293\,\mathrm{K}$。扣除浮力后的重力势能为 $E(z)=4\pi r^3\Delta\rho gz/3$。令 $\nu_0>0$ 为最低平面的期望计数，$\kB>0$ 为待估玻尔兹曼常数，平衡分布给出泊松均值
+\[
+ \nu(z)=\nu_0\exp\!\left[-\frac{4\pi r^3\Delta\rho gz}{3\kB T}\right].
+\]
+\begin{enumerate}
+\item 根据四组计数构造泊松似然，编写程序估计 $\nu_0$ 和 $\kB$。
+\item 按历史实验采用的气体常数 $R=8.32\,\mathrm{J\,mol^{-1}K^{-1}}$，由 $N_A=R/\kB$ 求阿伏伽德罗常数的实验估计。
+\item 最小化泊松似然比偏差量
+\[
+ D=2\sum_{i=1}^4\left[n_i\ln\frac{n_i}{\nu_i}+\nu_i-n_i\right],
+\]
+说明其极小点与最大似然点的关系，计算拟合优度，并讨论主要系统不确定度。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 写成 $\nu_i=A\ee^{-bz_i}$，其中 $A=\nu_0$，\(b=\frac{4\pi r^3\Delta\rho g}{3\kB T}\)，\(N_{\mathrm{obs}}=\sum_i n_i=3655\)。对数似然为 \(\ell=N_{\mathrm{obs}}\ln A-b\sum_i z_in_i-A\sum_i\ee^{-bz_i}+\mathrm{const}\)。
+对 $A$ 求极值得 $\hat A(b)=N_{\mathrm{obs}}/\sum_i\ee^{-bz_i}$。代入关于 $b$ 的得分方程，得 \(\frac{\sum_i z_i\ee^{-bz_i}}{\sum_i\ee^{-bz_i}}=\frac{\sum_i z_in_i}{N_{\mathrm{obs}}}\)。
+记归一化权重 $w_i=\ee^{-bz_i}/\sum_j\ee^{-bz_j}$，则左边为
+$\bar z_w=\sum_iw_i z_i$，其导数为
+\[
+\frac{\dd\bar z_w}{\dd b}
+=-\sum_iw_i z_i^2+\left(\sum_iw_i z_i\right)^2
+=-\sum_iw_i(z_i-\bar z_w)^2<0.
+\]
+严格不等号来自四个高度不同且权重皆正。右边位于左边从 $b=0$ 到 $b\to\infty$ 的值域内，故正根唯一。以下程序求解这个正根，并计算参数估计和拟合优度：
+\begin{pycode}[samepage=false]
+import numpy as np
+from scipy.optimize import brentq
+from scipy.stats import chi2
+
+z = np.array([0, 6, 12, 18]) * 1e-6
+counts = np.array([1880, 940, 530, 305])
+total = counts.sum()
+
+def score(b):
+    w = np.exp(-b * z)
+    return np.sum(z * w) / w.sum() - np.sum(z * counts) / total
+
+b = brentq(score, 0, 1e6)
+nu0 = total / np.exp(-b * z).sum()
+nu = nu0 * np.exp(-b * z)
+k_B = 4 * np.pi * (5.2e-7)**3 * 63 * 9.80 / (3 * 293 * b)
+N_A = 8.32 / k_B
+D = 2 * np.sum(counts * np.log(counts / nu) + nu - counts)
+print(b, nu0, k_B, N_A, D, chi2.sf(D, 2))
+\end{pycode}
+得到
+\[
+ \hat b=1.0353477\times10^5\,\mathrm{m^{-1}},\qquad
+ \hat\nu_0=1844.9445,\qquad
+ \hat \kB=1.1987025\times10^{-23}\,\mathrm{J\,K^{-1}}.
+\]
+\item 由 $N_A=R/\kB$ 得 \(\hat N_A=6.9408382\times10^{23}\,\mathrm{mol^{-1}}\)。
+\item 饱和模型取 $\nu_i=n_i$，故 $D=2(\ell_{\mathrm{sat}}-\ell)$，其中 $\ell_{\mathrm{sat}}$ 不依赖待拟合参数。因此极小化 $D$ 与极大化 $\ell$ 给出同一组估计。代入得到 \(D_{\min}=4.587298\)，\(p\simeq P(\chi^2_2\ge4.587298)=0.10090\)。
+四个独立计数拟合两个参数，自由度为 $4-2=2$；这里各高度计数足够大，可使用卡方近似。
+\pyfig[0.88\linewidth]{figures/第6次作业-fig03.pdf}{颗粒计数与泊松最大似然指数模型。}
+系统不确定度包括颗粒半径、密度差、温度、高度标定，以及不同高度可见焦深的变化。由 $\kB\propto r^3$，半径的相对偏差以三倍系数传递；颗粒间相互作用或重复计数还可能使独立泊松模型失效。
+\end{enumerate}
+\end{solution}
+\end{question}
+

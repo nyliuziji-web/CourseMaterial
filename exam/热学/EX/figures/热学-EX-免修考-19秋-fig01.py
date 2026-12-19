@@ -58,7 +58,7 @@ def coexistence(p):
 
 def main():
     apply_style()
-    fig, axes = plt.subplots(1, 3, figsize=(8.15, 4.3), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(8.4, 3.3), sharey=True, layout="constrained")
     rows = []
     checks = {"model": "van der Waals; Cv,m/R=1.5"}
     residual = 0.0
@@ -76,7 +76,7 @@ def main():
                     residual = max(residual, abs(p - t / (v - 1) + 1 / v ** 2))
                     assert -t / (v - 1) ** 2 + 2 / v ** 3 < 1e-10
             cl, cg = speed(vl, tb), speed(vg, tb)
-            ax.plot((tb / TC,) * 2, (cl, cg), "--", color="0.55", linewidth=1.1)
+            ax.plot((tb / TC,) * 2, (cl, cg), "--", color=COLORS[5], linewidth=1.1)
             ax.plot((tb / TC,) * 2, (cl, cg), "o", color=COLORS[0])
             area = tb * np.log((vg - 1) / (vl - 1)) + 1 / vg - 1 / vl - p * (vg - vl)
             assert abs(area) < 1e-10

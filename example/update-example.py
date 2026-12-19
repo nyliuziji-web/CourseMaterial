@@ -13,7 +13,7 @@ BUILD_DIR = ROOT_DIR / "build"
 EXAMPLE_DIR = ROOT_DIR / "example"
 
 sys.path.insert(0, str(ROOT_DIR))
-from compile import publish_files
+from compile import publish_files, tex_escape_name, paper_title_prefix
 
 XELATEX = None
 
@@ -53,20 +53,19 @@ def find_xelatex():
 
 
 def get_tex_files(directory):
-    """Return list of (teacher, stem) for all .tex files under directory."""
+    """Return list of (teacher, stem), grouped by teacher then natural stem order."""
     result = []
-    for f in directory.glob("*.tex"):
+    for f in sorted(directory.glob("*.tex"), key=lambda x: natural_key(x.stem)):
         if f.stem.startswith("_") or f.stem.startswith("."):
             continue
         result.append(("", f.stem))
     for sub in sorted(directory.iterdir(), key=lambda x: natural_key(x.name)):
         if not sub.is_dir():
             continue
-        for f in sub.glob("*.tex"):
+        for f in sorted(sub.glob("*.tex"), key=lambda x: natural_key(x.stem)):
             if f.stem.startswith("_") or f.stem.startswith("."):
                 continue
             result.append((sub.name, f.stem))
-    result.sort(key=lambda x: natural_key(x[1]))
     return result
 
 
@@ -103,15 +102,19 @@ def affected_courses(files):
 def generate_tex(src_type, course_name, files, show_solutions):
     lines = [
         "% Auto-generated",
-        "\\documentclass[11pt,a4paper]{ctexart}",
+        "\\documentclass[10pt,a4paper]{ctexart}",
         "\\input{preamble.tex}",
     ]
     if show_solutions:
         lines.append("\\ShowSolutionstrue")
     lines.append("\\begin{document}")
-    lines.append("\\coursesection{%s}" % course_name)
+    lines.append("\\tableofcontents")
+    lines.append("\\clearpage")
+    lines.append("\\coursesection{%s}" % tex_escape_name(course_name))
     for teacher, fn in files:
         subdir = "%s/%s/%s/" % (src_type, course_name, teacher) if teacher else "%s/%s/" % (src_type, course_name)
+        lines.append("\\renewcommand{\\PaperTitlePrefix}{%s}" %
+                     paper_title_prefix(course_name, teacher, fn))
         lines.append("\\subimport{%s}{%s}" % (subdir, fn))
         lines.append("\\clearpage")
     lines.append("\\end{document}")

@@ -1,0 +1,28 @@
+\documentclass[tikz,border=2pt]{standalone}
+\def\CourseFigureStandalone{1}
+\input{../../../../preamble.tex}
+\begin{document}
+\begin{tikzpicture}[feynpic,lab/.style={font=\feynlabelfont,inner sep=1.5pt}]
+\foreach \x/\lu/\ll/\ru/\rl/\name in {%
+  0/{k_1}/{k_2}/{p_1}/{p_2}/{s},%
+  2.95/{k_1}/{p_1}/{k_2}/{p_2}/{t},%
+  5.90/{k_1}/{p_2}/{k_2}/{p_1}/{u}}{%
+  \begin{scope}[shift={(\x,0)}]
+    \coordinate (A) at (-0.32,0);
+    \coordinate (B) at (0.32,0);
+    \draw[feynscalar] (A) arc[start angle=180,end angle=0,x radius=0.32,y radius=0.26];
+    \draw[feynscalar] (A) arc[start angle=180,end angle=360,x radius=0.32,y radius=0.26];
+    \draw[feynscalar] (-0.88,0.55) -- (A);
+    \draw[feynscalar] (-0.88,-0.55) -- (A);
+    \draw[feynscalar] (B) -- (0.88,0.55);
+    \draw[feynscalar] (B) -- (0.88,-0.55);
+    \fill (A) circle (\feynvertex);
+    \fill (B) circle (\feynvertex);
+    \node[lab,anchor=east] at (-0.93,0.61) {$\lu$};
+    \node[lab,anchor=east] at (-0.93,-0.61) {$\ll$};
+    \node[lab,anchor=west] at (0.93,0.61) {$\ru$};
+    \node[lab,anchor=west] at (0.93,-0.61) {$\rl$};
+    \node[lab] at (0,-1.06) {$\name,\quad S_{\mathrm{graph}}=2$};
+  \end{scope}}
+\end{tikzpicture}
+\end{document}

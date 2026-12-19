@@ -12,9 +12,9 @@ import sys
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
-ROOT = next(p for p in Path(__file__).resolve().parents if (p/'preamble.py').is_file())
-sys.path.insert(0,str(ROOT))
-from preamble import apply_style,save_figure, COLORS
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
+sys.path.insert(0, str(ROOT))
+from preamble import apply_style, save_figure, COLORS, outside_legend
 import matplotlib.pyplot as plt
 
 
@@ -43,23 +43,26 @@ def main():
     parser.add_argument('--r',type=float,default=.5)
     args=parser.parse_args()
     h,t,metrics=compute(args.r)
-    path=Path(__file__).with_suffix('')
-    np.savetxt(path.with_suffix('.csv'),np.column_stack((h,t)),delimiter=',',
+    stem=Path(__file__).with_suffix('')
+    np.savetxt(stem.with_suffix('.csv'),np.column_stack((h,t)),delimiter=',',
                header=f'h=H/H_B,t=T/T_0; r={args.r}',comments='# ')
     apply_style()
-    fig,ax=plt.subplots(figsize=(6.8,4.9),layout='constrained')
+    fig,ax=plt.subplots(figsize=(6.0,2.5),layout='constrained')
     ax.plot(h,np.ones_like(h),label='Isothermal magnetization')
     ax.plot(h,t,label='Isentropic demagnetization')
-    ax.annotate('',xy=(.62,1),xytext=(.43,1),arrowprops={'arrowstyle':'->','color':COLORS[0],'lw':1.5})
+    ax.annotate('',xy=(.62,1),xytext=(.43,1),
+                arrowprops={'arrowstyle':'->','color':COLORS[0]})
     i=220
-    ax.annotate('',xy=(h[i-35],t[i-35]),xytext=(h[i+15],t[i+15]),arrowprops={'arrowstyle':'->','color':COLORS[1],'lw':1.5})
+    ax.annotate('',xy=(h[i-35],t[i-35]),xytext=(h[i+15],t[i+15]),
+                arrowprops={'arrowstyle':'->','color':COLORS[1]})
     for xy,name,offset in [((0,1),'A',(8,11)),((1,1),'B',(-19,11)),((0,t[0]),'C',(8,11))]:
-        ax.plot(*xy,'o',color='black',ms=3)
+        ax.plot(*xy,'o',color=COLORS[5])
         ax.annotate(name,xy,xytext=offset,textcoords='offset points')
-    ax.set(xlabel=r'Field ratio $h$',ylabel=r'Temperature ratio $t=T/T_0$',xlim=(-.03,1.04),ylim=(max(0,t[0]-.06),1.09))
+    ax.set(xlabel=r'$h=H/H_B$', ylabel=r'$t=T/T_0$',
+           xlim=(-.03,1.04),ylim=(max(0,t[0]-.06),1.09))
     ax.grid(alpha=.16)
-    ax.legend(loc='lower center',bbox_to_anchor=(.5,1.05),ncol=1)
-    save_figure(fig,path.with_suffix('.pdf'))
+    outside_legend(ax,columns=2)
+    save_figure(fig,stem.with_suffix('.pdf'))
     print(json.dumps(metrics,indent=2))
 
 if __name__=='__main__':main()

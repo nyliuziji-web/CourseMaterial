@@ -12,9 +12,9 @@ import json
 import numpy as np
 from scipy.optimize import brentq
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
 sys.path.insert(0, str(ROOT))
-from preamble import apply_style, save_figure, COLORS
+from preamble import apply_style, save_figure, COLORS, outside_legend
 from ldp_models import polarization
 import matplotlib.pyplot as plt
 
@@ -46,22 +46,22 @@ def main():
     stem=Path(__file__).with_suffix('')
     np.savetxt(stem.with_suffix('.csv'),np.column_stack((grid,spin,mu,response)),
                delimiter=',',header='b_over_epsilonF,polarization,mu_over_epsilonF,chi_scaled',comments='')
-    fig,axes=plt.subplots(1,2,figsize=(8.065,4.8),layout='constrained')
+    fig,axes=plt.subplots(1,2,figsize=(6.1,2.7),layout='constrained')
     axes[0].plot(grid,spin,label=r'$M/(n\mu_m)$')
     axes[0].plot(grid,mu,'--',label=r'$\mu/\epsilon_F$')
-    axes[0].set_ylabel('Polarization / chemical potential')
+    axes[0].set_ylabel('Polarization')
     axes[0].set_ylim(0,1.12)
-    axes[0].legend(loc='lower center',bbox_to_anchor=(.5,1.04),ncol=2)
+    outside_legend(axes[0],columns=2)
     axes[1].plot(grid,response,color=COLORS[2])
     axes[1].set_ylabel(r'$\chi_B\epsilon_F/(n\mu_m^2)$')
     axes[1].set_ylim(-.04,1.65)
     for ax in axes:
-        ax.axvline(bc,color='0.45',linestyle=':',linewidth=1)
+        ax.axvline(bc,color=COLORS[5],linestyle=':',linewidth=1)
         ax.set_xlim(0,1.15)
-        ax.set_xlabel(r'Field ratio $b/\epsilon_F$')
         ax.grid(False)
+    fig.supxlabel(r'Field ratio $b/\epsilon_F$')
     axes[1].annotate('Saturation',xy=(bc,.06),xytext=(.41,.58),
-                     arrowprops={'arrowstyle':'->','color':'0.4'},ha='center')
+                     arrowprops={'arrowstyle':'->','color':COLORS[5]},ha='center')
     save_figure(fig,stem.with_suffix('.pdf'))
     print(json.dumps({'samples':len(grid),'root_residual':float(residual),
                       'independent_number_root_error':independent_error,

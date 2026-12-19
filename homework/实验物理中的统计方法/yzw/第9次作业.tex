@@ -1,0 +1,280 @@
+\heading{第9次作业}
+
+\begin{question}
+设实参数 $\theta$ 的估计量满足 $\hat\theta\sim \N(\theta,\sigma_{\hat\theta}^2)$，其中 $\sigma_{\hat\theta}>0$ 已知，$\Phi$ 表示标准正态分布的累积分布函数。
+\begin{enumerate}
+\item 定义上尾界 $u_\alpha(\theta)$ 和下尾界 $v_\beta(\theta)$，使 \(P_\theta(\hat\theta>u_\alpha)=\alpha\)，\(P_\theta(\hat\theta<v_\beta)=\beta\)，其中 $\alpha,\beta>0$、$\alpha+\beta<1$。求两条边界并画出置信带。
+\item 对 $0<\gamma<1$，取 $\alpha=\beta=\gamma/2$，证明反演所得中心置信区间为
+\[
+ \left[\hat\theta-\sigma_{\hat\theta}\Phi^{-1}(1-\gamma/2),
+ \hat\theta+\sigma_{\hat\theta}\Phi^{-1}(1-\gamma/2)\right].
+\]
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由标准化量
+\((\hat\theta-\theta)/\sigma_{\hat\theta}\sim \N(0,1)\)，置信带边界为 \(u_\alpha(\theta)=\theta+\sigma_{\hat\theta}\Phi^{-1}(1-\alpha)\)，\(v_\beta(\theta)=\theta+\sigma_{\hat\theta}\Phi^{-1}(\beta)\)。
+它们在 \((\theta,\hat\theta)\) 平面上是斜率为1的平行直线，带内概率为 \(1-\alpha-\beta\)。
+\pyfig[0.88\linewidth]{figures/第9次作业-fig01.pdf}{高斯置信带；图示取 \(\sigma=1\)、\(\alpha=\beta=0.159\)。}
+\item 取 \(\alpha=\beta=\gamma/2\)，记 \(z=\Phi^{-1}(1-\gamma/2)>0\)。事件
+\(-z\le(\hat\theta-\theta)/\sigma_{\hat\theta}\le z\) 等价于 \(\hat\theta-z\sigma_{\hat\theta}\le\theta\le\hat\theta+z\sigma_{\hat\theta}\)。
+其覆盖概率为 \(1-\gamma\)，即所求中心置信区间。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设 $X_1,\ldots,X_n$ 独立同分布于均值为 $\xi>0$ 的指数分布，$n\ge1$。其均值估计 $\hat\xi=n^{-1}\sum_iX_i$ 具有密度
+\[
+ g(t;\xi)=\frac{n^n}{\Gamma(n)}\frac{t^{n-1}}{\xi^n}\ee^{-nt/\xi},\qquad t>0.
+\]
+记 $\chi^2_{\nu,p}$ 为自由度 $\nu$ 的卡方分布下侧 $p$ 分位数。
+\begin{enumerate}
+\item 对上尾概率 $\alpha>0$ 和下尾概率 $\beta>0$，取 $\alpha+\beta<1$，证明置信带边界为 \(u_\alpha(\xi)=\frac{\xi}{2n}\chi^2_{2n,1-\alpha}\)，\(v_\beta(\xi)=\frac{\xi}{2n}\chi^2_{2n,\beta}\)。
+取 $n=5$、$\alpha=\beta=0.159$，作出两条边界。
+\item 反演置信带，写出观测值 $\hat\xi$ 对应的区间。对 $\hat\xi=1$、$n=5$、$\alpha=\beta=0.159$ 给出数值，在图上标出反演，并与加减一倍估计标准差的区间比较。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 作变量变换 $Z=2n\hat\xi/\xi$，由均值估计量的密度和反变换导数 $\dd t/\dd z=\xi/(2n)$ 得
+\[
+f_Z(z)=g\!\left(\frac{\xi z}{2n};\xi\right)\frac{\xi}{2n}
+=\frac{z^{n-1}\ee^{-z/2}}{2^n\Gamma(n)},\qquad z>0.
+\]
+这正是自由度 $2n$ 的卡方密度，所以 $2n\hat\xi/\xi\sim\chi^2_{2n}$。
+
+故若定义 \(P(\hat\xi\le u_\alpha(\xi)\mid\xi)=1-\alpha\)，\(P(\hat\xi\le v_\beta(\xi)\mid\xi)=\beta\)，直接按分位数反解，得 \(u_\alpha(\xi)=\frac{\xi}{2n}\chi^2_{2n,1-\alpha}\)，\(v_\beta(\xi)=\frac{\xi}{2n}\chi^2_{2n,\beta}\)。
+\pyfig[0.88\linewidth]{figures/第9次作业-fig02.pdf}{\(n=5\)、\(\alpha=\beta=0.159\) 时指数均值参数的置信带与 \(\hat\xi=1\) 的反演。}
+
+\item 给定观测 \(\hat\xi\)，反演后得到 \(a=\frac{2n\hat\xi}{\chi^2_{2n,1-\alpha}}\)，\(b=\frac{2n\hat\xi}{\chi^2_{2n,\beta}}\)。取 \(\hat\xi=1.0\)，\(n=5\)，\(\alpha=\beta=0.159\)，程序算得 \([a,b]=[0.69845,1.75902]\)。
+
+若直接用``大样本一倍标准差''近似，因 \(\sigma_{\hat\xi}=\frac{\xi}{\sqrt n}\)，常见近似区间为 \(1\pm\frac{1}{\sqrt5}=[0.5528,1.4472]\)。
+
+该精确区间不对称；一倍估计标准差给出的区间在小样本下不具有同样的覆盖保证。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+设 $N\ge1$，成功次数 $n\sim\Bin(N,p)$，取 $\alpha,\beta>0$ 且 $\alpha+\beta<1$。对 $0<n<N$，证明参数 \(p\) 的置信下限和上限为
+
+\[
+p_{\mathrm{lo}}=\frac{nF_{2n,2(N-n+1);\alpha}}{N-n+1+nF_{2n,2(N-n+1);\alpha}},
+\]
+
+\[
+p_{\mathrm{up}}=\frac{(n+1)F_{2(n+1),2(N-n);1-\beta}}{(N-n)+(n+1)F_{2(n+1),2(N-n);1-\beta}}.
+\]
+
+其中 $F_{n_1,n_2;p}$ 是自由度为 $n_1,n_2$ 的 $F$ 分布下侧 $p$ 分位数。证明上下限的覆盖概率分别不低于 $1-\alpha$ 和 $1-\beta$。
+同时给出 $n=0$ 与 $n=N$ 的端点公式。
+\begin{solution}
+以 $X\sim\Bin(N,p)$ 表示重复试验的成功数，$n$ 表示其观测值。当 \(0<n<N\) 时，按两侧尾概率反演的方程是 \(P_{p_{\mathrm{lo}}}(X\ge n)=\alpha\)，\(P_{p_{\mathrm{up}}}(X\le n)=\beta\)。
+为求尾概率，令 $0\le m<N$，将二项累积概率记为
+$C_m(p)=\sum_{k=0}^m\binom Nk p^k(1-p)^{N-k}$。逐项求导后相邻项相消，得到
+\[
+C_m'(p)=-\frac{N!}{m!(N-m-1)!}p^m(1-p)^{N-m-1},\qquad C_m(0)=1.
+\]
+对自由度为 $2a,2b$ 的 $F$ 密度作换元 $t=ax/(b+ax)$，累积分布为
+\[
+F_F(x;2a,2b)=\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}
+\int_0^{ax/(b+ax)}t^{a-1}(1-t)^{b-1}\dd t.
+\]
+取 $a=m+1$、$b=N-m$，比较关于 $p$ 的导数及 $p=0$ 的值，得
+\[
+C_m(p)=1-F_F\!\left(\frac{(N-m)p}{(m+1)(1-p)};2(m+1),2(N-m)\right).
+\]
+分别取截止值 $m=n-1$ 和 $m=n$，得到
+\[
+F_F\!\left(\frac{(N-n+1)p_{\mathrm{lo}}}{n(1-p_{\mathrm{lo}})};2n,2(N-n+1)\right)=\alpha,
+\]
+\[
+F_F\!\left(\frac{(N-n)p_{\mathrm{up}}}{(n+1)(1-p_{\mathrm{up}})};2(n+1),2(N-n)\right)=1-\beta.
+\]
+记相应的 \(F\) 分位数为 \(q_{\mathrm{lo}}\)、\(q_{\mathrm{up}}\)，解两个分式方程得
+\[
+p_{\mathrm{lo}}=\frac{nq_{\mathrm{lo}}}{N-n+1+nq_{\mathrm{lo}}},\qquad
+p_{\mathrm{up}}=\frac{(n+1)q_{\mathrm{up}}}{N-n+(n+1)q_{\mathrm{up}}},
+\]
+其中 \(q_{\mathrm{lo}}=F_{2n,2(N-n+1);\alpha}\)，\(q_{\mathrm{up}}=F_{2(n+1),2(N-n);1-\beta}\)。
+端点不能调用零自由度的 \(F\) 分布。若 \(n=0\)，\(p_{\mathrm{lo}}=0\)、\(p_{\mathrm{up}}=1-\beta^{1/N}\)；若 \(n=N\)，\(p_{\mathrm{lo}}=\alpha^{1/N}\)、\(p_{\mathrm{up}}=1\)。对固定真值 $p$，事件 $p_{\mathrm{lo}}(X)>p$ 对应一个二项上尾，其概率不超过 $\alpha$；事件 $p_{\mathrm{up}}(X)<p$ 对应一个下尾，其概率不超过 $\beta$。这由二项尾概率随参数单调变化及上述反演方程得到。两类漏覆盖事件的概率之和不超过 $\alpha+\beta$，故区间覆盖率至少为 $1-\alpha-\beta$，不要求处处恰好相等。
+\end{solution}
+\end{question}
+
+
+\begin{question}
+在反中微子-核子散射实验中，选择的事例是只产生强子的事例（通过中性流过程
+\(\bar\nu_\mu N\to\bar\nu_\mu X\)），或者是产生强子和一个 \(\mu\)
+子的事例（通过带电流过程 \(\bar\nu_\mu N\to\mu^+X\)）。其中 $N$ 表示靶核子，$X$ 表示任意允许的强子末态。将选定样本中的各次分类视为同概率独立试验。从 212
+个事例样本中，64 个事例归类为中性流（NC）过程，148
+个归类为带电流（CC）过程。记中性流（NC）概率为 $p$，估计 $p$，并求出 68.3\%
+的中心置信区间。求 NC 与 CC 过程概率之比的估计量和置信区间。
+\begin{solution}
+二项似然给出 $\hat p=64/212=0.301887$。记 $K\sim\Bin(212,p)$，取 $a=(1-0.683)/2=0.1585$，反解 \(P_{p_{\mathrm{lo}}}(K\ge64)=a\)，\(P_{p_{\mathrm{up}}}(K\le64)=a\)。
+下限等于 $\operatorname{Beta}(64,149)$ 的 $a$ 分位数，上限等于 $\operatorname{Beta}(65,148)$ 的 $1-a$ 分位数，数值为 \(p\in[0.26906,0.33672]\)。
+概率之比 $r=p/(1-p)$ 单调递增，故 \(\hat r=\frac{64}{148}=0.43243\)，\(r\in\left[\frac{p_{\mathrm{lo}}}{1-p_{\mathrm{lo}}},\frac{p_{\mathrm{up}}}{1-p_{\mathrm{up}}}\right]=[0.36810,0.50766]\)。
+\end{solution}
+\end{question}
+
+
+\begin{question}
+在粒子碰撞实验中，$x$ 表示已知的无量纲运动学筛选变量。按预先固定的高 $x$ 选择条件取得 $10$ 个相互独立的事例，其中有 $2$ 个包含 $\mu$ 子。把每个入选事例含 $\mu$ 子的概率记为 $p$。
+
+\begin{enumerate}
+\item
+  高 \(x\) 值事例中包含 \(\mu\) 子的事例数目服从二项分布，求参数 \(p\)
+  的 68.3\% 中心置信区间。将结果表示为 \(p=\hat p^{+d}_{-c}\)，其中
+  \(\hat p\) 为 \(p\) 的最大似然估计，\([\hat p-c,\hat p+d]\)
+  为置信区间。
+\item
+  将第 (a) 问中的区间与 \(\hat p\pm\hat\sigma_{\hat p}\) 进行比较，其中
+  \(\hat\sigma_{\hat p}\) 为 \(\hat p\) 的标准偏差的估计量。
+\item
+  若把总计数 $10$ 也作为随机变量，并在比值误差传播中将它与含 $\mu$ 子的子计数视为独立，该处理是否正确？说明原因。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item
+
+记 $X\sim\Bin(N,p)$、$N=10$，似然给出 $\hat p=2/10=0.2$。
+取 \(68.3\%\) 中心区间，即两侧尾概率各约为 \((1-0.683)/2=0.1585\)。
+分别解等尾方程
+$P_{p_{\mathrm{lo}}}(X\ge2)=0.1585$、$P_{p_{\mathrm{up}}}(X\le2)=0.1585$，
+即取 $\operatorname{Beta}(2,9)$ 的 $0.1585$ 分位数和
+$\operatorname{Beta}(3,8)$ 的 $0.8415$ 分位数，得到克洛珀—皮尔逊精确区间 \(p\in[0.07191,0.40555]\)。写成 \(p=\hat p^{+d}_{-c}\)，有 \(p=0.20000^{+0.20555}_{-0.12809}\)。
+
+\item 将 $\hat p=0.2$ 代入二项方差，得到标准误估计 \(\hat\sigma_{\hat p}=\sqrt{\frac{0.2\times0.8}{10}}=0.12649\)。
+故 \(\hat p\pm\hat\sigma_{\hat p}=[0.07351,0.32649]\)。
+精确区间明显不对称；简单 \(\pm1\sigma\) 近似把上误差低估得较多。
+
+\item
+
+本题条件在已观测的总数 \(N=10\) 上，故应使用 \(n\mid N\sim\Bin(N,p)\)，无需再给固定条件 \(N\) 添加误差。若建立完整的泊松产生模型，\(N\) 可以是随机变量，但 \(n\) 是 \(N\) 的子计数，二者并不独立：若 \(\E[N]=\nu\)，则 \(\Cov(n,N)=p\nu\)。保留该协方差的一阶传播给出 \(p(1-p)/\nu\)，而把分子、分母当作独立泊松量会错误地得到 \(p(1+p)/\nu\)。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+以 $x$ 表示已知的无量纲运动学筛选变量。在固定积分亮度 $L=10^{40}\,\mathrm{m^{-2}}$ 下，记录高 $x$ 值事例 $n_x=10$ 个，其中含 $\mu$ 子的子计数为 $n_{x\mu}=2$。假设碰撞稀有且相互独立，两类事例的探测效率均取 $1$、无本底，亮度误差忽略。两类截面记为 $\sigma_x$、$\sigma_{x\mu}$，定义 $p=\sigma_{x\mu}/\sigma_x\in[0,1]$。
+\begin{enumerate}
+\item 说明泊松计数模型的依据，求 $\nu_x=\sigma_xL$、$\nu_{x\mu}=\sigma_{x\mu}L$ 的 $68.3\%$ 等尾置信区间及相应截面区间。
+\item 将上述计数区间与观测计数加减一倍估计标准差得到的区间比较。
+\item 另一独立实验的亮度为 $L'=10^{42}\,\mathrm{m^{-2}}$，观测到 $n'_x=1000$ 个高 $x$ 值事例，但不能鉴别 $\mu$ 子。利用两实验数据构造 $(\sigma_x,p)$ 的对数似然，求最大似然估计，并判断第二个实验是否改变 $p$ 的剖面似然。
+\item 若第一实验只记录了 $n_{x\mu}=2$，没有记录总数 $n_x$，构造新似然，求最大似然估计和一阶误差传播标准差。与固定总数 $10$、其中成功 $2$ 次的条件二项估计及区间比较。
+\item 对第 (d) 问，通过对两实验总计数取条件构造 $p$ 的名义 $68.3\%$ 精确置信集合，并给出数值。
+\end{enumerate}
+\begin{solution}
+事例计数来自稀有独立碰撞，在固定积分亮度下可视为泊松变量，因此 \(n_x\sim\Pois(\nu_x)\)，\(n_{x\mu}\sim\Pois(\nu_{x\mu})\)，
+其中 \(\nu_x=\sigma_xL\)、\(\nu_{x\mu}=\sigma_{x\mu}L\)。这两个边缘分布都是泊松分布，但子计数与总计数相关，\(\Cov(n_x,n_{x\mu})=\nu_{x\mu}\)。
+
+\begin{enumerate}
+\item 对 $K\sim\Pois(\nu)$，整数形状的伽马积分逐次分部积分给出
+\[
+P_\nu(K\le n)=\ee^{-\nu}\sum_{j=0}^n\frac{\nu^j}{j!}
+=1-F_{\chi^2}(2\nu;2n+2).
+\]
+相应地，$P_\nu(K\ge n)=F_{\chi^2}(2\nu;2n)$（$n>0$）。
+令这两条尾概率分别等于 $\alpha/2$，就得到泊松均值的等尾区间：\(\nu_{\mathrm{lo}}=\frac{1}{2}\chi^2_{2n,\alpha/2}\)，\(\nu_{\mathrm{up}}=\frac{1}{2}\chi^2_{2(n+1),1-\alpha/2}\)，其中 \(\alpha=1-0.683\)，下限公式适用于 \(n>0\)；若 \(n=0\)，下限直接取零。代入得 \(\nu_x\in[6.8897,14.2695]\)，\(\nu_{x\mu}\in[0.7077,4.6394]\)。
+因 $L=10^{40}\,\mathrm{m^{-2}}$，所以数值上 \(\sigma_x\in[6.8897,14.2695]\times10^{-40}\,\mathrm{m^2}\)，\(\sigma_{x\mu}\in[0.7077,4.6394]\times10^{-40}\,\mathrm{m^2}\)。
+
+\item 泊松大样本近似给出 \(10\pm\sqrt{10}=[6.84,13.16]\)，\(2\pm\sqrt2=[0.586,3.414]\)。
+对 \(n=10\) 尚可，对 \(n=2\) 则明显过于对称且上端偏低。
+
+\item 第二个实验与第一个独立，联合似然为
+\[
+\mathcal{L}(\sigma_x,p)=
+\Pois(n_x\mid\sigma_xL)
+\Bin(n_{x\mu}\mid n_x,p)
+\Pois(n'_x\mid\sigma_xL'),
+\]
+其中 $p=\sigma_{x\mu}/\sigma_x$。取固定参考截面 $\sigma_0=1\,\mathrm{m^2}$；去掉与参数无关的项，对数似然为
+\[
+\ell=(n_x+n'_x)\log(\sigma_x/\sigma_0)-\sigma_x(L+L')
++n_{x\mu}\log p+(n_x-n_{x\mu})\log(1-p)+\text{const}.
+\]
+两参数的项相互分离，驻点分别满足
+\[
+\frac{n_x+n'_x}{\hat\sigma_x}-(L+L')=0,\qquad
+\frac{n_{x\mu}}{\hat p}-\frac{n_x-n_{x\mu}}{1-\hat p}=0.
+\]
+由两部分的严格凹性，这给出本题的唯一最大值 \(\hat p=\frac{n_{x\mu}}{n_x}=0.2\)，\(\hat\sigma_x=\frac{n_x+n'_x}{L+L'}=10^{-39}\,\mathrm{m^2}\)。
+对 $\sigma_x$ 极大化所增加的项与 $p$ 无关，所以第二个实验不改变 $p$ 的剖面似然形状；它改善了 $\sigma_x$ 的估计。
+
+\item 若原实验没有测 \(n_x\)，只有 \(n_{x\mu}\)，再结合第二个实验的 \(n'_x\)，则联合似然为
+\[
+\mathcal{L}(\sigma_x,p)=
+\Pois(n_{x\mu}\mid p\sigma_xL)
+\Pois(n'_x\mid\sigma_xL').
+\]
+对数似然为
+\[
+\ell=n_{x\mu}\log(p\sigma_xL)-p\sigma_xL
++n'_x\log(\sigma_xL')-\sigma_xL'+\text{const}.
+\]
+
+记 \(m=n_{x\mu}\)、\(n=n'_x\)，物理参数域为 \(\sigma_x\ge0\)、\(0\le p\le1\)。若 \(n>0\) 且 \(mL'\le nL\)，最大值为 \(\hat\sigma_x=\frac{n}{L'}\)，\(\hat p=\frac{mL'}{nL}\)。
+若 \(mL'>nL\)，最大值在 \(p=1\)，此时
+\(\hat\sigma_x=(m+n)/(L+L')\)。若 \(m=n=0\)，则 \(\hat\sigma_x=0\)，\(p\) 不可辨识。
+
+在 \(m,n>0\) 且 \(mL'<nL\) 的内部情形，独立泊松误差传播给出 \(\hat\sigma_{\hat p}\simeq\hat p\sqrt{\frac{1}{m}+\frac{1}{n}}\)。
+代入 $m=2$、$n=1000$、$L'/L=100$ 得 \(\hat\sigma_x=10^{-39}\,\mathrm{m^2}\)，\(\hat p=0.2\)，\(\hat\sigma_{\hat p}=0.14156\)，
+因而一倍标准差区间为 $[0.05844,0.34156]$。固定总数为 $10$ 的二项模型有同样的中心估计 $0.2$，但估计标准差为 $0.12649$，相应区间为 $[0.07351,0.32649]$，精确等尾区间为 $[0.07191,0.40555]$。两模型的分母信息和相关结构不同；这里 $m=2$ 很小，正态近似也不保证覆盖率。
+
+\item 条件于 \(K=m+n\) 后，\(m\mid K\sim\Bin\!\left(K,q=\frac{pL}{pL+L'}\right)\)。
+先构造 \(q\) 的二项精确区间 \([q_-,q_+]\)，再作单调变换
+\(p=(L'/L)q/(1-q)\)，并与物理参数域 \([0,1]\) 取交，即得对 \(p\) 的条件精确置信集合。本例 $K=1002$，$m=2$。取 $a=(1-0.683)/2$，\(q_-=F_{\operatorname{Beta}(2,1001)}^{-1}(a)\)，\(q_+=F_{\operatorname{Beta}(3,1000)}^{-1}(1-a)\)。
+变换后得到 $p\in[0.07069,0.46455]$。该构造不需要把总率 $\sigma_x$ 视为已知。离散性使实际覆盖概率不低于名义值 $68.3\%$。
+\end{enumerate}
+\end{solution}
+\end{question}
+
+
+\begin{question}
+相互作用中产生的某粒子以相对于 \(z\) 的某一角度发射出来，如图所示。探测器放在沿 $z$ 轴距相互作用顶点 $d>0$ 处测量粒子垂直于 \(z\)
+方向的位置 \(x\)。角度 \(\theta\) 定义为 \(z\) 轴与粒子径迹在 \((x,z)\)
+平面上投影的夹角，取 $-\pi/2<\theta<\pi/2$，从而 $\cos\theta>0$。假设测量值 \(x\) 可以看做以真值为中心值，标准偏差为
+\(\sigma_x>0\) 的高斯变量。
+\pyfig[0.88\linewidth]{figures/第9次作业-fig03.pdf}{探测器测量 \(x\) 并由几何关系确定散射角 \(\theta\) 的示意图。}
+
+
+\begin{enumerate}
+\item
+  对 $0<\gamma<1$，求 $\cos\theta$ 置信水平为 $1-\gamma$ 的中心置信区间，并讨论参数边界处可能出现的空集合。
+\item
+  取 \(d=1\,\mathrm{m}\)，\(\sigma_x=10^{-3}\,\mathrm{m}\)，并假设测量值为
+  \(x=2.0\times10^{-3}\,\mathrm{m}\)。求 \(\cos\theta\) 置信水平分别为 68.3\% 和
+  95\% 的中心置信区间。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 记测量值为 $\hat x$，真坐标为 $x_0$。由于
+\(c=\cos\theta=d/\sqrt{d^2+x_0^2}\) 对正、负 \(x_0\) 给出相同结果，不能在整个实轴上把它当作一一变换。令 \(Y=|\hat X|\)、\(u=|x_0|\)。题设高斯模型给出折叠正态累积分布
+\[
+H(y;u)=P_u(Y\le y)
+=\Phi\!\left(\frac{y-u}{\sigma_x}\right)
+-\Phi\!\left(\frac{-y-u}{\sigma_x}\right),\qquad y\ge0.
+\]
+取 \(a=\gamma/2\)。对观察值 \(y=|\hat x|\)，反演中心接受域
+\(a\le H(y;u)\le1-a\)。记标准正态密度为 $\phi$。因为
+\[
+\partial_u H(y;u)
+=\frac{1}{\sigma_x}\left[\phi\!\left(\frac{y+u}{\sigma_x}\right)
+-\phi\!\left(\frac{y-u}{\sigma_x}\right)\right]\le0,
+\]
+且 $y,u>0$ 时严格小于零，$H$ 随 $u\ge0$ 单调下降。因此上端 \(u_+\) 满足 \(H(y;u_+)=a\)；若 \(H(y;0)>1-a\)，下端由 \(H(y;u_-)=1-a\) 确定，否则 \(u_-=0\)。若 \(H(y;0)<a\)，此中心构造给出空集合。非空时所求区间为 \(\left[\frac{d}{\sqrt{d^2+u_+^2}},\frac{d}{\sqrt{d^2+u_-^2}}\right]\)。
+
+\item 取 \(d=1\,\mathrm{m}\)、\(\sigma_x=10^{-3}\,\mathrm{m}\)、\(y=2\times10^{-3}\,\mathrm{m}\)，按上述折叠分布数值反演得到
+\[
+\begin{array}{c|c|c}
+\text{置信水平}&[u_-,u_+]\ (10^{-3}\,\mathrm{m})&\cos\theta\text{ 的中心区间}\\\hline
+68.3\%&[0.993642,3.000641]&[0.9999954981,\ 0.9999995063]\\
+95\%&[0,3.959964]&[0.9999921594,\ 1]
+\end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{question}
+

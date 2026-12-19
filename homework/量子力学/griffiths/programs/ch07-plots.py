@@ -16,10 +16,9 @@ def main():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    import sys
     PROJECT = next(p for p in Path(__file__).resolve().parents if (p / 'preamble.py').is_file())
     sys.path.insert(0, str(PROJECT))
-    from preamble import COLORS, apply_style, save_figure, style_3d
+    from preamble import COLORS, apply_style, save_figure
     apply_style()
 
     HERE = Path(__file__).resolve().parent
@@ -58,15 +57,15 @@ def main():
         coeffs[str(n)] = float(coef)
         psi1 += coef*np.sqrt(2)*np.sin(n*np.pi*x)
     psi1 /= np.sqrt(simpson(psi1**2, x=x))
-    fig, ax = plt.subplots(figsize=(7.1, 5.6))
-    ax.axvspan(0, .5, color="#F0B67F", alpha=.17, label=r"$V/E_*=8$")
+    fig, ax = plt.subplots(figsize=(7.6, 3.9))
+    ax.axvspan(0, .5, color=COLORS[4], alpha=.15, label=r"$V/E_*=8$")
     ax.plot(x, psi0, color=COLORS[5], linestyle="--", label="Unperturbed")
     ax.plot(x100, psi100, color=COLORS[0], linewidth=2, label=r"Finite difference ($N=100$)")
     ax.plot(x, psi1, color=COLORS[1], linestyle="-.", linewidth=1.8, label="First order (3 terms)")
     ax.set(xlabel=r"$x/a$", ylabel=r"$\sqrt{a}\,\psi(x)$", xlim=(0,1), ylim=(0,1.65))
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.26), ncol=2, frameon=False)
     fig.tight_layout()
-    save(fig, "第7章-定态微扰理论-fig01")
+    save(fig, "第7次作业-fig01")
 
     A = electron_mass*c*c*alpha**4
     Ry = electron_mass*c*c*alpha**2/2
@@ -94,7 +93,7 @@ def main():
     # order-alpha^4 fine structure and the linear Zeeman term.
     bs = np.linspace(0, .025, 700)  # b = mu_B*B/A
     n = 3
-    fig, axes = plt.subplots(1, 2, figsize=(9.0, 5.2))
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.1))
     colors = COLORS[:3]
     counts = 0
     for ell in (0,1,2):
@@ -119,9 +118,11 @@ def main():
     for ax in axes:
         ax.ticklabel_format(axis='x', style='sci', scilimits=(-3, 3), useMathText=True)
     axes[0].set_xticks([0, .001, .002, .003])
-    axes[1].legend(loc='upper center', bbox_to_anchor=(0.5, -0.31), ncol=1, frameon=False)
-    fig.tight_layout()
-    save(fig, "第7章-定态微扰理论-fig02")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .01),
+               ncol=3, frameon=False)
+    fig.tight_layout(rect=(0, .10, 1, 1))
+    save(fig, "第7次作业-fig02")
     assert counts == 18
 
     results = {

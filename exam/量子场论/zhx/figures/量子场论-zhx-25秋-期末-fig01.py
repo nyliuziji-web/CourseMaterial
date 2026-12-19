@@ -28,7 +28,8 @@ def main():
     y = np.linspace(0, 17, 181)
     xx, yy = np.meshgrid(x, y)
     u, v = flow(0, (xx, yy))
-    fig, ax = plt.subplots(figsize=(6.4, 5.8), layout='constrained')
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    fig.subplots_adjust(left=.11, right=.98, top=.91, bottom=.33)
     ax.streamplot(x, y, u, v, density=1.08, color=style.COLORS[5], linewidth=0.7,
                   arrowsize=0.85, zorder=1)
     for seed in [(0.30, 1), (1.5, 3), (3.8, 1.5), (5.9, 4.5), (5.9, 16)]:
@@ -43,12 +44,12 @@ def main():
                               ((0, 32/3), r'$P_{\mathrm{WF}}$', 's'),
                               ((32/7, 96/7), r'$P_{\mathrm{GNY}}$', 'D')]:
         ax.plot(*xy, marker=marker, linestyle='none', label=label,
-                color='black', ms=7, zorder=5, clip_on=False)
+                color=style.COLORS[4], ms=7, zorder=5, clip_on=False)
     ax.set(xlim=(0, 6.3), ylim=(0, 17), xlabel=r'$X=g_1^2/(\pi^2\epsilon)$',
            ylabel=r'$Y=g_2/(\pi^2\epsilon)$')
-    ax.set_title(r'IR flow: $\mu\downarrow$', pad=12)
-    ax.legend(loc='upper center', bbox_to_anchor=(.5, -.20), ncol=3,
-              handlelength=1, columnspacing=2)
+    ax.set_title(r'IR flow: $\mu\downarrow$', pad=10)
+    style.outside_legend(ax, columns=3, side='bottom', handlelength=1,
+                         columnspacing=1.8)
     ax.set_xticks(range(7)); ax.set_yticks(range(0, 18, 2))
     style.save_figure(fig, Path(__file__).with_suffix('.pdf'))
 
